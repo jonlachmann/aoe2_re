@@ -96,9 +96,9 @@ void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
                 land_44[i].top_24 = -1;
         }
         if (rand_5FCA45() < 0x3fff) {
-            right_1470 = w_14;
+            right_1470 = right_14;
             for (i = 0; i < land_count_1460; i++)
-                land_44[i].right_28 = w_14;
+                land_44[i].right_28 = right_14;
         }
         if (rand_5FCA45() < 0x3fff) {
             bottom_1474 = h_18;
@@ -108,11 +108,11 @@ void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
     }
     if (map_type_3c == 8) {
         if (rand_5FCA45() < 0x3fff) {
-            right_1470 = w_14;
+            right_1470 = right_14;
             left_1468 = -1;
             for (i = 0; i < land_count_1460; i++) {
                 land_44[i].left_20 = -1;
-                land_44[i].right_28 = w_14;
+                land_44[i].right_28 = right_14;
             }
         } else {
             bottom_1474 = h_18;
@@ -150,7 +150,7 @@ void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
         }
     }
     if (map_type_3c == 5 || map_type_3c == 8) {
-        int total = (int)((float)((w_14 - 0x28) * (h_18 - 0x14)) * 0.7f);
+        int total = (int)((float)((right_14 - 0x28) * (h_18 - 0x14)) * 0.7f);
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 = total / land_count_1460;
     }
@@ -169,7 +169,7 @@ MATCH_FUNC(0x4CA390)
 void RGE_RMM_Standard_Module::InitTerrain_4CA390()
 {
     int i;
-    int area = maps_571c[map_type_3c].terrain_pct_20 * h_18 * w_14 / 100;
+    int area = maps_571c[map_type_3c].terrain_pct_20 * h_18 * right_14 / 100;
     InitTerrain_4C2050();
     float scale = (float)area * 0.00005f;
     for (i = 0; i < terr_count_2580; i++) {
@@ -260,18 +260,18 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
     if (map_type_3c == 6) {
         for (i = land_count_1460; i > 0; i--)
             land_44[i] = land_44[i - 1];
-        int third = w_14 / 6;
+        int third = right_14 / 6;
         land_44[0].team_18 = (unsigned char)land_count_1460;
         land_44[0].f_04 = 1;
         land_44[0].f_14 = 7;
         land_44[0].f_10 = 2;
-        land_44[0].size_00 = (int)((float)((h_18 - third * 2) * (w_14 - third * 2)) * 0.7f);
+        land_44[0].size_00 = (int)((float)((h_18 - third * 2) * (right_14 - third * 2)) * 0.7f);
         land_44[0].f_1c = 10;
         land_44[0].x_08 = RMS_MAP()->w_08 / 2;
         land_44[0].y_0c = RMS_MAP()->h_0c / 2;
         land_44[0].left_20 = third;
         land_44[0].top_24 = third;
-        land_44[0].right_28 = w_14 - third;
+        land_44[0].right_28 = right_14 - third;
         land_44[0].bottom_2c = h_18 - third;
         land_44[0].b_30 = 10;
         land_count_1460++;
@@ -280,7 +280,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
         n = rand_5FCA45() * 4 / 0x7fff + 1;
         if (player_count_40 + n > 10)
             n = 10 - player_count_40;
-        int d = (w_14 + h_18) * n / land_count_1460;
+        int d = (right_14 + h_18) * n / land_count_1460;
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 -= d;
         for (k = 0; k < n; k++) {
@@ -288,7 +288,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
             land_44[k + land_count_1460].f_14 = 7;
             land_44[k + land_count_1460].f_10 = 2;
             land_44[k + land_count_1460].team_18 = (unsigned char)k + (unsigned char)land_count_1460;
-            land_44[k + land_count_1460].size_00 = (int)((double)(w_14 + h_18) * 1.25);
+            land_44[k + land_count_1460].size_00 = (int)((double)(right_14 + h_18) * 1.25);
             tries = 0;
             land_44[k + land_count_1460].f_1c = 10;
             land_44[k].left_20 = left_1468;
@@ -299,7 +299,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
             do {
                 tries++;
                 ok = 1;
-                x = rand_5FCA45() * (w_14 - 16) / 0x7fff + 8;
+                x = rand_5FCA45() * (right_14 - 16) / 0x7fff + 8;
                 y = rand_5FCA45() * (h_18 - 16) / 0x7fff + 8;
                 for (i = 0; i < land_count_1460; i++) {
                     if (!ok)

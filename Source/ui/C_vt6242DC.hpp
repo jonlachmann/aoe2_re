@@ -22,14 +22,14 @@ public:
     char pad_484[0x7e4 - 0x484];
     unsigned char modified_7e4;      // +0x7E4 campaign modified
     char pad_7E5[0x3];
-    TPanel *f_7e8;  // +0x7E8 aka field_7e8
-    TPanel *f_7ec;  // +0x7EC aka field_7ec
-    TPanel *f_7f0;  // +0x7F0 aka field_7f0
-    TPanel *f_7f4;  // +0x7F4 aka field_7f4
+    TPanel *panel_7e8;  // +0x7E8 aka field_7e8
+    TPanel *panel_7ec;  // +0x7EC aka field_7ec
+    TPanel *panel_7f0;  // +0x7F0 aka field_7f0
+    TPanel *panel_7f4;  // +0x7F4 aka field_7f4
     TListPanel* scenario_list_7f8;         // +0x7F8 available scenarios list
     TListPanel* campaign_list_7fc;         // +0x7FC campaign scenarios list
-    TPanel *f_800;  // +0x800 aka field_800
-    TPanel *f_804;  // +0x804 aka field_804
+    TPanel *panel_800;  // +0x800 aka field_800
+    TPanel *panel_804;  // +0x804 aka field_804
     T6242DCEdit* name_edit_808;       // +0x808 campaign name edit box
     TPanel* cancel_btn_80c;        // +0x80C cancel button
     TPanel* exit_btn_810;        // +0x810 exit button

@@ -418,7 +418,7 @@ public:
     class TShape* itemicon_shp_108; // +0x108 "itemicon.shp"
     int field_10c;                // +0x10C
     int field_110;                // +0x110
-    int field_114;                // +0x114
+    int shape_114;                // +0x114
     class TShape* sundial_shp_118; // +0x118 "sundial.shp"
     class TShape* unithalo_shp_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
@@ -429,22 +429,22 @@ public:
     int f84c; // 0x84c
     O5AADPlr* player_850; // 0x850
     O5AADObj* obj_854; // 0x854
-    int f858; // 0x858
+    int id_858; // 0x858
     unsigned long f85c; // 0x85c
     unsigned long f860; // 0x860
     char mode_864; // 0x864
     char pad_865[0x3];
-    TRIBE_Master_Building_Object* f868; // 0x868
+    TRIBE_Master_Building_Object* master_868; // 0x868
     char pad_86c[0x4];
-    short w870; // 0x870
+    short attribute_type_held_870; // 0x870
     char pad_872[0x2];
-    float f874; // 0x874
-    char b878; // 0x878
+    float attribute_amount_held_874; // 0x874
+    char object_state_878; // 0x878
     char pad_879[0x3];
     float f87c; // 0x87c
     short w880; // 0x880
     char pad_882[0xa];
-    float f88c; // 0x88c
+    float hp_88c; // 0x88c
     short w890; // 0x890
     short w892; // 0x892
     short w894; // 0x894
@@ -456,15 +456,15 @@ public:
     short w8a4; // 0x8a4
     char f_8a6;  // +0x8A6 aka b8a6
     char pad_8A7[0x63];
-    char b90a; // 0x90a
+    char facet_90a; // 0x90a
     char pad_90b[0x1];
     float f90c; // 0x90c
-    float f910; // 0x910
+    float line_of_sight_910; // 0x910
     int f914; // 0x914
     int f918; // 0x918
-    char b91c; // 0x91c
+    char sel_group_91c; // 0x91c
     char pad_91d[0x3];
-    O5AADPlr* f920; // 0x920
+    O5AADPlr* owner_920; // 0x920
     char pad_924[0x4];
     unsigned char b928; // 0x928
     char pad_929[0x3];
@@ -476,9 +476,9 @@ public:
     char pad_957[0x1];
     short w958; // 0x958
     char pad_95a[0x2];
-    int f95c; // 0x95c
+    int group_id_95c; // 0x95c
     float f960; // 0x960
-    short w964; // 0x964
+    short cls_964; // 0x964
     char pad_966[0x2];
     virtual int slot_61(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9); // +0xF4 (0x5ABE20)
     virtual void AddRow_f8(int row, int icon, int mode, int a, int b, int c, int d, int str); // +0xF8 (0x5A92C0)

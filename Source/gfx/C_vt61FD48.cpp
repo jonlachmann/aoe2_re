@@ -617,8 +617,8 @@ void TRIBE_Dialog_Send_Message::Draw_44EBB0()
     for (int i = 0, y = 0; y < 0xf0; i++, y += 0x1e) {
         if (players_8d0[i] > 0) {
             int idx = g_6645c4->Get_422210(players_8d0[i]);
-            if (w->players_4c[idx]->field_158) {
-                sub_619860(((T44EBB0Civ*)w->players_4c[idx]->field_158)->field_0c);
+            if (w->players_4c[idx]->color_table_158) {
+                sub_619860(((T44EBB0Civ*)w->players_4c[idx]->color_table_158)->field_0c);
                 shape_8c8->Draw_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
             }
         }

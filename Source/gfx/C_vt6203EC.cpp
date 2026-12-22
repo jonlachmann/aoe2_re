@@ -511,8 +511,8 @@ int TRIBE_Dialog_Vote::CanContinue_45C4E0()
         if (bad)
             return 1;
     }
-    if (g_6645c4->field_149c)
-        g_6645c4->field_149c->SetInt_4E8610(0);
+    if (g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->SetInt_4E8610(0);
     return 1;
 }
 
@@ -656,8 +656,8 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             }
         }
     }
-    if (!found && g_6645c4->field_149c)
-        g_6645c4->field_149c->SetInt_4E8610(0);
+    if (!found && g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->SetInt_4E8610(0);
     if (g_664520)
         g_664520->Clear206C_431D90();
     Destroy_4A2120(&child_800);
@@ -941,7 +941,7 @@ void TRIBE_Dialog_Vote::DrawRows_45CD80()
         if (idx <= 0)
             continue;
         RGE_Player* player = world->players_4c[idx];
-        RGE_Color_Table* pal = player->field_158;
+        RGE_Color_Table* pal = player->color_table_158;
         if (pal == 0)
             continue;
         sub_619860(pal->f_0C);

@@ -285,7 +285,7 @@ void RGE_Action_Attack::Save_4013F0(int fd)
     sub_4BEBD0(fd, &id, 2);
     if ((*(Id72_4013F0 **)&field_48)) id = (*(Id72_4013F0 **)&field_48)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
-    sub_4BEBD0(fd, &field_5c, 4);
+    sub_4BEBD0(fd, &world_x_5c, 4);
     sub_4BEBD0(fd, &field_60, 4);
     sub_4BEBD0(fd, &field_64, 4);
 }
@@ -839,7 +839,7 @@ void RGE_Action_Make::M_406330(char a1)
             this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x90);
         else
             this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x160);
-        this->field_40 = this->timer_2C;
+        this->timer_40 = this->timer_2C;
     }
 }
 MATCH_FUNC(0x4095E0)
@@ -1120,9 +1120,9 @@ char RGE_Action_Attack::Update_401930()
         if (target_10 && ACT->owner_0c->world_8c->Get_5EA420(targetId_18) &&
             (!target_10 || TGT->state_48 < 3))
         {
-            if (TGT->x_38 != field_5c || TGT->y_3c != field_60)
+            if (TGT->x_38 != world_x_5c || TGT->y_3c != field_60)
             {
-                field_5c = TGT->x_38;
+                world_x_5c = TGT->x_38;
                 field_60 = TGT->y_3c;
                 field_64 = TGT->z_40;
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
@@ -1383,7 +1383,7 @@ int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int
 set:
     field_5a = 0;
     SetTarget_402960(t);
-    field_5c = t->world_x_38;
+    world_x_5c = t->world_x_38;
     field_60 = t->world_y_3c;
     field_64 = t->world_z_40;
     SetState_4015F0(4);
@@ -1427,7 +1427,7 @@ int RGE_Action_Attack::M_402230(int* out)
             dist = ACT->Dist_52B510(x, targetY_24, targetZ_28);
         else
         {
-            x2 = field_5c;
+            x2 = world_x_5c;
             if (x2 == -1.0f)
                 goto fail;
             dist = ACT->Dist_52B510(x2, field_60, field_64);
@@ -1998,15 +1998,15 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
             field_5a--;
         N4073F0* a;
         if (st == 5)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
+            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, field_4c, field_40);
         else if (st == 11)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, 0, field_40);
+            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, 0, field_40);
         else if (target_10 != 0)
             a = (N4073F0*)new N407460(actor_08, (int)target_10, field_4c, field_40);
         else if (targetX_20 != -1.0f)
             a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
-        else if (field_5c != -1.0f)
-            a = new N4073F0(actor_08, field_5c, field_60, field_64, field_4c, field_40);
+        else if (world_x_5c != -1.0f)
+            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, field_4c, field_40);
         else
             a = 0;
         if (a == 0)

@@ -82,7 +82,7 @@ public:
     char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     int debugInfo_1498;               // +0x1498 debug info display (0x5A7950)
-    TRIBE_Screen_Game* field_149c;       // +0x149C the game screen (while one is up)
+    TRIBE_Screen_Game* screen_game_149c;       // +0x149C the game screen (while one is up)
     unsigned char f_14a0;  // +0x14A0
     char pad_14A1[0x103];
     unsigned char f_15a4;  // +0x15A4

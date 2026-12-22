@@ -38,7 +38,7 @@ public:
     unsigned char f_1b5;  // +0x1B5 aka f1b5
     char f_1b6[2];  // +0x1B6 aka p1b6
     void* actions_1B8;              // +0x1B8 action list (0x52E380)
-    class T406170* field_1BC;     // +0x1BC
+    class T406170* action_list_1bc;     // +0x1BC
     int field_1C0;                // +0x1C0
     TRIBE_Building_Object* field_1c4;        // +0x1C4 host building of an annex (saved as id + 1, resolved after load); footprint blocked
     int* table[4];                // +0x1C8
@@ -64,7 +64,7 @@ public:
     short f_210;  // +0x210 aka f210, w210
     char pad_212[0x2];
     int group_214;                // +0x214 group entry (0x52CF70)
-    float field_218;              // +0x218
+    float build_218;              // +0x218
     char pad_21C;
     char field_21D;               // +0x21D
     char f_21e[2];  // +0x21E aka p21e

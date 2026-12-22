@@ -61,7 +61,7 @@ public:
     int field_180;                // +0x180
     char field_184;               // +0x184
     char pad_185[3];
-    int field_188;                // +0x188
+    int id_188;                // +0x188
     float field_18C;              // +0x18C
     float field_190;              // +0x190
     char field_194;               // +0x194

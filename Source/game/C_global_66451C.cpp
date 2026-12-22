@@ -18,8 +18,8 @@ void TCommunications_Handler::M_425490()
 {
     if (cmdQueue_15e8)
         cmdQueue_15e8->M_437410();
-    if (field_15ec)
-        field_15ec->M_437410();
+    if (command_queue_15ec)
+        command_queue_15ec->M_437410();
     turn_10c8 = 0;
     M_4254F0();
 }
@@ -343,16 +343,16 @@ int TCommunications_Handler::CheckSettings_426420()
                 if (p)
                     p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
                 cmdLog_1610->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r == 0) {
-                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r != 4) {
                 s->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             }
@@ -566,7 +566,7 @@ public:
 // original), `int me = GetMe()` (SIB order), the CanSave fail as an else-arm return
 // (shares the original's `return 0` block) and its out value in its own local `n`
 // (the new() temp then packs into flag's slot).
-static inline TRIBE_Screen_Game* Scr426740() { return g_6645c4->field_149c; }
+static inline TRIBE_Screen_Game* Scr426740() { return g_6645c4->screen_game_149c; }
 MATCH_FUNC(0x426740)
 int S426740::StartTurn_426740(unsigned int arg)
 {
@@ -1425,7 +1425,7 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
         if (data[0xc] && !closeDlg_206c && turn_10c8 > 7) {
             void* scr;
             if (!g_75ff38 && (me = GetMe_42D470(), !g_6645c4->array_1095[me]) && g_6645c4->world_41C
-                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0
+                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
                 g_6645c4->UnregisterPanels_5B1560(0);
@@ -2203,7 +2203,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
         slot = FindPlayer_430F40(a3);
         if (PlayerState_42D580(slot) == 2 && !stopTurn_13bc[slot] && !closeDlg_206c && turn_10c8 > 7 && !g_75ff38
             && !Lost_429A50(this) && g_6645c4->world_41C
-            && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0 && !field_4764) {
+            && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0 && !field_4764) {
             field_4764 = 1;
             field_4734 = turn_10c8;
             g_6645c4->UnregisterPanels_5B1560(0);
@@ -2247,7 +2247,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
             ((Log2Fn_429A50)sub_4378C0)(g_669558, "Assumed host");
             if (PlayerState_42D580(hostPlayer_2008) == 2 && !stopTurn_13bc[hostPlayer_2008] && !closeDlg_206c && turn_10c8 > 7
                 && !g_75ff38 && !g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C
-                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0
+                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
                 field_4734 = turn_10c8;
@@ -3120,8 +3120,8 @@ void TCommunications_Handler::M_42BF00()
     F42BF00(int, 0x1c68) = 0;
     if (cmdQueue_15e8)
         cmdQueue_15e8->M_437410();
-    if (field_15ec)
-        field_15ec->M_437410();
+    if (command_queue_15ec)
+        command_queue_15ec->M_437410();
     F42BF00(int, 0x3524) = 1;
     CoCreateGuid((char*)this + 0x1ff0);
     ClearRecvWindow_4308C0();
@@ -3278,8 +3278,8 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_1c68 = 0;
         if (cmdQueue_15e8)
             cmdQueue_15e8->M_437410();
-        if (field_15ec)
-            field_15ec->M_437410();
+        if (command_queue_15ec)
+            command_queue_15ec->M_437410();
         field_3524 = 1;
         CoCreateGuid(block_1ff0);
         ClearRecvWindow_4308C0();
@@ -3387,8 +3387,8 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_1c68 = 0;
         if (cmdQueue_15e8)
             cmdQueue_15e8->M_437410();
-        if (field_15ec)
-            field_15ec->M_437410();
+        if (command_queue_15ec)
+            command_queue_15ec->M_437410();
         field_3524 = 1;
         CoCreateGuid(block_1ff0);
         ClearRecvWindow_4308C0();
@@ -6297,7 +6297,7 @@ void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player
             return;
         if (g_6645c4->world_41C->game_state_29 != 0)
             return;
-        void* scr = g_6645c4->field_149c;
+        void* scr = g_6645c4->screen_game_149c;
         if (scr == 0)
             return;
         if (field_4764 != 0)
@@ -6347,7 +6347,7 @@ void TCommunications_Handler::M_431F50(char* name, int checksum)
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    TRIBE_Screen_Game* scr = g_6645c4->field_149c;
+    TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
     if (scr)
         scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
     PostNotify_428460(0x17c8);
@@ -6661,7 +6661,7 @@ void TCommunications_Handler::M_4329F0(int a1, int a2)
 {
     if (g_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
-    gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
+    gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
     if (gameScreen_4700)
         ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, a2);
     if (a1)
@@ -6708,7 +6708,7 @@ void TCommunications_Handler::M_432B70(char kind, int player)
 {
     if (kind == 0x30 && !g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
-        gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
+        gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
         if (gameScreen_4700)
             ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, PlayerName_42DB70(player));
     }

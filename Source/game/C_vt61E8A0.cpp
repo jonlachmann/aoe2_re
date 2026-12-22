@@ -483,7 +483,7 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
                 break;
             }
             ((TCommunications_Handler*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
-            TRIBE_Screen_Game* scr = g_6645c4->field_149c;
+            TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
             if (scr)
                 scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
         } else
@@ -574,8 +574,8 @@ MATCH_FUNC(0x43D180)
 void RGE_Command::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
-    if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->field_149c)
-        g_6645c4->field_149c->TrackSelected_4DF6B0();
+    if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
@@ -617,8 +617,8 @@ void RGE_Command::Cmd_43D210(TCmdPlayerSet* cmd)
         return;
     ((TCmdPlayer**)world_04->players_4c)[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
         cmd->a_10, cmd->f_14, cmd->b_18);
-    if ((short)cmd->player_01 == world_04->curr_player_94 && g_6645c4->field_149c)
-        g_6645c4->field_149c->TrackSelected_4DF6B0();
+    if ((short)cmd->player_01 == world_04->curr_player_94 && g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
@@ -1748,8 +1748,8 @@ void RGE_Command::DoStance_43C6E0(unsigned char* cmd)
                 changed = 1;
         }
     }
-    if (changed && g_6645c4->field_149c)
-        g_6645c4->field_149c->TrackSelected_4DF6B0();
+    if (changed && g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
@@ -2054,8 +2054,8 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    if ((short)cmd[2] == world_04->curr_player_94 && g_6645c4->field_149c)
-        g_6645c4->field_149c->TrackSelected_4DF6B0();
+    if ((short)cmd[2] == world_04->curr_player_94 && g_6645c4->screen_game_149c)
+        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 #endif
 

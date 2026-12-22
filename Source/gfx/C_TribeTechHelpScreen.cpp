@@ -210,7 +210,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     *(void**)this = &g_vt_620090;
     n = 0;
     name[0] = 0;
-    s->f808 = (TPanel*)(int)parent;
+    s->panel_808 = (TPanel*)(int)parent;
     pw = parent->GetWidth_5C07A0();
     ph = parent->GetHeight_5C05A0();
     if (!s->M_451DC0((int)parent->GetRenderArea_460650(), (int)parent, pw, ph, (int)"scr6", 0xc357, 1)) {
@@ -551,7 +551,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fe14 = s->player_814->f16c;
     }
 
-    game = g_6645c4->field_149c;
+    game = g_6645c4->screen_game_149c;
     if (!game) {
         shp = new TShape("btntech.shp", 0xc629);
         s->shp_1c4c = shp;
@@ -992,7 +992,7 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
         d->Destroy_4A2120(&s->txt_1cd8[i]);
     for (i = 0; i < 2; i++)
         d->Destroy_4A2120(&s->txt_1ce8[i]);
-    s->f808 = 0;
+    s->panel_808 = 0;
 }
 #endif
 
@@ -1051,7 +1051,7 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
         if (who == btn_1c6c) {
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
+            g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
@@ -1215,13 +1215,13 @@ int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shif
     if (cmd == 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (key == 0x1b && cmd != 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     return 0;
@@ -1272,8 +1272,8 @@ int TribeTechHelpScreen::Idle_451A60()
         SetRedraw_20(1);
     }
     int r = M_4A1160();
-    if (f808)
-        f808->slot_19();
+    if (panel_808)
+        panel_808->slot_19();
     return r;
 }
 
@@ -4417,11 +4417,11 @@ MATCH_FUNC(0x45B540)
 int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 {
     if (msg == 0x17d2) {
-        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
-    if (f808) {
-        int r = f808->User_64(msg, a2);
+    if (panel_808) {
+        int r = panel_808->User_64(msg, a2);
         if (r)
             return r;
     }

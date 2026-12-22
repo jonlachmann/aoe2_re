@@ -65,7 +65,7 @@ class RGE_Active_Sprite_List {
 public:
     char pad_00[4];
     N41AAC0* list_4;              // +0x04
-    RGE_Static_Object* field_8;                  // +0x08 owner (T52C130), handed to the draws
+    RGE_Static_Object* object_8;                  // +0x08 owner (T52C130), handed to the draws
 
     RGE_Active_Sprite_List* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();

@@ -45,7 +45,7 @@ public:
     int* vis_b8;                  // +0xB8 own cell in g_77227C
     int seen_bc;                  // +0xBC last visibility seen
     int mask_c0;                  // +0xC0 players that know of it
-    unsigned char b_c4;           // +0xC4
+    unsigned char minimap_mode_c4;           // +0xC4
     unsigned char color_c5;       // +0xC5
     unsigned char radius_c6;      // +0xC6
     unsigned char hidden_c7;      // +0xC7

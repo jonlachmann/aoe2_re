@@ -981,7 +981,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             }
             return 1;
         }
-        if (who == field_ad8 && code == 1) {
+        if (who == panel_ad8 && code == 1) {
             BusyOn_4A61E0();
             return 1;
         }

@@ -201,14 +201,14 @@ public:
     int notify_id1_7f0;                // +0x7F0 deferred notify: id1
     int notify_id2_7f4;                // +0x7F4 deferred notify: id2
     TPanel *title_7f8;  // +0x7F8 aka field_7f8
-    TPanel *f_7fc;  // +0x7FC aka field_7fc
-    TPanel *f_800;  // +0x800 aka field_800
-    TPanel *f_804;  // +0x804 aka field_804
-    TPanel *f_808;  // +0x808 aka field_808
-    TPanel *f_80c;  // +0x80C aka field_80c
+    TPanel *panel_7fc;  // +0x7FC aka field_7fc
+    TPanel *panel_800;  // +0x800 aka field_800
+    TPanel *panel_804;  // +0x804 aka field_804
+    TPanel *panel_808;  // +0x808 aka field_808
+    TPanel *panel_80c;  // +0x80C aka field_80c
     TTextPanel* title_810;         // +0x810 title
-    TPanel *f_814;  // +0x814 aka field_814
-    TPanel *f_818;  // +0x818 aka field_818
+    TPanel *panel_814;  // +0x814 aka field_814
+    TPanel *panel_818;  // +0x818 aka field_818
     char pad_81C[0x24];
     TTextPanel* name_label_840[8];      // +0x840 per-player name labels
     char pad_860[0x880 - 0x860];
@@ -237,10 +237,10 @@ public:
     TDropDownPanel* other_players_ac0;        // +0xAC0
     char pad_ac4[0xac8 - 0xac4];
     TPanel* start_btn_ac8;        // +0xAC8 (tab ring member)
-    TPanel *f_acc;  // +0xACC aka field_acc
-    TPanel *f_ad0;  // +0xAD0 aka field_ad0
+    TPanel *panel_acc;  // +0xACC aka field_acc
+    TPanel *panel_ad0;  // +0xAD0 aka field_ad0
     TPanel* cancel_btn_ad4;        // +0xAD4 (tab ring member)
-    TPanel* field_ad8;        // +0xAD8 button (0x4F6C50: busy)
+    TPanel* panel_ad8;        // +0xAD8 button (0x4F6C50: busy)
     TPanel* ready_btn_adc;        // +0xADC (tab ring member)
     TPanel* close_btn_ae0;        // +0xAE0 button (0x4F6C50: leave)
     char pad_ae4[0xae8 - 0xae4];

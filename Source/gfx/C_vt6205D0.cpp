@@ -102,7 +102,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
     self->vis_b8 = 0;
     self->seen_bc = 0;
     self->mask_c0 = 0;
-    self->b_c4 = 0;
+    self->minimap_mode_c4 = 0;
     self->color_c5 = 0;
     self->group_c8 = -1;
     self->radius_c6 = 0;
@@ -134,8 +134,8 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->SetColor_52ADE0(self->target_a8->M_52AE00());
         T6205D0Target* tg = self->target_a8;
         self->civ_ac = tg->owner_0c->civ_158;
-        self->b_c4 = tg->type_08->minimap_mode_96;
-        if (self->b_c4 == 3)
+        self->minimap_mode_c4 = tg->type_08->minimap_mode_96;
+        if (self->minimap_mode_c4 == 3)
             self->color_c5 = tg->type_08->minimap_color_98;
         else
             self->color_c5 = tg->owner_0c->civ_158->color_1c;
@@ -175,7 +175,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     self->vis_b8 = 0;
     self->seen_bc = 0;
     self->mask_c0 = 0;
-    self->b_c4 = 0;
+    self->minimap_mode_c4 = 0;
     self->color_c5 = 0;
     self->group_c8 = -1;
     self->radius_c6 = 0;
@@ -186,7 +186,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     sub_4BE980(fd, &v, 4);
     self->target_a8 = (T6205D0Target*)v;
     self->group_c8 = -1;
-    sub_4BE980(fd, &self->b_c4, 1);
+    sub_4BE980(fd, &self->minimap_mode_c4, 1);
     sub_4BE980(fd, &self->color_c5, 4);
     sub_4BE980(fd, &v, 4);
     self->type_b0 = (TRIBE_Master_Building_Object*)v;
@@ -403,7 +403,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
     vis_b8 = 0;
     seen_bc = 0;
     mask_c0 = 0;
-    b_c4 = 0;
+    minimap_mode_c4 = 0;
     color_c5 = 0;
     group_c8 = -1;
     radius_c6 = 0;
@@ -435,8 +435,8 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
         SetColor_52ADE0(target_a8->M_52AE00());
         T6205D0Target* tg = target_a8;
         civ_ac = tg->owner_0c->civ_158;
-        b_c4 = tg->type_08->minimap_mode_96;
-        if (b_c4 == 3)
+        minimap_mode_c4 = tg->type_08->minimap_mode_96;
+        if (minimap_mode_c4 == 3)
             color_c5 = tg->type_08->minimap_color_98;
         else
             color_c5 = tg->owner_0c->civ_158->color_1c;
@@ -473,7 +473,7 @@ void RGE_Doppelganger_Object::Save_45D7A0(int fd)
     else
         v = -1 - owner_b4;
     sub_4BEBD0(fd, &v, 4);
-    sub_4BEBD0(fd, &b_c4, 1);
+    sub_4BEBD0(fd, &minimap_mode_c4, 1);
     sub_4BEBD0(fd, &color_c5, 4);
     if (type_b0)
         v = type_b0->id_10;

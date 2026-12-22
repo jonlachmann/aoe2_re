@@ -199,21 +199,21 @@ void TRIBE_Screen_Campaign_Game::Init_4E8880()
 {
     f_7e8 = 0;
     title_7e4 = 0;
-    f_984 = 0;
-    f_988 = 0;
-    f_7fc = 0;
-    f_800 = 0;
-    f_804 = 0;
-    f_808 = 0;
-    f_80c = 0;
+    panel_984 = 0;
+    panel_988 = 0;
+    panel_7fc = 0;
+    panel_800 = 0;
+    panel_804 = 0;
+    panel_808 = 0;
+    panel_80c = 0;
     back_btn_970 = 0;
     main_menu_btn_974 = 0;
     x_btn_978 = 0;
-    f_97c = 0;
-    f_980 = 0;
+    panel_97c = 0;
+    panel_980 = 0;
     g_6645c4->Set9BE_421C20(g_6645c4->Get_422320());
     for (int i = 0; i < 8; i++) {
-        f_810[i] = 0;
+        panel_button_810[i] = 0;
         a_830[i] = -1;
         a_850[i] = -1;
         a_870[i] = -1;
@@ -402,16 +402,16 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
     {
         if (a_830[j] != -1)
         {
-            f_810[j] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
+            panel_button_810[j] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
                                                   font[2], (int)bg_pic_208);
-            if (f_810[j])
+            if (panel_button_810[j])
             {
-                f_810[j]->slot_07(a_830[j], a_850[j], a_870[j], a_890[j]);
-                ((TRIBE_Panel_Button*)f_810[j])->M_5A6830(j * 4 + 1);
-                ((TRIBE_Panel_Button*)f_810[j])->M_5A67B0(j * 4 + 2);
-                ((TRIBE_Panel_Button*)f_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
-                ((TRIBE_Panel_Button*)f_810[j])->M_5A67A0();
-                M_4A6520(f_810[j], 0x28c58 + j * 30, 0x23);
+                panel_button_810[j]->slot_07(a_830[j], a_850[j], a_870[j], a_890[j]);
+                ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A6830(j * 4 + 1);
+                ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A67B0(j * 4 + 2);
+                ((TRIBE_Panel_Button*)panel_button_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
+                ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A67A0();
+                M_4A6520(panel_button_810[j], 0x28c58 + j * 30, 0x23);
             }
         }
     }

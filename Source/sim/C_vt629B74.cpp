@@ -300,8 +300,8 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
             this->f31c[0] = n->x1;
             this->f31c[1] = n->y1;
             this->f31c[2] = 1.0f;
-            this->f32c = n->amount_1c;
-            this->f330 = n->amount_20;
+            this->amount_32c = n->amount_1c;
+            this->amount_330 = n->amount_20;
         }
         if (kind != this->f0f4)
             Refresh_56F470(kind);
@@ -426,8 +426,8 @@ int TribeStrategyAIModule::Save_56EF40(int fd)
     sub_4BEBD0(fd, &f2fc[3], 4);
     sub_4BEBD0(fd, f30c, 16);
     sub_4BEBD0(fd, f31c, 16);
-    sub_4BEBD0(fd, &f32c, 4);
-    sub_4BEBD0(fd, &f330, 4);
+    sub_4BEBD0(fd, &amount_32c, 4);
+    sub_4BEBD0(fd, &amount_330, 4);
     sub_4BEBD0(fd, &f334, 4);
     sub_4BEBD0(fd, &f728, 4);
     strcpy(buf, name_f8);

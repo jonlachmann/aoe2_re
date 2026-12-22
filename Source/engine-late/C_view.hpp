@@ -405,8 +405,8 @@ public:
     ViewObject* preview_178;             // +0x178 (0x5D5210)
     char pad_17c[0x18c - 0x17c];
     int clip_18c;                     // +0x18C TClipSpan* (0x5D3B30)
-    int f190;                     // +0x190
-    int f194;                     // +0x194
+    int clip_span_190;                     // +0x190
+    int clip_span_194;                     // +0x194
     ViewSpanSet** spans;          // +0x198 [shape][+0x1B4] tile row spans
     int** blk_19c;                // +0x19C 17 x 47 block edge offsets (0x5D25C0, BLKEDGE.DAT)
     char pad_1a0[0x1b4 - 0x1a0];

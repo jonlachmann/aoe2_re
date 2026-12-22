@@ -2935,7 +2935,7 @@ class T4DB790 { public: void ShowPause_4DB790(int a, int b); };
 MATCH_FUNC(0x5CF5D0)
 void TRIBE_World::Timeout_5CF5D0()
 {
-    T4DB790* p = (T4DB790*)g_6645c4->field_149c;
+    T4DB790* p = (T4DB790*)g_6645c4->screen_game_149c;
     if (p) {
         p->ShowPause_4DB790(1, 0);
         g_6645c4->M_41F8A0();

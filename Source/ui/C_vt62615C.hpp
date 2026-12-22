@@ -16,7 +16,7 @@ public:
     TPanel* title_7e4;        // +0x7E4
     TPanel* name_edit_7e8;        // +0x7E8
     TListPanel* list_7ec;          // +0x7EC file list
-    TPanel* field_7f0;        // +0x7F0
+    TPanel* panel_7f0;        // +0x7F0
     TPanel* ok_btn_7f4;        // +0x7F4
     TPanel* cancel_btn_7f8;        // +0x7F8
     TPanel* delete_btn_7fc;        // +0x7FC

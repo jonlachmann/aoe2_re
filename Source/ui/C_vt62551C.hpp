@@ -13,9 +13,9 @@
 class TRIBE_Screen_Load_MP_Saved_Game : public TEasy_Panel {
 public:
     char pad_484_2[0x360];
-    TPanel *f_7e4;  // +0x7E4
-    TPanel *f_7e8;  // +0x7E8
-    TPanel *f_7ec;  // +0x7EC
+    TPanel *panel_7e4;  // +0x7E4
+    TPanel *panel_7e8;  // +0x7E8
+    TPanel *panel_7ec;  // +0x7EC
     TListPanel* list_7f0;          // +0x7F0 saved game list
     TListPanel* player_list_7f4;          // +0x7F4
     void* field_7f8;              // +0x7F8

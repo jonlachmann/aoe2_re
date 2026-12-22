@@ -578,11 +578,11 @@ void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
     g_7407a8 = id_04;
     if (master_08->occlusion_mode_a0 & 1) {
         g_772214 = 1;
-        g_772218 = owner_0c->field_158->f_10;
+        g_772218 = owner_0c->color_table_158->f_10;
     }
     if ((master_08->occlusion_mode_a0 & 4) && object_state_48 < 2) {
         g_772214 = 1;
-        g_772218 = owner_0c->field_158->f_10;
+        g_772218 = owner_0c->color_table_158->f_10;
     }
     if (master_08->occlusion_mode_a0 & 2)
         g_772215 = 1;
@@ -619,11 +619,11 @@ void RGE_Static_Object::Draw_5278A0(int a1, short x, short y, int a4)
         return;
     if (sprite_list_18)
     {
-        sprite_list_18->Draw14(facet_35, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->field_158, a1, a4);
+        sprite_list_18->Draw14(facet_35, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->color_table_158, a1, a4);
         return;
     }
     if (sprite_10)
-        sprite_10->Draw_525F50(facet_35, 0, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->field_158, (TDrawArea*)a1, a4);
+        sprite_10->Draw_525F50(facet_35, 0, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->color_table_158, (TDrawArea*)a1, a4);
 }
 
 // 0x527940 — vtable +0x14: draw pass at +0x28/+0x2A, bracketed by vtable
@@ -642,9 +642,9 @@ void RGE_Static_Object::Draw_527940(int a1, short x, short y)
         DrawPre_1C(a1, x, y);
     }
     if (sprite_list_18)
-        sprite_list_18->Draw10(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->field_158, a1);
+        sprite_list_18->Draw10(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->color_table_158, a1);
     else if (sprite_10)
-        sprite_10->Draw_525E50(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->field_158, (TDrawArea*)a1);
+        sprite_10->Draw_525E50(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->color_table_158, (TDrawArea*)a1);
     if (hl)
         DrawPost_18(a1, x, y);
 }

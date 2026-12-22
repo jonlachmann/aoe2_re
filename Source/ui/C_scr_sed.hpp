@@ -63,93 +63,93 @@ public:
     unsigned char mark_unsaved_901;      // +0x901 mark edits as unsaved
     char pad_902[0x904 - 0x902];
     void* field_904;              // +0x904 (zeroed by 0x50DCA0)
-    TPanel* field_908;        // +0x908
-    TPanel* field_90c;        // +0x90C
+    TPanel* panel_908;        // +0x908
+    TPanel* panel_90c;        // +0x90C
     TPanel* help_text_910;        // +0x910 help text
     TPanel* ctl_parent_914;        // +0x914 parent panel of the editor controls
     TButtonPanel* field_918[10];     // +0x918 buttons
-    TButtonPanel* field_940;         // +0x940 button
-    TButtonPanel* field_944;         // +0x944 button
+    TButtonPanel* button_940;         // +0x940 button
+    TButtonPanel* button_944;         // +0x944 button
     TButtonPanel* field_948[3];      // +0x948 toggle buttons
-    TPanel* field_954;        // +0x954 label
-    TPanel* field_958;        // +0x958 label
-    TPanel* field_95c;        // +0x95C label
-    TPanel* field_960;        // +0x960 label
-    TPanel* field_964;        // +0x964 label
-    TDropDownPanel* field_968;        // +0x968 drop-down
-    TPanel* field_96c;        // +0x96C label
-    TDropDownPanel* field_970;        // +0x970 drop-down
-    TPanel* field_974;        // +0x974 label
-    TDropDownPanel* field_978;        // +0x978 drop-down
-    TPanel* field_97c;        // +0x97C label
-    TPanel* field_980;        // +0x980 edit box
-    TPanel* field_984;        // +0x984 label
-    TPanel* field_988;        // +0x988 text
-    TButtonPanel* field_98c;         // +0x98C button
-    TPanel* field_990;        // +0x990 label
-    TPanel* field_994;        // +0x994 label
+    TPanel* panel_954;        // +0x954 label
+    TPanel* panel_958;        // +0x958 label
+    TPanel* panel_95c;        // +0x95C label
+    TPanel* panel_960;        // +0x960 label
+    TPanel* panel_964;        // +0x964 label
+    TDropDownPanel* drop_down_panel_968;        // +0x968 drop-down
+    TPanel* panel_96c;        // +0x96C label
+    TDropDownPanel* drop_down_panel_970;        // +0x970 drop-down
+    TPanel* panel_974;        // +0x974 label
+    TDropDownPanel* drop_down_panel_978;        // +0x978 drop-down
+    TPanel* panel_97c;        // +0x97C label
+    TPanel* panel_980;        // +0x980 edit box
+    TPanel* panel_984;        // +0x984 label
+    TPanel* panel_988;        // +0x988 text
+    TButtonPanel* button_98c;         // +0x98C button
+    TPanel* panel_990;        // +0x990 label
+    TPanel* panel_994;        // +0x994 label
     TButtonPanel* field_998[5];      // +0x998 toggle buttons
-    TPanel* field_9ac;        // +0x9AC label
-    TPanel* field_9b0;        // +0x9B0 label
-    TPanel* field_9b4;        // +0x9B4 label
-    TPanel* field_9b8;        // +0x9B8 label
-    TPanel* field_9bc;        // +0x9BC label
-    TPanel* field_9c0;        // +0x9C0 label
+    TPanel* panel_9ac;        // +0x9AC label
+    TPanel* panel_9b0;        // +0x9B0 label
+    TPanel* panel_9b4;        // +0x9B4 label
+    TPanel* panel_9b8;        // +0x9B8 label
+    TPanel* panel_9bc;        // +0x9BC label
+    TPanel* panel_9c0;        // +0x9C0 label
     TButtonPanel* field_9c4[5];      // +0x9C4 toggle buttons
-    TPanel* field_9d8;        // +0x9D8 label
-    TPanel* field_9dc;        // +0x9DC label
-    TPanel* field_9e0;        // +0x9E0 label
-    TPanel* field_9e4;        // +0x9E4 label
-    TPanel* field_9e8;        // +0x9E8 label
-    TPanel* field_9ec;        // +0x9EC label
+    TPanel* panel_9d8;        // +0x9D8 label
+    TPanel* panel_9dc;        // +0x9DC label
+    TPanel* panel_9e0;        // +0x9E0 label
+    TPanel* panel_9e4;        // +0x9E4 label
+    TPanel* panel_9e8;        // +0x9E8 label
+    TPanel* panel_9ec;        // +0x9EC label
     TListPanel* list_9f0;         // +0x9F0 list
     TPanel* list_scroll_9f4;        // +0x9F4 list scroll bar
-    TButtonPanel* field_9f8;         // +0x9F8 button
-    TButtonPanel* field_9fc;         // +0x9FC button
-    TButtonPanel* field_a00;         // +0xA00 button
-    TButtonPanel* field_a04;         // +0xA04 button
-    TButtonPanel* field_a08;         // +0xA08 button
-    TPanel* field_a0c;        // +0xA0C label
-    TButtonPanel* field_a10;         // +0xA10 button
-    TDropDownPanel* field_a14;        // +0xA14 drop-down
-    TPanel* field_a18;        // +0xA18 label
-    TPanel* field_a1c;        // +0xA1C label
-    TDropDownPanel* field_a20;        // +0xA20 drop-down
-    TPanel* field_a24;        // +0xA24 label
-    TDropDownPanel* field_a28;        // +0xA28 drop-down
-    TDropDownPanel* field_a2c;        // +0xA2C drop-down
-    TDropDownPanel* field_a30;        // +0xA30 drop-down
+    TButtonPanel* button_9f8;         // +0x9F8 button
+    TButtonPanel* button_9fc;         // +0x9FC button
+    TButtonPanel* button_a00;         // +0xA00 button
+    TButtonPanel* button_a04;         // +0xA04 button
+    TButtonPanel* button_a08;         // +0xA08 button
+    TPanel* text_a0c;        // +0xA0C label
+    TButtonPanel* button_a10;         // +0xA10 button
+    TDropDownPanel* drop_down_panel_a14;        // +0xA14 drop-down
+    TPanel* panel_a18;        // +0xA18 label
+    TPanel* panel_a1c;        // +0xA1C label
+    TDropDownPanel* drop_down_panel_a20;        // +0xA20 drop-down
+    TPanel* panel_a24;        // +0xA24 label
+    TDropDownPanel* drop_down_panel_a28;        // +0xA28 drop-down
+    TDropDownPanel* drop_down_panel_a2c;        // +0xA2C drop-down
+    TDropDownPanel* drop_down_panel_a30;        // +0xA30 drop-down
     char pad_a34[0xa38 - 0xa34];
     TPanel* field_a38[4];     // +0xA38 label
     char pad_a48[0xa54 - 0xa48];
     TPanel* field_a54[4];     // +0xA54 edit box
     TPanel* field_a64[3];     // +0xA64 (not used yet)
-    TPanel* field_a70;        // +0xA70 label
-    TPanel* field_a74;        // +0xA74 edit box
+    TPanel* panel_a70;        // +0xA70 label
+    TPanel* panel_a74;        // +0xA74 edit box
     TPanel* field_a78[2];     // +0xA78 label
-    TPanel* field_a80;        // +0xA80 label
-    TPanel* field_a84[2];     // +0xA84 drop-down
-    TPanel* field_a8c;        // +0xA8C drop-down
-    TPanel* field_a90;        // +0xA90 label
-    TPanel* field_a94;        // +0xA94 label
-    TPanel* field_a98;        // +0xA98 edit box
-    TDropDownPanel* field_a9c;        // +0xA9C drop-down
-    TPanel* field_aa0;        // +0xAA0 label
-    TDropDownPanel* field_aa4;        // +0xAA4 drop-down
+    TPanel* panel_a80;        // +0xA80 label
+    TPanel* drop_down_panel_a84[2];     // +0xA84 drop-down
+    TPanel* drop_down_panel_a8c;        // +0xA8C drop-down
+    TPanel* panel_a90;        // +0xA90 label
+    TPanel* panel_a94;        // +0xA94 label
+    TPanel* panel_a98;        // +0xA98 edit box
+    TDropDownPanel* drop_down_panel_a9c;        // +0xA9C drop-down
+    TPanel* panel_aa0;        // +0xAA0 label
+    TDropDownPanel* drop_down_panel_aa4;        // +0xAA4 drop-down
     TButtonPanel* field_aa8[5];      // +0xAA8 toggle buttons
-    TPanel* field_abc;        // +0xABC label
-    TPanel* field_ac0;        // +0xAC0 label
-    TPanel* field_ac4;        // +0xAC4 label
-    TPanel* field_ac8;        // +0xAC8 label
-    TPanel* field_acc;        // +0xACC label
-    TListPanel* field_ad0;         // +0xAD0 list
-    TPanel* field_ad4;        // +0xAD4 list scroll bar
+    TPanel* panel_abc;        // +0xABC label
+    TPanel* panel_ac0;        // +0xAC0 label
+    TPanel* panel_ac4;        // +0xAC4 label
+    TPanel* panel_ac8;        // +0xAC8 label
+    TPanel* panel_acc;        // +0xACC label
+    TListPanel* list_ad0;         // +0xAD0 list
+    TPanel* panel_ad4;        // +0xAD4 list scroll bar
     TSedRec* rec_table_ad8;           // +0xAD8 record table
-    TPanel* field_adc;        // +0xADC label
-    TListPanel* field_ae0;         // +0xAE0 list
-    TPanel* field_ae4;        // +0xAE4 button
-    TPanel* field_ae8;        // +0xAE8 label
-    TPanel* field_aec;        // +0xAEC list scroll bar
+    TPanel* panel_adc;        // +0xADC label
+    TListPanel* list_ae0;         // +0xAE0 list
+    TPanel* panel_ae4;        // +0xAE4 button
+    TPanel* panel_ae8;        // +0xAE8 label
+    TPanel* panel_aec;        // +0xAEC list scroll bar
     TButtonPanel* field_af0[9];      // +0xAF0 button
     TButtonPanel* field_b14[4];      // +0xB14 toggle buttons
     struct TSed515120* field_b24; // +0xB24
@@ -158,157 +158,157 @@ public:
     class T523A40Panel* unit_panel_b40;// +0xB40 0x970-byte panel (ctor 0x523A40)
     short rec_count_b44;              // +0xB44 record count
     char pad_b46[0xb48 - 0xb46];
-    TButtonPanel* field_b48;         // +0xB48 check button
-    TButtonPanel* field_b4c;         // +0xB4C check button
-    TButtonPanel* field_b50;         // +0xB50 check button
+    TButtonPanel* button_b48;         // +0xB48 check button
+    TButtonPanel* button_b4c;         // +0xB4C check button
+    TButtonPanel* button_b50;         // +0xB50 check button
     TButtonPanel* field_b54[2];      // +0xB54 toggle buttons
-    TPanel* field_b5c;        // +0xB5C label
-    TPanel* field_b60;        // +0xB60 label
-    TPanel* field_b64;        // +0xB64 label
-    TPanel* field_b68;        // +0xB68 label
-    TPanel* field_b6c;        // +0xB6C label
-    TPanel* field_b70;        // +0xB70 label
-    TPanel* field_b74;        // +0xB74 label
-    TPanel* field_b78;        // +0xB78 label
-    TPanel* field_b7c;        // +0xB7C label
-    TPanel* field_b80;        // +0xB80 edit box
-    TPanel* field_b84;        // +0xB84 edit box
-    TPanel* field_b88;        // +0xB88 label
-    TPanel* field_b8c;        // +0xB8C label
-    TPanel* field_b90;        // +0xB90 label
-    TPanel* field_b94;        // +0xB94 label
-    TPanel* field_b98;        // +0xB98 label
+    TPanel* panel_b5c;        // +0xB5C label
+    TPanel* panel_b60;        // +0xB60 label
+    TPanel* panel_b64;        // +0xB64 label
+    TPanel* panel_b68;        // +0xB68 label
+    TPanel* panel_b6c;        // +0xB6C label
+    TPanel* panel_b70;        // +0xB70 label
+    TPanel* panel_b74;        // +0xB74 label
+    TPanel* panel_b78;        // +0xB78 label
+    TPanel* panel_b7c;        // +0xB7C label
+    TPanel* panel_b80;        // +0xB80 edit box
+    TPanel* panel_b84;        // +0xB84 edit box
+    TPanel* panel_b88;        // +0xB88 label
+    TPanel* panel_b8c;        // +0xB8C label
+    TPanel* panel_b90;        // +0xB90 label
+    TPanel* panel_b94;        // +0xB94 label
+    TPanel* panel_b98;        // +0xB98 label
     TButtonPanel* field_b9c[5];      // +0xB9C toggle buttons
-    TPanel* field_bb0;        // +0xBB0 label
-    TDropDownPanel* field_bb4;        // +0xBB4 drop-down
-    TPanel* field_bb8;        // +0xBB8 label
-    TDropDownPanel* field_bbc;        // +0xBBC drop-down
-    TPanel* field_bc0;        // +0xBC0 edit box
+    TPanel* panel_bb0;        // +0xBB0 label
+    TDropDownPanel* drop_down_panel_bb4;        // +0xBB4 drop-down
+    TPanel* panel_bb8;        // +0xBB8 label
+    TDropDownPanel* drop_down_panel_bbc;        // +0xBBC drop-down
+    TPanel* panel_bc0;        // +0xBC0 edit box
     TButtonPanel* field_bc4[5];      // +0xBC4 toggle buttons
     TPanel* field_bd8[5];     // +0xBD8 labels (laid out in a loop by 0x511830)
-    TPanel* field_bec;        // +0xBEC label
-    TPanel* field_bf0;        // +0xBF0 edit box
+    TPanel* panel_bec;        // +0xBEC label
+    TPanel* panel_bf0;        // +0xBF0 edit box
     int field_bf4;                // +0xBF4
     TPanel* field_bf8[3];     // +0xBF8 labels (laid out in a loop by 0x511830)
-    TPanel* field_c04;        // +0xC04 label
+    TPanel* panel_c04;        // +0xC04 label
     TDropDownPanel* field_c08[4];     // +0xC08 drop-downs
-    TPanel* field_c18;        // +0xC18 label
-    TButtonPanel* field_c1c;         // +0xC1C check button
-    TDropDownPanel* field_c20;        // +0xC20 drop-down
-    TPanel* field_c24;        // +0xC24 label
-    TDropDownPanel* field_c28;        // +0xC28 drop-down
+    TPanel* panel_c18;        // +0xC18 label
+    TButtonPanel* button_c1c;         // +0xC1C check button
+    TDropDownPanel* drop_down_panel_c20;        // +0xC20 drop-down
+    TPanel* panel_c24;        // +0xC24 label
+    TDropDownPanel* drop_down_panel_c28;        // +0xC28 drop-down
     TButtonPanel* field_c2c[3];      // +0xC2C toggle buttons
     TPanel* field_c38[3];     // +0xC38 labels
-    TPanel* field_c44;        // +0xC44 text
-    TPanel* field_c48;        // +0xC48 label
-    TPanel* field_c4c;        // +0xC4C label
-    C_cluster_4BD5A0* field_c50;  // +0xC50 list
-    TPanel* field_c54;        // +0xC54 list scroll bar
-    TListPanel* field_c58;         // +0xC58 list
-    TPanel* field_c5c;        // +0xC5C list scroll bar
-    TButtonPanel* field_c60;         // +0xC60 button
-    TButtonPanel* field_c64;         // +0xC64 button
-    TButtonPanel* field_c68;         // +0xC68 button
-    TButtonPanel* field_c6c;         // +0xC6C button
-    TButtonPanel* field_c70;         // +0xC70 button
-    TButtonPanel* field_c74;         // +0xC74 button
+    TPanel* panel_c44;        // +0xC44 text
+    TPanel* panel_c48;        // +0xC48 label
+    TPanel* panel_c4c;        // +0xC4C label
+    C_cluster_4BD5A0* panel_c50;  // +0xC50 list
+    TPanel* panel_c54;        // +0xC54 list scroll bar
+    TListPanel* list_c58;         // +0xC58 list
+    TPanel* panel_c5c;        // +0xC5C list scroll bar
+    TButtonPanel* button_c60;         // +0xC60 button
+    TButtonPanel* button_c64;         // +0xC64 button
+    TButtonPanel* button_c68;         // +0xC68 button
+    TButtonPanel* button_c6c;         // +0xC6C button
+    TButtonPanel* button_c70;         // +0xC70 button
+    TButtonPanel* button_c74;         // +0xC74 button
     char pad_c78[0xc98 - 0xc78];
     TPanel* field_c98[8];     // +0xC98 texts
-    TDropDownPanel* field_cb8;        // +0xCB8 drop-down
-    TPanel* field_cbc;        // +0xCBC label
-    TPanel* field_cc0;        // +0xCC0 label
-    TPanel* field_cc4;        // +0xCC4 label
-    TPanel* field_cc8;        // +0xCC8 label
+    TDropDownPanel* drop_down_panel_cb8;        // +0xCB8 drop-down
+    TPanel* panel_cbc;        // +0xCBC label
+    TPanel* panel_cc0;        // +0xCC0 label
+    TPanel* panel_cc4;        // +0xCC4 label
+    TPanel* panel_cc8;        // +0xCC8 label
     TButtonPanel* field_ccc[8][3];   // +0xCCC [8][3] toggle button rows
     TButtonPanel* field_d2c[8];      // +0xD2C check buttons
-    TListPanel* field_d4c;         // +0xD4C list
-    TPanel* field_d50;        // +0xD50 list scroll bar
-    TPanel* field_d54;        // +0xD54 label
-    TButtonPanel* field_d58;         // +0xD58 button
-    TButtonPanel* field_d5c;         // +0xD5C button
-    TButtonPanel* field_d60;         // +0xD60 button
-    TButtonPanel* field_d64;         // +0xD64 arrow button
-    TButtonPanel* field_d68;         // +0xD68 arrow button
-    TListPanel* field_d6c;         // +0xD6C list
-    TPanel* field_d70;        // +0xD70 list scroll bar
-    TPanel* field_d74;        // +0xD74 label
-    TButtonPanel* field_d78;         // +0xD78 arrow button
-    TButtonPanel* field_d7c;         // +0xD7C arrow button
-    TButtonPanel* field_d80;         // +0xD80 button
-    TButtonPanel* field_d84;         // +0xD84 button
-    TButtonPanel* field_d88;         // +0xD88 button
-    TPanel* field_d8c;        // +0xD8C label
-    TDropDownPanel* field_d90;        // +0xD90 drop-down
-    TPanel* field_d94;        // +0xD94 label
-    TPanel* field_d98;        // +0xD98 edit box
-    TPanel* field_d9c;        // +0xD9C label
-    TPanel* field_da0;        // +0xDA0 edit box
-    TPanel* field_da4;        // +0xDA4 label
-    TPanel* field_da8;        // +0xDA8 edit box
-    TPanel* field_dac;        // +0xDAC label
+    TListPanel* list_d4c;         // +0xD4C list
+    TPanel* panel_d50;        // +0xD50 list scroll bar
+    TPanel* panel_d54;        // +0xD54 label
+    TButtonPanel* button_d58;         // +0xD58 button
+    TButtonPanel* button_d5c;         // +0xD5C button
+    TButtonPanel* button_d60;         // +0xD60 button
+    TButtonPanel* button_d64;         // +0xD64 arrow button
+    TButtonPanel* button_d68;         // +0xD68 arrow button
+    TListPanel* list_d6c;         // +0xD6C list
+    TPanel* panel_d70;        // +0xD70 list scroll bar
+    TPanel* panel_d74;        // +0xD74 label
+    TButtonPanel* button_d78;         // +0xD78 arrow button
+    TButtonPanel* button_d7c;         // +0xD7C arrow button
+    TButtonPanel* button_d80;         // +0xD80 button
+    TButtonPanel* button_d84;         // +0xD84 button
+    TButtonPanel* button_d88;         // +0xD88 button
+    TPanel* panel_d8c;        // +0xD8C label
+    TDropDownPanel* drop_down_panel_d90;        // +0xD90 drop-down
+    TPanel* panel_d94;        // +0xD94 label
+    TPanel* panel_d98;        // +0xD98 edit box
+    TPanel* panel_d9c;        // +0xD9C label
+    TPanel* panel_da0;        // +0xDA0 edit box
+    TPanel* panel_da4;        // +0xDA4 label
+    TPanel* panel_da8;        // +0xDA8 edit box
+    TPanel* panel_dac;        // +0xDAC label
     TButtonPanel* field_db0[2];      // +0xDB0 toggle buttons
-    TPanel* field_db8;        // +0xDB8 label
+    TPanel* panel_db8;        // +0xDB8 label
     TButtonPanel* field_dbc[2];      // +0xDBC toggle buttons
-    TPanel* field_dc4;        // +0xDC4 edit box
-    TPanel* field_dc8;        // +0xDC8 label
-    TPanel* field_dcc;        // +0xDCC label
+    TPanel* panel_dc4;        // +0xDC4 edit box
+    TPanel* panel_dc8;        // +0xDC8 label
+    TPanel* panel_dcc;        // +0xDCC label
     TButtonPanel* field_dd0[2];      // +0xDD0 toggle buttons
-    TPanel* field_dd8;        // +0xDD8 label
-    TDropDownPanel* field_ddc;        // +0xDDC drop-down
-    TPanel* field_de0;        // +0xDE0 label
-    TDropDownPanel* field_de4;        // +0xDE4 drop-down
-    TPanel* field_de8;        // +0xDE8 label
-    TPanel* field_dec;        // +0xDEC edit box
-    TButtonPanel* field_df0;         // +0xDF0 button
-    TButtonPanel* field_df4;         // +0xDF4 button
-    TButtonPanel* field_df8;         // +0xDF8 button
-    TButtonPanel* field_dfc;         // +0xDFC button
-    TButtonPanel* field_e00;         // +0xE00 button
-    TButtonPanel* field_e04;         // +0xE04 button
-    TButtonPanel* field_e08;         // +0xE08 button
-    TButtonPanel* field_e0c;         // +0xE0C button
-    TButtonPanel* field_e10;         // +0xE10 button
-    TButtonPanel* field_e14;         // +0xE14 button
-    TPanel* field_e18;        // +0xE18 label
-    TDropDownPanel* field_e1c;        // +0xE1C drop-down
-    TPanel* field_e20;        // +0xE20 label
-    TDropDownPanel* field_e24;        // +0xE24 drop-down
-    TPanel* field_e28;        // +0xE28 label
-    TPanel* field_e2c;        // +0xE2C edit box
-    TPanel* field_e30;        // +0xE30 label
-    TPanel* field_e34;        // +0xE34 edit box
-    TPanel* field_e38;        // +0xE38 label
-    TDropDownPanel* field_e3c;        // +0xE3C drop-down
-    TPanel* field_e40;        // +0xE40 label
-    TDropDownPanel* field_e44;        // +0xE44 drop-down
-    TPanel* field_e48;        // +0xE48 label
-    TDropDownPanel* field_e4c;        // +0xE4C drop-down
-    TPanel* field_e50;        // +0xE50 label
-    TDropDownPanel* field_e54;        // +0xE54 drop-down
-    TPanel* field_e58;        // +0xE58 label
-    TDropDownPanel* field_e5c;        // +0xE5C drop-down
-    TPanel* field_e60;        // +0xE60 label
-    TDropDownPanel* field_e64;        // +0xE64 drop-down
-    TDropDownPanel* field_e68;        // +0xE68 drop-down
-    TPanel* field_e6c;        // +0xE6C label
-    TPanel* field_e70;        // +0xE70 edit box
-    TPanel* field_e74;        // +0xE74 label
-    TPanel* field_e78;        // +0xE78 edit box
-    TPanel* field_e7c;        // +0xE7C label
-    TPanel* field_e80;        // +0xE80 edit box
-    TPanel* field_e84;        // +0xE84 label
-    TDropDownPanel* field_e88;        // +0xE88 drop-down
-    TPanel* field_e8c;        // +0xE8C label
-    TDropDownPanel* field_e90;        // +0xE90 drop-down
-    TPanel* field_e94;        // +0xE94 label
-    TDropDownPanel* field_e98;        // +0xE98 drop-down
-    TPanel* field_e9c;        // +0xE9C label
-    TDropDownPanel* field_ea0;        // +0xEA0 drop-down
-    TPanel* field_ea4;        // +0xEA4 label
-    TDropDownPanel* field_ea8;        // +0xEA8 drop-down
-    TPanel* field_eac;        // +0xEAC label
-    TDropDownPanel* field_eb0;        // +0xEB0 drop-down
-    struct T514World* field_eb4;  // +0xEB4
+    TPanel* panel_dd8;        // +0xDD8 label
+    TDropDownPanel* drop_down_panel_ddc;        // +0xDDC drop-down
+    TPanel* panel_de0;        // +0xDE0 label
+    TDropDownPanel* drop_down_panel_de4;        // +0xDE4 drop-down
+    TPanel* panel_de8;        // +0xDE8 label
+    TPanel* panel_dec;        // +0xDEC edit box
+    TButtonPanel* button_df0;         // +0xDF0 button
+    TButtonPanel* button_df4;         // +0xDF4 button
+    TButtonPanel* button_df8;         // +0xDF8 button
+    TButtonPanel* button_dfc;         // +0xDFC button
+    TButtonPanel* button_e00;         // +0xE00 button
+    TButtonPanel* button_e04;         // +0xE04 button
+    TButtonPanel* button_e08;         // +0xE08 button
+    TButtonPanel* button_e0c;         // +0xE0C button
+    TButtonPanel* button_e10;         // +0xE10 button
+    TButtonPanel* button_e14;         // +0xE14 button
+    TPanel* panel_e18;        // +0xE18 label
+    TDropDownPanel* drop_down_panel_e1c;        // +0xE1C drop-down
+    TPanel* panel_e20;        // +0xE20 label
+    TDropDownPanel* drop_down_panel_e24;        // +0xE24 drop-down
+    TPanel* panel_e28;        // +0xE28 label
+    TPanel* panel_e2c;        // +0xE2C edit box
+    TPanel* panel_e30;        // +0xE30 label
+    TPanel* panel_e34;        // +0xE34 edit box
+    TPanel* panel_e38;        // +0xE38 label
+    TDropDownPanel* drop_down_panel_e3c;        // +0xE3C drop-down
+    TPanel* panel_e40;        // +0xE40 label
+    TDropDownPanel* drop_down_panel_e44;        // +0xE44 drop-down
+    TPanel* panel_e48;        // +0xE48 label
+    TDropDownPanel* drop_down_panel_e4c;        // +0xE4C drop-down
+    TPanel* panel_e50;        // +0xE50 label
+    TDropDownPanel* drop_down_panel_e54;        // +0xE54 drop-down
+    TPanel* panel_e58;        // +0xE58 label
+    TDropDownPanel* drop_down_panel_e5c;        // +0xE5C drop-down
+    TPanel* panel_e60;        // +0xE60 label
+    TDropDownPanel* drop_down_panel_e64;        // +0xE64 drop-down
+    TDropDownPanel* drop_down_panel_e68;        // +0xE68 drop-down
+    TPanel* panel_e6c;        // +0xE6C label
+    TPanel* panel_e70;        // +0xE70 edit box
+    TPanel* panel_e74;        // +0xE74 label
+    TPanel* panel_e78;        // +0xE78 edit box
+    TPanel* panel_e7c;        // +0xE7C label
+    TPanel* panel_e80;        // +0xE80 edit box
+    TPanel* panel_e84;        // +0xE84 label
+    TDropDownPanel* drop_down_panel_e88;        // +0xE88 drop-down
+    TPanel* panel_e8c;        // +0xE8C label
+    TDropDownPanel* drop_down_panel_e90;        // +0xE90 drop-down
+    TPanel* panel_e94;        // +0xE94 label
+    TDropDownPanel* drop_down_panel_e98;        // +0xE98 drop-down
+    TPanel* panel_e9c;        // +0xE9C label
+    TDropDownPanel* drop_down_panel_ea0;        // +0xEA0 drop-down
+    TPanel* panel_ea4;        // +0xEA4 label
+    TDropDownPanel* drop_down_panel_ea8;        // +0xEA8 drop-down
+    TPanel* panel_eac;        // +0xEAC label
+    TDropDownPanel* drop_down_panel_eb0;        // +0xEB0 drop-down
+    struct T514World* world_eb4;  // +0xEB4
     unsigned field_eb8;           // +0xEB8 +0x908 redraw interval
     unsigned field_ebc;           // +0xEBC
     unsigned field_ec0;           // +0xEC0 +0x90C redraw interval

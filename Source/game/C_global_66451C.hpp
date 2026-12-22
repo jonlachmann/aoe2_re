@@ -204,7 +204,7 @@ public:
     int field_15cc;               // +0x15CC (0x431CE0)
     unsigned long caps_15d0[6];   // +0x15D0 player caps (0x42EFD0)
     GPTR(TCommandQueue) cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
-    GPTR(TCommandQueue) field_15ec; // +0x15EC second record table (0x425490)
+    GPTR(TCommandQueue) command_queue_15ec; // +0x15EC second record table (0x425490)
     GPTR(S434530) lobby_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
     char pad_15f4[0x15f8 - 0x15f4];
     GPTR(TCommSpeedControl) turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)

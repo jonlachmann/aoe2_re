@@ -112,7 +112,7 @@ public:
 // (accessor sweep, 37 -> 5), one function-scope `float h` for both loops (the two h symbols shifted the
 // inlined AtG's symbol id: SIB order of the list load, 5 -> 4) and the permuter's `(g->y_118)` parens on
 // the first hi[1] undone (they added an f32 no-op node: Decay's argument loads, 4 -> 0).
-static inline int GroupF4_580290(T629C5CGroup* g) { return g->f_f4; }
+static inline int GroupF4_580290(T629C5CGroup* g) { return g->count_f4; }
 MATCH_FUNC(0x580290)
 void TribeTacticalAIModule::Paint_580290(C_vt620BF8* map)
 {
@@ -423,8 +423,8 @@ int TribeTacticalAIModule::M_580DD0(int unused, int p, int b, int c)
     player_f4->diplo_1348.Set_40CE70(p, 0, 100);
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
-        if ((g->type_48 == 100 || g->type_48 == 102) && g->f_f4 > g->count_f0)
-            g->f_f4 = g->count_f0;
+        if ((g->type_48 == 100 || g->type_48 == 102) && g->count_f4 > g->count_f0)
+            g->count_f4 = g->count_f0;
     }
     return 1;
 }
@@ -628,7 +628,7 @@ void TribeTacticalAIModule::Form_581340()
                 Order_57BE80(ids[j], 100);
                 done++;
             }
-            g->f_f4 = g->count_f0;
+            g->count_f4 = g->count_f0;
         }
     }
 }

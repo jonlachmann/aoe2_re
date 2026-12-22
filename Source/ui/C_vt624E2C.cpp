@@ -175,16 +175,16 @@ MATCH_FUNC(0x4EA730)
 void TRIBE_Screen_History::Init_4EA730()
 {
     sel_808 = -1;
-    f_7ec = 0;
+    text_7ec = 0;
     topic_list_7e4 = 0;
-    f_7e8 = 0;
+    panel_7e8 = 0;
     text_7f0 = 0;
-    f_7f4 = 0;
-    f_7f8 = 0;
-    f_7fc = 0;
-    f_800 = 0;
-    f_804 = 0;
-    f_80c = 0;
+    panel_7f4 = 0;
+    picture_7f8 = 0;
+    picture_7fc = 0;
+    panel_800 = 0;
+    panel_804 = 0;
+    shape_80c = 0;
 }
 
 
@@ -269,16 +269,16 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
             return 1;
         if (sel == -1)
         {
-            f_7ec->SetActive_14(0);
-            f_7f8->SetActive_14(0);
-            f_7fc->SetActive_14(0);
+            text_7ec->SetActive_14(0);
+            picture_7f8->SetActive_14(0);
+            picture_7fc->SetActive_14(0);
             text_7f0->SetActive_14(0);
             return 1;
         }
-        ((TTextPanel*)f_7ec)->SetTextLines_FC((char*)((TListPanel*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
-        ((TPicturePanel*)f_7f8)->SetFrame_4B8440(sel);
+        ((TTextPanel*)text_7ec)->SetTextLines_FC((char*)((TListPanel*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
+        ((TPicturePanel*)picture_7f8)->SetFrame_4B8440(sel);
         int first = sub_5FD067(GetString_4A2180(0x4f56)) - 1;
-        ((TPicturePanel*)f_7fc)->SetFrame_4B8440(first + sel);
+        ((TPicturePanel*)picture_7fc)->SetFrame_4B8440(first + sel);
         char* text = 0;
         sub_5FCE14(path, "history\\%s", GetString_4A2180(sel + 0x4fbb));
         void* f = sub_5FCE01(path, "rb");
@@ -298,15 +298,15 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
             sub_5FCD00(f);
         }
         ((TTextPanel*)text_7f0)->SetMarkupText_108(text, 0, 0);
-        f_7ec->SetActive_14(1);
-        f_7f8->SetActive_14(1);
-        f_7fc->SetActive_14(1);
+        text_7ec->SetActive_14(1);
+        picture_7f8->SetActive_14(1);
+        picture_7fc->SetActive_14(1);
         text_7f0->SetActive_14(1);
         SetRedraw_20(1);
         sel_808 = sel;
         return 1;
     }
-    if (who == f_800 && code == 1)
+    if (who == panel_800 && code == 1)
     {
         g_6645c4->Hook_421E60();
         new T4EA870Menu();
@@ -314,7 +314,7 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
         g_66EA48.DestroyPanel_49F960("History Screen");
         return 1;
     }
-    if (who == f_804 && code == 1)
+    if (who == panel_804 && code == 1)
     {
         g_6645c4->M_41F5F0();
         return 1;

@@ -55,8 +55,8 @@ public:
     int f318;                     // +0x318
     float f31c[3];                // +0x31C
     int f328;                     // +0x328
-    int f32c;                     // +0x32C
-    int f330;                     // +0x330
+    int amount_32c;                     // +0x32C
+    int amount_330;                     // +0x330
     int f334;                     // +0x334
     List55FA40 sns_338;           // +0x338 strategic numbers to check (dtor 0x40B4C0)
     List55FA40 set_348;           // +0x348 numbers 0x56CBD0 accepted (dtor 0x40B4C0)

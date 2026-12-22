@@ -706,12 +706,12 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
     g_6645c4->Hook_421E60();
     n = g_6645c4->world_41C->player_count_48;
     page_7e8 = page;
-    field_c90->SetActive_14(0);
+    panel_c90->SetActive_14(0);
     title_828->SetActive_14(1);
-    field_c5c->SetActive_14(1);
-    field_c10->SetActive_14(1);
-    field_c94->SetActive_14(0);
-    field_82c->SetActive_14(1);
+    panel_c5c->SetActive_14(1);
+    panel_c10->SetActive_14(1);
+    panel_c94->SetActive_14(0);
+    panel_82c->SetActive_14(1);
     for (i = 0; i < 8; i++)
     {
         rows_a30[i].score = 0;
@@ -1002,10 +1002,10 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         columns_7f0 = 0;
         for (i = 0; i < 8; i++)
             col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
-        field_c90->SetActive_14(1);
+        panel_c90->SetActive_14(1);
         title_828->SetActive_14(0);
-        field_c10->SetActive_14(0);
-        field_c94->SetActive_14(1);
+        panel_c10->SetActive_14(0);
+        panel_c94->SetActive_14(1);
         break;
     case 7:
         if (end_mode_7e4)
@@ -1023,8 +1023,8 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         g_66EA48.DestroyPanel_49F960("Achievements Screen");
         return;
     }
-    field_c34->SetActive_14(0);
-    field_c5c->SetActive_14(0);
+    panel_c34->SetActive_14(0);
+    panel_c5c->SetActive_14(0);
     for (i = 0; i < 8; i++)
     {
         names_bf0[i]->SetActive_14(0);
@@ -1037,8 +1037,8 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
     }
     if (page != 6)
     {
-        field_c34->SetActive_14(1);
-        field_c5c->SetActive_14(1);
+        panel_c34->SetActive_14(1);
+        panel_c5c->SetActive_14(1);
     }
     for (i = 1; i < n; i++)
     {
@@ -1120,9 +1120,9 @@ void TRIBE_Screen_Achievements::Draw_4D2900()
             {
                 y = (i - 1) * 0x34 + 0x52;
                 pl = ACH_DPL(i);
-                if (pl && pl->field_158)
+                if (pl && pl->color_table_158)
                 {
-                    color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->field_158->type_04, 0);
+                    color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_table_158->type_04, 0);
                     int team = ((TRIBE_World*)g_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
                         team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
@@ -1305,7 +1305,7 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
             g_66EA48.DestroyPanel_49F960("Achievements Screen");
             return 1;
         }
-        if (who == field_acc)
+        if (who == panel_acc)
         {
             TRIBE_Screen_Game* game = (TRIBE_Screen_Game*)g_66EA48.FindPanel_49F630("Game Screen");
             if (game && game->HelpActive_4E85F0())
@@ -1396,7 +1396,7 @@ void TRIBE_Screen_Achievements::SelectPage_4D30E0(int page)
 // show their help string; 0x4A6570 does the base handling.
 class TAchHelp { public: int HelpId_4A21A0(); };
 #define ACH_HELP(p) (((TAchHelp*)(p))->HelpId_4A21A0())
-#define ACH_STATUS() ((TTextPanel*)field_c58)
+#define ACH_STATUS() ((TTextPanel*)text_c58)
 MATCH_FUNC(0x4D3270)
 int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
 {
@@ -1517,16 +1517,16 @@ int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
                 break;
             }
         }
-        if (field_c10->Contains_CC(x, y))
+        if (panel_c10->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(field_c10), buf, 0xff);
+            g_6645c4->GetString_41C920(ACH_HELP(panel_c10), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_c94->Contains_CC(x, y))
+        else if (panel_c94->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(field_c94), buf, 0xff);
+            g_6645c4->GetString_41C920(ACH_HELP(panel_c94), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
         else if (tabs_ab0[6]->Contains_CC(x, y))
@@ -1535,10 +1535,10 @@ int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
             g_6645c4->GetString_41C920(ACH_HELP(tabs_ab0[6]), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_acc && ((TPanel*)field_acc)->Contains_CC(x, y))
+        else if (panel_acc && ((TPanel*)panel_acc)->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(field_acc), buf, 0xff);
+            g_6645c4->GetString_41C920(ACH_HELP(panel_acc), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
     }

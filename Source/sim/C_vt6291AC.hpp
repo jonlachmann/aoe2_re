@@ -17,7 +17,7 @@ class U6291ACObj;   // TU-local object view in sim/C_vt6291AC.cpp
 // vtable 0x6291AC (was C_vt6291AC)
 class TRIBE_Action_Trade : public RGE_Action {
 public:
-    float field_40;               // +0x40 pickup point (saves >= 10.07)
+    float world_x_40;               // +0x40 pickup point (saves >= 10.07)
     float field_44;               // +0x44
     unsigned char b48;            // +0x48 (saves >= 10.04)
     char pad_49[3];

@@ -150,7 +150,7 @@ public:
     char pad_04[0x0c - 0x04];
     int map_0c;
     char pad_10[0x14 - 0x10];
-    int w_14;
+    int right_14;
     int h_18;
     char pad_1c[0x38 - 0x1c];
     int world_38;

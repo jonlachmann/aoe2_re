@@ -118,7 +118,7 @@ int TacticalAIGroup::Load_56FB00(int fd)
             units_50[i] = -1;
     }
     sub_4BE980(fd, &count_f0, 4);
-    sub_4BE980(fd, &f_f4, 4);
+    sub_4BE980(fd, &count_f4, 4);
     if (g_6611fc < 10.86f) {
         int d;
         sub_4BE980(fd, &d, 4);
@@ -198,7 +198,7 @@ int TacticalAIGroup::Save_56FF90(int fd)
     for (int i = 0; i < 40; i++)
         sub_4BEBD0(fd, &units_50[i], 4);
     sub_4BEBD0(fd, &count_f0, 4);
-    sub_4BEBD0(fd, &f_f4, 4);
+    sub_4BEBD0(fd, &count_f4, 4);
     sub_4BEBD0(fd, &sub_f8, 4);
     sub_4BEBD0(fd, &f_fc, 4);
     sub_4BEBD0(fd, &f100, 4);
@@ -478,7 +478,7 @@ int TacticalAIGroup::Split_5708B0(TribeTacticalAIModule* ai)
             g->f100 = -1;
             g->f44 = 0;
             g->flags_1a0 = flags_1a0;
-            g->f_f4 = g->count_f0;
+            g->count_f4 = g->count_f0;
             return 1;
         }
         ai->Disband_57FCD0(g->id_40);

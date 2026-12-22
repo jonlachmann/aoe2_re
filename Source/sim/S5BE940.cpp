@@ -308,7 +308,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         return 1;
     }
     case 20: {
-        TRIBE_Screen_Game* scr = g_6645c4->field_149c;
+        TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
         if (!scr)
             return 1;
         char* text = stringId_34 >= 0 ? g_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
@@ -319,7 +319,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         return 1;
     }
     case 21: {
-        TRIBE_Screen_Game* scr = g_6645c4->field_149c;
+        TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
         if (!scr)
             return 1;
         int line = 0;
@@ -337,8 +337,8 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         return 1;
     case 23:
         g_6645c4->field_1C8C = 1;
-        if (g_6645c4->field_149c)
-            g_6645c4->field_149c->M_4E8570();
+        if (g_6645c4->screen_game_149c)
+            g_6645c4->screen_game_149c->M_4E8570();
         return 1;
     }
     return 1;

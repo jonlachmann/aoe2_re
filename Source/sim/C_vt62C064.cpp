@@ -858,7 +858,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
     if (player >= 0 && player <= lastPlayer_1c8) {
         RGE_Player* p = g_6645c4->world_41C->players_4c[player];
         if (p) {
-            Colors_5B0DB0(p->field_158->type_04, &fill, &edge);
+            Colors_5B0DB0(p->color_table_158->type_04, &fill, &edge);
             int c;
             switch (which) {
             case 0:

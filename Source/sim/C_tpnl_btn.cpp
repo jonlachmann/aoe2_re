@@ -290,7 +290,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     slot_010(0);
     if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90("tpnl_btn::draw", 1))
     {
-        if (parent_40 == (C_tpnl_btn_parent*)g_6645c4->field_149c)
+        if (parent_40 == (C_tpnl_btn_parent*)g_6645c4->screen_game_149c)
         {
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c - 14, y_10 - 14, running_total_2f0 + (isDown_204 != 0), 0);
             render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);

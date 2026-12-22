@@ -16,6 +16,6 @@ public:
     char Update_406380();         // +0x28 (0x406380)   // slot body (the slot is the base's)
     void M_406330(char a1);       // +0x5C set state (0x406330)   // slot body (the slot is the base's)
 
-    float field_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
+    float timer_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
     RGE_Action_Make* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
 };

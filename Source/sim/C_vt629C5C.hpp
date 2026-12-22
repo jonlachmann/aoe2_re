@@ -391,8 +391,8 @@ public:
     int fd34;                     // +0xD34
     char fd38[0xea0 - 0xd38];     // +0xD38 (0x550C70 out)
     int fea0;                     // +0xEA0
-    int fea4;                     // +0xEA4 group id to resume at (0x576B40)
-    int fea8;                     // +0xEA8 group id to resume at (-1 none)
+    int id_ea4;                     // +0xEA4 group id to resume at (0x576B40)
+    int id_ea8;                     // +0xEA8 group id to resume at (-1 none)
     int feac, feb0, feb4, feb8, febc, fec0; // +0xEAC
     unsigned int time_ec4;        // +0xEC4 0x580BF0 throttle
     int fec8;                     // +0xEC8

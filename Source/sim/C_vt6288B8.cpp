@@ -127,9 +127,9 @@ TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3
     *(void**)this = &g_vt_6288B8f;
     this->actionType_04 = 0x6e;
     this->w4c = 0;
-    this->f50 = -1.0f;
-    this->f54 = -1.0f;
-    this->f48 = -1;
+    this->world_x_50 = -1.0f;
+    this->world_y_54 = -1.0f;
+    this->id_48 = -1;
     this->targetX_20 = a3;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
@@ -149,9 +149,9 @@ void TRIBE_Action_Hunt::Save_543420(int file)
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &f44, 4);
     sub_4BEBD0(file, &w4c, 2);
-    sub_4BEBD0(file, &f50, 4);
-    sub_4BEBD0(file, &f54, 4);
-    sub_4BEBD0(file, &f48, 4);
+    sub_4BEBD0(file, &world_x_50, 4);
+    sub_4BEBD0(file, &world_y_54, 4);
+    sub_4BEBD0(file, &id_48, 4);
 }
 
 // 0x543480 — slot 7 (sub-action finished): keep the unit's task in step;
@@ -302,15 +302,15 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                 break;
             }
             RGE_Action_Object* o;
-            if (f48 != -1)
-                o = actor_08->owner_0c->world_8c->GetObject_5EA420(f48);
+            if (id_48 != -1)
+                o = actor_08->owner_0c->world_8c->GetObject_5EA420(id_48);
             else
                 o = ((T6288B8Arr*)t->owner_0c->list_78)->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
             if (!o) {
                 SetState_4015F0(0xc);
                 return;
             }
-            f48 = o->id_04;
+            id_48 = o->id_04;
             float d = target_10->Dist_52B460(o);
             if (d <= 3.0f) {
                 SetState_4015F0(0xc);
@@ -363,8 +363,8 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     case 10: {
         RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         w4c = 0;
-        f50 = t->world_x_38;
-        f54 = t->world_y_3c;
+        world_x_50 = t->world_x_38;
+        world_y_54 = t->world_y_3c;
         actor_08->Turn_48CC70(t, 0, 0);
         RGE_Action_Object* u = actor_08;
         short id = u->master_08->id_10;
@@ -980,8 +980,8 @@ void TRIBE_Action_Hunt::SetTarget_544AB0(RGE_Action_Object* t)
     Hook_409AD0(t);
     f44 = 0;
     w4c = 0;
-    f50 = -1.0f;
-    f54 = -1.0f;
+    world_x_50 = -1.0f;
+    world_y_54 = -1.0f;
 }
 
 // 0x544AE0 — gather up to 16 connected objects of type 0x252 (same owner,

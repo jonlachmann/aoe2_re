@@ -1014,8 +1014,8 @@ int TribeTacticalAIModule::Save_573F60(int fd)
     sub_4BEBD0(fd, &fd30, 4);
     sub_4BEBD0(fd, &fd34, 4);
     sub_4BEBD0(fd, &fea0, 4);
-    sub_4BEBD0(fd, &fea4, 4);
-    sub_4BEBD0(fd, &fea8, 4);
+    sub_4BEBD0(fd, &id_ea4, 4);
+    sub_4BEBD0(fd, &id_ea8, 4);
     sub_4BEBD0(fd, &feac, 4);
     sub_4BEBD0(fd, &feb0, 4);
     sub_4BEBD0(fd, &feb4, 4);
@@ -1673,7 +1673,7 @@ void TribeTacticalAIModule::Gatherers_5767F0()
             ng->AddUnit_570790(list_f8.At(i));
             list_108.RemoveValue(list_f8.At(i));
         }
-        ng->f_f4 = ng->count_f0;
+        ng->count_f4 = ng->count_f0;
     }
     int pt[2];
     pt[0] = 1;
@@ -1734,10 +1734,10 @@ void TribeTacticalAIModule::Update_576B40(unsigned int start, unsigned int budge
 {
 #ifndef MATCHED_NATIVE
     T629C5CGroup* g = groups_a1c.next_38;
-    if (fea4 != -1) {
-        while (g != &groups_a1c && g && g->id_40 != fea4)
+    if (id_ea4 != -1) {
+        while (g != &groups_a1c && g && g->id_40 != id_ea4)
             g = g->next_38;
-        if (g->id_40 != fea4)
+        if (g->id_40 != id_ea4)
             g = groups_a1c.next_38;
     }
     for (; g != &groups_a1c && g;) {
@@ -1754,7 +1754,7 @@ void TribeTacticalAIModule::Update_576B40(unsigned int start, unsigned int budge
         T629C5CUnit* u;
         RGE_Static_Object* tgt;
         int a;
-        if (g->f_f4 > g->count_f0) {
+        if (g->count_f4 > g->count_f0) {
             u = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
             tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (!u || !tgt)
@@ -1762,7 +1762,7 @@ void TribeTacticalAIModule::Update_576B40(unsigned int start, unsigned int budge
             a = (unsigned char)u->Sound_52BEA0();
             if (a == (unsigned char)u->Sound_52BDB0((int)tgt->world_x_38, (int)tgt->world_y_3c))
                 goto check;
-            g->f_f4 = g->count_f0;
+            g->count_f4 = g->count_f0;
         } else if (!ok) {
             goto check;
         }
@@ -1796,11 +1796,11 @@ void TribeTacticalAIModule::Update_576B40(unsigned int start, unsigned int budge
         g->Task_570BF0(this, player_f4, 7, 0);
     next:
         g = g->next_38;
-        fea4 = g->id_40;
+        id_ea4 = g->id_40;
         if (timeGetTime() - start >= budget)
             return;
     }
-    fea4 = -1;
+    id_ea4 = -1;
 #endif
 }
 
@@ -1811,11 +1811,11 @@ void TribeTacticalAIModule::Update_576DB0(unsigned int start, unsigned int budge
 {
 #ifndef MATCHED_NATIVE
     T629C5CGroup* g = groups_a1c.next_38;
-    if (fea8 != -1) {
-        while (g != &groups_a1c && g && g->id_40 != fea8)
+    if (id_ea8 != -1) {
+        while (g != &groups_a1c && g && g->id_40 != id_ea8)
             g = g->next_38;
-        if (!g || g->id_40 != fea8) {
-            fea8 = -1;
+        if (!g || g->id_40 != id_ea8) {
+            id_ea8 = -1;
             g = groups_a1c.next_38;
         }
     } else {
@@ -1865,15 +1865,15 @@ void TribeTacticalAIModule::Update_576DB0(unsigned int start, unsigned int budge
             return;
         g = g->next_38;
         if (g != &groups_a1c && g) {
-            fea8 = g->id_40;
+            id_ea8 = g->id_40;
             g->flags_1a0.bits &= ~g_629bb8[6];
         } else {
-            fea8 = -1;
+            id_ea8 = -1;
         }
         if (timeGetTime() - start >= budget)
             return;
     }
-    fea8 = -1;
+    id_ea8 = -1;
 #endif
 }
 
@@ -2344,7 +2344,7 @@ void TribeTacticalAIModule::Scan_577D20()
             if (!g)
                 return;
             g->type_48 = 0x6c;
-            g->f_f4 = 1;
+            g->count_f4 = 1;
             g->f_fc = s->f0;
             g->f100 = s->s4;
             g->sub_f8 = 1;
@@ -2373,7 +2373,7 @@ void TribeTacticalAIModule::Scan_577E20()
             if (!g)
                 return;
             g->type_48 = 0x6c;
-            g->f_f4 = 1;
+            g->count_f4 = 1;
             g->f_fc = -1;
             g->f100 = -1;
             g->sub_f8 = 0x13;
@@ -2410,7 +2410,7 @@ void TribeTacticalAIModule::Task_577F10(T629C5CGroup* g, int start)
     int ok = 0;
     T629C5CSite* r = (T629C5CSite*)((C_cluster_55FA40*)&player_f4->sites_1658)->Find_568DA0(list_c98.At(0), g, start, &found, 0, boat, &ok);
     if (g->flags_1a0.Test_578230(6)) {
-        fea8 = g->id_40;
+        id_ea8 = g->id_40;
         return;
     }
     if (!r) {
@@ -2667,7 +2667,7 @@ void TribeTacticalAIModule::Groups_5787C0()
         if (g->sub_f8 != 0 && g->sub_f8 != 1)
             continue;
         int ok = g->Check_571540(this, player_f4);
-        if (g->f_f4 > g->count_f0 || (!ok && g->count_f0 > 1) || !((g_629cf8 & g->flags_1a0.bits) > 0u)) {
+        if (g->count_f4 > g->count_f0 || (!ok && g->count_f0 > 1) || !((g_629cf8 & g->flags_1a0.bits) > 0u)) {
             if (!ok)
                 g->Task_570BF0(this, player_f4, 7, 0);
         } else if (g->type_48 == 0x69)
@@ -4498,7 +4498,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
             if (!g)
                 break;
             g->type_48 = 0x6d;
-            g->f_f4 = 1;
+            g->count_f4 = 1;
             g->AddUnit_570790(id);
             SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
@@ -4518,7 +4518,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
         if (!g)
             break;
         g->type_48 = 0x65;
-        g->f_f4 = Sn(43);
+        g->count_f4 = Sn(43);
         g->f_fc = -1;
         g->f100 = -1;
         g->sub_f8 = 1;
@@ -4547,7 +4547,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
         g->f100 = -1;
         g->sub_f8 = 1;
         g->f44 = 0;
-        g->f_f4 = size;
+        g->count_f4 = size;
     }
     while (n64 > want64) {
         g = Find_57FDA0(-1, 0x64, -1, -1);
@@ -4588,16 +4588,16 @@ void TribeTacticalAIModule::Assign_57E250()
                 if (g->type_48 != 0x64)
                     continue;
             }
-            if (g->count_f0 >= g->f_f4)
+            if (g->count_f0 >= g->count_f4)
                 continue;
             if ((g->flags_1a0.bits & g_629d04) > 0u) {
-                g->f_f4 = g->count_f0;
+                g->count_f4 = g->count_f0;
                 continue;
             }
             if (g->f44 == 1)
                 continue;
             Collect_57E4E0();
-            if (g->type_48 == 0x65 && g->f_f4 == 1) {
+            if (g->type_48 == 0x65 && g->count_f4 == 1) {
                 for (int k = 0; k < list_cb8.count; k++) {
                     T577D20Obj* o = (T577D20Obj*)player_f4->Get_410F20(list_cb8.At(k));
                     if (o && (o->type_8->id_10 == 0x1c0 || o->type_8->id_10 == 0x222)) {
@@ -4611,15 +4611,15 @@ void TribeTacticalAIModule::Assign_57E250()
             }
             g_6670ac = 0;
             if (g->type_48 == 0x65)
-                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->f_f4, (float)Sn(230), 1, this);
+                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 1, this);
             else
-                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->f_f4, (float)Sn(230), 0, this);
+                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 0, this);
             int* ids = g_665660.Ids_43EC20(0);
             int cnt = g_665660.Count_43EC00(0);
             if (ids && cnt > 0) {
-                for (int k = 0; k < cnt && k < g->f_f4; k++)
+                for (int k = 0; k < cnt && k < g->count_f4; k++)
                     g->AddUnit_570790(ids[k]);
-                g->f_f4 = g->count_f0;
+                g->count_f4 = g->count_f0;
             }
         }
     }
@@ -4692,7 +4692,7 @@ void TribeTacticalAIModule::Regroup_57E780()
             if (!g)
                 break;
             g->type_48 = 0x69;
-            g->f_f4 = 1;
+            g->count_f4 = 1;
             g->AddUnit_570790(id);
             SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
@@ -4709,7 +4709,7 @@ void TribeTacticalAIModule::Regroup_57E780()
             if (!g)
                 break;
             g->type_48 = 0x6a;
-            g->f_f4 = 1;
+            g->count_f4 = 1;
             g->AddUnit_570790(id);
             SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
@@ -4727,7 +4727,7 @@ void TribeTacticalAIModule::Regroup_57E780()
                 break;
             g->type_48 = 0x68;
             int n = Sn(66) + 1;
-            g->f_f4 = n;
+            g->count_f4 = n;
             g->AddUnit_570790(id);
             SetGroupTarget_57E780(g, o->world_x_38, o->world_y_3c, o->world_z_40);
             list_cb8.RemoveValue(id);
@@ -4752,7 +4752,7 @@ void TribeTacticalAIModule::Regroup_57E780()
         g->sub_f8 = 1;
         g->f44 = 0;
         int per = Sn(59);
-        g->f_f4 = per;
+        g->count_f4 = per;
     }
     while (n66 > want66) {
         g = Find_57FDA0(-1, 0x66, 0, -1);
@@ -4773,7 +4773,7 @@ void TribeTacticalAIModule::Regroup_57E780()
             break;
         g->type_48 = 0x67;
         int per2 = Sn(62);
-        g->f_f4 = per2;
+        g->count_f4 = per2;
     }
     while (n67 > want67) {
         g = Find_57FDA0(-1, 0x67, -1, -1);
@@ -4800,19 +4800,19 @@ void TribeTacticalAIModule::Fill_57EDF0()
     }
     for (int type = 0x66; type <= 0x68; type++) {
         for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
-            if (g->type_48 != type || g->count_f0 >= g->f_f4)
+            if (g->type_48 != type || g->count_f0 >= g->count_f4)
                 continue;
             if ((g->flags_1a0.bits & g_629d04) > 0u) {
-                g->f_f4 = g->count_f0;
+                g->count_f4 = g->count_f0;
                 continue;
             }
             int n = Collect_57F0E0();
-            if (n <= g->f_f4 - g->count_f0) {
+            if (n <= g->count_f4 - g->count_f0) {
                 for (int i = 0; i < list_cb8.count; i++)
                     g->AddUnit_570790(list_cb8.At(i));
                 continue;
             }
-            while (g->count_f0 < g->f_f4) {
+            while (g->count_f0 < g->count_f4) {
                 int best = -1;
                 float bestd = 3.4028235e38f;
                 for (int i = 0; i < list_cb8.count; i++) {
@@ -5065,7 +5065,7 @@ T629C5CGroup* TribeTacticalAIModule::Nearest_57FF60(int type, int maxd, int* pt)
             break;
         if (type != -1 && g->type_48 != type)
             continue;
-        if (g->f_f4 > g->count_f0)
+        if (g->count_f4 > g->count_f0)
             continue;
         if (!g->Check_571540(this, player_f4))
             continue;

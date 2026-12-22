@@ -127,7 +127,7 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::Init_54B1A0(int a1, int a2, float a3, fl
     this->actionType_04 = 0x6f;
     this->targetX_20 = a3;
     this->targetY_24 = a4;
-    this->field_40 = -1.0f;
+    this->world_x_40 = -1.0f;
     this->field_44 = -1.0f;
     this->targetZ_28 = a5;
     return this;
@@ -157,7 +157,7 @@ void TRIBE_Action_Trade::Save_54B210(int file)
     sub_4BEBD0(file, &b48, 1);
     sub_4BEBD0(file, &f4c, 4);
     sub_4BEBD0(file, &f50, 4);
-    sub_4BEBD0(file, &field_40, 4);
+    sub_4BEBD0(file, &world_x_40, 4);
     sub_4BEBD0(file, &field_44, 4);
 }
 
@@ -262,7 +262,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
         SetState_4015F0(8);
         return;
     case 100:
-        field_40 = target_10->world_x_38;
+        world_x_40 = target_10->world_x_38;
         field_44 = ((RGE_Action_Object*)target_10)->world_y_3c;
         actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
@@ -290,13 +290,13 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
             }
             subActions_34->Prepend_405F00(a);
             a->SetByte_409E10(1);
-            if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
+            if (target_10 && (field_44 < 0.0f || world_x_40 < 0.0f)) {
                 field_44 = ((RGE_Action_Object*)target_10)->world_y_3c;
-                field_40 = target_10->world_x_38;
+                world_x_40 = target_10->world_x_38;
             }
             y = field_44;
             if (!(y < 0.0f)) {
-                x = field_40;
+                x = world_x_40;
                 if (!(x < 0.0f)) {
                     if (actor_08->attribute_amount_held_44 > 0.0f) {
                         actor_08->attribute_amount_held_44 = target2_14->Get_41A0A0(x, y, ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104, ((RGE_Master_Action_Object*)actor_08->master_08)->speed);
@@ -317,13 +317,13 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
         RGE_Action_Object* u = actor_08;
         if (!(u->attribute_amount_held_44 > 0.0f))
             return;
-        if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
+        if (target_10 && (field_44 < 0.0f || world_x_40 < 0.0f)) {
             field_44 = ((RGE_Action_Object*)target_10)->world_y_3c;
-            field_40 = target_10->world_x_38;
+            world_x_40 = target_10->world_x_38;
         }
-        if (field_44 >= 0.0f && field_40 >= 0.0f) {
+        if (field_44 >= 0.0f && world_x_40 >= 0.0f) {
             RGE_Action_Object* t = (RGE_Action_Object*)target2_14;
-            float dx = field_40 - t->world_x_38;
+            float dx = world_x_40 - t->world_x_38;
             float dy = field_44 - t->world_y_3c;
             if (dx < 0.0f)
                 dx = -dx;

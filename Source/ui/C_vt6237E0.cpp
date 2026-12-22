@@ -459,13 +459,13 @@ MATCH_FUNC(0x4C1560)
 void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
     ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
-    float d = (w_14 - border * 2) / sqrt((double)count);
+    float d = (right_14 - border * 2) / sqrt((double)count);
     if (count > 3 && count < 7)
         d *= 0.9f;
     else if (count >= 7)
         d *= 0.8f;
     float dsq = d * d;
-    double cx = w_14 / 2;
+    double cx = right_14 / 2;
     double r = d * 0.9;
     int x0 = (int)(cx - r);
     double cy = h_18 / 2;
@@ -476,8 +476,8 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
         x0 = border + 1;
     if (y0 <= border)
         y0 = border + 1;
-    if (x1 >= w_14 - border - 1)
-        x1 = w_14 - border - 2;
+    if (x1 >= right_14 - border - 1)
+        x1 = right_14 - border - 2;
     if (y1 >= h_18 - border - 1)
         y1 = h_18 - border - 2;
     int i, j, x, y;
@@ -488,7 +488,7 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
             int bad;
             do {
                 do {
-                    x = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
+                    x = sub_5FCA45() * (right_14 - border * 2) / 32767 + border;
                     y = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
                 } while (x > x0 && x < x1 && y > y0 && y < y1);
                 bad = 0;
@@ -525,7 +525,7 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
     case 0:
         ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point1) ");
         for (i = first; i < first + count; i++) {
-            land_44[i].x_08 = sub_5FCA45() * (w_14 - border * 2) / 32767 + border;
+            land_44[i].x_08 = sub_5FCA45() * (right_14 - border * 2) / 32767 + border;
             land_44[i].y_0c = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
         }
         break;
@@ -575,7 +575,7 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
     int pos[8];
     int ypos[8];
     S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
-    int area = h->pct_1c * w_14 * h_18 / 100;
+    int area = h->pct_1c * right_14 * h_18 / 100;
     int a14 = h->f_14;
     int i, j, k, q, n;
     land_count_1460 = 0;
@@ -588,7 +588,7 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
     b_1464 = h->b_18;
     left_1468 = h->f_00;
     top_146c = h->f_04;
-    right_1470 = w_14 - h->f_08;
+    right_1470 = right_14 - h->f_08;
     bottom_1474 = h_18 - h->f_0c;
     b_1478 = h->b_10;
     n = 0;
@@ -770,7 +770,7 @@ void RGE_RMM_Database_Module::InitTerrain_4C2050()
 {
     S6237E0Map* m = &maps_571c[map_type_3c];
     S6237E0MapTerr** pp = &m->p_34;
-    int area = m->terrain_pct_20 * h_18 * w_14 / 100;
+    int area = m->terrain_pct_20 * h_18 * right_14 / 100;
     terr_count_2580 = m->n_30;
     int i;
     for (i = 0; i < m->n_30; i++) {
@@ -866,7 +866,7 @@ MATCH_FUNC(0x4C2360)
 void RGE_RMM_Database_Module::InitElevation_4C2360()
 {
     S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
-    int area = h->pct_1c * h_18 * w_14 / 100;
+    int area = h->pct_1c * h_18 * right_14 / 100;
     elev_count_50e0 = 4;
     elev_4798[0].f_00 = area * 10 / 100;
     elev_4798[0].f_04 = 1;

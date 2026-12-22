@@ -2648,7 +2648,7 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
                 saved = g_74079c;
                 g_74079c = 0;
             }
-            u->Draw(a2, a3, a4, (int)p->field_158);
+            u->Draw(a2, a3, a4, (int)p->color_table_158);
             if (mode != 15)
                 g_74079c = saved;
         } else {
@@ -2657,7 +2657,7 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
                     if (((int*)(((char**)p->world_8c->players_4c)[p->world_8c->curr_player_94] + 0xfc))[p->player_id])
                         u->Draw(a2, a3, a4, u->fac);
                 } else if (kind) {
-                    u->Draw(a2, a3, a4, (int)p->field_158);
+                    u->Draw(a2, a3, a4, (int)p->color_table_158);
                 } else if (u->f36) {
                     u->DrawShadow_527AE0(a2, a3, a4);
                 }

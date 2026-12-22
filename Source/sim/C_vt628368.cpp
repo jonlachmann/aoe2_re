@@ -581,7 +581,7 @@ char C_vt628368_53FE60::Update_53FE60()
                                 (int)(time_48 * 100.0f));
             RGE_Action_Object* t = target_10;
             t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
-            T53FE60Ping* p = ((T53FE60Ui*)g_6645c4->field_149c)->ping_1068;
+            T53FE60Ping* p = ((T53FE60Ui*)g_6645c4->screen_game_149c)->ping_1068;
             if (p)
                 p->AddPing_5C3260(unit_08, 1);
         }

@@ -40,7 +40,7 @@ void RGE_Player::SetPos_4ACA30(float x, float y, int force)
 MATCH_FUNC(0x4ACB40)
 void RGE_Player::SetTab_4ACB40(unsigned char i)
 {
-    field_158 = world_8c->colors_7c[i];
+    color_table_158 = world_8c->colors_7c[i];
 }
 
 // 0x4ACB60 — owner link id: +0x158 entry's +0x04, or -1.

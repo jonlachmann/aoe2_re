@@ -14,7 +14,7 @@ public:
     char pad_484[0x7e4 - 0x484];
     TPanel* title_7e4;        // +0x7E4
     TPanel* select_label_7e8;        // +0x7E8
-    TPanel* field_7ec;        // +0x7EC
+    TPanel* panel_7ec;        // +0x7EC
     int f_7f0;  // +0x7F0 aka field_7f0
     int f_7f4;  // +0x7F4 aka field_7f4
     int f_7f8;  // +0x7F8 aka field_7f8
@@ -25,10 +25,10 @@ public:
     void** names_80c;             // +0x80C allocated strings
     void* field_810;              // +0x810
     int list_filled_814;                // +0x814 list filled
-    TPanel* field_818;        // +0x818
+    TPanel* panel_818;        // +0x818
     char pad_81c[0x82c - 0x81c];
-    TPanel* field_82c;        // +0x82C
-    TPanel* field_830;        // +0x830
+    TPanel* panel_82c;        // +0x82C
+    TPanel* panel_830;        // +0x830
     TPanel* mp_setup_834;        // +0x834 "MP Setup Screen" (when opened from it)
     TPanel* ok_btn_838;        // +0x838 OK button
     TPanel* cancel_btn_83c;        // +0x83C cancel button

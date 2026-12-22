@@ -361,15 +361,15 @@ void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
 MATCH_FUNC(0x4E9BD0)
 void TRIBE_Dialog_Game_Mission::Init_4E9BD0()
 {
-    f_810 = 0;
+    panel_810 = 0;
     start_btn_820 = 0;
     cancel_btn_824 = 0;
     quit_btn_868 = 0;
     f_808 = 0;
     difficulty_870 = 0;
     for (int i = 0; i < 8; i++) {
-        f_828[i] = 0;
-        f_848[i] = 0;
+        panel_button_828[i] = 0;
+        text_848[i] = 0;
     }
     scen_7e4 = 0;
 }
@@ -429,59 +429,59 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
     int frame = 2;
     for (i = 0; i < count; i++, frame += 4)
     {
-        f_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
+        panel_button_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
                                               font[2], shape);
         if (camp == 8)
         {
             if (PP_4E9C20()->IsScenarioDone_465040(i))
             {
-                f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-                ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
-                M_4A6520(f_828[i], 0, 0x23);
+                panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
+                M_4A6520(panel_button_828[i], 0, 0x23);
             }
             else
             {
-                f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-                ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame - 1);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
-                ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
-                M_4A6520(f_828[i], 0, 0x23);
+                panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
+                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
+                M_4A6520(panel_button_828[i], 0, 0x23);
             }
         }
         else
         {
-            f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-            ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-            ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame - 1);
-            ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
-            ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
-            M_4A6520(f_828[i], 0, 0x23);
+            panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+            ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
+            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
+            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
+            M_4A6520(panel_button_828[i], 0, 0x23);
         }
-        ((S4A1E50*)f_828[i])->M_4A1E50(1, 1);
+        ((S4A1E50*)panel_button_828[i])->M_4A1E50(1, 1);
         if (camp == 3)
-            ((TRIBE_Panel_Button*)f_828[i])->SetInt_5AED50(7);
+            ((TRIBE_Panel_Button*)panel_button_828[i])->SetInt_5AED50(7);
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     for (i = 0; i < count; i++)
     {
-        slot_72(this, &f_848[i], camp * 30 + 0x28853 + i, a_8f8[i], a_918[i], a_938[i], a_958[i],
+        slot_72(this, &text_848[i], camp * 30 + 0x28853 + i, a_8f8[i], a_918[i], a_938[i], a_958[i],
                 0xb, 1, 0, 1);
         if (camp != 2 && camp != 4 && camp != 8)
         {
-            ((TTextPanel*)f_848[i])->M_4BBA40(1);
-            ((TTextPanel*)f_848[i])->SetTextColors_4BBA80(0, 0xb6d4e3);
+            ((TTextPanel*)text_848[i])->M_4BBA40(1);
+            ((TTextPanel*)text_848[i])->SetTextColors_4BBA80(0, 0xb6d4e3);
         }
         else
         {
-            ((TTextPanel*)f_848[i])->M_4BBA40(0);
-            ((TTextPanel*)f_848[i])->SetTextColors_4BBA80(0, 0);
+            ((TTextPanel*)text_848[i])->M_4BBA40(0);
+            ((TTextPanel*)text_848[i])->SetTextColors_4BBA80(0, 0);
         }
-        ((TTextPanel*)f_848[i])->SetBackground_4BBAC0(2, 0);
+        ((TTextPanel*)text_848[i])->SetBackground_4BBAC0(2, 0);
     }
     for (i = 0; i < count; i++)
         mission_7e8[i] = i;

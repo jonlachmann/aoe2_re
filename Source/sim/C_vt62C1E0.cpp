@@ -226,8 +226,8 @@ void TRIBE_Game::Set_5B2CC0(int a, int b)
 {
     int old = field_1DC;
     Set_41F610(a, b);
-    if (field_149c != 0)
-        ((T4DF8F0*)field_149c)->SetMode_4DF1A0(old, field_1DC);
+    if (screen_game_149c != 0)
+        ((T4DF8F0*)screen_game_149c)->SetMode_4DF1A0(old, field_1DC);
 }
 
 // 0x5B2D00 — slot +0x14 override: switch the viewed player. Recount the
@@ -290,8 +290,8 @@ void TRIBE_Game::SetViewPlayer_5B2D00(short player)
                 g_75fc5c->SetRowFlag_5A72E0(i, 0);
         }
     }
-    if (world_41C && field_149c)
-        ((T5B2D00Scr*)field_149c)->SetPlayer_4DF230(old, world_41C->curr_player_94);
+    if (world_41C && screen_game_149c)
+        ((T5B2D00Scr*)screen_game_149c)->SetPlayer_4DF230(old, world_41C->curr_player_94);
 }
 #endif
 
@@ -689,8 +689,8 @@ int TRIBE_Game::Get_5B4240()
 {
     int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
-        if (field_149c != 0)
-            return ((T4DF8F0*)field_149c)->field_1064;
+        if (screen_game_149c != 0)
+            return ((T4DF8F0*)screen_game_149c)->field_1064;
     }
     if (mode == 7) {
         char* p = (char*)g_66EA48.FindPanel_49F630("Scenario Editor");
@@ -705,8 +705,8 @@ int TRIBE_Game::Get_5B4290()
 {
     int mode = gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 5) {
-        if (field_149c != 0)
-            return ((T4DF8F0*)field_149c)->field_1068;
+        if (screen_game_149c != 0)
+            return ((T4DF8F0*)screen_game_149c)->field_1068;
     }
     if (mode == 7) {
         char* p = (char*)g_66EA48.FindPanel_49F630("Scenario Editor");
@@ -880,7 +880,7 @@ void TRIBE_Game::GameOver_5B5360()
             char* next = (char*)this + 0x1254;
             if (*next != 0) {
                 UnregisterPanels_5B1560(0);
-                field_149c = 0;
+                screen_game_149c = 0;
                 g_66EA48.DestroyPanel_49F960("Game Screen");
                 ((Fn5B5360Sprintf)sub_5FCE14)(buf, "%s.scn", next);
                 *next = 0;
@@ -911,7 +911,7 @@ void TRIBE_Game::GameOver_5B5360()
     }
 cleanup:
     UnregisterPanels_5B1560(0);
-    field_149c = 0;
+    screen_game_149c = 0;
     g_66EA48.DestroyPanel_49F960("Game Screen");
     *((char*)this + 0x1254) = 0;
 }
@@ -932,7 +932,7 @@ void TRIBE_Game::Restart_5B55A0()
     g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
     g_66EA48.DestroyPanel_49F960("Status Screen");
     UnregisterPanels_5B1560(0);
-    field_149c = 0;
+    screen_game_149c = 0;
     g_66EA48.DestroyPanel_49F960("Game Screen");
     g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
     gameMode_1D8 = 0;
@@ -1122,8 +1122,8 @@ void TRIBE_Game::TimingStats_5B5AB0()
 MATCH_FUNC(0x5B5C50)
 void TRIBE_Game::Wrap_5B5C50()
 {
-    if (this->field_149c)
-        (((T4DF8F0 *)this->field_149c))->SetChatText_4DF8F0(
+    if (this->screen_game_149c)
+        (((T4DF8F0 *)this->screen_game_149c))->SetChatText_4DF8F0(
             this->text_430, (char*)this + 0x19b8);
 }
 
@@ -1231,7 +1231,7 @@ extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
 extern unsigned char g_65e3c7;
 extern unsigned char g_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
-#define SCR_5B5D00 ((T5B5D00Scr*)field_149c)
+#define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_664520)
 #define LOG_5B5D00 ((TChatLog*)g_664524)
 MATCH_FUNC(0x5B5D00)
@@ -1245,17 +1245,17 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     T5B5D00Map* m;
     int i;
 
-    if (player == world_41C->curr_player_94 && field_149c != 0)
+    if (player == world_41C->curr_player_94 && screen_game_149c != 0)
         __asm nop
     switch (msg) {
     case 100:
-        if ((a3 == 0x65 || a3 == 0x66 || a3 == 0x67) && field_149c != 0) {
+        if ((a3 == 0x65 || a3 == 0x66 || a3 == 0x67) && screen_game_149c != 0) {
             if (player != world_41C->curr_player_94)
                 PlaySound_4222C0(2, 0, 0);
             sub_5FCE14(buf, GetStringStatic_020(a3 + 0xb77), PL_5B5D00(player)->name_98);
             SCR_5B5D00->Sound_4DCB10(buf, 1);
         }
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         if (a3 == 0x65 || a3 == 0x66 || a3 == 0x67)
             PlaySound_4222C0(5, 0, 0);
@@ -1275,7 +1275,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 102:
     case 105:
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         o = world_41C->GetObject_5EA420(a4);
         if (o && o->master_08->cls_16 != 0x32 && o->master_08->cls_16 != 0x1b
@@ -1305,7 +1305,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->TrackSelected_4DF6B0();
         return;
     case 138:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(0x2d, 0, 0);
         LOG_5B5D00->AddLine_422A80(0, GetStringStatic_020(0xc1a), -1, 1);
@@ -1313,7 +1313,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 136:
         o = world_41C->GetObject_5EA420(a4);
-        if (player == world_41C->curr_player_94 && field_149c != 0) {
+        if (player == world_41C->curr_player_94 && screen_game_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
             GetMessageText_028(0x67, 0x6e, a3, (int)buf, 0x100);
             SCR_5B5D00->SetStatusText_4DF960(1, buf, g_65e3c7, g_772224);
@@ -1324,7 +1324,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 104:
         o = world_41C->GetObject_5EA420(a4);
-        if (player == world_41C->curr_player_94 && field_149c != 0) {
+        if (player == world_41C->curr_player_94 && screen_game_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
             GetMessageText_028(0x67, 0x3e8, a3, (int)buf, 0x100);
             SCR_5B5D00->SetStatusText_4DF960(1, buf, g_65e3c7, g_772224);
@@ -1346,7 +1346,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbc0, player);
         return;
     case 4:
-        if (Get_422210(player) == world_41C->curr_player_94 || field_149c == 0 || g_75fe04[player])
+        if (Get_422210(player) == world_41C->curr_player_94 || screen_game_149c == 0 || g_75fe04[player])
             break;
         g_75fe04[player] = 1;
         if (Get_422210(player) <= 0 || g_75fdf8[player])
@@ -1360,7 +1360,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 5:
         if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
             break;
-        if (field_149c == 0 || player <= 0 || g_75fdf8[player])
+        if (screen_game_149c == 0 || player <= 0 || g_75fdf8[player])
             break;
         g_75fdf8[player] = 1;
         PlaySound_4222C0(6, 0, 0);
@@ -1382,7 +1382,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 9:
         if (player == world_41C->curr_player_94 && a4 == COMM_5B5D00->GetMe_42D470())
             break;
-        if (field_149c == 0 || a4 <= 0 || g_75fde0[a4])
+        if (screen_game_149c == 0 || a4 <= 0 || g_75fde0[a4])
             break;
         g_75fde0[a4] = 1;
         PlaySound_4222C0(6, 0, 0);
@@ -1396,7 +1396,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 6:
         if (player == world_41C->curr_player_94 && COMM_5B5D00->field_1610->count_4 <= 0)
             break;
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(6, 0, 0);
         if (player <= 0 || g_75fdec[player])
@@ -1407,7 +1407,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 7:
-        if (a3 != world_41C->curr_player_94 || field_149c == 0)
+        if (a3 != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(4, 0, 0);
         switch (a4) {
@@ -1428,9 +1428,9 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 8:
-        if (field_149c != 0)
+        if (screen_game_149c != 0)
             SCR_5B5D00->FillScores_4E0110();
-        if (a3 != world_41C->curr_player_94 || field_149c == 0)
+        if (a3 != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         switch (a4) {
         case 0:
@@ -1447,7 +1447,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(buf, 0);
         return;
     case 108:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(8, 0, 0);
         if (player == world_41C->curr_player_94) {
@@ -1470,7 +1470,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             PL_5B5D00(i)->Notify_11C(o->owner_0c->player_id, i, 0x6c, o->id_04, 0, 0);
         return;
     case 109:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         p = PL_5B5D00(player);
         cur = PL_5B5D00(world_41C->curr_player_94);
@@ -1510,7 +1510,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 110:
-        if (field_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
+        if (screen_game_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
             break;
         PlaySound_4222C0(10, 0, 0);
         p = PL_5B5D00(player);
@@ -1536,7 +1536,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 141:
     case 142:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         p = PL_5B5D00(player);
         cur = PL_5B5D00(world_41C->curr_player_94);
@@ -1550,14 +1550,14 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 143:
     case 144:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(0xb, 0, 0);
         sub_5FCE14(buf, GetString_41C920(0xc24, fmt, 0x100), a3 / 10);
         SCR_5B5D00->Sound_4DCB10(buf, 1);
         return;
     case 114:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
@@ -1592,7 +1592,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         }
         return;
     case 115:
-        if (field_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
+        if (screen_game_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
             break;
         PlaySound_4222C0(0xc, 0, 0);
         p = PL_5B5D00(player);
@@ -1617,7 +1617,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         }
         return;
     case 116:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         PlaySound_4222C0(0xb, 0, 0);
         p = PL_5B5D00(player);
@@ -1638,7 +1638,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x74, 0, 0, 0);
         return;
     case 117:
-        if (field_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
+        if (screen_game_149c == 0 || ((TRIBE_World*)world_41C)->field_200)
             break;
         PlaySound_4222C0(0xc, 0, 0);
         GetString_41C920(0xbdb, buf, 0x100);
@@ -1649,7 +1649,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbe7, player);
         return;
     case 119:
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(3, 0, 0);
         switch (a3) {
@@ -1675,7 +1675,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         slot_017(0xbeb, player);
         return;
     case 123:
-        if (field_149c == 0 || player == world_41C->curr_player_94 || a3 != world_41C->curr_player_94)
+        if (screen_game_149c == 0 || player == world_41C->curr_player_94 || a3 != world_41C->curr_player_94)
             break;
         PlaySound_4222C0(0xe, 0, 0);
         o = world_41C->GetObject_5EA420(a4);
@@ -1687,7 +1687,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         m->AddPing_5C3260(o, 1);
         return;
     case 137:
-        if (field_149c == 0 || a3 != world_41C->curr_player_94)
+        if (screen_game_149c == 0 || a3 != world_41C->curr_player_94)
             break;
         PlaySound_4222C0(0xd, 0, 0);
         o = world_41C->GetObject_5EA420(a4);
@@ -1699,7 +1699,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         m->AddPing_5C3260(o, 1);
         return;
     case 139:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         if (!PL_5B5D00(player)->M_18(world_41C->curr_player_94))
             break;
@@ -1707,7 +1707,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->Sound_4DCB10(GetStringStatic_020(0xc1b), 1);
         return;
     case 145:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         if (!PL_5B5D00(player)->M_18(world_41C->curr_player_94))
             break;
@@ -1716,7 +1716,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     case 130:
     case 131:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         p = PL_5B5D00(player);
         cur = PL_5B5D00(world_41C->curr_player_94);
@@ -1761,7 +1761,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
                     PlaySound_4222C0(0x24, 0, 0);
                 else
                     PlaySound_4222C0(0x12, 0, 0);
-                if (field_149c != 0) {
+                if (screen_game_149c != 0) {
                     GetString_41C920(id, buf, 0x100);
                     SCR_5B5D00->SetStatusText_4DF960(1, buf, g_65e3c7, g_772224);
                     if (g_75fc5c)
@@ -1783,14 +1783,14 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         return;
     }
     case 126:
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(3, 0, 0);
         GetMessageText_028(0x67, 1, 1, (int)buf, 0x100);
         SCR_5B5D00->SetStatusText_4DF960(1, buf, g_65e3c7, g_772224);
         return;
     case 140:
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(0x2e, 0, 0);
         if (helpMode_B48)
@@ -1800,7 +1800,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 127:
-        if (player != world_41C->curr_player_94 || field_149c == 0)
+        if (player != world_41C->curr_player_94 || screen_game_149c == 0)
             break;
         PlaySound_4222C0(0x19, 0, 0);
         if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
@@ -1812,7 +1812,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
     case 128:
-        if (field_149c == 0)
+        if (screen_game_149c == 0)
             break;
         if (player == 3) {
             SCR_5B5D00->RefreshResource_4E1850(1);
@@ -2606,7 +2606,7 @@ void TRIBE_Game::M_5BCA10(int a1, int a2)
     Hook_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {
-        int o = ((int)this->field_149c);
+        int o = ((int)this->screen_game_149c);
         if (o != 0)
             ((T5BCA10Sub*)o)->slot_020(a1, a2);
     }
@@ -3577,7 +3577,7 @@ void TRIBE_Game::UnregisterPanels_5B1560(int a1)
     {
         PANELS_5B1560->DestroyPanel_49F960("Game Screen");
         PANELS_5B1560->DestroyPanel_49F960("Combat Comparison Run Screen");
-        field_149c = 0;
+        screen_game_149c = 0;
     }
 }
 #undef PANELS_5B1560
@@ -4121,8 +4121,8 @@ int TRIBE_Game::Idle_5BB2D0()
                     SCENE_5BB->ResetScripts_5C9DC0();
             }
         }
-        if (field_149c != 0)
-            ((T5BB_Ui*)field_149c)->Tick_4DB890();
+        if (screen_game_149c != 0)
+            ((T5BB_Ui*)screen_game_149c)->Tick_4DB890();
     }
 done:
     field_1C54 = 0;
@@ -4861,9 +4861,9 @@ class T5B7B60Scr { public: void SetStatusText_4DF960(int a, char* text, unsigned
 MATCH_FUNC(0x5B7B60)
 void TRIBE_Game::M_5B7B60(int a1, int player)
 {
-    if (player == world_41C->curr_player_94 && field_149c != 0) {
+    if (player == world_41C->curr_player_94 && screen_game_149c != 0) {
         PlaySound_4222C0(3, 0, 0);
-        ((T5B7B60Scr*)field_149c)->SetStatusText_4DF960(1, GetStringStatic_020(a1), g_65e3c7, g_772224);
+        ((T5B7B60Scr*)screen_game_149c)->SetStatusText_4DF960(1, GetStringStatic_020(a1), g_65e3c7, g_772224);
     }
 }
 #endif
@@ -4961,7 +4961,7 @@ int TRIBE_Game::LoadGame_5B7D90(char* name)
     if (mode == 4 || mode == 6 || mode == 5) {
         gameMode_1D8 = 0;
         world_41C->Shutdown_0cc();
-        field_149c = 0;
+        screen_game_149c = 0;
         g_66EA48.DestroyPanel_49F960("Game Screen");
         g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
     }
@@ -5210,7 +5210,7 @@ int TRIBE_Game::M_5B84F0(char* name, int a2)
     if (mode == 4 || mode == 6 || mode == 5) {
         gameMode_1D8 = 0;
         world_41C->Shutdown_0cc();
-        field_149c = 0;
+        screen_game_149c = 0;
         g_66EA48.DestroyPanel_49F960("Game Screen");
         g_66EA48.DestroyPanel_49F960("Combat Comparison Run Screen");
     }
@@ -5864,7 +5864,7 @@ public:
     char pad_04[0x68];
     T5B9430Scen* field_6c;
 };
-#define GAME_5B9430 ((T5B9430Game*)field_149c)
+#define GAME_5B9430 ((T5B9430Game*)screen_game_149c)
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
 MATCH_FUNC(0x5B9430)
 int TRIBE_Game::M_5B9430()
@@ -5877,11 +5877,11 @@ int TRIBE_Game::M_5B9430()
         ((int*)((char*)this + 0x1c70))[i] = 0;
     }
     g_66bda4 = 0;
-    field_149c = (TRIBE_Screen_Game*)new T5B9430Game;
-    if (field_149c == 0 || GAME_5B9430->field_dc != 0) {
-        if (field_149c != 0) {
+    screen_game_149c = (TRIBE_Screen_Game*)new T5B9430Game;
+    if (screen_game_149c == 0 || GAME_5B9430->field_dc != 0) {
+        if (screen_game_149c != 0) {
             delete GAME_5B9430;
-            field_149c = 0;
+            screen_game_149c = 0;
         }
         WORLD_5B9430->Fail_CC();
         M_5B4520();
@@ -5896,9 +5896,9 @@ int TRIBE_Game::M_5B9430()
             g_66EA48.DestroyPanel_49F960("Status Screen");
             SetGameMode_00C(3);
         } else {
-            if (field_149c != 0)
+            if (screen_game_149c != 0)
                 delete GAME_5B9430;
-            field_149c = 0;
+            screen_game_149c = 0;
             WORLD_5B9430->Fail_CC();
             M_5B4520();
             Hook_421EC0();
@@ -5926,7 +5926,7 @@ int TRIBE_Game::M_5B9430()
         char* name = WORLD_5B9430->field_6c->M_4CE690();
         if (name != 0 && *name != 0) {
             Hook_41F730(1, 0);
-            new T5B9430Rec(field_149c);
+            new T5B9430Rec(screen_game_149c);
         }
     }
     SetByte_5BC9F0(4);
@@ -6670,7 +6670,7 @@ class T5BBD40Slots { public: void M_4321B0(); };
 class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 #include "gfx/C_vt6203EC.hpp"
 #pragma intrinsic(strcpy)
-#define GAME_5BBD40 ((C_global_664524*)field_149c)
+#define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
 // Matches only in this TU: compiled alone, VC6 duplicates the EH epilogue on
 // the mode-3 exits instead of jumping into the shared epilogue tail.
 MATCH_FUNC(0x5BBD40)
@@ -6720,7 +6720,7 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
     if (gameMode_1D8 == 4 || gameMode_1D8 == 6 || gameMode_1D8 == 5) {
         switch (id) {
         case 0x17BB:
-            if (field_149c == 0)
+            if (screen_game_149c == 0)
                 break;
             SCENE_5BB->players_4c[SCENE_5BB->field_94]->SetTwo_4ACBA0();
             QuitGame_5B8800();
@@ -6747,7 +6747,7 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
                 break;
             g_6645b0 = 1;
             g_6645b4 = 1;
-            if (field_149c != 0)
+            if (screen_game_149c != 0)
                 GAME_5BBD40->Sound_4DCB10("Out of sync detected by comm...", 0);
             ((T5BBD40Slots*)comm_1B0)->M_4321B0();
             GameOver_5B5360();
@@ -6758,11 +6758,11 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
                 p->MessageBoxId_4A5CE0(0x2648, 0, 0x1c2, 100, 1);
             break;
         case 0x17A2:
-            if (field_149c != 0)
+            if (screen_game_149c != 0)
                 GAME_5BBD40->ShowChat_4DC7D0();
             break;
         case 0x17A3:
-            if (field_149c != 0)
+            if (screen_game_149c != 0)
                 GAME_5BBD40->HideChat_4DC820();
             break;
         case 0x17D5:
@@ -6773,7 +6773,7 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
             TRIBE_Dialog_Vote* v = (TRIBE_Dialog_Vote*)g_66EA48.FindPanel_49F630("Vote System Dialog");
             if (v != 0)
                 v->AddChat_45CE10(arg);
-            if (field_149c == 0)
+            if (screen_game_149c == 0)
                 break;
             if (id != 0x17D6)
                 PlaySound_4222C0(2, 0, 0);
@@ -6783,7 +6783,7 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
         case 0x17C6:
             if (Get_422210(arg) == SCENE_5BB->field_94)
                 break;
-            if (field_149c == 0)
+            if (screen_game_149c == 0)
                 break;
             if (Get_422210(arg) <= 0)
                 break;

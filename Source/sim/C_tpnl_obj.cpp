@@ -677,9 +677,9 @@ void TRIBE_Panel_Object::SetObj_5A78A0(O5AADObj* o)
 #else
     obj_854 = o;
     if (o)
-        f858 = o->id_04;
+        id_858 = o->id_04;
     else
-        f858 = -1;
+        id_858 = -1;
     mode_864 = 1;
     if (g_O5AAD_6645C4->f1d8 != 7) {
         int y = ((O5AADScr*)parent_40)->f12dc;
@@ -745,10 +745,10 @@ void TRIBE_Panel_Object::Draw_5A7950()
     short y = 0;
     short icon = 0;
     int row;
-    if (f858 != -1 && player_850 != 0) {
-        obj_854 = ((O5AADObj*)player_850->f8c->GetObject_5EA420(f858));
+    if (id_858 != -1 && player_850 != 0) {
+        obj_854 = ((O5AADObj*)player_850->f8c->GetObject_5EA420(id_858));
         if (!obj_854)
-            f858 = -1;
+            id_858 = -1;
     } else
         obj_854 = 0;
     row_count_834 = 0;
@@ -2127,19 +2127,19 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
     int act;
     float r1;
     if (obj_854) {
-    if (obj_854->owner_0c != f920) {
+    if (obj_854->owner_0c != owner_920) {
         a = 1; b = 1;
-    } else if (obj_854->sel_group_37 != b91c) {
+    } else if (obj_854->sel_group_37 != sel_group_91c) {
         a = 1; b = 1;
-    } else if (obj_854->master_08 != f868) {
+    } else if (obj_854->master_08 != master_868) {
         a = 1; b = 1;
     } else if (obj_854->Get_52C6A0() != w880) {
         a = 1; b = 1;
-    } else if (obj_854->attribute_amount_held_44 != f874) {
+    } else if (obj_854->attribute_amount_held_44 != attribute_amount_held_874) {
         a = 1;
-        if (obj_854->attribute_amount_held_44 == 0.0f || f874 == 0.0f)
+        if (obj_854->attribute_amount_held_44 == 0.0f || attribute_amount_held_874 == 0.0f)
             b = 1;
-    } else if (obj_854->attribute_type_held_4c != w870 || obj_854->hp_30 != f88c || obj_854->master_08->line_of_sight_2c != f910) {
+    } else if (obj_854->attribute_type_held_4c != attribute_type_held_870 || obj_854->hp_30 != hp_88c || obj_854->master_08->line_of_sight_2c != line_of_sight_910) {
         a = 1;
     }
 
@@ -2179,11 +2179,11 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
                 b = 1;
                 goto tail;
             }
-            if (obj_854->group_id_78 != f95c) {
+            if (obj_854->group_id_78 != group_id_95c) {
                 b = 1;
                 goto tail;
             }
-            if (obj_854->master_08->cls_16 != w964) {
+            if (obj_854->master_08->cls_16 != cls_964) {
                 b = 1;
                 goto tail;
             }
@@ -2194,7 +2194,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
         O5AADObj* o = obj_854;
         TRIBE_Master_Building_Object* t = o->master_08;
         if (t->type_04 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
-            if (o->facet_35 != b90a || t->outline_x_b8 != f90c)
+            if (o->facet_35 != facet_90a || t->outline_x_b8 != f90c)
                 a = 1;
         }
     }
@@ -2202,7 +2202,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
         O5AADObj** pu = &obj_854;
         if ((*pu)->master_08->type_04 == 0x50) {
             O5AADObj* u = obj_854;
-            if (u->object_state_48 != b878) {
+            if (u->object_state_48 != object_state_878) {
                 b = 1;
                 goto tail;
             }
@@ -2287,14 +2287,14 @@ void TRIBE_Panel_Object::Refresh_5AB490()
         return;
     short s1;
     float r1;
-    b91c = obj_854->sel_group_37;
-    f868 = obj_854->master_08;
-    w870 = obj_854->attribute_type_held_4c;
-    f874 = obj_854->attribute_amount_held_44;
-    f88c = obj_854->hp_30;
+    sel_group_91c = obj_854->sel_group_37;
+    master_868 = obj_854->master_08;
+    attribute_type_held_870 = obj_854->attribute_type_held_4c;
+    attribute_amount_held_874 = obj_854->attribute_amount_held_44;
+    hp_88c = obj_854->hp_30;
     w880 = obj_854->Get_52C6A0();
-    f910 = obj_854->master_08->line_of_sight_2c;
-    f920 = obj_854->owner_0c;
+    line_of_sight_910 = obj_854->master_08->line_of_sight_2c;
+    owner_920 = obj_854->owner_0c;
     if (obj_854->master_08->type_04 >= 0x46 && obj_854->master_08->type_04 != 0xf) {
         b928 = obj_854->v_164();
         obj_854->v_340(&w890, &s1);
@@ -2311,16 +2311,16 @@ void TRIBE_Panel_Object::Refresh_5AB490()
             b956 = obj_854->b1ec;
             w958 = obj_854->w1ee;
         }
-        f95c = obj_854->group_id_78;
-        w964 = obj_854->master_08->cls_16;
+        group_id_95c = obj_854->group_id_78;
+        cls_964 = obj_854->master_08->cls_16;
     }
     if (obj_854->master_08->type_04 >= 0x1e) {
-        b90a = obj_854->facet_35;
+        facet_90a = obj_854->facet_35;
         f90c = obj_854->fb8;
     }
     if (obj_854->master_08->type_04 == 0x50) {
         O5AADObj* o = obj_854;
-        b878 = o->object_state_48;
+        object_state_878 = o->object_state_48;
         f87c = (float)o->Hp_52F7A0();
         o->v_36c(&w8a0, &w8a2, &w8a4, 0, 0);
         if (w8a0 != 0x67 && w8a0 != 0x66 && w8a0 != 0x7b && w8a0 != 0x7c && w8a0 != 0x7d
@@ -2552,10 +2552,10 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
     rec[idx].f18 = v18;
     rec[idx].f1c = v1c;
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 1, y_10 + y + h - 1);
-    ((TShape*)field_114)->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
+    ((TShape*)shape_114)->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 3, y_10 + y + h - 3);
-    ((TShape*)field_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
+    ((TShape*)shape_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     if (player && player->f158)
         sub_619860(player->f158->fc);

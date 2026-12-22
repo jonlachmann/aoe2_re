@@ -43,7 +43,7 @@ RGE_Action_Make* RGE_Action_Make::Init_4062D0(int a1, int a2)
     *(void**)this = &g_vt_61CB58f;
     this->actionType_04 = 0x15;
     this->task_30 = (RGE_Task*)a2;
-    this->field_40 = 120.0f;
+    this->timer_40 = 120.0f;
     return this;
 }
 
@@ -115,7 +115,7 @@ char RGE_Action_Make::Update_406380()
     case 1:
         return 1;
     case 6:
-        if ((timer_2C) <= 0.0 && (field_40) > 0.0) {
+        if ((timer_2C) <= 0.0 && (timer_40) > 0.0) {
             if ((*(U406380 **)&actor_08)->field_44 > 0.0)
                 break;
             (*(U406380 **)&actor_08)->V_74();

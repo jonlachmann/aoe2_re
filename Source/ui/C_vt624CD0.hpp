@@ -16,13 +16,13 @@ public:
     int mission_7e8[8];                 // +0x7E8 mission index per button (0x4E9C20)
     int f_808;                    // +0x808
     int f_80c;                    // +0x80C
-    TPanel* f_810;            // +0x810
-    TTextPanel *f_814;  // +0x814
+    TPanel* panel_810;            // +0x810
+    TTextPanel *text_814;  // +0x814
     char pad_818[0x8];
     TPanel* start_btn_820;            // +0x820 start button
     TPanel* cancel_btn_824;            // +0x824 cancel button
-    TPanel* f_828[8];         // +0x828
-    TPanel* f_848[8];         // +0x848
+    TPanel* panel_button_828[8];         // +0x828
+    TPanel* text_848[8];         // +0x848
     TPanel* quit_btn_868;            // +0x868 quit button
     char pad_86c[0x870 - 0x86c];
     TPanel* difficulty_870;            // +0x870

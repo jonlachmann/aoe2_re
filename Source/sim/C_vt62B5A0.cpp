@@ -1669,8 +1669,8 @@ void TRIBE_Player::Update_59D370()
                         g_6645c4->PlaySound_4222C0(0x2f, 0, 0);
                     else
                         g_6645c4->PlaySound_4222C0(0xf, 0, 0);
-                    if (g_6645c4->field_149c->map_1068)
-                        ((T59D370View*)g_6645c4->field_149c->map_1068)->AddPing_5C3260(o, 1);
+                    if (g_6645c4->screen_game_149c->map_1068)
+                        ((T59D370View*)g_6645c4->screen_game_149c->map_1068)->AddPing_5C3260(o, 1);
                     if (g_6645c4->helpMode_B48 && g_664524) {
                         if ((*pp)->flags_14 & 8)
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x2912d));
@@ -4866,7 +4866,7 @@ int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, u
     if (a == 0) {
         other->slots_16e4[player_id].flag_7c = 2;
         if (world_8c->curr_player_94 == player) {
-            TRIBE_Screen_Game* scr = g_6645c4->field_149c;
+            TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
             if (scr) {
                 g_6645c4->PlaySound_4222C0(4, 0, 0);
                 scr->M_4E63F0(1);

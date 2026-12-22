@@ -1,0 +1,1838 @@
+[
+ {
+  "cls": "RGE_Active_Sprite_List",
+  "name": "field_8",
+  "new": "object_8",
+  "why": "pointer to RGE_Static_Object"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "field_158",
+  "new": "color_table_158",
+  "why": "pointer to RGE_Color_Table"
+ },
+ {
+  "cls": "TCommunications_Handler",
+  "name": "field_15ec",
+  "new": "command_queue_15ec",
+  "why": "pointer to TCommandQueue"
+ },
+ {
+  "cls": "TRIBE_Dialog_Game_Mission",
+  "name": "f_810",
+  "new": "panel_810",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Dialog_Game_Mission",
+  "name": "f_814",
+  "new": "text_814",
+  "why": "pointer to TTextPanel"
+ },
+ {
+  "cls": "TRIBE_Dialog_Mission",
+  "name": "field_7e4",
+  "new": "panel_7e4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Dialog_Mission",
+  "name": "field_7ec",
+  "new": "panel_7ec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Game",
+  "name": "field_149c",
+  "new": "screen_game_149c",
+  "why": "pointer to TRIBE_Screen_Game"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f868",
+  "new": "master_868",
+  "why": "pointer to TRIBE_Master_Building_Object; copied to/from master (1)"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_82c",
+  "new": "panel_82c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c10",
+  "new": "panel_c10",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c34",
+  "new": "panel_c34",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c58",
+  "new": "text_c58",
+  "why": "pointer to TPanel; used as TTextPanel* (1 cast in TRIBE_Screen_Achievements methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c5c",
+  "new": "panel_c5c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c6c",
+  "new": "shape_c6c",
+  "why": "pointer to TShape"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c78",
+  "new": "shape_c78",
+  "why": "pointer to TShape"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c90",
+  "new": "panel_c90",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_c94",
+  "new": "panel_c94",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_7e8",
+  "new": "panel_7e8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_7ec",
+  "new": "panel_7ec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_7f0",
+  "new": "panel_7f0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_7f4",
+  "new": "panel_7f4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_800",
+  "new": "panel_800",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Editor",
+  "name": "f_804",
+  "new": "panel_804",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_7fc",
+  "new": "panel_7fc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_800",
+  "new": "panel_800",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_804",
+  "new": "panel_804",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_808",
+  "new": "panel_808",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_80c",
+  "new": "panel_80c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_97c",
+  "new": "panel_97c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_980",
+  "new": "panel_980",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_984",
+  "new": "panel_984",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_988",
+  "new": "panel_988",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_7e8",
+  "new": "panel_7e8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_7ec",
+  "new": "text_7ec",
+  "why": "pointer to TPanel; used as TTextPanel* (1 cast in TRIBE_Screen_History methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_7f4",
+  "new": "panel_7f4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_7f8",
+  "new": "picture_7f8",
+  "why": "pointer to TPanel; used as TPicturePanel* (1 cast in TRIBE_Screen_History methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_7fc",
+  "new": "picture_7fc",
+  "why": "pointer to TPanel; used as TPicturePanel* (1 cast in TRIBE_Screen_History methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_800",
+  "new": "panel_800",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_804",
+  "new": "panel_804",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_History",
+  "name": "f_80c",
+  "new": "shape_80c",
+  "why": "pointer to TShape"
+ },
+ {
+  "cls": "TRIBE_Screen_Load_MP_Saved_Game",
+  "name": "f_7e4",
+  "new": "panel_7e4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Load_MP_Saved_Game",
+  "name": "f_7e8",
+  "new": "panel_7e8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Load_MP_Saved_Game",
+  "name": "f_7ec",
+  "new": "panel_7ec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_7fc",
+  "new": "panel_7fc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_800",
+  "new": "panel_800",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_804",
+  "new": "panel_804",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_808",
+  "new": "panel_808",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_80c",
+  "new": "panel_80c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_814",
+  "new": "panel_814",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_818",
+  "new": "panel_818",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_acc",
+  "new": "panel_acc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "f_ad0",
+  "new": "panel_ad0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Setup",
+  "name": "field_ad8",
+  "new": "panel_ad8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_MP_Wait",
+  "name": "field_7e8",
+  "new": "panel_7e8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Options",
+  "name": "f_7f4",
+  "new": "panel_7f4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Options",
+  "name": "f_7f8",
+  "new": "panel_7f8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Options",
+  "name": "f_810",
+  "new": "panel_810",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Options",
+  "name": "f_814",
+  "new": "panel_814",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Save_Game",
+  "name": "field_7f0",
+  "new": "panel_7f0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_908",
+  "new": "panel_908",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_90c",
+  "new": "panel_90c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_940",
+  "new": "button_940",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_944",
+  "new": "button_944",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_954",
+  "new": "panel_954",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_958",
+  "new": "panel_958",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_95c",
+  "new": "panel_95c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_960",
+  "new": "panel_960",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_964",
+  "new": "panel_964",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_968",
+  "new": "drop_down_panel_968",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_96c",
+  "new": "panel_96c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_970",
+  "new": "drop_down_panel_970",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_974",
+  "new": "panel_974",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_978",
+  "new": "drop_down_panel_978",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_97c",
+  "new": "panel_97c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_980",
+  "new": "panel_980",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_984",
+  "new": "panel_984",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_988",
+  "new": "panel_988",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_98c",
+  "new": "button_98c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_990",
+  "new": "panel_990",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_994",
+  "new": "panel_994",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9ac",
+  "new": "panel_9ac",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9b0",
+  "new": "panel_9b0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9b4",
+  "new": "panel_9b4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9b8",
+  "new": "panel_9b8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9bc",
+  "new": "panel_9bc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9c0",
+  "new": "panel_9c0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9d8",
+  "new": "panel_9d8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9dc",
+  "new": "panel_9dc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9e0",
+  "new": "panel_9e0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9e4",
+  "new": "panel_9e4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9e8",
+  "new": "panel_9e8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9ec",
+  "new": "panel_9ec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9f8",
+  "new": "button_9f8",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_9fc",
+  "new": "button_9fc",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a00",
+  "new": "button_a00",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a04",
+  "new": "button_a04",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a08",
+  "new": "button_a08",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a0c",
+  "new": "text_a0c",
+  "why": "pointer to TPanel; used as TTextPanel* (1 cast in TRIBE_Screen_Sed methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a10",
+  "new": "button_a10",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a14",
+  "new": "drop_down_panel_a14",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a18",
+  "new": "panel_a18",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a1c",
+  "new": "panel_a1c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a20",
+  "new": "drop_down_panel_a20",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a24",
+  "new": "panel_a24",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a28",
+  "new": "drop_down_panel_a28",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a2c",
+  "new": "drop_down_panel_a2c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a30",
+  "new": "drop_down_panel_a30",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a70",
+  "new": "panel_a70",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a74",
+  "new": "panel_a74",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a80",
+  "new": "panel_a80",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a8c",
+  "new": "drop_down_panel_a8c",
+  "why": "pointer to TPanel; used as TDropDownPanel* (9 casts in TRIBE_Screen_Sed methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a90",
+  "new": "panel_a90",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a94",
+  "new": "panel_a94",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a98",
+  "new": "panel_a98",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a9c",
+  "new": "drop_down_panel_a9c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_aa0",
+  "new": "panel_aa0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_aa4",
+  "new": "drop_down_panel_aa4",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_abc",
+  "new": "panel_abc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ac0",
+  "new": "panel_ac0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ac4",
+  "new": "panel_ac4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ac8",
+  "new": "panel_ac8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_acc",
+  "new": "panel_acc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ad0",
+  "new": "list_ad0",
+  "why": "pointer to TListPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ad4",
+  "new": "panel_ad4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_adc",
+  "new": "panel_adc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ae0",
+  "new": "list_ae0",
+  "why": "pointer to TListPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ae4",
+  "new": "panel_ae4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ae8",
+  "new": "panel_ae8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_aec",
+  "new": "panel_aec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b48",
+  "new": "button_b48",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b4c",
+  "new": "button_b4c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b50",
+  "new": "button_b50",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b5c",
+  "new": "panel_b5c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b60",
+  "new": "panel_b60",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b64",
+  "new": "panel_b64",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b68",
+  "new": "panel_b68",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b6c",
+  "new": "panel_b6c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b70",
+  "new": "panel_b70",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b74",
+  "new": "panel_b74",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b78",
+  "new": "panel_b78",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b7c",
+  "new": "panel_b7c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b80",
+  "new": "panel_b80",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b84",
+  "new": "panel_b84",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b88",
+  "new": "panel_b88",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b8c",
+  "new": "panel_b8c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b90",
+  "new": "panel_b90",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b94",
+  "new": "panel_b94",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_b98",
+  "new": "panel_b98",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bb0",
+  "new": "panel_bb0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bb4",
+  "new": "drop_down_panel_bb4",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bb8",
+  "new": "panel_bb8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bbc",
+  "new": "drop_down_panel_bbc",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bc0",
+  "new": "panel_bc0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bec",
+  "new": "panel_bec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_bf0",
+  "new": "panel_bf0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c04",
+  "new": "panel_c04",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c18",
+  "new": "panel_c18",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c1c",
+  "new": "button_c1c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c20",
+  "new": "drop_down_panel_c20",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c24",
+  "new": "panel_c24",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c28",
+  "new": "drop_down_panel_c28",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c44",
+  "new": "panel_c44",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c48",
+  "new": "panel_c48",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c4c",
+  "new": "panel_c4c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c54",
+  "new": "panel_c54",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c58",
+  "new": "list_c58",
+  "why": "pointer to TListPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c5c",
+  "new": "panel_c5c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c60",
+  "new": "button_c60",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c64",
+  "new": "button_c64",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c68",
+  "new": "button_c68",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c6c",
+  "new": "button_c6c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c70",
+  "new": "button_c70",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c74",
+  "new": "button_c74",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_cb8",
+  "new": "drop_down_panel_cb8",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_cbc",
+  "new": "panel_cbc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_cc0",
+  "new": "panel_cc0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_cc4",
+  "new": "panel_cc4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_cc8",
+  "new": "panel_cc8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d4c",
+  "new": "list_d4c",
+  "why": "pointer to TListPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d50",
+  "new": "panel_d50",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d54",
+  "new": "panel_d54",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d58",
+  "new": "button_d58",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d5c",
+  "new": "button_d5c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d60",
+  "new": "button_d60",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d64",
+  "new": "button_d64",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d68",
+  "new": "button_d68",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d6c",
+  "new": "list_d6c",
+  "why": "pointer to TListPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d70",
+  "new": "panel_d70",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d74",
+  "new": "panel_d74",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d78",
+  "new": "button_d78",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d7c",
+  "new": "button_d7c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d80",
+  "new": "button_d80",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d84",
+  "new": "button_d84",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d88",
+  "new": "button_d88",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d8c",
+  "new": "panel_d8c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d90",
+  "new": "drop_down_panel_d90",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d94",
+  "new": "panel_d94",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d98",
+  "new": "panel_d98",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_d9c",
+  "new": "panel_d9c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_da0",
+  "new": "panel_da0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_da4",
+  "new": "panel_da4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_da8",
+  "new": "panel_da8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dac",
+  "new": "panel_dac",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_db8",
+  "new": "panel_db8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dc4",
+  "new": "panel_dc4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dc8",
+  "new": "panel_dc8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dcc",
+  "new": "panel_dcc",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dd8",
+  "new": "panel_dd8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ddc",
+  "new": "drop_down_panel_ddc",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_de0",
+  "new": "panel_de0",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_de4",
+  "new": "drop_down_panel_de4",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_de8",
+  "new": "panel_de8",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dec",
+  "new": "panel_dec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_df0",
+  "new": "button_df0",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_df4",
+  "new": "button_df4",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_df8",
+  "new": "button_df8",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_dfc",
+  "new": "button_dfc",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e00",
+  "new": "button_e00",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e04",
+  "new": "button_e04",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e08",
+  "new": "button_e08",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e0c",
+  "new": "button_e0c",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e10",
+  "new": "button_e10",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e14",
+  "new": "button_e14",
+  "why": "pointer to TButtonPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e18",
+  "new": "panel_e18",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e1c",
+  "new": "drop_down_panel_e1c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e20",
+  "new": "panel_e20",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e24",
+  "new": "drop_down_panel_e24",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e28",
+  "new": "panel_e28",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e2c",
+  "new": "panel_e2c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e30",
+  "new": "panel_e30",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e34",
+  "new": "panel_e34",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e38",
+  "new": "panel_e38",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e3c",
+  "new": "drop_down_panel_e3c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e40",
+  "new": "panel_e40",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e44",
+  "new": "drop_down_panel_e44",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e48",
+  "new": "panel_e48",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e4c",
+  "new": "drop_down_panel_e4c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e50",
+  "new": "panel_e50",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e54",
+  "new": "drop_down_panel_e54",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e58",
+  "new": "panel_e58",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e5c",
+  "new": "drop_down_panel_e5c",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e60",
+  "new": "panel_e60",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e64",
+  "new": "drop_down_panel_e64",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e68",
+  "new": "drop_down_panel_e68",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e6c",
+  "new": "panel_e6c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e70",
+  "new": "panel_e70",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e74",
+  "new": "panel_e74",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e78",
+  "new": "panel_e78",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e7c",
+  "new": "panel_e7c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e80",
+  "new": "panel_e80",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e84",
+  "new": "panel_e84",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e88",
+  "new": "drop_down_panel_e88",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e8c",
+  "new": "panel_e8c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e90",
+  "new": "drop_down_panel_e90",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e94",
+  "new": "panel_e94",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e98",
+  "new": "drop_down_panel_e98",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_e9c",
+  "new": "panel_e9c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ea0",
+  "new": "drop_down_panel_ea0",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ea4",
+  "new": "panel_ea4",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_ea8",
+  "new": "drop_down_panel_ea8",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_eac",
+  "new": "panel_eac",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_eb0",
+  "new": "drop_down_panel_eb0",
+  "why": "pointer to TDropDownPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Select_Scenario",
+  "name": "field_7ec",
+  "new": "panel_7ec",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Select_Scenario",
+  "name": "field_818",
+  "new": "panel_818",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Select_Scenario",
+  "name": "field_82c",
+  "new": "panel_82c",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Screen_Select_Scenario",
+  "name": "field_830",
+  "new": "panel_830",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TribeTechHelpScreen",
+  "name": "f808",
+  "new": "panel_808",
+  "why": "pointer to TPanel"
+ },
+ {
+  "cls": "TRIBE_Dialog_Game_Mission",
+  "name": "f_828",
+  "new": "panel_button_828",
+  "why": "used as TRIBE_Panel_Button* (13 casts in TRIBE_Dialog_Game_Mission methods)"
+ },
+ {
+  "cls": "TRIBE_Dialog_Game_Mission",
+  "name": "f_848",
+  "new": "text_848",
+  "why": "used as TTextPanel* (5 casts in TRIBE_Dialog_Game_Mission methods)"
+ },
+ {
+  "cls": "TPicturePanel",
+  "name": "field_238",
+  "new": "shape_238",
+  "why": "used as TShape* (1 cast in TPicturePanel methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_a84",
+  "new": "drop_down_panel_a84",
+  "why": "used as TDropDownPanel* (9 casts in TRIBE_Screen_Sed methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_c50",
+  "new": "panel_c50",
+  "why": "used as TPanel* (1 cast in TRIBE_Screen_Sed methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Achievements",
+  "name": "field_acc",
+  "new": "panel_acc",
+  "why": "used as TPanel* (1 cast in TRIBE_Screen_Achievements methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Campaign_Game",
+  "name": "f_810",
+  "new": "panel_button_810",
+  "why": "used as TRIBE_Panel_Button* (4 casts in TRIBE_Screen_Campaign_Game methods)"
+ },
+ {
+  "cls": "RGE_View",
+  "name": "f190",
+  "new": "clip_span_190",
+  "why": "used as TClipSpan* (5 casts in RGE_View methods)"
+ },
+ {
+  "cls": "RGE_View",
+  "name": "f194",
+  "new": "clip_span_194",
+  "why": "used as TClipSpan* (2 casts in RGE_View methods)"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "field_1BC",
+  "new": "action_list_1bc",
+  "why": "used as RGE_Action_List* (2 casts in TRIBE_Building_Object methods)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "field_114",
+  "new": "shape_114",
+  "why": "used as TShape* (2 casts in TRIBE_Panel_Object methods)"
+ },
+ {
+  "cls": "TRIBE_Screen_Sed",
+  "name": "field_eb4",
+  "new": "world_eb4",
+  "why": "copied to/from world (1)"
+ },
+ {
+  "cls": "RGE_RMM_Database_Module",
+  "name": "w_14",
+  "new": "right_14",
+  "why": "copied to/from right (2)"
+ },
+ {
+  "cls": "RGE_Action_Make",
+  "name": "field_40",
+  "new": "timer_40",
+  "why": "copied to/from timer (1)"
+ },
+ {
+  "cls": "RGE_Action_Attack",
+  "name": "field_5c",
+  "new": "world_x_5c",
+  "why": "copied to/from world_x (1)"
+ },
+ {
+  "cls": "TacticalAIGroup",
+  "name": "f_f4",
+  "new": "count_f4",
+  "why": "copied to/from count (1)"
+ },
+ {
+  "cls": "TribeStrategyAIModule",
+  "name": "f32c",
+  "new": "amount_32c",
+  "why": "copied to/from amount (1)"
+ },
+ {
+  "cls": "TribeStrategyAIModule",
+  "name": "f330",
+  "new": "amount_330",
+  "why": "copied to/from amount (1)"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "field_218",
+  "new": "build_218",
+  "why": "copied to/from build (1)"
+ },
+ {
+  "cls": "TRIBE_Combat_Object",
+  "name": "field_188",
+  "new": "id_188",
+  "why": "copied to/from id (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f858",
+  "new": "id_858",
+  "why": "copied to/from id (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "b91c",
+  "new": "sel_group_91c",
+  "why": "copied to/from sel_group (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "w870",
+  "new": "attribute_type_held_870",
+  "why": "copied to/from attribute_type_held (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f874",
+  "new": "attribute_amount_held_874",
+  "why": "copied to/from attribute_amount_held (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f88c",
+  "new": "hp_88c",
+  "why": "copied to/from hp (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f910",
+  "new": "line_of_sight_910",
+  "why": "copied to/from line_of_sight (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f920",
+  "new": "owner_920",
+  "why": "copied to/from owner (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "f95c",
+  "new": "group_id_95c",
+  "why": "copied to/from group_id (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "w964",
+  "new": "cls_964",
+  "why": "copied to/from cls (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "b90a",
+  "new": "facet_90a",
+  "why": "copied to/from facet (1)"
+ },
+ {
+  "cls": "TRIBE_Panel_Object",
+  "name": "b878",
+  "new": "object_state_878",
+  "why": "copied to/from object_state (1)"
+ },
+ {
+  "cls": "TRIBE_Action_Trade",
+  "name": "field_40",
+  "new": "world_x_40",
+  "why": "copied to/from world_x (3)"
+ },
+ {
+  "cls": "TRIBE_Action_Hunt",
+  "name": "f48",
+  "new": "id_48",
+  "why": "copied to/from id (1)"
+ },
+ {
+  "cls": "TRIBE_Action_Hunt",
+  "name": "f50",
+  "new": "world_x_50",
+  "why": "copied to/from world_x (1)"
+ },
+ {
+  "cls": "TRIBE_Action_Hunt",
+  "name": "f54",
+  "new": "world_y_54",
+  "why": "copied to/from world_y (1)"
+ },
+ {
+  "cls": "TribeTacticalAIModule",
+  "name": "fea4",
+  "new": "id_ea4",
+  "why": "copied to/from id (1)"
+ },
+ {
+  "cls": "TribeTacticalAIModule",
+  "name": "fea8",
+  "new": "id_ea8",
+  "why": "copied to/from id (2)"
+ },
+ {
+  "cls": "RGE_Doppelganger_Object",
+  "name": "b_c4",
+  "new": "minimap_mode_c4",
+  "why": "copied to/from minimap_mode (1)"
+ }
+]

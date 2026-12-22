@@ -342,7 +342,7 @@ public:
     unsigned char b154;           // +0x154 (per-player valid flag of 4ACD30/4ACC80)
     unsigned char b155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
     char pad_156[0x158 - 0x156];
-    class RGE_Color_Table* field_158; // +0x158 player colour record (world tab_7c[i], 0x4ACB40; 0x5276E0 reads its +0x10)
+    class RGE_Color_Table* color_table_158; // +0x158 player colour record (world tab_7c[i], 0x4ACB40; 0x5276E0 reads its +0x10)
     int f_15c;  // +0x15C aka field_15c
     int f_160;  // +0x160 aka field_160
     S622368Map* map_164;          // +0x164

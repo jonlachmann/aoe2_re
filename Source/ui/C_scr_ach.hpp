@@ -33,35 +33,35 @@ public:
     int cell_chars_820;                // +0x820 table cell width in chars
     char pad_824[0x828 - 0x824];
     TTextPanel* title_828;         // +0x828 page title
-    TPanel* field_82c;        // +0x82C
+    TPanel* panel_82c;        // +0x82C
     struct Cell { int hi; int f4; } cells_830[8][8];   // +0x830 best-value highlight per [player][column]
     struct Row { int team; int score; int leader; } rows_a30[8];   // +0xA30 per player
     int field_a90[8];             // +0xA90
     TTextPanel* tabs_ab0[7];      // +0xAB0 page tab labels (0x4D30E0 highlights one; [6] = +0xAC8 ok button)
-    void* field_acc;              // +0xACC
+    void* panel_acc;              // +0xACC
     TTextPanel* table_ad0[8][8];   // +0xAD0 table cells [player][column]
     TPanel* col_headers_bd0[8];     // +0xBD0 column headers
     TPanel* names_bf0[8];     // +0xBF0 player names
-    TPanel* field_c10;        // +0xC10
+    TPanel* panel_c10;        // +0xC10
     TTextPanel* teams_c14[8];      // +0xC14 team numbers
-    TPanel* field_c34;        // +0xC34
+    TPanel* panel_c34;        // +0xC34
     TTextPanel* col_labels_c38[8];      // +0xC38 column labels
-    TPanel* field_c58;        // +0xC58
-    TPanel* field_c5c;        // +0xC5C
+    TPanel* text_c58;        // +0xC58
+    TPanel* panel_c5c;        // +0xC5C
     void* back_btn_c60;              // +0xC60 back button
     TShape* marker_shape_c64;      // +0xC64 marker shape (0x4D2900)
     TShape* color_shape_c68;      // +0xC68 player colour shape
-    TShape* field_c6c;      // +0xC6C
+    TShape* shape_c6c;      // +0xC6C
     TShape* tab_shape_c70;      // +0xC70 page tab shape
     TShape* team_shape_c74;      // +0xC74 team shape
-    TShape* field_c78;      // +0xC78
+    TShape* shape_c78;      // +0xC78
     C_cluster_520720* sound_C7C;  // +0xC7C sound
     int sound_id_c80;                // +0xC80 sound id (-1 none)
     TSound_Driver* sound_mgr_c84;  // +0xC84 sound manager (0x4D3970)
     int f_c88;  // +0xC88 aka field_c88
     int f_c8c;  // +0xC8C aka field_c8c
-    TPanel* field_c90;        // +0xC90
-    TPanel* field_c94;        // +0xC94
+    TPanel* panel_c90;        // +0xC90
+    TPanel* panel_c94;        // +0xC94
     int music_started_c98;                // +0xC98 end music started
 
     void Sub_4A2280();

@@ -58,7 +58,7 @@ public:
     int lastTick_22c;                // +0x22C
     int field_230;                // +0x230
     int field_234;                // +0x234
-    int field_238;                // +0x238
+    int shape_238;                // +0x238
     unsigned char field_23c;      // +0x23C
     unsigned char field_23d;      // +0x23D
     char pad_23e[0x240 - 0x23e];  // +0x23E..+0x240

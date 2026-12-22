@@ -26,11 +26,11 @@ public:
     char pad_7E9[0x3];
     TPanel *title_7ec;  // +0x7EC aka field_7ec
     TPanel *info_7f0;  // +0x7F0 aka field_7f0
-    TPanel *f_7f4;  // +0x7F4 aka field_7f4
-    TPanel *f_7f8;  // +0x7F8 aka field_7f8
+    TPanel *panel_7f4;  // +0x7F4 aka field_7f4
+    TPanel *panel_7f8;  // +0x7F8 aka field_7f8
     TPanel *btn_7fc[5];  // +0x7FC aka field_7fc
-    TPanel *f_810;  // +0x810 aka field_810
-    TPanel *f_814;  // +0x814 aka field_814
+    TPanel *panel_810;  // +0x810 aka field_810
+    TPanel *panel_814;  // +0x814 aka field_814
     TPanel *group_lbl_818;  // +0x818 aka field_818
     TListPanel* groupList_81c;         // +0x81C hotkey list
     TPanel *group_bar_820;  // +0x820 aka field_820

@@ -32,7 +32,7 @@ public:
     int f4c;                      // +0x4C
     int units_50[40];             // +0x50
     int count_f0;                 // +0xF0
-    int f_f4;                     // +0xF4
+    int count_f4;                     // +0xF4
     int sub_f8;                   // +0xF8 task
     int f_fc;                     // +0xFC
     int f100;                     // +0x100

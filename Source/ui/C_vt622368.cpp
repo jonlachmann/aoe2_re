@@ -2112,8 +2112,8 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, (char*)this + 0xA3, 1);
     sub_4BEBD0(stream, &g_6536d4, 1);
     unsigned char owner;
-    if (field_158)
-        owner = (unsigned char)field_158->type_04;
+    if (color_table_158)
+        owner = (unsigned char)color_table_158->type_04;
     else
         owner = 0;
     sub_4BEBD0(stream, &owner, 1);

@@ -10,9 +10,9 @@ class T51E5D0Pic;                 // picture panel at +0x804 (0x4A9F30 draw)
 class TRIBE_Dialog_Mission : public TEasy_Panel {
 public:
     char pad_484[0x7e4 - 0x484];
-    TPanel* field_7e4;        // +0x7E4
+    TPanel* panel_7e4;        // +0x7E4
     T51E690Txt* text_7e8;        // +0x7E8 text
-    TPanel* field_7ec;        // +0x7EC
+    TPanel* panel_7ec;        // +0x7EC
     TPanel* ok_btn_7f0;        // +0x7F0 OK button
     TPanel* page_btns_7f4[3];     // +0x7F4 text page buttons
     unsigned char in_game_800;      // +0x800 opened from a running game

@@ -100,7 +100,7 @@ public:
     unsigned char field_59;       // +0x59
     unsigned char field_5a;       // +0x5A
     char pad_5b;
-    float field_5c;               // +0x5C
+    float world_x_5c;               // +0x5C
     float field_60;               // +0x60
     float field_64;               // +0x64
 

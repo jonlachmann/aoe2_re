@@ -70,11 +70,11 @@ public:
 
     int f40;                      // +0x40 target class (10: none)
     int f44;                      // +0x44 group gathered (0x544AE0)
-    int f48;                      // +0x48 drop-site id
+    int id_48;                      // +0x48 drop-site id
     short w4c;                    // +0x4C
     char pad_4e[2];
-    float f50;                    // +0x50
-    float f54;                    // +0x54
+    float world_x_50;                    // +0x50
+    float world_y_54;                    // +0x54
 
     TRIBE_Action_Hunt* Init_5433C0(int a1, RGE_Task* a2, float x, float y, float z);
     void Save_543420(int file);                  // slot +0x14

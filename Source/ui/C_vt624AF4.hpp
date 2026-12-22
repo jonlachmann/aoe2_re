@@ -15,12 +15,12 @@ public:
     TPanel* title_7e4;            // +0x7E4
     int f_7e8;                    // +0x7E8
     char pad_7ec[0x7fc - 0x7ec];
-    TPanel* f_7fc;            // +0x7FC
-    TPanel* f_800;            // +0x800
-    TPanel* f_804;            // +0x804
-    TPanel* f_808;            // +0x808
-    TPanel* f_80c;            // +0x80C
-    TPanel* f_810[8];         // +0x810
+    TPanel* panel_7fc;            // +0x7FC
+    TPanel* panel_800;            // +0x800
+    TPanel* panel_804;            // +0x804
+    TPanel* panel_808;            // +0x808
+    TPanel* panel_80c;            // +0x80C
+    TPanel* panel_button_810[8];         // +0x810
     int a_830[8];                 // +0x830
     int a_850[8];                 // +0x850
     int a_870[8];                 // +0x870
@@ -34,10 +34,10 @@ public:
     TPanel* back_btn_970;            // +0x970 back button
     TPanel* main_menu_btn_974;            // +0x974 main menu button
     TPanel* x_btn_978;            // +0x978
-    TPanel* f_97c;            // +0x97C
-    TPanel* f_980;            // +0x980
-    TPanel* f_984;            // +0x984
-    TPanel* f_988;            // +0x988
+    TPanel* panel_97c;            // +0x97C
+    TPanel* panel_980;            // +0x980
+    TPanel* panel_984;            // +0x984
+    TPanel* panel_988;            // +0x988
 
     TRIBE_Screen_Campaign_Game* D_4E8860(int flags);   // 0x4E8860 scalar deleting dtor (slot 0)
     void Init_4E8880();

@@ -498,7 +498,7 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 MATCH_FUNC(0x4B84F0)
 void TPicturePanel::M_4B84F0(int v)
 {
-    field_238 = v;
+    shape_238 = v;
     SetRedraw_20(1);
 }
 
@@ -525,8 +525,8 @@ void TPicturePanel::Draw_4B8580()
         {
             if (field_23c == 0)
             {
-                if (field_238)
-                    ((TShape*)field_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
+                if (shape_238)
+                    ((TShape*)shape_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
                 else if (parent_40)
                     parent_40->DrawBackground_34(clip_rect_24);
             }
@@ -585,7 +585,7 @@ TPicturePanel* TPicturePanel::Init_4B7F20()
     lastTick_22c = 0;
     field_230 = 0;
     field_234 = 0;
-    field_238 = 0;
+    shape_238 = 0;
     field_23c = 0;
     field_23d = 0;
     field_240 = 0;

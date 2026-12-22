@@ -1442,11 +1442,11 @@ void RGE_View::SetPos_5D3B30(int x, int y, int w, int h)
     this->last_x = -9999.0f;
     this->last_y = -9999.0f;
     delete (TClipSpan*)this->clip_18c;
-    delete (TClipSpan*)this->f190;
-    delete (TClipSpan*)this->f194;
+    delete (TClipSpan*)this->clip_span_190;
+    delete (TClipSpan*)this->clip_span_194;
     this->clip_18c = (int)new TClipSpan(w, h);
-    this->f190 = (int)new TClipSpan(w, h);
-    this->f194 = (int)new TClipSpan(w, h);
+    this->clip_span_190 = (int)new TClipSpan(w, h);
+    this->clip_span_194 = (int)new TClipSpan(w, h);
     if (g_66db7c && w > 0 && h > 0) {
         g_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
         g_66db7c->SetHotRectOn_48A840(1);
@@ -1805,8 +1805,8 @@ void RGE_View::Draw_5D46C0()
     short old_y = this->start_y;
     short old_tx = this->start_tx;
     ((TClipSpan*)this->clip_18c)->Begin_523060();
-    ((TClipSpan*)this->f190)->Begin_523060();
-    ((TClipSpan*)this->f194)->Begin_523060();
+    ((TClipSpan*)this->clip_span_190)->Begin_523060();
+    ((TClipSpan*)this->clip_span_194)->Begin_523060();
     int old_sx = this->scroll_x;
     int old_sy = this->scroll_y;
     this->dirty2 = 0;
@@ -2784,14 +2784,14 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                 if (vis == 0xf || vis == 0x80) {
                     if (this->mode == 0x1e || this->mode == 0x1f || this->mode == 0x20 || this->mode == 0x15) {
                         if (this->mode == 0x1e) {
-                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->f190);
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_span_190);
                             g_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_74079c = 0;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x1f) {
-                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->f190);
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_span_190);
                             g_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_74079c = 0;
@@ -3344,7 +3344,7 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
             if (map->f8ece && vis == 0x80)
                 g_74079c = 1;
             if (lit) {
-                area_100->CurClipSpans_D0 = (TClipSpan*)(f190);
+                area_100->CurClipSpans_D0 = (TClipSpan*)(clip_span_190);
                 g_74079c = 1;
                 shape->Draw_51EFF0(area_100, x, y, frame, 0);
                 g_74079c = 0;
