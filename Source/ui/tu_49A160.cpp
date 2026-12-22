@@ -1,3 +1,8 @@
+// tu_49A160.cpp: TU115 of the original link order (0x49A160-0x49AD80), low confidence; name: placeholder.
+// Classes: vt:0x621ECC nv:0x49A240
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_49A240.cpp, Source/ui/C_vt621ECC.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_vt621ECC.cpp
 // C_vt621ECC — growable pointer array (vtable 0x621ECC): items +0x04, count
 // +0x08, capacity +0x0C, grow step +0x10, locked flag +0x14. Each item keeps
 // a back-pointer to its slot at +0x58 (refreshed on swap-remove). The
@@ -12,6 +17,55 @@ extern float g_6611fc;                                      // save-file version
 
 // authoritative class/struct views now in C_vt621ECC.hpp
 #include "C_vt621ECC.hpp"
+
+// 0x49A3A0 — slot 0: load one item of master-object type `kind` from fd
+// (byte-identical to 0x499E70: the type's load ctor with (fd, arg, 1)).
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt627094_526920.hpp"        // type 10
+#include "app/T_41A160.hpp"                 // type 20
+#include "gfx/C_vt6205D0_Ctor_45D110.hpp"   // type 25
+#include "ui/C_vt621A28_Ctor_48C0B0.hpp"    // type 30
+#include "ui/C_vt621518_487970.hpp"         // type 60
+#include "app/T_407D50.hpp"                 // type 40
+#include "game/C_vt61E328_4347F0.hpp"       // type 50
+#endif
+
+// sub_49A670 (VA 0x49A670) - member: over the array at +4 (count +8), calls
+// virtual slot 0x2c on every element.
+class T49A670 {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vt_8();
+    virtual bool Vt_9();
+    virtual void Vt_10();
+    virtual void Vat_2c();
+};
+
+// 0x49A6A0 — sweep the +4 array: elements whose slot +0x24 says done are
+// released through slot +0x08 (which removes them, so the index steps back);
+// every 91 elements redraw the mouse pointer (0x48B5B0).
+#include "ui/C_mouseptr.hpp"
+extern TMousePointer* g_mouse_pointer_66db7c;
+
+// ---- from Source/ui/C_cluster_49A240.cpp
+#include "C_cluster_49A240.hpp"
+
+#ifndef MATCHED_NATIVE
+
+class S49A240Obj {
+public:
+    virtual void Delete_00(int flags);   // +0x00
+};
+
+#endif
+
 
 // 0x49A160 — constructor: cap slots, grow step.
 MATCH_FUNC(0x49A160)
@@ -48,6 +102,18 @@ void C_vt621ECC::Load_49A1A0(int fd, int arg)
         ((TArrLoader*)this)->LoadItem_0(kind, fd, arg);
     }
 }
+
+#ifndef MATCHED_NATIVE
+// 0x49A240 — destructor shape: write the literal 0x621ECC vtable, clear the
+// owned objects, then free the array itself.
+MATCH_FUNC(0x49A240)
+void C_cluster_49A240::D_49A240()
+{
+    *(int*)this = 0x621ECC;
+    Clear_49AC40();
+    sub_5F90B0(items_04);
+}
+#endif
 
 // 0x49A260 — append (growing when full); returns the item's slot.
 MATCH_FUNC(0x49A260)
@@ -104,17 +170,6 @@ void C_vt621ECC::Remove_49A310(TArrItem* p, TArrItem** slot)
     }
 }
 
-// 0x49A3A0 — slot 0: load one item of master-object type `kind` from fd
-// (byte-identical to 0x499E70: the type's load ctor with (fd, arg, 1)).
-#ifndef MATCHED_NATIVE
-#include "sim/C_vt627094_526920.hpp"        // type 10
-#include "app/T_41A160.hpp"                 // type 20
-#include "gfx/C_vt6205D0_Ctor_45D110.hpp"   // type 25
-#include "ui/C_vt621A28_Ctor_48C0B0.hpp"    // type 30
-#include "ui/C_vt621518_487970.hpp"         // type 60
-#include "app/T_407D50.hpp"                 // type 40
-#include "game/C_vt61E328_4347F0.hpp"       // type 50
-#endif
 MATCH_FUNC(0x49A3A0)
 void C_vt621ECC::LoadItem_49A3A0(unsigned char kind, int fd, int a3)
 {
@@ -158,24 +213,6 @@ void C_vt621ECC::Save_49A610(int fd)
     sub_4BEBD0(fd, &end, 1);
 }
 
-// sub_49A670 (VA 0x49A670) - member: over the array at +4 (count +8), calls
-// virtual slot 0x2c on every element.
-class T49A670 {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual bool Vt_9();
-    virtual void Vt_10();
-    virtual void Vat_2c();
-};
-
 MATCH_FUNC(0x49A670)
 void C_vt621ECC::M_49A670()
 {
@@ -183,11 +220,6 @@ void C_vt621ECC::M_49A670()
         (*(T49A670 ***)&items_4)[i]->Vat_2c();
 }
 
-// 0x49A6A0 — sweep the +4 array: elements whose slot +0x24 says done are
-// released through slot +0x08 (which removes them, so the index steps back);
-// every 91 elements redraw the mouse pointer (0x48B5B0).
-#include "ui/C_mouseptr.hpp"
-extern TMousePointer* g_mouse_pointer_66db7c;
 MATCH_FUNC(0x49A6A0)
 void C_vt621ECC::SweepDead_49A6A0()
 {
@@ -327,3 +359,54 @@ TArrItem* C_vt621ECC::NearestOfClass_49AAD0(int cls, float x, float y, char byOw
     }
     return best;
 }
+
+#ifndef MATCHED_NATIVE
+// 0x49AC40 — mark clearing, delete every non-null owned object through its
+// slot-0 deleting destructor with flag 1, then drop the flag and the count.
+MATCH_FUNC(0x49AC40)
+void C_cluster_49A240::Clear_49AC40()
+{
+    flag_14 = 1;
+    for (int i = 0; i < count_08; i++) {
+        S49A240Obj* o = (S49A240Obj*)items_04[i];
+        if (o != 0)
+            o->Delete_00(1);
+    }
+    flag_14 = 0;
+    count_08 = 0;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x49AC80 — collect the owned units matching master id (+0x10) or type
+// (+0x16) / class (+0x94), owner state +0x48 and the tile rect (all -1 =
+// any) into out (may be null); returns the count.
+MATCH_FUNC(0x49AC80)
+int C_cluster_49A240::Collect_49AC80(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, RGE_Action_Object** out)
+{
+    int n = 0;
+    for (int i = 0; i < count_08; i++) {
+        RGE_Action_Object* u = (RGE_Action_Object*)items_04[i];
+        if (player >= 0 && u->state_48 != player)
+            continue;
+        if (id >= 0 && u->master_08->id_10 != id)
+            continue;
+        if (id < 0 && type >= 0 && u->master_08->cls_16 != type)
+            continue;
+        if (id < 0 && type < 0 && cls >= 0 && u->master_08->combat_level_94 != cls)
+            continue;
+        if (x0 >= 0) {
+            int x = (int)u->world_x_38;
+            if (x < x0)
+                continue;
+            int y = (int)u->world_y_alias_3c;
+            if (y < y0 || x > x1 || y > y1)
+                continue;
+        }
+        if (out)
+            out[n] = u;
+        n++;
+    }
+    return n;
+}
+#endif

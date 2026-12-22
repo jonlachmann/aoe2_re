@@ -6,5 +6,5 @@
 
 class C_global_66DB7C {
 public:
-    void method_000();  // sub_49A6A0 [matched] — Source/ui/C_vt621ECC.cpp
+    void method_000();  // sub_49A6A0 [matched] — Source/ui/tu_49A160.cpp
 };
