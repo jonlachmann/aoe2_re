@@ -1168,7 +1168,9 @@ int Fact_553960(int index)
 // 2026-12-22 wave 8 (4): prio.sh: g adds a fifth live range to the Can block (t +8 -> +10, ties i); it
 // also pins the load: g lives in ecx, so the float slot's `push ecx` pushes g (orig: push ecx, then mov
 // ecx,[0x741f68]). Without g (inline helpers, r/one/zero/float/int locals, a g reference/pointer): 8..12.
-WIP_FUNC(0x5539E0)
+// 2026-12-22 wave 9 (4 -> MATCH): `return s ? Can(..) : 0;` (no g): the select's join gives t the
+// priority g used to add, and the this-load stays a temp scheduled after the float slot's push ecx.
+MATCH_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {
     int t = id;
@@ -1185,14 +1187,11 @@ int Fact_5539E0(int index, int id)
         return 0;
     }
     EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
-    if (!s)
-        return 0;
-    EJ_Me552* g = g_ej_741f68;
-    return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1);
+    return s ? (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1) : 0;
 }
 
-// Same register swap as 0x5539E0 (wave 6: same fix, 6 -> 4, same g-load scheduling left).
-WIP_FUNC(0x553A80)
+// Same register swap as 0x5539E0 (wave 6: same fix, 6 -> 4; wave 9: same ternary tail, MATCH).
+MATCH_FUNC(0x553A80)
 int Fact_553A80(int index, int id)
 {
     int t = id;
@@ -1209,10 +1208,7 @@ int Fact_553A80(int index, int id)
         return 0;
     }
     EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
-    if (!s)
-        return 0;
-    EJ_Me552* g = g_ej_741f68;
-    return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0);
+    return s ? (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0) : 0;
 }
 
 MATCH_FUNC(0x553B20)
