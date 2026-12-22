@@ -79,7 +79,16 @@ public:
 // makes rr picks (ecx, edx) and stores f1 before reloading g_game_6645c4.
 // wave 4 2026-12-21: each of f0..f2 as named int / direct store / `int* p` / inline `*(int*)Font()`
 // accessor (4^3 cross product): best 6, unchanged.
-WIP_FUNC(0x4EA260)
+// 2026-12-22 wave 8 (6 -> MATCH): the font table through an inline `Font_4EA260(int id)` helper. Its
+// parameter is one more named range per call in the font block (as the f0..f2 locals were), which lifts
+// the &panel_804 address temp over the &text_7f0 one (prioscan's 42 -> 48: ebp/ebx roles), while the
+// loads themselves stay round-robin temps (eax, ecx, edx like the original; named f0..f2 took eax by
+// copy hint). A `TRIBE_Game* g = g_game_6645c4;` per call does the same; an inline Game() getter does not.
+static inline int* Font_4EA260(int id)
+{
+    return (int*)g_game_6645c4->Font_41F6A0(id);
+}
+MATCH_FUNC(0x4EA260)
 C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
 {
     int fonts[4];
@@ -132,13 +141,10 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7f4, text_7f0, 0x14))
         return;
-    int f0 = *(int*)g_game_6645c4->Font_41F6A0(0x1a);
-    fonts[0] = f0;
-    int f1 = *(int*)g_game_6645c4->Font_41F6A0(0x21);
-    fonts[1] = f1;
-    int f2 = *(int*)g_game_6645c4->Font_41F6A0(0x22);
-    fonts[2] = f2;
-    int* e = (int*)g_game_6645c4->Font_41F6A0(0x23);
+    fonts[0] = *Font_4EA260(0x1a);
+    fonts[1] = *Font_4EA260(0x21);
+    fonts[2] = *Font_4EA260(0x22);
+    int* e = Font_4EA260(0x23);
     fonts[3] = e[0];
     text_7f0->SetFont_4BB990(fonts, e[1], e[2]);
     if (!M_4A3D40(this, &panel_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
