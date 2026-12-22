@@ -24,13 +24,7 @@ struct C_tpnl_inv_Player {
     C_tpnl_inv_Res* field_a8;      // +0xA8 resource array
 };
 
-struct C_tpnl_inv_App {
-    char pad_00[0x1d8];
-    int field_1d8;                 // +0x1D8 game state
-    char pad_1dc[0xb48 - 0x1dc];
-    int field_b48;                 // +0xB48 (0x5A7340)
-};
-extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 
 class T5A6B60Obj190 {
 public:
@@ -357,7 +351,7 @@ int TRIBE_Panel_Inven::HandleIdle_5A6F90()
     return 0;
 #else
     Base_4A1160();
-    int s = g_tpnl_inv_6645C4->field_1d8;
+    int s = g_game_6645c4->gameMode_1D8;
     if ((s == 4 || s == 6 || s == 7 || s == 5) && player_fc)
     {
         unsigned long now = timeGetTime();
@@ -495,7 +489,7 @@ int TRIBE_Panel_Inven::GetHelp_5A7340(int x, int y, int* help, int* a4, int* pag
 #else
     if (!Contains_CC(x, y))
         return 0;
-    int mode = g_tpnl_inv_6645C4->field_b48;
+    int mode = g_game_6645c4->helpMode_B48;
     *page = mode;
     int r = RowAt_5A73C0(x, y, mode);
     *id = r;

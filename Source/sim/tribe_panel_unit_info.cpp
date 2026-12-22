@@ -4,8 +4,6 @@
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
-#ifndef MATCHED_NATIVE
-#endif
 
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
@@ -474,8 +472,6 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // for players 1..8 that exist, one row 14 px apart: the name (0x42DB70 of the
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5A92C0 — slot +0xF8: stat row `row` (0..3) of the object panel: the
 // itemicon frame `icon`, the value text by mode (0 "%d" a; 1 a[+bonus];
@@ -541,13 +537,7 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // panel's slot +0xC4. Then clear the press and redraw.
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
-struct T5AB8B0Game {
-    char pad_00[0x1d8];
-    int f1d8;                     // +0x1D8 game mode
-    char pad_1dc[0x41c - 0x1dc];
-    RGE_Game_World* world_41c;      // +0x41C
-};
-extern T5AB8B0Game* g_5AB8B0_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
 // logic-check 2026-12-17: +0x28 immediate flag is false positive; both loops
 // run 0x28 iterations (original stores 0x28 to stack counter, ours mov ebp,0x28).

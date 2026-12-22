@@ -111,17 +111,7 @@ public:
 // 0x402EC0 — type-3 action slot +0x1C: a busy actor (+0x20) fails (0xD); no
 // target, or a target whose slot +0xDC refuses, moves on (state 4); else post
 // 0xBF9 (type-80 target) / 0xBFA for the owner's player and enter state 0xB.
-class G402EC0 {
-public:
-    virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
-    virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7();
-    virtual void g8(); virtual void g9(); virtual void g10(); virtual void g11();
-    virtual void g12(); virtual void g13(); virtual void g14(); virtual void g15();
-    virtual void g16();
-    virtual void V_44(int msg, int player);   // +0x44
-};
-class G403490;
-extern G403490* g_game_6645c4;   // game object (view type as at 0x403490)
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
 #ifndef MATCHED_NATIVE
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
@@ -258,28 +248,7 @@ public:
     char M_52C240(int* x, int* y);
 };
 class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(RGE_Static_Object* t, int a2); };
-class G403490 {
-public:
-    virtual void g_0();
-    virtual void g_4();
-    virtual void g_8();
-    virtual void g_c();
-    virtual void g_10();
-    virtual void g_14();
-    virtual void g_18();
-    virtual void g_1c();
-    virtual void g_20();
-    virtual void g_24();
-    virtual void g_28();
-    virtual void g_2c();
-    virtual void g_30();
-    virtual void g_34();
-    virtual void g_38();
-    virtual void g_3c();
-    virtual void g_40();
-    virtual void V_44(int msg, int player);
-    H403490* CurrentPlayer_41F840();
-};
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
 #ifndef MATCHED_NATIVE
 // 0x403740 — type-3 action target point: the target's position, a free tile
@@ -685,9 +654,9 @@ void RGE_Action_Enter::M_402EC0(char a1)
         return;
     }
     if (((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
-        ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
+        g_game_6645c4->slot_017(0xbf9, actor_08->owner_0c->player_id);
     else
-        ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
+        g_game_6645c4->slot_017(0xbfa, actor_08->owner_0c->player_id);
     SetState_4015F0(0xb);
 }
 #endif
@@ -767,9 +736,9 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
         if (((RGE_Action_Object*)target_10) != 0 && !target_10->CanAttach_DC())
         {
             if (is50)
-                ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
+                g_game_6645c4->slot_017(0xbf9, actor_08->owner_0c->player_id);
             else
-                ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
+                g_game_6645c4->slot_017(0xbfa, actor_08->owner_0c->player_id);
             SetState_4015F0(0xb);
             return;
         }
@@ -1003,7 +972,7 @@ int RGE_Action_Enter::Complete_403490()
     RGE_Static_Object* t = target_10;
     if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->hp_30)
     {
-        g_game_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
+        g_game_6645c4->slot_017(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         SetState_4015F0(0xd);
@@ -1024,16 +993,16 @@ int RGE_Action_Enter::Complete_403490()
         SetState_4015F0(1);
         if (flags & 1)
         {
-            H403490* h = g_game_6645c4->CurrentPlayer_41F840();
+            H403490* h = ((H403490*)g_game_6645c4->CurrentPlayer_41F840());
             if (h->field_24c == 0)
                 h->SelectAdd_4AD680(target_10, 1);
         }
         return 1;
     }
     if (target_10->master_08->type_04 == 0x50)
-        g_game_6645c4->V_44(0xbf9, actor_08->owner_0c->player_id);
+        g_game_6645c4->slot_017(0xbf9, actor_08->owner_0c->player_id);
     else
-        g_game_6645c4->V_44(0xbfa, actor_08->owner_0c->player_id);
+        g_game_6645c4->slot_017(0xbfa, actor_08->owner_0c->player_id);
     SetTarget_402960(0);
     SetState_4015F0(0xd);
     return 0;

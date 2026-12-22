@@ -127,10 +127,6 @@ struct Id72_4013F0 { char pad[0x72]; short id_72; };
     int field_40;                 /* +0x40 */
 #endif
 #ifndef MATCHED_NATIVE
-class G403490;
-extern G403490* g_game_6645c4;   // game object (view type as at 0x403490)
-#endif
-#ifndef MATCHED_NATIVE
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
 // (state 0xB), then per state: 11 waits for the approach, 4 checks range and
 // completes through 0x403490, 2 counts the +0x2C delay down, 13 notifies.
@@ -156,28 +152,7 @@ extern G403490* g_game_6645c4;   // game object (view type as at 0x403490)
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(RGE_Static_Object* t, int a2); };
-class G403490 {
-public:
-    virtual void g_0();
-    virtual void g_4();
-    virtual void g_8();
-    virtual void g_c();
-    virtual void g_10();
-    virtual void g_14();
-    virtual void g_18();
-    virtual void g_1c();
-    virtual void g_20();
-    virtual void g_24();
-    virtual void g_28();
-    virtual void g_2c();
-    virtual void g_30();
-    virtual void g_34();
-    virtual void g_38();
-    virtual void g_3c();
-    virtual void g_40();
-    virtual void V_44(int msg, int player);
-    H403490* CurrentPlayer_41F840();
-};
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
 #ifndef MATCHED_NATIVE
 // 0x403740 — type-3 action target point: the target's position, a free tile

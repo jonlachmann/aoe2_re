@@ -46,9 +46,8 @@ extern float g_61c584;
 #include "ui/C_vt6213C0.hpp"   // folded: PMap_4A7720
 struct PQuads_4A8010;
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct PGame_4A7720 { char pad[0x41c]; RGE_Game_World* world_41c; };
-extern PGame_4A7720* g_game_6645c4;
-static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41c; }
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
+static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41C; }
 struct PObs_4A7720 {
     char pad[0x1b8]; Path_496480_Sys* sys_1b8;
     int Mask_49C070(float* w);
@@ -76,7 +75,7 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
         return 4;
     if (a8 > 0 && !a7)
         return 4;
-    RGE_Game_World* world = g_game_6645c4->world_41c;
+    RGE_Game_World* world = g_game_6645c4->world_41C;
     RGE_Map* map = world->map_34;
     if (!map)
         return 4;

@@ -419,12 +419,7 @@ public:
     void F_573CC0();
 };
 
-class TApp6299 {
-public:
-    int Get_4219E0();
-    unsigned char Get_5BB140();
-};
-extern TApp6299* g_app6299_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 
 class TIntList6299 {
 public:
@@ -547,7 +542,7 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
             int n = (total - dead) / 2;
             if (n < 0) n = 0;
             if (n > humans) n = humans;
-            if (g_app6299_6645C4->Get_5BB140() == 1) n = 0;
+            if (g_game_6645c4->Get_5BB140() == 1) n = 0;
             if (humans >= n && humans > 0) {
                 TIntList6299 list;
                 for (i = 1; i < w->numPlayers_48; i++) {
@@ -557,7 +552,7 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
                     }
                 }
                 int amount = 2000;
-                switch (g_app6299_6645C4->Get_4219E0()) {
+                switch (g_game_6645c4->Get9BE_4219E0()) {
                 case 0: amount = rand_5FCA45() % 500 + 1400; break;
                 case 1: amount = rand_5FCA45() % 400 + 1000; break;
                 case 2: amount = rand_5FCA45() % 300 + 700; break;

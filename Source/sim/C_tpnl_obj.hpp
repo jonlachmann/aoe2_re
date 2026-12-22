@@ -321,17 +321,6 @@ public:
 };
 class O5AADPe { public: char pad_0[0x84]; O5AADPc* f84; };
 class O5AADWs { public: char pad_0[0x48]; short w48; char pad_4a[2]; O5AADPe** f4c; };
-class O5AADG {
-public:
-    char pad_0[0x1d8];
-    int f1d8; // 0x1d8
-    int f1dc; // 0x1dc
-    char pad_1e0[0x23c];
-    O5AADWs* f41c; // 0x41c
-    char pad_420[0x1078];
-    int f1498; // 0x1498
-    int Player_422210(int i);
-};
 class TRIBE_Panel_Object;
 class O5AADScr {
 public:
@@ -527,6 +516,5 @@ public:
     int Lookup_524320();
 };
 #ifndef MATCHED_NATIVE
-extern O5AADG* g_O5AAD_6645C4;   // 0x6645C4
 extern int g_O5AAD_772210;       // 0x772210
 #endif

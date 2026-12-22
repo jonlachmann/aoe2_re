@@ -37,8 +37,6 @@ struct S4654F0Rec {
 #include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
-class TRIBE_Game;
-extern TRIBE_Game* g_game_6645c4;
 
 // 0x465630 — split `n` into a near-square grid: *cols from floor(sqrt(n)),
 // *rows = ceil(n / cols), then shrink cols while cols > rows / 2.

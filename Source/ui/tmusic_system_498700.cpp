@@ -20,15 +20,6 @@
 // +0x1D4 object, builds the +0x00 music path for the mode, then opens it
 // through 0x4988E0.
 #include "ui/C_cluster_4BDE90.hpp"
-class T498700App {
-public:
-    char pad_00[0x24];
-    char* field_24;               // +0x24 config base
-    char pad_28[0x1d4 - 0x28];
-    TRegistry* field_1d4;           // +0x1D4 registry object
-    char pad_1d8[0x210 - 0x1d8];
-    char field_210[4];            // +0x210 install directory
-};
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 MATCH_FUNC(0x498700)
@@ -63,24 +54,24 @@ TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int
     field_3f4 = 0;
     lookup_key_258 = -1;
     name_129 = 0;
-    ((T498700App*)g_game_6645c4)->field_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C);
+    g_game_6645c4->registry_1D4->ReadString_4BE010(0, g_str_cdpath_64D83C);
     switch ((unsigned char)mode_104) {
     case 1:
         break;
     case 2:
         sub_5FCE14(pad_00, g_str_s_s_midi_653314, g_game_6645c4->installDir_210,
-                   ((T498700App*)g_game_6645c4)->field_24 + 0xf4e);
+                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0xf4e);
         break;
     case 3:
         sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
-                   ((T498700App*)g_game_6645c4)->field_24 + 0x1362);
+                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0x1362);
         break;
     case 4:
         sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
-                   ((T498700App*)g_game_6645c4)->field_24 + 0x1362);
+                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0x1362);
         break;
     default:
-        sub_5FCE14(pad_00, ((T498700App*)g_game_6645c4)->field_24 + 0xf4e);
+        sub_5FCE14(pad_00, ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0xf4e);
         break;
     }
     Open_4988E0();

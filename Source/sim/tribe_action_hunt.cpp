@@ -447,8 +447,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 // after case 4's Vat(4); SP5 keeps the copies and puts it after case 7's
 // Vat(8). Tried return-0 arms instead of break (worse, 1939).
 #ifndef MATCHED_NATIVE
-class TRIBE_Game;
-extern TRIBE_Game* g_game_6645c4;
+#include "sim/C_vt62C1E0.hpp"
 #define T543ED0_P4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
 class T543ED0Unit;

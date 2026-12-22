@@ -1874,7 +1874,6 @@ extern int g_65e578;
 // (x, y) clamped to the map: start, end, delta, distance, elapsed = 0.
 extern "C" double __cdecl sqrt(double v);
 
-extern TRIBE_Game* g_game_6645c4;
 
 // Local thiscall view for the +0x84 score subobject's 0x5D03A0 clear.
 #include "types/engine-late/C_cluster_5D03A0.h"

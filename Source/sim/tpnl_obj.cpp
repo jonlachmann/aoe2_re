@@ -11,8 +11,6 @@
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
-#ifndef MATCHED_NATIVE
-#endif
 
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
@@ -279,13 +277,7 @@ public:
     void Order_58E5E0(O5AADObj** objs, int n, float x, float y, char kind, int target);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5AB8B0World
-struct T5AB8B0Game {
-    char pad_00[0x1d8];
-    int f1d8;                     // +0x1D8 game mode
-    char pad_1dc[0x41c - 0x1dc];
-    RGE_Game_World* world_41c;      // +0x41C
-};
-extern T5AB8B0Game* g_5AB8B0_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 #endif
 // logic-check 2026-12-17: +0x28 immediate flag is false positive; both loops
 // run 0x28 iterations (original stores 0x28 to stack counter, ours mov ebp,0x28).
@@ -483,7 +475,7 @@ void TRIBE_Panel_Object::SetObj_5A78A0(O5AADObj* o)
     else
         id_858 = -1;
     mode_864 = 1;
-    if (g_O5AAD_6645C4->f1d8 != 7) {
+    if (g_game_6645c4->gameMode_1D8 != 7) {
         int y = ((O5AADScr*)parent_40)->f12dc;
         int x = ((O5AADScr*)parent_40)->f12d8;
         if (Contains_CC(x, y))
@@ -1070,10 +1062,10 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
         short y = y_10 - 1;
         int off = 0;
         for (int i = 1; i < 9; i++) {
-            int p = g_O5AAD_6645C4->Player_422210(i);
-            if (p <= 0 || p >= g_O5AAD_6645C4->f41c->w48)
+            int p = g_game_6645c4->Get_422210(i);
+            if (p <= 0 || p >= g_game_6645c4->world_41C->player_count_48)
                 continue;
-            T5A9040Plr* pl = (T5A9040Plr*)g_O5AAD_6645C4->f41c->f4c[p];
+            T5A9040Plr* pl = (T5A9040Plr*)((O5AADWs*)g_game_6645c4->world_41C)->f4c[p];
             unsigned long color;
             switch (pl->f158->index_4) {
             case 0: color = 0xff0000; break;
@@ -1790,9 +1782,9 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
 
     if (mode_864 == 2) {
         for (int i = 1; i < 9; i++) {
-            int p = g_O5AAD_6645C4->Player_422210(i);
+            int p = g_game_6645c4->Get_422210(i);
             O5AADWs* ws;
-            if (p > 0 && f92c[p] != (ws = g_O5AAD_6645C4->f41c, ws->f4c[p]->f84->Get_4A2060())) {
+            if (p > 0 && f92c[p] != (ws = ((O5AADWs*)g_game_6645c4->world_41C), ws->f4c[p]->f84->Get_4A2060())) {
                 if (!need_redraw_38)
                     SetRedraw_20(1);
                 Refresh_5AB490();
@@ -1894,7 +1886,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
     if (!a) {
         O5AADObj* o = obj_854;
         TRIBE_Master_Building_Object* t = o->master_08;
-        if (t->type_04 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
+        if (t->type_04 >= 0x1e && g_game_6645c4->field_1DC == 0x14 && g_game_6645c4->debugInfo_1498) {
             if (o->facet_35 != facet_90a || t->outline_x_b8 != f90c)
                 a = 1;
         }
@@ -1958,7 +1950,7 @@ tail:
     if (!need_redraw_38)
         SetRedraw_20(1);
     Refresh_5AB490();
-    if (g_O5AAD_6645C4->f1d8 != 7 && Contains_CC(((O5AADScr*)parent_40)->f12d8, ((O5AADScr*)parent_40)->f12dc))
+    if (g_game_6645c4->gameMode_1D8 != 7 && Contains_CC(((O5AADScr*)parent_40)->f12d8, ((O5AADScr*)parent_40)->f12dc))
         ((O5AADScr*)parent_40)->Redraw_4E00D0();
     if (b)
         ((O5AADScr*)parent_40)->v_0c4(this, 1, 0, 0);
@@ -1978,9 +1970,9 @@ void TRIBE_Panel_Object::Refresh_5AB490()
 #ifndef MATCHED_NATIVE
     if (mode_864 == 2) {
         for (int i = 1; i < 9; i++) {
-            int p = g_O5AAD_6645C4->Player_422210(i);
-            if (p > 0 && p < g_O5AAD_6645C4->f41c->w48)
-                f92c[p] = g_O5AAD_6645C4->f41c->f4c[p]->f84->Get_4A2060();
+            int p = g_game_6645c4->Get_422210(i);
+            if (p > 0 && p < g_game_6645c4->world_41C->player_count_48)
+                f92c[p] = ((O5AADWs*)g_game_6645c4->world_41C)->f4c[p]->f84->Get_4A2060();
         }
         return;
     }
@@ -2089,8 +2081,8 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     Hook_4A1CD0();
-    T5AB8B0Game* g = g_5AB8B0_6645C4;
-    int mode = g->f1d8;
+    TRIBE_Game* g = g_game_6645c4;
+    int mode = g->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7)
         return 1;
     if (pressed_82c == -1)
@@ -2107,18 +2099,18 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
         else if (a3)
             kind = 5;
         else kind = a4 ? 4 : 3;
-        ((T5AB8B0Cmd*)g->world_41c->sim_68)->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
+        ((T5AB8B0Cmd*)g->world_41C->sim_68)->Order_58E5E0(&obj_854, 1, -1.0f, -1.0f, kind, rec[pressed_82c].f24);
         break;
     }
     case -2: {
-        O5AADObj* o = ((O5AADObj*)g->world_41c->GetObject_5EA420(rec[Pressed_5AB8B0(this)].f24));
+        O5AADObj* o = ((O5AADObj*)g->world_41C->GetObject_5EA420(rec[Pressed_5AB8B0(this)].f24));
         if (!o)
             break;
         int i;
         if (a4 && a3) {
             for (i = 0; i < 0x28; i++) {
                 if (rec[i].b28 && rec[i].f20 == -2) {
-                    O5AADObj* p = ((O5AADObj*)g_5AB8B0_6645C4->world_41c->GetObject_5EA420(rec[i].f24));
+                    O5AADObj* p = ((O5AADObj*)g_game_6645c4->world_41C->GetObject_5EA420(rec[i].f24));
                     if (p && (o->master_08->id_10 == p->master_08->id_10 || (o->master_08->interface_kind_97 == 3 && p->master_08->interface_kind_97 == 3)))
                         player_850->Select_4AD860(p);
                 }
@@ -2128,7 +2120,7 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
         else if (a4) {
             for (i = 0; i < 0x28; i++) {
                 if (rec[i].b28 && rec[i].f20 == -2) {
-                    O5AADObj* p = ((O5AADObj*)g_5AB8B0_6645C4->world_41c->GetObject_5EA420(rec[i].f24));
+                    O5AADObj* p = ((O5AADObj*)g_game_6645c4->world_41C->GetObject_5EA420(rec[i].f24));
                     if (p && o->master_08->id_10 != p->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || p->master_08->interface_kind_97 != 3))
                         player_850->Select_4AD860(p);
                 }

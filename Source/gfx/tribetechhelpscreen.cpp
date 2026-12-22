@@ -298,8 +298,6 @@ extern "C" void __cdecl sub_619860(int a1);
 // close2: `h - 2` written in both calls (37), an `hh = h - 2` local (16),
 // `h = h - 2`, h declared before w / x0 / y / after the check (16..34): the
 // load still folds into the post-check sub whenever h has one use.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x459400 — mouse-edge scrolling (option +0x8C0 of the app's +0x24 config):
 // while this window is in front, this screen holds the mouse (or nobody does),
@@ -496,8 +494,6 @@ extern int g_66d4b8;
 #include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
-class TRIBE_Game;
-extern TRIBE_Game* g_game_6645c4;
 
 struct TPalFix446D50 {
     int index;
