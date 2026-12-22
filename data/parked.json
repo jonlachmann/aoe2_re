@@ -496,7 +496,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x56E5E0": {
-  "file": "Source/sim/C_vt629B74.cpp",
+  "file": "Source/sim/tribestrategyaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "one lea vs in-place add ecx in the inlined Grow; 4+ sessions",

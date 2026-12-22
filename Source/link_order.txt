@@ -238,7 +238,7 @@ TU230  55AE40-56A880  low     Source/sim/C_cluster_55FA40.cpp(114), Source/sim/C
 TU231  56A880-56C410  low     Source/sim/tribemaindecisionaimodule.cpp  [inferred: core vt:0x6299CC TribeMainDecisionAIModule]
 TU232  56C410-56C630  low     Source/sim/triberesourceaimodule.cpp  [inferred: core vt:0x629AB0 TribeResourceAIModule]
 TU233  56C630-56DEA0  low     Source/sim/tu_56C630.cpp  [placeholder]
-TU234  56DEA0-56F9C0  medium  Source/sim/C_vt629B74.cpp(12), Source/sim/C_cluster_55FA40.cpp(1)  [current]
+TU234  56DEA0-56F9C0  medium  Source/sim/tribestrategyaimodule.cpp  [inferred: core vt:0x629B74 TribeStrategyAIModule]
 TU235  56F9C0-571760  low     Source/sim/tacticalaigroup.cpp  [inferred: core vt:0x629C38 TacticalAIGroup]
 TU236  571760-5795F0  low     Source/sim/C_vt629C5C.cpp(42), Source/app/C_vt61CE24.cpp(1), Source/sim/C_cluster_5795E0.cpp(1)  [current]
 TU237  5795F0-580B60  low     Source/sim/C_vt629C5C.cpp(47), Source/sim/C_cluster_580060.cpp(12), Source/sim/C_vt62B5A0.cpp(3), Source/sim/C_cluster_580920.cpp(1)  [current]

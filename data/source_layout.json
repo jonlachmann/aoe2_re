@@ -13065,7 +13065,9 @@
    "0x56F3B0",
    "0x56F470",
    "0x56F940"
-  ]
+  ],
+  "path": "Source/sim/tribestrategyaimodule.cpp",
+  "path_name": "inferred: core vt:0x629B74 TribeStrategyAIModule"
  },
  "TU235": {
   "kind": "game",

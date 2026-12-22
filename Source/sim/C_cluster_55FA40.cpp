@@ -4274,7 +4274,6 @@ int C_cluster_55FA40::Clamp_564E20(int* pt)
     return r;
 }
 
-
 MATCH_FUNC(0x564E80)
 int C_cluster_55FA40::Scale_564E80(int n)
 {
@@ -6500,13 +6499,4 @@ char C_cluster_55FA40::Crowded_56A720(int id)
         }
     }
     return 0;
-}
-
-// 0x56F940 — List55FA40: element i, growing the storage to fit it.
-MATCH_FUNC(0x56F940)
-int* List55FA40::At_56F940(int i)
-{
-    if (i > cap - 1)
-        Grow(i + 1);
-    return &data[i];
 }
