@@ -782,7 +782,9 @@
    "0x40A450",
    "0x40A460",
    "0x40A470"
-  ]
+  ],
+  "path": "Source/app/tu_40A190.cpp",
+  "path_name": "placeholder"
  },
  "TU017": {
   "kind": "game",
