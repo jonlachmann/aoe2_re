@@ -906,7 +906,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
         if (b && Own579AF0(b)->id_9c == player_f4->info_f0->id_9c && Act579AF0(b)) {
             RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(Act579AF0(b)->Target_412C00());
             if (t)
-                player_f4->info_f0->clock_8c->cmd_68->Send106_58E080(t);
+                player_f4->info_f0->clock_8c->cmd_68->SendDelete_58E080(t);
         }
         return;
     }

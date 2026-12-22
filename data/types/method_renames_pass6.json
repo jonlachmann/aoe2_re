@@ -1864,5 +1864,647 @@
 "name": "Get_48F970",
 "new": "GetId_48F970",
 "why": "view of RGE_Action_Object: same slot/body (Get_48F970)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do04_58ACE0",
+"new": "DoCreate_58ACE0",
+"why": "command 4: player Make_4AD4F0 (create an object at x, y)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do004_58ACE0",
+"new": "DoCreate_58ACE0",
+"why": "dispatch view of TRIBE_Command::Do04_58ACE0: command 4: player Make_4AD4F0 (create an object at x, y)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do64_58AD40",
+"new": "DoTrain_58AD40",
+"why": "command 100: SubCosts, AddCarried_530AD0(unit, 1) at its train location building"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do100_58AD40",
+"new": "DoTrain_58AD40",
+"why": "dispatch view of TRIBE_Command::Do64_58AD40: command 100: SubCosts, AddCarried_530AD0(unit, 1) at its train location building"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do65_58AEC0",
+"new": "DoResearch_58AEC0",
+"why": "command 101: SubCosts(tech, 1), building research (tech row w30 = the building id), AI order 0x26C"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do101_58AEC0",
+"new": "DoResearch_58AEC0",
+"why": "dispatch view of TRIBE_Command::Do65_58AEC0: command 101: SubCosts(tech, 1), building research (tech row w30 = the building id), AI order 0x26C"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do66_58B050",
+"new": "DoBuild_58B050",
+"why": "command 102: SubCosts, places a building foundation for the builders"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do102_58B050",
+"new": "DoBuild_58B050",
+"why": "dispatch view of TRIBE_Command::Do66_58B050: command 102: SubCosts, places a building foundation for the builders"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do67_58BA90",
+"new": "DoGame_58BA90",
+"why": "command 103: game sub-commands (0 stance, 1 speed, 2 attribute, 6 cheat, 8 sync error save, 10 spies, 11 AI parameters)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do103_58BA90",
+"new": "DoGame_58BA90",
+"why": "dispatch view of TRIBE_Command::Do67_58BA90: command 103: game sub-commands (0 stance, 1 speed, 2 attribute, 6 cheat, 8 sync error save, 10 spies, 11 AI parameters)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do105_58B360",
+"new": "DoWall_58B360",
+"why": "command 105: build a line of walls (header note)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do105_58B360",
+"new": "DoWall_58B360",
+"why": "dispatch view of TRIBE_Command::Do105_58B360: command 105: build a line of walls (header note)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do104_58BA00",
+"new": "DoExplore_58BA00",
+"why": "command 104: units OrderExplore_1A4 at (x, y)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do104_58BA00",
+"new": "DoExplore_58BA00",
+"why": "dispatch view of TRIBE_Command::Do104_58BA00: command 104: units OrderExplore_1A4 at (x, y)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do106_58BE60",
+"new": "DoDelete_58BE60",
+"why": "command 106: the owner's creatable or building +0x358 (Delete: TRIBE body 0x533FC0 zeroes its hp)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do106_58BE60",
+"new": "DoDelete_58BE60",
+"why": "dispatch view of TRIBE_Command::Do106_58BE60: command 106: the owner's creatable or building +0x358 (Delete: TRIBE body 0x533FC0 zeroes its hp)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do107_58BEA0",
+"new": "DoAttackGround_58BEA0",
+"why": "command 107: siege ids (0x118, 0x226, 0x24C, 0x1A4, 0x24, class 0x36, 0xEC) MoveTo_174 at a point"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do107_58BEA0",
+"new": "DoAttackGround_58BEA0",
+"why": "dispatch view of TRIBE_Command::Do107_58BEA0: command 107: siege ids (0x118, 0x226, 0x24C, 0x1A4, 0x24, class 0x36, 0xEC) MoveTo_174 at a point"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do110_58C330",
+"new": "DoRepair_58C330",
+"why": "command 110: units Repair_536CE0 the target"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do110_58C330",
+"new": "DoRepair_58C330",
+"why": "dispatch view of TRIBE_Command::Do110_58C330: command 110: units Repair_536CE0 the target"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do111_58CC30",
+"new": "DoUnload_58CC30",
+"why": "command 111: buildings release their garrison (modes 4 / 6 toward a target)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do111_58CC30",
+"new": "DoUnload_58CC30",
+"why": "dispatch view of TRIBE_Command::Do111_58CC30: command 111: buildings release their garrison (modes 4 / 6 toward a target)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do114_58CF80",
+"new": "DoToggleGate_58CF80",
+"why": "command 114: SetLocked_2DC(!IsLocked_2D8()) and the lock / unlock sound"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do114_58CF80",
+"new": "DoToggleGate_58CF80",
+"why": "dispatch view of TRIBE_Command::Do114_58CF80: command 114: SetLocked_2DC(!IsLocked_2D8()) and the lock / unlock sound"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do115_58D040",
+"new": "DoFlare_58D040",
+"why": "command 115: flare object 0x112 for the flagged players, sound 0x18"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do115_58D040",
+"new": "DoFlare_58D040",
+"why": "dispatch view of TRIBE_Command::Do115_58D040: command 115: flare object 0x112 for the flagged players, sound 0x18"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do116_58C3C0",
+"new": "DoWork_58C3C0",
+"why": "command 116: units Work_536E80 on the target"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do116_58C3C0",
+"new": "DoWork_58C3C0",
+"why": "dispatch view of TRIBE_Command::Do116_58C3C0: command 116: units Work_536E80 on the target"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do119_58CBB0",
+"new": "DoQueue_58CBB0",
+"why": "command 119: AddCarried_530AD0 / DropCarried_530CA0 the unit count at its train location building"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do119_58CBB0",
+"new": "DoQueue_58CBB0",
+"why": "dispatch view of TRIBE_Command::Do119_58CBB0: command 119: AddCarried_530AD0 / DropCarried_530CA0 the unit count at its train location building"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do120_58D160",
+"new": "DoGatherPoint_58D160",
+"why": "command 120: sets the buildings' gather (rally) point"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do120_58D160",
+"new": "DoGatherPoint_58D160",
+"why": "dispatch view of TRIBE_Command::Do120_58D160: command 120: sets the buildings' gather (rally) point"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do122_58D3C0",
+"new": "DoSell_58D3C0",
+"why": "command 122: player Sell_5A4B70"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do122_58D3C0",
+"new": "DoSell_58D3C0",
+"why": "dispatch view of TRIBE_Command::Do122_58D3C0: command 122: player Sell_5A4B70"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do123_58D400",
+"new": "DoBuy_58D400",
+"why": "command 123: player Buy_5A4C50"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do123_58D400",
+"new": "DoBuy_58D400",
+"why": "dispatch view of TRIBE_Command::Do123_58D400: command 123: player Buy_5A4C50"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do124_58D440",
+"new": "DoOffMapTrade_58D440",
+"why": "command 124: sets the unit's off-map trade action 0x83 target (M_5A5840)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do124_58D440",
+"new": "DoOffMapTrade_58D440",
+"why": "dispatch view of TRIBE_Command::Do124_58D440: command 124: sets the unit's off-map trade action 0x83 target (M_5A5840)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do125_58D470",
+"new": "DoTransform_58D470",
+"why": "command 125: units Transform_537CD0"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do125_58D470",
+"new": "DoTransform_58D470",
+"why": "dispatch view of TRIBE_Command::Do125_58D470: command 125: units Transform_537CD0"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do126_58D4E0",
+"new": "DoDropRelic_58D4E0",
+"why": "command 126: a relic (class 0x2B) placed beside the monastery"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do126_58D4E0",
+"new": "DoDropRelic_58D4E0",
+"why": "dispatch view of TRIBE_Command::Do126_58D4E0: command 126: a relic (class 0x2B) placed beside the monastery"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do127_58D850",
+"new": "DoTownBell_58D850",
+"why": "command 127: player TownBell_5A38C0 / AllClear_5A3C10"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do127_58D850",
+"new": "DoTownBell_58D850",
+"why": "dispatch view of TRIBE_Command::Do127_58D850: command 127: player TownBell_5A38C0 / AllClear_5A3C10"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Do128_58D8B0",
+"new": "DoBackToWork_58D8B0",
+"why": "command 128: player Unload_5A3E70 (villagers leave the building)"
+},
+{
+"cls": "T58AAA0Vt",
+"name": "Do128_58D8B0",
+"new": "DoBackToWork_58D8B0",
+"why": "dispatch view of TRIBE_Command::Do128_58D8B0: command 128: player Unload_5A3E70 (villagers leave the building)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send100_58D8D0",
+"new": "SendTrain_58D8D0",
+"why": "builds command 100"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send101_58D950",
+"new": "SendResearch_58D950",
+"why": "builds command 101"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send101_58D9D0",
+"new": "SendResearch_58D9D0",
+"why": "builds command 101"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send102_58DB40",
+"new": "SendBuild_58DB40",
+"why": "builds command 102"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send102_58DA50",
+"new": "SendBuild_58DA50",
+"why": "builds command 102"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send105_58DBF0",
+"new": "SendWall_58DBF0",
+"why": "builds command 105"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send105_58DD40",
+"new": "SendWall_58DD40",
+"why": "builds command 105"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send103Sub10_58DFD0",
+"new": "SendSpies_58DFD0",
+"why": "command 103 sub-command 10 (spies: cost 3 and Reveal_5A3F60)"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send106_58E080",
+"new": "SendDelete_58E080",
+"why": "builds command 106"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send107_58E0E0",
+"new": "SendAttackGround_58E0E0",
+"why": "builds command 107"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send110_58E330",
+"new": "SendRepair_58E330",
+"why": "builds command 110"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send116_58E3E0",
+"new": "SendWork_58E3E0",
+"why": "builds command 116"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send111_58E5E0",
+"new": "SendUnload_58E5E0",
+"why": "builds command 111"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send111_58E5E0_alias",
+"new": "SendUnload_58E5E0_alias",
+"why": "float-argument alias of 0x58E5E0"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send114_58E6A0",
+"new": "SendToggleGate_58E6A0",
+"why": "builds command 114"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send115_58E700",
+"new": "SendFlare_58E700",
+"why": "builds command 115"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send115_58E700_alias",
+"new": "SendFlare_58E700_alias",
+"why": "alias of 0x58E700"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send120_58E7D0",
+"new": "SendGatherPoint_58E7D0",
+"why": "builds command 120"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send120_58E7D0_alias",
+"new": "SendGatherPoint_58E7D0_alias",
+"why": "float-argument alias of 0x58E7D0"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send122_58E910",
+"new": "SendSell_58E910",
+"why": "builds command 122"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send123_58E950",
+"new": "SendBuy_58E950",
+"why": "builds command 123"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send127_58E9D0",
+"new": "SendTownBell_58E9D0",
+"why": "builds command 127"
+},
+{
+"cls": "TRIBE_Command",
+"name": "Send128_58EA20",
+"new": "SendBackToWork_58EA20",
+"why": "builds command 128"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send100_58D8D0",
+"new": "SendTrain_58D8D0",
+"why": "view of TRIBE_Command: same slot/body (Send100_58D8D0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send101_58D950",
+"new": "SendResearch_58D950",
+"why": "view of TRIBE_Command: same slot/body (Send101_58D950)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send101_58D9D0",
+"new": "SendResearch_58D9D0",
+"why": "view of TRIBE_Command: same slot/body (Send101_58D9D0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send102_58DB40",
+"new": "SendBuild_58DB40",
+"why": "view of TRIBE_Command: same slot/body (Send102_58DB40)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send102_58DA50",
+"new": "SendBuild_58DA50",
+"why": "view of TRIBE_Command: same slot/body (Send102_58DA50)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send105_58DBF0",
+"new": "SendWall_58DBF0",
+"why": "view of TRIBE_Command: same slot/body (Send105_58DBF0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send105_58DD40",
+"new": "SendWall_58DD40",
+"why": "view of TRIBE_Command: same slot/body (Send105_58DD40)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send103Sub10_58DFD0",
+"new": "SendSpies_58DFD0",
+"why": "view of TRIBE_Command: same slot/body (Send103Sub10_58DFD0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send106_58E080",
+"new": "SendDelete_58E080",
+"why": "view of TRIBE_Command: same slot/body (Send106_58E080)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send107_58E0E0",
+"new": "SendAttackGround_58E0E0",
+"why": "view of TRIBE_Command: same slot/body (Send107_58E0E0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send110_58E330",
+"new": "SendRepair_58E330",
+"why": "view of TRIBE_Command: same slot/body (Send110_58E330)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send116_58E3E0",
+"new": "SendWork_58E3E0",
+"why": "view of TRIBE_Command: same slot/body (Send116_58E3E0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send111_58E5E0",
+"new": "SendUnload_58E5E0",
+"why": "view of TRIBE_Command: same slot/body (Send111_58E5E0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send122_58E910",
+"new": "SendSell_58E910",
+"why": "view of TRIBE_Command: same slot/body (Send122_58E910)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send123_58E950",
+"new": "SendBuy_58E950",
+"why": "view of TRIBE_Command: same slot/body (Send123_58E950)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send127_58E9D0",
+"new": "SendTownBell_58E9D0",
+"why": "view of TRIBE_Command: same slot/body (Send127_58E9D0)"
+},
+{
+"cls": "C_cluster_43D450",
+"name": "Send128_58EA20",
+"new": "SendBackToWork_58EA20",
+"why": "view of TRIBE_Command: same slot/body (Send128_58EA20)"
+},
+{
+"cls": "T629C5CCmd",
+"name": "Send106_58E080",
+"new": "SendDelete_58E080",
+"why": "view of TRIBE_Command: same slot/body (Send106_58E080)"
+},
+{
+"cls": "TB5World68",
+"name": "Send100_58D8D0",
+"new": "SendTrain_58D8D0",
+"why": "view of TRIBE_Command: same slot/body (Send100_58D8D0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send101_58D950",
+"new": "SendResearch_58D950",
+"why": "view of TRIBE_Command: same slot/body (Send101_58D950)"
+},
+{
+"cls": "TB5World68",
+"name": "Send101_58D9D0",
+"new": "SendResearch_58D9D0",
+"why": "view of TRIBE_Command: same slot/body (Send101_58D9D0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send102_58DB40",
+"new": "SendBuild_58DB40",
+"why": "view of TRIBE_Command: same slot/body (Send102_58DB40)"
+},
+{
+"cls": "TB5World68",
+"name": "Send102_58DA50",
+"new": "SendBuild_58DA50",
+"why": "view of TRIBE_Command: same slot/body (Send102_58DA50)"
+},
+{
+"cls": "TB5World68",
+"name": "Send105_58DBF0",
+"new": "SendWall_58DBF0",
+"why": "view of TRIBE_Command: same slot/body (Send105_58DBF0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send105_58DD40",
+"new": "SendWall_58DD40",
+"why": "view of TRIBE_Command: same slot/body (Send105_58DD40)"
+},
+{
+"cls": "TB5World68",
+"name": "Send103Sub10_58DFD0",
+"new": "SendSpies_58DFD0",
+"why": "view of TRIBE_Command: same slot/body (Send103Sub10_58DFD0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send106_58E080",
+"new": "SendDelete_58E080",
+"why": "view of TRIBE_Command: same slot/body (Send106_58E080)"
+},
+{
+"cls": "TB5World68",
+"name": "Send107_58E0E0",
+"new": "SendAttackGround_58E0E0",
+"why": "view of TRIBE_Command: same slot/body (Send107_58E0E0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send110_58E330",
+"new": "SendRepair_58E330",
+"why": "view of TRIBE_Command: same slot/body (Send110_58E330)"
+},
+{
+"cls": "TB5World68",
+"name": "Send116_58E3E0",
+"new": "SendWork_58E3E0",
+"why": "view of TRIBE_Command: same slot/body (Send116_58E3E0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send111_58E5E0",
+"new": "SendUnload_58E5E0",
+"why": "view of TRIBE_Command: same slot/body (Send111_58E5E0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send122_58E910",
+"new": "SendSell_58E910",
+"why": "view of TRIBE_Command: same slot/body (Send122_58E910)"
+},
+{
+"cls": "TB5World68",
+"name": "Send123_58E950",
+"new": "SendBuy_58E950",
+"why": "view of TRIBE_Command: same slot/body (Send123_58E950)"
+},
+{
+"cls": "TB5World68",
+"name": "Send127_58E9D0",
+"new": "SendTownBell_58E9D0",
+"why": "view of TRIBE_Command: same slot/body (Send127_58E9D0)"
+},
+{
+"cls": "TB5World68",
+"name": "Send128_58EA20",
+"new": "SendBackToWork_58EA20",
+"why": "view of TRIBE_Command: same slot/body (Send128_58EA20)"
+},
+{
+"cls": "G7840Cmd",
+"name": "Send111_58E5E0",
+"new": "SendUnload_58E5E0",
+"why": "view of TRIBE_Command: same slot/body (Send111_58E5E0)"
+},
+{
+"cls": "G7840Cmd",
+"name": "Send115_58E700",
+"new": "SendFlare_58E700",
+"why": "view of TRIBE_Command: same slot/body (Send115_58E700)"
+},
+{
+"cls": "G7840Cmd",
+"name": "Send120_58E7D0",
+"new": "SendGatherPoint_58E7D0",
+"why": "view of TRIBE_Command: same slot/body (Send120_58E7D0)"
 }
 ]

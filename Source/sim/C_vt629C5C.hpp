@@ -24,7 +24,7 @@ class T629C5CCmd {
 public:
     void Order_58E4A0(RGE_Action_Object** objs, int n, int kind, int a, RGE_Action_Object* target, float x, float y, int b);
     void Order_58E5E0(RGE_Action_Object** objs, int n, float x, float y, int kind, int target);
-    void Send106_58E080(RGE_Action_Object* o);
+    void SendDelete_58E080(RGE_Action_Object* o);
     // Base command object (game/C_vt61E8A0) senders, as 0x570BF0 calls them.
     void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float x, float y);
     void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);

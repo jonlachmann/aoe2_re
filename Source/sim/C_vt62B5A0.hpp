@@ -167,29 +167,29 @@ class C_objlists;                 // per-player visible-object lists (engine-lat
 #include "ui/C_vt622368.hpp"   // folded: TB5Player
 class TB5World68 {
 public:
-    void Send100_58D8D0(int id, int a2, int a1, int a3);
-    void Send102_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void SendTrain_58D8D0(int id, int a2, int a1, int a3);
+    void SendBuild_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
     void Cmd02_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
-    void Send103Sub10_58DFD0(short id);
+    void SendSpies_58DFD0(short id);
     void SendAddAttribute_43D9A0(int id, int p, float v);
-    void Send101_58D9D0(int id, int a2, int a1, int a3);
+    void SendResearch_58D9D0(int id, int a2, int a1, int a3);
     void SendStance_58DE90(short id, short a1, short a2);
-    void Send105_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
-    void Send101_58D950(TB5Obj* o, int a);
-    void Send106_58E080(TB5Obj* o);
-    void Send107_58E0E0(TB5Obj** objs, short n, int a, int b);
+    void SendWall_58DD40(int id, void* obj, int n, int a2, int a3, int a4, int a5, int a6, int a7);
+    void SendResearch_58D950(TB5Obj* o, int a);
+    void SendDelete_58E080(TB5Obj* o);
+    void SendAttackGround_58E0E0(TB5Obj** objs, short n, int a, int b);
     void Send109_58E230(TB5Obj** objs, short n, int a);
     void Send109_58E2E0(int a, int player, int b);
-    void Send110_58E330(TB5Obj** objs, short n, TB5Obj* o);
-    void Send116_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
-    void Send102_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
-    void Send105_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
+    void SendRepair_58E330(TB5Obj** objs, short n, TB5Obj* o);
+    void SendWork_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
+    void SendBuild_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
+    void SendWall_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
     void SendUnitOrder_58E4A0(TB5Obj** objs, short n, int a, int b, int c, float x, float y, int d);
-    void Send111_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
-    void Send122_58E910(char player, unsigned char a, int obj);
-    void Send123_58E950(char player, unsigned char a, int obj);
-    void Send127_58E9D0(TB5Obj* o, char c);
-    void Send128_58EA20(TB5Obj* o);
+    void SendUnload_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
+    void SendSell_58E910(char player, unsigned char a, int obj);
+    void SendBuy_58E950(char player, unsigned char a, int obj);
+    void SendTownBell_58E9D0(TB5Obj* o, char c);
+    void SendBackToWork_58EA20(TB5Obj* o);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 // The +0x44-byte tech-record write view used by the output-table setters is

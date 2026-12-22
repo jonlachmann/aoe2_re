@@ -858,14 +858,14 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         int r = 0;
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 3, -1, -1, 0, 0)) {
             ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
-            ((TRIBE_Command*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
         }
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
             ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
-            ((TRIBE_Command*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
@@ -878,7 +878,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             return 0;
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
             ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
-            ((TRIBE_Command*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
         }
@@ -911,10 +911,10 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             int cnt;
             if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&sel, &cnt, -1, -1, -1, -1, mode == 0x83, 0)) {
                 if (mode == 0x83)
-                    ((TRIBE_Command*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((TRIBE_Command*)world_f8->sim_68)->SendUnload_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 1, g_game_6645c4->field_1E0);
                 else
-                    ((TRIBE_Command*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((TRIBE_Command*)world_f8->sim_68)->SendUnload_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 0, -1);
             } else
                 g_game_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -936,7 +936,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             case 0x86: kind = 5; break;
             case 0x87: kind = 6; break;
             }
-            ((TRIBE_Command*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
+            ((TRIBE_Command*)world_f8->sim_68)->SendUnload_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
                 (float)col + 0.5f, (float)row + 0.5f, kind, g_game_6645c4->field_1E0);
         } else
             g_game_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -946,7 +946,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
     case 0x88: {
         ((RGE_Diamond_Map*)this)->Hook_4A1CD0();
         if (((RGE_Diamond_Map*)this)->Pick_445560(a1, a2, &col, &row, &tile))
-            ((TRIBE_Command*)world_f8->sim_68)->Send115_58E700_alias((short)player_fc->team_9c,
+            ((TRIBE_Command*)world_f8->sim_68)->SendFlare_58E700_alias((short)player_fc->team_9c,
                 (unsigned char)g_comm_handler_664520->GetMe_42D470(), -1, (float)col + 0.5f, (float)row + 0.5f);
         else
             g_game_6645c4->PlaySound_4222C0(3, 0, 0);

@@ -109,9 +109,9 @@ extern void sub_5DEFD0();
 class G7840Cmd {                  // world +0x68 command issuer
 public:
     void SendUnitOrder_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
-    void Send111_58E5E0(void** objs, short n, float x, float y, char c, int d);
-    void Send115_58E700(short player, unsigned char snd, int id, float x, float y);
-    void Send120_58E7D0(void** objs, short n, int id, float x, float y);
+    void SendUnload_58E5E0(void** objs, short n, float x, float y, char c, int d);
+    void SendFlare_58E700(short player, unsigned char snd, int id, float x, float y);
+    void SendGatherPoint_58E7D0(void** objs, short n, int id, float x, float y);
 };
 // local view kept: C_cluster_524360 declares 0x5247B0's z as int and 0x5247E0
 // as a stdcall free function; the main view calls both as thiscall members.
@@ -905,10 +905,10 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 int n;
                 if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, -1, -1, -1, -1, scr == 0x83, 0)) {
                     if (scr == 0x83)
-                        ((G7840Cmd*)map_108->sim_68)->Send111_58E5E0((void**)objs, n, pick.x, pick.y, 1,
+                        ((G7840Cmd*)map_108->sim_68)->SendUnload_58E5E0((void**)objs, n, pick.x, pick.y, 1,
                                                   g_game_6645c4->field_1E0);
                     else
-                        ((G7840Cmd*)map_108->sim_68)->Send111_58E5E0((void**)objs, n, pick.x, pick.y, 0, -1);
+                        ((G7840Cmd*)map_108->sim_68)->SendUnload_58E5E0((void**)objs, n, pick.x, pick.y, 0, -1);
                     Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 } else
                     g_game_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -933,7 +933,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0x86: st = 5; break;
                 case 0x87: st = 6; break;
                 }
-                ((G7840Cmd*)map_108->sim_68)->Send111_58E5E0((void**)&world_10c->f1a4, 1, pick.x, pick.y, st,
+                ((G7840Cmd*)map_108->sim_68)->SendUnload_58E5E0((void**)&world_10c->f1a4, 1, pick.x, pick.y, st,
                                           g_game_6645c4->field_1E0);
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             } else
@@ -1066,7 +1066,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                             pick.x = X_5C56B0(obj);
                             pick.y = Y_5C56B0(obj);
                         }
-                        ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, -1, pick.x, pick.y);
+                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, pick.x, pick.y);
                         Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                         if (g_740680) {
                             ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, pick.x, pick.y, -1.0f);
@@ -1081,11 +1081,11 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     return 1;
                 special:
                     if (g_game_6645c4->field_1E0 == 1 && obj->selected_36 & 1) {
-                        ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
+                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
                         if (g_740680)
                             ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 0);
                     } else {
-                        ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
+                        ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
                         Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
                         if (g_740680) {
                             ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, obj->world_x_38, obj->world_y_3c,
@@ -1106,7 +1106,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Snap_5E2690(&pick);
-                ((G7840Cmd*)map_108->sim_68)->Send115_58E700((short)world_10c->id_9c,
+                ((G7840Cmd*)map_108->sim_68)->SendFlare_58E700((short)world_10c->id_9c,
                                           (unsigned char)g_comm_handler_664520->GetMe_42D470(), -1, pick.x, pick.y);
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             } else

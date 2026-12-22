@@ -66,33 +66,33 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04();
     virtual void Vt_14(void* c);                 // +0x14 arm (kind 108)
-    void Do100_58AD40(void* c);
-    void Do101_58AEC0(void* c);
-    void Do102_58B050(void* c);
-    void Do105_58B360(void* c);
-    void Do104_58BA00(void* c);
-    void Do103_58BA90(void* c);
-    void Do004_58ACE0(void* c);
-    void Do106_58BE60(void* c);
-    void Do107_58BEA0(void* c);
+    void DoTrain_58AD40(void* c);
+    void DoResearch_58AEC0(void* c);
+    void DoBuild_58B050(void* c);
+    void DoWall_58B360(void* c);
+    void DoExplore_58BA00(void* c);
+    void DoGame_58BA90(void* c);
+    void DoCreate_58ACE0(void* c);
+    void DoDelete_58BE60(void* c);
+    void DoAttackGround_58BEA0(void* c);
     void Do109_58C2F0(void* c);
-    void Do110_58C330(void* c);
-    void Do116_58C3C0(void* c);
+    void DoRepair_58C330(void* c);
+    void DoWork_58C3C0(void* c);
     void Do117_58C420(void* c);
     void Do118_58CB30(void* c);
-    void Do119_58CBB0(void* c);
-    void Do111_58CC30(void* c);
-    void Do114_58CF80(void* c);
-    void Do115_58D040(void* c);
-    void Do120_58D160(void* c);
+    void DoQueue_58CBB0(void* c);
+    void DoUnload_58CC30(void* c);
+    void DoToggleGate_58CF80(void* c);
+    void DoFlare_58D040(void* c);
+    void DoGatherPoint_58D160(void* c);
     void Do121_58D270(void* c);
-    void Do122_58D3C0(void* c);
-    void Do123_58D400(void* c);
-    void Do124_58D440(void* c);
-    void Do125_58D470(void* c);
-    void Do126_58D4E0(void* c);
-    void Do127_58D850(void* c);
-    void Do128_58D8B0(void* c);
+    void DoSell_58D3C0(void* c);
+    void DoBuy_58D400(void* c);
+    void DoOffMapTrade_58D440(void* c);
+    void DoTransform_58D470(void* c);
+    void DoDropRelic_58D4E0(void* c);
+    void DoTownBell_58D850(void* c);
+    void DoBackToWork_58D8B0(void* c);
     void Def_43A750(void* c);
 };
 
@@ -106,34 +106,34 @@ void TRIBE_Command::Dispatch_58AAA0(void* c)
     unsigned char kind = *(unsigned char*)c;
     T58AAA0Vt* t = (T58AAA0Vt*)this;
     switch (kind) {
-    case 100: t->Do100_58AD40(c); return;
-    case 101: t->Do101_58AEC0(c); return;
-    case 102: t->Do102_58B050(c); return;
-    case 105: t->Do105_58B360(c); return;
-    case 104: t->Do104_58BA00(c); return;
-    case 103: t->Do103_58BA90(c); return;
-    case 4:   t->Do004_58ACE0(c); return;
-    case 106: t->Do106_58BE60(c); return;
-    case 107: t->Do107_58BEA0(c); return;
+    case 100: t->DoTrain_58AD40(c); return;
+    case 101: t->DoResearch_58AEC0(c); return;
+    case 102: t->DoBuild_58B050(c); return;
+    case 105: t->DoWall_58B360(c); return;
+    case 104: t->DoExplore_58BA00(c); return;
+    case 103: t->DoGame_58BA90(c); return;
+    case 4:   t->DoCreate_58ACE0(c); return;
+    case 106: t->DoDelete_58BE60(c); return;
+    case 107: t->DoAttackGround_58BEA0(c); return;
     case 108: t->Vt_14(c); return;
     case 109: t->Do109_58C2F0(c); return;
-    case 110: t->Do110_58C330(c); return;
-    case 116: t->Do116_58C3C0(c); return;
+    case 110: t->DoRepair_58C330(c); return;
+    case 116: t->DoWork_58C3C0(c); return;
     case 117: t->Do117_58C420(c); return;
     case 118: t->Do118_58CB30(c); return;
-    case 119: t->Do119_58CBB0(c); return;
-    case 111: t->Do111_58CC30(c); return;
-    case 114: t->Do114_58CF80(c); return;
-    case 115: t->Do115_58D040(c); return;
-    case 120: t->Do120_58D160(c); return;
+    case 119: t->DoQueue_58CBB0(c); return;
+    case 111: t->DoUnload_58CC30(c); return;
+    case 114: t->DoToggleGate_58CF80(c); return;
+    case 115: t->DoFlare_58D040(c); return;
+    case 120: t->DoGatherPoint_58D160(c); return;
     case 121: t->Do121_58D270(c); return;
-    case 122: t->Do122_58D3C0(c); return;
-    case 123: t->Do123_58D400(c); return;
-    case 124: t->Do124_58D440(c); return;
-    case 125: t->Do125_58D470(c); return;
-    case 126: t->Do126_58D4E0(c); return;
-    case 127: t->Do127_58D850(c); return;
-    case 128: t->Do128_58D8B0(c); return;
+    case 122: t->DoSell_58D3C0(c); return;
+    case 123: t->DoBuy_58D400(c); return;
+    case 124: t->DoOffMapTrade_58D440(c); return;
+    case 125: t->DoTransform_58D470(c); return;
+    case 126: t->DoDropRelic_58D4E0(c); return;
+    case 127: t->DoTownBell_58D850(c); return;
+    case 128: t->DoBackToWork_58D8B0(c); return;
     default:  t->Def_43A750(c); return;
     }
 }
@@ -153,7 +153,7 @@ struct T58ACE0Tech { char pad_00[0x70]; char b70; };
 #define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
 #include "ui/C_vt622368.hpp"   // folded: T58ACE0Player
 MATCH_FUNC(0x58ACE0)
-void TRIBE_Command::Do04_58ACE0(T62AAE0Cmd04* c)
+void TRIBE_Command::DoCreate_58ACE0(T62AAE0Cmd04* c)
 {
 #ifndef MATCHED_NATIVE
     if (((T58ACE0Tech**)((RGE_Player*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
@@ -172,7 +172,7 @@ class T58AD40Unit;
 #include "sim/T58AD40Unit.hpp"   // T58AD40Unit
 class T58AD40Player { public: void SubCosts_5A3830(short a, int b); };
 MATCH_FUNC(0x58AD40)
-void TRIBE_Command::Do64_58AD40(T62AAE0Cmd64* c)
+void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
@@ -239,7 +239,7 @@ public:
     T58AD40Action* Get_52BDA0();
 };
 MATCH_FUNC(0x58AEC0)
-void TRIBE_Command::Do65_58AEC0(T62AAE0Cmd64* c)
+void TRIBE_Command::DoResearch_58AEC0(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
@@ -288,7 +288,7 @@ class T58B050Player;
 // local after count, used at every site (8; any site but the first two alone gives 8 too), and the last
 // loop's `Find_43A700(ids[k])` without the id local.
 MATCH_FUNC(0x58B050)
-void TRIBE_Command::Do66_58B050(T62AAE0Cmd66* c)
+void TRIBE_Command::DoBuild_58B050(T62AAE0Cmd66* c)
 {
 #ifndef MATCHED_NATIVE
     if (c->player > 0)
@@ -452,7 +452,7 @@ public:
 };
 
 MATCH_FUNC(0x58B360)
-void TRIBE_Command::Do105_58B360(T58B360Cmd* c)
+void TRIBE_Command::DoWall_58B360(T58B360Cmd* c)
 {
     int count = c->count;
     int* ids = c->ids;
@@ -583,7 +583,7 @@ int TRIBE_Command::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, in
 
 // 0x58BA00 — command 104: move each listed unit (+0xC ids) to (x, y).
 MATCH_FUNC(0x58BA00)
-void TRIBE_Command::Do104_58BA00(T62AAE0XIds* c)
+void TRIBE_Command::DoExplore_58BA00(T62AAE0XIds* c)
 {
     int* ids = c->ids;
     if (!world_4x->players_4c[c->player])
@@ -619,7 +619,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 #endif
 MATCH_FUNC(0x58BA90)
-void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
+void TRIBE_Command::DoGame_58BA90(T62AAE0Cmd67* c)
 {
 #ifndef MATCHED_NATIVE
     switch ((unsigned char)c->sub) {
@@ -733,7 +733,7 @@ done:;
 // 0x58BE60 — command 106: object (+4) of a building class owned by the
 // player id at +8 runs slot +0x358.
 MATCH_FUNC(0x58BE60)
-void TRIBE_Command::Do106_58BE60(unsigned char* c)
+void TRIBE_Command::DoDelete_58BE60(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (o && o->type_8->kind_4 >= 0x46 && PI(8) == o->owner_c->f9c)
@@ -742,7 +742,7 @@ void TRIBE_Command::Do106_58BE60(unsigned char* c)
 
 // 0x58BEA0 — command 107: listed units of a few types get slot +0x174.
 MATCH_FUNC(0x58BEA0)
-void TRIBE_Command::Do107_58BEA0(unsigned char* c)
+void TRIBE_Command::DoAttackGround_58BEA0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -856,7 +856,7 @@ void TRIBE_Command::Do109_58C2F0(unsigned char* c)
 // 0x58C330 — command 110: if any listed unit is free, all free ones get
 // target (+4) through 0x536CE0.
 MATCH_FUNC(0x58C330)
-void TRIBE_Command::Do110_58C330(unsigned char* c)
+void TRIBE_Command::DoRepair_58C330(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 8);
@@ -878,7 +878,7 @@ void TRIBE_Command::Do110_58C330(unsigned char* c)
 
 // 0x58C3C0 — command 116: listed units (+0xC) act on target (+4) with +8.
 MATCH_FUNC(0x58C3C0)
-void TRIBE_Command::Do116_58C3C0(unsigned char* c)
+void TRIBE_Command::DoWork_58C3C0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -1112,7 +1112,7 @@ void TRIBE_Command::Do118_58CB30(unsigned char* c)
 
 // 0x58CBB0 — command 119: queue (+0xA > 0) or unqueue tech +8 at building +4.
 MATCH_FUNC(0x58CBB0)
-void TRIBE_Command::Do119_58CBB0(unsigned char* c)
+void TRIBE_Command::DoQueue_58CBB0(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
@@ -1141,7 +1141,7 @@ struct T62AAE0XCmd6F {            // 0x6F unit list order
     int ids[1];                   // +0x14
 };
 MATCH_FUNC(0x58CC30)
-void TRIBE_Command::Do111_58CC30(unsigned char* cc)
+void TRIBE_Command::DoUnload_58CC30(unsigned char* cc)
 {
     T62AAE0XCmd6F* c = (T62AAE0XCmd6F*)cc;
     int n = c->count;
@@ -1230,7 +1230,7 @@ void TRIBE_Command::Do111_58CC30(unsigned char* cc)
 // 0x58CF80 — command 114: toggle the object's slot +0x2D8 state, report it
 // (strings 0x2B/0x2C) and refresh the map when it is ours.
 MATCH_FUNC(0x58CF80)
-void TRIBE_Command::Do114_58CF80(unsigned char* c)
+void TRIBE_Command::DoToggleGate_58CF80(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
@@ -1260,7 +1260,7 @@ struct T62AAE0XCmd73 {            // 0x73 flare
     unsigned char snd;            // +0x1D
 };
 MATCH_FUNC(0x58D040)
-void TRIBE_Command::Do115_58D040(unsigned char* cc)
+void TRIBE_Command::DoFlare_58D040(unsigned char* cc)
 {
     T62AAE0XCmd73* c = (T62AAE0XCmd73*)cc;
     T62AAE0XObj* o = 0;
@@ -1288,7 +1288,7 @@ void TRIBE_Command::Do115_58D040(unsigned char* cc)
 // 0x58D160 — command 120: set the gather point (+4 target, +8, +0xC/+0x10
 // x/y) of every listed building (+0x14 ids) that can train something.
 MATCH_FUNC(0x58D160)
-void TRIBE_Command::Do120_58D160(unsigned char* c)
+void TRIBE_Command::DoGatherPoint_58D160(unsigned char* c)
 {
     void* buf;
     short cnt;
@@ -1348,7 +1348,7 @@ void TRIBE_Command::Do121_58D270(unsigned char* c)
 
 // 0x58D3C0 — command 122.
 MATCH_FUNC(0x58D3C0)
-void TRIBE_Command::Do122_58D3C0(unsigned char* c)
+void TRIBE_Command::DoSell_58D3C0(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
@@ -1359,7 +1359,7 @@ void TRIBE_Command::Do122_58D3C0(unsigned char* c)
 
 // 0x58D400 — command 123.
 MATCH_FUNC(0x58D400)
-void TRIBE_Command::Do123_58D400(unsigned char* c)
+void TRIBE_Command::DoBuy_58D400(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
@@ -1370,7 +1370,7 @@ void TRIBE_Command::Do123_58D400(unsigned char* c)
 
 // 0x58D440 — command 124: the object's owner runs 0x5A5840.
 MATCH_FUNC(0x58D440)
-void TRIBE_Command::Do124_58D440(unsigned char* c)
+void TRIBE_Command::DoOffMapTrade_58D440(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (o)
@@ -1379,7 +1379,7 @@ void TRIBE_Command::Do124_58D440(unsigned char* c)
 
 // 0x58D470 — command 125: listed units (+0xC) get value +4 via 0x537CD0.
 MATCH_FUNC(0x58D470)
-void TRIBE_Command::Do125_58D470(unsigned char* c)
+void TRIBE_Command::DoTransform_58D470(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -1418,7 +1418,7 @@ public:
 // instead of the permuter's `y = ..; y += ..; y += ..;` (each f32 local store is a scheduler no-op node that
 // moved the fadd two pushes early). typePtr is still needed for the third position (without it: 7).
 MATCH_FUNC(0x58D4E0)
-void TRIBE_Command::Do126_58D4E0(unsigned char* c)
+void TRIBE_Command::DoDropRelic_58D4E0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (!o || o->type_8->w16 != 0x2b || o->state_48 != 2)
@@ -1461,7 +1461,7 @@ void TRIBE_Command::Do126_58D4E0(unsigned char* c)
 // 0x58D850 — command 127: the object's owner runs 0x5A38C0
 // (flag set) or 0x5A3C10; refresh the map view if the object is visible.
 MATCH_FUNC(0x58D850)
-void TRIBE_Command::Do127_58D850(unsigned char* c)
+void TRIBE_Command::DoTownBell_58D850(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (!o)
@@ -1476,7 +1476,7 @@ void TRIBE_Command::Do127_58D850(unsigned char* c)
 
 // 0x58D8B0 — command 128: the object's owner runs 0x5A3E70 on it.
 MATCH_FUNC(0x58D8B0)
-void TRIBE_Command::Do128_58D8B0(unsigned char* c)
+void TRIBE_Command::DoBackToWork_58D8B0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (o)
@@ -1486,7 +1486,7 @@ void TRIBE_Command::Do128_58D8B0(unsigned char* c)
 // 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
 // player's costs and flag the object (+0x220).
 MATCH_FUNC(0x58D8D0)
-void TRIBE_Command::Send100_58D8D0(int player, int id, int a, int b)
+void TRIBE_Command::SendTrain_58D8D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1570,7 +1570,7 @@ struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
 
 // 0x58D950 — command 0x65 for object o (its owner pays a, flag +0x220).
 MATCH_FUNC(0x58D950)
-void TRIBE_Command::Send101_58D950(T62AAE0XObj* o, int a)
+void TRIBE_Command::SendResearch_58D950(T62AAE0XObj* o, int a)
 {
     if (!o)
         return;
@@ -1590,7 +1590,7 @@ void TRIBE_Command::Send101_58D950(T62AAE0XObj* o, int a)
 
 // 0x58D9D0 — command 0x65 (player, object id, a, b).
 MATCH_FUNC(0x58D9D0)
-void TRIBE_Command::Send101_58D9D0(int player, int id, int a, int b)
+void TRIBE_Command::SendResearch_58D9D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1612,7 +1612,7 @@ void TRIBE_Command::Send101_58D9D0(int player, int id, int a, int b)
 
 // 0x58DA50 — command 0x66 for n objects.
 MATCH_FUNC(0x58DA50)
-void TRIBE_Command::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
+void TRIBE_Command::SendBuild_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
 {
     if (!objs || n < 1)
         return;
@@ -1641,7 +1641,7 @@ void TRIBE_Command::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, in
 
 // 0x58DB40 — command 0x66 carrying count object ids.
 MATCH_FUNC(0x58DB40)
-void TRIBE_Command::Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
+void TRIBE_Command::SendBuild_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
 {
     if (!ids || count < 1)
         return;
@@ -1680,7 +1680,7 @@ struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
 
 // 0x58DBF0 — command 0x69 for n objects; b..e clamped to 0..255.
 MATCH_FUNC(0x58DBF0)
-void TRIBE_Command::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
+void TRIBE_Command::SendWall_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
 {
     if (!objs || n < 1)
         return;
@@ -1725,7 +1725,7 @@ void TRIBE_Command::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, 
 
 // 0x58DD40 — command 0x69 from raw ids for player; b..e clamped to 0..255.
 MATCH_FUNC(0x58DD40)
-void TRIBE_Command::Send105_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
+void TRIBE_Command::SendWall_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
 {
     if (!ids || n < 1)
         return;
@@ -1844,7 +1844,7 @@ void TRIBE_Command::Send103Sub4_58DF90(short a)
 // 0x58DFD0 — command 0x67 sub-kind 0x0A for player a; once sent, the
 // player's 0x5A3760(3, 0x62AADC).
 MATCH_FUNC(0x58DFD0)
-void TRIBE_Command::Send103Sub10_58DFD0(short a)
+void TRIBE_Command::SendSpies_58DFD0(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
@@ -1877,7 +1877,7 @@ void TRIBE_Command::SendAISettings_58E030(short a, unsigned char b, short c)
 
 // 0x58E080 — command 0x6A for object o.
 MATCH_FUNC(0x58E080)
-void TRIBE_Command::Send106_58E080(T62AAE0XObj* o)
+void TRIBE_Command::SendDelete_58E080(T62AAE0XObj* o)
 {
     T62AAE0XC6A* p = (T62AAE0XC6A*)calloc_5F8FF0(1, 0xc);
     if (!p)
@@ -1890,7 +1890,7 @@ void TRIBE_Command::Send106_58E080(T62AAE0XObj* o)
 
 // 0x58E0E0 — command 0x6B for n objects.
 MATCH_FUNC(0x58E0E0)
-void TRIBE_Command::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
+void TRIBE_Command::SendAttackGround_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 {
     if (!objs || n < 1)
         return;
@@ -1988,7 +1988,7 @@ void TRIBE_Command::Send109_58E2E0(int a, int player, int b)
 
 // 0x58E330 — command 0x6E: n objects and target o.
 MATCH_FUNC(0x58E330)
-void TRIBE_Command::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
+void TRIBE_Command::SendRepair_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 {
     int size = n * 4 + 8;
     if (!objs || n < 1)
@@ -2011,7 +2011,7 @@ void TRIBE_Command::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 
 // 0x58E3E0 — command 0x74: n objects, target o and a flag byte.
 MATCH_FUNC(0x58E3E0)
-void TRIBE_Command::Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
+void TRIBE_Command::SendWork_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
 {
     int size = n * 4 + 0xc;
     if (!objs || n < 1)
@@ -2104,7 +2104,7 @@ struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
 };
 // 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
 MATCH_FUNC(0x58E5E0)
-void TRIBE_Command::Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+void TRIBE_Command::SendUnload_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
 {
     if (!objs || n < 1)
         return;
@@ -2134,7 +2134,7 @@ struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
 };
 // 0x58E6A0 — command 0x72 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E6A0)
-void TRIBE_Command::Send114_58E6A0(int id)
+void TRIBE_Command::SendToggleGate_58E6A0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)calloc_5F8FF0(1, 8);
     if (!p)
@@ -2150,7 +2150,7 @@ void TRIBE_Command::Send114_58E6A0(int id)
 // The flag clear is a plain byte loop sharing i with the scan (memset gave
 // `lea eax,[esi+9]` and swapped the id/this and i/k registers).
 MATCH_FUNC(0x58E700)
-void TRIBE_Command::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
+void TRIBE_Command::SendFlare_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
     T62AAE0XCmd73* p = (T62AAE0XCmd73*)calloc_5F8FF0(1, 0x20);
     if (!p)
@@ -2184,7 +2184,7 @@ struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
 };
 // 0x58E7D0 — command 0x78: n objects and target id (with its type id).
 MATCH_FUNC(0x58E7D0)
-void TRIBE_Command::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
+void TRIBE_Command::SendGatherPoint_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 {
     int size = n * 4 + 0x14;
     if (!objs || n < 1)
@@ -2234,7 +2234,7 @@ struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
 };
 // 0x58E910 — command 0x7A for player a.
 MATCH_FUNC(0x58E910)
-void TRIBE_Command::Send122_58E910(unsigned char a, unsigned char b, int c)
+void TRIBE_Command::SendSell_58E910(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)calloc_5F8FF0(1, 8);
     if (!p)
@@ -2248,7 +2248,7 @@ void TRIBE_Command::Send122_58E910(unsigned char a, unsigned char b, int c)
 
 // 0x58E950 — command 0x7B for player a.
 MATCH_FUNC(0x58E950)
-void TRIBE_Command::Send123_58E950(unsigned char a, unsigned char b, int c)
+void TRIBE_Command::SendBuy_58E950(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)calloc_5F8FF0(1, 8);
     if (!p)
@@ -2282,7 +2282,7 @@ struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
 };
 // 0x58E9D0 — command 0x7F for object o with a byte.
 MATCH_FUNC(0x58E9D0)
-void TRIBE_Command::Send127_58E9D0(T62AAE0XObj* o, char c)
+void TRIBE_Command::SendTownBell_58E9D0(T62AAE0XObj* o, char c)
 {
     if (!o)
         return;
@@ -2297,7 +2297,7 @@ void TRIBE_Command::Send127_58E9D0(T62AAE0XObj* o, char c)
 
 // 0x58EA20 — command 0x80 for object o.
 MATCH_FUNC(0x58EA20)
-void TRIBE_Command::Send128_58EA20(T62AAE0XObj* o)
+void TRIBE_Command::SendBackToWork_58EA20(T62AAE0XObj* o)
 {
     if (!o)
         return;

@@ -2595,7 +2595,7 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
         int n;
         if (id == 0xc7) {
             if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 0x15, -1, -1, 0, 0)) {
-                ((TB5World68*)world_8c->sim_68)->Send102_58DA50(objs, n, id, x, y, a4);
+                ((TB5World68*)world_8c->sim_68)->SendBuild_58DA50(objs, n, id, x, y, a4);
                 return 1;
             }
         } else if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, 4, -1, -1, 0, 0)) {
@@ -2603,7 +2603,7 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
                 ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
             else
                 ((T59ED30Proto*)((TB5Proto**)masters_74)[0x76])->Hook_30(this);
-            ((TB5World68*)world_8c->sim_68)->Send102_58DA50(objs, n, id, x, y, a4);
+            ((TB5World68*)world_8c->sim_68)->SendBuild_58DA50(objs, n, id, x, y, a4);
             return 1;
         }
     }
@@ -2628,7 +2628,7 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0xd4])->Hook_30(this);
     else
         ((T59ED30Proto*)((TB5Proto**)masters_74)[0x76])->Hook_30(this);
-    ((TB5World68*)world_8c->sim_68)->Send105_58DBF0(objs, n, id, a2, a3, a4, a5);
+    ((TB5World68*)world_8c->sim_68)->SendWall_58DBF0(objs, n, id, a2, a3, a4, a5);
     return 1;
 #else
     return 0;
@@ -2641,7 +2641,7 @@ char TRIBE_Player::Cmd_59EF10(int a)
 {
     TB5Obj* o = ((TB5Obj*)ADDR(selected_1a4));
     if (o && o->proto_08->type_04 == 0x50) {
-        ((TB5World68*)world_8c->sim_68)->Send101_58D950(o, a);
+        ((TB5World68*)world_8c->sim_68)->SendResearch_58D950(o, a);
         return 1;
     }
     return 0;
@@ -2654,7 +2654,7 @@ char TRIBE_Player::Cmd_59EF50(TB5Obj* o)
     if (o && o->owner_0c == this) {
         unsigned char t = o->proto_08->type_04;
         if (t == 0x50 || t == 0x46) {
-            ((TB5World68*)world_8c->sim_68)->Send106_58E080(o);
+            ((TB5World68*)world_8c->sim_68)->SendDelete_58E080(o);
             return 1;
         }
     }
@@ -2694,7 +2694,7 @@ char TRIBE_Player::Cmd_59F030(int a, int b)
     int n;
     if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 4, 0, 0)) {
         objs[0]->Vb5_2e();
-        ((TB5World68*)world_8c->sim_68)->Send107_58E0E0(objs, n, a, b);
+        ((TB5World68*)world_8c->sim_68)->SendAttackGround_58E0E0(objs, n, a, b);
         return 1;
     }
 #endif
@@ -2791,7 +2791,7 @@ char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
-            ((TB5World68*)world_8c->sim_68)->Send110_58E330(objs, n, t);
+            ((TB5World68*)world_8c->sim_68)->SendRepair_58E330(objs, n, t);
             return 1;
         }
     }
@@ -2827,7 +2827,7 @@ char TRIBE_Player::Cmd_59F490(int a1, int a2)
     int n;
     if (this->GetSelected_4ADD70((int*)(&objs), (short*)(&n), 4, -1, -1, 7, 0, 0)) {
         objs[0]->Vb5_2e();
-        ((TB5World68*)world_8c->sim_68)->Send111_58E5E0(objs, n, a1, a2, 0, -1);
+        ((TB5World68*)world_8c->sim_68)->SendUnload_58E5E0(objs, n, a1, a2, 0, -1);
         return 1;
     }
 #endif
@@ -2852,7 +2852,7 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
-            ((TB5World68*)world_8c->sim_68)->Send116_58E3E0(objs, n, t, 1);
+            ((TB5World68*)world_8c->sim_68)->SendWork_58E3E0(objs, n, t, 1);
             return 1;
         }
         if (((TB5Obj*)ADDR(selected_1a4))->proto_08->class_16 == 0x39 && t->owner_0c != this
@@ -2863,7 +2863,7 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
             T59F400Res* r = (T59F400Res*)objs[0]->Find_C8((int)t, 0, 0, 0);
             if (r)
                 r->Bind_30(this);
-            ((TB5World68*)world_8c->sim_68)->Send116_58E3E0(objs, n, t, 2);
+            ((TB5World68*)world_8c->sim_68)->SendWork_58E3E0(objs, n, t, 2);
             return 1;
         }
     }
@@ -2884,7 +2884,7 @@ char TRIBE_Player::Cmd_59F6B0(unsigned char a)
     case 1:
     case 2:
     case 0x38:
-        ((TB5World68*)world_8c->sim_68)->Send122_58E910((char)player_id, a, selected_1a4 ? ((TB5Obj*)ADDR(selected_1a4))->id_04 : -1);
+        ((TB5World68*)world_8c->sim_68)->SendSell_58E910((char)player_id, a, selected_1a4 ? ((TB5Obj*)ADDR(selected_1a4))->id_04 : -1);
         return 1;
     case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
     case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26:
@@ -2906,7 +2906,7 @@ char TRIBE_Player::Cmd_59F750(unsigned char a)
     case 1:
     case 2:
     case 0x38:
-        ((TB5World68*)world_8c->sim_68)->Send123_58E950((char)player_id, a, selected_1a4 ? ((TB5Obj*)ADDR(selected_1a4))->id_04 : -1);
+        ((TB5World68*)world_8c->sim_68)->SendBuy_58E950((char)player_id, a, selected_1a4 ? ((TB5Obj*)ADDR(selected_1a4))->id_04 : -1);
         return 1;
     case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
     case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26:
@@ -3477,7 +3477,7 @@ void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
-    ((TB5World68*)world_8c->sim_68)->Send102_58DB40(player_id, p, 1, a2, a3, a4, a5);
+    ((TB5World68*)world_8c->sim_68)->SendBuild_58DB40(player_id, p, 1, a2, a3, a4, a5);
     free_5F90B0(p);
 }
 
@@ -3486,7 +3486,7 @@ void TRIBE_Player::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int 
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
-    ((TB5World68*)world_8c->sim_68)->Send105_58DD40(player_id, p, 1, a2, a3, a4, a5, a6, a7);
+    ((TB5World68*)world_8c->sim_68)->SendWall_58DD40(player_id, p, 1, a2, a3, a4, a5, a6, a7);
     free_5F90B0(p);
 }
 
@@ -3510,7 +3510,7 @@ void TRIBE_Player::M_5A1210(int a1, int a2)
 MATCH_FUNC(0x5A1240)
 void TRIBE_Player::M_5A1240(int a1, int a2, int a3)
 {
-    ((TB5World68*)world_8c->sim_68)->Send100_58D8D0(player_id, a2, a1, a3);
+    ((TB5World68*)world_8c->sim_68)->SendTrain_58D8D0(player_id, a2, a1, a3);
 }
 
 // 0x5A1270 / 0x5A12D0 — when the +0x1068 view exists, forward a2 to its
@@ -3527,7 +3527,7 @@ void TRIBE_Player::M_5A1270(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5A1290)
 void TRIBE_Player::M_5A1290(int a1, int a2, int a3)
 {
-    ((TB5World68*)world_8c->sim_68)->Send101_58D9D0(player_id, a2, a1, a3);
+    ((TB5World68*)world_8c->sim_68)->SendResearch_58D9D0(player_id, a2, a1, a3);
 }
 
 MATCH_FUNC(0x5A12C0)
@@ -3549,7 +3549,7 @@ void TRIBE_Player::M_5A12D0(int a1, int a2, int a3)
 MATCH_FUNC(0x5A12F0)
 void TRIBE_Player::M_5A12F0()
 {
-    ((TB5World68*)world_8c->sim_68)->Send103Sub10_58DFD0((short)player_id);
+    ((TB5World68*)world_8c->sim_68)->SendSpies_58DFD0((short)player_id);
 }
 
 MATCH_FUNC(0x5A1310)
@@ -4715,7 +4715,7 @@ void TRIBE_Player::M_5A3E00()
         for (int i = 0; i < n; i++) {
             TB5Obj* o = objs[i];
             if (o->proto_08->type_04 == 0x50)
-                ((TB5World68*)world_8c->sim_68)->Send128_58EA20(o);
+                ((TB5World68*)world_8c->sim_68)->SendBackToWork_58EA20(o);
         }
     }
 #endif
@@ -4766,9 +4766,9 @@ void TRIBE_Player::M_5A3EE0()
             TB5Obj* o = objs[i];
             if (o->proto_08->id_10 == 0x6d) {
                 if (o->b_184)
-                    ((TB5World68*)world_8c->sim_68)->Send127_58E9D0(o, 0);
+                    ((TB5World68*)world_8c->sim_68)->SendTownBell_58E9D0(o, 0);
                 else
-                    ((TB5World68*)world_8c->sim_68)->Send127_58E9D0(o, 1);
+                    ((TB5World68*)world_8c->sim_68)->SendTownBell_58E9D0(o, 1);
             }
         }
     }

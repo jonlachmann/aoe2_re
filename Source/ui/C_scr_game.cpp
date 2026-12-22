@@ -3426,7 +3426,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
             T62AAE0XObj** objs;
             int n;
             if (((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->V_A8((int*)&objs, &n, 3, -1, -1, -1, 0, 0)) {
-                ((TRIBE_Command*)game_1200->mgr_68)->Send120_58E7D0(objs, (short)n, -1,
+                ((TRIBE_Command*)game_1200->mgr_68)->SendGatherPoint_58E7D0(objs, (short)n, -1,
                     (int)0xBF800000, (int)0xBF800000);   // -1.0f, -1.0f
                 view_1064->FreeAnims_5DB200();
                 view_1064->V_20(1);
@@ -3477,7 +3477,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
         case 158:
             if (g_game_6645c4->Hook_41F660(0) == 0 && player_1214) {
                 ((SGSelObj*)player_1214)->master_8->V_30(0);
-                ((TRIBE_Command*)game_1200->mgr_68)->Send114_58E6A0(((SGSelObj*)player_1214)->f4);
+                ((TRIBE_Command*)game_1200->mgr_68)->SendToggleGate_58E6A0(((SGSelObj*)player_1214)->f4);
                 return;
             }
             break;
@@ -3495,7 +3495,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
             break;
         case 164:
             if (g_game_6645c4->Hook_41F660(0) == 0 && player_1214) {
-                ((TRIBE_Command*)game_1200->mgr_68)->Send103Sub10_58DFD0(
+                ((TRIBE_Command*)game_1200->mgr_68)->SendSpies_58DFD0(
                     (short)g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
                 return;
             }
