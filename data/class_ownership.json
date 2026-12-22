@@ -536,17 +536,17 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 2,
     "Source/app/C_vt61D328.cpp": 2,
     "Source/app/C_vt61D604.cpp": 1,
+    "Source/app/informationaimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61D328.cpp",
     "Source/app/C_vt61D604.cpp",
+    "Source/app/informationaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -6363,9 +6363,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61CE24.cpp",
+   "primary_file": "Source/app/informationaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 1,
+    "Source/app/informationaimodule.cpp": 1,
     "Source/sim/C_cluster_55FA40.cpp": 1
    },
    "other_files": [

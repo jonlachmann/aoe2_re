@@ -29,7 +29,7 @@ TU021  40D370-40D830  low     Source/app/emotionalaimodule.cpp  [inferred: core 
 TU022  40D830-40E8D0  low     Source/app/C_cluster_40E1C0.cpp(10), Source/app/C_vt61D4E0.cpp(10), Source/app/C_cluster_40F0C0.cpp(2)  [current]
 TU023  40E8D0-40EBA0  low     Source/app/tu_40E8D0.cpp  [placeholder]
 TU024  40EBA0-4107F0  low     Source/app/C_cluster_40F0C0.cpp(39)  [current]
-TU025  4107F0-410850  low     Source/app/C_vt61CE24.cpp(3)  [current]
+TU025  4107F0-410850  low     Source/app/informationaimodule.cpp  [inferred: core vt:0x61D4E8 InformationAIModule]
 TU026  410850-4108D0  medium  Source/app/tu_410850.cpp  [placeholder]
 TU027  4108D0-4113A0  medium  Source/app/tu_4108D0.cpp  [placeholder]
 TU028  4113A0-411450  medium  Source/app/tu_4113A0.cpp  [placeholder]

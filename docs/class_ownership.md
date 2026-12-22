@@ -22,7 +22,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_40B600` | app | — | Source/app/C_vt61D384.cpp | Source/app/obj_misc.cpp | 3/3 |
 | `C_cluster_40E1C0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 5/5 |
 | `C_cluster_40E2E0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 2/2 |
-| `C_cluster_4107F0` | app | — | Source/app/C_vt61CE24.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
+| `C_cluster_4107F0` | app | — | Source/app/informationaimodule.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
 | `C_cluster_4108D0` | app | — | Source/app/tu_4108D0.cpp | Source/sim/tribemaindecisionaimodule.cpp | 2/2 |
 | `C_cluster_411980` | app | — | Source/app/C_vt61CE24.cpp | Source/sim/tribestrategyaimodule.cpp | 2/2 |
 | `C_cluster_4119E0` | app | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt629C5C.cpp | 2/2 |
@@ -46,7 +46,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D384` | app | 0x61D384 | Source/app/C_vt61D384.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 26/26 |
 | `C_vt61D460` | app | 0x61D460 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D460.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61D4A0` | app | 0x61D4A0 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/emotionalaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt61D4E8` | app | 0x61D4E8 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
+| `C_vt61D4E8` | app | 0x61D4E8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/informationaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D5A8` | app | 0x61D5A8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4108D0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 23/23 |
 | `C_vt61D608` | app | 0x61D608 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4113A0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 15/15 |
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |

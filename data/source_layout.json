@@ -1211,7 +1211,9 @@
    "0x4107F0",
    "0x410820",
    "0x410840"
-  ]
+  ],
+  "path": "Source/app/informationaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D4E8 InformationAIModule"
  },
  "TU026": {
   "kind": "game",

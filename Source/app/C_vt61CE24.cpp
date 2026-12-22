@@ -164,27 +164,6 @@ void S40SetBulk::SetInt_40CBC0(int v)
 {
     *(int*)((char*)this + 0xf0) = v;
 }
-MATCH_FUNC(0x4107F0)
-InformationAIModule* InformationAIModule::Init_4107F0(int a4, int player)
-{
-    Init_411450(g_str_infai_64D3BC, 0x3ed, player, a4);
-    vtbl_00 = (void*)0x61d4e8;
-    return this;
-}
-MATCH_FUNC(0x410820)
-InformationAIModule* InformationAIModule::D_410820(int flags)
-{
-    ((Td410840*)this)->Other_410840();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x410840)
-void S410840::M_410840()
-{
-    *(void**)this = (void*)0x61D4E8;
-    sub_4114F0();
-}
 MATCH_FUNC(0x411980)
 StrategyAIModule* StrategyAIModule::Init_411980(int a4, int player)
 {
