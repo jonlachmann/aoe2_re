@@ -26,25 +26,7 @@ extern S43E7D0 g_667958[0x200];
 
 void sub_43E7D0();
 
-// 0x43E7C0 — tail-call forwarder to the array clear.
-MATCH_FUNC(0x43E7C0)
-void sub_43E7C0()
-{
-    sub_43E7D0();
-}
-
-MATCH_FUNC(0x43E7D0)
-void sub_43E7D0()
-{
-    int n = 0x200;
-    S43E7D0* p = &g_667958[0];
-    do {
-        p->field_00 = 0;
-        p->field_04 = 0;
-        p->field_08 = 0;
-        ++p;
-    } while (--n);
-}
+void sub_43E7D0();   // moved to Source/game/tu_43E7C0.cpp
 
 #ifndef MATCHED_NATIVE
 #include <math.h>
@@ -58,90 +40,13 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
 extern Vector3 g_667958_43E7F0[0x200];
-// 2026-12-21 MATCH: every loop indexes g_667958_43E7F0 directly. The old `Vector3* pts =
-// g_667958_43E7F0;` alias (constant-propagated, but its +8 field offset stays out of the induction
-// pointer) anchored edge 2's pointer temps on .x and the remove loop on .x+4; with the global the
-// .z offset folds into the symbol like the original (blk 12 -> 0; the `float* pz` stand-in for the
-// remove loop went with it). The own counters n/j/k and the `i++` between the two stores of each
-// edge are still needed (the earlier wave notes are in git history).
-MATCH_FUNC(0x43E7F0)
-void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj,
-                        int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
-{
-    float half = step * 0.5f;
-    g_667150 = 0;
-    if (margin < 0.0f)
-        margin = 0;
-    g_667958_43E7F0[0].x = lo->x - half - margin;
-    g_667958_43E7F0[0].z = lo->z - half - margin;
-    int i = 1;
-    do {
-        g_667958_43E7F0[i].x = step + g_667958_43E7F0[i - 1].x;
-        i++;
-        g_667958_43E7F0[i - 1].z = lo->z - half - margin;
-    } while (half + g_667958_43E7F0[i - 1].x <= margin + hi->x && i < 0x200);
-    int n = i;
-    for (; n < 0x200; ) {
-        g_667958_43E7F0[n].x = half + hi->x + margin;
-        g_667958_43E7F0[n].z = step + g_667958_43E7F0[n - 1].z;
-        n++;
-        if (half + g_667958_43E7F0[n - 1].z + margin > margin + hi->z)
-            break;
-    }
-    int j = n;
-    for (; j < 0x200; ) {
-        g_667958_43E7F0[j].x = g_667958_43E7F0[j - 1].x - step;
-        j++;
-        g_667958_43E7F0[j - 1].z = half + hi->z + margin;
-        if (g_667958_43E7F0[j - 1].x - half < lo->x - margin)
-            break;
-    }
-    int k = j;
-    for (; k < 0x200; k++) {
-        if (g_667958_43E7F0[k - 1].z - half - step < lo->z - margin)
-            break;
-        g_667958_43E7F0[k].x = lo->x - half - margin;
-        g_667958_43E7F0[k].z = g_667958_43E7F0[k - 1].z - step;
-    }
-    g_667150 = k;
-    if (mode == 1) {
-        for (int j = 0; j < g_667150; j++) {
-            g_667958_43E7F0[j] = rot->Mul_487670(g_667958_43E7F0[j]);
-            g_667958_43E7F0[j].x = d.x + g_667958_43E7F0[j].x;
-            g_667958_43E7F0[j].y = d.y + g_667958_43E7F0[j].y;
-            g_667958_43E7F0[j].z = d.z + g_667958_43E7F0[j].z;
-        }
-    }
-    if (obj) {
-        for (int k = 0; k < g_667150; ) {
-            if (!obj->CanStand_48D680(g_667958_43E7F0[k].x, g_667958_43E7F0[k].z, (int*)a6, a7)) {
-                for (int m = k + 1; m < g_667150; m++)
-                    g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
-                g_667150--;
-            } else {
-                k++;
-            }
-        }
-    }
-}
+#ifndef MATCHED_NATIVE
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, int a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp
+#endif
 
-// 0x43EA90 — index of the g_667958 point nearest to *p (-1 when none).
-MATCH_FUNC(0x43EA90)
-int __cdecl sub_43EA90(C_cluster_5CFC50* p)
-{
-    int best = -1;
-    float best_d = 3.4028235e38f;
-    for (int i = 0; i < g_667150; i++) {
-        C_cluster_5CFC50 d;
-        d = p->Sub_5CFC50(*(C_cluster_5CFC50*)&g_667958[i]);
-        float len = (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
-        if (len < best_d) {
-            best_d = len;
-            best = i;
-        }
-    }
-    return best;
-}
+#ifndef MATCHED_NATIVE
+int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0.cpp
+#endif
 #endif
 
 #include "game/S43F8C0.hpp"
@@ -988,4 +893,3 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
 #undef A32
 #pragma function(strcpy, memset)
 #endif
-

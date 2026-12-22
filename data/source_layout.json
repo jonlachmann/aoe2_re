@@ -3248,7 +3248,9 @@
    "0x43E7D0",
    "0x43E7F0",
    "0x43EA90"
-  ]
+  ],
+  "path": "Source/game/tu_43E7C0.cpp",
+  "path_name": "placeholder"
  },
  "TU058": {
   "kind": "game",
