@@ -157,6 +157,10 @@ struct T593D50World {
 // effect lookup (declmove.py): 52 -> 51. One function-scope `int j` for the two effect-entry loops
 // (scopehoist.py): 40; b's position then no longer matters (back at the top, stored first like the original).
 // Left: the civ search (orig w ecx / i eax unspilled, ours w eax / i edx spilled to [esp+0x10]).
+// 2026-12-22 wave 7 (40 -> 31): both effect-entry `case 2` arms take the id into an `int a` local first and
+// make the call in each arm of an if/else (the first one with identical arms: the original keeps the dead
+// `cmp w4,1` of that cross-jumped pair). Left: the civ search as above (i/ci coalesced into one home; ci
+// assigned in the loop, after it, from civ, or civs[ci]: 31..51) and the frame slots that follow from it.
 static inline T593D50Effects* Fx_593D50(T593D50World* w) { return w->effects_58; }
 
 // ---- from Source/sim/C_cluster_594060.cpp
@@ -954,10 +958,11 @@ found:
                 switch (e2->recs_28[j].kind_0) {
                 case 2:
                     {
-                        short v = 3;
+                        int a = e2->recs_28[j].w2;
                         if (e2->recs_28[j].w4 == 1)
-                            v = 3;
-                        t->Set_593BD0(3, e2->recs_28[j].w2, v);
+                            t->Set_593BD0(3, a, 3);
+                        else
+                            t->Set_593BD0(3, a, 3);
                     }
                     break;
                 case 3: {
@@ -980,12 +985,14 @@ found:
             if (e2) {
                 for (j = 0; j < e2->count_24; j++) {
                     switch (e2->recs_28[j].kind_0) {
-                    case 2:
+                    case 2: {
+                        int a = e2->recs_28[j].w2;
                         if (b == 1)
-                            t->Set_593BD0(3, e2->recs_28[j].w2, 2);
+                            t->Set_593BD0(3, a, 2);
                         else
-                            t->Set_593BD0(3, e2->recs_28[j].w2, 3);
+                            t->Set_593BD0(3, a, 3);
                         break;
+                    }
                     case 3: {
                         short s = e2->recs_28[j].w4;
                         if (t->Find_595420(s))
