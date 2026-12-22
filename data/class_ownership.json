@@ -5153,9 +5153,9 @@
    "methods": 19,
    "owned_methods": 19,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B308.cpp",
+   "primary_file": "Source/sim/tribe_map.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B308.cpp": 15,
+    "Source/sim/tribe_map.cpp": 15,
     "Source/ui/C_vt6213C0.cpp": 4
    },
    "other_files": [

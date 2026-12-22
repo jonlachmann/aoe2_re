@@ -2,7 +2,6 @@
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
 
-
 extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
@@ -515,7 +514,6 @@ public:
 
 class T5E5CF0Path1C { public: char* M_464FD0(); };
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
-
 
 #include "types/ui/C_cluster_4A5CE0.h"
 #include "ui/C_cluster_49F630.hpp"
@@ -1099,7 +1097,6 @@ void RGE_Game_World::PlayersInit_5E4630()
             players_4c[i]->FreeVisible_4AE920();
     }
 }
-
 
 // 0x5E4660 — slot +0xCC: shut the world down: reset state, clear the seven
 // lists and id tables, init sounds, free the +0x6C object and the players,
@@ -3915,51 +3912,6 @@ struct S599Obj {
     int id_4;
     RGE_Master_Static_Object* type_8;                         // +0x08
 };
-// WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
-// only the prologue registers differ: the original keeps col in esi and row1
-// in eax (spilled to [esp+0x10]), ours row1 in esi and col in eax, which also
-// moves the rr[col] load ahead of the row*28 multiply. Tried decl order,
-// no c0/rr locals (worse), permute.py (no gain).
-// W7-8: ralog: ours zeroes i (esi) before the c0 = rr[col] load, so col
-// interferes with i and takes eax; check/def order variants and a pad scan
-// 0..63 change nothing.
-// W8: one loop counter per loop (i/j/k/m): no change.
-WIP_FUNC(0x599E60)
-S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
-{
-    int row = a1 * 3 + 1;
-    int col = a2 * 3 + 1;
-    int row1 = row + 1;
-    if (row1 > width)
-        return 0;
-    int col1 = col + 1;
-    if (col1 > height)
-        return 0;
-    TWorldTile** rr = (TWorldTile**)rows;
-    TWorldTile* c0 = rr[col];
-    int i;
-    for (i = 0; i < c0[row].count_d; i++) {
-        short id = ((S599Obj**)c0[row].objs_14)[i]->type_8->id_10;
-        if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)c0[row].objs_14[i];
-    }
-    for (i = 0; i < rr[col1][row].count_d; i++) {
-        short id = ((S599Obj**)rr[col1][row].objs_14)[i]->type_8->id_10;
-        if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)rr[col1][row].objs_14[i];
-    }
-    for (i = 0; i < c0[row1].count_d; i++) {
-        short id = ((S599Obj**)c0[row1].objs_14)[i]->type_8->id_10;
-        if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)c0[row1].objs_14[i];
-    }
-    for (i = 0; i < rr[col1][row1].count_d; i++) {
-        short id = ((S599Obj**)rr[col1][row1].objs_14)[i]->type_8->id_10;
-        if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)rr[col1][row1].objs_14[i];
-    }
-    return 0;
-}
 
 // 0x5EA290 — subtract a2 from the +0x118 ms counter, saturating at 0;
 // returns the old value when it saturates, else the new one.
@@ -4185,7 +4137,6 @@ int RGE_Game_World::MapNotify_5EA740()
     return 1;
 }
 
-
 // 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
 // 0 for any other list id.
 MATCH_FUNC(0x5EA770)
@@ -4315,7 +4266,6 @@ void RGE_Game_World::UpdateAllies_5EA9D0()
         o->Refresh_20(2);
 }
 #undef PL
-
 
 // 0x5EACB0 — the path with this id in the +0x19C ring, or 0.
 MATCH_FUNC(0x5EACB0)

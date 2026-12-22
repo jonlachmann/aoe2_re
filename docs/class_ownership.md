@@ -189,7 +189,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 27/27 |
 | `C_vt62B214` | sim | 0x62B214 | Source/sim/rge_task_list.cpp | Source/sim/C_vt62B214.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/ui/C_cluster_473C10.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/C_vt620C7C.cpp | 26/26 |
-| `C_vt62B308` | sim | 0x62B308 | Source/sim/C_vt62B308.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |
+| `C_vt62B308` | sim | 0x62B308 | Source/sim/tribe_map.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |
 | `C_vt62B450` | sim | 0x62B450 | Source/sim/tribe_master_player.cpp | Source/ui/rge_master_player.cpp | 7/7 |
 | `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 102/102 |
 | `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/sim/C_vt62B750.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 102/102 |

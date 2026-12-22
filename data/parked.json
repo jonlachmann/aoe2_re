@@ -54,7 +54,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x599E60": {
-  "file": "Source/engine-late/C_vt62D238.cpp",
+  "file": "Source/sim/tribe_map.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "col/i register interference; SymPad scanned, many variants",
@@ -820,7 +820,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x59A0C0": {
-  "file": "Source/sim/C_vt62B308.cpp",
+  "file": "Source/sim/tribe_map.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "register allocation (w6: no v2 local, 20 -> 18)",

@@ -1,8 +1,12 @@
+// tribe_map.cpp: TU265 of the original link order (0x599220-0x59B830), medium confidence; name: inferred: core vt:0x62B308 TRIBE_Map.
+// Classes: vt:0x62B308; TRIBE_Map
+// Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62B308.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt62B308.cpp
 #include "C_vt62B308.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "ui/C_cluster_4ACA10.hpp"
-
 
 #ifndef MATCHED_NATIVE
 // 0x599220 — constructor: map base (0x47B730 with fd/remap, no tiles),
@@ -27,6 +31,364 @@ public:
     char pad_917c[4];
     T599220Entry tab_9180[0x100]; // +0x9180
 };
+#endif
+
+// Scalar deleting destructor wrappers.
+extern void __cdecl sub_5F90B0(void* p);
+
+// 0x599570 — constructor (8 args): map base 0x47B840 without a2, then
+// vtable 0x62B308.
+#ifndef MATCHED_NATIVE
+class C_vt62B308_599570 : public C_vt62B308_Base {
+public:
+    C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+    virtual void vslot_00();
+};
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x5995D0 — generate a random map from script name.rms: world mode 3 while
+// running, seed from the game (+0x48, -1 = rand()) recorded at +0x50 and
+// logged, base map setup 0x47C210 (w/h default to +0x08/+0x0C), then the
+// 0x2F98C-byte RMS generator (0x4CBD40, string id by map style 9..24) runs
+// with the player count optionally overridden.
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"   // folded: T5995D0World
+struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
+class T5995D0Rms {
+public:
+    T5995D0Rms(char* name, int id);   // 0x4CBD40
+    virtual ~T5995D0Rms();
+    virtual void Run_04();
+    char pad_04[0x2f98c - 4];
+};
+class T5995D0Self {
+public:
+    void New_47C210(int a1, RGE_Game_World* w, int a3, int width, int height);
+    char pad_00[8];
+    int w_08;                     // +0x08
+    int h_0c;                     // +0x0C
+    char pad_10[0x8ee8 - 0x10];
+    RGE_Game_World* world_8ee8;     // +0x8EE8
+};
+extern int g_669558;
+extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+extern int __cdecl rand_5FCA45();
+extern void __cdecl srand_5FCA3B(int seed);
+extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
+typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
+#endif
+
+// 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
+// a2 as the tile id, the unlit path uses a4.
+#include "types/sim/T59ABF0.h"
+
+// 0x599A80 — the widened counterpart of 5999F0: base 0x47ED40 with all six
+// arguments, then grow both point pairs by the low byte of a6 plus a5, clear
+// the grown rect (0x59B020) and redraw it through 0x59B0E0.
+class T47ED40 {
+public:
+    void ElevLine_47ED40(int x0, int y0, int x1, int y1, int a5, unsigned char a6);
+    void Dry_59B020(int x0, int y0, int x1, int y1);
+};
+
+// 0x599B40 — paint a line from (x0, y0) to (x1, y1) through slot +0x24 one
+// tile step at a time, tracking the touched rect; then (outside world mode 3)
+// mark the grown rect on the local player's +0xC0 refresh list, settle it
+// (0x47E0D0 with 8, then 0), dry it (0x59B020) and redraw it (0x59B0E0).
+#include <math.h>
+
+// 0x599FD0 — find the +0x9180 entry whose stored pair (a5,a6) or (a7,a8)
+// matches the item's (word at [ptr+8]+0x10, byte at item+0x35) and return that
+// entry's +0x9190 tuple by value; all zero when no item or no hit. The four
+// distinct zero registers of the original are the enregistered fields of the
+// zeroed return struct.
+struct S599FD0Inner {
+    char pad_0[0x10];
+    short word_10;
+};
+struct S599FD0Item {
+    virtual void D_00(int flags);  // slot 0 deleting destructor
+    char pad_4[0x8 - 0x4];
+    S599FD0Inner* ptr_8;
+    char pad_C[0x29];
+    unsigned char field_35;
+    char pad_36[0x38 - 0x36];
+    float f_38;
+    float f_3c;
+};
+
+// 0x59A0C0 — look up the +0x9180 record for rect, compute the two float
+// positions x*3 + f20 / y*3 + f24, choose the (a5,a6)/(a7,a8) pair (a7 when
+// random picks it), place it through player 0's +0xA4 slot, enqueue the 3x3
+// footprint cells on the current player's +0xC0 vector, stamp the returned
+// object's +0x35 byte and clear the footprint. 0 when out of range. The rect
+// is the LAST argument (callers sub esp,0x10 + copy before pushing y, x).
+// WIP (383/383 bytes): only the inner-loop start `b = v2 - 1` differs: the
+// original recomputes it from [esp+0x1c] each outer pass (lea esi,[edx-1]),
+// VC6 here hoists it into a spill slot (and rotates two scratch registers
+// after). Tried for/do-while/countdown/`v2 + d` inner loops, a = v1 + c local,
+// array/struct v1/v2, dead writes to v2. w8: do-while outer, `v2 + d`/`v2 + k - 1`
+// inner loops (48), `b < v2 + 2` bound (35), address-taken v2 via a pointer local
+// (VC6 still hoists): no change. The original keeps v1/v2 in frame slots and
+// recomputes v2-1 per pass, as if LICM did not run on this loop.
+extern int __cdecl rand_5FCA45();
+struct S59A0PlayerVT {
+#define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59AVT4(0) S59AVT4(4) S59AVT4(8) S59AVT4(12) S59AVT4(16)
+    S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
+#undef S59AVT4
+    virtual void p400();
+    virtual int V41(int id, float a, float b, int c, int d);  // +0xA4
+};
+
+// 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
+// bounds, snaps a partial neighbour back to its old tile when the modulo
+// remainder is out of range, then drives the 0x59A3D0/0x59A3B0 slot pair.
+// WIP: logic/offsets/callees decode; 400 vs 434 bytes. The gap is epilogue
+// duplication: the original keeps a separate `pop edi/esi/ebp; mov al,1; pop
+// ebx; ret` epilogue at 0x45 (inherited-true), 0xf0 (unchanged), 0x12a
+// (oldx==-1) and 0x1a0 (tail), while ours cross-jumps the inherited-true,
+// unchanged and final success exits into one shared 0x187 epilogue (~11 bytes
+// x3). Tried explicit returns vs goto fail; VC6 keeps ours' merge.
+class T59A9Vt {
+public:
+    virtual void Vt_0();
+    virtual void Vt_1();
+    virtual void Vt_2();
+    virtual void Vt_3();
+    virtual void Vt_4();
+    virtual void Vt_5();
+    virtual void Vt_6();
+    virtual void Vt_7();
+    virtual void Vt_8();
+    virtual void Vt_9();
+    virtual void Vt_10();
+    virtual void Vt_11();
+    virtual void Vt_12();
+    virtual void Vt_13();
+    virtual void Vt_14();
+    virtual void Vt_15(int a1, int a2);   // slot +0x3C
+
+    char M_59A9B0(int a1, int a2, int a3, int a4);
+};
+
+// 0x59AC20 — shore pass over the clamped rect: a terrain-2 tile with no
+// water (0x59ABF0) among its 8 neighbours becomes `terrain`; a non-water
+// tile with water among them becomes terrain 2 (0x481AA0).
+#include "types/sim/T59AC20Map.h"
+#define T59AC20(yy, xx) (map->rows[yy][xx].terrain)
+#undef T59AC20
+
+// 0x59AF30 — true when none of the 8 neighbours of (x, y) has its +0x04 byte
+// set (the tile rows are contiguous, so the rows above/below are -/+width).
+struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
+    char pad_00[4];
+    char f04;               // +0x04
+    char pad_05[0x1c - 5];
+};
+
+// 0x59B0E0 — paint terrain into the grown rect until stable: each pass grows
+// the rect by one, then (pass 0) a land tile with water on two opposite sides,
+// or (pass 1) one whose water neighbours touch only diagonally, is filled:
+// itself when `terrain` is water (and the tile is free, 0x59AF30), else each
+// water neighbour. Finally the shore pass (0x59AC20) and the redraw 0x481BA0.
+// WIP (1600 vs 1602): logic, flags and every test/branch match. Remaining is
+// register choice only: the prologue takes the width in ecx (ours eax), the
+// x loop keeps x1 in eax and reloads the tile pointer at the loop top behind
+// a `jmp` (ours keeps x1 in ebx), and (short)(wd + 1) is `lea eax,[edx+1]`
+// (ours inc edx). Tried definition orders, function-scope t/flags, permuter.
+// W8: the pass-0 arm comes first in the original layout (`xor al,al; test
+// pass; jne`), now written that way; the jcc targets still shift by the 2-byte
+// size gap, so the line count went 146 -> 154 with only the register picks
+// above left. Tried o_nw computed before wd: no change.
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 24 (baseline), no drop.
+// Tried split o_nw/o_n/o_ne declarations then assignments (24), offsets short -> int (28), split wd declaration/assignment (24);
+// guided_search 24 -> 24.
+class T481BA0 {
+public:
+    void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
+};
+
+// 0x59B730 — clamp the rect to the map and forward it with a5 to slot +0x44.
+struct S59B730VT {
+#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12)
+#undef S59BVT4
+    virtual void p160();
+    virtual void V44(int x0, int y0, int x1, int y1, int a5);  // +0x44
+};
+
+// 0x59B780 — for every object of kind `kind` on the tiles of the rect, call
+// its slot +0x70.
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt621200.hpp"   // folded: S59B780Type
+struct S59B780Obj {
+#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
+    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12) S59BVT4(16) S59BVT4(20) S59BVT4(24)
+#undef S59BVT4
+    virtual void V70();     // +0x70
+    char pad_04[4];
+    RGE_Master_Static_Object* type_8;    // +0x08
+};
+struct S59B780Tile {        // 0x1C bytes
+    char pad_00[0xd];
+    unsigned char count_d;  // +0x0D
+    char pad_0e[6];
+    S59B780Obj** objs_14;   // +0x14
+    char pad_18[4];
+};
+#endif
+
+// 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
+// store it at +0x8EE4.
+#ifndef MATCHED_NATIVE
+class TNew599820 {
+public:
+    char pad_00[0x5720];          // guest object size 0x5720
+    TNew599820(int a1);
+};
+
+// 0x599880 — build the 0x5720-byte C_vt4C9FA0 object (ctor 4C9FA0 with the
+// arguments pushed a1,a4,a3,a2) and store it at +0x8EE4.
+class TNew599880 {
+public:
+    char pad_00[0x5720];          // guest object size 0x5720
+    TNew599880(int p2, int p3, int p4, int p1);
+};
+#endif
+#undef T59AC20
+
+// ---- from Source/engine-late/C_vt62D238.cpp
+#include "engine-late/C_vt62D238.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
+#include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
+
+struct TWorldTileObj;
+#include "engine-late/T5E5CF0Map.hpp"
+
+#include "game/C_global_66451C.hpp"   // folded: T5E5CF0Path
+
+#include "types/game/C_cluster_43D450.h"   // folded: T5E5CF0Sim
+
+#include "types/ui/C_global_66DB7C.h"
+#include "gfx/C_cluster_45DAB0.hpp"
+#include "types/game/C_global_772278.h"
+#include "ui/C_cluster_4ACA10.hpp"   // folded: T5E5CF0ObjAC
+
+#include "app/C_vt61CE24.hpp"   // Vector3
+
+#include "ui/C_vt622368.hpp"   // folded: T5E5CF0Player, T5E9990Player
+
+#include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
+
+#include "types/ui/C_cluster_4A5CE0.h"
+#include "ui/C_cluster_49F630.hpp"
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
+
+#include "sim/C_cluster_525610.hpp"   // the sprite record (0x78)
+#include "ui/C_cluster_51FB60.hpp"   // the sound record (0x10)
+#include "game/C_vt61E15C.hpp"   // the colour table (0x38)
+
+// Base-world sub-objects the load slots create (sizes from operator new).
+#include "engine-late/TWorldEntry.hpp"
+
+#include "ui/C_vt6213C0.hpp"   // folded: T5E48C0Map, T5E7330Map
+#include "engine-late/C_visgrid.hpp"
+#include "sim/C_cluster_524360.hpp"
+#include "types/game/C_cluster_43D450.h"   // folded: T5E48C0Sim
+#include "types/gfx/PList_4A7900.h"
+#include "types/game/C_cluster_42E2F0.h"
+
+// 0x5E4E80 — slot +0xE4: load the saved game `name` (mode 5: the scenario
+// test file, 3/4: with a leading time stamp): reset the load globals, shut
+// the world down (slot +0xCC), check "VER 9.3" and the save version, load
+// through slot +0xE0, pick the next free "Auto-save" name, and for mode 3
+// open the recorded game for playback.
+
+// 0x5E5450 — slot +0xE8: start a new game from a setup block: shut down,
+// seed the RNG (the sim's path seed in a multiplayer game, else the game's
+// fixed seed or rand()), size the map, create gaia and the players, ally
+// team mates (and, when any team exists, the "random team" players), reset
+// the clocks, then load the scenario (slot +0x80), slot +0x7C (setup +0x2A8
+// set) or generate a map (slot +0x6C, then the players get the default AI
+// file names), and pick the next free "Auto-save" name. Logs the RNG state
+// between steps.
+#ifndef MATCHED_NATIVE
+#include "types/ui/C_cluster_4AD450.h"
+#endif
+
+// 0x5E6A70 — slot +0x70: save the world state: clocks, speed, RNG seed
+// (a fresh rand() reseeded after), turn/player state, the map (0x480180),
+// the time when a2, +0x70, the 0x274C marker, players (slots +0x84/+0x88,
+// then +0x8C), +0x6C (slot +0x0C), per-player game settings and names,
+// the sim object, the paths and the effects (data version 11.5).
+// (Loop-scoped v/state/len/b put len and v in the dead param homes.)
+#include <string.h>
+#include "game/C_global_66451C.hpp"
+
+// 0x5E7330 — slot +0x100: write the scenario body: version "1.18", the game
+// settings (0x41CCC0), +0x80, +0x6C (slot +0x0C), the map (0x47D7E0), the
+// players' first blocks (slot +0x60), then per player the objects of its
+// +0x78 and +0x7C lists (type 0x19 and placed type-0x50 ones skipped):
+// position, id, master id, +0x48, hit points, the master's attribute and
+// the +0x20 link, then the players' second blocks (slot +0x68).
+#include "ui/C_vt621200.hpp"   // folded: S599Type, T5E7330Master, TWorldTileMaster
+
+#include "ui/S4CGetBulk.hpp"
+
+#include "ui/S4CGetBulk.hpp"
+
+struct TWorldTileObj {
+    int field_0;
+    int id_4;                                 // +0x04
+    RGE_Master_Static_Object* master_8;               // +0x08
+    RGE_Player* owner_c;                   // +0x0C
+};
+struct TWorldTile {                           // 0x1C bytes
+    char pad_00[0xd];
+    unsigned char count_d;                    // +0x0D
+    char pad_0e[6];
+    TWorldTileObj** objs_14;                  // +0x14
+    char pad_18[4];
+};
+
+#include "sim/C_vt62B308.hpp"
+// 0x599E60 — first object on the (a1,a2) cell whose type id is in the
+// 0x108..0x111 range; 0 when the cell is out of bounds or empty.
+struct S599Obj {
+    char pad_00[4];
+    int id_4;
+    RGE_Master_Static_Object* type_8;                         // +0x08
+};
+
+// 0x5EA3A0 — +0x194 cached on first use (-1 = unset) from the game object's
+// +0x9BE (0x4219E0). Moved from C_view.cpp (world method: field +0x194 is
+// reset to -1 by 0x5E4660).
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+// 0x5EA510 — vtable slot +0x114: register object `o` under its id (+0x04).
+// Ids >= 0 go to +0xAC[id] (mirrored to g_772274), negative ids to
+// +0xB8[-id]; each table grows to max(2*cap, 1.1*id) via new/copy/
+// zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
+// calls the old object's 0x527430. Returns 0 only when the allocation fails.
+#include "sim/C_vt627094.hpp"   // folded: TWorldSlotObj
+
+// 0x5EA9D0 — rebuild the players' alliance masks: each player is its own
+// ally; "ally with all" players (+0x150) pair with every player both sides
+// are neutral to; attribute 183 nonzero allies everyone; then players reached
+// through a mutual ally go into +0x128 / +0x12C. Finally refresh the game's
+// +0x2C and +0x30 objects (slot +0x20 with 2).
+#include "ui/C_vt622368.hpp"
+#define PL(i) ((RGE_Player*)players_4c[i])
+#undef PL
+
+#undef PL
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599220)
 C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
     : C_vt62B308_Base(fd, remap, 0)
@@ -72,9 +434,6 @@ C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
 }
 #endif
 
-// Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
-
 MATCH_FUNC(0x599550)
 TRIBE_Map* TRIBE_Map::D_599550(int flags)
 {
@@ -84,26 +443,13 @@ TRIBE_Map* TRIBE_Map::D_599550(int flags)
     return this;
 }
 
-// 0x599570 — constructor (8 args): map base 0x47B840 without a2, then
-// vtable 0x62B308.
 #ifndef MATCHED_NATIVE
-class C_vt62B308_599570 : public C_vt62B308_Base {
-public:
-    C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
-    virtual void vslot_00();
-};
 MATCH_FUNC(0x599570)
 C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
     : C_vt62B308_Base(a1, a3, a4, a5, a6, a7, a8)
 {
 }
 #endif
-
-MATCH_FUNC(0x5995C0)
-void TRIBE_Map::InitOffsets_5995C0()
-{
-    InitOffsets_47BED0();
-}
 
 MATCH_FUNC(0x5995B0)
 void TRIBE_Map::Init_5995B0()
@@ -112,37 +458,13 @@ void TRIBE_Map::Init_5995B0()
     Dtor_47BC70();
 }
 
+MATCH_FUNC(0x5995C0)
+void TRIBE_Map::InitOffsets_5995C0()
+{
+    InitOffsets_47BED0();
+}
+
 #ifndef MATCHED_NATIVE
-// 0x5995D0 — generate a random map from script name.rms: world mode 3 while
-// running, seed from the game (+0x48, -1 = rand()) recorded at +0x50 and
-// logged, base map setup 0x47C210 (w/h default to +0x08/+0x0C), then the
-// 0x2F98C-byte RMS generator (0x4CBD40, string id by map style 9..24) runs
-// with the player count optionally overridden.
-#include "sim/C_vt62C1E0.hpp"
-#include "engine-late/C_vt62D238.hpp"   // folded: T5995D0World
-struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
-class T5995D0Rms {
-public:
-    T5995D0Rms(char* name, int id);   // 0x4CBD40
-    virtual ~T5995D0Rms();
-    virtual void Run_04();
-    char pad_04[0x2f98c - 4];
-};
-class T5995D0Self {
-public:
-    void New_47C210(int a1, RGE_Game_World* w, int a3, int width, int height);
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char pad_10[0x8ee8 - 0x10];
-    RGE_Game_World* world_8ee8;     // +0x8EE8
-};
-extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
-extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
-typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
 MATCH_FUNC(0x5995D0)
 void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
 {
@@ -198,9 +520,22 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
 }
 #endif
 
-// 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
-// a2 as the tile id, the unlit path uses a4.
-#include "types/sim/T59ABF0.h"
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x599820)
+void TRIBE_Map::Vt_599820(int a1)
+{
+    this->zone_8ee4 = (TGenVt47FD50*)new TNew599820(a1);
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x599880)
+void TRIBE_Map::Vt_599880(int p1, int p2, int p3, int p4)
+{
+    this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
+}
+#endif
+
 MATCH_FUNC(0x5998F0)
 bool TRIBE_Map::M_5998F0(int a1, int a2, int a3, int a4)
 {
@@ -277,14 +612,6 @@ bool TRIBE_Map::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
     return true;
 }
 
-// 0x599A80 — the widened counterpart of 5999F0: base 0x47ED40 with all six
-// arguments, then grow both point pairs by the low byte of a6 plus a5, clear
-// the grown rect (0x59B020) and redraw it through 0x59B0E0.
-class T47ED40 {
-public:
-    void ElevLine_47ED40(int x0, int y0, int x1, int y1, int a5, unsigned char a6);
-    void Dry_59B020(int x0, int y0, int x1, int y1);
-};
 MATCH_FUNC(0x599A80)
 bool TRIBE_Map::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
 {
@@ -323,11 +650,6 @@ bool TRIBE_Map::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a
     return true;
 }
 
-// 0x599B40 — paint a line from (x0, y0) to (x1, y1) through slot +0x24 one
-// tile step at a time, tracking the touched rect; then (outside world mode 3)
-// mark the grown rect on the local player's +0xC0 refresh list, settle it
-// (0x47E0D0 with 8, then 0), dry it (0x59B020) and redraw it (0x59B0E0).
-#include <math.h>
 MATCH_FUNC(0x599B40)
 bool TRIBE_Map::Road_599B40(int x0, int y0, int x1, int y1)
 {
@@ -410,25 +732,54 @@ void TRIBE_Map::SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
     q[3] = a4;
 }
 
-// 0x599FD0 — find the +0x9180 entry whose stored pair (a5,a6) or (a7,a8)
-// matches the item's (word at [ptr+8]+0x10, byte at item+0x35) and return that
-// entry's +0x9190 tuple by value; all zero when no item or no hit. The four
-// distinct zero registers of the original are the enregistered fields of the
-// zeroed return struct.
-struct S599FD0Inner {
-    char pad_0[0x10];
-    short word_10;
-};
-struct S599FD0Item {
-    virtual void D_00(int flags);  // slot 0 deleting destructor
-    char pad_4[0x8 - 0x4];
-    S599FD0Inner* ptr_8;
-    char pad_C[0x29];
-    unsigned char field_35;
-    char pad_36[0x38 - 0x36];
-    float f_38;
-    float f_3c;
-};
+#pragma function(strcmp)
+// WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
+// only the prologue registers differ: the original keeps col in esi and row1
+// in eax (spilled to [esp+0x10]), ours row1 in esi and col in eax, which also
+// moves the rr[col] load ahead of the row*28 multiply. Tried decl order,
+// no c0/rr locals (worse), permute.py (no gain).
+// W7-8: ralog: ours zeroes i (esi) before the c0 = rr[col] load, so col
+// interferes with i and takes eax; check/def order variants and a pad scan
+// 0..63 change nothing.
+// W8: one loop counter per loop (i/j/k/m): no change.
+WIP_FUNC(0x599E60)
+S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
+{
+    int row = a1 * 3 + 1;
+    int col = a2 * 3 + 1;
+    int row1 = row + 1;
+    if (row1 > width)
+        return 0;
+    int col1 = col + 1;
+    if (col1 > height)
+        return 0;
+    TWorldTile** rr = (TWorldTile**)rows;
+    TWorldTile* c0 = rr[col];
+    int i;
+    for (i = 0; i < c0[row].count_d; i++) {
+        short id = ((S599Obj**)c0[row].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return (S599FD0Item*)c0[row].objs_14[i];
+    }
+    for (i = 0; i < rr[col1][row].count_d; i++) {
+        short id = ((S599Obj**)rr[col1][row].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return (S599FD0Item*)rr[col1][row].objs_14[i];
+    }
+    for (i = 0; i < c0[row1].count_d; i++) {
+        short id = ((S599Obj**)c0[row1].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return (S599FD0Item*)c0[row1].objs_14[i];
+    }
+    for (i = 0; i < rr[col1][row1].count_d; i++) {
+        short id = ((S599Obj**)rr[col1][row1].objs_14)[i]->type_8->id_10;
+        if (id >= 0x108 && id <= 0x111)
+            return (S599FD0Item*)rr[col1][row1].objs_14[i];
+    }
+    return 0;
+}
+#pragma intrinsic(strcmp)
+
 MATCH_FUNC(0x599FD0)
 TRect TRIBE_Map::ItemRect_599FD0(S599FD0Item* item)
 {
@@ -454,29 +805,19 @@ TRect TRIBE_Map::ItemRect_599FD0(S599FD0Item* item)
     return r;
 }
 
-// 0x59A0C0 — look up the +0x9180 record for rect, compute the two float
-// positions x*3 + f20 / y*3 + f24, choose the (a5,a6)/(a7,a8) pair (a7 when
-// random picks it), place it through player 0's +0xA4 slot, enqueue the 3x3
-// footprint cells on the current player's +0xC0 vector, stamp the returned
-// object's +0x35 byte and clear the footprint. 0 when out of range. The rect
-// is the LAST argument (callers sub esp,0x10 + copy before pushing y, x).
-// WIP (383/383 bytes): only the inner-loop start `b = v2 - 1` differs: the
-// original recomputes it from [esp+0x1c] each outer pass (lea esi,[edx-1]),
-// VC6 here hoists it into a spill slot (and rotates two scratch registers
-// after). Tried for/do-while/countdown/`v2 + d` inner loops, a = v1 + c local,
-// array/struct v1/v2, dead writes to v2. w8: do-while outer, `v2 + d`/`v2 + k - 1`
-// inner loops (48), `b < v2 + 2` bound (35), address-taken v2 via a pointer local
-// (VC6 still hoists): no change. The original keeps v1/v2 in frame slots and
-// recomputes v2-1 per pass, as if LICM did not run on this loop.
-extern int __cdecl rand_5FCA45();
-struct S59A0PlayerVT {
-#define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
-    S59AVT4(0) S59AVT4(4) S59AVT4(8) S59AVT4(12) S59AVT4(16)
-    S59AVT4(20) S59AVT4(24) S59AVT4(28) S59AVT4(32) S59AVT4(36)
-#undef S59AVT4
-    virtual void p400();
-    virtual int V41(int id, float a, float b, int c, int d);  // +0xA4
-};
+// 0x59A080 — whether the connection rect (four -1/0/1 sides, passed by
+// value) has a tile record: the +0x9180 record (0x28 bytes) at index
+// base-4 digits (f0..f3) + 0x55 has a non-negative first field.
+MATCH_FUNC(0x59A080)
+bool TRIBE_Map::M_59A080(TRect r)
+{
+    int i = r.left * 4 + r.top;
+    i = r.right + i * 4;
+    i = r.bottom + i * 4 + 0x55;
+    int v = *(int*)((char*)this + i * 40 + 0x9180);
+    return v >= 0;
+}
+
 // W11: a goto-built outer loop (`outer: b = v2 - 1; ...; if (++c < 2) goto outer;`):
 // no change (20). Recommend park.
 // 2026-12-21 (wave 6, 20 -> 18): no v2 local, `b = (int)f2 - 1` in the loop (greedy unname sweep).
@@ -528,19 +869,6 @@ int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
     return obj;
     }
     return 0;
-}
-
-// 0x59A080 — whether the connection rect (four -1/0/1 sides, passed by
-// value) has a tile record: the +0x9180 record (0x28 bytes) at index
-// base-4 digits (f0..f3) + 0x55 has a non-negative first field.
-MATCH_FUNC(0x59A080)
-bool TRIBE_Map::M_59A080(TRect r)
-{
-    int i = r.left * 4 + r.top;
-    i = r.right + i * 4;
-    i = r.bottom + i * 4 + 0x55;
-    int v = *(int*)((char*)this + i * 40 + 0x9180);
-    return v >= 0;
 }
 
 // 0x59A240 — move-to step for direction dir (0 east,1 west,2 south,3 north):
@@ -789,37 +1117,6 @@ int TRIBE_Map::M_59A3D0(int x, int y, int dir, int val, int keep)
     return ret;
 }
 
-// 0x59A9B0 — re-seat the tile pair when it changed; validates the +8/+0xC
-// bounds, snaps a partial neighbour back to its old tile when the modulo
-// remainder is out of range, then drives the 0x59A3D0/0x59A3B0 slot pair.
-// WIP: logic/offsets/callees decode; 400 vs 434 bytes. The gap is epilogue
-// duplication: the original keeps a separate `pop edi/esi/ebp; mov al,1; pop
-// ebx; ret` epilogue at 0x45 (inherited-true), 0xf0 (unchanged), 0x12a
-// (oldx==-1) and 0x1a0 (tail), while ours cross-jumps the inherited-true,
-// unchanged and final success exits into one shared 0x187 epilogue (~11 bytes
-// x3). Tried explicit returns vs goto fail; VC6 keeps ours' merge.
-class T59A9Vt {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual void Vt_6();
-    virtual void Vt_7();
-    virtual void Vt_8();
-    virtual void Vt_9();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15(int a1, int a2);   // slot +0x3C
-
-    char M_59A9B0(int a1, int a2, int a3, int a4);
-};
-
 // 0x59A8C0 — look up the item at (x, y), run the 59A240 neighbour pass for
 // every set direction of its +0x9180 tuple, enqueue its 3x3 footprint on the
 // current player's +0xC0 vector and delete it.
@@ -965,10 +1262,6 @@ char __stdcall sub_59ABF0(char a1)
     return result;
 }
 
-// 0x59AC20 — shore pass over the clamped rect: a terrain-2 tile with no
-// water (0x59ABF0) among its 8 neighbours becomes `terrain`; a non-water
-// tile with water among them becomes terrain 2 (0x481AA0).
-#include "types/sim/T59AC20Map.h"
 #define T59AC20(yy, xx) (map->rows[yy][xx].terrain)
 MATCH_FUNC(0x59AC20)
 void TRIBE_Map::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
@@ -1039,13 +1332,6 @@ void TRIBE_Map::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
 }
 #undef T59AC20
 
-// 0x59AF30 — true when none of the 8 neighbours of (x, y) has its +0x04 byte
-// set (the tile rows are contiguous, so the rows above/below are -/+width).
-struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
-    char pad_00[4];
-    char f04;               // +0x04
-    char pad_05[0x1c - 5];
-};
 MATCH_FUNC(0x59AF30)
 bool TRIBE_Map::Free_59AF30(int x, int y)
 {
@@ -1099,27 +1385,6 @@ void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
     }
 }
 
-// 0x59B0E0 — paint terrain into the grown rect until stable: each pass grows
-// the rect by one, then (pass 0) a land tile with water on two opposite sides,
-// or (pass 1) one whose water neighbours touch only diagonally, is filled:
-// itself when `terrain` is water (and the tile is free, 0x59AF30), else each
-// water neighbour. Finally the shore pass (0x59AC20) and the redraw 0x481BA0.
-// WIP (1600 vs 1602): logic, flags and every test/branch match. Remaining is
-// register choice only: the prologue takes the width in ecx (ours eax), the
-// x loop keeps x1 in eax and reloads the tile pointer at the loop top behind
-// a `jmp` (ours keeps x1 in ebx), and (short)(wd + 1) is `lea eax,[edx+1]`
-// (ours inc edx). Tried definition orders, function-scope t/flags, permuter.
-// W8: the pass-0 arm comes first in the original layout (`xor al,al; test
-// pass; jne`), now written that way; the jcc targets still shift by the 2-byte
-// size gap, so the line count went 146 -> 154 with only the register picks
-// above left. Tried o_nw computed before wd: no change.
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 24 (baseline), no drop.
-// Tried split o_nw/o_n/o_ne declarations then assignments (24), offsets short -> int (28), split wd declaration/assignment (24);
-// guided_search 24 -> 24.
-class T481BA0 {
-public:
-    void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
-};
 // 2026-12-21 (wave 5, 24 -> 10): the two south-diagonal offsets as `short o_sw = wd - 1; short o_se =
 // wd + 1;` next to o_nw/o_n/o_ne (C2 still computes them at their uses, but the prologue now takes
 // the width in ecx and the se offset is `lea eax,[edx+1]`). Left: x1 in ebx through the x loop (the original
@@ -1234,14 +1499,6 @@ void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain
 #endif
 }
 
-// 0x59B730 — clamp the rect to the map and forward it with a5 to slot +0x44.
-struct S59B730VT {
-#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
-    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12)
-#undef S59BVT4
-    virtual void p160();
-    virtual void V44(int x0, int y0, int x1, int y1, int a5);  // +0x44
-};
 MATCH_FUNC(0x59B730)
 bool TRIBE_Map::M_59B730(int x0, int y0, int x1, int y1, int a5)
 {
@@ -1258,26 +1515,6 @@ bool TRIBE_Map::M_59B730(int x0, int y0, int x1, int y1, int a5)
     return true;
 }
 
-// 0x59B780 — for every object of kind `kind` on the tiles of the rect, call
-// its slot +0x70.
-#ifndef MATCHED_NATIVE
-#include "ui/C_vt621200.hpp"   // folded: S59B780Type
-struct S59B780Obj {
-#define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
-    S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12) S59BVT4(16) S59BVT4(20) S59BVT4(24)
-#undef S59BVT4
-    virtual void V70();     // +0x70
-    char pad_04[4];
-    RGE_Master_Static_Object* type_8;    // +0x08
-};
-struct S59B780Tile {        // 0x1C bytes
-    char pad_00[0xd];
-    unsigned char count_d;  // +0x0D
-    char pad_0e[6];
-    S59B780Obj** objs_14;   // +0x14
-    char pad_18[4];
-};
-#endif
 MATCH_FUNC(0x59B780)
 bool TRIBE_Map::M_59B780(int x0, int y0, int x1, int y1, char kind)
 {
@@ -1297,31 +1534,3 @@ bool TRIBE_Map::M_59B780(int x0, int y0, int x1, int y1, char kind)
 #endif
     return true;
 }
-
-// 0x599820 — build the 0x5720-byte C_vt4CA000 object (ctor 4CA000 with a1) and
-// store it at +0x8EE4.
-#ifndef MATCHED_NATIVE
-class TNew599820 {
-public:
-    char pad_00[0x5720];          // guest object size 0x5720
-    TNew599820(int a1);
-};
-MATCH_FUNC(0x599820)
-void TRIBE_Map::Vt_599820(int a1)
-{
-    this->zone_8ee4 = (TGenVt47FD50*)new TNew599820(a1);
-}
-
-// 0x599880 — build the 0x5720-byte C_vt4C9FA0 object (ctor 4C9FA0 with the
-// arguments pushed a1,a4,a3,a2) and store it at +0x8EE4.
-class TNew599880 {
-public:
-    char pad_00[0x5720];          // guest object size 0x5720
-    TNew599880(int p2, int p3, int p4, int p1);
-};
-MATCH_FUNC(0x599880)
-void TRIBE_Map::Vt_599880(int p1, int p2, int p3, int p4)
-{
-    this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
-}
-#endif
