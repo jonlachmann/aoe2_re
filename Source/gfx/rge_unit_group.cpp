@@ -1780,6 +1780,10 @@ int* RGE_Unit_Group::Count_46C750(int i)
 // 2026-12-21 wave 5 (50 -> 40): d computed by its own if/else before the stance tests (`if (t) d =
 // t->Dist(..); else d = u->Dist(..); if (t) {..} else {..}`, VC6 threads the second test). Left: this and
 // t swap esi/edi; d stays on the x87 stack in the no-target arm (orig: fstp, fld per test).
+// 2026-12-22 (wave 7, 40): the no-target arm in the original keeps d in its [esp+0x14] home (fstp, fld per
+// test) and is not jump-threaded (a failed test goes to the next stance test); the Far helper with d
+// by value/reference/pointer, explicit tests with a cached or re-read stance, and the head-merge shape
+// (Dist in each arm) were all 40..59.
 WIP_FUNC(0x46C770)
 int RGE_Unit_Group::InRange_46C770(int id, int targetId)
 {
@@ -2988,6 +2992,8 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 // original's `mov eax,ebp; call [eax+0x128]` vptr copy for F_474800 (ours calls [ebp+0x128]). Tried
 // casts of u to RGE_Static_Object for either call, u2 copy, named float, direct world reads, slot/`ids` locals
 // in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
+// 2026-12-22 (wave 7, 11): F_474800 through an inline wrapper or a float local (44), unparenthesised or via
+// a cast (11), a tid local for Path (48): the vptr copy `mov eax,ebp` is still missing.
 WIP_FUNC(0x46FA60)
 void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
