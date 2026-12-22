@@ -77782,13 +77782,13 @@
     "address": "0x51F8B0",
     "name": "sub_51F8B0",
     "state": "matched",
-    "file": "Source/ui/T51E7F0Entry.cpp"
+    "file": "Source/ui/tshape.cpp"
    },
    {
     "address": "0x51F910",
     "name": "sub_51F910",
     "state": "matched",
-    "file": "Source/ui/T51E7F0Entry.cpp"
+    "file": "Source/ui/tshape.cpp"
    }
   ],
   "extra_methods": []

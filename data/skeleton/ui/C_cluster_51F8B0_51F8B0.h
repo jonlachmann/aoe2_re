@@ -6,6 +6,6 @@
 
 class C_cluster_51F8B0 {
 public:
-    void method_000();  // sub_51F8B0 [matched] — Source/ui/T51E7F0Entry.cpp
-    void method_001();  // sub_51F910 [matched] — Source/ui/T51E7F0Entry.cpp
+    void method_000();  // sub_51F8B0 [matched] — Source/ui/tshape.cpp
+    void method_001();  // sub_51F910 [matched] — Source/ui/tshape.cpp
 };

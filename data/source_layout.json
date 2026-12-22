@@ -10552,7 +10552,9 @@
    "0x51F910",
    "0x51F9B0",
    "0x51FA10"
-  ]
+  ],
+  "path": "Source/ui/tshape.cpp",
+  "path_name": "inferred: 14 of 15 functions are TShape"
  },
  "TU187": {
   "kind": "game",
