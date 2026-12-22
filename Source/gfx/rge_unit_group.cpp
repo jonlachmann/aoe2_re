@@ -3531,6 +3531,14 @@ int RGE_Unit_Group::Step_470EA0(int* done)
 }
 
 #pragma function(memcpy)
+// 2026-12-22 (wave 7, still 20): two misses. (1) The original zeroes t right before `if (field_350 == 1)`
+// and e (ebp, plus its [esp+0x14] home) only after that arm: `t = 0; if (..==1) t = ..; e = 0; if
+// (..==2) e = ..;` fixes that block (21 alone: the e home store then follows `mov ebp,eax`). (2) The
+// fail block's layout: the original lays out the `target_count_480 > 0` arm (form loop + Reset), then
+// the shared M_46C980/*done/return tail, then the `<= 0` arm ending in `jmp` back to that tail. Ours
+// puts B first (as written) or, inverted, A then B falling into the tail. A copy of the tail per arm
+// gives the original's RPO (A, T_A, B, T_B), but cross-jumping keeps T_B (the then-arm's return jump is
+// created first, so it is the jumper): 48..66 for inverted/dup/goto/label/no-else forms.
 WIP_FUNC(0x4712D0)
 int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {
