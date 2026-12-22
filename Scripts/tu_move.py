@@ -104,8 +104,10 @@ class Src:
         inb = False
         pstack = []                    # [depth at #if, depth after first branch or None]
         cont = False
+        self.pdepth = []                 # #if nesting before each line
         for l in self.lines:
             self.depth.append(depth)
+            self.pdepth.append(len(pstack))
             self.incomment.append(inb)
             s, inb2 = code_of(l, inb)
             self.code.append(s)
@@ -173,6 +175,10 @@ class Src:
                 j += 1
             if end is None:
                 end = n - 1
+            # a body written per configuration (`#ifdef MATCHED_NATIVE` body `#else` body
+            # `#endif` after the marker) ends at the #endif that closes what it opened
+            while end + 1 < n and self.pdepth[end + 1] > self.pdepth[start]:
+                end += 1
             while end + 1 < n and re.match(r'\s*#pragma\s+(optimize\(.*,\s*on\)|function|intrinsic)', L[end + 1]):
                 end += 1
             out.append((addrs, start, end))
@@ -588,9 +594,9 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
         consumed = len(mv) == len(ch)
         outside = [k for k in range(n) if k not in inside]
         items = decl_items(s, outside)
-        # a source that keeps functions gives the new TU only the declarations its moved
-        # functions need (by name, closed over the declarations themselves); the rest
-        # (other functions' helpers, native-only shims) stays with the functions using them
+        # a source that keeps functions gives the new TU only the unmarked function
+        # definitions and prototypes its moved functions need (by name, closed over what is copied); the
+        # rest (other functions' helpers, native-only shims) stays with their users
         needed = None
         if not consumed:
             needed = set()
@@ -598,7 +604,13 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                 needed.update(IDENT.findall(' '.join(s.code[a:b + 1])))
             names = []
             for kind, idx, key in items:
-                names.append(defined_name(' '.join(s.code[k] for k in idx)) if kind == 'decl' else None)
+                code = ' '.join(s.code[k] for k in idx)
+                # only unmarked function definitions are filtered (types, typedefs,
+                # prototypes and variables are cheap and may be needed indirectly, as the
+                # member types of a class header)
+                fdef = kind == 'decl' and '{' in code and '(' in code.split('{', 1)[0] \
+                    and not re.match(r'^\s*(class|struct|union|enum|typedef|namespace|extern\s+""\s*\{)', code)
+                names.append(defined_name(code) if fdef or (kind == 'decl' and proto_of(code)) else None)
             changed = True
             take = set()
             while changed:
@@ -610,7 +622,8 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                         take.add(i)
                         needed.update(IDENT.findall(' '.join(s.code[k] for k in idx)))
                         changed = True
-            items = [it for i, it in enumerate(items) if it[0] != 'decl' or i in take]
+            # a dropped item keeps its #if/#else/#endif lines so the nesting stays balanced
+            items = [it if it[0] != 'decl' or i in take else ('conds', it[1], it[2]) for i, it in enumerate(items)]
         out = ['', '// ---- from %s' % os.path.relpath(s.path, ROOT)]
         macros = []
         for kind, idx, key in items:
@@ -623,6 +636,10 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                     macros.append(m.group(1))
                 # continuation lines of a multi-line macro are their own 'dir' items
                 out.append(l)
+                continue
+            if kind == 'conds':
+                out.extend(s.lines[k] for k in idx if COND_OPEN.match(s.code[k]) or COND_ELSE.match(s.code[k])
+                           or COND_END.match(s.code[k]))
                 continue
             if kind == 'decl':
                 pr = proto_of(' '.join(s.code[k] for k in idx))
@@ -639,8 +656,12 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                 if not consumed and has_external_storage(s, idx):
                     warn.append('%s:%d: external definition stays in the source: %s'
                                 % (os.path.relpath(s.path, ROOT), idx[0] + 1, s.lines[idx[0]].strip()[:80]))
+                    out.extend(s.lines[k] for k in idx if COND_OPEN.match(s.code[k]) or COND_ELSE.match(s.code[k])
+                               or COND_END.match(s.code[k]))
                     continue
                 norm = normalize(s, idx)
+                if '#' in norm:
+                    norm = None                # holds #if/#else lines: never folded with another
                 if norm and (key, norm) in seen:
                     continue
                 seen[(key, norm)] = 1
