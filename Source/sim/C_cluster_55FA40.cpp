@@ -1747,8 +1747,10 @@ struct Obj55EB60 {
 // 2026-12-21 wave 3 (176 -> 175): permuter parens around t->y_3c removed.
 // 2026-12-21 wave 5 (175 -> 158): the ZoneAt row as an `unsigned char ry` local (scripted argument-local
 // sweep; an int local 174). Left: register/scheduling differences throughout.
+// 2026-12-21 wave 6 (139 -> 138): the lim attribute read's player_100 through an accessor (accgreedy).
 // 2026-12-21 wave 6 (158 -> 139): the first class test and the `!= 7` test re-read t->type_8->cls_16
 // instead of the c2 copy (copysub sweep + a greedy over the 13 c2 sites).
+static inline Player55FA40* AcG55EB60_29(C_cluster_55FA40* p) { return p->player_100; }
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1791,7 +1793,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         }
         int lim = -1;
         if (ty)
-            lim = player_100->attrs.Get_579640(0xec);
+            lim = AcG55EB60_29(this)->attrs.Get_579640(0xec);
         else {
             switch (k) {
             case 0:
