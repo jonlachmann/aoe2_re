@@ -11884,7 +11884,9 @@
    "0x547470",
    "0x5477D0",
    "0x5477E0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_pickup.cpp",
+  "path_name": "inferred: core vt:0x628C60 TRIBE_Action_Pickup"
  },
  "TU215": {
   "kind": "game",

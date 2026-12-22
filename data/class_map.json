@@ -53261,7 +53261,7 @@
     "address": "0x547370",
     "name": "sub_547370",
     "state": "matched",
-    "file": "Source/sim/C_vt628A9C.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x409A40",
@@ -53549,7 +53549,7 @@
     "address": "0x547220",
     "name": "sub_547220",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x4097C0",
@@ -53591,7 +53591,7 @@
     "address": "0x547370",
     "name": "sub_547370",
     "state": "matched",
-    "file": "Source/sim/C_vt628A9C.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x409A40",
@@ -53609,7 +53609,7 @@
     "address": "0x547470",
     "name": "sub_547470",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x54BE10",
@@ -53621,13 +53621,13 @@
     "address": "0x5477E0",
     "name": "sub_5477E0",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x5477E0",
     "name": "sub_5477E0",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    },
    {
     "address": "0x409A20",
@@ -53687,7 +53687,7 @@
     "address": "0x547380",
     "name": "sub_547380",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp"
+    "file": "Source/sim/tribe_action_pickup.cpp"
    }
   ],
   "extra_methods": [
@@ -53695,7 +53695,7 @@
     "address": "0x5472F0",
     "name": "sub_5472F0",
     "state": "matched",
-    "file": "Source/sim/C_vt628C60.cpp",
+    "file": "Source/sim/tribe_action_pickup.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]

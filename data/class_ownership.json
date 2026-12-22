@@ -4017,15 +4017,15 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
-    "Source/sim/C_vt628A9C.cpp": 1,
-    "Source/sim/tribe_action_deposit.cpp": 6
+    "Source/sim/tribe_action_deposit.cpp": 6,
+    "Source/sim/tribe_action_pickup.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/C_vt6280B4.cpp",
-    "Source/sim/C_vt628A9C.cpp",
-    "Source/sim/tribe_action_deposit.cpp"
+    "Source/sim/tribe_action_deposit.cpp",
+    "Source/sim/tribe_action_pickup.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4069,15 +4069,13 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt6280B4.cpp": 1,
-    "Source/sim/C_vt628A9C.cpp": 1,
-    "Source/sim/C_vt628C60.cpp": 6
+    "Source/sim/tribe_action_pickup.cpp": 7
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/C_vt6280B4.cpp",
-    "Source/sim/C_vt628A9C.cpp",
-    "Source/sim/C_vt628C60.cpp"
+    "Source/sim/tribe_action_pickup.cpp"
    ],
    "staged_files": [],
    "split": true
