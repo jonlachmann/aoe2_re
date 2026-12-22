@@ -218,7 +218,11 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // 2026-12-21 (wave 5), retested on the 30 base: xoff in place 76 (+ merged 0/1: 73), merged 0/1 only 40,
 // continue guards / `xoff = xoff - 0x43` / `+= -0x43` / unsigned i / do-while: 73..74. C2 still
 // strength-reduces xoff + K into a second IV in every form.
-WIP_FUNC(0x5A6B60)
+// 2026-12-22 (wave 7, 30 -> MATCH): the x positions are the DrawRow columns minus 0x43 per drawn
+// row, `xoff + K - n * 0x43` with a drawn-row counter n (case 0 falls into case 1). The
+// original's `sub ebp,0x43` is C2's strength reduction of `n * 0x43`; an SR temp is not reduced
+// again, so the per-case `lea [ebp+K]` stays (a hand-decremented xoff got a second SR IV).
+MATCH_FUNC(0x5A6B60)
 void TRIBE_Panel_Inven::Draw_5A6B60()
 {
 #ifndef MATCHED_NATIVE
@@ -274,8 +278,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
     {
         if (blink_13c != 0 && 0 != blink_phase_13d)
         {
-            xoff += 0x98;
-            int xoff_s1 = xoff;
+            int n = 0;
             for (int i = 0; i < 7; i++)
             {
                 if (row_on_130[i] != 0)
@@ -283,32 +286,29 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
                     T5A6B60Obj190* o = (T5A6B60Obj190*)row_draw_190;
                     if (o != 0)
                     {
-                        xoff_s1 -= 0x43;
+                        n++;
                         switch (i)
                         {
                         case 0:
-                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0xe7, idx + 4, 0, 0);
-                            break;
                         case 1:
-                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0xe7, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x17f - n * 0x43, idx + 4, 0, 0);
                             break;
                         case 2:
-                            o->Draw_51EFF0(render_area_20, xoff_s1, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x98 - n * 0x43, idx + 4, 0, 0);
                             break;
                         case 3:
-                            o->Draw_51EFF0(render_area_20, xoff_s1 - 0x4d, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x4b - n * 0x43, idx + 4, 0, 0);
                             break;
                         case 4:
-                            o->Draw_51EFF0(render_area_20, xoff_s1 + 0x9a, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0x132 - n * 0x43, idx + 4, 0, 0);
                             break;
                         case 5:
-                            o->Draw_51EFF0(render_area_20, 0x4d + xoff_s1, idx + 4, 0, 0);
+                            o->Draw_51EFF0(render_area_20, xoff + 0xe5 - n * 0x43, idx + 4, 0, 0);
                             break;
                         }
                     }
                 }
             }
-            xoff = xoff_s1;
         }
         render_area_20->Unlock_45FE10("tpnl_inv::draw2");
     }
