@@ -1163,15 +1163,7 @@ public:
 #include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_423AC0.hpp"   // folded: T5B9DF0Set
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).
-class T5B9DF0Cfg {
-public:
-    char pad_00[0x1610];
-    TCommandLog* field_1610;       // +0x1610 player settings
-    int M_42D490();
-    int M_42D580(unsigned int player);
-    int Get1E31_432100();
-};
-#define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
+#define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
 #define CHAT_5B9DF0 g_chat_log_664524
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0

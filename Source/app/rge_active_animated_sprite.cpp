@@ -424,7 +424,7 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
-#define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
+#define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
 #define CHAT_5B9DF0 g_chat_log_664524
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0

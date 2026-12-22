@@ -126,22 +126,7 @@ public:
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 // 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
-class E5E0Obj {
-public:
-#define E5E2V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
-    virtual void u##n##d();
-    virtual void Delete_00(int flags);                                // +0x00
-    virtual void u0b(); virtual void u0c(); virtual void u0d();
-    E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5)
-    virtual void u6a();
-    virtual void V_64(int a);                                         // +0x64
-    virtual void u6c(); virtual void u6d();
-    virtual void V_70();                                              // +0x70
-    virtual void V_74();                                              // +0x74
-    virtual void u7c(); virtual void u7d();
-#undef E5E2V
-    virtual void Act_80(int a);                                       // +0x80
-};
+#include "sim/C_vt627428.hpp"   // folded: E5E0Obj
 // The view's +0x40 owner panel (slot +0xC4 notify).
 class E5DFOwner40 {
 public:

@@ -151,22 +151,7 @@ public:
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 // 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
-class E5E0Obj {
-public:
-#define E5E2V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
-    virtual void u##n##d();
-    virtual void Delete_00(int flags);                                // +0x00
-    virtual void u0b(); virtual void u0c(); virtual void u0d();
-    E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5)
-    virtual void u6a();
-    virtual void V_64(int a);                                         // +0x64
-    virtual void u6c(); virtual void u6d();
-    virtual void V_70();                                              // +0x70
-    virtual void V_74();                                              // +0x74
-    virtual void u7c(); virtual void u7d();
-#undef E5E2V
-    virtual void Act_80(int a);                                       // +0x80
-};
+#include "sim/C_vt627428.hpp"   // folded: E5E0Obj
 // The view's +0x40 owner panel (slot +0xC4 notify).
 class E5DFOwner40 {
 public:
@@ -1258,14 +1243,14 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                                 lvl = o->attr_10->MinType_526430();
                         } else if (lvl >= 0x14)
                             lvl = 0x14;
-                        ((E5E0Obj*)o)->Delete_00(1);
+                        ((TRIBE_Building_Object*)o)->Del(1);
                     }
                 }
             }
             if (pick.obj)
-                ((E5E0Obj*)pick.obj)->Delete_00(1);
+                ((TRIBE_Building_Object*)pick.obj)->Del(1);
         } else
-            ((E5E0Obj*)pick.obj)->V_70();
+            ((TRIBE_Building_Object*)pick.obj)->Kill_408030();
         if (!lvl)
             Redraw_20(2);
         return 1;
@@ -1280,8 +1265,8 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             lvl = pick.obj->attr_10->MinType_526430();
         else
             lvl = 0x14;
-        ((E5E0Obj*)pick.obj)->V_74();
-        ((E5E0Obj*)pick.obj)->V_64(3);
+        ((TRIBE_Building_Object*)pick.obj)->ZeroHp_74();
+        ((TRIBE_Building_Object*)pick.obj)->SetState_52AC50(3);
         if (!lvl)
             Redraw_20(2);
         return 1;
@@ -1310,7 +1295,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             player_10c->Unsel_4AD800();
             player_10c->Add_4AD680(pick.obj, 1);
         }
-        ((E5E0Obj*)pick.obj)->Act_80(1);
+        ((TRIBE_Building_Object*)pick.obj)->Turn_48E940(1);
         return 1;
     case 0:
     case 6: {
@@ -1506,7 +1491,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     Hook_4A1CD0();
     if (screen == 0x14) {
         if (Pick_5E1A50(0x29, 2, x, y, &pick, player_10c->sel_1a4, 1) == 0x34)
-            ((E5E0Obj*)pick.obj)->Act_80(-1);
+            ((TRIBE_Building_Object*)pick.obj)->Turn_48E940(-1);
         return 1;
     }
     if (g_game_6645c4->Hook_41F660(0))

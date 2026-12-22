@@ -1027,15 +1027,7 @@ public:
 };
 #include "game/C_cluster_423AC0.hpp"   // folded: T5B9DF0Set
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).
-class T5B9DF0Cfg {
-public:
-    char pad_00[0x1610];
-    TCommandLog* field_1610;       // +0x1610 player settings
-    int M_42D490();
-    int M_42D580(unsigned int player);
-    int Get1E31_432100();
-};
-#define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
+#define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
 #define CHAT_5B9DF0 g_chat_log_664524
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
@@ -4640,7 +4632,7 @@ int TRIBE_Game::Cheat_5B9740(int player, char* text)
 #endif
 
 #ifndef MATCHED_NATIVE
-#define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
+#define CFG_5B9DF0 ((TCommunications_Handler*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
 #define CHAT_5B9DF0 g_chat_log_664524
@@ -4682,9 +4674,9 @@ void TRIBE_Game::M_5B9DF0()
     g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
     SetGameMode_00C(4);
     int i;
-    if (Get9AA_4217C0() && CFG_5B9DF0->M_42D490()) {
+    if (Get9AA_4217C0() && CFG_5B9DF0->IsHost_42D490()) {
         for (i = 1; i < 9; i++) {
-            if (CFG_5B9DF0->M_42D580(i) == 3 || CFG_5B9DF0->M_42D580(i) == 0) {
+            if (CFG_5B9DF0->PlayerState_42D580(i) == 3 || CFG_5B9DF0->PlayerState_42D580(i) == 0) {
                 int p = Get_422210(i);
                 if (p > 0 && p < world_41C->player_count_48)
                     world_41C->players_4c[p]->CmdResign_4AE350(i, 1);
@@ -4695,7 +4687,7 @@ void TRIBE_Game::M_5B9DF0()
     if (Get9A9_4217B0() == 1)
         Hook_41F730(0, 0);
     pausedByFocus_B38 = 0;
-    if (!CFG_5B9DF0->Get1E31_432100() && CFG_5B9DF0->field_1610->playing_4 <= 0) {
+    if (!CFG_5B9DF0->Get1E31_432100() && CFG_5B9DF0->cmdLog_1610->playing_4 <= 0) {
         CHAT_5B9DF0->ClearLines_422D00();
         for (i = 0; i < 9; i++) {
             int p = Get_422210(i);
@@ -4703,7 +4695,7 @@ void TRIBE_Game::M_5B9DF0()
                 CHAT_5B9DF0->SetChatTo_422D50(i, 1);
         }
     }
-    if (!g_664544 && CFG_5B9DF0->field_1610->playing_4 <= 0 && mousePtr_1E8 && appActive_30
+    if (!g_664544 && CFG_5B9DF0->cmdLog_1610->playing_4 <= 0 && mousePtr_1E8 && appActive_30
         && !IsIconic(hwnd_28))
         mousePtr_1E8->Center_48B540();
     Get9AA_4217C0();
