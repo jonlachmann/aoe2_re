@@ -238,11 +238,11 @@ C_vt62AC80_58EE60::~C_vt62AC80_58EE60()
 // 0x4BA810/0x4BA7C0 word-wrap append) and the world fields have no header.
 class T58EF30Txt {
 public:
-    virtual void t_000(); virtual void t_004(); virtual void t_008(); virtual void t_00C(); virtual void t_010(); virtual void t_014(); virtual void t_018(); virtual void t_01C();
-    virtual void t_020(); virtual void t_024(); virtual void t_028(); virtual void t_02C(); virtual void t_030(); virtual void t_034(); virtual void t_038(); virtual void t_03C();
-    virtual void t_040(); virtual void t_044(); virtual void t_048(); virtual void t_04C(); virtual void t_050(); virtual void t_054(); virtual void t_058(); virtual void t_05C();
-    virtual void t_060(); virtual void t_064(); virtual void t_068(); virtual void t_06C(); virtual void t_070(); virtual void t_074(); virtual void t_078(); virtual void t_07C();
-    virtual void t_080(); virtual void t_084(); virtual void t_088(); virtual void t_08C(); virtual void t_090(); virtual void t_094(); virtual void t_098(); virtual void t_09C();
+    virtual void Delete_00(); virtual void Setup_04(); virtual void t_008(); virtual void t_00C(); virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void t_01C();
+    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void t_02C(); virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void t_03C();
+    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void t_048(); virtual void t_04C(); virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void t_05C();
+    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void t_06C(); virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void t_07C();
+    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void t_08C(); virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void t_09C();
     virtual void t_0A0(); virtual void t_0A4(); virtual void t_0A8(); virtual void t_0AC(); virtual void t_0B0(); virtual void t_0B4(); virtual void t_0B8(); virtual void t_0BC();
     virtual void t_0C0(); virtual void t_0C4(); virtual void t_0C8(); virtual void t_0CC(); virtual void t_0D0(); virtual void t_0D4(); virtual void t_0D8(); virtual void t_0DC();
     virtual void t_0E0(); virtual void t_0E4(); virtual void t_0E8(); virtual void t_0EC(); virtual void t_0F0(); virtual void t_0F4();

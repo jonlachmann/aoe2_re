@@ -11,24 +11,24 @@
 extern char g_vt_624100;
 class P4D3C60 {                   // created child panels
 public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
-    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
-    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
-    virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
+    virtual void Delete_00(); virtual void Setup_04(); virtual void s02(); virtual void SetPosSize_0C();
+    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void SetFixedPos_1C();
+    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void EndDraw_2C();
+    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void DrawBackground_3C();
+    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void s18(); virtual void Idle_4C();
+    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void Char_5C();
+    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void Scroll_6C();
+    virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void DblClick_7C();
+    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void OwnExtraButton_8C();
+    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void LeftDrag_9C();
+    virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void RightDown_A8(); virtual void RightHold_AC();
+    virtual void RightDrag_B0(); virtual void RightUp_B4(); virtual void RightDblClick_B8(); virtual void OwnKey_BC();
+    virtual void OwnChar_C0(); virtual void Notify_C4(); virtual void GetRect_C8(); virtual void Contains_CC();
+    virtual void SetFocus_D0(); virtual void SetTabLinks_D4(); virtual void s54(); virtual void HelpAt_DC();
+    virtual void s56(); virtual void AllOk_E4(); virtual void s58(); virtual void s59();
+    virtual void QueryPoint_F0(); virtual void s61(); virtual void s62(); virtual void SetText_FC();
     virtual void s64(); virtual void s65(); virtual void s66();
-    virtual void slot_67(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C
+    virtual void SetBevel_10C(int a1, int c0, int c1, int c2, int c3, int c4, int c5); // +0x10C
 };
 class T4D3C60Scn { public: char* Text_4CFA00(int i); };
 class TScr4D3C60 {
@@ -94,7 +94,7 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     M_4A4830(this, &text_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A55F0(&scrollbar_7ec, text_7e8, 0x14);
     ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)text_7e8);
-    text_7e8->slot_67(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
+    text_7e8->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
                        bevel_328[4], bevel_328[5]);
     M_4A3D40(this, &continue_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
     SetCurrChild_4A1DD0(continue_7f0);

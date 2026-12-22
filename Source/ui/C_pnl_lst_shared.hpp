@@ -5,18 +5,18 @@
 // The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
 class T4B60B0Owner {
 public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
-    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
-    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
-    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
-    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
-    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
-    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
-    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
-    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
-    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
-    virtual void Vt_48();
-    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
+    virtual void Delete_00(); virtual void Setup_04(); virtual void Vt_02(); virtual void SetPosSize_0C();
+    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void SetFixedPos_1C();
+    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void EndDraw_2C();
+    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void DrawBackground_3C();
+    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void Vt_18(); virtual void Idle_4C();
+    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void Char_5C();
+    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void Scroll_6C();
+    virtual void MouseDown_70(); virtual void MouseMove_74(); virtual void MouseUp_78(); virtual void DblClick_7C();
+    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void OwnExtraButton_8C();
+    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void LeftDrag_9C();
+    virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void RightDown_A8(); virtual void RightHold_AC();
+    virtual void RightDrag_B0(); virtual void RightUp_B4(); virtual void RightDblClick_B8(); virtual void OwnKey_BC();
+    virtual void OwnChar_C0();
+    virtual __int16 Notify_C4(TListPanel* from, int a2, int row, int a4);  // +0xC4
 };

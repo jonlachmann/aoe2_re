@@ -7,7 +7,7 @@ class C_tpnl_obj_Base {
 public:
     C_tpnl_obj_Base();            // 0x4A0270
     ~C_tpnl_obj_Base();
-    virtual void vslot_00();
+    virtual void Delete_00();
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0xdc - 4];
     int error_dc;                 // +0xDC setup failed

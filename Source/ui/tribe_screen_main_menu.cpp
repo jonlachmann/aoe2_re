@@ -400,14 +400,14 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 
 class T44CBD0_4EE340 {
 public:
-    virtual void slot_000();
+    virtual void Delete_00();
     char pad_04[0x828 - 0x04];
     T44CBD0_4EE340(void* parent, char* text, int a3, int mode);
 };
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 class T503350_4EE340 {
 public:
-    virtual void slot_000();
+    virtual void Delete_00();
     char pad_04[0x84c - 0x04];
     T503350_4EE340();
 };

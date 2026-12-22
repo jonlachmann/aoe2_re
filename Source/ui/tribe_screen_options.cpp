@@ -28,7 +28,7 @@
 #include "game/T503350Ctl.hpp"   // T503350Ctl
 class B503350 {                   // local view kept: real screen-base ctor/dtor for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B503350(char* name);          // 0x4B9B30
     ~B503350();                   // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
@@ -61,7 +61,7 @@ public:
 };
 class C_TRIBE_Screen_Options_503350 : public B503350 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_TRIBE_Screen_Options_503350();
     void Reload_5047A0();
     int mode_7e4;                 // +0x7E4
@@ -237,7 +237,7 @@ struct T5038A0Dd {                // DirectDraw object (g->+0x6C)
 };
 class C_TRIBE_Screen_Options_5038A0 : public B503350 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_TRIBE_Screen_Options_5038A0(int mode);
     void Reload_5047A0();
     int mode_7e4;                 // +0x7E4
@@ -287,7 +287,7 @@ public:
 };
 class B503E00 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     ~B503E00();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
     void M_5047D0();
@@ -295,7 +295,7 @@ public:
 };
 class C_TRIBE_Screen_Options_503E00 : public B503E00 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     ~C_TRIBE_Screen_Options_503E00();
     T503E00Obj* title_7ec;        // +0x7EC
     T503E00Obj* info_7f0;        // +0x7F0

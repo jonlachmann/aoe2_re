@@ -8,7 +8,7 @@
 class C_tpnl_obj_5A77A0 : public C_tpnl_obj_Base {
 public:
     ~C_tpnl_obj_5A77A0();
-    virtual void vslot_00();
+    virtual void Delete_00();
     char pad_f8[0x104 - 0xf8];
     TShape* field_104;      // +0x104
     TShape* field_108;      // +0x108

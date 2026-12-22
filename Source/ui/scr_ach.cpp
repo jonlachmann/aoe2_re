@@ -30,7 +30,7 @@
 #include "globals.hpp"
 class B4CFC10 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B4CFC10(char* name);          // 0x4B9B30
     ~B4CFC10();                   // 0x4B9B50
     void SetF8_4A3410(int a, int b);
@@ -69,7 +69,7 @@ typedef int (__cdecl *AchCtorSprintf)(char* dst, const char* fmt, int a, int b, 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 class C_scr_ach_4CFC10 : public B4CFC10 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_scr_ach_4CFC10(char* title, int mode);
     void ShowPage_4D0D60(int page);
     void GetColors_4D3B00(int index, int* color, int* shadow);

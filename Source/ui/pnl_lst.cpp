@@ -517,7 +517,7 @@ __int16 TListPanel::MoveSelection_4B60B0(int a1, short a2, int a3)
     SetRedraw_20(1);
     short cur = curLine_104;
     if (cur != old && Owner40() && cur > -1 && cur < lineCount_fc)
-        return Owner40()->Vt_49(this, 1, cur, 0);
+        return Owner40()->Notify_C4(this, 1, cur, 0);
     return cur;
 }
 

@@ -36,7 +36,7 @@ class C_tpnl_tim_Base {
 public:
     C_tpnl_tim_Base();            // 0x4A0270
     ~C_tpnl_tim_Base();
-    virtual void vslot_00();
+    virtual void Delete_00();
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0x80 - 4];
     int field_80;                 // +0x80
@@ -47,7 +47,7 @@ public:
 class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
 public:
     C_tpnl_tim_5AC2E0(int a1, int a2);
-    virtual void vslot_00();
+    virtual void Delete_00();
     int font_f8;                 // +0xF8 font
     int color_fc;                 // +0xFC color
     int shade_100;                // +0x100
@@ -121,7 +121,7 @@ TRIBE_Panel_Time* TRIBE_Panel_Time::D_5AC3F0(int flags)
 class C_tpnl_tim_5AC410 : public C_tpnl_tim_Base {
 public:
     ~C_tpnl_tim_5AC410();
-    virtual void vslot_00();
+    virtual void Delete_00();
     char pad_f8[0x134 - 0xf8];
     int old_draw_134;                // +0x134
     TDrawArea* draw_area_138;         // +0x138

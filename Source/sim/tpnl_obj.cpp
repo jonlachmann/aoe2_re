@@ -64,7 +64,7 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 class C_tpnl_obj_5A7420 : public C_tpnl_obj_Base {
 public:
     C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, O5AADPlr* a9);
-    virtual void vslot_00();
+    virtual void Delete_00();
     void M_5A7870(O5AADPlr* p);
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC

@@ -475,14 +475,14 @@ public:
 // T4A5C10 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
 class T4A5C10 {
 public:
-    virtual void Vt_00();
-    virtual void Vt_01();
+    virtual void Delete_00();
+    virtual void Setup_04();
     virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08(int a1);   // +0x20 palette/rect refresh
+    virtual void SetPosSize_0C();
+    virtual void SetColor_10();
+    virtual void SetActive_14();
+    virtual void SetPositioning_18();
+    virtual void SetFixedPos_1C();
+    virtual void SetRedraw_20(int a1);   // +0x20 palette/rect refresh
     void* Other_4A5C10(int a2);
 };

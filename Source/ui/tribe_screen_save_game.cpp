@@ -21,7 +21,7 @@
 #include "ui/C_pnl_btn.hpp"
 class B504EB0 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B504EB0(char* name);          // 0x4B9B30
     ~B504EB0();                   // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
@@ -45,7 +45,7 @@ public:
 class T504EB0Ctl { public: void SetE8_4A21B0(int id, int a); void Set_4B3160(char* t); };
 class C_vt62615C_504EB0 : public B504EB0 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt62615C_504EB0(int kind, char* name, int a3, int mode);
     T504EB0Ctl* title_7e4;        // +0x7E4
     T504EB0Ctl* name_edit_7e8;        // +0x7E8 name edit box

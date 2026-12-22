@@ -238,7 +238,7 @@ void TPanelSystem::Destroy_49F570()
         while (n != head_14) {
             n = n->next_8;
             if (n->prev_4->panel_0 != 0)
-                n->prev_4->panel_0->Vt_00(1);
+                n->prev_4->panel_0->Delete_00(1);
             free_5F90B0(n->prev_4);
         }
         free_5F90B0(head_14);
@@ -447,7 +447,7 @@ int TPanelSystem::DestroyPanel_49F960(const char* name)
     node->prev_4->next_8 = node->next_8;
     node->next_8->prev_4 = node->prev_4;
     if (node->panel_0)
-        node->panel_0->Vt_00(1);
+        node->panel_0->Delete_00(1);
     free_5F90B0(node);
     return 1;
 }

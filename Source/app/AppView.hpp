@@ -5,28 +5,28 @@
 #ifndef MATCHED_NATIVE
 class AppView {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a1);
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void DeletingDtor_000(); virtual void v1(); virtual void WndProc_008(); virtual void SetGameMode_00C(int a1);
+    virtual void v4(); virtual void SelectPlayer_014(); virtual void GetError_018(); virtual void GetMessage_01C();
+    virtual void GetStringStatic_020(); virtual void v9(); virtual void GetMessageText_028(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void Load_38(); virtual void Load_3C();
+    virtual void Notify_40(); virtual void v17(); virtual void RebuildScreens_048(); virtual void v19();
+    virtual void LoadOptions_050(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void ShutdownMusic_064(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual int v30(); virtual int v31();
     virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35();
     virtual void v36(); virtual void v37(); virtual int v38(); virtual int v39();
     virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43();
-    virtual int v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62();
+    virtual int v44(); virtual void v45(); virtual void Shutdown_0B8(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void slot50_NewWorld(); virtual void v51();
+    virtual void Idle_0D0(); virtual void v53(); virtual void OnMouseWheel_0D8(); virtual void OnKeyDown_0DC();
+    virtual void OnUserMessage_0E0(); virtual void OnCommand_0E4(); virtual void OnMciNotify_0E8(); virtual void OnPaint_0EC();
+    virtual void OnActivateApp_0F0(); virtual void OnInitMenu_0F4(); virtual void OnExitMenuLoop_0F8();
     virtual int v63(int a1, int a2, int a3, int a4);
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
-    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
+    virtual void OnPaletteChanged_100(); virtual void OnQueryNewPalette_104(); virtual void OnClose_108(); virtual void OnDestroy_10C();
+    virtual void v68(); virtual void HandleMouse_114(); virtual void HandleKey_118(); virtual void HandleUserMessage_11C();
+    virtual void HandleCommand_120(); virtual void Vat_124(); virtual void v74(); virtual void v75();
+    virtual void Vat_130(); virtual void Vat_134(); virtual void v78(); virtual void v79();
+    virtual void v80(); virtual void FormatTimingStats_144(); virtual void v82(); virtual void v83();
     virtual void v84(); virtual int v85(); virtual void v86();
     char pad04[0x1c - 4];
     T4647C0* playerProfile_1C;                   // +0x1C

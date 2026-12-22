@@ -29,7 +29,7 @@
 // (read through the 0x4A2060 accessor).
 class T49F650Key {
 public:
-    virtual void Vt_00(int flags);  // slot +0x00 scalar deleting destructor
+    virtual void Delete_00(int flags);  // slot +0x00 scalar deleting destructor
     int Get_4A2060();             // unresolved accessor at 0x4A2060 (+0x1C name)
     void SetIndex_5BE8D0(int v);  // unresolved owner setter at 0x5BE8D0
 };

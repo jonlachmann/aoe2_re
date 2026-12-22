@@ -500,7 +500,7 @@ public:
 // 0x41C330 so VC6 emits the EH frame (state 0 = base subobject).
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE300(char* name);
-class CvAppBase_41C330 { public: virtual void v00(); ~CvAppBase_41C330(); };   // 0x41C330 base dtor
+class CvAppBase_41C330 { public: virtual void DeletingDtor_000(); ~CvAppBase_41C330(); };   // 0x41C330 base dtor
 // local view kept: the +0x10A4 object's deleting-dtor slot (T5B1CD0Field comes later in the TU)
 class T5B1190Obj { public: virtual void Vt_00(int flag); };
 class CvApp_5B1190 : public CvAppBase_41C330 { public: ~CvApp_5B1190(); };
@@ -989,19 +989,19 @@ struct T5BA220Read { T5BA220Opts o; T5BA220Set s; };
 #include "app/T5BB930Comm.hpp"   // T5BB930Comm
 class T5BB930Setup {
 public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
-    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
-    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
-    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
+    virtual void Delete_00(); virtual void Setup_04(); virtual void v008(); virtual void v00c(); virtual void SetColor_10(); virtual void SetActive_14();
+    virtual void SetPositioning_18(); virtual void v01c(); virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void BeginDraw_28(); virtual void v02c();
+    virtual void Draw_30(); virtual void DrawBackground_34(); virtual void DrawOffset_38(); virtual void v03c(); virtual void DrawOffsetAlt_40(); virtual void Present_44();
+    virtual void v048(); virtual void v04c(); virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void v05c();
+    virtual void Command_60(); virtual void User_64(); virtual void Timer_68(); virtual void v06c(); virtual void MouseDown_70(); virtual void MouseMove_74();
+    virtual void MouseUp_78(); virtual void v07c(); virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void v08c();
+    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
     virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
     virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
     virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
     virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104();
     virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
-    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134();
+    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void Slot77();
     virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
     virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c();
     virtual void slot_160();

@@ -113,7 +113,7 @@ public:
 // "History Screen" (0x810 bytes).
 class T4EA260_4EA260 {
 public:
-    virtual void slot_000();
+    virtual void Delete_00();
     char pad_04[0x810 - 0x04];
     T4EA260_4EA260();
 };
@@ -121,7 +121,7 @@ public:
 // "Game Mission Dialog" (0x978 bytes).
 class T4E91A0_4E91A0 {
 public:
-    virtual void slot_000();
+    virtual void Delete_00();
     char pad_04[0x978 - 0x04];
     T4E91A0_4E91A0(void* a1, int a2, int a3, int a4);
 };

@@ -166,7 +166,7 @@ public:
 struct T505C60Fonts { int a, b, c; };
 class T505C60Game {
 public:
-    virtual void s00(); virtual void s04(); virtual void s08();
+    virtual void DeletingDtor_000(); virtual void s04(); virtual void WndProc_008();
     virtual void SetMode_0c(int v);                   // +0x0C
     int M_409A10();
     T505C60Fonts* Font_41F6A0(int i);

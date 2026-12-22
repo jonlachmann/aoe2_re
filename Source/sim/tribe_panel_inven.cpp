@@ -48,7 +48,7 @@ class C_tpnl_inv_Base {
 public:
     C_tpnl_inv_Base();            // 0x4A0270
     ~C_tpnl_inv_Base();
-    virtual void vslot_00();
+    virtual void Delete_00();
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0xdc - 4];
     int error_dc;                 // +0xDC setup failed
@@ -57,7 +57,7 @@ public:
 class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
 public:
     C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player);
-    virtual void vslot_00();
+    virtual void Delete_00();
     void SetPlayer_5A70E0(void* p);
     TShape* field_f8;       // +0xF8 "resico.shp"
     int player_fc;                 // +0xFC player
@@ -84,7 +84,7 @@ extern C_tpnl_inv_5A68A0* g_inventory_panel_75fc5c;
 class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
 public:
     ~C_tpnl_inv_5A6AC0();
-    virtual void vslot_00();
+    virtual void Delete_00();
     TShape* field_f8;       // +0xF8
     char pad_fc[0x190 - 0xfc];
     TShape* row_draw_190;      // +0x190

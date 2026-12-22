@@ -22,7 +22,7 @@ extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);       // _o
 extern "C" void __cdecl sub_619980(int a, int b);
 class B500940 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B500940(char* name);          // 0x4B9B30
     ~B500940();                   // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
@@ -39,7 +39,7 @@ public:
 };
 class C_vt625DA4_500940 : public B500940 {   // local view kept: one EH ctor view per ctor (0x501120 is the other)
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt625DA4_500940(int a, int b, int c);
     void Reset_5018A0();
     int Load_502CB0();
@@ -79,7 +79,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt625DA4_501120 : public B500940 {   // local view kept: one EH ctor view per ctor
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt625DA4_501120(char* name);
     void Reset_5018A0();
     int Load_502CB0();

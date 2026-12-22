@@ -13,7 +13,7 @@
 // 0x13A and selects the game object's current editor tool (+0x1DC).
 class SdBase4CC540 {             // panel base: ctor 0x4A0270, dtor 0x4A03B0
 public:
-    virtual void Vt_00();
+    virtual void Delete_00();
     SdBase4CC540();                // 0x4A0270
     ~SdBase4CC540();               // 0x4A03B0
     int Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -53,7 +53,7 @@ public:
     Btn4CC540* obj_118;           // +0x118 Elev
     Btn4CC540* obj_11c;           // +0x11C Cmd
     TRIBE_Dialog_Object_List* dialog_120;       // +0x120
-    virtual void Vt_00();
+    virtual void Delete_00();
     C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int y, int w, int h,
                       int c0, int c1, int c2, int font, int owner, S5D40F0View* view,
                       TPanel* panel);

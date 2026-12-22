@@ -16,20 +16,20 @@ extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x6
 // Parent panel: slot 13 (+0x34) redraws a rect.
 class C_tpnl_btn_parent {
 public:
-    virtual void slot_00();
-    virtual void slot_01();
+    virtual void Delete_00();
+    virtual void Setup_04();
     virtual void slot_02();
-    virtual void slot_03();
+    virtual void SetPosSize_0C();
     virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
+    virtual void SetActive_14();
+    virtual void SetPositioning_18();
     virtual void slot_07();
-    virtual void slot_08();
+    virtual void SetRedraw_20();
     virtual void slot_09();
     virtual void slot_10();
     virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13(int* rect);
+    virtual void Draw_30();
+    virtual void DrawBackground_34(int* rect);
     char pad_04[0x1068 - 0x04];
     TRIBE_Panel_Button* field_1068;   // +0x1068 sub-panel hit-tested first
 };
@@ -320,7 +320,7 @@ void TRIBE_Panel_Button::draw_5A6030()
         return;
     }
     if (drawMode_14c != 7 && parent_40 != 0)
-        parent_40->slot_13(&rect_left_24);
+        parent_40->DrawBackground_34(&rect_left_24);
     slot_010(0);
     if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90("tpnl_btn::draw", 1))
     {
@@ -339,7 +339,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     else
     {
-        parent_40->slot_13(&rect_left_24);
+        parent_40->DrawBackground_34(&rect_left_24);
     }
     int idx = 0;
     if (curState_202 > 0 && shapeFrames_17c[curState_202] >= 0)

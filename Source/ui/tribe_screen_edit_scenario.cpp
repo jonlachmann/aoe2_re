@@ -14,7 +14,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class B51BB40 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B51BB40(char* name);          // 0x4B9B30
     ~B51BB40();                   // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
@@ -35,7 +35,7 @@ public:
 };
 class C_vt626614_51BB40 : public B51BB40 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt626614_51BB40();
     TPanel* title_7e4;        // +0x7E4
     TPanel* select_label_7e8;        // +0x7E8

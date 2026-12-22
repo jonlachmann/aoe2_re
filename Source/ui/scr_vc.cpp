@@ -22,7 +22,7 @@
 #pragma intrinsic(strcpy, strlen)
 class B51E060 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B51E060(char* name);          // 0x4B9B30
     ~B51E060();                   // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
@@ -47,7 +47,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T51E060World, T51E690World
 class C_scr_vc_51E060 : public B51E060 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_scr_vc_51E060(char* text, char fromGame, int pic);
     TPanel* panel_7e4;        // +0x7E4
     TTextPanel* text_7e8;         // +0x7E8

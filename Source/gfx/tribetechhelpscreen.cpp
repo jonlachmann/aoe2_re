@@ -76,7 +76,7 @@ public:
 #ifndef MATCHED_NATIVE
 class TScrBase_4511A0 {           // local view: screen base (dtor 0x4B9B50) with its vptr
 public:
-    virtual void vslot_00();
+    virtual void Delete_00();
     ~TScrBase_4511A0();
     char pad_04[0x7f8 - 4];
 };
@@ -84,7 +84,7 @@ public:
 // EH state store (an explicit store was scheduled after it).
 class C_TribeTechHelpScreen_4511A0 : public TScrBase_4511A0 {   // local view kept: EH dtor over the real base
 public:
-    virtual void vslot_00();
+    virtual void Delete_00();
     ~C_TribeTechHelpScreen_4511A0();
     char pad_7f8[0x1d98 - 0x7f8];
 };

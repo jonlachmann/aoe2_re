@@ -96,9 +96,9 @@ class T5BD640Sel { public: int Has_4ADC60(T5BD640Obj* o); };
 class T5BD640View { public: char Visible_5DB240(int id, int a2); };
 class T5BD640App {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void DeletingDtor_000(); virtual void v01(); virtual void WndProc_008(); virtual void SetGameMode_00C();
+    virtual void v04(); virtual void SelectPlayer_014(); virtual void GetError_018(); virtual void GetMessage_01C();
+    virtual void GetStringStatic_020(); virtual void v09(); virtual void GetMessageText_028();
     virtual T5BD640View* View_2c();           // +0x2C
     int Get9AA_4217C0();
     int Get9BE_4219E0();

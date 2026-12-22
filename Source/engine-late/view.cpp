@@ -189,7 +189,7 @@ extern int g_remap_dirty_772238;
 extern unsigned char** g_icm_tables_771600;
 class C_view_DtorBase {
 public:
-    virtual void Vt_00();
+    virtual void Delete_00();
     ~C_view_DtorBase();           // 0x4A03B0
     void Other_4A03B0();          // 0x4A03B0 same body, named
 };

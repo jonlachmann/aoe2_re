@@ -56,9 +56,9 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
 
 class T4920Ctl {                  // panel base slots used here
 public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual void slot_05(int active);                                   // +0x14
-    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    virtual void Delete_00(); virtual void Setup_04(); virtual void s2(); virtual void SetPosSize_0C(); virtual void SetColor_10();
+    virtual void SetActive_14(int active);                                   // +0x14
+    virtual void SetPositioning_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
 };
 class T4920Txt : public T4920Ctl {
@@ -130,7 +130,7 @@ struct T4920Area { T4920Pal* field_00; };
 
 class TScreen4F4920 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     virtual void vs_1(); virtual void vs_2(); virtual void vs_3(); virtual void vs_4(); virtual void vs_5();
     virtual void vs_6(); virtual void vs_7(); virtual void vs_8(); virtual void vs_9(); virtual void vs_10();
     virtual void vs_11(); virtual void vs_12(); virtual void vs_13(); virtual void vs_14(); virtual void vs_15();
@@ -205,7 +205,7 @@ public:
 
 class C_vt6258F8_4F4920 : public TScreen4F4920 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt6258F8_4F4920();
 
     void SetTabRing_4FC3B0();
@@ -782,7 +782,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4830(this, &color_label_900[i], g_str_empty_662BE0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         color_label_900[i]->SetAlign_4BB9E0(0, 0);
-        color_label_900[i]->slot_05(0);
+        color_label_900[i]->SetActive_14(0);
         ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)color_label_900[i]);
         if (!M_4A3D40(this, &team_btn_980[i], 0x25b0, 0, 0x1c9, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
@@ -819,9 +819,9 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4830(this, &field_8e0[i], g_str_empty_662BE0, 0x1a6, y, 0x1d, 0x18, 6, 0, 0, 0))
             return;
         field_8e0[i]->SetAlign_4BB9E0(0, 1);
-        cd_label_8c0[i]->slot_05(0);
+        cd_label_8c0[i]->SetActive_14(0);
         ai_list_860[i]->slot_63(g_str_empty_662BE0, 0);
-        ai_list_860[i]->slot_05(1);
+        ai_list_860[i]->SetActive_14(1);
     }
 
     unsigned char color = (unsigned char)GetNearestPaletteIndex(render_area_20->field_00->pal_08, 0xff00);
@@ -829,7 +829,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         int y = ((g_game_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
         int x = width_14 * 0x36 / field_F8;
         percent_940[i] = new T4920Per(DA_4F4920(), this, x, y, 0x8a, 5, color);
-        percent_940[i]->slot_05(0);
+        percent_940[i]->SetActive_14(0);
         percent_940[i]->M_4A1E50(1, 0);
     }
     if (g_game_6645c4->Get9A9_4217B0() || g_comm_handler_664520->IsHost_42D490()) {
@@ -897,7 +897,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     }
     if (!M_4A3D40(this, &close_btn_ae0, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    close_btn_ae0->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    close_btn_ae0->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     T4920Btn* ok = cancel_btn_ad4;
     ok->field_2a8 = 0x1b;
     ok->field_2ac = 0;

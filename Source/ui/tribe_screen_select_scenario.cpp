@@ -29,21 +29,21 @@ struct T51CD10Find {
 #ifndef MATCHED_NATIVE
 class T51C320List {
 public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void Delete_00(); virtual void Setup_04(); virtual void s02(); virtual void SetPosSize_0C();
+    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void SetFixedPos_1C();
+    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void s0a(); virtual void s0b();
     virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
+    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void s12(); virtual void Idle_4C();
+    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void Char_5C();
+    virtual void Command_60(); virtual void User_64(); virtual void s1a(); virtual void s1b();
     virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();
+    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void OwnExtraButton_8C();
+    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void LeftDrag_9C();
+    virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void s2a(); virtual void s2b();
     virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
-    virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b();
+    virtual void OwnChar_C0(); virtual void Notify_C4(); virtual void GetRect_C8(); virtual void Contains_CC();
+    virtual void SetFocus_D0(); virtual void SetTabLinks_D4(); virtual void s36(); virtual void HelpAt_DC();
+    virtual void s38(); virtual void AllOk_E4(); virtual void s3a(); virtual void s3b();
     virtual void s3c(); virtual void s3d();
     virtual void SetText_F8(int id);                              // +0xF8
     void M_4BD680(int lines);
@@ -51,8 +51,8 @@ public:
 };
 class T51C320Panel {
 public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05();
+    virtual void Delete_00(); virtual void Setup_04(); virtual void s02(); virtual void SetPosSize_0C();
+    virtual void SetColor_10(); virtual void SetActive_14();
     virtual void SetBevel_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                              int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
     void SetHelp_4A21B0(int id, int a2);
@@ -72,7 +72,7 @@ public:
 };
 class B51C320 {                   // real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     B51C320(char* name);          // 0x4B9B30
     ~B51C320();                   // 0x4B9B50
     int M_4A23E0(int dd, int a2, char* name, int id, int a5, int a6, int a7, int a8, int a9, int a10);
@@ -97,7 +97,7 @@ public:
 };
 class C_vt6267F0_51C320 : public B51C320 {
 public:
-    virtual void vslot_00(int a1);
+    virtual void Delete_00(int a1);
     C_vt6267F0_51C320();
     void Reset_51C790();
     void Fill_51CD10();

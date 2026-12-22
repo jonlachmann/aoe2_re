@@ -19,7 +19,7 @@ class C_pnl_msg_Base {
 public:
     C_pnl_msg_Base();             // 0x4A0270
     ~C_pnl_msg_Base();
-    virtual void vslot_00();
+    virtual void Delete_00();
     void SetActive_4A07A0(int v);
     void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
     char pad_04[0x0c - 4];

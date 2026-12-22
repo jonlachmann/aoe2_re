@@ -78,12 +78,12 @@ public:
 class T4B1390Scb {
 public:
     T4B1390Scb();
-    virtual void slot_00();
-    virtual void slot_01();
+    virtual void Delete_00();
+    virtual void Setup_04();
     virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
+    virtual void SetPosSize_0C();
+    virtual void SetColor_10();
+    virtual void SetActive_14(int a1);
     int Setup_4B88B0(void* a1, void* a2, int a3, int a4, int a5, int a6,
                      char* a7, char* a8, char* a9, char* a10, int a11, int a12,
                      void* a13, int a14, int a15);
@@ -188,7 +188,7 @@ public:
 // 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
 class T4B1E60Pnl {
 public:
-    virtual void slot_00();
+    virtual void Delete();
     virtual void slot_01();
     virtual void slot_02();
     virtual void slot_03();
@@ -442,7 +442,7 @@ int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6,
                            list_100, (short)a22, 0))
         return 0;
     ((T4B1390Lst*)list_100)->SetScrollbar_4BA530(scrollbar_104, 0);
-    ((T4B1390Scb*)scrollbar_104)->slot_05(0);
+    ((T4B1390Scb*)scrollbar_104)->SetActive_14(0);
     SetDropState_4B1E60(1);
     return 1;
 }
