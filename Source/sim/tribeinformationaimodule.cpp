@@ -5226,6 +5226,8 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // `mov [esp+0x18],-1` the original lacks (its -1 is stored right before the 566A50 call): rejected. The
 // entry store changes the #-1 web and splits p (the grow block's array), which makes p an only-edi
 // neighbour of the i*24 temp (ralog). One function-scope id for both paths: 31.
+// 2026-12-22 wave 8 (12): prioscan: `_di$` forced 60 -> 78 (over the i*24 temp) is a MATCH. Inline wrappers
+// for Nearest_566A50, the (int)d conversion or the record address add no `$T` range (di stays 60).
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {
