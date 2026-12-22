@@ -1,4 +1,4 @@
-// C_vt62A70C — AI expert-family class (vtable 0x62A70C, base C_cluster_411D20).
+// TribeTowerUnitAIModule — AI expert-family class (vtable 0x62A70C, base C_cluster_411D20).
 #include "C_vt62A70C.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
@@ -11,7 +11,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x5888D0 — C_vt62A70C constructor: 39-entry type table.
+// 0x5888D0 — TribeTowerUnitAIModule constructor: 39-entry type table.
 MATCH_FUNC(0x5888D0)
 C_vt62A70C_5888D0::C_vt62A70C_5888D0(int a, int b) : C_cluster_411D20(a, b)
 {

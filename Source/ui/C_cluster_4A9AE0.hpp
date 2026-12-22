@@ -1,6 +1,6 @@
 // C_cluster_4A9AE0 — the 0x24-byte bitmap object (functions 0x4A9AE0..0x4A9F30,
 // bodies in ui/C_pnl_pic.cpp; formerly the TU-local view T4B83D0Obj210). Owned
-// at C_pnl_pic +0x210, at C_vt623E5C +0x19F0 (view T623E5C19F0) and at the
+// at TPicturePanel +0x210, at RGE_Scenario +0x19F0 (view T623E5C19F0) and at the
 // victory screen +0x804. 0x4A9F20 (row pitch, S4A9F20 in ui/free_ui.cpp) is a
 // method of the same object.
 #pragma once

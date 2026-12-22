@@ -823,7 +823,7 @@ void RGE_Player::M_4AE900(int a, int b, int c, int d, int e, int f)
 }
 
 // 0x4AE9A0/0x4AEA10 — replace the +0x84 score subobject with a fresh 0x28-byte
-// C_cluster_5C30C0 (its init 0x5D0370 / ctor 0x5CFFB0). Local placeholder
+// RGE_Victory_Conditions (its init 0x5D0370 / ctor 0x5CFFB0). Local placeholder
 // constructors give the `new` EH frames; the object is only pointer-stored.
 class TNew4AE9A0 {
 public:

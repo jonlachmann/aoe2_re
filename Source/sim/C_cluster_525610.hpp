@@ -1,9 +1,9 @@
-// C_cluster_525610 — cluster anchored at 0x525610 (sim region).
+// RGE_Sprite — cluster anchored at 0x525610 (sim region).
 // This TU carries the single byte-verified dword clear/byte set (method 0x525870).
 #pragma once
 
 #include "Function.hpp"
-#include "../ui/C_mouseptr.hpp"  // T51E7F0Entry (.shp shape), TDrawArea
+#include "../ui/C_mouseptr.hpp"  // TShape (.shp shape), TDrawArea
 
 class RGE_Sound;          // the 0x10 sound record (ui/C_cluster_51FB60.hpp)
 class RGE_Color_Table;                // the 0x38 colour table (game/C_vt61E15C.hpp; +0x0C goes to 0x619860)

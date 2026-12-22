@@ -1,4 +1,4 @@
-// C_cluster_5200F0 — this-edge cluster; scattered state reset.
+// TSoundMixer — this-edge cluster; scattered state reset.
 #pragma once
 
 #include "Function.hpp"
@@ -85,7 +85,7 @@ public:
     void Set_52C120();
 };
 
-// 0x520410 view of C_cluster_5200F0 (same object: +0x124 gate, +0x250/+0x254 = ctrl_1EC lMinimum/lMaximum, +0x280 det_280, +0x298 value_298).
+// 0x520410 view of TSoundMixer (same object: +0x124 gate, +0x250/+0x254 = ctrl_1EC lMinimum/lMaximum, +0x280 det_280, +0x298 value_298).
 class S520410 {
 public:
     char pad_00[0x14];

@@ -1,6 +1,6 @@
-// C_vt6239A8 — large RMS/parser world-grid class (vtable 0x6239A8, base ctor
-// 0x4BF1C0 and base dtor 0x4BF2A0 of C_cluster_4BF6B0). The 0x38 grid prefix is
-// the inherited C_cluster_4BF6B0 layout; own fields start at +0x38.
+// RGE_RMM_Script_Module — large RMS/parser world-grid class (vtable 0x6239A8, base ctor
+// 0x4BF1C0 and base dtor 0x4BF2A0 of RGE_RANDOM_MAP_MODULE). The 0x38 grid prefix is
+// the inherited RGE_RANDOM_MAP_MODULE layout; own fields start at +0x38.
 #pragma once
 
 #include "Function.hpp"
@@ -19,8 +19,8 @@ struct RmsCmd_4C7900 {
     RmsCmd_4C7900* right_74;
 };
 
-// View of the game world at +0x140 (C_vt62D238 player_count_48/players_4c) and
-// of its players (C_vt622368: slot +0x1C is 0x4AAEE0, which that header
+// View of the game world at +0x140 (RGE_Game_World player_count_48/players_4c) and
+// of its players (RGE_Player: slot +0x1C is 0x4AAEE0, which that header
 // declares non-virtual). local view kept: the call needs the vtable slot.
 #include "ui/C_vt622368.hpp"   // folded: RmsPlayer6239A8
 #include "engine-late/C_vt62D238.hpp"   // folded: RmsWorld6239A8

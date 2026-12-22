@@ -1,4 +1,4 @@
-// C_vt6244B8 — the "Campaign Selection Screen" (vtable 0x6244B8, 87 slots,
+// TRIBE_Screen_Campaign_Selection — the "Campaign Selection Screen" (vtable 0x6244B8, 87 slots,
 // panel_ez-derived; ctor 0x4D53F0, dtor 0x4D5920, deleting dtor 0x4D5890 in
 // ui/free_ui.cpp). A player-name list (+0x7FC) and a campaign list (+0x818)
 // from the app's +0x1C profile object, a difficulty drop-down (+0x824) and
@@ -6,7 +6,7 @@
 #pragma once
 #include "ui/C_vt622060.hpp"
 #include "ui/C_pnl_lst.hpp"
-#include "ui/C_vt6258F8.hpp"       // C_vt622744 drop-down list
+#include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
 
 // The app's +0x1C player-profile object as used by this screen.
 class T6244B8Prof {

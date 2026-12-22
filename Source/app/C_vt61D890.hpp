@@ -1,4 +1,4 @@
-// C_vt61D890 — unit AI (vtable 0x61D890, size 0x1A0; skeleton: Source/skeleton/app/
+// UnitAIModule — unit AI (vtable 0x61D890, size 0x1A0; skeleton: Source/skeleton/app/
 // C_vt61D890_61D890.h holds all slots and lifted methods). The layout and slot
 // signatures come from the former TU-local view S413AI; WIP bodies 0x412C30,
 // 0x417A40 and 0x418930 still read this object through their own views
@@ -8,7 +8,7 @@
 #include "Function.hpp"
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (+0x60 memory ring)
 
-class RGE_Action_Object;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
+class RGE_Action_Object;                // unit (RGE_Action_Object view, app/C_vt61D890.cpp)
 struct S413Note;              // notify record (0x18 bytes)
 struct S413Ord;               // order record (0x24 bytes)
 struct S413Ent { int a; unsigned int t; };

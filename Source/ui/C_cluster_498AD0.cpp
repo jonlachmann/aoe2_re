@@ -6,7 +6,7 @@
 
 // Callee class identities: the same +0x114/+0x250/+0x258 mixer state is reset
 // through 499660 and the device close helper 498D80, while 521470 releases the
-// lookup key on the +0x90 C_cluster_520CE0 child.
+// lookup key on the +0x90 TSound_Driver child.
 class C_cluster_498AD0 {
 public:
     int Forget_499660();

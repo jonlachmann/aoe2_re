@@ -1,4 +1,4 @@
-// C_vt625340 — vtable class 0x625340. Owner header created by the S6 structure pass:
+// TRIBE_Screen_Main_Error — vtable class 0x625340. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views.
 #pragma once
 

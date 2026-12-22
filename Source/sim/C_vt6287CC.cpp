@@ -1,4 +1,4 @@
-// C_vt6287CC — see C_vt6287CC.hpp.
+// TRIBE_Action_Heal — see C_vt6287CC.hpp.
 #include "C_vt6287CC.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600

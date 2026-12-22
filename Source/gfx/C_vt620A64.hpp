@@ -1,4 +1,4 @@
-// C_vt620A64 — vtable class 0x620A64 (skeleton: Source/skeleton/gfx/
+// RGE_Unit_Group — vtable class 0x620A64 (skeleton: Source/skeleton/gfx/
 // C_vt620A64_620A64.h holds all 43 slots and lifted methods).
 // This TU carries the 26 byte-verified methods. Only the virtual slots needed
 // by 0x4886F0 (+0x28 and +0x4C) are declared here; the rest stay in the

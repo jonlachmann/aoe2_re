@@ -1,4 +1,4 @@
-// C_scr_vc — the scr_vc panel_ez screen (vtable 0x626B28, 87 slots; deleting
+// TRIBE_Dialog_Mission — the scr_vc panel_ez screen (vtable 0x626B28, 87 slots; deleting
 // dtor 0x51E500, dtor 0x51E520): the victory-conditions "Mission Dialog".
 #pragma once
 #include "ui/C_vt622060.hpp"

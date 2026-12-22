@@ -1,6 +1,6 @@
-// C_vt628FE4 — see C_vt628FE4.hpp.
+// TRIBE_Action_Shear — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
-#include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the C_vt627094 base
+#include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the RGE_Static_Object base
 #include "app/C_vt61CAB4.hpp"
 
 // 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):

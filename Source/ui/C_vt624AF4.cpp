@@ -1,4 +1,4 @@
-// C_vt624AF4 — panel_ez screen with vtable 0x624AF4 (87 slots). Deleting dtor
+// TRIBE_Screen_Campaign_Game — panel_ez screen with vtable 0x624AF4 (87 slots). Deleting dtor
 // 0x4E8860 (slot 0) runs the dtor body 0x4E8940.
 #include "Function.hpp"
 #include "C_vt624AF4.hpp"

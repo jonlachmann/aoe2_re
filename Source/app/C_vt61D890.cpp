@@ -50,7 +50,7 @@ int UnitAIModule::PrevTargetType_412C20()
     return this->prevTargetType_5C;
 }
 
-// ---- 0x412C30: unit-AI update(time) (slot of C_vt61D890; S412C30AI is a view of
+// ---- 0x412C30: unit-AI update(time) (slot of UnitAIModule; S412C30AI is a view of
 // this). The catalog cuts it at 0x412D99 (361 bytes); the real body runs to
 // 0x4132B7 plus two switch tables (0x4132B8/0x4132D8).
 extern int g_6642E0;
@@ -144,7 +144,7 @@ public:
     int group_78;                    // +0x78
 };
 
-// local view kept: second layout of C_vt61D890 (unit view S412C30Obj, not reconciled with S413Obj); used by WIP 0x412C30.
+// local view kept: second layout of UnitAIModule (unit view S412C30Obj, not reconciled with S413Obj); used by WIP 0x412C30.
 class S412C30AI {
 public:
     virtual void a_000(); virtual void a_004(); virtual void a_008(); virtual void a_00C(); virtual void a_010(); virtual void a_014();
@@ -345,7 +345,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     return 1;
 }
 
-// ---- 0x413350..0x417690: unit-AI slots (C_vt61D890 is a view of C_vt61D890) ----
+// ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern int __cdecl rand_5FCA45();
@@ -2676,7 +2676,7 @@ out:
 
 // ---- 0x417A40: unit-AI notify handler (processNotify(event, time)) ----
 // View types for this body (offsets from the asm); S417A40AI is a view of
-// C_vt61D890 itself. The catalog cuts this function at 0x4181C7 (1927 bytes);
+// UnitAIModule itself. The catalog cuts this function at 0x4181C7 (1927 bytes);
 // the real body runs to 0x418781 plus the switch tables (0x418784/0x4187B0).
 struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 class S417A40Obj;
@@ -3171,7 +3171,7 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 
 // ---- 0x418930 (vtable slot +0xDC): unit-AI order/target update ----
 // View types for this one body; offsets come from the asm. S418930AI is a
-// view of C_vt61D890 itself (vptr, +0x04 unit, order state at +0x28..+0x4C,
+// view of UnitAIModule itself (vptr, +0x04 unit, order state at +0x28..+0x4C,
 // leash/home data at +0x169..+0x188); fold it into the class once the other
 // slots of 0x61D890 are reconstructed. The two Pos_23C views exist because the
 // original calls slot +0x23C on the unit with 1 arg and with 7 args (two
@@ -3251,7 +3251,7 @@ class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); cha
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class S418930Map { public: float F_4A71D0(Point3i p); };
 
-// local view kept: second layout of C_vt61D890 (unit view S418930Obj, not reconciled with S413Obj); used by 0x418930.
+// local view kept: second layout of UnitAIModule (unit view S418930Obj, not reconciled with S413Obj); used by 0x418930.
 class S418930AI {
 public:
     virtual void M_0(); virtual void M_4(); virtual void M_8(); virtual void M_C(); virtual void M_10(); virtual void M_14(); virtual void M_18(); virtual void M_1C();

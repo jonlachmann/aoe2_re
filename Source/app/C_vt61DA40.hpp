@@ -1,4 +1,4 @@
-// C_vt61DA40 — vtable class 0x61DA40 (skeleton: Source/skeleton/gfx/
+// RGE_Animated_Object — vtable class 0x61DA40 (skeleton: Source/skeleton/gfx/
 // C_vt61DA40_61DA40.h holds all 187 slots and lifted methods).
 // This TU carries the 15 byte-verified methods. 0x41A0D0/0x41A110/0x52C430
 // are thiscall methods returning a 12-byte float triple by value (hidden
@@ -82,7 +82,7 @@ public:
     float Get_52C610();
     bool M_547EE0();
     void M_41A3F0(int a, int b, int c);
-    void AddWorker_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
+    void AddWorker_52B400(int a, int b, int c);   // 0x52B400, RGE_Static_Object slot +0xCC
     RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
     void M_41A3E0(int a1);
     void M_41A3B0(int a1);

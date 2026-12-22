@@ -1,4 +1,4 @@
-// C_cluster_4BEC90 — bodies moved out of free_ui.cpp by owner evidence
+// TFileReader — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"

@@ -1,4 +1,4 @@
-// C_cluster_437740 — this-edge cluster; bounded record array.
+// TCommandQueue — this-edge cluster; bounded record array.
 #pragma once
 
 #include "Function.hpp"

@@ -1,4 +1,4 @@
-// C_vt6203EC — the "Vote System Dialog" (vtable 0x6203EC; scalar deleting dtor
+// TRIBE_Dialog_Vote — the "Vote System Dialog" (vtable 0x6203EC; scalar deleting dtor
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
 // comm object g_664520 and the debug sink 0x4378C0.
 #include "Function.hpp"
@@ -585,7 +585,7 @@ int TRIBE_Dialog_Vote::IsHostOrCandidate_45C790()
 // whose +0x154 bytes disagree (found flag at stack +0x20), clear the game
 // screen's +0x1818 when none, release the comm object, destroy every child
 // slot in the original order (0x4A2120), delete the +0x898 entry (0x51EAE0 +
-// 0x5F90B0), then the 0x4B11A0 base dtor (panel_ez = C_vt6225E0).
+// 0x5F90B0), then the 0x4B11A0 base dtor (panel_ez = TDialogPanel).
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
 class B45C8B0_4B11A0 {
 public:

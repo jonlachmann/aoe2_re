@@ -122,7 +122,7 @@ public:
 // tpnl fields, a7 -> background shape +0x2E8, vtable 0x62B970, then the
 // 0x4AF2E0 init (failure sets +0xDC) and the 0x4AF7D0 triple a4..a6. The
 // layout here is ctor-local (unique class names keep the base ctor/dtor
-// symbols apart from C_tpnl_btn's guest-slot view).
+// symbols apart from TRIBE_Panel_Button's guest-slot view).
 MATCH_FUNC(0x5A5C50)
 C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {

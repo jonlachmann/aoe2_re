@@ -1,11 +1,11 @@
-// C_vt61CE24 — vtable class 0x61CE24 (skeleton: Source/skeleton/app/
+// RGE_Action_Object — vtable class 0x61CE24 (skeleton: Source/skeleton/app/
 // C_vt61CE24_61CE24.h holds all 204 slots and every lifted method).
 // Authoritative declaration: every TU that uses this class includes this
 // header. Object size 0x138 (ctor 0x407AA0, `new` 0x138 at 0x47432B).
 // Ctor chain: 0x407AA0 calls the 0x621A28 moving-object ctor 0x48BF30, which
 // calls the 0x61DA40 animated-object ctor 0x419FA0, which calls the 0x627094
-// static-object ctor 0x526890 (size 0xA4). So C_vt61CE24 derives from
-// C_vt627094; the two intermediate levels (C_vt61DA40 0xA8, C_vt621A28 0x12C)
+// static-object ctor 0x526890 (size 0xA4). So RGE_Action_Object derives from
+// RGE_Static_Object; the two intermediate levels (RGE_Animated_Object 0xA8, RGE_Moving_Object 0x12C)
 // are folded into this class until their headers join the chain, so their
 // slots (186) and fields (+0xA4..+0x12B) are declared here. The data layout is
 // partial (only the offsets the matched methods touch are reconstructed).
@@ -276,7 +276,7 @@ class T48EAE0Path;
 // vtable 0x61CE24 (was C_vt61CE24)
 class RGE_Action_Object : public RGE_Static_Object {
 public:
-    // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from C_vt627094
+    // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from RGE_Static_Object
     // (which carries the full 186-slot dispatch list); the unit's overrides with
     // a matched body are redeclared here. Slots 186..203 are added below the
     // static object (0x61DA40 adds slot 186, the rest come from the 0x621A28 /
@@ -426,7 +426,7 @@ public:
     void* Corpse_48CB20();              // 0x48CB20 slot +0xC4 body (dispatch Corpse_529AB0)
     bool Less_52AE20();            // 0x52AE20 slot +0xDC body (dispatch CanAttach_DC)
 
-    // +0x04..+0xA3: C_vt627094 (static object) fields; the unit spellings
+    // +0x04..+0xA3: RGE_Static_Object (static object) fields; the unit spellings
     // (field_0C, field_1C, field_3C, field_4C, byte_35, state_48, byte_4e,
     // field_6C, field_28i, field_44i) are union aliases there.
     float field_A4;               // +0xA4
@@ -462,21 +462,21 @@ public:
     char pad_12d[0x130 - 0x12d];
     union {
         T4058C0Target* actions_130; // +0x130 action list
-        class Acts531120* acts_130; //     (C_vt627428 bodies' typed view)
+        class Acts531120* acts_130; //     (TRIBE_Building_Object bodies' typed view)
     };
     char orders_134;                // +0x134
 
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);  // unresolved callee at 0x48C240
-    int Init_41A210(int a1, int a2, int a3, int a4, int a5);  // base init 0x41A210 (C_vt61DA40)
+    int Init_41A210(int a1, int a2, int a3, int a4, int a5);  // base init 0x41A210 (RGE_Animated_Object)
     void Reset_492210();          // 0x492210
-    void Set_52C120();            // 0x52C120 (C_vt627094)
+    void Set_52C120();            // 0x52C120 (RGE_Static_Object)
 
     void Change_48E8F0(int a1);        // 0x48E8F0
     int GrowWaypoints_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
     int Load_48C430(int fd, int a2);  // 0x48C430 base load
     void Save_48C860(void* fd);   // 0x48C860 base save
-    void Base_41A3B0(void* fd);   // 0x41A3B0 C_vt61DA40 save
-    void Load_41A280(int fd, int a2);  // 0x41A280 C_vt61DA40 load
+    void Base_41A3B0(void* fd);   // 0x41A3B0 RGE_Animated_Object save
+    void Load_41A280(int fd, int a2);  // 0x41A280 RGE_Animated_Object load
     void Reset_492340(int fd);    // 0x492340
     void Dtor_407DC0();         // destructor body (0x407DC0), called by D_407D30
     unsigned char Update_48D490();  // base update (0x48D490)
@@ -487,7 +487,7 @@ public:
     void Post_48D550();           // 0x48D550
     float Diff_48CBC0(RGE_Action_Object* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     T61CE24AI* AI_52BDA0();       // 0x52BDA0 folded [this+0x6C] getter
-    void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)
+    void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (RGE_Animated_Object)
     int M_4079B0();
     int Follow_48F980();          // 0x48F980 slot +0x2A4 body (jmp 0x48F990)
     int FollowPath_48F990();      // 0x48F990 (slot +0x2A4 through the 0x48F980 jmp)

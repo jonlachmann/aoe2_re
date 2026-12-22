@@ -1,4 +1,4 @@
-// C_vt6258F8 — setup screen on the random-map path (vtable 0x6258F8, 93 slots,
+// TRIBE_Screen_MP_Setup — setup screen on the random-map path (vtable 0x6258F8, 93 slots,
 // panel_ez-derived; anchor 0x4F5A90). Fields/methods are added as bodies match.
 #pragma once
 #include "ui/C_vt622060.hpp"
@@ -161,7 +161,7 @@ class S434530 {
 public:
     int GetSettings_434530(T4FF020Settings* out);
 };
-// Game message passed to C_global_66451C::SendGameMessage_4332E0 (0x4FAB10, 0x4FB500).
+// Game message passed to TCommunications_Handler::SendGameMessage_4332E0 (0x4FAB10, 0x4FB500).
 struct T6258Msg {
     unsigned char field_0;
     unsigned char cmd_1;          // +0x01 command (0x35 = set colour)

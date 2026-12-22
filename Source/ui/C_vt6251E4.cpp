@@ -3015,7 +3015,7 @@ typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
 // Second name for 0x4A5D40 (batch 43 trick): keeps SP5 from cross-jumping the
 // two identical message-box exits.
 struct Alias_4F1440 {
-    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = C_vt6251E4::MessageBox_4A5D40
+    void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = TRIBE_Screen_Main_Menu::MessageBox_4A5D40
     char* Name_437C60(int i);     // = T6251Join9F4::M_437C60
 };
 // WIP (full size, 2064 vs 2104 B; switch, logs, guards and the registry block
@@ -3285,9 +3285,9 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
 // targets are masked, but SP5 no longer cross-jumps the arms.
 struct Alias_4F1F50
 {
-    void Set9BF_421710(int v);              // = C_vt61DF78::Set9BF_421710
-    int Show_49F770(const char* n, int a2); // = C_cluster_49F630::SetCurrentPanel_49F770
-    int Kill_49F960(const char* n);         // = C_cluster_49F630::DestroyPanel_49F960
+    void Set9BF_421710(int v);              // = RGE_Base_Game::Set9BF_421710
+    int Show_49F770(const char* n, int a2); // = TPanelSystem::SetCurrentPanel_49F770
+    int Kill_49F960(const char* n);         // = TPanelSystem::DestroyPanel_49F960
     void Box_4A5D40(char* t, int a2, int a3, int a4, int a5); // = MessageBox_4A5D40
     void Box_4A5CE0(int t, int a2, int a3, int a4, int a5);   // = MessageBoxId_4A5CE0
 };

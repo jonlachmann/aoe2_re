@@ -1,4 +1,4 @@
-// C_vt62C064 — a TRIBE screen (vtable 0x62C064, 62 slots; slot 0x30 =
+// TRIBE_Panel_Timeline — a TRIBE screen (vtable 0x62C064, 62 slots; slot 0x30 =
 // 0x5AE710, slot 0xF4 = 0x5B0A90; entered through 0x5B0530 from the ui at
 // 0x4A6730). Its own methods span 0x5AD410..0x5B0D00; the ones below
 // 0x5B0000 sit in the sim 0x590000-0x5AFFFF range (still in free_sim.cpp).
@@ -188,7 +188,7 @@ public:
     int SetMarkerShape_5AE130(char* name);          // 0x5AE130 marker shape
     int SetMarkerShapeX_5AE260(char* name, int a2);  // 0x5AE260 marker shape with name transform
     int MarkerLabels_5AF760(S5B0870* m);          // 0x5AF760 marker labels (returns 0 for a null marker, else 1)
-    void SetTextColor_48A840(int v);   // 0x48A840 +0x144 (linker-folded with C_mouseptr's setter)
+    void SetTextColor_48A840(int v);   // 0x48A840 +0x144 (linker-folded with TMousePointer's setter)
     void SetField148_48A850(int v);    // 0x48A850 +0x148 (folded likewise)
     void SetInt_5AED50(int v);
     void SetInt_5AED60(int v);

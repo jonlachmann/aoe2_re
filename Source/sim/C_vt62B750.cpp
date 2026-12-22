@@ -20,7 +20,7 @@ extern "C" int __cdecl rand(void);
 extern int g_62B570;
 extern void* __cdecl sub_5F8F60(int n);
 
-// 0x5A4350 — vtable-0x62B750 constructor: the C_vt62B5A0 base ctor with ten
+// 0x5A4350 — vtable-0x62B750 constructor: the TRIBE_Player base ctor with ten
 // args, then the +0x1C34 tail (five 0x10-byte list records, timing fields,
 // the 18-float -1 table and two -1 sentinels).
 class B5A4350 {
@@ -72,7 +72,7 @@ public:
 };
 
 
-// 0x5A40D0 — vtable-0x62B750 load constructor: the C_vt62B5A0 load ctor
+// 0x5A40D0 — vtable-0x62B750 load constructor: the TRIBE_Player load ctor
 // (0x59BC60), then the +0x1C34 tail read field by field, gated by the data
 // file version g_6611fc (<= 9.07: two dropped dwords and zeroed records;
 // >= 9.97: timing block and the -1 table; > 9.98: the +0x1CE8.. block).
@@ -228,7 +228,7 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
     } while (n);
 }
 
-// 0x5A4530 — save: the C_vt62B5A0 save (0x59CE70), then the +0x1C34 tail
+// 0x5A4530 — save: the TRIBE_Player save (0x59CE70), then the +0x1C34 tail
 // in the layout the 0x5A40D0 load constructor reads back.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x5A4530)

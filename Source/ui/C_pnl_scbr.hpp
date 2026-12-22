@@ -1,6 +1,6 @@
-// C_pnl_scbr — pnl_scbr, vtable 0x622E60 (61 slots: no slots of its own).
+// TScrollBarPanel — pnl_scbr, vtable 0x622E60 (61 slots: no slots of its own).
 // The ctor 0x4B8730 calls the panel-base ctor 0x4A0270: derives from
-// C_vt621F6C. 0x4B8CC0 overrides slot 19 (+0x4C).
+// TPanel. 0x4B8CC0 overrides slot 19 (+0x4C).
 #pragma once
 
 #include "Function.hpp"

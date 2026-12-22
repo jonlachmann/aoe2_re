@@ -1,4 +1,4 @@
-// C_vt61FD48 — vtable class 0x61FD48: a panel_ez game screen with eight
+// TRIBE_Dialog_Send_Message — vtable class 0x61FD48: a panel_ez game screen with eight
 // player rows (+0x8D0 player ids, +0x844/+0x864 per-row check boxes) and the
 // civ icon shape at +0x8C8; message edit line +0x8A4 (the "Send Message Dialog").
 #pragma once

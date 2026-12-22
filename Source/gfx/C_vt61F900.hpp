@@ -1,4 +1,4 @@
-// C_vt61F900 — vtable class 0x61F900. Owner header created by the S6 structure pass:
+// TRIBE_Dialog_Player_Name — vtable class 0x61F900. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

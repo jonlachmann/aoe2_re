@@ -659,7 +659,7 @@ int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
     return 0;
 }
 
-// 0x5C68A0 — slot 68 (overlay draw): the C_view 0x5D5210, then the building
+// 0x5C68A0 — slot 68 (overlay draw): the RGE_View 0x5D5210, then the building
 // placement preview: for the type being placed (app +0x424, a building, master
 // type 0x50) under the mouse, adjust/test the tile (slots 10/9), set the cursor
 // (g_74079c: 5 = blocked, else 9 | facing<<4), centre on its footprint
@@ -761,7 +761,7 @@ void C_vt62C7CC::Draw_5C68A0()
 }
 
 // 0x5C6BD0 — C_vt62C7CC (main view) draw: the main-game-view draw 0x5E0FC0,
-// then the C_view overlay pass 0x5D5AB0 in game screen 0x7C.
+// then the RGE_View overlay pass 0x5D5AB0 in game screen 0x7C.
 MATCH_FUNC(0x5C6BD0)
 void C_vt62C7CC::Draw_5C6BD0()
 {
@@ -771,7 +771,7 @@ void C_vt62C7CC::Draw_5C6BD0()
 }
 
 // 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the
-// type being placed (app +0x424) along the dragged line (C_view rect 0x5D4190,
+// type being placed (app +0x424) along the dragged line (RGE_View rect 0x5D4190,
 // else the single snapped tile under the mouse): diagonals tile by tile
 // (end frames 2, inner 3/4), otherwise an L of a long run and a short leg
 // (frames 2 at the line ends, 0 along x, 1 along y), clipped to +0x24.
@@ -1135,7 +1135,7 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
     return 0;
 }
 
-// 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
+// 0x5C7A00 — C_vt62C7CC (main view) hit list: the RGE_View hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
 struct G7AB0Obj {
     int f0;
@@ -1164,14 +1164,14 @@ int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_leve
     return n;
 }
 
-// 0x5C7A80 — C_vt62C7CC (main view): forwards all eight args to the C_view 0x5E1F30.
+// 0x5C7A80 — C_vt62C7CC (main view): forwards all eight args to the RGE_View 0x5E1F30.
 MATCH_FUNC(0x5C7A80)
 int C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h)
 {
     return Find_5E1F30(a, b, c, d, e, f, g, h);
 }
 
-// 0x5C7AB0 — C_vt62C7CC (main view, a C_view): object near screen (x, y).
+// 0x5C7AB0 — C_vt62C7CC (main view, a RGE_View): object near screen (x, y).
 // Picks the tile under the cursor (Pick mode 0x28); if its terrain is one of
 // 7/8/0x1D/0x1E/0x1F, scans the 5x5 tiles around it for an object of type
 // 0x32 or 0x165 whose tile footprint covers the picked tile. Note `yy <= h`
@@ -1312,7 +1312,7 @@ int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
     return r;
 }
 
-// 0x5C7E30 — C_vt62C7CC (main view): forwards five args to the C_view 0x5E1470.
+// 0x5C7E30 — C_vt62C7CC (main view): forwards five args to the RGE_View 0x5E1470.
 MATCH_FUNC(0x5C7E30)
 int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 {

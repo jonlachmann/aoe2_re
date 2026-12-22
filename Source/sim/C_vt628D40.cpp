@@ -1,4 +1,4 @@
-// C_vt628D40 — see C_vt628D40.hpp.
+// TRIBE_Action_Off_Map_Trade — see C_vt628D40.hpp.
 #include "C_vt628D40.hpp"
 
 // 0x547830 — ctor from a saved game (file, unit): base action 0x4095A0,

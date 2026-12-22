@@ -1,5 +1,5 @@
-// T464FD0 — player profile list kept at app +0x1C (no vtable; file name at
-// +0x14, current profile index at +0x00, T463320 profile pointers at +0x08,
+// RGE_Game_Info — player profile list kept at app +0x1C (no vtable; file name at
+// +0x14, current profile index at +0x00, TPlayerProfile profile pointers at +0x08,
 // campaign files at +0x10). Ctor body 0x4647C0 loads the list file, methods
 // 0x464980..0x465140 (TU gfx/T464FD0.cpp). 0x464FD0 returns the current
 // item's name (0x43FAB0), 0x464FF0 its number (0x464290); both bail out when
@@ -13,7 +13,7 @@ class RGE_Game_Info {
 public:
     int index_0;              // +0x00 current item (-1 = none)
     int count_4;              // +0x04 item count
-    char** items_8;           // +0x08 item pointers (T463320, 0x140 bytes)
+    char** items_8;           // +0x08 item pointers (TPlayerProfile, 0x140 bytes)
     int count_c;              // +0x0C campaign file count
     char** tables_10;         // +0x10 campaign files (0x20c-byte, ctor 0x422460)
     char name_14[0x104];      // +0x14 list file name

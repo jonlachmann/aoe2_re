@@ -1,5 +1,5 @@
 // C_cluster_4ACA10 — anchored at 0x4ACA10. The player/view methods at
-// 0x4ACA10/4ACA30/4ACB40/4AEE80 now live in this TU as C_vt622368 methods
+// 0x4ACA10/4ACA30/4ACB40/4AEE80 now live in this TU as RGE_Player methods
 // (the authoritative header is ui/C_vt622368.hpp); this header keeps only the
 // separate 0x4AEF90..0x4AF060 pair-vector class.
 #pragma once

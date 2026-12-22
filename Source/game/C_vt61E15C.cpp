@@ -1,4 +1,4 @@
-// C_vt61E15C — bodies moved out of free_game.cpp by owner evidence
+// RGE_Color_Table — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt61E15C.hpp"

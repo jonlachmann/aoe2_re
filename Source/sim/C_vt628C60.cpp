@@ -1,4 +1,4 @@
-// C_vt628C60 — see C_vt628C60.hpp.
+// TRIBE_Action_Pickup — see C_vt628C60.hpp.
 #include "C_vt628C60.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"

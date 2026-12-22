@@ -1,5 +1,5 @@
-// C_vt6205D0 — 190-slot unit class (kind byte +0x4E = 0x19) derived from the
-// sim base C_vt61DA40 (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
+// RGE_Doppelganger_Object — 190-slot unit class (kind byte +0x4E = 0x19) derived from the
+// sim base RGE_Animated_Object (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
 // cell in the visibility bitmask map g_77227C[y][x].
 #include "Function.hpp"

@@ -1,4 +1,4 @@
-// C_vt6222D4 — vtable class 0x6222D4 (skeleton: Source/skeleton/ui/
+// RGE_Path_Finder — vtable class 0x6222D4 (skeleton: Source/skeleton/ui/
 // C_vt6222D4_6222D4.h holds all slots and lifted methods).
 // This TU carries the vtable-pointer store (0x4A8310) and the initializer
 // (0x4A8320). The object is huge (~0xce63c bytes): the initializer clears

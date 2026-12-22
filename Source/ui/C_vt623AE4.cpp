@@ -1,4 +1,4 @@
-// C_vt623AE4 — bodies moved out of free_ui.cpp by owner evidence
+// RGE_RMM_Standard_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt623AE4.hpp"
@@ -383,7 +383,7 @@ void RGE_RMM_Standard_Module::InitElevation_4CAC30()
 
 // 0x4CACC0 — build the land-connection generator: one group holding every
 // land's position (defaults per member, members 1 and 22 tuned), then run it
-// by constructing a C_vt623A5C (0x22B90 bytes) on the stack image; the object
+// by constructing a RGE_RMM_Connection_Generator (0x22B90 bytes) on the stack image; the object
 // is not kept.
 #include "ui/C_vt623A5C.hpp"
 class T4C9980_4C9980 {   // local view kept: a real C++ ctor gives the new-expression EH state

@@ -1,4 +1,4 @@
-// S411A40 — the AI timer table (0x144 bytes, no vtable; the global at
+// TAIScriptTimers — the AI timer table (0x144 bytes, no vtable; the global at
 // 0x741F58, new'd at 0x55A110 / 0x55A1D0 by the AI glue): +0x00 the world
 // (time at +0x10), then 8 players x 10 timers (ints, -1 = off; timer b of
 // player a lives at +((a * 10 + b) * 4 - 0x28), both 1-based). Methods

@@ -1,7 +1,7 @@
-// C_vt620E50 — vtable class 0x620E50: the type-50 (combat) master object record of
+// RGE_Master_Combat_Object — vtable class 0x620E50: the type-50 (combat) master object record of
 // the DAT unit-type chain (formerly the TU-local view TMasterCombatObj in
-// ui/C_cluster_473C10.cpp). Base = type 40 (C_vt620C7C, 0x620C7C), derived = type
-// 60 (C_vt621028) and type 70 (sim C_vt62B198). Ctors: copy 0x474D10, load
+// ui/C_cluster_473C10.cpp). Base = type 40 (RGE_Master_Action_Object, 0x620C7C), derived = type
+// 60 (RGE_Master_Missile_Object) and type 70 (sim TRIBE_Master_Combat_Object). Ctors: copy 0x474D10, load
 // 0x474D90, text-read 0x474E00, table-load 0x474E80 (views in the cluster TU);
 // size 0x16C (0x475AA0 allocates 0x16C bytes).
 #pragma once

@@ -1,4 +1,4 @@
-// C_vt61F900 — vtable class 0x61F900: a panel_ez game screen (base dtor
+// TRIBE_Dialog_Player_Name — vtable class 0x61F900: a panel_ez game screen (base dtor
 // 0x4B11A0); children at +0x80C and +0x818..+0x820.
 #include "Function.hpp"
 #include "gfx/C_vt61F900.hpp"

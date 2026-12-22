@@ -1,5 +1,5 @@
 // C_cluster_40E1C0 — the 0x40E1C0.. rule-set runner bodies (TU app/
-// C_cluster_40E1C0.cpp). They are methods of the rule engine C_cluster_40F0C0
+// C_cluster_40E1C0.cpp). They are methods of the rule engine TAIRuleEngine
 // (app/C_cluster_40F0C0.hpp: the rule sets +0x1C/+0x20, the current-run
 // pointers +0x28..+0x30, operators at +0x10).
 #pragma once

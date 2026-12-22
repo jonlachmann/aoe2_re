@@ -1,4 +1,4 @@
-// C_tpnl_tim — in-game timer/clock panel (tpnl_tim). Idle tick at 0x5ACC70.
+// TRIBE_Panel_Time — in-game timer/clock panel (tpnl_tim). Idle tick at 0x5ACC70.
 #include "Function.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -148,7 +148,7 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
 
 // 0x5AC4A0 — vtable +0x0C: configure the timer panel's rect, cull the old draw
 // area and create the 0x208 one, then copy the rect or clear the two sentinels
-// and notify slot +0x20. Same panel body shape as 0x4B6AA0 on C_pnl_msg.
+// and notify slot +0x20. Same panel body shape as 0x4B6AA0 on TMessagePanel.
 MATCH_FUNC(0x5AC4A0)
 void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
 {

@@ -1,4 +1,4 @@
-// C_vt62A298 — AI expert-family class (vtable 0x62A298): a unit AI (base
+// TribeTradeUnitAIModule — AI expert-family class (vtable 0x62A298): a unit AI (base
 // vtable 0x61D890, app/C_vt61D890.hpp) whose notify/update slots are overridden.
 #pragma once
 

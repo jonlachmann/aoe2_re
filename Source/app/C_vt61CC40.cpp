@@ -1,4 +1,4 @@
-// C_vt61CC40 — bodies moved out of free_app.cpp by owner evidence
+// RGE_Action_Missile — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt61CC40.hpp"
@@ -369,7 +369,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
 // set its facing frame, then damage what the swept line hits (mode 0/1/2) and
 // finally the target itself on impact.
 // local view kept: the projectile/unit/player/world/sprite views are only modelled
-// as TU-local views elsewhere (C_vt621518 declares 30 of the 208 slots used here).
+// as TU-local views elsewhere (RGE_Missile_Object declares 30 of the 208 slots used here).
 #include <math.h>
 class CC40Obj;
 #include "types/sim/C_cluster_524420.h"

@@ -1,5 +1,5 @@
 // ProgInfo — the program-information record the application object keeps at
-// C_vt61DF78 +0x24 (passed to the 0x41B760 constructor; WinMain fills it).
+// RGE_Base_Game +0x24 (passed to the 0x41B760 constructor; WinMain fills it).
 // Fields are the offsets the bodies read; types from the binary (x87 = float,
 // movsx = short, the 0x8D4 step divisor is converted as unsigned). The 0x105-
 // byte strings from +0xB3A on are the data directories the file screens and

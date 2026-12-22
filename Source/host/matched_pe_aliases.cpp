@@ -23,7 +23,7 @@
 
 #include "gfx/TDrawArea.hpp"
 
-#include "gfx/T463320.hpp"   // T462C10 / T463320 (profile records)
+#include "gfx/T463320.hpp"   // TCampaignProgress / TPlayerProfile (profile records)
 #include "gfx/T464FD0.hpp"   // profile list
 
 #include "engine-late/C_cluster_5C30C0.hpp"

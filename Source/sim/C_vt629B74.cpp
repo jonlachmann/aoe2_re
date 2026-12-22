@@ -1,4 +1,4 @@
-// C_vt629B74 — "Strategy AI" module (0x56DEA0..0x56F470).
+// TribeStrategyAIModule — "Strategy AI" module (0x56DEA0..0x56F470).
 #include "C_vt629B74.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"

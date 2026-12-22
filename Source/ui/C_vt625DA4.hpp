@@ -1,4 +1,4 @@
-// C_vt625DA4 — the multimedia screen (vtable 0x625DA4; skeleton:
+// TRIBE_Screen_Multimedia — the multimedia screen (vtable 0x625DA4; skeleton:
 // data/skeleton/ui/C_vt625DA4_625DA4.h). panel_ez-derived; ctor 0x501120
 // (0xB90 bytes, one arg), dtor 0x501790, field reset 0x5018A0. Plays a
 // "Multimedia"/"Custom" sequence; +0xAFC is the done flag.

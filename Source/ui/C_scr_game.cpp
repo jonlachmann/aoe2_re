@@ -2606,7 +2606,7 @@ public:
     char pad[0x800];
 };
 #endif
-// guided search 2026-12-17: blk 34 -> 29 via L2669: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*; L2674: `g_664520->cmdLog_1610` through a block-scoped C_cluster_423AC0*
+// guided search 2026-12-17: blk 34 -> 29 via L2669: `g_664520->cmdLog_1610` through a block-scoped TCommandLog*; L2674: `g_664520->cmdLog_1610` through a block-scoped TCommandLog*
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
 // Tried scoped SGGame* g local in pnl_10f0 block (109), swap lock/team decl order (29), swap old_lock/old_team decl order (35);
 // guided_search 29 -> 29 (37 -> 37).
@@ -3709,7 +3709,7 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // `if (state == 2) goto big; if (Get9AA()) { if (st != 2 && st != 4) goto big; if (array_1095[..]) goto
 // big; } font = Font(0xb); goto fdone; big: font = Font(8); fdone:` the push layout is the original's,
 // but the sub_4D6FC0 args take one rr pick less and array_1095's SIB flips (23); plain if/else 29.
-// wave 6 2026-12-21: `self`/slot pointer/`T51E7F0Entry* sh` for the two shape_1054 reads: 19..65.
+// wave 6 2026-12-21: `self`/slot pointer/`TShape* sh` for the two shape_1054 reads: 19..65.
 WIP_FUNC(0x4E03B0)
 void TRIBE_Screen_Game::ShowScores_4E03B0()
 {
@@ -5007,7 +5007,7 @@ int TRIBE_Screen_Game::Get_4E8550()
 
 // 0x4E8570 — propagate the current interface-set value (g_6645c4+0x1C8C) into
 // +0x1814 and the five interface button panels (btn_1074[26],[19],[22],[23],
-// [24], each V slot +0x14 = C_tpnl_btn::slot_005), then refresh the dispatch.
+// [24], each V slot +0x14 = TRIBE_Panel_Button::slot_005), then refresh the dispatch.
 MATCH_FUNC(0x4E8570)
 void TRIBE_Screen_Game::M_4E8570()
 {
@@ -6687,8 +6687,8 @@ int __cdecl sub_4654F0(RGE_Static_Object** units, int n);
 // WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
 // big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
 // hotkey fields through one eax load (a pointer local, like 0x4D70C0's buttons), but
-// `C_tpnl_btn* b = btn_1074[3];` makes VC6 move the zero register to ebx (346).
-// 2026-12-18 slot wave 2 (blk 240 -> 175): `C_tpnl_btn* b = btn_1074[3]` for
+// `TRIBE_Panel_Button* b = btn_1074[3];` makes VC6 move the zero register to ebx (346).
+// 2026-12-18 slot wave 2 (blk 240 -> 175): `TRIBE_Panel_Button* b = btn_1074[3]` for
 // the four hotkey stores now helps (with i = 0 moved after the 0x4E4510
 // button; either alone: 261 / 233), plus a guarded do/while for the first
 // group loop (the original's latch reloads val_24c each turn). Left: the

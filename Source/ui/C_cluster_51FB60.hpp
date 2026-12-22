@@ -1,4 +1,4 @@
-// C_cluster_51FB60 — DAT sound record (genieutils "Sound"): a list of
+// RGE_Sound — DAT sound record (genieutils "Sound"): a list of
 // weighted sound items (file, resource id, probability, civ/player filters),
 // each owning a C_cluster_520720 wave object. Loaded by 0x51FB60; 0x51FF10
 // picks and plays one item, 0x51FEB0 releases items idle longer than +0x08.

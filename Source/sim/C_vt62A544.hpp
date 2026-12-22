@@ -1,4 +1,4 @@
-// C_vt62A544 — vtable class 0x62A544; layout promoted from the TU-local view C_vt62A544
+// TribeSoldierUnitAIModule — vtable class 0x62A544; layout promoted from the TU-local view TribeSoldierUnitAIModule
 // (sim/C_vt629EF4.cpp) by the S6 structure pass.
 #pragma once
 
@@ -43,7 +43,7 @@ public:
     int field_30;                    // +0x30
     int field_34;                    // +0x34
     char pad_38[4];
-    float field_3c, field_40, field_44, field_48; // +0x3C target x/y/z, range (C_vt61D890 tx_3c..range_48; x87 in 0x4153F0, -1.0f/2.0f in ctor 0x411D20)
+    float field_3c, field_40, field_44, field_48; // +0x3C target x/y/z, range (UnitAIModule tx_3c..range_48; x87 in 0x4153F0, -1.0f/2.0f in ctor 0x411D20)
     char pad_4c[0x169 - 0x4c];
     char f169;                       // +0x169
     char pad_16a[2];
@@ -54,7 +54,7 @@ public:
     int f17c;                        // +0x17C
     TPtList_4A6E60* path_180;        // +0x180
     char pad_184[0x19c - 0x184];
-    void* events_19C;                // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
+    void* events_19C;                // +0x19C (UnitAIModule S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
     int TargetType_412C10();

@@ -1,4 +1,4 @@
-// C_vt62C47C — vtable class 0x62C47C (ctor 0x5C0AA0 over base 0x4CD4D0): per-player
+// TRIBE_Scenario — vtable class 0x62C47C (ctor 0x5C0AA0 over base 0x4CD4D0): per-player
 // tables for 16 players. Raw-offset layout (base 0x4CD4D0 not modelled; the
 // ctor views in sim/C_vt62C47C.cpp carry it).
 #pragma once

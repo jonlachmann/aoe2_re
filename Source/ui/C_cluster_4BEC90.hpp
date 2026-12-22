@@ -1,4 +1,4 @@
-// C_cluster_4BEC90 — small file-reader object (ui): a 0x104-byte path, an open
+// TFileReader — small file-reader object (ui): a 0x104-byte path, an open
 // flag, the CRT fd and the file length (0x110 bytes). Owned by the 0x5D2900
 // loader code (ctor 0x4BEC90, open 0x4BED50/0x4BED20, close 0x4BEE10).
 #pragma once

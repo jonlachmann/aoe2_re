@@ -1,7 +1,7 @@
 #include "C_vt62A628.hpp"
 #include "C_vt61D890.hpp"
 
-// 0x416D20 / 0x416D50 — unit-AI (C_vt61D890) target snapshot/reset and set.
+// 0x416D20 / 0x416D50 — unit-AI (UnitAIModule) target snapshot/reset and set.
 MATCH_FUNC(0x416D20)
 void UnitAIModule::F_416D20()
 {

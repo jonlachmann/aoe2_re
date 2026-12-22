@@ -1,11 +1,11 @@
-// C_scr_sed — the "Scenario Editor Screen" (vtable 0x626338, 87 slots,
+// TRIBE_Screen_Sed — the "Scenario Editor Screen" (vtable 0x626338, 87 slots,
 // panel_ez-derived; dtor 0x5061F0, ctor body 0x506290). Its non-virtual
 // helpers run 0x505xxx..0x519xxx (callers pass the screen as ecx). Fields
 // are added at their offsets as bodies match.
 #pragma once
 #include "ui/C_vt622060.hpp"
 #include "app/C_vt61DF78.hpp"     // T41F840Player
-#include "ui/C_vt6258F8.hpp"       // C_vt622744 drop-down list
+#include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_cluster_4A6040.hpp"

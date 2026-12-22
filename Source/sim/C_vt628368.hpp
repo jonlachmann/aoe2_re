@@ -1,4 +1,4 @@
-// C_vt628368 — 24-slot unit action (vtable 0x628368, code 0x68; init wrapper
+// TRIBE_Action_Convert — 24-slot unit action (vtable 0x628368, code 0x68; init wrapper
 // 0x53F520 and dtor 0x53F450 live in sim/free_sim.cpp): +0x08 unit, +0x0C
 // state, +0x10 target, +0x20.. goal, +0x44 range, +0x4C target-engaged flag,
 // +0x54/+0x58 last seen target position, +0x5C target id.

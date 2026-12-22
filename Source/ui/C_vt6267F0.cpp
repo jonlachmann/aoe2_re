@@ -1,4 +1,4 @@
-// C_vt6267F0 — panel_ez screen with vtable 0x6267F0 (87 slots). Deleting dtor
+// TRIBE_Screen_Select_Scenario — panel_ez screen with vtable 0x6267F0 (87 slots). Deleting dtor
 // 0x51C770 (slot 0) runs the dtor body 0x51C810; 0x51CE40 is called by its
 // 0x51C990/0x51CA70 methods.
 #include "Function.hpp"

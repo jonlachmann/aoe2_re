@@ -1,4 +1,4 @@
-// C_vt625A6C — vtable class 0x625A6C. Owner header created by the S6 structure pass:
+// TRIBE_Screen_MP_Wait — vtable class 0x625A6C. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views.
 #pragma once
 

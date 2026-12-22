@@ -1,5 +1,5 @@
 // C_cluster_411D20 — base of the AI build/research "expert" family
-// (C_vt629E10 .. C_vt62A8D8, shared slot 0x587A00); ctor 0x411D20(a, b).
+// (TribePreyUnitAIModule .. TribeBuildingUnitAIModule, shared slot 0x587A00); ctor 0x411D20(a, b).
 // The derived constructors (0x584870, 0x584C90, 0x5888D0, 0x589520) fill the
 // +0x160 type table (count +0x164). VC6-only view with a real vptr so the
 // derived ctors get the EH frame and vtable store; guarded out natively.

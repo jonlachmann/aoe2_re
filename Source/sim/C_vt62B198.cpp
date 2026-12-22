@@ -41,12 +41,12 @@ TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::Clone_598AA0()
 }
 #endif
 
-// 0x598A20 — slot +0x1C factory: allocate a guest 0x1AC C_vt627844 object and
+// 0x598A20 — slot +0x1C factory: allocate a guest 0x1AC TRIBE_Combat_Object object and
 // run ctor 532CD0 with (this, a1, a2, a3, a4, 1).
 #ifndef MATCHED_NATIVE
 class TNew598A20 {
 public:
-    char pad_00[0x1ac];           // C_vt627844 object size 0x1AC
+    char pad_00[0x1ac];           // TRIBE_Combat_Object object size 0x1AC
     TNew598A20(void* owner, int a1, int a2, int a3, int a4, int flag);
 };
 MATCH_FUNC(0x598A20)

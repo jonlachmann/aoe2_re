@@ -17,7 +17,7 @@ extern "C" int __cdecl abs(int);
 // +0x2A4 field at that offset is refreshed by 0x4BF110.
 #include "ui/S4BEF50.hpp"
 
-// The +0x108 field points at the comm object (C_global_66451C); 0x42AAF0 is its
+// The +0x108 field points at the comm object (TCommunications_Handler); 0x42AAF0 is its
 // pending-entry check.
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer

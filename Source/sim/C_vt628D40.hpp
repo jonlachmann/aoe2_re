@@ -1,4 +1,4 @@
-// C_vt628D40 — unit action, vtable 0x628D40 (dtor 0x403DC0 shared), code 0x83.
+// TRIBE_Action_Off_Map_Trade — unit action, vtable 0x628D40 (dtor 0x403DC0 shared), code 0x83.
 // +0x30 = target record; 0x547EF0 / 0x547F20 pick the record's alternate
 // value while the unit carries the matching resource.
 #pragma once

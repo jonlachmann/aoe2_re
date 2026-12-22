@@ -1,4 +1,4 @@
-// C_vt62B5A0 — vtable class 0x62B5A0 (skeleton: Source/skeleton/sim/
+// TRIBE_Player — vtable class 0x62B5A0 (skeleton: Source/skeleton/sim/
 // C_vt62B5A0_62B5A0.h holds all slots and lifted methods).
 // This TU carries the single byte-verified empty body (0x5A12C0).
 #pragma once
@@ -327,7 +327,7 @@ public:
     TB5Diff1498 diff_1498;        // +0x1498
     char pad_1499[0x1658 - 0x1499];
     TB5Obj1658 obj_1658;          // +0x1658
-    char pad_1760[0x3818 - 0x1760];   // +0x3720 resource module (C_vt629AB0)
+    char pad_1760[0x3818 - 0x1760];   // +0x3720 resource module (TribeResourceAIModule)
     TB5View3818 plan_3818;        // +0x3818
     char pad_3819[0x3f4c - 0x3819];
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
@@ -415,7 +415,7 @@ public:
     virtual void Slot_184(int a1, int a2, int a3, int a4, int a5);                   // +0x184 5A1310 M_5A1310 (shared stub)
     virtual void Slot_188(int a1, int a2, int a3, int a4, int a5);                   // +0x188 5A1310 M_5A1310 (shared stub)
     virtual void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);           // +0x18C
-    virtual int Slot_190(int unused);                                                // +0x190 5A4790 M_5A4790 (C_vt61D890::M_5A4790)
+    virtual int Slot_190(int unused);                                                // +0x190 5A4790 M_5A4790 (UnitAIModule::M_5A4790)
 
     TB5Tech* tech_102c;           // +0x102C
     int f_1030;  // +0x1030
@@ -600,9 +600,9 @@ public:
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
-    void SetStance_5A47A0(short p, char v);   // moved from C_vt622368 (rename.py)
-    char Can_59F980(int id, float f, int b);   // moved from C_vt622368 (rename.py)
-    char Can_59FA60(int id, int a, int b, int c);   // moved from C_vt622368 (rename.py)
-    int ViewX_5A5B10();   // moved from C_vt622368 (rename.py)
-    int ViewY_5A5B50();   // moved from C_vt622368 (rename.py)
+    void SetStance_5A47A0(short p, char v);   // moved from RGE_Player (rename.py)
+    char Can_59F980(int id, float f, int b);   // moved from RGE_Player (rename.py)
+    char Can_59FA60(int id, int a, int b, int c);   // moved from RGE_Player (rename.py)
+    int ViewX_5A5B10();   // moved from RGE_Player (rename.py)
+    int ViewY_5A5B50();   // moved from RGE_Player (rename.py)
 };

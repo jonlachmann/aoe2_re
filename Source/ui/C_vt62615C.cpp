@@ -1,4 +1,4 @@
-// C_vt62615C — panel_ez screen with vtable 0x62615C (87 slots). Deleting dtor
+// TRIBE_Screen_Save_Game — panel_ez screen with vtable 0x62615C (87 slots). Deleting dtor
 // 0x5052A0 (slot 0) runs the dtor body 0x5052C0.
 #include "Function.hpp"
 #include "C_vt62615C.hpp"
@@ -401,7 +401,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
 #include "ui/S4CGetBulk.hpp"
 class T505AE0Scr {                // local view kept: real ctor (0x51BB40) for the new-expression EH state
 public:
-    T505AE0Scr();                 // 0x51BB40 (C_vt626614)
+    T505AE0Scr();                 // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
     char pad_00[0x800];
 };
 MATCH_FUNC(0x505AE0)

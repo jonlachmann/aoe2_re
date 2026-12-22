@@ -1,7 +1,7 @@
 // C_cluster_424BC0 — the 8-byte DirectPlay error reporter: the window handle
 // (+0x00) and a last-error slot (+0x04). Ctor 0x424BC0 (C_cluster_424BC0.cpp);
 // the report method 0x424C20 (hr, where) is called by the comm object (its
-// +0x1604) and the lobby (C_lobby_433550 +0x1C, T433550Node/T433550Rep views).
+// +0x1604) and the lobby (TLobbyHandler +0x1C, T433550Node/T433550Rep views).
 #pragma once
 
 #include "Function.hpp"

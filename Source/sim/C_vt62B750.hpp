@@ -1,4 +1,4 @@
-// C_vt62B750 — vtable class 0x62B750 (skeleton: Source/skeleton/sim/C_vt62B750_62B750.h).
+// TRIBE_Gaia — vtable class 0x62B750 (skeleton: Source/skeleton/sim/C_vt62B750_62B750.h).
 // Partial reconstructed layout: the clear loop covers the dword tail beginning
 // at 0x1C40. The rest of this large class remains in the evidence skeleton.
 #pragma once
@@ -7,7 +7,7 @@
 #include "C_vt62B5A0.hpp"
 
 // Player-derived (the 0x5A46A0 override ends in the player's 0x4AC440):
-// C_vt62B5A0 owns +0x00..+0x1C34, this class adds the +0x1C34 list/timing tail.
+// TRIBE_Player owns +0x00..+0x1C34, this class adds the +0x1C34 list/timing tail.
 class RGE_Game_World;
 struct S622368Ent;
 class T62B750List;

@@ -1,9 +1,9 @@
-// C_global_66451C — the 0x47C4-byte game-communications object (anchored at
+// TCommunications_Handler — the 0x47C4-byte game-communications object (anchored at
 // the global 0x66451C; skeleton Source/skeleton/game/C_global_66451C_66451C.h).
 // Constructor 0x425750 (still the raw-offset S47C4Screen view in free_game.cpp,
 // because the native host builds it with the guest layout). The app object
 // keeps it at +0x1B0 (0x4207A1 calls 0x428460 on it, 0x420450 calls 0x427120).
-// Authoritative layout: merged from the old C_global_66451C, T669558, S_42DEC0 (0x42D5B0/0x42DEC0) (0x428460/
+// Authoritative layout: merged from the old TCommunications_Handler, T669558, S_42DEC0 (0x42D5B0/0x42DEC0) (0x428460/
 // 0x428470), C_cluster_42AEE0 (0x42AE50/0x42AF40/0x42AF60), S42D1D0
 // (0x42AE00/0x42D1D0), S432Accessors (0x432060..0x432CB0), S431680 and the
 // +0x15F8/+0x15FC forwarders (0x425650..0x4266B0) views.

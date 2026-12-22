@@ -1,4 +1,4 @@
-// C_cluster_436E30 — bodies moved out of free_game.cpp / the C_vt61E328 probe
+// C_cluster_436E30 — bodies moved out of free_game.cpp / the RGE_Combat_Object probe
 // TU by owner evidence (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "matched_mem.h"

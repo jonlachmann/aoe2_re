@@ -1,4 +1,4 @@
-// C_vt620D6C — vtable class 0x620D6C. type-20 master object record (DAT unit-type chain;
+// RGE_Master_Animated_Object — vtable class 0x620D6C. type-20 master object record (DAT unit-type chain;
 // formerly the TU-local view TMasterAnimObj in ui/C_cluster_473C10.cpp). Base =
 // type 10 (S4781E0, vtable 0x621200: the type-20 ctors 0x474790/0x474840 run the
 // type-10 ctors 0x477DA0/0x477DF0 first); derived: 0x620F40 (type 25), 0x621110

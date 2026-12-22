@@ -1,4 +1,4 @@
-// C_vt628A9C — vtable class 0x628A9C (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Deposit — vtable class 0x628A9C (skeleton: Source/skeleton/sim/
 // C_vt628A9C_628A9C.h). This TU carries the 10-byte slot dispatcher 0x547370.
 // It calls slot +0x5C with argument 4 and accepts one unused argument (ret 4).
 // Base: the unit action (0x61D2C0 layout, sim/TActionView.hpp).

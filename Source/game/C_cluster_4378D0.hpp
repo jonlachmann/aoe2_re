@@ -1,4 +1,4 @@
-// C_cluster_4378D0 — the 0x2584-byte DirectPlay service-provider list: 100
+// TServiceProviderList — the 0x2584-byte DirectPlay service-provider list: 100
 // 0x60-byte rows and the row count at +0x2580. Constructor 0x4378D0
 // enumerates the providers through DirectPlayEnumerateA with the callback
 // 0x437AD0; accessors 0x437950..0x437AA0. Owner header created by the S7

@@ -1,4 +1,4 @@
-// C_vt628280 — vtable class 0x628280 (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Kidnap — vtable class 0x628280 (skeleton: Source/skeleton/sim/
 // C_vt628280_628280.h). This TU carries the 11-byte vtable store plus thiscall
 // tail-jump into 0x409630 (method 0x53E8D0). Base: the unit action (0x61D2C0
 // layout, sim/TActionView.hpp); code 0x87 (gold cart / relic pickup).

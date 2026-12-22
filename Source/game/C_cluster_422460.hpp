@@ -1,4 +1,4 @@
-// C_cluster_422460 — campaign file (.cpn): 0x108-byte header (version "1.00",
+// TCampaignFile — campaign file (.cpn): 0x108-byte header (version "1.00",
 // title, scenario count) followed by `count` 0x208-byte directory entries and the
 // concatenated scenario files. Ctors 0x422460 (load) / 0x422560 (build), writer
 // 0x4226A0, entry opener 0x422860, name list 0x4228F0, entry name 0x422960.

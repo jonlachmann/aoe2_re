@@ -1,4 +1,4 @@
-// C_vt629FD8 — AI expert-family class (vtable 0x629FD8, base C_cluster_411D20).
+// TribePredatorUnitAIModule — AI expert-family class (vtable 0x629FD8, base C_cluster_411D20).
 #include "C_vt629FD8.hpp"
 #include "C_cluster_411D20.hpp"
 
@@ -9,7 +9,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x584870 — C_vt629FD8 constructor: 18-entry type table.
+// 0x584870 — TribePredatorUnitAIModule constructor: 18-entry type table.
 MATCH_FUNC(0x584870)
 C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 {

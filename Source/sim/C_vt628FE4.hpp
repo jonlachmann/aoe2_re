@@ -1,4 +1,4 @@
-// C_vt628FE4 — unit action, vtable 0x628FE4 (dtor 0x549330), code 0x95.
+// TRIBE_Action_Shear — unit action, vtable 0x628FE4 (dtor 0x549330), code 0x95.
 // +0x30 = target id, +0x20..+0x28 = target position.
 #pragma once
 
@@ -93,7 +93,7 @@ public:
     short res_4c;                 // +0x4C
     char pad_4e[0x170 - 0x4e];
     short carry_170[5];           // +0x170 (indexed by 0x536FF0)
-    short Group_536FF0(int res);  // 0x536FF0 (C_vt627428)
+    short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
     int DropId() {
         int id = -1;
         switch (res_4c) {

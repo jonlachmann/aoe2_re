@@ -1,4 +1,4 @@
-// C_vt622368 — vtable class 0x622368 (skeleton: Source/skeleton/ui/
+// RGE_Player — vtable class 0x622368 (skeleton: Source/skeleton/ui/
 // C_vt622368_622368.h holds all slots and lifted methods).
 // This TU carries the 5 byte-verified methods. The 0x4ADF90 entry point is an
 // original __stdcall out-parameter helper, so it stays a static member.
@@ -208,18 +208,18 @@ class RGE_Player {
 public:
     // Virtual slots, vtable 0x622368 (83; docs/player_vtable.md, Scripts/types/vslots.py --family player).
     // A slot whose base entry is this class's own body is declared under the body's name; shared stubs
-    // and other classes' bodies are Slot_<OFF>. TRIBE_Player (C_vt62B5A0) overrides keep their _ADDR names.
+    // and other classes' bodies are Slot_<OFF>. TRIBE_Player (TRIBE_Player) overrides keep their _ADDR names.
     virtual RGE_Player* D_4AA5E0(int flags);                                         // +0x000 (TRIBE 59C5E0 D_59C5E0) 0x4AA5E0 scalar deleting dtor
     virtual void SetState_4AACE0(char a1);                                           // +0x004 (TRIBE 59E1F0 SetState_59E1F0) status change
     virtual void M_4AAE60(int a1);                                                   // +0x008
     virtual void Slot_00C();                                                         // +0x00C 4237A0 Nop_4237A0 (shared stub)
     virtual void Slot_010();                                                         // +0x010 4237A0 Nop_4237A0 (shared stub); TRIBE 5A02F0 MakeAi_5A02F0
-    virtual char* Slot_014(int line);                                                // +0x014 5EA410 M_5EA410 (C_vt62D238::M_5EA410); TRIBE 5A0640 Status_5A0640
+    virtual char* Slot_014(int line);                                                // +0x014 5EA410 M_5EA410 (RGE_Game_World::M_5EA410); TRIBE 5A0640 Status_5A0640
     virtual int IsEnemy_4AAEA0(int p);                                              // +0x018
     virtual int IsSelf_4AAEE0(int p);                                                // +0x01C
     virtual int IsAlly_4AAF30(int p);                                                // +0x020
     virtual int AllAllied_4AAF70();                                                  // +0x024
-    virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (C_pnl_inp::M_408050); TRIBE 5A1370 M_5A1370
+    virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 M_5A1370
     virtual void M_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
     virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
@@ -228,12 +228,12 @@ public:
     virtual void CmdOrder_4AB0B0(int a1, int a2, int a3, int a4);                    // +0x040
     virtual void Cmd0C_4AB0E0(int a1, int a2, int a3);                               // +0x044
     virtual void M_4AB110(int id, unsigned char* p, int n);                          // +0x048
-    virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (C_TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 M_5A0F30
+    virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 M_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
     virtual void M_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
     virtual S622368ObjVT2* M_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
-    virtual void Slot_060(int fd);                                                   // +0x060 408650 M_408650 (C_vt61CE24::M_408650); TRIBE 59D800 Save_59D800
+    virtual void Slot_060(int fd);                                                   // +0x060 408650 M_408650 (RGE_Action_Object::M_408650); TRIBE 59D800 Save_59D800
     virtual void Load_4AB2C0(int fd, int* players, float a3);                        // +0x064 (TRIBE 59D890 Load_59D890) load of one player record
     virtual void LoadState_4AB560(int stream);                                       // +0x068
     virtual void LoadGated_4AB660(int fd, short* players, float a3);                 // +0x06C (TRIBE 59DAC0 M_59DAC0) gated load sibling
@@ -262,7 +262,7 @@ public:
     virtual bool CmdCreate_4AE260(int a1, int a2, int a3, int a4);                   // +0x0C8
     virtual bool CmdAddAttr_4AE2B0(int id, float v);                                 // +0x0CC
     virtual bool M_4AE2F0(int a1, int a2, float a3);                                 // +0x0D0
-    virtual bool Slot_0D4();                                                         // +0x0D4 547EE0 M_547EE0 (C_vt61DA40::M_547EE0)
+    virtual bool Slot_0D4();                                                         // +0x0D4 547EE0 M_547EE0 (RGE_Animated_Object::M_547EE0)
     virtual bool CmdResign_4AE350(int a, int b);                                     // +0x0D8
     virtual bool Cmd10_4AE390(float a1, float a2, int a3);                           // +0x0DC
     virtual bool CmdStance_4AE410(int a1);                                           // +0x0E0
@@ -377,7 +377,7 @@ public:
     int f1024;                    // +0x1024
     char f1028;                   // +0x1028
     char pad_1029[0x102c - 0x1029];
-    // sizeof 0x102C (RGE_Player); TRIBE_Player (C_vt62B5A0) adds +0x102C.. (build list, stances, ...)
+    // sizeof 0x102C (RGE_Player); TRIBE_Player (TRIBE_Player) adds +0x102C.. (build list, stances, ...)
 
     int Get_48F970();                     // 0x48F970 (linker-folded `return field_4`, shared with other classes)
     unsigned char State_4ACD30();  // 0x4ACD30 state 0 playing / 1 won / 2 lost
@@ -404,7 +404,7 @@ public:
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
     // keeps the C1 name count: the tribe bodies SetStance_5A47A0, Can_59F980, Can_59FA60, ViewX_5A5B10,
-    // ViewY_5A5B50 moved to C_vt62B5A0; Can_59F7F0 (tribe CanAfford_59F7F0) was declared here unused
+    // ViewY_5A5B50 moved to TRIBE_Player; Can_59F7F0 (tribe CanAfford_59F7F0) was declared here unused
     enum { kMovedTribe_0, kMovedTribe_1, kMovedTribe_2, kMovedTribe_3, kMovedTribe_4, kMovedTribe_5, kMovedTribe_6, kMovedTribe_7, kMovedTribe_8, kMovedTribe_9, kMovedTribe_10, kMovedTribe_11, kMovedTribe_12, kMovedTribe_13, kMovedTribe_14, kMovedTribe_15, kMovedTribe_16, kMovedTribe_17, kMovedTribe_18, kMovedTribe_19 };
     void M_4AC140(int a1);
     void SelectClear_4AD800();

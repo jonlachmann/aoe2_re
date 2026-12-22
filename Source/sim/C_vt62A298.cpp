@@ -1,4 +1,4 @@
-// C_vt62A298 — AI expert-family class (vtable 0x62A298, base C_cluster_411D20).
+// TribeTradeUnitAIModule — AI expert-family class (vtable 0x62A298, base C_cluster_411D20).
 #include "C_vt62A298.hpp"
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
@@ -12,7 +12,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x586A00 — C_vt62A298 constructor: 7-entry type table for class-2 units,
+// 0x586A00 — TribeTradeUnitAIModule constructor: 7-entry type table for class-2 units,
 // else 5 entries.
 MATCH_FUNC(0x586A00)
 C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)

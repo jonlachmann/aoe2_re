@@ -1,4 +1,4 @@
-// C_vt62CEE8 — the diam_map-derived minimap with vtable 0x62CEE8 (between the
+// TRIBE_Diamond_Map — the diam_map-derived minimap with vtable 0x62CEE8 (between the
 // RGE diam_map 0x61E9CC and the game minimap 0x62C634, sim/C_diam_map.cpp,
 // whose ctor 0x5C3170 calls 0x5DE810 as its base init). Ctor body 0x5DE810,
 // deleting dtor 0x5DE830, slot 12 draw 0x5DED00 (inherited by 0x62C634).

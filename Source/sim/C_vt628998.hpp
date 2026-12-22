@@ -1,4 +1,4 @@
-// C_vt628998 — vtable class 0x628998 (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Housing — vtable class 0x628998 (skeleton: Source/skeleton/sim/
 // C_vt628998_628998.h holds all slots and lifted methods).
 // Unit action (code 0x7B) on the action base (sim/TActionView.hpp). The unit
 // pointer at +8 is read through raw per-body chains.

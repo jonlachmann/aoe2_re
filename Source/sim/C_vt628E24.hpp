@@ -1,4 +1,4 @@
-// C_vt628E24 — unit action, vtable 0x628E24 (dtor 0x548200), code 0x7C.
+// TRIBE_Action_Pack — unit action, vtable 0x628E24 (dtor 0x548200), code 0x7C.
 // +0x2C = progress against the unit type's +0x17E time, +0x40 = target.
 #pragma once
 

@@ -1,4 +1,4 @@
-// C_cluster_49F630 — the panel system (single global instance at 0x66EA48,
+// TPanelSystem — the panel system (single global instance at 0x66EA48,
 // vtable 0x621F64), methods 0x49F4E0..0x4A00B0. Constructor 0x49F4E0 (run by
 // the static initialiser 0x49F4A0/0x49F4B0), destructor 0x49F570 (registered
 // with atexit through 0x49F4C0/0x49F4D0). Size 0xAE4.

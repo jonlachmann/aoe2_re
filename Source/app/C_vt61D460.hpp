@@ -1,5 +1,5 @@
-// C_vt61D460 — "Diplomacy AI" module (vtable 0x61D460, id 0x3EB), derived from
-// the AI module base C_vt61D608 (ctor 0x411450). Per-player tables indexed by
+// DiplomacyAIModule — "Diplomacy AI" module (vtable 0x61D460, id 0x3EB), derived from
+// the AI module base AIModule (ctor 0x411450). Per-player tables indexed by
 // player number 1..N-1: +0xF4 and +0x11C (both default 0x31) and +0x144 flags.
 #pragma once
 

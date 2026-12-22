@@ -1,4 +1,4 @@
-// C_vt6205D0 — vtable class 0x6205D0; layout promoted from the TU-local view C_vt6205D0
+// RGE_Doppelganger_Object — vtable class 0x6205D0; layout promoted from the TU-local view RGE_Doppelganger_Object
 // (gfx/C_vt6205D0.cpp) by the S6 structure pass.
 #pragma once
 

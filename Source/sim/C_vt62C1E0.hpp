@@ -1,6 +1,6 @@
-// C_vt62C1E0 — vtable class 0x62C1E0, the TRIBE game/application object
+// TRIBE_Game — vtable class 0x62C1E0, the TRIBE game/application object
 // (global 0x6645C4). Authoritative declaration. Derives from the basegame
-// C_vt61DF78 (app/C_vt61DF78.hpp): the 0x5B0EC0 constructor runs the base
+// RGE_Base_Game (app/C_vt61DF78.hpp): the 0x5B0EC0 constructor runs the base
 // 0x41B760 body first and its vtable repeats the base slots it does not
 // override, so the base fields (+0x00..+0x10A4) and the 0x41xxxx/0x42xxxx
 // methods live in the base. The vtable overrides (0x5BB2D0 slot +0xD0,
@@ -30,7 +30,7 @@ class SGNameTbl;
 // vtable 0x62C1E0 (was C_vt62C1E0)
 class TRIBE_Game : public RGE_Base_Game {
 public:
-    // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
+    // +0x000..+0x10A4: RGE_Base_Game (basegame) subobject.
     SGNameTbl* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
     char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
     int field_11C0;               // +0x11C0

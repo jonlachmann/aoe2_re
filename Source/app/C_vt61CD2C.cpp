@@ -99,7 +99,7 @@ public:
     char pad_2c[0x38 - 0x2c];
     int field_38;                 // +0x38
     int pad_3c;
-    float field_40;               // +0x40 range (C_vt61CD2C range_40)
+    float field_40;               // +0x40 range (RGE_Action_Move_To range_40)
     void Hook_409AD0(U407460* t);
 };
 class T_407460 : public B407460 {
@@ -295,7 +295,7 @@ char RGE_Action_Move_To::Update_407650()
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
     char pad_00[0x18];
-    RGE_Sprite* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
+    RGE_Sprite* f18;            // +0x18 sprites of the master (RGE_Action_Move_To::sprite_38 candidates)
     char pad_1c[0xc8 - 0x1c];
     RGE_Sprite* fc8;            // +0xC8
     char pad_cc[0x11c - 0xcc];

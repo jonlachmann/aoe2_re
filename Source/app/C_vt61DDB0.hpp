@@ -1,4 +1,4 @@
-// C_vt61DDB0 — vtable class 0x61DDB0 (skeleton: Source/skeleton/app/
+// RGE_Active_Sprite_List — vtable class 0x61DDB0 (skeleton: Source/skeleton/app/
 // C_vt61DDB0_61DDB0.h holds all slots and lifted methods).
 // This TU carries the single byte-verified list dispatch (0x41AAC0). The node
 // object dispatches through slot +0x28, so that slot is declared.
@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-// List element: a C_vt61DE70/C_vt61DEB8 sprite (slots as the list walkers use them).
+// List element: a RGE_Active_Sprite/C_vt61DEB8 sprite (slots as the list walkers use them).
 class T41AAC0 {
 public:
     virtual void Delete_0(int flags);          // +0x00 scalar deleting dtor

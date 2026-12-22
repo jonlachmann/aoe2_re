@@ -1,6 +1,6 @@
-// C_vt628C60 — unit action, vtable 0x628C60 (dtor 0x547220), code 0x84.
+// TRIBE_Action_Pickup — unit action, vtable 0x628C60 (dtor 0x547220), code 0x84.
 // Base: the unit action (sim/TActionView.hpp); +0x30 = target type record;
-// shares slot 7 (0x547370) with C_vt628A9C.
+// shares slot 7 (0x547370) with TRIBE_Action_Deposit.
 #pragma once
 
 #include "Function.hpp"

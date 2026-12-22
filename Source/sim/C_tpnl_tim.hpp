@@ -1,8 +1,8 @@
-// C_tpnl_tim — in-game timer/clock panel (tpnl_tim, vtable 0x62BEF0). This is
+// TRIBE_Panel_Time — in-game timer/clock panel (tpnl_tim, vtable 0x62BEF0). This is
 // the authoritative class view for the timer panel TU. The field offsets below
 // are the proven panel-relative offsets used by the matched bodies (panel base
 // width/height at +0x14/+0x18, the draw area at +0x20, timer fields from
-// +0x104). Derives from the panel base C_vt621F6C (fields below +0xF8).
+// +0x104). Derives from the panel base TPanel (fields below +0xF8).
 #pragma once
 
 #include "Function.hpp"

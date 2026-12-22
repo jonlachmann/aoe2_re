@@ -1,4 +1,4 @@
-// C_tpnl_inv — class; layout promoted from the TU-local view C_tpnl_inv
+// TRIBE_Panel_Inven — class; layout promoted from the TU-local view TRIBE_Panel_Inven
 // (sim/C_tpnl_inv.cpp) by the S6 structure pass.
 #pragma once
 

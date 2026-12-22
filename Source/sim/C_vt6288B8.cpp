@@ -1,4 +1,4 @@
-// C_vt6288B8 — see C_vt6288B8.hpp.
+// TRIBE_Action_Hunt — see C_vt6288B8.hpp.
 #include "C_vt6288B8.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 

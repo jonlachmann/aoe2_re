@@ -1,4 +1,4 @@
-// C_vt62C064 — the 0x62C064 screen: its small methods 0x5AD410..0x5AED60 and
+// TRIBE_Panel_Timeline — the 0x62C064 screen: its small methods 0x5AD410..0x5AED60 and
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
 #include "Function.hpp"
@@ -8,7 +8,7 @@
 #include "sim/C_vt62C064.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-// 0x5AD270 — C_vt62C064 constructor (0x27C bytes, new'd by 0x4A6730): panel
+// 0x5AD270 — TRIBE_Panel_Timeline constructor (0x27C bytes, new'd by 0x4A6730): panel
 // base ctor 0x4A0270, zero/default the screen fields, install vtable 0x62C064,
 // clear the two 10-entry and two 8-entry pointer tables, marker size 16x16.
 #include "ui/C_vt621F6C.hpp"
@@ -142,7 +142,7 @@ TRIBE_Panel_Timeline* TRIBE_Panel_Timeline::D_5AD410(int flags)
     return this;
 }
 
-// 0x5AD430 — C_vt62C064 destructor body (called by the deleting dtor 0x5AD410):
+// 0x5AD430 — TRIBE_Panel_Timeline destructor body (called by the deleting dtor 0x5AD410):
 // free the column records (+0x1E0, 0x5B0970 each) and the legend markers
 // (+0x1E8, 0x5B08C0 each) with their arrays, the three shapes (+0x154/+0x15C/
 // +0x164), destroy the four text-panel tables (0x4A2120), then the panel base
@@ -392,7 +392,7 @@ void TRIBE_Panel_Timeline::Set_5ADE20(int a, unsigned char b, unsigned char c,
 
 // 0x5ADE70 — load/replace the background shape: release the +0x154 entry,
 // zero its width/height (+0x158/+0x15A), then, when `name` is non-empty,
-// allocate a new T51E7F0Entry(name, -1), get its frame corners through
+// allocate a new TShape(name, -1), get its frame corners through
 // 0x51EB90 and store the +1 sizes; false when the name is empty.
 MATCH_FUNC(0x5ADE70)
 int TRIBE_Panel_Timeline::SetShape_5ADE70(char* name)
@@ -423,7 +423,7 @@ extern void* __cdecl sub_5F8F60(int size);                          // operator 
 // 0x5ADF80 — load/replace the background shape with a name transform: same
 // release as 0x5ADE70 but on the +0x154 entry (zero +0x158/+0x15A), then when
 // `name` holds a suffix marker it sprintf's a buffer (two formats for
-// dotted/plain names) and allocates T51E7F0Entry(buf, a2); a plain or missing
+// dotted/plain names) and allocates TShape(buf, a2); a plain or missing
 // name allocates the default string with a2 (no allocation at a2 == -1). The
 // new entry is dropped when valid_14 is 0; then it reads the frame corners
 // (0x51EB90) into +0x158/+0x15A. No marker draw loop here.
@@ -464,7 +464,7 @@ int TRIBE_Panel_Timeline::SetBackgroundShape_5ADF80(char* name, int a2)
 
 // 0x5AE130 — load/replace the marker icon shape: release the cached +0x15C
 // entry (zero +0x160/+0x162), then, when `name` is non-empty, allocate a new
-// T51E7F0Entry(name, -1), read its frame corners through 0x51EB90 and store
+// TShape(name, -1), read its frame corners through 0x51EB90 and store
 // the +1 sizes; then draw every legend marker (0x5AF760). Empty name returns 0.
 MATCH_FUNC(0x5AE130)
 int TRIBE_Panel_Timeline::SetMarkerShape_5AE130(char* name)
@@ -495,7 +495,7 @@ int TRIBE_Panel_Timeline::SetMarkerShape_5AE130(char* name)
 // 0x5AE260 — load the marker shape with a name transform: same release as
 // 0x5AE130 but on the +0x15C entry, then when `name` holds a suffix marker it
 // sprintf's a buffer (two formats for dotted/plain names) and allocates
-// T51E7F0Entry(buf, a2); a plain or missing name allocates the default string
+// TShape(buf, a2); a plain or missing name allocates the default string
 // with a2 (no allocation at a2 == -1). The new entry is dropped when valid_14
 // is 0; then it reads the frame corners (0x51EB90) into +0x160/+0x162 and draws
 // every legend marker (0x5AF760).
@@ -1348,7 +1348,7 @@ struct T5AF950Marker {
 struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 // WIP: blk 62 -> 61 via moving ok=1 init after the frame switch (118 instr differ, was 119; guided on 61 no gain). Permute: parens around tw/h/0, if->ternary for tx, temps tmp2/tmp3, field pointers fp1/fp2, comm swap iy addition, reordered frame/ok/ty declarations; cleaned parens and inlined tmp1. Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: -2 is folded as add ecx,-2 on the sum in the original vs sub eax,2 in ours (same `x+w-off-2 > limit` test); +4 is our switch table past the body end
-// 2026-12-21 (wave 5): a clean rewrite with the real C_vt62C064 fields (h_110/c_114, no T5AF950Fields /
+// 2026-12-21 (wave 5): a clean rewrite with the real TRIBE_Panel_Timeline fields (h_110/c_114, no T5AF950Fields /
 // fp1 / tmp locals) and all six zero inits at the top (ty's home stored in the prologue like the
 // original) is 79: #0 then keeps edi through the Size call (the original splits it: a fresh `xor ecx,ecx`
 // after the call); with `ty = 0` after the frame switch the rewrite is 66. The case 0/1/2 tx arm is

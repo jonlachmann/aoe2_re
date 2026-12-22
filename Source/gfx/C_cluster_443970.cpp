@@ -14,7 +14,7 @@ int C_cluster_443970::Ctor_4B9E20()
     return (int)this;
 }
 
-// 0x5C5330 — constructor of the 0x62C7CC main view (a C_vt62D080 game view):
+// 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
 #ifndef MATCHED_NATIVE
 class C_vt62C7CC_Base {

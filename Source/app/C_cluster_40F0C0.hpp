@@ -1,4 +1,4 @@
-// C_cluster_40F0C0 — cluster anchored at 0x40F0C0 (app region): a small
+// TAIRuleEngine — cluster anchored at 0x40F0C0 (app region): a small
 // script parser (tokenizer Next_40F1F0, expression parser Expr_40F690).
 #pragma once
 

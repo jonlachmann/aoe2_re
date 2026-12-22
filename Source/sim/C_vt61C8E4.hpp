@@ -1,4 +1,4 @@
-// C_vt61C8E4 — vtable class 0x61C8E4 (skeleton: Source/skeleton/sim/
+// RGE_Action_Gather — vtable class 0x61C8E4 (skeleton: Source/skeleton/sim/
 // C_vt61C8E4_61C8E4.h). This TU carries the 13-byte slot dispatcher 0x54BE10.
 // It calls slot +0x5C with argument 2 and returns 1. Type-5 (gather) action on
 // the 0x409600 action base (layout of the former view A403FC0).

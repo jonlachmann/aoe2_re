@@ -1,4 +1,4 @@
-// C_vt623AE4 — vtable class 0x623AE4. Owner header created by the S6 structure pass:
+// RGE_RMM_Standard_Module — vtable class 0x623AE4. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

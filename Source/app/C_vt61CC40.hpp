@@ -1,4 +1,4 @@
-// C_vt61CC40 — vtable class 0x61CC40. Owner header created by the S6 structure pass:
+// RGE_Action_Missile — vtable class 0x61CC40. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-// Projectile action (type 8): +0x08 the projectile unit (C_vt621518), +0x10 its
+// Projectile action (type 8): +0x08 the projectile unit (RGE_Missile_Object), +0x10 its
 // target, +0x14 the firing unit. The object views are defined in C_vt61CC40.cpp.
 class CC40Obj;
 struct CC40HitList;

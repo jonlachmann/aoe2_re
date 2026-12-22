@@ -1,4 +1,4 @@
-// C_vt625008 — panel_ez screen with vtable 0x625008 (87 slots). Deleting dtor
+// TRIBE_Screen_Load_Saved_Game — panel_ez screen with vtable 0x625008 (87 slots). Deleting dtor
 // 0x4EAE50 (slot 0) runs the dtor body 0x4EAE70.
 #include "Function.hpp"
 #include "C_vt625008.hpp"

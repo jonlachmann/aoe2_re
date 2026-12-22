@@ -1,4 +1,4 @@
-// C_vt620C7C — derived vtable class 0x620C7C (base C_vt621110, 0x621110): the
+// RGE_Master_Action_Object — derived vtable class 0x620C7C (base RGE_Master_Moving_Object, 0x621110): the
 // type-40 (action) master object record, size 0x11C (0x474390 clones 0x11C
 // bytes); formerly also the TU-local view TMasterActionObj in
 // ui/C_cluster_473C10.cpp. It overrides slots +0x04/+0x08/+0x0C/+0x10/+0x30/+0x34

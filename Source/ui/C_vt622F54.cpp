@@ -1,4 +1,4 @@
-// C_vt622F54 — panel_ez screen base with vtable 0x622F54 (87 slots): ctor
+// TScreenPanel — panel_ez screen base with vtable 0x622F54 (87 slots): ctor
 // 0x4B9B30 runs the panel_ez ctor 0x4A2370 and installs the vtable, dtor body
 // 0x4B9B50 reinstalls it and runs the panel_ez dtor 0x4A2C00, deleting dtor
 // 0x4B9B10 (slot 0). The remaining bodies 0x4B9B60..0x4B9BB0 sit in the same
@@ -6,7 +6,7 @@
 // inherit (0x4B9BB0 is slot 52, the fading set-active override).
 #include "Function.hpp"
 #include "C_vt622F54.hpp"
-#include "ui/C_vt622060.hpp"   // panel_ez C_vt622060 (0x4B9B60 forwards to M_4A23E0)
+#include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -52,7 +52,7 @@ void TScreenPanel::Dtor_4B9B50()
 
 // 0x4B9B60 — ten-argument thiscall forwarder to 0x4A23E0 on the same object
 // (ecx is never touched), returns the nonzero flag. The callee is the
-// C_vt622060 info-script setup (C_vt621F6C.cpp).
+// TEasy_Panel info-script setup (C_vt621F6C.cpp).
 MATCH_FUNC(0x4B9B60)
 int TScreenPanel::Setup_4B9B60(int a1, int a2, int a3, int a4)
 {

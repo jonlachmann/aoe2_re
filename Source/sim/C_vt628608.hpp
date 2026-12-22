@@ -1,4 +1,4 @@
-// C_vt628608 — vtable class 0x628608 (skeleton: Source/skeleton/app/
+// TRIBE_Action_Deselect_When_Tasked — vtable class 0x628608 (skeleton: Source/skeleton/app/
 // C_vt628608_628608.h holds all slots and lifted methods).
 // Unit action (code 0x79) on the action base (sim/TActionView.hpp).
 #pragma once

@@ -1,8 +1,8 @@
-// C_pnl_inp — pnl_inp, 74-slot vtable 0x622A28. Its ctor 0x4B4570 calls the
-// pnl_txt ctor 0x4B9F70, so the real base is C_pnl_txt; this header is still a
+// TInputPanel — pnl_inp, 74-slot vtable 0x622A28. Its ctor 0x4B4570 calls the
+// pnl_txt ctor 0x4B9F70, so the real base is TTextPanel; this header is still a
 // mixed view (pnl_txt 0x4BA..0x4BD methods, pnl_edit 0x4B3160/0x4B36D0, pnl_btn
-// 0x4B0BA0) whose +0x100 text buffer disagrees with C_pnl_txt's shorts, so it
-// derives straight from the panel base C_vt621F6C and declares slots 61..72.
+// 0x4B0BA0) whose +0x100 text buffer disagrees with TTextPanel's shorts, so it
+// derives straight from the panel base TPanel and declares slots 61..72.
 #pragma once
 
 #include "Function.hpp"
@@ -11,7 +11,7 @@
 class TInputPanel;
 class C_cluster_520720;         // sim/C_cluster_520720.hpp (sound)
 
-// Indexed node chain reached from C_pnl_inp::lines_f8 (0x4BD4B0). Each node
+// Indexed node chain reached from TInputPanel::lines_f8 (0x4BD4B0). Each node
 // holds the result at +0x00 and the successor at +0x24.
 class T4BD5F0Chain {
 public:
@@ -34,7 +34,7 @@ public:
     T4BD4B0Node* next_24;         // +0x24
 };
 
-// Subobject at [C_pnl_inp+0x148] used by 0x4BBCE0; it dispatches +0x14 (slot 5).
+// Subobject at [TInputPanel+0x148] used by 0x4BBCE0; it dispatches +0x14 (slot 5).
 class T4BBCE0Sub {
 public:
     virtual void Vt_00();

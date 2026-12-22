@@ -1,4 +1,4 @@
-// C_vt62D080 — main game view (vtable 0x62D080). Moved out of
+// TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
 #include "C_vt62D080.hpp"
@@ -294,9 +294,9 @@ int TRIBE_Main_View::Update_5DF020()
 }
 
 
-// 0x5DEF00 — main game view constructor body: C_view init 0x5D1F50, vtable
+// 0x5DEF00 — main game view constructor body: RGE_View init 0x5D1F50, vtable
 // 0x62D080, +0xC4 = 10, clear the edge-scroll state (+0x8BC/+0x8C0 = -1, ten
-// +0x8D0 slots 0 / +0x8F8 slots -1), and reallocate the C_view +0x36C table
+// +0x8D0 slots 0 / +0x8F8 slots -1), and reallocate the RGE_View +0x36C table
 // as 0x29 entries of 0x14 bytes. Placed after 0x5DF040 on purpose (see above).
 extern void __cdecl free_5F90B0(void* p);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
@@ -337,7 +337,7 @@ TRIBE_Main_View* TRIBE_Main_View::Delete_5DEFB0(int flags)
 }
 
 // 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
-// objects (0x5E2850), then the C_view base destructor 0x5D2230.
+// objects (0x5E2850), then the RGE_View base destructor 0x5D2230.
 #ifndef MATCHED_NATIVE
 class V5DEFD0_Base {
 public:
@@ -616,7 +616,7 @@ int TRIBE_Main_View::Slot44_5E0C10(int a, int b, int c, int d)
     return 0;
 }
 
-// 0x5E0F30 — slot 63: the C_view 0x5DA620; on success redraw the +0x8B0 child.
+// 0x5E0F30 — slot 63: the RGE_View 0x5DA620; on success redraw the +0x8B0 child.
 MATCH_FUNC(0x5E0F30)
 int TRIBE_Main_View::Slot63_5E0F30(int a, int b, int c, int d, int e)
 {
@@ -628,7 +628,7 @@ int TRIBE_Main_View::Slot63_5E0F30(int a, int b, int c, int d, int e)
     return 0;
 }
 
-// 0x5E0F80 — slot 64: the C_view 0x5DA7F0; on success redraw the +0x8B0 child.
+// 0x5E0F80 — slot 64: the RGE_View 0x5DA7F0; on success redraw the +0x8B0 child.
 MATCH_FUNC(0x5E0F80)
 int TRIBE_Main_View::Slot64_5E0F80(int a, int b)
 {
@@ -673,7 +673,7 @@ int TRIBE_Main_View::Slot75_5E25D0(int a, int b, int c, int d, int e)
 }
 
 // Main game view (0x62D080) helpers 0x5E2690..0x5E2850: point clamp to the
-// map, the C_view +0x36C 0x14-byte table, and the ten +0x8D0 marker objects
+// map, the RGE_View +0x36C 0x14-byte table, and the ten +0x8D0 marker objects
 // (with their type ids at +0x8F8, next slot +0x920) made through the object
 // table's +0x70 manager.
 

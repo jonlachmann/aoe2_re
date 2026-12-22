@@ -8,7 +8,7 @@
 struct Player629B74;
 
 // AI strategic-number table (0xEF ints after the vtable), embedded at +0x368
-// of the C_vt629B74 AI module.
+// of the TribeStrategyAIModule AI module.
 class C_vt629B70 {
 public:
     void* vtbl_00;                // +0x00

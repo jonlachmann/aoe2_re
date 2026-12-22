@@ -1468,8 +1468,8 @@ void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
     world_8ee8->game_state_29 = old;
 }
 
-// Guest vtable of the +0x8EE4 land generator (C_vt6237E0 has no C++ vptr).
-// local view kept: C_vt6237E0's slots are not modelled as virtuals.
+// Guest vtable of the +0x8EE4 land generator (RGE_RMM_Database_Module has no C++ vptr).
+// local view kept: RGE_RMM_Database_Module's slots are not modelled as virtuals.
 class TGenVt47FD50 {
 public:
     virtual void s00();
@@ -2572,7 +2572,7 @@ struct M6213MemStatus {
 };
 class M6213Shape {
 public:
-    M6213Shape(int res);        // 0x51E9E0 (T51E7F0Entry resource ctor)
+    M6213Shape(int res);        // 0x51E9E0 (TShape resource ctor)
     char body_[0x1c];
 };
 #pragma intrinsic(memset)

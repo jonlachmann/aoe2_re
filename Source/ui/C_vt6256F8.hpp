@@ -1,4 +1,4 @@
-// C_vt6256F8 — vtable class 0x6256F8 (skeleton: Source/skeleton/ui/
+// TRIBE_Screen_MP_Setup_Load — vtable class 0x6256F8 (skeleton: Source/skeleton/ui/
 // C_vt6256F8_6256F8.h holds all slots and lifted methods).
 // Byte-verified: 0x4F6850 (idle tick: player latency labels + countdown),
 // 0x4FA920 (constant getter). Only the virtual slots 0x4F6850 calls are named.

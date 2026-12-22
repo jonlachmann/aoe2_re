@@ -1,4 +1,4 @@
-// C_vt628B7C — 24-slot unit action (vtable 0x628B7C, dtor 0x546830): makes
+// TRIBE_Action_Make_Obj — 24-slot unit action (vtable 0x628B7C, dtor 0x546830): makes
 // one object of type +0x40 (train/research). +0x44 accumulates progress
 // against the type's build time, +0x2C counts down in state 10.
 #pragma once
@@ -10,7 +10,7 @@
 class T628B7CType { public: char pad_00[0x17e]; short time_17e; short w180; };
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 #include "engine-late/C_vt62D238.hpp"   // folded: T628B7CWorld
-// Kept as its own view of the player C_vt622368 (not folded): the original calls slot +0x78
+// Kept as its own view of the player RGE_Player (not folded): the original calls slot +0x78
 // (AddAttr_4AC310, `ret 0xC` in both implementations) with two arguments here, so the
 // canonical three-argument slot would change the call (docs/player_vtable.md).
 class T628B7CPlayer {

@@ -3075,7 +3075,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 43 -> 15: the AI-status sprintf jumps to the shared `return lines_106c[0]` (done:), `task` read before units/type.
-// MATCH 2026-12-21 (wave 4): the volatile NthUnit read replaced by a slot pointer `C_vt629C38** pg =
+// MATCH 2026-12-21 (wave 4): the volatile NthUnit read replaced by a slot pointer `TacticalAIGroup** pg =
 // &..group_f0; (*pg)->NthUnit_570AA0(0)` (15 -> 11), then the four group reads in the binary's load order
 // task, units, type, id (24 orders, only this one matches).
 MATCH_FUNC(0x5A0640)

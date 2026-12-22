@@ -1,4 +1,4 @@
-// C_cluster_49B030 — class; layout promoted from the TU-local view C_cluster_49B030
+// RGE_Object_Manager — class; layout promoted from the TU-local view RGE_Object_Manager
 // (ui/C_cluster_49B030.cpp) by the S6 structure pass.
 #pragma once
 

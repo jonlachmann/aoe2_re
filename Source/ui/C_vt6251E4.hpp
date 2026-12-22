@@ -1,4 +1,4 @@
-// C_vt6251E4 — the main-menu screen (vtable 0x6251E4, panel_ez family; the
+// TRIBE_Screen_Main_Menu — the main-menu screen (vtable 0x6251E4, panel_ez family; the
 // 0x66EA48 screen-manager calls below go back to the "Main Menu" panel).
 // Its 0x4EDC70 tick lives in free_ui.cpp; this TU holds the 0x4EFD70 mode
 // switch that swaps the menu's sub-panels by the +0xC24 mode byte.

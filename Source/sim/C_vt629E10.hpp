@@ -1,4 +1,4 @@
-// C_vt629E10 — vtable class 0x629E10; layout promoted from the TU-local view C_vt629E10
+// TribePreyUnitAIModule — vtable class 0x629E10; layout promoted from the TU-local view TribePreyUnitAIModule
 // (sim/C_vt629E10.cpp) by the S6 structure pass.
 #pragma once
 

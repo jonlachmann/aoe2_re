@@ -1,7 +1,7 @@
-// C_vt629E10 — AI expert-family class (vtable 0x629E10): a unit AI (base
+// TribePreyUnitAIModule — AI expert-family class (vtable 0x629E10): a unit AI (base
 // vtable 0x61D890, app/C_vt61D890.hpp) whose slots 53/54 are
 // overridden here. VC6-only view of the AI object; the unit at +0x04 is the
-// authoritative C_vt61CE24.
+// authoritative RGE_Action_Object.
 #include "C_vt629E10.hpp"
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -27,7 +27,7 @@ public:
     float home_z_1a8;    // +0x1A8
 };
 
-// 0x583FA0 — C_vt629E10 constructor: 28-entry type table, 4 s period,
+// 0x583FA0 — TribePreyUnitAIModule constructor: 28-entry type table, 4 s period,
 // home point = the unit's position; class 0x3B units get +0x169 = 0.
 MATCH_FUNC(0x583FA0)
 C_vt629E10_583FA0::C_vt629E10_583FA0(RGE_Action_Object* unit, int b) : C_cluster_411D20((int)unit, b)

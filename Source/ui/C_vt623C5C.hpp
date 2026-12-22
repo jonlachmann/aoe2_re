@@ -1,5 +1,5 @@
 // C_vt623C5C — ui panel (vtable 0x623C5C, 61 slots like the base) deriving from
-// the C_vt621F6C panel base; fields from +0xF8 to +0x120. The ctor 0x4CC540
+// the TPanel panel base; fields from +0xF8 to +0x120. The ctor 0x4CC540
 // installs the vtable and zeroes +0x104..+0x120; 0x4CD0F0 dispatches the
 // message ids a1/a2 over the +0xFC view and the six +0x104..+0x118 controls.
 #pragma once
@@ -10,7 +10,7 @@
 
 #include "ui/C_cluster_4AF870.hpp"
 
-class S5D40F0View {               // the +0xFC map view (C_view, a panel)
+class S5D40F0View {               // the +0xFC map view (RGE_View, a panel)
 public:
     virtual void v00();
     virtual void v04();

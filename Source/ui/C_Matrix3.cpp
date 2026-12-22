@@ -1,5 +1,5 @@
 // Matrix3 — the engine 3x4 float matrix (declared in C_vt61CE24.hpp, used by
-// C_vt61CE24::Rotate_48F6A0). Its 0x4875xx-0x4876xx helpers live here;
+// RGE_Action_Object::Rotate_48F6A0). Its 0x4875xx-0x4876xx helpers live here;
 // 0x487580 is the identity reset.
 #include "app/C_vt61CE24.hpp"
 

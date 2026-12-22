@@ -1,4 +1,4 @@
-// C_vt6287CC — 24-slot unit action (vtable 0x6287CC, code 0x69) on the unit
+// TRIBE_Action_Heal — 24-slot unit action (vtable 0x6287CC, code 0x69) on the unit
 // action base (0x409600, sim/TActionView.hpp): +0x30 type, +0x20..+0x28 goal.
 #pragma once
 

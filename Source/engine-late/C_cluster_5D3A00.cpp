@@ -89,7 +89,7 @@ struct V5D_Overlay {
 };
 extern V5D_Overlay* g_66db74;
 #include "engine-late/V5D_View.hpp"
-#include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported C_view methods
+#include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
 
 MATCH_FUNC(0x5D6B70)
 int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int a5)

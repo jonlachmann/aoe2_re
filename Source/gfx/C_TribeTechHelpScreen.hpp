@@ -1,4 +1,4 @@
-// C_TribeTechHelpScreen — tech-tree help screen (vtable 0x620090, dtor body
+// TribeTechHelpScreen — tech-tree help screen (vtable 0x620090, dtor body
 // 0x4511A0). Methods 0x44F1D0..0x45A1xx lay out the tech tree: the tech data
 // object at +0x80C (C_cluster_5942E0), a list of node-A items (0x60 bytes,
 // head/tail +0x81C/+0x820, next +0x5C) and node-B items (0x538 bytes,

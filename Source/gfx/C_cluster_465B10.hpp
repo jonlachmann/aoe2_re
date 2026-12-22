@@ -47,7 +47,7 @@ public:
 class C_cluster_465B10;
 
 // Unit group the formation is laid out for (+0xD0 count, +0xD8 unit ids);
-// a view of the unit group C_vt620A64 (slots +0x04..+0x14 return its
+// a view of the unit group RGE_Unit_Group (slots +0x04..+0x14 return its
 // position and the three axis vectors).
 class TFormGroup {
 public:

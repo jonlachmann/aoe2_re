@@ -1,4 +1,4 @@
-// C_pnl_btn_views — folded-name views of the button panel (C_pnl_btn) that the
+// C_pnl_btn_views — folded-name views of the button panel (TButtonPanel) that the
 // 0x4AF2E0..0x4AF7D0 bodies are matched under: S4AF4B0 / S4AF3E0 / S4AF3A0
 // (ui/C_cluster_4AF360.cpp), S4AF2E0 / S4AF7D0 (ui/C_pnl_btn.cpp).
 // host/matched_pe_aliases.cpp forwards between these names natively.

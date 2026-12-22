@@ -1,4 +1,4 @@
-// C_vt62C47C — bodies moved out of free_sim.cpp by owner evidence
+// TRIBE_Scenario — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt62C47C.hpp"
@@ -36,7 +36,7 @@ void __cdecl sub_5C0BA0()
 
 // The 0x62C47C object (ctor 0x5C0AA0 over base 0x4CD4D0): per-player tables
 // for 16 players, reset by the helpers below. Raw-offset view.
-// Player view for 0x5C2100 / 0x5C21F0 (TRIBE player C_vt62B5A0 fields).
+// Player view for 0x5C2100 / 0x5C21F0 (TRIBE player TRIBE_Player fields).
 #include "types/sim/T59C600Tech.h"
 struct T5C21F0Obj { char pad_00[0x5a]; char b_5a; char b_5b; };
 struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
@@ -490,7 +490,7 @@ int TRIBE_Scenario::Get_5C1A40(int index)
 // attributes (player slot +0x74), the stance toward each other player from
 // the f488c row (0 -> 4, 1 -> 3, 3 -> 2, else unchanged) and the f4c8c byte.
 #include "ui/C_vt622368.hpp"
-class T5C1A50Player {             // local view kept: player vtable slot +0x74 (C_vt622368 keeps a raw vptr word)
+class T5C1A50Player {             // local view kept: player vtable slot +0x74 (RGE_Player keeps a raw vptr word)
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
@@ -539,7 +539,7 @@ void TRIBE_Scenario::Apply_5C1A50()
 // optionally re-apply the settings (0x5C1A50), clear the score objects, the
 // custom-victory globals (all players share group 8 when f4ccc is set, else
 // groups 8..12), then the 12 per-player conditions by kind.
-class T5C1C30Self {               // local view kept: vtable slot 0 (0x5C20E0); C_vt62C47C keeps a raw vptr
+class T5C1C30Self {               // local view kept: vtable slot 0 (0x5C20E0); TRIBE_Scenario keeps a raw vptr
 public:
     virtual void* GetObject_00(int id);
 };

@@ -1,4 +1,4 @@
-// C_vt6290C4 — unit action, vtable 0x6290C4 (dtor 0x54ABC0), code 0x67:
+// TRIBE_Action_Make_Tech — unit action, vtable 0x6290C4 (dtor 0x54ABC0), code 0x67:
 // researches technology +0x40 through the owner's tech tree (+0x102C).
 #pragma once
 

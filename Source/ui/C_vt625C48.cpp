@@ -1,4 +1,4 @@
-// C_vt625C48 — panel_ez screen with vtable 0x625C48 (87 slots). Deleting dtor
+// TRIBE_Screen_MP_Save_Game — panel_ez screen with vtable 0x625C48 (87 slots). Deleting dtor
 // 0x5001F0 (slot 0) runs the dtor body 0x500210.
 #include "Function.hpp"
 #include "C_vt625C48.hpp"
@@ -60,7 +60,7 @@ public:
 #ifndef MATCHED_NATIVE
 // WIP: blk 68 -> 61 via pointer locals p7e8/p7f8 and guided swap *p7e8=0 before field_7e4=0 (61 instr differ, was 68; guided on 61 no gain). Permute: moved field_7f8 = 0 after name setup, inlined drawArea_6C read, swapped field_7f8/7fc stores; cleaned blank. Left: remaining register/scheduling differences.
 // wave 3 2026-12-21: MATCH with the matched sibling ctor shape (0x4F25D0): field-order zero stores,
-// `int dd` for the draw area, one `C_pnl_btn* b` reused for both hotkey blocks.
+// `int dd` for the draw area, one `TButtonPanel* b` reused for both hotkey blocks.
 MATCH_FUNC(0x4FFE70)
 C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplayer Save Game Screen")
 {

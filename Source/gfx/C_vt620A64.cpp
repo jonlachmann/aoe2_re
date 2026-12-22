@@ -1670,7 +1670,7 @@ done:
 extern unsigned int g_620960;
 extern unsigned int g_62096c;
 class T416E90 { public: void M_416E90(int ms); };
-// Unit view for the float-returning slot +0x118 (C_vt61CE24 declares double).
+// Unit view for the float-returning slot +0x118 (RGE_Action_Object declares double).
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 class T52BDA0 { public: T416E90* Get_52BDA0(); };
 
@@ -2473,7 +2473,7 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
     }
 }
 
-// Unit slot +0x1BC (C_vt61CE24::Path_48D820) with its range passed as float.
+// Unit slot +0x1BC (RGE_Action_Object::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.
 #include "sim/C_vt627094.hpp"   // folded: TUGPathVt
 
@@ -2492,7 +2492,7 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 // pick 4). Tried the other local orders, id at loop top, cid/uid locals, a tp copy: 13..46.
 // 2026-12-21 (wave 4, 11): pickwhatif: no single shift matches; @4+1 @8+1 gives 6, the rest is the
 // original's `mov eax,ebp; call [eax+0x128]` vptr copy for F_474800 (ours calls [ebp+0x128]). Tried
-// casts of u to C_vt627094 for either call, u2 copy, named float, direct world reads, slot/`ids` locals
+// casts of u to RGE_Static_Object for either call, u2 copy, named float, direct world reads, slot/`ids` locals
 // in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
 WIP_FUNC(0x46FA60)
 void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)

@@ -1,7 +1,7 @@
-// C_tpnl_inv — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
+// TRIBE_Panel_Inven — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
 #include "Function.hpp"
 #include "C_tpnl_inv.hpp"
-#include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, C_vt621F6C parent panel
+#include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, TPanel parent panel
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);

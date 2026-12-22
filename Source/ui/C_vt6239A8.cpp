@@ -1,4 +1,4 @@
-// C_vt6239A8 — bodies + codegen helpers; the class lives in the authoritative
+// RGE_RMM_Script_Module — bodies + codegen helpers; the class lives in the authoritative
 // header C_vt6239A8.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -67,7 +67,7 @@ public:
 };
 class C_vt6239A8_4C5640 : public SdBase5640 {
 public:
-    RmsCmd_4C7900* root_28854;    // +0x28854 (C_vt6239A8::cmds_28854)
+    RmsCmd_4C7900* root_28854;    // +0x28854 (RGE_RMM_Script_Module::cmds_28854)
     ~C_vt6239A8_4C5640();
 };
 
@@ -246,7 +246,7 @@ void RGE_RMM_Script_Module::Init_4C5A50()
 // (+0x28868[+0x289F8]) and start_random/percent_chance/end_random
 // (+0x2EF90/+0x2EF94/+0x2F124) nesting and dispatch the command id; unknown
 // ids go to the frame handler vtable slots by +0x2885C. These parser bodies are
-// C_vt6239A8 methods: the 0x4C5540 ctor clears the +0x2884C/
+// RGE_RMM_Script_Module methods: the 0x4C5540 ctor clears the +0x2884C/
 // +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
 // 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
 #ifndef MATCHED_NATIVE
@@ -265,8 +265,8 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
 extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 
-// Vtable-slot view of C_vt6239A8 for the frame-handler and SetLand vcalls (the
-// header class has no virtuals: its C_cluster_4BF6B0 base keeps the vptr as
+// Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
+// header class has no virtuals: its RGE_RANDOM_MAP_MODULE base keeps the vptr as
 // field_00). local view kept: calls only, no bodies.
 class RmsVt6239A8 {
 public:

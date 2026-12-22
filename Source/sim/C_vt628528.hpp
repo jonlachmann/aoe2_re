@@ -1,4 +1,4 @@
-// C_vt628528 — vtable class 0x628528 (skeleton: Source/skeleton/app/
+// TRIBE_Action_Discovery — vtable class 0x628528 (skeleton: Source/skeleton/app/
 // C_vt628528_628528.h holds all slots and lifted methods).
 // This TU carries the 2 byte-verified methods. 0x540DD0 dispatches through
 // slot +0x5C; fields begin after the vptr.

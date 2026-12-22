@@ -1,4 +1,4 @@
-// C_vt62D238 — vtable class 0x62D238 (skeleton: Source/skeleton/engine-late/
+// RGE_Game_World — vtable class 0x62D238 (skeleton: Source/skeleton/engine-late/
 // C_vt62D238_62D238.h holds all slots and lifted methods). Game world:
 // slot +0xD0 is the per-frame world update 0x5E5CF0. Slots are placeholders
 // except the ones 0x5E5CF0 calls on itself (+0xB0, +0xD4, +0xDC).

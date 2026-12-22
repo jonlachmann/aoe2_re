@@ -1,4 +1,4 @@
-// C_tpnl_obj — the game-panel object (vtable 0x62BC64), a C_vt621F6C panel
+// TRIBE_Panel_Object — the game-panel object (vtable 0x62BC64), a TPanel panel
 // derivative. Authoritative header for the class; the bodies live in
 // sim/C_tpnl_obj.cpp.
 #pragma once
@@ -509,7 +509,7 @@ public:
     TRIBE_Panel_Object* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
 };
 
-// The unit-info panel (vtable 0x626E04, 0x970 bytes): C_tpnl_obj plus the
+// The unit-info panel (vtable 0x626E04, 0x970 bytes): TRIBE_Panel_Object plus the
 // shown unit type. Ctor 0x523A40 (the 0x5A7420 base with a 0 6th argument).
 // vtable 0x626E04 (was C_vt626E04)
 class TRIBE_Panel_Unit_Info : public TRIBE_Panel_Object {
@@ -517,7 +517,7 @@ public:
     int type_968;                 // +0x968 shown unit's type (master) record
     int field_96c;                // +0x96C player +0xA1 byte
     TRIBE_Panel_Unit_Info* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
-                            int a7, int a8, int a9);   // the C_tpnl_obj ctor
+                            int a7, int a8, int a9);   // the TRIBE_Panel_Object ctor
     TRIBE_Panel_Unit_Info* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
                             int a7, int a8);
     TRIBE_Panel_Unit_Info* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor

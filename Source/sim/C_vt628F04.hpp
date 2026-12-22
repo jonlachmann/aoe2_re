@@ -1,4 +1,4 @@
-// C_vt628F04 — vtable class 0x628F04 (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Repair — vtable class 0x628F04 (skeleton: Source/skeleton/sim/
 // C_vt628F04_628F04.h holds all slots and lifted methods).
 // Base: the unit action (0x61D2C0 layout, sim/TActionView.hpp); code 0x6A.
 #pragma once
@@ -29,6 +29,6 @@ public:
     int Work_549030(RGE_Action_Object* t, float x, float y, float z);
     void Aim_5490C0();
     void SetTarget_549260(RGE_Action_Object* t);          // slot +0x54
-    T628F04Res* Res_53E790();                    // 0x53E790 (C_vt62819C helper)
+    T628F04Res* Res_53E790();                    // 0x53E790 (TRIBE_Action_Build helper)
     void M_409AD0(RGE_Action_Object* t);                  // base action set target
 };

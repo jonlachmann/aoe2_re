@@ -1,4 +1,4 @@
-// C_vt62C470 — vtable class 0x62C470. Owner header created by the S6 structure pass:
+// TRIBE_Scenario_Header — vtable class 0x62C470. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

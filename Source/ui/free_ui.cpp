@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "ui/C_vt622060.hpp"   // panel base C_vt621F6C + panel_ez C_vt622060
+#include "ui/C_vt622060.hpp"   // panel base TPanel + panel_ez TEasy_Panel
 #include "ui/C_pnl_lst.hpp"
 #include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
 #include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
@@ -65,7 +65,7 @@ void sub_4927C0()
     sub_4927D0();
 }
 
-// 0x49F240 — obstruction manager (C_cluster_49B030): clear +0x68 counter
+// 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_66db74).
 #include "ui/C_cluster_49B030.hpp"
 MATCH_FUNC(0x49F240)
@@ -310,7 +310,7 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
 }
 #endif
 
-// 0x48F980 (tail-call forwarder to 0x48F990) is C_vt61CE24::Follow_48F980
+// 0x48F980 (tail-call forwarder to 0x48F990) is RGE_Action_Object::Follow_48F980
 // in app/C_vt61CE24.cpp.
 
 // 0x497D90 — call the helper on the nonzero field at +0.
@@ -382,7 +382,7 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
     }
 }
 
-// 0x49F730 / 0x49F960 (C_cluster_49F630) live in ui/C_cluster_49F630.cpp.
+// 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 

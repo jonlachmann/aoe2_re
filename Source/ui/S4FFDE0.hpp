@@ -1,4 +1,4 @@
-// S4FFDE0 / S4FFE00 — the C_vt625A6C screen's forwarders 0x4FFDE0 / 0x4FFE00
+// S4FFDE0 / S4FFE00 — the TRIBE_Screen_MP_Wait screen's forwarders 0x4FFDE0 / 0x4FFE00
 // through the +0x7E4 text object (slots +0xFC / +0xF8), called by the game
 // object (sim/C_vt62C1E0.cpp) with string ids. Bodies: ui/C_vt625A6C.cpp.
 #pragma once

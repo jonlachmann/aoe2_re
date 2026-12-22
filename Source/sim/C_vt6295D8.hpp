@@ -1,4 +1,4 @@
-// C_vt6295D8 — vtable class 0x6295D8 (skeleton: Source/skeleton/sim/
+// TribeBuildAIModule — vtable class 0x6295D8 (skeleton: Source/skeleton/sim/
 // C_vt6295D8_6295D8.h). This TU carries the 11-byte vtable store plus thiscall
 // tail-jump into 0x40AAA0 (method 0x54FE50). The target is a placeholder until
 // its class TU carries the body.

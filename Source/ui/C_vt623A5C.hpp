@@ -1,5 +1,5 @@
-// C_vt623A5C — vtable 0x623A5C (2 slots: 0x4C25F0 scalar dtor, 0x4C99D0).
-// Derives from the 0x4BF5F0..0x4BF840 node grid (C_cluster_4BF6B0); the vptr
+// RGE_RMM_Connection_Generator — vtable 0x623A5C (2 slots: 0x4C25F0 scalar dtor, 0x4C99D0).
+// Derives from the 0x4BF5F0..0x4BF840 node grid (RGE_RANDOM_MAP_MODULE); the vptr
 // is the grid's field_00. +0x350: groups of 0x59C bytes (count at +0), the
 // number of groups at +0x22B8C.
 #pragma once
@@ -28,7 +28,7 @@ struct GroupRec623A5C {
     float cost_1e4[40];               // +0x4FC
 };
 
-// Image of C_vt623A5C +0x38..+0x22B90: the 0x4C9980 ctor's `src` block.
+// Image of RGE_RMM_Connection_Generator +0x38..+0x22B90: the 0x4C9980 ctor's `src` block.
 struct Init623A5C {
     struct { int x, y; } pos_00[99];   // +0x000 (class +0x38)
     Group623A5C groups[98];            // +0x318 (class +0x350)

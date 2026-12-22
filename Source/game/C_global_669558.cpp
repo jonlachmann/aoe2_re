@@ -1,6 +1,6 @@
 // C_global_669558 — bodies moved out of free_game.cpp by the class map's
 // "0x669558" cluster. That attribution is wrong for 0x428460/0x428470: they are
-// C_global_66451C (comm object) methods (0x4316A0 calls 0x428470 with
+// TCommunications_Handler (comm object) methods (0x4316A0 calls 0x428470 with
 // ecx = this; the app calls 0x428460 on its +0x1B0 comm object). 0x669558 is the
 // logger handle passed to 0x4378C0.
 #include "Function.hpp"

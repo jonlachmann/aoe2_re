@@ -655,7 +655,7 @@ int C_cluster_456360::Get_5532F0()
     return 1;
 }
 
-// The AI info object (C_vt62983C, the AI player's +0x1658 sub-object) the
+// The AI info object (TribeInformationAIModule, the AI player's +0x1658 sub-object) the
 // fact functions below query through 0x741F60.
 class EJ_Info553 {
 public:

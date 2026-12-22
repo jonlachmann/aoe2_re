@@ -1,6 +1,6 @@
-// C_vt629AB0 — vtable class 0x629AB0 (skeleton: Source/skeleton/sim/
+// TribeResourceAIModule — vtable class 0x629AB0 (skeleton: Source/skeleton/sim/
 // C_vt629AB0_629AB0.h). AI module (id 0x3EF, name at 0x64D460) embedded at
-// AI player (C_vt6299CC) +0x3720; derived from the AI module base C_vt61D608.
+// AI player (TribeMainDecisionAIModule) +0x3720; derived from the AI module base AIModule.
 #pragma once
 
 #include "Function.hpp"

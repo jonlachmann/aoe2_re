@@ -1,5 +1,5 @@
 // C_scr_game_views — the names ui/C_scr_game.cpp's thiscall forwarders call:
-// 0x4A08C0 (C_vt621F6C::Hook_4A08C0) and 0x4364F0 (C_TRIBE_Screen_Options::M_4364F0);
+// 0x4A08C0 (TPanel::Hook_4A08C0) and 0x4364F0 (TRIBE_Screen_Options::M_4364F0);
 // host/matched_pe_aliases.cpp defines the native forwarders.
 #pragma once
 

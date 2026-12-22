@@ -1,5 +1,5 @@
 // S4A68A0 — bodies of the unit mover C_vt621A28_Mover (ui/C_vt621A28.hpp, held
-// at C_vt621A28+0x110): six-dword record with the speed at +0x08 and a factor
+// at RGE_Moving_Object+0x110): six-dword record with the speed at +0x08 and a factor
 // at +0x14. Ctor 0x4A68A0, step 0x4A68C0 (called from 0x48D490).
 #include "Function.hpp"
 

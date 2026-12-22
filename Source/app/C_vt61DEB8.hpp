@@ -1,4 +1,4 @@
-// C_vt61DEB8 — vtable class 0x61DEB8 (skeleton: Source/skeleton/app/
+// RGE_Active_Animated_Sprite — vtable class 0x61DEB8 (skeleton: Source/skeleton/app/
 // C_vt61DEB8_61DEB8.h holds all slots and lifted methods).
 // This TU carries the 5 byte-verified methods; all offsets they touch are
 // reconstructed below.

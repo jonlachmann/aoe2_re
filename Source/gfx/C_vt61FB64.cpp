@@ -1,4 +1,4 @@
-// C_vt61FB64 — vtable class 0x61FB64: a panel_ez game screen (base dtor
+// TRIBE_Dialog_Scenario_Menu — vtable class 0x61FB64: a panel_ez game screen (base dtor
 // 0x4B11A0) that owns the "Open Dialog" / "New Dialog" popups.
 #include "Function.hpp"
 #include "gfx/C_vt61FB64.hpp"

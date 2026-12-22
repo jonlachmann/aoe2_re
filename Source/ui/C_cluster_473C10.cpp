@@ -1,7 +1,7 @@
 #include "Function.hpp"
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
-#include "C_vt621028.hpp"   // type 60 (and type 50 C_vt620E50)
+#include "C_vt621028.hpp"   // type 60 (and type 50 RGE_Master_Combat_Object)
 
 // Genie master object-type record loaders (DAT unit-type chain), cluster
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
@@ -28,8 +28,8 @@ extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
 
-// Type 30 (moving) = C_vt621110 (ui/C_vt621110.hpp), type 40 (action) =
-// C_vt620C7C (ui/C_vt620C7C.hpp, with its action list TMasterActList).
+// Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
+// RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
 #ifndef MATCHED_NATIVE
 // The chain's constructors, written as real C++ constructors so VC6 emits the
@@ -840,7 +840,7 @@ void* RGE_Master_Combat_Object::Clone_475AA0()
 // byte of id (6 +0xD0, 10 +0x140, 11 +0x146, 12 +0x134, 15 +0x120, 16 +0x144,
 // 18 sets +0x130, 20 +0x158, 22 +0x138); ids 8/9 add the low byte of (int)v to
 // the attack/armour entry whose class is the next byte. Other ids go to the
-// type-40 slot 0x474550 (C_vt620C7C::Add_474550).
+// type-40 slot 0x474550 (RGE_Master_Action_Object::Add_474550).
 
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
 // type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.

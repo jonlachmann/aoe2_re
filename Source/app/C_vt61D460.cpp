@@ -1,4 +1,4 @@
-// C_vt61D460 — "Diplomacy AI" module (0x40CA70..0x40D320).
+// DiplomacyAIModule — "Diplomacy AI" module (0x40CA70..0x40D320).
 #include "C_vt61D460.hpp"
 
 #define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)

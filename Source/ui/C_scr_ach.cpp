@@ -50,7 +50,7 @@ public:
     unsigned char field_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
-class T4CFC10Graph {              // local view kept: this caller passes the colours int-widened (owner C_vt62C064 declares 0x5ADE20 with byte params)
+class T4CFC10Graph {              // local view kept: this caller passes the colours int-widened (owner TRIBE_Panel_Timeline declares 0x5ADE20 with byte params)
 public:
     void Set_5ADE20(int a, int b, int c, int d, int e, int f, int g);
     void SetMarkerShapeX_5AE260(char* name, int id);    // 0x5AE260 marker shape

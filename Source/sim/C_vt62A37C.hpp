@@ -1,4 +1,4 @@
-// C_vt62A37C — vtable class 0x62A37C. Owner header created by the S6 structure pass:
+// TribeTransportShipUnitAIModule — vtable class 0x62A37C. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.

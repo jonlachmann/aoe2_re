@@ -1,4 +1,4 @@
-// Type-70 (0x46, creatable) master record copy/load pair (C_vt62B198, formerly
+// Type-70 (0x46, creatable) master record copy/load pair (TRIBE_Master_Combat_Object, formerly
 // the view S7CE0), moved out of sim/free_sim.cpp by the structure pass.
 // Address order.
 #include "Function.hpp"

@@ -178,7 +178,7 @@ int RGE_Animated_Object::Load_41A280(int fd, int a2)
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
 // state 3/4 transitions and the random retarget between owner ids +0x18/+0x1C.
-// Helper view of the object with its vtable (the C_vt61DA40 shape has none).
+// Helper view of the object with its vtable (the RGE_Animated_Object shape has none).
 class C_vt61DA40_UpdTgt {
 public:
     virtual void V_00(); virtual void V_04();

@@ -1,4 +1,4 @@
-// C_cluster_422460 — campaign file object (see header).
+// TCampaignFile — campaign file object (see header).
 #include "game/C_cluster_422460.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include <string.h>

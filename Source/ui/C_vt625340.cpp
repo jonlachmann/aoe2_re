@@ -1,4 +1,4 @@
-// C_vt625340 — panel_ez screen with vtable 0x625340 (87 slots). Deleting dtor
+// TRIBE_Screen_Main_Error — panel_ez screen with vtable 0x625340 (87 slots). Deleting dtor
 // 0x4F24F0 (slot 0) runs the dtor body 0x4F2510.
 #include "Function.hpp"
 #include "C_vt625340.hpp"

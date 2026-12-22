@@ -1,4 +1,4 @@
-// C_vt61C800 — vtable class 0x61C800 (skeleton: Source/skeleton/app/
+// RGE_Action_Explore — vtable class 0x61C800 (skeleton: Source/skeleton/app/
 // C_vt61C800_61C800.h). This TU carries the 29-byte guard 0x403A20. It compares
 // the raw int at +0x20 with the bit pattern of -1.0f and dispatches slot +0x5C.
 #pragma once

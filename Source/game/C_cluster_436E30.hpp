@@ -2,7 +2,7 @@
 // Init_436E30 (0x436E30) and Grow_436E70 (0x436E70) are the list's ctor/grow
 // already matched in this TU, and Add_436F10/Remove_436FC0/Refresh_437030 are
 // the same object's methods (called by 0x5E5CF0 per player and by
-// C_vt627428 on owner_0C->obs_94). The class was previously duplicated as a
+// TRIBE_Building_Object on owner_0C->obs_94). The class was previously duplicated as a
 // local S437030 view in the game/C_vt61E328 probe TU; this header is the
 // authoritative declaration.
 #pragma once

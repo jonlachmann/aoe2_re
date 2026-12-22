@@ -1,11 +1,11 @@
-// C_vt627094 — vtable class 0x627094 (skeleton: Source/skeleton/sim/
+// RGE_Static_Object — vtable class 0x627094 (skeleton: Source/skeleton/sim/
 // C_vt627094_627094.h holds all slots and lifted methods). The static world
 // object, root of the unit chain: size 0xA4 (ctor 0x526890, `new` 0xA4 at
 // 0x47927B); +0x08 master (unit type), +0x0c owning player, +0x10 graphic,
 // +0x18 sprite, +0x48 state byte (virtual slot +0x64 sets it).
-// Derived: C_vt61CE24 (action unit, via 0x61DA40/0x621A28), C_vt627844,
-// C_vt627428. The 186 virtual slots carry one dispatch name each: where a
-// derived unit body overrides the slot and is called through C_vt61CE24*, the
+// Derived: RGE_Action_Object (action unit, via 0x61DA40/0x621A28), TRIBE_Combat_Object,
+// TRIBE_Building_Object. The 186 virtual slots carry one dispatch name each: where a
+// derived unit body overrides the slot and is called through RGE_Action_Object*, the
 // slot uses the unit's name (e.g. SetLocation_48CF00, Get_48E2D0); this class's
 // own bodies for those slots are non-virtual address-named methods
 // (SetLocation_529E50, Kill_52A990, ...). Field spellings used by derived
@@ -307,8 +307,8 @@ public:
     RGE_Master_Static_Object* master_08;        // +0x08 master (unit type)
     union {
         RGE_Player* owner_0c;   // +0x0c owning player
-        int owner_int_0c;             //       (C_vt61CE24 spelling)
-        class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
+        int owner_int_0c;             //       (RGE_Action_Object spelling)
+        class Owner531120* owner_0C; //    (TRIBE_Building_Object bodies' typed view)
     };
     RGE_Sprite* sprite_10;      // +0x10 graphic
     RGE_Sprite* old_sprite_14;      // +0x14 previous graphic
@@ -369,7 +369,7 @@ public:
     char pad_69[0x6c - 0x69];
     union {
         class T627094Del* ai_6c; // +0x6c
-        class T61CE24AI* unit_ai_6c;  //       unit AI (C_vt61CE24)
+        class T61CE24AI* unit_ai_6c;  //       unit AI (RGE_Action_Object)
         int ai_int_6c;              //       raw store by the 0x627428 bodies (0x535EE0)
     };
     int sound_id_70;                 // +0x70 sound id (-1 none)

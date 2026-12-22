@@ -26,10 +26,10 @@ extern "C" int cv_e070_hits = 0;
 // dword fields at +0x15F8/+0x15FC/+0x15E8/+0x1604/+0x1610/+0x80/+0x90 are not all
 // 8-aligned and cannot carry a 64-bit host pointer.
 extern "C" void* cv_s47_screen = 0;    // the populated 0x47C4 main-menu screen
-extern "C" void* cv_s47_15e8 = 0;      // 0x7D0 C_cluster_437740 subobject
-extern "C" void* cv_s47_15f8 = 0;      // 0x1168 S438120 subobject
-extern "C" void* cv_s47_15fc = 0;      // 0x7F4 Sc439CB0 subobject
-extern "C" void* cv_s47_1604 = 0;      // 0x8 S424BC0 subobject
+extern "C" void* cv_s47_15e8 = 0;      // 0x7D0 TCommandQueue subobject
+extern "C" void* cv_s47_15f8 = 0;      // 0x1168 TCommSpeedControl subobject
+extern "C" void* cv_s47_15fc = 0;      // 0x7F4 TSyncChecker subobject
+extern "C" void* cv_s47_1604 = 0;      // 0x8 TDPlayErrorReporter subobject
 extern "C" void* cv_s47_1610 = 0;      // 0x54C S423A70 subobject
 extern "C" void* cv_s47_80 = 0;        // 0x7B0 game/options screen
 extern "C" void* cv_s47_90 = 0;        // 0x5C0 options sub-screen
@@ -59,10 +59,10 @@ extern "C" int cv_cfg_sound = 0;
 #include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/C_mouseptr.hpp"
-#include "game/C_cluster_424BC0.hpp"   // S424BC0
+#include "game/C_cluster_424BC0.hpp"   // TDPlayErrorReporter
 #include "game/C_global_66451C.hpp"   // comm object (+0x1B0)
-// 0x408650 is an empty ret-4 stub (COMDAT-folded; also C_vt61CE24 slot +0xB4);
-// here it is a method of the screen object, not a C_vt61CE24 view.
+// 0x408650 is an empty ret-4 stub (COMDAT-folded; also RGE_Action_Object slot +0xB4);
+// here it is a method of the screen object, not a RGE_Action_Object view.
 #include "host/matched_pe_aliases.hpp"
 #include "sim/C_cluster_5200F0.hpp"
 // S520410: see sim/C_cluster_5200F0.hpp
@@ -181,7 +181,7 @@ public:
     int diff_1090;                // +0x1090
     char pad_1094[0x10a0 - 0x1094];
     T41C330Help* help_10a0;       // +0x10A0
-    int M_409A10();               // 0x409A10 (C_vt61C62C method)
+    int M_409A10();               // 0x409A10 (RGE_Action_Bird method)
     char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
     void Dtor_41C330();
 };
@@ -1096,7 +1096,7 @@ struct T4215B0Opts {
 #ifndef MATCHED_NATIVE
 // 0x421430 — apply a 0xB0 options record (inverse of 0x4215B0). The setters
 // take their byte as an int here (callers zero-extend): the five setters whose
-// C_vt61DF78 declarations take a byte are called through a call-signature view.
+// RGE_Base_Game declarations take a byte are called through a call-signature view.
 class T421430Args : public RGE_Base_Game {
 public:
     void M_421B10(int a, int b, int c);
@@ -1892,7 +1892,7 @@ static int RegSet(int which, int name, int v)
     return r->WriteInt_4BDF50(which, name, v);
 }
 
-// The 0x47C4 / 0x7B0 screen shells (0x5C0 is C_cluster_520CE0). Constructed now through the
+// The 0x47C4 / 0x7B0 screen shells (0x5C0 is TSound_Driver). Constructed now through the
 // reconstructed 0x425750 / 0x5200F0 entry bodies plus the byte-exact setters.
 struct TScreen47C4 { char pad[0x47c4]; };
 struct TScreen7B0  { char pad[0x7b0]; };
@@ -2289,7 +2289,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
 // below keeps a non-trivial hook ctor to preserve the original VC6 EH frame.
 // 0x48A6F0 (its five-argument setup) and 0x41F920 (the +0x1E8-based teardown)
 // are modelled as success-contract stubs here; 0x41F920 itself is matched in
-// Source/app/C_cluster_48B300_member_1E8.cpp (C_vt61DF78::M_41F920).
+// Source/app/C_cluster_48B300_member_1E8.cpp (RGE_Base_Game::M_41F920).
 extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
 class T48A410 {
 public:
@@ -2402,7 +2402,7 @@ int RGE_Base_Game::slot38_41DBA0()
 
 #ifndef MATCHED_NATIVE
 // ---- 0x41DE50 / 0x41E070 / 0x41BC80 support (VC6 match path only) ---------
-// Layout view of C_vt61DF78 for the three bring-up slots: typed fields at the
+// Layout view of RGE_Base_Game for the three bring-up slots: typed fields at the
 // original offsets plus the full 87-slot vtable shape (slot 3 takes an int,
 // slot 86 = +0x158), so the bodies read this->field directly and call the
 // virtual slots by offset without changing the shared class declaration.
@@ -2519,7 +2519,7 @@ public:
     char blk_1078[0x108c - 0x1078]; // +0x1078
     float f108c;                    // +0x108C
     int f1090;                      // +0x1090
-    // 0x409A10 is a C_vt61C62C method reached on this object.
+    // 0x409A10 is a RGE_Action_Bird method reached on this object.
     int M_409A10();
 };
 #define APPV ((AppView*)this)
@@ -3129,7 +3129,7 @@ int T41EA60Dialog::M_4B9B60(int a1, int a2, int a3, int a4)
 
 // Minimal shapes of the shared owner classes whose matched methods are called
 // from 0x41EA60: the 0x49F770 registration manager (the 0x422420 +0x420
-// marker is C_vt61DF78::Mark_422420).
+// marker is RGE_Base_Game::Mark_422420).
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 
 // 0x41EA60 (slot +0xB0) — allocate the 0x7E4 dialog through `new` from the
@@ -4316,7 +4316,7 @@ int RGE_Base_Game::Setup_41BC80()
 // minimal declarations so the mangled symbols resolve), the guest tick stamp,
 // the guest stats-table pointer and the 0x66EA48 accessor owner.
 extern int g_664550;                  // last accepted tick stamp (0xFA gate)
-#include "ui/C_pnl_btn.hpp"   // C_pnl_btn::M_5C6880
+#include "ui/C_pnl_btn.hpp"   // TButtonPanel::M_5C6880
 
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
 // clear. Otherwise, with +0x30 set, +0x1D8 not 1 and a +0x68 child, refresh
@@ -4817,11 +4817,11 @@ void RGE_Base_Game::M_420FA0()
 }
 
 // ---- 0x41FAC0 window/message handler -------------------------------------
-// The original receives the owning C_vt62C1E0 object as its first stack
+// The original receives the owning TRIBE_Game object as its first stack
 // argument (0x5BB240 pushes the object together with hwnd/msg/wp/lp), so it is
 // a free __stdcall handler rather than a thiscall slot. The message payload is
 // spread across four ints: hwnd, msg, wParam, lParam.
-class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from C_vt61DF78)
+class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 #ifdef MATCHED_NATIVE
 class S45EA60 { public: void Clear_45EA60(); };
 #endif
@@ -5564,7 +5564,7 @@ bool RGE_Base_Game::OnUserMessage_4207F0(int a1, int a2, int a3, int a4)
     return HandleUserMessage_11C(a3, a4) != 0;
 }
 
-// ---- C_vt61DF78 members moved from app/free_app.cpp (address order) ----
+// ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
 
 class Td41c330 {
 public:
@@ -5656,7 +5656,7 @@ void RGE_Base_Game::Inc_41C850()
     ++field_538;
 }
 
-// 0x41CF60 — tail-forward to the profile list at +0x1C (T464FD0::CompleteScenario_465010).
+// 0x41CF60 — tail-forward to the profile list at +0x1C (RGE_Game_Info::CompleteScenario_465010).
 MATCH_FUNC(0x41CF60)
 void RGE_Base_Game::M_41CF60()
 {

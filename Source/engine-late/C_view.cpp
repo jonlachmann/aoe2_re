@@ -11,7 +11,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern struct ViewMousePtr* g_66db7c;
 
-// 0x5D1F50 — C_view constructor: panel-base ctor 0x4A0270 (EH-protected),
+// 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
 // vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
 // last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
 // (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
@@ -250,7 +250,7 @@ C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 }
 #endif
 
-// 0x5D2230 — C_view destructor (vtable 0x62CC3C): release the water shape,
+// 0x5D2230 — RGE_View destructor (vtable 0x62CC3C): release the water shape,
 // 0x5D3CC0, the +0x160 pen, unpublish the remap tables and free the loaded
 // tables (0x5D2FB0), then the clip spans, span/edge tables, overlays, hit
 // pools and the +0x36C table; reset the mouse pointer clip, 0x5DB200, and the

@@ -1,6 +1,6 @@
-// C_vt629C38 — tactical AI unit group (0x258 bytes; ctor 0x56F9C0, dtor 0x56FAF0).
+// TacticalAIGroup — tactical AI unit group (0x258 bytes; ctor 0x56F9C0, dtor 0x56FAF0).
 // Groups form a circular doubly-linked list through +0x38/+0x3C whose sentinel
-// is embedded in the tactical AI module (C_vt629C5C +0xA1C).
+// is embedded in the tactical AI module (TribeTacticalAIModule +0xA1C).
 #pragma once
 
 #include "Function.hpp"

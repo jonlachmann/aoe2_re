@@ -1,5 +1,5 @@
-// C_vt61D1D8 — unit action class 0x61D1D8 (action type 0xC; base: the
-// 0x4095A0/0x409600 action, C_vt61C524::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the load-ctor
+// RGE_Action_Transport — unit action class 0x61D1D8 (action type 0xC; base: the
+// 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the load-ctor
 // wrapper 0x408ED0 and the five-argument ctor 0x408F00, moved out of
 // app/free_app.cpp.
 #include "Function.hpp"

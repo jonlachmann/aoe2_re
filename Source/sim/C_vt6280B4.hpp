@@ -1,4 +1,4 @@
-// C_vt6280B4 — vtable class 0x6280B4 (skeleton: Source/skeleton/app/
+// TRIBE_Action_Auto_Convert — vtable class 0x6280B4 (skeleton: Source/skeleton/app/
 // C_vt6280B4_6280B4.h holds all 24 slots). A unit-task/action object: +0x0C
 // state byte, +0x34 the owning action list (0x4058C0 clear, 0x405F00 push).
 #pragma once

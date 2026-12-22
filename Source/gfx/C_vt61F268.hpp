@@ -1,4 +1,4 @@
-// C_vt61F268 — the "Help Dialog" screen (vtable 0x61F268, panel_ez-derived:
+// TRIBE_Dialog_Help — the "Help Dialog" screen (vtable 0x61F268, panel_ez-derived:
 // base ctor 0x4B0F30 / dtor 0x4B11A0). Setup 0x44B500 builds the buttons;
 // +0x800 is the help topic string id, +0x804 the screen to return to.
 #pragma once

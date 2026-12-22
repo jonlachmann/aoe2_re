@@ -1,4 +1,4 @@
-// S498DC0 — shared declaration (identical copies were in ui/C_cluster_498AD0.cpp, ui/C_cluster_498E00.cpp, ui/free_ui.cpp)
+// TMusic_System — shared declaration (identical copies were in ui/C_cluster_498AD0.cpp, ui/C_cluster_498E00.cpp, ui/free_ui.cpp)
 #pragma once
 
 // 0x498DC0 — state-byte setter on the 0x4988E0/0x498AD0 object: unchanged

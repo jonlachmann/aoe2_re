@@ -1,4 +1,4 @@
-// C_vt623E5C — 4-slot class with vtable 0x623E5C (directly after C_vt623E50's
+// RGE_Scenario — 4-slot class with vtable 0x623E5C (directly after RGE_Scenario_Header's
 // 3-slot table): slot 0 0x407B80, slot 1 is the deleting dtor 0x4CD5A0 (dtor
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
 #include "Function.hpp"

@@ -1,13 +1,13 @@
-// C_vt621518 — vtable class 0x621518 (ui region), derived from the
-// C_vt61E328 object (0x434740 ctor). Deleting dtor 0x487950 and the slot
+// RGE_Missile_Object — vtable class 0x621518 (ui region), derived from the
+// RGE_Combat_Object object (0x434740 ctor). Deleting dtor 0x487950 and the slot
 // forwarders 0x487A30/0x487BD0/0x487C40 sit outside the native guard. Projectile
-// methods 0x487C50-0x488120 use the C_vt621518 view below.
+// methods 0x487C50-0x488120 use the RGE_Missile_Object view below.
 #include "Function.hpp"
 #include "C_vt621518.hpp"
 #include <string.h>
 
 #ifndef MATCHED_NATIVE
-class T4878C0Base {             // 0x434740 (C_vt61E328 ctor)
+class T4878C0Base {             // 0x434740 (RGE_Combat_Object ctor)
 public:
     T4878C0Base(int a1, int a2, int a3, int a4, int a5, int a6);
     ~T4878C0Base();
@@ -209,7 +209,7 @@ public:
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 class RGE_Missile_Object;
-class T621518Task {             // 0x406550 (C_vt61CC40 target task)
+class T621518Task {             // 0x406550 (RGE_Action_Missile target task)
 public:
     T621518Task(RGE_Missile_Object* unit, RGE_Missile_Object* a2, int a3, float x, float y, float z);
     char body[0x60];

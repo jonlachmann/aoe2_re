@@ -62,7 +62,7 @@ public:
     int id_25c;  // +0x25C
     int f_260;  // +0x260 aka field_260
     int f_264;  // +0x264 aka field_264
-    // 0x48A410 Init_48A410: C_mouseptr *(int) __attribute__((thiscall)) (types not canonical)
+    // 0x48A410 Init_48A410: TMousePointer *(int) __attribute__((thiscall)) (types not canonical)
     void Shutdown_48A5D0();
     int Detach_48A610();
     // 0x48A670 Reattach_48A670: int (TMousePtrSys *) __attribute__((thiscall)) (types not canonical)

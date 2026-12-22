@@ -1,4 +1,4 @@
-// T462C10 — campaign progress record (methods 0x462C10..0x463300), moved out
+// TCampaignProgress — campaign progress record (methods 0x462C10..0x463300), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T462C10.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"

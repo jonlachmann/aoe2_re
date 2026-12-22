@@ -1,4 +1,4 @@
-// C_cluster_591BC0 — the 0x2C-byte tech-tree object (world +0x29C master,
+// TRIBE_Tech_Tree — the 0x2C-byte tech-tree object (world +0x29C master,
 // copied per player by 0x59C995): four counted record arrays (0x90 / 0x88 /
 // 0x7C / 0x84 bytes, counts are bytes at +0x00/+0x08/+0x10/+0x18), each
 // record holding counted int lists. Load ctor 0x591BC0 (0x592AF0 reads the

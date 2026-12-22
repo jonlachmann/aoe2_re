@@ -1,4 +1,4 @@
-// C_vt6286E8 — 24-slot unit action (vtable 0x6286E8, code 0x7A, dtor
+// TRIBE_Action_Loot — 24-slot unit action (vtable 0x6286E8, code 0x7A, dtor
 // 0x5412C0): base action 0x409600/0x4095A0 (sim/TActionView.hpp), +0x30 type,
 // +0x40 target object id.
 #pragma once

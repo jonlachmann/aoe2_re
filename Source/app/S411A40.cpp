@@ -1,4 +1,4 @@
-// S411A40 — the AI timer table (methods 0x411A40..0x411B40), moved out of
+// TAIScriptTimers — the AI timer table (methods 0x411A40..0x411B40), moved out of
 // free_app.cpp. Layout and notes: app/S411A40.hpp.
 #include "Function.hpp"
 #include "app/S411A40.hpp"

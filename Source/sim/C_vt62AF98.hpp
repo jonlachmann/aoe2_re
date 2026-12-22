@@ -1,5 +1,5 @@
-// C_vt62AF98 — vtable class 0x62AF98, the tech table shared with the body at
-// 0x4629C0 (C_vt62094C): +0x04 tech array (0x2C stride), +0x08 count. This TU
+// TRIBE_Tech — vtable class 0x62AF98, the tech table shared with the body at
+// 0x4629C0 (RGE_Tech): +0x04 tech array (0x2C stride), +0x08 count. This TU
 // carries the 5-byte tail-jump thunk into 0x462850 and the per-tech effect applier.
 #pragma once
 

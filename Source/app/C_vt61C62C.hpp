@@ -1,4 +1,4 @@
-// C_vt61C62C — vtable class 0x61C62C (skeleton: Source/skeleton/app/
+// RGE_Action_Bird — vtable class 0x61C62C (skeleton: Source/skeleton/app/
 // C_vt61C62C_61C62C.h holds all slots and lifted methods).
 // This TU carries the byte-verified methods.
 #pragma once

@@ -1608,7 +1608,7 @@ void TInputPanel::SetText_4B3160(char* a2)
 #include "ui/C_cluster_47DA00.hpp"
 // 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
 // parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
-// name (C_cluster_49F630::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
+// name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);

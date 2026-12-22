@@ -1,4 +1,4 @@
-// C_scr_ach — recovered achievements screen class (skeleton: Source/skeleton/ui/
+// TRIBE_Screen_Achievements — recovered achievements screen class (skeleton: Source/skeleton/ui/
 // C_scr_ach_623F24.h). This TU carries the single byte-verified flag clear plus
 // tail helper call (0x4D3C10).
 #pragma once

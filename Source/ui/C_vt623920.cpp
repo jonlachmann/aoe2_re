@@ -1,4 +1,4 @@
-// C_vt623920 — bodies moved out of free_ui.cpp by owner evidence
+// RGE_RMM_Object_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "matched_mem.h"

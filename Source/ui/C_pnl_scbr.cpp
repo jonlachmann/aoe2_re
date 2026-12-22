@@ -145,7 +145,7 @@ int TScrollBarPanel::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 // once) or drop it when it left; on the thumb (3) drag it along the
 // orientation axis, clamped to its track, map it to a position (0x4B93B0
 // case 4) and keep the grab point; record the pointer while pressed.
-#include "ui/C_pnl_pic.hpp"   // 0x4B8A80 (thumb placement, filed under C_pnl_pic)
+#include "ui/C_pnl_pic.hpp"   // 0x4B8A80 (thumb placement, filed under TPicturePanel)
 // WIP: x/y register swap only: the original keeps x in ebp and y in ebx (ours
 // the reverse; ralog: y's tie 333 > x's 332 at equal prio -21, so y is coloured
 // first and takes ebp). The original also has a dead `if (d > 0) mov ecx,[+0x13C]`

@@ -544,7 +544,7 @@ class TWorldColor;
 #include "ui/C_cluster_51FB60.hpp"   // the sound record (0x10)
 #include "game/C_vt61E15C.hpp"   // the colour table (0x38)
 // Constructor views of the world's sound and sprite records (operator new + the C++ ctors these MATCH
-// bodies call); the records themselves are C_cluster_51FB60 (sound, 0x10) and C_cluster_525610 (sprite, 0x78).
+// bodies call); the records themselves are RGE_Sound (sound, 0x10) and RGE_Sprite (sprite, 0x78).
 class TWorldSoundNew {
 public:
     TWorldSoundNew(int fd, int a2);              // 0x51FB60
@@ -558,7 +558,7 @@ public:
     TWorldSpriteNew(void* f, short id, RGE_Sound** sounds); // 0x525300
     char pad_00[0x78];                        // sizeof == 0x78
 };
-// ctor-only view of the colour table C_vt61E15C (its ctors are Init_ methods there)
+// ctor-only view of the colour table RGE_Color_Table (its ctors are Init_ methods there)
 class TWorldColor {
 public:
     TWorldColor(int fd);                      // 0x423260

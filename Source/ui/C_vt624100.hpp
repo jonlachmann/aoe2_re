@@ -1,4 +1,4 @@
-// C_vt624100 — the "Aftermath Screen" (vtable 0x624100, 87 slots,
+// TRIBE_Screen_Aftermath — the "Aftermath Screen" (vtable 0x624100, 87 slots,
 // panel_ez-derived; ctor 0x4D3C60, dtor 0x4D3E70, deleting dtor 0x4D3E50 in
 // ui/free_ui.cpp). A title, the scenario's aftermath text in a scrolling text
 // panel and a continue button. Fields are added at their offsets as bodies

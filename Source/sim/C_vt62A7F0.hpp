@@ -1,4 +1,4 @@
-// C_vt62A7F0 — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
+// TribeSiegeWeaponUnitAIModule — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
 // Promoted from the TU-local view in sim/C_vt62A7F0.cpp by the S6 structure pass.
 // VC6-only like its base (the C_cluster_411D20 class is not built natively).
 #pragma once

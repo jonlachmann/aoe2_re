@@ -291,7 +291,7 @@ public:
     virtual void v10(); virtual void v14();
     virtual int Check_18(int);
     virtual int Check_1c(int);
-    int M_4AB180(int id);   // 0x4AB180 (player object, C_vt622368)
+    int M_4AB180(int id);   // 0x4AB180 (player object, RGE_Player)
     int Active_48F970();
     char pad_04[0x74 - 4];
     class Obj55FA40Type** types_74; // +74 unit types
@@ -312,10 +312,10 @@ public:
 class Attr55FA40 {
 public:
     char pad_00[0xf8];
-    List55FA40 list_f8;    // +F8 (C_vt629C5C)
+    List55FA40 list_f8;    // +F8 (TribeTacticalAIModule)
     int Get_579640(int i);
-    int CountNear_581020(void* target);   // C_vt629C5C::CountNear_581020
-    void Paint_580290(Grid55FA40* map);   // C_vt629C5C::Paint_580290
+    int CountNear_581020(void* target);   // TribeTacticalAIModule::CountNear_581020
+    void Paint_580290(Grid55FA40* map);   // TribeTacticalAIModule::Paint_580290
 };
 class Player55FA40 {
 public:
@@ -324,7 +324,7 @@ public:
     char pad_00[0xf0];
     Vt55FA40* f0f0;        // +F0
     char pad_f4[0x1348 - 0xf4];
-    char rules_1348[0x40e4 - 0x1348]; // +1348 C_vt61D460 (0x40CFE0)
+    char rules_1348[0x40e4 - 0x1348]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
     char pad_41ec[0x5278 - 0x41ec];
     GPTR(Ctx55FA40) ctx_5278;   // +5278

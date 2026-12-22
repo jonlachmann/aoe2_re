@@ -1,9 +1,9 @@
-// C_vt627844 — vtable class 0x627844 (tribe combat object). Owner header created
-// by the S7 structure pass. Ctor 0x532CD0 calls the C_vt61E328 base ctor 0x434740
-// and stores this vtable; object size 0x1AC. C_vt627428 (0x627428, ctors
+// TRIBE_Combat_Object — vtable class 0x627844 (tribe combat object). Owner header created
+// by the S7 structure pass. Ctor 0x532CD0 calls the RGE_Combat_Object base ctor 0x434740
+// and stores this vtable; object size 0x1AC. TRIBE_Building_Object (0x627428, ctors
 // 0x52C930/0x52CB90 call 0x532CD0) derives from it.
-// Chain: C_vt627094 (static, 0xA4) -> [0x61DA40 animated, 0x621A28 moving] ->
-// C_vt61CE24 (action, 0x138) -> [0x61E328 combat, 0x170] -> C_vt627844 (0x1AC).
+// Chain: RGE_Static_Object (static, 0xA4) -> [0x61DA40 animated, 0x621A28 moving] ->
+// RGE_Action_Object (action, 0x138) -> [0x61E328 combat, 0x170] -> TRIBE_Combat_Object (0x1AC).
 // The bracketed levels have no header in the chain yet; their fields live in the
 // next class down (0x138..0x16F of the combat object are declared here).
 #pragma once
@@ -76,8 +76,8 @@ public:
     char pad_1A5[3];
     float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0; the 0x627428 bodies clear / save it as 4 bytes)
 
-    unsigned char M_435AD0();     // 0x435AD0 C_vt61E328 slot +0x24 update (base call)
-    void M_435830();              // 0x435830 C_vt61E328 (combat level): copies a float field
+    unsigned char M_435AD0();     // 0x435AD0 RGE_Combat_Object slot +0x24 update (base call)
+    void M_435830();              // 0x435830 RGE_Combat_Object (combat level): copies a float field
     unsigned char Update_5336C0();   // 0x5336C0 slot +0x24 update
     TRIBE_Combat_Object* D_532DC0(int flags);   // 0x532DC0 scalar deleting dtor (slot 0)
 };

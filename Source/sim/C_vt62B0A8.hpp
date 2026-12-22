@@ -1,5 +1,5 @@
-// C_vt62B0A8 — vtable class 0x62B0A8: the type-80 (building) master object
-// record, derived from the type-70 record C_vt62B198.
+// TRIBE_Master_Building_Object — vtable class 0x62B0A8: the type-80 (building) master object
+// record, derived from the type-70 record TRIBE_Master_Combat_Object.
 #pragma once
 
 #include "Function.hpp"
@@ -7,7 +7,7 @@
 
 // Type-80 (0x50, building) master object record (built as T5961B0 by
 // 0x59B8A0, 0x214 bytes). The type-70 base part (+0x000..+0x1B7) is
-// C_vt62B198 (its loader 0x597CE0 in sim/S7CE0.cpp).
+// TRIBE_Master_Combat_Object (its loader 0x597CE0 in sim/S7CE0.cpp).
 
 // engine: TRIBE_Master_Building_Object (type 80)
 // vtable 0x62B0A8 (was C_vt62B0A8)

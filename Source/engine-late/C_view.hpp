@@ -1,4 +1,4 @@
-// C_view — vtable class 0x62CC3C (skeleton: Source/skeleton/engine-late/
+// RGE_View — vtable class 0x62CC3C (skeleton: Source/skeleton/engine-late/
 // C_view_62CC3C.h holds all slots and lifted methods).
 #pragma once
 

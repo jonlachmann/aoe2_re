@@ -1,8 +1,8 @@
-// C_vt61D2C0 — the RGE unit-action base class, vtable 0x61D2C0 (ctor bodies 0x4095A0 load /
+// RGE_Action — the RGE unit-action base class, vtable 0x61D2C0 (ctor bodies 0x4095A0 load /
 // 0x409600 new, dtor 0x409630, slot bodies 0x409560..0x409E40). Every action class derives from
 // it: the 0x40-byte layout below is what infer.py finds for the base and for the 33 action
-// classes whose ctors call 0x4095A0/0x409600 (data/types/inferred.json); C_vt61C524 (move-to,
-// 0x68 bytes) and C_vt61C9D4 (0x40) derive from it here. The virtual slots are named after the
+// classes whose ctors call 0x4095A0/0x409600 (data/types/inferred.json); RGE_Action_Attack (move-to,
+// 0x68 bytes) and RGE_Action_Guard (0x40) derive from it here. The virtual slots are named after the
 // bodies the source has (several after the move-to override that defines them).
 #pragma once
 

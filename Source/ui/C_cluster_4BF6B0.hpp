@@ -1,4 +1,4 @@
-// C_cluster_4BF6B0 — grid of 0x18-byte list nodes (ui region, 0x4BF5F0..0x4BF840).
+// RGE_RANDOM_MAP_MODULE — grid of 0x18-byte list nodes (ui region, 0x4BF5F0..0x4BF840).
 // One object: +0x08 child list (each child is the same class), +0x0C map,
 // +0x14/+0x18 width/height, +0x34 row pointers. Nodes form a doubly linked
 // priority list (sorted by key, +0x0C) hanging off a head node.

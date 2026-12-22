@@ -1,4 +1,4 @@
-// C_cluster_49B030 / C_cluster_49C1D0 — the obstruction manager ("ob manager",
+// RGE_Object_Manager / C_cluster_49C1D0 — the obstruction manager ("ob manager",
 // log c:\aoeobmanager.txt gated on the LOGOBMANAGER command-line switch): a
 // per-tile occupancy word grid (+0x18/+0x1C) plus a hierarchical cell quadtree
 // (+0x8C..+0x1B8) of 12-byte cells, with the pick/collect methods
@@ -1807,7 +1807,7 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
 #endif
 }
 
-// 0x49E8D0 — point-query sibling of C_cluster_49B030::Collect_49D460: every
+// 0x49E8D0 — point-query sibling of RGE_Object_Manager::Collect_49D460: every
 // selectable node of the cell whose (margin-grown) box holds the global pick
 // rect goes into out[*n] (up to max), no shape test.
 MATCH_FUNC(0x49E8D0)

@@ -526,7 +526,7 @@ found:
 }
 
 // ---- packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58E3E0 (formerly
-// C_vt62AAE0_exec.cpp); the view class T62AAE0X mirrors C_vt62AAE0 (+0x04 world).
+// C_vt62AAE0_exec.cpp); the view class T62AAE0X mirrors TRIBE_Command (+0x04 world).
 #include "sim/C_vt62C1E0.hpp"   // g_6645c4
 
 #define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
@@ -677,7 +677,7 @@ public:
     int f198;                     // +0x198
 };
 
-// The game object (C_vt62C1E0) as these executors use it.
+// The game object (TRIBE_Game) as these executors use it.
 class T62AAE0XMap { public: void TrackSelected_4DF6B0(); };
 class T62AAE0XView { public: void AddPing_5C3260(T62AAE0XObj* o, int a); };
 class T62AAE0XGame {
@@ -702,7 +702,7 @@ struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0
     float f4; float f8; int ids[1];
 };
 
-// T62AAE0X (the former view of this class) is folded into C_vt62AAE0; the
+// T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:
 #define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
 #define FindX(id) ((T62AAE0XObj*)Find_43A700(id))

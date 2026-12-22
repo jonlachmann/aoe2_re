@@ -281,7 +281,7 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
 
 // The WinMain-matched body declares the 0x5B0EC0 thiscall as
 // TWinMainObj::Init_5B0EC0; forward it to the constructor modelled on its real
-// owner class C_vt62C1E0 (vtable 0x62C1E0), keeping the call site's direct symbol.
+// owner class TRIBE_Game (vtable 0x62C1E0), keeping the call site's direct symbol.
 TWinMainObj* TWinMainObj::Init_5B0EC0(char* info, int a2)
 {
     return (TWinMainObj*)((TRIBE_Game*)this)->M_5B0EC0(info, a2);

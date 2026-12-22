@@ -1,4 +1,4 @@
-// C_vt6225E0 — the 0x6225E0-vtable panel_ez screen base (89 slots): ctor
+// TDialogPanel — the 0x6225E0-vtable panel_ez screen base (89 slots): ctor
 // 0x4B0F30 runs the panel_ez ctor 0x4A2370, dtor body 0x4B11A0 runs the
 // panel_ez dtor 0x4A2C00; the game screens at 0x44xxxx call 0x4B0F30/0x4B11A0
 // as their base ctor/dtor; deleting dtor 0x4B0F80.
@@ -82,7 +82,7 @@ TDialogPanel* TDialogPanel::D_4B0F80(int flags)
 // system, then set up the screen as a w x h box centred on `owner` (or on the
 // draw area) with picture pic/picId; take the parent's focus (remembered in
 // +0x7E8) and become the system's +0x0C panel. A failed setup flags +0xDC.
-#include "ui/C_vt6258F8.hpp"   // C_vt622744 drop-down
+#include "ui/C_vt6258F8.hpp"   // TDropDownPanel drop-down
 MATCH_FUNC(0x4B0FA0)
 int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
                              char* pic, int picId, int a7)

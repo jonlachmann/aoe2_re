@@ -1,4 +1,4 @@
-// C_vt61E328 — vtable class 0x61E328 (skeleton: Source/skeleton/game/
+// RGE_Combat_Object — vtable class 0x61E328 (skeleton: Source/skeleton/game/
 // C_vt61E328_61E328.h holds all slots and lifted methods).
 // This TU carries the 8 byte-verified methods. Only the virtual slot used by
 // 0x436B20 (+0x40) is declared; fields start after the vptr.

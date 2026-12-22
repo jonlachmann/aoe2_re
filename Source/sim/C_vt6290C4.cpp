@@ -1,4 +1,4 @@
-// C_vt6290C4 — see C_vt6290C4.hpp.
+// TRIBE_Action_Make_Tech — see C_vt6290C4.hpp.
 #include "C_vt6290C4.hpp"
 
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,

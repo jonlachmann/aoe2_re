@@ -1,4 +1,4 @@
-// C_diam_map_rge — class; layout promoted from the TU-local view C_diam_map_rge
+// RGE_Diamond_Map — class; layout promoted from the TU-local view RGE_Diamond_Map
 // (gfx/C_diam_map_rge.cpp) by the S6 structure pass.
 #pragma once
 

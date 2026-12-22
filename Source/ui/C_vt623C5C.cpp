@@ -151,7 +151,7 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int
     ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
 }
 
-// The player object returned by g_6645c4->CurrentPlayer_41F840 is C_vt61E8A0; only this
+// The player object returned by g_6645c4->CurrentPlayer_41F840 is RGE_Command; only this
 // member is needed here (the full class lives in game/C_vt61E8A0.cpp).
 class T4AD800Player {
 public:

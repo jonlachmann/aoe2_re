@@ -1,6 +1,6 @@
-// C_vt623B20 — bodies moved out of free_ui.cpp by owner evidence
+// RGE_RMM_Terrain_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); authoritative header now
-// derives from the C_cluster_4BF6B0 grid base (vtable 0x623B20).
+// derives from the RGE_RANDOM_MAP_MODULE grid base (vtable 0x623B20).
 #include "ui/C_vt623B20.hpp"
 #include "matched_mem.h"
 

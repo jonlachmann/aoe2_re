@@ -1,4 +1,4 @@
-// C_cluster_423670 — bodies moved out of free_game.cpp by owner evidence
+// TLocalAddressList — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_cluster_423670.hpp"

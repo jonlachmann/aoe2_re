@@ -1,6 +1,6 @@
-// C_vt621A28 — vtable class 0x621A28 (ui; skeleton:
+// RGE_Moving_Object — vtable class 0x621A28 (ui; skeleton:
 // Source/skeleton/ui/C_vt621A28_621A28.h). Its slot +0x24 update calls the
-// C_vt61DA40 update 0x41A2C0 directly, so it derives from that class.
+// RGE_Animated_Object update 0x41A2C0 directly, so it derives from that class.
 // Partial layout from 0x48D490.
 #pragma once
 
@@ -90,9 +90,9 @@ public:
     int count_128;                  // +0x128
 
     unsigned char Update_41A2C0();
-    void Base_41A3E0(int a1);       // C_vt61DA40 slot +0x5C
+    void Base_41A3E0(int a1);       // RGE_Animated_Object slot +0x5C
     void Set_48CB50(int a1);        // slot +0x5C
-    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);   // C_vt61DA40 base init
+    void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);   // RGE_Animated_Object base init
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();
     void Reset_492210();

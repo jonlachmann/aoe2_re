@@ -1,4 +1,4 @@
-// C_vt6234C8 — vtable class 0x6234C8 (skeleton: Source/skeleton/ui/
+// TRIBE_Dialog_Object_List — vtable class 0x6234C8 (skeleton: Source/skeleton/ui/
 // C_vt6234C8_6234C8.h). This TU carries the 14-byte short getter 0x4BDE70.
 // 0x4BD9B0 copies the +0x824 name records and builds the dialog (0x44BAB0).
 #pragma once

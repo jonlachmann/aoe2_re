@@ -10,7 +10,7 @@
 
 // sub_474400 (VA 0x474400) - member getter: dword id of the object at +0xf8,
 // bounded by its signed word count at +8; 0 for id -1 or out of range.
-// S474400: C_vt620C7C::GetAct_474400 (ui/C_vt620C7C.hpp)
+// S474400: RGE_Master_Action_Object::GetAct_474400 (ui/C_vt620C7C.hpp)
 
 // sub_47A910 (VA 0x47A910, 0x11 bytes) - member: stores the arg byte at +0x5a
 // only when the +0x5b flag byte is 0.

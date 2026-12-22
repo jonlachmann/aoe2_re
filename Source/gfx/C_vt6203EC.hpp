@@ -1,6 +1,6 @@
-// C_vt6203EC — vtable class 0x6203EC (89 slots), the "Vote System Dialog"
+// TRIBE_Dialog_Vote — vtable class 0x6203EC (89 slots), the "Vote System Dialog"
 // (drop/resign voting in multiplayer games). Derives from the 0x6225E0 panel_ez
-// screen base C_vt6225E0 (its dtor body 0x45C8B0 calls 0x4B11A0, the C_vt6225E0
+// screen base TDialogPanel (its dtor body 0x45C8B0 calls 0x4B11A0, the TDialogPanel
 // dtor); own fields from +0x800.
 #pragma once
 

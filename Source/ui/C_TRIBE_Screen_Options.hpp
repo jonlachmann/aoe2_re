@@ -1,7 +1,7 @@
-// C_TRIBE_Screen_Options — recovered name TRIBE_Screen_Options; vtable
+// TRIBE_Screen_Options — recovered name TRIBE_Screen_Options; vtable
 // 0x625F80, 87 slots; skeleton: Source/skeleton/ui/C_TRIBE_Screen_Options_625F80.h.
-// A panel_ez screen: derives from C_vt622060 (ui/C_vt622060.hpp, panel_ez),
-// which derives from the panel base C_vt621F6C (ui/C_vt621F6C.hpp).
+// A panel_ez screen: derives from TEasy_Panel (ui/C_vt622060.hpp, panel_ez),
+// which derives from the panel base TPanel (ui/C_vt621F6C.hpp).
 // Declared here: the COMDAT-folded tiny getters this TU carries (they are
 // shared with unrelated classes, see ui/C_TRIBE_Screen_Options.cpp) and the
 // options screen's own 0x503xxx slots/fields (dtor 0x503E00 is a local view

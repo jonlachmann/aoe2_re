@@ -1,4 +1,4 @@
-// C_vt629294 — vtable class 0x629294 (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Unpack_Attack — vtable class 0x629294 (skeleton: Source/skeleton/sim/
 // C_vt629294_629294.h holds all slots and lifted methods).
 // This TU carries the single byte-verified slot dispatch (0x54C1F0).
 #pragma once

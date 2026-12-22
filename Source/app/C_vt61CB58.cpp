@@ -1,5 +1,5 @@
-// C_vt61CB58 — unit action class 0x61CB58 (action type 0x15; base: the
-// 0x4095A0/0x409600 action, C_vt61C524::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the two-argument
+// RGE_Action_Make — unit action class 0x61CB58 (action type 0x15; base: the
+// 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the two-argument
 // ctor 0x4062D0 and the type-0x15 load ctor 0x406230 (BActApp view), both
 // moved out of app/free_app.cpp.
 #include "app/C_vt61CB58.hpp"

@@ -6,7 +6,7 @@
 #pragma once
 
 #ifndef MATCHED_NATIVE
-class T487970Base {             // 0x4347F0 / 0x434860 (C_vt61E328 stream ctor / dtor)
+class T487970Base {             // 0x4347F0 / 0x434860 (RGE_Combat_Object stream ctor / dtor)
 public:
     T487970Base(int a1, int a2, int a3);
     ~T487970Base();

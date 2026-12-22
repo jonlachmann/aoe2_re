@@ -1,4 +1,4 @@
-// C_vt62A0C0 — vtable class 0x62A0C0 (skeleton: Source/skeleton/sim/
+// TribeCivilianUnitAIModule — vtable class 0x62A0C0 (skeleton: Source/skeleton/sim/
 // C_vt62A0C0_62A0C0.h holds all slots and lifted methods).
 // This TU carries the 2 byte-verified methods. 0x584F80 is an original
 // __stdcall pointer predicate, so it stays static.
@@ -72,12 +72,12 @@ public:
     char f168;                    // +0x168
     char f169;                    // +0x169 (C_cluster_411D20 layout)
     char pad_16a[2];
-    float hx_16c, hy_170;           // +0x16C home point (C_vt61D890 base; x87)
+    float hx_16c, hy_170;           // +0x16C home point (UnitAIModule base; x87)
     float timer_174;                // +0x174
     char pad_178[0x180 - 0x178];
-    void* path_180;                 // +0x180 (C_vt61D890 TPtList_4A6E60*)
+    void* path_180;                 // +0x180 (UnitAIModule TPtList_4A6E60*)
     char pad_184[0x19c - 0x184];
-    void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
+    void* events_19C;               // +0x19C (UnitAIModule S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     static int __stdcall M_584F80(char* p);
     int M_589AE0(int unused);
@@ -101,7 +101,7 @@ public:
     void F_416D20();
     int F_4156B0(int a, int b);
 
-    // +0x9C id list (as C_vt629EF4): grow by 32, index with grow.
+    // +0x9C id list (as TribeBoarUnitAIModule): grow by 32, index with grow.
     void Grow(int need) {
         int size;
         if (need < max_a8) size = need;

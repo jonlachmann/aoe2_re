@@ -1,4 +1,4 @@
-// C_vt623BA8 — bodies moved out of free_ui.cpp by owner evidence
+// TRIBE_RMM_Script_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt623BA8.hpp"

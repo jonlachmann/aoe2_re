@@ -1,12 +1,12 @@
-// C_vt629EF4 / C_vt62A544 — AI expert-family classes (base C_cluster_411D20 /
+// TribeBoarUnitAIModule / TribeSoldierUnitAIModule — AI expert-family classes (base C_cluster_411D20 /
 // unit AI 0x61D890), one TU in address order:
-//  - C_vt629EF4 (vtable 0x629EF4): ctor 0x584580 keeps the unit's start point
+//  - TribeBoarUnitAIModule (vtable 0x629EF4): ctor 0x584580 keeps the unit's start point
 //    at +0x1A0; slots 53 (notify, 0x5845D0) and 54 (update, 0x584770).
-//  - C_vt62A544 (vtable 0x62A544): ctor 0x5876D0, slots 53 (0x587DC0) and
+//  - TribeSoldierUnitAIModule (vtable 0x62A544): ctor 0x5876D0, slots 53 (0x587DC0) and
 //    54 (0x588090). 0x5876D0 must not be the first function of its TU (as the
 //    first one VC6 duplicates the EH epilogue into each +0x169 branch), which
 //    is why both classes share this file.
-// VC6-only views; the unit at +0x04 is the authoritative C_vt61CE24.
+// VC6-only views; the unit at +0x04 is the authoritative RGE_Action_Object.
 #include "C_vt62A544.hpp"
 #include "C_vt629EF4.hpp"
 #include "C_cluster_411D20.hpp"
@@ -101,7 +101,7 @@ int TribeBoarUnitAIModule::Update_584770(int a1)
 }
 #endif
 
-// ---- C_vt62A544 (vtable 0x62A544) ----
+// ---- TribeSoldierUnitAIModule (vtable 0x62A544) ----
 #ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
 #include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
@@ -193,7 +193,7 @@ public:
     char pad_1029[0x16c5 - 0x1029];
     unsigned char f16c5;             // +0x16C5
 };
-// VC6 view of the unit's vtable slots used here (C_vt61CE24 names them slot_NNN).
+// VC6 view of the unit's vtable slots used here (RGE_Action_Object names them slot_NNN).
 class T62A544U {
 public:
     virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014(); virtual void u_018(); virtual void u_01C();

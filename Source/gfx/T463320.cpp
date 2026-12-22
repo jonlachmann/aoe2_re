@@ -1,4 +1,4 @@
-// T463320 — player profile record (methods 0x463320..0x464610), moved out
+// TPlayerProfile — player profile record (methods 0x463320..0x464610), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T463320.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -464,8 +464,8 @@ int TPlayerProfile::OpenScenario_464580()
 }
 
 // ---- 0x4645A0 / 0x464610: game-setup read-back / apply through the game
-// object g_6645c4 (formerly matched as C_global_6645C4 methods in
-// game/C_global_6645C4.cpp; T464FD0 calls them on its T463320 items).
+// object g_6645c4 (formerly matched as THotkeyTable methods in
+// game/C_global_6645C4.cpp; RGE_Game_Info calls them on its TPlayerProfile items).
 // Guest-only: slot_134 is passed to the game object as a 32-bit int.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4

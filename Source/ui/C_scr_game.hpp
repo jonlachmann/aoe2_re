@@ -1,4 +1,4 @@
-// C_scr_game — recovered game-screen class (skeleton: Source/skeleton/ui/
+// TRIBE_Screen_Game — recovered game-screen class (skeleton: Source/skeleton/ui/
 // C_scr_game_<vtable>.h). This TU carries the 5-byte tail-jump thunk into the
 // thiscall target at 0x4A22A0. The target is a placeholder until its class TU
 // carries the body.

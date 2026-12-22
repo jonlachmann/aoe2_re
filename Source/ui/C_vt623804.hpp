@@ -1,7 +1,7 @@
-// C_vt623804 — RMS elevation generator (vtable 0x623804, 0xFB8 bytes) deriving
-// from the grid C_cluster_4BF6B0. Created by 0x4C56B0 (C_vt6239A8) with the
+// RGE_RMM_Elevation_Generator — RMS elevation generator (vtable 0x623804, 0xFB8 bytes) deriving
+// from the grid RGE_RANDOM_MAP_MODULE. Created by 0x4C56B0 (RGE_RMM_Script_Module) with the
 // parser's +0x15C elevation block; bodies in ui/C_vt6236D0.cpp (0x4C25B0..
-// 0x4C2B50, the next class's address run after C_vt6236D0).
+// 0x4C2B50, the next class's address run after RGE_RMM_Cliff_Generator).
 #pragma once
 
 #include "Function.hpp"

@@ -1,4 +1,4 @@
-// C_vt628368 — see C_vt628368.hpp.
+// TRIBE_Action_Convert — see C_vt628368.hpp.
 #include "C_vt628368.hpp"
 #include <math.h>
 

@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" void __cdecl sub_411630(void* self, const char* fmt, ...);
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
-// C_vt629C5C (AI +0x40E4 object) unit-group methods.
+// TribeTacticalAIModule (AI +0x40E4 object) unit-group methods.
 MATCH_FUNC(0x580060)
 int TribeTacticalAIModule::RemoveUnit_580060(int unit)
 {

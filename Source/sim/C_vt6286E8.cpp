@@ -1,4 +1,4 @@
-// C_vt6286E8 — see C_vt6286E8.hpp.
+// TRIBE_Action_Loot — see C_vt6286E8.hpp.
 #include "C_vt6286E8.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
@@ -182,10 +182,10 @@ public:
     short carry_170[6];           // +0x170 (indexed by 0x536FF0)
     char pad_17c[0x1c4 - 0x17c];
     T5429A0Unit* f1c4;            // +0x1C4 transport
-    short Group_536FF0(int res);  // 0x536FF0 (C_vt627428)
-    int GroupIdInv_537090(int i);          // 0x537090 (C_vt627428)
+    short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
+    int GroupIdInv_537090(int i);          // 0x537090 (TRIBE_Building_Object)
     void M_435830();              // 0x435830
-    float Dist_52B460(T5429A0Unit* o); // 0x52B460 (C_vt627094)
+    float Dist_52B460(T5429A0Unit* o); // 0x52B460 (RGE_Static_Object)
 };
 // local view kept: the unit type / player / world slots 0x541A80 reads have no shared typed header.
 #include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214

@@ -1,4 +1,4 @@
-// C_mouseptr — the mouse-pointer object (engine name from the scoped assert
+// TMousePointer — the mouse-pointer object (engine name from the scoped assert
 // string "mouseptr::LoadCursors", 0x65320C). Layout evidence from
 // LoadCursors 0x48A8C0 and the matched row selectors 0x48B3C0/0x48B420
 // (ui/C_mouseptr.cpp, S48B3C0 view of the same object).
@@ -26,7 +26,7 @@ struct TMPSurfVtbl {
 };
 struct TMPSurf { TMPSurfVtbl* lpVtbl; };
 
-#include "ui/T51E7F0Entry.hpp"  // the .shp/.slp shape object (TShapeRow, T51E7F0Entry)
+#include "ui/T51E7F0Entry.hpp"  // the .shp/.slp shape object (TShapeRow, TShape)
 
 // The +0x04 owner passed to Setup 0x48A6F0: first word is the draw system
 // (its +0x3C byte gates the cursor, +0x1C/+0x10 are copied), +0x3C a word.

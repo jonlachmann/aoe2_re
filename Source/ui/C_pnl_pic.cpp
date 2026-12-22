@@ -110,8 +110,8 @@ public:
 };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
-// 0x244-byte picture/value control built by C_vt622060::M_4A5920/M_4A5A60
-// (ctor 0x4B7F20; the C_pnl_pic layout). Named after the caller's view in
+// 0x244-byte picture/value control built by TEasy_Panel::M_4A5920/M_4A5A60
+// (ctor 0x4B7F20; the TPicturePanel layout). Named after the caller's view in
 // ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
 class T4A5920Shape {
 public:

@@ -1,4 +1,4 @@
-// C_vt61C9D4 — unit action class 0x61C9D4 (action type 0xD; base: the
+// RGE_Action_Guard — unit action class 0x61C9D4 (action type 0xD; base: the
 // 0x4095A0/0x409600 action in app/C_vt61C524.cpp). This TU carries the
 // load-ctor wrapper 0x405680 and the type-0xD ctor 0x4056B0 (a real C++ ctor
 // over the BActApp view), both moved out of app/free_app.cpp.

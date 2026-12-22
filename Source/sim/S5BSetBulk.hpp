@@ -1,4 +1,4 @@
-// S5BSetBulk — folded one-store setter view of the game object (C_vt62C1E0 /
+// S5BSetBulk — folded one-store setter view of the game object (TRIBE_Game /
 // C_cluster_5B4530 offsets +0x1458..+0x1AE4). Bodies: 0x5B4570 (sim/C_cluster_5B4530.cpp),
 // 0x5BC9F0 (sim/C_vt62C1E0.cpp); shared declaration.
 #pragma once

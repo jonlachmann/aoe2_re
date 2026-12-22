@@ -1,4 +1,4 @@
-// V5D_View — local view of the C_view (0x62CC3C) used only by 0x5D6B70 in engine-late/C_cluster_5D3A00.cpp (0x5D8280/0x5D8340/0x5D8B30 are ported C_view methods)
+// V5D_View — local view of the RGE_View (0x62CC3C) used only by 0x5D6B70 in engine-late/C_cluster_5D3A00.cpp (0x5D8280/0x5D8340/0x5D8B30 are ported RGE_View methods)
 #pragma once
 #include "engine-late/V5D_AnimNode.hpp"
 #include "engine-late/V5D_Clip.hpp"

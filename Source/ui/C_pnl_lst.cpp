@@ -7,19 +7,19 @@
 extern "C" int __stdcall sub_4BCF50(int v);
 extern int (__stdcall *g_61C3C8)();
 
-// C_vt622744 — the 0x622744 panel object whose rows are rewritten by the
-// 0x4F4Dxx loader. It shares the row geometry offsets with C_pnl_lst but keeps
+// TDropDownPanel — the 0x622744 panel object whose rows are rewritten by the
+// 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
 // a different +0x100/+0x168 layout (pointer and dword).
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_cluster_4B8B20.hpp"
 #include "ui/S4BD5A0.hpp"
 #include "ui/S4BD5E0.hpp"
-// C_vt622744 authoritative class lives in ui/C_vt6258F8.hpp now: its row
+// TDropDownPanel authoritative class lives in ui/C_vt6258F8.hpp now: its row
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-// 0x4B1310 — C_vt622744 destructor (vtable 0x622744): release the +0xFC/+0x100/
+// 0x4B1310 — TDropDownPanel destructor (vtable 0x622744): release the +0xFC/+0x100/
 // +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
 // address), then the automatic panel-base dtor 4A03B0. The helper name carries
 // the address suffix; the shadow base gives the automatic vptr store + EH frame.
@@ -39,7 +39,7 @@ public:
     void Destroy_4A2120_4A2120(void* p);
 };
 
-// 0x4B1230 — C_vt622744 constructor body: run the panel-base init 0x4A0270,
+// 0x4B1230 — TDropDownPanel constructor body: run the panel-base init 0x4A0270,
 // install the 0x622744 vtable, zero the child pointers/geometry/colour block,
 // set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
 MATCH_FUNC(0x4B1230)
@@ -660,7 +660,7 @@ struct T4B1E60Area {
 // (0x0007). A named `int* pw = &text_w_110` (0..7 pads) is copy-propagated
 // back into the temp (12 lines). Needs the +0x110 temp id = 3 mod 4. SymPad
 // scan 0..65: flat.
-// wave 5 2026-12-21 (parked, blk 2 -> MATCH): `C_vt622744* self = this;` as the first statement and
+// wave 5 2026-12-21 (parked, blk 2 -> MATCH): `TDropDownPanel* self = this;` as the first statement and
 // `int old = self->drop_state_108;` (accx MODE=self sweep: one self-> read at any of ~10 early sites
 // matches). The named self symbol and its one load shift the CSE temp ids so +0x110 keys first (the
 // SIB rule in this file's W10 note).

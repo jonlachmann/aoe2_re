@@ -1,5 +1,5 @@
 // T4A57B0Scroll - the 0x1D0-byte 0x6231A4 scroll panel created by
-// C_vt622060::CreateScrollbar_4A57B0 (ctor 0x4B9E20, setup 0x4B9E70 matched in
+// TEasy_Panel::CreateScrollbar_4A57B0 (ctor 0x4B9E20, setup 0x4B9E70 matched in
 // ui/C_vt6230B0.cpp), with its base T4A5480Scroll: the 0x1C8-byte scrollbar
 // panel (ctor 0x4B8730) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters
 // (ui/C_TRIBE_Screen_Options.cpp creates both).

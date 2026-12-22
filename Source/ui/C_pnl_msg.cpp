@@ -1,4 +1,4 @@
-// C_pnl_msg — pnl_msg panel (vtable 0x622C74, 62 slots; ctor 0x4B6890 calls
+// TMessagePanel — pnl_msg panel (vtable 0x622C74, 62 slots; ctor 0x4B6890 calls
 // the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
 // Fields from +0xF8 are its own.
 #include "Function.hpp"

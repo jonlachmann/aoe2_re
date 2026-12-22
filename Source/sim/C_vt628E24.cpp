@@ -1,4 +1,4 @@
-// C_vt628E24 — see C_vt628E24.hpp.
+// TRIBE_Action_Pack — see C_vt628E24.hpp.
 #include "C_vt628E24.hpp"
 
 // 0x548120 / 0x548220 — ctors (saved game / unit, target): base action

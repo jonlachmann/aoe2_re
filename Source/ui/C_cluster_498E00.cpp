@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // 0x498E00 — state-byte dispatcher on the 0x4988E0/0x498AD0 object. Clamp a1
 // to [-10000, 0]; publish it at +0x254 when a2 is nonzero; return when +0x114
-// is clear. Then load g_6645C4's +0x90 C_cluster_520CE0 and switch on the
+// is clear. Then load g_6645C4's +0x90 TSound_Driver and switch on the
 // +0x104 state byte:
 //   1/2 -> gate +0x27C, scale (span)*[a1+10000]/10000 from +0x3AC/+0x3A8 into
 //         +0x3F0, then run g_61C3D4(+0x280, buffer +0x3D8, 0);

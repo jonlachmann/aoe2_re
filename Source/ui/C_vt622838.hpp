@@ -1,6 +1,6 @@
-// C_vt622838 — the scroll-bar arrow button (vtable 0x622838): a pnl_btn with the
+// TScrollButtonPanel — the scroll-bar arrow button (vtable 0x622838): a pnl_btn with the
 // owning scroll bar at +0x2D4. Ctor 0x4B2C00 (address-named ctor class in
-// ui/C_pnl_btn.cpp), deleting dtor 0x4B2C20 (C_pnl_btn::D_4B2C20), mouse move
+// ui/C_pnl_btn.cpp), deleting dtor 0x4B2C20 (TButtonPanel::D_4B2C20), mouse move
 // 0x4B2C50. Bodies in ui/C_pnl_btn.cpp.
 #pragma once
 

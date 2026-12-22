@@ -1,6 +1,6 @@
-// C_lobby_433550 — the DirectPlay lobby / Zone launch object (ctor 0x433550,
+// TLobbyHandler — the DirectPlay lobby / Zone launch object (ctor 0x433550,
 // matched below as T433550_433550, teardown 0x433750; the comm object keeps it
-// at +0x15F0, see S434530). Bodies 0x433550..0x434640; the C_lobby_433550 layout
+// at +0x15F0, see S434530). Bodies 0x433550..0x434640; the TLobbyHandler layout
 // is the ctor's (T433550_433550) with the fields these bodies use.
 #include "Function.hpp"
 #include "C_lobby_433550.hpp"
@@ -57,7 +57,7 @@ class T433550Node {
 public:
     int field_0;
     int field_4;
-    T433550Node(int v);           // 0x424BC0 (matched as S424BC0::Init_424BC0)
+    T433550Node(int v);           // 0x424BC0 (matched as TDPlayErrorReporter::Init_424BC0)
 };
 struct T433550Opts {
     unsigned char f0[15];         // +0x00 all 1

@@ -1,4 +1,4 @@
-// C_vt6213C0 — vtable class 0x6213C0 (skeleton: Source/skeleton/ui/
+// RGE_Map — vtable class 0x6213C0 (skeleton: Source/skeleton/ui/
 // C_vt6213C0_6213C0.h holds all slots and lifted methods).
 // The game map: slots 0x47ECA0/0x47F030 use the 0x1C-byte tile rows at
 // +0x8E8C, and the view keeps it at view+0x110 (callers of 0x482BB0).
@@ -190,7 +190,7 @@ struct M6213CNode;
 class RGE_Map {
 public:
     // vtable 0x6213C0 (15 slots; the bodies are the non-virtual _ADDR methods below, the tribe
-    // map C_vt62B308 overrides +0x00..+0x10, +0x18..+0x20, +0x28, +0x2C, +0x38 and adds +0x3C..+0x44)
+    // map TRIBE_Map overrides +0x00..+0x10, +0x18..+0x20, +0x28, +0x2C, +0x38 and adds +0x3C..+0x44)
     virtual RGE_Map* Delete_000(int flags);                          // +0x00 0x47B820
     virtual void Load_004(int fd);                                      // +0x04 0x47C120
     virtual void Make_008(int a1, int a2, int a3, int a4);              // +0x08 0x47C180
@@ -255,7 +255,7 @@ public:
     struct M6213Ext* ext_8ed8;  // +0x8ED8 1-based by tile +0x0C (kind 0x40)
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
     char pad_8ee0[4];
-    TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
+    TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (RGE_RMM_Database_Module, 0x47C120)
     RGE_Game_World* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0

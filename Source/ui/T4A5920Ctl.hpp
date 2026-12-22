@@ -1,6 +1,6 @@
 // T4A5920Ctl - the 0x244-byte picture/value control built by
-// C_vt622060::M_4A5920 / M_4A5A60 (ui/C_TRIBE_Screen_Options.cpp; ctor
-// 0x4B7F20, setup 0x4B8040; the C_pnl_pic layout). The 0x4B8160..0x4B84A0
+// TEasy_Panel::M_4A5920 / M_4A5A60 (ui/C_TRIBE_Screen_Options.cpp; ctor
+// 0x4B7F20, setup 0x4B8040; the TPicturePanel layout). The 0x4B8160..0x4B84A0
 // bodies are matched on this class in ui/C_pnl_pic.cpp.
 #pragma once
 
@@ -44,7 +44,7 @@ public:
     unsigned char field_23c;      // +0x23C
     unsigned char field_23d;      // +0x23D
     char pad_23e[0x244 - 0x23e];
-    void FreePicture_4B83D0();              // release (C_pnl_pic)
+    void FreePicture_4B83D0();              // release (TPicturePanel)
     void M_4B8160(int a1, int a2);
     void M_4B81A0(int a1, int a2);
     void SetFrame_4B8440(int a1);

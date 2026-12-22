@@ -1,4 +1,4 @@
-// C_vt61EAD8 — vtable class 0x61EAD8: the "About Dialog" (panel_ez screen,
+// TRIBE_Dialog_About — vtable class 0x61EAD8: the "About Dialog" (panel_ez screen,
 // dtor body 0x447530 drops the fifteen child panels at +0x800).
 #pragma once
 

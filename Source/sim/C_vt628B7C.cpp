@@ -1,4 +1,4 @@
-// C_vt628B7C — see C_vt628B7C.hpp.
+// TRIBE_Action_Make_Obj — see C_vt628B7C.hpp.
 #include "C_vt628B7C.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 

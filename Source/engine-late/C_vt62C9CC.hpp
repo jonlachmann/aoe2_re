@@ -1,4 +1,4 @@
-// C_vt62C9CC — vtable class 0x62C9CC (skeleton: Source/skeleton/sim/
+// TRIBE_World — vtable class 0x62C9CC (skeleton: Source/skeleton/sim/
 // C_vt62C9CC_62C9CC.h holds all slots and lifted methods).
 // This TU carries the byte getter at +0x29 (0x5E68D0) and the slot dispatcher
 // 0x5E4380. Slot +0x34 needs 13 placeholders; they occupy the implicit vptr so
@@ -13,15 +13,15 @@
 
 
 // The real 0x62C9CC class is the derived (tribe) game world: its vtable
-// overrides slots of the base world C_vt62D238 (0x62D238) with bodies in the
+// overrides slots of the base world RGE_Game_World (0x62D238) with bodies in the
 // 0x5C8xxx..0x5CFxxx sim region (the 0x5E3xxx..0x5EAxxx slots it shares are
-// base-world methods, declared in C_vt62D238).
+// base-world methods, declared in RGE_Game_World).
 #include "C_vt62D238.hpp"
 
 // vtable 0x62C9CC (was C_vt62C9CC)
 class TRIBE_World : public RGE_Game_World {
 public:
-    // +0x1F4..+0x2A3: C_TribeWorld's own fields (the base world C_vt62D238 is 0x1F4 bytes: infer.py size sites)
+    // +0x1F4..+0x2A3: C_TribeWorld's own fields (the base world RGE_Game_World is 0x1F4 bytes: infer.py size sites)
     class T5C8FF0Obj* obj_1f4;                // +0x1F4 (0x5C8FF0: 0xC-byte object, 0x58F260)
     class T40E8D0* script_1f8;                // +0x1F8 (0x5C9A50)
     class T55A110* script_1fc;                // +0x1FC (0x5C9A50)

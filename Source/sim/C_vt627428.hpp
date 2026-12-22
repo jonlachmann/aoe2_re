@@ -1,4 +1,4 @@
-// C_vt627428 — vtable class 0x627428 (skeleton: Source/skeleton/sim/
+// TRIBE_Building_Object — vtable class 0x627428 (skeleton: Source/skeleton/sim/
 // C_vt627428_627428.h holds all slots and lifted methods).
 // This TU carries the 10 byte-verified methods. The layout is partial: fields
 // at +0x08/+0x24 are generic pointers because two methods address different
@@ -32,7 +32,7 @@ public:
     virtual void Slot_37C();                                                     // +0x37C 627428 52DA70
     virtual void Slot_380();                                                     // +0x380 627428 52DB00 (NotifyAttrs_52DB00: name clashes with a non-virtual body)
     virtual int Slot_384(struct Master52D2E0*, class Owner531120*, float, float, float);      // +0x384 627428 52D2E0 (Init_52D2E0: name clashes with a non-virtual body)
-    // +0x00..+0x1AB: C_vt627844 and its bases.
+    // +0x00..+0x1AB: TRIBE_Combat_Object and its bases.
     char pad_1AC[0x1B4 - 0x1AC];
     char facing_1B4;               // +0x1B4 (0x52F300)
     unsigned char f_1b5;  // +0x1B5 aka f1b5
@@ -195,11 +195,11 @@ public:
     void M_531960();
     int Setup_532FB0(int a1, int a2, int a3, int a4, int a5);
     int Init_434970(int a1, int a2, int a3, int a4, int a5);
-    int Load_533170(int fd, int a2);  // C_vt627844 load (0x532DE0)
-    int Load_4349F0(int fd, int a2);  // 0x4349F0 C_vt61E328 load
+    int Load_533170(int fd, int a2);  // TRIBE_Combat_Object load (0x532DE0)
+    int Load_4349F0(int fd, int a2);  // 0x4349F0 RGE_Combat_Object load
     class T545050* Vt_533510();
     void Save_533570(int fd);
-    void Save_434B20(int fd);     // 0x434B20 C_vt61E328 save
+    void Save_434B20(int fd);     // 0x434B20 RGE_Combat_Object save
     int Task_5354D0(int id, int a2);
     int Task_535660(int id, int a2);
     int Task_5357F0(int id, int a2);
@@ -228,7 +228,7 @@ public:
     void MakeAI_535EE0();
     char Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
     void SetState_533B00(unsigned char state);
-    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // C_vt627844 slot +0x78
+    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // TRIBE_Combat_Object slot +0x78
     int M_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, int a4);
     char Fire_435170(float x, float y, float z, int a4);

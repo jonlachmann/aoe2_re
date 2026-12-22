@@ -310,7 +310,7 @@ public:
     virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
     virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
     virtual void s10(); virtual void s11(); virtual void s12();
-    virtual RGE_Static_Object* V4C();    // +0x4C (the action's target: C_vt61D2C0::Target_409E20)
+    virtual RGE_Static_Object* V4C();    // +0x4C (the action's target: RGE_Action::Target_409E20)
 };
 class T408A90List {
 public:
@@ -3940,7 +3940,7 @@ public:
 };
 #include "sim/C_vt627844.hpp"
 
-// sub_5336C0 (VA 0x5336C0) - C_vt627844 slot +0x24 update: class-specific
+// sub_5336C0 (VA 0x5336C0) - TRIBE_Combat_Object slot +0x24 update: class-specific
 // resource gain/decay on field_44, the +0x19d sprite overlay toggle, then the
 // base update 0x435AD0 and hp regeneration for ids 0x2b4/0x2b6.
 // master (prototype) object

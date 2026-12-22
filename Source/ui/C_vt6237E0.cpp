@@ -1,4 +1,4 @@
-// C_vt6237E0 — bodies moved out of free_ui.cpp by owner evidence
+// RGE_RMM_Database_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt6237E0.hpp"
@@ -281,8 +281,8 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
 }
 #endif
 
-// Base grid (C_cluster_4BF6B0) helpers and the raw vtable slots used below.
-// local view kept: C_vt6237E0 keeps the guest vtable word as a plain field.
+// Base grid (RGE_RANDOM_MAP_MODULE) helpers and the raw vtable slots used below.
+// local view kept: RGE_RMM_Database_Module keeps the guest vtable word as a plain field.
 #include "ui/C_cluster_4BF6B0.hpp"
 class T6237E0VT {
 public:
@@ -325,7 +325,7 @@ void RGE_RMM_Database_Module::Destroy_4C1160()
 // 0x571C]; mov eax,off; add eax,edx` in the original, ours loads the base
 // into eax and the offset into edi; the two later size/pointer push pairs
 // rotate from it. Tried i+p, p+i, &p[i], char* offset forms, a base local,
-// C_vt6237E0's own map fields.
+// RGE_RMM_Database_Module's own map fields.
 // W8-7: same pp+pads result as 0x4C0F90 (order fixed, base in ebx), `self`
 // copy and per-call size locals: 14.
 // W9-6 (opdump5): base temp 0xC5 (&maps_571c, hash 0x4007) vs SR offset

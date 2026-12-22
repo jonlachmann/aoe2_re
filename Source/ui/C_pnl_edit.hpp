@@ -1,6 +1,6 @@
-// C_pnl_edit — pnl_edit, vtable 0x622934 (61 slots: no slots of its own).
+// TEditPanel — pnl_edit, vtable 0x622934 (61 slots: no slots of its own).
 // The ctor 0x4B2D50 calls the panel-base ctor 0x4A0270: derives from
-// C_vt621F6C. Overrides of base slots are plain address-named members
+// TPanel. Overrides of base slots are plain address-named members
 // (slot 8: 0x4B3690, slot 28: 0x4B4520). 0x4378C0 is a plain static entry.
 #pragma once
 
@@ -63,5 +63,5 @@ public:
     void M_4B3740(int a1, int a2);   // +0x118/+0x11C, redraw
     void M_4B3830(int a, int b, int c);
     void Draw_4B4030();          // 0x4B4030 pnl_edit::draw (slot +0x30)
-    void SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);   // moved from C_pnl_lst (rename.py)
+    void SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7);   // moved from TListPanel (rename.py)
 };

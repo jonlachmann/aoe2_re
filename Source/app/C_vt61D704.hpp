@@ -1,6 +1,6 @@
-// C_vt61D704 — vtable class 0x61D704. Owner header created by the S6 structure pass:
+// TacticalAIModule — vtable class 0x61D704. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
-// Derives from the AI module base C_vt61D608 (ctor 0x4119E0: base 0x411450 with
+// Derives from the AI module base AIModule (ctor 0x4119E0: base 0x411450 with
 // module id 0x3F1, then this vtable).
 #pragma once
 

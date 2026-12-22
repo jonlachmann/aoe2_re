@@ -1,4 +1,4 @@
-// 0x41F920 — basegame (C_vt61DF78, app/C_vt61DF78.hpp) dialog teardown:
+// 0x41F920 — basegame (RGE_Base_Game, app/C_vt61DF78.hpp) dialog teardown:
 // release the +0x1F4 cursor latch through the 0x61C284/0x61C288 slots, or
 // the +0x1E8 mouse pointer's 0x48B490 when +0x74 is set and +0x1F8 clear.
 #include "app/C_vt61DF78.hpp"
@@ -6,7 +6,7 @@
 extern void (__stdcall *g_61C284)(int a1);
 extern void (__stdcall *g_61C288)(void* a1, int a2, int a3);
 
-// +0x1E8 mouse pointer (C_mouseptr) method the body calls (lifted only).
+// +0x1E8 mouse pointer (TMousePointer) method the body calls (lifted only).
 #include "types/ui/C_cluster_48B300.h"
 
 MATCH_FUNC(0x41F920)

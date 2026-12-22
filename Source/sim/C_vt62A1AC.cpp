@@ -9,7 +9,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x585DE0 — C_vt62A1AC constructor: 30-entry type table.
+// 0x585DE0 — TribeMonkUnitAIModule constructor: 30-entry type table.
 MATCH_FUNC(0x585DE0)
 C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
 {

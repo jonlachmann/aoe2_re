@@ -1,4 +1,4 @@
-// S589AF0 — the 0x4C-byte action record held in the C_vt62AA3C record table
+// RGE_Task — the 0x4C-byte action record held in the RGE_Task_List record table
 // (+0x04 array, +0x08 short count). No vtable: ctor 0x589AF0 (built through
 // table slot 0 = 0x58A350), load 0x589B70, text load 0x589D90, save 0x589F20
 // (bodies in sim/C_vt62A0C0.cpp), destroyed with the empty dtor 0x4378C0.

@@ -18,7 +18,7 @@ Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
 }
 
 // 0x489CD0 — flat unit direction from -> to (y dropped); same body as
-// C_vt61CE24 0x4919E0 minus its a == b branch.
+// RGE_Action_Object 0x4919E0 minus its a == b branch.
 MATCH_FUNC(0x489CD0)
 int C_cluster_489C60::Dir_489CD0(Vector3* from, Vector3* to, Vector3* out)
 {

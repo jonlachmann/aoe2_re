@@ -1,4 +1,4 @@
-// C_vt621110 — vtable class 0x621110 (type 30). Derived 0x620C7C (C_vt620C7C)
+// RGE_Master_Moving_Object — vtable class 0x621110 (type 30). Derived 0x620C7C (RGE_Master_Action_Object)
 // overrides the early slots and appends +0x64. No real vptr (the type-10 base
 // keeps the guest vptr as a raw field, so native offsets match).
 #pragma once
@@ -34,7 +34,7 @@ class RGE_Sound;
 // Type 30 (moving) master object record (vtable 0x621110), size 0xF8 (0x477AE0
 // clones 0xF8 bytes); formerly also the TU-local view TMasterMovingObj in
 // ui/C_cluster_473C10.cpp. Base = type 20 (the ctors 0x477240/0x4772F0 run the
-// type-20 ctors first); derived = type 40 (C_vt620C7C).
+// type-20 ctors first); derived = type 40 (RGE_Master_Action_Object).
 // engine: RGE_Master_Moving_Object (type 30; fields in DAT order, text format 0x652e0c)
 // vtable 0x621110 (was C_vt621110)
 class RGE_Master_Moving_Object : public RGE_Master_Animated_Object {

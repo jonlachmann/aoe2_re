@@ -1,4 +1,4 @@
-// Comm-object (C_global_66451C) row-table bodies; the class-map cluster
+// Comm-object (TCommunications_Handler) row-table bodies; the class-map cluster
 // "C_cluster_42AEE0" is the same object (0x425750 calls 0x42AE50 on itself).
 #include "C_global_66451C.hpp"
 

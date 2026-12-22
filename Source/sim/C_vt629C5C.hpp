@@ -1,8 +1,8 @@
-// C_vt629C5C — tactical AI module (vtable 0x629C5C, 17 slots; ctor 0x571760,
+// TribeTacticalAIModule — tactical AI module (vtable 0x629C5C, 17 slots; ctor 0x571760,
 // dtor 0x573360; the AI +0x40E4 object). Base AI module init 0x4119E0
-// (C_vt61D328 layout). +0xF4 is the owning AI player (world/info at +0xF0);
+// (BuildAIModule layout). +0xF4 is the owning AI player (world/info at +0xF0);
 // +0x1A8 starts the 239 strategic-number values (0x579640 reads them by index);
-// +0xA1C is the sentinel of the unit-group list (C_vt629C38).
+// +0xA1C is the sentinel of the unit-group list (TacticalAIGroup).
 // Shared by sim/C_vt629C5C.cpp, sim/C_vt629C38.cpp and sim/C_cluster_580060.cpp.
 #pragma once
 
@@ -100,7 +100,7 @@ public:
 // Owner +0x104 / +0x1030 build lists (C_cluster_5502B0).
 class T629C5CBuild { public: T629C5CNode* Next_54FED0(int a); };
 class T629C5CBuild2 { public: T629C5CNode* Place_550C70(T629C5CNode* n, int id, void* out, unsigned int t, int a); };
-// Owner +0x1348 diplomacy AI module (C_vt61D460).
+// Owner +0x1348 diplomacy AI module (DiplomacyAIModule).
 class T629C5CDiplo {
 public:
     void Set_40CE70(int p, int kind, int v);
@@ -263,7 +263,7 @@ public:
     char pad_105[0x1030 - 0x105];
     T629C5CBuild2 build_1030;     // +0x1030 placement list (0x550C70)
     char pad_1031[0x1348 - 0x1031];
-    T629C5CDiplo diplo_1348;      // +0x1348 diplomacy AI (C_vt61D460)
+    T629C5CDiplo diplo_1348;      // +0x1348 diplomacy AI (DiplomacyAIModule)
     char pad_1349[0x1658 - 0x1349];
     C_vt629C5C_Sites sites_1658;  // +0x1658
     char pad_1659[0x174c - 0x1659];

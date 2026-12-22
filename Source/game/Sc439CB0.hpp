@@ -1,4 +1,4 @@
-// Sc439CB0 — the 0x7F4-byte object the comm handler (C_global_66451C, 0x425750)
+// TSyncChecker — the 0x7F4-byte object the comm handler (TCommunications_Handler, 0x425750)
 // news into +0x15FC. Constructor 0x439CB0; dword setters 0x43A070..0x43A0B0
 // (same this: 0x425650 calls 43A0A0 then 43A090 on +0x15FC, 0x425680/0x4266B0
 // call 43A0B0 on it).

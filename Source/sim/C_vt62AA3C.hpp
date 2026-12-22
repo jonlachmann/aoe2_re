@@ -1,4 +1,4 @@
-// C_vt62AA3C — vtable class 0x62AA3C (skeleton: Source/skeleton/sim/
+// RGE_Task_List — vtable class 0x62AA3C (skeleton: Source/skeleton/sim/
 // C_vt62AA3C_62AA3C.h holds all slots and lifted methods).
 // This TU carries the single byte-verified word comparison. The original is a
 // plain __stdcall entry point, so it stays static.

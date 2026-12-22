@@ -29,7 +29,7 @@ extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S4FFDE0.hpp"   // S4FFDE0 / S4FFE00 (screen text forwarders)
 #include "game/S42D490.hpp"
 #include "game/C_cluster_42A9F0.hpp"
-// 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
+// 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
 #include "app/S48F970Get.hpp"
 
 extern "C" void __stdcall Hook_5F8F60(int size);
@@ -3088,7 +3088,7 @@ static int vt62_trap(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6)
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     return 0;
 }
-// 0x5B1170 is modelled below as C_vt62C1E0::D_5B1170(int flags).
+// 0x5B1170 is modelled below as TRIBE_Game::D_5B1170(int flags).
 static void* vt62_slot00(void* obj, int flags)
 {
     ++g_cvt_slot00_hits;
@@ -3222,7 +3222,7 @@ extern char* __cdecl sub_5FCC80(char* a1, char* a2);                      // str
 #endif
 
 // 0x41B760 — base (application, vtable 0x61DF78) constructor body, entered as
-// a thiscall member by the 0x5B0EC0 constructor. Owner is really C_vt61DF78
+// a thiscall member by the 0x5B0EC0 constructor. Owner is really RGE_Base_Game
 // (it installs vtable 0x61DF78); parked here with its only caller. Matched
 // once the 0x9DC store preceded the vtable store, the 0x530.. block was nine
 // plain stores (a loop turns into rep stosd), the 0xFFFF words were signed
@@ -3444,7 +3444,7 @@ TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
     return this;
 }
 
-// 0x5B1190 — C_vt62C1E0 destructor: save the two registry toggles
+// 0x5B1190 — TRIBE_Game destructor: save the two registry toggles
 // ("Advanced Buttons" +0x1C8C, "One Click Garrisoning" +0x1C90), destroy the
 // +0x204 and 0x75FDD0 windows, unregister every screen/dialog panel, drop the
 // five DRS archives and the +0x10A4 object, then the base dtor 0x41C330.
@@ -4284,7 +4284,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
 #endif
 }
 
-// Entry used by C_vt62C1E0::M_5B0EC0 (inline in the header; WinMain's
+// Entry used by TRIBE_Game::M_5B0EC0 (inline in the header; WinMain's
 // TWinMainObj::Init_5B0EC0 forwards there): construct in place.
 TRIBE_Game* TRIBE_Game::NewApp(void* parent, int flag)
 {
@@ -4295,7 +4295,7 @@ TRIBE_Game* TRIBE_Game::NewApp(void* parent, int flag)
 #pragma function(memset, strcpy)
 #endif
 
-// 0x5B1EB0 (slot +0xA8) — the derived override of 0x41E5D0 (C_vt61DF78):
+// 0x5B1EB0 (slot +0xA8) — the derived override of 0x41E5D0 (RGE_Base_Game):
 // seed +0x88 to 0x31, allocate the 0x31*4 sound table through 0x5F8FF0 at
 // +0x8C, zero it, `new` the 49 0x20-byte sound entries (0x520720 init with
 // the +0x80 sound system, the .wav name and the string id), then run 0x5207B0

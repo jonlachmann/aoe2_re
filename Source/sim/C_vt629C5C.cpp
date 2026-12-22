@@ -1,4 +1,4 @@
-// C_vt629C5C — tactical AI module (vtable 0x629C5C). Methods in address order;
+// TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -36,7 +36,7 @@ struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571760() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571760();
 };
-class G_571760 {                     // unit group (C_vt629C38): ctor 0x56F9C0, dtor 0x56FAF0
+class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
 public:
     G_571760();
     ~G_571760();
@@ -180,7 +180,7 @@ TribeTacticalAIModule* TribeTacticalAIModule::D_571B50(int flags)
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
 // (+0xA1C) and the +0xF30 node sentinel, then reads the saved state from fd,
 // gated on the data file version g_6611fc. One-function ctor view (match.py
-// needs the address in the class name); offsets as in C_vt629C5C.
+// needs the address in the class name); offsets as in TribeTacticalAIModule.
 // WIP (39 bytes, all in the member-init prologue): the original hoists
 // `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store (ours after
 // +0xD30 / +0xD34), and schedules the inline strcpy setup (`mov edi,0x659C64;
@@ -209,7 +209,7 @@ struct L_571B70 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571B70() { data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571B70();
 };
-class G_571B70 {                     // unit group (C_vt629C38): ctor 0x56F9C0, dtor 0x56FAF0
+class G_571B70 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
 public:
     G_571B70();
     ~G_571B70();
@@ -570,7 +570,7 @@ struct LD573360 : T629C5CList {      // id list, inline dtor (out-of-line copy 0
 struct LO573360 : T629C5CList {      // the same list where VC6 called the out-of-line copy
     ~LO573360();                     // 0x40B4C0
 };
-class G_573360 {                     // unit group (C_vt629C38), dtor 0x56FAF0
+class G_573360 {                     // unit group (TacticalAIGroup), dtor 0x56FAF0
 public:
     ~G_573360();
     char pad_00[0x258];
@@ -1431,7 +1431,7 @@ static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float 
 }
 
 // 0x576120 — owner unknown (called only from 0x574CA0; same object as the
-// C_vt629C5C getters: +0xF8/+0x108 int arrays, +0xA14/+0xA18, +0xEA0 cursor).
+// TribeTacticalAIModule getters: +0xF8/+0x108 int arrays, +0xA14/+0xA18, +0xEA0 cursor).
 // Catalog size 1579 is short: the body runs to 0x5767E1 (1729 bytes).
 // WIP (fd: grow ternary + k=i+1/At(k-1) fixed the Contains ebp/edx swap). Remaining:
 // (1) at +0x16C the original pushes ebx (id) for Add_580A20 after mov ecx,edi,
@@ -2024,7 +2024,7 @@ fail:
 
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
-// local view kept: slots +0x1BC/+0x1C0 (C_vt61CE24::Path_48D820/48D790) are declared with int
+// local view kept: slots +0x1BC/+0x1C0 (RGE_Action_Object::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
 class T57C830Path {
 public:
@@ -2157,7 +2157,7 @@ void TribeTacticalAIModule::Task_5774F0(T629C5CGroup* g)
 }
 
 #ifndef MATCHED_NATIVE
-// Local views for 0x577890: the target's unit type (+0x08) and C_vt61CE24 slot +0xFC
+// Local views for 0x577890: the target's unit type (+0x08) and RGE_Action_Object slot +0xFC
 // (declared void M_407B50 in the owner header; here it returns the stance byte).
 struct T577890Type { char pad_00[4]; unsigned char class_4; char pad_05[0x6d - 5]; char f6d; };
 class T577890Slot {
@@ -2484,7 +2484,7 @@ public:
     ~T5782D0Pts();                // 0x4A6ED0
     char pad_00[0x34];
 };
-// C_vt61CE24 slots +0x1CC/+0x1D0 (Path_48DC00/Line_48DCD0) with the tile point by value.
+// RGE_Action_Object slots +0x1CC/+0x1D0 (Path_48DC00/Line_48DCD0) with the tile point by value.
 class T5782D0Path : public T57C830Path {
 public:
     virtual void s1c4();

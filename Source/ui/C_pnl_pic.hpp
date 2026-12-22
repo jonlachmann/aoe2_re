@@ -1,6 +1,6 @@
-// C_pnl_pic — pnl_pic, vtable 0x622D6C (61 slots: no slots of its own).
+// TPicturePanel — pnl_pic, vtable 0x622D6C (61 slots: no slots of its own).
 // The ctor 0x4B7F20 calls the panel-base ctor 0x4A0270: derives from
-// C_vt621F6C (slots and fields to +0xF8); fields from +0xF8 are pnl_pic's.
+// TPanel (slots and fields to +0xF8); fields from +0xF8 are pnl_pic's.
 #pragma once
 
 #include "Function.hpp"

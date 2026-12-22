@@ -1,4 +1,4 @@
-// C_vt6236D0 — bodies moved out of free_ui.cpp by owner evidence
+// RGE_RMM_Cliff_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "C_vt6236D0.hpp"
 #include "matched_mem.h"
@@ -69,7 +69,7 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 // ebp, ok dl, band edi, tile esi) then matches. Left: the tail store order, x2/y2 in esi/edi swapped
 // and `lea eax,[edx-1]` for w3 - 1 (ours `dec edx`). Store-first with a cell pointer, an inline
 // clear helper, self/this-> spellings, accessor on pool_2c, x2/y2 declaration positions: 60 or 23.
-// `C_vt6236D0* self = this;` with the first tiles read through self (accx MODE=self) fixes the band
+// `RGE_RMM_Cliff_Generator* self = this;` with the first tiles read through self (accx MODE=self) fixes the band
 // SIB order (`lea esi,[esi+eax+6]`): 23 -> 22, the first half is exact; the store-first order with
 // self is still 60.
 // wave 6 2026-12-21 (blk 22 -> 60): back to the original's order (clear the cell, then Unlink). The

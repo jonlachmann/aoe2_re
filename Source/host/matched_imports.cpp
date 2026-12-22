@@ -40,7 +40,7 @@ extern char g_61C004[0x1000];   /* RegQueryValueExA (6-arg slot 0x61C004) */
 extern char g_61C000[0x1000];   /* RegSetValueExA (6-arg slot 0x61C000) */
 /* Win32 window/user slots reached by the native 0x41BC80 bring-up. */
 extern char g_61C2D8[0x1000];   /* CharUpperA (slot 0x61C2D8) */
-/* Lowercase image-slot arrays used by the C_vt61DF78 message pump. */
+/* Lowercase image-slot arrays used by the RGE_Base_Game message pump. */
 extern char g_61c2dc[0x1000];
 extern char g_61c2e0[0x1000];
 extern char g_61c2e4[0x1000];

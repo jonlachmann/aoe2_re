@@ -27,8 +27,8 @@ public:
     char * GetName_58FF3F(int);
     short M_58FF79(int);
     void GetCosts_58FFB4(int, short *, short *, short *, short *, short *, short *);
-    // 0x5900E6 Load_5900E6: TB5Tech *(int, C_cluster_58F260 *, C_vt62B5A0 *, int) __attribute__((thiscall)) (types not canonical)
-    // 0x59030F Init_59030F: TB5Tech *(C_cluster_58F260 *, C_vt62B5A0 *, int) __attribute__((thiscall)) (types not canonical)
+    // 0x5900E6 Load_5900E6: TB5Tech *(int, C_cluster_58F260 *, TRIBE_Player *, int) __attribute__((thiscall)) (types not canonical)
+    // 0x59030F Init_59030F: TB5Tech *(C_cluster_58F260 *, TRIBE_Player *, int) __attribute__((thiscall)) (types not canonical)
     void Free_590381();
     short M_5903AB(short);  // aka State_5903AB
     char ClearStatus_5903E6(short);

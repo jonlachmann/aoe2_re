@@ -1,4 +1,4 @@
-// C_vt62A8D8 — vtable class 0x62A8D8. Owner header created by the S6 structure pass:
+// TribeBuildingUnitAIModule — vtable class 0x62A8D8. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

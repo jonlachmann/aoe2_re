@@ -4,7 +4,7 @@
 // Begin 0x523060, ClipSpan 0x5230F0, 0x5237A0, Merge 0x5239A0.
 // Former views merged here: TClipSpan (gfx/draw_area.cpp, sim/C_cluster_522C70
 // .cpp, sim/C_cluster_522E90.cpp), C_cluster_522E90 and the derived half of
-// C_cluster_522CD0. (engine-late V5D_Clip / C_view ViewList remain views.)
+// C_cluster_522CD0. (engine-late V5D_Clip / RGE_View ViewList remain views.)
 #pragma once
 
 #include "Function.hpp"

@@ -2,7 +2,7 @@
 // layout (embedded sentinel node, nodes chained through +0x6C):
 //   T5502B0List — the AI player's +0x104 object (rule-engine context
 //     0x741F64): sentinel +0xF0, AI player back pointer +0x5C0.
-//   T6296A0List — the AI player's +0x1030 object (C_vt6296A0, ctor 0x550900):
+//   T6296A0List — the AI player's +0x1030 object (TribeConstructionAIModule, ctor 0x550900):
 //     sentinel +0xF4, AI player back pointer +0x314.
 // Views only (guest layout, bodies are guest-only).
 #pragma once

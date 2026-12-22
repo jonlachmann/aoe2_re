@@ -4146,7 +4146,7 @@ void TCommunications_Handler::M_42E120(char* s, char* name, int* num, char* rest
 
 // 0x42E1E0 — session name: the given one, else "<name> [<own player>]"
 // after keeping `name` at +0x27D0 and the time stamp at +0x29C4.
-// The second parameter is a flag (callers in C_vt6251E4 pass 0/1; the header
+// The second parameter is a flag (callers in TRIBE_Screen_Main_Menu pass 0/1; the header
 // still types it char*): when set, the session name is just `name`.
 // Wave 10: fixed a logic bug (the else arm printed the flag, not `name`).
 extern "C" long __cdecl sub_5FD3A5(long* t);                 // time

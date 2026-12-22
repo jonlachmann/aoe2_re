@@ -1,4 +1,4 @@
-// C_vt629458 — vtable class 0x629458 (skeleton: Source/skeleton/sim/
+// TRIBE_Action_Gen_Wonder_Victory — vtable class 0x629458 (skeleton: Source/skeleton/sim/
 // C_vt629458_629458.h holds all slots and lifted methods).
 // This TU carries the single byte-verified slot dispatch (0x54CF90).
 #pragma once

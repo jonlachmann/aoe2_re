@@ -1,4 +1,4 @@
-// Basegame (C_vt61DF78, app/C_vt61DF78.hpp) window/session handlers
+// Basegame (RGE_Base_Game, app/C_vt61DF78.hpp) window/session handlers
 // 0x41F470/0x41F540, all __stdcall thunks.
 #include "app/C_vt61DF78.hpp"
 

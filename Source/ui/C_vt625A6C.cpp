@@ -1,4 +1,4 @@
-// C_vt625A6C — panel_ez screen with vtable 0x625A6C (87 slots). Deleting dtor
+// TRIBE_Screen_MP_Wait — panel_ez screen with vtable 0x625A6C (87 slots). Deleting dtor
 // 0x4FFD50 (slot 0) runs the dtor body 0x4FFD70. 0x4FFDE0/0x4FFE00 (forwarders
 // through the +0x7E4 text object, called by the game object with string ids)
 // sit in the same address run before the next screen's 0x5001F0.

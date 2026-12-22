@@ -1,4 +1,4 @@
-// C_vt61F084 — vtable class 0x61F084: a panel_ez game screen that lists the
+// TRIBE_Dialog_Diplomacy — vtable class 0x61F084: a panel_ez game screen that lists the
 // players (one 0x1E-pixel row each) with their civ icon drawn by the +0x9A8
 // shape (0x51EFF0).
 #pragma once

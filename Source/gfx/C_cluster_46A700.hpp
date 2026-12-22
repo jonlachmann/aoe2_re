@@ -22,7 +22,7 @@ public:
     void Load_46A5D0(int fd);
 };
 
-// 0x1C-byte group order record (C_vt620A64 +0x34C): target id, +4, a
+// 0x1C-byte group order record (RGE_Unit_Group +0x34C): target id, +4, a
 // 12-byte point, +0x14 range, +0x18.
 class S46A650 {
 public:

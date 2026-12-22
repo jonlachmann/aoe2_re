@@ -1,6 +1,6 @@
 // C_vt62A628 — vtable class 0x62A628 (skeleton: Source/skeleton/sim/
 // C_vt62A628_62A628.h holds all slots and lifted methods).
-// The TU also carries unit-AI (C_vt61D890) bodies 0x416D20/0x416D50/0x4174A0.
+// The TU also carries unit-AI (UnitAIModule) bodies 0x416D20/0x416D50/0x4174A0.
 #pragma once
 
 #include "Function.hpp"
@@ -49,13 +49,13 @@ public:
     char pad_60[0x134 - 0x60];
     int field_134;                // +0x134
     char pad_138[0x160 - 0x138];
-    int* cols_160;                  // +0x160 (C_vt61D890 base)
+    int* cols_160;                  // +0x160 (UnitAIModule base)
     char pad_164[0x16c - 0x164];
-    float hx_16c, hy_170;           // +0x16C home point (C_vt61D890 base; x87)
+    float hx_16c, hy_170;           // +0x16C home point (UnitAIModule base; x87)
     float timer_174;                // +0x174
     char pad_178[0x180 - 0x178];
-    void* path_180;                 // +0x180 (C_vt61D890 TPtList_4A6E60*)
+    void* path_180;                 // +0x180 (UnitAIModule TPtList_4A6E60*)
     char pad_184[0x19c - 0x184];
-    void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
+    void* events_19C;               // +0x19C (UnitAIModule S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
 };

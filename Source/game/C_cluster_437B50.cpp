@@ -1,4 +1,4 @@
-// C_cluster_437B50 — DirectPlay session list (see header).
+// TSessionList — DirectPlay session list (see header).
 #include "C_cluster_437B50.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"

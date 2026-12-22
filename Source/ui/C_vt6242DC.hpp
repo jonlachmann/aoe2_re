@@ -1,4 +1,4 @@
-// C_vt6242DC — the campaign editor screen (vtable 0x6242DC, 87 slots,
+// TRIBE_Screen_Campaign_Editor — the campaign editor screen (vtable 0x6242DC, 87 slots,
 // panel_ez-derived; ctor 0x4D3F90, dtor 0x4D4480, deleting dtor 0x4D4460 in
 // ui/free_ui.cpp). Two scenario lists (+0x7F8 available .scn files, +0x7FC
 // the campaign's scenarios), a campaign drop-down (+0x828) and the campaign
@@ -6,7 +6,7 @@
 // Fields are added at their offsets as bodies match.
 #pragma once
 #include "ui/C_vt622060.hpp"
-#include "ui/C_vt6258F8.hpp"       // C_vt622744 drop-down list
+#include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_cluster_422460.hpp"
 

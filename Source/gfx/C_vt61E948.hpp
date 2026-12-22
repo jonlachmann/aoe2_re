@@ -1,4 +1,4 @@
-// C_vt61E948 — vtable class 0x61E948 (0xCEC logging/device object). Bodies
+// TDebugLog — vtable class 0x61E948 (0xCEC logging/device object). Bodies
 // live in gfx/C_vt61E948.cpp; the raw vtbl_00 int keeps the guest layout
 // natively (no real vptr).
 #pragma once

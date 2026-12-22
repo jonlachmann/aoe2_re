@@ -1,4 +1,4 @@
-// C_vt61C71C — unit action, vtable 0x61C71C (type 3). Only the load ctor
+// RGE_Action_Enter — unit action, vtable 0x61C71C (type 3). Only the load ctor
 // lives here: it must be the first function compiled in its TU to get the
 // original's separate EH epilogue on the read branch (see C_vt61C524.cpp for
 // the class's other bodies).

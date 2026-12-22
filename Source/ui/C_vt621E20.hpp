@@ -1,6 +1,6 @@
-// C_vt621E20 — vtable class 0x621E20 (skeleton: Source/skeleton/ui/
-// C_vt621E20_621E20.h). Base of C_vt62B450; slot +0x08 (0x498060) is the
-// object factory that C_vt62B450::Make_59B8A0 falls back to.
+// RGE_Master_Player — vtable class 0x621E20 (skeleton: Source/skeleton/ui/
+// C_vt621E20_621E20.h). Base of TRIBE_Master_Player; slot +0x08 (0x498060) is the
+// object factory that TRIBE_Master_Player::Make_59B8A0 falls back to.
 #pragma once
 
 #include "Function.hpp"

@@ -1,4 +1,4 @@
-// C_vt624E2C — vtable class 0x624E2C. Owner header created by the S6 structure pass:
+// TRIBE_Screen_History — vtable class 0x624E2C. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

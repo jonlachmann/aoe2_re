@@ -1601,7 +1601,7 @@ C_scr_sed_507160::~C_scr_sed_507160()
 // permute.py (5 rounds).
 // close2 (2026-12-17): ralog shows our &c08 CSE as a low-priority temp (prio
 // 40, two webs, the [0] reads not part of it); `*field_c08`, `(&c08[0])[i]`,
-// `C_vt622744** dd = field_c08` (dd propagated back, 22), `(*dd)` reads: no
+// `TDropDownPanel** dd = field_c08` (dd propagated back, 22), `(*dd)` reads: no
 // hit. Latch: `pass <= 1` (20), `!= 2` (15), short/char pass, a `t = tab`
 // copy for the tail, show-before-cur: 14..41.
 class T507F10Self {              // local view kept: 0x509F70 is passed the short player index here (owner decl takes int)
@@ -6308,7 +6308,7 @@ void TRIBE_Screen_Sed::Quit_513E50()
 #ifndef MATCHED_NATIVE
 class T513EE0Open {               // local view kept: real ctor (0x51BB40) for the new-expression EH state
 public:
-    T513EE0Open();                // 0x51BB40 (C_vt626614)
+    T513EE0Open();                // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
     char pad_00[0x800];
 };
 typedef int (__cdecl *Sprintf1_513EE0)(char* dst, const char* fmt, int a);
@@ -6365,7 +6365,7 @@ void TRIBE_Screen_Sed::M_513EE0(int close, int mode)
 // save screen (0x504EB0, scenario mode 2) and close the scenario menu.
 class T514140Save {               // local view kept: real ctor (0x504EB0) for the new-expression EH state
 public:
-    T514140Save(int kind, char* name, int mode, int a4);   // 0x504EB0 (C_vt62615C)
+    T514140Save(int kind, char* name, int mode, int a4);   // 0x504EB0 (TRIBE_Screen_Save_Game)
     char pad_00[0xa18];
 };
 MATCH_FUNC(0x514140)

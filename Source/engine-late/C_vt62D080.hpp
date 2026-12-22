@@ -1,5 +1,5 @@
-// C_vt62D080 — the main game view (vtable 0x62D080, 78 slots; derives from
-// C_view 0x62CC3C, which is not modelled as a base here). Owner header created
+// TRIBE_Main_View — the main game view (vtable 0x62D080, 78 slots; derives from
+// RGE_View 0x62CC3C, which is not modelled as a base here). Owner header created
 // by the S6 structure pass; S7 folded the TU-local views of C_vt62D080.cpp
 // (E5DF_View, E5DF_SView, E5E0_View, E5E2_View) into it. Fields are the ones
 // the bodies use, at their offsets; the rest is padding. Slot names follow

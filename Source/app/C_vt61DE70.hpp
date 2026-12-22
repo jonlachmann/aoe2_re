@@ -1,4 +1,4 @@
-// C_vt61DE70 — vtable class 0x61DE70 (skeleton: Source/skeleton/app/
+// RGE_Active_Sprite — vtable class 0x61DE70 (skeleton: Source/skeleton/app/
 // C_vt61DE70_61DE70.h holds all slots and lifted methods).
 // This TU carries the 5 byte-verified methods. 0x41ADA0 stores the vtable
 // constant directly, so this reconstructed layout has no virtual declarations.

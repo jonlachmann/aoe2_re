@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (base C_vt61DF78)
+#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (base RGE_Base_Game)
 extern "C" void* cv_s47_15e8;
 extern "C" void* cv_s47_15f8;
 extern "C" void* cv_s47_15fc;
@@ -536,7 +536,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
 #include "game/S438120.hpp"
 #include "game/Sc439CB0.hpp"
 #include "ui/C_cluster_49F630.hpp"
-#include "app/C_vt61DF78.hpp"   // basegame object (base of C_vt62C1E0)
+#include "app/C_vt61DF78.hpp"   // basegame object (base of TRIBE_Game)
 
 #include "game/S422D50.hpp"
 

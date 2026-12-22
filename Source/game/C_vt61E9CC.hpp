@@ -1,5 +1,5 @@
 // C_vt61E9CC — panel class with vtable 0x61E9CC (derives from the panel base
-// C_vt621F6C). Destructor 0x443A70 (frees +0x12C/+0x130, then 0x4A03B0);
+// TPanel). Destructor 0x443A70 (frees +0x12C/+0x130, then 0x4A03B0);
 // setup 0x443B00 (base 0x4A0460 + the +0x168/+0x16C words).
 #pragma once
 

@@ -1,4 +1,4 @@
-// C_vt62819C — unit action, code 0x65 (vtable 0x62819C): scalar deleting
+// TRIBE_Action_Build — unit action, code 0x65 (vtable 0x62819C): scalar deleting
 // dtor, the two ctors, the +0x40 save hook, slot +0x1C, the live-target
 // getter and slot +0x54 (0x53D8E0..0x53E7E0).
 #include "Function.hpp"

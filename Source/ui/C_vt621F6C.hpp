@@ -1,7 +1,7 @@
-// C_vt621F6C — the RGE panel base (vtable 0x621F6C, 61 slots, 0xF8 bytes).
-// The authoritative polymorphic class C_vt621F6C (below) is what every panel
-// class derives from: C_pnl_btn/edit/inp/lst/pic/scbr/txt directly and panel_ez
-// (C_vt622060, ui/C_vt622060.hpp) with the 87-slot screens on top of it.
+// TPanel — the RGE panel base (vtable 0x621F6C, 61 slots, 0xF8 bytes).
+// The authoritative polymorphic class TPanel (below) is what every panel
+// class derives from: TButtonPanel/edit/inp/lst/pic/scbr/txt directly and panel_ez
+// (TEasy_Panel, ui/C_vt622060.hpp) with the 87-slot screens on top of it.
 // The vtable is installed by the constructors at 0x4A0270/0x4A00E0 and reset
 // by the destructor path 0x4A03B0. Those constructors (and the 0x4B9F70 pnl_txt
 // and 0x4A2370 panel_ez ones) are reconstructed as separate non-virtual
@@ -27,10 +27,10 @@ public:
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-// C_vt621F6C — the RGE panel base ("TPanel"): vtable 0x621F6C, 61 slots,
+// TPanel — the RGE panel base ("TPanel"): vtable 0x621F6C, 61 slots,
 // 0xF8 bytes. Every pnl_* class (btn/edit/inp/lst/msg/pic/scbr/txt) and
 // panel_ez (0x622060, base of the 87-slot screens such as
-// C_TRIBE_Screen_Options) derives from it. Slot names carry the base
+// TRIBE_Screen_Options) derives from it. Slot names carry the base
 // implementation address where it is known; derived overrides are written as
 // plain address-named members (match.py finds bodies by the _ADDR suffix), so
 // virtual calls go through these base names.
@@ -297,9 +297,9 @@ public:
     C_vt621F6C_4A0270();
 };
 
-// C_pnl_txt_4B9F70 — the C_pnl_txt constructor at 0x4B9F70. It derives from the
+// C_pnl_txt_4B9F70 — the TTextPanel constructor at 0x4B9F70. It derives from the
 // 0x621F6C base object, calls the base ctor at 0x4A0270, extends the layout from
-// +0xF8 to +0x1A4, then installs the C_pnl_txt vtable 0x623318 at +0.
+// +0xF8 to +0x1A4, then installs the TTextPanel vtable 0x623318 at +0.
 // The reconstruction class carries the ctor address in its name so the VC6
 // constructor symbol is byte-comparable.
 class C_pnl_txt_4B9F70 : public C_vt621F6C_4A0270 {

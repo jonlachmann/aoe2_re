@@ -1,4 +1,4 @@
-// C_vt62B198 — vtable class 0x62B198: the type-70 (creatable) master object
+// TRIBE_Master_Combat_Object — vtable class 0x62B198: the type-70 (creatable) master object
 // record of the DAT unit-type chain (see the class comment below).
 #pragma once
 
@@ -7,7 +7,7 @@
 #include "ui/C_vt620E50.hpp"
 
 // Shared shapes for the creatable-object-type placement checks
-// (0x598B10 here, 0x597230 in C_vt62B0A8).
+// (0x598B10 here, 0x597230 in TRIBE_Master_Building_Object).
 class RGE_Player;
 struct SObjType98 {
     char pad0[4];
@@ -50,9 +50,9 @@ public:
 };
 
 // Type 70 (creatable, type byte 0x46) master object record (vtable 0x62B198),
-// size 0x1B8 (0x598AA0 clones 0x1B8 bytes). Base = type 50 (C_vt620E50: the
+// size 0x1B8 (0x598AA0 clones 0x1B8 bytes). Base = type 50 (RGE_Master_Combat_Object: the
 // ctors 0x5979C0/0x597A40/0x597AB0/0x597B30 run the type-50 ctors first);
-// derived = type 80 (C_vt62B0A8). Formerly also the view S7CE0
+// derived = type 80 (TRIBE_Master_Building_Object). Formerly also the view S7CE0
 // (copy 0x597BB0 / load 0x597CE0, bodies in sim/S7CE0.cpp).
 // engine: TRIBE_Master_Combat_Object (type 70)
 // vtable 0x62B198 (was C_vt62B198)

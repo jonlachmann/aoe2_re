@@ -1,4 +1,4 @@
-// C_global_6645C4 — global class anchored at 0x6645C4 (game region).
+// THotkeyTable — global class anchored at 0x6645C4 (game region).
 // This TU carries the single byte-verified bounded dword-table store (0x473110).
 #pragma once
 
@@ -60,5 +60,5 @@ public:
     void M_53A1C0(int unused);
     void SetDefaultHotkey_53BD10(int a, int b);
     int ClearKey_53B9E0(int* row, int key, int a3, int ctrl, int shift); // clear the hotkey already using key
-    // 0x4645A0 / 0x464610 are T463320 methods (gfx/T463320.cpp).
+    // 0x4645A0 / 0x464610 are TPlayerProfile methods (gfx/T463320.cpp).
 };

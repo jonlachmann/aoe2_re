@@ -1,4 +1,4 @@
-// C_vt629C38 — bodies moved out of free_sim.cpp by owner evidence
+// TacticalAIGroup — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "sim/C_vt629C38.hpp"

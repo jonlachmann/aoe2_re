@@ -1,4 +1,4 @@
-// C_vt61E15C — the colour-remap (palette map) object, vtable 0x61E15C: type
+// RGE_Color_Table — the colour-remap (palette map) object, vtable 0x61E15C: type
 // +0x04, 256-entry nearest-colour table +0x08, eight saved dwords +0x0C..+0x28.
 // Ctors 0x423260 (world file), 0x423380 (text line), 0x4233E0 (blend toward a
 // tint); scalar deleting dtor 0x423360, dtor body 0x4235C0, save 0x4235F0.

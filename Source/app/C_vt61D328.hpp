@@ -1,4 +1,4 @@
-// C_vt61D328 — vtable class 0x61D328 (skeleton: Source/skeleton/app/
+// BuildAIModule — vtable class 0x61D328 (skeleton: Source/skeleton/app/
 // C_vt61D328_61D328.h holds all slots and lifted methods).
 // This TU carries the 2 byte-verified getters.
 #pragma once

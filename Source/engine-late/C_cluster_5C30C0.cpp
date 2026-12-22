@@ -26,11 +26,11 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C30C0(int a1)
     return this;
 }
 
-// 0x5C30E0..0x5C3140 — C_vt62C5A4 (the tribe score object): node type 100
+// 0x5C30E0..0x5C3140 — TRIBE_Victory_Conditions (the tribe score object): node type 100
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
 // reports state 3); other types go to the base switch 0x5D0820.
 #include "types/sim/T59C600Tech.h"
-// C_vt62C5A4 is declared in C_cluster_5C30C0.hpp.
+// TRIBE_Victory_Conditions is declared in C_cluster_5C30C0.hpp.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C30E0)
 void TRIBE_Victory_Conditions::Check_5C30E0(ScoreNode5C30C0* n)

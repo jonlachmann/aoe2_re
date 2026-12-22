@@ -1,4 +1,4 @@
-// C_vt62A70C — AI expert-family class (vtable 0x62A70C): a unit AI (base
+// TribeTowerUnitAIModule — AI expert-family class (vtable 0x62A70C): a unit AI (base
 // vtable 0x61D890, app/C_vt61D890.hpp) whose target/notify slots are overridden.
 #pragma once
 

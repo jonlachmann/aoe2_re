@@ -1,4 +1,4 @@
-// C_vt61EEA0 — vtable class 0x61EEA0. Owner header created by the S6 structure pass:
+// TRIBE_Dialog_Config — vtable class 0x61EEA0. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views.
 // The in-game "Config Dialog" (panel_ez screen, ctor 0x447E00, dtor 0x448960);
 // 0x448B70 (slot +0xC4) acts on its buttons and sliders.

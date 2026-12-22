@@ -1,4 +1,4 @@
-// C_vt625C48 — vtable class 0x625C48. Owner header created by the S6 structure pass:
+// TRIBE_Screen_MP_Save_Game — vtable class 0x625C48. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views.
 #pragma once
 

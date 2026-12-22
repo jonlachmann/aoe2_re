@@ -1887,7 +1887,7 @@ int TRIBE_Building_Object::Vt_52F700(short* a, short* b, short* c, char* d, int 
 }
 
 // 0x52F8A0 — take damage (slot +0x78): forwarded to the +0x1C4 object when
-// a6 is set; otherwise the C_vt61E328 base applies it (at least 1 hp), and a
+// a6 is set; otherwise the RGE_Combat_Object base applies it (at least 1 hp), and a
 // kill credits the attacking player a4 and this owner: kill/loss counters by
 // target class and civ, plus the target's resource value. Then the hp is
 // mirrored into the four attached objects.
@@ -2125,7 +2125,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
     return 0;
 }
 
-// 0x534580 — change owner (C_vt627844 slot +0x4C): recolour the attached
+// 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
 // sprites, leave the old owner's tables, rejoin the new owner's, refresh the
 // master copy fields and announce order 0x20B. Class 1 relays to 0x408960.
 #include "types/app/C_cluster_416ED0.h"
@@ -2478,7 +2478,7 @@ public:
 // latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
 // Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
 // W10: SymPad scan 0..65: flat (not the symbol counter).
-// 2026-12-21 wave 6 (12 -> 5): the post-loop inside_obj_20 x/y reads through `C_vt627094** pp =
+// 2026-12-21 wave 6 (12 -> 5): the post-loop inside_obj_20 x/y reads through `RGE_Static_Object** pp =
 // &inside_obj_20;` (E5's slotcombo sweep: sites 3 and 4 of 4). Left: the loop rotation above; slot pointers
 // to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
 WIP_FUNC(0x5350A0)
@@ -2866,7 +2866,7 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     return 1;
 }
 
-// 0x533170 — load (C_vt627844, called by the 0x532DE0 stream ctor): base
+// 0x533170 — load (TRIBE_Combat_Object, called by the 0x532DE0 stream ctor): base
 // load 0x4349F0, +0x4E = 0x46, then the version-gated +0x170.. state; the
 // +0x195 own-master flag reads a private type-70 (0x597A40) or type-80
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
@@ -2971,7 +2971,7 @@ T545050* TRIBE_Building_Object::Vt_533510()
     return new T545050(this);
 }
 
-// 0x533570 — save (C_vt627844 slot +0x30): base 0x434B20, then the +0x170..
+// 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
 // state; the +0x195 own-master flag saves the master, +0x6C AI saves itself.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
@@ -5825,7 +5825,7 @@ void TRIBE_Building_Object::SetType_533A80(M533A80* t)
     ((B435DF0*)this)->SetType_435DF0(t);
 }
 
-// 0x533B00 — state change (C_vt627844 slot +0x64): a dying unit of id 0x80
+// 0x533B00 — state change (TRIBE_Combat_Object slot +0x64): a dying unit of id 0x80
 // with a positive +0x44 morphs into type 0xCC; in game types without +0x29 a
 // class-1 unit is relocated (0x5350A0) instead; on death stop the +0x1B4 and
 // +0x9C sounds, zero hp, spawn the class-0x2B wonder-like death effect on
@@ -5943,7 +5943,7 @@ base:
     this->RGE_Static_Object::SetState_52AC50(state);
 }
 
-// 0x533FF0 — take damage (C_vt627844 slot +0x78): a facing (0x48CBC0
+// 0x533FF0 — take damage (TRIBE_Combat_Object slot +0x78): a facing (0x48CBC0
 // within +-1.2) defender of stance 1 takes a third less and plays its +0x1AC
 // block sound; stance 2 units with a ready AI hit a weak attacker back
 // first; then the base 0x4355E0. A kill credits the attacker a4 and this

@@ -1,4 +1,4 @@
-// C_vt62094C — bodies moved out of free_gfx.cpp by owner evidence
+// RGE_Tech — bodies moved out of free_gfx.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt62094C.hpp"

@@ -1,4 +1,4 @@
-// C_vt61E948 — vtable class 0x61E948 (0xCEC logging/device object).
+// TDebugLog — vtable class 0x61E948 (0xCEC logging/device object).
 // Bodies moved out of gfx/free_gfx.cpp by owner evidence: the constructor
 // 0x440A90 writes the literal vtable and every body below is called on the
 // same object. Raw vtbl_00 stays an int so the native layout is unchanged.

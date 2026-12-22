@@ -59,7 +59,7 @@ struct S481AA0Player {
 
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 
-// The map (same object as C_vt6213C0: tile rows at +0x8E8C).
+// The map (same object as RGE_Map: tile rows at +0x8E8C).
 
 // 0x47C210 — new map: resize to w x h (0x47C270), then paint all of it with
 // terrain `terr` for player `pl`, bracketed by the world's clock reset and

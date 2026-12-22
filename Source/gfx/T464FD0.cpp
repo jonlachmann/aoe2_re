@@ -1,4 +1,4 @@
-// T464FD0 — player profile list (app +0x1C; ctor 0x4647C0, methods
+// RGE_Game_Info — player profile list (app +0x1C; ctor 0x4647C0, methods
 // 0x464980..0x465140), moved out of free_gfx.cpp. Layout: gfx/T464FD0.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -76,8 +76,8 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
 }
 #pragma function(strcpy)
 
-// ---- T464FD0 (profile list at app +0x1C): 0x464980..0x465070 ----
-// Records are T463320 (0x140 bytes), campaign files are 0x20c-byte objects
+// ---- RGE_Game_Info (profile list at app +0x1C): 0x464980..0x465070 ----
+// Records are TPlayerProfile (0x140 bytes), campaign files are 0x20c-byte objects
 // built by 0x422460 and released by the folded 0x462F00 body.
 class T464AF0Cpn {
 public:

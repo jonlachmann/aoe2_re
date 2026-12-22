@@ -1,4 +1,4 @@
-// C_cluster_520CE0 — the sound manager (sim region 0x520CC0..0x522C50).
+// TSound_Driver — the sound manager (sim region 0x520CC0..0x522C50).
 // Authoritative declaration; every TU that touches g_6645c4+0x90 uses it.
 #pragma once
 

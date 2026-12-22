@@ -1,5 +1,5 @@
-// C_vt623920 — the minimap/terrain grid object deriving from the occupancy
-// grid C_cluster_4BF6B0 (vtable 0x623920; constructor 0x4C3A50, destructor
+// RGE_RMM_Object_Generator — the minimap/terrain grid object deriving from the occupancy
+// grid RGE_RANDOM_MAP_MODULE (vtable 0x623920; constructor 0x4C3A50, destructor
 // 0x4C3B60). The class adds the +0x38 map row, a 99-entry 0x38-byte row table
 // at +0x3C, a 99-entry 0x10-byte (x,y,id,value) table at +0x15E8, then the
 // minimap state: eight scratch dwords, the +0x1C3C paint switch, a region

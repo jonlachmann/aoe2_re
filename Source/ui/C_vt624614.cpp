@@ -24,7 +24,7 @@ extern char g_vt_624614;
 extern void* g_66451c;
 class T4D6120Reg { public: int M_4BE080(int a1, char* name); };
 struct T4D6120Font { int f0, f4, f8; };
-class T4D6120List {               // C_scr_cred, 0x1C4 bytes
+class T4D6120List {               // TRIBE_Panel_Credits, 0x1C4 bytes
 public:
     T4D6120List(void* parent, int area, int x, int y, int w, int h, int delay,
                 int step, int f0, int f4, int f8, char* text);      // 0x4D6930

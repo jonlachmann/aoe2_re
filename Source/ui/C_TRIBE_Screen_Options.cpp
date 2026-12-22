@@ -240,7 +240,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
 }
 
 
-// 0x446EA0 — C_vt61EAD8 constructor ("About Dialog"): a 580x502 frame with
+// 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
 // the parent's picture, two background text panels (+0x824/+0x828), the title,
 // the version line, the product-id block (registry "PID", circle picture
 // +0x834 when the 0x2424 string is empty), the copyright text, the logos
@@ -433,7 +433,7 @@ TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
     return this;
 }
 #ifndef MATCHED_NATIVE
-// 0x447530 — C_vt61EAD8 destructor body: drop the fifteen child panels
+// 0x447530 — TRIBE_Dialog_About destructor body: drop the fifteen child panels
 // (0x4A2120), then the screen base dtor 0x4B11A0.
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
 class B447530_4B11A0 {
@@ -512,7 +512,7 @@ int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-// 0x447E00 — C_vt61EEA0 constructor ("Config Dialog", dlg_gam): the 724x506 frame,
+// 0x447E00 — TRIBE_Dialog_Config constructor ("Config Dialog", dlg_gam): the 724x506 frame,
 // title, game speed radio group (+0x818), sound / music / scroll-speed sliders
 // (+0x84C, +0x85C, +0x86C), mouse-button radio group (+0x834), screen-size radio
 // group (+0x884, modes the display lacks disabled), hotkey group (+0x8A0), the
@@ -830,7 +830,7 @@ TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
     return this;
 }
 #ifndef MATCHED_NATIVE
-// 0x448960 — C_vt61EEA0 destructor body: drop every child panel group
+// 0x448960 — TRIBE_Dialog_Config destructor body: drop every child panel group
 // (0x4A2120), then the screen base dtor 0x4B11A0.
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
 class B448960_4B11A0 {
@@ -1088,7 +1088,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
 }
 #endif
 #ifndef MATCHED_NATIVE
-// 0x44BD30 — C_vt61F5B8 constructor ("Menu Dialog", dlg_men.sin): pick the
+// 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
 // shrunk per hidden row), Esc on the last one, focus the first, tab ring,
@@ -1235,7 +1235,7 @@ TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
     return this;
 }
 #ifndef MATCHED_NATIVE
-// 0x44C170 — C_vt61F5B8 destructor body: drop the eleven child panels at
+// 0x44C170 — TRIBE_Dialog_Menu destructor body: drop the eleven child panels at
 // +0x800 (0x4A2120), then the screen base dtor 0x4B11A0.
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
 class B44C170_4B11A0 {
@@ -2131,7 +2131,7 @@ int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
     return 1;
 }
 #include "ui/C_cluster_49F630.hpp"
-// 0x48F970 (return +0x04) is COMDAT-folded; not a C_vt61CE24 view here.
+// 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 // 0x4A1C10 is called as a thiscall member here (ecx = this, unused by it).
 struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int* shift); };

@@ -1,8 +1,8 @@
-// C_pnl_lst — pnl_lst, 73-slot vtable 0x622B50. Its ctor 0x4B5950 calls the
-// pnl_txt ctor 0x4B9F70, so the real base is C_pnl_txt; this header still
+// TListPanel — pnl_lst, 73-slot vtable 0x622B50. Its ctor 0x4B5950 calls the
+// pnl_txt ctor 0x4B9F70, so the real base is TTextPanel; this header still
 // mixes pnl_txt/pnl_edit-region methods with field views that disagree with
-// C_pnl_txt at +0x158/+0x160, so it derives straight from the panel base
-// C_vt621F6C (slots 0..60, fields to +0xF8) and declares slots 61..72 itself.
+// TTextPanel at +0x158/+0x160, so it derives straight from the panel base
+// TPanel (slots 0..60, fields to +0xF8) and declares slots 61..72 itself.
 #pragma once
 
 #include "Function.hpp"
@@ -127,7 +127,7 @@ public:
                   int a14, int a15, int a16, int a17);
     int Tick_4B5AB0();
     void SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    enum { kMoved_SetDisplay_4B3760_0, kMoved_SetDisplay_4B3760_1, kMoved_SetDisplay_4B3760_2, kMoved_SetDisplay_4B3760_3, kMoved_SetDisplay_4B3760_4, kMoved_SetDisplay_4B3760_5, kMoved_SetDisplay_4B3760_6 };   // keeps the C1 name count (rename.py: SetDisplay_4B3760 moved to C_pnl_edit)
+    enum { kMoved_SetDisplay_4B3760_0, kMoved_SetDisplay_4B3760_1, kMoved_SetDisplay_4B3760_2, kMoved_SetDisplay_4B3760_3, kMoved_SetDisplay_4B3760_4, kMoved_SetDisplay_4B3760_5, kMoved_SetDisplay_4B3760_6 };   // keeps the C1 name count (rename.py: SetDisplay_4B3760 moved to TEditPanel)
     int M_4B5BA0(int a2, int a3, int a4, int a5);
     int Wheel_4B5B60(int a1, int a2, int a3);
     int LeftDown_4B5C10(int a2, int a3, int a4, int a5);

@@ -1,4 +1,4 @@
-// C_cluster_5C30C0 — cluster anchored at 0x5C30C0 (sim region).
+// RGE_Victory_Conditions — cluster anchored at 0x5C30C0 (sim region).
 // This TU carries the single byte-verified initializer (method 0x5D0370).
 // vtbl_0 stores the vtable constant; owner_c is kept as a pointer field.
 #pragma once
@@ -170,7 +170,7 @@ public:
     RGE_Victory_Conditions* Init_5C30C0(int a1);
 };
 
-// C_vt62C5A4 — the tribe score object (vtable 0x62C5A4, ctors 0x5C3090 /
+// TRIBE_Victory_Conditions — the tribe score object (vtable 0x62C5A4, ctors 0x5C3090 /
 // 0x5C30C0): adds node type 100 "research a tech" (bodies in
 // engine-late/C_cluster_5C30C0.cpp).
 // vtable 0x62C5A4 (was C_vt62C5A4)

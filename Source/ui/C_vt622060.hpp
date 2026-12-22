@@ -1,9 +1,9 @@
-// C_vt622060 — panel_ez, the RGE "easy panel" screen base: vtable 0x622060,
+// TEasy_Panel — panel_ez, the RGE "easy panel" screen base: vtable 0x622060,
 // 87 slots (ctor 0x4A2370 calls the panel-base ctor 0x4A00E0;
 // see C_vt622060_4A2370 in ui/C_vt621F6C.hpp). Derives from the panel base
-// C_vt621F6C (slots 0..60, fields to +0xF8, base methods 0x4A0xxx..0x4A22xx);
+// TPanel (slots 0..60, fields to +0xF8, base methods 0x4A0xxx..0x4A22xx);
 // this class adds the panel_ez slots from 61, the fields from +0xF8 and the
-// 0x4A23E0..0x4A6570 methods. The game screens (C_TRIBE_Screen_Options and
+// 0x4A23E0..0x4A6570 methods. The game screens (TRIBE_Screen_Options and
 // the other 87/89/93-slot panel_ez vtables) derive from it.
 #pragma once
 

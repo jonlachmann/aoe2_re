@@ -1,6 +1,6 @@
-// C_vt623B20 — vtable 0x623B20 (2 slots: 0x4C25F0 shared scalar dtor that thunks
+// RGE_RMM_Terrain_Generator — vtable 0x623B20 (2 slots: 0x4C25F0 shared scalar dtor that thunks
 // to the base dtor 0x4BF2A0, 0x4CAE60). Derives from the 0x4BF5F0..0x4BF840 node
-// grid (C_cluster_4BF6B0); the vptr is the grid's field_00. The constructor copies
+// grid (RGE_RANDOM_MAP_MODULE); the vptr is the grid's field_00. The constructor copies
 // a 0x5CF-dword block (0x173C bytes) from +0x38, so the whole +0x38..+0x1774
 // region is opaque payload; a dword at +0x1774 follows it (class size 0x1778).
 #pragma once

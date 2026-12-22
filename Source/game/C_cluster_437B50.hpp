@@ -1,4 +1,4 @@
-// C_cluster_437B50 — DirectPlay session list (0x4B58C bytes): a count at +0
+// TSessionList — DirectPlay session list (0x4B58C bytes): a count at +0
 // and 501 0x268-byte session records filled by the EnumSessions callback
 // 0x438080 -> Add_437D90. Constructor 0x437B50 also caches the comm object
 // (g_665378), its IDirectPlay4 (g_66537C) and its two GUIDs (+0x12DC ->

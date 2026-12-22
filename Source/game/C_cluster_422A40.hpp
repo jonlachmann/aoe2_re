@@ -1,4 +1,4 @@
-// C_cluster_422A40 — the chat log object: the S422D50 arrays (player flags
+// TChatLog — the chat log object: the S422D50 arrays (player flags
 // +0x04/+0x2C, the 51-line ring +0x54), ring wrap +0x120, ring index +0x124
 // and the on-screen chat object +0x128 (0x58A780 family). Owner header created
 // by the S6 structure pass; S7 folded the per-function views of

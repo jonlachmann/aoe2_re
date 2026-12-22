@@ -1,4 +1,4 @@
-// C_vt61CD2C — vtable class 0x61CD2C (skeleton: Source/skeleton/app/
+// RGE_Action_Move_To — vtable class 0x61CD2C (skeleton: Source/skeleton/app/
 // C_vt61CD2C_61CD2C.h holds all slots). Move-to action: ctor 0x4073F0
 // (Source/app/free_app.cpp, Sc4073F0), 0x44 bytes.
 #pragma once
@@ -84,7 +84,7 @@ public:
     void Arrive_407570(int a);   // slot body (the slot is the base's)
     void SetState_4075D0(int s);   // slot body (the slot is the base's)
     char Update_407650();
-    int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
+    int M_4079B0();               // body: RGE_Action_Object::M_4079B0 (same object)
 
     float range_40;              // +0x40
     RGE_Action_Move_To* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)

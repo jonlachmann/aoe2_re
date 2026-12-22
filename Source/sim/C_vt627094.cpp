@@ -1747,7 +1747,7 @@ static inline int PickGfx_52A460(int cur, RGE_Master_Static_Object* from, RGE_Ma
 // (`mov eax,edx`) as PickGfx's `from`; u before the store (9), a `from = u`
 // copy (9), inline if-chain (9), master_08 passed directly (5): no hit.
 // 2026-12-21 wave 6 (5 -> MATCH): the wave-4 slot-pointer copy lever: `from` read through
-// `C_vt621200** pu = &master_08;` (`*pu`) while the index reads master_08 directly; C2 then loads the
+// `RGE_Master_Static_Object** pu = &master_08;` (`*pu`) while the index reads master_08 directly; C2 then loads the
 // master once into edx and copies it (`mov eax,edx`) for PickGfx like the original.
 MATCH_FUNC(0x52A460)
 void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)

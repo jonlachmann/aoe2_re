@@ -1,5 +1,5 @@
 // S579640 — 239-entry bounded dword table at +0x1A8 (body 0x579640 in
-// sim/C_vt629C5C.cpp; C_vt6299CC's T579640 forwards to it natively).
+// sim/C_vt629C5C.cpp; TribeMainDecisionAIModule's T579640 forwards to it natively).
 #pragma once
 
 class S579640 {

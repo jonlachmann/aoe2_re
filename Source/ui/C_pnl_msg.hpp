@@ -1,5 +1,5 @@
-// C_pnl_msg — pnl_msg panel (vtable 0x622C74, 62 slots): the panel base
-// C_vt621F6C plus its own fields from +0xF8. Ctor 0x4B6890 and dtor body
+// TMessagePanel — pnl_msg panel (vtable 0x622C74, 62 slots): the panel base
+// TPanel plus its own fields from +0xF8. Ctor 0x4B6890 and dtor body
 // 0x4B69C0 stay on address-named ctor/dtor classes in ui/C_pnl_msg.cpp.
 #pragma once
 

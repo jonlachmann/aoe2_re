@@ -1,4 +1,4 @@
-// C_vt61E8A0 — bodies moved out of free_game.cpp by owner evidence
+// RGE_Command — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_vt61E8A0.hpp"
@@ -55,7 +55,7 @@ void RGE_Command::Dtor_43A3F0()
         sub_5F90B0(last_08);
 }
 
-// 0x43A410 — set the comm object pointer (+0x25C0, C_vt61E8A0::comm_25c0).
+// 0x43A410 — set the comm object pointer (+0x25C0, RGE_Command::comm_25c0).
 #include "game/T43A410.hpp"
 MATCH_FUNC(0x43A410)
 void T43A410::SetComm_43A410(int v)

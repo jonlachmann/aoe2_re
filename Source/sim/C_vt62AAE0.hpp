@@ -1,4 +1,4 @@
-// C_vt62AAE0 — vtable class 0x62AAE0 (skeleton: Source/skeleton/sim/
+// TRIBE_Command — vtable class 0x62AAE0 (skeleton: Source/skeleton/sim/
 // C_vt62AAE0_62AAE0.h): the TRIBE command object (base command 0x43Dxxx:
 // submit(buf, size, player) 0x43D4A0; +0x04 the game world). 0x58AAA0
 // dispatches received packets (0x58AD40 executes kind 0x64); the
@@ -9,7 +9,7 @@
 #include "Function.hpp"
 #include "guest_ptr.hpp"
 
-// The tribe player as seen from the commands (C_vt62B5A0).
+// The tribe player as seen from the commands (TRIBE_Player).
 class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
 #include "sim/C_vt627428.hpp"   // folded: Unit584F20, T62AAE0Obj, Vt533FF0, T62AAE0XGObj
 // +0x220 order pending

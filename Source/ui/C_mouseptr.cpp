@@ -5,7 +5,7 @@
 // the object).
 #include "ui/S48B3C0.hpp"   // T48B3C0Source / S48B3C0
 
-// 0x48B530 reset helper (body below on this C_mouseptr view).
+// 0x48B530 reset helper (body below on this TMousePointer view).
 
 extern int g_66db7c;
 

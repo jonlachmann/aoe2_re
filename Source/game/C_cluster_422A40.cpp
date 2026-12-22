@@ -1,4 +1,4 @@
-// C_cluster_422A40 — bodies moved out of free_game.cpp by owner evidence
+// TChatLog — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
 #include "C_cluster_422A40.hpp"

@@ -1,5 +1,5 @@
-// C_vt623BA8 — the derived RMS script parser (vtable 0x623BA8, ctor 0x4CBD40
-// over the 0x4C5540 C_vt6239A8 base). Overrides slot +0x00 (dtor 0x4CBD60),
+// TRIBE_RMM_Script_Module — the derived RMS script parser (vtable 0x623BA8, ctor 0x4CBD40
+// over the 0x4C5540 RGE_RMM_Script_Module base). Overrides slot +0x00 (dtor 0x4CBD60),
 // +0x08 (player-land placement 0x4CBFC0), +0x0C (command setup 0x4CBD90, which
 // adds the game-setting #defines) and +0x18 (terrain generation 0x4CC4F0).
 #pragma once

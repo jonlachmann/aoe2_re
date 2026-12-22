@@ -1,4 +1,4 @@
-// C_vt62CEE8 — the diam_map-derived minimap with vtable 0x62CEE8 (70 slots:
+// TRIBE_Diamond_Map — the diam_map-derived minimap with vtable 0x62CEE8 (70 slots:
 // panel base 0..60, RGE diam_map 61..66, own 67..69; base init 0x443970 not
 // modelled as a base class here). Owner header created by the S6 structure
 // pass; S7 folded the TU-local view V62CEE8 (input slots 28..69) into it.

@@ -1,4 +1,4 @@
-// S47FE40 — the game map's (C_vt6213C0) load-from-file body 0x47FE40, the
+// S47FE40 — the game map's (RGE_Map) load-from-file body 0x47FE40, the
 // first function of its TU (see the note on the function).
 #include "C_vt6213C0.hpp"
 #include "ui/C_vt6213C0.hpp"

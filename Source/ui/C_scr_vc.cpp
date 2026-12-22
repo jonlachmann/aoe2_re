@@ -1,4 +1,4 @@
-// C_scr_vc — the scr_vc panel_ez screen, vtable 0x626B28 (87 slots). Deleting
+// TRIBE_Dialog_Mission — the scr_vc panel_ez screen, vtable 0x626B28 (87 slots). Deleting
 // dtor 0x51E500 (slot 0) runs the dtor body 0x51E520.
 #include "Function.hpp"
 #include "ui/C_scr_vc.hpp"

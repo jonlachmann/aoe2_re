@@ -4379,7 +4379,7 @@ done:
 // callee-saved register (`mov ebp,[fed4]; add eax,ebp`) where ours folds
 // `add eax,[mem]`. Operand-order swaps and an inline per-age helper: no change.
 // 2026-12-21 MATCH (84 -> 0): per-row locals in the age loop (`int* ag = feec;` and the two text
-// tables as `C_pnl_txt* (*t0)[2] = txt_1c80;` / t1 = txt_1ca8, set inside the loop body) keep
+// tables as `TTextPanel* (*t0)[2] = txt_1c80;` / t1 = txt_1ca8, set inside the loop body) keep
 // `this` out of the induction variables, so VC6 indexes [esi+ebx*4+0xeec] / [esi+ebx*8+0x1c80]
 // without strength reduction like the original (84 -> 31); then the legend/button rows read the
 // scroll offsets through a `self = this` pointer (fee4/fee8 get the other value-number hash, so

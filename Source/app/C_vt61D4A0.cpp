@@ -1,4 +1,4 @@
-// C_vt61D4A0 — "Emotional AI" module (0x40D370..0x40D690).
+// EmotionalAIModule — "Emotional AI" module (0x40D370..0x40D690).
 #include "C_vt61D4A0.hpp"
 #include "matched_mem.h"
 #include <string.h>

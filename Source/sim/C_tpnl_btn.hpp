@@ -1,4 +1,4 @@
-// C_tpnl_btn — recovered panel-button class (vtable 0x62B970, 63 slots). The
+// TRIBE_Panel_Button — recovered panel-button class (vtable 0x62B970, 63 slots). The
 // declarations preserve every vtable offset so slot calls in the body stay
 // byte-exact. Fields begin after the implicit vtable pointer.
 #pragma once

@@ -1,4 +1,4 @@
-// S438120 — the 0x1168-byte object the comm handler (C_global_66451C, 0x425750)
+// TCommSpeedControl — the 0x1168-byte object the comm handler (TCommunications_Handler, 0x425750)
 // news into +0x15F8. Constructor 0x438120; dword setter 0x438620 (+0x118).
 #pragma once
 

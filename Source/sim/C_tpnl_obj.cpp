@@ -1,4 +1,4 @@
-// C_tpnl_obj bodies, moved out of sim/free_sim.cpp (cycle 54).
+// TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
 #include "matched_mem.h"
 
@@ -639,7 +639,7 @@ TRIBE_Panel_Object* TRIBE_Panel_Object::D_5A7780(int flags)
 // through `O5AADObj*& ur = f854; u = ur;` fixes the whole phase except that one
 // load (reload instead of the eax copy). Catalog size 1809 is short: the body
 // runs to 0x5AB48D (aliases 0x5AB421/0x5AB483 are its tail).
-// 0x5A7870 — C_tpnl_obj slot: select the player object at +0x850, then
+// 0x5A7870 — TRIBE_Panel_Object slot: select the player object at +0x850, then
 // delegate to SetObj_5A78A0 with that player's current unit (or 0).
 MATCH_FUNC(0x5A7870)
 void TRIBE_Panel_Object::M_5A7870(O5AADPlr* p)
@@ -2342,7 +2342,7 @@ void TRIBE_Panel_Object::Refresh_5AB490()
 #endif
 }
 
-// 0x5AB7C0 — C_tpnl_obj slot +0x94: only in game modes 4/6/7, probe the
+// 0x5AB7C0 — TRIBE_Panel_Object slot +0x94: only in game modes 4/6/7, probe the
 // records for (a1,a2); a hit stores it at +0x82C, redraws, plays the sound at
 // the game's +0x1D8 sound array entry 1, captures the mouse and returns 1.
 MATCH_FUNC(0x5AB7C0)
@@ -2368,7 +2368,7 @@ int TRIBE_Panel_Object::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-// 0x5ABD60 — C_tpnl_obj: drop the selected +0x82C record when its +0x148
+// 0x5ABD60 — TRIBE_Panel_Object: drop the selected +0x82C record when its +0x148
 // table byte has been cleared, then detach from the panel system.
 MATCH_FUNC(0x5ABD60)
 void TRIBE_Panel_Object::M_5ABD60()
@@ -2381,7 +2381,7 @@ void TRIBE_Panel_Object::M_5ABD60()
     Hook_4A1CD0();
 }
 
-// 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
+// 0x5ABD90 — TRIBE_Panel_Object: scan the 0x29 +0x120 records backwards for the
 // first flagged rect containing (a1,a2); return its index, else -1.
 MATCH_FUNC(0x5ABD90)
 int TRIBE_Panel_Object::HitRecord_5ABD90(int a1, int a2)
@@ -2402,7 +2402,7 @@ int TRIBE_Panel_Object::HitRecord_5ABD90(int a1, int a2)
     return -1;
 }
 
-// 0x5AB860 — C_tpnl_obj: probe the records for (a1,a2); when the found index
+// 0x5AB860 — TRIBE_Panel_Object: probe the records for (a1,a2); when the found index
 // differs from the tracked +0x82C one, redraw via slot +0x20 and store the
 // "found current" flag at +0x830.
 MATCH_FUNC(0x5AB860)
@@ -2417,7 +2417,7 @@ int TRIBE_Panel_Object::Hover_5AB860(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-// 0x5AB8B0 — C_tpnl_obj slot +0x98 (mouse up): release the capture; in game
+// 0x5AB8B0 — TRIBE_Panel_Object slot +0x98 (mouse up): release the capture; in game
 // modes 4/6/7 act on the pressed +0x82C record when the press is still on it
 // (+0x830): -3 orders the shown object (+0x854) at the record's target
 // (kind 3..6 by a3/a4), -2 selects the record's object (a4: every other
@@ -2531,7 +2531,7 @@ int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-// 0x5ABB40 — C_tpnl_obj: fill record idx (rect, shape/frame, the +0x18..+0x24
+// 0x5ABB40 — TRIBE_Panel_Object: fill record idx (rect, shape/frame, the +0x18..+0x24
 // values, active) and draw its button: the frame shape (+0x114, pressed frame
 // 0x25 while the press +0x82C/+0x830 is on it) at the bottom-right corner and
 // top-left, then the icon `shape` frame `frame` (in player's palette),
@@ -2568,7 +2568,7 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
     shape->Draw_51EFF0(render_area_20, x_0c + d + p + x, y_10 + d + p + y, frame, 0);
 }
 
-// 0x5ABEA0 — C_tpnl_obj: hit selector over the +0x120 records. Two fixed
+// 0x5ABEA0 — TRIBE_Panel_Object: hit selector over the +0x120 records. Two fixed
 // rects around the screen produce 0xA424/0xA425 (+1000 when a3); a found
 // record returns its +0x18 value (+1000 when a3) and writes +0x1C to *a4;
 // otherwise a +0x834 row scan returns the matching +0x838 row.
@@ -2644,7 +2644,7 @@ int TRIBE_Panel_Object::M_5ABEA0(int a1, int a2, int a3, int* a4)
     return 0;
 }
 
-// 0x5ABE20 — C_tpnl_obj slot: when the +/- selection slot +0xCC accepts
+// 0x5ABE20 — TRIBE_Panel_Object slot: when the +/- selection slot +0xCC accepts
 // (a1,a2), publish the game's +0xB48 help value at *a5, run the record
 // selector, and write its raw/masked results to *a6/*a3, then copy *a7 to
 // *a4 and clear *a8. (W10: the last copy goes to *a4, an int*, not *a5: that

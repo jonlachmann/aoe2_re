@@ -1,4 +1,4 @@
-// T5E2CF0Obj1E4 — the world +0x1E4 formation planner (C_vt62D238::obj_1e4).
+// T5E2CF0Obj1E4 — the world +0x1E4 formation planner (RGE_Game_World::obj_1e4).
 // A 1-byte object with no data: `new` + ctor 0x43FAB0 (the folded "return
 // this" body) in the world ctor, empty dtor 0x4378C0 in 0x5E2CF0. Methods:
 // slot planning around a target 0x43FAC0 and around another group 0x4400F0

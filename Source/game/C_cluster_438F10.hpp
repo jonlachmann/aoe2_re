@@ -1,4 +1,4 @@
-// C_cluster_438F10 — game-side cluster (anchor 0x438F10).
+// TSavedGameList — game-side cluster (anchor 0x438F10).
 #pragma once
 
 #include "Function.hpp"

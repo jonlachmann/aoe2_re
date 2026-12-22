@@ -1,5 +1,5 @@
-// C_vt61DF78 — vtable class 0x61DF78 ("basegame" application object; global
-// 0x6645C4). Authoritative declaration: the TRIBE game object C_vt62C1E0
+// RGE_Base_Game — vtable class 0x61DF78 ("basegame" application object; global
+// 0x6645C4). Authoritative declaration: the TRIBE game object TRIBE_Game
 // (sim/C_vt62C1E0.hpp) derives from it. All 87 vtable slots are listed in
 // order (+0x000..+0x158); placeholder names stay where no view gives a
 // signature. Several slots also have a non-virtual alias (SetGameMode_41BC00,

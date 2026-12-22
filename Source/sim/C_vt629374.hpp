@@ -1,4 +1,4 @@
-// C_vt629374 — vtable class 0x629374. Owner header created by the S6 structure pass:
+// TRIBE_Action_Transform — vtable class 0x629374. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

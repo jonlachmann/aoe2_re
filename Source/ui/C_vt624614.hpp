@@ -1,6 +1,6 @@
-// C_vt624614 — the "Credits Screen" (vtable 0x624614, 87 slots,
+// TRIBE_Screen_Credits — the "Credits Screen" (vtable 0x624614, 87 slots,
 // panel_ez-derived; ctor 0x4D6120, dtor 0x4D63F0, deleting dtor 0x4D63D0 in
-// ui/free_ui.cpp). Hosts the scrolling credits list (C_scr_cred, +0x7E4) read
+// ui/free_ui.cpp). Hosts the scrolling credits list (TRIBE_Panel_Credits, +0x7E4) read
 // from data\list.cr, three background pictures (+0xC00) and the credits music
 // stream (+0xC24). Fields are added at their offsets as bodies match.
 #pragma once
@@ -11,7 +11,7 @@ class TRIBE_Screen_Credits : public TEasy_Panel {
 public:
     TRIBE_Screen_Credits();                 // 0x4D6120
     char pad_484[0x7e4 - 0x484];
-    TPanel* credits_7e4;        // +0x7E4 credits list (C_scr_cred)
+    TPanel* credits_7e4;        // +0x7E4 credits list (TRIBE_Panel_Credits)
     int field_7e8;                // +0x7E8
     int field_7ec;                // +0x7EC
     int field_7f0;                // +0x7F0

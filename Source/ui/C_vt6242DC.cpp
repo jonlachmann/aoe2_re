@@ -146,8 +146,8 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
 #endif
 
 // The campaign file built by 0x4D4A30: a real ctor/dtor pair over the
-// C_cluster_422460 object so `new` gets its EH state (the original allocates
-// 0x20C bytes, 4 less than the C_cluster_422460 declaration).
+// TCampaignFile object so `new` gets its EH state (the original allocates
+// 0x20C bytes, 4 less than the TCampaignFile declaration).
 class T4D4A30Cpn {
 public:
     char pad_00[0x20c];

@@ -1,4 +1,4 @@
-// T51E7F0Entry — the 0x1C-byte SLP shape object (RGE "TShape"): ctor body
+// TShape — the 0x1C-byte SLP shape object (RGE "TShape"): ctor body
 // 0x51E7F0, in-memory ctor 0x51E9E0, release 0x51EAE0, hit test 0x51EC30 with
 // the SLP pixel classifier 0x51ECE0, and draw 0x51EFF0. Moved out of
 // sim/free_sim.cpp; the 0x51EB90 frame rect moved in from ui/free_ui.cpp.
@@ -485,7 +485,7 @@ extern TSpan51F* g_7407c0;            // pair list
 extern int g_7407c4;                  // pair count
 extern int g_7407c8;                  // pair capacity
 extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
-// The recorder entry points are T51E7F0Entry thiscall members that never use
+// The recorder entry points are TShape thiscall members that never use
 // `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 
 // 0x51F3D0 — build frame index's span cache: decode each SLP row's commands

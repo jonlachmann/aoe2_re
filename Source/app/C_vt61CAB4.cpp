@@ -70,7 +70,7 @@ void RGE_Action_List::Load_4057F0(int fd)
 
 // sub_405860 (VA 0x405860) - member: walks the list at +8 and calls virtual
 // slot 0x10 on each node's object at +0.
-// (The unit's action list C_vt61CAB4; C_vt61CE24.hpp calls it through its
+// (The unit's action list RGE_Action_List; C_vt61CE24.hpp calls it through its
 // T4058C0Target view, which binds to this mangled name.)
 struct N405860 {
     char* obj_0;

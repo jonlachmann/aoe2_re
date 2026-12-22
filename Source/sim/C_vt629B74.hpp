@@ -1,5 +1,5 @@
-// C_vt629B74 — vtable class 0x629B74: "Strategy AI" module (id 0x3F0, base
-// 0x411980 / vtable 0x61D6C8), embedded at AI player (C_vt6299CC) +0x3818.
+// TribeStrategyAIModule — vtable class 0x629B74: "Strategy AI" module (id 0x3F0, base
+// 0x411980 / vtable 0x61D6C8), embedded at AI player (TribeMainDecisionAIModule) +0x3818.
 // Owns the strategic-number table (C_vt629B70) at +0x368 and loads the
 // player's .per script through the world rule engine (+0x72C, context +0x730).
 #pragma once

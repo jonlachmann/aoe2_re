@@ -1,6 +1,6 @@
-// C_diam_map_rge — RGE base of the isometric diamond minimap (vtable 0x61E9CC,
+// RGE_Diamond_Map — RGE base of the isometric diamond minimap (vtable 0x61E9CC,
 // 67 slots; diam_map::draw* at 0x444370..0x444D30, see docs/symbol_map.md).
-// Derives from the panel base C_vt621F6C; slots 61..66 and fields from +0xF8
+// Derives from the panel base TPanel; slots 61..66 and fields from +0xF8
 // are its own. The diamond is described by a per-screen-row span table
 // (+0x12c) and per-diagonal line parameters (+0x130).
 #include "Function.hpp"
@@ -554,7 +554,7 @@ void RGE_Diamond_Map::DrawExploredTiles_444740()
 
 // Minimap view of a world object (unit): owner player, master record,
 // position and minimap colours.
-// local view kept: the unit class C_vt61CE24 models +0x0C/+0xC0 differently.
+// local view kept: the unit class RGE_Action_Object models +0x0C/+0xC0 differently.
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 class DiamMapObj {

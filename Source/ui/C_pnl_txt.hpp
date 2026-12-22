@@ -1,6 +1,6 @@
-// C_pnl_txt — pnl_txt, 73-slot vtable 0x623318, 0x1A8 bytes (ctor 0x4B9F70
+// TTextPanel — pnl_txt, 73-slot vtable 0x623318, 0x1A8 bytes (ctor 0x4B9F70
 // calls the panel-base ctor 0x4A0270). Derives from the panel base
-// C_vt621F6C; slots from 61 and fields from +0xF8 are pnl_txt's own.
+// TPanel; slots from 61 and fields from +0xF8 are pnl_txt's own.
 // pnl_lst (0x4B5950) and pnl_inp (0x4B4570) ctors call 0x4B9F70, so they are
 // pnl_txt subclasses (their headers still mix edit/txt views; see there).
 #pragma once
@@ -23,7 +23,7 @@ public:
     virtual void slot_68(int v);                 // +0x110 (0x4B4600)
     virtual void DrawRow_114(int dc, int a2, short row, int flag);   // +0x114 draw row (0x4BC750)
     virtual void InsertLine_118();
-    virtual unsigned char* GetLineText_11C(int);   // slot +0x11C (line text; C_pnl_lst/C_pnl_inp spell it so)
+    virtual unsigned char* GetLineText_11C(int);   // slot +0x11C (line text; TListPanel/C_pnl_inp spell it so)
     virtual void ClearLines_120();
 
     int lines_f8;                 // +0xF8
@@ -107,7 +107,7 @@ public:
     void M_4BBA20(int v);         // 0x4BBA20 (body in ui/C_pnl_txt.cpp, S4BBA00)
     // bodies in ui/C_pnl_inp.cpp:
     void SetScrollbar_4BA530(class S5C07A0* src, int a2);   // 0x4BA530 bind the +0x148 value source
-    void MeasureRow_4BCBC0(int dc, short a2, short a3, void* a4, int a5, int a6);   // 0x4BCBC0 (body on C_pnl_inp, same signature)
+    void MeasureRow_4BCBC0(int dc, short a2, short a3, void* a4, int a5, int a6);   // 0x4BCBC0 (body on TInputPanel, same signature)
     void M_4BD680(int v);         // 0x4BD680 set +0x178, redraw
     int GetTextRect_4BD6A0(int a1);         // 0x4BD6A0 draw through the +0x20 area's DC
 };

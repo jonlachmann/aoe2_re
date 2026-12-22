@@ -1,5 +1,5 @@
 // S62AExpert — VC6 views shared by the AI expert-family unit AIs 0x586A00..
-// (C_vt62A298, C_vt62A37C, ...; base app/C_vt61D890.hpp): notify record, the
+// (TribeTradeUnitAIModule, TribeTransportShipUnitAIModule, ...; base app/C_vt61D890.hpp): notify record, the
 // unit at +0x04, its master type and player. The real unit/player views
 // (S413Obj/S413Player) are TU-local to app/C_vt61D890.cpp, so these stay views.
 #pragma once

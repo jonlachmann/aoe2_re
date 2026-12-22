@@ -1,4 +1,4 @@
-// C_vt625008 — vtable class 0x625008. Owner header created by the S6 structure pass:
+// TRIBE_Screen_Load_Saved_Game — vtable class 0x625008. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

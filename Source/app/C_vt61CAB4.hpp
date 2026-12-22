@@ -1,4 +1,4 @@
-// C_vt61CAB4 — vtable class 0x61CAB4 (skeleton: Source/skeleton/app/
+// RGE_Action_List — vtable class 0x61CAB4 (skeleton: Source/skeleton/app/
 // C_vt61CAB4_61CAB4.h holds all slots and lifted methods).
 // This TU carries the 2 byte-verified methods. 0x4061C0 walks a linked list at
 // +0x08 and dispatches slot +0x40 on each node object.

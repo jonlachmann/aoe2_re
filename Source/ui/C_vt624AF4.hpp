@@ -1,4 +1,4 @@
-// C_vt624AF4 — vtable class 0x624AF4. Owner header created by the S6 structure pass:
+// TRIBE_Screen_Campaign_Game — vtable class 0x624AF4. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

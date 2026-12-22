@@ -1,7 +1,7 @@
 // TDrawArea — the RGE draw area (a 0x208-byte surface object: a GDI DIB or a
 // DirectDraw surface plus its row-pointer table and clip rect). Methods are
 // defined in Source/gfx/draw_area.cpp (0x45F8E0..0x462250). This is the
-// authoritative layout: union of the draw_area.cpp, C_mouseptr, C_tpnl_btn and
+// authoritative layout: union of the draw_area.cpp, TMousePointer, TRIBE_Panel_Button and
 // view::draw (ViewDrawArea) views.
 #pragma once
 

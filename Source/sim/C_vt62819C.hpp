@@ -1,4 +1,4 @@
-// C_vt62819C — vtable class 0x62819C. Owner header created by the S6 structure pass:
+// TRIBE_Action_Build — vtable class 0x62819C. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // base: the unit action (0x61D2C0 layout, sim/TActionView.hpp); code 0x65.
 #pragma once

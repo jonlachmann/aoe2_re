@@ -9,7 +9,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x587300 — C_vt62A460 constructor: 13-entry type table.
+// 0x587300 — TribeFishingShipUnitAIModule constructor: 13-entry type table.
 MATCH_FUNC(0x587300)
 C_vt62A460_587300::C_vt62A460_587300(int a, int b) : C_cluster_411D20(a, b)
 {

@@ -1,4 +1,4 @@
-// C_vt62A7F0 — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
+// TribeSiegeWeaponUnitAIModule — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
 #include "C_vt62A7F0.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
@@ -31,7 +31,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x588CF0 — C_vt62A7F0 constructor: 39-entry type table, 1 s period; mode
+// 0x588CF0 — TribeSiegeWeaponUnitAIModule constructor: 39-entry type table, 1 s period; mode
 // 1 except for the 0x48F970 player and classes 0x36/0x33, types 0x117/0x21E.
 MATCH_FUNC(0x588CF0)
 C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(RGE_Action_Object* a, int b) : C_cluster_411D20((int)a, b)

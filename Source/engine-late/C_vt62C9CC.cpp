@@ -1758,7 +1758,7 @@ char TRIBE_World::Start_5CC840(int a1, int a2)
 #endif
 }
 
-// 0x5CC990 — C_vt62C9CC slot +0xDC (world update): score-timer victory for
+// 0x5CC990 — TRIBE_World slot +0xDC (world update): score-timer victory for
 // game type 2, then per-team relic/wonder countdowns (+0x204 / +0x208), then
 // the base world update 0x5E68E0.
 struct Fg5CCScore {

@@ -1,4 +1,4 @@
-// C_vt6288B8 — 24-slot unit action (vtable 0x6288B8) on the RGE action base
+// TRIBE_Action_Hunt — 24-slot unit action (vtable 0x6288B8) on the RGE action base
 // (0x409xxx slots; +0x08 unit, +0x0C state, +0x10 target, +0x20..+0x28 goal,
 // +0x34 sub-action list, slot +0x5C set state).
 #pragma once
@@ -85,6 +85,6 @@ public:
     int M_544960();
     void SetTarget_544AB0(RGE_Action_Object* t);
     void Collect_544AE0(class T544AE0Unit* u, T544AE0Unit* origin);
-    int Value_547F20();           // 0x547F20 (C_vt628D40 helper)
+    int Value_547F20();           // 0x547F20 (TRIBE_Action_Off_Map_Trade helper)
     void SetState_543560(unsigned char s);
 };

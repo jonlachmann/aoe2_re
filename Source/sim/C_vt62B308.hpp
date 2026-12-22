@@ -1,4 +1,4 @@
-// C_vt62B308 — vtable class 0x62B308 (skeleton: Source/skeleton/sim/
+// TRIBE_Map — vtable class 0x62B308 (skeleton: Source/skeleton/sim/
 // C_vt62B308_62B308.h). This TU carries two thunks: the 5-byte tail-jump into
 // 0x47BED0 (0x5995C0), and the 11-byte vtable store plus tail-jump into
 // 0x47BC70 (0x5995B0). Targets are placeholders until their class TUs carry

@@ -1,8 +1,8 @@
-// T462C10 — campaign progress record (0x11C bytes, no vtable): campaign
+// TCampaignProgress — campaign progress record (0x11C bytes, no vtable): campaign
 // file name, selected scenario (+0x100), scenario count (+0x104) with one
 // state byte per scenario (+0x108: 0 locked, 2 next, 1 done), the unlocked
 // cursor (+0x10C) and the bound campaign file (+0x110). Owned in the
-// items_10c table of a T463320 player profile. Methods 0x462C10..0x463300.
+// items_10c table of a TPlayerProfile player profile. Methods 0x462C10..0x463300.
 #pragma once
 
 #include "Function.hpp"

@@ -1,4 +1,4 @@
-// C_lobby_433550 — class; layout promoted from the TU-local view C_lobby_433550
+// TLobbyHandler — class; layout promoted from the TU-local view TLobbyHandler
 // (game/C_lobby_433550.cpp) by the S6 structure pass.
 #pragma once
 

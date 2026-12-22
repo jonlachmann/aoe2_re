@@ -1,6 +1,6 @@
-// C_vt621028 — vtable class 0x621028: the type-60 (missile) master object record
+// RGE_Master_Missile_Object — vtable class 0x621028: the type-60 (missile) master object record
 // (formerly the TU-local view TMasterMissileObj in ui/C_cluster_473C10.cpp). Base =
-// type 50 (C_vt620E50). Ctors: copy 0x476B30, load 0x476BB0, text-read 0x476C20,
+// type 50 (RGE_Master_Combat_Object). Ctors: copy 0x476B30, load 0x476BB0, text-read 0x476C20,
 // table-load 0x476CA0 (views in the cluster TU); size 0x178 (0x477040).
 #pragma once
 

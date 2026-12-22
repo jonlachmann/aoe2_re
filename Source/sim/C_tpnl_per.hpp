@@ -1,4 +1,4 @@
-// C_tpnl_per — recovered period-panel class (skeleton: Source/skeleton/sim/
+// TRIBE_Panel_Percent — recovered period-panel class (skeleton: Source/skeleton/sim/
 // C_tpnl_per_<vtable>.h). This TU carries the 5-byte tail-jump thunk into the
 // thiscall target at 0x4A03B0. The target is a placeholder until its class TU
 // carries the body.
@@ -8,7 +8,7 @@
 #include "ui/T4A03B0.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-// Progress-bar panel: a C_vt621F6C panel with the percentage at +0xF8 and
+// Progress-bar panel: a TPanel panel with the percentage at +0xF8 and
 // the full bar width at +0xFC (0x5AC0F0 stores it).
 // engine: tpnl_per ("tpnl_per::draw" in 0x5AC230)
 // vtable 0x62BD70 (was C_tpnl_per)

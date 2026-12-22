@@ -16,7 +16,7 @@ public:
 // 0x40E8D0 — rule-system constructor (vtable 0x61D4E4): rule-table base
 // 0x40D830(a1..a4), the global name table (+0x34, 0x52C6B0(0x3F5)) and the
 // rule header (+0x44, 0x411900) as members, a4 per-context table slots
-// (+0x3C), then the parser state of C_cluster_40F0C0 cleared.
+// (+0x3C), then the parser state of TAIRuleEngine cleared.
 #include <string.h>
 class B40E8D0 {
 public:

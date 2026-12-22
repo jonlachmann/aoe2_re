@@ -1,4 +1,4 @@
-// C_vt621200 (was S4781E0) — type-10 master record, vtable 0x621200 (the generated types/ui/C_vt621200.h duplicate is gone)
+// RGE_Master_Static_Object (was S4781E0) — type-10 master record, vtable 0x621200 (the generated types/ui/C_vt621200.h duplicate is gone)
 #pragma once
 #include "ui/S4781E0Entry.hpp"
 #include "guest_ptr.hpp"
@@ -7,7 +7,7 @@ class RGE_Sprite;   // sprite (graphic) record, sim/C_cluster_525610.hpp
 class RGE_Sound;   // sound record, ui/C_cluster_51FB60.hpp
 
 // Type-10 master object record (vtable 0x621200), size 0xC4: base of the DAT
-// unit-type chain 10 -> 20 (C_vt620D6C) -> 25/30 -> 40 -> 50 -> 60 -> 70 -> 80.
+// unit-type chain 10 -> 20 (RGE_Master_Animated_Object) -> 25/30 -> 40 -> 50 -> 60 -> 70 -> 80.
 // engine: RGE_Master_Static_Object. Field names follow the DAT load order
 // (0x4781E0) with genieutils' unit attribute names; pointer fields are GPTR
 // (4 bytes natively too).

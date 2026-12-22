@@ -1,4 +1,4 @@
-// C_cluster_45DF20 — cluster anchored at 0x45DF20 (gfx region).
+// TDrawSystem — cluster anchored at 0x45DF20 (gfx region).
 // This TU carries the 6-byte global function-pointer thunk at 0x5ECE5C. The
 // target pointer lives in runtime data at 0x61C014.
 #pragma once
@@ -206,7 +206,7 @@ public:
     void SetPalette_45F5C0(void* a1);   // moved from C_cluster_45F5C0 (rename.py)
 };
 
-// 0x45EDE0 view of the display device (same object as C_cluster_45DF20: +0x2C width, +0x30 height, +0x3C/+0x3D modes).
+// 0x45EDE0 view of the display device (same object as TDrawSystem: +0x2C width, +0x30 height, +0x3C/+0x3D modes).
 #include "gfx/T45EDE0Sub.hpp"
 class S45EDE0 {
 public:

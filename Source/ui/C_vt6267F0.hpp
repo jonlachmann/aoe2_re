@@ -1,11 +1,11 @@
-// C_vt6267F0 — the "Select Scenario Screen" (vtable 0x6267F0, 87 slots,
+// TRIBE_Screen_Select_Scenario — the "Select Scenario Screen" (vtable 0x6267F0, 87 slots,
 // panel_ez-derived; deleting dtor 0x51C770, dtor 0x51C810). A scenario list
 // (+0x800, filled from "<dir>*.scn" by 0x51CD10), OK / cancel / help buttons
 // (+0x838/+0x83C/+0x840) and a drop-down (+0x84C). When it was opened from
 // the "MP Setup Screen" (+0x834) the choice is reported back there.
 #pragma once
 #include "ui/C_vt622060.hpp"
-#include "ui/C_vt6258F8.hpp"       // C_vt622744 drop-down list
+#include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
 #include "ui/C_pnl_lst.hpp"
 
 // vtable 0x6267F0 (was C_vt6267F0)

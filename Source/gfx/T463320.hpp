@@ -1,9 +1,9 @@
-// T463320 — player profile record (0x140 bytes, no vtable): name, selected
-// progress record (+0x100), the count_108/items_10c table of T462C10
+// TPlayerProfile — player profile record (0x140 bytes, no vtable): name, selected
+// progress record (+0x100), the count_108/items_10c table of TCampaignProgress
 // campaign progress records, the shared campaign file table (+0x114, count
 // +0x110), and the two 0x84-byte game-setup slot blocks (+0x134/+0x138).
 // Ctors 0x463320 (load from fd) / 0x463AC0 (new), methods up to 0x464720.
-// Owned in the items_8 table of T464FD0 (the profile list at app +0x1C).
+// Owned in the items_8 table of RGE_Game_Info (the profile list at app +0x1C).
 #pragma once
 
 #include "Function.hpp"
@@ -43,7 +43,7 @@ public:
     int count_108;              // +0x108
     TCampaignProgress** items_10c;        // +0x10c
     int campaign_count_110;              // +0x110 campaign file count
-    int campaigns_114;              // +0x114 campaign file table (C_cluster_422460**)
+    int campaigns_114;              // +0x114 campaign file table (TCampaignFile**)
     int profile_id_118;              // +0x118 profile id
     int field_11c;              // +0x11c
     int field_120;              // +0x120

@@ -4,7 +4,7 @@
 
 #pragma intrinsic(memset)
 
-// The global object at 0x66FA50 is a C_vt6222D4 instance (0x4A8240 writes its
+// The global object at 0x66FA50 is a RGE_Path_Finder instance (0x4A8240 writes its
 // vtable pointer 0x6222D4 and its own fields). 0x4A76E0 constructs it with five
 // constant arguments.
 MATCH_FUNC(0x4A76E0)

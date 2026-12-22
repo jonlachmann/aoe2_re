@@ -1,11 +1,11 @@
-// C_TribePopUpHelp — vtable class 0x620274 (gfx anchor, ui method). This TU
+// TribePopUpHelp — vtable class 0x620274 (gfx anchor, ui method). This TU
 // carries the byte-verified toggle (0x4A1E20): outer slot +0x20 and the +0xD0
 // slot of the subobject at +0x3C. Fields +0x3C and +0x78 are proven there.
 #pragma once
 
 #include "Function.hpp"
 
-// Subobject at [C_TribePopUpHelp+0x3C]. It dispatches one argument through
+// Subobject at [TribePopUpHelp+0x3C]. It dispatches one argument through
 // slot +0xD0 (index 52), so a 52-slot base precedes the used slot.
 class T4A1E20SubBase {
 public:

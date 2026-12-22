@@ -1,6 +1,6 @@
-// C_pnl_btn — pnl_btn, 63-slot vtable 0x6224E4 (0x622838 for the 0x4B2C00
+// TButtonPanel — pnl_btn, 63-slot vtable 0x6224E4 (0x622838 for the 0x4B2C00
 // subclass), 0x2D4 bytes. The ctor 0x4AF0E0 calls the panel-base ctor
-// 0x4A0270: derives from C_vt621F6C (slots 0..60, fields to +0xF8); slots 61/62
+// 0x4A0270: derives from TPanel (slots 0..60, fields to +0xF8); slots 61/62
 // and the fields from +0xF8 are pnl_btn's own. Overrides of base slots are
 // plain address-named members (slot 3: 0x4AF9D0, slot 12: 0x4AFAC0).
 #pragma once
@@ -64,7 +64,7 @@ public:
 
     void SetPosition_4AF9D0(int a, int b, int c, int d); // slot 3 override
     void SetFont_4AF7D0(int a1, int a2, int a3);
-    int SetTextId_4AF720(short state, int stringId);   // 0x4AF720 (body named C_pnl_pic::SetTextId_4AF720)
+    int SetTextId_4AF720(short state, int stringId);   // 0x4AF720 (body named TPicturePanel::SetTextId_4AF720)
     void SetMultiState_4AF490(short n);       // entry count
     void SetNotifyIds_4AF4B0(short index, int a2, int a3);
     int SetText_4AF510(short index, char* text);
@@ -106,7 +106,7 @@ public:
     void ReleaseSound_4B0EE0();
     int RightDblClick_5C6880(int a, int b, int c, int d);
     int HandleInput_4B0AE0(int a1, int a2, int a3, int a4);
-    int HitTest_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named C_pnl_inp::HitTest_4B0BA0)
+    int HitTest_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named TInputPanel::HitTest_4B0BA0)
     TButtonPanel* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
     TButtonPanel* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor
     void SetBevel_4AF930(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);

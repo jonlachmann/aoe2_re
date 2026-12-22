@@ -1,4 +1,4 @@
-// C_vt620F40 — vtable class 0x620F40. type-25 master object record (formerly the
+// RGE_Master_Doppelganger_Object — vtable class 0x620F40. type-25 master object record (formerly the
 // TU-local view TMasterDoppObj in ui/C_cluster_473C10.cpp): the type-20 record with
 // byte +0x6d forced to 3.
 #pragma once

@@ -10,7 +10,7 @@ public:
     virtual void vslot_00();
 };
 
-// 0x584C90 — C_vt62A0C0 constructor: 37-entry type table.
+// 0x584C90 — TribeCivilianUnitAIModule constructor: 37-entry type table.
 MATCH_FUNC(0x584C90)
 C_vt62A0C0_584C90::C_vt62A0C0_584C90(int a, int b) : C_cluster_411D20(a, b)
 {
@@ -490,7 +490,7 @@ RGE_Task* RGE_Task::Init_589AF0(short id)
 // 0x589B70 — read the record from the cached file fd field by field (0x4BE980),
 // then six short ids resolved through tab_a (+0x34..+0x40) and tab_b
 // (+0x44, +0x48); id -1 gives null. The record has no vtable: it is the
-// 0x4C-byte entry next to C_vt62A0C0 (ctor 0x589AF0), not that class.
+// 0x4C-byte entry next to TribeCivilianUnitAIModule (ctor 0x589AF0), not that class.
 MATCH_FUNC(0x589B70)
 void RGE_Task::Load_589B70(int fd, void** tab_a, void** tab_b)
 {

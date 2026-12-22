@@ -351,9 +351,9 @@ void S4A2100::SetE8_4A21B0(int a, int b)
     help_page_ec = b;
 }
 
-// 0x4B9F70 — C_pnl_txt constructor. Call the base ctor at 0x4A0270 (installing
+// 0x4B9F70 — TTextPanel constructor. Call the base ctor at 0x4A0270 (installing
 // the 0x621F6C base vtable), zero the +0xF8..+0x1A4 extension in the observed
-// order, then install the C_pnl_txt vtable 0x623318 at +0 and set +0xF2 = 1.
+// order, then install the TTextPanel vtable 0x623318 at +0 and set +0xF2 = 1.
 MATCH_FUNC(0x4B9F70)
 C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 {
@@ -1317,7 +1317,7 @@ int S4AGetBulk::Get_4A3D30()
 // 0x4A55F0 — eight-argument virtual dispatch at slot 0x13C: reject a zero
 // result, otherwise push the +0x40 subobject's first dword and one into
 // a2's 0x4BA530 method and report success. S4A55F0: call-only view for slot
-// +0x13C (local view kept: C_vt622060 declares slots up to +0x134 only).
+// +0x13C (local view kept: TEasy_Panel declares slots up to +0x134 only).
 class S4A55F0 {
 public:
     virtual void Vt_00();
@@ -1713,7 +1713,7 @@ void TEasy_Panel::M_4A66F0(S4BBA00* a1)
     a1->M_4BBA60(2);
 }
 
-// 0x4A6730 — slot +0x154: create the 0x27C-byte TRIBE screen (C_vt62C064)
+// 0x4A6730 — slot +0x154: create the 0x27C-byte TRIBE screen (TRIBE_Panel_Timeline)
 // on `parent`'s draw area with four colour records from the game object
 // (index 13 when negative), then enter it through 0x5B0530. A failed
 // allocation/setup flags this panel's +0xDC.

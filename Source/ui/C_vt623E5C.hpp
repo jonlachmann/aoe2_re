@@ -1,4 +1,4 @@
-// C_vt623E5C — vtable class 0x623E5C. Owner header created by the S6 structure pass:
+// RGE_Scenario — vtable class 0x623E5C. Owner header created by the S6 structure pass:
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once

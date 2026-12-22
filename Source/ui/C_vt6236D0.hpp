@@ -1,5 +1,5 @@
-// C_vt6236D0 — vtable-0x6236D0 raster object deriving from the grid
-// C_cluster_4BF6B0 (width/height/tiles/pools/rows at +0x10..0x34). The
+// RGE_RMM_Cliff_Generator — vtable-0x6236D0 raster object deriving from the grid
+// RGE_RANDOM_MAP_MODULE (width/height/tiles/pools/rows at +0x10..0x34). The
 // constructor copies a 0x4C4-byte snapshot from +0x38 through +0x4FB: a
 // start/range pair, then a 99-entry table of 3-int source triples, then the
 // entry count at +0x4F8. The head node for 4BF700/4BF890 sits at +0x4FC.

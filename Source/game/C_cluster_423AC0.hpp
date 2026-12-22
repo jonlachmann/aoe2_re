@@ -1,4 +1,4 @@
-// C_cluster_423AC0 — the command log / replay recorder (comm handler +0x1610):
+// TCommandLog — the command log / replay recorder (comm handler +0x1610):
 // typed records (0 sync, 1 command, 2 turn, 3) with a sequence byte, written
 // while recording (+0x00) and read back on playback (+0x04, "Replaying Started").
 // This TU carries the
@@ -53,7 +53,7 @@ public:
     int StartRecord_424110(char* name);
 };
 
-// 0x423A70 ctor view of the same 0x54C object as C_cluster_423AC0 (callers in app/C_vt61DF78.cpp and game/free_game.cpp use this name).
+// 0x423A70 ctor view of the same 0x54C object as TCommandLog (callers in app/C_vt61DF78.cpp and game/free_game.cpp use this name).
 class S423A70 {
 public:
     int recording_0;

@@ -1,4 +1,4 @@
-// C_vt61C524 — vtable class 0x61C524 (skeleton: Source/skeleton/app/
+// RGE_Action_Attack — vtable class 0x61C524 (skeleton: Source/skeleton/app/
 // C_vt61C524_61C524.h holds all slots and lifted methods).
 // This TU carries the 4 byte-verified methods. Slot +0x5C needs 23 placeholders
 // before it; they occupy the implicit vptr so field_04 stays at +0x04.
@@ -83,7 +83,7 @@ struct E_409BD0;
 // vtable 0x61C524 (was C_vt61C524)
 class RGE_Action_Attack : public RGE_Action {
 public:
-    // Overrides of base-action slots (declared virtual in C_vt61D2C0).
+    // Overrides of base-action slots (declared virtual in RGE_Action).
     virtual void M_401500(char a1);   // override (slot +0x1C)
     virtual char Update_401930();   // override (slot +0x28)
     virtual void SetTarget_402960(RGE_Static_Object* a1);   // override (slot +0x54)

@@ -88,7 +88,7 @@ public:
     void Flare_5C53E0(float x, float y);
     void Waypoint_5C5440(float x, float y);
     void ClearMarks_5E2850();
-    void Flash_5D3AA0(int id, int ms, int kind, int clear);   // C_view
+    void Flash_5D3AA0(int id, int ms, int kind, int clear);   // RGE_View
     void ClearMarkers_5C5500();
     void Preview_5D5210();
     char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out, int any);
@@ -100,7 +100,7 @@ public:
     void Snap_5E2690(G62C7CCPick* p);
     int Ghost_5C7220(int tx, int ty, class G68A0Type* t, int frame);
     void Wall_5C6BF0();
-    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);   // C_view
+    int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int a5);   // RGE_View
     int Slot37_5DF7F0(int a, int b, int c, int d);
     int Slot40_5DFF50(int a, int b, int c, int d);
     int Slot45_5E0C90(int a, int b, int c, int d);
