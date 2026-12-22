@@ -1979,6 +1979,8 @@ void TRIBE_Building_Object::SaveFacing_52F300()
 // `if (0) { zero: ...; goto back; }` after it lays out the same as the else).
 // W10: nested ifs with two `frac = 0` else arms (13), an inline helper with an
 // early `return 0` (43): no.
+// 2026-12-22 wave 7: `float frac = 0.0f;` with no else (the zero store is not sunk into the else
+// edge: 5), the init after SelectRemove (7), a function-scope t, braces/`0` literal/unsigned test: 3.
 WIP_FUNC(0x52F320)
 void TRIBE_Building_Object::Cancel_52F320()
 {
@@ -2757,6 +2759,8 @@ float TRIBE_Building_Object::TravelFactor_531400(TRIBE_Building_Object* a1)
 // 2026-12-20: the original lays out [f8ecd call+ret][0x80 test][change call+ret][store] with
 // the store falling into the exit shared with the first return; goto store/change orderings,
 // `? :` condition, explicit returns: 17 (or 21); if/else arms with three calls: 16 (other layout).
+// 2026-12-22 wave 7: `else if (e || v != 0x80) store; return; else change`, `goto change` with the
+// call after the store, if/else arms with the store in the else: all 17 (C1 normalises them).
 WIP_FUNC(0x531470)
 void TRIBE_Building_Object::M_531470(char terrain)
 {

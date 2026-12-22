@@ -132,6 +132,11 @@ extern int g_772220;
 // Then the width read of the first x1 clamp through an inline accessor fixes the row-loop head (4 -> 2;
 // accx/sitegreedy: every other width/height/elev site neutral or worse). Left: the reload order before the
 // Smooth call (orig x0 esi, x1 edi, this ebx, y0 ebp; ours y0 second).
+// 2026-12-22 wave 7: sched.sh puts the four reloads in one window at equal priority (20) in IL order
+// x0, y0, x1, this (symbol order); the original's x0, x1, this, y0 is our ralog colour order, so its
+// reloads look like split pieces made in colour order. SymPad 0..70 flat; whatif forcing of any of
+// the four ranges (even at its own priority) gives 200+; y declared at function scope, `int y = y0;`
+// before the loop, `!= 0` spellings of the do-while test, the 11 sweep tools: no change (2).
 static inline int Wd47E0D0(RGE_Map* p) { return p->width; }
 
 #endif
@@ -1352,6 +1357,11 @@ bool RGE_Map::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1
 // out of pass 0); guided_search --prio (37 compiles): no move.
 // 2026-12-21 wave 4: prioscan `_np$=-3` is a MATCH (np 1 = alloc +14, copy +16, live-through -35, final store +6).
 // Block-local names in the copy loop (n/oe/ev/op/pv/z), a d = np alias, np2 for the final store, accessors: all 8.
+// 2026-12-22 wave 7 (declmove): `int nx = 0;` moved down to `M6213Ext e;` (or the capExt test) gives 5: the
+// grow loop then matches (x is split, np borrows edi as in the original; prio.sh: blk0 N 7 -> 6, the e block
+// N 11 -> 12), but the nx store then sits there instead of with ny/cnt at the top and `(ny + nx) * 2` adds
+// into nx's register: a statement-order change, not taken. Same lever wanted without moving the store:
+// a chained/combined init (8..15), a capExt local (8, 11), named e-field temps (fold, 8): no.
 WIP_FUNC(0x47CDF0)
 int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {

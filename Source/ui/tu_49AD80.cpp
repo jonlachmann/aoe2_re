@@ -127,6 +127,9 @@ void T49AD80List::Free_49ADC0()
 // int& accessor, data[count++] and a 4-byte struct copy.
 // W7: intrinsic memcpy(&data[count], &v, 4), placement new, an inline
 // St(int*, int) / St(void*, void*) helper, a float copy: same 11 lines.
+// 2026-12-22 wave 7: v as a by-value 4-byte struct stored through a struct array, a struct with
+// operator=(int) / Set(int), Put(int*, int) / Put(int*, int*) inline helpers, `*(data + count) = v`,
+// `int* p = data + count; *p = v;`: all 6 (same 11 lines).
 WIP_FUNC(0x49ADD0)
 void T49AD80List::Add_49ADD0(int v)
 {
