@@ -6951,7 +6951,7 @@
     "address": "0x423360",
     "name": "sub_423360",
     "state": "matched",
-    "file": "Source/game/C_vt61E15C.cpp"
+    "file": "Source/game/rge_color_table.cpp"
    }
   ],
   "extra_methods": [
@@ -6959,7 +6959,7 @@
     "address": "0x4235C0",
     "name": "sub_4235C0",
     "state": "matched",
-    "file": "Source/game/C_vt61E15C.cpp",
+    "file": "Source/game/rge_color_table.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]

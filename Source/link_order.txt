@@ -47,7 +47,7 @@ TU039  41B020-41B760  medium  Source/app/rge_active_animated_sprite.cpp  [inferr
 TU040  41B760-422460  low     Source/app/C_vt61DF78.cpp(172), Source/sim/C_vt62C1E0.cpp(25), Source/app/C_cluster_41F470.cpp(2), Source/app/C_cluster_48B300_member_1E8.cpp(2), Source/game/C_cluster_421880.cpp(2), Source/game/C_cluster_421430.cpp(1), Source/game/C_cluster_421820.cpp(1)  [current]
 TU041  422460-422980  low     Source/game/tcampaignfile.cpp  [inferred: 7 of 7 functions are TCampaignFile]
 TU042  422980-423260  low     Source/game/C_cluster_422A40.cpp(15), Source/game/C_vt61E15C.cpp(2)  [current]
-TU043  423260-423670  low     Source/game/C_vt61E15C.cpp(6)  [current]
+TU043  423260-423670  low     Source/game/rge_color_table.cpp  [inferred: core vt:0x61E15C RGE_Color_Table]
 TU044  423670-423A70  low     Source/game/C_cluster_423670.cpp(9), Source/ui/C_TRIBE_Screen_Options.cpp(1)  [current]
 TU045  423A70-425490  low     Source/game/C_cluster_423AC0.cpp(20), Source/game/C_cluster_424BC0.cpp(3)  [current]
 TU046  425490-433550  low     Source/game/C_global_66451C.cpp(195), Source/game/C_cluster_42AEE0.cpp(8), Source/game/C_cluster_42A9F0.cpp(2), Source/game/C_global_669558.cpp(2), Source/game/C_cluster_4328E0.cpp(1), Source/game/free_game.cpp(1)  [current]

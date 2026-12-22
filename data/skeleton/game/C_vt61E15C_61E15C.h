@@ -9,6 +9,6 @@
 
 class C_vt61E15C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_423360 [matched] — Source/game/C_vt61E15C.cpp
-    void method_000();  // sub_4235C0 [matched]: same object, connected by this-edge call sites — Source/game/C_vt61E15C.cpp
+    virtual void slot_000();  // slot +0x000: sub_423360 [matched] — Source/game/rge_color_table.cpp
+    void method_000();  // sub_4235C0 [matched]: same object, connected by this-edge call sites — Source/game/rge_color_table.cpp
 };

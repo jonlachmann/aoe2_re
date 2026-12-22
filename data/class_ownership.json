@@ -893,9 +893,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_vt61E15C.cpp",
+   "primary_file": "Source/game/rge_color_table.cpp",
    "owner_files": {
-    "Source/game/C_vt61E15C.cpp": 2
+    "Source/game/rge_color_table.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

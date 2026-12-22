@@ -14683,7 +14683,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x423360",
@@ -14699,7 +14699,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x423380",
@@ -14713,7 +14713,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x4233E0",
@@ -14727,7 +14727,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x4235C0",
@@ -14741,7 +14741,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x4235F0",
@@ -14755,7 +14755,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E15C.cpp"
+  "file": "Source/game/rge_color_table.cpp"
  },
  {
   "address": "0x423670",

@@ -2325,7 +2325,9 @@
    "0x4233E0",
    "0x4235C0",
    "0x4235F0"
-  ]
+  ],
+  "path": "Source/game/rge_color_table.cpp",
+  "path_name": "inferred: core vt:0x61E15C RGE_Color_Table"
  },
  "TU044": {
   "kind": "game",
