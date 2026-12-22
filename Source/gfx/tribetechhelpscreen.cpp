@@ -4274,6 +4274,9 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 #ifndef MATCHED_NATIVE
 // 2026-12-21 (wave 4, 14): h through int* / an inline accessor / a self pointer, f284 through a slot
 // pointer: no change (the load still folds into the post-test sub).
+// wave 7 2026-12-22 (parked 14 -> 10): x before y, then x0 un-named (pairx). Left: the original loads h
+// (+0xE64) into ebp before y, so the f284 load CSE gets no register and y re-reads [f284]; ours CSEs
+// f284 into ebp for the entry test and y and loads h after the clip test. x/y/h orders: 10..23, h first: 37+.
 WIP_FUNC(0x459310)
 void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
 {
@@ -4286,11 +4289,10 @@ void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
         w = fe54;
     else
         w = fe54;
-    int x0 = fee4 + fdc0;
+    int x = (fee4 + fdc0) + cell.f280;
     int y = fee8 + fdc4 + cell.f284;
     int h = fe64;
-    int x = x0 + cell.f280;
-    if (x0 + w + cell.f280 < 0 || x >= width_14)
+    if ((fee4 + fdc0) + w + cell.f280 < 0 || x >= width_14)
         return;
     h -= 2;
     TextOutA(render_area_20->DC_38, x + 2, y + h + 0x21, cell.line1_104, strlen(cell.line1_104));
