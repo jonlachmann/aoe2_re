@@ -222,22 +222,6 @@ extern float g_620b10;
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
-class T48D550Map {
-public:
-    int Mark_49BCA0(RGE_Action_Object* u, char v);
-    int Color_49C070(void* p);                          // 0x48D580
-    void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
-    void Set_49C2F0(unsigned char on, float v);         // 0x48D580
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     void** hits, int max, int p9, int p10, int p11);
-    char pad_00[8];
-    int w_08;                     // +0x08 map width
-    int h_0c;                     // +0x0C map height
-    char pad_10[0x1c - 0x10];
-    unsigned int** rows_1c;       // +0x1C per-tile visibility bits
-    char pad_20[0x1b8 - 0x20];
-    class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
-};
 
 extern int g_66dfd4;
 extern int g_66e3f4;
@@ -254,25 +238,6 @@ extern int g_66dfcc;
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
-// Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
-class T48D8D0Pts {
-public:
-    T48D8D0Pts(int id);           // 0x4A6E60
-    ~T48D8D0Pts();                // 0x4A6ED0
-    void Len_4A70C0();            // 0x4A70C0 computes +0x18
-    Vector3 GetAt_4A6EE0(int i);
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    char pad_10[0x18 - 0x10];
-    float len_18;                 // +0x18
-    char pad_1c[0x34 - 0x1c];
-};
-class T48D8D0Obst {
-public:
-    void Set_494A80(int a1, int* ids, int n, int c);
-    int Find_496480(float x0, float y0, float r, float x1, float y1, int id, float a2, int c,
-                    T48D8D0Pts* pts, int z0, int a10, int z1, int z2, int one);
-};
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_66dfc0;
 

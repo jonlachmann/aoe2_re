@@ -281,7 +281,6 @@ public:
 
 // The game object (TRIBE_Game) as these executors use it.
 #include "ui/C_scr_game.hpp"   // folded: T62AAE0XMap
-class T62AAE0XView { public: void AddPing_5C3260(T62AAE0XObj* o, int a); };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the

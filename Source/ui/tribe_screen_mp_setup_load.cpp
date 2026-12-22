@@ -49,13 +49,7 @@ public:
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"
 #include "sim/C_cluster_520CE0.hpp"
-class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-
-class Td4f37c0 {
-public:
-    void Other_4f37c0();
-};
 
 // 0x4F37C0 — destructor: release the eight +0xDBC controls (0x4A2120), then
 // the setup-screen base dtor 0x4F6080 (shadow base for the compiler-emitted

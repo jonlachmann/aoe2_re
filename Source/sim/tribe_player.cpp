@@ -686,9 +686,7 @@ struct T5A2800Obj {
     T5A2800Obj* inner_1C4;        // +0x1C4
 };
 
-
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
-
 
 extern int g_75FC50;
 extern int g_75FC54;
@@ -926,7 +924,6 @@ int Fact_556650(int player, int x);
     return r; }
 
 struct EJ_Slot553 { char pad_00[0x14]; int f14; };
-struct EJ_Obj554 { char pad_00[8]; unsigned f8; };
 #include "sim/S538660.hpp"   // folded: EJ_Tbl554
 int Fact_553E50(int player, int op, int x);
 int Fact_554040(int player, int op, int x);
@@ -1108,7 +1105,6 @@ extern int g_ej_740f58[512];
 struct EJ_Type55A010;
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
-
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;

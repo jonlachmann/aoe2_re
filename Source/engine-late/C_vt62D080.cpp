@@ -83,27 +83,7 @@ struct E5E2Obj {
     E5E2Obj* ref_1c4;             // +0x1C4
     E5E2Obj* sub_1c8[4];          // +0x1C8
 };
-class E5E2Mgr {
-public:
-    void Remove_5246F0(E5E2Obj* o);
-    E5E2Obj* Make_524690(int id, int a2, int a3, int a4, int a5, char flags, int a7);
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: E5E2Table, T5E10World
-struct E5E2Entry {                // 0x14 bytes
-    int type_0;                   // +0x00
-    int f4;                       // +0x04
-    int f8;                       // +0x08
-    int fc;                       // +0x0C
-    int f10;                      // +0x10
-};
-struct E5E2Pick {                 // 0x14 bytes (0x5E1A50)
-    float x;                      // +0x00
-    float y;                      // +0x04
-    short sx;                     // +0x08
-    short sy;                     // +0x0A
-    E5E2Obj* obj;                 // +0x0C
-    int f10;                      // +0x10
-};
 class E5E2Player {
 public:
 #define E5E2V(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); \
@@ -172,30 +152,6 @@ public:
 #undef E5E2V
     virtual void oc0();
     virtual void Notify_c4(void* from, int code, E5E2Obj* o, int a4);  // +0xC4
-};
-class E5DF_Panel {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void SetRedraw(int a);
-    virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12();
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36();
-    virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40();
-    virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
-    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
-    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
-    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
-    virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
-    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
-    virtual void Slot77();                                       // +0x134
 };
 
 // The dead `(elapsed = 0, 1)` in the scrolling-flag test keeps `elapsed = now -
@@ -277,19 +233,6 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
 
 // 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
 // objects (0x5E2850), then the RGE_View base destructor 0x5D2230.
-#ifndef MATCHED_NATIVE
-class V5DEFD0_Base {
-public:
-    virtual void v0();
-    ~V5DEFD0_Base();
-};
-class S5DEF00_5DEFD0 : public V5DEFD0_Base {
-public:
-    virtual void v0();
-    ~S5DEF00_5DEFD0();
-    void ClearMarks_5E2850();
-};
-#endif
 
 // 0x5DF370 — main game view slot 77 (+0x134): arrow-key scrolling. In game
 // modes 4..7 with our window foreground and the +0x78 flag set: on screen 0x12
@@ -298,33 +241,7 @@ public:
 // time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
 // the mouse. Redraws this view and +0x8B0 when anything moved.
 #ifndef MATCHED_NATIVE
-class E5DF_KObj {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-    virtual float Move(float x, float y, int a3);                // +0x38
-    char pad_04[0x38 - 4];
-    float x;                      // +0x38
-    float y;                      // +0x3C
-};
 #include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
-class E5DF_KView : public E5DF_Panel {
-public:
-    char pad_04[0x20 - 4];
-    E5DF_Area* area;              // +0x20
-    char pad_24[0x78 - 0x24];
-    int f78;                      // +0x78
-    char pad_7c[0x10c - 0x7c];
-    C_cluster_4AD860* world;           // +0x10C
-    char pad_110[0x8b0 - 0x110];
-    E5DF_Panel* f8b0;             // +0x8B0
-    char pad_8b4[0x8c4 - 0x8b4];
-    unsigned long last_8c4;       // +0x8C4
-    int scrolling_8c8;            // +0x8C8
-    int KeyScroll_5DF370();
-};
 #endif
 
 // Main game view (0x62D080) input/mouse slot overrides. One local view: slots
@@ -346,20 +263,8 @@ public:
 // capture the mouse.
 #ifndef MATCHED_NATIVE
 struct T5DF7Kind { char pad_00[0x10]; short w10; char pad_12[4]; short w16; };
-struct T5DF7Owner { char pad_00[0x9c]; short w9c; };
-struct T5DF7Sel {
-    char pad_00[0x424];
-    short a_424;
-    short b_426;
-    unsigned char c_428;
-    void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
-};
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
-class T5DF7Unit {
-public:
-    void Box_52AD70(short* x0, short* y0, short* x1, short* y1);
-};
 class T5DF7Ctl {
 public:
     virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
@@ -367,7 +272,6 @@ public:
     virtual void c8(); virtual void c9();
     virtual void Prep_28(float* x, float* y, void* table, int flag);  // +0x28
 };
-struct tagPOINT_5DF7 { long x, y; };
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
@@ -408,8 +312,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // (0x61c2b8); fixed declaration and both calls (also the matched 0x5E0C90 in
 // this TU, whose original also calls GetKeyState). Immediate flags +0xb and
 // +0xb080706 are junk decoded from the switch jump table after 0xbb8.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
 // +0x16C set cancel (slot +0x104); release the capture; on screen 0x14 run
@@ -417,8 +319,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // 1/2): with config +0x8E0 == 2 on screen 0 select (slot +0x120, Alt) or,
 // with `shift`, move the player view to the picked point and drop marker
 // 0xB92; screen 0x15 resets the box; else clear the markers / selection.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5E1070 — slot 71 (+0x11C): click at (x, y) on the map. Picks the map
 // point (0x5E1A50 mode 0x28), clamps it and runs the selected player's
@@ -494,13 +394,6 @@ public:
     char pad_04[0x74 - 4];
     T5E10Ctl** ctls_74;           // +0x74
 };
-struct T5E10Sel {
-    char pad_00[0x424];
-    short a_424;
-    short b_426;
-    unsigned char c_428;
-    void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
-};
 // Inline world getter: loads the id into edx ahead of the world (orig order).
 static inline RGE_Game_World* W_5E1070() { return g_game_6645c4->world_41C; }
 static inline unsigned char Level_5E1070(T5E10Unit* u)
@@ -556,16 +449,6 @@ extern int g_772244;              // last click y
 extern unsigned long g_77223c;    // last click time
 #endif
 
-// 0x5E1F30 — base of slot +0x130: the object under (x, y) that the actor (or
-// the selection's masters, or `kind`) can act on with action `act` (-1 = any).
-// Hits from slot +0x114 are copied with kind-0xF hits first; each live hit is
-// scored (slot +0xF8) by every master's +0xF8 task list (0x04 find, 0x08 ok),
-// falling back to the player's like masters; `score_only` skips the tasks.
-// Returns the best-scoring object; *out = its task's ok flag.
-// Shape notes: the hits are copied as 20-byte blocks (the original copies 5
-// dwords per 12-byte entry), score/flag clearing is one plain loop (VC6 makes
-// it two rep stosd), and the like-master scan is a while(1) on the shared `i`.
-struct E5E1Hit20 { int d[5]; };
 struct E5E1Task { char pad_00[6]; short act_6; };
 struct E5E1Tasks {
     virtual void v00();

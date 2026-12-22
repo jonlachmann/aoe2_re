@@ -617,59 +617,6 @@ public:
 class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-class Td4f37c0 {
-public:
-    void Other_4f37c0();
-};
-
-// 0x4F37C0 — destructor: release the eight +0xDBC controls (0x4A2120), then
-// the setup-screen base dtor 0x4F6080 (shadow base for the compiler-emitted
-// vptr store and EH frame).
-class SdBase4F37C0 {             // local view kept: real base dtor (0x4F6080) for the EH frame
-public:
-    virtual void Vt_00();
-    ~SdBase4F37C0();
-    char pad_04[0xda4 - 4];
-};
-class C_vt6256F8_4F37C0 : public SdBase4F37C0 {
-public:
-    int f_da4;                    // +0xDA4
-    char pad_da8[0xdbc - 0xda8];
-    void* f_dbc[8];               // +0xDBC
-    virtual void Vt_00();
-    ~C_vt6256F8_4F37C0();
-    void Destroy_4A2120(void* slot);
-};
-
-// 0x4F3460 — constructor: setup-screen base ctor 0x4F4920, then eight hidden
-// "hourglas.slp" pictures down the player column (+0xDBC), blank the eight
-// +0x840 player name texts, and with a game name load it (0x4F3560).
-class SdBase4F3460 {             // local view kept: real base ctor (0x4F4920) / dtor (0x4F6080) for the EH frame
-public:
-    virtual void Vt_00();
-    SdBase4F3460();
-    ~SdBase4F3460();
-    char pad_04[0x840 - 4];
-    T4F6850Text* name_840[8];     // +0x840
-    char pad_860[0xda4 - 0x860];
-};
-class TPic4F3460 : public T4F6850Ctl {   // local view kept: real ctor 0x4B7F20 for the new-expression EH state
-public:
-    TPic4F3460();
-    int M_4B8040(int a1, void* parent, int x, int y, int w, int h, char* file,
-                 int id, int a9, int a10);
-    char pad_04[0x244 - 4];
-};
-class C_vt6256F8_4F3460 : public SdBase4F3460 {
-public:
-    int f_da4;                    // +0xDA4
-    char pad_da8[0xdbc - 0xda8];
-    TPic4F3460* f_dbc[8];         // +0xDBC
-    virtual void Vt_00();
-    C_vt6256F8_4F3460(char* game);
-    void Load_4F3560(char* game);
-};
-
 // 0x4F3560 — load saved game `game` into the +0xDDC header, take over our
 // name, player number and checksum, copy our civ/colour/team into the
 // screen and the game object and the controls, blank the name labels,
@@ -692,12 +639,6 @@ typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 
 #include "ui/C_cluster_49F630.hpp"
-
-class T4F5AB0Prof {
-public:
-    void ApplySetup_465110();
-    void Apply_465140();
-};
 
 // 0x4F6610 — when our civ selection changed (or nothing plays), stop the
 // +0xB9C stream and start the civ's music (stream\\<civ>.mp3).

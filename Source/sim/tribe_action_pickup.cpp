@@ -147,11 +147,6 @@ public:
 // 0x4095A0 / 0x409600, vptr 0x628A9C, code 0x88; tell the unit's sound
 // object 0x2DB/0x277.
 #ifndef MATCHED_NATIVE
-class T5461F0Sound {
-public:
-    void SetOrder_412BE0(int id);
-    void SetAction_412BF0(int id);
-};
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 class T5461F0Action {
 public:

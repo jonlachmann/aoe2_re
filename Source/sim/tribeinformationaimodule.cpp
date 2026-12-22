@@ -913,75 +913,7 @@ inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #include "sim/C_vt629C38.hpp"
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
 #include "engine-late/T5E5CF0Map.hpp"
-struct Vec568DA0 { float x, y, z; };
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
-// The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
-class AI568DA0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
-    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d();
-    virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
-    virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual int Knows_C0(int id, int a2);   // +0xC0
-};
-class Unit568DA0 {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
-    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
-    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
-    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
-    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
-    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
-    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
-    virtual void v0f0(); virtual void v0f4(); virtual void v0f8();
-    virtual char Seen_FC(void* player);  // +0xFC 0 unseen, 0x80 explored only
-    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114();
-    virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124();
-    virtual float Radius_128();  // +0x128
-    virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140();
-    virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158();
-    virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170();
-    virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188();
-    virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0();
-    virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
-    virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
-    virtual int Path_1C8(int id, float range, int a3, int player, int a5, List55FA40* out);  // +0x1C8 0x48DA30
-    virtual int Path_1CC(Point3i tile, float range, int id, int a6, int a7, int a8, int a9, int a10,
-                         int a11, TArrPath* path);  // +0x1CC 0x48DC00
-    virtual int Line_1D0(int kind, float* x, float* y, TArrPath* path);  // +0x1D0 0x48DCD0
-    virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
-    virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200();
-    virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218();
-    virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230();
-    virtual void v234(); virtual void v238();
-    virtual Vec568DA0 Pos_23C();  // +0x23C 0x407CB0
-    virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254();
-    virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c();
-    virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284();
-    virtual void v288();
-    virtual int Moving_28C();  // +0x28C 0x48F7F0
-    int id_4;                     // +0x04
-    RGE_Master_Static_Object* type_8;           // +0x08
-    RGE_Player* info_c;          // +0x0C
-    char pad_10[0x30 - 0x10];
-    float hp_30;                  // +0x30
-    char pad_34[4];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[4];
-    unsigned char f48;            // +0x48
-    unsigned char Zone_52BEA0();
-    unsigned char ZoneAt_52BDB0(int x, int y);
-    AI568DA0* AI_52BDA0();
-};
 extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
 extern List55FA40 g_751a18;         // function-local static of 0x568DA0
 extern unsigned char g_75fa50;      // their guard bits
@@ -1135,22 +1067,6 @@ extern float g_620b10;
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
-class T48D550Map {
-public:
-    int Mark_49BCA0(RGE_Action_Object* u, char v);
-    int Color_49C070(void* p);                          // 0x48D580
-    void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
-    void Set_49C2F0(unsigned char on, float v);         // 0x48D580
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     void** hits, int max, int p9, int p10, int p11);
-    char pad_00[8];
-    int w_08;                     // +0x08 map width
-    int h_0c;                     // +0x0C map height
-    char pad_10[0x1c - 0x10];
-    unsigned int** rows_1c;       // +0x1C per-tile visibility bits
-    char pad_20[0x1b8 - 0x20];
-    class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
-};
 
 extern int g_66dfd4;
 extern int g_66e3f4;
@@ -1167,25 +1083,6 @@ extern int g_66dfcc;
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
-// Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
-class T48D8D0Pts {
-public:
-    T48D8D0Pts(int id);           // 0x4A6E60
-    ~T48D8D0Pts();                // 0x4A6ED0
-    void Len_4A70C0();            // 0x4A70C0 computes +0x18
-    Vector3 GetAt_4A6EE0(int i);
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    char pad_10[0x18 - 0x10];
-    float len_18;                 // +0x18
-    char pad_1c[0x34 - 0x1c];
-};
-class T48D8D0Obst {
-public:
-    void Set_494A80(int a1, int* ids, int n, int c);
-    int Find_496480(float x0, float y0, float r, float x1, float y1, int id, float a2, int c,
-                    T48D8D0Pts* pts, int z0, int a10, int z1, int z2, int one);
-};
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_66dfc0;
 
@@ -1328,100 +1225,11 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #undef CLS48
 #endif
 
-class Td532eb0 {
-public:
-    void Other_532eb0();
-};
 #include "sim/C_vt627844.hpp"
 
-// sub_5336C0 (VA 0x5336C0) - TRIBE_Combat_Object slot +0x24 update: class-specific
-// resource gain/decay on field_44, the +0x19d sprite overlay toggle, then the
-// base update 0x435AD0 and hp regeneration for ids 0x2b4/0x2b6.
-// master (prototype) object
-class T5336C0Master {
-public:
-    char pad_00[0x10];
-    short field_10;               // +0x10 id
-    char pad_12[0x16 - 0x12];
-    short field_16;               // +0x16 class
-    char pad_18[0x2a - 0x18];
-    short field_2a;               // +0x2a max hp
-    char pad_2c[0x1ac - 0x2c];
-    int field_1ac;                // +0x1ac
-    unsigned char field_1b0;      // +0x1b0
-};
-class T5336C0World {
-public:
-    char pad_00[0x18];
-    short field_18;               // +0x18
-    char pad_1a[0x44 - 0x1a];
-    int* field_44;                // +0x44
-    char pad_48[0xa8 - 0x48];
-    float field_a8;               // +0xa8
-};
-class T5336C0Attr {
-public:
-    char pad_00[0x8c];
-    float field_8c;               // +0x8c
-    char pad_90[0xa8 - 0x90];
-    float field_a8;               // +0xa8
-    char pad_ac[0x104 - 0xac];
-    float field_104;              // +0x104
-    char pad_108[0x14c - 0x108];
-    float field_14c;              // +0x14c
-    char pad_150[0x180 - 0x150];
-    float field_180;              // +0x180
-};
-class T5336C0Player {
-public:
-    char pad_00[0x8c];
-    T5336C0World* field_8c;       // +0x8c
-    char pad_90[0xa8 - 0x90];
-    T5336C0Attr* field_a8;        // +0xa8
-};
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
-class T5336C0Check4175B0 { public: int Check_4175B0(); };
-class T5336C0Check4060A0 { public: bool Check_4060A0(); };
 
 class TRIBE_Combat_Object;
-class T5336C0Vt {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
-    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
-    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
-    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
-    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
-    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
-    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
-    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104();
-    virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
-    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134();
-    virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
-    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164();
-    virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c();
-    virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194();
-    virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac();
-    virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
-    virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc();
-    virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4();
-    virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c();
-    virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224();
-    virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c();
-    virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254();
-    virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c();
-    virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284();
-    virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c();
-    virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4();
-    virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc();
-    virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4();
-    virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc();
-    virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314();
-    virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c();
-    virtual void V330(float x, float y, float z, TRIBE_Combat_Object* o, int a, int b);  // +0x330
-};
 
 class Td55cd10 {
 public:
@@ -1432,17 +1240,6 @@ public:
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
-
-// 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
-class T5274A0List {               // 0x14 bytes
-public:
-    T5274A0List(int n, int grow); // 0x49AD80
-    void** items_00;
-    int count_04;
-    int cap_08;
-    int grow_0c;
-    char flag_10;
-};
 
 #undef UNIT
 #undef OWNER

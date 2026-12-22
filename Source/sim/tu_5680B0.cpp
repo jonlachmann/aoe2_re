@@ -392,7 +392,6 @@ inline RGE_Game_World* World_567BF0() { return g_game_6645c4->world_41C; }
 // 0x567EB0 — mark every tile of object id's map zone as 2 in the +0x300
 // grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
 #ifndef MATCHED_NATIVE
-class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
 inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #endif
 

@@ -4,22 +4,6 @@
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-// The 0x6645C4 app's +0x1C game-settings object.
-class T4EFD70Game {
-public:
-    int Get_5BFBF0();
-    int Tables_464E80(char*** names, int* a2);
-    void SelectCampaign_464DB0(int idx);
-    void M_464FB0(int a1);
-    // Inline wrapper: clearing *names inside it is what places the zero store
-    // after both argument pushes (as in the original) instead of before them.
-    int GetNames(char*** names, int* a2)
-    {
-        *names = 0;
-        return Tables_464E80(names, a2);
-    }
-};
-
 // The 0x6645C4 app object as used here.
 
 #include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
@@ -47,17 +31,10 @@ extern unsigned char g_64d4ac;
 #include "ui/C_TRIBE_Screen_Options.hpp"
 #include "ui/C_pnl_pic.hpp"
 
-struct T6251Pal {
-    int f0, f4, f8;
-};
-
-
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-
 #define REG6251 g_registry_66451C
-
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
@@ -115,7 +92,6 @@ T6251Guid T4EE340Svcs::M_4379E0(int i)
         return *(T6251Guid*)*(int*)((char*)this + 0x50 + i * 0x60);
     return *(T6251Guid*)*(int*)((char*)this + 0x50);
 }
-
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 
@@ -210,7 +186,6 @@ typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 extern T6251Guid g_62e3b8;
 extern T6251Guid g_62e3d8;
-
 
 class T4F0480Net {
 public:
