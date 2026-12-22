@@ -112,20 +112,20 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
 // distance test, where the original keeps its destroy-and-return-0 block.
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class PList_4A7900 {
+class PPath_4A7900 {
 public:
     char pad[0xc];
     int count_0c;
     char pad10[0x18 - 0x10];
     float len_18;
     char pad1c[0x34 - 0x1c];
-    PList_4A7900(int a1);
-    ~PList_4A7900();
+    PPath_4A7900(int a1);
+    ~PPath_4A7900();
     void ComputeLength_4A70C0();
 };
-static inline float LenP4A7900(PList_4A7900* p) { return p->len_18; }
+static inline float LenP4A7900(PPath_4A7900* p) { return p->len_18; }
 struct PQuad_4A7900 {
-    unsigned char FindPath_483F00(PList_4A7900* path, float sx, float sy, float gx, float gy,
+    unsigned char FindPath_483F00(PPath_4A7900* path, float sx, float sy, float gx, float gy,
                          float r1, float r2, int unused, int nblk, int* blk);
 };
 struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(RGE_Master_Static_Object* p); };
@@ -159,7 +159,7 @@ int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, f
     RGE_Static_Object* t = 0;
     if (id != -1)
         t = World_4A7720()->GetObject_5EA420(id);
-    PList_4A7900 pts(-1);
+    PPath_4A7900 pts(-1);
     int big = 0;
     if (t && (t->master_08->id_10 == 0x2d || t->master_08->cls_16 == 0x21))
         big = 1;

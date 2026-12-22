@@ -1345,7 +1345,7 @@ char TribeTacticalAIModule::Contains_583670(int a2)
 
 // Garrison building view for 0x5836B0: type hit points (+0x2A) and capacity
 // (+0x30), garrison list (+0x24), hit points (+0x30), slot +0x128 range.
-struct T5836B0Units { int data; int count_4; };
+#include "types/game/T5836B0Units.h"
 class T5836B0Obj {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00C(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01C();

@@ -4,5 +4,5 @@
 
 class C_cluster_498AD0 {
 public:
-    void Forget_499660();
+    int Forget_499660();
 };

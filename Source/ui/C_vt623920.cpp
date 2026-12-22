@@ -106,7 +106,7 @@ public:
     void Paint_481BA0(int a1, int a2, int a3, int a4, unsigned short a5,
                   unsigned short a6, char a7, int a8, int a9);
 };
-#include "types/ui/TZoneMapData.h"
+#include "engine-late/C_zonemap.hpp"
 // ---- owned +0x1C44/+0x1C48 types live in ui/C_vt623920.hpp ----
 
 // The class destructor (0x4C3B60). Helper name carries the address suffix so
@@ -175,7 +175,7 @@ char RGE_RMM_Object_Generator::Generate_4C3C20()
         S4C3Row* p = &rows_3c[i];
         PlaceRow_4C3CD0(p);
     }
-    ((TZoneMapData*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
+    ((TZoneMapList*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
     return 1;
 }
 #pragma function(memset)

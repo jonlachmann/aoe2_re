@@ -7,7 +7,7 @@ MATCH_FUNC(0x54FD40)
 TribeBuildAIModule* TribeBuildAIModule::Ctor_54FD40(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
-    ((T_40A480*)this)->Ctor_40A480(a1, a2);
+    ((BuildAIModule*)this)->Ctor_40A480(a1, a2);
     this->f_5c0 = 0;
     *(int*)this = 0x6295d8;
     for (int i = 0; i < 0x258; i++)

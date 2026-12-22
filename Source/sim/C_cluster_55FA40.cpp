@@ -1998,7 +1998,7 @@ public:
     float A_40A120();
     float A_40A130();
 };
-#include "types/ui/TZoneMapData.h"   // folded: Grid55F5E0, Water55F200
+#include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 struct Bodies55F200 { TZoneMapData* Build_5EC5D0(int tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
 struct Map55F200 {
@@ -2133,7 +2133,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
 #include "app/C_vt61D5A8.hpp"
 // 0x55F5E0 — how many listed (+0x338) class-0x2D objects stand on a grid cell
 // whose byte is v.
-#include "types/ui/TZoneMapData.h"   // folded: Grid55F5E0, Water55F200
+#include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 MATCH_FUNC(0x55F5E0)
 int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
 {

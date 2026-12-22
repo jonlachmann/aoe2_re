@@ -38,6 +38,7 @@ public:
     int field_5ac;                // +0x5AC
     A40B4C0 block_5b0;            // +0x5B0
 
+    void Ctor_40A480(int a1, int a2);   // 0x40A480 ctor body (run by the derived ctors, e.g. 0x54FD40)
     int Get_411590();
     int Get_40A390();
     BuildAIModule* D_40A5C0(int flags);   // 0x40A5C0 scalar deleting dtor

@@ -11,7 +11,7 @@ public:
     void Init_40AAA0();
 };
 
-#include "types/app/T_40A480.h"
+#include "app/C_vt61D328.hpp"   // BuildAIModule (base ctor 0x40A480)
 
 // vtable 0x6295D8 (was C_vt6295D8)
 class TribeBuildAIModule {

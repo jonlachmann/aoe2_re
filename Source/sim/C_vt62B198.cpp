@@ -75,7 +75,7 @@ TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::D_597A20(int flags)
 #include "types/sim/TMasterLoad50_474D90.h"
 class TMasterLoadBase50s {
 public:
-    TMasterLoadBase50s(int a1, int a2, int a3) { ((TMasterLoad50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
+    TMasterLoadBase50s(int a1, int a2, int a3) { ((TMasterLoadCall50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
     ~TMasterLoadBase50s();
 };
 TMasterLoadBase50s::~TMasterLoadBase50s() {}

@@ -993,14 +993,7 @@ public:
     int id_9c;                    // +0x9C
     int Get_48F970();
 };
-struct M401930 {
-    char pad_00[0x16];
-    short type_16;                // +0x16
-    char pad_18[0x6d - 0x18];
-    unsigned char field_6d;       // +0x6D
-    char pad_6e[0x144 - 0x6e];
-    short field_144;              // +0x144
-};
+#include "ui/C_vt620E50.hpp"   // folded: M401930L
 // Unit AI (0x52BDA0).
 class A401930 {
 public:
@@ -1067,7 +1060,7 @@ public:
     virtual void u_2e8(); virtual void u_2ec();
     virtual char V_2F0(U401930* t, float x, float y);   // +0x2F0
     int id_04;                    // +0x04
-    M401930* master_08;           // +0x08
+    RGE_Master_Combat_Object* master_08;           // +0x08
     P401930* owner_0c;            // +0x0C
     D401930* data_10;             // +0x10
     char pad_14[4];
@@ -1133,7 +1126,7 @@ char RGE_Action_Attack::Update_401930()
                 field_60 = TGT->y_3c;
                 field_64 = TGT->z_40;
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
-                if (r != 0xf && (r != 0x80 || !TGT->master_08->field_6d))
+                if (r != 0xf && (r != 0x80 || !TGT->master_08->fog_visibility_6d))
                 {
                     if (state_0c == 4 || state_0c == 5)
                     {
@@ -1161,7 +1154,7 @@ char RGE_Action_Attack::Update_401930()
                 SetTarget_402960(0);
             if (ACT->Get_52BDA0())
             {
-                if (!target_10 || TGT->owner_0c->id_9c != 0 || ACT->master_08->type_16 != 4)
+                if (!target_10 || TGT->owner_0c->id_9c != 0 || ACT->master_08->cls_16 != 4)
                     ACT->Get_52BDA0()->F_416D20();
             }
             SetTarget_402960(0);
@@ -1177,7 +1170,7 @@ char RGE_Action_Attack::Update_401930()
                 return 5;
             }
             if (!ACT->Get_52BDA0()->stance_169 && ACT->V_118() > 0.0f &&
-                ACT->master_08->type_16 != 4 && (!obj || !obj->field_f4))
+                ACT->master_08->cls_16 != 4 && (!obj || !obj->field_f4))
             {
                 SetState_4015F0(5);
                 return 5;
@@ -1192,7 +1185,7 @@ char RGE_Action_Attack::Update_401930()
         SetTarget2_409B50(0);
     if (target_10 && ACT->owner_0c->id_9c)
     {
-        if ((!field_59 && TGT->master_08->type_16 == 0x3a) || TGT->master_08->type_16 != 0x3a)
+        if ((!field_59 && TGT->master_08->cls_16 == 0x3a) || TGT->master_08->cls_16 != 0x3a)
         {
             if (ACT->owner_0c->V_1C(TGT->owner_0c->id_9c))
             {
@@ -1246,7 +1239,7 @@ char RGE_Action_Attack::Update_401930()
                     return 1;
                 }
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
-                if (r == 0 || (r == 0x80 && !TGT->master_08->field_6d))
+                if (r == 0 || (r == 0x80 && !TGT->master_08->fog_visibility_6d))
                 {
                     if (state_0c == 5 && ACT->owner_0c->id_9c && field_4c >= 1.0f &&
                         !ACT->owner_0c->Get_48F970())
@@ -1319,7 +1312,7 @@ char RGE_Action_Attack::Update_401930()
             SetState_4015F0(6);
             return 0;
         }
-        if (ACT->master_08->type_16 == 0x33 && ACT->owner_0c->Get_48F970())
+        if (ACT->master_08->cls_16 == 0x33 && ACT->owner_0c->Get_48F970())
         {
             M_402850();
             return 1;
@@ -1327,7 +1320,7 @@ char RGE_Action_Attack::Update_401930()
         {
             U401930* u = ACT;
             short frame;
-            if (u->master_08->field_144 == -1)
+            if (u->master_08->projectile_144 == -1)
                 frame = (short)(u->data_10->range_5e * 0.5f);
             else
                 frame = field_56;
@@ -1474,7 +1467,7 @@ int RGE_Action_Attack::M_402230(int* out)
         if (TGT->owner_0c->id_9c > 0)
         {
             unsigned char r = TGT->V_FC(ACT->owner_0c);
-            if (r == 0 || (r == 0x80 && !TGT->master_08->field_6d))
+            if (r == 0 || (r == 0x80 && !TGT->master_08->fog_visibility_6d))
             {
                 if (!ACT->Get_52BDA0()->stance_169 && ACT->V_118() > 0.0f &&
                     ACT->Get_52BDA0()->V_C8(targetId_18) == 1)
@@ -1508,7 +1501,7 @@ int RGE_Action_Attack::M_402230(int* out)
                 range = field_4c;
                 if (ACT->V_128() <= 0.1f)
                     range += 0.5f;
-                if (TGT->master_08->type_16 == 0x27)
+                if (TGT->master_08->cls_16 == 0x27)
                 {
                     for (int i = 0; i < 2; i++)
                     {

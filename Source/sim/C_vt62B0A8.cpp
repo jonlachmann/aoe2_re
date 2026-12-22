@@ -54,7 +54,7 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
 #include "types/sim/TMasterLoad70_597A40.h"
 class TMasterLoadBase70 {
 public:
-    TMasterLoadBase70(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
+    TMasterLoadBase70(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3) { ((TMasterLoadCall70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
     ~TMasterLoadBase70();
 };
 TMasterLoadBase70::~TMasterLoadBase70() {}

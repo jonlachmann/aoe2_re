@@ -18,7 +18,7 @@ public:
     ~T8eec_47FE40();                         // 0x5EC460
     char pad_00[0xc];
 };
-#include "types/ui/VisBits.h"
+#include "engine-late/C_visgrid.hpp"
 extern float g_6611fc;
 // The `height * width` operand order (imul) is exact only when this is the
 // first function compiled in its TU (any earlier function, even an empty one,

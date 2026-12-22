@@ -190,7 +190,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
 // tile objects and blocks, the terrain/border shapes, the +0x8EF0/+0x8EF4
 // objects, the extent tables, the obstruction map (+0x8EE0), the copied
 // block (+0x8EF8) and the object-list pools (0x482410).
-#include "types/ui/TZoneMapData.h"
+#include "engine-late/C_zonemap.hpp"
 #include "types/engine-late/C_cluster_5DE730.h"
 #include "engine-late/C_occgrid.hpp"
 #include "ui/C_cluster_49B030.hpp"
@@ -201,10 +201,10 @@ extern int g_66db74;
 MATCH_FUNC(0x47BC70)
 void RGE_Map::Dtor_47BC70()
 {
-    TZoneMapData* s = (TZoneMapData*)sub_8eec;
+    TZoneMapList* s = (TZoneMapList*)sub_8eec;
     *(int*)this = 0x6213c0;
     if (s) {
-        s->Dtor_5EC460();
+        s->Clear_5EC460();
         sub_5F90B0(s);
     }
     if (zone_8ee4)

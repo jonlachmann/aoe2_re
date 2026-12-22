@@ -1201,9 +1201,9 @@ void RGE_Game_World::LoadPlayer_5E4830(int fd, char type, short id)
 extern float g_6611fc;                        // data file version
 extern int g_661200;                          // 0x274C marker read back
 #include "ui/C_vt6213C0.hpp"   // folded: T5E48C0Map, T5E7330Map
-#include "types/ui/VisBits.h"
+#include "engine-late/C_visgrid.hpp"
 class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
-#include "types/engine-late/C_cluster_524360.h"
+#include "sim/C_cluster_524360.hpp"
 #include "types/game/C_cluster_43D450.h"   // folded: T5E48C0Sim
 #include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
@@ -1288,10 +1288,10 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
         }
     }
     UpdateAllies_5EA9D0();
-    ((VisBits*)map_34->sub_8ef0)->Hold_5DE800(1);
+    ((VisBits*)map_34->sub_8ef0)->Set_5DE800(1);
     for (i = 0; i < player_count_48; i++)
         players_4c[i]->M_4AC140(fd);
-    ((VisBits*)map_34->sub_8ef0)->Hold_5DE800(0);
+    ((VisBits*)map_34->sub_8ef0)->Set_5DE800(0);
     Init6C_110(fd, this);
     if (g_6611fc >= 7.16f) {
         rge_read_4BE980(fd, &field_194, 4);

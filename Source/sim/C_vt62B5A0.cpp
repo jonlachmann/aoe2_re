@@ -1186,7 +1186,7 @@ class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[0x
 class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, int a5, int a6, int a7); char pad_00[0x52fc]; };  // 0x56A880
 class T59C600List { public: T59C600List(int size, int grow); char pad_00[0x18]; };          // 0x59BB70
 class T59C600Obj88 { public: T59C600Obj88(int a1, void* player); char pad_00[0x38]; };      // 0x5DD890
-class T59C600Tech { public: T59C600Tech(void* src, void* player, int flag); char pad_00[0x10]; void Sweep_591290(); };  // 0x59030F
+class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[0x10]; void Sweep_591290(); };  // 0x59030F
 class T59C600Links { public: T59C600Links(void* src, int a2); char pad_00[0x2c]; void ApplyCiv_593D30(void* p); };      // 0x591C10
 class T59C600Res { public: T59C600Res(void* owner, int fd); char pad_00[0xcc]; };           // 0x538660
 class T59C600Set { public: T59C600Set(); char pad_00[0x10]; };                               // 0x499CA0
@@ -1219,7 +1219,7 @@ public:
     void SetStance_5A47A0(int p, int v);
     void SetA_5A4800(int p, int v);
     void SetB_5A4820(int p, int v);
-    T59C600Tech* tech_102c;       // +0x102C
+    T102CPlayerTech* tech_102c;       // +0x102C
     int f_1030;                   // +0x1030
     int f_1034;                   // +0x1034
     int f_1038;                   // +0x1038
@@ -1334,7 +1334,7 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
     f_1058 = 0;
     f_1030 = rand_5FCA45() * 3 / 0x7fff + 3;
     f_1064 = 0;
-    tech_102c = new T59C600Tech(w->techsrc_1f4, this, 0);
+    tech_102c = new T102CPlayerTech(w->techsrc_1f4, this, 0);
     obj_16c0 = new T59C600Links(w->links_29c, 0);
     res_1674 = new T59C600Res(this, -1);
     f_166c = -1.0f;
