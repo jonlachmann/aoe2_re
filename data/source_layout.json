@@ -425,7 +425,9 @@
    "0x407650",
    "0x4079B0",
    "0x407A00"
-  ]
+  ],
+  "path": "Source/app/rge_action_move_to.cpp",
+  "path_name": "inferred: core vt:0x61CD2C RGE_Action_Move_To"
  },
  "TU011": {
   "kind": "game",

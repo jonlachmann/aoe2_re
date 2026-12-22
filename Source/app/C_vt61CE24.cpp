@@ -19,20 +19,6 @@ extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
-MATCH_FUNC(0x4079B0)
-int RGE_Action_Object::M_4079B0()
-{
-    if (this->sprite_10 != 0)
-    {
-        if (((T52B460Target*)this->master_08)->Method_52B460((int)this->sprite_10) <= this->world_z_40)
-            return 1;
-        return 0;
-    }
-    if (((T52B460Target*)this->master_08)->Method_52B510((int)this->inside_obj_20, (int)this->objects_24, this->screen_offset_28i) <= this->world_z_40)
-        return 1;
-    return 0;
-}
-
 MATCH_FUNC(0x407B50)
 void RGE_Action_Object::M_407B50(void* a1)
 {

@@ -1354,7 +1354,7 @@
     "address": "0x4073D0",
     "name": "sub_4073D0",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp"
+    "file": "Source/app/rge_action_move_to.cpp"
    },
    {
     "address": "0x4097C0",
@@ -1396,7 +1396,7 @@
     "address": "0x407570",
     "name": "sub_407570",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp"
+    "file": "Source/app/rge_action_move_to.cpp"
    },
    {
     "address": "0x409A40",
@@ -1414,7 +1414,7 @@
     "address": "0x407650",
     "name": "sub_407650",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp"
+    "file": "Source/app/rge_action_move_to.cpp"
    },
    {
     "address": "0x409A10",
@@ -1456,7 +1456,7 @@
     "address": "0x407A00",
     "name": "sub_407A00",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp"
+    "file": "Source/app/rge_action_move_to.cpp"
    },
    {
     "address": "0x409CC0",
@@ -1492,7 +1492,7 @@
     "address": "0x4075D0",
     "name": "sub_4075D0",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp"
+    "file": "Source/app/rge_action_move_to.cpp"
    }
   ],
   "extra_methods": [
@@ -1500,7 +1500,7 @@
     "address": "0x407510",
     "name": "sub_407510",
     "state": "matched",
-    "file": "Source/app/C_vt61CD2C.cpp",
+    "file": "Source/app/rge_action_move_to.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
