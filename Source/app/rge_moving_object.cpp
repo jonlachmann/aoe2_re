@@ -2211,6 +2211,8 @@ static inline RGE_Master_Static_Object* AcG48F990_31(RGE_Action_Object* p) { ret
 // 2026-12-22 wave 7 (517 -> 500): the permuter's Vector3 temps tmp11/tmp4/tmp3 removed (assigned straight to
 // e/e/to): the frame is now the original's 0x344 (was 0x32c). 500 -> 488: inline accessors at five
 // single sites (E6 accgreedy: step_18 twice, entryId_14, count_0c, master_08). Left: slot order and registers.
+// 2026-12-22 wave 9 (488 -> 482): the scan loop's `if (!o) continue;` as `if (o) {..}` (B8 cwgreedy; found in
+// wave 8, not applied then). armswap/ifswap: no further step.
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
@@ -2677,27 +2679,27 @@ int RGE_Action_Object::FollowPath_48F990()
                         if (!ho)
                             continue;
                         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
-                        if (!o)
-                            continue;
-                        int tmp9 = o->id_04;
-                        if (pts->FindIndex_4A7240(tmp9) == 1)
-                            continue;
-                        int tmp5 = o->id_04;
-                        T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
-                        if (lp && lp->FindIndex_4A7240(tmp5) == 1)
-                            continue;
-                        if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
-                            hitTarget = 1;
-                        if (grp && !grp->M_46C690(id_04)) {
-                            short c = g_scan_nodes_66e380[i]->unit_8->master_08->cls_16;
-                            if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
+                        if (o) {
+                            int tmp9 = o->id_04;
+                            if (pts->FindIndex_4A7240(tmp9) == 1)
                                 continue;
-                        }
-                        if (pts->time_1c < (unsigned int)o->MoveTime_407CF0()) {
-                            added++;
-                            if (nblk < 256) {
-                                g_block_ids_66dbc0[nblk] = o->id_04;
-                                nblk++;
+                            int tmp5 = o->id_04;
+                            T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
+                            if (lp && lp->FindIndex_4A7240(tmp5) == 1)
+                                continue;
+                            if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
+                                hitTarget = 1;
+                            if (grp && !grp->M_46C690(id_04)) {
+                                short c = g_scan_nodes_66e380[i]->unit_8->master_08->cls_16;
+                                if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
+                                    continue;
+                            }
+                            if (pts->time_1c < (unsigned int)o->MoveTime_407CF0()) {
+                                added++;
+                                if (nblk < 256) {
+                                    g_block_ids_66dbc0[nblk] = o->id_04;
+                                    nblk++;
+                                }
                             }
                         }
                     }
