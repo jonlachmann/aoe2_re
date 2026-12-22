@@ -186,7 +186,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62AC80` | sim | 0x62AC80 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_dialog_objective.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp | 90/90 |
 | `C_vt62AF98` | sim | 0x62AF98 | Source/sim/tribe_tech.cpp | Source/gfx/rge_tech.cpp | 4/4 |
 | `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/tribe_master_building_object.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_moving_object.cpp | 28/28 |
-| `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 27/27 |
+| `C_vt62B198` | sim | 0x62B198 | Source/sim/tribe_master_combat_object_5983B0.cpp | Source/sim/C_vt62B198.cpp, Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 27/27 |
 | `C_vt62B214` | sim | 0x62B214 | Source/sim/rge_task_list.cpp | Source/sim/C_vt62B214.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/ui/rge_master_static_object.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp | 26/26 |
 | `C_vt62B308` | sim | 0x62B308 | Source/sim/tribe_map.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |

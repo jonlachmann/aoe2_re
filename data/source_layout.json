@@ -14769,7 +14769,9 @@
    "0x598A20",
    "0x598AA0",
    "0x598B10"
-  ]
+  ],
+  "path": "Source/sim/tribe_master_combat_object_5983B0.cpp",
+  "path_name": "inferred: 9 of 9 functions are TRIBE_Master_Combat_Object; TU262 holds more of the class"
  },
  "TU264": {
   "kind": "game",
