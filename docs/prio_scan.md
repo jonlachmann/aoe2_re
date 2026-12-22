@@ -20,53 +20,53 @@ Scanned 166 WIPs (2026-12-17..2026-12-17); worker time 5.6 h, 53922 compiles.
 
 | WIP | TU | parked | triage | range (def line) | source | prio before -> needed | other range of a pair | blk (flat) |
 |---|---|---|---|---|---|---|---|---|
-| 0x43C410 | game/C_vt61E8A0.cpp | P | registers | u@L1752 | `for (int u = 0; u < g_665660.unitCount_04; u++)` | 8 -> 6 | - | 3 (3) -> 0 |
+| 0x43C410 | game/rge_command.cpp | P | registers | u@L1752 | `for (int u = 0; u < g_665660.unitCount_04; u++)` | 8 -> 6 | - | 3 (3) -> 0 |
 | 0x47CDF0 | ui/C_vt6213C0.cpp |  | registers | np@L682 | `M6213Pair** np = (M6213Pair**)operator new(cap * 4);` | 1 -> -3 [-99..-3] | - | 8 (8) -> 0 |
 | 0x52B110 | sim/C_vt627094.cpp | P | registers | o@L2213 | `if (o) {` | 26 -> 24 [12..24] | - | 8 (8) -> 0 |
 | 0x5CF1F0 | engine-late/C_vt62C9CC.cpp | P | registers | pl@L2956 | `T5C9E10Player** pl = (T5C9E10Player**)players_4c;` | 36 -> 37 [37..59] | - | 8 (8) -> 0 |
 | 0x440A20 | gfx/free_gfx.cpp |  | registers | c@L1114 | `c = cap_0c + 32;` | 31 -> 23 [17..23] | - | 10 (10) -> 0 |
 | 0x4B5320 | ui/C_pnl_inp.cpp | P | registers | s@L661 | `char* s = src;` | 59 -> 55 | - | 12 (12) -> 0 |
 | 0x52E380 | sim/C_vt627428.cpp | P | registers | temp@L4361 | `for (int i = 0; i < 4; i++) {` | 44 -> 39 [8..39] | - | 19 (30) -> 0 |
-| 0x518C20 | ui/C_scr_sed.cpp |  | registers | e@L8544 | `if (!e)` | 86 -> 109 [109..474] | - | 33 (30) -> 0 |
+| 0x518C20 | ui/scr_sed.cpp |  | registers | e@L8544 | `if (!e)` | 86 -> 109 [109..474] | - | 33 (30) -> 0 |
 | 0x4A1500 | ui/C_TRIBE_Screen_Options.cpp | P | registers | this@L1514 | `{` | 52 -> 50 [49..50] | - | 35 (48) -> 0 |
-| 0x4B8FA0 | ui/C_pnl_scbr.cpp | P | registers | y@L162 | `if (M_4A1D50(x, y, upRect_168))` | -21 -> -22 | - | 35 (35) -> 0 |
+| 0x4B8FA0 | ui/pnl_scbr.cpp | P | registers | y@L162 | `if (M_4A1D50(x, y, upRect_168))` | -21 -> -22 | - | 35 (35) -> 0 |
 | 0x4E7CA0 | ui/C_scr_game.cpp | P | registers | id@L4612 | `void* hit = ((SGGame_4E7A80*)game_1200)->GetObject_5EA420(id` | 6 -> -82 [-83..-82] | - | 35 (35) -> 0 |
-| 0x4EA260 | ui/C_vt624E2C.cpp |  | registers | temp@L135 | `if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)` | 42 -> 48 [48..91] | - | 36 (36) -> 0 |
+| 0x4EA260 | ui/tribe_screen_history.cpp |  | registers | temp@L135 | `if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)` | 42 -> 48 [48..91] | - | 36 (36) -> 0 |
 
 ## closer
 
 | WIP | TU | parked | triage | best single range | source | prio before -> needed | single blk | best pair | blk before -> best (flat) |
 |---|---|---|---|---|---|---|---|---|---|
-| 0x4C0380 | ui/C_vt6236D0.cpp | P | registers | this@L67 | `{` | 90 -> 113 [113..137] | 3 | - | 60 -> 3 (60 -> 3) |
-| 0x550C70 | sim/C_vt6296A0.cpp | P | registers | y1@L253 | `int y1 = (int)n->Y_40A120() + y0;` | 58 -> 56 [27..56] | 4 | - | 66 -> 4 (72 -> 4) |
-| 0x5AEE00 | sim/C_vt62C064.cpp | P | registers | wait0@L910 | `int wait0 = si - 1;` | 24 -> -4 [-5..-4] | 2 | - | 24 -> 2 (26 -> 2) |
-| 0x456470 | gfx/C_TribeTechHelpScreen.cpp | P | registers | n@L2667 | `int n = BoxCount_456360(rec->field_0);` | 35 -> 23 [17..23] | 4 | - | 40 -> 4 (45 -> 4) |
-| 0x5940C0 | sim/C_cluster_5942E0.cpp |  | registers | civ@L348 | `T5940C0Civ* civ = g_6645c4_5940C0->world_41c->civs_54[p->civ` | 44 -> -52 | 11 | - | 54 -> 11 (54 -> 11) |
-| 0x46FA60 | gfx/C_vt620A64.cpp | P | registers | temp@L2581 | `if (((TUGPathVt*)u)->Path_1BC(t->id_04, (u->F_474800()), 0, ` | 60 -> 53 | 5 | - | 23 -> 5 (23 -> 5) |
+| 0x4C0380 | ui/rge_rmm_cliff_generator.cpp | P | registers | this@L67 | `{` | 90 -> 113 [113..137] | 3 | - | 60 -> 3 (60 -> 3) |
+| 0x550C70 | sim/tribeconstructionaimodule.cpp | P | registers | y1@L253 | `int y1 = (int)n->Y_40A120() + y0;` | 58 -> 56 [27..56] | 4 | - | 66 -> 4 (72 -> 4) |
+| 0x5AEE00 | sim/tpnl_tml.cpp | P | registers | wait0@L910 | `int wait0 = si - 1;` | 24 -> -4 [-5..-4] | 2 | - | 24 -> 2 (26 -> 2) |
+| 0x456470 | gfx/tribetechhelpscreen.cpp | P | registers | n@L2667 | `int n = BoxCount_456360(rec->field_0);` | 35 -> 23 [17..23] | 4 | - | 40 -> 4 (45 -> 4) |
+| 0x5940C0 | sim/tu_591BC0.cpp |  | registers | civ@L348 | `T5940C0Civ* civ = g_6645c4_5940C0->world_41c->civs_54[p->civ` | 44 -> -52 | 11 | - | 54 -> 11 (54 -> 11) |
+| 0x46FA60 | gfx/rge_unit_group.cpp | P | registers | temp@L2581 | `if (((TUGPathVt*)u)->Path_1BC(t->id_04, (u->F_474800()), 0, ` | 60 -> 53 | 5 | - | 23 -> 5 (23 -> 5) |
 | 0x43E7F0 | game/free_game.cpp |  | registers | hi@L95 | `pts[0].x = lo->x - half - margin;` | 74 -> 92 [92..117] | 17 | - | 76 -> 17 (80 -> 17) |
 | 0x55D580 | sim/C_cluster_55FA40.cpp |  | registers | temp@L1223 | `int terrain = map->rows_8e8c[y][x].terrain_5;` | 266 -> 260 [255..260] | 5 | - | 22 -> 5 (22 -> 5) |
-| 0x484BE0 | ui/C_cluster_483790.cpp |  | registers | size@L723 | `int size = 1 << level;` | 100 -> 79 [69..79] | 17 | size->69, i->42 (9) | 34 -> 9 (34 -> 9) |
-| 0x45AB50 | ui/C_TribePopUpHelp.cpp | P | registers | yb@L292 | `int yb = b + 10;` | 46 -> 28 [23..28] | 5 | - | 18 -> 5 (18 -> 5) |
+| 0x484BE0 | ui/tu_4834F0.cpp |  | registers | size@L723 | `int size = 1 << level;` | 100 -> 79 [69..79] | 17 | size->69, i->42 (9) | 34 -> 9 (34 -> 9) |
+| 0x45AB50 | gfx/tribetechhelpscreen.cpp | P | registers | yb@L292 | `int yb = b + 10;` | 46 -> 28 [23..28] | 5 | - | 18 -> 5 (18 -> 5) |
 | 0x4A15B0 | ui/C_TRIBE_Screen_Options.cpp | P | registers | a5@L1549 | `for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {` | 26 -> 25 [14..25] | 2 | - | 6 -> 2 (6 -> 2) |
-| 0x5BEC70 | sim/S5BE940.cpp |  | registers | out@L615 | `C_vt61CE24** out = units + n;` | 32 -> 27 [-21..27] | 16 | found->15, ok->-116 (12) | 34 -> 12 (34 -> 13) |
+| 0x5BEC70 | sim/tu_5BDDB0.cpp |  | registers | out@L615 | `C_vt61CE24** out = units + n;` | 32 -> 27 [-21..27] | 16 | found->15, ok->-116 (12) | 34 -> 12 (34 -> 13) |
 | 0x5D3170 | engine-late/C_view.cpp |  | registers | this@L818 | `{` | 91 -> 94 [94..113] | 24 | - | 67 -> 24 (67 -> 24) |
 | 0x4BC750 | ui/C_pnl_inp.cpp |  | registers | this@L2146 | `{` | 127 -> 114 [87..114] | 80 | str1->453, start->21 (48) | 112 -> 48 (208 -> 49) |
-| 0x5DE120 | engine-late/C_visgrid.cpp |  | registers | x0@L382 | `if (x0 >= w_14 \|\| x1 < 0 \|\| y0 >= h_18 \|\| y1 < 0)` | 58 -> 63 [63..122] | 20 | - | 46 -> 20 (46 -> 20) |
-| 0x5AB8B0 | sim/C_tpnl_obj.cpp |  | registers | o@L2459 | `O5AADObj* o = g->world_41c->Get_5EA420(rec[pressed_82c].f24)` | -6 -> 6 [6..24] | 43 | o->6, g->41 (37) | 75 -> 37 (72 -> 36) |
+| 0x5DE120 | engine-late/tu_5DCC40.cpp |  | registers | x0@L382 | `if (x0 >= w_14 \|\| x1 < 0 \|\| y0 >= h_18 \|\| y1 < 0)` | 58 -> 63 [63..122] | 20 | - | 46 -> 20 (46 -> 20) |
+| 0x5AB8B0 | sim/tpnl_obj.cpp |  | registers | o@L2459 | `O5AADObj* o = g->world_41c->Get_5EA420(rec[pressed_82c].f24)` | -6 -> 6 [6..24] | 43 | o->6, g->41 (37) | 75 -> 37 (72 -> 36) |
 | 0x4AFAC0 | ui/C_pnl_btn.cpp |  | registers | x@L591 | `int x = x_0c - size[0] / 2 + cx;` | 123 -> 118 [118..309] | 50 | - | 101 -> 50 (103 -> 47) |
 | 0x563200 | sim/C_cluster_55FA40.cpp | P | registers | dx@L3461 | `int dx = r->x_8 - (int)u->x_38;` | 180 -> 132 | 24 | dx->132, u->49 (23) | 46 -> 23 (46 -> 22) |
 | 0x4BA810 | ui/C_pnl_inp.cpp | P | registers | p@L1988 | `p = s;` | 200 -> 191 [143..191] | 102 | - | 196 -> 102 (211 -> 98) |
-| 0x511830 | ui/C_scr_sed.cpp |  | registers | p@L5797 | `C_vt621F6C** p = field_a54;` | 462 -> 327 [31..327] | 16 | - | 30 -> 16 (30 -> 16) |
+| 0x511830 | ui/scr_sed.cpp |  | registers | p@L5797 | `C_vt621F6C** p = field_a54;` | 462 -> 327 [31..327] | 16 | - | 30 -> 16 (30 -> 16) |
 | 0x414720 | app/C_vt61D890.cpp | P | registers | temp@L1316 | `int best = -1;` | 88 -> 93 [93..105] | 12 | - | 22 -> 12 (22 -> 12) |
-| 0x501F70 | ui/C_vt625DA4.cpp | P | registers | y1@L920 | `int y1 = d->y_10 + d->h_18 - 1;` | 6 -> 892 | 55 | y1->12, x1->892 (54) | 98 -> 54 (98 -> 60) |
-| 0x4596A0 | gfx/C_TribeTechHelpScreen.cpp |  | registers | temp@L4005 | `int hit = 0;` | 59 -> 190 [190..191] | 77 | temp@L4005->190, temp@L4024->624 (60) | 105 -> 60 (99 -> 59) |
+| 0x501F70 | ui/scr_multim.cpp | P | registers | y1@L920 | `int y1 = d->y_10 + d->h_18 - 1;` | 6 -> 892 | 55 | y1->12, x1->892 (54) | 98 -> 54 (98 -> 60) |
+| 0x4596A0 | gfx/tribetechhelpscreen.cpp |  | registers | temp@L4005 | `int hit = 0;` | 59 -> 190 [190..191] | 77 | temp@L4005->190, temp@L4024->624 (60) | 105 -> 60 (99 -> 59) |
 | 0x412530 | app/C_vt61D890.cpp | P | registers | $T8413@L735 | `S4199Rec* r = new S4199Rec;` | 802 -> 668 [550..668] | 133 | - | 225 -> 133 (232 -> 200) |
 | 0x4688C0 | gfx/C_cluster_465B10.cpp |  | registers | v@L1281 | `World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j` | 208 -> 196 [195..196] | 41 | - | 69 -> 41 (76 -> 40) |
 | 0x52B670 | sim/C_vt627094.cpp |  | registers | left@L2431 | `short left = x0 + screen_x_offset_28 + ox;` | 104 -> 78 [77..78] | 40 | left->77, right->88 (36) | 58 -> 36 (49 -> 36) |
-| 0x51A120 | ui/C_scr_sed.cpp |  | registers | i@L9179 | `for (int i = 0; i < ((T514World*)g_6645c4->world_41C)->trig_` | -4 -> -13 | 53 | i->-13, f->65 (41) | 65 -> 41 (63 -> 40) |
-| 0x4851C0 | ui/C_cluster_483790.cpp |  | registers | py@L1011 | `*py = y << lvl;` | 20 -> 24 [24..26] | 135 | py->24, temp@L977->38 (112) | 175 -> 112 (170 -> 109) |
-| 0x445270 | gfx/C_diam_map_rge.cpp |  | registers | r@L1068 | `DiamMapSpan* r = &spans_12c[y - y_10 - y0_138];` | 150 -> 134 [131..134] | 55 | r->131, right->10 (45) | 69 -> 45 (70 -> 45) |
-| 0x4F3B70 | ui/C_vt6256F8.cpp |  | registers | temp@L305 | `Base()->cd_label_8c0[i]->SetActive_14(g_6645c4->M_421860(i))` | 108 -> -65 | 101 | - | 152 -> 101 (178 -> 104) |
+| 0x51A120 | ui/scr_sed.cpp |  | registers | i@L9179 | `for (int i = 0; i < ((T514World*)g_6645c4->world_41C)->trig_` | -4 -> -13 | 53 | i->-13, f->65 (41) | 65 -> 41 (63 -> 40) |
+| 0x4851C0 | ui/tu_4834F0.cpp |  | registers | py@L1011 | `*py = y << lvl;` | 20 -> 24 [24..26] | 135 | py->24, temp@L977->38 (112) | 175 -> 112 (170 -> 109) |
+| 0x445270 | gfx/diam_map.cpp |  | registers | r@L1068 | `DiamMapSpan* r = &spans_12c[y - y_10 - y0_138];` | 150 -> 134 [131..134] | 55 | r->131, right->10 (45) | 69 -> 45 (70 -> 45) |
+| 0x4F3B70 | ui/tribe_screen_mp_setup_load.cpp |  | registers | temp@L305 | `Base()->cd_label_8c0[i]->SetActive_14(g_6645c4->M_421860(i))` | 108 -> -65 | 101 | - | 152 -> 101 (178 -> 104) |
 
 ## no
 
@@ -75,120 +75,120 @@ range's order, or not in colour order at all (slots, rr picks, layout).
 
 | WIP | TU | parked | triage | best range | prio before -> forced | blk before -> best | rows/passes |
 |---|---|---|---|---|---|---|---|
-| 0x4FF020 | ui/C_vt6258F8.cpp | P | structure | temp@L3902 | 30 -> 29 | 1 -> 1 | 41/1 |
-| 0x53ECA0 | sim/C_vt628280.cpp |  | structure | temp@L427 | 32 -> 31 | 1 -> 1 | 46/1 |
+| 0x4FF020 | ui/tribe_screen_mp_setup.cpp | P | structure | temp@L3902 | 30 -> 29 | 1 -> 1 | 41/1 |
+| 0x53ECA0 | sim/tribe_action_kidnap.cpp |  | structure | temp@L427 | 32 -> 31 | 1 -> 1 | 46/1 |
 | 0x5E1470 | engine-late/C_vt62D080.cpp |  | order | temp@L1750 | 96 -> 95 | 1 -> 1 | 48/1 |
-| 0x411D20 | sim/C_cluster_411D20.cpp | P | order | temp@L49 | 42 -> 41 | 2 -> 2 | 11/1 |
+| 0x411D20 | app/unitaimodule.cpp | P | order | temp@L49 | 42 -> 41 | 2 -> 2 | 11/1 |
 | 0x412C30 | app/C_vt61D890.cpp | P | registers | o@L269 | 52 -> 51 | 2 -> 2 | 51/1 |
 | 0x4356F0 | game/C_vt61E328.cpp | P | registers | temp@L736 | 36 -> 35 | 2 -> 2 | 12/1 |
 | 0x43FAC0 | game/free_game.cpp | P | order | temp@L403 | 64 -> 63 | 2 -> 2 | 35/1 |
-| 0x442190 | gfx/C_cluster_4412B0.cpp | P | registers | temp@L628 | 52 -> 51 | 2 -> 2 | 12/1 |
+| 0x442190 | gfx/tu_440F90.cpp | P | registers | temp@L628 | 52 -> 51 | 2 -> 2 | 12/1 |
 | 0x447E00 | ui/C_TRIBE_Screen_Options.cpp | P | order | temp@L765 | 220 -> 219 | 2 -> 2 | 73/1 |
-| 0x45BFD0 | gfx/C_vt6203EC.cpp | P | registers | temp@L380 | 60 -> 59 | 2 -> 2 | 11/1 |
-| 0x495AD0 | ui/Path_496480.cpp | P | slots | temp@L807 | 107 -> 106 | 2 -> 2 | 49/1 |
+| 0x45BFD0 | gfx/tribe_dialog_vote.cpp | P | registers | temp@L380 | 60 -> 59 | 2 -> 2 | 11/1 |
+| 0x495AD0 | ui/tu_4927C0.cpp | P | slots | temp@L807 | 107 -> 106 | 2 -> 2 | 49/1 |
 | 0x49F1C0 | ui/C_cluster_49B030.cpp | P | order | no colour rows (no live ranges) | - | 2 -> 2 | ?/? |
 | 0x4B1E60 | ui/C_pnl_lst.cpp | P | order | temp@L775 | 72 -> 71 | 2 -> 2 | 95/1 |
-| 0x520170 | sim/C_cluster_5200F0.cpp | P | registers | this@L92 | 169 -> 168 | 2 -> 2 | 25/1 |
+| 0x520170 | sim/tsound_driver.cpp | P | registers | this@L92 | 169 -> 168 | 2 -> 2 | 25/1 |
 | 0x52C930 | sim/C_vt627428.cpp | P | order | a5@L97 | 32 -> 33 | 2 -> 2 | 10/1 |
 | 0x52CB90 | sim/C_vt627428.cpp | P | order | a5@L382 | 32 -> 33 | 2 -> 2 | 9/1 |
 | 0x52CD90 | sim/C_vt627428.cpp | P | order | #-1@L462 | 21 -> 20 | 2 -> 2 | 9/1 |
 | 0x536450 | sim/C_vt627428.cpp | P | slots | tx@L3785 | 216 -> 217 | 2 -> 2 | 10/1 |
-| 0x575F30 | sim/C_vt629C5C.cpp | P | order | temp@L1430 | 36 -> 35 | 2 -> 2 | 17/1 |
-| 0x5782D0 | sim/C_vt629C5C.cpp |  | registers | u@L2540 | 28 -> 27 | 2 -> 2 | 10/1 |
+| 0x575F30 | sim/tribetacticalaimodule_5795F0.cpp | P | order | temp@L1430 | 36 -> 35 | 2 -> 2 | 17/1 |
+| 0x5782D0 | sim/tribetacticalaimodule_5795F0.cpp |  | registers | u@L2540 | 28 -> 27 | 2 -> 2 | 10/1 |
 | 0x5A2800 | sim/C_vt62B5A0.cpp |  | structure | e@L4090 | 166 -> 165 | 2 -> 2 | 51/1 |
 | 0x5A4E90 | sim/C_vt62B5A0.cpp | P | structure | n@L5273 | 48 -> 47 | 2 -> 2 | 22/1 |
-| 0x5C42D0 | sim/C_diam_map.cpp |  | structure | temp@L580 | 128 -> 127 | 2 -> 2 | 60/1 |
+| 0x5C42D0 | sim/tu_5C3170.cpp |  | structure | temp@L580 | 128 -> 127 | 2 -> 2 | 60/1 |
 | 0x5DFF50 | engine-late/C_vt62D080.cpp | P | structure | y@L1061 | 103 -> 104 | 2 -> 2 | 69/1 |
-| 0x4C3110 | ui/C_vt62388C.cpp | P | registers | x@L98 | 176 -> 177 | 3 -> 3 | 19/1 |
+| 0x4C3110 | ui/rge_rmm_land_generator.cpp | P | registers | x@L98 | 176 -> 177 | 3 -> 3 | 19/1 |
 | 0x4DF6B0 | ui/C_scr_game.cpp | P | registers | changed@L3192 | 12 -> 9 | 3 -> 3 | 6/1 |
-| 0x5199A0 | ui/C_scr_sed.cpp | P | order | temp@L8970 | 36 -> 35 | 3 -> 3 | 14/1 |
+| 0x5199A0 | ui/scr_sed.cpp | P | order | temp@L8970 | 36 -> 35 | 3 -> 3 | 14/1 |
 | 0x52F320 | sim/C_vt627428.cpp | P | order | temp@L1922 | 76 -> 72 | 3 -> 3 | 7/1 |
-| 0x56E5E0 | sim/C_vt629B74.cpp | P | structure | p@L324 | 46 -> 47 | 3 -> 3 | 48/1 |
-| 0x57D850 | sim/C_vt629C5C.cpp | P | structure | j@L4359 | 62 -> 61 | 3 -> 3 | 22/1 |
-| 0x5AEAA0 | sim/C_vt62C064.cpp | P | order | rows@L757 | 30 -> 29 | 3 -> 3 | 15/1 |
-| 0x5D1D70 | engine-late/C_cluster_5C30C0.cpp | P | order | temp@L1351 | 31 -> 32 | 3 -> 3 | 14/1 |
-| 0x44E450 | gfx/C_vt61FD48.cpp | P | registers | temp@L516 | 74 -> 73 | 4 -> 4 | 33/1 |
+| 0x56E5E0 | sim/tribestrategyaimodule.cpp | P | structure | p@L324 | 46 -> 47 | 3 -> 3 | 48/1 |
+| 0x57D850 | sim/tribetacticalaimodule_5795F0.cpp | P | structure | j@L4359 | 62 -> 61 | 3 -> 3 | 22/1 |
+| 0x5AEAA0 | sim/tpnl_tml.cpp | P | order | rows@L757 | 30 -> 29 | 3 -> 3 | 15/1 |
+| 0x5D1D70 | engine-late/rge_victory_conditions.cpp | P | order | temp@L1351 | 31 -> 32 | 3 -> 3 | 14/1 |
+| 0x44E450 | gfx/tribe_dialog_send_message.cpp | P | registers | temp@L516 | 74 -> 73 | 4 -> 4 | 33/1 |
 | 0x47ED40 | ui/C_vt6213C0.cpp | P | slots | x0@L1652 | 19 -> 20 | 4 -> 4 | 12/1 |
-| 0x54B9D0 | sim/C_vt6291AC.cpp | P | structure | temp@L613 | 32 -> 31 | 4 -> 4 | 23/1 |
-| 0x58D4E0 | sim/C_vt62AAE0.cpp | P | structure | local@L1798 | 194 -> 195 | 4 -> 4 | 26/1 |
-| 0x5AF320 | sim/C_vt62C064.cpp |  | structure | temp@L1108 | 120 -> 119 | 4 -> 4 | 19/1 |
+| 0x54B9D0 | sim/tribe_action_trade.cpp | P | structure | temp@L613 | 32 -> 31 | 4 -> 4 | 23/1 |
+| 0x58D4E0 | sim/tribe_command.cpp | P | structure | local@L1798 | 194 -> 195 | 4 -> 4 | 26/1 |
+| 0x5AF320 | sim/tpnl_tml.cpp |  | structure | temp@L1108 | 120 -> 119 | 4 -> 4 | 19/1 |
 | 0x5D1F50 | engine-late/C_view.cpp | P | order | temp@L224 | 40 -> 39 | 4 -> 4 | 12/1 |
 | 0x5D6140 | engine-late/C_view.cpp |  | order | temp@L2752 | 192 -> 191 | 4 -> 4 | 68/1 |
-| 0x43E480 | game/C_vt61E8A0.cpp | P | order | p@L2665 | 43 -> 42 | 5 -> 5 | 19/1 |
-| 0x4C9C30 | ui/C_vt623A5C.cpp | P | structure | temp@L159 | 352 -> 351 | 5 -> 5 | 41/1 |
+| 0x43E480 | game/rge_command.cpp | P | order | p@L2665 | 43 -> 42 | 5 -> 5 | 19/1 |
+| 0x4C9C30 | ui/rge_rmm_connection_generator.cpp | P | structure | temp@L159 | 352 -> 351 | 5 -> 5 | 41/1 |
 | 0x52A460 | sim/C_vt627094.cpp | P | registers | temp@L1767 | 36 -> 35 | 5 -> 5 | 9/1 |
-| 0x546CC0 | sim/C_vt628B7C.cpp | P | registers | temp@L323 | 72 -> 71 | 5 -> 5 | 27/1 |
-| 0x594C40 | sim/C_cluster_5942E0.cpp | P | structure | temp@L670 | 31 -> 32 | 5 -> 5 | 5/1 |
-| 0x5D1B90 | engine-late/C_cluster_5C30C0.cpp | P | registers | v@L1267 | 32 -> 31 | 5 -> 5 | 13/1 |
-| 0x5D1C80 | engine-late/C_cluster_5C30C0.cpp | P | registers | v@L1305 | 32 -> 31 | 5 -> 5 | 13/1 |
+| 0x546CC0 | sim/tribe_action_make_obj.cpp | P | registers | temp@L323 | 72 -> 71 | 5 -> 5 | 27/1 |
+| 0x594C40 | sim/tu_591BC0.cpp | P | structure | temp@L670 | 31 -> 32 | 5 -> 5 | 5/1 |
+| 0x5D1B90 | engine-late/rge_victory_conditions.cpp | P | registers | v@L1267 | 32 -> 31 | 5 -> 5 | 13/1 |
+| 0x5D1C80 | engine-late/rge_victory_conditions.cpp | P | registers | v@L1305 | 32 -> 31 | 5 -> 5 | 13/1 |
 | 0x427600 | game/C_global_66451C.cpp | P | registers | temp@L1093 | 60 -> 59 | 6 -> 6 | 78/1 |
 | 0x47E0D0 | ui/C_vt6213C0.cpp |  | registers | temp@L1161 | 192 -> 191 | 6 -> 6 | 45/1 |
-| 0x48C240 | ui/C_vt621A28.cpp | P | structure | n@L117 | 20 -> 18 | 6 -> 6 | 6/1 |
+| 0x48C240 | app/rge_moving_object.cpp | P | structure | n@L117 | 20 -> 18 | 6 -> 6 | 6/1 |
 | 0x49ADD0 | ui/free_ui.cpp | P | registers | - | - | 6 -> 6 | 1/1 |
 | 0x528570 | sim/C_vt627094.cpp | P | order | x@L1010 | 122 -> 123 | 6 -> 6 | 16/1 |
 | 0x5539E0 | sim/C_cluster_456360.cpp | P | order | id@L917 | 22 -> 20 | 6 -> 6 | 4/1 |
 | 0x553A80 | sim/C_cluster_456360.cpp | P | order | id@L940 | 22 -> 20 | 6 -> 6 | 4/1 |
 | 0x5A3E70 | sim/C_vt62B5A0.cpp | P | registers | i@L4798 | 17 -> 16 | 6 -> 6 | 6/1 |
-| 0x5BFD10 | sim/S5BFCC0.cpp | P | order | temp@L60 | 48 -> 46 | 6 -> 6 | 11/1 |
+| 0x5BFD10 | sim/tu_5BFCC0.cpp | P | order | temp@L60 | 48 -> 46 | 6 -> 6 | 11/1 |
 | 0x5D45E0 | engine-late/C_view.cpp | P | registers | temp@L1731 | 72 -> 73 | 6 -> 6 | 10/1 |
 | 0x5E7330 | engine-late/C_vt62D238.cpp | P | registers | temp@L2791 | 104 -> 103 | 6 -> 6 | 47/1 |
 | 0x4BA6E0 | ui/C_pnl_inp.cpp | P | registers | nn@L1812 | 128 -> 124 | 7 -> 7 | 8/1 |
 | 0x52AB60 | sim/C_vt627094.cpp | P | registers | hi@L2018 | 48 -> 47 | 7 -> 7 | 8/1 |
-| 0x54FED0 | sim/C_vt6295D8.cpp | P | order | k@L201 | 40 -> 24 | 7 -> 7 | 7/1 |
-| 0x595FC0 | sim/C_vt62B024.cpp |  | structure | temp@L296 | 32 -> 31 | 7 -> 7 | 17/1 |
-| 0x403A40 | app/C_vt61C800.cpp | P | structure | temp@L89 | 32 -> 31 | 8 -> 8 | 13/1 |
-| 0x4C0F90 | ui/C_vt6237E0.cpp | P | registers | temp@L273 | 96 -> 95 | 9 -> 9 | 26/1 |
-| 0x4C1240 | ui/C_vt6237E0.cpp | P | registers | temp@L362 | 64 -> 63 | 9 -> 9 | 16/1 |
-| 0x5AAD10 | sim/C_tpnl_obj.cpp |  | registers | temp@L2101 | 42 -> 41 | 10 -> 10 | 39/1 |
-| 0x4C1910 | ui/C_vt6237E0.cpp |  | registers | dx@L635 | 360 -> 361 | 12 -> 12 | 98/1 |
-| 0x5A6030 | sim/C_tpnl_btn.cpp | P | registers | temp@L373 | 84 -> 83 | 12 -> 12 | 26/1 |
+| 0x54FED0 | sim/tribebuildaimodule.cpp | P | order | k@L201 | 40 -> 24 | 7 -> 7 | 7/1 |
+| 0x595FC0 | sim/tu_595C20.cpp |  | structure | temp@L296 | 32 -> 31 | 7 -> 7 | 17/1 |
+| 0x403A40 | app/rge_action_explore.cpp | P | structure | temp@L89 | 32 -> 31 | 8 -> 8 | 13/1 |
+| 0x4C0F90 | ui/rge_rmm_database_module.cpp | P | registers | temp@L273 | 96 -> 95 | 9 -> 9 | 26/1 |
+| 0x4C1240 | ui/rge_rmm_database_module.cpp | P | registers | temp@L362 | 64 -> 63 | 9 -> 9 | 16/1 |
+| 0x5AAD10 | sim/tpnl_obj.cpp |  | registers | temp@L2101 | 42 -> 41 | 10 -> 10 | 39/1 |
+| 0x4C1910 | ui/rge_rmm_database_module.cpp |  | registers | dx@L635 | 360 -> 361 | 12 -> 12 | 98/1 |
+| 0x5A6030 | sim/tpnl_btn.cpp | P | registers | temp@L373 | 84 -> 83 | 12 -> 12 | 26/1 |
 | 0x466430 | gfx/C_cluster_465B10.cpp |  | registers | temp@L356 | 1456 -> 1455 | 15 -> 15 | 15/1 |
 | 0x47C270 | ui/C_cluster_480C20.cpp |  | registers | temp@L298 | 120 -> 119 | 15 -> 15 | 37/1 |
-| 0x4CBFC0 | ui/C_vt623BA8.cpp | P | registers | temp@L197 | 320 -> 319 | 15 -> 15 | 73/1 |
+| 0x4CBFC0 | ui/tribe_rmm_script_module.cpp | P | registers | temp@L197 | 320 -> 319 | 15 -> 15 | 73/1 |
 | 0x55CD10 | sim/C_cluster_55FA40.cpp | P | registers | temp@L1067 | 64 -> 63 | 16 -> 16 | 60/1 |
 | 0x599E60 | engine-late/C_vt62D238.cpp | P | registers | row@L4102 | 69 -> 68 | 16 -> 16 | 33/1 |
 | 0x427200 | game/C_global_66451C.cpp |  | registers | t@L908 | 72 -> 71 | 18 -> 18 | 19/1 |
-| 0x50A060 | ui/C_scr_sed.cpp |  | registers | r@L2724 | 24 -> 46 | 20 -> 18 | 22/1 |
-| 0x59A0C0 | sim/C_vt62B308.cpp | P | registers | temp@L548 | 76 -> 77 | 20 -> 20 | 15/1 |
+| 0x50A060 | ui/scr_sed.cpp |  | registers | r@L2724 | 24 -> 46 | 20 -> 18 | 22/1 |
+| 0x59A0C0 | sim/tribe_map.cpp | P | registers | temp@L548 | 76 -> 77 | 20 -> 20 | 15/1 |
 | 0x5049E0 | ui/C_TRIBE_Screen_Options.cpp |  | registers | r@L4214 | 72 -> 71 | 21 -> 21 | 9/1 |
-| 0x457460 | gfx/C_TribeTechHelpScreen.cpp |  | registers | r2@L3220 | 34 -> 33 | 24 -> 24 | 14/1 |
-| 0x4575E0 | gfx/C_TribeTechHelpScreen.cpp | P | registers | r2@L3266 | 34 -> 33 | 24 -> 24 | 14/1 |
-| 0x59B0E0 | sim/C_vt62B308.cpp |  | registers | temp@L1209 | 384 -> 383 | 24 -> 24 | 31/1 |
+| 0x457460 | gfx/tribetechhelpscreen.cpp |  | registers | r2@L3220 | 34 -> 33 | 24 -> 24 | 14/1 |
+| 0x4575E0 | gfx/tribetechhelpscreen.cpp | P | registers | r2@L3266 | 34 -> 33 | 24 -> 24 | 14/1 |
+| 0x59B0E0 | sim/tribe_map.cpp |  | registers | temp@L1209 | 384 -> 383 | 24 -> 24 | 31/1 |
 | 0x5DF370 | engine-late/C_vt62D080.cpp | P | registers | p@L517 | 24 -> 6 | 25 -> 21 | 21/1 |
 | 0x4AB660 | ui/C_vt622368.cpp |  | registers | temp@L1874 | 16 -> 15 | 26 -> 26 | 16/1 |
-| 0x5685F0 | sim/C_global_751A28.cpp | P | registers | t@L199 | 62 -> 32 | 26 -> 22 | 10/1 |
-| 0x56B130 | sim/C_vt6299CC.cpp | P | registers | temp@L611 | 128 -> 127 | 26 -> 26 | 87/1 |
+| 0x5685F0 | sim/tu_5680B0.cpp | P | registers | t@L199 | 62 -> 32 | 26 -> 22 | 10/1 |
+| 0x56B130 | sim/tribemaindecisionaimodule.cpp | P | registers | temp@L611 | 128 -> 127 | 26 -> 26 | 87/1 |
 | 0x562620 | sim/C_cluster_55FA40.cpp | P | registers | temp@L3251 | 36 -> 37 | 27 -> 27 | 13/1 |
-| 0x439BD0 | game/C_cluster_438F10.cpp | P | registers | h@L503 | 23 -> 13 | 28 -> 33 | 2/1 |
+| 0x439BD0 | game/tcommspeedcontrol.cpp | P | registers | h@L503 | 23 -> 13 | 28 -> 33 | 2/1 |
 | 0x4DD780 | ui/C_scr_game.cpp |  | registers | temp@L2771 | 48 -> 47 | 34 -> 34 | 85/1 |
-| 0x53D0E0 | sim/C_vt6280B4.cpp |  | registers | temp@L283 | 144 -> 143 | 34 -> 34 | 42/1 |
+| 0x53D0E0 | sim/tribe_action_auto_convert.cpp |  | registers | temp@L283 | 144 -> 143 | 34 -> 34 | 42/1 |
 | 0x5D9B00 | engine-late/C_view.cpp |  | registers | k@L3599 | 152 -> 144 | 37 -> 34 | 43/1 |
 | 0x4A2D50 | ui/C_vt621F6C.cpp | P | registers | $T6715@L657 | 26 -> 24 | 39 -> 39 | 10/1 |
-| 0x595060 | sim/C_cluster_5942E0.cpp |  | registers | temp@L892 | 152 -> 151 | 39 -> 39 | 34/1 |
-| 0x462250 | gfx/draw_area.cpp |  | registers | o@L1876 | 132 -> 133 | 41 -> 41 | 32/1 |
-| 0x4858E0 | ui/C_cluster_483790.cpp |  | registers | temp@L1240 | 256 -> 255 | 42 -> 42 | 18/1 |
-| 0x4E9C20 | ui/C_vt624CD0.cpp |  | registers | count@L463 | 24 -> 58 | 42 -> 37 | 20/1 |
+| 0x595060 | sim/tu_591BC0.cpp |  | registers | temp@L892 | 152 -> 151 | 39 -> 39 | 34/1 |
+| 0x462250 | gfx/tdrawarea.cpp |  | registers | o@L1876 | 132 -> 133 | 41 -> 41 | 32/1 |
+| 0x4858E0 | ui/tu_4834F0.cpp |  | registers | temp@L1240 | 256 -> 255 | 42 -> 42 | 18/1 |
+| 0x4E9C20 | ui/tribe_dialog_game_mission.cpp |  | registers | count@L463 | 24 -> 58 | 42 -> 37 | 20/1 |
 | 0x5DCDD0 | engine-late/C_occgrid.cpp | P | registers | p@L127 | 184 -> 67 | 42 -> 35 | 16/1 |
-| 0x441330 | gfx/C_cluster_4412B0.cpp | P | registers | g_6696f0@L182 | 28 -> 4 | 48 -> 48 | 3/1 |
-| 0x5A9040 | sim/C_tpnl_obj.cpp |  | registers | temp@L1296 | 44 -> 43 | 48 -> 48 | 12/1 |
+| 0x441330 | gfx/tu_440F90.cpp | P | registers | g_6696f0@L182 | 28 -> 4 | 48 -> 48 | 3/1 |
+| 0x5A9040 | sim/tpnl_obj.cpp |  | registers | temp@L1296 | 44 -> 43 | 48 -> 48 | 12/1 |
 | 0x534770 | sim/C_vt627428.cpp |  | registers | a4@L2240 | 2 -> 41 | 49 -> 48 | 16/1 |
-| 0x452CE0 | gfx/C_TribeTechHelpScreen.cpp |  | registers | temp@L1765 | 704 -> 703 | 52 -> 52 | 109/1 |
-| 0x4C94B0 | ui/C_vt6239A8.cpp |  | registers | i@L1816 | 364 -> 180 | 52 -> 43 | 26/1 |
-| 0x5AA870 | sim/C_tpnl_obj.cpp |  | registers | x@L2011 | 306 -> 169 | 56 -> 47 | 51/1 |
+| 0x452CE0 | gfx/tribetechhelpscreen.cpp |  | registers | temp@L1765 | 704 -> 703 | 52 -> 52 | 109/1 |
+| 0x4C94B0 | ui/rge_rmm_script_module.cpp |  | registers | i@L1816 | 364 -> 180 | 52 -> 43 | 26/1 |
+| 0x5AA870 | sim/tpnl_obj.cpp |  | registers | x@L2011 | 306 -> 169 | 56 -> 47 | 51/1 |
 | 0x4E7930 | ui/C_scr_game.cpp |  | registers | temp@L4488 | 30 -> 29 | 58 -> 58 | 7/1 |
-| 0x5DE450 | engine-late/C_visgrid.cpp |  | registers | temp@L498 | 60 -> 129 | 58 -> 56 | 19/1 |
-| 0x5A6B60 | sim/C_tpnl_inv.cpp |  | registers | xoff_s1@L236 | 44 -> 52 | 59 -> 52 | 12/1 |
-| 0x44A440 | gfx/C_vt61F084.cpp |  | registers | who@L488 | 41 -> -27 | 64 -> 47 | 41/1 |
-| 0x4FFE70 | ui/C_vt625C48.cpp |  | registers | temp@L81 | 62 -> 50 | 68 -> 60 | 13/1 |
+| 0x5DE450 | engine-late/tu_5DCC40.cpp |  | registers | temp@L498 | 60 -> 129 | 58 -> 56 | 19/1 |
+| 0x5A6B60 | sim/tribe_panel_inven.cpp |  | registers | xoff_s1@L236 | 44 -> 52 | 59 -> 52 | 12/1 |
+| 0x44A440 | gfx/tribe_dialog_diplomacy.cpp |  | registers | who@L488 | 41 -> -27 | 64 -> 47 | 41/1 |
+| 0x4FFE70 | ui/tribe_screen_mp_save_game.cpp |  | registers | temp@L81 | 62 -> 50 | 68 -> 60 | 13/1 |
 | 0x55F200 | sim/C_cluster_55FA40.cpp |  | registers | temp@L2005 | 102 -> 103 | 71 -> 71 | 27/1 |
-| 0x5064B0 | ui/C_scr_sed.cpp |  | registers | w@L735 | 38 -> 37 | 75 -> 75 | 31/1 |
-| 0x4556E0 | gfx/C_TribeTechHelpScreen.cpp | P | registers | temp@L2314 | 648 -> 473 | 83 -> 67 | 17/1 |
+| 0x5064B0 | ui/scr_sed.cpp |  | registers | w@L735 | 38 -> 37 | 75 -> 75 | 31/1 |
+| 0x4556E0 | gfx/tribetechhelpscreen.cpp | P | registers | temp@L2314 | 648 -> 473 | 83 -> 67 | 17/1 |
 | 0x59BC60 | sim/C_vt62B5A0.cpp |  | registers | temp@L1127 | 40 -> 39 | 93 -> 93 | 31/1 |
 | 0x426740 | game/C_global_66451C.cpp |  | registers | temp@L645 | 40 -> 39 | 94 -> 94 | 40/1 |
 | 0x4F1440 | ui/C_vt6251E4.cpp |  | registers | temp@L3186 | 71 -> 76 | 97 -> 87 | 27/1 |
 | 0x47DD60 | ui/C_vt6213C0.cpp |  | registers | y@L1019 | -486 -> -352 | 99 -> 79 | 33/1 |
 | 0x47E630 | ui/C_vt6213C0.cpp |  | registers | temp@L1234 | 384 -> 383 | 101 -> 101 | 37/1 |
-| 0x51A2E0 | ui/C_scr_sed.cpp |  | registers | temp@L9459 | 116 -> 115 | 102 -> 102 | 217/1 |
+| 0x51A2E0 | ui/scr_sed.cpp |  | registers | temp@L9459 | 116 -> 115 | 102 -> 102 | 217/1 |
 | 0x5D46C0 | engine-late/C_view.cpp |  | registers | temp@L1804 | 72 -> 103 | 129 -> 104 | 66/1 |
 | 0x445AC0 | gfx/free_gfx.cpp |  | registers | d@L570 | 51 -> 39 | 132 -> 113 | 39/1 |
 | 0x568DA0 | sim/C_cluster_55FA40.cpp |  | registers | y@L5894 | 256 -> 176 | 200 -> 168 | 97/1 |
@@ -197,8 +197,8 @@ range's order, or not in colour order at all (slots, rr picks, layout).
 | 0x5633D0 | sim/C_cluster_55FA40.cpp |  | registers | d@L4063 | 392 -> 393 | 234 -> 234 | 97/1 |
 | 0x5D5210 | engine-late/C_view.cpp |  | registers | n@L2290 | 96 -> 88 | 253 -> 198 | 110/1 |
 | 0x5D8B30 | engine-late/C_view.cpp |  | registers | bl@L3159 | 244 -> 243 | 254 -> 254 | 82/1 |
-| 0x46B270 | gfx/C_vt620A64.cpp |  | registers | temp@L659 | 152 -> 44 | 274 -> 252 | 42/1 |
-| 0x4522D0 | gfx/C_TribeTechHelpScreen.cpp |  | registers | prev@L1581 | 71 -> 67 | 315 -> 232 | 61/1 |
+| 0x46B270 | gfx/rge_unit_group.cpp |  | registers | temp@L659 | 152 -> 44 | 274 -> 252 | 42/1 |
+| 0x4522D0 | gfx/tribetechhelpscreen.cpp |  | registers | prev@L1581 | 71 -> 67 | 315 -> 232 | 61/1 |
 
 Since the scan: 0x440A20 (MATCH).
 
@@ -235,46 +235,46 @@ Priority effect of each mutation kind on the target ranges (singles, all WIPs: n
 
 | WIP | TU | status | blk before -> best (flat) | ranges: prio before -> after (needed) | mutations |
 |---|---|---|---|---|---|
-| 0x4F3B70 | ui/C_vt6256F8.cpp | closer | 152 -> 114 (178 -> 117) | temp 108 -> None (-65) | L305: `g_6645c4->M_421860(i)` named (int); L301/L302: swap; L305: `gs_a15` declared, then assigned |
+| 0x4F3B70 | ui/tribe_screen_mp_setup_load.cpp | closer | 152 -> 114 (178 -> 117) | temp 108 -> None (-65) | L305: `g_6645c4->M_421860(i)` named (int); L301/L302: swap; L305: `gs_a15` declared, then assigned |
 | 0x52B670 | sim/C_vt627094.cpp | closer | 58 -> 48 (49 -> 52) | left 104 -> 104 (77); right 78 -> 78 (88) | L2435: `right <= r` -> `r >= right` |
 | 0x4AFAC0 | ui/C_pnl_btn.cpp | closer | 101 -> 98 (103 -> 100) | x 123 -> 123 (118) | L627: `text2 = ...` into the condition of L628 |
 | 0x4BA810 | ui/C_pnl_inp.cpp | closer | 196 -> 194 (211 -> 209) | p 200 -> 200 (191) | L1942/L1943: swap |
-| 0x43C410 | game/C_vt61E8A0.cpp | closer | 3 -> 2 (3 -> 2) | u 8 -> 8 (6) | L1728: `g->Reset_94(1) == 1` -> `1 == g->Reset_94(1)`; L1713: `m` -> `cmd[2]` (decl L1711 kept) |
-| 0x484BE0 | ui/C_cluster_483790.cpp | closer | 34 -> 33 (34 -> 33) | size 100 -> 100 (69); i 20 -> 20 (42) | L723/L724: swap |
-| 0x445270 | gfx/C_diam_map_rge.cpp | closer | 69 -> 69 (70 -> 69) | r 150 -> 150 (131); right 144 -> 144 (10) | L1075: `x1 >= left` -> `left <= x1` |
-| 0x5AEE00 | sim/C_vt62C064.cpp | closer | 24 -> 24 (26 -> 24) | wait0 24 -> 24 (-4) | L937: `wait = wait0; if (wait < ..)` -> both arms assign |
+| 0x43C410 | game/rge_command.cpp | closer | 3 -> 2 (3 -> 2) | u 8 -> 8 (6) | L1728: `g->Reset_94(1) == 1` -> `1 == g->Reset_94(1)`; L1713: `m` -> `cmd[2]` (decl L1711 kept) |
+| 0x484BE0 | ui/tu_4834F0.cpp | closer | 34 -> 33 (34 -> 33) | size 100 -> 100 (69); i 20 -> 20 (42) | L723/L724: swap |
+| 0x445270 | gfx/diam_map.cpp | closer | 69 -> 69 (70 -> 69) | r 150 -> 150 (131); right 144 -> 144 (10) | L1075: `x1 >= left` -> `left <= x1` |
+| 0x5AEE00 | sim/tpnl_tml.cpp | closer | 24 -> 24 (26 -> 24) | wait0 24 -> 24 (-4) | L937: `wait = wait0; if (wait < ..)` -> both arms assign |
 | 0x412530 | app/C_vt61D890.cpp | no | 225 -> 225 (232 -> 232) | $T8413 802 -> 802 (668) |  |
 | 0x414720 | app/C_vt61D890.cpp | no | 22 -> 22 (22 -> 22) | temp 88 -> 88 (93) |  |
 | 0x43E7F0 | game/free_game.cpp | no | 76 -> 76 (80 -> 80) | hi 74 -> 74 (92) |  |
-| 0x456470 | gfx/C_TribeTechHelpScreen.cpp | no | 40 -> 40 (45 -> 45) | n 35 -> 35 (23) |  |
-| 0x4596A0 | gfx/C_TribeTechHelpScreen.cpp | no | 105 -> 105 (99 -> 99) | temp 59 -> 59 (190); temp 232 -> 232 (624) |  |
-| 0x45AB50 | ui/C_TribePopUpHelp.cpp | no | 18 -> 18 (18 -> 18) | yb 46 -> 46 (28) |  |
+| 0x456470 | gfx/tribetechhelpscreen.cpp | no | 40 -> 40 (45 -> 45) | n 35 -> 35 (23) |  |
+| 0x4596A0 | gfx/tribetechhelpscreen.cpp | no | 105 -> 105 (99 -> 99) | temp 59 -> 59 (190); temp 232 -> 232 (624) |  |
+| 0x45AB50 | gfx/tribetechhelpscreen.cpp | no | 18 -> 18 (18 -> 18) | yb 46 -> 46 (28) |  |
 | 0x4688C0 | gfx/C_cluster_465B10.cpp | no | 69 -> 69 (76 -> 76) | v 208 -> 208 (196) |  |
-| 0x46FA60 | gfx/C_vt620A64.cpp | no | 23 -> 23 (23 -> 23) | temp 60 -> 60 (53) |  |
+| 0x46FA60 | gfx/rge_unit_group.cpp | no | 23 -> 23 (23 -> 23) | temp 60 -> 60 (53) |  |
 | 0x47CDF0 | ui/C_vt6213C0.cpp | no | 8 -> 8 (8 -> 8) | np 1 -> 1 (-3) |  |
-| 0x4851C0 | ui/C_cluster_483790.cpp | no | 175 -> 175 (170 -> 170) | py 20 -> 32 (24); temp 50 -> 50 (38) | L975/L976: swap |
+| 0x4851C0 | ui/tu_4834F0.cpp | no | 175 -> 175 (170 -> 170) | py 20 -> 32 (24); temp 50 -> 50 (38) | L975/L976: swap |
 | 0x4A1500 | ui/C_TRIBE_Screen_Options.cpp | no | 35 -> 35 (48 -> 48) | this 52 -> 52 (50) |  |
 | 0x4A15B0 | ui/C_TRIBE_Screen_Options.cpp | no | 6 -> 6 (6 -> 6) | a5 26 -> 26 (25) |  |
 | 0x4B5320 | ui/C_pnl_inp.cpp | no | 12 -> 12 (12 -> 12) | s 59 -> 59 (55) |  |
-| 0x4B8FA0 | ui/C_pnl_scbr.cpp | no | 35 -> 35 (35 -> 35) | y -21 -> -111 (-22) | L204/L205: swap; L204/L205: swap |
+| 0x4B8FA0 | ui/pnl_scbr.cpp | no | 35 -> 35 (35 -> 35) | y -21 -> -111 (-22) | L204/L205: swap; L204/L205: swap |
 | 0x4BC750 | ui/C_pnl_inp.cpp | no | 112 -> 112 (208 -> 208) | str1 24 -> 24 (453); start 56 -> 56 (21) |  |
-| 0x4C0380 | ui/C_vt6236D0.cpp | no | 60 -> 60 (60 -> 60) | this 90 -> 90 (113) |  |
+| 0x4C0380 | ui/rge_rmm_cliff_generator.cpp | no | 60 -> 60 (60 -> 60) | this 90 -> 90 (113) |  |
 | 0x4E7CA0 | ui/C_scr_game.cpp | no | 35 -> 35 (35 -> 35) | id 6 -> 6 (-82) |  |
-| 0x4EA260 | ui/C_vt624E2C.cpp | no | 36 -> 36 (36 -> 36) | temp 42 -> None (48) | L108: `f_7f8 = ...` into the condition of L109 |
-| 0x501F70 | ui/C_vt625DA4.cpp | no | 98 -> 98 (98 -> 98) | y1 6 -> 6 (12); x1 20 -> 20 (892) |  |
-| 0x511830 | ui/C_scr_sed.cpp | no | 30 -> 30 (30 -> 30) | p 462 -> 462 (327) |  |
-| 0x518C20 | ui/C_scr_sed.cpp | no | 33 -> 33 (30 -> 30) | e 86 -> 86 (109) |  |
-| 0x51A120 | ui/C_scr_sed.cpp | no | 65 -> 65 (63 -> 63) | i -4 -> -4 (-13); f -12 -> -12 (65) |  |
+| 0x4EA260 | ui/tribe_screen_history.cpp | no | 36 -> 36 (36 -> 36) | temp 42 -> None (48) | L108: `f_7f8 = ...` into the condition of L109 |
+| 0x501F70 | ui/scr_multim.cpp | no | 98 -> 98 (98 -> 98) | y1 6 -> 6 (12); x1 20 -> 20 (892) |  |
+| 0x511830 | ui/scr_sed.cpp | no | 30 -> 30 (30 -> 30) | p 462 -> 462 (327) |  |
+| 0x518C20 | ui/scr_sed.cpp | no | 33 -> 33 (30 -> 30) | e 86 -> 86 (109) |  |
+| 0x51A120 | ui/scr_sed.cpp | no | 65 -> 65 (63 -> 63) | i -4 -> -4 (-13); f -12 -> -12 (65) |  |
 | 0x52E380 | sim/C_vt627428.cpp | no | 19 -> 19 (30 -> 30) | temp 44 -> 44 (39) |  |
-| 0x550C70 | sim/C_vt6296A0.cpp | no | 66 -> 66 (72 -> 72) | y1 58 -> 58 (56) |  |
+| 0x550C70 | sim/tribeconstructionaimodule.cpp | no | 66 -> 66 (72 -> 72) | y1 58 -> 58 (56) |  |
 | 0x55D580 | sim/C_cluster_55FA40.cpp | no | 22 -> 22 (22 -> 22) | temp 266 -> 266 (260) |  |
 | 0x563200 | sim/C_cluster_55FA40.cpp | no | 46 -> 46 (46 -> 46) | dx 180 -> 180 (132); u -4 -> -4 (49) |  |
-| 0x57D850 | sim/C_vt629C5C.cpp | no | 3 -> 3 (3 -> 3) | p 59 -> 59 (62) |  |
-| 0x5940C0 | sim/C_cluster_5942E0.cpp | no | 54 -> 54 (54 -> 54) | civ 44 -> 44 (-52) |  |
-| 0x5AB8B0 | sim/C_tpnl_obj.cpp | no | 75 -> 75 (72 -> 72) | o -6 -> -6 (6); g 12 -> 18 (41) | L2459: `g` -> `g_5AB8B0_6645C4` (decl L2437 kept) |
-| 0x5BEC70 | sim/S5BE940.cpp | no | 34 -> 34 (34 -> 34) | found 84 -> 84 (15); ok 32 -> 32 (-116) |  |
+| 0x57D850 | sim/tribetacticalaimodule_5795F0.cpp | no | 3 -> 3 (3 -> 3) | p 59 -> 59 (62) |  |
+| 0x5940C0 | sim/tu_591BC0.cpp | no | 54 -> 54 (54 -> 54) | civ 44 -> 44 (-52) |  |
+| 0x5AB8B0 | sim/tpnl_obj.cpp | no | 75 -> 75 (72 -> 72) | o -6 -> -6 (6); g 12 -> 18 (41) | L2459: `g` -> `g_5AB8B0_6645C4` (decl L2437 kept) |
+| 0x5BEC70 | sim/tu_5BDDB0.cpp | no | 34 -> 34 (34 -> 34) | found 84 -> 84 (15); ok 32 -> 32 (-116) |  |
 | 0x5D3170 | engine-late/C_view.cpp | no | 67 -> 67 (67 -> 67) | this 91 -> 91 (94) |  |
-| 0x5DE120 | engine-late/C_visgrid.cpp | no | 46 -> 46 (46 -> 46) | x0 58 -> 58 (63) |  |
+| 0x5DE120 | engine-late/tu_5DCC40.cpp | no | 46 -> 46 (46 -> 46) | x0 58 -> 58 (63) |  |
 | 0x52B110 | sim/C_vt627094.cpp | no | 8 -> 12 (8 -> 11) | o 26 -> 26 (24) | L2220/L2221: swap |
 | 0x5CF1F0 | engine-late/C_vt62C9CC.cpp | no | 8 -> 13 (8 -> 13) | pl 36 -> 50 (37) | L2957/L2958: swap |
 

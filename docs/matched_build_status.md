@@ -150,7 +150,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
 - stage 8 — first boot-path bodies:
   `Source/ui/free_ui.cpp` gains a byte-exact `MATCH_FUNC(0x473BF0)`: the
   singleton teardown at 0x66DB6C calls the stdcall destructor through IAT
-  0x61C168 and clears the global. `Source/ui/free_boot.cpp` (new TU) holds a
+  0x61C168 and clears the global. `Source/ui/rge_master_static_object.cpp` (new TU) holds a
   `WIP_FUNC(0x47B620)` language-init body: load the module at 0x6530B4, resolve
   the export at 0x6530AC, load the language DLL argument, read string resources
   0x3EF/0x3F0 into two 0x104 stack arrays, probe the language string tail with
@@ -196,12 +196,12 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   through the HLE shims with no lifted code. Boot then continues to the WinMain
   checkpoint as before. Gate `[1766/1766] MATCH_FUNCs OK, 44 WIP`; matched TUs
   167 ok/0 failed; 526 stubs; all-object link 170; boot link 172 objects.
-  The WIP WinMain 0x47AE20 prologue is now in `Source/ui/free_boot.cpp` (176
+  The WIP WinMain 0x47AE20 prologue is now in `Source/ui/rge_master_static_object.cpp` (176
   bytes vs 2035; WIP stops after the language init). Phase docs: 408 matched,
   288 left (38 WIP), 119 CRT/library.
 
 - stage 11 — full WinMain body + native dispatch:
-  `Source/ui/free_boot.cpp` now carries a complete `WIP_FUNC(0x47AE20)` body
+  `Source/ui/rge_master_static_object.cpp` now carries a complete `WIP_FUNC(0x47AE20)` body
   (2096 vs 2035 bytes; frame 0x1B88). It reproduces the whole init sequence:
   timer period 1, timeGetTime-seeded rand, `rand()%0x1000` buffer at cfg+4,
   language init 0x47B620, the title/version (`sprintf("%s")`), 26 further
@@ -763,7 +763,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `[1817/1817] MATCH_FUNCs OK, 34 WIP`; phase docs now 456/815 matched (240 left,
   27 WIP, 119 CRT).
 
-- stage 41 — `Source/gfx/draw_area.cpp` gains a semantically complete
+- stage 41 — `Source/gfx/tdrawarea.cpp` gains a semantically complete
   `WIP_FUNC(0x461B50)` (240 bytes original) as `TDrawArea::RemapRect_461B50`:
   a palette remap over a clipped rectangle. Guards `field_C8 != 0` and
   `Bits != 0`; clamps (left,top,right,bottom) to ClipLeft/Top/Right/Bottom
@@ -840,7 +840,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   gate `[1819/1819] MATCH_FUNCs OK, 36 WIP`; phase docs now 458/815 matched
   (238 left, 29 WIP, 119 CRT).
 
-- stage 45 — new `Source/ui/C_cluster_498F00.cpp` carries a byte-exact
+- stage 45 — new `Source/ui/tmusic_system.cpp` carries a byte-exact
   `MATCH_FUNC(0x4998B0)` (245 bytes) as
   `C_cluster_498F00::M_4998B0(int a1, int a2, int a3, int a4)`. The entry
   dispatches on the second argument a2 as a sparse switch over 0x1C, 0x113,
@@ -858,7 +858,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `[1820/1820] MATCH_FUNCs OK, 36 WIP`; phase docs now 459/815 matched
   (237 left, 29 WIP, 119 CRT).
 
-- stage 46 — `Source/sim/C_cluster_520CE0.cpp` gains a byte-exact
+- stage 46 — `Source/sim/tsound_driver.cpp` gains a byte-exact
   `MATCH_FUNC(0x5215F0)` (295 bytes) as `C_cluster_520CE0::M_5215F0(int a1)`.
   Gate on +0x00; resolve Find_5219B0 then Find_5219E0. The first hit (t)
   drives its +0x4C subobject through the +0x24 flags probe, and on bit 0 clear
@@ -898,7 +898,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   Evidence after this wave: full gate `[1822/1822] MATCH_FUNCs OK, 36 WIP`;
   phase docs now 461/815 matched (235 left, 29 WIP, 119 CRT).
 
-- stage 48 — `Source/ui/C_cluster_4B8B20.cpp` gains a byte-exact
+- stage 48 — `Source/ui/pnl_scbr.cpp` gains a byte-exact
   `MATCH_FUNC(0x4B8B20)` (239 bytes) as `C_cluster_4B8B20::M_4B8B20(int a1)`.
   It stores the input at +0x108. When +0x1B8 is 1 it scales the primary
   position +0x138 by a1 while +0xFC > 0: (element extent +0x124 / 2 plus the
@@ -934,7 +934,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   Evidence after this wave: full gate `[1823/1823] MATCH_FUNCs OK, 37 WIP`;
   phase docs now 462/815 matched (234 left, 30 WIP, 119 CRT).
 
-- stage 50 — new `Source/ui/C_pnl_scbr.cpp`/`.hpp` carry a byte-exact
+- stage 50 — new `Source/ui/pnl_scbr.cpp`/`.hpp` carry a byte-exact
   `MATCH_FUNC(0x4B8CC0)` (330 bytes) as `C_pnl_scbr::M_4B8CC0()` (vtable
   0x622E60, 61 slots, slot +0x4C index 19). It reads the +0x158 mode byte and
   dispatches through `switch (state)`: case 2 (written first) checks +0x14C,
@@ -983,7 +983,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   after this wave: full gate `[1825/1825] MATCH_FUNCs OK, 37 WIP`; phase docs
   now 464/815 matched (233 left, 30 WIP, 119 CRT).
 
-- stage 52 — new `Source/ui/C_cluster_4A3BB0.cpp`/`.hpp` carry a byte-exact
+- stage 52 — new `Source/ui/panel_ez.cpp`/`.hpp` carry a byte-exact
   `MATCH_FUNC(0x4A3BB0)` (241 bytes) as `C_cluster_4A3BB0::M_4A3BB0(int a1)`.
   It stores a1 at +0x464 (0 when a1 is -1); releases an existing +0x460 owned
   object through its slot 0 with 1 and clears it. Then, when +0x210 is present
@@ -1273,7 +1273,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
 
 - stage 64 — class feedback plus a semantically complete
   `WIP_FUNC(0x4ED180)` (256 bytes original) in
-  `Source/ui/C_cluster_4ED280.cpp` as `int T4ED280Self::M_4ED180()`, and a
+  `Source/ui/tribe_screen_main_menu.cpp` as `int T4ED280Self::M_4ED180()`, and a
   correction to the already-matched `0x4AF870`. The `C_vt6251E4` screen object
   is confirmed as the owner of `0x4ED180`/`0x4ED000`/`0x4ED280`: its constructor
   at 0x4EB4B0 installs vtable 0x6251E4 and initializes the +0x938/+0x948/
@@ -1549,7 +1549,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `menu populated: 47C4=10 subobjects 15e8..1610=1; 7B0=2 5C0=2`, and
   `menu idle ticks from matched 0x5BB2D0: 8 (body hits 8)`.
   Source additions in this wave:
-  (1) `Source/gfx/draw_area.cpp` gains the WIP `TDrawArea::Bevel6_461760`
+  (1) `Source/gfx/tdrawarea.cpp` gains the WIP `TDrawArea::Bevel6_461760`
   (0x461760, 204 bytes in the original): the rect corners are normalised
   (x0/x1 and y0/y1 swapped when reversed), the w/h spans are measured, either
   span below 1 leaves the area untouched, and twelve matched
@@ -1569,7 +1569,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `add esp,0x30` for all three callees; VC6 from these locals cleans in two
   steps (ours 112 vs 101 bytes).
   Gate/build evidence: full gate `[1886/1886] MATCH_FUNCs OK, 23 WIP`;
-  TU gates `Source/gfx/draw_area.cpp [18/18] MATCH_FUNCs OK, 3 WIP` and
+  TU gates `Source/gfx/tdrawarea.cpp [18/18] MATCH_FUNCs OK, 3 WIP` and
   `Source/gfx/free_gfx.cpp [85/85] MATCH_FUNCs OK, 1 WIP`;
   `build_matched.sh` links 175 matched objects with 650 stubs and no probe
   failures. The regenerated phase docs now read 509/815 matched (187 left,
@@ -1694,7 +1694,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `window class/create=2 hwnd=1A2B3C4D menu-screen DE50=1 E070=1`,
   `menu populated: 47C4=10 subobjects 15e8..1610=1; 7B0=2 5C0=2`, and
   `menu idle ticks from matched 0x5BB2D0: 8 (body hits 8)`.
-  Source addition: `Source/ui/C_cluster_472AA0.cpp` gains the WIP
+  Source addition: `Source/ui/tu_472AA0.cpp` gains the WIP
   `C_cluster_472AA0::Hook_472B20` (0x472B20, 227 bytes): ask the g_6645C4 app
   through 409A10 for the player index, take the app +0x1C game-settings object
   through 464FF0 for the player number, and build "player%d_%d" (v4>0) or
@@ -1710,7 +1710,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   epilogue, and the original lays that block before the success block; this
   translation places it after, so ours is 240 vs 227 bytes although the
   branches and calls match.
-  Gate/build evidence: TU gates `Source/ui/C_cluster_472AA0.cpp [2/2]
+  Gate/build evidence: TU gates `Source/ui/tu_472AA0.cpp [2/2]
   MATCH_FUNCs OK, 1 WIP` and `Source/sim/free_sim.cpp [362/362] MATCH_FUNCs
   OK, 3 WIP`; full gate `[1911/1911] MATCH_FUNCs OK, 30 WIP`;
   `build_matched.sh` links 176 matched objects with no failed probes.
@@ -1753,7 +1753,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   `window class/create=2 hwnd=1A2B3C4D menu-screen DE50=1 E070=1`,
   `menu populated: 47C4=10 subobjects 15e8..1610=1; 7B0=2 5C0=2`, and
   `menu idle ticks from matched 0x5BB2D0: 8 (body hits 8)`.
-  Source addition: `Source/ui/C_vt6230B0.cpp` gains the WIP
+  Source addition: `Source/ui/tu_4B9D20.cpp` gains the WIP
   `C_vt6230B0::Hook_4B8910` (0x4B8910, 366 bytes): forward
   (a2,a3,a4,a5) to the matched screen-options `M_4A0630` origin setter, then
   when +0x1B8 mode is 1 lay the vertical arrangement across
@@ -1768,7 +1768,7 @@ The 11 TUs that previously failed to compile contained `__declspec(naked)` /
   forwards the four args from already-loaded stack copies and keeps the
   computed edges in ecx/edx without a post-call mode re-test; this translation
   reloads the mode to pick the returned dimension (400 vs 366).
-  Gate/build evidence: TU gate `Source/ui/C_vt6230B0.cpp [2/2] MATCH_FUNCs
+  Gate/build evidence: TU gate `Source/ui/tu_4B9D20.cpp [2/2] MATCH_FUNCs
   OK, 1 WIP`; full gate `[1911/1911] MATCH_FUNCs OK, 32 WIP`;
   `build_matched.sh` links 176 matched objects with no failed probes.
   The regenerated phase docs read 532/815 matched (164 left, 29 WIP, 119

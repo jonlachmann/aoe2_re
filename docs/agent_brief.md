@@ -48,7 +48,12 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - Classes carry their engine names (structure pass 1, 2026-12-22): `RGE_Player` is what was `C_vt622368`. The
   old address label is in the comment above each definition (`// vtable 0x622368 (was C_vt622368)`) and in
   `data/types/class_renames.json`; data/class_map.json / function_map.json keep the labels (`lookup.py` takes
-  either). Files keep their address names for now (Source/ui/C_vt622368.hpp).
+  either). Class headers keep their address names (Source/ui/C_vt622368.hpp).
+- Structure pass 3 (2026-12-22): .cpp files are the original translation units, named and ordered as in
+  Source/link_order.txt (data/source_layout.json): put a new body in the TU file whose address range holds
+  it, in address order. Moving functions between files: Scripts/tu_move.py; gate: Scripts/tu_gate.sh. A TU
+  the original built with other options says so in a `// VC6_FLAGS:` line (the /Od object
+  Source/sim/tu_58F260.cpp); match.py and the c2 tools honour it.
 - Structure pass 2 (2026-12-22): guest data has names: no new `ADDR(0x...)`; declare a typed extern in
   Source/globals.hpp (or the class header) named `g_<what>_<addr>` (strings `g_str_<text>_<addr>`), keeping the
   address in the name (check_calls verifies it, build_matched seeds it natively). A ctor/dtor body is found by its
@@ -108,7 +113,7 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - C_vt622368 is the player object (C_cluster_4ACA10 is a duplicate view of it: prefer C_vt622368.hpp).
 - 0x62D238 = base game world (engine-late/C_vt62D238.hpp); C_TribeWorld : C_vt62D238 (C_vt62C9CC.hpp).
 - Master object type chain types 10..80 is mapped (ui/C_cluster_473C10.cpp, C_vt620C7C, C_vt620D6C).
-- Obstruction manager = 0x49A000-0x49CFFF, TU ui/C_cluster_49B030.cpp (pathing quadtree array: ui/C_cluster_4872D0.cpp).
+- Obstruction manager = 0x49A000-0x49CFFF, TU ui/C_cluster_49B030.cpp (pathing quadtree array: ui/tu_4872D0.cpp).
 - Sim base chain: C_vt627094 -> C_vt61DA40 -> C_vt61CE24 (unit). AI player +0x1658 object = C_cluster_55FA40.
 - data/size_overrides.json fixed several "stuck" WIPs whose catalog size was short: check the body end.
 
@@ -165,7 +170,9 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   earlier function in the TU changes it (this fixed 406230).
 - Vector copies: an inline `CopyV(out, *to - *from)` helper; fild/fcompp compares: a `float r=(float)x;` local;
   fld/fcomp vs member: an inline accessor (`p->Radius() > best`).
-- Probe TUs (app/C_cluster_405790, app/C_cluster_40F0C0, app/C_vt61DA40, game/C_vt61E328, ui/C_vt6234C8)
+- Probe classes (C_cluster_405790 / RGE_Action_List in app/rge_action_list.cpp, TAIRuleEngine in
+  app/tairuleengine.cpp, app/C_vt61DA40, game/C_vt61E328, ui/tribe_dialog_object_list.cpp; since structure
+  pass 3 build_matched.sh links the TU holding a probed class with weak stand-ins, Scripts/matched_probe_link.py)
   must link natively alone: guard any body there that calls out with `#ifndef MATCHED_NATIVE`.
 
 ### Batch 29 findings

@@ -100,7 +100,7 @@ Commands:
 
 ```bash
 ./venv/bin/python Scripts/match.py --target 0x461370
-./venv/bin/python Scripts/match.py Source/gfx/draw_area.cpp
+./venv/bin/python Scripts/match.py Source/gfx/tdrawarea.cpp
 ./venv/bin/python Scripts/match.py
 ./venv/bin/python Scripts/class_map.py
 ./venv/bin/python Scripts/decomp_dashboard.py   # when refreshing MATCHING.md

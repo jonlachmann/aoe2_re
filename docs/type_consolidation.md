@@ -1023,11 +1023,11 @@ casts that become no-ops once `players_4c` is typed); only views with net <= 0 w
 
 ### The player arrays: C_vt62D238::players_4c is `C_vt622368**`
 
-- S4ACC60 (the player view with the 0x4ACB80..0x4AD440 bodies, ui/S4ACC60.cpp) is gone: SetOne_4ACB80,
+- S4ACC60 (the player view with the 0x4ACB80..0x4AD440 bodies, ui/rge_player.cpp) is gone: SetOne_4ACB80,
   SetTwo_4ACBA0, M_4ACBC0, Check_4ACC60, M_4ACC80, Stance_4AD440 and S4AGetBulk::Get_4AD430 /
   S4ASetBulk::SetByte_4AD420 (now `Valid_4AD430` / the existing `ResetStance_4AD420`) are C_vt622368 methods
   (3 by move-method, the rest by hand: the view's slot `V1` is +0x04 SetState_4AACE0, which move-method does
-  not map). The bodies stay in ui/S4ACC60.cpp. Views calling 0x4AD440 / 0x4ACB80 could fold after that.
+  not map). The bodies stay in ui/rge_player.cpp. Views calling 0x4AD440 / 0x4ACB80 could fold after that.
 - T5E5CF0Player (the world TU's polymorphic player view, 175 uses) folded after these decisions from the binary:
   the virtual dtor is slot 0 `D_4AA5E0(1)` (same `push 1; call [eax]`); slot +0x5C's x/y/z and the record-file
   x/y of SetPos_4ACA30 / the comm view's M_424A60 / M_424AF0 are float (the loaders read the raw 4 bytes into
@@ -1986,3 +1986,69 @@ folds' uncast step and the ADDR conversion (`(char*)ADDR(...)` became a plain ar
   names in the host PE-alias TU stay by design.
 - `data/types/*_struct2.json` record every applied member / method / global rename (old -> new, evidence) for
   carrying them into other trees.
+
+## Structure pass 3: original TU layout (2026-12-22, branch struct3)
+
+Third structure pass: the .cpp files become the original translation units of docs/source_layout.md (link
+order from data/source_layout.json). Decisions given: move high and medium TUs, low ones after a boundary
+check; names from evidence, else a lowercase engine-style guess from the TU's class, else `tu_<addr>.cpp`;
+keep the module directories; the /Od object gets per-file flags; Step 0 tooling first. One TU (or the bulk of
+pure renames) per commit, each gated by `Scripts/tu_gate.sh` (full match.py with the MATCH count unchanged and
+no WIP worse, check_calls 0 MATCH mismatches and no fewer functions checked, native clang of the new and
+shrunk files, build_matched.sh with every probe, structure_report). Scratch: scratchpad S3/ (state.py,
+names.py, plan_names.py, edges2.py, datarefs.py, split230.py, padscan.py, batch.sh / apply.sh).
+
+### Tooling
+
+- `Scripts/tu_move.py` (Appendix A grown up): chunks keep their #if/#else nesting, macros (per condition),
+  optimize and intrinsic state, a per-configuration body (`#ifdef MATCHED_NATIVE` head `#else` head `#endif`)
+  and an unmarked caller written right after its marked inline helper; declarations go first in source
+  order, deduplicated; repeated prototypes and variadic spellings are folded, a later `extern "C"` of a
+  C++-declared callee loses the linkage; same-directory includes are respelled from Source/; a file that keeps
+  functions gives only the unmarked functions / prototypes the moved code needs (all types, an `extern`
+  for a variable it keeps), and gets prototypes for moved free functions it still calls (and the reverse);
+  a sole whole source is a `git mv`; `--keep` leaves edge functions; `--tu` writes `path` / `path_name` /
+  `path_left` into data/source_layout.json.
+- `Scripts/tu_gate.sh`, `Scripts/tu_paths.py` (Source/link_order.txt, file fields of parked/rematch.json),
+  `Scripts/tu_prune.py` (drops TU-local records a file no longer uses that another file also defines).
+- `Scripts/match.py`: per-file flags from a `// VC6_FLAGS:` line; compile_tus groups by flags; read_coff (and
+  check_calls.py) cut a non-/Gy .text at the next function symbol. c2.py / prioscan / pickwhatif /
+  guided_search use the file's flags.
+- `Scripts/build_matched.sh`: -O0 for a VC6_FLAGS /Od file; incremental compile (clang -MMD); probes link
+  the merged TU holding their class with weak stand-ins (`Scripts/matched_probe_link.py`); guest storage only
+  for `g_*` no matched object defines.
+- `Source/crt/crt_callees.hpp`: one declaration per CRT callee and parameter list (185). Including it whole in
+  a merged TU contradicted `extern "C"` declarations of class headers (C2732), so the mover folds the TUs'
+  own prototypes instead; the header is the reference set for a later unification.
+- Same-name TU-local views with different layouts in files that merge: the scan found none by record/typedef
+  name (one identical inline helper); the one that did surface (S4654A0, TU086) is listed below.
+
+### Result
+
+| | before (bd68698c) | after (struct3 tip) |
+|---|---|---|
+| TUs | 295 | 296 (TU230 split, TU230b) |
+| TUs placed as one file | 0 | 270: 133 `git mv`, 97 merges of 2..8 files, 40 parts of shared files |
+| marked .cpp files / all .cpp (game, excl. lifted/host) | 390 / 400 | 384 / 394 |
+| files spanning several TUs | 78 | 15 |
+| match.py | [6797/6797], 246 WIP | [6797/6797], 246 WIP, none worse |
+| check_calls | 6794 functions, 0 mismatches | 6794 functions, 0 mismatches |
+| structure_report: class names defined in >1 file | 2 | 508 (1550 before tu_prune.py) |
+
+MATCHes broken and fixed on the way: 0x5876D0 (reverted: TU240/TU247 stay together), 0x51A2E0's SymPad
+re-tuned 11 -> 6 when TU180 merged scr_sed.cpp (WIP blk 4 kept), and the tool fixes above (each first seen as
+a compile error or a MATCH loss in a gate). 0x556D50 (TU228) and the /Od object needed nothing.
+
+### Left, and what needs a decision
+
+- 26 TUs not moved (docs/source_layout.md "Applied"): 17 need one type per global / callee across the files
+  that merge (int vs class-pointer spellings of the game, comm, chat-log, saved-game, object-manager and
+  mouse-pointer globals; g_game_6645c4 is pass 4's merge); TU240+TU247 need a way to give the first EH
+  function of a file the shared epilogue; TU094 / TU165 hold two definitions of one address; TU101 / TU139 /
+  TU129 shift codegen when merged; TU127 and TU117 need a hand fix.
+- 110 edge functions in 21 TUs stay in their old file (unsettled boundary windows); those files remain
+  under their address names.
+- 508 duplicated TU-local class names: the copies the splits needed in both halves; most are views that
+  pass 4 can fold into the class headers.
+- File-local order: the 133 renamed files keep their internal order (63 files are not in address order).
+

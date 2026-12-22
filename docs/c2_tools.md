@@ -15,11 +15,11 @@ function, WIPs included (checked on 4 TUs, 273 functions; ranames on 5 TUs, 252 
 ## Usage
 
 ```sh
-Scripts/c2/ralog.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # register allocator, named (-l: also local picks)
-Scripts/c2/prio.sh  Source/sim/C_vt629C38.cpp 0x570BF0      # priority terms per block, named ([N]: Nth colour pass)
-Scripts/c2/jumps.sh Source/sim/C_vt61C8E4.cpp 0x404850      # cross-jumping (-v: instruction dumps)
-Scripts/c2/inl.sh   Source/ui/Path_496480.cpp 0x496480 -a   # inliner budget (-a: also free sites)
-Scripts/c2/sched.sh Source/sim/C_vt61C8E4.cpp 0x4053A0      # scheduler windows (-r: ready lists)
+Scripts/c2/ralog.sh Source/sim/rge_action_gather.cpp 0x4053A0      # register allocator, named (-l: also local picks)
+Scripts/c2/prio.sh  Source/sim/tacticalaigroup.cpp 0x570BF0      # priority terms per block, named ([N]: Nth colour pass)
+Scripts/c2/jumps.sh Source/sim/rge_action_gather.cpp 0x404850      # cross-jumping (-v: instruction dumps)
+Scripts/c2/inl.sh   Source/ui/tu_4927C0.cpp 0x496480 -a   # inliner budget (-a: also free sites)
+Scripts/c2/sched.sh Source/sim/rge_action_gather.cpp 0x4053A0      # scheduler windows (-r: ready lists)
 ./venv/bin/python Scripts/c2/blocks.py <file.cpp> 0x404850 0x9f6   # block layout, orig | ours (stock obj)
 ./venv/bin/python Scripts/c2/pickdiff.py <file.cpp> 0x5A78A0 [-s]   # round-robin phase vs the original (-s: split loads)
 ./venv/bin/python Scripts/c2/pickwhatif.py <file.cpp> 0x5A78A0 --scan  # would a cursor shift at pick N match? (what-if rr)
@@ -58,7 +58,7 @@ script from the stand-in root, then compile with `c2.py raw`:
 cd build/c2/_root && PYTHONDONTWRITEBYTECODE=1 ../../../venv/bin/python Scripts/regalloc/priolog.py
 #   also: regalloc/slotlog.py, regalloc/reflog.py, regalloc/opdump.py, flowopt/ildump.py (then sinklog.py),
 #   x87_sched/alias_log.py; flowopt/patch_c2.py --rev cjrev / --rank 5:0,17:1 rk (what-if merge orders)
-cd - && ./venv/bin/python Scripts/c2/c2.py raw priolog Source/sim/C_vt61C8E4.cpp
+cd - && ./venv/bin/python Scripts/c2/c2.py raw priolog Source/sim/rge_action_gather.cpp
 ```
 
 Their parsers work on our logs in place: `inlsim.py <log> <name> --scan -200:200`, `nodes.py`, `sv.py`,
@@ -197,7 +197,7 @@ schedule for each window: cycle, IL seq, priority, earliest cycle, instruction a
 
 ## Example: 0x404850 (cross-jumping)
 
-`jumps.sh Source/sim/C_vt61C8E4.cpp 0x404850` shows the `return 0` join with 44 candidate jumps. The list
+`jumps.sh Source/sim/rge_action_gather.cpp 0x404850` shows the `return 0` join with 44 candidate jumps. The list
 is in near **source order** (head L421, then L430, L436, ...), so in each merge the earlier copy is kept:
 
 ```

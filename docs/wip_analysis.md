@@ -240,41 +240,41 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 
 ## Promoted in this round
 
-- `0x403BD0` Source/app/C_vt61C800.cpp: re-read unit_08 instead of caching it in a local
-- `0x437880` Source/game/C_cluster_437740.cpp: +0x110 store before +0x10C; `r` declared then assigned
-- `0x4FB500` Source/ui/C_vt6258F8.cpp: buffers declared path, line, text (stack layout); +0xD1C = 0 before the two = 8 stores
-- `0x52C740` Source/sim/C_cluster_52C740.cpp: pointer bump before the add
-- `0x56C560` Source/sim/C_vt629AB0.cpp: compare flipped so the stock chain (left) is evaluated first; no res local
+- `0x403BD0` Source/app/rge_action_explore.cpp: re-read unit_08 instead of caching it in a local
+- `0x437880` Source/game/tcommandqueue.cpp: +0x110 store before +0x10C; `r` declared then assigned
+- `0x4FB500` Source/ui/tribe_screen_mp_setup.cpp: buffers declared path, line, text (stack layout); +0xD1C = 0 before the two = 8 stores
+- `0x52C740` Source/sim/tu_52C6B0.cpp: pointer bump before the add
+- `0x56C560` Source/sim/triberesourceaimodule.cpp: compare flipped so the stock chain (left) is evaluated first; no res local
 - `0x574CA0` Source/sim/free_sim.cpp: case-6 tests written `0 < f13c || 0 < f11c`
 - `0x5C7AB0` Source/sim/free_sim.cpp: re-read map_110 / type id instead of cached locals
 - `0x5DCEF0` Source/engine-late/free_engine-late.cpp: `cur` before `last`, `changed>>=1` before `new_bits>>=1`
 - `0x5DD0B0` Source/engine-late/free_engine-late.cpp: x_lo computed before x_hi (definition order)
-- `0x5EB770` Source/engine-late/C_zonemap.cpp: memset before `zone = 0` (definition order)
+- `0x5EB770` Source/engine-late/tzonemapdata.cpp: memset before `zone = 0` (definition order)
 
 ## Per-WIP table
 
 | addr | file | size | bucket | key diff signature |
 |---|---|---|---|---|
-| 401500 | app/C_vt61C524.cpp | 217 | RA-SCR | vptr loads in last two SetState blocks eax/edx swapped |
-| 403A40 | app/C_vt61C800.cpp | 361 | LAYOUT | switch default target = epilogue after case 1 (short ja) vs final epilogue |
-| 403BD0 | app/C_vt61C800.cpp | 162 | RA-SPILL | MATCHED: re-read unit_08 instead of caching it in a local |
-| 407650 | app/C_vt61CD2C.cpp | 821 | RA-SPILL | cases 1/13: unit_08 via esi then copied to ecx (ours straight to ecx) |
+| 401500 | app/rge_action.cpp | 217 | RA-SCR | vptr loads in last two SetState blocks eax/edx swapped |
+| 403A40 | app/rge_action_explore.cpp | 361 | LAYOUT | switch default target = epilogue after case 1 (short ja) vs final epilogue |
+| 403BD0 | app/rge_action_explore.cpp | 162 | RA-SPILL | MATCHED: re-read unit_08 instead of caching it in a local |
+| 407650 | app/rge_action_move_to.cpp | 821 | RA-SPILL | cases 1/13: unit_08 via esi then copied to ecx (ours straight to ecx) |
 | 412C30 | app/C_vt61D890.cpp (other agent) | 1816 | SCHED | one slot: lea eax,[ebp+1] after the cmp/jle in inlined At(i) |
 | 4135D0 | app/C_vt61D890.cpp (other agent) | 437 | RA-SPILL | rand seed kept only in frame slot; ours in ebp for whole body |
 | 417A40 | app/C_vt61D890.cpp (other agent) | 3640 | RA-SPILL | frame 0x2c vs 0x30, ebx/edi roles, tail-merge placement in 3 cases |
-| 41A760 | app/C_vt61DDB0.cpp | 177 | LAYOUT | insert loop unrotated (jmp back) in original; ours rotated; head in ecx |
-| 41AC60 | app/C_vt61DE70.cpp | 145 | RA-SCR | gfx kept in eax, copied to edi only inside the branch |
+| 41A760 | app/rge_active_sprite_list.cpp | 177 | LAYOUT | insert loop unrotated (jmp back) in original; ours rotated; head in ecx |
+| 41AC60 | app/rge_active_sprite.cpp | 145 | RA-SCR | gfx kept in eax, copied to edi only inside the branch |
 | 426740 | game/free_game.cpp | 704 | RA-SCR | temp rotation from first stmt, [ecx+eax] SIB order, new() temp slot |
-| 437880 | game/C_cluster_437740.cpp | 58 | SCHED | MATCHED: +0x110 store before +0x10C; `r` declared then assigned |
-| 439030 | game/C_cluster_438F10.cpp | 873 | RA-SPILL | __int64 max search: halves CSE'd into ecx/edx, t.lo spilled |
-| 43E480 | game/C_vt61E8A0.cpp | 654 | RA-SCR | scratch rotation around +0x25C0/+0x1610 loads and arg pushes |
+| 437880 | game/tcommandqueue.cpp | 58 | SCHED | MATCHED: +0x110 store before +0x10C; `r` declared then assigned |
+| 439030 | game/tcommspeedcontrol.cpp | 873 | RA-SPILL | __int64 max search: halves CSE'd into ecx/edx, t.lo spilled |
+| 43E480 | game/rge_command.cpp | 654 | RA-SCR | scratch rotation around +0x25C0/+0x1610 loads and arg pushes |
 | 440A20 | gfx/free_gfx.cpp | 111 | RA-CS | ebx/edi swapped + final two stores ([esi],[esi+0xc]) order |
-| 445270 | gfx/C_diam_map_rge.cpp | 742 | RA-SPILL | original re-runs ftol on view_x/y; VC6 CSEs into cached ints |
-| 45D630 | gfx/C_vt6205D0.cpp | 363 | RA-SPILL | base result spilled, radius in bl (frame 0xC vs 0x10) |
-| 460740 | gfx/draw_area.cpp | 310 | RA-SCR | free-register rotation for call-argument preloads (310/310 bytes) |
-| 460880 | gfx/draw_area.cpp | 865 | CONST | 0 hoisted into edi in Blt tail (use-count threshold) + lea operand order |
-| 460EC0 | gfx/draw_area.cpp | 95 | LAYOUT | exit block placement: 3 failure jumps target +0x59 vs after call |
-| 473410 | ui/C_vt620BF8.cpp | 159 | SCHED | ctor row-store scheduling: mov edi,[esi+14h]; mov edx,ecx; add |
+| 445270 | gfx/diam_map.cpp | 742 | RA-SPILL | original re-runs ftol on view_x/y; VC6 CSEs into cached ints |
+| 45D630 | gfx/rge_doppelganger_object.cpp | 363 | RA-SPILL | base result spilled, radius in bl (frame 0xC vs 0x10) |
+| 460740 | gfx/tdrawarea.cpp | 310 | RA-SCR | free-register rotation for call-argument preloads (310/310 bytes) |
+| 460880 | gfx/tdrawarea.cpp | 865 | CONST | 0 hoisted into edi in Blt tail (use-count threshold) + lea operand order |
+| 460EC0 | gfx/tdrawarea.cpp | 95 | LAYOUT | exit block placement: 3 failure jumps target +0x59 vs after call |
+| 473410 | ui/tu_473410.cpp | 159 | SCHED | ctor row-store scheduling: mov edi,[esi+14h]; mov edx,ecx; add |
 | 477AA0 | ui/C_vt620C7C.cpp (other agent) | 59 | SCHED | FIX FOUND (forbidden file): float literals 0.0f/6.2831853f instead of rdata globals |
 | 477C90 | ui/C_vt620C7C.cpp (other agent) | 272 | RA-CS | this edi/stream esi swapped; missing shared jmp |
 | 47A080 | ui/C_vt620C7C.cpp (other agent) | 2184 | RA-CS | this ebx / tx0 edi / xa,xb ebp,ebx; master height x87-resident |
@@ -283,12 +283,12 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 | 4817A0 | ui/C_cluster_480C20.cpp | 767 | LAYOUT | dead `h<0` test on unsigned kept by original; stack-slot swap |
 | 482760 | ui/C_vt6213C0.cpp | 241 | RA-SPILL | row+off kept as [edx+ebx] (orig) vs add eax,ebx materialised |
 | 482D90 | ui/C_vt6213C0.cpp | 370 | RA-SCR | arg-load registers rotated (edx/ecx/eax) |
-| 4834F0 | ui/C_cluster_483790.cpp | 429 | RA-CS | level width in ebp, column counter spilled (ours reversed) |
-| 483F00 | ui/C_cluster_483790.cpp | 910 | LAYOUT | level pick: reload +0x8C on no-level path vs xor edi + re-test |
-| 4845F0 | ui/C_cluster_483790.cpp | 652 | RA-CS | open-node branch: dir ebx, x/y edx/eax; /Op helps (263->154) |
-| 484A30 | ui/C_cluster_483790.cpp | 425 | RA-SPILL | x2+1/y2+1 precomputed into dead arg slots vs lazy |
-| 484BE0 | ui/C_cluster_483790.cpp | 405 | RA-CS | setup: this edx, i edi, y1 ebx (ours eax/edx, ebx/edi swapped) |
-| 4851C0 | ui/C_cluster_483790.cpp | 726 | RA-SPILL | range locals zeroed with eax, dir in arg-slot byte; ours ebx/ebp |
+| 4834F0 | ui/tu_4834F0.cpp | 429 | RA-CS | level width in ebp, column counter spilled (ours reversed) |
+| 483F00 | ui/tu_4834F0.cpp | 910 | LAYOUT | level pick: reload +0x8C on no-level path vs xor edi + re-test |
+| 4845F0 | ui/tu_4834F0.cpp | 652 | RA-CS | open-node branch: dir ebx, x/y edx/eax; /Op helps (263->154) |
+| 484A30 | ui/tu_4834F0.cpp | 425 | RA-SPILL | x2+1/y2+1 precomputed into dead arg slots vs lazy |
+| 484BE0 | ui/tu_4834F0.cpp | 405 | RA-CS | setup: this edx, i edi, y1 ebx (ours eax/edx, ebx/edi swapped) |
+| 4851C0 | ui/tu_4834F0.cpp | 726 | RA-SPILL | range locals zeroed with eax, dir in arg-slot byte; ours ebx/ebp |
 | 48C330 | app/C_vt61CE24.cpp | 252 | RA-SCR | mov edx,eax copy before movsx [edx+0x60] missing |
 | 48CC70 | app/C_vt61CE24.cpp | 517 | X87 | extra fxch, vptr eax vs edx, 27 bytes longer |
 | 48CF00 | app/C_vt61CE24.cpp | 1275 | RA-SPILL | int temp of (float)n slot [1c] vs [28]; scratch rotation |
@@ -296,7 +296,7 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 | 48EAE0 | app/C_vt61CE24.cpp | 964 | X87 | squares via fld st(1); fmul st(2) vs fmul mem; arg push order |
 | 4919E0 | app/C_vt61CE24.cpp | 184 | RA-SCR | Vector3 temp copied through ecx/edx/esi vs one dword at a time |
 | 492890 | ui/free_ui.cpp | 293 | X87 | na computed before den test; adx/ady/oy/ox in memory (frame 0x14) |
-| 492F80 | ui/C_cluster_493710.cpp | 1246 | RA-SPILL | frame 0x28 vs 0x24: one extra spill slot; end ptr spilled |
+| 492F80 | ui/tu_4927C0.cpp | 1246 | RA-SPILL | frame 0x28 vs 0x24: one extra spill slot; end ptr spilled |
 | 495880 | ui/free_ui.cpp | 424 | LAYOUT | r==0 latch `inc;cmp;jge NEW;jmp top`, NEW tail last |
 | 495AD0 | ui/free_ui.cpp | 1188 | RA-CS | !d closed scan loads vert (ebp) before obs (ebx) |
 | 496040 | ui/free_ui.cpp | 182 | RA-CS | this ebp, g ebx, n edi (ours this ebx, n ebp, g edi) |
@@ -315,29 +315,29 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 | 4BAFB0 | ui/C_pnl_inp.cpp | 496 | RA-CS | src ebp, style ebx, cur/head/this in memory; frame 0x1234 vs 0x1230; size mismatch |
 | 4BC750 | ui/C_pnl_inp.cpp | 1101 | RA-CS | this in ebp (ours ebx), arg in ebx (ours ebp) |
 | 4BD5F0 | ui/C_pnl_inp.cpp | 133 | RA-CS | this ebx (ours) vs ebp (original) |
-| 4BF450 | ui/C_cluster_4BF6B0.cpp | 90 | RA-SCR | pointer walk: cur ecx / link eax rotated |
+| 4BF450 | ui/rge_random_map_module.cpp | 90 | RA-SCR | pointer walk: cur ecx / link eax rotated |
 | 4C2790 | ui/free_ui.cpp (other agent) | 366 | RA-CS | this ebp vs eax, frame slot shift |
 | 4C3110 | ui/free_ui.cpp (other agent) | 473 | SIB | lea eax,[ecx+1] vs inc ecx; [ecx+eax] vs [eax+ecx] |
 | 4C70C0 | ui/free_ui.cpp (other agent) | 32 | PROTO | bool via xor edx/setne dl vs direct setne al |
 | 4C7900 | ui/free_ui.cpp (other agent) | 1969 | CONST | constant 2 kept in ebp over the 3..6 switch; cmd reloaded |
-| 4CB0E0 | ui/C_vt623B20.cpp (other agent) | 447 | RA-SPILL | frame 0x18 vs 0xc: setup loads hoisted into registers in original |
+| 4CB0E0 | ui/rge_rmm_terrain_generator.cpp (other agent) | 447 | RA-SPILL | frame 0x18 vs 0xc: setup loads hoisted into registers in original |
 | 4DB890 | ui/C_scr_game.cpp | 2369 | RA-SCR | rotation phase from +0x1B2 (first temp after +0xD0 vcall) |
 | 4E1AC0 | ui/C_scr_game.cpp | 844 | SCHED | +0x1008 load scheduled before the +0x20 push (orig) |
-| 4F4920 | ui/C_vt6258F8.cpp | 4464 | SCHED | ctor: call/push order around 0x126, EH slot +4 |
-| 4FB500 | ui/C_vt6258F8.cpp | 3526 | CONST | MATCHED: buffers declared path, line, text (stack layout); +0xD1C = 0 before the two = 8 stores |
-| 4FF020 | ui/C_vt6258F8.cpp | 2641 | SIB | [ebx+edi+0x27f6] vs [edi+ebx+0x27f6]; size mismatch 2641/3056 |
-| 520170 | sim/C_cluster_5200F0.cpp | 499 | RA-SCR | one eax/edx choice at +0x129 |
-| 5207B0 | sim/C_cluster_520720.cpp | 644 | RA-CS | this esi vs ebx, frame slot shift (+0x4) |
-| 521470 | sim/C_cluster_520CE0.cpp | 108 | LAYOUT | two identical success tails merged at the later site |
-| 522920 | sim/C_cluster_520CE0.cpp | 634 | NOTFN | needs `__asm nop` per error case (trace macro); verified byte-exact that way |
-| 525D20 | sim/C_cluster_525610.cpp | 302 | CONST | zero hoisted (xor at entry) vs n in si tested against 0 |
+| 4F4920 | ui/tribe_screen_mp_setup.cpp | 4464 | SCHED | ctor: call/push order around 0x126, EH slot +4 |
+| 4FB500 | ui/tribe_screen_mp_setup.cpp | 3526 | CONST | MATCHED: buffers declared path, line, text (stack layout); +0xD1C = 0 before the two = 8 stores |
+| 4FF020 | ui/tribe_screen_mp_setup.cpp | 2641 | SIB | [ebx+edi+0x27f6] vs [edi+ebx+0x27f6]; size mismatch 2641/3056 |
+| 520170 | sim/tsound_driver.cpp | 499 | RA-SCR | one eax/edx choice at +0x129 |
+| 5207B0 | sim/tsound_driver.cpp | 644 | RA-CS | this esi vs ebx, frame slot shift (+0x4) |
+| 521470 | sim/tsound_driver.cpp | 108 | LAYOUT | two identical success tails merged at the later site |
+| 522920 | sim/tsound_driver.cpp | 634 | NOTFN | needs `__asm nop` per error case (trace macro); verified byte-exact that way |
+| 525D20 | sim/rge_sprite.cpp | 302 | CONST | zero hoisted (xor at entry) vs n in si tested against 0 |
 | 527A90 | sim/C_vt627428.cpp (other agent) | 73 | RA-SCR | arg preloads eax/edx swapped at two call sites |
 | 52A340 | sim/C_vt627094.cpp | 58 | X87 | fld [this+0x40] hoisted above case-1 dec eax |
 | 52AA10 | sim/C_vt627094.cpp | 326 | RA-CS | bitfield value ebx vs eax, byte vs dword test |
 | 52B110 | sim/C_vt627094.cpp | 264 | RA-CS | o/vis swap (o=ebx, vis=ebp) |
 | 52BDB0 | sim/C_vt627094.cpp | 125 | RA-CS | &field_70 in edi from entry; +0x6e table load before +0x5e |
 | 52BEA0 | sim/C_vt627094.cpp | 123 | RA-CS | same as 0x52BDB0 |
-| 52C740 | sim/C_cluster_52C740.cpp | 98 | SCHED | MATCHED: pointer bump before the add |
+| 52C740 | sim/tu_52C6B0.cpp | 98 | SCHED | MATCHED: pointer bump before the add |
 | 52C930 | sim/C_vt627428.cpp (other agent) | 533 | SCHED | ctor store order (+0x240, or eax,-1 position) -> hc_order.py |
 | 52CB90 | sim/C_vt627428.cpp (other agent) | 509 | SCHED | ctor store order (+0x240) -> hc_order.py |
 | 52DBA0 | sim/C_vt627428.cpp (other agent) | 128 | X87 | fst/fstp/fld of a temp vs shared tail; /Oa 32->20 |
@@ -350,48 +350,48 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 | 531470 | sim/C_vt627428.cpp (other agent) | 210 | SCHED | byte store +0x248 before the call (orig) |
 | 532CD0 | sim/C_vt627428.cpp (other agent) | 230 | SCHED | three 0.0f stores via ebx vs lea/xor; ctor order |
 | 532FB0 | sim/C_vt627428.cpp (other agent) | 445 | CONST | three 0.0f stores at +0x170 with ebx (zero reg) vs fresh xor eax |
-| 53D0E0 | sim/C_vt6280B4.cpp | 948 | RA-CS | callee-saved roles across the scan |
+| 53D0E0 | sim/tribe_action_auto_convert.cpp | 948 | RA-CS | callee-saved roles across the scan |
 | 53DA90 | sim/free_sim.cpp | 45 | LAYOUT | two code-3 call sites cross-jumped (orig keeps both: edx/eax vptr) |
 | 53E790 | sim/free_sim.cpp | 69 | RA-SCR | this copied to eax first (mov eax,ecx); ours uses esi |
 | 560E10 | sim/C_cluster_55FA40.cpp | 477 | SWITCH | compare-tree root 0x15 vs ours 0xE8; table split |
 | 562620 | sim/C_cluster_55FA40.cpp | 366 | RA-CS | n in ebp, next spilled across free; ours reversed |
 | 562F20 | sim/C_cluster_55FA40.cpp | 721 | LAYOUT | 0x2D case Add cross-jumped into 0x2A path |
-| 56B130 | sim/C_vt6299CC.cpp | 2112 | RA-SPILL | i in ebp from `i = 1` (ours via eax + reload) |
-| 56C560 | sim/C_vt629AB0.cpp | 129 | RA-CS | MATCHED: compare flipped so the stock chain (left) is evaluated first; no res local |
-| 573CC0 | sim/C_vt629C5C.cpp | 650 | RA-SCR | GetObject_5EA420 args edx/ecx/eax vs ecx/eax/edx |
+| 56B130 | sim/tribemaindecisionaimodule.cpp | 2112 | RA-SPILL | i in ebp from `i = 1` (ours via eax + reload) |
+| 56C560 | sim/triberesourceaimodule.cpp | 129 | RA-CS | MATCHED: compare flipped so the stock chain (left) is evaluated first; no res local |
+| 573CC0 | sim/tribetacticalaimodule_5795F0.cpp | 650 | RA-SCR | GetObject_5EA420 args edx/ecx/eax vs ecx/eax/edx |
 | 574CA0 | sim/free_sim.cpp | 1983 | SIB | MATCHED: case-6 tests written `0 < f13c || 0 < f11c` |
-| 575F30 | sim/C_vt629C5C.cpp | 494 | X87 | spill of n for fimul before the jl; mov ecx,esi position |
+| 575F30 | sim/tribetacticalaimodule_5795F0.cpp | 494 | X87 | spill of n for fimul before the jl; mov ecx,esi position |
 | 576120 | sim/free_sim.cpp | 1579 | RA-SPILL | push ecx frame slot; lea ecx vs eax; 165 bytes longer |
-| 5767F0 | sim/C_vt629C5C.cpp | 845 | SCHED | xor edx,edx after the f_fc store |
-| 576B40 | sim/C_vt629C5C.cpp | 615 | LAYOUT | region-equal check block emitted before the else block |
-| 57DE40 | sim/C_vt629C5C.cpp | 1038 | RA-SPILL | stack-slot numbering (0x20 vs 0x18), arg push order |
-| 57E4E0 | sim/C_vt629C5C.cpp | 658 | RA-SCR | GetObject_5EA420 arg registers (same as 573CC0) |
-| 5806B0 | sim/C_cluster_580060.cpp | 590 | LAYOUT | case 5 cross-jumped into case 6; stack slots differ |
-| 581F10 | sim/C_cluster_580060.cpp | 493 | RA-SCR | rotation from At(i) deref (same family as 573CC0) |
-| 583510 | sim/C_cluster_580060.cpp | 349 | RA-SCR | info pointer edx vs eax; owner local reuse |
-| 583930 | sim/C_cluster_580060.cpp | 769 | RA-CS | this edi vs ebx, constant 1 register |
-| 58B050 | sim/C_vt62AAE0.cpp | 769 | SCHED | byte store +0x21c scheduled after lea/push |
-| 591BC0 | sim/C_cluster_591BC0.cpp (other agent) | 67 | SCHED | a2 store via ecx before xor eax; +4 zero store after cmp |
-| 595380 | sim/C_cluster_5942E0.cpp (other agent) | 66 | RA-CS | register rotation (n/i/key/base/zero); /Os & /Oy- help |
-| 5953D0 | sim/C_cluster_5942E0.cpp (other agent) | 69 | RA-CS | same as 0x595380 |
-| 595420 | sim/C_cluster_5942E0.cpp (other agent) | 66 | RA-CS | n=esi,i=edx,key=ebx,base=edi,zero=ebp vs ours |
-| 599FD0 | sim/C_vt62B308.cpp (other agent) | 170 | CONST | four separately zeroed registers (ebp/ebx/edx/esi) vs one |
-| 59A080 | sim/C_vt62B308.cpp (other agent) | 49 | RA-SCR | a1/a2 eax/edx swapped in lea [edx+eax*4] |
-| 59A9B0 | sim/C_vt62B308.cpp (other agent) | 434 | LAYOUT | early-return epilogue duplicated in original; 34 bytes |
+| 5767F0 | sim/tribetacticalaimodule_5795F0.cpp | 845 | SCHED | xor edx,edx after the f_fc store |
+| 576B40 | sim/tribetacticalaimodule_5795F0.cpp | 615 | LAYOUT | region-equal check block emitted before the else block |
+| 57DE40 | sim/tribetacticalaimodule_5795F0.cpp | 1038 | RA-SPILL | stack-slot numbering (0x20 vs 0x18), arg push order |
+| 57E4E0 | sim/tribetacticalaimodule_5795F0.cpp | 658 | RA-SCR | GetObject_5EA420 arg registers (same as 573CC0) |
+| 5806B0 | sim/tribetacticalaimodule_580B60.cpp | 590 | LAYOUT | case 5 cross-jumped into case 6; stack slots differ |
+| 581F10 | sim/tribetacticalaimodule_580B60.cpp | 493 | RA-SCR | rotation from At(i) deref (same family as 573CC0) |
+| 583510 | sim/tribetacticalaimodule_580B60.cpp | 349 | RA-SCR | info pointer edx vs eax; owner local reuse |
+| 583930 | sim/tribetacticalaimodule_580B60.cpp | 769 | RA-CS | this edi vs ebx, constant 1 register |
+| 58B050 | sim/tribe_command.cpp | 769 | SCHED | byte store +0x21c scheduled after lea/push |
+| 591BC0 | sim/tu_591BC0.cpp (other agent) | 67 | SCHED | a2 store via ecx before xor eax; +4 zero store after cmp |
+| 595380 | sim/tu_591BC0.cpp (other agent) | 66 | RA-CS | register rotation (n/i/key/base/zero); /Os & /Oy- help |
+| 5953D0 | sim/tu_591BC0.cpp (other agent) | 69 | RA-CS | same as 0x595380 |
+| 595420 | sim/tu_591BC0.cpp (other agent) | 66 | RA-CS | n=esi,i=edx,key=ebx,base=edi,zero=ebp vs ours |
+| 599FD0 | sim/tribe_map.cpp (other agent) | 170 | CONST | four separately zeroed registers (ebp/ebx/edx/esi) vs one |
+| 59A080 | sim/tribe_map.cpp (other agent) | 49 | RA-SCR | a1/a2 eax/edx swapped in lea [edx+eax*4] |
+| 59A9B0 | sim/tribe_map.cpp (other agent) | 434 | LAYOUT | early-return epilogue duplicated in original; 34 bytes |
 | 5A2800 | sim/C_vt62B5A0.cpp (other agent) | 2824 | RA-SPILL | owner in edi vs slot; case 0 tail not cross-jumped |
-| 5A6030 | sim/C_tpnl_btn.cpp (other agent) | 1604 | RA-SCR | 2nd Draw_51EFF0 arg scheduling only |
-| 5AAD10 | sim/C_tpnl_obj.cpp (other agent) | 1809 | RA-SPILL | u = f854 kept as a separate copy (mov edi,eax) vs coalesced load |
-| 5ABD90 | sim/C_tpnl_obj.cpp (other agent) | 130 | RA-CS | ebx=a2/ebp=i (ours reversed) |
-| 5ABE20 | sim/C_tpnl_obj.cpp (other agent) | 119 | RA-CS | a1 ebx, a2 ebp, this esi vs ours |
-| 5ABEA0 | sim/C_tpnl_obj.cpp (other agent) | 464 | SCHED | guard cmp [m],ebp; rect stores vs push; found-block rotation |
+| 5A6030 | sim/tpnl_btn.cpp (other agent) | 1604 | RA-SCR | 2nd Draw_51EFF0 arg scheduling only |
+| 5AAD10 | sim/tpnl_obj.cpp (other agent) | 1809 | RA-SPILL | u = f854 kept as a separate copy (mov edi,eax) vs coalesced load |
+| 5ABD90 | sim/tpnl_obj.cpp (other agent) | 130 | RA-CS | ebx=a2/ebp=i (ours reversed) |
+| 5ABE20 | sim/tpnl_obj.cpp (other agent) | 119 | RA-CS | a1 ebx, a2 ebp, this esi vs ours |
+| 5ABEA0 | sim/tpnl_obj.cpp (other agent) | 464 | SCHED | guard cmp [m],ebp; rect stores vs push; found-block rotation |
 | 5B88C0 | sim/C_vt62C1E0.cpp | 2425 | RA-SPILL | spill-slot numbering, shared return-0 block placement |
 | 5C2370 | sim/C_vt62B214.cpp | 3166 | RA-CS | this/action/actor/target in esi/di/ebp/ebx at entry |
-| 5C42D0 | sim/C_diam_map.cpp | 1191 | RA-SPILL | ty reloaded at inner-loop top and after (orig) |
-| 5C4880 | sim/C_diam_map.cpp | 564 | RA-SPILL | py in edx/reloaded, player ebx; ours caches map_100 -> no cross-jump |
+| 5C42D0 | sim/tu_5C3170.cpp | 1191 | RA-SPILL | ty reloaded at inner-loop top and after (orig) |
+| 5C4880 | sim/tu_5C3170.cpp | 564 | RA-SPILL | py in edx/reloaded, player ebx; ours caches map_100 -> no cross-jump |
 | 5C7AB0 | sim/free_sim.cpp | 473 | RA-SPILL | MATCHED: re-read map_110 / type id instead of cached locals |
 | 5C7E60 | sim/free_sim.cpp | 883 | RA-SPILL | mov edi,eax placement; jump table/size |
-| 5D0620 | engine-late/C_cluster_5C30C0.cpp | 212 | LAYOUT | search loop back-edge `n=next; if(!n) goto done; jmp test` |
-| 5D1D70 | engine-late/C_cluster_5C30C0.cpp | 234 | RA-SCR | hoisted attr*4 offset reloaded in edx before fild (ours eax after) |
+| 5D0620 | engine-late/rge_victory_conditions.cpp | 212 | LAYOUT | search loop back-edge `n=next; if(!n) goto done; jmp test` |
+| 5D1D70 | engine-late/rge_victory_conditions.cpp | 234 | RA-SCR | hoisted attr*4 offset reloaded in edx before fild (ours eax after) |
 | 5D1F50 | engine-late/C_view.cpp | 702 | CONST | second zero register (xor edx,edx) for 4 stores vs reuse ebx |
 | 5D2DA0 | engine-late/C_view.cpp | 462 | CONST | ebx as zero register for corner clears; b0 in memory |
 | 5D46C0 | engine-late/C_view.cpp | 1247 | CONST | zero in edi, dy bx/dx cx; size short (1247/1792) |
@@ -406,4 +406,4 @@ Typical cost: small TU, about 1 min per 8x60 run. free_ui.cpp-sized TU,
 | 5DE120 | engine-late/free_engine-late.cpp | 497 | RA-SCR | x0 ecx / row edx swapped |
 | 5DE450 | engine-late/free_engine-late.cpp | 473 | RA-CS | zero edi (ours ebx), x1 ebp / w edx |
 | 5EAF70 | engine-late/C_vt62D238.cpp | 380 | X87 | square via fld [z]; fld st0; fmulp vs fmul [z] |
-| 5EB770 | engine-late/C_zonemap.cpp | 306 | CONST | MATCHED: memset before `zone = 0` (definition order) |
+| 5EB770 | engine-late/tzonemapdata.cpp | 306 | CONST | MATCHED: memset before `zone = 0` (definition order) |

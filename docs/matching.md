@@ -38,7 +38,7 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
 
 - The function's name **ends in `_<ADDR>`** (gta2_re's `Name_ADDRESS`). That's how
   match.py finds its symbol in the object file.
-- One TU per class/subsystem (`Source/gfx/draw_area.cpp` holds `TDrawArea`),
+- One TU per class/subsystem (`Source/gfx/tdrawarea.cpp` holds `TDrawArea`),
   functions in address order. Put a struct's fields where the asm says they are, with
   the offset in a comment, and use real names once a class is identified.
 - Write new bodies **directly in the owning module TU**. `Source/<mod>/free_<mod>.cpp`
@@ -69,7 +69,7 @@ WIP_FUNC(0x4613F8)                   // written, not matching yet; diffed, never
   (it would shift every field natively). Guest pointer fields in shared headers
   use `GPTR(T)` from `Source/guest_ptr.hpp` (plain `T*` under VC6, 4 bytes natively).
 - TUs that the native probes include (`Scripts/matched_probe*.cpp`, plus
-  `ui/C_vt6234C8.cpp` for the VA probe) must stay self-contained: a new body
+  `ui/tribe_dialog_object_list.cpp` for the VA probe) must stay self-contained: a new body
   there that calls out needs an `#ifndef MATCHED_NATIVE` guard.
 - Generated trees live under `data/`: `data/skeleton/` (class_map.py) and
   `data/autopilot/` (auto_port.py). `Source/verified/` holds the
@@ -194,7 +194,7 @@ With SmartHeap (2026-12-16): exact 439, near 42, region 28, fragment 28, thunk 5
 ./venv/bin/python Scripts/match.py --next 20          # small unmarked candidates (fewest calls, smallest first)
 ./venv/bin/python Scripts/match.py --target 0x461370  # original asm, callees named + sized from the catalog
 # write it in Source/<module>/<class>.cpp under WIP_FUNC(0x...)
-./venv/bin/python Scripts/match.py Source/gfx/draw_area.cpp   # compile that TU, side-by-side diff of every miss
+./venv/bin/python Scripts/match.py Source/gfx/tdrawarea.cpp   # compile that TU, side-by-side diff of every miss
 # iterate; when OK -> MATCH_FUNC, then:
 ./venv/bin/python Scripts/match.py                    # every marked TU: [N/M] MATCH_FUNCs OK, exit 1 if one broke
 ./venv/bin/python Scripts/decomp_dashboard.py         # refresh MATCHING.md / function_states.json
@@ -959,7 +959,7 @@ Symbol-counter lever, measured: about 70 near-miss WIPs were scanned with 0..63 
 across all 10 ranges. Only 0x501120 responded (pure spill-reload order; SymPad_501120, match window
 16..42). Register-role, SIB-order, frame-slot and block-layout misses are NOT counter-sensitive, so
 scan once (cheap) and move on. SymPad-protected functions so far: 0x556D50 (sim/C_cluster_456360.cpp),
-0x501120 (ui/C_vt625DA4.cpp); re-check their TUs after header changes they include.
+0x501120 (ui/scr_multim.cpp); re-check their TUs after header changes they include.
 
 The SIB base/index order family (0x4C0AE0, 0x49B4D0, 0x4C2050, 0x4C2210, 0x416610, 0x414D30, 0x41C330,
 0x55AE40, 0x55B520, 0x582D30, 0x5EC1F0, 0x5A9C40) is explained in "SIB base/index order" at the end of
