@@ -403,6 +403,11 @@ def has_external_storage(src, idx):
     """An unmarked definition with external linkage: a global variable definition or a
     non-inline, non-static function definition (not a class/struct/typedef/extern decl)."""
     text = ' '.join(src.code[k] for k in idx if not src.lines[k].lstrip().startswith('//')).strip()
+    m = re.match(r'^extern\s+""\s+(?!\{)', text)
+    if m:                                      # extern "C" T x = v; defines x
+        rest = text[m.end():]
+        return '=' in rest.split('(', 1)[0] or bool(re.search(r'\(\s*\*\s*\w+\s*\)[^=]*=', rest)) \
+            or ('{' in rest and '(' in rest.split('{', 1)[0])
     if not text or STORAGE_SKIP.match(text) or re.match(r'^[A-Z][A-Z0-9_]*\s*\(', text):
         return False                           # (a macro invocation declares, e.g. a class)
     if re.match(r'^\s*extern\s+"C"\s*\{', text):
