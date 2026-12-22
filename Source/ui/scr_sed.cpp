@@ -3815,6 +3815,8 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // the symbol-counter TU's SymPad for 0x51A2E0 drops to 10 enumerators to keep its 4. (Structure pass 2: 11, after the TClipSpan typedefs left TDrawArea.hpp / sim/C_cluster_522EB0.hpp; structure pass 3: 6, after TU180 merged scr_sed.cpp; a 1..63 scan gives blk 4 at 6/15/17/25/48/49/52/59-61.)
 // wave 7 2026-12-22 (293 -> 239, A5 loopx): the field_918 scan as a top-exit loop (`for (i = 0; ; i++) {
 // if (!(i < 10)) break; ..}`); `while (1)` 297, do-while 307. SymPad of 0x51A2E0 re-scanned to 4.
+// Then (239 -> 235, C5 unname.py) the permuter's `TSedObj** fp1 = &SEDPL->sel_1a4` slot pointer removed
+// (both reads through SEDPL->sel_1a4); SymPad unchanged.
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
 {
@@ -3925,9 +3927,8 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 pick_ids_838[i] = SEDPL->sels_1a8[i]->id_4;
             if (SEDPL->sel_1a4)
             {
-                TSedObj** fp1 = &SEDPL->sel_1a4;
-                trig_source_80c = (*fp1);
-                trig_source_id_810 = (*fp1)->id_4;
+                trig_source_80c = (SEDPL->sel_1a4);
+                trig_source_id_810 = (SEDPL->sel_1a4)->id_4;
             }
             pick_count_834 = SEDPL->sel_count_24c;
             pick_mode_8d4 = 0;
