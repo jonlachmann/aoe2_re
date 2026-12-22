@@ -50,7 +50,9 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // for the original's `test eax,eax; jle`. With `> 0` (any spelling: `0 <`, `!(<= 0)`,
 // `> 0L`, init-store orders) the compare's 0 joins the init stores' #0 web, which then
 // lives across Init_5C0000/sub_4BE980 and must take ebx from the &flag_04 temp (29).
-WIP_FUNC(0x5BFD10)
+// 2026-12-22 wave 9: MATCH: the two arrays as `new T[n]` (one `$T` range per new-expression in the
+// allocation block) let the natural `count_18 > 0` test keep its 0 out of the init stores' #0 web.
+MATCH_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
 {
     cap_1c = 0;
@@ -67,9 +69,9 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     if (g_scenario_version_65dcf8 >= 1.5)
         sub_4BE980(fd, &flag_04, 1);
     sub_4BE980(fd, &count_18, 4);
-    if (count_18 >= 1) {
-        items_10 = (T5BF470**)operator new(count_18 * 4);
-        order_14 = (int*)operator new(count_18 * 4);
+    if (count_18 > 0) {
+        items_10 = new T5BF470*[count_18];
+        order_14 = new int[count_18];
     }
     cap_1c = count_18;
     int i;
