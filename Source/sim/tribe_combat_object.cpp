@@ -1792,15 +1792,18 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 // the spawn loop counts n down (k == n there). Left: registers: the original keeps target in ebp, the
 // master in edi and n in memory ([esp+0x14], reloaded into ebx for the loop), ours target edi, master
 // ebp, n ebx; tg removed / non-const, c/k loop copies of n: 58..62.
+// 2026-12-22 wave 9 (58 -> 57, guided_search --prio): n declared (= 0) inside `if (tg)`, `changed` split from
+// its zero store. prioscan: the spawn loop's two master_08 CSE temps 84 -> 118 (above target) give 35.
 WIP_FUNC(0x534940)
 bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, int a2)
 {
-    int n = 0;
-    char changed = 0;
+    char changed;
+    changed = 0;
     unsigned char tb;
     int t, k, d;
     RGE_Static_Object* const tg = target;
     if (tg) {
+        int n = 0;
         if (master_08->id_10 == 0x20f
             || 0x210 == master_08->id_10
             || 0x2c2 == master_08->id_10) {
