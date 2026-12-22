@@ -161,16 +161,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5BFD10": {
-  "file": "Source/sim/tu_5BFCC0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "only cmp eax,1; jl vs the original's test eax,eax; jle; any > 0 spelling joins the init zero constant (blk 29) (w3)",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff",
-  "diff_note": "2026-12-21 wave 2: blk 6 -> 2 (cap_1c store order); keep parked unless a lever for the hoisted cap stores appears"
- },
  "0x5680B0": {
   "file": "Source/sim/tu_5680B0.cpp",
   "parked": "2026-12-15",
@@ -675,15 +665,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4834F0": {
-  "file": "Source/ui/tu_4834F0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "w8 (165) beats j (148) for ebp; only fix changes code",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4DE050": {
   "file": "Source/ui/C_scr_game.cpp",
   "parked": "2026-12-15",
@@ -817,15 +798,6 @@
   "remaining": "7 diff: edi=-1 register needs >=3 weighted -1 uses; v prio56 ecx",
   "tried": "named -1 local, -1<v, v!= -1&&, function-scope v, terrain temps, int* table local, recs[g] replace_144",
   "diff": 7,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5CF1F0": {
-  "file": "Source/engine-late/tribe_world_5CE750.cpp",
-  "parked": "2026-12-16",
-  "attempts": "14 compiles",
-  "remaining": "8 diff: pl needs +1 priority over o (odd delta)",
-  "tried": "what-if confirms exact +1 only; count=0 first, no pl local, list local, separate loop-1 cursor",
-  "diff": 8,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x528570": {

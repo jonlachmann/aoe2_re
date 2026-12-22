@@ -103,7 +103,7 @@ void sub_47D9F0();  // size 4, calls 0, matched, module ui
 void sub_47DA10();  // size 842, calls 0, matched, module ui
 void sub_47DD60();  // size 880, calls 0, matched, module ui
 void sub_47E0D0();  // size 1364, calls 3, wip, module ui
-void sub_47E630();  // size 1155, calls 1, wip, module ui
+void sub_47E630();  // size 1155, calls 1, matched, module ui
 void sub_47F3F0();  // size 894, calls 2, matched, module ui
 void sub_47F770();  // size 44, calls 0, matched, module ui
 void sub_47F7A0();  // size 580, calls 2, matched, module ui
@@ -136,7 +136,7 @@ void sub_482BB0();  // size 465, calls 2, matched, module ui
 void sub_482D90();  // size 370, calls 2, matched, module ui
 void sub_483080();  // size 649, calls 6, matched, module ui
 void sub_483470();  // size 125, calls 0, matched, module ui
-void sub_4834F0();  // size 429, calls 3, wip, module ui
+void sub_4834F0();  // size 429, calls 3, matched, module ui
 void sub_4836A0();  // size 153, calls 1, matched, module ui
 void sub_483740();  // size 68, calls 0, matched, module ui
 void sub_4838A0();  // size 200, calls 1, matched, module ui

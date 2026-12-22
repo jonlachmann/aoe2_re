@@ -29019,7 +29019,7 @@
   "size": 1155,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/S47E630.hpp",
    "Source/ui/rge_map.cpp"
@@ -29725,7 +29725,7 @@
   "size": 429,
   "is_thunk": false,
   "module": "ui",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/ui/tu_4834F0.cpp"
   ],
@@ -63990,7 +63990,7 @@
   "size": 1723,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tribeconstructionaimodule.cpp"
   ],
@@ -80746,7 +80746,7 @@
   "size": 342,
   "is_thunk": false,
   "module": "sim",
-  "state": "promoted",
+  "state": "matched",
   "files": [
    "Source/sim/tu_5BFCC0.cpp"
   ],

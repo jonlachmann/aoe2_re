@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2183 matched, 95 left to match (90 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2186 matched, 92 left to match (87 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (95)
+## Left to match (92)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -22,9 +22,7 @@
 | 833 | `sub_4C56B0` | 1 | WIP | 5_start_game_to_match | RGE_RMM_Script_Module::Generate_4C56B0 |
 | 858 | `sub_4C7900` | 1176 | WIP | 5_start_game_to_match | RGE_RMM_Script_Module::ParseCommand_4C7900 |
 | 877 | `sub_4CBFC0` | 1 | WIP | 5_start_game_to_match | TRIBE_RMM_Script_Module::PlaceLands_4CBFC0 |
-| 887 | `sub_4834F0` | 3 | WIP | 5_start_game_to_match | C_cluster_483790::Ctor_4834F0 |
 | 908 | `sub_4C3110` | 12441 | WIP | 5_start_game_to_match | RmLand_4C3110::Check_4C3110 |
-| 910 | `sub_47E630` | 3 | WIP | 5_start_game_to_match | RGE_Map::GrowTerrain_47E630 |
 | 917 | `sub_4C2B50` | 7 | WIP | 5_start_game_to_match | RGE_RMM_Elevation_Generator::PlaceHill_4C2B50 |
 | 919 | `sub_4BF890` | 8 | WIP | 5_start_game_to_match | RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890 |
 | 924 | `sub_47E0D0` | 7 | WIP | 5_start_game_to_match | RGE_Map::Settle_47E0D0 |
@@ -67,7 +65,6 @@
 | 1936 | `sub_56E5E0` | 26 | WIP | 5_start_game_to_match | TribeStrategyAIModule::Update_56E5E0 |
 | 2077 | `sub_575F30` | 484 | WIP | 5_start_game_to_match | TribeTacticalAIModule::Plan_575F30 |
 | 2108 | `sub_54FED0` | 484 | WIP | 5_start_game_to_match | C_cluster_5502B0_54FED0::Next_54FED0 |
-| 2130 | `sub_550C70` | 2 | WIP | 5_start_game_to_match | T6296A0List::M_550C70 |
 | 2131 | `sub_561340` | 2 | WIP | 5_start_game_to_match | C_cluster_55FA40::Place_561340 |
 | 2136 | `sub_5633D0` | 2 | WIP | 5_start_game_to_match | C_cluster_55FA40::Paint_5633D0 |
 | 2151 | `sub_484BE0` | 120 | WIP | 5_start_game_to_match | C_cluster_483790::InRange_484BE0 |
@@ -102,7 +99,7 @@
 | 2531 | `sub_534940` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 
-## Matched (2183)
+## Matched (2186)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -822,6 +819,7 @@
 | 884 | `sub_4873F0` | 3 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Add_4873F0 |
 | 885 | `sub_487420` | 3 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Add_487420 |
 | 886 | `sub_4873A0` | 34 | MATCH | 5_start_game_to_match | C_cluster_4872D0::Find_4873A0 |
+| 887 | `sub_4834F0` | 3 | MATCH | 5_start_game_to_match | C_cluster_483790::Ctor_4834F0 |
 | 888 | `sub_483790` | 3 | MATCH | 5_start_game_to_match | C_cluster_483790::Rebuild_483790 |
 | 889 | `sub_4837C0` | 82620 | MATCH | 5_start_game_to_match | C_cluster_483790::Build_4837C0 |
 | 890 | `sub_4838A0` | 2312 | MATCH | 5_start_game_to_match | C_cluster_483790::Update_4838A0 |
@@ -843,6 +841,7 @@
 | 906 | `sub_4BF790` | 80895 | MATCH | 5_start_game_to_match | RGE_RANDOM_MAP_MODULE::Pop_4BF790 |
 | 907 | `sub_4C32F0` | 12538 | MATCH | 5_start_game_to_match | RGE_RMM_Land_Generator::DistPenalty_4C32F0 |
 | 909 | `sub_4BF6E0` | 571 | MATCH | 5_start_game_to_match | RGE_RANDOM_MAP_MODULE::Detach_4BF6E0 |
+| 910 | `sub_47E630` | 3 | MATCH | 5_start_game_to_match | RGE_Map::GrowTerrain_47E630 |
 | 911 | `sub_481AA0` | 283 | MATCH | 5_start_game_to_match | RGE_Map::SetTerrain_481AA0 |
 | 912 | `sub_480F50` | 243 | MATCH | 5_start_game_to_match | RGE_Map::F_480F50 |
 | 913 | `sub_481740` | 23672 | MATCH | 5_start_game_to_match | RGE_Map::TerrainAt_481740 |
@@ -1912,6 +1911,7 @@
 | 2127 | `sub_40B370` | 2 | MATCH | 5_start_game_to_match | C_vt61D384::MoveToFront_40B370 |
 | 2128 | `sub_4118B0` | 2 | MATCH | 5_start_game_to_match | C_vt61D6C4::Init_4118B0 |
 | 2129 | `sub_57C4D0` | 2 | MATCH | 5_start_game_to_match | TribeTacticalAIModule::Build_57C4D0 |
+| 2130 | `sub_550C70` | 2 | MATCH | 5_start_game_to_match | T6296A0List::M_550C70 |
 | 2132 | `sub_40A110` | 4 | MATCH | 5_start_game_to_match | C_vt61D320::Get_40A110 |
 | 2133 | `sub_564F60` | 14 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Category_564F60 |
 | 2134 | `sub_564E20` | 4480 | MATCH | 5_start_game_to_match | C_cluster_55FA40::Clamp_564E20 |
