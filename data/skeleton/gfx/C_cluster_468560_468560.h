@@ -6,6 +6,6 @@
 
 class C_cluster_468560 {
 public:
-    void method_000();  // sub_468560 [matched] — Source/gfx/C_cluster_465B10.cpp
-    void method_001();  // sub_4688C0 [wip] — Source/gfx/C_cluster_465B10.cpp
+    void method_000();  // sub_468560 [matched] — Source/gfx/tu_465490.cpp
+    void method_001();  // sub_4688C0 [wip] — Source/gfx/tu_465490.cpp
 };

@@ -1,15 +1,612 @@
+// tu_465490.cpp: TU086 of the original link order (0x465490-0x469570), low confidence; name: placeholder.
+// Classes: nv:0x465940 nv:0x468560
+// Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_465940.cpp, Source/gfx/C_cluster_465B10.cpp, Source/gfx/free_gfx.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/free_gfx.cpp
+// free_gfx — gfx-region free functions migrated from Source/simple.
+// Sections keep per-file order; preambles are carried only when the file's
+// first marker lives in another module.
+#include "app/C_vt61DA40.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
+#include "Function.hpp"
+#include "matched_mem.h"
+
+extern int g_66d4b0;
+extern int g_66d4b4;
+extern int g_66d4b8;
+
+// 0x4654A0 — clear the 0x28 vectors at 0x66d7e8 (the formation scratch directions).
+#include "app/C_vt61CE24.hpp"   // Vector3
+#include "globals.hpp"          // g_66d7e8
+
+void sub_4654A0();   // defined below
+void sub_4654A0();
+void Init_4654D0();   // defined below
+void Init_4654D0();
+
+// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
+// categories 0/1/2 (and an empty list) report 2.
+struct S4654F0Rec {
+    char pad_000[0x190];
+    unsigned char cat_190;        // +0x190
+};
+#include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
+
+// 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
+// (y is clamped against the map width too, as in the original).
+#include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
+#include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
+#include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
+class TRIBE_Game;
+extern TRIBE_Game* g_game_6645c4;
+
+// 0x465630 — split `n` into a near-square grid: *cols from floor(sqrt(n)),
+// *rows = ceil(n / cols), then shrink cols while cols > rows / 2.
+extern "C" double __cdecl floor(double);
+extern "C" double __cdecl sqrt(double);
+
+// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
+// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
+// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
+// Case groups are in this order so the bodies land like the original's.
+struct S465770Type {
+    char pad_00[4];
+    char kind_4;                  // +0x04
+    char pad_05[0x10 - 0x05];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+    char pad_18[0x34 - 0x18];
+    float f_34;                   // +0x34
+    char pad_38[0x1b1 - 0x38];
+    unsigned char b_1b1;          // +0x1B1
+};
+class S465770Sub {
+public:
+    int Get_48F970();
+};
+struct S465770Unit {
+    char pad_00[8];
+    S465770Type* type_8;          // +0x08
+    S465770Sub* sub_c;            // +0x0C
+};
+struct S465770Target {
+    char pad_00[0x4e];
+    char b_4e;                    // +0x4E
+};
+
+#include "crt/win32_imports.hpp"
+struct TPalFix446D50 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
+
+void __cdecl sub_446D50(void* hpal);   // moved to Source/gfx/tu_445850.cpp
+
+// 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
+// +8 height, negative = top-down; 0x446050 gives stride/height/direction).
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
+                        int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
+int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
+
+// Per-row opaque span of an 8-bit mask image (built by 0x446090).
+struct Span446090 {
+    int empty;                    // +0x00 no opaque pixel in the row
+    int solid;                    // +0x04 no hole between first and last
+    int first;                    // +0x08 first opaque pixel (width when empty)
+    int last;                     // +0x0C last opaque pixel
+};
+struct Mask446090 {
+    int any_clear;                // +0x00 some pixel is 0
+    char pad_04[0x14 - 4];
+    Span446090* rows;             // +0x14 one span per row
+};
+#ifndef MATCHED_NATIVE
+extern int g_66a9a4[];            // per-column source x of a scaled blit
+
+#endif
+
+int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
+
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
+struct TLogPal44 {
+    unsigned short version;
+    unsigned short count;
+    PaletteEntry entries[1];
+};
+struct TPalFix44 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix44 g_6521d8[];
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+extern int __cdecl sub_5FDCD4(char* path, int flags);
+extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
+extern void __cdecl sub_446D50(void* pal);
+
+#include "gfx/S45SetBulk.hpp"
+
+// Scalar deleting destructor wrappers.
+
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+
+// 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
+// entries (or 32 more than now when n only just outgrows it), keeping the
+// old entries. Returns 0 when the allocation fails.
+// WIP: only diff is a register swap (original: count in ebx, new table in edi;
+// ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
+// declaration orders, while loop, operator new, delete[], swapped loop tests.
+#include "gfx/S440A20.hpp"
+
+extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
+void __cdecl Hook_4378C0_2Arg(void* a1, int a2)
+{
+    Hook_4378C0(a1, a2, 0);
+}
+
+// ---- from Source/gfx/C_cluster_465940.cpp
+// C_cluster_465940 — bodies moved out of free_gfx.cpp by owner evidence
+// (class map or same-class address neighbours); declarations are local views.
+#include "Function.hpp"
+#include "crt/crt_callees.hpp"
+#include "matched_mem.h"
+
+#include "C_cluster_465B10.hpp"       // TFormTable
+
+// 0x4659D0 — write the header dwords, the table and the two trailing dwords.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+
+// 0x465A20 — read count/+4, rebuild the table (0x465940, default 0x100
+// slots), read it back and the version-gated trailing dwords.
+extern void __cdecl sub_4BE980(int fd, void* buf, int size);
+extern float g_6611fc;                     // data file version
+
+// ---- from Source/gfx/C_cluster_465B10.cpp
 // C_cluster_465B10 — unit formation layout; see the header.
 #include "C_cluster_465B10.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
+int __cdecl sub_465770(void* unit, void* target);   // defined below
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern unsigned g_620978;
 // Inline world accessor (the original evaluates the game pointer before the
 // GetObject argument).
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 
+// 0x465BE0 — line / column formation (types 1, 2, 7, 8): split each rank
+// into rows (0x465630 / 0x4656D0 grids, wider ranks re-split against the
+// widest), grow the slot and row-table arrays, then lay every rank out row by
+// row along -z (staggered by a quarter step for mode a5 == 1, z-spread for
+// a6 == 1), cycling the rank's unit classes through the 0x66D3E4 counters;
+void __cdecl sub_465630(int n, int* cols, int* rows);   // defined below
+// finally re-lay the group (0x4678E0) and assign units (0x467110 / 0x467310).
+// WIP: full size (2128/2128 B, ~110 normalized diff lines), structure and frame
+// match; the rest is scheduling/register choice in the row and slot loops: the
+// original keeps row in edi and the rank node in esi there (ours reload them),
+// stores pos_10 as two direct stores + lea (ours lea first) and pushes the
+// operator* / operator+ temporaries in a different order (half temp [esp+0x38]
+// vs ours [0x40]).
+extern void __cdecl sub_465630(int n, int* cols, int* rows);
+void __cdecl sub_4656D0(int n, int* rows, int* cols);   // defined below
+extern void __cdecl sub_4656D0(int n, int* rows, int* cols);
+extern int g_66d3e4[50];
+extern const float g_6209f0;   // 5.0
+extern const float g_6209f4;   // 3.0
+#define RankW(p) ((p)->speed_20)
+static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
+#undef RankW
+
+// 0x466430 — box formation (type 4): ranks 3..0 are placed as nested rings
+// (0x468CF0 into the 0x66D7E8 point table), each ring one spacing wider;
+// the grid is the box width, then the group is re-laid (0x4678E0).
+// WIP: logic complete; regs differ (orig g=ebx, rank node=ebp, ours swapped),
+// orig reloads g->spacing_118 for every use and pushes the 0x468CF0 spacing
+// arg via fld/fstp (ours CSEs it into an int temp, +4 frame bytes), and the
+// two 0x468CF0 calls are not tail-merged (800 vs 760 bytes). The goto form
+// gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
+#include "globals.hpp"
+static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
+// WIP: 15 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
+// W12: `lo.x -= (g->spacing_118)` (parens, like lo.z) gives fld spacing; fsubr lo.x (17 -> 15). Left:
+// the [ecx+edx+0x40] SIB order in the slot clear, the count_04 + count_C sum (original recomputes
+// it for Grow: lea edx,[ecx+eax] / add ecx,eax; ours CSEs it; operand orders and a `need` local don't
+// move it) and the Place_468CF0 push/register order. permute 15 rounds flat.
+// blk-near 2026-12-18: 3 tries + guided_search, best blk 13 (was 15), kept improvement, no drop.
+// Kept: split cols_14 = rows_18 = (int)(hi.x - lo.x) into cols_14 = ...; rows_18 = cols_14 (15 -> 13).
+// 2026-12-20 MATCH: `sp = 0` first reference + (*sp)[k] slot clear (SIB order, 13 -> 12) and the grow
+// call through an inline GrowBy(extra) (the original recomputes count_04 + extra inside it: no CSE
+// with the guard's sum across the inline boundary, 12 -> 0).
+static inline int GrowBy(C_cluster_465B10* f, int extra) { return f->Grow_469340(f->count_04 + extra); }
+
+// 0x467110 — give each grid slot a unit (0x46C1B0), filling every row from
+// its centre outwards; uneven grids go through 0x467310.
+extern int g_66d31c[50];
+
+// 0x467310 — assign units to slots by nearest pick (0x46C1B0). Two trial
+// passes measure the summed ground distance with and without the first pick
+// fixed; the cheaper one decides how the final assignment pass seeds the
+// taken list (0x66D254).
+// WIP: only diff left is the two ground-distance squares: the original does
+// d.z^2 as `fld [d.z]; fld st(0); fmulp` (ours `fld; fmul [d.z]`). Tried z/x
+// operand orders, float/double Sq helpers, a dz local, inline Len2(x,z)/(v),
+// permute.py: no change.
+// W10: `d.x * d.x + (Z(d) * Z(d))` (wave-7 square lever) fixes both squares;
+// left: in the first loop faddp issues 2 slots early (sched window 8: e22 from
+// the fmul [x] latency; orig after `mov eax,first`). Extra parens, operand
+// order, sum before the g_66d254 store, a q local (x*x then sinks): no.
+extern int g_66d254[50];
+#pragma intrinsic(sqrt)
+#pragma intrinsic(memset)
+static inline float Z467310(const Vector3& v) { return v.z; }
+
+// 0x4677C0 — refill dead or empty slots: each active slot whose unit is
+// gone (or below 1 hp) picks a new one (0x46C330), stealing it from any
+// other slot that held it; picks are collected in 0x66CF30.
+extern int g_66cf30[];
+extern int g_66d250;
+static inline float UnitHp(RGE_Action_Object* u) { return u->hp_30; }
+
+// 0x4678E0 — re-lay the formation around the group: when the group turned
+// more than ~90 degrees since the last layout (and has at most one rank) the
+// units are re-assigned afterwards (*reassigned = 1). The rotation is built
+// from the group heading; then by field_2c: 0 = each row table placed along
+// the group path (0x4695C0) at its row distance (else behind the centre),
+// 1 = all slots around the centre, 2 = around the order target (+0x354),
+// 3 = around the centre (0x467D60 skips the rotation for 2 and 3).
+// The field_44 clear loop goes through `sp`, a named field pointer (symbol id
+// 0x10): it puts the offset IV first, the original [ecx+edx+0x44] SIB order
+// (docs/matching.md, "SIB base/index order"). Dir/side as one struct (TFormAxes) gives
+// the original slot order (separate locals swap, whatever their order); the
+// parenthesised ternary operands keep `dist` on the x87 stack (fld/fimul,
+// one fstp) and the lea of the then-arm's address ahead of the fcomp.
+#include "ui/C_cluster_489C60.hpp"
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+// Heading and side vectors sampled from the path (0x4695C0 fills both).
+struct TFormAxes {
+    Vector3 dir;
+    Vector3 side;
+};
+
+void __cdecl sub_4655B0(float* p);   // defined below
+// 0x467D60 — place slot `idx` once: its offset (rotated by `rot` unless
+// mode is 2 or 3) is added to `center` for both positions, which are then
+// clamped into the map (0x4655B0).
+extern void __cdecl sub_4655B0(Vector3* p);
+
+#ifndef MATCHED_NATIVE
+// 0x468560 — debug draw (g_66db5c) of the layout into list 3: mode 3 goes to
+// 0x4688C0; else per live slot the member's current path (colour 0x65E3C9)
+// and a line to its record point (0x65E3C7), or to the slot point (0x65E3C5)
+// for a member without a record, plus (mode != 2) a cross at the slot point
+// coloured 0xFF - i; mode 1 also draws the group's +0xA8 order paths.
+#include "ui/C_cluster_49B030.hpp"
+#include "ui/C_cluster_494560.hpp"
+extern int g_66db5c;
+extern RGE_Object_Manager* g_object_manager_66db74;
+extern unsigned char g_65e3c5;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c9;
+extern unsigned char g_772224;
+extern float g_6209f8;   // 0.15f
+struct TFormPathList {
+    char pad_00[0x0c];
+    int count_0c;                 // +0x0C
+    TPt12 GetAt_4A6EE0(int i);
+};
+struct TFormPath {
+    char pad_00[4];
+    TFormPath* next_04;           // +0x04
+    char pad_08[0x0c - 0x08];
+    int field_0c;                 // +0x0C
+    TFormPathList* list_10;       // +0x10
+};
+class TFormGroup468560 : public TFormGroup {
+public:
+    int RecId_46C530(int id);
+    Vector3 RecPos_46C6C0(int id);
+};
+
+#endif
+
+#undef RankW
+#pragma intrinsic(fabs)
+#pragma function(memset)
+#pragma intrinsic(sqrt)
+
+// 0x465490 — tail-call forwarder to the array clear.
+MATCH_FUNC(0x465490)
+void sub_465490()
+{
+    sub_4654A0();
+}
+
+MATCH_FUNC(0x4654A0)
+void sub_4654A0()
+{
+    int n = 0x28;
+    Vector3* p = &g_66d7e8[0];
+    do {
+        p->x = 0.0f;
+        p->y = 0.0f;
+        p->z = 0.0f;
+        ++p;
+    } while (--n);
+}
+
+// 0x4654C0 — tail-call forwarder to the three-global init.
+MATCH_FUNC(0x4654C0)
+void sub_4654C0()
+{
+    Init_4654D0();
+}
+
+MATCH_FUNC(0x4654D0)
+void Init_4654D0()
+{
+    *(volatile float*)&g_66d4b0 = 0.0f;
+    *(volatile float*)&g_66d4b4 = 1.0f;
+    *(volatile float*)&g_66d4b8 = 0.0f;
+}
+
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4654F0)
+int __cdecl sub_4654F0(RGE_Static_Object** units, int n)
+{
+    int counts[9];
+    if (!units || n < 1)
+        return 2;
+    memset(counts, 0, sizeof(counts));
+    for (int i = 0; i < n; i++) {
+        RGE_Static_Object* u = units[i];
+        if (u && u->GetAI_52BDA0()) {
+            unsigned char c = ((S4654F0Rec*)u->GetAI_52BDA0())->cat_190;
+            if (c < 9)
+                counts[c]++;
+        }
+    }
+    int best = 0;
+    for (int k = 1; k < 9; k++)
+        if (counts[k] > counts[best])
+            best = k;
+    if (best == -1 || best == 0 || best == 2 || best == 1)
+        return 2;
+    return best;
+}
+#pragma function(memset)
+#pragma function(memset)
+
+MATCH_FUNC(0x4655B0)
+void __cdecl sub_4655B0(float* p)
+{
+    RGE_Map* m = g_game_6645c4->world_41C->map_34;
+    if (!m)
+        return;
+    if (p[0] < 0.0f)
+        p[0] = 0.0f;
+    if (p[2] < 0.0f)
+        p[2] = 0.0f;
+    if ((float)m->width <= p[0])
+        p[0] = (float)m->width - 0.1f;
+    if ((float)m->height <= p[2])
+        p[2] = (float)m->width - 0.1f;
+}
+
+#pragma intrinsic(sqrt)
+MATCH_FUNC(0x465630)
+void __cdecl sub_465630(int n, int* cols, int* rows)
+{
+    int r = (int)floor(sqrt((double)n));
+    if (r <= 0)
+        r = 1;
+    *cols = n / r;
+    if (*cols <= 0)
+        *cols = 1;
+    *rows = n / *cols;
+    if (n % *cols > 0)
+        (*rows)++;
+    while (*cols > *rows / 2) {
+        (*cols)--;
+        if (*cols <= 0) {
+            *cols = 1;
+            *rows = n;
+            return;
+        }
+        *rows = n / *cols;
+        if (n % *cols > 0)
+            (*rows)++;
+    }
+}
+#pragma intrinsic(sqrt)
+
+// 0x4656D0 — 0x465630 with the two outputs swapped.
+MATCH_FUNC(0x4656D0)
+void __cdecl sub_4656D0(int n, int* rows, int* cols)
+{
+    int r = (int)floor(sqrt((double)n));
+    if (r <= 0)
+        r = 1;
+    *cols = n / r;
+    if (*cols <= 0)
+        *cols = 1;
+    *rows = n / *cols;
+    if (n % *cols > 0)
+        (*rows)++;
+    while (*cols > *rows / 2) {
+        (*cols)--;
+        if (*cols <= 0) {
+            *cols = 1;
+            *rows = n;
+            return;
+        }
+        *rows = n / *cols;
+        if (n % *cols > 0)
+            (*rows)++;
+    }
+}
+
+MATCH_FUNC(0x465770)
+int __cdecl sub_465770(void* unit, void* target)
+{
+    S465770Unit* u = (S465770Unit*)unit;
+    S465770Target* t = (S465770Target*)target;
+    if (!u)
+        return -1;
+    S465770Type* ty = u->type_8;
+    if (ty->kind_4 == 0x46 && ty->b_1b1 > 0)
+        return 3;
+    if (t && ty->class_16 == 0xd && !u->sub_c->Get_48F970()) {
+        short id = u->type_8->id_10;
+        if ((id == 0x23 || id == 0x1a6 || id == 0x224) && t->b_4e == 0x50)
+            return 0;
+    }
+    switch (u->type_8->class_16) {
+    case 6: case 25: case 28: case 45: case 46: case 50: case 56:
+        return 1;
+    case 12: case 24: case 35: case 47: case 57:
+        return 0;
+    case 0: case 23: case 26: case 36: case 44: case 55:
+        return 2;
+    case 1: case 4: case 13: case 17: case 18: case 19: case 43: case 51:
+    case 54: case 58: case 59:
+        return 3;
+    }
+    return -1;
+}
+
+// 0x465860 — a unit type's +0x34 speed, x1.25 for the fast classes and the
+// class-13 ids 0x23/0x1A6/0x224; 0.5 without a unit.
+MATCH_FUNC(0x465860)
+float __cdecl sub_465860(S465770Unit* u)
+{
+    if (!u)
+        return 0.5f;
+    S465770Type* ty = u->type_8;
+    short c = ty->class_16;
+    switch (c) {
+    case 12: case 24: case 35: case 36: case 47: case 57:
+        return ty->f_34 * 1.25f;
+    }
+    if (c == 0xd) {
+        short id = ty->id_10;
+        if (id == 0x23 || id == 0x1a6 || id == 0x224)
+            return ty->f_34 * 1.25f;
+    }
+    return ty->f_34;
+}
+
+// 0x465900 — TFormTable ctor body: zero count, +4, table and +0x0C.
+MATCH_FUNC(0x465900)
+TFormTable* TFormTable::Init_465900()
+{
+    TFormTable* p = this;
+    int z = 0;
+    p->count = z;
+    p->field_04 = z;
+    *(int*)&p->table = z;
+    *(int*)&p->min_0c = z;
+    return p;
+}
+
+// 0x465910 — TFormTable dtor body: tail call to Reset (0x465AE0).
+MATCH_FUNC(0x465910)
+void TFormTable::Dtor_465910()
+{
+    Reset_465AE0();
+}
+
+// 0x465920 — bounded pointer-table lookup, -1 for invalid/missing.
+MATCH_FUNC(0x465920)
+int TFormTable::Get_465920(int a2)
+{
+    int v2;
+    if (a2 >= 0 && a2 < this->count && (v2 = (int)this->table) != 0)
+        return *(int*)(v2 + 4 * a2);
+    else
+        return -1;
+}
+
+// 0x465940 — (re)build the table: n slots of -1, +4 = a2.
+MATCH_FUNC(0x465940)
+int TFormTable::Init_465940(int n, int a2)
+{
+    if (n <= 0 || a2 < 0)
+        return 0;
+    Reset_465AE0();
+    table = (int*)new_5F8F60(n * 4);
+    if (!table)
+        return 0;
+    for (int i = 0; i < n; i++)
+        table[i] = -1;
+    count = n;
+    field_04 = a2;
+    return 1;
+}
+
+// 0x4659A0 — bounded pointer-table store.
+MATCH_FUNC(0x4659A0)
+int TFormTable::Set_4659A0(int a2, int a3)
+{
+    if (a2 >= 0 && this->count > a2) {
+        int v3 = (int)this->table;
+        if (v3) {
+            *(int*)(v3 + 4 * a2) = a3;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x4659D0)
+void TFormTable::Save_4659D0(int fd)
+{
+    sub_4BEBD0(fd, this, 4);
+    sub_4BEBD0(fd, &this->field_04, 4);
+    sub_4BEBD0(fd, this->table, this->count << 2);
+    sub_4BEBD0(fd, &this->min_0c, 4);
+    sub_4BEBD0(fd, &this->dist_10, 4);
+}
+
+MATCH_FUNC(0x465A20)
+void TFormTable::Load_465A20(int fd)
+{
+    int n;
+    int a;
+    sub_4BE980(fd, &n, 4);
+    sub_4BE980(fd, &a, 4);
+    int k = n;
+    if (k <= 0)
+        k = 0x100;
+    if (!Init_465940(k, a))
+        return;
+    sub_4BE980(fd, this->table, n * 4);
+    if (g_6611fc >= 10.01f)
+        sub_4BE980(fd, &this->min_0c, 4);
+    else
+        this->min_0c = 0;
+    if (g_6611fc >= 10.75f)
+        sub_4BE980(fd, &this->dist_10, 4);
+    else
+        this->dist_10 = 0;
+}
+
+// 0x465AE0 — free the table and clear count, +4 and +0x0C.
+MATCH_FUNC(0x465AE0)
+void TFormTable::Reset_465AE0()
+{
+    if (table) {
+        free_5F90B0(table);
+        table = 0;
+    }
+    count = 0;
+    field_04 = 0;
+    min_0c = 0;
+}
 
 // 0x465B10 — init: zero every field, vec_30 = (1, 0, 0).
 MATCH_FUNC(0x465B10)
@@ -64,26 +661,7 @@ int C_cluster_465B10::Find_465BB0(int id)
     return -1;
 }
 
-// 0x465BE0 — line / column formation (types 1, 2, 7, 8): split each rank
-// into rows (0x465630 / 0x4656D0 grids, wider ranks re-split against the
-// widest), grow the slot and row-table arrays, then lay every rank out row by
-// row along -z (staggered by a quarter step for mode a5 == 1, z-spread for
-// a6 == 1), cycling the rank's unit classes through the 0x66D3E4 counters;
-// finally re-lay the group (0x4678E0) and assign units (0x467110 / 0x467310).
-// WIP: full size (2128/2128 B, ~110 normalized diff lines), structure and frame
-// match; the rest is scheduling/register choice in the row and slot loops: the
-// original keeps row in edi and the rank node in esi there (ours reload them),
-// stores pos_10 as two direct stores + lea (ours lea first) and pushes the
-// operator* / operator+ temporaries in a different order (half temp [esp+0x38]
-// vs ours [0x40]).
-extern void __cdecl sub_465630(int n, int* cols, int* rows);
-extern void __cdecl sub_4656D0(int n, int* rows, int* cols);
-extern int g_66d3e4[50];
-extern const float g_6209f0;   // 5.0
-extern const float g_6209f4;   // 3.0
 #define RankW(p) ((p)->speed_20)
-static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
 #pragma intrinsic(memset)
 // Matched with Scripts/permute (split reassigned r into r_s2/r_s1 loops, ternary->if, removed comparison parens).
 MATCH_FUNC(0x465BE0)
@@ -294,28 +872,8 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
 }
 #pragma function(memset)
 #undef RankW
+#pragma function(memset)
 
-// 0x466430 — box formation (type 4): ranks 3..0 are placed as nested rings
-// (0x468CF0 into the 0x66D7E8 point table), each ring one spacing wider;
-// the grid is the box width, then the group is re-laid (0x4678E0).
-// WIP: logic complete; regs differ (orig g=ebx, rank node=ebp, ours swapped),
-// orig reloads g->spacing_118 for every use and pushes the 0x468CF0 spacing
-// arg via fld/fstp (ours CSEs it into an int temp, +4 frame bytes), and the
-// two 0x468CF0 calls are not tail-merged (800 vs 760 bytes). The goto form
-// gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
-#include "globals.hpp"
-static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
-// WIP: 15 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
-// W12: `lo.x -= (g->spacing_118)` (parens, like lo.z) gives fld spacing; fsubr lo.x (17 -> 15). Left:
-// the [ecx+edx+0x40] SIB order in the slot clear, the count_04 + count_C sum (original recomputes
-// it for Grow: lea edx,[ecx+eax] / add ecx,eax; ours CSEs it; operand orders and a `need` local don't
-// move it) and the Place_468CF0 push/register order. permute 15 rounds flat.
-// blk-near 2026-12-18: 3 tries + guided_search, best blk 13 (was 15), kept improvement, no drop.
-// Kept: split cols_14 = rows_18 = (int)(hi.x - lo.x) into cols_14 = ...; rows_18 = cols_14 (15 -> 13).
-// 2026-12-20 MATCH: `sp = 0` first reference + (*sp)[k] slot clear (SIB order, 13 -> 12) and the grow
-// call through an inline GrowBy(extra) (the original recomputes count_04 + extra inside it: no CSE
-// with the guard's sum across the inline boundary, 12 -> 0).
-static inline int GrowBy(C_cluster_465B10* f, int extra) { return f->Grow_469340(f->count_04 + extra); }
 MATCH_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
@@ -474,6 +1032,7 @@ int C_cluster_465B10::Build_4668F0(TFormGroup* g)
         g->flags_fc &= ~g_620978;
     return 1;
 }
+
 // 0x466B00 — loose layout (type 5): the 0x4668F0 per-unit slots, then
 // 0x467760(0.5) before the 5.0 clamp (0x4676F0).
 MATCH_FUNC(0x466B00)
@@ -514,6 +1073,7 @@ int C_cluster_465B10::Loose_466B00(TFormGroup* g)
     Normalize_4676F0(5.0f);
     return 1;
 }
+
 // 0x466D00 — triangular formation (type 3): row k lists k+1 slots (the last
 // row takes the remainder), centred on the row axis along -z one spacing
 // apart; slots take their rank from the group's ranks 0..3 (0x46A500) in
@@ -630,9 +1190,6 @@ void C_cluster_465B10::Reset_4670E0()
     }
 }
 
-// 0x467110 — give each grid slot a unit (0x46C1B0), filling every row from
-// its centre outwards; uneven grids go through 0x467310.
-extern int g_66d31c[50];
 #pragma intrinsic(memset)
 MATCH_FUNC(0x467110)
 void C_cluster_465B10::Assign_467110(TFormGroup* g, int* mode)
@@ -689,24 +1246,9 @@ void C_cluster_465B10::Assign_467110(TFormGroup* g, int* mode)
     }
 }
 #pragma function(memset)
+#pragma function(memset)
 
-// 0x467310 — assign units to slots by nearest pick (0x46C1B0). Two trial
-// passes measure the summed ground distance with and without the first pick
-// fixed; the cheaper one decides how the final assignment pass seeds the
-// taken list (0x66D254).
-// WIP: only diff left is the two ground-distance squares: the original does
-// d.z^2 as `fld [d.z]; fld st(0); fmulp` (ours `fld; fmul [d.z]`). Tried z/x
-// operand orders, float/double Sq helpers, a dz local, inline Len2(x,z)/(v),
-// permute.py: no change.
-// W10: `d.x * d.x + (Z(d) * Z(d))` (wave-7 square lever) fixes both squares;
-// left: in the first loop faddp issues 2 slots early (sched window 8: e22 from
-// the fmul [x] latency; orig after `mov eax,first`). Extra parens, operand
-// order, sum before the g_66d254 store, a q local (x*x then sinks): no.
-extern int g_66d254[50];
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
 #pragma intrinsic(memset)
-static inline float Z467310(const Vector3& v) { return v.z; }
 MATCH_FUNC(0x467310)
 void C_cluster_465B10::Assign_467310(TFormGroup* g)
 {
@@ -795,6 +1337,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
     }
 }
 #pragma function(memset)
+#pragma function(memset)
 
 // 0x4676F0 — clamp every used slot's +0x04 vector to length `len`.
 MATCH_FUNC(0x4676F0)
@@ -815,7 +1358,6 @@ void C_cluster_465B10::Normalize_4676F0(float len)
     }
 }
 
-
 // 0x467760 — shift every slot's offset x so the largest one sits at -pad.
 MATCH_FUNC(0x467760)
 void C_cluster_465B10::M_467760(float pad)
@@ -830,12 +1372,6 @@ void C_cluster_465B10::M_467760(float pad)
         slots_0c[i].dir_04.x -= m + pad;
 }
 
-// 0x4677C0 — refill dead or empty slots: each active slot whose unit is
-// gone (or below 1 hp) picks a new one (0x46C330), stealing it from any
-// other slot that held it; picks are collected in 0x66CF30.
-extern int g_66cf30[];
-extern int g_66d250;
-static inline float UnitHp(RGE_Action_Object* u) { return u->hp_30; }
 MATCH_FUNC(0x4677C0)
 void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
 {
@@ -866,27 +1402,6 @@ void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
     }
 }
 
-// 0x4678E0 — re-lay the formation around the group: when the group turned
-// more than ~90 degrees since the last layout (and has at most one rank) the
-// units are re-assigned afterwards (*reassigned = 1). The rotation is built
-// from the group heading; then by field_2c: 0 = each row table placed along
-// the group path (0x4695C0) at its row distance (else behind the centre),
-// 1 = all slots around the centre, 2 = around the order target (+0x354),
-// 3 = around the centre (0x467D60 skips the rotation for 2 and 3).
-// The field_44 clear loop goes through `sp`, a named field pointer (symbol id
-// 0x10): it puts the offset IV first, the original [ecx+edx+0x44] SIB order
-// (docs/matching.md, "SIB base/index order"). Dir/side as one struct (TFormAxes) gives
-// the original slot order (separate locals swap, whatever their order); the
-// parenthesised ternary operands keep `dist` on the x87 stack (fld/fimul,
-// one fstp) and the lea of the then-arm's address ahead of the fcomp.
-#include "ui/C_cluster_489C60.hpp"
-extern "C" double __cdecl fabs(double);
-#pragma intrinsic(fabs)
-// Heading and side vectors sampled from the path (0x4695C0 fills both).
-struct TFormAxes {
-    Vector3 dir;
-    Vector3 side;
-};
 MATCH_FUNC(0x4678E0)
 int C_cluster_465B10::Layout_4678E0(TFormGroup* g, int* reassigned, int a3)
 {
@@ -969,10 +1484,6 @@ int C_cluster_465B10::Layout_4678E0(TFormGroup* g, int* reassigned, int a3)
     return 1;
 }
 
-// 0x467D60 — place slot `idx` once: its offset (rotated by `rot` unless
-// mode is 2 or 3) is added to `center` for both positions, which are then
-// clamped into the map (0x4655B0).
-extern void __cdecl sub_4655B0(Vector3* p);
 MATCH_FUNC(0x467D60)
 int C_cluster_465B10::Place_467D60(int a1, Matrix3* rot, Vector3* center, int idx, int a5, int a6,
                                    int mode)
@@ -1016,9 +1527,6 @@ void C_cluster_465B10::MinRange_467EB0()
     }
 }
 
-// 0x467F70 — write the layout: header, every slot's fields, the grid
-// counters, the slot tables (0x4659D0) and the trailing vector.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x467F70)
 void C_cluster_465B10::Save_467F70(int fd)
 {
@@ -1050,11 +1558,6 @@ void C_cluster_465B10::Save_467F70(int fd)
     sub_4BEBD0(fd, &vec_30, 12);
 }
 
-// 0x468110 — read the layout back (0x467F70 format), with the fields that
-// older data versions (g_6611fc) lacked defaulted and the dropped ones
-// skipped; slot tables come from 0x465A20.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;                     // data file version
 MATCH_FUNC(0x468110)
 void C_cluster_465B10::Load_468110(int fd)
 {
@@ -1163,37 +1666,6 @@ void C_cluster_465B10::SetStamp_468530(int v)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x468560 — debug draw (g_66db5c) of the layout into list 3: mode 3 goes to
-// 0x4688C0; else per live slot the member's current path (colour 0x65E3C9)
-// and a line to its record point (0x65E3C7), or to the slot point (0x65E3C5)
-// for a member without a record, plus (mode != 2) a cross at the slot point
-// coloured 0xFF - i; mode 1 also draws the group's +0xA8 order paths.
-#include "ui/C_cluster_49B030.hpp"
-#include "ui/C_cluster_494560.hpp"
-extern int g_66db5c;
-extern RGE_Object_Manager* g_object_manager_66db74;
-extern unsigned char g_65e3c5;
-extern unsigned char g_65e3c7;
-extern unsigned char g_65e3c9;
-extern unsigned char g_772224;
-extern float g_6209f8;   // 0.15f
-struct TFormPathList {
-    char pad_00[0x0c];
-    int count_0c;                 // +0x0C
-    TPt12 GetAt_4A6EE0(int i);
-};
-struct TFormPath {
-    char pad_00[4];
-    TFormPath* next_04;           // +0x04
-    char pad_08[0x0c - 0x08];
-    int field_0c;                 // +0x0C
-    TFormPathList* list_10;       // +0x10
-};
-class TFormGroup468560 : public TFormGroup {
-public:
-    int RecId_46C530(int id);
-    Vector3 RecPos_46C6C0(int id);
-};
 MATCH_FUNC(0x468560)
 void C_cluster_465B10::M_468560(TFormGroup* grp)
 {
@@ -1248,7 +1720,9 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x4688C0 — debug draw mode 3: the outline of the formation rows. Each
 // row keeps its first unit, every unit where the heading to the next one
 // turns (0x489D40 against +x), and its last unit; the outline then runs
@@ -1332,8 +1806,8 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
     }
 }
 #pragma function(memset)
-
 #endif
+#pragma function(memset)
 
 // 0x468CF0 — spread n points round the lo..hi square (x/z): fixed layouts
 // for 1..8, else walk the perimeter from (hi.x, lo.z) in steps of
@@ -1524,13 +1998,6 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
     return 1;
 }
 
-// 0x4691A0 — group the slots by offset x (within 1e-7) into rows and build
-// one slot table per row (0x465AE0/0x465940/0x4659A0), growing the table
-// array first (0x4694B0).
-// `k < n` gives the original's `cmp k,n; jl`; the commutative add
-// `tables_28 + t*0x14` then needs the field load's key above the IV temp's
-// (SIB/add-order rule): a named field pointer `tp` with id 0xC (3 dead pads).
-extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 MATCH_FUNC(0x4691A0)
 int C_cluster_465B10::M_4691A0(TFormGroup* g)
@@ -1569,6 +2036,7 @@ int C_cluster_465B10::M_4691A0(TFormGroup* g)
     }
     return 1;
 }
+#pragma intrinsic(fabs)
 
 // 0x469340 — grow the slot array to n records (fresh ones free), copying
 // the used slots over.
