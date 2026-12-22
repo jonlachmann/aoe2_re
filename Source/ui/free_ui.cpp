@@ -217,15 +217,6 @@ public:
 // global so a second call is a no-op.
 extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
-MATCH_FUNC(0x473BF0)
-void sub_473BF0()
-{
-    if (g_66db6c != 0)
-    {
-        g_61c168((void*)g_66db6c);
-        g_66db6c = 0;
-    }
-}
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
@@ -238,56 +229,6 @@ extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int, unsig
 extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void*);
 extern "C" __declspec(dllimport) int __stdcall LoadStringA(int, unsigned int, char*, int);
 extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char);
-
-#pragma intrinsic(memcpy)
-MATCH_FUNC(0x473AE0)
-int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
-{
-    SetLastError(8);
-    if (a4 <= 0 || a3 == 0)
-        return 0;
-    *a3 = 0;
-    int want = a4 * 2;
-    if (want > g_66DB70)
-    {
-        if (g_66db6c != 0)
-        {
-            GlobalFree((void*)g_66db6c);
-            g_66db6c = 0;
-        }
-        if (want < 0x1060)
-            want = 0x1060;
-        g_66DB70 = want;
-        g_66db6c = (int)GlobalAlloc(0x40, want);
-        if (g_66db6c == 0)
-            return 0;
-    }
-    SetLastError(0);
-    if (LoadStringA(a1, a2, (char*)g_66db6c, a4) == 0)
-    {
-        SetLastError(GetLastError());
-        return 0;
-    }
-    memcpy(a3, (char*)g_66db6c, a4);
-    a3[a4 - 1] = 0;
-    char* p = a3;
-    while (*p)
-    {
-        if (IsDBCSLeadByte(*p))
-        {
-            if (p[1] == 0)
-            {
-                *p = 0;
-                break;
-            }
-            p++;
-        }
-        p++;
-    }
-    SetLastError(0);
-    return p - a3;
-}
-#pragma function(memcpy)
 
 #include "sim/C_cluster_520CE0.hpp"
 
