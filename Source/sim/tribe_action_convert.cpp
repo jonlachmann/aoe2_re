@@ -744,7 +744,7 @@ int TRIBE_Action_Convert::Engage_540700()
         return 1;
     if (!target_10)
         return 0;
-    target_10->Slot_21C();
+    target_10->AddConverter_21C();
     engaged_4c = 1;
     return 1;
 }
@@ -756,6 +756,6 @@ void TRIBE_Action_Convert::Release_540730()
     if (engaged_4c) {
         engaged_4c = 0;
         if (target_10)
-            target_10->Slot_220();
+            target_10->RemoveConverter_220();
     }
 }

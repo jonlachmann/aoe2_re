@@ -88,7 +88,7 @@ public:
     void Relink_52E380();
     int Neighbours_52F030(TRIBE_Building_Object** out);
     void Connect_52F210(int recurse);
-    void SaveFacing_52F300();
+    void Delete_52F300();
     short PercentDone_52F7A0();
     void M_531770();
     char FindSpot_532B80(class T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy);
@@ -100,15 +100,15 @@ public:
     void Base_435A50(TRIBE_Building_Object* o, int a2);
     void DrawFrame_527A10(int a1, int a2, int a3);
     void DrawFrame2_527A90(int a1, int a2, int a3);
-    int Get_52CB50();
+    int ConverterCount_52CB50();
     int IsLocked_52CB60();
     int Diff_531B00();
     int Get_531F00(int index);
     static bool __stdcall M_535E70(int id);
     char Check_535E90(int a2);
     unsigned char IsOther_535EC0();
-    int Tick_537D50();
-    int Pop_537D70();
+    int AddConverter_537D50();
+    int RemoveConverter_537D70();
     float GetSpeed_537D90();
     void ZeroHp_537DB0();
     void LeaveBuilding_5306F0(int a1, int a2);
@@ -168,7 +168,7 @@ public:
     float TravelFactor_534700(TRIBE_Building_Object* a1);
     void Attack_534FB0(short* a, short* b);
     void PierceArmor_535020(short* a, short* b);
-    void M_533FC0();
+    void Delete_533FC0();
     float TravelFactor_531400(TRIBE_Building_Object* a1);
     void Attach_530360(TRIBE_Building_Object* a1);
     void Detach_5303E0(TRIBE_Building_Object* a1);

@@ -245,9 +245,9 @@ public:
     virtual int PathTime_48E9F0();                                             // +0x210 0x409A10 (unit 0x48E9F0)
     virtual void M_407C50(int unused);                                         // +0x214 0x407C50
     virtual int AttachedCount_52C6A0();                                                  // +0x218 0x52C6A0
-    virtual int Slot_21C();                                                      // +0x21C 627844 537D50 (Tick_537D50: name clashes with a non-virtual body)
-    virtual int Slot_220();                                                      // +0x220 627844 537D70 (Pop_537D70: name clashes with a non-virtual body)
-    virtual int Slot_224();                                                      // +0x224 627844 52CB50
+    virtual int AddConverter_21C();                                                      // +0x21C 627844 537D50 (Tick_537D50: name clashes with a non-virtual body)
+    virtual int RemoveConverter_220();                                                      // +0x220 627844 537D70 (Pop_537D70: name clashes with a non-virtual body)
+    virtual int ConverterCount_224();                                                      // +0x224 627844 52CB50
     virtual float Get_41A0A0(float a, float b, float c, float d);                      // +0x228 0x41A0A0
     virtual int Load_407ED0(int fd, int a2);                                   // +0x22C 0x526FD0 (unit 0x407ED0)
     virtual int Init_230(int, int, int, int, int);                               // +0x230 627094 526E10

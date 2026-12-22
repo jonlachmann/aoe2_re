@@ -34,7 +34,7 @@ public:
     virtual void Reload_34C(int *, int *);                                         // +0x34C 61E328 4359E0
     virtual int InRange_350(int, int *);                                            // +0x350 61E328 436BE0
     virtual int Init_354(int, int, int, int, int);                               // +0x354 61E328 434970 621518 487A50 (Init_434970: name clashes with a non-virtual body)
-    virtual void Slot_358();                                                     // +0x358 627844 533FC0 627428 52F300 (SaveFacing_52F300: name clashes with a non-virtual body)
+    virtual void Delete_358();                                                     // +0x358 627844 533FC0 627428 52F300 (Delete_52F300)
     virtual void PierceArmor_35C(short *, short *);                                     // +0x35C 627844 535020
     virtual void UpdateFacet_360();                                                     // +0x360 627844 537150 627428 530AC0
     virtual int Scan_364(TRIBE_Combat_Object*, int, int, float, float, float, float, void*, TRIBE_Combat_Object*, float *, int *); // +0x364 627844 5362A0 (Scan_5362A0: name clashes with a non-virtual body)
@@ -71,8 +71,8 @@ public:
     char field_19C;               // +0x19C
     char overlayShown_19D;               // +0x19D sprite overlay shown (0x5336C0)
     char pad_19E[2];
-    int field_1A0;                // +0x1A0
-    char field_1A4;               // +0x1A4
+    int converters_1A0;                // +0x1A0
+    char deleted_1A4;               // +0x1A4
     char pad_1A5[3];
     float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0; the 0x627428 bodies clear / save it as 4 bytes)
 

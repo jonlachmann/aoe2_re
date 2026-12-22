@@ -976,9 +976,9 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 #endif
 
 MATCH_FUNC(0x52CB50)
-int TRIBE_Building_Object::Get_52CB50()
+int TRIBE_Building_Object::ConverterCount_52CB50()
 {
-    return this->field_1A0;
+    return this->converters_1A0;
 }
 
 MATCH_FUNC(0x52CB60)
@@ -1964,10 +1964,10 @@ void TRIBE_Building_Object::Connect_52F210(int recurse)
 #ifndef MATCHED_NATIVE
 // 0x52F300 — remember the facing (+0x34) in +0x1B4, flag +0x1A4, then 0x52F320.
 MATCH_FUNC(0x52F300)
-void TRIBE_Building_Object::SaveFacing_52F300()
+void TRIBE_Building_Object::Delete_52F300()
 {
     char f = curr_damage_percent_34;
-    field_1A4 = 1;
+    deleted_1A4 = 1;
     facing_1B4 = f;
     Cancel_52F320();
 }
@@ -2367,7 +2367,7 @@ MATCH_FUNC(0x530770)
 void TRIBE_Building_Object::Corpse_530770()
 {
     short id = *(short*)((char*)master_08 + 0x20c);
-    if (id != -1 && !field_1A4) {
+    if (id != -1 && !deleted_1A4) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         T530770Type* t = ((T530770Type**)g_game_6645c4->world_41C->players_4c[0]->masters_74)[id];
         if (t) {

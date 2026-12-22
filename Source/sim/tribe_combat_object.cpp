@@ -1183,8 +1183,8 @@ MATCH_FUNC(0x532FB0)
 int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
 {
     ai_int_6c = 0;
-    field_1A0 = 0;
-    field_1A4 = 0;
+    converters_1A0 = 0;
+    deleted_1A4 = 0;
     regenCarry_1A8 = 0.0f;
     Init_434970(a1, a2, a3, a4, a5);
     if (owner_0C->id_9c == 0) {
@@ -1231,7 +1231,7 @@ MATCH_FUNC(0x533170)
 int TRIBE_Building_Object::Load_533170(int fd, int a2)
 {
     ai_int_6c = 0;
-    field_1A4 = 0;
+    deleted_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
     total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
@@ -1274,9 +1274,9 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     else
         field_180 = 0;
     if (g_6611fc >= 9.65f)
-        sub_4BE980(fd, &field_1A0, 4);
+        sub_4BE980(fd, &converters_1A0, 4);
     else
-        field_1A0 = 0;
+        converters_1A0 = 0;
     int has;
     sub_4BE980(fd, &has, 4);
     if (has == 1) {
@@ -1326,7 +1326,7 @@ void TRIBE_Building_Object::Save_533570(int fd)
         sub_4BEBD0(fd, (short*)&carried_170 + i, 2);
     sub_4BEBD0(fd, &decayTimer_17C, 2);
     sub_4BEBD0(fd, &field_180, 4);
-    sub_4BEBD0(fd, &field_1A0, 4);
+    sub_4BEBD0(fd, &converters_1A0, 4);
     int has;
     if (ai_int_6c) {
         has = 1;
@@ -1558,11 +1558,11 @@ base:
 // 0x533FC0 — vtable +0x358: units of master class 0x3A/1/0x2A skip the
 // +0x74 refresh; the others set the +0x1A4 flag and tail-jump to slot +0x74.
 MATCH_FUNC(0x533FC0)
-void TRIBE_Building_Object::M_533FC0()
+void TRIBE_Building_Object::Delete_533FC0()
 {
     short cls = master_08->cls_16;
     if (cls != 0x3a && cls != 1 && cls != 0x2a) {
-        field_1A4 = 1;
+        deleted_1A4 = 1;
         this->ZeroHp_74();
     }
 }
@@ -3188,25 +3188,25 @@ void TRIBE_Building_Object::Transform_537CD0(int a1)
 }
 
 MATCH_FUNC(0x537D50)
-int TRIBE_Building_Object::Tick_537D50()
+int TRIBE_Building_Object::AddConverter_537D50()
 {
-    ++field_1A0;
+    ++converters_1A0;
     return 1;
 }
 
 MATCH_FUNC(0x537D70)
-int TRIBE_Building_Object::Pop_537D70()
+int TRIBE_Building_Object::RemoveConverter_537D70()
 {
-    if (field_1A0 < 1)
+    if (converters_1A0 < 1)
         return 0;
-    --field_1A0;
+    --converters_1A0;
     return 1;
 }
 
 MATCH_FUNC(0x537D90)
 float TRIBE_Building_Object::GetSpeed_537D90()
 {
-    if (field_1A0 > 0)
+    if (converters_1A0 > 0)
         return g_61c584;
     return Sub_48E2D0();
 }

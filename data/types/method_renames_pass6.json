@@ -2644,5 +2644,59 @@
 "name": "M_40D280",
 "new": "IsNeutral_40D280",
 "why": "view of DiplomacyAIModule: same slot/body (M_40D280)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_21C",
+"new": "AddConverter_21C",
+"why": "slot +0x21C: TRIBE_Action_Convert::Engage_540700 calls it on the target once; TRIBE body 0x537D50 increments +0x1A0"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_220",
+"new": "RemoveConverter_220",
+"why": "slot +0x220: TRIBE_Action_Convert::Release_540730; TRIBE body 0x537D70 decrements +0x1A0"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_224",
+"new": "ConverterCount_224",
+"why": "slot +0x224: TRIBE body 0x52CB50 returns +0x1A0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Tick_537D50",
+"new": "AddConverter_537D50",
+"why": "slot +0x21C body: ++converters_1A0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Pop_537D70",
+"new": "RemoveConverter_537D70",
+"why": "slot +0x220 body: --converters_1A0 when > 0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Get_52CB50",
+"new": "ConverterCount_52CB50",
+"why": "slot +0x224 body"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_358",
+"new": "Delete_358",
+"why": "slot +0x358: command 106 (DoDelete_58BE60) calls it on the owner's unit"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_533FC0",
+"new": "Delete_533FC0",
+"why": "slot +0x358 TRIBE body: deleted_1A4 = 1 and ZeroHp_74 (not livestock / artifact / relic)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "SaveFacing_52F300",
+"new": "Delete_52F300",
+"why": "slot +0x358 building body: deleted_1A4 = 1, keeps the damage facet in +0x1B4, Cancel_52F320"
 }
 ]
