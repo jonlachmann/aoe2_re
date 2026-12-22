@@ -1,6 +1,7 @@
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62D080.hpp"
 #ifndef MATCHED_NATIVE
 #endif
@@ -292,8 +293,6 @@ int TRIBE_Main_View::Update_5DF020()
 // 0x62D080, +0xC4 = 10, clear the edge-scroll state (+0x8BC/+0x8C0 = -1, ten
 // +0x8D0 slots 0 / +0x8F8 slots -1), and reallocate the RGE_View +0x36C table
 // as 0x29 entries of 0x14 bytes. Placed after 0x5DF040 on purpose (see above).
-extern void __cdecl free_5F90B0(void* p);
-extern void* __cdecl calloc_5F8FF0(int n, int size);
 MATCH_FUNC(0x5DEF00)
 TRIBE_Main_View* TRIBE_Main_View::Init_5DEF00()
 {
@@ -1452,7 +1451,6 @@ struct T5E10Sel {
 };
 // Inline world getter: loads the id into edx ahead of the world (orig order).
 static inline RGE_Game_World* W_5E1070() { return g_game_6645c4->world_41C; }
-extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {
     if (u->attr_18)
@@ -1600,7 +1598,6 @@ public:
 };
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
-extern void __cdecl sub_5F90B0(void* p);   // free
 extern int g_6542c0;
 extern int g_65e578;              // last clicked object id
 extern int g_772240;              // last click x
@@ -1676,7 +1673,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
                                     }
                                 }
                                 if (buf)
-                                    sub_5F90B0(buf);
+                                    free_5F90B0(buf);
                                 if (ok)
                                     return 1;
                             }
@@ -1735,7 +1732,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
             }
         }
         if (buf)
-            sub_5F90B0(buf);
+            free_5F90B0(buf);
     }
     return 0;
 move:

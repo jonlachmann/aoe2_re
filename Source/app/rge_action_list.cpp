@@ -4,19 +4,18 @@
 
 // ---- from Source/app/C_cluster_405790.cpp
 #include "C_cluster_405790.hpp"
+#include "crt/crt_callees.hpp"
 
 // ---- from Source/app/C_vt61CAB4.cpp
 #include "C_vt61CAB4.hpp"
 #include "app/C_vt61D2C0.hpp"   // the action base: the list calls its slots
 
 // 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 
 extern char g_vt_61CAB4f;
 
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class V4057F0 {
@@ -75,7 +74,6 @@ LOADCLS(406230, 0x44)   // type 0x15
 // keeps the value in eax (mov/test/setne, no xor eax).
 #include "app/S4060A0.hpp"
 
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
 #undef LOADCLS
 
@@ -93,7 +91,7 @@ RGE_Action_List* RGE_Action_List::D_4057B0(int flags)
 {
     Init_4057D0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -122,7 +120,7 @@ void RGE_Action_List::Load_4057F0(int fd)
         if (type == 0)
             return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);
-        N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
         node->obj_0 = (RGE_Action*)obj;
         node->next_4 = 0;
         if (tail != 0)
@@ -296,7 +294,7 @@ void RGE_Action_List::Prepend_405F00(void* a1)
     }
     else
     {
-        N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
         node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
@@ -315,7 +313,7 @@ void RGE_Action_List::Append_405F50(void* a1)
             ((RGE_Action*)a1)->Delete_00(1);
         return;
     }
-    N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+    N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
     node->next_4 = 0;
     node->obj_0 = (RGE_Action*)(char*)a1;
     if (this->head_08 != 0)
@@ -343,7 +341,7 @@ void RGE_Action_List::PopFront_405FD0()
         this->head_08 = node->next_4;
         if (node->obj_0 != 0)
             node->obj_0->Delete_00(1);
-        sub_5F90B0(node);
+        free_5F90B0(node);
         N4061C0* next = this->head_08;
         if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
             next->obj_0->M_401500(0);
@@ -359,7 +357,7 @@ void* RGE_Action_List::M_406020()
     {
         this->head_08 = node->next_4;
         obj = node->obj_0;
-        sub_5F90B0(node);
+        free_5F90B0(node);
         N4061C0* next = this->head_08;
         if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
             next->obj_0->M_401500(0);
@@ -377,7 +375,7 @@ void RGE_Action_List::M_406060(int a1)
     }
     else
     {
-        N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
+        N4061C0* node = (N4061C0*)calloc_5F8FF0(1, 8);
         node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;

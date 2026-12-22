@@ -4,10 +4,10 @@
 
 // ---- from Source/app/C_vt61D328.cpp
 #include "C_vt61D328.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td40aaa0 {
 public:
@@ -93,7 +93,7 @@ struct A40AAA0 {
     ~A40AAA0()
     {
         if (p_00) {
-            sub_5F90B0(p_00);
+            free_5F90B0(p_00);
             p_00 = 0;
         }
         a_04 = 0;
@@ -184,7 +184,6 @@ public:
     char pad_74[0xb0 - 0x74];
     int field_b0;                 // +0xB0
 };
-extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 #endif
 
 // Build list (+0xF0 sentinel node; next +0x15C, prev +0x160) helpers.
@@ -251,7 +250,7 @@ BuildAIModule* BuildAIModule::D_40A5C0(int flags)
 {
     ((Td40aaa0*)this)->Other_40aaa0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -475,16 +474,16 @@ int BuildAIModule::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, i
     float w, h;
     if (kind != 6) {
         if (owner->types_74[type]) {
-            sub_5FCB40(name, owner->types_74[type]->name_08, 0x3f);
+            strncpy_5FCB40(name, owner->types_74[type]->name_08, 0x3f);
             w = owner->types_74[type]->radius_x_34 + owner->types_74[type]->radius_x_34;
             h = owner->types_74[type]->radius_y_38 + owner->types_74[type]->radius_y_38;
         } else {
-            sub_5FCB40(name, (char*)0x64d23c, 0x3f);
+            strncpy_5FCB40(name, (char*)0x64d23c, 0x3f);
             w = 3.0f;
             h = 3.0f;
         }
     } else {
-        sub_5FCB40(name, (char*)0x64d228, 0x3f);
+        strncpy_5FCB40(name, (char*)0x64d228, 0x3f);
         w = 3.0f;
         h = 3.0f;
     }
@@ -592,7 +591,7 @@ MATCH_FUNC(0x40B4C0)
 void A40B4C0::Free_40B4C0()
 {
     if (p_00) {
-        sub_5F90B0(p_00);
+        free_5F90B0(p_00);
         p_00 = 0;
     }
     a_04 = 0;

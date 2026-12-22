@@ -7,6 +7,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "app/C_vt61DA40.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
 #include "Function.hpp"
 #include "matched_mem.h"
@@ -85,7 +86,6 @@ int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);   // defined below
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
-extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
 
 // Per-row opaque span of an 8-bit mask image (built by 0x446090).
 struct Span446090 {
@@ -104,8 +104,6 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
-extern void* __cdecl sub_5F8F80(int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct TLogPal44 {
@@ -120,14 +118,7 @@ struct TPalFix44 {
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern int __cdecl sub_5FDFA4(int fh);
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern int __cdecl sub_5FDA2B(int fh);
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
-extern char* __cdecl sub_5FE735(char* s, char* delim);
-extern int __cdecl sub_5FCFDC(char* s);
-extern int __cdecl sub_5FD067(char* a1);
 void __cdecl sub_446D50(void* hpal);   // defined below
 extern void __cdecl sub_446D50(void* pal);
 
@@ -208,7 +199,6 @@ void M_446D10();   // defined below
 void M_446D10();
 void __cdecl CopyBack_446D20(char* dst, char* src, int n);   // defined below
 void __cdecl CopyBack_446D20(char* dst, char* src, int n);
-extern void* __cdecl sub_5FE7E0(void* dst, const void* src, unsigned int n);
 
 #define RGB446840(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
                                             | (((unsigned long)(unsigned char)(b)) << 16)))
@@ -269,7 +259,7 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
         sstride *= sdir;
         s = s + (int)sbits + sx;
         for (i = 0; i < h; i++) {
-            sub_5FE400(d, s, w);
+            memcpy_5FE400(d, s, w);
             d += dstride;
             s += sstride;
         }
@@ -389,7 +379,7 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
                     b = w;
                 if (b > a) {
                     if (xinv == 256 && sp->solid)
-                        sub_5FE400(d + a, s + a, b - a);
+                        memcpy_5FE400(d + a, s + a, b - a);
                     else
                         for (i = a; i < b; i++) {
                             c = s[g_66a9a4[i]];
@@ -543,7 +533,7 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
     int dir;
     sub_446050(bmp, &stride, &height, &dir);
     int any = 0;
-    out->rows = (Span446090*)sub_5F8F80(16 * height);
+    out->rows = (Span446090*)malloc_5F8F80(16 * height);
     if (!out->rows)
         return 1;
     int width = *(int*)(4 + bmp);
@@ -581,7 +571,7 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
     }
     out->any_clear = any;
     if (!any)
-        sub_5F90B0(out->rows);
+        free_5F90B0(out->rows);
     return any;
 }
 
@@ -602,23 +592,23 @@ void* sub_4461F0(char* name, int id, int remap)
     if (name != 0 && *name != 0 && id == -1) {
         int fh = sub_5FDCD4(name, 0x8000);
         if (fh != -1) {
-            sub_5FDFB5(fh, 0, 2);
-            int len = sub_5FDFA4(fh);
-            buf = (char*)sub_5F8F80(len);
+            lseek_5FDFB5(fh, 0, 2);
+            int len = tell_5FDFA4(fh);
+            buf = (char*)malloc_5F8F80(len);
             if (buf != 0) {
-                sub_5FDFB5(fh, 0, 0);
-                sub_5FDADE(fh, buf, len);
+                lseek_5FDFB5(fh, 0, 0);
+                read_5FDADE(fh, buf, len);
                 owned = 1;
             }
-            sub_5FDA2B(fh);
+            close_5FDA2B(fh);
             if (buf == 0)
                 return 0;
         }
     } else if (id != -1) {
         char* res = (char*)sub_4BE490(0x62696e61, id, &owned, &size);
         if (owned == 0) {
-            buf = (char*)sub_5F8F80(size);
-            sub_5FE400(buf, res, size);
+            buf = (char*)malloc_5F8F80(size);
+            memcpy_5FE400(buf, res, size);
             owned = 1;
         } else {
             buf = res;
@@ -628,22 +618,22 @@ void* sub_4461F0(char* name, int id, int remap)
         return 0;
     char seps[] = " \n";
     char* tok;
-    if ((tok = sub_5FE735(buf, seps)) != 0 &&
-        (tok = sub_5FE735(0, seps)) != 0 &&
-        (tok = sub_5FE735(0, seps)) != 0) {
-        int count = sub_5FCFDC(tok);
-        TLogPal44* pal = (TLogPal44*)sub_5F8F80(count * 4 + 8);
+    if ((tok = strtok_5FE735(buf, seps)) != 0 &&
+        (tok = strtok_5FE735(0, seps)) != 0 &&
+        (tok = strtok_5FE735(0, seps)) != 0) {
+        int count = atol_5FCFDC(tok);
+        TLogPal44* pal = (TLogPal44*)malloc_5F8F80(count * 4 + 8);
         int complete = 0;
         if (pal != 0) {
             pal->count = (unsigned short)count;
             pal->version = 0x300;
             for (int i = 0; i < count; i++) {
-                if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].peRed = (unsigned char)sub_5FD067(tok);
-                if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].peGreen = (unsigned char)sub_5FD067(tok);
-                if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].peBlue = (unsigned char)sub_5FD067(tok);
+                if ((tok = strtok_5FE735(0, seps)) == 0) break;
+                pal->entries[i].peRed = (unsigned char)atoi_5FD067(tok);
+                if ((tok = strtok_5FE735(0, seps)) == 0) break;
+                pal->entries[i].peGreen = (unsigned char)atoi_5FD067(tok);
+                if ((tok = strtok_5FE735(0, seps)) == 0) break;
+                pal->entries[i].peBlue = (unsigned char)atoi_5FD067(tok);
                 pal->entries[i].peFlags = 0;
                 if (i == count - 1)
                     complete = 1;
@@ -678,11 +668,11 @@ void* sub_4461F0(char* name, int id, int remap)
                         sub_446D50(hpal);
                 }
             }
-            sub_5F90B0(pal);
+            free_5F90B0(pal);
         }
     }
     if (buf != 0 && owned == 1)
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     return hpal;
 }
 
@@ -868,7 +858,7 @@ void __cdecl sub_446840(void* dib, int pal, int remap, int keep0)
         CopyBack_446D20((char*)DibBits(lpbi), (char*)bits, size);
         bits = DibBits(lpbi);
     } else if (npal < ncolors) {
-        sub_5FE7E0(DibBits(lpbi), bits, size);
+        memmove_5FE7E0(DibBits(lpbi), bits, size);
         GlobalUnlock(GlobalHandle(lpbi));
         GlobalLock(GlobalReAlloc(GlobalHandle(lpbi), lpbi->biSize + npal * sizeof(TRgbQuad) + size, 0));
         bits = DibBits(lpbi);

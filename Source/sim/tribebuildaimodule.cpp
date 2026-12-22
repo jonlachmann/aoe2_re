@@ -1,4 +1,5 @@
 #include "C_vt6295D8.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/S54SetBulk.hpp"
 
 // 0x54FD40 — ctor: base 0x40A480, vptr 0x6295D8, zero the 600-int table at
@@ -19,14 +20,13 @@ TribeBuildAIModule* TribeBuildAIModule::Ctor_54FD40(int a1, int a2)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x54FD90)
 TribeBuildAIModule* TribeBuildAIModule::D_54FD90(int flags)
 {
     Init_54FE50();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -104,7 +104,6 @@ C_vt6295D8_54FDB0::C_vt6295D8_54FDB0(int a1, int file)
 // -1 in both places is constant-propagated away (no change). Park.
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
-extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 class T54FED0Cost {
 public:
     T54FED0Cost(int n);           // 0x411840
@@ -225,9 +224,9 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
-        sub_5FCB40((char*)this + 0x3aa, node->Name_40A0D0(), 0x3f);
+        strncpy_5FCB40((char*)this + 0x3aa, node->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
-        sub_5FCB40((char*)this + 0x4ab, node->next_6c->Name_40A0D0(), 0x3f);
+        strncpy_5FCB40((char*)this + 0x4ab, node->next_6c->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
         MoveToFront_40B370(node);
         return node;

@@ -1,4 +1,5 @@
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
@@ -23,8 +24,6 @@ typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*,
                                      float*, float*, float*, short*, float*, float*);
 typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
@@ -227,7 +226,7 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
         TMasterActList* p = actions_F8;
         if (p) {
             p->Dtor_58A150();
-            sub_5F90B0(p);
+            free_5F90B0(p);
         }
     }
     actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
@@ -369,7 +368,6 @@ void __cdecl sub_499C40(void** a1, char* a2);
 // 0x4749E0. Fields gated on the data version float g_6611fc; the two short
 // index arrays resolve through tbl2/tbl3 (negative index -> NULL).
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern float g_6611fc;
 #include "ui/S4781E0Entry.hpp"
 #include "ui/C_vt621200.hpp"

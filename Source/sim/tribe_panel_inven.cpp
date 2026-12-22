@@ -1,5 +1,6 @@
 // TRIBE_Panel_Inven — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "C_tpnl_inv.hpp"
 #include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, TPanel parent panel
@@ -315,7 +316,6 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td5a6ac0 {
 public:
@@ -332,7 +332,7 @@ TRIBE_Panel_Inven* TRIBE_Panel_Inven::D_5A6A80(int flags)
 {
     ((Td5a6ac0*)this)->Other_5a6ac0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x5A6AA0)

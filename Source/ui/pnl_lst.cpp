@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_cluster_443970.cpp
 #include "gfx/C_cluster_443970.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
@@ -32,7 +33,6 @@ extern int (__stdcall *g_61C3C8)();
 
 extern char g_662be0[];
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "ui/C_cluster_4BD5A0.hpp"
 
@@ -149,7 +149,7 @@ TListPanel* TListPanel::D_4B59D0(int flags)
 {
     (this)->Destroy_4B59F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #pragma intrinsic(strcmp)

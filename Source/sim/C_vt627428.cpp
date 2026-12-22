@@ -1,4 +1,5 @@
 #include "C_vt627428.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt6289FC.hpp"
@@ -274,7 +275,6 @@ public:
 // 0x532CC0 — thiscall forwarder to 0x537710.
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td52cf70 {
 public:
@@ -485,7 +485,6 @@ class Found52D2E0 { public: void Found_52F480(); };
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
-extern "C" void* __cdecl sub_5F8FF0(int n, int size);          // calloc
 struct Ext52D630 {
     char pad_00[0x1ac];
     char f1ac; char p1ad[3];    // +0x1AC
@@ -959,7 +958,6 @@ extern double g_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
 extern float g_627c00;   // 0.99f
-extern int __cdecl Rand_5FCA45();
 class T4354E0 {
 public:
     char M_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
@@ -990,7 +988,7 @@ char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, 
         ((Master627428*)master_08)->field_134 < g_627c00) {
         ((Vt531120*)this)->V330(a3, a4, a5, a2, a1, 0);
         this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
-        int n = Rand_5FCA45() * 100;
+        int n = rand_5FCA45() * 100;
         int q = n / 32767;
         if (q <= ((Master627428*)master_08)->field_146) {
             float f = (((Vt531120*)this)->V10C(a1));
@@ -1137,8 +1135,6 @@ public:
 
 extern float g_61cca0;
 extern float g_61c584;
-extern int __cdecl sub_5FCA45();       // rand
-extern int __cdecl sub_5FCA14(float v);
 
 // 0x534940 — vtable +0x338: stance upkeep for a target command. Random
 // wander increments, posture timer, and a per-unit summon loop.
@@ -1152,7 +1148,7 @@ extern int __cdecl sub_5FCA14(float v);
 // (push ebx then mov ebp,[esp+0x20]); our frame also uses extra spill slots for
 // mb/tb/d. Tried master-no-cache and const target-local variants; both 736.
 // WIP: 111 instructions differ (was 131; permute: comm swaps, inlined f1a8/f198 reads, reordered r2/fa declarations, parens around f1a0/f3c; rejected candidate moving tb=field_19C after tb==0 check (uninitialized tb), used valid variant moving k=t before tb read; cleaned blank/outer condition parens). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 0/1, call pushes = bug fixed: field_198 went through sub_5FCA14(float) (= __ftol, which converts ST0) with the float pushed on the stack, so ST0 was garbage; now a plain (int) cast like the original's fld+ftol (111 -> 102)
+// logic-check 2026-12-16: imms 0/1, call pushes = bug fixed: field_198 went through ftol_5FCA14(float) (= __ftol, which converts ST0) with the float pushed on the stack, so ST0 was garbage; now a plain (int) cast like the original's fld+ftol (111 -> 102)
 // 2026-12-17 big-WIP wave: 102 -> 95. The count/stance middle is plain
 // if/else now (no goto lower), the master's byte count is a local tested
 // `mb <= 0` (original `test bl,bl; ja`). Left: registers. The original keeps
@@ -1198,7 +1194,7 @@ bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
         d = k - tb;
         if (0xd != master_08->cls_16) {
             if (((Master627428*)master_08)->f19c > g_61c584 || ((Master627428*)master_08)->f1a0 > g_61c584)
-                k = sub_5FCA45() * 2 / 32767 + 1;
+                k = rand_5FCA45() * 2 / 32767 + 1;
             else
                 k = 1;
         } else
@@ -1228,8 +1224,8 @@ gate:
             }
             if (n > 0) {
                 do {
-                    int r1 = sub_5FCA45();
-                    int r2 = sub_5FCA45();
+                    int r1 = rand_5FCA45();
+                    int r2 = rand_5FCA45();
                     float fa = (float)((float)r1 * ((Master627428*)master_08)->f19c * g_61cca0
                                        - ((Master627428*)master_08)->f19c * g_61c588);
                     float fb = (float)((float)r2 * ((Master627428*)master_08)->f1a0 * g_61cca0
@@ -3277,7 +3273,6 @@ U_532EB0::~U_532EB0()
 }
 
 // ---- batch 18 (u1): 0x627428 / 0x627844 bodies ----
-extern "C" void* __cdecl sub_5F8FF0(int n, int size);    // calloc
 struct Pair627428 { short type; short amount; };
 class Own530AD0 {
 public:

@@ -1,4 +1,5 @@
 #include "C_vt628998.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
@@ -7,7 +8,6 @@ extern float g_6289F8;
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td544db0 {
 public:
@@ -49,7 +49,7 @@ TRIBE_Action_Housing* TRIBE_Action_Housing::D_544D60(int flags)
 {
     ((Td544db0*)this)->Other_544db0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x544D80)

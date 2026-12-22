@@ -1,4 +1,5 @@
 #include "C_vt62AA3C.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
 #include "sim/S589AF0.hpp"
@@ -28,8 +29,6 @@ void RGE_Task_List::Dtor_58A150()
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
-extern int __cdecl sub_5F8FF0(int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x58A160)
 void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
 {
@@ -37,7 +36,7 @@ void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
         Free_58A2F0();
     sub_4BE980(fd, &count_08, 2);
     if (count_08 > 0) {
-        recs_04 = (RGE_Task**)sub_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, 4);
         for (short i = 0; i < count_08; i++) {
             int kind;
             sub_4BE980(fd, &kind, 2);
@@ -56,7 +55,7 @@ void RGE_Task_List::LoadText_58A200(void* f, void** a, void** b)
         Free_58A2F0();
     fscanf_5FE1FC(f, "%hd", &count_08);
     if (count_08 > 0) {
-        recs_04 = (RGE_Task**)sub_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)calloc_5F8FF0(count_08, 4);
         for (short i = 0; i < count_08; i++) {
             int kind;
             fscanf_5FE1FC(f, "%hd", &kind);
@@ -86,7 +85,7 @@ void RGE_Task_List::Free_58A2F0()
                 recs_04[i] = 0;
             }
         }
-        sub_5F90B0(recs_04);
+        free_5F90B0(recs_04);
         recs_04 = 0;
     }
     count_08 = 0;

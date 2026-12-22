@@ -7,6 +7,7 @@
 //   object), +0x7F0/+0x7F4/+0x7F8 (default 11), +0x7FC.
 // Guest-only: the ctor/dtor carry the guest layout (vptr shadow bases).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt6225E0.hpp"
 #include "ui/C_vt621F6C.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -64,7 +65,6 @@ public:
 
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4b11a0 {
 public:
     void Other_4b11a0();
@@ -74,7 +74,7 @@ TDialogPanel* TDialogPanel::D_4B0F80(int flags)
 {
     ((Td4b11a0*)this)->Other_4b11a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

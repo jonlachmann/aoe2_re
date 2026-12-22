@@ -1,4 +1,5 @@
 #include "C_vt61D320.hpp"
+#include "crt/crt_callees.hpp"
 #include <string.h>
 
 // 0x409F50 — default constructor: ids -1, point/ints zero, empty name.
@@ -22,18 +23,16 @@ C_vt61D320* C_vt61D320::Init_409F50()
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x409FB0)
 C_vt61D320* C_vt61D320::D_409FB0(int flags)
 {
     SetVt_40A0C0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
 MATCH_FUNC(0x409FD0)
 C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x, float y,
                                     float z, float a8, float a9, float a10)
@@ -49,7 +48,7 @@ C_vt61D320* C_vt61D320::Init_409FD0(int a1, int a2, int a3, char* name, float x,
     this->field_64 = a10;
     this->field_68 = 0;
     this->vtbl_00 = (void*)0x61d320;
-    sub_5FCB40(this->name_10, name, 0x3f);
+    strncpy_5FCB40(this->name_10, name, 0x3f);
     return this;
 }
 

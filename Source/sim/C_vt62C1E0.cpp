@@ -1,4 +1,5 @@
 #include "C_vt62C1E0.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -12,7 +13,6 @@
 #include "sim/T5BB.hpp"
 
 extern unsigned char g_75fdc4;
-extern "C" void sub_5FCB40(char* dst, char* src, int size);   // unresolved callee at 0x5FCB40
 
 extern int g_66459C;
 extern void (__stdcall *g_61C284)(int a1);
@@ -34,7 +34,6 @@ extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "app/S48F970Get.hpp"
 #include "crt/win32_imports.hpp"
 
-extern "C" void __stdcall Hook_5F8F60(int size);
 extern "C" void __stdcall Receive_433ED0(void* obj);
 extern "C" void __stdcall MessageBox_4A5D40(int obj, char* text, int a3, int a4, int a5);
 extern "C" int __stdcall Hook_42F640(void* obj);
@@ -78,7 +77,7 @@ void RGE_Base_Game::SetCursor_41FA40(int a1)
 MATCH_FUNC(0x421A80)
 void RGE_Base_Game::M_421A80(char* src)
 {
-    sub_5FCB40(this->text_929, src, 0x80);
+    strncpy_5FCB40(this->text_929, src, 0x80);
     ((unsigned char*)this)[0x9a8] = 0;
 }
 
@@ -219,7 +218,6 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 // (+0xCC) and show the follow-up screen (0x5B50D0 id 1..4), or chain into
 // the +0x1254 next scenario ("%s.scn" through 0x5BA080).
 #ifndef MATCHED_NATIVE
-extern "C" void __cdecl sub_5F90B0(void* p);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #endif
@@ -361,9 +359,6 @@ extern char g_75fcc4[0x100];
 // 0x5BC3A0 — pick a random unused name index for a civ: string
 // 0x111C + 20*civ holds the name count; the +0x1AE5 [civ][20] byte table
 // marks used ones (40 random tries, then the first free one).
-extern int __cdecl sub_5FCFDC(char* s);          // atol
-extern int __cdecl sub_5FD067(char* s);          // atoi
-extern "C" int __cdecl sub_5FCA45();             // rand
 
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
@@ -378,7 +373,6 @@ extern char g_65B488;
 extern char g_65BED8;
 extern char g_659FE0;
 extern char g_65AA30;
-extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 
 // 0x5BC550 — start the video: "Blank Screen", 0x41F920, remember the palette;
 // in full-screen mode hide the cursor, save the display size and switch to
@@ -442,7 +436,6 @@ extern "C" int g_cvt_slot18_hits = 0;
 extern "C" int g_cvt_slot24_hits = 0;
 extern "C" int g_cvt_slot00_hits = 0;
 #endif
-extern char g_66451c[0x1000];          // 0x66451C receives the 0x41DC10 result
 extern int g_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
 
@@ -525,10 +518,10 @@ extern int g_64d3f4[];
 #ifdef MATCHED_NATIVE
 extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt61DF78.cpp
 #define CV_CFG() ((char*)cv_config_ptr)
-#define CV_REGCTX() ((S4BE080*)cv_regctx)
+#define CV_REGCTX() ((TRegistry*)cv_regctx)
 #else
 #define CV_CFG() (*(char**)((char*)this + 0x24))
-#define CV_REGCTX() (((S4BE080 *)this->registry_1D4))
+#define CV_REGCTX() (this->registry_1D4)
 #endif
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
@@ -551,7 +544,6 @@ extern int (__stdcall *g_61c398)(int ex, char* cls, char* name, int style, int x
 extern "C" void __cdecl sub_4BE0F0(char* a1, char* a2, char* a3, int a4);    // registry write
 extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
 extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info); // MSVFW32 thunk
-extern char* __cdecl sub_5FCC80(char* a1, char* a2);                      // strstr
 
 #ifdef _MSC_VER
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
@@ -715,7 +707,7 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
     g_664528 = 0;
     g_chat_log_664524 = 0;
     g_comm_handler_664520 = 0;
-    *(int*)g_66451c = 0;
+    g_registry_66451C = 0;
     g_664518 = 0;
     g_664514 = 0;
     CV_I32(0x20) = 0;
@@ -741,7 +733,7 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
         CV_I32(0x60) = 0xe;
         return this;
     }
-    *(int*)g_66451c = CV_I32(0x1d4);
+    g_registry_66451C = registry_1D4;
     if (!((RGE_Base_Game*)(void*)this)->RGE_Base_Game::slot37_41DC80())
     {
         CV_I32(0x60) = 0xf;
@@ -763,9 +755,7 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
 }
 
 #ifdef MATCHED_NATIVE
-extern void __cdecl sub_5F90B0(void* p);
 #else
-extern "C" void __cdecl sub_5F90B0(void* p);   // free (C linkage as declared below)
 #endif
 
 // 0x5B1190 — TRIBE_Game destructor: save the two registry toggles
@@ -795,10 +785,7 @@ void __cdecl sub_4BE300(char* name);
 // switch, NOTERRAINSOUND -> 0x75FF18, a "...=N" speed clamped to 25..200 into
 // 0x5BB200, then runs the base parser.
 extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
-extern int __cdecl sub_5FCFDC(char* s);                                  // atoi
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
-extern int __cdecl sub_6001EB(int c, void* f);                           // fputc
-extern int __cdecl sub_5FCD00(void* f);                                  // fclose
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
@@ -843,7 +830,6 @@ TRIBE_Game* TRIBE_Game::NewApp(void* parent, int flag)
 // loop is what gives the original's [edi+eax] operand order. Natively
 // unreachable: slot 42 of the host vtable replica (s_vt62 above) stays
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
 class T5B1EB0Sound {
@@ -966,7 +952,6 @@ extern int g_64d4c8;
 extern int g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
 extern char g_662be0[];
 #endif // !MATCHED_NATIVE
 
@@ -989,7 +974,6 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
 extern int g_6539ac;
 extern int g_64d4c8;
-extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
 #endif // !MATCHED_NATIVE
 
 // 0x5B8800 — quit the running game: stop the scenario sound, leave the
@@ -1017,8 +1001,6 @@ public:
 };
 #include "game/C_cluster_423AC0.hpp"
 extern int g_664568, g_64d4c8, g_75ff4c;
-extern "C" void __cdecl Set_5FCA3B(int v);       // srand
-extern "C" int __cdecl sub_5FCA45();             // rand
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 #define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
@@ -1038,9 +1020,6 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 extern int g_664530;
 extern int g_64d4b8;
 extern char g_662be0[];
-extern "C" long __cdecl time_5FD3A5(long* t);
-extern "C" void* __cdecl localtime_5FD245(long* t);
-extern "C" int __cdecl remove_5FCC68(const char* path);
 typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
 typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);
@@ -1093,7 +1072,6 @@ public:
 // returns 1. The first code and the 0x69..0x71 group need option +0x9A9;
 // nothing works unless option +0x9AE (cheats) is set.
 #ifndef MATCHED_NATIVE
-extern "C" char* __cdecl sub_60020F(char* s);       // _strlwr
 int __cdecl sub_41B700(char* a1, char* a2, int a3);
 #endif // !MATCHED_NATIVE
 
@@ -1137,8 +1115,6 @@ extern unsigned char g_75ff35;
 // slot manager (0x42FAE0). Speed 1.0/2.0/other -> 1/3/2. The two read-back
 // blocks sit in one local struct: as separate locals VC6 swaps their frame slots.
 #ifndef MATCHED_NATIVE
-extern "C" void* __cdecl sub_5F8F80(int size);   // malloc
-extern "C" void __cdecl sub_5F90B0(void* p);     // free
 struct T5BA220Pack;
 struct T5BA220Nib { unsigned char lo : 4; unsigned char hi : 4; };
 struct T5BA220Pack {

@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_TribeTechHelpScreen.cpp
 #include "C_TribeTechHelpScreen.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
@@ -15,8 +16,6 @@
 #pragma intrinsic(abs)
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 extern float g_61e690;   // 0x456840 line-height factor
 extern float g_61c584;   // 0x456840 top margin
 
@@ -127,7 +126,6 @@ public:
 #include <string.h>
 struct T451A60Point { int x, y; };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-extern "C" int __cdecl sub_5FCA14();
 
 #endif
 
@@ -387,7 +385,6 @@ public:
 // (larger first); a named h defined before ext makes ext the first operand
 // (`add eax,edx` into ext), which also lines up every later scratch register.
 #ifndef MATCHED_NATIVE
-extern "C" int __cdecl sub_5FD067(const char* s);   // atoi
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void* dc, void* tm);
 struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
     int tmHeight;
@@ -1365,7 +1362,7 @@ TribeTechHelpScreen* TribeTechHelpScreen::D_451180(int flags)
 {
     ((Td4511a0*)this)->Other_4511a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1383,61 +1380,61 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
         }
     }
     if (s->cols_7fc) {
-        sub_5F90B0(s->cols_7fc);
+        free_5F90B0(s->cols_7fc);
         s->cols_7fc = 0;
     }
     if (s->rows_804) {
-        sub_5F90B0(s->rows_804);
+        free_5F90B0(s->rows_804);
         s->rows_804 = 0;
     }
     if (s->tech_80c) {
         C_cluster_5942E0* t = s->tech_80c;
         t->Free_592960();
-        sub_5F90B0(t);
+        free_5F90B0(t);
         s->tech_80c = 0;
     }
     if (s->area_82c) {
         TDrawArea* a = s->area_82c;
         a->Destroy_45FA20();
-        sub_5F90B0(a);
+        free_5F90B0(a);
         s->area_82c = 0;
     }
     TTechNodeA* na = s->headA_81c;
     while (na) {
         TTechNodeA* n = na;
         na = na->next;
-        sub_5F90B0(n);
+        free_5F90B0(n);
     }
     s->headA_81c = 0;
     TTechNodeB* nb = s->headB_824;
     while (nb) {
         TTechNodeB* n = nb;
         nb = nb->next;
-        sub_5F90B0(n);
+        free_5F90B0(n);
     }
     s->headB_824 = 0;
     if (s->shp_1c58) {
         TShape* e = s->shp_1c58;
         e->Dtor_51EAE0();
-        sub_5F90B0(e);
+        free_5F90B0(e);
         s->shp_1c58 = 0;
     }
     if (s->shp_1c5c) {
         TShape* e = s->shp_1c5c;
         e->Dtor_51EAE0();
-        sub_5F90B0(e);
+        free_5F90B0(e);
         s->shp_1c5c = 0;
     }
     if (s->shp_1c60) {
         TShape* e = s->shp_1c60;
         e->Dtor_51EAE0();
-        sub_5F90B0(e);
+        free_5F90B0(e);
         s->shp_1c60 = 0;
     }
     if (s->shp_1c64) {
         TShape* e = s->shp_1c64;
         e->Dtor_51EAE0();
-        sub_5F90B0(e);
+        free_5F90B0(e);
         s->shp_1c64 = 0;
     }
     RGE_Base_Game* d = (RGE_Base_Game*)this;
@@ -1568,7 +1565,7 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                         if (tech_80c) {
                             t = tech_80c;
                             t->Free_592960();
-                            sub_5F90B0(t);
+                            free_5F90B0(t);
                             tech_80c = 0;
                         }
                         civ_818 = player_814->civ_155;
@@ -1582,7 +1579,7 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                         if (tech_80c) {
                             t = tech_80c;
                             t->Free_592960();
-                            sub_5F90B0(t);
+                            free_5F90B0(t);
                             tech_80c = 0;
                         }
                         civ_818 = civ;
@@ -1597,7 +1594,7 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                     if (tech_80c) {
                         t = tech_80c;
                         t->Free_592960();
-                        sub_5F90B0(t);
+                        free_5F90B0(t);
                         tech_80c = 0;
                     }
                     civ_818 = civ;
@@ -1900,14 +1897,14 @@ int TribeTechHelpScreen::Rebuild_4520E0()
     while (a != 0) {
         TTechNodeA* p = a;
         a = a->next;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     headA_81c = 0;
     TTechNodeB* b = headB_824;
     while (b != 0) {
         TTechNodeB* p = b;
         b = b->next;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     headB_824 = 0;
     return 1;
@@ -1934,18 +1931,18 @@ int TribeTechHelpScreen::Reset_4521E0()
     fe04 = 0;
     fe00 = 0;
     if (cols_7fc != 0) {
-        sub_5F90B0(cols_7fc);
+        free_5F90B0(cols_7fc);
         cols_7fc = 0;
     }
     if (rows_804 != 0) {
-        sub_5F90B0(rows_804);
+        free_5F90B0(rows_804);
         rows_804 = 0;
     }
     TTechNodeA* a = headA_81c;
     while (a != 0) {
         TTechNodeA* p = a;
         a = a->next;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     headA_81c = 0;
     tailA_820 = 0;
@@ -1953,7 +1950,7 @@ int TribeTechHelpScreen::Reset_4521E0()
     while (b != 0) {
         TTechNodeB* p = b;
         b = b->next;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     headB_824 = 0;
     tailB_828 = 0;
@@ -2359,7 +2356,7 @@ int TribeTechHelpScreen::M_453FC0()
         colCount_7f8++;
     if (colCount_7f8 <= 0)
         return 0;
-    cols_7fc = (TTechCol*)sub_5F8FF0(colCount_7f8, 0x2e8);
+    cols_7fc = (TTechCol*)calloc_5F8FF0(colCount_7f8, 0x2e8);
     if (cols_7fc == 0)
         return 0;
     for (a = headA_81c; a && i < colCount_7f8; a = a->next, i++) {
@@ -2457,7 +2454,7 @@ int TribeTechHelpScreen::M_453FC0()
         rowCount_800++;
     if (rowCount_800 <= 0)
         return 0;
-    rows_804 = (TTechRow*)sub_5F8FF0(rowCount_800, 0x405c);
+    rows_804 = (TTechRow*)calloc_5F8FF0(rowCount_800, 0x405c);
     if (rows_804 == 0)
         return 0;
     for (r = 0, b = headB_824; b && r < rowCount_800; b = b->next, r++) {
@@ -3245,7 +3242,7 @@ TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* 
 MATCH_FUNC(0x456540)
 TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5)
 {
-    TTechNodeA* n = (TTechNodeA*)sub_5F8FF0(1, 0x60);
+    TTechNodeA* n = (TTechNodeA*)calloc_5F8FF0(1, 0x60);
     n->f0 = a2;
     n->f4 = rec->field_0;
     n->f18 = rec->f8;
@@ -3303,7 +3300,7 @@ TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec
 MATCH_FUNC(0x456650)
 TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4)
 {
-    TTechNodeB* n = (TTechNodeB*)sub_5F8FF0(1, 0x538);
+    TTechNodeB* n = (TTechNodeB*)calloc_5F8FF0(1, 0x538);
     n->f0 = a1;
     n->f4 = parent->f0;
     n->fc = rec->field_0;
@@ -5258,7 +5255,7 @@ TribePopUpHelp* TribePopUpHelp::D_45A5C0(int flags)
 {
     ((Td45a5e0*)this)->Other_45a5e0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -5332,7 +5329,7 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
     buf[0] = 0;
     g_game_6645c4->GetString_41C920(0x65, buf, 10);
     if (buf[0])
-        sub_5FD067(buf);
+        atoi_5FD067(buf);
     for (int i = 0; i < 14; i++)
         ((int*)&tm)[i] = 0;
     int* f = (int*)g_game_6645c4->Font_41F6A0(font);

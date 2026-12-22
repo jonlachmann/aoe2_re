@@ -6,6 +6,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (+0x60 memory ring)
 
 class RGE_Action_Object;                // unit (RGE_Action_Object view, app/C_vt61D890.cpp)
@@ -17,8 +18,6 @@ struct S413Pos { float x, y; char pad_08[8]; };
 // by-value point (unit slot +0x23C result)
 class TPtList_4A6E60;         // ui/C_cluster_494560.hpp
 
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 // engine: unit AI module (object at unit +0x6C)
 // vtable 0x61D890 (was C_vt61D890)
@@ -249,11 +248,11 @@ public:
             int size;
             if (n < max_a8) size = n;
             else size = max_a8 + 32 > n ? max_a8 + 32 : n;
-            int* p = (int*)sub_5F8F60(size * 4);
+            int* p = (int*)new_5F8F60(size * 4);
             if (p != 0) {
                 for (int j = 0; j < max_a8 && j < size; j++)
                     p[j] = arr_9c[j];
-                sub_5F90B0(arr_9c);
+                free_5F90B0(arr_9c);
                 arr_9c = p;
                 max_a8 = size;
             }
@@ -266,11 +265,11 @@ public:
             int size;
             if (need < max_a8) size = need;
             else size = max_a8 + 32 > need ? max_a8 + 32 : need;
-            int* p = (int*)sub_5F8F60(size * 4);
+            int* p = (int*)new_5F8F60(size * 4);
             if (p != 0) {
                 for (int i = 0; i < max_a8 && i < size; i++)
                     p[i] = arr_9c[i];
-                sub_5F90B0(arr_9c);
+                free_5F90B0(arr_9c);
                 arr_9c = p;
                 max_a8 = size;
             }

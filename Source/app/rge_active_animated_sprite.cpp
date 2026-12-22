@@ -4,18 +4,17 @@
 
 // ---- from Source/app/C_vt61DEB8.cpp
 #include "C_vt61DEB8.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61DE70.hpp"
 
 extern int g_74079c;
 
 // 0x41B020 — constructor: base 0x41AC60 without the shadow, then pick the
 // frame rate and (for random-start graphics) a random first frame.
-extern int __cdecl rand_5FCA45();
 #define G41B020 ((C_vt61DEB8_Gfx*)field_04)
 #undef G41B020
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x41B190 — load ctor: base sprite 0x41AD20(fd, a2), then the animation state.
@@ -224,10 +223,10 @@ extern int g_64d3f4[];
 #define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 #define CV_CFG() ((char*)cv_config_ptr)
-#define CV_REGCTX() ((S4BE080*)cv_regctx)
+#define CV_REGCTX() ((TRegistry*)cv_regctx)
 #else
 #define CV_CFG() (*(char**)((char*)this + 0x24))
-#define CV_REGCTX() (((S4BE080 *)this->registry_1D4))
+#define CV_REGCTX() (this->registry_1D4)
 #endif
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
@@ -542,7 +541,7 @@ RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::D_41B170(int flags)
 {
     Init_41B240();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

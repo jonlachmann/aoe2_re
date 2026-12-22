@@ -7,6 +7,7 @@
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include <math.h>
 #include "sim/C_vt629C5C.hpp"
@@ -16,7 +17,6 @@
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 #include "crt/win32_imports.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 // 0x571760 — default constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): empty id lists, the group ring and +0xF30 node
 // sentinels, zeroed state, -1 strategic numbers and records. One-function
@@ -107,8 +107,6 @@ static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float 
 // ours pushes ecx (oid) before it; (2) at +0x390 the original builds k=i+1 in
 // eax, spills it to [esp+0x10] and reloads ecx from there after result++; ours
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
-void* __cdecl S576120_new_5F8F60(int);
-void __cdecl S576120_delete_5F90B0(void*);
 
 #include "sim/C_cluster_55FA40.hpp"   // C_cluster_55FA40::Find_568DA0 (the +0x1658 object)
 
@@ -452,7 +450,6 @@ public:
 };
 int __cdecl sub_4A8010(RGE_Action_Object* o, float x, float y, float tx, float ty, float range,
                        int a, int b, int c, char flag);
-extern "C" double __cdecl sub_5FF348(double v);   // floor
 
 #ifndef MATCHED_NATIVE
 // Local views for 0x57CCA0: the chosen resource object and the retasker's +0x188 slot.
@@ -502,10 +499,10 @@ static inline void Grow_57D850(T629C5CList& l, int n)
         nc = l.cap + 32;
     else
         nc = n;
-    int* p = (int*)S576120_new_5F8F60(nc * 4);
+    int* p = (int*)new_5F8F60(nc * 4);
     if (!p) return;
     for (int j = 0; j < l.cap && j < nc; j++) p[j] = l.data[j];
-    S576120_delete_5F90B0(l.data);
+    free_5F90B0(l.data);
     l.data = p;
     l.cap = nc;
 }
@@ -530,11 +527,10 @@ static inline void AddU_57D850(T629C5CList& l, int v)
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
 #ifndef MATCHED_NATIVE
-extern "C" int __cdecl rand_5FCA45();
 extern unsigned int g_629d04;
 struct T57DE40List : T629C5CList {
     T57DE40List() { data = 0; count = 0; limit = 0; cap = 0; }
-    ~T57DE40List() { if (data) sub_5F90B0(data); }
+    ~T57DE40List() { if (data) free_5F90B0(data); }
     int Add(int v)
     {
         int t = v;
@@ -1831,7 +1827,7 @@ int TribeTacticalAIModule::Build_57C4D0(int id, T629C5CNode* node, T629C5CNode* 
         if (n->Type_48F970() == 0x2d)
             flag = 0;
         if (!sub_4A8010(o, o->world_x_38, o->world_y_alias_3c, n->X_40A0E0(), n->Y_40A0F0(),
-                        (float)sub_5FF348(n->Range_40A110() * 0.5f), 0, -1, -1, flag)) {
+                        (float)ceil_5FF348(n->Range_40A110() * 0.5f), 0, -1, -1, flag)) {
             player_f4->sites_1658.Fail_565100(n->Type_48F970(), (int)n->X_40A0E0(), (int)n->Y_40A0F0(), 2);
             if (n)
                 n->Delete_00(1);

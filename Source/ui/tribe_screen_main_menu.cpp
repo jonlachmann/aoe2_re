@@ -4,11 +4,12 @@
 
 // ---- from Source/ui/C_vt6251E4.cpp
 #include "C_vt6251E4.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern void __cdecl Free_5F90B0(void* p);
 
 // The 0x6645C4 app's +0x1C game-settings object.
 class T4EFD70Game {
@@ -239,14 +240,9 @@ public:
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-class T6251Reg {
-public:
-    char* M_4BE010(int a1, char* name);
-};
 
-extern void* g_66451c;
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 
 // Base screen (ctor 0x4B9B30, dtor 0x4B9B50).
 class TScreen6251 {
@@ -404,7 +400,6 @@ public:
     void M_4EE2D0();
 };
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4ed7c0 {
 public:
     void Other_4ed7c0();
@@ -580,12 +575,7 @@ public:
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
-class T4EE340Reg {
-public:
-    void WriteString_4BDFB0(int a1, char* name, char* value, int len);
-    void WriteInt_4BDF50(int a1, char* name, int value);
-};
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 class T4EE340Net {
@@ -690,7 +680,6 @@ extern double __cdecl CpuSpeed_4BD830();
 // 0x4EEFC0 — mode 9 sub-panel: hide the title/+0x9A0/+0x8F4, show +0x8D0,
 // probe the +0xB07 path, then lay out the single button +0x854 (string
 // 0x2545, id 0x795E) as the only tab stop and redraw.
-extern "C" long __cdecl sub_5FEB15(const char* spec, void* fd);   // _findfirst
 
 // 0x4EF0D0 — in mode 7 refill the +0x988 list with the names 0x464E10
 // returns (select the current one), enabling +0x998/+0x99C only when there
@@ -840,7 +829,6 @@ public:
     short M_4BD3E0();
     void MoveSelection_4B60B0(int a1, short a2, int a3);
 };
-class T4F0D70Reg { public: char* ReadString_4BE010(int a1, char* key); };
 #include <string.h>
 inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &b, sizeof(G4F0D70)); }
 
@@ -947,7 +935,6 @@ extern void __cdecl sub_4EE210();
 #include "matched_mem.h"
 
 extern int g_chat_log_664524;
-extern int __cdecl sub_5FF460(char* a1, char* a2);
 
 #include "ui/C_cluster_4AF360.hpp"
 #include "ui/C_cluster_4AF870.hpp"
@@ -976,7 +963,7 @@ double __cdecl CpuSpeed_4BD830();   // defined in Source/ui/C_vt6251E4.cpp
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 // Matched with: the vtable written as the first body statement, field stores in
 // binary order, the 0x6645C4 +0x6C argument read into a local first and the
 // +0x174 clear through an inline setter (both only fix VC6's register choice
@@ -1260,8 +1247,8 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         strcpy(line, APP6251->M_41CE60());
     else
         line[0] = 0;
-    if (REG6251->M_4BE010(1, "Default Age Of Empires MP Gamename"))
-        strcpy(line, REG6251->M_4BE010(1, "Default Age Of Empires MP Gamename"));
+    if (REG6251->ReadString_4BE010(1, "Default Age Of Empires MP Gamename"))
+        strcpy(line, REG6251->ReadString_4BE010(1, "Default Age Of Empires MP Gamename"));
     else
         strcpy(line, "My Game");
     if (!M_4A4CE0(this, &field_9b8, line, 0x28, 0, 0x1c8, 0x52, 0x12c, 0x17, 0xb, 1, 0, 1))
@@ -1362,7 +1349,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     M_4A4570(this, &field_8c0, 0x241e, 0x1b8, 0x107, 0x5f, 0x14, 0xa, 0, 0, 0);
     if (field_8c0 && field_8c0->M_4BD6A0(&rect))
     {
-        char* pid = REG6251->M_4BE010(0, "PID");
+        char* pid = REG6251->ReadString_4BE010(0, "PID");
         if (!pid)
             pid = "00000-000-0000000-00000";
         sprintf(line, "%s", pid);
@@ -1401,7 +1388,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         char* r = strstr(data, "\"%1");
         if (r)
             *r = 0;
-        char* zone = REG6251->M_4BE010(0, "Zone");
+        char* zone = REG6251->ReadString_4BE010(0, "Zone");
         if (zone)
             sprintf(field_a08, "%s %s", data, zone);
         else
@@ -1434,13 +1421,13 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 MATCH_FUNC(0x4ECE70)
 TRIBE_Screen_Main_Menu* TRIBE_Screen_Main_Menu::D_4ECE70(int flags)
 {
     ((Td4ed7c0*)this)->Other_4ed7c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef APP
@@ -1451,7 +1438,7 @@ TRIBE_Screen_Main_Menu* TRIBE_Screen_Main_Menu::D_4ECE70(int flags)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 // 0x4ECE90 — leave the multiplayer session state: comm level 2, free the
 // join list, clear the selection and the game object's mp flags.
 MATCH_FUNC(0x4ECE90)
@@ -1462,7 +1449,7 @@ void TRIBE_Screen_Main_Menu::LeaveSession_4ECE90()
     T6251Join9F4* j = join_list_9f4;
     if (j) {
         j->~T6251Join9F4();
-        sub_5F90B0(j);
+        free_5F90B0(j);
         join_list_9f4 = 0;
     }
     field_c25 = 0;
@@ -1479,7 +1466,7 @@ void TRIBE_Screen_Main_Menu::LeaveSession_4ECE90()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 // 0x4ECF00 — the +0x934 sibling of 0x4ECF80: two slot guards on this object
 // (+0x10C then +0x120), then the +0xF4 subobject call only when the deep
 // +0x6645C4+0x24 object reports the word +0x8E0 equal to 2.
@@ -1506,7 +1493,7 @@ void TRIBE_Screen_Main_Menu::M_4ECF00()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 MATCH_FUNC(0x4ECF80)
 void TRIBE_Screen_Main_Menu::M_4ECF80()
 {
@@ -1651,7 +1638,7 @@ void T4ED280Self::ActivateGroup_4ED310(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 // 0x4ED360 — show/hide (slot +0x14) every main-menu child panel with a1, then
 // reset the text colour (0x4BBA80: 0xFAFAFA, 0) of the label panels. The
 // +0x938/+0x958 rows and +0x980 are optional; +0x990 is recoloured twice.
@@ -1774,7 +1761,7 @@ void T4ED280Self::ActivateButtons_4ED630(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4ED7C0)
 C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
@@ -1876,7 +1863,7 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -1884,7 +1871,7 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 MATCH_FUNC(0x4EDC50)
 void __cdecl sub_4EDC50()
@@ -1902,7 +1889,7 @@ void __cdecl sub_4EDC50()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -1910,7 +1897,7 @@ void __cdecl sub_4EDC50()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 MATCH_FUNC(0x4EDC60)
 void TRIBE_Screen_Main_Menu::M_4EDC60(int a1)
@@ -1928,7 +1915,7 @@ void TRIBE_Screen_Main_Menu::M_4EDC60(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -1936,7 +1923,7 @@ void TRIBE_Screen_Main_Menu::M_4EDC60(int a1)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 // 0x4EDC70 — main-menu slot: one-shot (0x740694) refresh; restart the
 // music keys when active, hide the +0x7FC object, then the panel base 0x4A1160.
@@ -1984,7 +1971,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -1992,7 +1979,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EDD40)
@@ -2034,7 +2021,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
             if (j)
             {
                 j->~T6251Join9F4();
-                sub_5F90B0(j);
+                free_5F90B0(j);
                 join_list_9f4 = 0;
             }
             session_list_active_a00 = 0;
@@ -2053,7 +2040,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
         if (j)
         {
             j->~T6251Join9F4();
-            sub_5F90B0(j);
+            free_5F90B0(j);
             join_list_9f4 = 0;
         }
         session_list_active_a00 = 0;
@@ -2114,7 +2101,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2122,7 +2109,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EE0A0)
@@ -2225,7 +2212,7 @@ void sub_4EE2D0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2233,7 +2220,7 @@ void sub_4EE2D0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EE340)
@@ -2511,7 +2498,7 @@ base:
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2519,7 +2506,7 @@ base:
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EEC90)
@@ -2586,7 +2573,7 @@ int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2594,7 +2581,7 @@ int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 MATCH_FUNC(0x4EEFC0)
 int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
@@ -2605,7 +2592,7 @@ int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
     field_9a0->SetActive_14(0);
     field_8f4->SetActive_14(0);
     zone_text_8d0->SetActive_14(1);
-    sub_5FEB15(text_b07, fd);
+    findfirst_5FEB15(text_b07, fd);
     submenu_854[0]->SetRect_1C(0x1dc, 0x168, 0x104, 0x28);
     submenu_854[0]->SetTextId_4AF720_4AF720(0, 0x2545);
     submenu_854[0]->SetNotifyIds_4AF4B0(0, 0x10, 0);
@@ -2631,7 +2618,7 @@ int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2639,7 +2626,7 @@ int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 MATCH_FUNC(0x4EF0D0)
 void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
@@ -2666,8 +2653,8 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
     list_988->SetCurLine_4BCEB0(list_988->FindValue_4BD400(sel));
     list_988->MoveSelection_4B60B0(1, list_988->GetSelection_4BD3E0(), 1);
     for (i = 0; i < n; i++)
-        sub_5F90B0(names[i]);
-    sub_5F90B0(names);
+        free_5F90B0(names[i]);
+    free_5F90B0(names);
     field_8f4->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
 }
 #undef APP
@@ -2681,7 +2668,7 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2689,7 +2676,7 @@ void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EF220)
@@ -2802,7 +2789,7 @@ have_scn:
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2810,7 +2797,7 @@ have_scn:
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EF780)
@@ -2893,7 +2880,7 @@ found:
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2901,7 +2888,7 @@ found:
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 // 0x4EFB00 — mode 2 sub-panel: title string 0x2520, then three buttons
 // +0x854..+0x85C in a column at x=0x1DC (strings 0x242E/0x242F/0x2431, ids
@@ -2946,7 +2933,7 @@ int TRIBE_Screen_Main_Menu::EditorPanel_4EFB00()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2954,7 +2941,7 @@ int TRIBE_Screen_Main_Menu::EditorPanel_4EFB00()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 // 0x4EFCA0 — show the mode-4 sub-panel: the +0x9A4 text gets string 0x2524
 // (slot +0xF8), is shown and moved to (0x1B5, 0x27, 0x162, 0x1A4); hide +0x8FC,
@@ -2987,7 +2974,7 @@ void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -2995,7 +2982,7 @@ void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 // 0x4EFD70 — switch the main menu to mode `mode` (0..8, 0xFF = none). Without
 // a player profile (+0x1C getter == -1) modes 0/1/5/7 reset the menu and open
@@ -3159,8 +3146,8 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
             }
         }
         for (i = 0; i < n; i++)
-            Free_5F90B0(names[i]);
-        Free_5F90B0(names);
+            free_5F90B0(names[i]);
+        free_5F90B0(names);
         if (found == -1)
             break;
         M_4EE2D0();
@@ -3190,7 +3177,7 @@ done:;
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3198,7 +3185,7 @@ done:;
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3406,7 +3393,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3414,7 +3401,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3431,8 +3418,8 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
     service_list_9e8->ClearSelection_4BD5E0();
     count = ((T4F0D70Svc*)services_9f8)->Count_437950();
     sel = -1;
-    if ((*(T4F0D70Reg**)&g_registry_66451C)->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668))
-        strcpy(name, (*(T4F0D70Reg**)&g_registry_66451C)->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668));
+    if (g_registry_66451C->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668))
+        strcpy(name, g_registry_66451C->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668));
     else
         strcpy(name, g_str_empty_662BE0);
     for (int i = 0; i < count; i++)
@@ -3471,7 +3458,7 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3479,7 +3466,7 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3526,7 +3513,7 @@ void TRIBE_Screen_Main_Menu::SetTabRing_4F0F70(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3534,7 +3521,7 @@ void TRIBE_Screen_Main_Menu::SetTabRing_4F0F70(int a1)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3601,7 +3588,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3609,7 +3596,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3654,7 +3641,7 @@ void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3662,7 +3649,7 @@ void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3704,7 +3691,7 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3712,7 +3699,7 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -3851,12 +3838,12 @@ join:
             for (i = 9; i >= 0; i--) {
                 flags[i] = 0;
                 ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameName%d", i);
-                if (REG6251->M_4BE010(1, name)) {
-                    { char* rn = REG6251->M_4BE010(1, name); strcpy(names[i], rn); }
+                if (REG6251->ReadString_4BE010(1, name)) {
+                    { char* rn = REG6251->ReadString_4BE010(1, name); strcpy(names[i], rn); }
                     ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameAddr%d", i);
-                    if (REG6251->M_4BE010(1, name)) {
+                    if (REG6251->ReadString_4BE010(1, name)) {
                         flags[i] = 1;
-                        { char* ra = REG6251->M_4BE010(1, name); strcpy(addrs[i], ra); }
+                        { char* ra = REG6251->ReadString_4BE010(1, name); strcpy(addrs[i], ra); }
                     }
                 }
             }
@@ -3927,7 +3914,7 @@ ret0:
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -3935,7 +3922,7 @@ ret0:
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -4018,7 +4005,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -4026,7 +4013,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -4152,7 +4139,7 @@ void T4ED280Self::EnableRowButton_4F22F0(int* ctl, int a2)
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -4160,7 +4147,7 @@ void T4ED280Self::EnableRowButton_4F22F0(int* ctl, int a2)
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -4199,7 +4186,7 @@ void TRIBE_Screen_Main_Menu::M_4F2350()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -4207,7 +4194,7 @@ void TRIBE_Screen_Main_Menu::M_4F2350()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)

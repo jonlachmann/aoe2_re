@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt627428.cpp
 #include "C_vt627428.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt6289FC.hpp"
@@ -181,7 +182,6 @@ class T548220;
 // 0x532CC0 — thiscall forwarder to 0x537710.
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td52cf70 {
 public:
@@ -392,7 +392,6 @@ class Found52D2E0 { public: void Found_52F480(); };
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
-extern "C" void* __cdecl sub_5F8FF0(int n, int size);          // calloc
 struct Ext52D630 {
     char pad_00[0x1ac];
     char f1ac; char p1ad[3];    // +0x1AC
@@ -1371,7 +1370,7 @@ TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
 {
     ((Td52cf70*)this)->Other_52cf70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef VO531120
@@ -1496,7 +1495,7 @@ U_52CF70::~U_52CF70()
         f1e8 = 0;
     }
     if (f1dc) {
-        sub_5F90B0(f1dc);
+        free_5F90B0(f1dc);
         f1dc = 0;
     }
     if (f214) {
@@ -1535,7 +1534,7 @@ void TRIBE_Building_Object::Reset_52D170()
     if (acts_1E8)
         acts_1E8->Clear_4058C0();
     if (id_1DC) {
-        sub_5F90B0(id_1DC);
+        free_5F90B0(id_1DC);
         id_1DC = 0;
         carriedCap_1E0 = 0;
         carriedCount_1E2 = 0;
@@ -1710,7 +1709,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
     ((List52D630*)action_list_1bc)->Load_4057F0(fd);
     sub_4BE980(fd, &carriedCap_1E0, 2);
     if (carriedCap_1E0 > 0) {
-        id_1DC = (short*)sub_5F8FF0(carriedCap_1E0, 4);
+        id_1DC = (short*)calloc_5F8FF0(carriedCap_1E0, 4);
         for (short k = 0; k < carriedCap_1E0; k++) {
             sub_4BE980(fd, &id_1DC[k * 2], 2);
             sub_4BE980(fd, &id_1DC[k * 2 + 1], 2);
@@ -3719,7 +3718,7 @@ void TRIBE_Building_Object::AddCarried_530AD0(short type, short amt)
         carriedTotal_1E4 += amt;
     } else {
         if (carriedCount_1E2 == carriedCap_1E0) {
-            Pair627428* p = (Pair627428*)sub_5F8FF0(carriedCap_1E0 + 10, 4);
+            Pair627428* p = (Pair627428*)calloc_5F8FF0(carriedCap_1E0 + 10, 4);
             if (!p)
                 return;
             if (id_1DC) {
@@ -3729,7 +3728,7 @@ void TRIBE_Building_Object::AddCarried_530AD0(short type, short amt)
                     p[i].type = (*pp)[i].type;
                     p[i].amount = (*pp)[i].amount;
                 }
-                sub_5F90B0(id_1DC);
+                free_5F90B0(id_1DC);
             }
             carriedCap_1E0 += 10;
             id_1DC = (short*)p;

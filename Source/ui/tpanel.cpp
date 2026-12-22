@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt621F6C.cpp
 #include "C_vt621F6C.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "C_cluster_49F630.hpp"
@@ -12,7 +13,6 @@
 #include "ui/S4ASetBulk.hpp"
 
 // 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td4a03b0 {
 public:
     void Other_4a03b0();
@@ -167,8 +167,6 @@ extern int (__stdcall *g_61C040)(int a1);
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void __cdecl Free_5F90B0(void* p);
-extern void* __cdecl sub_5F8F80(int size);
 
 extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
@@ -208,7 +206,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -349,7 +346,6 @@ public:
 // 0xC-byte node through 0x5F8FF0(1,0xC); on success set node->this/0/0 and run
 // the +0x40 object's 0x4A0530(node,0,0) when +0x40 is set. Returns 1, or 0 when
 // the node allocation fails.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "ui/C_cluster_49F630.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
 // 0x4A1C10 is called as a thiscall member here (ecx = this, unused by it).
@@ -902,7 +898,7 @@ TPanel* TPanel::D_4A0250(int flags)
 {
     ((Td4a03b0*)this)->Other_4a03b0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -992,7 +988,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
             p->parent_40->Unlink_4A05D0(p->node_54);
             p->parent_40 = 0;
         }
-        sub_5F90B0(p->node_54);
+        free_5F90B0(p->node_54);
         p->node_54 = 0;
     }
     p->first_child_58 = 0;
@@ -1003,7 +999,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     if (p->parent_40 != 0)
         p->parent_40->SetRedraw_20(2);
     if (p->name_1c != 0)
-        sub_5F90B0(p->name_1c);
+        free_5F90B0(p->name_1c);
 }
 
 #ifndef MATCHED_NATIVE
@@ -1038,7 +1034,7 @@ int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
     mouse_captured_68 = 0;
     if (existing == 0)
     {
-        T4A2280Node* n = (T4A2280Node*)sub_5F8FF0(1, 0xc);
+        T4A2280Node* n = (T4A2280Node*)calloc_5F8FF0(1, 0xc);
         node_54 = n;
         if (n == 0)
             return 0;
@@ -2336,14 +2332,14 @@ void TPanel::SetName_4A2070(char* a1)
         if (name_1c == 0 || strlen(name_1c) < strlen(a1))
         {
             if (name_1c != 0)
-                Free_5F90B0(name_1c);
-            name_1c = (char*)(int)sub_5F8F80((int)strlen(a1) + 1);
+                free_5F90B0(name_1c);
+            name_1c = (char*)(int)malloc_5F8F80((int)strlen(a1) + 1);
         }
         strcpy(name_1c, a1);
     }
     else if (name_1c != 0)
     {
-        Free_5F90B0(name_1c);
+        free_5F90B0(name_1c);
         name_1c = 0;
     }
 }

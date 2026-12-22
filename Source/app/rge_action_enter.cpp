@@ -8,6 +8,7 @@
 // original's separate EH epilogue on the read branch (see C_vt61C524.cpp for
 // the class's other bodies).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61C71C.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -41,7 +42,6 @@ extern void sub_409630();
 // 0x402EB0 — install the vtable at 0x61C71C and forward to 0x409630.
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // --- 0x406330: mode write + node/data derived value pair.
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
@@ -527,7 +527,7 @@ RGE_Action_Enter* RGE_Action_Enter::D_402DF0(int flags)
 {
     Dtor_402EB0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef MOVE_FIELDS

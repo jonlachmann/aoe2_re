@@ -5,9 +5,8 @@
 
 // ---- from Source/sim/C_cluster_522D20.cpp
 #include "C_cluster_522D20.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void __cdecl Free_5F90B0(void* p);
 
 extern char g_772214;
 extern char g_772215;
@@ -38,12 +37,12 @@ TDrawList5DC* TDrawList5DC::Init_5DC3F0(int a1, int a2, int a3, int a4, int a5, 
         a6 = 0x28;
     nlayers = a6;
     Prep_5DC550(0, a6);
-    buckets = (TDrawNode5DC**)sub_5F8FF0(nbuckets, 4);
-    arr_5c = (int*)sub_5F8FF0(nlayers + 1, 4);
-    arr_60 = (int*)sub_5F8FF0(nlayers + 1, 4);
+    buckets = (TDrawNode5DC**)calloc_5F8FF0(nbuckets, 4);
+    arr_5c = (int*)calloc_5F8FF0(nlayers + 1, 4);
+    arr_60 = (int*)calloc_5F8FF0(nlayers + 1, 4);
     cap = 100;
     count = 0;
-    list = (TDrawNode5DC**)sub_5F8FF0(100, 4);
+    list = (TDrawNode5DC**)calloc_5F8FF0(100, 4);
     M_5DCC30();
     Hook_5DC590(8);
     Grow_522D20(a1);
@@ -58,19 +57,19 @@ void TDrawList5DC::Free_5DC4C0()
 {
     for (int i = 0; i < field_8; i++)
         if (field_0[i] != 0)
-            Free_5F90B0((void*)field_0[i]);
+            free_5F90B0((void*)field_0[i]);
     if (field_0 != 0)
-        Free_5F90B0(field_0);
+        free_5F90B0(field_0);
     if (field_4 != 0)
-        Free_5F90B0(field_4);
+        free_5F90B0(field_4);
     if (buckets != 0)
-        Free_5F90B0(buckets);
+        free_5F90B0(buckets);
     if (arr_5c != 0)
-        Free_5F90B0(arr_5c);
+        free_5F90B0(arr_5c);
     if (arr_60 != 0)
-        Free_5F90B0(arr_60);
+        free_5F90B0(arr_60);
     if (list != 0)
-        Free_5F90B0(list);
+        free_5F90B0(list);
 }
 
 // 0x5DC550 — set the visible layer range: order the pair, clamp to
@@ -103,8 +102,8 @@ void C_cluster_522D20::Hook_5DC590(int a1)
 {
     if (a1 < field_c)
         return;
-    int* a = (int*)sub_5F8FF0((unsigned int)a1, 4);
-    int* b = (int*)sub_5F8FF0((unsigned int)a1, 4);
+    int* a = (int*)calloc_5F8FF0((unsigned int)a1, 4);
+    int* b = (int*)calloc_5F8FF0((unsigned int)a1, 4);
     if (field_0 != 0)
     {
         for (int i = 0; i < field_8; i++)
@@ -112,8 +111,8 @@ void C_cluster_522D20::Hook_5DC590(int a1)
             a[i] = field_0[i];
             b[i] = field_4[i];
         }
-        Free_5F90B0(field_0);
-        Free_5F90B0(field_4);
+        free_5F90B0(field_0);
+        free_5F90B0(field_4);
     }
     field_4 = b;
     field_0 = a;
@@ -241,9 +240,9 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
         if (count >= cap)
         {
             cap += 100;
-            TDrawNode5DC** nl = (TDrawNode5DC**)sub_5F8FF0(cap, 4);
+            TDrawNode5DC** nl = (TDrawNode5DC**)calloc_5F8FF0(cap, 4);
             memcpy(nl, list, count * 4);
-            Free_5F90B0(list);
+            free_5F90B0(list);
             list = nl;
         }
         n->f48 = g_772218;

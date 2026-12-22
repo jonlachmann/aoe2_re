@@ -1,4 +1,5 @@
 #include "C_vt62B224.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt621200.hpp"
 
 // 0x598F10 — copy/load ctor of vtable 0x62B224 over the 0x621200 type-10 base:
@@ -52,14 +53,13 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tb
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x598F80)
 C_vt62B224* C_vt62B224::D_598F80(int flags)
 {
     M_598FA0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

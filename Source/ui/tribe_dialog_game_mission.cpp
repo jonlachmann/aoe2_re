@@ -1,9 +1,9 @@
 // TRIBE_Dialog_Game_Mission — panel_ez screen with vtable 0x624CD0 (87 slots). Deleting dtor
 // 0x4E95B0 (slot 0) runs the dtor body 0x4E95D0.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt624CD0.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4E91A0 — constructor ("Game Mission Dialog", vtable 0x624CD0, screen
 // "cam<n>"): read the button table (0x4E9F80), the title (the last campaign
@@ -150,7 +150,7 @@ TRIBE_Dialog_Game_Mission* TRIBE_Dialog_Game_Mission::D_4E95B0(int flags)
 {
     ((Td4e95d0*)this)->Other_4e95d0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -486,8 +486,8 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
     for (i = 0; i < count; i++)
         mission_7e8[i] = i;
     for (i = 0; i < n; i++)
-        sub_5F90B0(names[i]);
-    sub_5F90B0(names);
+        free_5F90B0(names[i]);
+    free_5F90B0(names);
 }
 #endif
 
@@ -498,16 +498,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "gfx/T464FD0.hpp"
-extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
-extern "C" int __cdecl sub_5FCD00(void* f);                        // fclose
-extern "C" void* __cdecl sub_5FCE01(char* name, char* mode);       // fopen
-extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin); // fseek
-extern "C" int __cdecl sub_5FFE0B(void* f);                        // ftell
-extern "C" void* __cdecl sub_5F8F80(unsigned n);                   // malloc
-extern "C" int __cdecl sub_5FFD23(void* buf, int size, int n, void* f); // fread
-extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
-extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
-extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
+#include "ui/tu_4BE0F0.hpp"
 MATCH_FUNC(0x4E9F80)
 void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
 {
@@ -524,82 +515,82 @@ void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
     int camp = g_game_6645c4->playerProfile_1C->ScenarioCount_464F90();
     if (!sub_4BE550(0x62696e61, camp + 0xc4a8, path, &tmp))
         goto fail;
-    sub_5FCD00(tmp);
-    fp = sub_5FCE01(path, "rb");
+    fclose_5FCD00(tmp);
+    fp = fopen_5FCE01(path, "rb");
     if (!fp)
     {
     fail:
         if (path[0])
-            sub_5FCC68(path);
+            unlink_5FCC68(path);
         return;
     }
-    sub_5FFB8D(fp, 0, 0);
-    sub_5FFE0B(fp);
-    if (sub_5FFB8D(fp, 0, 2) == 0)
+    fseek_5FFB8D(fp, 0, 0);
+    ftell_5FFE0B(fp);
+    if (fseek_5FFB8D(fp, 0, 2) == 0)
     {
-        int size = sub_5FFE0B(fp);
-        sub_5FFB8D(fp, 0, 0);
-        buf = (char*)sub_5F8F80(size);
-        if (sub_5FFD23(buf, 1, size, fp) != size)
+        int size = ftell_5FFE0B(fp);
+        fseek_5FFB8D(fp, 0, 0);
+        buf = (char*)malloc_5F8F80(size);
+        if (fread_5FFD23(buf, 1, size, fp) != size)
         {
             __asm nop
         }
     }
-    lines[0] = sub_5FE735(buf, nl);
+    lines[0] = strtok_5FE735(buf, nl);
     for (int i = 1; i < 8; i++)
     {
-        lines[i] = sub_5FE735(0, nl);
+        lines[i] = strtok_5FE735(0, nl);
         if (!lines[i])
             break;
     }
     for (k = 0; k < 8; k++)
     {
-        sub_5FE735(lines[k], sp);
-        char* t = sub_5FE735(0, sp);
+        strtok_5FE735(lines[k], sp);
+        char* t = strtok_5FE735(0, sp);
         if (t)
-            a_878[k] = sub_5FD067(t);
+            a_878[k] = atoi_5FD067(t);
         else
             a_878[k] = -1;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_898[k] = sub_5FD067(t);
+            a_898[k] = atoi_5FD067(t);
         else
             a_898[k] = -1;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_8b8[k] = sub_5FD067(t);
+            a_8b8[k] = atoi_5FD067(t);
         else
             a_8b8[k] = 100;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_8d8[k] = sub_5FD067(t);
+            a_8d8[k] = atoi_5FD067(t);
         else
             a_8d8[k] = 100;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_8f8[k] = sub_5FD067(t);
+            a_8f8[k] = atoi_5FD067(t);
         else
             a_8f8[k] = 0;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_918[k] = sub_5FD067(t);
+            a_918[k] = atoi_5FD067(t);
         else
             a_918[k] = 0;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_938[k] = sub_5FD067(t);
+            a_938[k] = atoi_5FD067(t);
         else
             a_938[k] = 0x32;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_958[k] = sub_5FD067(t);
+            a_958[k] = atoi_5FD067(t);
         else
             a_958[k] = 0x32;
     }
-    sub_5FCD00(fp);
+    fclose_5FCD00(fp);
     if (path[0])
-        sub_5FCC68(path);
+        unlink_5FCC68(path);
     if (buf)
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
 }
 #endif

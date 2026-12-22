@@ -1,9 +1,9 @@
 // TRIBE_Screen_Campaign_Game — panel_ez screen with vtable 0x624AF4 (87 slots). Deleting dtor
 // 0x4E8860 (slot 0) runs the dtor body 0x4E8940.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt624AF4.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4E8620 — constructor ("Campaign Game Screen", vtable 0x624AF4): screen
 // base ctor 0x4B9B30 (EH state 0), reset the fields, load the "cam" screen
@@ -128,7 +128,7 @@ TRIBE_Screen_Campaign_Game* TRIBE_Screen_Campaign_Game::D_4E8860(int flags)
 {
     ((Td4e8940*)this)->Other_4e8940();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -279,16 +279,7 @@ int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, in
 // each line's space-separated numbers into the per-button tables (the last
 // four optional), then close and delete the temp file.
 #ifndef MATCHED_NATIVE
-extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
-extern "C" int __cdecl sub_5FCD00(void* f);                        // fclose
-extern "C" void* __cdecl sub_5FCE01(char* name, char* mode);       // fopen
-extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin); // fseek
-extern "C" int __cdecl sub_5FFE0B(void* f);                        // ftell
-extern "C" void* __cdecl sub_5F8F80(unsigned n);                   // malloc
-extern "C" int __cdecl sub_5FFD23(void* buf, int size, int n, void* f); // fread
-extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
-extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
-extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
+#include "ui/tu_4BE0F0.hpp"
 MATCH_FUNC(0x4E8C40)
 void TRIBE_Screen_Campaign_Game::M_4E8C40()
 {
@@ -304,62 +295,62 @@ void TRIBE_Screen_Campaign_Game::M_4E8C40()
     path[0] = 0;
     if (!sub_4BE550(0x62696e61, 0xc4a8, path, &tmp))
         return;
-    sub_5FCD00(tmp);
-    fp = sub_5FCE01(path, "rb");
+    fclose_5FCD00(tmp);
+    fp = fopen_5FCE01(path, "rb");
     if (!fp)
         return;
-    sub_5FFB8D(fp, 0, 0);
-    sub_5FFE0B(fp);
-    if (sub_5FFB8D(fp, 0, 2) == 0)
+    fseek_5FFB8D(fp, 0, 0);
+    ftell_5FFE0B(fp);
+    if (fseek_5FFB8D(fp, 0, 2) == 0)
     {
-        int size = sub_5FFE0B(fp);
-        sub_5FFB8D(fp, 0, 0);
-        buf = (char*)sub_5F8F80(size);
-        if (sub_5FFD23(buf, 1, size, fp) != size)
+        int size = ftell_5FFE0B(fp);
+        fseek_5FFB8D(fp, 0, 0);
+        buf = (char*)malloc_5F8F80(size);
+        if (fread_5FFD23(buf, 1, size, fp) != size)
         {
             __asm nop
         }
     }
-    lines[0] = sub_5FE735(buf, nl);
+    lines[0] = strtok_5FE735(buf, nl);
     for (int i = 1; i < 8; i++)
     {
-        lines[i] = sub_5FE735(0, nl);
+        lines[i] = strtok_5FE735(0, nl);
         if (!lines[i])
             break;
     }
     for (k = 0; k < 8; k++)
     {
-        sub_5FE735(lines[k], sp);
-        a_830[k] = sub_5FD067(sub_5FE735(0, sp));
-        a_850[k] = sub_5FD067(sub_5FE735(0, sp));
-        a_870[k] = sub_5FD067(sub_5FE735(0, sp));
-        a_890[k] = sub_5FD067(sub_5FE735(0, sp));
-        char* t = sub_5FE735(0, sp);
+        strtok_5FE735(lines[k], sp);
+        a_830[k] = atoi_5FD067(strtok_5FE735(0, sp));
+        a_850[k] = atoi_5FD067(strtok_5FE735(0, sp));
+        a_870[k] = atoi_5FD067(strtok_5FE735(0, sp));
+        a_890[k] = atoi_5FD067(strtok_5FE735(0, sp));
+        char* t = strtok_5FE735(0, sp);
         if (t)
-            a_8f0[k] = sub_5FD067(t);
+            a_8f0[k] = atoi_5FD067(t);
         else
             a_8f0[k] = 0;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_910[k] = sub_5FD067(t);
+            a_910[k] = atoi_5FD067(t);
         else
             a_910[k] = 0;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_930[k] = sub_5FD067(t);
+            a_930[k] = atoi_5FD067(t);
         else
             a_930[k] = 0;
-        t = sub_5FE735(0, sp);
+        t = strtok_5FE735(0, sp);
         if (t)
-            a_950[k] = sub_5FD067(t);
+            a_950[k] = atoi_5FD067(t);
         else
             a_950[k] = 0;
     }
-    sub_5FCD00(fp);
+    fclose_5FCD00(fp);
     if (path[0])
-        sub_5FCC68(path);
+        unlink_5FCC68(path);
     if (buf)
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
 }
 #endif
 
@@ -393,8 +384,8 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
         }
     }
     for (i = 0; i < n; i++)
-        sub_5F90B0(names[i]);
-    sub_5F90B0(names);
+        free_5F90B0(names[i]);
+    free_5F90B0(names);
     int* font = (int*)g_game_6645c4->Font_41F6A0(6);
     int pal = g_game_6645c4->Sound_41F6E0(0);
     Set_4A64F0();

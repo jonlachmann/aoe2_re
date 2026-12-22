@@ -1,10 +1,10 @@
 #include "C_vt629AB0.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x56C410 — constructor: module base (name 0x64D460, id 0x3EF), no AI
@@ -24,7 +24,7 @@ TribeResourceAIModule* TribeResourceAIModule::D_56C450(int flags)
 {
     Init_56C4F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

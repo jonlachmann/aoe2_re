@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_cluster_473C10.cpp
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
@@ -28,8 +29,6 @@ typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*,
                                      float*, float*, float*, short*, float*, float*);
 typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
@@ -412,7 +411,6 @@ extern TFreeLibrary g_61c1a0;
 
 extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);
-extern int __cdecl sub_5FDA2B(int a1);
 
 typedef void (__stdcall *TTimeEndPeriod)(int p);
 extern TTimeEndPeriod g_61c3c4;
@@ -446,10 +444,6 @@ typedef int (__stdcall *TMessageBoxA)(int hwnd, char* text, char* cap, int type)
 extern TTimePeriod g_61c3d8;
 extern TMessageBoxA g_61c37c;
 
-extern int __cdecl sub_5FCA3B(unsigned int a1);
-extern int __cdecl sub_5FCA45();
-extern void* __cdecl sub_5F8F60(int a1);
-extern void __cdecl Free_5F90B0(void* p);
 #include "sim/C_vt62C1E0.hpp"
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
@@ -538,7 +532,7 @@ RGE_Master_Static_Object* RGE_Master_Static_Object::D_477DD0(int flags)
 {
     this->Dtor_4791D0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -788,7 +782,7 @@ int RGE_Master_Static_Object::Copy_477EA0(RGE_Master_Static_Object* src)
     damage_graphic_count_9b = src->damage_graphic_count_9b;
     if (damage_graphic_count_9b > 0)
     {
-        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
         for (i = 0; i < damage_graphic_count_9b; i++)
         {
             damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
@@ -939,7 +933,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     }
     sub_4BE980(fd, &damage_graphic_count_9b, 1);
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
         for (i = 0; i < damage_graphic_count_9b; i++) {
             sub_4BE980(fd, &e, 2);
             sub_4BE980(fd, &damage_graphics_9c[i].damage_percent_04, 2);
@@ -954,7 +948,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &attack_reaction_99, 1);
     sub_4BE980(fd, &convert_terrain_9a, 1);
     if (len8 > 0) {
-        name_08 = sub_5F8FF0(len8, 1);
+        name_08 = calloc_5F8FF0(len8, 1);
         sub_4BE980(fd, name_08, len8);
     } else {
         name_08 = 0;
@@ -1045,7 +1039,7 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, int a2, int a3, int a4)
     ((TMasterScan1)sub_5FE1FC)(f, g_str_d_652E58, &cnt);
     damage_graphic_count_9b = (unsigned char)cnt;
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
         for (i = 0; i < damage_graphic_count_9b; i++) {
             ((TMasterScan3)sub_5FE1FC)(f, g_str_d_d_d_652E4C, &e, &e4, &e5);
             damage_graphics_9c[i].graphic_00 = e >= 0 ? tbl2[e] : 0;
@@ -1221,7 +1215,7 @@ int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, int a3, int a4)
         damage_graphic_count_9b = src->damage_graphic_count_9b;
         if (damage_graphic_count_9b > 0)
         {
-            damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+            damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
             for (i = 0; i < damage_graphic_count_9b; i++)
             {
                 damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
@@ -1294,11 +1288,11 @@ void RGE_Master_Static_Object::Dtor_4791D0()
     *(int*)this = 0x621200;
 #endif
     if (name_08) {
-        sub_5F90B0(name_08);
+        free_5F90B0(name_08);
         name_08 = 0;
     }
     if (damage_graphics_9c) {
-        sub_5F90B0(damage_graphics_9c);
+        free_5F90B0(damage_graphics_9c);
         damage_graphics_9c = 0;
     }
 }
@@ -1440,9 +1434,9 @@ void RGE_Master_Static_Object::Update_479350(RGE_Master_Static_Object* src)
     int i, j;
     unsigned int k;
     if (name_08)
-        sub_5F90B0(name_08);
+        free_5F90B0(name_08);
     if (damage_graphics_9c) {
-        sub_5F90B0(damage_graphics_9c);
+        free_5F90B0(damage_graphics_9c);
         damage_graphics_9c = 0;
     }
     type = src->type;
@@ -1523,7 +1517,7 @@ void RGE_Master_Static_Object::Update_479350(RGE_Master_Static_Object* src)
     hide_in_editor_56 = (char)s56;
     src->hide_in_editor_56 = 1;
     if (damage_graphic_count_9b > 0) {
-        damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
+        damage_graphics_9c = (S4781E0Entry*)calloc_5F8FF0(damage_graphic_count_9b, 8);
         for (i = 0; i < damage_graphic_count_9b; i++) {
             damage_graphics_9c[i].graphic_00 = src->damage_graphics_9c[i].graphic_00;
             damage_graphics_9c[i].damage_percent_04 = src->damage_graphics_9c[i].damage_percent_04;
@@ -2262,13 +2256,13 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
 #endif
 
     g_61c3d8(1);
-    sub_5FCA3B(g_61c3c8());
-    buf = (char*)sub_5F8F60(sub_5FCA45() % 0x1000);
+    srand_5FCA3B(g_61c3c8());
+    buf = (char*)new_5F8F60(rand_5FCA45() % 0x1000);
 
     if (!sub_47B620(g_str_language_dll_64D58C))
     {
         if (buf != 0)
-            Free_5F90B0(buf);
+            free_5F90B0(buf);
         return 0;
     }
 
@@ -2359,7 +2353,7 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     result = 0;
 
     TWinMainObj* obj;
-    void* mem = sub_5F8F60(0x1c94);
+    void* mem = new_5F8F60(0x1c94);
     if (mem != 0)
         obj = ((TWinMainObj*)mem)->Init_5B0EC0(info, 1);
     else
@@ -2384,7 +2378,7 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
 
     sub_473BF0();
     if (buf != 0)
-        Free_5F90B0(buf);
+        free_5F90B0(buf);
     g_61c3c4(1);
     return result;
 }
@@ -2435,7 +2429,7 @@ int __cdecl sub_47B620(char* a1)
     }
     else
     {
-        sub_5FDA2B(r);
+        close_5FDA2B(r);
         result = fn((int)g_str_software_microsoft_microsoft_653070, lang, block, 1);
     }
 

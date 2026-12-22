@@ -1,17 +1,15 @@
 // S5BE940 — scenario trigger effect (methods 0x5BE8D0..0x5BEC40), moved out
 // of free_sim.cpp. Layout and notes: sim/S5BE940.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/S5BE940.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);                 // free
 extern void __cdecl sub_499C40(void** dst, char* src);   // replace heap string
 
 extern double g_65dcf8;                                   // scenario file version
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
-extern void* __cdecl sub_5F8F60(int size);                 // operator new
-extern void* __cdecl sub_5F8FF0(unsigned int num, int size); // calloc
 
 // 0x5BDDB0 — ctor: field table, +0x08, no type / texts / units, fields -1.
 MATCH_FUNC(0x5BDDB0)
@@ -55,12 +53,12 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     int len;
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_6c = (void*)(int)sub_5F8FF0(1, len);
+        field_6c = (void*)(int)calloc_5F8FF0(1, len);
         sub_4BE980(fd, field_6c, len);
     }
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_70 = (void*)(int)sub_5F8FF0(1, len);
+        field_70 = (void*)(int)calloc_5F8FF0(1, len);
         sub_4BE980(fd, field_70, len);
     }
     if (g_65dcf8 <= 1.1f) {
@@ -69,7 +67,7 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
             numSelected_1c = 1;
         }
     } else if (numSelected_1c > 0) {
-        field_68 = (void*)(int)sub_5F8F60(numSelected_1c * 4);
+        field_68 = (void*)(int)new_5F8F60(numSelected_1c * 4);
         sub_4BE980(fd, field_68, numSelected_1c * 4);
     }
     return this;
@@ -80,11 +78,11 @@ MATCH_FUNC(0x5BDF70)
 void S5BE940::Free_5BDF70()
 {
     if (field_70)
-        sub_5F90B0(field_70);
+        free_5F90B0(field_70);
     if (field_6c)
-        sub_5F90B0(field_6c);
+        free_5F90B0(field_6c);
     if (field_68)
-        sub_5F90B0(field_68);
+        free_5F90B0(field_68);
 }
 
 // 0x5BDFB0 — save: type, field count 23 + fields, the texts (length incl.
@@ -353,11 +351,11 @@ void S5BE940::Reset_5BE880()
     for (int i = 0; i < 0x17; i++)
         ((int*)this)[3 + i] = -1;
     if (field_6c) {
-        sub_5F90B0(field_6c);
+        free_5F90B0(field_6c);
         field_6c = 0;
     }
     if (field_70) {
-        sub_5F90B0(field_70);
+        free_5F90B0(field_70);
         field_70 = 0;
     }
     Clear_5BEA30();
@@ -436,7 +434,7 @@ MATCH_FUNC(0x5BEA30)
 void S5BE940::Clear_5BEA30()
 {
     if (field_68)
-        sub_5F90B0(field_68);
+        free_5F90B0(field_68);
     field_68 = 0;
     numSelected_1c = -1;
 }
@@ -458,10 +456,10 @@ char S5BE940::AddUnit_5BEA60(int id)
         n = 1;
     else
         n = numSelected_1c + 1;
-    int* a = (int*)sub_5F8F60(n * 4);
+    int* a = (int*)new_5F8F60(n * 4);
     if (field_68) {
         memcpy(a, field_68, numSelected_1c * 4);
-        sub_5F90B0(field_68);
+        free_5F90B0(field_68);
     }
     a[n - 1] = id;
     numSelected_1c = n;
@@ -559,7 +557,6 @@ void S5BE940::Adjust_5BEC40(int limit)
 #include "engine-late/C_vt62D238.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
 #include "ui/C_cluster_49A240.hpp"
-extern void __cdecl sub_5F90B0(void* p);
 // local view kept: the player's +0x78 / +0x7C unit lists (T5E5CF0Player is TU-local in engine-late)
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #define F_5BEC70(i) (((&this->aiGoal_0c))[i])
@@ -666,12 +663,12 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
             F_5BEC70(i) = -1;
             if (i == 10) {
                 if (field_6c) {
-                    sub_5F90B0(field_6c);
+                    free_5F90B0(field_6c);
                     field_6c = 0;
                 }
             } else if (i == 11) {
                 if (field_70) {
-                    sub_5F90B0(field_70);
+                    free_5F90B0(field_70);
                     field_70 = 0;
                 }
             }

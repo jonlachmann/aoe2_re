@@ -4,6 +4,7 @@
 // flag), 0x487860 (push a free pointer) and 0x487880 (block-chain deleting
 // dtor of T487760Block).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_pool_487760.hpp"
 
 
@@ -82,14 +83,13 @@ void C_pool_487760::Free_487860(int v)
 
 // 0x487880 — chained buffer node: free the buffer at +0, delete the next
 // node (+4) the same way, free this when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x487880)
 T487760Block* T487760Block::D_487880(int flags)
 {
-    sub_5F90B0(data);
+    free_5F90B0(data);
     if (next)
         next->D_487880(1);
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }

@@ -4,12 +4,12 @@
 
 // ---- from Source/game/C_vt61E328.cpp
 #include "C_vt61E328.hpp"
+#include "crt/crt_callees.hpp"
 #include <math.h>
 
 extern float g_61c598;
 extern float g_61C584;
 extern float g_61c5a8;
-extern int __cdecl Rand_5FCA45();   // rand
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
 struct T435AD0Tbl { int count; int pad; int xy[1]; };
@@ -145,7 +145,6 @@ public:
 
 // 0x4347D0 — scalar deleting destructor: the 0x434860 dtor, then free when
 // flags & 1 (raw-offset Sd4347D0 view).
-extern void __cdecl sub_5F90B0(void* p);
 class Td434860 {
 public:
     void Other_434860();
@@ -2040,14 +2039,11 @@ class T436220Call { public: int M_436220(int a1, int a2); };
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void __cdecl Free_5F90B0(void* p);
-extern void* __cdecl sub_5F8F80(int size);
 
 extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -2083,7 +2079,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -2220,7 +2215,6 @@ extern int g_74067C;
 // 0xC-byte node through 0x5F8FF0(1,0xC); on success set node->this/0/0 and run
 // the +0x40 object's 0x4A0530(node,0,0) when +0x40 is set. Returns 1, or 0 when
 // the node allocation fails.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "ui/C_cluster_49F630.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
 
@@ -2231,8 +2225,6 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 // +0xDC error flag and returns 0.
 extern char g_653680[];           // 0x653680
 
-extern int __cdecl sub_5FF460(char* a1, char* a2);
-extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
@@ -2321,11 +2313,6 @@ public:
 // 0x5049E0 does) and returns -1.
 
 // 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
-struct T505380Tm {
-    int sec, min, hour, mday, mon, year;
-};
-extern int __cdecl sub_5FD3A5(int* t);                    // time
-extern T505380Tm* __cdecl sub_5FD245(int* t);             // localtime
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
 
 #undef CTL503350
@@ -2354,7 +2341,7 @@ RGE_Combat_Object* RGE_Combat_Object::D_4347D0(int flags)
 {
     ((Td434860*)this)->Other_434860();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #endif
@@ -2558,7 +2545,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
                     ey = 0.0f;
                 float d2 = ey * ey + ex * ex;
                 if (r2 > d2) {
-                    short q = (short)(Rand_5FCA45() * 100 / 32767);
+                    short q = (short)(rand_5FCA45() * 100 / 32767);
                     if (q > master_08->w_146)
                         continue;
                     float f = V_10C(o);
@@ -2725,7 +2712,7 @@ bool RGE_Combat_Object::M_4354E0(RGE_Combat_Object* target, int a2, int a3, int 
         master_08->w_10 != 0x22f)
         V_170(id_04, id_04, 0x200, 0x258,
               target->id_04, 0);
-    int q = Rand_5FCA45() * 100 / 32767;
+    int q = rand_5FCA45() * 100 / 32767;
     if (q > master_08->w_146 &&
         master_08->w_144 < 0)
         return true;

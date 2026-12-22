@@ -5,6 +5,7 @@
 
 // ---- from Source/ui/C_vt621F6C.cpp
 #include "C_vt621F6C.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "C_cluster_49F630.hpp"
@@ -13,7 +14,6 @@
 #include "ui/S4ASetBulk.hpp"
 
 // 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A03B0 — panel base destructor body. Reinstall the 0x621F6C vtable word,
 // release mouse capture (0x4A1CD0), drop the panel from the panel system
@@ -55,8 +55,6 @@ extern void (*g_pfn_61c320)();
 #include "ui/T45F5C0Entry.hpp"
 
 extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
-extern int __cdecl sub_5FF460(char* a1, char* a2);
-extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 class Td4a2c00 {
@@ -193,11 +191,6 @@ struct T4A23E0Parent {
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern int __cdecl sub_5FDFA4(int fh);
-extern void* __cdecl sub_5F8FF0(int n, int size);
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern int __cdecl sub_5FDA2B(int fh);
 
 #define RGB_4A23E0(r, g, b) \
     ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
@@ -205,7 +198,6 @@ extern int __cdecl sub_5FDA2B(int fh);
 
 // 0x4A33C0 — name setter at +0x100 (0x103-byte buffer terminated at +0x203)
 // and the +0x204 value; a null source clears the first byte.
-extern void __cdecl sub_5FCB40(void* dst, void* src, int n);
 
 // 0x4A3710 — record the two selector bytes and publish a counter from the
 // 0x61C040 allocator after notifying slot +0x10.
@@ -441,7 +433,6 @@ struct T4A6570Self {
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void __cdecl Free_5F90B0(void* p);
 
 extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
@@ -481,7 +472,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -624,7 +614,6 @@ struct T4A3DE0Color {
 // 0xC-byte node through 0x5F8FF0(1,0xC); on success set node->this/0/0 and run
 // the +0x40 object's 0x4A0530(node,0,0) when +0x40 is set. Returns 1, or 0 when
 // the node allocation fails.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "ui/C_cluster_49F630.hpp"
 
 // ---- 0x4A4010 / 0x4A4270 / 0x4A4600 / 0x4A5230: scaled child-panel creators.
@@ -943,7 +932,7 @@ TEasy_Panel* TEasy_Panel::D_4A23C0(int flags)
 {
     ((Td4a2c00*)this)->Other_4a2c00();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1013,23 +1002,23 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         char* name = this->name_100;
         if (name != 0 && *name != 0)
         {
-            if (sub_5FEE50(name, '.') == 0)
+            if (strchr_5FEE50(name, '.') == 0)
                 sub_5FCE14(path, "%s.sin", name);
             else
                 sub_5FCE14(path, "%s", name);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh != -1)
             {
-                sub_5FDFB5(fh, 0, 2);
-                int len = sub_5FDFA4(fh);
-                buf = (char*)sub_5F8FF0(len + 1, 1);
+                lseek_5FDFB5(fh, 0, 2);
+                int len = tell_5FDFA4(fh);
+                buf = (char*)calloc_5F8FF0(len + 1, 1);
                 if (buf != 0)
                 {
-                    sub_5FDFB5(fh, 0, 0);
-                    sub_5FDADE(fh, buf, len);
+                    lseek_5FDFB5(fh, 0, 0);
+                    read_5FDADE(fh, buf, len);
                     mustFree = 1;
                 }
-                sub_5FDA2B(fh);
+                close_5FDA2B(fh);
             }
         }
     }
@@ -1069,7 +1058,7 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
         if (*(int*)(((int)this->render_area_20) + 0x18) >= 0x400 &&
-            sub_5FF460(bg2Pic, "none") != 0)
+            strcmpi_5FF460(bg2Pic, "none") != 0)
         {
             if (*(int*)(((int)this->render_area_20) + 0x18) < 0x500)
             {
@@ -1106,7 +1095,7 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         SetButtonShape_4A39F0(str2Name, str2Id);
     }
     if (mustFree == 1)
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     return 1;
 }
 #undef RGB_4A23E0
@@ -1436,7 +1425,7 @@ void TEasy_Panel::SetBackground_4A33C0(char* a1, int a2)
 {
     if (a1)
     {
-        sub_5FCB40(name_100, a1, 0x103);
+        strncpy_5FCB40(name_100, a1, 0x103);
         field_203 = 0;
         bg_id_204 = a2;
     }
@@ -1477,12 +1466,12 @@ int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
     if (old != 0)
     {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         this->bg_pic_208 = 0;
     }
-    if (Str != 0 && *Str != 0 && sub_5FF460(Str, g_str_none_653520) != 0)
+    if (Str != 0 && *Str != 0 && strcmpi_5FF460(Str, g_str_none_653520) != 0)
     {
-        if (sub_5FEE50(Str, '.') == 0)
+        if (strchr_5FEE50(Str, '.') == 0)
             sub_5FCE14(Buffer, "%s.shp", Str);
         else
             sub_5FCE14(Buffer, "%s", Str);
@@ -1517,12 +1506,12 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
     if (old != 0)
     {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         this->bg_pic_alt_20C = 0;
     }
-    if (Str != 0 && *Str != 0 && sub_5FF460(Str, g_str_none_653520) != 0)
+    if (Str != 0 && *Str != 0 && strcmpi_5FF460(Str, g_str_none_653520) != 0)
     {
-        if (sub_5FEE50(Str, '.') == 0)
+        if (strchr_5FEE50(Str, '.') == 0)
             sub_5FCE14(Buffer, "%s.shp", Str);
         else
             sub_5FCE14(Buffer, "%s", Str);
@@ -1586,7 +1575,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     }
     if (Delimiter == -1 &&
         (String1 == 0 || *String1 == 0 ||
-         sub_5FF460(String1, g_str_none_653520) == 0))
+         strcmpi_5FF460(String1, g_str_none_653520) == 0))
         return 1;
     int v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
     this->palette_210 = v;
@@ -1754,12 +1743,12 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
     if (old != 0)
     {
         old->~T4A3A50Shape();
-        Free_5F90B0(old);
+        free_5F90B0(old);
         btn_shape_45C = 0;
     }
-    if (name != 0 && *name != 0 && sub_5FF460(name, g_str_none_653520) != 0)
+    if (name != 0 && *name != 0 && strcmpi_5FF460(name, g_str_none_653520) != 0)
     {
-        if (sub_5FEE50(name, '.') == 0)
+        if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s.shp", name);
         else
             sub_5FCE14(buf, "%s", name);
@@ -2417,13 +2406,13 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
         (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
     else
         (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
-    char** list = (char**)sub_5F8FF0(1, 4);
+    char** list = (char**)calloc_5F8FF0(1, 4);
     if (list == 0)
     {
         error_dc = 1;
         return 0;
     }
-    *list = (char*)sub_5F8FF0(0x14, 1);
+    *list = (char*)calloc_5F8FF0(0x14, 1);
     if (*list == 0)
         return 0;
     strcpy(*list, g_str_x_64DB20);
@@ -2462,10 +2451,10 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
     }
     if (*list)
     {
-        Free_5F90B0(*list);
+        free_5F90B0(*list);
         *list = 0;
     }
-    Free_5F90B0(list);
+    free_5F90B0(list);
     return error_dc == 0;
 }
 #pragma function(strcpy)
@@ -2493,13 +2482,13 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
         (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
     else
         (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
-    char** list = (char**)sub_5F8FF0(1, 4);
+    char** list = (char**)calloc_5F8FF0(1, 4);
     if (list == 0)
     {
         error_dc = 1;
         return 0;
     }
-    *list = (char*)sub_5F8FF0(0x14, 1);
+    *list = (char*)calloc_5F8FF0(0x14, 1);
     if (*list == 0)
         return 0;
     strcpy(*list, g_str_x_64DB20);
@@ -2520,10 +2509,10 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
     }
     if (*list)
     {
-        Free_5F90B0(*list);
+        free_5F90B0(*list);
         *list = 0;
     }
-    Free_5F90B0(list);
+    free_5F90B0(list);
     if (draw_fill_320)
         (*out)->SetColors_67(3, bevel_colors_328[0], bevel_colors_328[1],
                              bevel_colors_328[2], bevel_colors_328[3],

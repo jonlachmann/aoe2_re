@@ -15,14 +15,11 @@ extern double g_6224d8;           // +0x4AB660 attribute gate
 extern double g_6224c8;           // +0x4AB660 tail gate
 extern float g_6224d0;           // +0x4AB660 tab gate
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4BEBD0 — stream read helper (stream, dst, size).
 extern void __cdecl sub_4BEBD0(int stream, void* dst, int size);

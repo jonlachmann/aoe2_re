@@ -8,6 +8,7 @@
 // overridden here. VC6-only view of the AI object; the unit at +0x04 is the
 // authoritative RGE_Action_Object.
 #include "C_vt629E10.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
 
@@ -52,7 +53,6 @@ public:
     char pad_a50[0xfb8 - 0xa50];
     short count_fb8;                 // +0xFB8
 };
-extern "C" int __cdecl rand_5FCA45();
 #endif
 
 

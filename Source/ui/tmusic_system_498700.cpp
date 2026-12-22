@@ -1,6 +1,7 @@
 // C_cluster_498AD0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "ui/S498DC0.hpp"
@@ -24,13 +25,11 @@ public:
     char pad_00[0x24];
     char* field_24;               // +0x24 config base
     char pad_28[0x1d4 - 0x28];
-    S4BE010* field_1d4;           // +0x1D4 registry object
+    TRegistry* field_1d4;           // +0x1D4 registry object
     char pad_1d8[0x210 - 0x1d8];
     char field_210[4];            // +0x210 install directory
 };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                    // fclose
 
 MATCH_FUNC(0x498700)
 TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int a5)
@@ -64,7 +63,7 @@ TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int
     field_3f4 = 0;
     lookup_key_258 = -1;
     name_129 = 0;
-    ((T498700App*)g_game_6645c4)->field_1d4->ReadString_4BE010(0, (int)g_str_cdpath_64D83C);
+    ((T498700App*)g_game_6645c4)->field_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C);
     switch ((unsigned char)mode_104) {
     case 1:
         break;
@@ -140,11 +139,11 @@ int TMusic_System::Open_4988E0()
             int done = 0;
             while (!done) {
                 sub_5FCE14(buf, g_str_s_music_d_mid_653320, pad_00, track_count_248 + 1);
-                void* f = sub_5FCE01(buf, g_str_r_64D2B4);
+                void* f = fopen_5FCE01(buf, g_str_r_64D2B4);
                 if (f == 0)
                     done = 1;
                 else {
-                    sub_5FCD00(f);
+                    fclose_5FCD00(f);
                     track_count_248++;
                 }
             }

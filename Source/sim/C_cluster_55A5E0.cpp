@@ -1,6 +1,7 @@
 // C_cluster_55A5E0 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -25,13 +26,12 @@ void __cdecl sub_55A5F0()
     ((T473410*)&g_7519C8)->Init_473410(0x32, 0x32, 0);
 }
 
-extern void __cdecl sub_5FD62D(void* fn);
 void __cdecl sub_55A620();
 // 0x55A610 — register the thunk at 0x55A620 with the CRT callback helper.
 MATCH_FUNC(0x55A610)
 void __cdecl sub_55A610()
 {
-    sub_5FD62D((void*)&sub_55A620);
+    atexit_5FD62D((void*)&sub_55A620);
 }
 
 #include "sim/T4734D0.hpp"

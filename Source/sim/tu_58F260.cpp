@@ -14,12 +14,11 @@
 // TU compiles with optimisation off. Its authoritative header is
 // Source/sim/C_cluster_58F260.hpp.
 #include "sim/C_cluster_58F260.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 
 // 0x58F65D — text form of 0x58F260: "%d %d" record count / entry count,
 // then per entry its index, name ('_' read as ' ') and fields.
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                    // fclose
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern void __cdecl sub_499C40(void** dst, char* src);     // replace heap string
 #ifndef MATCHED_NATIVE
@@ -54,8 +53,6 @@ extern void sub_4AC4B0();
 extern void __cdecl sub_55A0D0(int a1);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "ui/C_cluster_4ED280.hpp"
@@ -86,8 +83,6 @@ extern char g_75fc58;
 // to every other player, a fresh tech tree (0x59030F), tech-link object
 // (0x591C10), resource tracker (0x538660), two object sets, civ bonuses and
 // the tech refresh. Local views as for 0x59BC60.
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
 #endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
@@ -106,8 +101,6 @@ class T59D370Chat { public: void AddLine_422A80(int a1, char* text, int player, 
 class T59D370Mouse { public: void Poll_48B5B0(); };
 extern T59D370Chat* g_chat_log_664524;
 extern T59D370Mouse* g_mouse_pointer_66db7c;
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 
 // 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy
@@ -199,20 +192,16 @@ extern char g_662be0[];
 // 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
 extern void __cdecl log_411630(void* m, const char* fmt, ...);
 #ifndef MATCHED_NATIVE
-extern "C" int __cdecl vsprintf_5FD11E(char* buf, const char* fmt, char* args);
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
 #endif
 
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
 // then free it. 0x5A1240 is the same manager call without a holder (58D8D0).
-extern void* __cdecl Calloc_5F8FF0(int count, int size);
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x5A1150 / 0x5A11B0 — seven-argument +0x1068 view forwards: 0x58DD40 with a
 // fresh 4-byte holder carrying a1, then free it; and the +0x104 list entry
 // 0x550600 followed by the +0x1658 object update 0x408650 when a6 > 10000.
-extern void* __cdecl sub_5F8FF0(int n, int size);
 
 // 0x5A13A0 — set up the AI of this player (only with a +0x1068 AI view):
 // load the city plan (+0x1030 slot +0x40), reset the +0x1658 build lists,
@@ -285,7 +274,6 @@ inline T5A2800Entry* FindEntry5A2800(T5A2800Entry* arr, int cnt, int id)
 
 #endif
 
-extern void* __cdecl new_5F8F60(int size);
 
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
@@ -318,7 +306,7 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
     owner_8 = owner;
     sub_4BE980(fd, &count_4, 2);
     if (count_4 > 0) {
-        recs_0 = (C_cluster_58F260_Rec*)sub_5F8FF0(0x44, count_4);
+        recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(0x44, count_4);
         for (i = 0; i < count_4; i++) {
             n = 6;
             if (g_6611fc < 9.72f)
@@ -352,7 +340,7 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, C_cluster_58F260_Owner* 
             sub_4BE980(fd, &recs_0[i].i40, 4);
             sub_4BE980(fd, &len, 2);
             if (len > 0) {
-                recs_0[i].name_0 = (char*)sub_5F8FF0(1, len);
+                recs_0[i].name_0 = (char*)calloc_5F8FF0(1, len);
                 sub_4BE980(fd, recs_0[i].name_0, len);
             } else {
                 recs_0[i].name_0 = 0;
@@ -383,10 +371,10 @@ C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
     short total;
     int length;
     recs_0 = 0;
-    src = sub_5FCE01(path, "r");
+    src = fopen_5FCE01(path, "r");
     if (src) {
         if (fscanf_5FE1FC(src, "%d %d", &count_4, &total) != -1 && count_4 > 0) {
-            recs_0 = (C_cluster_58F260_Rec*)sub_5F8FF0(0x44, count_4);
+            recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(0x44, count_4);
             for (index = 0; index < total; index++) {
                 fscanf_5FE1FC(src, "%d", &id);
                 fscanf_5FE1FC(src, "%s %hd %hd %hd %hd %hd %hd %hd %hd %hd", name, &recs_0[id].w10,
@@ -410,7 +398,7 @@ C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
                               &recs_0[id].i38, &recs_0[id].i3c, &recs_0[id].i40);
             }
         }
-        sub_5FCD00(src);
+        fclose_5FCD00(src);
     }
 #endif
     return this;
@@ -425,9 +413,9 @@ void C_cluster_58F260::Free_58FA2F()
     if (recs_0) {
         for (int i = 0; i < count_4; i++) {
             if (recs_0[i].name_0)
-                sub_5F90B0(recs_0[i].name_0);
+                free_5F90B0(recs_0[i].name_0);
         }
-        sub_5F90B0(recs_0);
+        free_5F90B0(recs_0);
         recs_0 = 0;
     }
 }
@@ -617,7 +605,7 @@ TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, TRIBE_Player* playe
     field_0c = player;
     table_00 = 0;
     if (count_04 > 0) {
-        table_00 = (char*)sub_5F8FF0(0x10, count_04);
+        table_00 = (char*)calloc_5F8FF0(0x10, count_04);
         for (i = 0; i < count_04; i++) {
             if (g_6611fc <= 7.03f)
                 sub_4BE980(fd, table_00 + (i << 4), 2);
@@ -658,7 +646,7 @@ TB5Tech* TB5Tech::Init_59030F(C_cluster_58F260* a1, TRIBE_Player* player, int a3
     field_0c = player;
     count_04 = a1->count_4;
     if (count_04 > 0)
-        table_00 = (char*)sub_5F8FF0(0x10, count_04);
+        table_00 = (char*)calloc_5F8FF0(0x10, count_04);
     else
         table_00 = 0;
     if ((a3 & 0xff) != 0)
@@ -671,7 +659,7 @@ MATCH_FUNC(0x590381)
 void TB5Tech::Free_590381()
 {
     if (table_00 != 0) {
-        sub_5F90B0(table_00);
+        free_5F90B0(table_00);
         table_00 = 0;
     }
 }

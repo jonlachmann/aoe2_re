@@ -1,15 +1,12 @@
 // TFileReader — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "C_cluster_4BEC90.hpp"
 
 extern char g_662be0[];
-extern void __cdecl sub_5FCB40(void* dst, void* src, int n);   // memcpy
 extern int __cdecl sub_5FDCD4(char* path, int flags);           // _open
-extern int __cdecl sub_5FDFB5(int fd, int off, int origin);    // _lseek
-extern int __cdecl sub_5FDA2B(int fd);                          // _close
-extern int __cdecl sub_5FDADE(int fd, void* buf, int n);       // _read
 
 // 0x4BEC90 — ctor: reset, then copy the path.
 MATCH_FUNC(0x4BEC90)
@@ -45,7 +42,7 @@ void TFileReader::SetPath_4BECF0(char* path)
 {
     if (path)
     {
-        sub_5FCB40(path_0, path, 0x104);
+        strncpy_5FCB40(path_0, path, 0x104);
         term_104 = 0;
     }
 }
@@ -79,15 +76,15 @@ char TFileReader::Open_4BED50()
         size_10c = -1;
         return 0;
     }
-    size_10c = sub_5FDFB5(fd_108, 0, 2);
+    size_10c = lseek_5FDFB5(fd_108, 0, 2);
     if (size_10c == -1)
     {
-        sub_5FDA2B(fd_108);
+        close_5FDA2B(fd_108);
         open_105 = 0;
         fd_108 = -1;
         return 0;
     }
-    sub_5FDFB5(fd_108, 0, 0);
+    lseek_5FDFB5(fd_108, 0, 0);
     open_105 = 1;
     return 1;
 }
@@ -99,7 +96,7 @@ char TFileReader::Close_4BEE10()
     if (!open_105)
         return 0;
     if (fd_108 != -1)
-        sub_5FDA2B(fd_108);
+        close_5FDA2B(fd_108);
     open_105 = 0;
     fd_108 = -1;
     size_10c = -1;
@@ -116,7 +113,7 @@ bool TFileReader::Seek_4BEE60(int off)
         return 0;
     if (off < 0)
         return 0;
-    int r = sub_5FDFB5(fd_108, off, 0);
+    int r = lseek_5FDFB5(fd_108, off, 0);
     if (r == -1)
         return 0;
     if (r == off)
@@ -130,7 +127,7 @@ char TFileReader::Read_4BEEB0(void* buf, int n)
 {
     if (open_105 && fd_108 != -1 && n > 0 && buf)
     {
-        int r = sub_5FDADE(fd_108, buf, n);
+        int r = read_5FDADE(fd_108, buf, n);
         if (r > 0 && r == n)
             return 1;
     }

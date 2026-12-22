@@ -2,6 +2,7 @@
 // (class map or same-class address neighbours); authoritative header now
 // derives from the RGE_RANDOM_MAP_MODULE grid base (vtable 0x623B20).
 #include "ui/C_vt623B20.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 
 class S5ECB623B20 {
@@ -212,7 +213,6 @@ unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int 
     return count;
 }
 
-extern int __cdecl rand_5FCA45();
 
 // 0x4CB3A0 — scale helper: float(250 - a1*a4) over four __stdcall args.
 MATCH_FUNC(0x4CB3A0)

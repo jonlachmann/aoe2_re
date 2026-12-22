@@ -1,4 +1,5 @@
 #include "C_cluster_4AF360.hpp"
+#include "crt/crt_callees.hpp"
 
 MATCH_FUNC(0x4AF360)
 void C_cluster_4AF360::M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6)
@@ -10,11 +11,9 @@ void C_cluster_4AF360::M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6)
     SetShape_4AF4D0(0, a1, a2);
 }
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 // 0x499C40 — replace a heap string: free the existing pointer, then allocate
 // strlen(source)+1 and inline-copy the source into it.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 // 0x4AF400 — reset the +0x148/+0x204 fields, dispatch slot +0xF4 with 0,
 // release and clear +0x208, then when the short argument is non-zero allocate
@@ -22,7 +21,6 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 // the argument words into it.
 // S4AF400: ui/C_cluster_4AF360.hpp
 
-extern void __cdecl Free_5F90B0(void* p);
 
 
 #include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
@@ -71,13 +69,13 @@ void S4AF400::SetRadioGroup_4AF400(int* a1, short a2)
     SetState_F4(0);
     if (radioGroup_208)
     {
-        Free_5F90B0(radioGroup_208);
+        free_5F90B0(radioGroup_208);
         radioGroup_208 = 0;
     }
     if (a2)
     {
         radioCount_20c = a2;
-        radioGroup_208 = (int*)sub_5F8FF0(a2, 4);
+        radioGroup_208 = (int*)calloc_5F8FF0(a2, 4);
         for (short i = 0; i < a2; i++)
             radioGroup_208[i] = a1[i];
     }

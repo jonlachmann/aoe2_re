@@ -1,11 +1,11 @@
 // C_cluster_522C70 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
 
-extern int __cdecl sub_5F8FF0(int a1, int a2);
 
 #include "sim/C_cluster_522EB0.hpp"
 
@@ -72,9 +72,9 @@ TClipSpan::TClipSpan(int w, int h)
     if (w < 0x10)
         field_54 = 0x10;
     SetRect_522FF0(0, 0, field_54 - 1, field_50 - 1);
-    field_3c = (T5230F0Span**)sub_5F8FF0(field_50, 4);
-    field_40 = (T5230F0Span**)sub_5F8FF0(field_50, 4);
-    field_44 = (int*)sub_5F8FF0(field_50, 4);
-    field_48 = (int*)sub_5F8FF0(field_50, 4);
-    field_4c = (int*)sub_5F8FF0(field_50, 4);
+    field_3c = (T5230F0Span**)calloc_5F8FF0(field_50, 4);
+    field_40 = (T5230F0Span**)calloc_5F8FF0(field_50, 4);
+    field_44 = (int*)calloc_5F8FF0(field_50, 4);
+    field_48 = (int*)calloc_5F8FF0(field_50, 4);
+    field_4c = (int*)calloc_5F8FF0(field_50, 4);
 }

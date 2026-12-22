@@ -1,6 +1,7 @@
 // TRIBE_Dialog_Player_Name — vtable class 0x61F900: a panel_ez game screen (base dtor
 // 0x4B11A0); children at +0x80C and +0x818..+0x820.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt61F900.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -111,7 +112,6 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td44cf00 {
 public:
     void Other_44cf00();
@@ -121,7 +121,7 @@ TRIBE_Dialog_Player_Name* TRIBE_Dialog_Player_Name::D_44CEE0(int flags)
 {
     ((Td44cf00*)this)->Other_44cf00();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

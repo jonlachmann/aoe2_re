@@ -5,7 +5,6 @@ extern float g_621178;
 extern float g_62117c;
 extern float g_61c584;
 
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x473C70)
 float RGE_Master_Moving_Object::GetTurnRadius_473C70()

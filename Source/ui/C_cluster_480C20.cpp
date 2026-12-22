@@ -1,6 +1,7 @@
 // C_cluster_480C20 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include "matched_mem.h"
 
@@ -13,7 +14,6 @@
 // re-converts (int)x/(int)y per use; ours CSEs the tile-index conversions into
 // stack temps, which also merges the two RemoveObj call sites into one tail
 // and moves every later stack slot.
-extern int __cdecl rand_5FCA45();
 extern bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int miny,
                             int maxx, int maxy);
 class RGE_Static_Object;
@@ -109,8 +109,6 @@ public:
     void Init_49B1D0(void* world);
     char pad[0x210];
 };
-void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-void __cdecl sub_5F90B0(void* p);
 extern int g_object_manager_66db74;
 struct S47C270Map {
     int vt_00;
@@ -192,20 +190,20 @@ void RGE_Map::Resize_47C270(int w, int h)
                     if (o) {
                         int* f10p = &t->f10;
                         o->Dtor_51EAE0();
-                        sub_5F90B0(o);
+                        free_5F90B0(o);
                         (*f10p) = 0;
                     }
                 }
             }
-            sub_5F90B0(m->tiles);
+            free_5F90B0(m->tiles);
             FreePools_482410();
         }
         if (m->shade)
-            sub_5F90B0(m->shade);
+            free_5F90B0(m->shade);
         if (m->rows)
-            sub_5F90B0(m->rows);
+            free_5F90B0(m->rows);
         if (m->shadeRows)
-            sub_5F90B0(m->shadeRows);
+            free_5F90B0(m->shadeRows);
         m->fw = (float)w;
         m->fh = (float)h;
         m->fw1 = m->fw + g_61c598;
@@ -216,10 +214,10 @@ void RGE_Map::Resize_47C270(int w, int h)
         m->f8e94 = 0;
         m->pixW = m->tileW * w;
         m->pixH = m->tileH * h;
-        m->tiles = (M6213Tile*)sub_5F8FF0(w * h, 0x1c);
-        m->shade = (unsigned char*)sub_5F8FF0(this->width * m->height, 1);
-        m->rows = (M6213Tile**)sub_5F8FF0(m->height + 1, 4);
-        m->shadeRows = (unsigned char**)sub_5F8FF0(m->height + 1, 4);
+        m->tiles = (M6213Tile*)calloc_5F8FF0(w * h, 0x1c);
+        m->shade = (unsigned char*)calloc_5F8FF0(this->width * m->height, 1);
+        m->rows = (M6213Tile**)calloc_5F8FF0(m->height + 1, 4);
+        m->shadeRows = (unsigned char**)calloc_5F8FF0(m->height + 1, 4);
         for (y = 0; y < m->height; y++) {
             m->rows[y] = &m->tiles[y * m->width];
             m->shadeRows[y] = m->shade + y * m->width;
@@ -237,7 +235,7 @@ void RGE_Map::Resize_47C270(int w, int h)
             T5EC440* p = m->s8eec;
             if (p) {
                 p->Dtor_5EC460();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
         m->s8eec = new T5EC440(this);
@@ -245,7 +243,7 @@ void RGE_Map::Resize_47C270(int w, int h)
             T5DE630* p = m->s8ef0;
             if (p) {
                 p->Dtor_5DE730();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
         m->s8ef0 = new T5DE630(w, h);
@@ -253,14 +251,14 @@ void RGE_Map::Resize_47C270(int w, int h)
             T5DCC40* p = m->s8ef4;
             if (p) {
                 p->Dtor_5DCD10();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
         m->s8ef4 = new T5DCC40(m->world->player_count_48, 0x40);
         {
             if (m->obst) {
                 m->obst->Dtor_49B030();
-                sub_5F90B0(Obst47C270(m));
+                free_5F90B0(Obst47C270(m));
             }
         }
         m->obst = new T49AFB0();

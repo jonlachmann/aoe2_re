@@ -7,6 +7,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_vt622060.hpp"   // panel base TPanel + panel_ez TEasy_Panel
@@ -53,10 +54,7 @@ extern int g_66f64c[];
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 // Growable int list (0x49AD80 ctor, 0x49ADC0 dtor), ui/T49AD80List.hpp.
-extern void* __cdecl sub_5F8F60(int size);
 #include "ui/T49AD80List.hpp"
 
 // 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
@@ -115,7 +113,7 @@ T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
 {
     cap_8 = cap;
     grow_c = grow;
-    data_0 = (int*)sub_5F8F60(cap * 4);
+    data_0 = (int*)new_5F8F60(cap * 4);
     count_4 = 0;
     locked_10 = 0;
     return this;
@@ -124,7 +122,7 @@ T49AD80List* T49AD80List::Init_49AD80(int cap, int grow)
 MATCH_FUNC(0x49ADC0)
 void T49AD80List::Free_49ADC0()
 {
-    sub_5F90B0(data_0);
+    free_5F90B0(data_0);
 }
 
 // 0x49ADD0 — append v, growing first when full.
@@ -149,9 +147,9 @@ MATCH_FUNC(0x49AE00)
 void T49AD80List::Grow_49AE00()
 {
     int cap = grow_c + cap_8;
-    int* p = (int*)sub_5F8F60(cap * 4);
+    int* p = (int*)new_5F8F60(cap * 4);
     memcpy(p, data_0, count_4 * 4);
-    sub_5F90B0(data_0);
+    free_5F90B0(data_0);
     cap_8 = cap;
     data_0 = p;
 }

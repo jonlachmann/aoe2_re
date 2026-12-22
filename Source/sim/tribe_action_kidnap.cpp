@@ -1,4 +1,5 @@
 #include "C_vt628280.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 
@@ -16,14 +17,13 @@ TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, int a2)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x53E850)
 TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::D_53E850(int flags)
 {
     Init_53E8D0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -56,6 +56,7 @@ class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 // engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
 class TDrawSystem;
+class TRegistry;                 // ui/C_cluster_4BDE90.hpp
 // vtable 0x61DF78 (was C_vt61DF78)
 class RGE_Base_Game {
 public:
@@ -203,7 +204,7 @@ public:
     char pad_1B4[0x1CC - 0x1B4];
     void* field_1CC;              // +0x1CC debug log sink (0x4378C0 self)
     char pad_1D0[0x1D4 - 0x1D0];
-    void* registry_1D4;              // +0x1D4 registry context (0x4BE010/0x4BE080)
+    TRegistry* registry_1D4;         // +0x1D4 registry (ui/C_cluster_4BDE90.hpp)
     int gameMode_1D8;                // +0x1D8 game mode
     int field_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
@@ -363,7 +364,7 @@ public:
     int M_422440();
     void M_421BD0(int index, unsigned char v);  // bit 1 of array_9B5[index]
     void M_41F5F0();              // 0x41F5F0 (app/free_app.cpp)
-    bool M_422180(int a1);        // 0x422180 compare the +0x24 object's +0x518 name
+    bool M_422180(const char* opt); // 0x422180 is `opt` in the command line (+0x24 object's +0x518)
     // Methods matched in app/free_app.cpp.
     void* Add_41C800(int index, unsigned value);  // returns this + 32*index
     void Inc_41C840();

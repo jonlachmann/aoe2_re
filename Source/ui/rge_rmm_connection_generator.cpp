@@ -4,12 +4,12 @@
 
 // ---- from Source/ui/C_vt623A5C.cpp
 #include "C_vt623A5C.hpp"
+#include "crt/crt_callees.hpp"
 
 #include "ui/S47E630.hpp"
 
 #include "ui/T4BF1C0.hpp"
 
-extern int __cdecl rand_5FCA45();
 
 // ---- from Source/ui/C_cluster_4C25F0.cpp
 // C_cluster_4C25F0 — bodies moved out of free_ui.cpp by owner evidence

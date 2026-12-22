@@ -6,9 +6,9 @@
 // TRIBE_Screen_Load_MP_Saved_Game — panel_ez screen with vtable 0x62551C (87 slots). Deleting dtor
 // 0x4F2980 (slot 0) runs the dtor body 0x4F29A0.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62551C.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4F25D0 — constructor ("Load Multiplayer Saved Game Screen", vtable
 // 0x62551C, "scr2"): title and two captions, the saved game list (+0x7F0)
@@ -266,7 +266,7 @@ TRIBE_Screen_Load_MP_Saved_Game* TRIBE_Screen_Load_MP_Saved_Game::D_4F2980(int f
 {
     ((Td4f29a0*)this)->Other_4f29a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -489,6 +489,6 @@ TRIBE_Screen_MP_Setup_Load* TRIBE_Screen_MP_Setup_Load::D_4F3440(int flags)
 {
     ((Td4f37c0*)this)->Other_4f37c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }

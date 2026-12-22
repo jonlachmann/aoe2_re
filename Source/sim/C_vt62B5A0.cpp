@@ -1,4 +1,5 @@
 #include "C_vt62B5A0.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "engine-late/C_objlists.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -63,8 +64,6 @@ extern void sub_4AC4B0();
 extern void __cdecl sub_55A0D0(int a1);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "ui/C_cluster_4ED280.hpp"
@@ -378,7 +377,7 @@ TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
 {
     ((Td59cbe0*)this)->Other_59cbe0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -390,8 +389,6 @@ TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
 // to every other player, a fresh tech tree (0x59030F), tech-link object
 // (0x591C10), resource tracker (0x538660), two object sets, civ bonuses and
 // the tech refresh. Local views as for 0x59BC60.
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
 class T59C600Civ { public: void M_595B60(short civ, void* p); };
 struct T59C600World {
     char pad_00[0x34];
@@ -856,8 +853,6 @@ public:
 };
 extern T59D370Chat* g_chat_log_664524;
 extern T59D370Mouse* g_mouse_pointer_66db7c;
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 MATCH_FUNC(0x59D370)
 void TRIBE_Player::Update_59D370()
@@ -909,7 +904,7 @@ void TRIBE_Player::Update_59D370()
             (*pp)->count_04--;
             if ((*pp)->count_04 < 0) {
                 TB5Alert* next = (*pp)->next_18;
-                sub_5F90B0(*pp);
+                free_5F90B0(*pp);
                 *pp = next;
             } else {
                 pp = &(*pp)->next_18;
@@ -1061,7 +1056,7 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
     if (!player_id)
         ((unsigned char*)this)[0x155] = 0;
     if (obj_count > 0) {
-        masters_74 = (S622368Obj**)((TB5Proto**)sub_5F8FF0(obj_count, 4));
+        masters_74 = (S622368Obj**)((TB5Proto**)calloc_5F8FF0(obj_count, 4));
         sub_4BE980(fd, masters_74, obj_count * 4);
         B5_MARK(fd);
         for (short i = 0; i < obj_count; i++) {
@@ -1368,13 +1363,13 @@ void TRIBE_Player::List_59E740(T59E740Item** out, short* count, short kind)
             n++;
     }
     if (*out) {
-        sub_5F90B0(*out);
+        free_5F90B0(*out);
         *out = 0;
     }
     *count = n;
     if (n == 0)
         return;
-    *out = (T59E740Item*)sub_5F8FF0(n, 0x28);
+    *out = (T59E740Item*)calloc_5F8FF0(n, 0x28);
     short j = 0;
     for (i = 0; i < tech_102c->count_04; i++) {
         if (((short*)(tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
@@ -1437,13 +1432,13 @@ void TRIBE_Player::List_59E910(T59E740Item** out, short* count, short kind)
             n++;
     }
     if (*out) {
-        sub_5F90B0(*out);
+        free_5F90B0(*out);
         *out = 0;
     }
     *count = n;
     if (n == 0)
         return;
-    *out = (T59E740Item*)sub_5F8FF0(n, 0x28);
+    *out = (T59E740Item*)calloc_5F8FF0(n, 0x28);
     short j = 0;
     for (i = 0; i < obj_count; i++) {
         if (P59E910(i) && P59E910(i)->type_04 >= 0x46 && P59E910(i)->b_5a &&
@@ -2428,7 +2423,6 @@ int TRIBE_Player::GetSN_5A0EB0(int a)
 // 0x5A0EE0 — printf-style log through the +0x1068 view (0x411630).
 extern void __cdecl log_411630(void* m, const char* fmt, ...);
 #ifndef MATCHED_NATIVE
-extern "C" int __cdecl vsprintf_5FD11E(char* buf, const char* fmt, char* args);
 typedef void (__cdecl *FnLog5A0EE0)(void* m, char* s);
 #endif
 MATCH_FUNC(0x5A0EE0)
@@ -2496,8 +2490,6 @@ void TRIBE_Player::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
 // 0x5A10F0 / 0x5A1310 — allocate a 4-byte holder for a1, hand it to the
 // world's +0x68 manager (58DB40 / 43D7B0) as (id_9c, holder, 1, a2, a3, a4, a5),
 // then free it. 0x5A1240 is the same manager call without a holder (58D8D0).
-extern void* __cdecl Calloc_5F8FF0(int count, int size);
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x5A10B0 — apply float change a2 to player command a1 on the world +0x68
 // manager entry (0x43D9A0).
@@ -2510,25 +2502,23 @@ void TRIBE_Player::M_5A10B0(int a1, int a2)
 MATCH_FUNC(0x5A10F0)
 void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
-    int* p = (int*)Calloc_5F8FF0(1, 4);
+    int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
     ((TB5World68*)world_8c->sim_68)->Send102_58DB40(player_id, p, 1, a2, a3, a4, a5);
-    Free_5F90B0(p);
+    free_5F90B0(p);
 }
 
 // 0x5A1150 / 0x5A11B0 — seven-argument +0x1068 view forwards: 0x58DD40 with a
 // fresh 4-byte holder carrying a1, then free it; and the +0x104 list entry
 // 0x550600 followed by the +0x1658 object update 0x408650 when a6 > 10000.
-extern void* __cdecl sub_5F8FF0(int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x5A1150)
 void TRIBE_Player::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-    int* p = (int*)sub_5F8FF0(1, 4);
+    int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
     ((TB5World68*)world_8c->sim_68)->Send105_58DD40(player_id, p, 1, a2, a3, a4, a5, a6, a7);
-    sub_5F90B0(p);
+    free_5F90B0(p);
 }
 
 MATCH_FUNC(0x5A11B0)
@@ -2596,10 +2586,10 @@ void TRIBE_Player::M_5A12F0()
 MATCH_FUNC(0x5A1310)
 void TRIBE_Player::M_5A1310(int a1, int a2, int a3, int a4, int a5)
 {
-    int* p = (int*)Calloc_5F8FF0(1, 4);
+    int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
     ((TB5World68*)world_8c->sim_68)->Cmd02_43D7B0(player_id, p, 1, a2, a3, a4, a5);
-    Free_5F90B0(p);
+    free_5F90B0(p);
 }
 
 // 0x5A1370 — short-id variant of the same world +0x68 command entry (0x58DE90).
@@ -3586,7 +3576,6 @@ int TRIBE_Player::M_5A19A0()
 // state preserved around it.
 class T5A19C0Act { public: int Target_412C00(); };
 #include "globals.hpp"
-extern void* __cdecl new_5F8F60(int size);
 MATCH_FUNC(0x5A19C0)
 void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
 {

@@ -1,14 +1,12 @@
 #include "C_vt623E50.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BE950(void* writer, void* data, int size);
 extern void __cdecl sub_4BE920(int fd, void* data, int size);
-extern int __cdecl sub_5FD3A5(int* t);                 // time
-extern void* __cdecl sub_5F8F80(int size);             // malloc
 #include "ui/S4CGetBulk.hpp"
 
 // 0x4CD260 — constructor from a source record: +4 = 0, +8 = 2 (version),
@@ -20,10 +18,10 @@ RGE_Scenario_Header* RGE_Scenario_Header::Init_4CD260(S4CGetBulk* src)
     *(int*)this = (int)g_vt_623E50;
     error_4 = 0;
     version_8 = 2;
-    timestamp_c = sub_5FD3A5(0);
+    timestamp_c = time_5FD3A5(0);
     if (src->Get_4CE690()) {
         n = strlen((char*)src->Get_4CE690()) + 1;
-        text_10 = (char*)sub_5F8F80(n);
+        text_10 = (char*)malloc_5F8F80(n);
     } else {
         text_10 = 0;
     }
@@ -39,7 +37,7 @@ RGE_Scenario_Header* RGE_Scenario_Header::D_4CD300(int flags)
 {
     Dtor_4CD3E0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -61,7 +59,7 @@ RGE_Scenario_Header* RGE_Scenario_Header::Load_4CD320(int fd)
         sub_4BE920(fd, &timestamp_c, 4);
     sub_4BE920(fd, &len, 4);
     if (len > 0) {
-        text_10 = (char*)sub_5F8F80(len);
+        text_10 = (char*)malloc_5F8F80(len);
         if (!text_10) {
             error_4 = 1;
             return this;
@@ -82,7 +80,7 @@ void RGE_Scenario_Header::Dtor_4CD3E0()
     *(int*)this = (int)g_vt_623E50;
     if (s != 0)
     {
-        sub_5F90B0(s);
+        free_5F90B0(s);
         text_10 = 0;
     }
 }

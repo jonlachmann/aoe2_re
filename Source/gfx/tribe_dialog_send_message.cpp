@@ -1,4 +1,5 @@
 #include "C_vt61FD48.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
 #include "game/S422D50.hpp"
@@ -299,7 +300,6 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td44e2f0 {
 public:
     void Other_44e2f0();
@@ -309,7 +309,7 @@ TRIBE_Dialog_Send_Message* TRIBE_Dialog_Send_Message::D_44E2D0(int flags)
 {
     ((Td44e2f0*)this)->Other_44e2f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

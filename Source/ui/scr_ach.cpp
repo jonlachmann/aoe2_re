@@ -1,4 +1,5 @@
 #include "C_scr_ach.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -460,7 +461,6 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
 #endif
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td4d0af0 {
 public:
@@ -471,7 +471,7 @@ TRIBE_Screen_Achievements* TRIBE_Screen_Achievements::D_4D0AD0(int flags)
 {
     ((Td4d0af0*)this)->Other_4d0af0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -593,7 +593,6 @@ C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
 // hide the page frame, refresh team numbers/scores per player, fill the page's
 // column table from each player's score object (+0x84) and mark the best value
 // of every column (cells_830[player][column].hi).
-extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix);   // _itoa
 typedef int (__cdecl *AchSprintf3)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *AchSprintf4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl *AchSprintfT2)(char* dst, const char* fmt, int a, int b);
@@ -734,7 +733,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         if (p > 1)
         {
             teambuf[0] = 0;
-            sub_6087FE(p - 1, teambuf, 10);
+            itoa_6087FE(p - 1, teambuf, 10);
             teams_c14[i - 1]->SetTextLines_FC(teambuf, 0);
         }
         else
@@ -758,19 +757,19 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Sum_5D1ED0(0);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(1);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(3);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Sum_5D1ED0(5);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             v = ACH_SCORE(pl)->Get_4A2060();
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
         }
@@ -791,27 +790,27 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x58);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(1);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x59);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0xa);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(3);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][5]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(5, v, i)
         }
@@ -834,31 +833,31 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0x54);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x55);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x56);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x57);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x1c);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x5b);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][5]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(5, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x20);
-            sub_6087FE(v, pctbuf, 10);
+            itoa_6087FE(v, pctbuf, 10);
             ACH_MAX(6, v, i)
             line[0] = 0;
             ((AchSprintf4)sub_5FCE14)(line, "%s/%s", numbuf, pctbuf);
@@ -920,14 +919,14 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
             else
                 table_ad0[i - 1][2]->SetTextLines_FC(" ", 0);
             v = ACH_SCORE(pl)->Best_5D1F20(7);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             ((AchSprintf3)sub_5FCE14)(pctbuf, "%s%%", numbuf);
             table_ad0[i - 1][3]->SetTextLines_FC(pctbuf, 0);
             if (ACH_SCORE(pl)->Last_5D1F00(8) > 0)
                 cells_830[i - 1][3].hi = 1;
             ACH_MAX(3, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x11);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             {
@@ -937,7 +936,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
                     pct = (int)((float)v / (float)r * 100.0f);
                 else
                     pct = 0;
-                sub_6087FE(pct, numbuf, 10);
+                itoa_6087FE(pct, numbuf, 10);
             }
             ((AchSprintf3)sub_5FCE14)(pctbuf, "%s%%", numbuf);
             table_ad0[i - 1][5]->SetTextLines_FC(pctbuf, 0);
@@ -959,19 +958,19 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         {
             pl = ACH_PLAYER(i);
             v = ACH_SCORE(pl)->Best_5D1F20(0x53);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][0]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(0, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x51);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][1]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(1, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0xd);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][2]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(2, v, i)
             v = ACH_SCORE(pl)->Best_5D1F20(0x1b);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][3]->SetTextLines_FC(numbuf, 0);
             if (best[3].max <= v && v > 0)
             {
@@ -988,7 +987,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
                 }
             }
             v = ACH_SCORE(pl)->Best_5D1F20(5);
-            sub_6087FE(v, numbuf, 10);
+            itoa_6087FE(v, numbuf, 10);
             table_ad0[i - 1][4]->SetTextLines_FC(numbuf, 0);
             ACH_MAX(4, v, i)
             if (ACH_SCORE(pl)->Best_5D1F20(0x16) > 0)

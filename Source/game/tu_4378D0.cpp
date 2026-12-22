@@ -162,14 +162,9 @@ public:
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-class T6251Reg {
-public:
-    char* M_4BE010(int a1, char* name);
-};
 
-extern void* g_66451c;
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
@@ -255,12 +250,7 @@ public:
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
-class T4EE340Reg {
-public:
-    void WriteString_4BDFB0(int a1, char* name, char* value, int len);
-    void WriteInt_4BDF50(int a1, char* name, int value);
-};
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 extern int g_chat_log_664524;
@@ -514,7 +504,7 @@ void TSessionList::Clear_437C10()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -522,7 +512,7 @@ void TSessionList::Clear_437C10()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 // 0x437C40 — log the join object's +0 word, then return it.

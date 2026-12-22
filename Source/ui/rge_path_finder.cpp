@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6222D4.cpp
 #include "C_vt6222D4.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "ui/C_cluster_494560.hpp"
@@ -305,7 +306,7 @@ RGE_Path_Finder* RGE_Path_Finder::D_4A82F0(int flags)
 {
     SetVt_4A8310();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #pragma function(memset)

@@ -1,4 +1,5 @@
 #include "C_scr_game.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "C_pnl_lst.hpp"
 #include "sim/C_vt62AAE0.hpp"
@@ -38,7 +39,6 @@ public:
 };
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
 #include "ui/C_scr_game_views.hpp"   // T4A08C0 / T4364F0
@@ -1223,7 +1223,7 @@ TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
 {
     ((Td4d9b10*)this)->Other_4d9b10();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1342,10 +1342,10 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
             shape_1028[i] = 0;
         }
     }
-    if (rec_121c) { sub_5F90B0(rec_121c); rec_121c = 0; }
-    if (rec_1220) { sub_5F90B0(rec_1220); rec_1220 = 0; }
-    if (rec_1224) { sub_5F90B0(rec_1224); rec_1224 = 0; }
-    if (rec_1228) { sub_5F90B0(rec_1228); rec_1228 = 0; }
+    if (rec_121c) { free_5F90B0(rec_121c); rec_121c = 0; }
+    if (rec_1220) { free_5F90B0(rec_1220); rec_1220 = 0; }
+    if (rec_1224) { free_5F90B0(rec_1224); rec_1224 = 0; }
+    if (rec_1228) { free_5F90B0(rec_1228); rec_1228 = 0; }
     for (i = 0; i < 8; i++) {
         if (chat_117c[i]) { delete chat_117c[i]; chat_117c[i] = 0; }
     }
@@ -3673,8 +3673,6 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
 // the player colour, font 8 (or 0xB) and the ovl2 lag icons (0x11 slowest,
 // 0x13/0x14 for a 0x42D690 lag over 500/1100); the rows above are hidden.
 struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; int score_c; int team_score_10; };
-extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
-                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
 extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // WIP (full logic; frame and size close: 1680 vs 1669 B): register/slot
 // allocation differs throughout. The original splits `this` (ebx in the
@@ -3777,7 +3775,7 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
             k++;
         }
     }
-    sub_5FF9BF(recs, count, sizeof(SGScoreRec_4E03B0), Compare_4E0330);
+    qsort_5FF9BF(recs, count, sizeof(SGScoreRec_4E03B0), Compare_4E0330);
     slowest = 0;
     if (g_game_6645c4->Get9AA_4217C0()) {
         unsigned best = 11;
@@ -4235,8 +4233,6 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // 0x4E6680/0x4E68A0 sit on the same loop-register plateau.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B5A0.hpp"   // the player's +0x102C tech tree
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
 #endif
 // WIP: 140 instructions differ (was 175; permute: decl reorders, expanded id -= 0x14, temp tmp1, ++i, paren remove sel condition, comm swap 10==f17c4, swapped flag declaration/List call; cleaned pads, tmp1, paren around 0x14). Left: register/scheduling differences.
@@ -4330,8 +4326,8 @@ void TRIBE_Screen_Game::M_4E6C30()
                     if (player->tech_102c->M_5903AB(t) != -1 &&
                         player->tech_102c->M_5903AB(t) != 1) {
                         if (f121c)
-                            sub_5F90B0(f121c);
-                        f121c = (SRec1224*)sub_5F8FF0(1, 0x28);
+                            free_5F90B0(f121c);
+                        f121c = (SRec1224*)calloc_5F8FF0(1, 0x28);
                         if (f121c) {
                             short k0, a0, k1, a1, k2, a2;
                             count_1230 = 1;

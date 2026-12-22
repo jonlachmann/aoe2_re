@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_cluster_473C10.cpp
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
@@ -222,7 +223,6 @@ public:
     char pad_04[0x12c - 4];
 };
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // Local virtual view of the +0x60 slot for 4779C0.
 #define V_V620(n) virtual void v620_##n();
@@ -368,7 +368,7 @@ RGE_Master_Moving_Object* RGE_Master_Moving_Object::D_4772D0(int flags)
 {
     Dtor_4778B0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_vt628FE4.cpp
 // TRIBE_Action_Shear — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
+#include "crt/crt_callees.hpp"
 #include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the RGE_Static_Object base
 #include "app/C_vt61CAB4.hpp"
 
@@ -53,7 +54,6 @@ public:
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td549400 {
 public:
     void Other_549400();
@@ -152,7 +152,7 @@ TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
 {
     ((Td549400*)this)->Other_549400();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

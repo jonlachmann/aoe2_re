@@ -1,9 +1,9 @@
 // Comm-object (TCommunications_Handler) row-table bodies; the class-map cluster
 // "C_cluster_42AEE0" is the same object (0x425750 calls 0x42AE50 on itself).
 #include "C_global_66451C.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 
-extern void __cdecl Free_5F90B0(void* p);
 
 
 
@@ -43,7 +43,7 @@ void TCommunications_Handler::M_42AE50()
     {
         R42AE50Row18* e = rows_1DDC + i;
         if (e->field_0 != 0)
-            Free_5F90B0(e->field_0);
+            free_5F90B0(e->field_0);
         e->field_0 = 0;
         e->field_4 = 0;
         e->field_8 = 0;
@@ -55,7 +55,7 @@ void TCommunications_Handler::M_42AE50()
         S42AF60Row* e = rows_1DD8 + i;
         e->field_0 = 0;
         if (e->field_8 != 0)
-            Free_5F90B0(e->field_8);
+            free_5F90B0(e->field_8);
         e->field_8 = 0;
         e->field_4 = 0;
         e->field_c = 0;
@@ -75,7 +75,7 @@ void TCommunications_Handler::FreeGtdFrom_42AEE0(int player)
         {
             R42AE50Row18* e = rows_1DDC + i;
             if (e->field_0 != 0)
-                Free_5F90B0(e->field_0);
+                free_5F90B0(e->field_0);
             e->field_0 = 0;
             e->field_4 = 0;
             e->field_8 = 0;
@@ -96,7 +96,6 @@ void TCommunications_Handler::ClearPlayerGtd_42AF90(int player)
 
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern "C" void* __cdecl sub_5F8F60(unsigned int n);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 extern int g_665348;
@@ -120,7 +119,7 @@ int TCommunications_Handler::StoreGtd_42AFB0(int id, void* data, unsigned int si
         if (rows[i].field_8 == 0 && size) {
             rows[i].field_8 = size;
             R42AE50Row18* e = &rows_1DDC[i];
-            e->field_0 = (void*)(int)sub_5F8F60(e->field_8);
+            e->field_0 = (void*)(int)new_5F8F60(e->field_8);
             if (e->field_0) {
                 memcpy(e->field_0, data, e->field_8);
                 e->field_8 = size;
@@ -149,7 +148,7 @@ int TCommunications_Handler::QueueGtd_42B0B0(int id, void* data, unsigned int si
                     rows_1DD8[i].field_c = size;
                     if (size) {
                         S42AF60Row* e = &rows_1DD8[i];
-                        e->field_8 = (void*)(int)sub_5F8F60(e->field_c);
+                        e->field_8 = (void*)(int)new_5F8F60(e->field_c);
                         if (e->field_8) {
                             memcpy(e->field_8, data, e->field_c);
                             e->field_c = size;
@@ -176,14 +175,14 @@ int TCommunications_Handler::SendGtdAck_42B1C0(int v, int player)
         ((Log2Fn_42AFB0)sub_4378C0)(g_669558, "!RGEGTD Ack");
         return 0;
     }
-    char* m = (char*)sub_5F8F60(8);
+    char* m = (char*)new_5F8F60(8);
     m[0] = 0x41;
     *(int*)(m + 4) = v;
     if (g_665348) {
         long hr = Send_427510(g_665348, dpId_1e44[player], 0, m, 8);
         bytesTx_12c0 += 8;
         fastTxBytes_4718 += 8;
-        Free_5F90B0(m);
+        free_5F90B0(m);
         if (!hr)
             return 1;
         errors_1604->ReportError_424C20(hr, "GTD ACK");

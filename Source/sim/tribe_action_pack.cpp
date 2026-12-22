@@ -1,5 +1,6 @@
 // TRIBE_Action_Pack — see C_vt628E24.hpp.
 #include "C_vt628E24.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x548120 / 0x548220 — ctors (saved game / unit, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628E24, code 0x7C; tell the unit's sound
@@ -55,7 +56,6 @@ C_vt628E24_548120::C_vt628E24_548120(int file, int unit)
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td5482b0 {
 public:
     void Other_5482b0();
@@ -65,7 +65,7 @@ TRIBE_Action_Pack* TRIBE_Action_Pack::D_548200(int flags)
 {
     ((Td5482b0*)this)->Other_5482b0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -1,5 +1,6 @@
 // C_cluster_465B10 — unit formation layout; see the header.
 #include "C_cluster_465B10.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -9,7 +10,6 @@ extern unsigned g_620978;
 // GetObject argument).
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x465B10 — init: zero every field, vec_30 = (1, 0, 0).
 MATCH_FUNC(0x465B10)
@@ -39,7 +39,7 @@ MATCH_FUNC(0x465B50)
 void C_cluster_465B10::Clear_465B50()
 {
     if (slots_0c) {
-        sub_5F90B0(slots_0c);
+        free_5F90B0(slots_0c);
         slots_0c = 0;
     }
     count_04 = 0;
@@ -1611,7 +1611,7 @@ int C_cluster_465B10::Grow_469340(int n)
             p[i].field_3c = s->field_3c;
             p[i].field_40 = s->field_40;
         }
-        sub_5F90B0(slots_0c);
+        free_5F90B0(slots_0c);
     }
     slots_0c = p;
     cap_08 = n;

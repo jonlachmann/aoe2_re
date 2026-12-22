@@ -1,4 +1,5 @@
 #include "C_vt62B750.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt622368.hpp"
 #include "engine-late/C_vt62D238.hpp"
 
@@ -18,7 +19,6 @@ public:
 };
 extern "C" int __cdecl rand(void);
 extern int g_62B570;
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x5A4350 — vtable-0x62B750 constructor: the TRIBE_Player base ctor with ten
 // args, then the +0x1C34 tail (five 0x10-byte list records, timing fields,
@@ -155,7 +155,6 @@ C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td5a44b0 {
 public:
@@ -166,7 +165,7 @@ TRIBE_Gaia* TRIBE_Gaia::D_5A4330(int flags)
 {
     ((Td5a44b0*)this)->Other_5a44b0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -221,7 +220,7 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
         if (l != 0)
         {
             l->D_499CC0();
-            sub_5F90B0(l);
+            free_5F90B0(l);
         }
         r = (R5A4350*)((char*)r + 0x10);
         n--;

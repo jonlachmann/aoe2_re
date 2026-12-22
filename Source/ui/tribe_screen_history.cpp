@@ -1,9 +1,9 @@
 // TRIBE_Screen_History — panel_ez screen with vtable 0x624E2C (87 slots). Deleting dtor
 // 0x4EA710 (slot 0) runs the dtor body 0x4EA780.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt624E2C.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4EA260 — constructor ("History Screen", vtable 0x624E2C, "scr_hist"):
 // the topic list (+0x7E4) with its scroll bar, two "hist_pic" pictures, the
@@ -27,7 +27,6 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/C_cluster_4BAE20.hpp"
 extern char g_vt_624E2C;
 extern char g_662be0[];
-extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
 class TScr4EA260 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr4EA260(char* name);
@@ -109,7 +108,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     f_7e4->SetSeparator_4B6860(1, 0);
     ((S4BSetBulk*)f_7e4)->SetInt_4B6880(1);
     f_7e4->Clear_4BD5E0();
-    int n = sub_5FD067(GetString_4A2180(0x4f56));
+    int n = atoi_5FD067(GetString_4A2180(0x4f56));
     for (i = 0; i < n; i++)
         ((C_cluster_4BAE20*)f_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
     f_7f8 = new T4EA260Pic();
@@ -166,7 +165,7 @@ TRIBE_Screen_History* TRIBE_Screen_History::D_4EA710(int flags)
 {
     ((Td4ea780*)this)->Other_4ea780();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -245,13 +244,6 @@ C_vt624E2C_4EA780::~C_vt624E2C_4EA780()
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_pic.hpp"
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);    // sprintf
-extern "C" int __cdecl sub_5FCD00(void* f);                        // fclose
-extern "C" void* __cdecl sub_5FCE01(char* name, char* mode);       // fopen
-extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin); // fseek
-extern "C" int __cdecl sub_5FFE0B(void* f);                        // ftell
-extern "C" void* __cdecl sub_5F8F80(unsigned n);                   // malloc
-extern "C" int __cdecl sub_5FFD23(void* buf, int size, int n, void* f); // fread
-extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
 class T4EA870Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4EA870Menu();
@@ -277,25 +269,25 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
         }
         ((TTextPanel*)text_7ec)->SetTextLines_FC((char*)((TListPanel*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
         ((TPicturePanel*)picture_7f8)->SetFrame_4B8440(sel);
-        int first = sub_5FD067(GetString_4A2180(0x4f56)) - 1;
+        int first = atoi_5FD067(GetString_4A2180(0x4f56)) - 1;
         ((TPicturePanel*)picture_7fc)->SetFrame_4B8440(first + sel);
         char* text = 0;
         sub_5FCE14(path, "history\\%s", GetString_4A2180(sel + 0x4fbb));
-        void* f = sub_5FCE01(path, "rb");
+        void* f = fopen_5FCE01(path, "rb");
         if (f)
         {
-            if (sub_5FFB8D(f, 0, 2) == 0)
+            if (fseek_5FFB8D(f, 0, 2) == 0)
             {
-                int size = sub_5FFE0B(f);
-                sub_5FFB8D(f, 0, 0);
-                text = (char*)sub_5F8F80(size + 1);
+                int size = ftell_5FFE0B(f);
+                fseek_5FFB8D(f, 0, 0);
+                text = (char*)malloc_5F8F80(size + 1);
                 if (text)
                 {
-                    sub_5FFD23(text, 1, size, f);
+                    fread_5FFD23(text, 1, size, f);
                     text[size] = 0;
                 }
             }
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
         }
         ((TTextPanel*)text_7f0)->SetMarkupText_108(text, 0, 0);
         text_7ec->SetActive_14(1);

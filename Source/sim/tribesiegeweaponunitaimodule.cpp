@@ -1,5 +1,6 @@
 // TribeSiegeWeaponUnitAIModule — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
 #include "C_vt62A7F0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -169,7 +170,6 @@ int TribeSiegeWeaponUnitAIModule::Act_5892D0(int a)
     return 0;
 }
 
-extern "C" int __cdecl rand_5FCA45();
 
 // 0x589310 — slot 53 (notify). 0x1FE / 0x200 (0x200 only for the 0x48F970
 // player with range >= 1, an allowed task and a +0x16C5 roll) retarget

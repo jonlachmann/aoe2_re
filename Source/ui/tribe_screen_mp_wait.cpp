@@ -3,6 +3,7 @@
 // through the +0x7E4 text object, called by the game object with string ids)
 // sit in the same address run before the next screen's 0x5001F0.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt625A6C.hpp"
 
 // 0x4FFC10 — the "Multiplayer Wait Screen" constructor (vtable 0x625A6C,
@@ -60,7 +61,6 @@ C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td4ffd70 {
 public:
@@ -71,7 +71,7 @@ TRIBE_Screen_MP_Wait* TRIBE_Screen_MP_Wait::D_4FFD50(int flags)
 {
     ((Td4ffd70*)this)->Other_4ffd70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

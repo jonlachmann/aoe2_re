@@ -1,21 +1,19 @@
 // TCampaignProgress — campaign progress record (methods 0x462C10..0x463300), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T462C10.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "gfx/T462C10.hpp"
 
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern void __cdecl sub_499C40(int* slot, char* src);
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x462C10 — read a campaign progress record from fd (name, selection,
 // count, cursor, two dwords, then count flag bytes) and bind it to the
 // matching scenario table in list[0..n): when the table's scenario count
 // differs, the flag array is cut down (never grown) and the cursor and
 // selection are clamped.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462C10)
 TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
@@ -29,7 +27,7 @@ TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
     sub_4BE980(fd, &field_114, 4);
     sub_4BE980(fd, &field_118, 4);
     if (scenario_count_104 > 0) {
-        flags_108 = (char*)sub_5F8FF0(scenario_count_104, 1);
+        flags_108 = (char*)calloc_5F8FF0(scenario_count_104, 1);
         sub_4BE980(fd, flags_108, scenario_count_104);
     } else
         flags_108 = 0;
@@ -39,12 +37,12 @@ TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
             campaign_110 = list[i];
             if (scenario_count_104 != campaign_110->Count_5AC760()) {
                 if (scenario_count_104 > campaign_110->Count_5AC760()) {
-                    char* nb = (char*)sub_5F8FF0(campaign_110->Count_5AC760(), 1);
+                    char* nb = (char*)calloc_5F8FF0(campaign_110->Count_5AC760(), 1);
                     if (scenario_count_104 < campaign_110->Count_5AC760())
                         memcpy(nb, flags_108, scenario_count_104);
                     else
                         memcpy(nb, flags_108, campaign_110->Count_5AC760());
-                    sub_5F90B0(flags_108);
+                    free_5F90B0(flags_108);
                     flags_108 = nb;
                 }
                 scenario_count_104 = campaign_110->Count_5AC760();
@@ -81,7 +79,7 @@ TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
             selected_100 = 0;
             field_118 = 0;
             unlocked_10c = 0;
-            flags_108 = (char*)sub_5F8FF0(scenario_count_104, 1);
+            flags_108 = (char*)calloc_5F8FF0(scenario_count_104, 1);
             flags_108[0] = 2;
             return this;
         }
@@ -106,7 +104,7 @@ MATCH_FUNC(0x462F00)
 void TCampaignProgress::Free_462F00()
 {
     if (flags_108) {
-        sub_5F90B0(flags_108);
+        free_5F90B0(flags_108);
         flags_108 = 0;
     }
 }
@@ -144,12 +142,12 @@ void TCampaignProgress::Rebind_462FD0(int a1, int a2)
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
             campaign_110 = list[i];
             if (scenario_count_104 != campaign_110->Count_5AC760()) {
-                char* nb = (char*)sub_5F8FF0(campaign_110->Count_5AC760(), 1);
+                char* nb = (char*)calloc_5F8FF0(campaign_110->Count_5AC760(), 1);
                 if (scenario_count_104 < campaign_110->Count_5AC760())
                     memcpy(nb, flags_108, scenario_count_104);
                 else
                     memcpy(nb, flags_108, campaign_110->Count_5AC760());
-                sub_5F90B0(flags_108);
+                free_5F90B0(flags_108);
                 flags_108 = nb;
             }
             scenario_count_104 = campaign_110->Count_5AC760();
@@ -212,7 +210,7 @@ int TCampaignProgress::ScenarioNames_4631D0(int a1, int a2)
 {
     if (campaign_110 != 0)
     {
-        *(int*)a1 = (int)sub_5F8FF0(unlocked_10c + 1, 4);
+        *(int*)a1 = (int)calloc_5F8FF0(unlocked_10c + 1, 4);
         for (int i = 0; i <= unlocked_10c; i++)
         {
             char* p = campaign_110->EntryName_422960(i);

@@ -4,13 +4,13 @@
 
 // ---- from Source/ui/C_pnl_btn.cpp
 #include "C_pnl_btn.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt621F6C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 
 #include "types/ui/C_cluster_4B2C20.h"
@@ -164,7 +164,7 @@ TButtonPanel* TButtonPanel::D_4B2C20(int flags)
 {
     ((C_cluster_4B2C20*)this)->Other_4b2c40();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

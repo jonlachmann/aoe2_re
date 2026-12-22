@@ -1,4 +1,5 @@
 #include "C_vt6296A0.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // 0x550900 — constructor: base 0x40B6B0(a1, a2) (T_40B6B0,
@@ -21,7 +22,6 @@ C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
 #endif
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x550950 — load constructor: base 0x40B7D0(a1, fd) (T_40B7D0,
 // app/C_vt61D384.hpp), clear +0x314, vtable (the base is not polymorphic, so
@@ -46,7 +46,7 @@ TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
 {
     Init_550980();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

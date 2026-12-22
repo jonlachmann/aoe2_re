@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62A0C0.cpp
 #include "C_vt62A0C0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
 #include <math.h>
@@ -87,7 +88,6 @@ public:
     float x_38, y_3c, z_40;       // +0x38
     float Dist_52B460(RGE_Static_Object* o);
 };
-extern "C" int __cdecl rand_5FCA45();
 #define U_585060 ((T585060Unit*)unit_04)
 #undef U_585060
 #endif

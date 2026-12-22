@@ -1,4 +1,5 @@
 #include "sim/C_cluster_524360.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_525610.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
@@ -39,7 +40,6 @@ struct T5243D0Block {
     T524Node* next_1a90;          // +0x1A90 previous block
 };
 // 0x5243A0 — free every node block on the +0x00 chain.
-extern void __cdecl sub_5F90B0(void* p);                  // free
 MATCH_FUNC(0x5243A0)
 void C_cluster_524360::FreeBlocks_5243A0()
 {
@@ -47,7 +47,7 @@ void C_cluster_524360::FreeBlocks_5243A0()
     while (field_00) {
         T5243D0Block* b = (T5243D0Block*)field_00;
         field_00 = b->next_1a90;
-        sub_5F90B0(b);
+        free_5F90B0(b);
     }
 #endif
 }

@@ -1,12 +1,12 @@
 // C_vt61D4E4 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D4E4.hpp"
 #include "matched_mem.h"
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td40eac0 {
 public:
@@ -102,7 +102,7 @@ C_vt61D4E4* C_vt61D4E4::D_40EA00(int flags)
 {
     ((Td40eac0*)this)->Other_40eac0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -9,8 +9,6 @@
 
 extern float g_6611fc;                     // data file version
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 struct C_cluster_58F260_Rec {
     char* name_0;                 // +0x00

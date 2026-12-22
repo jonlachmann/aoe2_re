@@ -1,6 +1,7 @@
 // C_vt62B024 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62B024.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -9,14 +10,13 @@
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x595DD0)
 C_vt62B024* C_vt62B024::D_595DD0(int flags)
 {
     Dtor_595E20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x595DF0)
@@ -42,7 +42,7 @@ void C_vt62B024::Dtor_595E20()
     vtbl_0 = 0x62b024;
     while (field_8) {
         int next = ((S595E20Node*)field_8)->next_2c;
-        sub_5F90B0((void*)field_8);
+        free_5F90B0((void*)field_8);
         field_8 = next;
     }
     field_e = 0;
@@ -117,7 +117,6 @@ public:
 // &r->s20 temp: ebx/ebp swap fixed) and a new-tail local stored before the
 // link (`*t2 = 0; *tail = r; tail = t2;`, no named prev) fixed the last ecx/edx.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
 struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
 MATCH_FUNC(0x595C20)
@@ -134,7 +133,7 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     field_8 = 0;
     int* tail = &field_8;
     for (int i = 0; i < field_c; i++) {
-        S595FC0Rec* r = (S595FC0Rec*)sub_5F8FF0(1, 0x30);
+        S595FC0Rec* r = (S595FC0Rec*)calloc_5F8FF0(1, 0x30);
         sub_4BE980(fd, &r->start_0, 4);
         sub_4BE980(fd, &r->kind_4, 1);
         sub_4BE980(fd, &r->id_6, 2);

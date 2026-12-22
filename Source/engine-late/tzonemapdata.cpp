@@ -1,9 +1,9 @@
 // C_zonemap — terrain connectivity zones (0x5EB500..0x5EC754). The layout and
 // declarations live in the authoritative header.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_zonemap.hpp"
 
-extern void* __cdecl calloc_5F8FF0(int n, int size);
 
 // The ctor (0x5EB500) and dtor (0x5EB690) are defined through one-function
 // alias classes so match.py finds each by its own address suffix.

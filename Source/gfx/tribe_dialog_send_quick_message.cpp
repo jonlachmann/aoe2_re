@@ -1,6 +1,6 @@
 #include "C_vt61FEAC.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x44EE00 — constructor: screen base 0x4B0F30("Send Quick Message
@@ -61,7 +61,7 @@ TRIBE_Dialog_Send_Quick_Message* TRIBE_Dialog_Send_Quick_Message::D_44EF00(int f
 {
     ((Td44ef20*)this)->Other_44ef20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

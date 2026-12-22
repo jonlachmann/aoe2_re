@@ -8,6 +8,7 @@
 // whose ctor 0x5C3170 calls 0x5DE810 as its base init). Ctor body 0x5DE810,
 // deleting dtor 0x5DE830, slot 12 draw 0x5DED00 (inherited by 0x62C634).
 #include "sim/C_diam_map.hpp"
+#include "crt/crt_callees.hpp"
 #include "Function.hpp"
 #include "C_vt62CEE8.hpp"
 #ifndef MATCHED_NATIVE
@@ -15,8 +16,6 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5DE830 — scalar deleting destructor: dtor body 0x5C3200, then free.
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 
 // 0x62CEE8 minimap input slots 28..45 (mouse down/move/up over the diamond).
 #ifndef MATCHED_NATIVE
@@ -129,7 +128,7 @@ C_diam_map* C_diam_map::D_5DE830(int flags)
 {
     Init_5C3200();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

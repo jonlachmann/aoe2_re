@@ -1,4 +1,5 @@
 #include "ui/C_vt621200.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt620E50.hpp"
 #include "C_vt621028.hpp"
 #include "C_vt620F40.hpp"
@@ -17,7 +18,6 @@
 // S47A910: ui/C_vt620C7C.hpp
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 extern void sub_474AB0();
 
@@ -46,7 +46,7 @@ RGE_Master_Action_Object* RGE_Master_Action_Object::D_473CB0(int flags)
 {
     ((Td474250*)this)->Other_474250();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

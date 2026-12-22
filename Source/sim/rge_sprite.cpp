@@ -1,10 +1,10 @@
 #include "C_cluster_525610.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_cluster_51FB60.hpp"
 #include "game/C_vt61E15C.hpp"
 #include "crt/win32_imports.hpp"
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
-void* __cdecl sub_5F8FF0(int n, int size);            // calloc
 extern float g_6611fc;                                // data file version
 
 // 0x525010 — default constructor: empty record with sprite id `id`.
@@ -82,13 +82,13 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
         field_75 = 0;
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
-        data_38 = (T525Delta*)sub_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
         sub_4BE980(fd, data_38, count_36 * 16);
     } else {
         data_38 = 0;
     }
     if (field_40) {
-        ents_44 = (T525Ent*)sub_5F8FF0(count_60, 0x14);
+        ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
                 short k;
@@ -143,7 +143,7 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
     if (flag8)
         field_70 += 8;
     if (count_36 > 0) {
-        data_38 = (T525Delta*)sub_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
         for (short i = 0; i < count_36; i++) {
             fscanf_5FE1FC(f, " %hd %hd %hd %hd", &data_38[i].id_00, &data_38[i].x_08,
                 &data_38[i].y_0a, &data_38[i].frame_0c);
@@ -152,7 +152,7 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
         data_38 = 0;
     }
     if (field_40) {
-    ents_44 = (T525Ent*)sub_5F8FF0(count_60, 0x14);
+    ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
     for (short i = 0; i < count_60; i++) {
         for (int j = 0; j < 3; j++)
             ents_44[i].val[j] = -1;
@@ -180,7 +180,6 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
 
 // 0x5255B0 — destructor: free the loaded shape, the cue table and the
 // delta list.
-void __cdecl sub_5F90B0(char* p);                        // free
 class TSpriteRec_5255B0 : public RGE_Sprite {
 public:
     ~TSpriteRec_5255B0();
@@ -194,11 +193,11 @@ TSpriteRec_5255B0::~TSpriteRec_5255B0()
     }
     entry_1c = 0;
     if (ents_44) {
-        sub_5F90B0((char*)ents_44);
+        free_5F90B0((char*)ents_44);
         ents_44 = 0;
     }
     if (data_38) {
-        sub_5F90B0((char*)data_38);
+        free_5F90B0((char*)data_38);
         data_38 = 0;
     }
     table_18 = 0;
@@ -356,7 +355,6 @@ bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
 
 #ifndef MATCHED_NATIVE
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
-void __cdecl sub_5F90B0(char* p);                        // free
 void __cdecl sub_619860(int color);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_7407a4;
@@ -382,7 +380,7 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
         unsigned long t0 = timeGetTime();
         entry_1c = new TShape(name, field_10);
         g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
-        sub_5F90B0(name);
+        free_5F90B0(name);
     }
     field_24 = 0;
     int m = field_29;
@@ -530,7 +528,7 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
-            sub_5F90B0(name);
+            free_5F90B0(name);
         } else {
             return 0;
         }
@@ -556,7 +554,7 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
-            sub_5F90B0(name);
+            free_5F90B0(name);
         } else {
             return 0;
         }
@@ -746,7 +744,7 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
-            sub_5F90B0(name);
+            free_5F90B0(name);
         } else {
             return 0;
         }

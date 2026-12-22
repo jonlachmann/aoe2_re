@@ -5,30 +5,22 @@
 
 // ---- from Source/app/C_vt61D604.cpp
 #include "C_vt61D604.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
 
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
 typedef int (__cdecl* Fn5FD11E)(char* buf, char* fmt, void* args); // vsprintf
 typedef int (__cdecl* Fn5FD58E_3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn5FD58E_5)(void* f, const char* fmt, int a, char* b, char* c);
-extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
-extern "C" int __cdecl sub_5FD481(void* f);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4114F0 — AI module base teardown: reinstall the 0x61D608 vtable, close
 // the shared log file (0x662BE8) when this module opened it (+0x9C), clear
 // +0xA0 and reset the named subobject's vtable (0x411420).
-extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 
-extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
-extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
-extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
-extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
 typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
@@ -104,7 +96,7 @@ void AIModule::Dtor_4114F0()
 {
     this->vtbl_00 = (void*)0x61d608;
     if (this->field_9c != 0 && g_662BE8 != 0) {
-        sub_5FCD00(g_662BE8);
+        fclose_5FCD00(g_662BE8);
         g_662BE8 = 0;
     }
     this->field_a0 = 0;
@@ -116,7 +108,7 @@ void AIModule::SetName_411540(int player, char* name)
 {
     this->field_4c = player;
     if (name != 0)
-        sub_5FCB40(this->name_50, name, 0x3f);
+        strncpy_5FCB40(this->name_50, name, 0x3f);
     else
         strcpy(this->name_50, g_str_unknown_64D074);
 }
@@ -135,16 +127,16 @@ void AIModule::SetLog_4115A0(int a1)
     this->field_9c = a1;
     if (a1 != 0) {
         if (g_662BE8 == 0) {
-            g_662BE8 = sub_5FCE01(g_str_c_aoeai_txt_64D428, g_str_wa_64D438);
+            g_662BE8 = fopen_5FCE01(g_str_c_aoeai_txt_64D428, g_str_wa_64D438);
             int t;
-            sub_5FD3A5(&t);
-            char* s = sub_5FD16F(sub_5FD245(&t));
+            time_5FD3A5(&t);
+            char* s = asctime_5FD16F(localtime_5FD245(&t));
             ((FnLog411630_3)AIModule::Log_411630)(this, g_str_common_ai_history_file_start_64D404, s);
             ((FnLog411630_2)AIModule::Log_411630)(this, g_str_empty_662BE0);
         }
     } else {
         if (g_662BE8 != 0) {
-            sub_5FCD00(g_662BE8);
+            fclose_5FCD00(g_662BE8);
             g_662BE8 = 0;
         }
     }
@@ -159,12 +151,12 @@ void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
     {
         if (*(void**)0x662be8 != 0)
         {
-            sub_5FD11E(buf, fmt, (char*)&fmt + 4);
+            vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
             if (strlen(buf) != 0)
                 ((Fn5FD58E_5)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d444, m->field_4c, m->named_04.name_08, buf);
             else
                 ((Fn5FD58E_3)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d43c, m->field_4c);
-            sub_5FD481(*(void**)0x662be8);
+            fflush_5FD481(*(void**)0x662be8);
         }
     }
 #endif

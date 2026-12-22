@@ -1,4 +1,5 @@
 #include "C_vt62AAE0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62B5A0.hpp"   // TRIBE_Player fields past the RGE_Player's 0x102C
 
@@ -18,10 +19,8 @@ void sub_58A9A0();
 
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
-extern "C" int __cdecl sub_6000C0(const char* a, const char* b, unsigned int n);
 extern "C" int __cdecl sub_5FD067_atoi(const char* s);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
-extern "C" int __cdecl sub_5FEB15(const char* spec, void* fd);
 
 class S58AObj {
 public:
@@ -45,14 +44,13 @@ TRIBE_Command* TRIBE_Command::Init_58AA50(int a1, int a2)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x58AA70)
 TRIBE_Command* TRIBE_Command::D_58AA70(int flags)
 {
     M_58AA90();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -592,7 +590,6 @@ public:
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
 extern TChatLog* g_chat_log_664524;
-extern void __cdecl sub_5F90B0(void* p);
 
 // Packet views (kind byte at +0).
 struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0xC
@@ -1541,7 +1538,7 @@ void TRIBE_Command::Do120_58D160(unsigned char* c)
             if (cnt > 0 || (o->type_8->b30 > 0 && o->type_8->b200))
                 ok = 1;
             if (buf)
-                sub_5F90B0(buf);
+                free_5F90B0(buf);
             if (ok) {
                 o->f200 = PI(0xc);
                 o->f204 = PI(0x10);
@@ -1721,7 +1718,6 @@ void TRIBE_Command::Do128_58D8B0(unsigned char* c)
         o->owner_c->Unload_5A3E70(o);
 }
 
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 
 // 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
 // player's costs and flag the object (+0x220).
@@ -1730,7 +1726,7 @@ void TRIBE_Command::Send100_58D8D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
-    T62AAE0Cmd64* p = (T62AAE0Cmd64*)sub_5F8FF0(1, 0x10);
+    T62AAE0Cmd64* p = (T62AAE0Cmd64*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->b = b;
@@ -1746,7 +1742,6 @@ void TRIBE_Command::Send100_58D8D0(int player, int id, int a, int b)
     }
 }
 
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 
 // Outgoing packet views (kind byte at +0).
 struct T62AAE0XC65 {              // 0x65, 0x10 bytes
@@ -1816,7 +1811,7 @@ void TRIBE_Command::Send101_58D950(T62AAE0XObj* o, int a)
 {
     if (!o)
         return;
-    T62AAE0XC65* p = (T62AAE0XC65*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC65* p = (T62AAE0XC65*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->id = o->id_4;
@@ -1836,7 +1831,7 @@ void TRIBE_Command::Send101_58D9D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
-    T62AAE0XC65* p = (T62AAE0XC65*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC65* p = (T62AAE0XC65*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->b = b;
@@ -1859,7 +1854,7 @@ void TRIBE_Command::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, in
     if (!objs || n < 1)
         return;
     int size = n * 4 + 0x18;
-    T62AAE0XC66* p = (T62AAE0XC66*)sub_5F8FF0(1, size);
+    T62AAE0XC66* p = (T62AAE0XC66*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -1888,7 +1883,7 @@ void TRIBE_Command::Send102_58DB40(int player, int* ids, int count, int a4, int 
     if (!ids || count < 1)
         return;
     int size = count * 4 + 0x18;
-    T62AAE0Cmd66* p = (T62AAE0Cmd66*)sub_5F8FF0(1, size);
+    T62AAE0Cmd66* p = (T62AAE0Cmd66*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -1927,7 +1922,7 @@ void TRIBE_Command::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, 
     if (!objs || n < 1)
         return;
     int size = n * 4 + 0x10;
-    T62AAE0XC69* p = (T62AAE0XC69*)sub_5F8FF0(1, size);
+    T62AAE0XC69* p = (T62AAE0XC69*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -1972,7 +1967,7 @@ void TRIBE_Command::Send105_58DD40(int player, int* ids, int n, short a, int b, 
     if (!ids || n < 1)
         return;
     int size = n * 4 + 0x10;
-    T62AAE0XC69* p = (T62AAE0XC69*)sub_5F8FF0(1, size);
+    T62AAE0XC69* p = (T62AAE0XC69*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2012,7 +2007,7 @@ void TRIBE_Command::Send103Sub5_58DE30(short a, unsigned char b)
 {
     if (world_4x->f198)
         return;
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->f8 = 0;
@@ -2029,7 +2024,7 @@ void TRIBE_Command::SendStance_58DE90(short a, short b, short c)
 {
     if (world_4x->f198)
         return;
-    T62AAE0XC67F* p = (T62AAE0XC67F*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67F* p = (T62AAE0XC67F*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->a = a;
@@ -2045,7 +2040,7 @@ void TRIBE_Command::SendStance_58DE90(short a, short b, short c)
 MATCH_FUNC(0x58DF00)
 void TRIBE_Command::Send103Sub9_58DF00(short a, unsigned char b)
 {
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->a = a;
@@ -2061,7 +2056,7 @@ void TRIBE_Command::Send103Sub9_58DF00(short a, unsigned char b)
 MATCH_FUNC(0x58DF50)
 void TRIBE_Command::SendSpeed_58DF50(int a)
 {
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->f8 = a;
@@ -2074,7 +2069,7 @@ void TRIBE_Command::SendSpeed_58DF50(int a)
 MATCH_FUNC(0x58DF90)
 void TRIBE_Command::Send103Sub4_58DF90(short a)
 {
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->a = a;
@@ -2088,7 +2083,7 @@ void TRIBE_Command::Send103Sub4_58DF90(short a)
 MATCH_FUNC(0x58DFD0)
 void TRIBE_Command::Send103Sub10_58DFD0(short a)
 {
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->kind = 0x67;
@@ -2106,7 +2101,7 @@ void TRIBE_Command::Send103Sub10_58DFD0(short a)
 MATCH_FUNC(0x58E030)
 void TRIBE_Command::SendAISettings_58E030(short a, unsigned char b, short c)
 {
-    T62AAE0Cmd67* p = (T62AAE0Cmd67*)sub_5F8FF0(1, 0x10);
+    T62AAE0Cmd67* p = (T62AAE0Cmd67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->kind = 0x67;
@@ -2121,7 +2116,7 @@ void TRIBE_Command::SendAISettings_58E030(short a, unsigned char b, short c)
 MATCH_FUNC(0x58E080)
 void TRIBE_Command::Send106_58E080(T62AAE0XObj* o)
 {
-    T62AAE0XC6A* p = (T62AAE0XC6A*)sub_5F8FF0(1, 0xc);
+    T62AAE0XC6A* p = (T62AAE0XC6A*)calloc_5F8FF0(1, 0xc);
     if (!p)
         return;
     p->kind = 0x6a;
@@ -2137,7 +2132,7 @@ void TRIBE_Command::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
     if (!objs || n < 1)
         return;
     int size = n * 4 + 0xc;
-    T62AAE0XC6B* p = (T62AAE0XC6B*)sub_5F8FF0(1, size);
+    T62AAE0XC6B* p = (T62AAE0XC6B*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2158,7 +2153,7 @@ void TRIBE_Command::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 MATCH_FUNC(0x58E1A0)
 void TRIBE_Command::Send103Sub6_58E1A0(short a, short b)
 {
-    T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
+    T62AAE0XC67* p = (T62AAE0XC67*)calloc_5F8FF0(1, 0x10);
     if (!p)
         return;
     p->a = a;
@@ -2180,7 +2175,7 @@ struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
 MATCH_FUNC(0x58E1E0)
 void TRIBE_Command::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 {
-    T62AAE0XC6C* p = (T62AAE0XC6C*)sub_5F8FF0(1, 0xc);
+    T62AAE0XC6C* p = (T62AAE0XC6C*)calloc_5F8FF0(1, 0xc);
     p->a = a;
     p->b = b;
     p->c = c;
@@ -2197,7 +2192,7 @@ void TRIBE_Command::Send109_58E230(T62AAE0XObj** objs, short n, int a)
     if (!objs || n < 1)
         return;
     int size = n * 4 + 8;
-    T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, size);
+    T62AAE0XC6D* p = (T62AAE0XC6D*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2217,7 +2212,7 @@ void TRIBE_Command::Send109_58E230(T62AAE0XObj** objs, short n, int a)
 MATCH_FUNC(0x58E2E0)
 void TRIBE_Command::Send109_58E2E0(int a, int player, int b)
 {
-    T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, 0xc);
+    T62AAE0XC6D* p = (T62AAE0XC6D*)calloc_5F8FF0(1, 0xc);
     int* dst = p->ids;
     if (!p || !dst)
         return;
@@ -2235,7 +2230,7 @@ void TRIBE_Command::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
     int size = n * 4 + 8;
     if (!objs || n < 1)
         return;
-    T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, size);
+    T62AAE0XC6D* p = (T62AAE0XC6D*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2258,7 +2253,7 @@ void TRIBE_Command::Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, 
     int size = n * 4 + 0xc;
     if (!objs || n < 1)
         return;
-    T62AAE0XC74* p = (T62AAE0XC74*)sub_5F8FF0(1, size);
+    T62AAE0XC74* p = (T62AAE0XC74*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2294,7 +2289,7 @@ void TRIBE_Command::SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, ch
     int size = n * 4 + 0x18;
     if (!objs || n < 1)
         return;
-    T62AAE0XC75* p = (T62AAE0XC75*)sub_5F8FF0(1, size);
+    T62AAE0XC75* p = (T62AAE0XC75*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2325,7 +2320,7 @@ struct T62AAE0XC77 {              // 0x77, 0x0C bytes
 MATCH_FUNC(0x58E590)
 void TRIBE_Command::M_58E590(T62AAE0XObj* o, short a, short b)
 {
-    T62AAE0XC77* p = (T62AAE0XC77*)sub_5F8FF0(1, 0xc);
+    T62AAE0XC77* p = (T62AAE0XC77*)calloc_5F8FF0(1, 0xc);
     if (!p)
         return;
     p->kind = 0x77;
@@ -2351,7 +2346,7 @@ void TRIBE_Command::Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, ch
     if (!objs || n < 1)
         return;
     int size = n * 4 + 0x14;
-    T62AAE0XC6F* p = (T62AAE0XC6F*)sub_5F8FF0(1, size);
+    T62AAE0XC6F* p = (T62AAE0XC6F*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2378,7 +2373,7 @@ struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
 MATCH_FUNC(0x58E6A0)
 void TRIBE_Command::Send114_58E6A0(int id)
 {
-    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    T62AAE0XC72* p = (T62AAE0XC72*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x72;
@@ -2394,7 +2389,7 @@ void TRIBE_Command::Send114_58E6A0(int id)
 MATCH_FUNC(0x58E700)
 void TRIBE_Command::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
-    T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
+    T62AAE0XCmd73* p = (T62AAE0XCmd73*)calloc_5F8FF0(1, 0x20);
     if (!p)
         return;
     p->x = x;
@@ -2431,7 +2426,7 @@ void TRIBE_Command::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, i
     int size = n * 4 + 0x14;
     if (!objs || n < 1)
         return;
-    T62AAE0XC78* p = (T62AAE0XC78*)sub_5F8FF0(1, size);
+    T62AAE0XC78* p = (T62AAE0XC78*)calloc_5F8FF0(1, size);
     int* dst = p->ids;
     if (!p)
         return;
@@ -2458,7 +2453,7 @@ void TRIBE_Command::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, i
 MATCH_FUNC(0x58E8B0)
 void TRIBE_Command::Send121_58E8B0(int id)
 {
-    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    T62AAE0XC72* p = (T62AAE0XC72*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x79;
@@ -2478,7 +2473,7 @@ struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
 MATCH_FUNC(0x58E910)
 void TRIBE_Command::Send122_58E910(unsigned char a, unsigned char b, int c)
 {
-    T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
+    T62AAE0XC7A* p = (T62AAE0XC7A*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->a = a;
@@ -2492,7 +2487,7 @@ void TRIBE_Command::Send122_58E910(unsigned char a, unsigned char b, int c)
 MATCH_FUNC(0x58E950)
 void TRIBE_Command::Send123_58E950(unsigned char a, unsigned char b, int c)
 {
-    T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
+    T62AAE0XC7A* p = (T62AAE0XC7A*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->a = a;
@@ -2508,7 +2503,7 @@ void TRIBE_Command::M_58E990(T62AAE0XObj* o)
 {
     if (!o)
         return;
-    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    T62AAE0XC72* p = (T62AAE0XC72*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x7e;
@@ -2528,7 +2523,7 @@ void TRIBE_Command::Send127_58E9D0(T62AAE0XObj* o, char c)
 {
     if (!o)
         return;
-    T62AAE0XC7F* p = (T62AAE0XC7F*)sub_5F8FF0(1, 0xc);
+    T62AAE0XC7F* p = (T62AAE0XC7F*)calloc_5F8FF0(1, 0xc);
     if (!p)
         return;
     p->kind = 0x7f;
@@ -2543,7 +2538,7 @@ void TRIBE_Command::Send128_58EA20(T62AAE0XObj* o)
 {
     if (!o)
         return;
-    T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
+    T62AAE0XC72* p = (T62AAE0XC72*)calloc_5F8FF0(1, 8);
     if (!p)
         return;
     p->kind = 0x80;

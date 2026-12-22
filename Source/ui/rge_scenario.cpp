@@ -7,11 +7,11 @@
 // 3-slot table): slot 0 0x407B80, slot 1 is the deleting dtor 0x4CD5A0 (dtor
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt623E5C.hpp"
 #include "matched_mem.h"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x4CD4D0 — constructor: literal vtable 0x623E5C, owner a1 at +0x08, a new
@@ -52,7 +52,6 @@ public:
 // local view kept: constructor (match.py needs the address in the class name).
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 class T4CD5C0Sub {
 public:
     T4CD5C0Sub(int fd, int owner);    // 0x595C20
@@ -112,7 +111,6 @@ public:
 // names, then per slot clear the counters, the row name byte, allocate three
 // 0xE0-byte names (0xFAF, 0xFAE, 0x65407C) and mark the slot enabled.
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern void* __cdecl sub_5F8F60(int n);
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -126,10 +124,6 @@ extern void* __cdecl sub_5F8F60(int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int sub_5FCE14(char* dst, const char* fmt, ...);
 extern "C" int __cdecl sub_5FDCD4(char* path, int flags);
-extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern "C" int __cdecl sub_5FDFA4(int fh);
-extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern "C" int __cdecl sub_5FDA2B(int fh);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #endif
 
@@ -154,8 +148,6 @@ extern int __cdecl sub_5FCE14_sdd(char* dst, char* fmt, char* a3, int a4);    //
 extern int __cdecl sub_5FCE14_sss(char* dst, char* fmt, char* a3, char* a4);  // sprintf
 extern int __cdecl sub_5FCE14_ss(char* dst, char* fmt, char* a3);             // sprintf
 extern int __cdecl sub_5FDCD4(char* name, int flags, int mode);               // _open
-extern int __cdecl sub_5FE04F(int fd, void* buf, int n);                      // _write
-extern int __cdecl sub_5FDA2B(int fd);                                        // _close
 #pragma intrinsic(strcpy)
 static inline char* AiFileBody_4CE6E0(S4CGetBulk* self, int index, int build_list)
 {
@@ -171,8 +163,8 @@ static inline char* AiFileBody_4CE6E0(S4CGetBulk* self, int index, int build_lis
             sub_5FCE14_sdd(self->path_107c, "%stemp_buildlist%d.tmp", dir, index);
             int fd = sub_5FDCD4(self->path_107c, 0x8301, 0x180);
             if (fd != -1) {
-                sub_5FE04F(fd, self->str_13ec[index], self->len_14ac[index]);
-                sub_5FDA2B(fd);
+                write_5FE04F(fd, self->str_13ec[index], self->len_14ac[index]);
+                close_5FDA2B(fd);
                 return self->path_107c;
             }
         }
@@ -204,8 +196,8 @@ static inline char* CityFileBody_4CE8D0(S4CGetBulk* self, int index, int build_l
             sub_5FCE14_sdd(self->path_115c, "%stemp_CityPlan%d.tmp", dir, index);
             int fd = sub_5FDCD4(self->path_115c, 0x8301, 0x180);
             if (fd != -1) {
-                sub_5FE04F(fd, self->str_142c[index], self->len_14ec[index]);
-                sub_5FDA2B(fd);
+                write_5FE04F(fd, self->str_142c[index], self->len_14ec[index]);
+                close_5FDA2B(fd);
                 return self->path_115c;
             }
         }
@@ -238,8 +230,8 @@ static inline char* RulesFileBody_4CEAF0(S4CGetBulk* self, int index, int build_
             sub_5FCE14_sdd(self->path_123c, "%stemp_AiRules%d.tmp", dir, index);
             int fd = sub_5FDCD4(self->path_123c, 0x8301, 0x180);
             if (fd != -1) {
-                sub_5FE04F(fd, self->str_146c[index], self->len_152c[index]);
-                sub_5FDA2B(fd);
+                write_5FE04F(fd, self->str_146c[index], self->len_152c[index]);
+                close_5FDA2B(fd);
                 return self->path_123c;
             }
         }
@@ -259,7 +251,6 @@ extern float g_623e70;
 // 0x4CF740 — replace owned string `which` (0..4 = +0x1054..+0x1064) with a
 // calloc'd copy of s (null for a null/empty s); the copy is freed again for
 // an unknown index. Index 2 keeps the original's inverted free test.
-void* sub_5F8FF0(unsigned int n, int size);   // calloc
 
 // 0x4CFB70 — write the list to the file named at +0x00: the count, then per
 // record its id, its 0x104-byte name and the object's own save (slot 2).
@@ -310,7 +301,7 @@ RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
 {
     (this)->Dtor_4CE010();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -374,7 +365,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
     sub_4BE980(fd, &len, 2);
     if (len > 0)
     {
-        p_1054 = (char*)sub_5F8FF0(len, 1);
+        p_1054 = (char*)calloc_5F8FF0(len, 1);
         sub_4BE980(fd, p_1054, len);
         p_1054[len - 1] = 0;
     }
@@ -385,7 +376,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         sub_4BE980(fd, &len, 2);
         if (len > 0)
         {
-            p_1058 = (char*)sub_5F8FF0(len, 1);
+            p_1058 = (char*)calloc_5F8FF0(len, 1);
             sub_4BE980(fd, p_1058, len);
             p_1058[len - 1] = 0;
         }
@@ -394,7 +385,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         sub_4BE980(fd, &len, 2);
         if (len > 0)
         {
-            p_105c = (char*)sub_5F8FF0(len, 1);
+            p_105c = (char*)calloc_5F8FF0(len, 1);
             sub_4BE980(fd, p_105c, len);
             p_105c[len - 1] = 0;
         }
@@ -403,7 +394,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         sub_4BE980(fd, &len, 2);
         if (len > 0)
         {
-            p_1060 = (char*)sub_5F8FF0(len, 1);
+            p_1060 = (char*)calloc_5F8FF0(len, 1);
             sub_4BE980(fd, p_1060, len);
             p_1060[len - 1] = 0;
         }
@@ -412,7 +403,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         sub_4BE980(fd, &len, 2);
         if (len > 0)
         {
-            p_1064 = (char*)sub_5F8FF0(len, 1);
+            p_1064 = (char*)calloc_5F8FF0(len, 1);
             sub_4BE980(fd, p_1064, len);
         }
         else
@@ -495,17 +486,17 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         {
             if (a_14ac[i] > 0)
             {
-                a_13ec[i] = (char*)sub_5F8FF0(a_14ac[i], 1);
+                a_13ec[i] = (char*)calloc_5F8FF0(a_14ac[i], 1);
                 sub_4BE980(fd, a_13ec[i], a_14ac[i]);
             }
             if (a_14ec[i] > 0)
             {
-                a_142c[i] = (char*)sub_5F8FF0(a_14ec[i], 1);
+                a_142c[i] = (char*)calloc_5F8FF0(a_14ec[i], 1);
                 sub_4BE980(fd, a_142c[i], a_14ec[i]);
             }
             if (a_152c[i] > 0)
             {
-                a_146c[i] = (char*)sub_5F8FF0(a_152c[i], 1);
+                a_146c[i] = (char*)calloc_5F8FF0(a_152c[i], 1);
                 sub_4BE980(fd, a_146c[i], a_152c[i]);
             }
         }
@@ -584,32 +575,32 @@ void RGE_Scenario::Dtor_4CE010()
         sub_04 = 0;
     }
     if (str_1054)
-        sub_5F90B0(str_1054);
+        free_5F90B0(str_1054);
     if (str_1058)
-        sub_5F90B0(str_1058);
+        free_5F90B0(str_1058);
     if (str_105c)
-        sub_5F90B0(str_105c);
+        free_5F90B0(str_105c);
     if (str_1060)
-        sub_5F90B0(str_1060);
+        free_5F90B0(str_1060);
     if (str_1064)
-        sub_5F90B0(str_1064);
-    sub_5F90B0(str_1050);
+        free_5F90B0(str_1064);
+    free_5F90B0(str_1050);
     T623E5C19F0* o = obj_19f0;
     if (o) {
         o->Dtor_4A9CA0();
-        sub_5F90B0(o);
+        free_5F90B0(o);
         obj_19f0 = 0;
     }
     for (int i = 0; i < 16; i++) {
-        sub_5F90B0(str_131c[i]);
-        sub_5F90B0(str_135c[i]);
-        sub_5F90B0(str_139c[i]);
+        free_5F90B0(str_131c[i]);
+        free_5F90B0(str_135c[i]);
+        free_5F90B0(str_139c[i]);
         if (str_13ec[i])
-            sub_5F90B0(str_13ec[i]);
+            free_5F90B0(str_13ec[i]);
         if (str_142c[i])
-            sub_5F90B0(str_142c[i]);
+            free_5F90B0(str_142c[i]);
         if (str_146c[i])
-            sub_5F90B0(str_146c[i]);
+            free_5F90B0(str_146c[i]);
     }
 }
 #pragma intrinsic(strcpy)
@@ -629,7 +620,7 @@ void RGE_Scenario::Reset_4CE130()
     str_105c = 0;
     str_1060 = 0;
     str_1064 = 0;
-    str_1050 = (char*)sub_5F8F60(0xe0);
+    str_1050 = (char*)new_5F8F60(0xe0);
     memset(str_1050, 0, 0xe0);
     strcpy(str_156c, str1);
     strcpy(str_164c, str1);
@@ -642,13 +633,13 @@ void RGE_Scenario::Reset_4CE130()
         a_1970[i] = 0;
         a_19b0[i] = 0;
         rows_0d[i][0] = 0;
-        str_131c[i] = (char*)sub_5F8F60(0xe0);
+        str_131c[i] = (char*)new_5F8F60(0xe0);
         memset(str_131c[i], 0, 0xe0);
         strcpy(str_131c[i], str2);
-        str_135c[i] = (char*)sub_5F8F60(0xe0);
+        str_135c[i] = (char*)new_5F8F60(0xe0);
         memset(str_135c[i], 0, 0xe0);
         strcpy(str_135c[i], str1);
-        str_139c[i] = (char*)sub_5F8F60(0xe0);
+        str_139c[i] = (char*)new_5F8F60(0xe0);
         memset(str_139c[i], 0, 0xe0);
         strcpy(str_139c[i], (char*)0x65407c);
         b_13dc[i] = 1;
@@ -1116,42 +1107,42 @@ void RGE_Scenario::Save_4CEDF0(int fd)
             sub_5FCE14(path, "%s%s.ai", g_game_6645c4->progInfo_24->dir_156c, str_131c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
-                sub_5FDFB5(fh, 0, 2);
-                len_14ac[i] = sub_5FDFA4(fh);
+                lseek_5FDFB5(fh, 0, 2);
+                len_14ac[i] = tell_5FDFA4(fh);
                 if (str_13ec[i])
-                    sub_5F90B0(str_13ec[i]);
-                str_13ec[i] = (char*)sub_5F8FF0(len_14ac[i], 1);
-                sub_5FDFB5(fh, 0, 0);
-                sub_5FDADE(fh, str_13ec[i], len_14ac[i]);
-                sub_5FDA2B(fh);
+                    free_5F90B0(str_13ec[i]);
+                str_13ec[i] = (char*)calloc_5F8FF0(len_14ac[i], 1);
+                lseek_5FDFB5(fh, 0, 0);
+                read_5FDADE(fh, str_13ec[i], len_14ac[i]);
+                close_5FDA2B(fh);
             }
         }
         if (str_135c[i]) {
             sub_5FCE14(path, "%s%s.cty", g_game_6645c4->progInfo_24->dir_156c, str_135c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
-                sub_5FDFB5(fh, 0, 2);
-                len_14ec[i] = sub_5FDFA4(fh);
+                lseek_5FDFB5(fh, 0, 2);
+                len_14ec[i] = tell_5FDFA4(fh);
                 if (str_142c[i])
-                    sub_5F90B0(str_142c[i]);
-                str_142c[i] = (char*)sub_5F8FF0(len_14ec[i], 1);
-                sub_5FDFB5(fh, 0, 0);
-                sub_5FDADE(fh, str_142c[i], len_14ec[i]);
-                sub_5FDA2B(fh);
+                    free_5F90B0(str_142c[i]);
+                str_142c[i] = (char*)calloc_5F8FF0(len_14ec[i], 1);
+                lseek_5FDFB5(fh, 0, 0);
+                read_5FDADE(fh, str_142c[i], len_14ec[i]);
+                close_5FDA2B(fh);
             }
         }
         if (str_139c[i]) {
             sub_5FCE14(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, str_139c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
-                sub_5FDFB5(fh, 0, 2);
-                len_152c[i] = sub_5FDFA4(fh);
+                lseek_5FDFB5(fh, 0, 2);
+                len_152c[i] = tell_5FDFA4(fh);
                 if (str_146c[i])
-                    sub_5F90B0(str_146c[i]);
-                str_146c[i] = (char*)sub_5F8FF0(len_152c[i], 1);
-                sub_5FDFB5(fh, 0, 0);
-                sub_5FDADE(fh, str_146c[i], len_152c[i]);
-                sub_5FDA2B(fh);
+                    free_5F90B0(str_146c[i]);
+                str_146c[i] = (char*)calloc_5F8FF0(len_152c[i], 1);
+                lseek_5FDFB5(fh, 0, 0);
+                read_5FDADE(fh, str_146c[i], len_152c[i]);
+                close_5FDA2B(fh);
             }
         }
         sub_4BEBD0(fd, &len_14ac[i], 4);
@@ -1235,39 +1226,39 @@ void S4CGetBulk::SetStr_4CF740(char* s, int which)
     else
         n = strlen(s) + 1;
     if (n > 0)
-        copy = (char*)sub_5F8FF0(n, 1);
+        copy = (char*)calloc_5F8FF0(n, 1);
     else
         copy = 0;
     memcpy(copy, s, n);
     switch (which) {
     case 0:
         if (str_1054)
-            sub_5F90B0(str_1054);
+            free_5F90B0(str_1054);
         str_1054 = copy;
         return;
     case 1:
         if (str_1058)
-            sub_5F90B0(str_1058);
+            free_5F90B0(str_1058);
         str_1058 = copy;
         return;
     case 2:
         if (!str_105c)
-            sub_5F90B0(str_105c);
+            free_5F90B0(str_105c);
         str_105c = copy;
         return;
     case 3:
         if (str_1060)
-            sub_5F90B0(str_1060);
+            free_5F90B0(str_1060);
         str_1060 = copy;
         return;
     case 4:
         if (str_1064)
-            sub_5F90B0(str_1064);
+            free_5F90B0(str_1064);
         str_1064 = copy;
         return;
     }
     if (copy)
-        sub_5F90B0(copy);
+        free_5F90B0(copy);
 }
 #pragma function(memcpy)
 #pragma intrinsic(memcpy)
@@ -1401,7 +1392,7 @@ void S4CGetBulk::Close_4CFB00()
             if (recs_108[i].obj_04)
                 recs_108[i].obj_04->Delete(1);
         }
-        sub_5F90B0(recs_108);
+        free_5F90B0(recs_108);
         recs_108 = 0;
         field_104 = 0;
     }

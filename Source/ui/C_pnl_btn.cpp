@@ -1,11 +1,11 @@
 #include "C_pnl_btn.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt621F6C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
 extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 extern short (__stdcall *g_61C2C0)(int a1);
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 
 #include "types/ui/C_cluster_4B2C20.h"
@@ -14,7 +14,7 @@ TButtonPanel* TButtonPanel::D_4AF250(int flags)
 {
     Destroy_4AF270();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4AF930)
@@ -60,18 +60,18 @@ void TButtonPanel::Destroy_4AF270()
     {
         if (text1_1a4[i] != 0)
         {
-            sub_5F90B0(text1_1a4[i]);
+            free_5F90B0(text1_1a4[i]);
             text1_1a4[i] = 0;
         }
         if (text2_1c8[i] != 0)
         {
-            sub_5F90B0(text2_1c8[i]);
+            free_5F90B0(text2_1c8[i]);
             text2_1c8[i] = 0;
         }
     }
     if (radioGroup_208 != 0)
     {
-        sub_5F90B0(radioGroup_208);
+        free_5F90B0(radioGroup_208);
         radioGroup_208 = 0;
     }
     ((T4A03B0*)this)->Other_4A03B0();
@@ -345,7 +345,6 @@ extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 // 0x4AF620 — replace the two per-state text-line pointers for one index:
 // release the old +0x1A4/+0x1C8 entries, allocate and copy each non-empty new
 // string through 0x5F8FF0(count,1), then redraw through slot 8.
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
 #include <string.h>
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
@@ -354,18 +353,18 @@ void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
 {
     if (text1_1a4[index] != 0)
     {
-        sub_5F90B0(text1_1a4[index]);
+        free_5F90B0(text1_1a4[index]);
         text1_1a4[index] = 0;
     }
     if (text2_1c8[index] != 0)
     {
-        sub_5F90B0(text2_1c8[index]);
+        free_5F90B0(text2_1c8[index]);
         text2_1c8[index] = 0;
     }
     if (a2 != 0 && *a2 != 0)
     {
         int len = strlen(a2) + 1;
-        char* p = (char*)sub_5F8FF0(len, 1);
+        char* p = (char*)calloc_5F8FF0(len, 1);
         text1_1a4[index] = p;
         if (p != 0)
         {
@@ -373,7 +372,7 @@ void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
             if (a3 != 0 && *a3 != 0)
             {
                 int len2 = strlen(a3) + 1;
-                char* p2 = (char*)sub_5F8FF0(len2, 1);
+                char* p2 = (char*)calloc_5F8FF0(len2, 1);
                 text2_1c8[index] = p2;
                 if (p2 != 0)
                     strcpy(p2, a3);

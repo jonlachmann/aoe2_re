@@ -9,6 +9,7 @@
 // are its own. The diamond is described by a per-screen-row span table
 // (+0x12c) and per-diagonal line parameters (+0x130).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_diam_map_rge.hpp"
 #include "ui/C_vt621F6C.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -128,8 +129,6 @@ public:
     ~DiamMapBmp();
     int Pitch_4A9F20();
 };
-extern void __cdecl free_5F90B0(void* p);
-extern void* __cdecl calloc_5F8FF0(int n, int size);
 
 #ifndef MATCHED_NATIVE
 // 0x443A70 — destructor body: release the offscreen image (0x444210), free

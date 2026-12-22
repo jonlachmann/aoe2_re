@@ -8,6 +8,7 @@
 //    is why both classes share this file.
 // VC6-only views; the unit at +0x04 is the authoritative RGE_Action_Object.
 #include "C_vt62A544.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt629EF4.hpp"
 #include "C_cluster_411D20.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -41,7 +42,6 @@ struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 #include "ui/C_vt621200.hpp"   // folded: T629EF4Type
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
 struct T629EF4Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
-extern "C" int __cdecl rand_5FCA45();
 
 // 0x5845D0 — slot 53 (notify): 0x1F4 with no count re-arms the timer and
 // returns 4; otherwise records the caller, flags the unit (slot +0x108) and
@@ -243,7 +243,6 @@ public:
     char pad_134[0x21d - 0x134];
     char f21d;                       // +0x21D
 };
-extern "C" int __cdecl rand_5FCA45();
 extern int g_6642E0;
 
 extern int __cdecl IsClass_583F60(char* p);

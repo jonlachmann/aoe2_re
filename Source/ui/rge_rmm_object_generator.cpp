@@ -6,12 +6,12 @@
 // RGE_RMM_Object_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "ui/C_vt623920.hpp"
 #include "ui/C_cluster_4C5170.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 extern float g_61c584;   // 0.0f barrier constant
 
 // 0x4C3A50 — vtable-0x623920 constructor. Shadow base carries the proven
@@ -97,7 +97,6 @@ public:
 
 // ---- 0x4C41A0..0x4C4700 placement passes ----
 extern float g_61c588;   // 0.5f
-extern int __cdecl rand_5FCA45();
 struct S4C4Costs { float v[0x20]; };
 class S4C4Zones {
 public:
@@ -402,7 +401,7 @@ RGE_RMM_Object_Generator* RGE_RMM_Object_Generator::D_4C3B40(int flags)
 {
     ((Td4c3b60*)this)->Other_4c3b60();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #pragma intrinsic(memcpy)
@@ -415,7 +414,7 @@ C_vt623920_4C3B60::~C_vt623920_4C3B60()
     if (obj != 0)
     {
         obj->D_4872F0();
-        sub_5F90B0(obj);
+        free_5F90B0(obj);
     }
     if (array_1c48 != 0)
     {
@@ -425,13 +424,13 @@ C_vt623920_4C3B60::~C_vt623920_4C3B60()
             while (p != 0)
             {
                 S4C3OwnerNode* next = p->next_18;
-                sub_5F90B0(p);
+                free_5F90B0(p);
                 array_1c48->items[i].node = next;
                 p = array_1c48->items[i].node;
             }
         }
         S4C3OwnerArray* arr = array_1c48;
-        sub_5F90B0(arr);
+        free_5F90B0(arr);
     }
 }
 #pragma intrinsic(memcpy)

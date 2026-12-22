@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_vt6290C4.cpp
 // TRIBE_Action_Make_Tech — see C_vt6290C4.hpp.
 #include "C_vt6290C4.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6290C4, code 0x67; reads the tech id (+0x40) and +0x44.
@@ -28,7 +29,6 @@ public:
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td54ac20 {
 public:
     void Other_54ac20();
@@ -73,7 +73,7 @@ TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
 {
     ((Td54ac20*)this)->Other_54ac20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

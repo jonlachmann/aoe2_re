@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62B308.cpp
 #include "C_vt62B308.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "ui/C_cluster_4ACA10.hpp"
@@ -34,7 +35,6 @@ public:
 #endif
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x599570 — constructor (8 args): map base 0x47B840 without a2, then
 // vtable 0x62B308.
@@ -73,8 +73,6 @@ public:
 };
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(int seed);
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
 #endif
@@ -132,7 +130,6 @@ struct S599FD0Item {
 // inner loops (48), `b < v2 + 2` bound (35), address-taken v2 via a pointer local
 // (VC6 still hoists): no change. The original keeps v1/v2 in frame slots and
 // recomputes v2-1 per pass, as if LICM did not run on this loop.
-extern int __cdecl rand_5FCA45();
 struct S59A0PlayerVT {
 #define S59AVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
     S59AVT4(0) S59AVT4(4) S59AVT4(8) S59AVT4(12) S59AVT4(16)
@@ -439,7 +436,7 @@ TRIBE_Map* TRIBE_Map::D_599550(int flags)
 {
     Init_5995B0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

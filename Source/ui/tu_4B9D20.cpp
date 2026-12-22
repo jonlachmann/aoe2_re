@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6230B0.cpp
 #include "C_vt6230B0.hpp"
+#include "crt/crt_callees.hpp"
 
 // Callee identities for the rectangle layout: the origin setter is the matched
 // 4A0630 on the screen-options base, and the rectangle fixup is the matched
@@ -12,7 +13,6 @@
 #include "ui/C_pnl_pic.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4B9F60 — tail-call forwarder to 0x4B9600.
 extern void sub_4B9600();
@@ -96,7 +96,7 @@ C_vt6230B0* C_vt6230B0::D_4B9D50(int flags)
 {
     ((Td4b9d70*)this)->Other_4b9d70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -144,7 +144,7 @@ C_vt6231A4* C_vt6231A4::D_4B9E40(int flags)
 {
     (this)->Dtor_4B9E60();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_cluster_473C10.cpp
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
@@ -28,8 +29,6 @@ typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*,
                                      float*, float*, float*, short*, float*, float*);
 typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
@@ -332,7 +331,7 @@ RGE_Master_Combat_Object* RGE_Master_Combat_Object::D_474D70(int flags)
 {
     Dtor_475980();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -514,14 +513,14 @@ int RGE_Master_Combat_Object::Copy_474F00(RGE_Master_Combat_Object* src)
     base_armor_120 = src->base_armor_120;
     attack_count_128 = src->attack_count_128;
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
         memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     armor_count_122 = src->armor_count_122;
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
         memcpy(armors_124, src->armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
@@ -595,14 +594,14 @@ int RGE_Master_Combat_Object::Load_4750D0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &base_armor_120, 1);
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
         sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
         sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
@@ -724,14 +723,14 @@ int RGE_Master_Combat_Object::Read_475450(void* f, int a2, int a3, int a4)
                                 &blast_width_138, &reload_time_140, &projectile_144, &accuracy_146, &c148, &c14a, &weapon_offset_x_14c, &weapon_offset_y_150, &weapon_offset_z_154,
                                 &c13c, &min_range_158, &accuracy_dispersion_168);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
         for (i = 0; i < armor_count_122; i++)
             ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &armors_124[i].cls, &armors_124[i].amount);
     } else {
         armors_124 = 0;
     }
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
         for (i = 0; i < attack_count_128; i++)
             ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &attacks_12c[i].cls, &attacks_12c[i].amount);
     } else {
@@ -844,14 +843,14 @@ int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, int a3, int a4)
     sub_4BE980(fd, &base_armor_120, 1);
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
         sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
         sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
@@ -908,11 +907,11 @@ void RGE_Master_Combat_Object::Dtor_475980()
 {
     *(int*)this = 0x620e50;
     if (attacks_12c) {
-        sub_5F90B0(attacks_12c);
+        free_5F90B0(attacks_12c);
         attacks_12c = 0;
     }
     if (armors_124) {
-        sub_5F90B0(armors_124);
+        free_5F90B0(armors_124);
         armors_124 = 0;
     }
     ((TMasterDtorCalls*)this)->Dtor40_474250();
@@ -1025,18 +1024,18 @@ void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
     base_armor_120 = src->base_armor_120;
     attack_count_128 = src->attack_count_128;
     if (attacks_12c)
-        sub_5F90B0(attacks_12c);
+        free_5F90B0(attacks_12c);
     if (attack_count_128 > 0) {
-        attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
+        attacks_12c = (TMasterAttack*)calloc_5F8FF0(attack_count_128, 4);
         memcpy(attacks_12c, src->attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     armor_count_122 = src->armor_count_122;
     if (armors_124)
-        sub_5F90B0(armors_124);
+        free_5F90B0(armors_124);
     if (armor_count_122 > 0) {
-        armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
+        armors_124 = (TMasterAttack*)calloc_5F8FF0(armor_count_122, 4);
         memcpy(armors_124, src->armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;

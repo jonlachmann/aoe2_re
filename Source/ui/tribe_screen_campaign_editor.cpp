@@ -1,11 +1,10 @@
 #include "C_vt6242DC.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_pnl_edit.hpp"
 #include <string.h>
 
-extern "C" void __cdecl sub_5F90B0(void* p);                // free
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern void __cdecl sub_499BC0(char** dst, char* a, char* b);  // *dst = a + b (new string)
 extern void __cdecl sub_499C40(char** dst, char* s);           // *dst = strdup(s)
 
@@ -163,11 +162,6 @@ struct T6242DCFind {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T6242DCFind* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T6242DCFind* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
-extern "C" char* __cdecl sub_608925(char* s);                            // _strlwr
 #endif
 
 class Td4d4480 {
@@ -179,7 +173,7 @@ TRIBE_Screen_Campaign_Editor* TRIBE_Screen_Campaign_Editor::D_4D4460(int flags)
 {
     ((Td4d4480*)this)->Other_4d4480();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -276,17 +270,17 @@ void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
     campaign_drop_828->M_4B27F0(1);
     campaign_drop_828->Clear_4B2AD0();
     sub_5FCE14(buf, "%s*.cpn", g_game_6645c4->progInfo_24->dir_e49);
-    h = sub_5FEB15(buf, &fd);
+    h = findfirst_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
         {
             len = strlen(fd.name) - 4;
-            sub_5FCB40(buf, fd.name, len);
+            strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            if (sub_5FF7F0(buf, "cam", 3) != 0 || len != 4)
+            if (strncmp_5FF7F0(buf, "cam", 3) != 0 || len != 4)
                 campaign_drop_828->AddText_4B2910(buf, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
     campaign_drop_828->SetCurrChild_4A1DD0(name_edit_808);
     SetCurrChild_4A1DD0(campaign_drop_828);
@@ -308,16 +302,16 @@ void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
     scenario_list_7f8->bulkAdd_174 = 1;
     scenario_list_7f8->Clear_4BD5E0();
     sub_5FCE14(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
-    h = sub_5FEB15(buf, &fd);
+    h = findfirst_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
         {
             len = strlen(fd.name) - 4;
-            sub_5FCB40(buf, fd.name, len);
+            strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
             scenario_list_7f8->AddLine_4BCF90((int)buf, 0, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
 #endif
 }
@@ -339,9 +333,9 @@ void TRIBE_Screen_Campaign_Editor::LoadCampaign_4D47E0()
             for (i = 0; i < n; i++)
             {
                 campaign_list_7fc->AddLine_4BCF90((int)names[i], 0, 0);
-                sub_5F90B0(names[i]);
+                free_5F90B0(names[i]);
             }
-            sub_5F90B0(names);
+            free_5F90B0(names);
         }
     }
 }
@@ -378,7 +372,7 @@ void TRIBE_Screen_Campaign_Editor::Open_4D48E0()
     {
         sub_499BC0(&fname, name_edit_808->GetText_4B32E0(), ".cpn");
         sub_499BC0(&path, g_game_6645c4->progInfo_24->dir_e49, fname);
-        if (sub_5FEB15(path, &fd) != -1)
+        if (findfirst_5FEB15(path, &fd) != -1)
         {
             campaign_82c = (TCampaignFile*)new T4D4A30Cpn(fname);
             FillScenarios_4D4710();
@@ -391,8 +385,8 @@ void TRIBE_Screen_Campaign_Editor::Open_4D48E0()
         }
         campaign_list_7fc->Clear_4BD5E0();
 done:
-        sub_5F90B0(fname);
-        sub_5F90B0(path);
+        free_5F90B0(fname);
+        free_5F90B0(path);
         modified_7e4 = 0;
     }
 }
@@ -427,8 +421,8 @@ void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
         n = campaign_list_7fc->GetLineCount_4BCE40();
         if (n > 0)
         {
-            disp = (char**)sub_5F8FF0(n, 4);
-            files = (char**)sub_5F8FF0(n, 4);
+            disp = (char**)calloc_5F8FF0(n, 4);
+            files = (char**)calloc_5F8FF0(n, 4);
             for (i = 0; i < n; i++)
             {
                 sub_499C40(&disp[i], (char*)campaign_list_7fc->GetLineText_11C(i));
@@ -441,15 +435,15 @@ void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
             campaign_82c = 0;
             for (i = 0; i < n; i++)
             {
-                sub_5F90B0(disp[i]);
-                sub_5F90B0(files[i]);
+                free_5F90B0(disp[i]);
+                free_5F90B0(files[i]);
             }
-            sub_5F90B0(disp);
-            sub_5F90B0(files);
+            free_5F90B0(disp);
+            free_5F90B0(files);
         }
         else
             MessageBoxId_4A5CE0(0x2bcb, 0, 0x1c2, 0x64, 1);
-        sub_5F90B0(fname);
+        free_5F90B0(fname);
         FillCampaigns_4D4600();
         g_game_6645c4->M_421A50();
     }
@@ -657,7 +651,7 @@ int TRIBE_Screen_Campaign_Editor::M_4D5340()
     if (t && *t)
     {
         strcpy(buf, t);
-        if (strlen(buf) != 4 || (sub_608925(buf), sub_5FF7F0(buf, "cam", 3) != 0))
+        if (strlen(buf) != 4 || (strlwr_608925(buf), strncmp_5FF7F0(buf, "cam", 3) != 0))
             return 1;
         MessageBoxId_4A5CE0(0x2bd7, 0, 0x1c2, 0x64, 1);
     }

@@ -4,6 +4,7 @@
 
 // ---- from Source/app/C_vt61CE24.cpp
 #include "sim/C_vt62983C.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D4E8.hpp"
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt629B74.hpp"
@@ -42,7 +43,6 @@ extern void sub_4114F0();
 #include "app/T4060A0.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "app/C_vt61D604.hpp"
 
@@ -347,7 +347,7 @@ InformationAIModule* InformationAIModule::D_410820(int flags)
 {
     ((Td410840*)this)->Other_410840();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

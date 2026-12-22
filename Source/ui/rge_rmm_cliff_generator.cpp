@@ -6,6 +6,7 @@
 // RGE_RMM_Cliff_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "C_vt6236D0.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include <math.h>
 
@@ -13,7 +14,6 @@
 #include "ui/C_vt623804.hpp"   // the elevation generator (0x4C25B0..0x4C2B50)
 #include "ui/RmMap_4C2790.hpp"
 
-extern int __cdecl sub_5FCA45();   // rand
 
 // 0x4C09F0 — clear and unlink the occupied cells inside the square around
 // (a1,a2) with radius a3, on the 3x3-band coordinate scale: lower bounds clamp
@@ -64,7 +64,7 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 {
     BuildGrid_4C0380();
     int start = min_cliffs_38;
-    int d = (sub_5FCA45() * (max_cliffs_3c - start)) / 32767;
+    int d = (rand_5FCA45() * (max_cliffs_3c - start)) / 32767;
     int count = start + d;
     for (int i = count; i > 0; i--)
         PlaceCliff_4C0630();
@@ -192,7 +192,7 @@ void RGE_RMM_Cliff_Generator::PlaceCliff_4C0630()
     int y = 0;
     int px = -1;
     int py = -1;
-    int len = sub_5FCA45() * (max_length_44 - lo) / 32767 + lo;
+    int len = rand_5FCA45() * (max_length_44 - lo) / 32767 + lo;
     char first = 1;
     if (head_4fc.next == 0 || len < 3)
         return;
@@ -211,11 +211,11 @@ void RGE_RMM_Cliff_Generator::PlaceCliff_4C0630()
     int terr = pool_2c[y][x];
     Push_4BF700(&node, x, y, 0, 0);
     pool_2c[y][x] = 0;
-    int dir = sub_5FCA45() * 4 / 32767;
+    int dir = rand_5FCA45() * 4 / 32767;
     for (int i = 0; i < len; i++)
     {
         char stuck = 0;
-        int r = sub_5FCA45() * 100 / 32767;
+        int r = rand_5FCA45() * 100 / 32767;
         if (r < curliness_48 >> 1)
         {
             if (dir <= 0)

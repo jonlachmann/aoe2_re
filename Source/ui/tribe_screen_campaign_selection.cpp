@@ -1,12 +1,11 @@
 #include "C_vt6244B8.hpp"
+#include "crt/crt_callees.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "ui/C_cluster_49F630.hpp"
 #include <string.h>
 
-extern "C" void __cdecl sub_5F90B0(void* p);                // free
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // _strnicmp
 
 #define PROF6244B8 ((T6244B8Prof*)g_game_6645c4->playerProfile_1C)
 
@@ -227,7 +226,7 @@ TRIBE_Screen_Campaign_Selection* TRIBE_Screen_Campaign_Selection::D_4D5890(int f
 {
     ((Td4d5920*)this)->Other_4d5920();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -354,13 +353,13 @@ void TRIBE_Screen_Campaign_Selection::FillPlayers_4D5C20()
         player_list_7fc->bulkAdd_174 = 1;
         for (i = 0; i < n; i++)
         {
-            if (sub_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)
+            if (strncmp_5FF7F0(names[i], "cam", 3) != 0 || strlen(names[i]) != 4)
                 player_list_7fc->AddLine_4BCF90((int)names[i], i, 0);
         }
         player_list_7fc->SetCurLine_4BCEB0(player_list_7fc->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
-            sub_5F90B0(names[i]);
-        sub_5F90B0(names);
+            free_5F90B0(names[i]);
+        free_5F90B0(names);
         if (player_list_7fc->GetSelection_4BD3E0() != -1)
         {
             T6244B8Prof* prof = PROF6244B8;
@@ -387,8 +386,8 @@ void TRIBE_Screen_Campaign_Selection::FillCampaigns_4D5D40()
             campaign_list_818->AddLine_4BCF90((int)names[i], i, 0);
         campaign_list_818->SetCurLine_4BCEB0(campaign_list_818->FindValue_4BD400(sel));
         for (i = 0; i < n; i++)
-            sub_5F90B0(names[i]);
-        sub_5F90B0(names);
+            free_5F90B0(names[i]);
+        free_5F90B0(names);
         campaign_list_818->MoveSelection_4B60B0(7, 0, 1);
     }
 }

@@ -1,5 +1,6 @@
 // TRIBE_Action_Convert — see C_vt628368.hpp.
 #include "C_vt628368.hpp"
+#include "crt/crt_callees.hpp"
 #include <math.h>
 
 // 0x53F310 / 0x53F470 — ctors (saved game / unit, type, target): base action
@@ -63,7 +64,6 @@ C_vt628368_53F310::C_vt628368_53F310(int file, int unit)
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td53f590 {
 public:
     void Other_53f590();
@@ -73,7 +73,7 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::D_53F450(int flags)
 {
     ((Td53f590*)this)->Other_53f590();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -440,7 +440,6 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
 // prologue's), case 4's status-3 failure jumps into case 0xB's 0xD copy, and
 // ebx/ebp swap in cases 6/7. permute.py 8x40: no gain.
 #ifndef MATCHED_NATIVE
-extern int __cdecl rand_5FCA45();
 class RGE_Action_Object;
 class RGE_Player;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53FE60World

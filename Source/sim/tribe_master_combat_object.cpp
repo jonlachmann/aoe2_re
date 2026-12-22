@@ -5,6 +5,7 @@
 
 // ---- from Source/sim/C_vt62B198.cpp
 #include "C_vt62B198.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 #ifndef MATCHED_NATIVE
@@ -36,7 +37,6 @@ public:
 // run ctor 532CD0 with (this, a1, a2, a3, a4, 1).
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x597A40 — type-70 load ctor (vtable 0x62B198): type-50 load ctor 0x474D90
@@ -132,7 +132,7 @@ TRIBE_Master_Combat_Object* TRIBE_Master_Combat_Object::D_597A20(int flags)
 {
     Init_598350();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

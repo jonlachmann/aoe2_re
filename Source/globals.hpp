@@ -300,7 +300,8 @@ extern int g_664508;                                         // 0x664508 read as
 extern int g_lang_dll_664510;                                // 0x664510 LoadLibraryA(app language DLL name)
 extern int g_664514;                                         // 0x664514 object made by the app init (T462B50)
 extern int g_664518;                                         // 0x664518 app +0x80 object (T5200F0)
-extern void* g_registry_66451C;                              // 0x66451C registry object: ReadString_4BE010("Default Age Of Empires Multiplayer Service")
+class TRegistry;
+extern TRegistry* g_registry_66451C;                         // 0x66451C registry object (ui/C_cluster_4BDE90.hpp)
 extern int g_low_memory_664538;                              // 0x664538 set when available memory < 64 MB (0x41EB10); shows the low-memory message
 extern unsigned char g_664544;                               // 0x664544 read as unsigned char
 extern int g_66454C;                                         // 0x66454C read as int

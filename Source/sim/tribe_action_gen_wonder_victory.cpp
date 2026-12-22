@@ -1,11 +1,11 @@
 #include "C_vt629458.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td54cde0 {
 public:
@@ -67,7 +67,7 @@ TRIBE_Action_Gen_Wonder_Victory* TRIBE_Action_Gen_Wonder_Victory::D_54CD10(int f
 {
     ((Td54cde0*)this)->Other_54cde0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

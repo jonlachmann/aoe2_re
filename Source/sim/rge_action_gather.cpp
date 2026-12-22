@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt61C8E4.cpp
 #include "C_vt61C8E4.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x403CF0 / 0x403DE0 — the type-5 action ctors (real C++ ctors over the
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
@@ -244,7 +245,6 @@ public:
 #include "app/C_vt61CAB4.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_cluster_403DC0.hpp"
 
@@ -294,7 +294,7 @@ RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
 {
     ((C_cluster_403DC0*)this)->M_540780();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

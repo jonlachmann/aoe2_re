@@ -1,4 +1,5 @@
 #include "C_vt62AF98.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"
 
 
@@ -14,7 +15,6 @@ TRIBE_Tech* TRIBE_Tech::Init_595A90(int a1)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // The tech table's effect applier (body 0x4629C0 in gfx/C_vt62094C.cpp).
 class T62094CTechTreeView {
@@ -27,7 +27,7 @@ TRIBE_Tech* TRIBE_Tech::D_595AB0(int flags)
 {
     Dtor_595AD0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

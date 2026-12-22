@@ -7,6 +7,7 @@
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include <math.h>
 #include "sim/C_vt629C5C.hpp"
@@ -16,7 +17,6 @@
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 #include "crt/win32_imports.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 // 0x571760 — default constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): empty id lists, the group ring and +0xF30 node
 // sentinels, zeroed state, -1 strategic numbers and records. One-function
@@ -39,7 +39,7 @@ public:
     char pad_04[0xf0 - 4];
 };
 struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
-    L_571760() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
+    L_571760() { if (0) free_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L_571760();
 };
 class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
@@ -277,7 +277,7 @@ struct LD573360 : T629C5CList {      // id list, inline dtor (out-of-line copy 0
     ~LD573360()
     {
         if (data) {
-            sub_5F90B0(data);
+            free_5F90B0(data);
             data = 0;
         }
         count = 0;
@@ -486,8 +486,6 @@ static inline void SetGroupTile(T629C5CGroup* g, float x, float y, float z)
 // ours pushes ecx (oid) before it; (2) at +0x390 the original builds k=i+1 in
 // eax, spills it to [esp+0x10] and reloads ecx from there after result++; ours
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
-void* __cdecl S576120_new_5F8F60(int);
-void __cdecl S576120_delete_5F90B0(void*);
 
 struct S576120Arr {
     int* data;   // +0
@@ -501,10 +499,10 @@ struct S576120Arr {
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        int* p = (int*)S576120_new_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (!p) return 0;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        S576120_delete_5F90B0(data);
+        free_5F90B0(data);
         data = p;
         cap = nc;
         return 1;
@@ -1231,7 +1229,7 @@ TribeTacticalAIModule* TribeTacticalAIModule::D_571B50(int flags)
 {
     ((Td573360*)this)->Other_573360();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

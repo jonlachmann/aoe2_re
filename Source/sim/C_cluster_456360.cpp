@@ -379,7 +379,6 @@ extern int g_ej_740f58[512];
 extern int g_ej_741758[256];
 extern int g_ej_741b58[256];
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 struct EJ_Type55A010;

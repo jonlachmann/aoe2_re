@@ -1,16 +1,8 @@
 #include "C_cluster_423AC0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 
-extern "C" void sub_5FDFB5(int a1, int a2, int a3);
-extern "C" int sub_5FE04F(int a1, void* a2, int a3);
-extern "C" void sub_5FDA2B(int a1);
-extern "C" int sub_5FDADE(int fh, void* buf, int n);
-extern "C" int sub_5FDFA4(int fh);
-extern "C" int sub_5FD11E(char* buf, const char* fmt, void* args);
-extern "C" void sub_5FE314(int fh);
-extern "C" void* sub_5F8FF0(int n, int size);
-extern "C" void sub_5F90B0(void* p);
 
 // 0x423A70 — constructor of this 0x54C object (new'd into the comm object's
 // +0x1610 by 0x425750). Still the raw S423A70 view: app/C_vt61DF78.cpp and
@@ -66,47 +58,47 @@ int TCommandLog::WriteHeader_423AE0()
     int value;
     FindData_423AE0 fd;
     int zero;
-    sub_5FDFB5(file_8, 0, 2);
-    int pos = sub_5FDFA4(file_8);
-    sub_5FDFB5(file_8, 0, 0);
+    lseek_5FDFB5(file_8, 0, 2);
+    int pos = tell_5FDFA4(file_8);
+    lseek_5FDFB5(file_8, 0, 0);
     zero = 0;
-    sub_5FE04F(file_8, &zero, 4);
+    write_5FE04F(file_8, &zero, 4);
     field_544 = pos;
-    sub_5FDFB5(file_8, pos, 0);
-    if (sub_5FE04F(file_8, g_61E1E0, 4) <= 0) {
+    lseek_5FDFB5(file_8, pos, 0);
+    if (write_5FE04F(file_8, g_61E1E0, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     field_524 = g_game_6645c4->Get9AA_4217C0() != 0;
-    if (sub_5FE04F(file_8, &field_524, 4) <= 0) {
+    if (write_5FE04F(file_8, &field_524, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     RGE_Game_World* w = g_game_6645c4->world_41C;
     player = w ? w->curr_player_94 : 0;
     field_534 = player;
-    if (sub_5FE04F(file_8, &player, 4) <= 0) {
+    if (write_5FE04F(file_8, &player, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     value = g_game_6645c4->Get_5BAD50();
-    if (sub_5FE04F(file_8, &value, 4) <= 0) {
+    if (write_5FE04F(file_8, &value, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     seq_14 = 0;
-    useSeq_18 = (unsigned char)g_game_6645c4->M_422180((int)g_64DB34);
-    if (sub_5FE04F(file_8, &useSeq_18, 4) <= 0)
+    useSeq_18 = (unsigned char)g_game_6645c4->M_422180(g_64DB34);
+    if (write_5FE04F(file_8, &useSeq_18, 4) <= 0)
         return -1;
     syncCountdown_c = 500;
     syncInterval_10 = 500;
     void* h = FindFirstFileA(g_772778, &fd);
     if (h != (void*)-1) {
-        if (sub_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
+        if (write_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
             FindClose(h);
             return -1;
         }
-        if (sub_5FE04F(file_8, &fd.size_hi, 4) <= 0) {
+        if (write_5FE04F(file_8, &fd.size_hi, 4) <= 0) {
             FindClose(h);
             return -1;
         }
@@ -115,11 +107,11 @@ int TCommandLog::WriteHeader_423AE0()
     char* name = g_game_6645c4->progInfo_24->name_1f8;
     void* h2 = FindFirstFileA(name, &fd);
     if (h2 != (void*)-1) {
-        if (sub_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
+        if (write_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
             FindClose(h2);
             return -1;
         }
-        if (sub_5FE04F(file_8, &fd.size_hi, 4) <= 0) {
+        if (write_5FE04F(file_8, &fd.size_hi, 4) <= 0) {
             FindClose(h2);
             return -1;
         }
@@ -144,80 +136,80 @@ int TCommandLog::ReadHeader_423D70()
     FindData_423AE0 fd;
     int changed = 0;
     field_538 = 0;
-    sub_5FDFB5(file_8, 0, 0);
+    lseek_5FDFB5(file_8, 0, 0);
     tail = 0;
-    sub_5FDADE(file_8, &tail, 4);
+    read_5FDADE(file_8, &tail, 4);
     if (tail == 0)
         return -1;
-    sub_5FDFB5(file_8, tail, 0);
-    if (sub_5FDADE(file_8, &syncInterval_10, 4) <= 0)
+    lseek_5FDFB5(file_8, tail, 0);
+    if (read_5FDADE(file_8, &syncInterval_10, 4) <= 0)
         return -1;
-    if (sub_5FDADE(file_8, &field_524, 4) <= 0)
+    if (read_5FDADE(file_8, &field_524, 4) <= 0)
         return -1;
-    if (g_game_6645c4->M_422180((int)g_64DB60))
+    if (g_game_6645c4->M_422180(g_64DB60))
         field_538 = 1;
-    if (sub_5FDADE(file_8, &player, 4) <= 0) {
+    if (read_5FDADE(file_8, &player, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     field_534 = player;
-    if (sub_5FDADE(file_8, &mode, 4) <= 0) {
+    if (read_5FDADE(file_8, &mode, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     field_540 = mode;
     seq_14 = 0;
-    if (sub_5FDADE(file_8, &useSeq_18, 4) <= 0)
+    if (read_5FDADE(file_8, &useSeq_18, 4) <= 0)
         return -1;
     void* h = FindFirstFileA(g_772778, &fd);
     if (h != (void*)-1) {
-        if (sub_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
+        if (read_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
             FindClose(h);
             return -1;
         }
         if (fd.size_lo != saved.size_lo)
             changed = 1;
-        if (sub_5FDADE(file_8, &saved.size_hi, 4) <= 0) {
+        if (read_5FDADE(file_8, &saved.size_hi, 4) <= 0) {
             FindClose(h);
             return -1;
         }
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_game_6645c4->M_422180((int)g_64DB50))
+        if (changed && !g_game_6645c4->M_422180(g_64DB50))
             return 5;
     }
     char* name = g_game_6645c4->progInfo_24->name_1f8;
     h = FindFirstFileA(name, &fd);
     if (h != (void*)-1) {
-        if (sub_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
+        if (read_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
             FindClose(h);
             return -1;
         }
         if (fd.size_lo != saved.size_lo)
             changed = 1;
-        if (sub_5FDADE(file_8, &saved.size_hi, 4) <= 0) {
+        if (read_5FDADE(file_8, &saved.size_hi, 4) <= 0) {
             FindClose(h);
             return -1;
         }
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_game_6645c4->M_422180((int)g_64DB50))
+        if (changed && !g_game_6645c4->M_422180(g_64DB50))
             return 5;
     }
     syncCountdown_c = syncInterval_10;
     if (field_524 == 2) {
         field_524 = 1;
-        if (!g_game_6645c4->M_422180((int)g_64DB40))
+        if (!g_game_6645c4->M_422180(g_64DB40))
             field_538 = 1;
-        if (sub_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
+        if (read_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
     } else if (field_524 == 3) {
         field_524 = 0;
-        if (!g_game_6645c4->M_422180((int)g_64DB40))
+        if (!g_game_6645c4->M_422180(g_64DB40))
             field_538 = 1;
-        if (sub_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
+        if (read_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
     }
     return 1;
@@ -231,7 +223,7 @@ void TCommandLog::Close_4240E0()
     this->ClosePlayback_4242F0();
     if (log_1c != -1)
     {
-        sub_5FDA2B(log_1c);
+        close_5FDA2B(log_1c);
         log_1c = -1;
     }
 }
@@ -268,9 +260,9 @@ MATCH_FUNC(0x4241B0)
 void TCommandLog::CloseRecord_4241B0()
 {
     if (file_8 >= 0) {
-        sub_5FDFB5(file_8, 0, 0);
-        sub_5FE04F(file_8, &field_544, 4);
-        sub_5FDA2B(file_8);
+        lseek_5FDFB5(file_8, 0, 0);
+        write_5FE04F(file_8, &field_544, 4);
+        close_5FDA2B(file_8);
     }
     file_8 = -1;
     recording_0 = 0;
@@ -280,9 +272,9 @@ MATCH_FUNC(0x424200)
 void __cdecl Log_424200(TCommandLog* s, const char* fmt, ...)
 {
     if (s->log_1c != -1) {
-        int n = sub_5FD11E(s->buf_20, fmt, (char*)&fmt + 4);
-        sub_5FE04F(s->log_1c, s->buf_20, n);
-        sub_5FE314(s->log_1c);
+        int n = vsprintf_5FD11E(s->buf_20, fmt, (char*)&fmt + 4);
+        write_5FE04F(s->log_1c, s->buf_20, n);
+        commit_5FE314(s->log_1c);
     }
 }
 
@@ -319,7 +311,7 @@ MATCH_FUNC(0x4242F0)
 void TCommandLog::ClosePlayback_4242F0()
 {
     if (file_8 >= 0)
-        sub_5FDA2B(file_8);
+        close_5FDA2B(file_8);
     file_8 = -1;
     playing_4 = 0;
 }
@@ -329,7 +321,7 @@ int TCommandLog::WriteSeq_424320()
 {
     if (useSeq_18) {
         seq_14++;
-        int r = sub_5FE04F(file_8, &seq_14, 1);
+        int r = write_5FE04F(file_8, &seq_14, 1);
         if (r <= 0)
             return r;
     }
@@ -342,7 +334,7 @@ int TCommandLog::ReadSeq_424350()
     unsigned char c;
     if (useSeq_18) {
         seq_14++;
-        int r = sub_5FDADE(file_8, &c, 1);
+        int r = read_5FDADE(file_8, &c, 1);
         if (r <= 0)
             return r;
         if (c != seq_14)
@@ -358,15 +350,15 @@ int TCommandLog::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
     int type;
     if (recording_0 > 0) {
     type = 1;
-    if ((r = sub_5FE04F(file_8, &type, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &type, 4)) <= 0)
         return r;
     if ((r = WriteSeq_424320()) != 1)
         return r;
-    if ((r = sub_5FE04F(file_8, &a2, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a2, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, (void*)a1, a2)) <= 0)
+    if ((r = write_5FE04F(file_8, (void*)a1, a2)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &a3, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a3, 4)) <= 0)
         return r;
     return 1;
     }
@@ -381,26 +373,26 @@ int TCommandLog::ReadCommand_424430(int* a1, int* a2, int* a3)
     int pos;
     if (playing_4 > 0) {
     type = -1;
-    pos = sub_5FDFA4(file_8);
-    if ((r = sub_5FDADE(file_8, &type, 4)) <= 0)
+    pos = tell_5FDFA4(file_8);
+    if ((r = read_5FDADE(file_8, &type, 4)) <= 0)
         return r;
     if (type != 1) {
-        sub_5FDFB5(file_8, pos, 0);
+        lseek_5FDFB5(file_8, pos, 0);
         *a1 = 0;
         return 4;
     }
     if ((r = ReadSeq_424350()) != 1)
         return r;
-    if ((r = sub_5FDADE(file_8, a2, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, a2, 4)) <= 0)
         return r;
-    *a1 = (int)sub_5F8FF0(1, *a2);
-    if ((r = sub_5FDADE(file_8, (void*)*a1, *a2)) <= 0) {
-        sub_5F90B0((void*)*a1);
+    *a1 = (int)calloc_5F8FF0(1, *a2);
+    if ((r = read_5FDADE(file_8, (void*)*a1, *a2)) <= 0) {
+        free_5F90B0((void*)*a1);
         *a1 = 0;
         return r;
     }
-    if ((r = sub_5FDADE(file_8, a3, 4)) <= 0) {
-        sub_5F90B0((void*)*a1);
+    if ((r = read_5FDADE(file_8, a3, 4)) <= 0) {
+        free_5F90B0((void*)*a1);
         *a1 = 0;
         return r;
     }
@@ -416,16 +408,16 @@ int TCommandLog::WriteTurn_424560(unsigned a1, unsigned a2, unsigned a3)
     int type;
     if (recording_0 > 0) {
     type = 2;
-    if ((r = sub_5FE04F(file_8, &type, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &type, 4)) <= 0)
         return r;
     if ((r = WriteSeq_424320()) != 1)
         return r;
-    if ((r = sub_5FE04F(file_8, &a1, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a1, 4)) <= 0)
         return r;
     if (field_548) {
-        if ((r = sub_5FE04F(file_8, &a2, 4)) <= 0)
+        if ((r = write_5FE04F(file_8, &a2, 4)) <= 0)
             return r;
-        if ((r = sub_5FE04F(file_8, &a3, 4)) <= 0)
+        if ((r = write_5FE04F(file_8, &a3, 4)) <= 0)
             return r;
     }
     if (--syncCountdown_c == 0) {
@@ -446,21 +438,21 @@ int TCommandLog::ReadTurn_424620(int* a1, int* a2, int* a3)
     int pos;
     if (playing_4 > 0) {
     type = -1;
-    pos = sub_5FDFA4(file_8);
-    if ((r = sub_5FDADE(file_8, &type, 4)) <= 0)
+    pos = tell_5FDFA4(file_8);
+    if ((r = read_5FDADE(file_8, &type, 4)) <= 0)
         return r;
     if (type != 2) {
-        sub_5FDFB5(file_8, pos, 0);
+        lseek_5FDFB5(file_8, pos, 0);
         return 4;
     }
     if ((r = ReadSeq_424350()) != 1)
         return r;
-    if ((r = sub_5FDADE(file_8, a1, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, a1, 4)) <= 0)
         return r;
     if (field_548) {
-        if ((r = sub_5FDADE(file_8, a2, 4)) <= 0)
+        if ((r = read_5FDADE(file_8, a2, 4)) <= 0)
             return r;
-        if ((r = sub_5FDADE(file_8, a3, 4)) <= 0)
+        if ((r = read_5FDADE(file_8, a3, 4)) <= 0)
             return r;
     }
     if (--syncCountdown_c == 0) {
@@ -498,21 +490,21 @@ int TCommandLog::WriteSync_424720()
     g_game_6645c4->SumPlayers_421DB0(&a, &b, &c);
     t = g_game_6645c4->world_41C->world_time_10;
     type = 0;
-    if ((r = sub_5FE04F(file_8, &type, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &type, 4)) <= 0)
         return r;
     if ((r = WriteSeq_424320()) != 1)
         return r;
-    if ((r = sub_5FE04F(file_8, &f1, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &f1, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &a, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &b, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &b, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &c, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &c, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &f2, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &f2, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &t, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &t, 4)) <= 0)
         return r;
     return 1;
     }
@@ -548,26 +540,26 @@ int TCommandLog::ReadSync_424850(int dt)
     g_game_6645c4->SumPlayers_421DB0(&ma, &mb, &mc);
     t0 = g_game_6645c4->world_41C->world_time_10 + dt;
     type = -1;
-    pos = sub_5FDFA4(file_8);
-    if ((r = sub_5FDADE(file_8, &type, 4)) <= 0)
+    pos = tell_5FDFA4(file_8);
+    if ((r = read_5FDADE(file_8, &type, 4)) <= 0)
         return r;
     if (type != 0) {
-        sub_5FDFB5(file_8, pos, 0);
+        lseek_5FDFB5(file_8, pos, 0);
         return 4;
     }
     if ((r = ReadSeq_424350()) != 1)
         return r;
-    if ((r = sub_5FDADE(file_8, &f1, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &f1, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, &a, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &a, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, &b, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &b, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, &c, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &c, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, &f2, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &f2, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, &t, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, &t, 4)) <= 0)
         return r;
     if (a != ma && !field_538)
         return 3;
@@ -589,15 +581,15 @@ int TCommandLog::M_424A60(int a1, int a2, int a3)
     int type;
     if (recording_0 > 0) {
     type = 3;
-    if ((r = sub_5FE04F(file_8, &type, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &type, 4)) <= 0)
         return r;
     if ((r = WriteSeq_424320()) != 1)
         return r;
-    if ((r = sub_5FE04F(file_8, &a1, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a1, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &a2, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a2, 4)) <= 0)
         return r;
-    if ((r = sub_5FE04F(file_8, &a3, 4)) <= 0)
+    if ((r = write_5FE04F(file_8, &a3, 4)) <= 0)
         return r;
     return 1;
     }
@@ -612,20 +604,20 @@ int TCommandLog::M_424AF0(int* a1, int* a2, int* a3)
     int pos;
     if (playing_4 > 0) {
     type = -1;
-    pos = sub_5FDFA4(file_8);
-    if ((r = sub_5FDADE(file_8, &type, 4)) <= 0)
+    pos = tell_5FDFA4(file_8);
+    if ((r = read_5FDADE(file_8, &type, 4)) <= 0)
         return r;
     if (type != 3) {
-        sub_5FDFB5(file_8, pos, 0);
+        lseek_5FDFB5(file_8, pos, 0);
         return 4;
     }
     if ((r = ReadSeq_424350()) != 1)
         return r;
-    if ((r = sub_5FDADE(file_8, a1, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, a1, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, a2, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, a2, 4)) <= 0)
         return r;
-    if ((r = sub_5FDADE(file_8, a3, 4)) <= 0)
+    if ((r = read_5FDADE(file_8, a3, 4)) <= 0)
         return r;
     return 1;
     }

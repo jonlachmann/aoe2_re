@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_scr_cred.cpp
 #include "C_scr_cred.hpp"
+#include "crt/crt_callees.hpp"
 #include <string.h>
 
 #include "crt/win32_imports.hpp"
@@ -12,7 +13,6 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4D6930 — constructor (vtable 0x624770): pnl_txt base ctor 0x4B9F70, scroll
 // delay/step from a7/a8, clear the scroll state, set up the list (0x4BA310)
@@ -223,7 +223,7 @@ TRIBE_Panel_Credits* TRIBE_Panel_Credits::D_4D6A20(int flags)
 {
     (this)->Dtor_4D6A40();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

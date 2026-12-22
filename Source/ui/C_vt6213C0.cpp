@@ -1,4 +1,5 @@
 #include "C_vt6213C0.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "matched_mem.h"
 #include "ui/S47GetBulk.hpp"
@@ -8,7 +9,6 @@
 // 0x47F770 — report two fields of a member object when present.
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int g_object_manager_66db74;
@@ -67,7 +67,7 @@ RGE_Map* RGE_Map::D_47B820(int flags)
 {
     (this)->Dtor_47BC70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -205,7 +205,7 @@ void RGE_Map::Dtor_47BC70()
     *(int*)this = 0x6213c0;
     if (s) {
         s->Clear_5EC460();
-        sub_5F90B0(s);
+        free_5F90B0(s);
     }
     if (zone_8ee4)
         ((TZone_47BC70*)zone_8ee4)->Delete(1);
@@ -217,24 +217,24 @@ void RGE_Map::Dtor_47BC70()
                 if (t->f10) {
                     TShape* o = (TShape*)t->f10;
                     o->~TShape();
-                    sub_5F90B0(o);
+                    free_5F90B0(o);
                 }
             }
         }
-        sub_5F90B0(tiles_04);
+        free_5F90B0(tiles_04);
     }
     if (*(void**)((char*)this + 0x8ec4))
-        sub_5F90B0(*(void**)((char*)this + 0x8ec4));
+        free_5F90B0(*(void**)((char*)this + 0x8ec4));
     if (rows)
-        sub_5F90B0(rows);
+        free_5F90B0(rows);
     if (this->shadeRows)
-        sub_5F90B0(this->shadeRows);
+        free_5F90B0(this->shadeRows);
     int i;
     for (i = 31; i >= 0; i--) {
         TShape* sh = trec[i].h.shape_20;
         if (sh) {
             sh->~TShape();
-            sub_5F90B0(sh);
+            free_5F90B0(sh);
             trec[i].h.shape_20 = 0;
         }
     }
@@ -242,42 +242,42 @@ void RGE_Map::Dtor_47BC70()
         TShape* sh = brec[i].h.shape_20;
         if (sh) {
             sh->~TShape();
-            sub_5F90B0(sh);
+            free_5F90B0(sh);
             brec[i].h.shape_20 = 0;
         }
     }
     C_cluster_5DE730* s0 = (C_cluster_5DE730*)sub_8ef0;
     if (s0) {
         s0->Dtor_5DE730();
-        sub_5F90B0(s0);
+        free_5F90B0(s0);
     }
     OccGrid* s4 = *(OccGrid**)((char*)this + 0x8ef4);
     if (s4) {
         s4->Free_5DCD10();
-        sub_5F90B0(s4);
+        free_5F90B0(s4);
     }
     if (nExt_8ed0 > 0 && pairs_8edc) {
         for (i = 0; i < nExt_8ed0; i++)
-            sub_5F90B0(pairs_8edc[i]);
+            free_5F90B0(pairs_8edc[i]);
     }
     if (pairs_8edc)
-        sub_5F90B0(pairs_8edc);
+        free_5F90B0(pairs_8edc);
     if (ext_8ed8)
-        sub_5F90B0(ext_8ed8);
+        free_5F90B0(ext_8ed8);
     RGE_Object_Manager* ob = *(RGE_Object_Manager**)((char*)this + 0x8ee0);
     if (ob) {
         ob->Dtor_49B030();
-        sub_5F90B0(ob);
+        free_5F90B0(ob);
         g_object_manager_66db74 = 0;
     }
     if (field_9150) {
         if (field_9150->objs)
-            sub_5F90B0(field_9150->objs);
+            free_5F90B0(field_9150->objs);
         if (field_9150->terrain)
-            sub_5F90B0(field_9150->terrain);
+            free_5F90B0(field_9150->terrain);
         if (field_9150->elev)
-            sub_5F90B0(field_9150->elev);
-        sub_5F90B0(field_9150);
+            free_5F90B0(field_9150->elev);
+        free_5F90B0(field_9150);
     }
     FreePools_482410();
 }
@@ -691,10 +691,10 @@ int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
             }
         }
         if (ext_8ed8)
-            sub_5F90B0(ext_8ed8);
+            free_5F90B0(ext_8ed8);
         ext_8ed8 = ne;
         if (pairs_8edc)
-            sub_5F90B0(pairs_8edc);
+            free_5F90B0(pairs_8edc);
         pairs_8edc = np;
         capExt_8ed4 = cap;
     }
@@ -795,12 +795,12 @@ void RGE_Map::Load_47D2C0(int fd)
     int n;
     if (nExt_8ed0 > 0 && pairs_8edc) {
         for (int i = 0; i < nExt_8ed0; i++)
-            sub_5F90B0(pairs_8edc[i]);
+            free_5F90B0(pairs_8edc[i]);
     }
     if (pairs_8edc)
-        sub_5F90B0(pairs_8edc);
+        free_5F90B0(pairs_8edc);
     if (ext_8ed8)
-        sub_5F90B0(ext_8ed8);
+        free_5F90B0(ext_8ed8);
     pairs_8edc = 0;
     ext_8ed8 = 0;
     sub_4BE980(fd, &nExt_8ed0, 4);
@@ -1291,7 +1291,6 @@ char RGE_Map::Get_47F770(int* a2, int* a3)
 }
 
 #ifndef MATCHED_NATIVE
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 // 0x47F7A0 — rotate the copied block (+0x8EF8) by 90 degrees (cw or ccw):
 // object positions and angles, then the terrain/elevation bytes into fresh
 // buffers; w and h swap.
@@ -1309,8 +1308,8 @@ char RGE_Map::Rotate_47F7A0(char cw)
     int w1 = w - 1;
     unsigned char* oldT = c->terrain;
     unsigned char* oldE = c->elev;
-    COPY_8EF8->terrain = (unsigned char*)sub_5F8FF0(n, 1);
-    COPY_8EF8->elev = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+    COPY_8EF8->terrain = (unsigned char*)calloc_5F8FF0(n, 1);
+    COPY_8EF8->elev = (unsigned char*)calloc_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
     int i;
     for (i = 0; i < COPY_8EF8->nObj; i++) {
         float x = COPY_8EF8->objs[i].x;
@@ -1345,8 +1344,8 @@ char RGE_Map::Rotate_47F7A0(char cw)
     int t = COPY_8EF8->w;
     COPY_8EF8->w = COPY_8EF8->h;
     COPY_8EF8->h = t;
-    sub_5F90B0(oldT);
-    sub_5F90B0(oldE);
+    free_5F90B0(oldT);
+    free_5F90B0(oldE);
     return 1;
 }
 #undef COPY_8EF8
@@ -1425,8 +1424,6 @@ char RGE_Map::Flip_47F9F0(char horiz)
 #include "engine-late/C_vt62D238.hpp"
 #include "globals.hpp"
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
-extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
-extern int __cdecl rand_5FCA45();
 
 #ifndef MATCHED_NATIVE
 // 0x4C5540 generator object (0x2F98C bytes) built by 0x47FC30.
@@ -1457,9 +1454,9 @@ void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
         w = width;
     if (h < 0)
         h = height;
-    sub_5FCA3B(seed);
+    srand_5FCA3B(seed);
     this->New_47C210(0, world_8ee8, 0, w, h);
-    sub_5FCA3B(seed);
+    srand_5FCA3B(seed);
     TGen47FC30* g = new TGen47FC30(a3, -1);
     g->Run_04();
     if (g)
@@ -1499,11 +1496,11 @@ void RGE_Map::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
         w = width;
     if (h < 0)
         h = height;
-    sub_5FCA3B(seed);
+    srand_5FCA3B(seed);
     this->New_47C210(0, (RGE_Game_World*)world, 0, w, h);
-    sub_5FCA3B(seed);
+    srand_5FCA3B(seed);
     zone_8ee4->Setup_18(this, world, a4, a5, 1);
-    sub_5FCA3B(seed);
+    srand_5FCA3B(seed);
     zone_8ee4->Run_04();
     zone_8ee4->Finish_1c();
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
@@ -1798,12 +1795,12 @@ char RGE_Map::Copy_47F3F0(int x0, int y0, int x1, int y1)
 {
     if (COPY_8EF8) {
         if (COPY_8EF8->objs)
-            sub_5F90B0(COPY_8EF8->objs);
+            free_5F90B0(COPY_8EF8->objs);
         if (COPY_8EF8->terrain)
-            sub_5F90B0(COPY_8EF8->terrain);
+            free_5F90B0(COPY_8EF8->terrain);
         if (COPY_8EF8->elev)
-            sub_5F90B0(COPY_8EF8->elev);
-        sub_5F90B0(COPY_8EF8);
+            free_5F90B0(COPY_8EF8->elev);
+        free_5F90B0(COPY_8EF8);
     }
     if (x1 < x0) {
         int t = x0;
@@ -1827,7 +1824,7 @@ char RGE_Map::Copy_47F3F0(int x0, int y0, int x1, int y1)
     int h = y1 - y0 + 1;
     if (w <= 0 || h <= 0)
         return 0;
-    field_9150 = (M6213Copy*)sub_5F8FF0(1, 0x18);
+    field_9150 = (M6213Copy*)calloc_5F8FF0(1, 0x18);
     COPY_8EF8->w = w;
     COPY_8EF8->h = h;
     COPY_8EF8->nObj = 0;
@@ -1836,9 +1833,9 @@ char RGE_Map::Copy_47F3F0(int x0, int y0, int x1, int y1)
         for (y = y0; y <= y1; y++)
             COPY_8EF8->nObj += TLIST(y, x)->count;
     if (COPY_8EF8->nObj > 0)
-        COPY_8EF8->objs = (M6213CopyObj*)sub_5F8FF0(COPY_8EF8->nObj, 0x14);
-    COPY_8EF8->terrain = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
-    COPY_8EF8->elev = (unsigned char*)sub_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+        COPY_8EF8->objs = (M6213CopyObj*)calloc_5F8FF0(COPY_8EF8->nObj, 0x14);
+    COPY_8EF8->terrain = (unsigned char*)calloc_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
+    COPY_8EF8->elev = (unsigned char*)calloc_5F8FF0(COPY_8EF8->h * COPY_8EF8->w, 1);
     int k = 0;
     for (x = x0; x <= x1; x++) {
         for (y = y0; y <= y1; y++) {
@@ -1907,14 +1904,13 @@ void RGE_Map::Save_480180(int fd)
 // 0x4802A0 — save the whole map block (0x9158 bytes) with each enabled
 // terrain's / border's sound pointer (+0x24) replaced by its id (+0x0C) or -1,
 // then the zone map (+0x8EE4).
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 struct M6213Sound { char pad_00[0xc]; short id_0c; };
 #ifndef MATCHED_NATIVE
 struct M6213Raw { int d[0x9158 / 4]; };
 MATCH_FUNC(0x4802A0)
 void RGE_Map::SaveBlock_4802A0(int fd)
 {
-    RGE_Map* c = (RGE_Map*)sub_5F8FF0(1, 0x9158);
+    RGE_Map* c = (RGE_Map*)calloc_5F8FF0(1, 0x9158);
     *(M6213Raw*)c = *(M6213Raw*)this;   // the whole block, vptr included
     int i;
     for (i = 0; i < 32; i++) {
@@ -1933,7 +1929,7 @@ void RGE_Map::SaveBlock_4802A0(int fd)
     }
     sub_4BEBD0(fd, c, 0x9158);
     ((TZoneNew_47C120*)zone_8ee4)->Save_4C1240(fd);
-    sub_5F90B0(c);
+    free_5F90B0(c);
 }
 #endif
 
@@ -1960,15 +1956,13 @@ void RGE_Map::LoadTerrainShapes_480360(int* remap)
         }
     }
     if (name)
-        sub_5F90B0(name);
+        free_5F90B0(name);
 }
 
 // 0x480430 — read the terrain table (text: a row count, then per row the
 // terrain index, two names, ids, colours, frame counts and flags, 19 frame
 // runs and the per-terrain pairs) into the terrain records; every record is
 // disabled first. fclose runs even when fopen failed (original).
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                    // fclose
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* M6213Scan1)(void* f, char* fmt, short* a);
 extern char __cdecl sub_499BA0(unsigned char* a1);
@@ -1991,7 +1985,7 @@ void RGE_Map::LoadTerrains_480430(char* name, int* remap)
     short val;
     for (int i = 31; i >= 0; i--)
         trec[i].h.enabled = 0;
-    void* f = sub_5FCE01(name, g_str_r_64D2B4);
+    void* f = fopen_5FCE01(name, g_str_r_64D2B4);
     if (f) {
         ((M6213Scan1)sub_5FE1FC)(f, g_str_d_652E58, &nTerr_8ea8);
         for (short n = nTerr_8ea8 - 1; n >= 0; n--) {
@@ -2041,7 +2035,7 @@ void RGE_Map::LoadTerrains_480430(char* name, int* remap)
             }
         }
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
 }
 #pragma function(strcpy)
 
@@ -2063,7 +2057,7 @@ void RGE_Map::LoadBorderShapes_480750(int* remap)
         }
     }
     if (name)
-        sub_5F90B0(name);
+        free_5F90B0(name);
 }
 
 
@@ -2084,7 +2078,7 @@ void RGE_Map::LoadBorders_480820(char* name, int* remap)
     short a14, a15, a16;
     for (int i = 15; i >= 0; i--)
         brec[i].h.enabled = 0;
-    void* f = sub_5FCE01(name, g_str_r_64D2B4);
+    void* f = fopen_5FCE01(name, g_str_r_64D2B4);
     if (f) {
         ((M6213Scan1)sub_5FE1FC)(f, g_str_d_652E58, &nBord_8eaa);
         for (short n = nBord_8eaa - 1; n >= 0; n--) {
@@ -2128,7 +2122,7 @@ void RGE_Map::LoadBorders_480820(char* name, int* remap)
             }
         }
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
 }
 #pragma function(strcpy)
 
@@ -2139,7 +2133,7 @@ typedef int (__cdecl* M6213Scan4)(void* f, char* fmt, short* a, short* b, short*
 MATCH_FUNC(0x480AD0)
 void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 {
-    void* f = sub_5FCE01(name, g_str_r_64D2B4);
+    void* f = fopen_5FCE01(name, g_str_r_64D2B4);
     short n;
     short ter, obj, dens, place;
     if (f) {
@@ -2154,7 +2148,7 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
             }
         }
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
 }
 
 // 0x4813D0 — set offset triple `i` (+0x18, 6-byte records).
@@ -2213,7 +2207,6 @@ void RGE_Map::ToScreen_482270(short* sx, short* sy, float x, float y, float z, i
 
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).
 // The pool helpers ignore `this`; callers still pass the map in ecx.
-extern "C" void* __cdecl sub_5F8F60(unsigned int n);   // operator new
 #ifndef MATCHED_NATIVE
 
 // 0x4822E0 — build the object-list pools: size-class thresholds 2/4/12/250
@@ -2269,15 +2262,15 @@ void RGE_Map::FreePools_482410()
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < pools[i].nblocks; j++)
             if (pools[i].blocks[j])
-                sub_5F90B0(pools[i].blocks[j]);
+                free_5F90B0(pools[i].blocks[j]);
         if (pools[i].blocks)
-            sub_5F90B0(pools[i].blocks);
+            free_5F90B0(pools[i].blocks);
         if (pools[i].counts)
-            sub_5F90B0(pools[i].counts);
+            free_5F90B0(pools[i].counts);
         pools[i].blocks = 0;
         pools[i].counts = 0;
     }
-    sub_5F90B0(cls_8f00);
+    free_5F90B0(cls_8f00);
     cls_8f00 = 0;
     poolsInit_8efc = 0;
 }
@@ -2290,17 +2283,17 @@ void RGE_Map::Grow_4824B0(M6213Pool* p, int n)
 {
     if (n < p->cap)
         return;
-    int** nb = (int**)sub_5F8F60(n * 4);
+    int** nb = (int**)new_5F8F60(n * 4);
     memset(nb, 0, n * 4);
-    int* nc = (int*)sub_5F8F60(n * 4);
+    int* nc = (int*)new_5F8F60(n * 4);
     memset(nc, 0, n * 4);
     if (p->blocks) {
         for (int i = 0; i < p->nblocks; i++) {
             nb[i] = p->blocks[i];
             nc[i] = p->counts[i];
         }
-        sub_5F90B0(p->blocks);
-        sub_5F90B0(p->counts);
+        free_5F90B0(p->blocks);
+        free_5F90B0(p->counts);
     }
     p->counts = nc;
     p->blocks = nb;
@@ -2318,7 +2311,7 @@ void RGE_Map::AddBlock_482570(M6213Pool* p, int n)
     p->nblocks = i + 1;
     int sz = p->size_30 * n;
     p->counts[i] = n;
-    p->blocks[i] = (int*)sub_5F8F60(sz * 4);
+    p->blocks[i] = (int*)new_5F8F60(sz * 4);
     p->allocs_3c++;
     p->total += n;
     p->avail += n;
@@ -2708,7 +2701,7 @@ void RGE_Map::Flush_482F10()
             TShape* s = (TShape*)n->p;
             if (s) {
                 s->Dtor_51EAE0();
-                sub_5F90B0(s);
+                free_5F90B0(s);
             }
             n->p = 0;
         }
@@ -2719,7 +2712,7 @@ void RGE_Map::Flush_482F10()
             TShape* s = o->shape;
             if (s) {
                 s->Dtor_51EAE0();
-                sub_5F90B0(s);
+                free_5F90B0(s);
             }
             cache_903c[i].p->shape = 0;
         }
@@ -2741,14 +2734,14 @@ void RGE_Map::FreeShapes_483010()
 {
     Flush_482F10();
     if (cache_903c) {
-        sub_5F90B0(cache_903c);
+        free_5F90B0(cache_903c);
         cache_903c = 0;
     }
     for (int k = 0; k < 17; k++) {
         TShape* s = shapes_9114[k];
         if (s) {
             s->Dtor_51EAE0();
-            sub_5F90B0(s);
+            free_5F90B0(s);
         }
         shapes_9114[k] = 0;
     }

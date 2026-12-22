@@ -5,6 +5,7 @@
 
 // ---- from Source/sim/C_cluster_5200F0.cpp
 #include "C_cluster_5200F0.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_520170.hpp"
 #include <string.h>
 
@@ -75,11 +76,6 @@ extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
-extern int __cdecl sub_5FDA2B(int a1);                             // _close
-extern char* __cdecl sub_5FCC80(char* a1, char* a2);               // strstr
-extern void* __cdecl sub_5F8F60(int a1);                           // operator new
-extern void* __cdecl sub_5F8F80(int size);                         // malloc
-extern void __cdecl Free_5F90B0(void* p);                          // free
 
 // The original's sprintf calls behave as fixed-arity prototypes: VC6 defers
 // the operator-new pops across them (add esp,0x14/0x18), which it never does
@@ -103,13 +99,11 @@ extern "C" int cv_ui_520ed0;
 #else
 #define TRACE_NOP_520CE0 __asm nop
 #endif
-extern int __cdecl sub_5FCD00(void* f);                    // fclose
 
 extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_521090;
 
 // 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
-extern int __cdecl sub_5FDFB5(int fd, int off, int origin);        // _lseek
 
 extern void __stdcall sub_5EE620(int dec);
 extern void __stdcall sub_5EE2F0(int dec);
@@ -141,8 +135,6 @@ struct T521BE0Buf { T521BE0BufVtbl* vt; };
 #define TRACE_NOP_521BE0 __asm nop
 #endif
 
-extern int __cdecl sub_5FDADE(int fd, void* buf, int n);           // _read
-extern int __cdecl sub_5FFF63(int fd);
 extern void __stdcall sub_5F0880(int a1);
 extern int __stdcall sub_5EF7A0(int dec, void* buf);
 extern void __stdcall sub_5F0810(int a1, void* a2, int a3);
@@ -186,8 +178,6 @@ struct T5223E0Hdr {
     char data_24[4];
     unsigned long dataSize_28;
 };
-extern int __cdecl sub_5FDFA4(int fd);                             // _tell
-extern int __cdecl sub_5FF7F0(const char* a, const char* b, int n); // strncmp
 extern int __stdcall sub_5EDA60(int* a1);
 extern void __stdcall sub_5F08B0(void* a1);
 extern void __stdcall sub_5EDCC0(int a1, void* a2);
@@ -284,7 +274,6 @@ struct TWavHdr520 {
 };
 struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
-extern void __cdecl sub_5F90B0(void* p);                  // free
 
 
 MATCH_FUNC(0x5200F0)
@@ -715,12 +704,12 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                 if (wav)
                 {
                     hdr = *wav;
-                    TWavFmt520* wfx = (TWavFmt520*)sub_5F8F80(0x12);
+                    TWavFmt520* wfx = (TWavFmt520*)malloc_5F8F80(0x12);
                     if (!wfx)
                     {
                         field_5 = 1;
                         if (1 == a1)
-                            sub_5F90B0(wav);
+                            free_5F90B0(wav);
                         return 0;
                     }
                     wfx->wFormatTag = hdr.wFormatTag;
@@ -740,9 +729,9 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                     {
                         field_5 = 1;
                         field_1C = 0;
-                        sub_5F90B0(wfx);
+                        free_5F90B0(wfx);
                         if (a1 == 1)
-                            sub_5F90B0(wav);
+                            free_5F90B0(wav);
                         return 0;
                     }
                     if (field_1C->lpVtbl->Lock(field_1C, 0, hdr.dataSize, &p1, &s1, &p2, &s2, 0) == 0)
@@ -751,18 +740,18 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                         if (s2)
                             memcpy(p2, src + s1, s2);
                         field_1C->lpVtbl->Unlock(field_1C, p1, s1, p2, s2);
-                        sub_5F90B0(wfx);
+                        free_5F90B0(wfx);
                         if (a1 == 1)
-                            sub_5F90B0(wav);
+                            free_5F90B0(wav);
                         field_4 = 1;
                         return 1;
                     }
                     field_5 = 1;
                     field_1C->lpVtbl->Release(field_1C);
                     field_1C = 0;
-                    sub_5F90B0(wfx);
+                    free_5F90B0(wfx);
                     if (a1 == 1)
-                        sub_5F90B0(wav);
+                        free_5F90B0(wav);
                     return 0;
                 }
             }
@@ -927,7 +916,7 @@ void TSound_Driver::Teardown_520CE0()
     FreeSounds_521870();
     ReleaseAll_521970();
     if (field_5b4)
-        sub_5FCD00((void*)field_5b4);
+        fclose_5FCD00((void*)field_5b4);
     if (list_wnd_5bc)
         DestroyWnd_522C50();
     if (next_id_59c)
@@ -1174,7 +1163,7 @@ int TSound_Driver::Seek_520F70(int id, int v)
         return 0;
     if (v <= 0)
         return 0;
-    sub_5FDFB5(rec->fh_214, v, 0);
+    lseek_5FDFB5(rec->fh_214, v, 0);
     return 1;
 }
 #undef TRACE_NOP_520CE0
@@ -1276,16 +1265,16 @@ int TSound_Driver::Load_5210D0(char* name, int a2, int a3)
             missing = 1;
             goto have;
         }
-        sub_5FDA2B(fh);
+        close_5FDA2B(fh);
     }
     missing = 0;
 have:
     if (sounds_7c == 0)
     {
-        sounds_7c = (T5210D0Node*)sub_5F8F60(0xc);
+        sounds_7c = (T5210D0Node*)new_5F8F60(0xc);
         sounds_7c->prev_0 = 0;
         sounds_7c->next_4 = 0;
-        sounds_7c->rec_8 = (T5210D0Rec*)sub_5F8F60(0x2e4);
+        sounds_7c->rec_8 = (T5210D0Rec*)new_5F8F60(0x2e4);
         memset(sounds_7c->rec_8, 0, 0x2e4);
         ((Sprintf3)sub_5FCE14)(sounds_7c->rec_8->name_8, "%s", name);
         if (missing)
@@ -1296,7 +1285,7 @@ have:
         else
             ((Sprintf3)sub_5FCE14)(sounds_7c->rec_8->path_10c, "%s", name);
         sounds_7c->rec_8->field_4 = a2;
-        if (sub_5FCC80(name, ".mp3"))
+        if (strstr_5FCC80(name, ".mp3"))
         {
             sounds_7c->rec_8->mp3_298 = 1;
             if (OpenMp3_522920(sounds_7c->rec_8) != 0)
@@ -1308,8 +1297,8 @@ have:
             }
             else
             {
-                Free_5F90B0(sounds_7c->rec_8);
-                Free_5F90B0(sounds_7c);
+                free_5F90B0(sounds_7c->rec_8);
+                free_5F90B0(sounds_7c);
                 sounds_7c = 0;
                 return -1;
             }
@@ -1326,8 +1315,8 @@ have:
             }
             else
             {
-                Free_5F90B0(sounds_7c->rec_8);
-                Free_5F90B0(sounds_7c);
+                free_5F90B0(sounds_7c->rec_8);
+                free_5F90B0(sounds_7c);
                 sounds_7c = 0;
                 return -1;
             }
@@ -1337,10 +1326,10 @@ have:
     T5210D0Node* n = sounds_7c;
     while (n->next_4)
         n = n->next_4;
-    n->next_4 = (T5210D0Node*)sub_5F8F60(0xc);
+    n->next_4 = (T5210D0Node*)new_5F8F60(0xc);
     n->next_4->prev_0 = n;
     n->next_4->next_4 = 0;
-    n->next_4->rec_8 = (T5210D0Rec*)sub_5F8F60(0x2e4);
+    n->next_4->rec_8 = (T5210D0Rec*)new_5F8F60(0x2e4);
     memset(n->next_4->rec_8, 0, 0x2e4);
     ((Sprintf4)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s%s", name_84, name);
     if (missing)
@@ -1351,7 +1340,7 @@ have:
     else
         ((Sprintf3)sub_5FCE14)(n->next_4->rec_8->path_10c, "%s", name);
     n->next_4->rec_8->field_4 = a2;
-    if (sub_5FCC80(name, ".mp3"))
+    if (strstr_5FCC80(name, ".mp3"))
     {
         n->next_4->rec_8->mp3_298 = 1;
         if (OpenMp3_522920(n->next_4->rec_8) != 0)
@@ -1363,8 +1352,8 @@ have:
         }
         else
         {
-            Free_5F90B0(n->next_4->rec_8);
-            Free_5F90B0(n->next_4);
+            free_5F90B0(n->next_4->rec_8);
+            free_5F90B0(n->next_4);
             n->next_4 = 0;
             return -1;
         }
@@ -1381,8 +1370,8 @@ have:
         }
         else
         {
-            Free_5F90B0(n->next_4->rec_8);
-            Free_5F90B0(n->next_4);
+            free_5F90B0(n->next_4->rec_8);
+            free_5F90B0(n->next_4);
             n->next_4 = 0;
             return -1;
         }
@@ -1885,26 +1874,26 @@ void TSound_Driver::FreeSounds_521870()
             next = n->next_4;
             if (n->rec_8) {
                 if (n->rec_8->fh_214)
-                    sub_5FDA2B(n->rec_8->fh_214);
+                    close_5FDA2B(n->rec_8->fh_214);
                 if (n->rec_8->dsbuf_258) {
                     n->rec_8->dsbuf_258->lpVtbl->Release(n->rec_8->dsbuf_258);
                     n->rec_8->dsbuf_258 = 0;
                 }
                 if (n->rec_8->mp3_298) {
                     if (n->rec_8->buf_2cc)
-                        Free_5F90B0(n->rec_8->buf_2cc);
+                        free_5F90B0(n->rec_8->buf_2cc);
                     if (n->rec_8->buf_2d0)
-                        Free_5F90B0(n->rec_8->buf_2d0);
+                        free_5F90B0(n->rec_8->buf_2d0);
                     sub_5EE620(n->rec_8->dec_29c);
                     sub_5EE2F0(n->rec_8->dec_29c);
                     sub_5F0190(n->rec_8->dec_29c);
                     n->rec_8->dec_29c = 0;
                 }
                 Stub_5EA410(n->rec_8->id_0);
-                Free_5F90B0(n->rec_8);
+                free_5F90B0(n->rec_8);
                 n->rec_8 = 0;
             }
-            Free_5F90B0(n);
+            free_5F90B0(n);
         }
         sounds_7c = 0;
     }
@@ -2015,9 +2004,9 @@ found:
         n->rec_8->buf_4c = 0;
     }
     Stub_5EA410(n->rec_8->id_0);
-    Free_5F90B0(n->rec_8);
+    free_5F90B0(n->rec_8);
     n->rec_8 = 0;
-    Free_5F90B0(n);
+    free_5F90B0(n);
     return 1;
 }
 #undef TRACE_NOP_520CE0
@@ -2058,25 +2047,25 @@ found:
     if (next)
         next->prev_0 = prev;
     if (n->rec_8->fh_214)
-        sub_5FDA2B(n->rec_8->fh_214);
+        close_5FDA2B(n->rec_8->fh_214);
     if (n->rec_8->dsbuf_258) {
         n->rec_8->dsbuf_258->lpVtbl->Release(n->rec_8->dsbuf_258);
         n->rec_8->dsbuf_258 = 0;
     }
     if (n->rec_8->mp3_298) {
         if (n->rec_8->buf_2cc)
-            Free_5F90B0(n->rec_8->buf_2cc);
+            free_5F90B0(n->rec_8->buf_2cc);
         if (n->rec_8->buf_2d0)
-            Free_5F90B0(n->rec_8->buf_2d0);
+            free_5F90B0(n->rec_8->buf_2d0);
         sub_5EE620(n->rec_8->dec_29c);
         sub_5EE2F0(n->rec_8->dec_29c);
         sub_5F0190(n->rec_8->dec_29c);
         n->rec_8->dec_29c = 0;
     }
     Stub_5EA410(n->rec_8->id_0);
-    Free_5F90B0(n->rec_8);
+    free_5F90B0(n->rec_8);
     n->rec_8 = 0;
-    Free_5F90B0(n);
+    free_5F90B0(n);
     return 1;
 }
 #undef TRACE_NOP_520CE0
@@ -2225,7 +2214,7 @@ int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
         DecodeMp3_5221D0(rec, p, n, 1);
     } else if (rec->read_228 == 0) {
         if (rec->dataSize_224 < rec->half0Size_288) {
-            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
+            int r = read_5FDADE(rec->fh_214, p, rec->dataSize_224);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2233,13 +2222,13 @@ int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
             rec->eofHalf_230 = 1;
             rec->endPos_240 = rec->half0Off_280 + r;
         } else {
-            int r = sub_5FDADE(rec->fh_214, p, rec->half0Size_288);
+            int r = read_5FDADE(rec->fh_214, p, rec->half0Size_288);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
         }
     } else if (rec->dataSize_224 - rec->read_228 < rec->half0Size_288) {
-            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
+            int r = read_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2247,7 +2236,7 @@ int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
             rec->eofHalf_230 = 1;
             rec->endPos_240 = rec->half0Off_280 + r;
     } else {
-            int r = sub_5FDADE(rec->fh_214, p, rec->half0Size_288);
+            int r = read_5FDADE(rec->fh_214, p, rec->half0Size_288);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2308,7 +2297,7 @@ int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
         DecodeMp3_5221D0(rec, p, n, 2);
     } else if (rec->read_228 == 0) {
         if (rec->dataSize_224 < rec->half1Size_294) {
-            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224);
+            int r = read_5FDADE(rec->fh_214, p, rec->dataSize_224);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2316,13 +2305,13 @@ int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
             rec->eofHalf_230 = 2;
             rec->endPos_240 = rec->half1Off_28c + r;
         } else {
-            int r = sub_5FDADE(rec->fh_214, p, rec->half1Size_294);
+            int r = read_5FDADE(rec->fh_214, p, rec->half1Size_294);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
         }
     } else if (rec->dataSize_224 - rec->read_228 < rec->half1Size_294) {
-            int r = sub_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
+            int r = read_5FDADE(rec->fh_214, p, rec->dataSize_224 - rec->read_228);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2330,7 +2319,7 @@ int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
             rec->eofHalf_230 = 2;
             rec->endPos_240 = rec->half1Off_28c + r;
     } else {
-            int r = sub_5FDADE(rec->fh_214, p, rec->half1Size_294);
+            int r = read_5FDADE(rec->fh_214, p, rec->half1Size_294);
             if (r < 0)
                 r = 0;
             rec->read_228 += r;
@@ -2380,7 +2369,7 @@ int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
     if (rec->field_4 & 1)
         return 0;
     if (rec->mp3_298) {
-        if (sub_5FDFB5(rec->fh_214, 0, 0) == -1)
+        if (lseek_5FDFB5(rec->fh_214, 0, 0) == -1)
             return 0;
         if (rec->dec_29c)
             sub_5F0880(*(int*)(*(int*)(rec->dec_29c + 4) + 0x14));
@@ -2390,7 +2379,7 @@ int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
             memset(rec->buf_2d0, 0, 0x1200);
         sub_5EE620(rec->dec_29c);
     } else {
-        if (sub_5FDFB5(rec->fh_214, rec->dataStart_220, 0) == -1)
+        if (lseek_5FDFB5(rec->fh_214, rec->dataStart_220, 0) == -1)
             return 0;
     }
     rec->read_228 = 0;
@@ -2557,12 +2546,12 @@ int TSound_Driver::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, i
 MATCH_FUNC(0x522370)
 int TSound_Driver::ReadChunk_522370(T5210D0Rec* rec)
 {
-    int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
+    int r = read_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
     if (r != -1) {
         rec->pos_21c += r;
         if (r != 0)
             return r;
-        sub_5FFF63(rec->fh_214);
+        eof_5FFF63(rec->fh_214);
     }
     return 0;
 }
@@ -2648,20 +2637,20 @@ int TSound_Driver::OpenWav_5223E0(T5210D0Rec* rec)
 {
     T5223E0Hdr hdr;
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
-    if (rec->fh_214 != -1 && sub_5FDADE(rec->fh_214, &hdr, 0x2c) <= 0) {
-        sub_5FDA2B(rec->fh_214);
+    if (rec->fh_214 != -1 && read_5FDADE(rec->fh_214, &hdr, 0x2c) <= 0) {
+        close_5FDA2B(rec->fh_214);
         return 0;
     }
-    if (sub_5FF7F0(hdr.riff_0, "RIFF", 4) != 0 || hdr.tag_14 != 1) {
-        sub_5FDA2B(rec->fh_214);
+    if (strncmp_5FF7F0(hdr.riff_0, "RIFF", 4) != 0 || hdr.tag_14 != 1) {
+        close_5FDA2B(rec->fh_214);
         return 0;
     }
-    if (sub_5FF7F0(hdr.data_24, "data", 4) != 0) {
-        if (sub_5FF7F0(hdr.data_24, "fact", 4) != 0)
+    if (strncmp_5FF7F0(hdr.data_24, "data", 4) != 0) {
+        if (strncmp_5FF7F0(hdr.data_24, "fact", 4) != 0)
             goto fail;
-        sub_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
-        sub_5FDADE(rec->fh_214, hdr.data_24, 4);
-        sub_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
+        read_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
+        read_5FDADE(rec->fh_214, hdr.data_24, 4);
+        read_5FDADE(rec->fh_214, &hdr.dataSize_28, 4);
     }
     rec->tag_25c = hdr.tag_14;
     rec->channels_25e = hdr.channels_16;
@@ -2679,7 +2668,7 @@ int TSound_Driver::OpenWav_5223E0(T5210D0Rec* rec)
         rec->bufBytes_24c++;
     if (((T522920DS*)dsound_70)->vt->CreateSoundBuffer((T522920DS*)dsound_70, &rec->desc_244, (void**)&rec->dsbuf_258, 0) != 0)
         return 0;
-    rec->dataStart_220 = sub_5FDFA4(rec->fh_214);
+    rec->dataStart_220 = tell_5FDFA4(rec->fh_214);
     rec->dataSize_224 = hdr.dataSize_28;
     rec->bufSize_234 = rec->bufBytes_24c;
     rec->field_278 = rec->bufBytes_24c;
@@ -2698,7 +2687,7 @@ int TSound_Driver::OpenWav_5223E0(T5210D0Rec* rec)
     rec->half1Size_294 = rec->bufBytes_24c >> 1;
     return 1;
 fail:
-    sub_5FDA2B(rec->fh_214);
+    close_5FDA2B(rec->fh_214);
     return 0;
 }
 #undef TRACE_NOP_520CE0
@@ -2759,7 +2748,7 @@ int TSound_Driver::PrimeMp3_522640(T5210D0Rec* rec)
         sub_5F0190(rec->dec_29c);
         return 0;
     }
-    int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
+    int r = read_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
     if (r <= 0) {
         sub_5F0190(rec->dec_29c);
         return 0;
@@ -2805,7 +2794,7 @@ int TSound_Driver::PrimeMp3_522640(T5210D0Rec* rec)
     rec->frameCount_2d8 = q;
     rec->frames_2dc = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
     rec->frames_2e0 = (rec->bufBytes_24c >> 1) / d->info_14->frame_8;
-    sub_5FDFB5(rec->fh_214, 0, 0);
+    lseek_5FDFB5(rec->fh_214, 0, 0);
     sub_5F0880(((T522Mp3Dec*)rec->dec_29c)->in_4->h_14);
     sub_5EE620(rec->dec_29c);
     sub_5EE2F0(rec->dec_29c);
@@ -2867,10 +2856,10 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
     if (rec->fh_214 == -1)
         return 0;
-    rec->buf_2cc = sub_5F8F80(0x1000);
+    rec->buf_2cc = malloc_5F8F80(0x1000);
     if (rec->buf_2cc == 0)
         return 0;
-    rec->buf_2d0 = sub_5F8F80(0x1200);
+    rec->buf_2d0 = malloc_5F8F80(0x1200);
     if (rec->buf_2d0 == 0)
         return 0;
     memset(rec->buf_2cc, 0, 0x1000);
@@ -2879,9 +2868,9 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     if (sub_5EDA60(&rec->dec_29c) != 0)
     {
         if (rec->buf_2cc)
-            Free_5F90B0(rec->buf_2cc);
+            free_5F90B0(rec->buf_2cc);
         if (rec->buf_2d0)
-            Free_5F90B0(rec->buf_2d0);
+            free_5F90B0(rec->buf_2d0);
         return 0;
     }
     sub_5F08B0(rec->info_2a0);
@@ -2889,9 +2878,9 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     if (sub_5EE200(rec->dec_29c, 0, -1) != 0)
     {
         if (rec->buf_2cc)
-            Free_5F90B0(rec->buf_2cc);
+            free_5F90B0(rec->buf_2cc);
         if (rec->buf_2d0)
-            Free_5F90B0(rec->buf_2d0);
+            free_5F90B0(rec->buf_2d0);
         return 0;
     }
     rec->flags_248 = 0x10188;

@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_cluster_443970.cpp
 #include "gfx/C_cluster_443970.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
@@ -33,7 +34,6 @@ public:
 #include "ui/C_vt622368.hpp"    // player slot view C_vt622368_VT
 #include <math.h>
 
-extern void __cdecl sub_5F90B0(void* p);
 #include "crt/win32_imports.hpp"
 
 class Td5c53a0 {
@@ -652,7 +652,7 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 {
     ((Td5c53a0*)this)->Other_5c53a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

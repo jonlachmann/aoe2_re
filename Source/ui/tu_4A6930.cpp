@@ -7,12 +7,12 @@
 // C_cluster_4A6990 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_4A6990.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (world list at +0x41C)
 #include "engine-late/C_vt62D238.hpp"   // game world (path list)
 
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4A6990();
 #include "globals.hpp"
 
@@ -91,7 +91,6 @@ extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
 extern float g_61d998;
 
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
 // when full. 0 when an allocation fails.
@@ -133,7 +132,7 @@ void C_cluster_4A6990::Reset_4A6990()
     C_cluster_4A6990* node = field_04;
     if (node) {
         node->Reset_4A6990();
-        sub_5F90B0(node);
+        free_5F90B0(node);
         field_04 = 0;
     }
     field_08 = 0;
@@ -548,12 +547,12 @@ int TPtList_4A6E60::SetIndex_4A7270(int* src, int count)
     if (src == 0 || count <= 0)
         return 0;
     if (index_30) {
-        sub_5F90B0(index_30);
+        free_5F90B0(index_30);
         index_30 = 0;
     }
     int n = count * 4;
     indexCount_2c = 0;
-    index_30 = (int*)sub_5F8F60(n);
+    index_30 = (int*)new_5F8F60(n);
     if (!index_30)
         return 0;
     memcpy(index_30, src, n);
@@ -624,7 +623,7 @@ void TPtList_4A6E60::Load_4A7440(int fd)
         int m;
         sub_4BE980(fd, &m, 4);
         if (m > 0) {
-            index_30 = (int*)sub_5F8F60(m * 4);
+            index_30 = (int*)new_5F8F60(m * 4);
             if (index_30) {
                 sub_4BE980(fd, index_30, m * 4);
                 indexCount_2c = m;
@@ -644,7 +643,7 @@ int TPtList_4A6E60::Reserve_4A7580(int a1)
 {
     int i = 0;
     if (a1 > 0 && (cap_10 < a1 || cap_10 <= 0)) {
-        TPt12* p = (TPt12*)sub_5F8F60(a1 * 12);
+        TPt12* p = (TPt12*)new_5F8F60(a1 * 12);
         if (p) {
             TPt12* q = p;
             for (int k = a1 - 1; k >= 0; k--) {
@@ -656,7 +655,7 @@ int TPtList_4A6E60::Reserve_4A7580(int a1)
             if (data_14) {
                 for (; i < count_0c; i++)
                     p[i] = data_14[i];
-                sub_5F90B0(data_14);
+                free_5F90B0(data_14);
             }
             for (; i < a1; i++)
                 p[i] = TPt12();
@@ -674,13 +673,13 @@ MATCH_FUNC(0x4A7690)
 void TPtList_4A6E60::Clear_4A7690()
 {
     if (data_14) {
-        sub_5F90B0(data_14);
+        free_5F90B0(data_14);
         data_14 = 0;
     }
     count_0c = 0;
     cap_10 = 0;
     if (index_30) {
-        sub_5F90B0(index_30);
+        free_5F90B0(index_30);
         index_30 = 0;
     }
     indexCount_2c = 0;

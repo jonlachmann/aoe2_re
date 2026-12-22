@@ -8,6 +8,7 @@
 // the SLP pixel classifier 0x51ECE0, and draw 0x51EFF0. Moved out of
 // sim/free_sim.cpp; the 0x51EB90 frame rect moved in from ui/free_ui.cpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -26,11 +27,6 @@ extern char s_655AC8[];
 extern char s_655AC4[];
 extern char __cdecl sub_4BEF00(char* path);
 extern int __cdecl sub_5FDCD4(char* path, int flags);     // _open
-extern int __cdecl sub_5FDFB5(int fd, int off, int whence); // _lseek
-extern int __cdecl sub_5FDFA4(int fd);                    // _tell
-extern void* __cdecl sub_5F8F80(int size);                // malloc
-extern int __cdecl sub_5FDADE(int fd, void* buf, int n);  // _read
-extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 struct TShapeComment51E { int w[6]; };
@@ -95,12 +91,12 @@ TShape* TShape::Init_51E7F0(char* name, int id)
         int fd = sub_5FDCD4(path, 0x8000);
         if (fd != -1)
         {
-            sub_5FDFB5(fd, 0, 2);
-            int len = sub_5FDFA4(fd);
-            slp_0c = (char*)sub_5F8F80(len);
-            sub_5FDFB5(fd, 0, 0);
-            sub_5FDADE(fd, slp_0c, len);
-            sub_5FDA2B(fd);
+            lseek_5FDFB5(fd, 0, 2);
+            int len = tell_5FDFA4(fd);
+            slp_0c = (char*)malloc_5F8F80(len);
+            lseek_5FDFB5(fd, 0, 0);
+            read_5FDADE(fd, slp_0c, len);
+            close_5FDA2B(fd);
             malloced_00 = 1;
             size_04 = len;
         }

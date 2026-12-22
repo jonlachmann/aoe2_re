@@ -263,7 +263,6 @@ void __cdecl sub_446D50(void* hpal);   // moved to Source/gfx/tu_445850.cpp
 int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
-extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
 
 // Per-row opaque span of an 8-bit mask image (built by 0x446090).
 struct Span446090 {
@@ -286,8 +285,6 @@ int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, in
 
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);   // moved to Source/gfx/tu_445850.cpp
 
-extern void* __cdecl sub_5F8F80(int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct TLogPal44 {
@@ -302,18 +299,8 @@ struct TPalFix44 {
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern int __cdecl sub_5FDFA4(int fh);
-extern void* __cdecl sub_5F8F80(int size);
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern int __cdecl sub_5FDA2B(int fh);
-extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
-extern char* __cdecl sub_5FE735(char* s, char* delim);
-extern int __cdecl sub_5FCFDC(char* s);
-extern int __cdecl sub_5FD067(char* a1);
 extern void __cdecl sub_446D50(void* pal);
-extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
 
 #include "gfx/S45SetBulk.hpp"
 

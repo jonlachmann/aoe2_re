@@ -1,6 +1,7 @@
 // TRIBE_Screen_Main_Error — panel_ez screen with vtable 0x625340 (87 slots). Deleting dtor
 // 0x4F24F0 (slot 0) runs the dtor body 0x4F2510.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt625340.hpp"
 
 // 0x4F2390 — the "Main Error Screen" constructor (vtable 0x625340, "scr1"):
@@ -56,7 +57,6 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td4f2510 {
 public:
@@ -67,7 +67,7 @@ TRIBE_Screen_Main_Error* TRIBE_Screen_Main_Error::D_4F24F0(int flags)
 {
     ((Td4f2510*)this)->Other_4f2510();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

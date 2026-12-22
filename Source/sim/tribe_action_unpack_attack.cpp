@@ -1,4 +1,5 @@
 #include "C_vt629294.hpp"
+#include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -7,7 +8,6 @@
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td54c110 {
 public:
@@ -18,7 +18,7 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 {
     ((Td54c110*)this)->Other_54c110();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

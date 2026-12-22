@@ -4,6 +4,7 @@
 
 // ---- from Source/game/S438120.cpp
 #include "game/S438120.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "game/C_global_66451C.hpp"
 #include "matched_mem.h"
@@ -26,7 +27,6 @@ extern "C" int __cdecl abs(int);
 // The +0x108 field points at the comm object (TCommunications_Handler); 0x42AAF0 is its
 // pending-entry check.
 
-extern "C" void sub_5F90B0(void* p);   // operator delete
 
 #include "types/game/C_global_665344.h"
 
@@ -61,7 +61,6 @@ extern void sub_438F10();
 
 #include "matched_mem.h"
 
-extern void __cdecl Free_5F90B0(void* p);
 
 struct WIN32_FIND_DATAA_439030 {
     unsigned long dwFileAttributes;     // +0x00
@@ -78,13 +77,10 @@ struct WIN32_FIND_DATAA_439030 {
 };
 #include "crt/win32_imports.hpp"
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);          // calloc
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 extern int __cdecl sub_5FCE14_14(char* dst, char* fmt,
     int, int, int, int, int, int, int, int, int, int, int, int);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);           // _read
-extern int __cdecl sub_5FDA2B(int a1);                             // _close
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -118,12 +114,8 @@ struct T439410 {
     R439410 recs[10];             // +0x5C4
 };
 
-extern "C" int __cdecl sub_5FF460(const char* a, const char* b);   // strcmp
 
-extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);    // _lseek
-extern "C" int __cdecl sub_5FE04F(int fh, void* buf, int n);       // _write
 
-extern char* __cdecl sub_5FCC80(char* s, char* sub);               // strstr
 
 #pragma pack(push, 4)
 struct WIN32_FIND_DATAA_439980 {
@@ -207,13 +199,13 @@ void TCommSpeedControl::Destroy_4382B0()
     if (p)
     {
         p->Dtor_4BEFB0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     p = turnTimer_100;
     if (p)
     {
         p->Dtor_4BEFB0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
 }
 
@@ -745,10 +737,10 @@ void TSavedGameList::M_438F10()
         {
             int p = (int)records_E54[i].fileName_0;
             if (p != 0)
-                Free_5F90B0((void*)p);
+                free_5F90B0((void*)p);
             records_E54[i].fileName_0 = 0;
         }
-        Free_5F90B0(records_E54);
+        free_5F90B0(records_E54);
         records_E54 = 0;
         count_E58 = 0;
     }
@@ -826,8 +818,8 @@ void TSavedGameList::Scan_439030()
     if (count == 0)
         return;
 
-    R438F10* tmp = (R438F10*)sub_5F8FF0(count, 0x20);
-    records_E54 = (R438F10*)sub_5F8FF0(count, 0x20);
+    R438F10* tmp = (R438F10*)calloc_5F8FF0(count, 0x20);
+    records_E54 = (R438F10*)calloc_5F8FF0(count, 0x20);
     h = FindFirstFileA(path, &fd);
     if (h != (void*)-1)
     {
@@ -836,7 +828,7 @@ void TSavedGameList::Scan_439030()
         {
             sub_5FCE14(path, "%s", fd.cFileName);
             r->fileName_0 = 0;
-            r->fileName_0 = (char*)sub_5F8FF0(strlen(path) + 1, 1);
+            r->fileName_0 = (char*)calloc_5F8FF0(strlen(path) + 1, 1);
             strcpy(r->fileName_0, path);
             r->fileName_0[strlen(path)] = 0;
             ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
@@ -847,8 +839,8 @@ void TSavedGameList::Scan_439030()
                 sub_5FCE14(path, "%s%s", Dir_439610(), fd.cFileName);
             int f = sub_5FDCD4(path, 0x8002, 0x180);   // _O_RDONLY | _O_BINARY
             if (f != -1)
-                sub_5FDADE(f, &r->data_10, 0x10);
-            sub_5FDA2B(f);
+                read_5FDADE(f, &r->data_10, 0x10);
+            close_5FDA2B(f);
             if (!FindNextFileA(h, &fd))
                 break;
             r++;
@@ -869,7 +861,7 @@ void TSavedGameList::Scan_439030()
             }
         }
         records_E54[i].fileName_0 = 0;
-        records_E54[i].fileName_0 = (char*)sub_5F8FF0(strlen(tmp[best].fileName_0) + 1, 1);
+        records_E54[i].fileName_0 = (char*)calloc_5F8FF0(strlen(tmp[best].fileName_0) + 1, 1);
         strcpy(records_E54[i].fileName_0, tmp[best].fileName_0);
         records_E54[i].fileName_0[strlen(tmp[best].fileName_0)] = 0;
         records_E54[i].time_8 = tmp[best].time_8;
@@ -879,8 +871,8 @@ void TSavedGameList::Scan_439030()
     } while (i >= 0);
 
     for (j = 0; j < count_E58; j++)
-        Free_5F90B0(tmp[j].fileName_0);
-    Free_5F90B0(tmp);
+        free_5F90B0(tmp[j].fileName_0);
+    free_5F90B0(tmp);
 }
 
 // 0x4393A0 — copy record i's file name into out ("" when out of range).
@@ -940,7 +932,7 @@ int TSavedGameList::FindText_439530(char* text, int v, char* out)
         R439840Hdr h;
         Load_439C90(&h, records_E54[i].fileName_0);
         M_438FD0(buf, (R438FD0Data*)&h);
-        if (!sub_5FF460(buf, text))
+        if (!strcmpi_5FF460(buf, text))
         {
             found = 1;
             strcpy(out, h.name_1c);
@@ -972,9 +964,9 @@ int TSavedGameList::Save_439620(R439840Hdr* h, char* name)
     int f = sub_5FDCD4(path, 0x8102, 0x180);
     if (f == -1)
         return 0;
-    sub_5FDFB5(f, 0, 0);
-    sub_5FE04F(f, h, 0xe48);
-    sub_5FDA2B(f);
+    lseek_5FDFB5(f, 0, 0);
+    write_5FE04F(f, h, 0xe48);
+    close_5FDA2B(f);
     Scan_439030();
     return 1;
 }
@@ -1023,7 +1015,7 @@ int TSavedGameList::Load_439840(R439840Hdr* h, char* name)
     if (!records_E54)
         return 0;
     Default_439410(h);
-    if (!sub_5FCC80(name, "\\")) {
+    if (!strstr_5FCC80(name, "\\")) {
         if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
             sub_5FCE14(path, "%s%s", "c:\\", name);
         else
@@ -1034,11 +1026,11 @@ int TSavedGameList::Load_439840(R439840Hdr* h, char* name)
     int f = sub_5FDCD4(path, 0x8002, 0x180);
     if (f == -1)
         return 0;
-    sub_5FDFB5(f, 0, 0);
-    sub_5FDADE(f, h, 0xe48);
+    lseek_5FDFB5(f, 0, 0);
+    read_5FDADE(f, h, 0xe48);
     if (h->version_10 != 0x11)
         return 0;
-    sub_5FDA2B(f);
+    close_5FDA2B(f);
     return 1;
 }
 
@@ -1118,7 +1110,7 @@ void TSavedGameList::DeleteTemp_439AE0(G4396F0* guid)
                 sub_5FCE14(path, "%s%s", "c:\\", records_E54[i].fileName_0);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), records_E54[i].fileName_0);
-            if (!h.valid_18 && sub_5FCC80(path, "tempsave"))
+            if (!h.valid_18 && strstr_5FCC80(path, "tempsave"))
                 DeleteFileA(path);
         }
     }

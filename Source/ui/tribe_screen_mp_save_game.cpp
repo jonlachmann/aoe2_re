@@ -1,9 +1,9 @@
 // TRIBE_Screen_MP_Save_Game — panel_ez screen with vtable 0x625C48 (87 slots). Deleting dtor
 // 0x5001F0 (slot 0) runs the dtor body 0x500210.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt625C48.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 // 0x4FFE70 — the "Multiplayer Save Game Screen" constructor (vtable 0x625C48,
 // "scr2"): title, name edit (initial text `name`, or a generated default the
 // screen owns), saved-game list (0x5002D0) with its scroll bar, save / delete /
@@ -16,7 +16,6 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "game/C_global_66451C.hpp"
 #include <string.h>
 extern char g_vt_625c48;
-extern void* __cdecl sub_5F8F80(int size);   // malloc
 class TScr4FFE70 {                // local view kept: real base ctor/dtor for the EH frame
 public:
     TScr4FFE70(char* name);       // 0x4B9B30
@@ -78,7 +77,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     owned = 0;
     if (!name) {
         owned = 1;
-        name = (char*)sub_5F8F80(0x104);
+        name = (char*)malloc_5F8F80(0x104);
         g_comm_handler_664520->MakeSaveName_426F50(name, 0, 0);
     }
     int dd = g_game_6645c4->drawArea_6C;
@@ -130,7 +129,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     list[4] = field_7f8;
     M_4A1FF0(list, 5);
     if (owned)
-        sub_5F90B0(name);
+        free_5F90B0(name);
 }
 #endif
 
@@ -144,7 +143,7 @@ TRIBE_Screen_MP_Save_Game* TRIBE_Screen_MP_Save_Game::D_5001F0(int flags)
 {
     ((Td500210*)this)->Other_500210();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -196,9 +195,6 @@ struct T5002D0Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T5002D0Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T5002D0Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 extern TSavedGameList* g_saved_game_list_66450c;
 MATCH_FUNC(0x5002D0)
 void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
@@ -213,7 +209,7 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", "c:\\", "*.mgs");
     else
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, "*.mgs");
-    h = sub_5FEB15(buf, &fd);
+    h = findfirst_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
@@ -223,11 +219,11 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
             if (hdr.valid_18 && ok)
             {
                 int len = strlen(fd.name) - 4;
-                sub_5FCB40(buf, fd.name, len);
+                strncpy_5FCB40(buf, fd.name, len);
                 buf[len] = 0;
                 game_list_7ec->AddLine_4BCF90((int)buf, 0, 0);
             }
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
 #endif
@@ -242,9 +238,6 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 class T500410Who { public: char* Get_4A2060(); };
 class T500410Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
 class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_comm_handler_664520
-extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                                 // fclose
 typedef int (__cdecl *Sprintf2_500410)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl *Sprintf1_500410)(char* dst, const char* fmt, char* a);
 #define WHO500410 ((T500410Who*)who)
@@ -268,7 +261,7 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
                     char* dir = g_game_6645c4->progInfo_24->dir_c3f;
                     ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", dir, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 }
-                sub_5FCC68(buf);
+                unlink_5FCC68(buf);
                 game_list_7ec->RemoveLine_4BD310(game_list_7ec->GetSelection_4BD3E0());
                 EDIT500410->Set_4B3160((char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 if (*(char*)game_list_7ec->GetCurLineValueThunk_4BCE80() == 0)
@@ -302,7 +295,7 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
                 ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", "c:\\", file_800);
             else
                 ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, file_800);
-            void* f = sub_5FCE01(buf, "rb");
+            void* f = fopen_5FCE01(buf, "rb");
             if (!f)
             {
                 g_comm_handler_664520->IssueSave_432A60(file_800, save_arg_a0c);
@@ -311,7 +304,7 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
             }
             else
             {
-                sub_5FCD00(f);
+                fclose_5FCD00(f);
                 YesNoBoxId_4A5E50(0x24c8, 0, 0x1c2, 0x64);
             }
             return 1;

@@ -1,10 +1,10 @@
 #include "C_vt629B70.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt629B74.hpp"
 #include "sim/C_vt629C5C.hpp"
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x56C630 — constructor: every strategic number -1, then the defaults.
 MATCH_FUNC(0x56C630)
@@ -202,7 +202,7 @@ C_vt629B70* C_vt629B70::D_56CB30(int flags)
 {
     SetVt_56CB50();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

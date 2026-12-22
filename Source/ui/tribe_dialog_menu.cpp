@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -21,7 +22,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td44c170 {
 public:
@@ -328,7 +328,7 @@ TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
 {
     ((Td44c170*)this)->Other_44c170();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef CTL503350

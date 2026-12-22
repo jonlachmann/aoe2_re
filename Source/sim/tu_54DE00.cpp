@@ -6,6 +6,7 @@
 // C_global_7409EC — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -284,7 +285,6 @@ void __cdecl Nop_4378C0();                     // COMDAT-folded empty body
 #include <math.h>
 
 // 0x54E490 — remainder plus first argument forwarded to the helper.
-extern int __cdecl sub_5FCA45();
 void __cdecl sub_54E420(int id);   // defined below
 extern void __cdecl sub_54E420(int a1);
 
@@ -599,7 +599,7 @@ void __cdecl sub_54E420(int id)
 MATCH_FUNC(0x54E490)
 void __cdecl sub_54E490(int a1, int a2)
 {
-    sub_54E420(sub_5FCA45() % a2 + a1);
+    sub_54E420(rand_5FCA45() % a2 + a1);
 }
 
 #define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
@@ -666,7 +666,7 @@ void __cdecl sub_54E580(int id)
 MATCH_FUNC(0x54E660)
 void __cdecl sub_54E660(int a1, int a2)
 {
-    sub_54E580(sub_5FCA45() % a2 + a1);
+    sub_54E580(rand_5FCA45() % a2 + a1);
 }
 
 #define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
@@ -733,7 +733,7 @@ void __cdecl sub_54E750(int id)
 MATCH_FUNC(0x54E830)
 void __cdecl sub_54E830(int a1, int a2)
 {
-    sub_54E750(sub_5FCA45() % a2 + a1);
+    sub_54E750(rand_5FCA45() % a2 + a1);
 }
 
 #define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \

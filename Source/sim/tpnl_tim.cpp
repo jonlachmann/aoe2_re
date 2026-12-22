@@ -1,5 +1,6 @@
 // TRIBE_Panel_Time — in-game timer/clock panel (tpnl_tim). Idle tick at 0x5ACC70.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -9,7 +10,6 @@
 #include "sim/S5AGetBulk.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 // 0x4D6FC0 — choose the timer text color pair for a color selector value.
 extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 extern unsigned long (__stdcall *g_61C3C8)();
@@ -29,7 +29,6 @@ public:
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
-extern void* __cdecl sub_5F8F60(int n);
 
 #ifndef MATCHED_NATIVE
 // 0x5AC2E0 — constructor: panel base (0x4A0270), vtable 0x62BEF0, font
@@ -115,7 +114,7 @@ TRIBE_Panel_Time* TRIBE_Panel_Time::D_5AC3F0(int flags)
 {
     ((Td5ac410*)this)->Other_5ac410();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -140,7 +139,7 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
     TDrawArea* d = field_138;
     if (d) {
         d->Destroy_45FA20();
-        sub_5F90B0(d);
+        free_5F90B0(d);
         field_138 = 0;
     }
 }
@@ -165,7 +164,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     old = (int)draw_area_138;
     if (old != 0) {
         ((TDrawArea*)old)->Destroy_45FA20();
-        sub_5F90B0((void*)old);
+        free_5F90B0((void*)old);
         draw_area_138 = 0;
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);

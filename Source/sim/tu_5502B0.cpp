@@ -1,9 +1,9 @@
 #include "sim/C_cluster_5502B0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61D328.hpp"   // the build-list module this list views (0x40B3B0)
 
-extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 
 // 0x5502B0 — a unit was created: report it to the AI info/list objects and,
 // unless `flag`, bind it to the first free node of its type.
@@ -47,7 +47,7 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
             n->Inc_40A410();
             if (n->Type_48F970() == 0x114)
                 ai_5c0->f4e18 = 1;
-            sub_5FCB40(name_2a9, n->Name_40A0D0(), 0x3f);
+            strncpy_5FCB40(name_2a9, n->Name_40A0D0(), 0x3f);
             id_5ac = n->Id_47DA00();
             count_f24--;
             counts_5c4[n->Type_48F970()]--;

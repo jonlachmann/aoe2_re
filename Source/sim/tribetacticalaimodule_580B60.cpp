@@ -6,6 +6,7 @@
 // C_cluster_580060 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -61,7 +62,6 @@ static inline RGE_Game_World* W5815E0() { return g_game_6645c4->world_41C; }
 
 // 0x582100 — free every node of the +0xF30 list (sentinel embedded in the
 // module; links +0x11C / +0x120).
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x582160 — tracked record i is idle (+0x04 0/-1), its unit's action target
 // is not a dead (state 2) class-0x30 object, the unit is not in list +0xCC8,
@@ -283,8 +283,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 // ours pushes ecx (oid) before it; (2) at +0x390 the original builds k=i+1 in
 // eax, spills it to [esp+0x10] and reloads ecx from there after result++; ours
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
-void* __cdecl S576120_new_5F8F60(int);
-void __cdecl S576120_delete_5F90B0(void*);
 
 #include "sim/C_cluster_55FA40.hpp"   // C_cluster_55FA40::Find_568DA0 (the +0x1658 object)
 
@@ -583,7 +581,6 @@ extern unsigned int g_629d04;
 // folds into fsubr, the original keeps fchs; fadd.
 #include "sim/C_vt627094.hpp"   // folded: T584300Found
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
-extern "C" int __cdecl rand_5FCA45();
 #endif
 
 // 0x580B60 — 1 when the retasker (+0x5278, 0x59EF50) accepts unit id.
@@ -1080,7 +1077,7 @@ void TribeTacticalAIModule::FreeNodes_582100()
         n->prev_120->next_11c = n->next_11c;
         n->next_11c->prev_120 = n->prev_120;
         next = n->next_11c;
-        sub_5F90B0(n);
+        free_5F90B0(n);
     }
 #endif
 }

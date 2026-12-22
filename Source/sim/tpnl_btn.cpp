@@ -1,10 +1,10 @@
 #include "C_tpnl_btn.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
 #include <string.h>
 
 extern int (__stdcall *g_61C3C8)();
-extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x66E848)
 
 #if !defined(MATCHED_NATIVE)
@@ -180,7 +180,7 @@ void TRIBE_Panel_Button::SetText_5A5DD0(char* text)
         text_2f4[0] = 0;
         return;
     }
-    sub_5FCB40(text_2f4, text, 0x100);
+    strncpy_5FCB40(text_2f4, text, 0x100);
     text_2f4[0xff] = 0;
 }
 
@@ -194,7 +194,7 @@ void TRIBE_Panel_Button::SetName_5A5E10(char* name)
         name_3fc[0] = 0;
         return;
     }
-    sub_5FCB40(name_3fc, name, 0x200);
+    strncpy_5FCB40(name_3fc, name, 0x200);
     zero_5fb = 0;
 }
 

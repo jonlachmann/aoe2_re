@@ -72,7 +72,6 @@ public:
     float x_38, y_3c, z_40;       // +0x38
     float Dist_52B460(RGE_Static_Object* o);
 };
-extern "C" int __cdecl rand_5FCA45();
 #define U_585060 ((T585060Unit*)unit_04)
 #undef U_585060
 #endif

@@ -1,10 +1,10 @@
 #include "C_vt628528.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x540C10 / 0x540CA0 — ctors (saved game / unit, type, target): base action
 // 0x4095A0 / 0x409600, vptr 0x628528, code 0x6C; +0x40 = one flag byte per
 // player (calloc of the world's player count).
 #ifndef MATCHED_NATIVE
-int __cdecl sub_5F8FF0(int n, int size);
 void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
@@ -33,7 +33,7 @@ C_vt628528_540C10::C_vt628528_540C10(int file, int unit)
     : T540C10Action(file, unit, 1)
 {
     code_04 = 0x6c;
-    seen_40 = (char*)sub_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
+    seen_40 = (char*)calloc_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
     sub_4BE980(file, seen_40, unit_08->owner_0c->world_8c->player_count_48);
 }
 
@@ -48,14 +48,13 @@ C_vt628528_540CA0::C_vt628528_540CA0(int unit, int type, int target)
     type_30 = type;
     code_04 = 0x6c;
     Hook_409AD0(target);
-    seen_40 = (char*)sub_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
+    seen_40 = (char*)calloc_5F8FF0(unit_08->owner_0c->world_8c->player_count_48, 1);
 }
 #endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628528f;
-extern int __cdecl sub_5F8FF0(int a1, int a2);
 MATCH_FUNC(0x540D30)
 TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
@@ -66,7 +65,7 @@ TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, int a2, floa
     this->actionType_04 = 0x6c;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
-    this->seen_40 = (char*)sub_5F8FF0(*(short*)((char*)((int)this->actor_08->owner_0c->world_8c) + 0x48), 1);
+    this->seen_40 = (char*)calloc_5F8FF0(*(short*)((char*)((int)this->actor_08->owner_0c->world_8c) + 0x48), 1);
     return this;
 }
 

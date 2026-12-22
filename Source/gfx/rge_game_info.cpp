@@ -6,6 +6,7 @@
 // RGE_Game_Info — player profile list (app +0x1C; ctor 0x4647C0, methods
 // 0x464980..0x465140), moved out of free_gfx.cpp. Layout: gfx/T464FD0.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "game/C_global_66451C.hpp"   // structure pass 2: the global
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
@@ -14,8 +15,6 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_499C40(int* slot, char* src);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
@@ -48,7 +47,6 @@ public:
 };
 typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
-extern void* __cdecl sub_5F8F60(int n);
 typedef int (__cdecl *Sprintf1_464AF0)(char* buf, const char* fmt, char* a);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 struct Find_464AF0 {
@@ -92,7 +90,7 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 #include "sim/C_cluster_5200F0.hpp"
 // S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
-#include "ui/C_cluster_4BDE90.hpp"   // S4BDE90/S4BDF50/S4BE010/S4BE080 registry-key views
+#include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
 extern int __cdecl sub_465270();
 extern int g_664514;
@@ -105,7 +103,7 @@ extern int (__stdcall *g_61C2D8)(char* a1);
 extern int g_6645c8;
 
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
-// S4BDE90 in ui/C_cluster_4BDE90.hpp (included above).
+// TRegistry in ui/C_cluster_4BDE90.hpp (included above).
 
 extern unsigned char g_6642f0;
 
@@ -227,7 +225,7 @@ extern int (__stdcall *g_61c31c)(int a1);
 
 extern int g_664540;
 
-// MATCH: the loops are plain `while (!sub_5FD716((unsigned char)*s) && *s)`
+// MATCH: the loops are plain `while (!ismbcspace_5FD716((unsigned char)*s) && *s)`
 // with 0x5FD716 taking an unsigned int (the byte is zero-extended with
 // xor/mov cl), CharUpperA is a real dllimport, the source path is field_24 and
 // the S440B40 ctor stays defined in this TU (inlined `new`; with an
@@ -338,7 +336,6 @@ public:
     int M_520400();
     void M_520410(int v, int b);
 };
-class TRegApp { public: int M_4BE080(int a, const char* s); char* M_4BE010(int a, const char* s); void WriteInt_4BDF50(int a, const char* s, int v); };
 class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
 class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
 class AppView {
@@ -386,7 +383,7 @@ public:
     T425750* screen_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;
     char pad1c8[0x1d4 - 0x1c8];
-    TRegApp* reg_1d4;               // +0x1D4
+    TRegistry* reg_1d4;               // +0x1D4
     char pad1d8[0x315 - 0x1d8];
     char dll_315[0x41c - 0x315];    // +0x315
     T5E4610* f41c;                  // +0x41C
@@ -716,10 +713,10 @@ void RGE_Game_Info::Scan_464AF0()
             TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
             if (p) {
                 p->Free_462F00();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
-        sub_5F90B0(tables_10);
+        free_5F90B0(tables_10);
         tables_10 = 0;
     }
     Find_464AF0 fdata;
@@ -734,7 +731,7 @@ void RGE_Game_Info::Scan_464AF0()
         } while (_findnext(h, &fdata) != -1);
     }
     if (count_c > 0) {
-        tables_10 = (char**)sub_5F8FF0(count_c, 4);
+        tables_10 = (char**)calloc_5F8FF0(count_c, 4);
         ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, g_str_s_cpn_652AF4,
                                               g_game_6645c4->progInfo_24->dir_e49);
         h = _findfirst(path, &fdata);
@@ -764,9 +761,9 @@ char RGE_Game_Info::Add_464CA0(char* name)
 {
 #ifndef MATCHED_NATIVE   // record ctor (0x463AC0) is guest-only
     next_id_118++;
-    char** nb = (char**)sub_5F8FF0(count_4 + 1, 4);
+    char** nb = (char**)calloc_5F8FF0(count_4 + 1, 4);
     memcpy(nb, items_8, count_4 * 4);
-    sub_5F90B0(items_8);
+    free_5F90B0(items_8);
     items_8 = nb;
     items_8[count_4] = (char*)new TPlayerProfile(name, next_id_118, tables_10, count_c);
     index_0 = count_4;
@@ -841,7 +838,7 @@ MATCH_FUNC(0x464E10)
 int RGE_Game_Info::Names_464E10(char*** out, int* sel)
 {
     if (count_4 > 0) {
-        *out = (char**)sub_5F8FF0(count_4, 4);
+        *out = (char**)calloc_5F8FF0(count_4, 4);
         for (int i = 0; i < count_4; i++)
             sub_499C40((int*)&(*out)[i], ((T43FAB0*)items_8[i])->Other_43FAB0());
         *sel = index_0;
@@ -859,7 +856,7 @@ MATCH_FUNC(0x464E80)
 int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
 {
     if (count_c > 0) {
-        *out = (char**)sub_5F8FF0(count_c, 4);
+        *out = (char**)calloc_5F8FF0(count_c, 4);
         for (int i = 0; i < count_c; i++)
             sub_499C40((int*)&(*out)[i], ((TCampaignFile*)tables_10[i])->Name_4228E0());
         int k = index_0;
@@ -1012,7 +1009,7 @@ void RGE_Game_Info::Remove_465090(int idx)
         TPlayerProfile* it = (TPlayerProfile*)items_8[idx];
         if (it) {
             it->Free_463D60();
-            sub_5F90B0(it);
+            free_5F90B0(it);
         }
         for (int i = idx; i < count_4 - 1; i++)
             items_8[i] = items_8[i + 1];
@@ -1069,7 +1066,7 @@ void RGE_Game_Info::Apply_465140()
 {
     ((Fn4378C0_4)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652afc, index_0);
     if (index_0 == -1) {
-        T463320Slot* s = (T463320Slot*)sub_5F8F60(0x84);
+        T463320Slot* s = (T463320Slot*)new_5F8F60(0x84);
         s->field_00 = 1;
         s->field_04 = 0xd;
         s->field_08 = 0;
@@ -1099,7 +1096,7 @@ void RGE_Game_Info::Apply_465140()
         g_game_6645c4->M_5BAB10((int)s);
         g_game_6645c4->SetByte_5BB1E0(b1);
         g_game_6645c4->SetByte_5BB1F0(b2);
-        sub_5F90B0(s);
+        free_5F90B0(s);
         return;
     }
     ((TPlayerProfile*)items_8[index_0])->M_464720();

@@ -4,10 +4,10 @@
 
 // ---- from Source/app/C_vt61D5A8.cpp
 #include "C_vt61D5A8.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td410b20 {
 public:
@@ -51,11 +51,11 @@ struct L410970 {
                     nc = m;
                 else
                     nc = (cap + 32 > m) ? cap + 32 : m;
-                int* p = (int*)sub_5F8F60(nc * 4);
+                int* p = (int*)new_5F8F60(nc * 4);
                 if (p) {
                     for (int k = 0; k < cap && k < nc; k++)
                         p[k] = data[k];
-                    sub_5F90B0(data);
+                    free_5F90B0(data);
                     data = p;
                     cap = nc;
                 }
@@ -67,7 +67,7 @@ struct L410970 {
     ~L410970()
     {
         if (data) {
-            sub_5F90B0(data);
+            free_5F90B0(data);
             data = 0;
         }
         count = 0;
@@ -104,7 +104,7 @@ public:
 // stores: a dead call inside an inline member-init helper reproduces it (the
 // front end opens the EH state, the optimizer drops the call and the stores).
 // Without it VC6 SP5 drops the frame (no call after the base ctor).
-static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) sub_5F90B0(0); return w; }
+static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) free_5F90B0(0); return w; }
 
 #endif
 
@@ -117,23 +117,15 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 #include "matched_mem.h"
 #include <string.h>
 
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
 typedef int (__cdecl* Fn5FD11E)(char* buf, char* fmt, void* args); // vsprintf
 typedef int (__cdecl* Fn5FD58E_3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn5FD58E_5)(void* f, const char* fmt, int a, char* b, char* c);
-extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
-extern "C" int __cdecl sub_5FD481(void* f);
 
 // 0x4114F0 — AI module base teardown: reinstall the 0x61D608 vtable, close
 // the shared log file (0x662BE8) when this module opened it (+0x9C), clear
 // +0xA0 and reset the named subobject's vtable (0x411420).
-extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 
-extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
-extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
-extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
-extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
 typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
@@ -151,7 +143,7 @@ C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
 {
     ((Td410b20*)this)->Other_410b20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -214,11 +206,11 @@ int C_vt61D5A8::M_410CC0(int obj)
                 nc = n;
             else
                 nc = (ids.cap + 32 > n) ? ids.cap + 32 : n;
-            int* p = (int*)sub_5F8F60(nc * 4);
+            int* p = (int*)new_5F8F60(nc * 4);
             if (p) {
                 for (int j = 0; j < ids.cap && j < nc; j++)
                     p[j] = ids.data[j];
-                sub_5F90B0(ids.data);
+                free_5F90B0(ids.data);
                 ids.data = p;
                 ids.cap = nc;
             }

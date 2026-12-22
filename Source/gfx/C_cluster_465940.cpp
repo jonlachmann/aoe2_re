@@ -1,6 +1,7 @@
 // C_cluster_465940 — bodies moved out of free_gfx.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 
 
@@ -38,14 +39,13 @@ int TFormTable::Get_465920(int a2)
 }
 
 // 0x465940 — (re)build the table: n slots of -1, +4 = a2.
-extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x465940)
 int TFormTable::Init_465940(int n, int a2)
 {
     if (n <= 0 || a2 < 0)
         return 0;
     Reset_465AE0();
-    table = (int*)sub_5F8F60(n * 4);
+    table = (int*)new_5F8F60(n * 4);
     if (!table)
         return 0;
     for (int i = 0; i < n; i++)
@@ -109,12 +109,11 @@ void TFormTable::Load_465A20(int fd)
 }
 
 // 0x465AE0 — free the table and clear count, +4 and +0x0C.
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x465AE0)
 void TFormTable::Reset_465AE0()
 {
     if (table) {
-        sub_5F90B0(table);
+        free_5F90B0(table);
         table = 0;
     }
     count = 0;

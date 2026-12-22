@@ -2,6 +2,7 @@
 // glyph path — see docs/bringup_log.md). Field names are provisional until the
 // owning class is decompiled.
 #include <string.h>
+#include "crt/crt_callees.hpp"
 #include <stdlib.h>
 #include "Function.hpp"
 
@@ -204,7 +205,6 @@ void TDrawArea::Destroy_45FA20()
 // 0x45FB60 — attach to draw system a1 (a5 -> +0xF0): copy its +0x04, append a
 // lazily built 0xC-byte node (+0xAC) to the system's list (+0x14), then size
 // the area (0x45FED0) unless the system is in mode 1.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 struct TDrawNode {
     int field_0;                  // +0x00 owner draw area
     int field_4;                  // +0x04 previous tail
@@ -227,7 +227,7 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
         Wnd_4 = *(void**)((char*)DrawSystem_0 + 4);
         if (ListNode_AC == 0)
         {
-            void* p = sub_5F8FF0(1, 0xc);
+            void* p = calloc_5F8FF0(1, 0xc);
             ListNode_AC = (DANode*)p;
             if (p == 0)
                 return 0;
@@ -1637,10 +1637,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 typedef int(__cdecl* Sprintf3_461CE0)(char*, char*, int);
 extern int __cdecl sub_5FDCD4(char* path, int flags);              // _open
 extern int __cdecl sub_5FDCD4(char* path, int flags, int mode);    // _open
-extern int __cdecl sub_5FE04F(int fd, void* buf, int n);           // _write
-extern int __cdecl sub_5FDA2B(int fd);                             // _close
-extern void* __cdecl sub_5F8F80(int size);                         // malloc
-extern void __cdecl sub_5F90B0(void* p);                           // free
 #pragma pack(push, 2)
 struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1, r2; unsigned int off; };
 #pragma pack(pop)
@@ -1690,46 +1686,45 @@ void TDrawArea::Snapshot_461CE0(char* fmt, int* counter)
         tries++;
         int fd = sub_5FDCD4(name, 0);
         if (fd == -1) {
-            unsigned char* buf = (unsigned char*)sub_5F8F80(rowbytes);
+            unsigned char* buf = (unsigned char*)malloc_5F8F80(rowbytes);
             fd = sub_5FDCD4(name, 0x8301, 0x180);
             if (fd != -1) {
-                sub_5FE04F(fd, &bfh, 0xe);
-                sub_5FE04F(fd, &bih, 0x28);
-                sub_5FE04F(fd, rgb, 0x400);
+                write_5FE04F(fd, &bfh, 0xe);
+                write_5FE04F(fd, &bih, 0x28);
+                write_5FE04F(fd, rgb, 0x400);
                 if (Lock_45FD90("take_snapshot", 1)) {
                     for (int y = h - 1; y >= 0; y--) {
                         unsigned char* src = (unsigned char*)CurRowPtrs_C0[y];
                         for (int x = 0; x < Width; x++, src++)
                             buf[x] = *src;
-                        sub_5FE04F(fd, buf, rowbytes);
+                        write_5FE04F(fd, buf, rowbytes);
                     }
                     Unlock_45FE10("take_snapshot");
                 }
-                sub_5FDA2B(fd);
+                close_5FDA2B(fd);
             }
-            sub_5F90B0(buf);
+            free_5F90B0(buf);
             return;
         }
         (*counter)++;
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
     }
 }
 
 // 0x461F00 — build the 20 translucency tables: table[k][a][b] is the palette
 // index nearest to (a * 5k + b * (100 - 5k)) / 100 per channel.
-extern void* __cdecl sub_5F8F60(int n);                            // operator new
 MATCH_FUNC(0x461F00)
 void TDrawArea::BuildTables_461F00()
 {
     PaletteEntry pal[256];
     CopyPalette_461C70((int*)pal);
-    TransTables_100 = (unsigned char***)sub_5F8F60(0x50);
+    TransTables_100 = (unsigned char***)new_5F8F60(0x50);
     for (int i = 0; i < 20; i++) {
         int k = i * 5;
         int w = 100 - k;
-        TransTables_100[i] = (unsigned char**)sub_5F8F60(0x400);
+        TransTables_100[i] = (unsigned char**)new_5F8F60(0x400);
         for (int a = 0; a < 256; a++) {
-            TransTables_100[i][a] = (unsigned char*)sub_5F8F60(0x100);
+            TransTables_100[i][a] = (unsigned char*)new_5F8F60(0x100);
             for (int b = 0; b < 256; b++) {
                 PaletteEntry pa = pal[a];
                 PaletteEntry pb = pal[b];
@@ -1775,11 +1770,11 @@ char TDrawArea::LoadTables_462110(char* name)
         return 0;
     float ver;
     sub_4BE980(fd, &ver, 4);
-    TransTables_100 = (unsigned char***)sub_5F8F60(0x50);
+    TransTables_100 = (unsigned char***)new_5F8F60(0x50);
     for (int i = 0; i < 20; i++) {
-        TransTables_100[i] = (unsigned char**)sub_5F8F60(0x400);
+        TransTables_100[i] = (unsigned char**)new_5F8F60(0x400);
         for (int j = 0; j < 256; j++) {
-            TransTables_100[i][j] = (unsigned char*)sub_5F8F60(0x100);
+            TransTables_100[i][j] = (unsigned char*)new_5F8F60(0x100);
             sub_4BE980(fd, TransTables_100[i][j], 0x100);
         }
     }
@@ -1793,10 +1788,10 @@ void TDrawArea::FreeTables_4621F0()
 {
     for (int i = 0; i < 20; i++) {
         for (int j = 0; j < 256; j++)
-            sub_5F90B0(TransTables_100[i][j]);
-        sub_5F90B0(TransTables_100[i]);
+            free_5F90B0(TransTables_100[i][j]);
+        free_5F90B0(TransTables_100[i]);
     }
-    sub_5F90B0(TransTables_100);
+    free_5F90B0(TransTables_100);
     TransTables_100 = 0;
 }
 

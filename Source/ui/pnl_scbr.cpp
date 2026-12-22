@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_scbr.cpp
 #include "C_pnl_scbr.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
@@ -15,7 +16,6 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 #include "crt/win32_imports.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 
@@ -215,7 +215,7 @@ TScrollBarPanel* TScrollBarPanel::D_4B8880(int flags)
 {
     ((Td4b88a0*)this)->Other_4b88a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -967,6 +967,6 @@ TScreenPanel* TScreenPanel::D_4B9B10(int flags)
 {
     this->Dtor_4B9B50();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }

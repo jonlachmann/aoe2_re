@@ -1,4 +1,5 @@
 #include "C_cluster_5C30C0.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x5C30C0 — construct via helper then install vtable 0x62C5A4.
 extern char g_vt_62C5A4;
@@ -14,7 +15,6 @@ extern char g_vt_62C5A4;
 // owner's world, players through `remap`; unresolved ids mark the node n/a),
 // and from version 1.0 the +0x1C/+0x18 score items (2.0 adds +0x20/+0x24).
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 MATCH_FUNC(0x5CFFB0)
 RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap,
                                                  char has_ver)
@@ -37,7 +37,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* o
     ScoreNode5C30C0** link = &head_4;
     owner_C = owner;
     for (i = 0; i < node_count_8; i++) {
-        ScoreNode5C30C0* n = (ScoreNode5C30C0*)sub_5F8FF0(1, 0x34);
+        ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
         rge_read_4BE980(fd, &n->type, 1);
         rge_read_4BE980(fd, &n->obj_type, 4);
         rge_read_4BE980(fd, &pid, 4);
@@ -705,13 +705,12 @@ void RGE_Victory_Conditions::Score_5D1170(ScoreNode5C30C0* n)
         n->kind_2e = 0;
 }
 
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
 // 0x5D1230 — allocate a blank condition node and push it on the +0x04 list.
 MATCH_FUNC(0x5D1230)
 ScoreNode5C30C0* RGE_Victory_Conditions::NewNode_5D1230(unsigned char group, unsigned char allied)
 {
-    ScoreNode5C30C0* n = (ScoreNode5C30C0*)sub_5F8FF0(1, 0x34);
+    ScoreNode5C30C0* n = (ScoreNode5C30C0*)calloc_5F8FF0(1, 0x34);
     if (n) {
         n->kind_2e = 0;
         n->group_2c = group;
@@ -906,7 +905,6 @@ bool RGE_Victory_Conditions::AddScore_5D1510(unsigned char group, int amount, un
     return false;
 }
 
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x5D1540 — unlink node n from the +0x04 list, free it, --count.
 MATCH_FUNC(0x5D1540)
@@ -917,7 +915,7 @@ void RGE_Victory_Conditions::Update_5D1540(ScoreNode5C30C0* n)
     for (p = head_4; p; p = p->next_30) {
         if (p == n) {
             *link = p->next_30;
-            Free_5F90B0(p);
+            free_5F90B0(p);
             node_count_8--;
             return;
         }
@@ -998,7 +996,6 @@ ScoreNode5C30C0* RGE_Victory_Conditions::Node_5D17B0(int index)
     return 0;
 }
 
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
 // 0x5D17D0 — state +0x10 == 2 (ui callers bind to it as S4ACC84::Check_5D17D0;
 // the PE alias TU forwards that name here; formerly the S5D17D0 view).
@@ -1017,7 +1014,7 @@ ScoreItem5C30C0* RGE_Victory_Conditions::NewItem_5D17E0(unsigned char tag2, unsi
 #ifdef MATCHED_NATIVE
     return 0;   // the +0x14 list keeps guest pointers in an int field
 #else
-    ScoreItem5C30C0* it = (ScoreItem5C30C0*)sub_5F8FF0(1, 0x28);
+    ScoreItem5C30C0* it = (ScoreItem5C30C0*)calloc_5F8FF0(1, 0x28);
     if (it) {
         it->disabled = 0;
         it->attr = -1;
@@ -1048,7 +1045,7 @@ void RGE_Victory_Conditions::RemoveItem_5D1840(ScoreItem5C30C0* it)
     for (p = items_14; p; p = p->next_24) {
         if (p == it) {
             *link = p->next_24;
-            Free_5F90B0(p);
+            free_5F90B0(p);
             field_18--;
             return;
         }

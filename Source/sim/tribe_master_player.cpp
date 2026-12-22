@@ -1,4 +1,5 @@
 #include "C_vt62B4E8.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62B450.hpp"
 
 // 0x59B830 — the other 1-arg vtable-0x62B450 constructor: base init 497DA0,
@@ -13,14 +14,13 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(int a1)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x59B850)
 TRIBE_Master_Player* TRIBE_Master_Player::D_59B850(int flags)
 {
     Init_59B890();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

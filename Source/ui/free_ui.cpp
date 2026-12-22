@@ -2,6 +2,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_vt622060.hpp"   // panel base TPanel + panel_ez TEasy_Panel
@@ -104,11 +105,8 @@ extern int g_66f64c[];
 extern int __stdcall sub_492210();
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
 extern void __cdecl sub_5F90B0v(int a1);
 // Growable int list (0x49AD80 ctor, 0x49ADC0 dtor), ui/T49AD80List.hpp.
-extern void* __cdecl sub_5F8F60(int size);
 #include "ui/T49AD80List.hpp"
 
 // 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
@@ -126,7 +124,6 @@ extern void* __cdecl sub_5F8F60(int size);
 
 // 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
 // the calloc); the old *dst is freed.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #pragma intrinsic(strlen)
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x499BC0)
@@ -134,11 +131,11 @@ void __cdecl sub_499BC0(char** dst, char* a, char* b)
 {
     int la = strlen(a);
     int lb = strlen(b);
-    char* p = (char*)sub_5F8FF0(la + lb + 1, 1);
+    char* p = (char*)calloc_5F8FF0(la + lb + 1, 1);
     memcpy(p, a, la);
     memcpy(p + la, b, lb);
     if (*dst)
-        sub_5F90B0(*dst);
+        free_5F90B0(*dst);
     *dst = p;
 }
 #pragma function(memcpy)
@@ -146,7 +143,6 @@ void __cdecl sub_499BC0(char** dst, char* a, char* b)
 
 // 0x499C40 — replace a heap string: free the existing pointer, then allocate
 // strlen(source)+1 and inline-copy the source into it.
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 MATCH_FUNC(0x499C40)
 #pragma intrinsic(strlen)
 #pragma intrinsic(memcpy)
@@ -154,13 +150,13 @@ void __cdecl sub_499C40(void** a1, char* a2)
 {
     if (*a1)
     {
-        sub_5F90B0((int)*a1);
+        free_5F90B0(*a1);
         *a1 = 0;
     }
     if (a2)
     {
         unsigned int n = (unsigned int)strlen(a2) + 1;
-        *a1 = sub_5F8FF0(n, 1);
+        *a1 = calloc_5F8FF0(n, 1);
         memcpy(*a1, a2, n);
     }
 }

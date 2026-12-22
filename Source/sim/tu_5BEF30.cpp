@@ -1,6 +1,7 @@
 // T5BF470 — scenario trigger (methods 0x5BEF30..0x5BFC40), moved out of
 // free_sim.cpp. Layout and notes: sim/T5BF470.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/T5BF470.hpp"
 
 extern void __cdecl sub_499C40(void* a1, int a2);
@@ -35,7 +36,6 @@ S5BEF30* S5BEF30::Init_5BEF30(int v)
 // then the conditions (load ctor 0x5BD550, 0x4C each) and their order.
 #include "sim/S5BFCC0.hpp"
 extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 // local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
 class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
 class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };
@@ -68,12 +68,12 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     int len;
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        text_c = (void*)(int)sub_5F8FF0(1, len);
+        text_c = (void*)(int)calloc_5F8FF0(1, len);
         rge_read_4BE980(fd, text_c, len);
     }
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        name_14 = (void*)(int)sub_5F8FF0(1, len);
+        name_14 = (void*)(int)calloc_5F8FF0(1, len);
         rge_read_4BE980(fd, name_14, len);
     }
     int i;
@@ -113,7 +113,6 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
 // Trigger condition / effect views (sim/S5BDBD0.hpp, sim/S5BE940.hpp) and
 // the trigger system owner (+0x3C).
 #include "sim/C_vt62C1E0.hpp"
-extern void __cdecl sub_5F90B0(void* p);                 // free
 class T5BF470Cond {                                        // S5BDBD0
 public:
     void D_4378C0();                                       // folded empty dtor
@@ -141,20 +140,20 @@ MATCH_FUNC(0x5BF270)
 void T5BF470::Free_5BF270()
 {
     if (text_c)
-        sub_5F90B0(text_c);
+        free_5F90B0(text_c);
     if (name_14)
-        sub_5F90B0(name_14);
+        free_5F90B0(name_14);
     while (count_30 > 0)
         Remove_5BF990(0);
     if (field_34 > 0) {
-        sub_5F90B0(array_28);
-        sub_5F90B0(effOrder_2c);
+        free_5F90B0(array_28);
+        free_5F90B0(effOrder_2c);
     }
     while (count_20 > 0)
         Remove_5BF6D0(0);
     if (field_24 > 0) {
-        sub_5F90B0(array_18);
-        sub_5F90B0(condOrder_1c);
+        free_5F90B0(array_18);
+        free_5F90B0(condOrder_1c);
     }
 }
 
@@ -254,8 +253,8 @@ void* T5BF470::AddCond_5BF570(int a1)
             if (field_24 > 0) {
                 memcpy(ni, array_18, field_24 * sizeof(int*));
                 memcpy(no, condOrder_1c, field_24 * 4);
-                sub_5F90B0(array_18);
-                sub_5F90B0(condOrder_1c);
+                free_5F90B0(array_18);
+                free_5F90B0(condOrder_1c);
             }
             condOrder_1c = no;
             array_18 = ni;
@@ -288,7 +287,7 @@ bool T5BF470::Remove_5BF6D0(int index)
     T5BF470Cond* c = COND_5BF470(index);
     if (c) {
         c->D_4378C0();
-        sub_5F90B0(c);
+        free_5F90B0(c);
     }
     int i;
     for (i = index; i < count_20; i++)
@@ -353,8 +352,8 @@ void* T5BF470::AddEff_5BF830(int a1)
             if (field_34 > 0) {
                 memcpy(ni, array_28, field_34 * sizeof(int*));
                 memcpy(no, effOrder_2c, field_34 * 4);
-                sub_5F90B0(array_28);
-                sub_5F90B0(effOrder_2c);
+                free_5F90B0(array_28);
+                free_5F90B0(effOrder_2c);
             }
             effOrder_2c = no;
             array_28 = ni;
@@ -385,7 +384,7 @@ bool T5BF470::Remove_5BF990(int index)
     T5BF470Eff* e = EFF_5BF470(index);
     if (e) {
         e->D_5BDF70();
-        sub_5F90B0(e);
+        free_5F90B0(e);
     }
     int i;
     for (i = index; i < count_30; i++)

@@ -2,12 +2,12 @@
 // 0x51C770 (slot 0) runs the dtor body 0x51C810; 0x51CE40 is called by its
 // 0x51C990/0x51CA70 methods.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt6267F0.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include <string.h>
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl *Sprintf2_51CD10)(char* dst, const char* fmt, char* a);
@@ -18,10 +18,6 @@ struct T51CD10Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T51CD10Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T51CD10Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // strncmp
 #endif
 
 // 0x51C320 — ctor ("Select Scenario Screen", vtable 0x6267F0): screen base
@@ -220,7 +216,7 @@ TRIBE_Screen_Select_Scenario* TRIBE_Screen_Select_Scenario::D_51C770(int flags)
 {
     ((Td51c810*)this)->Other_51c810();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -305,16 +301,16 @@ C_vt6267F0_51C810::~C_vt6267F0_51C810()
         {
             if (field_80c[i])
             {
-                sub_5F90B0(field_80c[i]);
+                free_5F90B0(field_80c[i]);
                 field_80c[i] = 0;
             }
         }
-        sub_5F90B0(field_80c);
+        free_5F90B0(field_80c);
         field_80c = 0;
     }
     if (field_810)
     {
-        sub_5F90B0(field_810);
+        free_5F90B0(field_810);
         field_810 = 0;
     }
     Destroy_4A2120(&field_848);
@@ -444,17 +440,17 @@ void TRIBE_Screen_Select_Scenario::Fill_51CD10()
     scenario_list_800->Clear_4BD5E0();
     scenario_list_800->bulkAdd_174 = 1;
     ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
-    h = sub_5FEB15(buf, &fd);
+    h = findfirst_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
         {
             int len = strlen(fd.name) - 4;
-            sub_5FCB40(buf, fd.name, len);
+            strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
-            if (strcmp(buf, "aoecomb") && sub_5FF7F0(buf, "default", 7))
+            if (strcmp(buf, "aoecomb") && strncmp_5FF7F0(buf, "default", 7))
                 scenario_list_800->AddLine_4BCF90((int)buf, 0, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
 #endif

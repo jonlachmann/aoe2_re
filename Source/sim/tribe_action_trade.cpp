@@ -4,9 +4,9 @@
 
 // ---- from Source/sim/C_vt6291AC.cpp
 #include "C_vt6291AC.hpp"
+#include "crt/crt_callees.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
@@ -416,7 +416,7 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::D_54B0D0(int flags)
 {
     Init_54B1F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

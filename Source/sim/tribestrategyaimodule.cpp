@@ -5,18 +5,16 @@
 // ---- from Source/sim/C_vt629B74.cpp
 // TribeStrategyAIModule — "Strategy AI" module (0x56DEA0..0x56F470).
 #include "C_vt629B74.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"
 #include <string.h>
 
 extern int g_75fad4;              // the script being loaded is "RandomGame"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
-extern void* __cdecl sub_5FCE01(char* name, char* mode);           // fopen
-extern int __cdecl sub_5FCD00(void* f);                            // fclose
 typedef int (__cdecl *Sprintf3_629B74)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x56DEA0 — vtable-0x629B74 constructor: base 0x411980 (a1, a2), then the
 // AI module defaults: owning AI 0 / level -1, the four -1 ids and two -1
@@ -41,7 +39,7 @@ public:
 };
 struct I4_56DEA0 { int v[4]; I4_56DEA0() { v[0] = -1; v[1] = -1; v[2] = -1; v[3] = -1; } };
 struct L56DEA0 : List55FA40 {
-    L56DEA0() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
+    L56DEA0() { if (0) free_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
     ~L56DEA0();                    // 0x40B4C0
 };
 struct S56DEA0 {
@@ -145,7 +143,7 @@ public:
 class B56E4F0 { public: virtual void v0(); ~B56E4F0(); };
 struct Buf56E4F0 {
     void* p; int n, cap, f0c;
-    ~Buf56E4F0() { if (p) { sub_5F90B0(p); p = 0; } n = 0; cap = 0; f0c = 0; }
+    ~Buf56E4F0() { if (p) { free_5F90B0(p); p = 0; } n = 0; cap = 0; f0c = 0; }
 };
 class Mod56E4F0 { public: __declspec(nothrow) ~Mod56E4F0(); };
 class C_vt629B74_56E4F0 : public B56E4F0 {
@@ -485,7 +483,6 @@ extern char g_7519C8;
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
 #include "engine-late/T5E5CF0Map.hpp"
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
-extern void __cdecl sub_5FD62D(void (__cdecl* fn)());   // atexit
 extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
 extern List55FA40 g_751a18;         // function-local static of 0x568DA0
 extern unsigned char g_75fa50;      // their guard bits
@@ -536,7 +533,7 @@ TribeStrategyAIModule* TribeStrategyAIModule::D_56E010(int flags)
 {
     ((Td56e4f0*)this)->Other_56e4f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -783,9 +780,9 @@ char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
     if (g_75fad4 == 0) {
         ((Sprintf4_629B74)sub_5FCE14)(out, "%s%s.per",
             g_game_6645c4->progInfo_24->dir_156c, name);
-        void* f = sub_5FCE01(out, "rb");
+        void* f = fopen_5FCE01(out, "rb");
         if (f) {
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
             return out;
         }
     }

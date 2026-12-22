@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_vt628C60.cpp
 // TRIBE_Action_Pickup — see C_vt628C60.hpp.
 #include "C_vt628C60.hpp"
+#include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #endif
@@ -47,7 +48,6 @@ public:
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td5472f0 {
 public:
     void Other_5472f0();
@@ -226,7 +226,7 @@ TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
 {
     ((Td5472f0*)this)->Other_5472f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

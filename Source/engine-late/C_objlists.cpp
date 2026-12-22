@@ -2,13 +2,10 @@
 // entries each): ctor 0x5DD260, scan 0x5DD520, add 0x5DD5F0, remove 0x5DD6E0
 // (moved out of free_engine-late.cpp).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_objlists.hpp"
 
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
-extern void* __cdecl sub_5F8F80(int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
-extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 
 // 0x5DD520 / 0x5DD5F0 — per-player visible-object lists: walk the tiles of a
 // point list and append every flagged object (id + its float position as two
@@ -64,11 +61,11 @@ C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
 {
     enabled_10 = n;
     if (n > 0) {
-        lists_0 = (V5DD_Ent**)sub_5F8FF0(n, 4);
-        cap_4 = (int*)sub_5F8FF0(enabled_10, 4);
-        count_8 = (int*)sub_5F8FF0(enabled_10, 4);
+        lists_0 = (V5DD_Ent**)calloc_5F8FF0(n, 4);
+        cap_4 = (int*)calloc_5F8FF0(enabled_10, 4);
+        count_8 = (int*)calloc_5F8FF0(enabled_10, 4);
         for (int i = 0; i < enabled_10; i++) {
-            lists_0[i] = (V5DD_Ent*)sub_5F8F80(0x100);
+            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(0x100);
             cap_4[i] = 0x20;
             count_8[i] = 0;
         }
@@ -93,14 +90,14 @@ C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
     else
         enabled_10 = 5;
     if (enabled_10 > 0) {
-        lists_0 = (V5DD_Ent**)sub_5F8FF0(enabled_10, 4);
-        cap_4 = (int*)sub_5F8FF0(enabled_10, 4);
-        count_8 = (int*)sub_5F8FF0(enabled_10, 4);
+        lists_0 = (V5DD_Ent**)calloc_5F8FF0(enabled_10, 4);
+        cap_4 = (int*)calloc_5F8FF0(enabled_10, 4);
+        count_8 = (int*)calloc_5F8FF0(enabled_10, 4);
         int i;
         for (i = 0; i < enabled_10; i++) {
             sub_4BE980(fd, &cap_4[i], 4);
             sub_4BE980(fd, &count_8[i], 4);
-            lists_0[i] = (V5DD_Ent*)sub_5F8F80(cap_4[i] * 8);
+            lists_0[i] = (V5DD_Ent*)malloc_5F8F80(cap_4[i] * 8);
         }
         for (i = 0; i < enabled_10; i++)
             if (count_8[i] > 0)
@@ -120,13 +117,13 @@ void C_objlists::Free_5DD430()
 {
     for (int i = 0; i < enabled_10; i++)
         if (lists_0[i] != 0)
-            sub_5F90B0(lists_0[i]);
+            free_5F90B0(lists_0[i]);
     if (lists_0 != 0)
-        sub_5F90B0(lists_0);
+        free_5F90B0(lists_0);
     if (cap_4 != 0)
-        sub_5F90B0(cap_4);
+        free_5F90B0(cap_4);
     if (count_8 != 0)
-        sub_5F90B0(count_8);
+        free_5F90B0(count_8);
 }
 
 // 0x5DD490 — save: the class count, each class's capacity and count, then
@@ -177,9 +174,9 @@ void C_objlists::Add_5DD5F0(int id, int cls)
     if (count_8[cls] == cap_4[cls])
     {
         int cap = cap_4[cls] * 2;
-        V5DD_Ent* p = (V5DD_Ent*)sub_5F8F80(cap * 8);
+        V5DD_Ent* p = (V5DD_Ent*)malloc_5F8F80(cap * 8);
         memcpy(p, lists_0[cls], cap_4[cls] * 8);
-        sub_5F90B0(lists_0[cls]);
+        free_5F90B0(lists_0[cls]);
         lists_0[cls] = p;
         cap_4[cls] = cap;
     }

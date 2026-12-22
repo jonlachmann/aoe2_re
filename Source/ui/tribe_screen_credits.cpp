@@ -1,17 +1,13 @@
 #include "C_vt624614.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
-extern "C" void __cdecl sub_5F90B0(void* p);                  // free
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);     // calloc
 #ifndef MATCHED_NATIVE
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);    // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
-extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);     // _lseek
-extern "C" int __cdecl sub_5FDFA4(int fh);                          // _tell
-extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);        // _read
-extern "C" void __cdecl sub_5FDA2B(int fh);                         // _close
 #endif
 
 // 0x4D6120 — the credits screen constructor ("Credits Screen", vtable
@@ -21,8 +17,7 @@ extern "C" void __cdecl sub_5FDA2B(int fh);                         // _close
 // "Processor Speed" value, creates the centred credits list (0x4D6930),
 // loads credits2/3.slp and starts the credits music.
 extern char g_vt_624614;
-extern void* g_66451c;
-class T4D6120Reg { public: int M_4BE080(int a1, char* name); };
+#include "globals.hpp"
 struct T4D6120Font { int f0, f4, f8; };
 class T4D6120List {               // TRIBE_Panel_Credits, 0x1C4 bytes
 public:
@@ -101,20 +96,20 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     fh = sub_5FDCD4("data\\list.cr", 0x8000);
     if (fh != -1)
     {
-        sub_5FDFB5(fh, 0, 2);
-        size = sub_5FDFA4(fh);
-        text = (char*)sub_5F8FF0(size + 1, 0x400);
+        lseek_5FDFB5(fh, 0, 2);
+        size = tell_5FDFA4(fh);
+        text = (char*)calloc_5F8FF0(size + 1, 0x400);
         if (text)
         {
-            sub_5FDFB5(fh, 0, 0);
-            sub_5FDADE(fh, text, size);
+            lseek_5FDFB5(fh, 0, 0);
+            read_5FDADE(fh, text, size);
         }
-        sub_5FDA2B(fh);
+        close_5FDA2B(fh);
     }
     font = (T4D6120Font*)g_game_6645c4->Font_41F6A0(0x1f);
     delay = 0x2f;
     step = 2;
-    r = ((T4D6120Reg*)g_66451c)->M_4BE080(0, "Processor Speed");
+    r = g_registry_66451C->ReadInt_4BE080(0, "Processor Speed");
     if (r != -1)
     {
         if (r < 0xd2)
@@ -131,7 +126,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     field_7e4 = new T4D6120List(this, field_20, field_14 / 2 - 200, field_18 / 2 - 150,
                                 400, 300, delay, step, font->f0, font->f4, font->f8, text);
     if (text)
-        sub_5F90B0(text);
+        free_5F90B0(text);
     field_c00[0] = field_208;
     for (i = 1; i < 3; i++)
     {
@@ -152,7 +147,7 @@ TRIBE_Screen_Credits* TRIBE_Screen_Credits::D_4D63D0(int flags)
 {
     ((Td4d63f0*)this)->Other_4d63f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

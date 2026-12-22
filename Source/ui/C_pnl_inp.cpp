@@ -1,12 +1,9 @@
 #include "C_pnl_inp.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void __cdecl Free_5F90B0(void* p);
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 extern unsigned char g_73e355;
 extern void (__stdcall *g_61C318)(int a1, char* a2);
-extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -30,13 +27,6 @@ extern int (__stdcall *g_61C038)(void* a1, int a2);
 // mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
 
 #include "sim/C_cluster_520720.hpp"
-extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
-extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
-extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
-extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
-extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
-extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
-extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #include "ui/C_pnl_txt.hpp"
 #include "crt/win32_imports.hpp"
@@ -184,16 +174,13 @@ void TInputPanel::SetTextArrayFwd_4BAF60(int a, int b, int c, int d)
 
 // 0x4BAF80 — append s at the cursor *out (_mbscat) and advance the cursor by
 // its character count (_mbslen / _mbsninc); a null s is ignored.
-extern int __cdecl sub_5FF6C5(char* s);                             // _mbslen
-extern char* __cdecl sub_5FF710(char* d, char* s);                  // _mbscat-like
-extern char* __cdecl sub_5FD7A5(char* a1, int a2);                  // _mbsninc
 MATCH_FUNC(0x4BAF80)
 void __cdecl Append_4BAF80(char** out, char* s)
 {
     if (s)
     {
-        sub_5FF710(*out, s);
-        *out = sub_5FD7A5(*out, sub_5FF6C5(s));
+        mbscat_5FF710(*out, s);
+        *out = mbsninc_5FD7A5(*out, mbslen_5FF6C5(s));
     }
 }
 
@@ -247,7 +234,7 @@ void TInputPanel::SetMarkupText_4BAE80(char* text, int id, int mode)
     {
         int runs = ExpandMarkup_4BAFB0(text, buf, id, mode);
         SetTextLines_FC(buf, runs);
-        Free_5F90B0(buf);
+        free_5F90B0(buf);
     }
 }
 
@@ -307,14 +294,8 @@ struct T4BAFB0Player {
     T59C600Tech* techs_102c;
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
-extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
-extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
-extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
-extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #include "ui/C_pnl_txt.hpp"
-extern "C" char* __cdecl Mbsncat_5FD66E(char* dst, const char* src, unsigned int n);
 extern "C" long __cdecl Ftol_5FCA14_inp(float v);
 extern void __cdecl Append_4BAF80(char** out, char* s);
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
@@ -471,7 +452,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         }
         else if (*p == '>')
         {
-            if (Mbscmp_5FF828(tag, "cost") == 0)
+            if (mbsicmp_5FF828(tag, "cost") == 0)
             {
                 bool any;
                 Append_4BAF80(&out, GetString_4A2180(0x4ee8));
@@ -518,7 +499,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                         Append_4BAF80(&out, s);
                 }
             }
-            else if (Mbscmp_5FF828(tag, "hp") == 0)
+            else if (mbsicmp_5FF828(tag, "hp") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -531,7 +512,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "attack") == 0)
+            else if (mbsicmp_5FF828(tag, "attack") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -544,7 +525,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "range") == 0)
+            else if (mbsicmp_5FF828(tag, "range") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -557,7 +538,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "armor") == 0)
+            else if (mbsicmp_5FF828(tag, "armor") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -570,7 +551,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "piercearmor") == 0)
+            else if (mbsicmp_5FF828(tag, "piercearmor") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -583,7 +564,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "garrison") == 0)
+            else if (mbsicmp_5FF828(tag, "garrison") == 0)
             {
                 if (mode == 0 && obj != 0)
                 {
@@ -596,7 +577,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 else
                     Append_4BAF80(&out, "<invalid tag>");
             }
-            else if (Mbscmp_5FF828(tag, "b") == 0)
+            else if (mbsicmp_5FF828(tag, "b") == 0)
             {
                 switch (style)
                 {
@@ -609,12 +590,12 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
                 if (cur->next == 0)
                     return 0;
-                cur->next->pos = Mbslen_5FF6C5(dst) - 1;
+                cur->next->pos = mbslen_5FF6C5(dst) - 1;
                 cur->next->style = style;
                 cur->next->next = 0;
                 cur = cur->next;
             }
-            else if (Mbscmp_5FF828(tag, "i") == 0)
+            else if (mbsicmp_5FF828(tag, "i") == 0)
             {
                 switch (style)
                 {
@@ -631,19 +612,19 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
         }
         else if (inTag == 0)
         {
-            Mbsncat_5FD66E(out, p, 1);
-            out = Mbsinc_5FF5E6(out);
+            mbsncat_5FD66E(out, p, 1);
+            out = mbsinc_5FF5E6(out);
         }
         else if (inTag == 1)
         {
-            if (Mbslen_5FF6C5(tag) < 0xfe)
-                Mbsncat_5FD66E(tag, p, inTag);
+            if (mbslen_5FF6C5(tag) < 0xfe)
+                mbsncat_5FD66E(tag, p, inTag);
         }
-        p = Mbsinc_5FF5E6(p);
+        p = mbsinc_5FF5E6(p);
     }
     if (head->next == 0)
     {
-        Free_5F90B0(head);
+        free_5F90B0(head);
         head = 0;
     }
     return (int)head;
@@ -698,19 +679,19 @@ void TInputPanel::ClearLines_4BD5F0()
         while (n != 0)
         {
             if (n->field_0 != 0)
-                Free_5F90B0(n->field_0);
+                free_5F90B0(n->field_0);
             if (n->field_4 != 0)
-                Free_5F90B0(n->field_4);
+                free_5F90B0(n->field_4);
             while (n->field_c != 0)
             {
                 T4BD5F0Chain* c = (T4BD5F0Chain*)n->field_c;
                 void* next = c->next_8;
-                Free_5F90B0(n->field_c);
+                free_5F90B0(n->field_c);
                 n->field_c = next;
             }
             T4BD4B0Node* old = n;
             n = n->next_24;
-            Free_5F90B0(old);
+            free_5F90B0(old);
         }
         lines_f8 = 0;
     }
@@ -788,7 +769,6 @@ void TInputPanel::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, ch
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
 
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
 // SetPosSize_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
@@ -850,14 +830,13 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 
 #include "ui/C_cluster_4BAE20.hpp"
 
-extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt band)
 
 // 0x4BA5C0 — text splitter over the input buffer. Bump +0xE4, notify the +0x40
 // subobject slot 8 with 1, then dispatch slot +0x120. With a null a1 it returns
 // when the +0x150 word is zero, else feeds (0x662BE0, 0, 0) to 0x4BCF90; with an
 // empty a1 it feeds the same. Otherwise, when +0x12C is clear and +0x124 is not
-// 6, it splits a1 on '\n' (sub_5FF4EC): each segment is copied into a 0x100
-// buffer (Hook_5FCB40), terminated, and fed to 0x4BCF90(buffer, 0, 0); after the
+// 6, it splits a1 on '\n' (mbschr_5FF4EC): each segment is copied into a 0x100
+// buffer (strncpy_5FCB40), terminated, and fed to 0x4BCF90(buffer, 0, 0); after the
 // last segment it feeds (remainder, 0, a2). When +0x12C is set or +0x124 is 6,
 // it word-wraps a1 through Hook_4BA810(a1, a2, 0) and frees a2's +0x08 chain.
 MATCH_FUNC(0x4BA5C0)
@@ -888,11 +867,11 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
         // do-while, and an int n flips the register assignment.
         while (1)
         {
-            char* nl = sub_5FF4EC(a1, 0xa);
+            char* nl = mbschr_5FF4EC(a1, 0xa);
             if (!nl)
                 break;
             short n = (short)(nl - a1);
-            Hook_5FCB40(buf, a1, n);
+            strncpy_5FCB40(buf, a1, n);
             buf[n] = 0;
             ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, 0);
             a1 = nl + 1;
@@ -904,7 +883,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
     while (a2 != 0)
     {
         char* next = *(char**)(a2 + 8);
-        Free_5F90B0(a2);
+        free_5F90B0(a2);
         a2 = next;
     }
 }
@@ -948,7 +927,7 @@ int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int o
             }
             if (p == 0 && prev == 0)
             {
-                Free_5F90B0(head);
+                free_5F90B0(head);
                 head = 0;
             }
             else
@@ -976,7 +955,7 @@ int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int o
             }
             return (int)head;
 fail:
-            Free_5F90B0(head);
+            free_5F90B0(head);
         }
     }
 out:
@@ -1022,13 +1001,6 @@ extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len); 
 extern int g_73F360;
 extern int g_73F35C;
 #include "globals.hpp"
-extern int __cdecl sub_5FF6C5(char* s);                             // _mbslen
-char* Skip_5FF5E6(char* p);                                         // _mbsinc
-extern char* __cdecl sub_5FF5FD(char* s, char* p);                  // _mbsdec
-extern char* __cdecl sub_5FF645(char* d, char* s, int n);           // _mbsnbcpy-like
-extern char* __cdecl sub_5FF710(char* d, char* s);                  // _mbscat-like
-extern char* __cdecl sub_5FD7A5(char* a1, int a2);                  // _mbsninc
-extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspace
 
 #define I32(o) (*(int*)((char*)this + o))
 
@@ -1099,7 +1071,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
     while (1)
     {
         i = 0;
-        n = sub_5FF6C5(s);
+        n = mbslen_5FF6C5(s);
         nl = 0;
         cr = 0;
         hasCR = 0;
@@ -1113,7 +1085,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
         {
         int limit = width + 1;
         i = 1;
-        len = Skip_5FF5E6(s) - s;
+        len = mbsinc_5FF5E6(s) - s;
         if (len > 0x100)
             size[0] = limit;
         else
@@ -1126,13 +1098,13 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
             if (*p == '\r')
                 hasCR = 1;
             prev = p;
-            p = Skip_5FF5E6(p);
+            p = mbsinc_5FF5E6(p);
             i++;
             if (*p == '\n')
                 goto found_nl;
             if (*p == '\r')
                 hasCR = 1;
-            len = Skip_5FF5E6(p) - s;
+            len = mbsinc_5FF5E6(p) - s;
             if (len > 0x100)
                 size[0] = limit;
             else
@@ -1150,7 +1122,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
         j = 1;
         while (j < n)
         {
-            len = Skip_5FF5E6(p) - s;
+            len = mbsinc_5FF5E6(p) - s;
             if (len > 0x100)
                 size[0] = limit;
             else
@@ -1158,7 +1130,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
             if (size[0] < 0 || size[0] > width)
                 break;
             i = j - 1;
-            p = Skip_5FF5E6(p);
+            p = mbsinc_5FF5E6(p);
             j++;
         }
         if (j > 1)
@@ -1167,7 +1139,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
             do
             {
                 char* next = p;
-                p = sub_5FF5FD(s, p);
+                p = mbsdec_5FF5FD(s, p);
                 n--;
                 if (dbcs)
                 {
@@ -1177,7 +1149,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
                     {
                         if (k2 == 0)
                         {
-                            if (sub_5FD716((unsigned char)*p))
+                            if (ismbcspace_5FD716((unsigned char)*p))
                                 goto copy;
                         }
                         else if (k2 == 2 || k2 == 1)
@@ -1194,7 +1166,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
                             goto copy;
                     }
                 }
-                else if (sub_5FD716((unsigned char)*p))
+                else if (ismbcspace_5FD716((unsigned char)*p))
                     goto copy;
             } while (n > 1);
         }
@@ -1213,11 +1185,11 @@ copy:
         {
         int k = n;
         memset(buf, 0, sizeof(buf));
-        sub_5FF645(buf, s, k);
+        mbsncpy_5FF645(buf, s, k);
         if (hasCR)
-            sub_5FF710(buf, g_str_x_64DB20);
+            mbscat_5FF710(buf, g_str_x_64DB20);
         if (nl)
-            sub_5FF710(buf, g_str_x_64DB20);
+            mbscat_5FF710(buf, g_str_x_64DB20);
         if (hasCR)
         {
             char* q = buf;
@@ -1227,7 +1199,7 @@ copy:
                 {
                     if (*q == '\r')
                         *q = ' ';
-                    q = Skip_5FF5E6(q);
+                    q = mbsinc_5FF5E6(q);
                 } while (*q != 0);
             }
         }
@@ -1241,16 +1213,16 @@ copy:
         }
         else
             ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)buf, 0, r);
-        s = sub_5FD7A5(s, k);
+        s = mbsninc_5FD7A5(s, k);
         offset += k;
         if (cr)
         {
-            s = Skip_5FF5E6(s);
+            s = mbsinc_5FF5E6(s);
             offset++;
         }
         if (nl)
         {
-            s = Skip_5FF5E6(s);
+            s = mbsinc_5FF5E6(s);
             offset++;
         }
         }
@@ -1359,7 +1331,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
             int cnt;
             if (run == 0)
             {
-                n = sub_5FF6C5(p);
+                n = mbslen_5FF6C5(p);
                 simple = 1;
                 cnt = strlen(p);
             }
@@ -1368,7 +1340,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
                 n = run->end_0 - off + 1;
                 char* q = p;
                 for (int k = n; k != 0; k--)
-                    q = Skip_5FF5E6(q);
+                    q = mbsinc_5FF5E6(q);
                 cnt = q - p + 1;
             }
             switch (style)
@@ -1405,7 +1377,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
             {
                 if (n == 0)
                     break;
-                p = Skip_5FF5E6(p);
+                p = mbsinc_5FF5E6(p);
                 --n;
             }
             cv_61C080(dc, start, p - start, size);
@@ -1485,20 +1457,20 @@ void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int
     {
         if (*(short*)((char*)this + 0x106) != 0)
         {
-            short n = sub_5FF6C5(str);
+            short n = mbslen_5FF6C5(str);
             if (*(short*)((char*)this + 0x106) > n)
                 cv_61C080(dc, str, (short)strlen(str), size);
             else
             {
                 memset(buf, 0, sizeof(buf));
-                sub_5FF645(buf, str, *(short*)((char*)this + 0x106));
+                mbsncpy_5FF645(buf, str, *(short*)((char*)this + 0x106));
                 cv_61C080(dc, str, (short)strlen(buf), size);
             }
             w1 = size[0];
         }
         else
             w1 = 0;
-        short n2 = sub_5FF6C5(str);
+        short n2 = mbslen_5FF6C5(str);
         cv_61C080(dc, str, (short)strlen(str), size);
         w2 = size[0];
     }
@@ -1574,27 +1546,27 @@ struct T4BD030Node {
 MATCH_FUNC(0x4BD030)
 int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
 {
-    T4BD030Node* node = (T4BD030Node*)sub_5F8FF0(1, 0x28);
+    T4BD030Node* node = (T4BD030Node*)calloc_5F8FF0(1, 0x28);
     if (node == 0)
         return 0;
     if (*(short*)&field_150 != 0)
-        node->text_0 = (char*)sub_5F8FF0(*(short*)&field_150 + 1, 1);
+        node->text_0 = (char*)calloc_5F8FF0(*(short*)&field_150 + 1, 1);
     else if (text == 0)
-        node->text_0 = (char*)sub_5F8FF0(1, 1);
+        node->text_0 = (char*)calloc_5F8FF0(1, 1);
     else
-        node->text_0 = (char*)sub_5F8FF0(strlen(text) + 1, 1);
+        node->text_0 = (char*)calloc_5F8FF0(strlen(text) + 1, 1);
     if (node->text_0 == 0)
     {
-        Free_5F90B0(node);
+        free_5F90B0(node);
         return 0;
     }
     if (text2 != 0)
     {
-        node->text_4 = (char*)sub_5F8FF0(strlen(text2) + 1, 1);
+        node->text_4 = (char*)calloc_5F8FF0(strlen(text2) + 1, 1);
         if (node->text_4 == 0)
         {
-            Free_5F90B0(node->text_0);
-            Free_5F90B0(node);
+            free_5F90B0(node->text_0);
+            free_5F90B0(node);
             return 0;
         }
     }
@@ -1602,7 +1574,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
         *node->text_0 = 0;
     else if (*(short*)&field_150 != 0)
     {
-        Hook_5FCB40(node->text_0, text, *(short*)&field_150);
+        strncpy_5FCB40(node->text_0, text, *(short*)&field_150);
         node->text_0[*(short*)&field_150] = 0;
     }
     else

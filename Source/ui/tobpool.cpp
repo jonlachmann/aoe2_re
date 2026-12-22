@@ -2,9 +2,8 @@
 // ob manager +0x1C4, see ui/C_cluster_49B030.cpp): blocks of 0x40-byte nodes
 // handed out in order, with a free list (next at node +0x0C). Release
 #include "C_cluster_49F3A0.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
-extern void __cdecl sub_5F90B0(void* p);                    // operator delete / free
 
 // 0x49F250 — empty pool with 8 block slots and a first block of n nodes.
 MATCH_FUNC(0x49F250)
@@ -39,11 +38,11 @@ void TObPool::Dtor_49F2A0()
     if (blocks_0) {
         for (int i = 0; i < count_8; i++)
             if (blocks_0[i])
-                sub_5F90B0(blocks_0[i]);
-        sub_5F90B0(blocks_0);
+                free_5F90B0(blocks_0[i]);
+        free_5F90B0(blocks_0);
     }
     if (sizes_4)
-        sub_5F90B0(sizes_4);
+        free_5F90B0(sizes_4);
 }
 
 // 0x49F2F0 — grow the block/size arrays to n slots (no-op below cap).
@@ -52,11 +51,11 @@ void TObPool::Grow_49F2F0(int n)
 {
     if (n < cap_C)
         return;
-    TObPoolNode** nb = (TObPoolNode**)sub_5F8F60(n * 4);
+    TObPoolNode** nb = (TObPoolNode**)new_5F8F60(n * 4);
     int i;
     for (i = 0; i < n; i++)
         nb[i] = 0;
-    int* ns = (int*)sub_5F8F60(n * 4);
+    int* ns = (int*)new_5F8F60(n * 4);
     for (i = 0; i < n; i++)
         ns[i] = 0;
     if (blocks_0) {
@@ -64,8 +63,8 @@ void TObPool::Grow_49F2F0(int n)
             nb[i] = blocks_0[i];
             ns[i] = sizes_4[i];
         }
-        sub_5F90B0(blocks_0);
-        sub_5F90B0(sizes_4);
+        free_5F90B0(blocks_0);
+        free_5F90B0(sizes_4);
     }
     sizes_4 = ns;
     blocks_0 = nb;
@@ -80,7 +79,7 @@ void TObPool::AddBlock_49F3A0(int n)
         Grow_49F2F0(count_8 + 4);
     int i = count_8++;
     sizes_4[i] = n;
-    blocks_0[i] = (TObPoolNode*)sub_5F8F60(n << 6);
+    blocks_0[i] = (TObPoolNode*)new_5F8F60(n << 6);
     total_1C += n;
     avail_20 += n;
     if (curBlock_14 == -1) {

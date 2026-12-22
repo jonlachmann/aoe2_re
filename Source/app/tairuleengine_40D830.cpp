@@ -6,17 +6,16 @@
 // C_vt61D4E0 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D4E0.hpp"
 #include "matched_mem.h"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // --- C_vt61D4E0 proper: an AI rule table (ctor 0x40D830). Three capped arrays
 // (strings, 24-byte entries, 12-byte entries) plus +0x1C groups of 400-byte
 // items with per-group short link tables at +0x24.
 #include <string.h>
-extern "C" void* __cdecl sub_5F8F80(unsigned int n);
 
 class E61D4E0_24 {
 public:
@@ -194,7 +193,7 @@ C_vt61D4E0* C_vt61D4E0::D_40D9E0(int flags)
 {
     Dtor_40DD20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -209,7 +208,7 @@ C_vt61D4E0* C_vt61D4E0::Load_40DA00(int fd)
     for (i = 0; i < this->count_06; i++) {
         int len;
         sub_4BE980(fd, &len, 4);
-        this->strings_08[i] = (char*)sub_5F8F80(len + 1);
+        this->strings_08[i] = (char*)malloc_5F8F80(len + 1);
         sub_4BE980(fd, this->strings_08[i], len);
         this->strings_08[i][len] = 0;
     }
@@ -319,7 +318,7 @@ int C_vt61D4E0::AddString_40DFE0(char* s)
 {
     if (this->count_06 >= this->cap_04)
         return -1;
-    this->strings_08[this->count_06] = (char*)sub_5F8F80(strlen(s) + 1);
+    this->strings_08[this->count_06] = (char*)malloc_5F8F80(strlen(s) + 1);
     strcpy(this->strings_08[this->count_06], s);
     return this->count_06++;
 }

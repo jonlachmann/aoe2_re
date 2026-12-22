@@ -1,4 +1,5 @@
 #include "C_cluster_55FA40.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "crt/win32_imports.hpp"
 
@@ -242,7 +243,6 @@ int __cdecl sub_55A680(short type, short cls)
 #include <string.h>
 extern float g_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern int __cdecl sub_5FCA45();
 extern char g_659370[];
 extern char g_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
@@ -547,10 +547,10 @@ T_55AE40::T_55AE40(int a, int player)
     memset(arr_1ff8, 0, sizeof(arr_1ff8));
     memset(arr_2018, 0, sizeof(arr_2018));
     memset(arr_2038, 0, sizeof(arr_2038));
-    f1334 = sub_5FCA45() * 150000 / 0x7fff;
-    f2058 = sub_5FCA45() * 60000 / 0x7fff;
-    f205c = sub_5FCA45() * 7500 / 0x7fff;
-    next_2090 = sub_5FCA45() * 7500 / 0x7fff;
+    f1334 = rand_5FCA45() * 150000 / 0x7fff;
+    f2058 = rand_5FCA45() * 60000 / 0x7fff;
+    f205c = rand_5FCA45() * 7500 / 0x7fff;
+    next_2090 = rand_5FCA45() * 7500 / 0x7fff;
     tracks_2094.next_2c = &tracks_2094;
     tracks_2094.prev_30 = &tracks_2094;
 }
@@ -892,22 +892,22 @@ T_55B520::T_55B520(int player, int fd)
             sub_4BE980(fd, arr_2038, 0x20);
         }
     } else {
-        f1334 = t - (t < (unsigned)(sub_5FCA45() * 150000) / 0x7fff
-                        ? t : (unsigned)(sub_5FCA45() * 150000) / 0x7fff);
+        f1334 = t - (t < (unsigned)(rand_5FCA45() * 150000) / 0x7fff
+                        ? t : (unsigned)(rand_5FCA45() * 150000) / 0x7fff);
         Rebuild_567A50(player, -1);
     }
     if (g_6611fc > 11.07f)
         sub_4BE980(fd, &f2058, 4);
     else
-        f2058 = t - (t < (unsigned)(sub_5FCA45() * 60000) / 0x7fff
-                        ? t : (unsigned)(sub_5FCA45() * 60000) / 0x7fff);
+        f2058 = t - (t < (unsigned)(rand_5FCA45() * 60000) / 0x7fff
+                        ? t : (unsigned)(rand_5FCA45() * 60000) / 0x7fff);
     if (g_6611fc > 11.09f)
         sub_4BE980(fd, &f205c, 4);
     else
-        f2058 = t - (t < (unsigned)(sub_5FCA45() * 7500) / 0x7fff
-                        ? t : (unsigned)(sub_5FCA45() * 7500) / 0x7fff);
-    next_2090 = t - (t < (unsigned)(sub_5FCA45() * 7500) / 0x7fff
-                        ? t : (unsigned)(sub_5FCA45() * 7500) / 0x7fff);
+        f2058 = t - (t < (unsigned)(rand_5FCA45() * 7500) / 0x7fff
+                        ? t : (unsigned)(rand_5FCA45() * 7500) / 0x7fff);
+    next_2090 = t - (t < (unsigned)(rand_5FCA45() * 7500) / 0x7fff
+                        ? t : (unsigned)(rand_5FCA45() * 7500) / 0x7fff);
     tracks_2094.next_2c = &tracks_2094;
     tracks_2094.prev_30 = &tracks_2094;
     if (g_6611fc >= 11.16f) {
@@ -965,7 +965,7 @@ struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-
     ~ListD55FA40()
     {
         if (data) {
-            sub_5F90B0(data);
+            free_5F90B0(data);
             data = 0;
         }
         count = 0;
@@ -1048,15 +1048,15 @@ T_55CD10::~T_55CD10()
 {
     for (int i1 = 0; i1 < 4; i1++) {
         int* l = lists_1144[i1];
-        sub_5F90B0(l);
+        free_5F90B0(l);
     }
     {
         void* p = lists_1144;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     {
         void* p = counts_1148;
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     if (f80 == 1) {
         int fd = sub_4BE7E0((int)name_f84, 0x8301, 0x180);
@@ -1131,14 +1131,14 @@ T_55CD10::~T_55CD10()
         }
     }
     if (recs_2bc)
-        sub_5F90B0(recs_2bc);
+        free_5F90B0(recs_2bc);
     if (recs_f18)
-        sub_5F90B0(recs_f18);
+        free_5F90B0(recs_f18);
     if (recs_f7c)
-        sub_5F90B0(recs_f7c);
+        free_5F90B0(recs_f7c);
     for (int i9 = 0; i9 < 4; i9++) {
         if (recs_114c[i9]) {
-            sub_5F90B0(recs_114c[i9]);
+            free_5F90B0(recs_114c[i9]);
             recs_114c[i9] = 0;
         }
     }
@@ -1590,7 +1590,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
         return 0;
     int kind = M_5606A0((Obj55FA40*)o);
     char zone = ((Obj55FA40*)o)->Zone_52BEA0();
-    int dir = sub_5FCA45() % 4;
+    int dir = rand_5FCA45() % 4;
     int len = 0;
     struct { int x, y; } c;
     c.x = (int)x;
@@ -1657,7 +1657,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     for (int i = 0; i < 4; i++) {
                         for (int j = 0; j < 4; j++) {
                             int v = cells_1084[i][j].f0;
-                            v += sub_5FCA45() % 100;
+                            v += rand_5FCA45() % 100;
                             v += cells_1084[i][j].own_4 * 25;
                             if (best == -1 || best > v) {
                                 best = v;
@@ -1668,7 +1668,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     }
                     int ex = width_2ac / 4 + bx - 1;
                     int ey = height_2b0 / 4 + by - 1;
-                    int r = sub_5FCA45() % 4;
+                    int r = rand_5FCA45() % 4;
                     if (r == 0) {
                         c.x = bx;
                         c.y = by;
@@ -1985,7 +1985,6 @@ int C_cluster_55FA40::Find_55F1B0(int id)
 // at the tile centre with u's parameters, 0 if none.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern int __cdecl sub_5FCA45();                                       // rand
 class Node55F200 {
 public:
     Node55F200(float x, float y, float z, float a4, float a5, float a6, int type, char* name);
@@ -2071,7 +2070,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     int tv = ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft];
     int cols = ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e;
     TZoneMapData* water = map->bodies_8eec->Build_5EC5D0(tv, cols, &tmp);
-    int r = sub_5FCA45() % 50;
+    int r = rand_5FCA45() % 50;
     for (int i = 1; i < W_55F200(zmap) - 2; i++) {
         for (int j = 1; j < H_55F200(zmap) - 2; j++) {
             if (!zmap->Get_5DDB50(i, j))
@@ -2362,7 +2361,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
         }
     }
     if (free == -1) {
-        Rec55FA40* p = (Rec55FA40*)sub_5F8F60(count_2b8 * 2 * sizeof(Rec55FA40));
+        Rec55FA40* p = (Rec55FA40*)new_5F8F60(count_2b8 * 2 * sizeof(Rec55FA40));
         if (!p)
             return 0;
         for (i = 0; i < count_2b8; i++) {
@@ -2399,7 +2398,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
             p[i].time_24 = -1;
             p[i].f28 = 0;
         }
-        sub_5F90B0(recs_2bc);
+        free_5F90B0(recs_2bc);
         recs_2bc = p;
         free = count_2b8;
         count_2b8 *= 2;
@@ -2788,8 +2787,6 @@ public:
     char pad_00[0x80];
 };
 extern char g_7519F0;
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
-extern int __cdecl sub_5FCA45();                                       // rand
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
@@ -2834,15 +2831,15 @@ fail0:
     if (st->state_10c == 1) {
         tp = st->type_0;
         r = st->rad_4;
-        sub_5FCB40(nm, st->name_8, 0xff);
+        strncpy_5FCB40(nm, st->name_8, 0xff);
     } else if (u) {
         tp = u->Type_48F970();
         r = u->X_40A110();
-        sub_5FCB40(nm, u->Name_40A0D0(), 0xff);
+        strncpy_5FCB40(nm, u->Name_40A0D0(), 0xff);
     } else {
         tp = type;
         r = rad;
-        sub_5FCB40(nm, name, 0xff);
+        strncpy_5FCB40(nm, name, 0xff);
     }
     int size = (int)r;
     char odd = size % 2 == 1;
@@ -3007,7 +3004,7 @@ fail0:
     if (st->state_10c == 0) {
         int n = player_100->attrs.Get_579640(0xa8);
         if (n > 0)
-            rnd = sub_5FCA45() % n;
+            rnd = rand_5FCA45() % n;
         else
             rnd = 0;
         x = st->box_138[0][0];
@@ -3032,7 +3029,7 @@ fail0:
         Clamp_564E20(hi2);
         if (!Paint_5633D0(tp, x, &st->cx_130, lo2, hi2, zone, start, budget, &st->step_158)) {
             st->type_0 = tp;
-            sub_5FCB40(st->name_8, nm, 0xff);
+            strncpy_5FCB40(st->name_8, nm, 0xff);
             st->rad_4 = r;
             st->a2_108 = a2;
             st->bestX_110 = bestX;
@@ -3055,7 +3052,7 @@ fail0:
         if (!first) {
             if (timeGetTime() - start >= budget) {
                 st->type_0 = tp;
-                sub_5FCB40(st->name_8, nm, 0xff);
+                strncpy_5FCB40(st->name_8, nm, 0xff);
                 st->rad_4 = r;
                 st->bestX_110 = bestX;
                 st->a2_108 = a2;
@@ -3172,7 +3169,7 @@ fail0:
                 float by = (float)(st->cy_134 - bestY);
                 float diff = d1 - (bx * bx + by * by);
                 if (diff > -2.0f && diff < 2.0f)
-                    tie = sub_5FCA45() % 2 != 0;
+                    tie = rand_5FCA45() % 2 != 0;
                 else if (diff < 0.0f)
                     tie = 1;
             }
@@ -3315,7 +3312,7 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
     if (n < 1)
         return;
     s->count_4 = n;
-    s->entries_28 = (Entry55FA40*)sub_5F8F60(n * sizeof(Entry55FA40));
+    s->entries_28 = (Entry55FA40*)new_5F8F60(n * sizeof(Entry55FA40));
     PathNode55FA40* nd = h->first_4;
     for (int i = 0; i < n && nd; i++) {
         Entry55FA40* e = &slots_f20[k].entries_28[i];
@@ -3337,7 +3334,7 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
             e->p1_20 = nd->p0_8;
         }
         PathNode55FA40* next = nd->next_18;
-        sub_5F90B0(nd);
+        free_5F90B0(nd);
         nd = next;
     }
     h->first_4 = 0;
@@ -4363,7 +4360,7 @@ void C_cluster_55FA40::Set_565100(int id, char b5, char b6, char kind)
             found = i;
     }
     if (found == -1) {
-        Rec8_55FA40* p = (Rec8_55FA40*)sub_5F8F60(count_f14 * 2 * sizeof(Rec8_55FA40));
+        Rec8_55FA40* p = (Rec8_55FA40*)new_5F8F60(count_f14 * 2 * sizeof(Rec8_55FA40));
         if (!p)
             return;
         for (i = 0; i < count_f14; i++) {
@@ -4378,7 +4375,7 @@ void C_cluster_55FA40::Set_565100(int id, char b5, char b6, char kind)
             p[i].b_6 = 0;
             p[i].kind_4 = kind;
         }
-        sub_5F90B0(recs_f18);
+        free_5F90B0(recs_f18);
         recs_f18 = p;
         p[count_f14].id_0 = id;
         recs_f18[count_f14].b_5 = b5;
@@ -4555,7 +4552,7 @@ void C_cluster_55FA40::Learn_565670(char* name)
     for (int k = 0; k < 4; k++) {
         sub_4BE980(fd, &caps_116c[k], 4);
         sub_4BE980(fd, &counts_115c[k], 4);
-        recs_114c[k] = (Rec18_55FA40*)sub_5F8F60(caps_116c[k] * 0x18);
+        recs_114c[k] = (Rec18_55FA40*)new_5F8F60(caps_116c[k] * 0x18);
         sub_4BE980(fd, recs_114c[k], caps_116c[k] * 0x18);
     }
     sub_4BE980(fd, &m, 4);
@@ -4805,7 +4802,7 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
             if (!ok)
                 continue;
             d = (int)sqrt((double)((rec->x_8 - i) * (rec->x_8 - i) + (rec->y_9 - j) * (rec->y_9 - j)));
-            rnd = sub_5FCA45() % (r * 3);
+            rnd = rand_5FCA45() % (r * 3);
             P[0] = i;
             P[1] = j;
             pen = u->Path_1D8(P, c, 1.0f, &res, 1) == 1 ? r : 0;
@@ -4881,13 +4878,13 @@ int C_cluster_55FA40::Paint_5663C0(int kind, int x0, int y0)
 MATCH_FUNC(0x566470)
 void C_cluster_55FA40::Append_566470(int k, int v)
 {
-    int* p = (int*)sub_5F8F60(counts_1148[k] * 4 + 4);
+    int* p = (int*)new_5F8F60(counts_1148[k] * 4 + 4);
     int i;
     for (i = 0; i < counts_1148[k]; i++)
         p[i] = lists_1144[k][i];
     p[i] = v;
     if (lists_1144[k])
-        sub_5F90B0(lists_1144[k]);
+        free_5F90B0(lists_1144[k]);
     lists_1144[k] = p;
     counts_1148[k]++;
 }
@@ -4924,7 +4921,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
             nc = 100;
         else
             nc = caps_116c[k] * 2;
-        Rec18_55FA40* p = (Rec18_55FA40*)sub_5F8F60(nc * sizeof(Rec18_55FA40));
+        Rec18_55FA40* p = (Rec18_55FA40*)new_5F8F60(nc * sizeof(Rec18_55FA40));
         if (!p)
             return 0;
         int j = 0;
@@ -4955,7 +4952,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
             p[j].f14 = -1;
         }
         if (recs_114c[k])
-            sub_5F90B0(recs_114c[k]);
+            free_5F90B0(recs_114c[k]);
         recs_114c[k] = p;
         caps_116c[k] = nc;
     }
@@ -5748,7 +5745,6 @@ public:
 };
 int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
                        float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
-extern void __cdecl sub_5FD62D(void (__cdecl* fn)());   // atexit
 extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
 extern List55FA40 g_751a18;         // function-local static of 0x568DA0
 extern unsigned char g_75fa50;      // their guard bits
@@ -5806,10 +5802,10 @@ static inline int& RefA56A0A0(List55FA40* l, int i)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (p) {
             for (int j = 0; j < l->cap && j < nc; j++) p[j] = l->data[j];
-            sub_5F90B0(l->data);
+            free_5F90B0(l->data);
             l->data = p;
             l->cap = nc;
         }

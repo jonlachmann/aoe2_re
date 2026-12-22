@@ -1,11 +1,10 @@
 // S538660 — AI resource-site tracker (methods 0x538660..0x539980), moved out
 // of free_sim.cpp. Layout and notes: sim/S538660.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/S538660.hpp"
 
-extern int __cdecl sub_5F8FF0(int a1, int a2);
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x538660 — initialiser: clear everything, cache eight of the owner's
 // resource totals (+0xA8 floats) as ints, then 0x538B50(a2) when a2 >= 0.
@@ -63,11 +62,11 @@ void S538660::Free_5387B0()
 {
 #ifndef MATCHED_NATIVE
     if (pts_00)
-        sub_5F90B0(pts_00);
+        free_5F90B0(pts_00);
     while (f04) {
         S539870Node* n = f04;
         f04 = (S539870Node*)(int)n->field_18;
-        sub_5F90B0(n);
+        free_5F90B0(n);
     }
 #endif
 }
@@ -178,7 +177,7 @@ void S538660::Load_538B50(int fd)
     sub_4BE980(fd, &cap_14, 4);
     if (g_6611fc >= 9.28f)
         sub_4BE980(fd, &g_740990, 1);
-    pts_00 = (Pt538660*)sub_5F8FF0(cap_14, 4);
+    pts_00 = (Pt538660*)calloc_5F8FF0(cap_14, 4);
     int i;
     if (g_6611fc >= 10.57f) {
         for (i = 0; i < count_10; i++) {
@@ -196,7 +195,7 @@ void S538660::Load_538B50(int fd)
     S539870Node** pp = &f04;
     sub_4BE980(fd, &n, 4);
     for (; n > 0; n--) {
-        S539870Node* p = (S539870Node*)sub_5F8FF0(1, 0x1c);
+        S539870Node* p = (S539870Node*)calloc_5F8FF0(1, 0x1c);
         sub_4BE980(fd, &p->key_0, 1);
         sub_4BE980(fd, &p->id_04, 4);
         if (g_6611fc >= 9.32f) {
@@ -387,10 +386,10 @@ void S538660::Add_539720(char skip, float x, float y)
     if (count_10 >= cap_14) {
         int old = cap_14;
         cap_14 = old + 0x3c;
-        Pt538660* p = (Pt538660*)sub_5F8FF0(old + 0x3c, 4);
+        Pt538660* p = (Pt538660*)calloc_5F8FF0(old + 0x3c, 4);
         if (old > 0) {
             memcpy(p, pts_00, old * 4);
-            sub_5F90B0(pts_00);
+            free_5F90B0(pts_00);
         }
         pts_00 = p;
     }
@@ -424,7 +423,7 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
 {
 #ifndef MATCHED_NATIVE
     if (count_10 > 0) {
-        S539870Node* n = (S539870Node*)sub_5F8FF0(1, 0x1c);
+        S539870Node* n = (S539870Node*)calloc_5F8FF0(1, 0x1c);
         n->field_18 = f04;
         n->id_04 = count_10;
         int t = g_game_6645c4->world_41C->world_time_10;
@@ -564,11 +563,11 @@ char S538660::Trim_539980(S539870Node* n)
     }
     if (found == 1) {
         bestPrev->field_18 = best->field_18;
-        sub_5F90B0(best);
+        free_5F90B0(best);
         return 1;
     }
     f04 = (S539870Node*)(int)n->field_18;
-    sub_5F90B0(n);
+    free_5F90B0(n);
 #endif
     return 0;
 }

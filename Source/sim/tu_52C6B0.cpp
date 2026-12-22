@@ -1,10 +1,10 @@
 // C_cluster_52C740 — string-keyed chained hash table (no vtable): +0x00 bucket
 // count, +0x04 bucket array. A node is {next, malloc'd key copy, 4-byte value}.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_52C740.hpp"
 #include <string.h>
 
-extern void* __cdecl sub_5F8F80(int size);                // malloc
 
 struct T52C740Value {
     char field_00;                // +0x00 kind (part of the identity)
@@ -31,7 +31,6 @@ C_cluster_52C740* C_cluster_52C740::Init_52C6B0(int n)
 }
 
 // 0x52C6F0 — dtor: free every node and its key copy, then the buckets.
-extern void __cdecl sub_5F90B0(void* p);                  // free
 MATCH_FUNC(0x52C6F0)
 void C_cluster_52C740::Free_52C6F0()
 {
@@ -41,12 +40,12 @@ void C_cluster_52C740::Free_52C6F0()
         while (n)
         {
             T52C740Node* next = n->next;
-            sub_5F90B0(n->key);
-            sub_5F90B0(n);
+            free_5F90B0(n->key);
+            free_5F90B0(n);
             n = next;
         }
     }
-    sub_5F90B0(field_04);
+    free_5F90B0(field_04);
 }
 
 // 0x52C740 — bucket of `key`: sum of its whole dwords plus the zero-padded
@@ -91,7 +90,7 @@ T52C740Value* C_cluster_52C740::Find_52C7B0(const char* key, T52C740Value* v)
     }
     n = new T52C740Node;
     n->next = 0;
-    n->key = (char*)sub_5F8F80(strlen(key) + 1);
+    n->key = (char*)malloc_5F8F80(strlen(key) + 1);
     n->value = *v;
     strcpy(n->key, key);
     if (!prev)

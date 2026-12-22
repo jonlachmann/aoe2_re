@@ -1,6 +1,7 @@
 // C_vt61E8C0 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61E8C0.hpp"
 #include "matched_mem.h"
 #include "game/T440B30.hpp"
@@ -27,7 +28,6 @@ C_vt61E8C0* C_vt61E8C0::M_43E740()
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "game/C_vt61E8C0.hpp"
 MATCH_FUNC(0x43E790)
@@ -35,7 +35,7 @@ C_vt61E8C0* C_vt61E8C0::D_43E790(int flags)
 {
     (this)->M_43E7B0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x43E7B0)

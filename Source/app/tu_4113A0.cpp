@@ -4,30 +4,22 @@
 
 // ---- from Source/app/C_vt61D604.cpp
 #include "C_vt61D604.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
 
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
 typedef int (__cdecl* Fn5FD11E)(char* buf, char* fmt, void* args); // vsprintf
 typedef int (__cdecl* Fn5FD58E_3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn5FD58E_5)(void* f, const char* fmt, int a, char* b, char* c);
-extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
-extern "C" int __cdecl sub_5FD481(void* f);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4114F0 — AI module base teardown: reinstall the 0x61D608 vtable, close
 // the shared log file (0x662BE8) when this module opened it (+0x9C), clear
 // +0xA0 and reset the named subobject's vtable (0x411420).
-extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 
-extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
-extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
-extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
-extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
 typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
@@ -127,7 +119,6 @@ public:
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern "C" int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
 
@@ -239,7 +230,6 @@ extern int g_73e294;
 // 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
 // and the already-sufficient case, allocate n*0xC, zero every entry, copy the
 // live +0xDC entries, free the old array, then store the new pointer/capacity.
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
@@ -405,7 +395,7 @@ C_vt61D604* C_vt61D604::Init_4113A0(char* name, int id)
     this->field_04 = id;
     this->vtbl_00 = (void*)0x61d604;
     if (name != 0)
-        sub_5FCB40(this->name_08, name, 0x3f);
+        strncpy_5FCB40(this->name_08, name, 0x3f);
     else
         strcpy(this->name_08, g_str_empty_662BE0);
     return this;
@@ -416,7 +406,7 @@ C_vt61D604* C_vt61D604::D_411400(int flags)
 {
     SetVt_411420();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -431,6 +421,6 @@ AIModule* AIModule::D_411430(int flags)
 {
     (this)->Dtor_4114F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }

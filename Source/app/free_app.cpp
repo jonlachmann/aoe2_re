@@ -17,7 +17,6 @@
 // replaced by declared fields at the same byte offsets.
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x41A3B0 — helper call then three-argument call on the subobject at +0xa4.
 #include "sim/C_vt627094.hpp"

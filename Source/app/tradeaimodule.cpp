@@ -1,8 +1,8 @@
 #include "C_vt61D7C0.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x411B70)
 TradeAIModule* TradeAIModule::Init_411B70(int a1, int a2)
@@ -18,7 +18,7 @@ TradeAIModule* TradeAIModule::D_411BB0(int flags)
 {
     Dtor_411C00();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

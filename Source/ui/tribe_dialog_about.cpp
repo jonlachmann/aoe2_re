@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -27,7 +28,6 @@ extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td447530 {
 public:
@@ -68,7 +68,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class T446EA0Panel {
 public:
@@ -109,7 +108,6 @@ public:
     char pad_00[0x244];
 };
 #include "types/game/C_cluster_421880.h"
-class T446EA0Reg { public: char* M_4BE010(int a1, char* name); };
 class B446EA0_4B0F30 {
 public:
     B446EA0_4B0F30(char* name);   // 0x4B0F30
@@ -461,7 +459,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     Text_4A4830(this, &text_814, line, 0x14, 0x87, 0x21c, 0x64, 10, 0, 0, 1);
     Label_4A4570(this, &label_818, 0x241e, 0x14, 0xf0, 0x5f, 0x14, 10, 0, 0, 0);
     if (label_818 && label_818->GetTextRect_4BD6A0(&rect)) {
-        char* pid = ((T446EA0Reg*)g_66451c)->M_4BE010(0, "PID");
+        char* pid = g_registry_66451C->ReadString_4BE010(0, "PID");
         if (!pid)
             pid = "00000-000-0000000-00000";
         sprintf(line, "%s", pid);
@@ -512,7 +510,7 @@ TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
 {
     ((Td447530*)this)->Other_447530();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef CTL503350

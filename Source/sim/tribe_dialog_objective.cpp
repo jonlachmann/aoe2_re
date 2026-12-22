@@ -3,6 +3,7 @@
 // deleting destructor 0x58EE40, moved out of sim/free_sim.cpp; the real
 // destructor 0x58EE60 is still lifted.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "C_vt62AC80.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -12,7 +13,6 @@
 #include <string.h>
 #include "sim/S5BFCC0.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x58EA60 — "Objective Dialog" constructor (vtable 0x62AC80): dlg_obj
@@ -182,7 +182,7 @@ TRIBE_Dialog_Objective* TRIBE_Dialog_Objective::D_58EE40(int flags)
 {
     ((Td58ee60*)this)->Other_58ee60();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

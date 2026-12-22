@@ -4,9 +4,8 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 // Growable id list (data, count, limit, cap); At() grows like the engine's
 // inline vector accessor: cap+32 or the requested size.
@@ -23,10 +22,10 @@ struct C_vt61D5A8_List {
             int nc;
             if (n < cap) nc = n;
             else nc = (cap + 32 > n) ? cap + 32 : n;
-            int* p = (int*)sub_5F8F60(nc * 4);
+            int* p = (int*)new_5F8F60(nc * 4);
             if (p) {
                 for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-                sub_5F90B0(data);
+                free_5F90B0(data);
                 data = p;
                 cap = nc;
             }

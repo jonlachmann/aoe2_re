@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
@@ -26,7 +27,6 @@ extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -125,7 +125,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -574,7 +573,7 @@ TRIBE_Screen_Options* TRIBE_Screen_Options::D_503880(int flags)
 {
     ((Td503e00*)this)->Other_503e00();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef CTL503350

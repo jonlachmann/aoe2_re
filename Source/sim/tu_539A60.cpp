@@ -1,6 +1,7 @@
 // C_vt627D48 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt627D48.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -30,7 +31,6 @@ C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_vt627D48.hpp"
 MATCH_FUNC(0x539AD0)
@@ -38,7 +38,7 @@ C_vt627D48* C_vt627D48::D_539AD0(int flags)
 {
     (this)->Dtor_539AF0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

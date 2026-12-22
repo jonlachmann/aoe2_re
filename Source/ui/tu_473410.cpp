@@ -4,11 +4,10 @@
 
 // ---- from Source/ui/C_vt620BF8.cpp
 #include "C_vt620BF8.hpp"
+#include "crt/crt_callees.hpp"
 
 #pragma intrinsic(memset)
 
-extern int Hook_5F8F60(int size);
-extern void __cdecl sub_5F90B0(void* p);
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
@@ -147,9 +146,9 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     *(int*)this = 0x620BF8;
     int pad0 = 0, pad1 = 0;  // symbol-id padding: bp gets id 8
     char** bp = &buffer_14;
-    *bp = (char*)Hook_5F8F60(size);
+    *bp = (char*)new_5F8F60(size);
     memset(*bp, a3 & 0xff, size);
-    row_ptrs_18 = (char**)Hook_5F8F60(rows_8 * 4);
+    row_ptrs_18 = (char**)new_5F8F60(rows_8 * 4);
     if (row_ptrs_18 != 0)
     {
         for (int i = 0, off = 0; i < rows_8; i++, off += row_width_4)
@@ -166,7 +165,7 @@ C_vt620BF8* C_vt620BF8::D_4734B0(int flags)
 {
     Dtor_4734D0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -176,9 +175,9 @@ void C_vt620BF8::Dtor_4734D0()
 {
     *(int*)this = 0x620bf8;
     if (buffer_14)
-        sub_5F90B0(buffer_14);
+        free_5F90B0(buffer_14);
     if (row_ptrs_18)
-        sub_5F90B0(row_ptrs_18);
+        free_5F90B0(row_ptrs_18);
 }
 
 // 0x473500 — fill the whole width*count buffer with the low byte of value.

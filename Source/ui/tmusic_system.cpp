@@ -7,6 +7,7 @@
 // C_cluster_498E00 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "ui/S498DC0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -29,9 +30,7 @@ extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 // a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
 // through the +0x90 sound object (3/4). a4 overrides the current track.
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
-extern char* __cdecl sub_5FEE50(char* a1, int a2);                    // strchr
 extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
-extern int __cdecl sub_5FDA2B(int fd);                                // _close
 struct MciSeek_4990E0 { int callback; unsigned int to; };
 struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
 
@@ -222,7 +221,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
     {
         if (name != 0 && *name != 0) {
             sub_5FCE14(path, "%s%s", (char*)this, name);
-            if (sub_5FEE50(path, '.') == 0)
+            if (strchr_5FEE50(path, '.') == 0)
                 strcat(path, ".mid");
         } else {
             sub_5FCE14(path, "%smusic%d.mid", (char*)this, field_244);
@@ -230,7 +229,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         int fd = sub_5FDCD4(path, 0);
         if (fd == -1)
             break;
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
         open.type = 0x20b;
         open.element = path;
         int r = mciSendCommandA(0, 0x803, 0x3200, (int)&open);

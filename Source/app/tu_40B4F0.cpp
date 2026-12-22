@@ -4,10 +4,10 @@
 
 // ---- from Source/app/C_vt61D380.cpp
 #include "C_vt61D380.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D320.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x40B5A0 — copy constructor: base copy 0x40A040, unlinked, +0x74..+0x7C
 // copied, vtable 0x61D380.
@@ -44,7 +44,7 @@ C_vt61D380* C_vt61D380::D_40B520(int flags)
 {
     Init_40B5E0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

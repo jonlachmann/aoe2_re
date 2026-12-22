@@ -4,11 +4,10 @@
 
 // ---- from Source/game/C_global_6645C4.cpp
 #include "C_global_6645C4.hpp"
+#include "crt/crt_callees.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_cluster_472E50.hpp"  // hotkey grid view (0x53B9E0)
-extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // array allocator
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x4731E0 — bounded pointer-table lookup, 0 for invalid/missing.
 
@@ -17,7 +16,6 @@ extern void __cdecl Free_5F90B0(void* p);
 // the +0x10 per-row counts, then fill a 0x20-byte buffer through the global
 // 0x6645C4 object's vtable slot +0x24, parse it with 0x5FCFDC, and write the
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
-extern int __cdecl sub_5FCFDC(char* a1);
 
 // 12-byte hotkey cell of the +0x0C row blocks.
 struct T472FB0Cell {
@@ -43,7 +41,7 @@ void THotkeyTable::SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int 
         g_game_6645c4->GetString_41C920(a7, buf, 0x20);
         if (buf[0] != 0)
         {
-            int r = sub_5FCFDC(buf);
+            int r = atol_5FCFDC(buf);
             value = r != 0 ? r : (int)(signed char)buf[0];
         }
         else
@@ -159,14 +157,14 @@ bool THotkeyTable::AddRow_473200(int a1, int a2)
     if (rowCount_8 <= a1)
     {
         int n = a1 + 1;
-        int* rows = (int*)sub_5F8FF0(n, 4);
-        int** blocks = (int**)sub_5F8FF0(n, 4);
+        int* rows = (int*)calloc_5F8FF0(n, 4);
+        int** blocks = (int**)calloc_5F8FF0(n, 4);
         if (rowCount_8 > 0)
         {
             memcpy(rows, rowCap_10, rowCount_8 * 4);
-            Free_5F90B0(rowCap_10);
+            free_5F90B0(rowCap_10);
             memcpy(blocks, rows_c, rowCount_8 * 4);
-            Free_5F90B0(rows_c);
+            free_5F90B0(rows_c);
         }
         rowCap_10 = rows;
         rowCount_8 = n;
@@ -183,7 +181,7 @@ void THotkeyTable::InitGroups_4732B0(int a1)
 {
     if (groupCount_4 == 0) {
         groupCount_4 = a1;
-        groupNames_18 = (int*)sub_5F8FF0(a1 + 1, 4);
+        groupNames_18 = (int*)calloc_5F8FF0(a1 + 1, 4);
     }
 }
 
@@ -200,11 +198,11 @@ bool THotkeyTable::ReserveRow_4732E0(int a1, int a2)
         return false;
     if (rowCap_10[a1] < a2)
     {
-        int* buf = (int*)sub_5F8FF0(a2, 0xc);
+        int* buf = (int*)calloc_5F8FF0(a2, 0xc);
         if (rowCap_10[a1] > 0)
         {
             memcpy(buf, rows_c[a1], rowCap_10[a1] * 0xc);
-            Free_5F90B0(rows_c[a1]);
+            free_5F90B0(rows_c[a1]);
         }
         for (int i = rowCap_10[a1]; i < a2; i++)
             buf[i * 3 + 1] = -1;

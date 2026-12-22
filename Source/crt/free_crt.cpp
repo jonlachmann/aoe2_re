@@ -1,6 +1,7 @@
 // free_crt — CRT-region free functions migrated from Source/simple.
 // Standard /O2 bodies (the size-optimized pair lives in free_crt_s.cpp).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -82,7 +83,7 @@ void Init_5FC8EC()
 
 extern int g_661c14;
 MATCH_FUNC(0x5FCA3B)
-void Set_5FCA3B(int v)
+void srand_5FCA3B(unsigned int v)
 {
     g_661c14 = v;
 }
@@ -96,7 +97,7 @@ int Get_6004B7()
 
 // 0x5FCA45 — LCG rand: seed state kept in g_661C14.
 LIBRARY_FUNC(0x5FCA45)
-int __cdecl sub_5FCA45()
+int __cdecl rand_5FCA45()
 {
     int s = g_661c14;
     s = s * 214013 + 2531011;
@@ -105,9 +106,8 @@ int __cdecl sub_5FCA45()
 }
 
 // 0x5F90B0 — free wrapper: only calls the deallocator for non-null pointers.
-void __stdcall sub_5FA280(void* p);
 MATCH_FUNC(0x5F90B0)
-void __cdecl sub_5F90B0(void* p)
+void __cdecl free_5F90B0(void* p)
 {
     if (p != 0)
         sub_5FA280(p);
@@ -123,7 +123,7 @@ void* __cdecl sub_5F8EE0(void* p, int a1, int a2)
     (void)a1; (void)a2;
     return malloc((size_t)p);
 }
-void* __cdecl sub_5F8FF0(unsigned int a1, int a2)
+void* __cdecl calloc_5F8FF0(unsigned int a1, unsigned int a2)
 {
     return malloc((size_t)a1 * (unsigned)a2);
 }
@@ -134,7 +134,7 @@ void __stdcall sub_5FA280(void* p)
 
 // 0x5F8F60 — malloc wrapper forwarding two zero defaults.
 MATCH_FUNC(0x5F8F60)
-void* __cdecl sub_5F8F60(int a1)
+void* __cdecl new_5F8F60(unsigned int a1)
 {
     return sub_5F8EE0((void*)(size_t)a1, 0, 0);
 }
@@ -150,15 +150,13 @@ int __cdecl sub_5FCE14(char* dst, char* fmt, ...)
 }
 
 // 0x5FC8D4 — CRT init/refresh sequence.
-extern int __cdecl sub_600EE8();
-extern void __cdecl sub_600E98();
 extern int g_772704;
 LIBRARY_FUNC(0x5FC8D4)
 void __cdecl sub_5FC8D4()
 {
     Init_5FC8EC();
-    g_772704 = sub_600EE8();
-    sub_600E98();
+    g_772704 = ms_p5_mp_test_fdiv_600EE8();
+    setdefaultprecision_600E98();
 }
 
 // 0x5F9AA0 — fastcall tail wrapper: mask the pointer argument and pass zero
@@ -207,14 +205,13 @@ short __fastcall sub_5F9D00(char* a1, int a2)
 }
 
 // 0x5FCDE1 — four-argument forwarder gated by a 0x602979 result.
-extern int __cdecl sub_602979();
-extern void __cdecl sub_602809(int a1, int a2, int a3, int a4);
 LIBRARY_FUNC(0x5FCDE1)
-void __cdecl sub_5FCDE1(int a1, int a2, int a3)
+void* __cdecl fsopen_5FCDE1(const char* name, const char* mode, int share)
 {
-    int r = sub_602979();
+    void* r = getstream_602979();
     if (r != 0)
-        sub_602809(a1, a2, a3, r);
+        r = openfile_602809(name, mode, share, r);
+    return r;
 }
 
 // 0x5F9780 — fastcall two-pointer splice: +0x14 link moves to the second
@@ -252,20 +249,17 @@ int M_60700F()
 }
 
 // Tail-jump forwarders (CRT region).
-void sub_5F9200();
-void sub_6005A4();
-void sub_600DEC();
 
 MATCH_FUNC(0x5F9230)
 void sub_5F9230()
 {
-    sub_5F9200();
+    heapchk_5F9200();
 }
 
 MATCH_FUNC(0x600E3D)
 void sub_600E3D()
 {
-    sub_6005A4();
+    abort_6005A4();
 }
 
 MATCH_FUNC(0x600E93)
@@ -281,19 +275,17 @@ void sub_600E93()
 // match.py has one global flag set; /G6 on this whole TU breaks 3 MATCHes
 // (5F0CB0, 5F3FB0, 5FC8EC scheduling). Needs a per-TU flag hook + its own
 // /G6 TU. No source variant (~3u, unsigned, shifts, pragma s) avoids `and al`.
-extern int __stdcall sub_5FA940(int a1);
 LIBRARY_FUNC(0x5F91F0)
 int __cdecl sub_5F91F0(int a1)
 {
-    return sub_5FA940(a1) & 0xFFFFFFFC;
+    return MemSizePtr_5FA940(a1) & 0xFFFFFFFC;
 }
 
 // 0x5FD518 — cdecl helper call with constant one.
-extern void __cdecl sub_5FD521(int a1);
 MATCH_FUNC(0x5FD518)
-void __cdecl sub_5FD518()
+void __cdecl flushall_5FD518()
 {
-    sub_5FD521(1);
+    flsall_5FD521(1);
 }
 
 // 0x6198E0 — low byte of the global dword.
@@ -383,27 +375,27 @@ int __stdcall sub_5FB470(int a1)
 // (exempt from match effort): 0x5FCB40 is strncpy, 0x5FD7C3 is strstr,
 // 0x5FD7A5 advances one character, 0x5FD716 accepts ASCII bytes, and 0x5FD66E
 // copies n bytes into the LOGDIR/LOGNAME buffers.
-char* __cdecl sub_5FCB40(char* dst, char* src, int n)
+char* __cdecl strncpy_5FCB40(char* dst, char* src, int n)
 {
     return strncpy(dst, src, (size_t)n);
 }
-char* __cdecl sub_5FD7C3(char* a1, char* a2)
+char* __cdecl mbsstr_5FD7C3(char* a1, char* a2)
 {
     return strstr(a1, a2);
 }
-char* __cdecl sub_5FD7A5(char* a1, int a2)
+char* __cdecl mbsninc_5FD7A5(char* a1, int a2)
 {
     (void)a2;
     if (a1 == 0)
         return 0;
     return a1 + 1;
 }
-int __cdecl sub_5FD716(unsigned int a1)
+int __cdecl ismbcspace_5FD716(unsigned int a1)
 {
     (void)a1;
     return 0;
 }
-char* __cdecl sub_5FD66E(char* a1, char* a2, int a3)
+char* __cdecl mbsncat_5FD66E(char* a1, char* a2, int a3)
 {
     if (a3 != 0)
         while ((a3--) != 0)

@@ -5,6 +5,7 @@
 // 0x49C760..0x49E8D0 (formerly on the local S49D460 view). Ctor 0x49AFB0,
 // dtor 0x49B030.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_cluster_49B030.hpp"
 #include "matched_mem.h"
@@ -16,10 +17,6 @@
 #include <string.h>
 #pragma intrinsic(memset)
 
-extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
-extern void __cdecl sub_5F90B0(void* p);                    // operator delete / free
-extern void* __cdecl sub_5FCE01(char* name, char* mode);    // fopen
-extern int __cdecl sub_5FCD00(void* f);                     // fclose
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
 
 extern char g_66E840;                     // obmanager logging enabled
@@ -175,7 +172,7 @@ public:
     int f_04;
     int f_08;
     TObVecP7C() : p_00(0), f_04(0), f_08(0) {}
-    ~TObVecP7C() { if (p_00) sub_5F90B0(p_00); }
+    ~TObVecP7C() { if (p_00) free_5F90B0(p_00); }
 };
 class TPtListArrC0 : public TPtList_4A6E60 {
 public:
@@ -217,11 +214,11 @@ RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
     memset(bufB_48, 0, sizeof(bufB_48));
     Reset_49B060();
     log_1C0 = 0;
-    if (g_game_6645c4->M_422180((int)(size_t)g_str_logobmanager_653394))   // "LOGOBMANAGER"
+    if (g_game_6645c4->M_422180(g_str_logobmanager_653394))   // "LOGOBMANAGER"
         g_66E840 = 1;
     else if (!g_66E840)
         return this;
-    log_1C0 = sub_5FCE01(g_str_c_aoeobmanager_txt_653380, g_str_w_64D5A8);
+    log_1C0 = fopen_5FCE01(g_str_c_aoeobmanager_txt_653380, g_str_w_64D5A8);
     return this;
 }
 
@@ -231,7 +228,7 @@ void RGE_Object_Manager::Dtor_49B030()
 {
     Free_49B4D0();
     if (g_66E840 && log_1C0)
-        sub_5FCD00(log_1C0);
+        fclose_5FCD00(log_1C0);
 }
 
 // 0x49B060 — zero all state, (re)allocate the eight scratch buffer pairs and
@@ -263,9 +260,9 @@ void RGE_Object_Manager::Reset_49B060()
     SetMargin_49C2F0(0, 0);
     for (int i = 0; i < 8; i++) {
         if (bufA_28[i] == 0)
-            bufA_28[i] = sub_5F8F60(0x4000);
+            bufA_28[i] = new_5F8F60(0x4000);
         if (bufB_48[i] == 0)
-            bufB_48[i] = sub_5F8F60(0x1000);
+            bufB_48[i] = new_5F8F60(0x1000);
         count_68[i] = 0;
     }
     marked_1F8 = 0;
@@ -299,8 +296,8 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
     height_C = w->map_34->height;
     fwidth_10 = (float)width_8;
     fheight_14 = (float)height_C;
-    tiles_18 = (int*)sub_5F8F60(height_C * width_8 * 4);
-    rows_1C = (int**)sub_5F8F60(height_C * 4);
+    tiles_18 = (int*)new_5F8F60(height_C * width_8 * 4);
+    rows_1C = (int**)new_5F8F60(height_C * 4);
     int i;
     for (i = 0; i < height_C; i++)
         rows_1C[i] = &tiles_18[width_8 * i];
@@ -323,7 +320,7 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         size >>= 1;
         k *= 4;
     }
-    cells_90 = (TObCell*)sub_5F8F60(cellCount_94 * 12);
+    cells_90 = (TObCell*)new_5F8F60(cellCount_94 * 12);
     memset(cells_90, 0, cellCount_94 * 12);
     int base = 0;
     k = 1;
@@ -352,7 +349,7 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         levelOf_98[i] = lv;
     }
     field_1CC = 16;
-    field_1C8 = sub_5F8F60(field_1CC * 16);
+    field_1C8 = new_5F8F60(field_1CC * 16);
     memset(field_1C8, 0, field_1CC * 16);
     helper_1B8 = new TObHelper(this);
     inited_0 = 1;
@@ -373,33 +370,33 @@ char RGE_Object_Manager::Free_49B4D0()
     for (i = 0; i < 4; i++)
         pool_1C4->Insert_49F480(spare_200[i]);
     if (tiles_18)
-        sub_5F90B0(tiles_18);
+        free_5F90B0(tiles_18);
     if (rows_1C)
-        sub_5F90B0(rows_1C);
+        free_5F90B0(rows_1C);
     TObPool* pool = pool_1C4;
     if (pool) {
         pool->Dtor_49F2A0();
-        sub_5F90B0(pool);
+        free_5F90B0(pool);
     }
     if (field_1C8)
-        sub_5F90B0(field_1C8);
+        free_5F90B0(field_1C8);
     TObHelper* h = helper_1B8;
     if (h) {
         h->Dtor_494390();
-        sub_5F90B0(h);
+        free_5F90B0(h);
     }
     TObCell** cp = &cells_90;
     for (i = 0; i < cellCount_94; i++) {
-        sub_5F90B0((*cp)[i].items_0);
+        free_5F90B0((*cp)[i].items_0);
         (*cp)[i].items_0 = 0;
     }
     if (cells_90)
-        sub_5F90B0(cells_90);
+        free_5F90B0(cells_90);
     Reset_49B060();
     for (i = 0; i < 8; i++) {
-        sub_5F90B0(bufA_28[i]);
+        free_5F90B0(bufA_28[i]);
         bufA_28[i] = 0;
-        sub_5F90B0(bufB_48[i]);
+        free_5F90B0(bufB_48[i]);
         bufB_48[i] = 0;
         count_68[i] = 0;
     }
@@ -483,11 +480,11 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         TObCell* c = &cells_90[cell];
         if (c->count_4 >= c->cap_8) {
             c->cap_8 += 16;
-            TObNode** p = (TObNode**)sub_5F8F60(c->cap_8 * 4);
+            TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
             if (c->items_0) {
                 if (c->count_4 > 0)
                     memcpy(p, c->items_0, c->count_4 * 4);
-                sub_5F90B0(c->items_0);
+                free_5F90B0(c->items_0);
             }
             c->items_0 = p;
         }
@@ -661,11 +658,11 @@ void RGE_Object_Manager::Mark_49BD80(int x, int y)
     TObCell* c = &cells_90[cell];
     if (c->count_4 >= c->cap_8) {
         c->cap_8 += 16;
-        TObNode** p = (TObNode**)sub_5F8F60(c->cap_8 * 4);
+        TObNode** p = (TObNode**)new_5F8F60(c->cap_8 * 4);
         if (c->items_0) {
             if (c->count_4 > 0)
                 memcpy(p, c->items_0, c->count_4 * 4);
-            sub_5F90B0(c->items_0);
+            free_5F90B0(c->items_0);
         }
         c->items_0 = p;
     }

@@ -4,10 +4,8 @@
 // free 0x5DCD10, reset 0x5DCDD0, update 0x5DCEF0, gather 0x5DD0B0 (moved out of
 // free_engine-late.cpp).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
-extern void* __cdecl sub_5F8F80(int size);
 
 // 0x5DCEF0 — per-layer occupant lists (rows = layers, columns = slots).
 #include "engine-late/C_occgrid.hpp"
@@ -18,7 +16,6 @@ public:
 };
 struct V5DD_Src;
 extern V5DD_Src** g_772274;       // 0x772274 object table by id
-extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 
 extern int g_77224c[5];
 extern void* g_772260[5];
@@ -34,18 +31,18 @@ OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
     nrows_18 = nrows;
     ncols_1c = ncols + 1;
     dist_20 = 0;
-    rows_00 = (OccCell**)sub_5F8FF0(nrows, 4);
+    rows_00 = (OccCell**)calloc_5F8FF0(nrows, 4);
     for (int r = 0; r < nrows_18; r++) {
-        rows_00[r] = (OccCell*)sub_5F8FF0(ncols_1c, 8);
+        rows_00[r] = (OccCell*)calloc_5F8FF0(ncols_1c, 8);
         OccCell* c = rows_00[r];
         for (int j = 0; j < ncols_1c; j++) {
             c[j].cap = 0x20;
             c[j].count = 0;
-            c[j].items = (OccEntry*)sub_5F8FF0(0x20, 8);
+            c[j].items = (OccEntry*)calloc_5F8FF0(0x20, 8);
         }
     }
     for (int k = 0; k < 5; k++) {
-        buckets_04[k] = sub_5F8F80(0x800);
+        buckets_04[k] = malloc_5F8F80(0x800);
         g_772260[k] = buckets_04[k];
         g_77224c[k] = 0;
     }
@@ -63,20 +60,20 @@ void OccGrid::Free_5DCD10()
             if (c) {
                 for (int j = 0; j < ncols_1c; j++)
                     if (c[j].items)
-                        sub_5F90B0(c[j].items);
-                sub_5F90B0(c);
+                        free_5F90B0(c[j].items);
+                free_5F90B0(c);
             }
         }
-        sub_5F90B0(rows_00);
+        free_5F90B0(rows_00);
     }
     for (int k = 0; k < 5; k++) {
         if (buckets_04[k])
-            sub_5F90B0(buckets_04[k]);
+            free_5F90B0(buckets_04[k]);
         g_772260[k] = 0;
         g_77224c[k] = 0;
     }
     if (dist_20)
-        sub_5F90B0(dist_20);
+        free_5F90B0(dist_20);
     g_occ_grid_772278 = 0;
 }
 
@@ -102,8 +99,8 @@ WIP_FUNC(0x5DCDD0)
 void OccGrid::Reset_5DCDD0()
 {
     if (dist_20)
-        sub_5F90B0(dist_20);
-    dist_20 = (unsigned char*)sub_5F8F80(0x400);
+        free_5F90B0(dist_20);
+    dist_20 = (unsigned char*)malloc_5F8F80(0x400);
     memset(dist_20, 0xff, 0x400);
     int r;
     for (r = 0; r <= 20; r++) {
@@ -152,9 +149,9 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
             if ((new_bits & 1) == 1) {
                 if (cell->count == cell->cap) {
                     int n = cell->cap;
-                    OccEntry* items = (OccEntry*)sub_5F8FF0(n * 2, 8);
+                    OccEntry* items = (OccEntry*)calloc_5F8FF0(n * 2, 8);
                     memcpy(items, cell->items, n * 8);
-                    sub_5F90B0(cell->items);
+                    free_5F90B0(cell->items);
                     cell->items = items;
                     cell->cap = n * 2;
                     for (int i = 0; i < cell->count; i++) {

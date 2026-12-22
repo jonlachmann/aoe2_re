@@ -1,5 +1,6 @@
 // EmotionalAIModule — "Emotional AI" module (0x40D370..0x40D690).
 #include "C_vt61D4A0.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
@@ -21,13 +22,12 @@ EmotionalAIModule* EmotionalAIModule::Init_40D370(int a1, int a2)
     return this;
 }
 
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x40D4B0)
 EmotionalAIModule* EmotionalAIModule::D_40D4B0(int flags)
 {
     Dtor_40D640();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

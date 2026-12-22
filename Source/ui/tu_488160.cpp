@@ -4,16 +4,15 @@
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
 #include "gfx/C_cluster_46A700.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x46A280 — free every rank group of the circular list, then the sentinel.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
-extern void* __cdecl sub_5F8F60(int n);                    // operator new
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
@@ -222,7 +221,6 @@ public:
 extern unsigned int g_620958[32];
 
 class TUGOrder;
-extern int __cdecl rand_5FCA45();
 
 // --- 0x470DA0..0x4727D0: unit-group order helpers (batch 25) ---
 #include "gfx/C_cluster_465B10.hpp"
@@ -749,7 +747,7 @@ C_vt6218FC* C_vt6218FC::D_488330(int flags)
 {
     this->Other_488350();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -2,10 +2,9 @@
 // 0x621EC8): head +0x04, short count +0x08, iteration cursor +0x0C; nodes
 // {data, next, prev} from calloc.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt621EC8.hpp"
 
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);  // calloc
-extern void __cdecl sub_5F90B0(void* p);                    // free
 
 class TListItem {
 public:
@@ -45,7 +44,7 @@ void C_vt621EC8::Dtor_499CC0()
     }
     while (head_4) {
         TListNode* next = head_4->next_4;
-        sub_5F90B0(next);
+        free_5F90B0(next);
         head_4 = next;
     }
     count_8 = 0;
@@ -73,7 +72,7 @@ void C_vt621EC8::FreeNodes_499D50()
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;
-        sub_5F90B0(n);
+        free_5F90B0(n);
         n = next;
     }
     head_4 = 0;
@@ -85,7 +84,7 @@ void C_vt621EC8::FreeNodes_499D50()
 MATCH_FUNC(0x499D90)
 TListNode* C_vt621EC8::AddHead_499D90(TListItem* data)
 {
-    TListNode* n = (TListNode*)sub_5F8FF0(1, sizeof(TListNode) + 4);
+    TListNode* n = (TListNode*)calloc_5F8FF0(1, sizeof(TListNode) + 4);
     if (n == 0)
         return 0;
     n->next_4 = head_4;
@@ -122,7 +121,7 @@ void C_vt621EC8::Remove_499DD0(TListItem* data, TListNode* node)
         head_4 = n->next_4;
     if (n->next_4)
         n->next_4->prev_8 = n->prev_8;
-    sub_5F90B0(n);
+    free_5F90B0(n);
     count_8--;
 }
 

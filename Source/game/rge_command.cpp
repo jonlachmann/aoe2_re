@@ -1,6 +1,7 @@
 // RGE_Command — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61E8A0.hpp"
 #include "matched_mem.h"
 #include <stdlib.h>
@@ -9,7 +10,6 @@
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x43A380 — constructor (vtable 0x61E8A0): world (+0x04) and comm object
 // (+0x25C0), no last command, cleared state (0x43A420) and order batch
@@ -38,7 +38,7 @@ RGE_Command* RGE_Command::D_43A3D0(int flags)
 {
     Dtor_43A3F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -52,7 +52,7 @@ void RGE_Command::Dtor_43A3F0()
     world_04 = 0;
     comm_25c0 = 0;
     if (last_08)
-        sub_5F90B0(last_08);
+        free_5F90B0(last_08);
 }
 
 // 0x43A410 — set the comm object pointer (+0x25C0, RGE_Command::comm_25c0).
@@ -94,7 +94,6 @@ void RGE_Command::ResetBatch_43A440()
 // suppresses repeats within 500 ms and batches identical unit orders.
 #ifndef MATCHED_NATIVE
 #endif
-extern void* __cdecl sub_5F8FF0(unsigned int num, int size);   // calloc
 extern int g_665638;              // batch flush in progress
 
 
@@ -459,8 +458,6 @@ public:
     virtual void Cmd_00(unsigned char* cmd);
     virtual void Cmd_04(unsigned char* cmd);
 };
-extern "C" int __cdecl sub_5FCA45();                     // rand
-extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 MATCH_FUNC(0x43A750)
 void RGE_Command::DoCommand_43A750(unsigned char* cmd)
 {
@@ -468,7 +465,7 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
     case 27:
         if (comm_25c0->cmdLog_1610->playing_4 > 0 || g_game_6645c4->CurrentPlayer_41F840()->field_a2) {
             if (!cmd[1])
-                sub_5FCA3B(sub_5FCA45());
+                srand_5FCA3B(rand_5FCA45());
             break;
         }
         if (!cmd[1]) {
@@ -740,7 +737,7 @@ int RGE_Command::Submit_43D4A0(unsigned char* cmd, int size, int flag)
     if (sent)
         comm_25c0->Send_426600(cmd, size, flag);
     if (last_08)
-        sub_5F90B0(last_08);
+        free_5F90B0(last_08);
     last_08 = cmd;
     last_size_0c = size;
     last_time_10 = timeGetTime();
@@ -771,7 +768,7 @@ void RGE_Command::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, in
     int size = bytes + 0x14;
     if (units == 0 || n < 1)
         return;
-    TCmd00* c = (TCmd00*)sub_5F8FF0(1, size);
+    TCmd00* c = (TCmd00*)calloc_5F8FF0(1, size);
     if (c == 0)
         return;
     if (bytes > 0) {
@@ -805,7 +802,7 @@ void RGE_Command::SendStop_43D620(TCmdObj** units, short n)
     int size = n * 4 + 2;
     if (units == 0 || n < 1)
         return;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 2);
     if (c == 0)
         return;
@@ -827,7 +824,7 @@ void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a
     int size = n * 4 + 0x14;
     if (units == 0 || n < 1)
         return;
-    TCmd02* c = (TCmd02*)sub_5F8FF0(1, size);
+    TCmd02* c = (TCmd02*)calloc_5F8FF0(1, size);
     int* dst = c->ids_14;
     if (c == 0)
         return;
@@ -2066,7 +2063,7 @@ void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, in
     if (ids == 0 || count < 1)
         return;
     int size = count * 4 + 0x14;
-    TCmd02* c = (TCmd02*)sub_5F8FF0(1, size);
+    TCmd02* c = (TCmd02*)calloc_5F8FF0(1, size);
     int* dst = c->ids_14;
     if (c == 0)
         return;
@@ -2131,7 +2128,7 @@ void RGE_Command::Flush_43DAD0()
         int size = 0x28;
         if (n > 1)
             size = n * 4 + 0x28;
-        TCmdBatchEntry* c = (TCmdBatchEntry*)sub_5F8FF0(1, size);
+        TCmdBatchEntry* c = (TCmdBatchEntry*)calloc_5F8FF0(1, size);
         *c = *e;
         c->count_01 = (unsigned char)n;
         if (n > 1) {
@@ -2155,7 +2152,7 @@ void RGE_Command::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int
     unsigned char count = (unsigned char)n;
     int bytes = Remember_43A580(units, n, &count);
     int size = bytes + 0x14;
-    TCmd00* c = (TCmd00*)sub_5F8FF0(1, size);
+    TCmd00* c = (TCmd00*)calloc_5F8FF0(1, size);
     if (c == 0)
         return;
     if (bytes > 0) {
@@ -2197,7 +2194,7 @@ struct TCmd04 {
 MATCH_FUNC(0x43D950)
 void RGE_Command::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
 {
-    TCmd04* c = (TCmd04*)sub_5F8FF0(1, 0x14);
+    TCmd04* c = (TCmd04*)calloc_5F8FF0(1, 0x14);
     c->kind_00 = 4;
     c->w_02 = a1;
     c->b_04 = (unsigned char)a2;
@@ -2211,7 +2208,7 @@ void RGE_Command::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
 MATCH_FUNC(0x43D9A0)
 void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     c[0] = 5;
     c[1] = (unsigned char)a1;
     c[2] = a2;
@@ -2223,7 +2220,7 @@ void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 MATCH_FUNC(0x43D9E0)
 void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     c[0] = 7;
     c[1] = (unsigned char)a1;
     c[2] = a2;
@@ -2236,7 +2233,7 @@ void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int 
 MATCH_FUNC(0x43DC40)
 void RGE_Command::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 4);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 4);
     c[0] = 0xb;
     c[1] = (unsigned char)a1;
     c[2] = a2;
@@ -2258,7 +2255,7 @@ struct TCmd0C {
 MATCH_FUNC(0x43DC80)
 void RGE_Command::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
 {
-    TCmd0C* c = (TCmd0C*)sub_5F8FF0(1, 0x18);
+    TCmd0C* c = (TCmd0C*)calloc_5F8FF0(1, 0x18);
     c->kind_00 = 0xc;
     c->b_01 = (unsigned char)a1;
     c->a_04 = a2;
@@ -2289,7 +2286,7 @@ void RGE_Command::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3
     int size = bytes + 5;
     if (units == 0 || n < 1)
         return;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     if (c == 0)
         return;
     if (bytes > 0) {
@@ -2320,7 +2317,7 @@ void RGE_Command::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
     int size = (m + n * 2) * 2 + 3;
     if (ids == 0 || n < 1)
         return;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 3);
     unsigned char* pa = c + n * 4 + 3;
     unsigned char* pb = c + m + n * 4 + 3;
@@ -2346,7 +2343,7 @@ void RGE_Command::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
     if (units == 0 || n < 1)
         return;
     int size = n * 4 + 3;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 3);
     if (c == 0)
         return;
@@ -2365,7 +2362,7 @@ void RGE_Command::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
     if (units == 0 || n < 1 || target == 0)
         return;
     int size = n * 4 + 8;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 8);
     if (c == 0)
         return;
@@ -2384,7 +2381,7 @@ void RGE_Command::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
     if (units == 0 || n < 1 || target == 0)
         return;
     int size = n * 4 + 8;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 8);
     if (c == 0)
         return;
@@ -2403,7 +2400,7 @@ void RGE_Command::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, i
     if (units == 0 || n < 1 || k == 0)
         return;
     int size = n * 4 + 0x54;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 0x54);
     if (c == 0)
         return;
@@ -2427,7 +2424,7 @@ void RGE_Command::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
     if (units == 0 || n < 1)
         return;
     int size = n * 4 + 0xc;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 0xc);
     if (c == 0)
         return;
@@ -2447,7 +2444,7 @@ void RGE_Command::SendFormation_43E240(TCmdObj** units, short n, unsigned char a
     if (units == 0 || n < 1)
         return;
     int size = n * 4 + 8;
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, size);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, size);
     int* dst = (int*)(c + 8);
     if (c == 0)
         return;
@@ -2464,7 +2461,7 @@ void RGE_Command::SendFormation_43E240(TCmdObj** units, short n, unsigned char a
 MATCH_FUNC(0x43E2E0)
 void RGE_Command::Send18_43E2E0(unsigned char a1, int a2)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     if (c == 0)
         return;
     c[0] = 0x18;
@@ -2479,7 +2476,7 @@ void RGE_Command::Send18_43E2E0(unsigned char a1, int a2)
 MATCH_FUNC(0x43E320)
 void RGE_Command::Send19_43E320(unsigned char a1, int a2, int a3)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 0xc);
     if (c == 0)
         return;
     c[0] = 0x19;
@@ -2491,7 +2488,7 @@ void RGE_Command::Send19_43E320(unsigned char a1, int a2, int a3)
 MATCH_FUNC(0x43E360)
 void RGE_Command::Send1A_43E360(unsigned char a1, int a2)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     if (c == 0)
         return;
     c[0] = 0x1a;
@@ -2503,7 +2500,7 @@ MATCH_FUNC(0x43E3A0)
 void RGE_Command::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
                                    int a6, unsigned char a7)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0x1c);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 0x1c);
     if (c == 0)
         return;
     c[0] = 0x1c;
@@ -2519,7 +2516,7 @@ void RGE_Command::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5
 MATCH_FUNC(0x43E400)
 void RGE_Command::Send1D_43E400(unsigned char a1, int a2)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 8);
     if (c == 0)
         return;
     c[0] = 0x1d;
@@ -2530,7 +2527,7 @@ void RGE_Command::Send1D_43E400(unsigned char a1, int a2)
 MATCH_FUNC(0x43E440)
 void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
 {
-    unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
+    unsigned char* c = (unsigned char*)calloc_5F8FF0(1, 0xc);
     if (c == 0)
         return;
     c[0] = 0x1e;

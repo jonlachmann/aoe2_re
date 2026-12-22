@@ -1,4 +1,5 @@
 #include "C_cluster_4BE3B0.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include <string.h>
 #include "matched_mem.h"
@@ -8,10 +9,6 @@ extern T4BE3B0Node* g_73facc;
 #include "crt/win32_imports.hpp"
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern int __cdecl sub_5FDCD4(char* path, int flags);                  // _open
-extern void* __cdecl sub_5F8F80(int size);                            // malloc
-extern int __cdecl sub_5FDFB5(int fd, int off, int origin);           // _lseek
-extern int __cdecl sub_5FDADE(int fd, void* buf, int n);              // _read
-extern char* __cdecl sub_5FF7F0(char* dst, const char* src, int n);   // strncpy
 
 struct TDrsHeader4BE0F0 {
     char pad_00[0x3c];
@@ -53,7 +50,7 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
         if (fd == -1)
             return;
     }
-    T4BE3B0Node* node = (T4BE3B0Node*)sub_5F8F80(sizeof(T4BE3B0Node));
+    T4BE3B0Node* node = (T4BE3B0Node*)malloc_5F8F80(sizeof(T4BE3B0Node));
     if (node == 0)
         return;
     strcpy(node->name_10, name);
@@ -68,12 +65,12 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
     {
         node->field_4 = fd;
         node->field_0 = 0;
-        sub_5FDFB5(fd, 0, 1);
-        if (sub_5FDADE(fd, &hdr, 0x40) != 0x40)
+        lseek_5FDFB5(fd, 0, 1);
+        if (read_5FDADE(fd, &hdr, 0x40) != 0x40)
             return;
-        node->header_8 = (T4BE3B0Record*)sub_5F8F80(hdr.first_3c);
-        sub_5FDFB5(fd, 0, 0);
-        if (sub_5FDADE(fd, node->header_8, hdr.first_3c) != hdr.first_3c)
+        node->header_8 = (T4BE3B0Record*)malloc_5F8F80(hdr.first_3c);
+        lseek_5FDFB5(fd, 0, 0);
+        if (read_5FDADE(fd, node->header_8, hdr.first_3c) != hdr.first_3c)
             return;
     }
     if (g_73facc == 0)
@@ -86,15 +83,13 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
         p->next_c = node;
     }
     if (strcmp(node->header_8->ftype_2c, ftype) == 0)
-        sub_5FF7F0(node->header_8->version_28, "1.00", 4);
+        strncmp_5FF7F0(node->header_8->version_28, "1.00", 4);
 }
 
 
 // 0x4BE300 — unregister the DRS archive `name`: unlink its node from the
 // 0x73FACC list, free a loaded (non-mapped) record, close the file handle,
 // unmap a mapped view and free the node.
-extern void __cdecl sub_5F90B0(void* p);
-extern int __cdecl sub_5FDA2B(int a1);                                // _close
 MATCH_FUNC(0x4BE300)
 void __cdecl sub_4BE300(char* name)
 {
@@ -104,16 +99,16 @@ void __cdecl sub_4BE300(char* name)
         if (strcmp(name, n->name_10) == 0)
         {
             if (n->field_0 == 0)
-                sub_5F90B0(n->header_8);
+                free_5F90B0(n->header_8);
             if (prev)
                 prev->next_c = n->next_c;
             else
                 g_73facc = n->next_c;
             if (n->field_4 != -1)
-                sub_5FDA2B(n->field_4);
+                close_5FDA2B(n->field_4);
             if (n->field_0)
                 UnmapViewOfFile((void*)n->field_0);
-            sub_5F90B0(n);
+            free_5F90B0(n);
             return;
         }
         prev = n;
@@ -158,7 +153,6 @@ int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
     return 0;
 }
 
-extern void* __cdecl sub_5F8FF0(int n, int size);                     // calloc
 extern int __cdecl sub_5ED915();
 extern int __cdecl sub_5ED91B(int src, int srcoff, int* srclen, int dst, int dstoff,
                               int* dstlen, int work, int flag);
@@ -175,7 +169,6 @@ extern int g_73fe34;
 extern int g_73fe38;
 extern int g_73fe3c;
 extern int g_73fe40;
-extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
 
 // 0x4BE490 — locate a resource through the matched 0x4BE3B0 lookup, which
 // fills (fd, pos, inline, size) into the dead parameter slots. Inline hit:
@@ -184,8 +177,6 @@ extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
 // the read returned size. *a4 receives size on both hit paths.
 extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
                               int* a6);
-extern int __cdecl sub_5FDFB5(int a1, int a2, int a3);
-extern int __cdecl sub_5FDADE(int a1, int a2, int a3);
 
 MATCH_FUNC(0x4BE490)
 int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
@@ -205,25 +196,21 @@ int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
     else
     {
         *a3 = 1;
-        p = (int)sub_5F8F80(size);
+        p = (int)malloc_5F8F80(size);
         *a4 = size;
         if (!p)
             return p;
-        sub_5FDFB5(fd, pos, 0);
-        if (sub_5FDADE(fd, p, size) != size)
+        lseek_5FDFB5(fd, pos, 0);
+        if (read_5FDADE(fd, p, size) != size)
             return 0;
     }
     return p;
 }
 
-extern void __cdecl sub_5F90B0(void* p);
 // 0x4BE550 — extract a resource to a temp file: locate it through 0x4BE490,
 // build a temp name (GetTempPathA, falling back to 0x6539A8) with
 // GetTempFileNameA into `name`, fopen it into *out, write the record and
 // rewind; an allocated record is freed. Returns whether the file opened.
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
-extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
-extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);
 MATCH_FUNC(0x4BE550)
 int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
 {
@@ -238,15 +225,15 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
         strcpy(path, g_str_x_6539A8);
     if (GetTempFileNameA(path, g_str_temp_6539A0, 0, name))
     {
-        *out = sub_5FCE01(name, g_str_wb_65399C);
+        *out = fopen_5FCE01(name, g_str_wb_65399C);
         if (*out && size > 0)
         {
-            sub_5FFC19((void*)p, size, 1, *out);
-            sub_5FFB8D(*out, 0, 0);
+            fwrite_5FFC19((void*)p, size, 1, *out);
+            fseek_5FFB8D(*out, 0, 0);
         }
     }
     if (flag == 1)
-        sub_5F90B0((void*)p);
+        free_5F90B0((void*)p);
     return *out != 0;
 }
 
@@ -254,10 +241,6 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
 // 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
 // id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),
 // then fclose. tag == 1 frees the record; returns whether the file opened.
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                    // fclose
-extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
-extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);
 
 MATCH_FUNC(0x4BE650)
 int __cdecl sub_4BE650(int tag, int id, char* name)
@@ -266,18 +249,18 @@ int __cdecl sub_4BE650(int tag, int id, char* name)
     void* f;
     if (!p)
         return p;
-    f = sub_5FCE01(name, g_str_wb_65399C);
+    f = fopen_5FCE01(name, g_str_wb_65399C);
     if (!f)
         goto release;
     if (id > 0)
     {
-        sub_5FFC19((void*)p, id, 1, f);
-        sub_5FFB8D(f, 0, 0);
+        fwrite_5FFC19((void*)p, id, 1, f);
+        fseek_5FFB8D(f, 0, 0);
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
 release:
     if (tag == 1)
-        sub_5F90B0((void*)p);
+        free_5F90B0((void*)p);
     return f != 0;
 }
 
@@ -293,7 +276,6 @@ int __cdecl sub_4BE6D0(int a1, int a2)
 
 // 0x4BE700 — attach an already-open handle (fd, size) to the 0x73FE18 read
 // cache: mode 2, a fresh 0x10000-byte buffer, zeroed counters. Returns fd.
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern unsigned char g_73fe30;
 extern int g_73fe28;
 extern int g_73fe34;
@@ -309,7 +291,7 @@ int __cdecl sub_4BE700(int fd, int size)
         return fd;
     g_73fe30 = 2;
     g_73fe28 = 0;
-    void* h = sub_5F8FF0(0x10000, 1);
+    void* h = calloc_5F8FF0(0x10000, 1);
     g_73fe34 = (int)h;
     g_73fe2c = (int)h;
     g_73fe38 = 0;
@@ -323,8 +305,6 @@ int __cdecl sub_4BE700(int fd, int size)
 // bytes, install the two 0x10000-byte blocks, zero the counters and return the
 // allocation size (also on failure).
 extern int __cdecl sub_5FDCD4(int a1, int a2);
-extern int __cdecl sub_5FDFB5(int a1, int a2, int a3);
-extern int __cdecl sub_5FDFA4(int a1);
 extern unsigned char g_73fe30;
 extern int g_73fe28;
 extern int g_73fe34;
@@ -343,17 +323,17 @@ int __cdecl sub_4BE760(int a1, int a2)
         return r;
     g_73fe30 = 2;
     g_73fe28 = 0;
-    void* h = sub_5F8FF0(0x10000, 1);
+    void* h = calloc_5F8FF0(0x10000, 1);
     g_73fe34 = (int)h;
     g_73fe2c = (int)h;
     g_73fe38 = 0;
     g_73fe24 = 0;
     g_73fe1c = r;
-    sub_5FDFB5(r, 0, 2);
-    int v = sub_5FDFA4(r);
+    lseek_5FDFB5(r, 0, 2);
+    int v = tell_5FDFA4(r);
     g_73fe3c = v;
     g_73fe18 = 0;
-    sub_5FDFB5(r, 0, 0);
+    lseek_5FDFB5(r, 0, 0);
     return r;
 }
 
@@ -367,17 +347,17 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
         return r;
     g_73fe30 = 2;
     g_73fe28 = 0;
-    void* h = sub_5F8FF0(0x10000, 1);
+    void* h = calloc_5F8FF0(0x10000, 1);
     g_73fe34 = (int)h;
     g_73fe2c = (int)h;
     g_73fe38 = 0;
     g_73fe24 = 0;
     g_73fe1c = r;
-    sub_5FDFB5(r, 0, 2);
-    int v = sub_5FDFA4(r);
+    lseek_5FDFB5(r, 0, 2);
+    int v = tell_5FDFA4(r);
     g_73fe3c = v;
     g_73fe18 = 0;
-    sub_5FDFB5(r, 0, 0);
+    lseek_5FDFB5(r, 0, 0);
     return r;
 }
 
@@ -386,8 +366,6 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
 // marks +0x40), release through 0x4437F0, set +0x1C to -1 and free the three
 // +0x24/+0x34/+0x38 blocks, then hand `a1` to 0x5FDA2B and return its result.
 extern int __cdecl sub_440F90(int a1, int a2, int a3, int a4);
-extern int __cdecl sub_5F90B0(int a1);   // overload: int-handle callers
-extern int __cdecl sub_5FDA2B(int a1);
 extern void __cdecl sub_4437F0(int a1);
 
 MATCH_FUNC(0x4BE860)
@@ -410,20 +388,20 @@ int __cdecl sub_4BE860(int a1)
         g_73fe1c = -1;
         if (g_73fe34 != 0)
         {
-            sub_5F90B0(g_73fe34);
+            free_5F90B0(g_73fe34);
             g_73fe34 = 0;
         }
         if (g_73fe24 != 0)
         {
-            sub_5F90B0(g_73fe24);
+            free_5F90B0(g_73fe24);
             g_73fe24 = 0;
         }
         if (g_73fe38 != 0)
         {
-            sub_5F90B0(g_73fe38);
+            free_5F90B0(g_73fe38);
             g_73fe38 = 0;
         }
-        return sub_5FDA2B(a1);
+        return close_5FDA2B(a1);
     }
     return a1;
 }
@@ -435,7 +413,7 @@ void __cdecl sub_4BE920(int fd, void* buf, int n)
 {
     if (fd < 0)
         return;
-    sub_5FDADE(fd, buf, n);
+    read_5FDADE(fd, buf, n);
     g_73fe3c -= n;
 }
 
@@ -446,7 +424,7 @@ void __cdecl sub_4BE950(int fd, void* buf, int n)
 {
     if (fd < 0)
         return;
-    if (sub_5FE04F(fd, buf, n) <= 0)
+    if (write_5FE04F(fd, buf, n) <= 0)
         g_73fe40 = 1;
 }
 
@@ -455,7 +433,7 @@ void __cdecl sub_4BE950(int fd, void* buf, int n)
 MATCH_FUNC(0x4BEBA0)
 int __cdecl sub_4BEBA0(void* buf, int n)
 {
-    if (sub_5FE04F(g_73fe1c, buf, n) <= 0)
+    if (write_5FE04F(g_73fe1c, buf, n) <= 0)
         g_73fe40 = 1;
     return 0;
 }
@@ -475,7 +453,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
     {
         if (fd < 0 || fd != g_73fe1c)
             return;
-        sub_5FDADE(fd, buf, n);
+        read_5FDADE(fd, buf, n);
         g_73fe3c -= n;
         g_73fe18 += n;
         if (g_73fe18 > g_6539b0 && g_73fe18 <= g_6539b0 + n)
@@ -495,9 +473,9 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
     if (g_73fe30)
     {
         int work = sub_5ED915();
-        g_73fe24 = (int)sub_5F8FF0(work, 1);
-        g_73fe38 = (int)sub_5F8FF0(g_73fe3c, 1);
-        sub_5FDADE(fd, g_73fe38, g_73fe3c);
+        g_73fe24 = (int)calloc_5F8FF0(work, 1);
+        g_73fe38 = (int)calloc_5F8FF0(g_73fe3c, 1);
+        read_5FDADE(fd, g_73fe38, g_73fe3c);
         srclen = g_73fe3c;
         g_73fe20 = 0;
         dstlen = 0x10000;
@@ -542,7 +520,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n)
     {
         if (fd < 0 || fd != g_73fe1c)
             return;
-        if (sub_5FE04F(fd, buf, n) <= 0)
+        if (write_5FE04F(fd, buf, n) <= 0)
             g_73fe40 = 1;
         return;
     }
@@ -552,7 +530,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n)
     {
         g_73fe30 = 1;
         int size = sub_443960();
-        g_73fe24 = (int)sub_5F8FF0(size, 1);
+        g_73fe24 = (int)calloc_5F8FF0(size, 1);
         sub_443810(g_73fe24, 0x4b, 2, 1, g_73fe34, 0x10000, sub_4BEBA0);
     }
     if (sub_440F90(g_73fe24, buf, n, 0) == 2)

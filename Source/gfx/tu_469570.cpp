@@ -1,10 +1,10 @@
 // C_cluster_469570 — formation path list; see the header.
 #include "C_cluster_469570.hpp"
+#include "crt/crt_callees.hpp"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 
@@ -144,7 +144,7 @@ int C_cluster_469570::Push_469870(int a1, Vector3* pos, Vector3* v0c, Vector3* v
                 break;
             last->next_30->prev_34 = q;
             last->prev_34->next_30 = last->next_30;
-            sub_5F90B0(last);
+            free_5F90B0(last);
             len_3c -= seg;
             count_00--;
             last = q;
@@ -163,7 +163,7 @@ void C_cluster_469570::Clear_469AB0()
     if (p != &head_04) {
         do {
             TPathNode* nx = p->next_30;
-            sub_5F90B0(p);
+            free_5F90B0(p);
             p = nx;
         } while (p != &head_04);
     }

@@ -1,5 +1,6 @@
 // TribeTransportShipUnitAIModule — AI expert-family class (vtable 0x62A37C, base C_cluster_411D20).
 #include "C_vt62A37C.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -32,7 +33,6 @@ C_vt62A37C_586FC0::C_vt62A37C_586FC0(int a, int b) : C_cluster_411D20(a, b)
     f169 = 0;
 }
 
-extern "C" int __cdecl rand_5FCA45();
 
 // 0x5870B0 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
 // percent roll, else handled like 0x1F4: record the caller (0x201/0x209

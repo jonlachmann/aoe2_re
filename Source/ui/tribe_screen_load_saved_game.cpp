@@ -1,9 +1,9 @@
 // TRIBE_Screen_Load_Saved_Game — panel_ez screen with vtable 0x625008 (87 slots). Deleting dtor
 // 0x4EAE50 (slot 0) runs the dtor body 0x4EAE70.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt625008.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4EAB30 — constructor ("Load Saved Game Screen", vtable 0x625008, "scr2"):
 // title and caption texts, the saved/recorded game list (+0x7EC) with its
@@ -123,7 +123,7 @@ TRIBE_Screen_Load_Saved_Game* TRIBE_Screen_Load_Saved_Game::D_4EAE50(int flags)
 {
     ((Td4eae70*)this)->Other_4eae70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -178,9 +178,6 @@ struct T4EAF20Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T4EAF20Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T4EAF20Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 MATCH_FUNC(0x4EAF20)
 void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
 {
@@ -191,24 +188,24 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", g_game_6645c4->progInfo_24->dir_b3a);
-    h = sub_5FEB15(name, &fd);
+    h = findfirst_5FEB15(name, &fd);
     if (h != -1) {
         do {
             n = strlen(fd.name) - 4;
-            sub_5FCB40(name, fd.name, n);
+            strncpy_5FCB40(name, fd.name, n);
             name[n] = 0;
             list_7ec->AddLine_4BCF90((int)name, 0, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
     ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", g_game_6645c4->progInfo_24->dir_b3a);
-    h = sub_5FEB15(name, &fd);
+    h = findfirst_5FEB15(name, &fd);
     if (h != -1) {
         do {
             n = strlen(fd.name) - 4;
-            sub_5FCB40(name, fd.name, n);
+            strncpy_5FCB40(name, fd.name, n);
             name[n] = 0;
             list_7ec->AddLine_4BCF90((int)name, 1, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
 #pragma function(strlen)
@@ -231,7 +228,6 @@ int TRIBE_Screen_Load_Saved_Game::Msg_4EB080(unsigned a4, int a5)
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt621F6C_views.hpp"
-extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
 class T4EB0B0Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T4EB0B0Menu();
@@ -263,7 +259,7 @@ int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, 
                 char* dir = g_game_6645c4->progInfo_24->dir_b3a;
                 sub_5FCE14(path, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
-            sub_5FCC68(path);
+            unlink_5FCC68(path);
             list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
             if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
             {

@@ -4,10 +4,10 @@
 
 // ---- from Source/app/C_vt61DA40.cpp
 #include "app/C_vt61CE24.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61DA40.hpp"
 
 extern float g_61dd2c;
-extern int __cdecl rand_5FCA45();
 
 #ifndef MATCHED_NATIVE
 // 0x419FA0 — constructor: base 0x526890(a1..a5, 0), then this class's vtable

@@ -1,8 +1,8 @@
 #include "C_vt62694C.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x51CFE0 / 0x51D380 — screen ctor / dtor (vtable 0x62694C, "scr_stms"):
 // a text panel at +0x7E4 and 20 list rows at +0x7E8. Written as
@@ -88,7 +88,7 @@ C_vt62694C* C_vt62694C::D_51D120(int flags)
 {
     ((Td51d380*)this)->Other_51d380();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

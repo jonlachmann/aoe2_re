@@ -1,11 +1,11 @@
 // RGE_RMM_Script_Module — bodies + codegen helpers; the class lives in the authoritative
 // header C_vt6239A8.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "C_vt6239A8.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 extern int g_73fe44;                                       // RmsParser log handle
 extern void __cdecl sub_4378C0_2(int, const char*);         // empty debug log
 
@@ -108,7 +108,7 @@ RGE_RMM_Script_Module* RGE_RMM_Script_Module::D_4C5620(int flags)
 {
     ((C_vt6239A8_4C5640*)this)->~C_vt6239A8_4C5640();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -249,14 +249,10 @@ void RGE_RMM_Script_Module::Init_4C5A50()
 // +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
 // 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
 #ifndef MATCHED_NATIVE
-extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_73fe44;
 extern char g_662be0[];
-extern int __cdecl rand_5FCA45();
-extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
@@ -566,9 +562,7 @@ char RGE_RMM_Script_Module::PlaceLands_4C6240()
 // (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
 // balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
 extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
-extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
-extern void __cdecl sub_5FCD00(int a);
-extern void __cdecl sub_5FCC68(char* s);
+#include "ui/tu_4BE0F0.hpp"
 
 // 0x4C65B0 — register the built-in RMS command names (string ids 0x2134..0x2191,
 // command ids 0..0x5D with their argument types) into the sorted list at
@@ -680,14 +674,14 @@ void RGE_RMM_Script_Module::DefineCommands_4C65B0()
 MATCH_FUNC(0x4C6DE0)
 void RGE_RMM_Script_Module::LoadScript_4C6DE0(int a, char* s)
 {
-    int v = 0;
+    void* v = 0;
     char buf[0x104];
     buf[0] = 0;
     if (sub_4BE550(0x62696e61, a, buf, &v))
     {
-        sub_5FCD00(v);
+        fclose_5FCD00(v);
         ParseText_4C6E50(buf, 1);
-        sub_5FCC68(buf);
+        unlink_5FCC68(buf);
     }
 }
 
@@ -728,7 +722,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             sub_5FCE14_4(line, (char*)0x64d6a4,
                 (g_game_6645c4->progInfo_24->dir_187b), s);
         sub_5FCE14_3(temp, (char*)0x64d2b8, s);
-        tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
+        tok = (char*)fopen_5FCE01(line, (char*)0x64d2b4);
         slot = slot_str_289fc[slot_depth_2ef8c];
         strcpy(slot, s);
         if (tok != 0)
@@ -742,7 +736,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
                 if (cmd != 0)
                     ParseCommand_4C7900((int)tok, cmd);
             }
-            sub_5FCD00((int)tok);
+            fclose_5FCD00(tok);
             if (remark_depth_28860 > 0)
             {
                 sub_4378C0_2(g_73fe44, (char*)0x653c44);
@@ -772,7 +766,6 @@ char RGE_RMM_Script_Module::ReadWord_4C70C0(int tok, char* out)
 
 // 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
 // store it through `out`, and log when neither a label nor a remark exists.
-extern int __cdecl sub_5FD067(char* a1);   // atoi-like token converter
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
@@ -809,7 +802,7 @@ char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
         label_28858 = c;
         return 0;
     }
-    *out = sub_5FD067(buf);
+    *out = atoi_5FD067(buf);
     return 1;
 }
 #pragma function(memset)
@@ -912,7 +905,7 @@ void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int
 {
     if (!s)
         return;
-    RmsCmd_4C7900* node = (RmsCmd_4C7900*)sub_5F8FF0(1, 0x78);
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, 0x78);
     strcpy(node->name_00, s);
     node->kind_64 = (unsigned char)a;
     node->id_68 = b;
@@ -958,7 +951,7 @@ void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, in
 {
     if (!s)
         return;
-    RmsCmd_4C7900* node = (RmsCmd_4C7900*)sub_5F8FF0(1, 0x78);
+    RmsCmd_4C7900* node = (RmsCmd_4C7900*)calloc_5F8FF0(1, 0x78);
     strcpy(node->name_00, s);
     node->kind_64 = (unsigned char)a;
     node->id_68 = b;
@@ -1052,7 +1045,7 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
         FreeTree_4C78B0(&(*pp)->left_70);
     if ((*pp)->right_74)
         FreeTree_4C78B0(&(*pp)->right_74);
-    sub_5F90B0(*pp);
+    free_5F90B0(*pp);
     *pp = 0;
 }
 

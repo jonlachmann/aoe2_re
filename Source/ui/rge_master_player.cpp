@@ -1,10 +1,9 @@
 #include "C_vt621E20.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 extern float g_6611fc;
 
 // 0x497DA0 — text construction: vtable, then from the open file: name
@@ -19,7 +18,7 @@ RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
     player_type_29 = 0;
     sub_5FE1FC(f, "%s %hd %hd %hd", name_04, &tech_tree_2a, &team_bonus_2c, &attr_count_20);
     if (attr_count_20 > 0)
-        attrs_24 = (float*)sub_5F8FF0(attr_count_20, 4);
+        attrs_24 = (float*)calloc_5F8FF0(attr_count_20, 4);
     else
         attrs_24 = 0;
     short cnt;
@@ -49,7 +48,7 @@ RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
 {
     Clear_497F40();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -71,7 +70,7 @@ RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
         team_bonus_2c = -1;
     if (attr_count_20 > 0)
     {
-        attrs_24 = (float*)sub_5F8FF0(attr_count_20, 4);
+        attrs_24 = (float*)calloc_5F8FF0(attr_count_20, 4);
         sub_4BE980(fd, attrs_24, attr_count_20 * 4);
     }
     else
@@ -90,7 +89,7 @@ void RGE_Master_Player::Clear_497F40()
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621e20;
     if (attr_count_20 > 0 && attrs_24 != 0) {
-        sub_5F90B0(attrs_24);
+        free_5F90B0(attrs_24);
         attrs_24 = 0;
         attr_count_20 = 0;
     }
@@ -102,7 +101,7 @@ void RGE_Master_Player::Clear_497F40()
                 objs_1c[i] = 0;
             }
         }
-        sub_5F90B0(objs_1c);
+        free_5F90B0(objs_1c);
         objs_1c = 0;
         count_18 = 0;
     }
@@ -114,7 +113,6 @@ void RGE_Master_Player::Clear_497F40()
 // Source case order sets the EH state numbers (0x0A..0x19 = states 0..6).
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 
 // Object view for the +0x18 load slot.
 class S498630Obj {
@@ -153,7 +151,7 @@ void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
 {
     sub_4BE980(fd, &count_18, 2);
     if (count_18 > 0) {
-        objs_1c = (TObj498060**)sub_5F8FF0(count_18, 4);
+        objs_1c = (TObj498060**)calloc_5F8FF0(count_18, 4);
         sub_4BE980(fd, objs_1c, (short)count_18 << 2);
         for (short i = 0; i < count_18; i++) {
             if (objs_1c[i] != 0) {
@@ -174,7 +172,7 @@ void RGE_Master_Player::SetCount_498320(short n)
 {
     count_18 = n;
     if (n > 0)
-        objs_1c = (TObj498060**)sub_5F8FF0(n, 4);
+        objs_1c = (TObj498060**)calloc_5F8FF0(n, 4);
 }
 
 // 0x498630 — vtable +0x14: read the fixed state, the +0x20 array with its

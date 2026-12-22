@@ -1,5 +1,5 @@
 #include "C_vt61DDB0.hpp"
-extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
+#include "crt/crt_callees.hpp"
 
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
@@ -15,14 +15,13 @@ RGE_Active_Sprite_List* RGE_Active_Sprite_List::Init_41A420(int v)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x41A440)
 RGE_Active_Sprite_List* RGE_Active_Sprite_List::D_41A440(int flags)
 {
     Dtor_41A460();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x41A460)
@@ -73,7 +72,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
     case 0:
         return 0;
     case 1:
-        n = (N41AAC0*)sub_5F8FF0(0xc, 1);
+        n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Plain(fd, a2);
         n->next_8 = list_4;
         if (g_6611fc >= 9.23)
@@ -85,7 +84,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
         list_4 = n;
         break;
     case 2:
-        n = (N41AAC0*)sub_5F8FF0(0xc, 1);
+        n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Anim(fd, a2);
         n->next_8 = list_4;
         if (g_6611fc >= 9.23)
@@ -127,7 +126,7 @@ void RGE_Active_Sprite_List::Clear_41A690()
             object_8->Set_52C130();
         if (n->obj_0)
             n->obj_0->Delete_0(1);
-        sub_5F90B0(n);
+        free_5F90B0(n);
         n = next;
     }
     list_4 = 0;
@@ -180,7 +179,7 @@ void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int 
         link = &p->next_8;
         p = p->next_8;
     }
-    N41AAC0* node = (N41AAC0*)sub_5F8FF0(0xc, 1);
+    N41AAC0* node = (N41AAC0*)calloc_5F8FF0(0xc, 1);
     node->obj_0 = ((T41AAC0*)g->MakeSprite_526710((int)object_8, a5));
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;
@@ -206,7 +205,7 @@ void RGE_Active_Sprite_List::Remove_41A820(int id)
                 object_8->Set_52C130();
             if (n->obj_0)
                 n->obj_0->Delete_0(1);
-            sub_5F90B0(n);
+            free_5F90B0(n);
             return;
         }
         link = &n->next_8;
@@ -228,7 +227,7 @@ void RGE_Active_Sprite_List::Update_41A890(float dt, float speed)
                     object_8->Set_52C130();
                 if (n->obj_0)
                     n->obj_0->Delete_0(1);
-                sub_5F90B0(n);
+                free_5F90B0(n);
             }
         } else
             link = &n->next_8;

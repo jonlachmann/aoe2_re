@@ -4,10 +4,9 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "guest_ptr.hpp"
 
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 struct List55FA40 {
     int* data;   // +0
@@ -51,10 +50,10 @@ struct List55FA40 {
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        sub_5F90B0(data);
+        free_5F90B0(data);
         data = p;
         cap = nc;
     }

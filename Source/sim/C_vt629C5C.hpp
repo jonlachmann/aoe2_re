@@ -7,6 +7,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "guest_ptr.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt629C38.hpp"
@@ -164,8 +165,6 @@ public:
                    unsigned char y1, unsigned char player, unsigned char kind, short fc,
                    unsigned char fe, unsigned int time, int f14);
 };
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 // Growable int vector (data, count, limit, cap); At() grows through 0x440A20.
 struct T629C5CList {
@@ -215,10 +214,10 @@ struct T629C5CList {
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        sub_5F90B0(data);
+        free_5F90B0(data);
         data = p;
         cap = nc;
 #endif

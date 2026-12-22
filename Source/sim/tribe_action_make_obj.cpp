@@ -1,5 +1,6 @@
 // TRIBE_Action_Make_Obj — see C_vt628B7C.hpp.
 #include "C_vt628B7C.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -62,7 +63,6 @@ C_vt628B7C_546770::C_vt628B7C_546770(int file, int unit)
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td546900 {
 public:
     void Other_546900();
@@ -72,7 +72,7 @@ TRIBE_Action_Make_Obj* TRIBE_Action_Make_Obj::D_546830(int flags)
 {
     ((Td546900*)this)->Other_546900();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -315,7 +315,6 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
 // 0x546FF0 — place the made object: type 0x53 becomes 0x125 half of the
 // time; find a spot next to the unit (0x532030), then create it there
 // (type slot +0x1C) and return the new object in *out.
-extern int __cdecl sub_5FCA45();
 class T546FF0Type {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -334,7 +333,7 @@ MATCH_FUNC(0x546FF0)
 char TRIBE_Action_Make_Obj::Make_546FF0(int* out)
 {
     int id = type_40;
-    if (id == 0x53 && sub_5FCA45() % 100 >= 50)
+    if (id == 0x53 && rand_5FCA45() % 100 >= 50)
         id = 0x125;
     T546FF0Type* t = (T546FF0Type*)((T628B7CPlayer*)actor_08->owner_0c)->types_74[id];
     float x = -1.0f;

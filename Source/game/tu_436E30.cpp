@@ -1,6 +1,7 @@
 // C_cluster_436E30 — bodies moved out of free_game.cpp / the RGE_Combat_Object probe
 // TU by owner evidence (class map or same-class address neighbours).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "game/C_cluster_436E30.hpp"
 #include "globals.hpp"
@@ -31,8 +32,6 @@ int __cdecl sub_436E60()
 // 0x436E70 — realloc storage: allocate n 0x10-byte entries and n bytes of the
 // block array, copy the live count entries from the old pointers, free the old
 // arrays, then store the new capacity/pointers.
-extern void* __cdecl sub_5F8F60(int n);  // operator new
-extern void __cdecl sub_5F90B0(void* p);  // operator delete
 // count_8 is re-read for the second copy (the first memcpy may alias it).
 MATCH_FUNC(0x436E70)
 void C_cluster_436E30::Grow_436E70(int n)
@@ -41,8 +40,8 @@ void C_cluster_436E30::Grow_436E70(int n)
     void* block = 0;
     if (n > 0)
     {
-        ents = sub_5F8F60(n * 0x10);
-        block = sub_5F8F60(n);
+        ents = new_5F8F60(n * 0x10);
+        block = new_5F8F60(n);
         if (count_8 > 0)
         {
             memcpy(ents, ents_c, count_8 * 0x10);
@@ -50,9 +49,9 @@ void C_cluster_436E30::Grow_436E70(int n)
         }
     }
     if (ents_c)
-        sub_5F90B0(ents_c);
+        free_5F90B0(ents_c);
     if (block_10)
-        sub_5F90B0(block_10);
+        free_5F90B0(block_10);
     cap_4 = n;
     ents_c = (S437030Ent*)ents;
     block_10 = (unsigned char*)block;

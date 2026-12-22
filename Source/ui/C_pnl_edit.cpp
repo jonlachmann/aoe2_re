@@ -6,7 +6,6 @@ extern void (*g_pfn_61c0bc)();
 extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4B2E30 — pnl_edit destructor: reinstall the 0x622934 vtable, hide the
 // edit window (+0xF8) unless +0x108 already did, free the +0x100 text buffer,
@@ -93,7 +92,6 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 // stays because the if/else assigns in both arms). Returns 1, 0 on failure.
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern char s_edit_6536F8[];                                 // "edit"
 extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long l);
 
@@ -102,10 +100,6 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 // without leading and trailing (multi-byte) spaces; returns out.
 // Matched with the trailing-space loop as `while (1) { ...; if (space)
 // continue; return out; }` (top-tested header kept, no rotation).
-extern "C" int __cdecl Ismbcspace_5FD716(unsigned int c);
-extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
-extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
-extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 
 // 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
 
@@ -206,8 +200,6 @@ extern int (__stdcall *g_61C284)(void* cursor);                               //
 // copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
 // an inline Beep0() helper for them: identical code (63).
 extern int g_73E34C;
-extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
-extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #endif  // MATCHED_NATIVE
 

@@ -3,6 +3,7 @@
 // player bitmask, +0x14 last-seen mask, +0x18 object ids. 0x45DAB0 removes an
 // entry (swap-with-last); 0x45DB50 diffs masks and notifies newly-set players.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_45DAB0.hpp"
 #include <string.h>
 
@@ -43,7 +44,6 @@ public:
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
 
-extern void* __cdecl calloc_5F8FF0(int n, int size);
 
 // 0x45D960 — init: four calloc'd arrays of cap entries, owner player, count 0.
 MATCH_FUNC(0x45D960)
@@ -60,7 +60,6 @@ C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(RGE_Player* g, int cap)
 }
 
 // 0x45D9B0 — free the four arrays.
-extern void __cdecl free_5F90B0(void* p);
 MATCH_FUNC(0x45D9B0)
 void C_cluster_45DAB0::Free_45D9B0()
 {

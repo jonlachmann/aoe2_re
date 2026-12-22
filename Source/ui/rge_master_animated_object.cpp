@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_cluster_473C10.cpp
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
@@ -571,7 +572,6 @@ extern float g_61dd2c;
 // S47A910: ui/C_vt620C7C.hpp
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
@@ -699,7 +699,7 @@ RGE_Master_Animated_Object* RGE_Master_Animated_Object::D_474820(int flags)
 {
     (this)->Dtor_474AB0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

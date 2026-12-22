@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
 #include "C_cluster_46A700.hpp"
+#include "crt/crt_callees.hpp"
 
 class S46A260_46A280 {
 public:
@@ -18,7 +19,6 @@ public:
 #include "app/C_vt61CE24.hpp"
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
-extern void* __cdecl sub_5F8F60(int n);                    // operator new
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
@@ -80,7 +80,7 @@ int S46A260::Add_46A300(int id, int targetId)
     C_cluster_469D80* g = Find_46A500(rank);
     if (g)
         return g->Add_469CE0(id);
-    C_cluster_469D80* mem = (C_cluster_469D80*)sub_5F8F60(0x1b8);
+    C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(0x1b8);
     C_cluster_469D80* n = mem ? mem->Init_469C60() : 0;
     if (!n)
         return 0;
@@ -198,7 +198,7 @@ void S46A260::Load_46A5D0(int fd)
     if (g_6611fc >= 9.88f) {
         sub_4BE980(fd, this, 4);
         for (int i = 0; i < field_0; i++) {
-            C_cluster_469D80* mem = (C_cluster_469D80*)sub_5F8F60(0x1b8);
+            C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(0x1b8);
             if (!mem)
                 return;
             C_cluster_469D80* n = mem->Init_469C60();

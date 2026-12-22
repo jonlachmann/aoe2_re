@@ -2,6 +2,7 @@
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "C_vt62C064.hpp"
@@ -129,7 +130,6 @@ C_vt62C064_5AD270::C_vt62C064_5AD270()
 }
 
 // ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
-extern void __cdecl sub_5F90B0(void* p);
 class Td5ad430 {
 public:
     void Other_5ad430();
@@ -139,7 +139,7 @@ TRIBE_Panel_Timeline* TRIBE_Panel_Timeline::D_5AD410(int flags)
 {
     ((Td5ad430*)this)->Other_5ad430();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -183,7 +183,7 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
         S5B0910* r = items_1e0[i];
         if (r != 0) {
             r->Free_5B0970();
-            sub_5F90B0(r);
+            free_5F90B0(r);
         }
         items_1e0[i] = 0;
     }
@@ -195,7 +195,7 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
         S5B08C0* m = items_1e8[i];
         if (m != 0) {
             m->Free_5B08C0();
-            sub_5F90B0(m);
+            free_5F90B0(m);
         }
         items_1e8[i] = 0;
     }
@@ -401,7 +401,7 @@ int TRIBE_Panel_Timeline::SetShape_5ADE70(char* name)
     TShape* old = shape_154;
     if (old != 0) {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         shape_154 = 0;
         w_158 = 0;
         h_15a = 0;
@@ -416,10 +416,7 @@ int TRIBE_Panel_Timeline::SetShape_5ADE70(char* name)
     return 1;
 }
 
-extern char* __cdecl sub_5FF460(const char* s, const char* set);   // strstr
-extern char* __cdecl sub_5FEE50(const char* s, int c);              // strchr
 extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
-extern void* __cdecl sub_5F8F60(int size);                          // operator new
 
 // 0x5ADF80 — load/replace the background shape with a name transform: same
 // release as 0x5ADE70 but on the +0x154 entry (zero +0x158/+0x15A), then when
@@ -435,14 +432,14 @@ int TRIBE_Panel_Timeline::SetBackgroundShape_5ADF80(char* name, int a2)
     TShape* old = shape_154;
     if (old != 0) {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         shape_154 = 0;
         w_158 = 0;
         h_15a = 0;
     }
-    if (name != 0 && *name != 0 && sub_5FF460(name, ".") != 0) {
+    if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
         char buf[0x104];
-        if (sub_5FEE50(name, '.') == 0)
+        if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
@@ -473,7 +470,7 @@ int TRIBE_Panel_Timeline::SetMarkerShape_5AE130(char* name)
     TShape* old = shape_15c;
     if (old != 0) {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         shape_15c = 0;
         w_160 = 0;
         h_162 = 0;
@@ -507,14 +504,14 @@ int TRIBE_Panel_Timeline::SetMarkerShapeX_5AE260(char* name, int a2)
     TShape* old = shape_15c;
     if (old != 0) {
         old->~TShape();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         shape_15c = 0;
         w_160 = 0;
         h_162 = 0;
     }
-    if (name != 0 && *name != 0 && sub_5FF460(name, ".") != 0) {
+    if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
         char buf[0x104];
-        if (sub_5FEE50(name, '.') == 0)
+        if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
@@ -1175,7 +1172,7 @@ int TRIBE_Panel_Timeline::BuildLegend_5AF540()
         }
     }
     count_1e4 = total;
-    items_1e8 = (S5B0870**)sub_5F8F60(total * 4);
+    items_1e8 = (S5B0870**)new_5F8F60(total * 4);
     for (int i = 0; i < count_1e4; i++)
         items_1e8[i] = 0;
     int idx = 0;
@@ -1747,7 +1744,6 @@ void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
 // place the name texts (0x5B0C30).
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
-extern void* __cdecl sub_5F8F60(int size);        // operator new
 #include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 // local view kept: TRIBE player +0x1674 only
 // The array frees are `delete items` (the delete temp takes a copy-hint pick)
@@ -1761,7 +1757,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
             S5B0910* p = items_1e0[i];
             if (p) {
                 p->Free_5B0970();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
             items_1e0[i] = 0;
         }
@@ -1773,7 +1769,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
             S5B08C0* p = (S5B08C0*)items_1e8[j];
             if (p) {
                 p->Free_5B08C0();
-                sub_5F90B0(p);
+                free_5F90B0(p);
                 items_1e8 = 0;
             }
         }
@@ -1814,7 +1810,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     cols_1d8 = steps_1ac;
     count_1dc = (lastPlayer_1c8 - 1) * steps_1ac;
     field_1cc = cols_1d8;
-    items_1e0 = (S5B0910**)sub_5F8F60(count_1dc * 4);
+    items_1e0 = (S5B0910**)new_5F8F60(count_1dc * 4);
     for (int m = 0; m < count_1dc; m++)
         items_1e0[m] = new S5B0910;
     FillColumns_5AEE00();
@@ -1899,7 +1895,6 @@ S5B08F0* S5B08F0::Fill_5B08F0()
 // S5B08F0 at +0x20 and a growable S5B0800* list +0x24 cap / +0x28 count /
 // +0x2C items) and the holder slot that owns one. Allocation goes through
 // operator new (0x5F8F60) + the record init methods (no EH frame).
-extern void* __cdecl sub_5F8F60(int size);        // operator new
 class S4378C0 { public: void D_4378C0(); };       // folded empty destructor
 
 // Guest-only bodies (folded 0x4378C0 dtor, guest heap).
@@ -1910,7 +1905,7 @@ void S5B08C0::Free_5B08C0()
     S4378C0* p = obj_00;
     if (p) {
         p->D_4378C0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
         obj_00 = 0;
     }
 }
@@ -1930,7 +1925,7 @@ S5B0910* S5B0910::Init_5B0910()
     cap_24 = 0;
     count_28 = 0;
     items_2c = 0;
-    S5B08F0* r = (S5B08F0*)sub_5F8F60(0x14);
+    S5B08F0* r = (S5B08F0*)new_5F8F60(0x14);
     if (r)
         rec_20 = r->Fill_5B08F0();
     else
@@ -1944,19 +1939,19 @@ void S5B0910::Free_5B0970()
     S4378C0* r = (S4378C0*)rec_20;
     if (r) {
         r->D_4378C0();
-        sub_5F90B0(r);
+        free_5F90B0(r);
         rec_20 = 0;
     }
     for (int i = 0; i < count_28; i++) {
         S4378C0* p = (S4378C0*)items_2c[i];
         if (p) {
             p->D_4378C0();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             items_2c[i] = 0;
         }
     }
     if (count_28 > 0)
-        sub_5F90B0(items_2c);
+        free_5F90B0(items_2c);
 }
 
 MATCH_FUNC(0x5B09E0)
@@ -1964,15 +1959,15 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 {
     if (src == 0)
         return 0;
-    S5B0800* r = (S5B0800*)sub_5F8F60(0x1c);
+    S5B0800* r = (S5B0800*)new_5F8F60(0x1c);
     if (r)
         r = r->Init_5B0820((char*)src);
     else
         r = 0;
     if (count_28 >= cap_24) {
-        S5B0800** n = (S5B0800**)sub_5F8F60((cap_24 + 10) * 4);
+        S5B0800** n = (S5B0800**)new_5F8F60((cap_24 + 10) * 4);
         memcpy(n, items_2c, cap_24 * 4);
-        sub_5F90B0(items_2c);
+        free_5F90B0(items_2c);
         items_2c = n;
         cap_24 += 10;
     }

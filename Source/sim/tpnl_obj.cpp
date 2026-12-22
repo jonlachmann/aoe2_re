@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_tpnl_obj.cpp
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
@@ -16,7 +17,6 @@
 // 0x523A40 / 0x523AD0 unit-info panel view (vtable 0x626E04, 0x970 bytes).
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_tpnl_obj.hpp"   // folded: Td523ac0
 
@@ -205,7 +205,6 @@ typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 
 // 0x5A9690 — printf-style debug row `row` (0..5) of panel `p`, in black
 // through GDI at y = row*13 + 0x1a.
-extern "C" int __cdecl sub_5FD11E(char* buf, const char* fmt, void* args);   // vsprintf
 
 // 0x5A9780 — research/training progress page for action `act` (0x67 tech
 // x, 0x65 train / 0x7C / 0x7D build unit type x) at y percent: the item's
@@ -407,7 +406,7 @@ TRIBE_Panel_Object* TRIBE_Panel_Object::D_5A7780(int flags)
 {
     ((Td5a77a0*)this)->Other_5a77a0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1201,7 +1200,7 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
     char text[1024];
     if (row > 5)
         return;
-    sub_5FD11E(text, fmt, (char*)&fmt + 4);
+    vsprintf_5FD11E(text, fmt, (char*)&fmt + 4);
     if (p->render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
         SetBkMode(p->render_area_20->DC_38, 1);
         SetTextColor(p->render_area_20->DC_38, 0);

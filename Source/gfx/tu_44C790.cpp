@@ -1,6 +1,6 @@
 #include "C_vt61F71C.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td44c7f0 {
 public:
     void Other_44c7f0();
@@ -10,7 +10,7 @@ C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
 {
     ((Td44c7f0*)this)->Other_44c7f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

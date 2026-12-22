@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
+#include "crt/crt_callees.hpp"
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
@@ -13,7 +14,6 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
-extern char* __cdecl sub_5FCC80(char* s, char* sub);
 class T4B81C0Bitmap {
 public:
     int field_00;
@@ -35,7 +35,6 @@ public:
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/S4A9F20.hpp"
 
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
@@ -285,14 +284,9 @@ public:
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-class T6251Reg {
-public:
-    char* M_4BE010(int a1, char* name);
-};
 
-extern void* g_66451c;
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
@@ -378,12 +372,7 @@ public:
 };
 #define CTL340(p) ((T4EE340Ctl*)(p))
 
-class T4EE340Reg {
-public:
-    void WriteString_4BDFB0(int a1, char* name, char* value, int len);
-    void WriteInt_4BDF50(int a1, char* name, int value);
-};
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 extern int g_chat_log_664524;
@@ -626,7 +615,7 @@ TPicturePanel* TPicturePanel::D_4B7FD0(int flags)
 {
     ((Td4b7ff0*)this)->Other_4b7ff0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -645,7 +634,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 #define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 #define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 ((T6251Reg*)g_66451c)
+#define REG6251 g_registry_66451C
 #ifndef MATCHED_NATIVE
 #define APP340 ((T4EE340App*)g_game_6645c4)
 #endif
@@ -653,7 +642,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 #define CTL340(p) ((T4EE340Ctl*)(p))
 #endif
 #ifndef MATCHED_NATIVE
-#define REG340 ((T4EE340Reg*)g_66451c)
+#define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 #define APP480 ((T4F0480App*)g_game_6645c4)
@@ -741,7 +730,7 @@ int TPicturePanel::LoadPicture_4B81C0()
     FreePicture_4B83D0();
     if (resId_1fc != -1 && *(char*)&fileName_f8 != 0)
     {
-        if (sub_5FCC80((char*)&fileName_f8, ".slp") != 0)
+        if (strstr_5FCC80((char*)&fileName_f8, ".slp") != 0)
         {
             sub_5FCE14(buf, "%s", (char*)&fileName_f8);
             shape_214 = new TShape(buf, resId_1fc);
@@ -789,7 +778,7 @@ void TPicturePanel::FreePicture_4B83D0()
         if (ownsPicture_208 != 0 && picture_210 != 0)
         {
             picture_210->Destroy_4A9CA0();
-            sub_5F90B0(p);
+            free_5F90B0(p);
         }
         picture_210 = 0;
     }
@@ -799,7 +788,7 @@ void TPicturePanel::FreePicture_4B83D0()
         if (ownsPicture_208 != 0 && shape_214 != 0)
         {
             shape_214->Dtor_51EAE0();
-            sub_5F90B0(p);
+            free_5F90B0(p);
         }
         shape_214 = 0;
     }

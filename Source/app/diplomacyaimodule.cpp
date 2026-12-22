@@ -5,10 +5,10 @@
 // ---- from Source/app/C_vt61D460.cpp
 // DiplomacyAIModule — "Diplomacy AI" module (0x40CA70..0x40D320).
 #include "C_vt61D460.hpp"
+#include "crt/crt_callees.hpp"
 
 #define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
@@ -390,7 +390,7 @@ DiplomacyAIModule* DiplomacyAIModule::D_40CAD0(int flags)
 {
     Dtor_40CBA0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef COUNT_61D460

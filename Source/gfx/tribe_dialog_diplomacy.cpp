@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_vt61F084.cpp
 #include "C_vt61F084.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
@@ -68,7 +69,6 @@ public:
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
 typedef int (__cdecl* TSprintf449290)(char* buf, const char* fmt, long v);
 typedef int (__cdecl* TSprintf449290s)(char* buf, char* fmt, long v);
-extern "C" long __cdecl sub_5FCA14();
 static inline int Human449290(int i)
 {
     int any = 0;
@@ -85,7 +85,6 @@ static inline int Human449290(int i)
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td44a260 {
 public:
     void Other_44a260();
@@ -494,7 +493,7 @@ TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
 {
     ((Td44a260*)this)->Other_44a260();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -879,6 +878,6 @@ TRIBE_Dialog_Help* TRIBE_Dialog_Help::D_44B3E0(int flags)
 {
     ((Td44b470*)this)->Other_44b470();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }

@@ -1,4 +1,5 @@
 #include "C_pnl_lst.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "C_cluster_4BAE20.hpp"
 #include "C_cluster_4AF360.hpp"
@@ -126,7 +127,6 @@ public:
 };
 extern char g_662be0[];
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4b1310 {
 public:
     void Other_4b1310();
@@ -136,7 +136,7 @@ TDropDownPanel* TDropDownPanel::D_4B12F0(int flags)
 {
     ((Td4b1310*)this)->Other_4b1310();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1408,7 +1408,6 @@ int TListPanel::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
 // buffers.
 #include "ui/T51E7F0Entry.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "ui/C_cluster_4B8B20.hpp"
 class T4BBDSlot {
@@ -1420,7 +1419,6 @@ public:
     virtual void Vt_04();
     virtual int Vt_05(int a1);   // slot +0x14
 };
-extern void* __cdecl sub_5F8F60(unsigned int a1);
 
 // 0x4BBAE0 — rebuild the +0x15C entry object. Release the current pointer
 // (0x51EAE0 then 0x5F90B0) and zero +0x15C/+0x160/+0x162 when present. Then,
@@ -1441,7 +1439,7 @@ void TListPanel::SetBackgroundShape_4BBAE0(int a1, int a2)
     if (old != 0)
     {
         old->Dtor_51EAE0();
-        sub_5F90B0(old);
+        free_5F90B0(old);
         bgShape_15c = 0;
         bgTileW_160 = 0;
         bgTileH_162 = 0;
@@ -1695,10 +1693,10 @@ int TListPanel::RemoveLine_4BD310(int index)
     if (n == 0)
         return 0;
     if (n->text_00)
-        sub_5F90B0(n->text_00);
+        free_5F90B0(n->text_00);
     if (n->text_04)
-        sub_5F90B0(n->text_04);
-    sub_5F90B0(n);
+        free_5F90B0(n->text_04);
+    free_5F90B0(n);
     lineCount_fc--;
     if (lineCount_fc == 0)
         curLine_104 = lineCount_fc;

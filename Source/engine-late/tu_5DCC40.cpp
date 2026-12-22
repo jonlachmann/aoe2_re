@@ -4,11 +4,8 @@
 // visibility bit words VisBits (0x5DE630, flag setter 0x5DE800). Moved out of
 // free_engine-late.cpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
-extern int __cdecl sub_5F90B0(int a1);
-extern void __cdecl sub_5F90B0(void* p);   // overload: pointer callers
-extern void* __cdecl sub_5F8F80(int size);
-extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 #include "engine-late/VisSpan.hpp"
 #include "engine-late/C_visgrid.hpp"
 extern int g_77267c;
@@ -93,8 +90,8 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
     explored_1c = 0;
     size_20 = w_14 * h_18;
     if (w_14 > 0 && h_18 > 0) {
-        grid_10 = (unsigned char*)sub_5F8FF0(size_20, 1);
-        rows_00 = (unsigned char**)sub_5F8FF0(h_18, 4);
+        grid_10 = (unsigned char*)calloc_5F8FF0(size_20, 1);
+        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, 4);
         for (int i = 0; i < h_18; i++)
             rows_00[i] = grid_10 + w_14 * i;
         memset(grid_10, 0xff, h_18 * w_14);
@@ -129,8 +126,8 @@ VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
     size_20 = w_14 * h_18;
     player_08 = world->players_4c[id];
     if (w_14 > 0 && h_18 > 0) {
-        grid_10 = (unsigned char*)sub_5F8FF0(size_20, 1);
-        rows_00 = (unsigned char**)sub_5F8FF0(h_18, 4);
+        grid_10 = (unsigned char*)calloc_5F8FF0(size_20, 1);
+        rows_00 = (unsigned char**)calloc_5F8FF0(h_18, 4);
         for (int i = 0; i < h_18; i++)
             rows_00[i] = grid_10 + w_14 * i;
         sub_4BE980(fd, grid_10, h_18 * w_14);
@@ -149,11 +146,11 @@ MATCH_FUNC(0x5DDA80)
 void VisGrid::Free_5DDA80()
 {
     if (grid_10) {
-        sub_5F90B0(grid_10);
+        free_5F90B0(grid_10);
         grid_10 = 0;
     }
     if (rows_00) {
-        sub_5F90B0(rows_00);
+        free_5F90B0(rows_00);
         rows_00 = 0;
     }
     player_08 = 0;
@@ -534,7 +531,7 @@ VisBits* VisBits::Init_5DE630(int w, int h)
     h_4 = h;
     g_77267c = 0;
     if (h_4 > 0 && w_0 > 0) {
-        bits_8 = (unsigned int*)sub_5F8FF0(w_0 * h_4, 4);
+        bits_8 = (unsigned int*)calloc_5F8FF0(w_0 * h_4, 4);
         Clear_5DE7B0();
         return this;
     }
@@ -558,8 +555,8 @@ void VisBits::Load_5DE690(int fd)
     if (h_4 > 0 && w_0 > 0) {
         if (ow != w_0 || oh != h_4) {
             if (bits_8)
-                sub_5F90B0(bits_8);
-            bits_8 = (unsigned int*)sub_5F8FF0(h_4 * w_0, 4);
+                free_5F90B0(bits_8);
+            bits_8 = (unsigned int*)calloc_5F8FF0(h_4 * w_0, 4);
         }
         sub_4BE980(fd, bits_8, h_4 * w_0 * 4);
         return;
@@ -576,7 +573,7 @@ void VisBits::Free_5DE730()
     h_4 = 0;
     Clear_5DE7B0();
     if (bits_8)
-        sub_5F90B0(bits_8);
+        free_5F90B0(bits_8);
 }
 
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);

@@ -3,6 +3,7 @@
 // at +0x15F0, see S434530). Bodies 0x433550..0x434640; the TLobbyHandler layout
 // is the ctor's (T433550_433550) with the fields these bodies use.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_lobby_433550.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -129,7 +130,6 @@ T433550_433550::T433550_433550(int a1, int a2)
 }
 
 // 0x433750 — helper call then release the pointer field at +0x1c.
-extern void __cdecl sub_5F90B0(void* p);
 class Tr433780 {
 public:
     void Release_433780();
@@ -145,7 +145,7 @@ void TLobbyHandler::Destroy_433750()
     Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
     if (p) {
         p->Other_4378C0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
 }
 
@@ -163,7 +163,7 @@ void TLobbyHandler::Release_433780()
 {
     if (connSettings_14)
     {
-        sub_5F90B0(connSettings_14);
+        free_5F90B0(connSettings_14);
         connSettings_14 = 0;
     }
     if (lobby_8)
@@ -186,8 +186,6 @@ typedef void (__cdecl *Log3iFn_433550)(int h, const char* fmt, int a);
 typedef void (__cdecl *Log4iFn_433550)(int h, const char* fmt, int a, int b);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern G433550 g_642f88;                   // 0x642F88 application GUID
-extern void* __cdecl sub_5F8F60(int a1);   // operator new
-extern void __cdecl sub_5F90B0(void* p);   // operator delete
 
 // 0x4337C0 — log and return the lobby launch status (+0x18).
 MATCH_FUNC(0x4337C0)
@@ -313,7 +311,7 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "GetConnectionSettings (first call) failed (%ld)", hr);
         return 0;
     }
-    connSettings_14 = (int*)sub_5F8F60(size + 1);
+    connSettings_14 = (int*)new_5F8F60(size + 1);
     hr = ((ILobby433890*)lobby_8)->GetConnectionSettings(0, connSettings_14, &size);
     if (hr == 0x8877042e) {
         field_18c = 1;
@@ -636,7 +634,7 @@ long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
     if (!lobbyLaunched_18)
         return 0;
     ((Log4iFn_433550)sub_4378C0)(g_669558, "Sending %d bytes to the Zone (Total message size %d).", len, len + 0x30);
-    M433550Msg* m = (M433550Msg*)sub_5F8F60(len + 0x30);
+    M433550Msg* m = (M433550Msg*)new_5F8F60(len + 0x30);
     m->type_0 = 5;
     m->field_4 = 0;
     m->app_8 = g_642f88;
@@ -644,7 +642,7 @@ long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
     m->guid_18 = guid;
     memcpy(m->data_2c, data, len);
     long r = lobby_8->SendLobbyMessage(0, 0, m, len + 0x30);
-    sub_5F90B0(m);
+    free_5F90B0(m);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");
     errors_1c->ReportError_424C20(r, "Send Lobby Msg");

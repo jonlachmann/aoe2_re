@@ -6,11 +6,11 @@
 // TRIBE_RMM_Script_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt623BA8.hpp"
 #include "matched_mem.h"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4CBD80 — tail-call forwarder to 0x4C5640.
 extern void sub_4C5640();
@@ -40,7 +40,6 @@ public:
 // it (or is it) gets its lands placed in turn, each with a random jitter of
 // +-step/players/2 along the ring, and the side positions get an extra
 // margin plus a random +-margin/2 offset across the side.
-extern int __cdecl rand_5FCA45();
 
 // ---- from Source/ui/C_vt6239A8.cpp
 // RGE_RMM_Script_Module — bodies + codegen helpers; the class lives in the authoritative
@@ -104,7 +103,7 @@ TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::D_4CBD60(int flags)
 {
     ((Td4cbd80*)this)->Other_4cbd80();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

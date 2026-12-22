@@ -6,6 +6,7 @@
 // TPlayerProfile — player profile record (methods 0x463320..0x464610), moved out
 // of free_gfx.cpp. Layout and notes: gfx/T463320.hpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "gfx/T463320.hpp"
 
@@ -15,8 +16,6 @@
 // "1.04" tags at 0x652A64/0x652A5C/0x652A54; older data gets defaults.
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 extern int g_669558;
@@ -26,7 +25,6 @@ extern int g_652a64;   // "1.02"
 
 // 0x463AC0 — empty campaign record named `name`: no progress records and
 // both slot blocks at their defaults (as 0x463320 does for old files).
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x463DF0 — log and write the record to fd (the 0x463320 layout, newest
 // "1.04" form: progress records, both slot blocks and the trailing bytes).
@@ -98,7 +96,7 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
     sub_4BE980(fd, &selected_100, 4);
     sub_4BE980(fd, &count_108, 4);
     if (count_108 > 0) {
-        items_10c = (TCampaignProgress**)sub_5F8FF0(count_108, 4);
+        items_10c = (TCampaignProgress**)calloc_5F8FF0(count_108, 4);
         for (int i = 0; i < count_108; i++)
             items_10c[i] = new TCampaignProgress(fd, campaigns_114, campaign_count_110);
     } else {
@@ -241,8 +239,8 @@ TPlayerProfile* TPlayerProfile::Init_463AC0(char* name, int a2, int a3, int a4)
     campaign_count_110 = a4;
     campaigns_114 = a3;
     profile_id_118 = a2;
-    slot_134 = (T463320Slot*)sub_5F8F60(0x84);
-    slot_138 = (T463320Slot*)sub_5F8F60(0x84);
+    slot_134 = (T463320Slot*)new_5F8F60(0x84);
+    slot_138 = (T463320Slot*)new_5F8F60(0x84);
     slot_134->field_00 = 1;
     slot_134->field_04 = 0xd;
     slot_134->field_08 = 0;
@@ -310,15 +308,15 @@ void TPlayerProfile::Free_463D60()
             TCampaignProgress* p = items_10c[i];
             if (p) {
                 p->Free_462F00();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
-        sub_5F90B0(items_10c);
+        free_5F90B0(items_10c);
         items_10c = 0;
         count_108 = 0;
     }
-    sub_5F90B0(slot_134);
-    sub_5F90B0(slot_138);
+    free_5F90B0(slot_134);
+    free_5F90B0(slot_138);
 }
 
 MATCH_FUNC(0x463DF0)
@@ -432,10 +430,10 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
             return 1;
         }
     }
-    TCampaignProgress** nb = (TCampaignProgress**)sub_5F8FF0(count_108 + 1, 4);
+    TCampaignProgress** nb = (TCampaignProgress**)calloc_5F8FF0(count_108 + 1, 4);
     if (items_10c)
         memcpy(nb, items_10c, count_108 * 4);
-    sub_5F90B0(items_10c);
+    free_5F90B0(items_10c);
     items_10c = nb;
     items_10c[count_108] = new TCampaignProgress(((TCampaignFile**)campaigns_114)[idx]);
     selected_100 = count_108;
@@ -670,7 +668,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
             sub_4BE980(fd, &count_4, 4);
             int i = 0;
             if (count_4 > 0) {
-                items_8 = (char**)sub_5F8FF0(count_4, 4);
+                items_8 = (char**)calloc_5F8FF0(count_4, 4);
                 for (; i < count_4; i++)
                     items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
                 sub_4378C0(g_comm_handler_664520->log_160c, 5, 0x652a84, i);
@@ -702,10 +700,10 @@ void RGE_Game_Info::Free_464980()
             TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
             if (p) {
                 p->Free_462F00();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
-        sub_5F90B0(tables_10);
+        free_5F90B0(tables_10);
         tables_10 = 0;
     }
     if (items_8) {
@@ -713,10 +711,10 @@ void RGE_Game_Info::Free_464980()
             TPlayerProfile* p = (TPlayerProfile*)items_8[i];
             if (p) {
                 p->Free_463D60();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
-        sub_5F90B0(items_8);
+        free_5F90B0(items_8);
         items_8 = 0;
     }
 }

@@ -1,4 +1,5 @@
 #include "C_vt62B0A8.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62B198.hpp"
 
@@ -13,7 +14,6 @@ public:
 };
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 
 // 0x53DA60 — helper call then three-argument call on the subobject at +0x40.
@@ -125,7 +125,7 @@ TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::D_596190(int flags)
 {
     Init_596A60();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 // 0x596720 — text-read the type-80 fields after the type-70 read 0x597FC0;

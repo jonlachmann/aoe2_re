@@ -5,6 +5,7 @@
 
 // ---- from Source/ui/C_cluster_472AA0.cpp
 #include "C_cluster_472AA0.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
@@ -35,7 +36,6 @@ public:
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
-extern void __cdecl sub_5F90B0(void* p);
 
 // ---- from Source/ui/C_vt620B74.cpp
 // C_vt620B74 — bodies moved out of free_ui.cpp by owner evidence
@@ -66,7 +66,7 @@ C_vt620B74* C_vt620B74::D_472AD0(int flags)
 {
     (this)->M_472AF0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -199,13 +199,13 @@ void C_cluster_472AA0::Free_472DE0()
     if (rows_c) {
         for (int i = 0; i < rowCount_8; i++)
             if (rows_c[i])
-                sub_5F90B0(rows_c[i]);
-        sub_5F90B0(rows_c);
+                free_5F90B0(rows_c[i]);
+        free_5F90B0(rows_c);
     }
     if (rowCap_10)
-        sub_5F90B0(rowCap_10);
+        free_5F90B0(rowCap_10);
     if (playerName_14)
-        sub_5F90B0(playerName_14);
+        free_5F90B0(playerName_14);
     if (groupNames_18)
-        sub_5F90B0(groupNames_18);
+        free_5F90B0(groupNames_18);
 }

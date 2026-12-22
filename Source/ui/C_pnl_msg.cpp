@@ -2,6 +2,7 @@
 // the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
 // Fields from +0xF8 are its own.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_pnl_msg.hpp"
 
 #ifndef MATCHED_NATIVE
@@ -108,7 +109,6 @@ C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
 
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4b69c0 {
 public:
     void Other_4b69c0();
@@ -118,7 +118,7 @@ TMessagePanel* TMessagePanel::D_4B69A0(int flags)
 {
     ((Td4b69c0*)this)->Other_4b69c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -158,7 +158,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     if (d != 0)
     {
         d->Destroy_45FA20();
-        sub_5F90B0(d);
+        free_5F90B0(d);
         field_334 = 0;
     }
     if (field_384 != -1)
@@ -171,7 +171,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     {
         int n = field_38c;
         field_38c = *(int*)(n + 0x240);
-        sub_5F90B0((void*)n);
+        free_5F90B0((void*)n);
     }
 }
 #endif
@@ -191,8 +191,6 @@ public:
 #include "ui/C_pnl_msg.hpp"   // folded: S4B6AAVT
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
-extern void* __cdecl sub_5F8F60(int n);
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B6AA0)
 void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {
@@ -209,7 +207,7 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     old = drawArea_334;
     if (old != 0) {
         ((TDrawArea*)old)->Destroy_45FA20();
-        sub_5F90B0((void*)old);
+        free_5F90B0((void*)old);
         drawArea_334 = 0;
     }
     p = new S4B6AAArea208((char*)0x653750, 0);

@@ -1,11 +1,10 @@
 #include "C_vt62D238.hpp"
+#include "crt/crt_callees.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x5E28B0 — base world constructor: id tables (10000 / 1000 slots), clocks
 // and counters zeroed, the path ring (+0x19C), the +0x74 map helper, effect
@@ -104,7 +103,6 @@ public:
 };
 extern int g_7726b8;
 extern int g_772274;
-extern void* __cdecl sub_5F8F60(unsigned size);   // operator new
 // The +0x6C store goes through a pointer local: that raises its scheduler
 // priority so it lands right after the +0x94 word store, ahead of the
 // `lea edi`/`xor eax` of the +0xD4 clear, as in the original.
@@ -121,10 +119,10 @@ TWorld_5E28B0::TWorld_5E28B0()
     obj_74 = new TNew4872D0(this);
     effects_1d8 = new TNew46A700();
     obj_1e4 = new TNew43FAB0();
-    ids_ac = (int*)sub_5F8F60(id_count_b4 * 4);
+    ids_ac = (int*)new_5F8F60(id_count_b4 * 4);
     for (i = 0; i < id_count_b4; i++)
         ids_ac[i] = 0;
-    neg_ids_b8 = (int*)sub_5F8F60(neg_id_count_c0 * 4);
+    neg_ids_b8 = (int*)new_5F8F60(neg_id_count_c0 * 4);
     for (i = 0; i < neg_id_count_c0; i++)
         neg_ids_b8[i] = 0;
     g_772274 = (int)ids_ac;
@@ -197,7 +195,7 @@ RGE_Game_World* RGE_Game_World::D_5E2CD0(int flags)
 {
     ((Td5e2cf0*)this)->Other_5e2cf0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -225,7 +223,6 @@ public:
 };
 extern void* g_7726bc;
 extern int g_772274;
-extern int __cdecl fclose_5FCD00(void* f);
 MATCH_FUNC(0x5E2CF0)
 TWorld_5E2CF0::~TWorld_5E2CF0()
 {
@@ -268,7 +265,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
                 w->entries_54[i] = 0;
             }
         }
-        sub_5F90B0(w->entries_54);
+        free_5F90B0(w->entries_54);
         w->entries_54 = 0;
     }
     if (w->tech_58) {
@@ -282,40 +279,40 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
     if (w->sprites_44) {
         for (i = 0; i < w->sprite_count_40; i++)
             delete (TDel5255B0*)w->sprites_44[i];
-        sub_5F90B0(w->sprites_44);
+        free_5F90B0(w->sprites_44);
         w->sprites_44 = 0;
     }
     if (w->sounds_3c) {
         for (i = 0; i < w->sound_count_38; i++)
             delete (TDel51FCB0*)w->sounds_3c[i];
-        sub_5F90B0(w->sounds_3c);
+        free_5F90B0(w->sounds_3c);
         w->sounds_3c = 0;
     }
     if (w->tbl_60) {
         for (i = 0; i < w->tbl_rows_5c; i++) {
             if (w->tbl_60[i]) {
-                sub_5F90B0(w->tbl_60[i]);
-                sub_5F90B0(w->tbl_64[i]);
+                free_5F90B0(w->tbl_60[i]);
+                free_5F90B0(w->tbl_64[i]);
             }
         }
-        sub_5F90B0(w->tbl_60);
-        sub_5F90B0(w->tbl_64);
+        free_5F90B0(w->tbl_60);
+        free_5F90B0(w->tbl_64);
         w->tbl_60 = 0;
         w->tbl_64 = 0;
     }
     if (w->colors_7c) {
         for (i = 0; i < w->color_count_78; i++)
             delete (TDelV0*)w->colors_7c[i];
-        sub_5F90B0(w->colors_7c);
+        free_5F90B0(w->colors_7c);
         w->colors_7c = 0;
     }
     if (w->ids_ac) {
-        sub_5F90B0(w->ids_ac);
+        free_5F90B0(w->ids_ac);
         w->ids_ac = 0;
         g_772274 = 0;
     }
     if (w->neg_ids_b8) {
-        sub_5F90B0(w->neg_ids_b8);
+        free_5F90B0(w->neg_ids_b8);
         w->neg_ids_b8 = 0;
     }
     if (g_7726bc) {
@@ -326,7 +323,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
     if (w->objs_18c) {
         for (i = 0; i < w->obj_count_190; i++)
             delete (TDel58A150*)w->objs_18c[i];
-        sub_5F90B0(w->objs_18c);
+        free_5F90B0(w->objs_18c);
         w->objs_18c = 0;
         w->obj_count_190 = 0;
     }
@@ -360,15 +357,11 @@ bool RGE_Game_World::InitGaia_5E51F0()
 #include "crt/win32_imports.hpp"
 
 // CRT (0x5FCxxx), fixed-arity views so VC6 can merge stack pops.
-extern void __cdecl srand_5FCA3B(unsigned seed);
-extern int __cdecl rand_5FCA45();
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s, unsigned v);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a, int b, int c);
-extern int __cdecl fclose_5FCD00(void* f);
 
 class T5E5CF0Comm {
 public:
@@ -531,8 +524,6 @@ extern T5E5CF0Obj7DB* g_mouse_pointer_66db7c;
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
-extern void* __cdecl calloc_5F8FF0(int n, int size);
-extern void __cdecl free_5F90B0(void* p);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
@@ -1368,10 +1359,6 @@ extern float g_6611fc;
 #include "globals.hpp"
 extern int __cdecl open_4BE760(char* name, int flags);
 extern int __cdecl close_4BE860(int fd);
-extern int __cdecl read_5FDADE(int fd, void* buf, unsigned n);
-extern int __cdecl time_5FD3A5(int* t);
-extern int* __cdecl localtime_5FD245(int* t);
-extern int __cdecl findfirst_5FEB15(char* spec, void* data);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int c, int d);
 #pragma intrinsic(memset, strcmp)
@@ -2353,8 +2340,6 @@ extern int g_73fe40;
 extern int g_saved_game_list_66450c;
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // _open
 extern void __cdecl sub_4BE860(int fd);                          // _close
-extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
-extern void __cdecl sub_5FCC68(char* s);                             // remove
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 class T5E6E50Hdr { public: void Default_439410(void* hdr); };
 MATCH_FUNC(0x5E6E50)
@@ -2378,10 +2363,10 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
         g_73fe40 = 0;
         t = 0;
         if (mode == 1 || mode == 7)
-            sub_5FE04F(fd, &t, 4);
+            write_5FE04F(fd, &t, 4);
         if (mode == 2) {
             ((T5E6E50Hdr*)g_saved_game_list_66450c)->Default_439410(head);
-            sub_5FE04F(fd, head, 0xe48);
+            write_5FE04F(fd, head, 0xe48);
         }
         sub_4BEBD0(fd, (char*)"VER 9.3", 8);
         sub_4BEBD0(fd, &g_6611fc, 4);
@@ -2398,7 +2383,7 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
             }
             return 1;
         }
-        sub_5FCC68(path);
+        unlink_5FCC68(path);
         return 0;
     }
     srand_5FCA3B(rand_5FCA45());
@@ -2479,7 +2464,6 @@ void RGE_Game_World::Save_5E7250(char* name)
 // 0x5E7290 — write the world to <save dir><name> through slot +0x100; an
 // I/O error (0x73FE40) deletes the file again. 1 on success.
 extern int g_73fe40;
-extern void __cdecl sub_5FCC68(char* s);                         // remove
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x5E7290)
 char RGE_Game_World::SaveFile_5E7290(char* name)
@@ -2491,7 +2475,7 @@ char RGE_Game_World::SaveFile_5E7290(char* name)
         Save_100(fd, name);
         sub_4BE860(fd);
         if (g_73fe40 != 0) {
-            sub_5FCC68(path);
+            unlink_5FCC68(path);
             return 0;
         }
         return 1;
@@ -2661,7 +2645,6 @@ extern int g_661458, g_661470, g_661468, g_661460;               // "1.10".."1.1
 extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290, g_661450;     // "1.14".."1.18"
 extern int __cdecl sub_4BE760(char* name, int flags);              // open
 extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
-extern "C" void* __cdecl sub_5F8F80(int size);                   // malloc
 MATCH_FUNC(0x5E7710)
 char RGE_Game_World::Load_5E7710(int a1, int a2)
 {
@@ -2686,13 +2669,13 @@ char RGE_Game_World::Load_5E7710(int a1, int a2)
             if (ver == g_652a5c) {
                 sub_4BE920(fd, &skip, 4);
                 if (skip > 0) {
-                    void* buf = sub_5F8F80(skip);
+                    void* buf = malloc_5F8F80(skip);
                     if (buf == 0) {
                         sub_4BE860(fd);
                         return 0;
                     }
                     sub_4BE920(fd, buf, skip);
-                    sub_5F90B0(buf);
+                    free_5F90B0(buf);
                 }
                 Load_088(fd, a2);
                 return 1;
@@ -2774,13 +2757,13 @@ char RGE_Game_World::Load_5E7A00(int a1)
             int skip;
             sub_4BE920(fd, &skip, 4);
             if (skip > 0) {
-                void* buf = sub_5F8F80(skip);
+                void* buf = malloc_5F8F80(skip);
                 if (buf == 0) {
                     sub_4BE860(fd);
                     return 0;
                 }
                 sub_4BE920(fd, buf, skip);
-                sub_5F90B0(buf);
+                free_5F90B0(buf);
             }
             Load_088(fd, a1);
         } else if (ver == g_652a54)
@@ -3008,13 +2991,13 @@ void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     sub_4BE980(fd, &v80, 4);
     Init6C_110(fd, this);
@@ -3093,13 +3076,13 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3162,7 +3145,6 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
 // (slot +0x5C under the fixed id), then reassign the AI files (slot +0x2C).
 extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
 extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
-extern "C" void* __cdecl sub_5F8F80(int size);                   // malloc
 #include "ui/S4CGetBulk.hpp"
 // 0x5E8C20 / 0x5E8F80 / 0x5E92E0 (slots +0x98..+0xA0) below are byte-identical
 // except the version float (1.07 / 1.08 / 1.11).
@@ -3183,13 +3165,13 @@ void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3271,13 +3253,13 @@ void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3359,13 +3341,13 @@ void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3447,13 +3429,13 @@ void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3536,13 +3518,13 @@ void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3638,13 +3620,13 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -3762,13 +3744,13 @@ void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
     g_7726b8 = 0;
     sub_4BE920(fd, &skip, 4);
     if (skip > 0) {
-        void* buf = sub_5F8F80(skip);
+        void* buf = malloc_5F8F80(skip);
         if (buf == 0) {
             sub_4BE860(fd);
             return;
         }
         sub_4BE920(fd, buf, skip);
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
     }
     int v80;
     sub_4BE980(fd, &v80, 4);
@@ -4035,7 +4017,6 @@ int RGE_Game_World::NextNegId_5EA4D0()
 // zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
 // calls the old object's 0x527430. Returns 0 only when the allocation fails.
 #include "sim/C_vt627094.hpp"   // folded: TWorldSlotObj
-extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x5EA510)
 int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
 {
@@ -4046,7 +4027,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
             int n = id_count_b4 * 2;
             if (n < idx)
                 n = (int)(idx * 1.1f);
-            int* p = (int*)sub_5F8F60(n * 4);
+            int* p = (int*)new_5F8F60(n * 4);
             if (!p)
                 return 0;
             int i;
@@ -4054,7 +4035,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
                 p[i] = (int)ids_ac[i];
             for (; i < n; i++)
                 p[i] = 0;
-            sub_5F90B0(ids_ac);
+            free_5F90B0(ids_ac);
             ids_ac = (E5E2Obj**)p;
             g_772274 = (int)p;
             id_count_b4 = n;
@@ -4072,7 +4053,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
             int n = neg_id_count_c0 * 2;
             if (n < idx)
                 n = (int)(idx * 1.1f);
-            int* p = (int*)sub_5F8F60(n * 4);
+            int* p = (int*)new_5F8F60(n * 4);
             if (!p)
                 return 0;
             int i;
@@ -4080,7 +4061,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
                 p[i] = neg_ids_b8[i];
             for (; i < n; i++)
                 p[i] = 0;
-            sub_5F90B0(neg_ids_b8);
+            free_5F90B0(neg_ids_b8);
             neg_ids_b8 = p;
             neg_id_count_c0 = n;
         }

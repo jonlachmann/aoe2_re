@@ -20,7 +20,7 @@ public:
     void Add_4AEF90(int a, int b);
     void Reset_4AF020();
     S4AF060Vec* Init_4AF060(int n);
-    int Free_4AF0A0();                                    // destructor body: free data_10
+    void Free_4AF0A0();                                   // destructor body: free data_10
     void Get_4AF0B0(S4AF060Pair** data, int* count);
     int Take_4AF0D0();                                    // return and clear total_08
 };

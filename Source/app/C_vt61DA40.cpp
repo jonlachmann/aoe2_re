@@ -2,7 +2,6 @@
 #include "C_vt61DA40.hpp"
 
 extern float g_61dd2c;
-extern int __cdecl rand_5FCA45();
 
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
@@ -26,7 +25,6 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
-extern void __cdecl sub_5F90B0(void* p);
 #include "app/C_cluster_41A150.hpp"
 #endif
 

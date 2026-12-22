@@ -1,10 +1,10 @@
 #include "C_cluster_51FB60.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_cluster_520720.hpp"
 #include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
-void* __cdecl sub_5F8FF0(int n, int size);            // calloc
 
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
 class TWave51F {
@@ -32,7 +32,7 @@ RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
     playDelay_00 = 0;
     ((TScan1_51FA70)sub_5FE1FC)(f, (char*)0x652e58, &count_02);
     if (count_02 > 0) {
-        items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
+        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, 0x28);
         for (int i = 0; i < count_02; i++) {
             ((TScan5_51FA70)sub_5FE1FC)(f, (char*)0x655af4, &items_04[i].resource_10, items_04[i].name_00,
                                          &items_04[i].prob_14, &items_04[i].civ_16, &items_04[i].player_18);
@@ -58,7 +58,7 @@ RGE_Sound* RGE_Sound::Init_51FB60(int fd, int a2)
     sub_4BE980(fd, &count_02, 2);
     sub_4BE980(fd, &cache_08, 4);
     if (count_02 > 0) {
-        items_04 = (TSoundItem51F*)sub_5F8FF0(count_02, 0x28);
+        items_04 = (TSoundItem51F*)calloc_5F8FF0(count_02, 0x28);
         for (int i = 0; i < count_02; i++) {
             sub_4BE980(fd, items_04[i].name_00, 0xd);
             sub_4BE980(fd, &items_04[i].resource_10, 4);
@@ -76,7 +76,6 @@ RGE_Sound* RGE_Sound::Init_51FB60(int fd, int a2)
 }
 
 // 0x51FCB0 — release every item's wave and the item table.
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x51FCB0)
 void RGE_Sound::Free_51FCB0()
 {
@@ -87,11 +86,11 @@ void RGE_Sound::Free_51FCB0()
             C_cluster_520720* w = items_04[i].wave_1c;
             if (w) {
                 w->Dtor_520740();
-                sub_5F90B0(w);
+                free_5F90B0(w);
                 items_04[i].wave_1c = 0;
             }
         }
-        sub_5F90B0(items_04);
+        free_5F90B0(items_04);
         items_04 = 0;
         count_02 = 0;
     }
@@ -127,7 +126,7 @@ void RGE_Sound::Reload_51FDD0(int a2)
         C_cluster_520720* w = items_04[i].wave_1c;
         if (w) {
             w->Dtor_520740();
-            sub_5F90B0(w);
+            free_5F90B0(w);
         }
         if (a2)
             items_04[i].wave_1c = (C_cluster_520720*)new TWave51F(a2, (int)&items_04[i],

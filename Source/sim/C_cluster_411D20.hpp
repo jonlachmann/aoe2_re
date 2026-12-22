@@ -6,12 +6,12 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (AI +0x60 memory ring)
 
 #ifndef MATCHED_NATIVE
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // Embedded vector at +0x9C (ptr/count/pad/cap, 0x10 bytes) with the
 // 0x40B4C0 destructor; its declaration is what gives the ctor its EH frame.
@@ -32,7 +32,7 @@ public:
     }
     ~S411List() {
         if (p_0) {
-            sub_5F90B0(p_0);
+            free_5F90B0(p_0);
             p_0 = 0;
         }
         n_4 = 0;

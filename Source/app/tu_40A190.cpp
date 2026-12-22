@@ -4,10 +4,10 @@
 
 // ---- from Source/app/C_vt61D324.cpp
 #include "C_vt61D324.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D320.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // ---- from Source/app/C_vt61D328.cpp
 #include "C_vt61D328.hpp"
@@ -58,7 +58,6 @@ typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char
 // type's name and twice its radii; reset its counters and link it at the
 // tail of the +0xF0 list.
 #ifndef MATCHED_NATIVE
-extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 #endif
 
 // Build list (+0xF0 sentinel node; next +0x15C, prev +0x160) helpers.
@@ -95,7 +94,7 @@ C_vt61D324* C_vt61D324::D_40A200(int flags)
 {
     Init_40A2F0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

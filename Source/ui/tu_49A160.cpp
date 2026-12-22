@@ -8,9 +8,8 @@
 // a back-pointer to its slot at +0x58 (refreshed on swap-remove). The
 // per-item virtual call 0x49A670 is matched below (C_vt621ECC view).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void* __cdecl sub_5F8F60(int n);                     // operator new / malloc
-extern void __cdecl sub_5F90B0(void* p);                    // free
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern float g_6611fc;                                      // save-file version
@@ -74,7 +73,7 @@ C_vt621ECC* C_vt621ECC::Ctor_49A160(int cap, int grow)
     vtbl_0 = (void*)0x621ecc;
     cap_C = cap;
     grow_10 = grow;
-    items_4 = (TArrItem**)sub_5F8F60(cap * 4);
+    items_4 = (TArrItem**)new_5F8F60(cap * 4);
     count_8 = 0;
     locked_14 = 0;
     return this;
@@ -89,8 +88,8 @@ void C_vt621ECC::Load_49A1A0(int fd, int arg)
         sub_4BE980(fd, &cap_C, 4);
         sub_4BE980(fd, &grow_10, 4);
         if (items_4)
-            sub_5F90B0(items_4);
-        items_4 = (TArrItem**)sub_5F8F60(cap_C * 4);
+            free_5F90B0(items_4);
+        items_4 = (TArrItem**)new_5F8F60(cap_C * 4);
         locked_14 = 0;
     }
     count_8 = 0;
@@ -111,7 +110,7 @@ void C_cluster_49A240::D_49A240()
 {
     *(int*)this = 0x621ECC;
     Clear_49AC40();
-    sub_5F90B0(items_04);
+    free_5F90B0(items_04);
 }
 #endif
 
@@ -132,14 +131,14 @@ MATCH_FUNC(0x49A290)
 void C_vt621ECC::Grow_49A290()
 {
     int cap = grow_10 + cap_C;
-    TArrItem** n = (TArrItem**)sub_5F8F60(cap * 4);
+    TArrItem** n = (TArrItem**)new_5F8F60(cap * 4);
     for (int i = 0; i < count_8; i++) {
         TArrItem* p = items_4[i];
         n[i] = p;
         if (p->slot_58 == &items_4[i])
             p->slot_58 = &n[i];
     }
-    sub_5F90B0(items_4);
+    free_5F90B0(items_4);
     items_4 = n;
     cap_C = cap;
 }

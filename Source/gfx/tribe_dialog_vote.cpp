@@ -7,6 +7,7 @@
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
 // comm object g_comm_handler_664520 and the debug sink 0x4378C0.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -25,7 +26,6 @@
 extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 #include "crt/win32_imports.hpp"
 extern "C" void __cdecl sub_619860(int a1);
-extern void __cdecl sub_5F90B0(void* p);
 extern S422D50* g_chat_log_664524;
 extern char g_662be0[];
 
@@ -415,7 +415,6 @@ public:
 extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -792,7 +791,7 @@ TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
 {
     ((Td45c8b0*)this)->Other_45c8b0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef CTL503350
@@ -1223,7 +1222,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
     TShape* entry = entry_898;
     if (entry) {
         entry->Dtor_51EAE0();
-        sub_5F90B0(entry);
+        free_5F90B0(entry);
     }
 }
 #endif

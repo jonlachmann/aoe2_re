@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62A1AC.cpp
 #include "C_vt62A1AC.hpp"
+#include "crt/crt_callees.hpp"
 #include <math.h>
 #include "C_cluster_411D20.hpp"
 
@@ -119,7 +120,6 @@ extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte 
 // within 5 (inactive player) or the unit's range (sometimes, when g_77225C
 // rows exist), else close in on slot +0x3C's object to the unit's +0x128
 // range (slot +0x98). 6 when an order was given, 5 otherwise.
-extern "C" int __cdecl rand_5FCA45();
 // local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
 #include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 
@@ -130,7 +130,6 @@ extern "C" int __cdecl rand_5FCA45();
 #include "C_cluster_585FF0.hpp"
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 
 
 #ifndef MATCHED_NATIVE

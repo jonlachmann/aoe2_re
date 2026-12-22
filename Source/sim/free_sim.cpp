@@ -8,7 +8,6 @@
 #include "ui/C_vt621F6C.hpp"    // panel base Hook_4A1CD0
 #include "C_cluster_520720.hpp"
 #include <math.h>
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "crt/win32_imports.hpp"
 

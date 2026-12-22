@@ -2,6 +2,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
@@ -51,7 +52,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 
 #include "game/S43F8C0.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x423A70 (C_cluster_423AC0.cpp) — 0x54C log/timer object ctor, called by 0x425750.
 #include "game/C_cluster_423AC0.hpp"
@@ -108,14 +108,12 @@ extern "C" void* cv_s47_15fc;
 extern "C" void* cv_s47_1604;
 extern "C" void* cv_s47_1610;
 extern "C" void* cv_config_ptr;
-extern void* __cdecl sub_5F8F60(int a1);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int __cdecl sub_437410();
 
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
-extern int __cdecl sub_5FCFDC(char* s);
 extern void (__stdcall *g_61c404)(void* cs);
 struct R16 { int a, b, c, d; void Set(int x, int y, int w, int h) { a = x; b = y; c = w; d = h; } };
 class C43E740 { public: char pad[0x10fc]; C43E740(); };
@@ -204,7 +202,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     *(int*)(self + 0x475c) = 0;
     *(int*)(self + 0x46ec) = 0;
 
-    void* a = sub_5F8F60(0x7d0);
+    void* a = new_5F8F60(0x7d0);
     void* o7d0 = 0;
     if (a != 0)
         o7d0 = ((TCommandQueue*)a)->Init_437100(0x7d0);
@@ -212,7 +210,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 #ifdef MATCHED_NATIVE
     cv_s47_15e8 = o7d0;
 #endif
-    void* b = sub_5F8F60(8);
+    void* b = new_5F8F60(8);
     void* o8 = 0;
     if (b != 0)
         o8 = ((TDPlayErrorReporter*)b)->Init_424BC0(hwnd);
@@ -220,7 +218,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 #ifdef MATCHED_NATIVE
     cv_s47_1604 = o8;
 #endif
-    void* c = sub_5F8F60(0x1168);
+    void* c = new_5F8F60(0x1168);
     void* o1168 = 0;
     if (c != 0)
         o1168 = ((TCommSpeedControl*)c)->Init_438120((TCommunications_Handler*)self);
@@ -228,7 +226,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 #ifdef MATCHED_NATIVE
     cv_s47_15f8 = o1168;
 #endif
-    void* d = sub_5F8F60(0x7f4);
+    void* d = new_5F8F60(0x7f4);
     void* o7f4 = 0;
     if (d != 0)
         o7f4 = ((TSyncChecker*)d)->Init_439CB0((int)(size_t)self);
@@ -236,7 +234,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 #ifdef MATCHED_NATIVE
     cv_s47_15fc = o7f4;
 #endif
-    void* e = sub_5F8F60(0x54c);
+    void* e = new_5F8F60(0x54c);
     void* o54c = 0;
     if (e != 0)
         o54c = ((S423A70*)e)->Init_423A70();
@@ -389,7 +387,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
         A32(0x1554)[j] = 0;
         A32(0x15a4)[j] = 0;
     }
-    I32(0x12a4) = sub_5FCFDC(buf);
+    I32(0x12a4) = atol_5FCFDC(buf);
     *(C43E740**)((char*)this + 0x160c) = new C43E740;
     *(Name80**)((char*)this + 0x12c8) = new Name80[nplayers + 1];
     *(Name80**)((char*)this + 0x12cc) = new Name80[nplayers + 1];

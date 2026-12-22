@@ -2,6 +2,7 @@
 // dtor, the two ctors, the +0x40 save hook, slot +0x1C, the live-target
 // getter and slot +0x54 (0x53D8E0..0x53E7E0).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62819C.hpp"
 #include "globals.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -37,7 +38,6 @@ C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td53d9f0 {
 public:
     void Other_53d9f0();
@@ -47,7 +47,7 @@ TRIBE_Action_Build* TRIBE_Action_Build::D_53D8E0(int flags)
 {
     ((Td53d9f0*)this)->Other_53d9f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

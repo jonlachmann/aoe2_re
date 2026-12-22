@@ -4,12 +4,12 @@
 
 // ---- from Source/sim/C_vt628A9C.cpp
 #include "C_vt628A9C.hpp"
+#include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #endif
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td546350 {
 public:
@@ -135,7 +135,7 @@ TRIBE_Action_Deposit* TRIBE_Action_Deposit::D_546280(int flags)
 {
     ((Td546350*)this)->Other_546350();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

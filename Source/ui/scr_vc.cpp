@@ -1,11 +1,11 @@
 // TRIBE_Dialog_Mission — the scr_vc panel_ez screen, vtable 0x626B28 (87 slots). Deleting
 // dtor 0x51E500 (slot 0) runs the dtor body 0x51E520.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_scr_vc.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x51E060 — ctor ("Mission Dialog", background "scr9"/0xC38C): title from
 // the scenario file name (extension cut) or string 0x2655, the text panel with
@@ -147,7 +147,7 @@ TRIBE_Dialog_Mission* TRIBE_Dialog_Mission::D_51E500(int flags)
 {
     ((Td51e520*)this)->Other_51e520();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -1,8 +1,8 @@
 #include "C_tpnl_per.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x5AC0F0 — tpnl_per constructor: panel-base ctor 0x4A0270, install the
 // 0x62BD70 vtable, store a5 at +0xFC and run the 0x4A0460 panel setup with all
@@ -40,7 +40,7 @@ TRIBE_Panel_Percent* TRIBE_Panel_Percent::D_5AC190(int flags)
 {
     Dtor_5AC1B0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

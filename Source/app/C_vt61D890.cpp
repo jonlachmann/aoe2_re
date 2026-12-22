@@ -13,8 +13,6 @@ extern int g_6642E4;
 extern int g_6642E8;
 extern int g_6642EC;
 
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
@@ -64,8 +62,6 @@ public:
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(unsigned seed);
 extern int g_77224C[5];
 extern unsigned int g_61D804;
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
@@ -442,7 +438,6 @@ public:
 // format (fmt,val) into a 0x400 buffer through the CRT va helper 0x5FD11E, then,
 // when the +0x04 unit is non-null, forward the buffer through its cdecl slot
 // +0x16C (the implicit unit pointer is pushed as the first stack argument).
-extern void __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 
 MATCH_FUNC(0x5A4790)
 int UnitAIModule::M_5A4790(int unused)

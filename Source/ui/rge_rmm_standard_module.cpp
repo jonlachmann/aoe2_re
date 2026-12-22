@@ -1,12 +1,12 @@
 // RGE_RMM_Standard_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt623AE4.hpp"
 #include "matched_mem.h"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4C9FF0 — tail-call forwarder to 0x4C1160.
 extern void sub_4C1160();
@@ -41,7 +41,7 @@ RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::D_4C9FD0(int flags)
 {
     ((Td4c9ff0*)this)->Other_4c9ff0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 MATCH_FUNC(0x4C9FF0)
@@ -76,7 +76,6 @@ char RGE_RMM_Standard_Module::Reset_4CA060()
 // 0x4CA070 — slot 8: base land setup 0x4C1910, then randomise the land
 // corner/edge anchors (types < 5 and 8), the teams (types 2..6 and 8) and
 // the per-land size (types 5 and 8: 70% of the inner map area split evenly).
-extern int __cdecl rand_5FCA45();
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, ...);
 MATCH_FUNC(0x4CA070)

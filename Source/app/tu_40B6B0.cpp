@@ -7,6 +7,7 @@
 // 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
 // (+0xF4 and +0x178).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt61D384.hpp"
 #include "C_vt61D380.hpp"
@@ -36,7 +37,6 @@ class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
 class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td40bce0 {
 public:
     void Other_40bce0();
@@ -100,17 +100,11 @@ public:
 typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);
 extern "C" void __cdecl Log_40C240(C_vt61D384* m, char* fmt, ...);   // 0x411630
-extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
 extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a);     // sprintf
-extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);          // fopen
-extern "C" char* __cdecl sub_5FCD8A(char* buf, int n, void* f);       // fgets
 extern "C" int __cdecl sub_5FCD56(char* s, char* fmt, ...);           // sscanf
 typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
 typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, float* c,
                                       float* d, float* e, float* f, int* g, char* h);
-extern "C" int __cdecl sub_5FCD00(void* f);                           // fclose
-extern "C" char* __cdecl sub_5FCC80(char* s, char* sub);              // strstr
-extern "C" int __cdecl sub_5FCC68(char* path);                        // remove
 #endif
 
 // ---- from Source/app/C_vt61CE24.cpp
@@ -465,7 +459,7 @@ C_vt61D384* C_vt61D384::D_40B7B0(int flags)
 {
     ((Td40bce0*)this)->Other_40bce0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -676,7 +670,7 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
     if (count_f0 > 0)
         Clear_40C9D0();
     Clear_40CA20();
-    sub_5FCB40(name_1f8, name, 0x3f);
+    strncpy_5FCB40(name_1f8, name, 0x3f);
     if (strcmp(name_1f8, (char*)0x64d2e4) != 0 && name_1f8[0] != 0) {
         char c2, c1;
         float y, x, z;
@@ -686,10 +680,10 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
         char line[0x100];
         ((FnLog_40C240)Log_40C240)(this, (char*)0x64d2bc, name);
         sub_5FCE14(line, (char*)0x64d2b8, name_1f8);
-        void* f = sub_5FCE01(line, (char*)0x64d2b4);
+        void* f = fopen_5FCE01(line, (char*)0x64d2b4);
         if (f == 0)
             return 0;
-        while (sub_5FCD8A(line, 0x100, f)) {
+        while (fgets_5FCD8A(line, 0x100, f)) {
             ((FnScan2_40C240)sub_5FCD56)(line, (char*)0x64d2ac, &c1, &c2);
             if (c1 == '/' && c2 == '/')
                 continue;
@@ -706,9 +700,9 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
                 count_f0++;
             }
         }
-        sub_5FCD00(f);
-        if (sub_5FCC80(name_1f8, (char*)0x64d288))
-            sub_5FCC68(name_1f8);
+        fclose_5FCD00(f);
+        if (strstr_5FCC80(name_1f8, (char*)0x64d288))
+            unlink_5FCC68(name_1f8);
     } else {
         if (name_1f8[0] == 0)
             strcpy(name_1f8, (char*)0x64d280);

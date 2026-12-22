@@ -1,5 +1,6 @@
 // TribeTradeUnitAIModule — AI expert-family class (vtable 0x62A298, base C_cluster_411D20).
 #include "C_vt62A298.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
 #include <math.h>
@@ -45,7 +46,6 @@ C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)
 #endif
 
 #ifndef MATCHED_NATIVE
-extern "C" int __cdecl rand_5FCA45();
 
 // 0x586B30 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
 // percent roll, else handled like 0x1F4. 0x202: retry a class-dependent

@@ -6,6 +6,7 @@
 // TChatLog — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_422A40.hpp"
 #include "matched_mem.h"
 #include "game/S422D50.hpp"
@@ -15,7 +16,6 @@
 #include <string.h>
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
 
@@ -48,7 +48,6 @@ extern char g_662BE0[];
 typedef int (__cdecl* Sprintf3_422A80)(char* buf, const char* fmt, const char* a, const char* b, const char* c);
 typedef int (__cdecl* Sprintf2_422A80)(char* buf, const char* fmt, const char* a, const char* b);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
-extern "C" void* sub_5F8FF0(int n, int size);
 
 // sub_422DD0 (VA 0x422DD0, 0xB bytes) - member: tail-calls the object at +0x128
 // when present, otherwise returns void.
@@ -77,15 +76,12 @@ extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int targ
 // `tint` by `percent` through 0x422E20, then for every blended entry store the
 // index of the nearest original colour (squared RGB distance) in the 256-byte
 // table at +0x08.
-extern void* __cdecl sub_5F8F60(int a1);
 void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                           int percent, int a5, int a6);
 // 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
 // the nine dwords +0x04, +0x0C..+0x28; type 10 loads the 256-entry +0x08 map
 // from data\\shadow.col ("%d" per entry). Clears +0x2C..+0x37.
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                                // fclose
 extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
 typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
 // 0x423380 — ctor from a text line: type into +0x04, then the eight dwords
@@ -126,7 +122,7 @@ void TChatLog::Destroy_422A40()
     Tr58A7E0* p = this->display_128;
     if (p) {
         p->Other_58A7E0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
 }
 
@@ -157,12 +153,12 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
         wrapped_120 = 1;
     }
     if (lines_54[lineIndex_124])
-        sub_5F90B0((void*)lines_54[lineIndex_124]);
+        free_5F90B0((void*)lines_54[lineIndex_124]);
     int len = strlen(msg) + 1;
     if (from)
         len += strlen(from) + 2;
     len += strlen(prefix);
-    lines_54[lineIndex_124] = (int)sub_5F8FF0(len, 1);
+    lines_54[lineIndex_124] = (int)calloc_5F8FF0(len, 1);
     if (!lines_54[lineIndex_124])
         return 0;
     if (from)
@@ -197,7 +193,7 @@ void TChatLog::ClearLines_422D00()
     for (int i = 0; i < 0x33; ++i) {
         void* p = (void*)lines_54[i];
         if (p)
-            sub_5F90B0(p);
+            free_5F90B0(p);
         lines_54[i] = 0;
     }
     lineIndex_124 = 0;

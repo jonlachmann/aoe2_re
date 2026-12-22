@@ -1,4 +1,5 @@
 #include "C_vt6299CC.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x56A880 — ctor (new computer player): the 0x61D5A8 base and the nine
 // member subsystems, parent/name wiring, then the +0x1658 unit-class lists
@@ -119,7 +120,6 @@ void TribeMainDecisionAIModule::Wrap_56ABF0(int arg)
 }
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td56afa0 {
 public:
     void Other_56afa0();
@@ -129,7 +129,7 @@ TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 {
     ((Td56afa0*)this)->Other_56afa0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -309,9 +309,6 @@ void TribeMainDecisionAIModule::Slot08_56B080(int a)
 // 0x56B130 — vtable slot +0x30: periodic diplomacy/tribute update (initial
 // diplomacy log + resource presets once, tribute/alliance setup after 10000 ms,
 // timed alliance reset via +0x40E4 settings 0xD9/0x68).
-extern void* __cdecl sub_5F8F60(int a1);
-extern void __cdecl sub_5F90B0(void* p);
-extern int __cdecl sub_5FCA45();
 typedef void (__cdecl *Log0Fn)(void* self, const char* fmt);
 typedef void (__cdecl *Log4Fn)(void* self, const char* fmt, int a, int b, int c, int d);
 extern "C" void __cdecl sub_411630(void* self, const char* fmt, ...);
@@ -436,7 +433,7 @@ public:
     int f8;
     int cap;
     TIntList6299() { data = 0; count = 0; f8 = 0; cap = 0; }
-    ~TIntList6299() { if (data) sub_5F90B0(data); }
+    ~TIntList6299() { if (data) free_5F90B0(data); }
     int Contains(int v)
     {
         for (int i = 0; i < count; i++) {
@@ -453,13 +450,13 @@ public:
             if (n < cap) nc = n;
             else if (cap + 32 > n) nc = cap + 32;
             else nc = n;
-            int* p = (int*)sub_5F8F60(nc * 4);
+            int* p = (int*)new_5F8F60(nc * 4);
             if (p) {
                 for (int i = 0; i < cap; i++) {
                     if (i >= nc) break;
                     p[i] = data[i];
                 }
-                sub_5F90B0(data);
+                free_5F90B0(data);
                 data = p;
                 cap = nc;
             }
@@ -538,7 +535,7 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
             if (total == 1) {
                 w->f216 = player_f0->id_9c;
             } else {
-                int r = sub_5FCA45() % total + 1;
+                int r = rand_5FCA45() % total + 1;
                 for (int j = 1; j < w->numPlayers_48; j++) {
                     TPlayer6299* p = w->players_4c[j];
                     if (p->F_48F970() == 1 && --r == 0)
@@ -561,11 +558,11 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
                 }
                 int amount = 2000;
                 switch (g_app6299_6645C4->Get_4219E0()) {
-                case 0: amount = sub_5FCA45() % 500 + 1400; break;
-                case 1: amount = sub_5FCA45() % 400 + 1000; break;
-                case 2: amount = sub_5FCA45() % 300 + 700; break;
-                case 3: amount = sub_5FCA45() % 200 + 450; break;
-                case 4: amount = sub_5FCA45() % 100 + 300; break;
+                case 0: amount = rand_5FCA45() % 500 + 1400; break;
+                case 1: amount = rand_5FCA45() % 400 + 1000; break;
+                case 2: amount = rand_5FCA45() % 300 + 700; break;
+                case 3: amount = rand_5FCA45() % 200 + 450; break;
+                case 4: amount = rand_5FCA45() % 100 + 300; break;
                 }
                 for (i = 1; i < w->numPlayers_48; i++) {
                     TPlayer6299* p = w->players_4c[i];

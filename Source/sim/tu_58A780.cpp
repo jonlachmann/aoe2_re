@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt62AAE0.cpp
 #include "C_vt62AAE0.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62B5A0.hpp"   // TRIBE_Player fields past the RGE_Player's 0x102C
 
@@ -23,10 +24,8 @@ void sub_58A9A0();
 
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
-extern "C" int __cdecl sub_6000C0(const char* a, const char* b, unsigned int n);
 extern "C" int __cdecl sub_5FD067_atoi(const char* s);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
-extern "C" int __cdecl sub_5FEB15(const char* spec, void* fd);
 struct T58A8B0Find { unsigned int attrib, t_create, t_access, t_write, size; char name[260]; };
 
 // 0x58A9A0 — delete the four sound objects (dtor 0x520740).
@@ -435,9 +434,9 @@ int T4ED280Bulk::M_58A800()
 MATCH_FUNC(0x58A810)
 int S58A780::Chat_58A810(char* text, char cmd)
 {
-    if (sub_6000C0(text, "!MUTE", strlen("!MUTE")) == 0 && cmd)
+    if (strnicmp_6000C0(text, "!MUTE", strlen("!MUTE")) == 0 && cmd)
         M_58A7F0(1);
-    if (sub_6000C0(text, "!NOMUTE", strlen("!NOMUTE")) == 0 && cmd)
+    if (strnicmp_6000C0(text, "!NOMUTE", strlen("!NOMUTE")) == 0 && cmd)
         M_58A7F0(0);
     if (mute_194)
         return 0;
@@ -462,7 +461,7 @@ int S58A780::Play_58A8B0(int n)
     T58A8B0Find fd;
     if (mute_194 == 0 && name_113 && n) {
         sub_5FCE14(spec, "%s%.2d*.mp3", name_113, n);
-        if (sub_5FEB15(spec, &fd) != -1) {
+        if (findfirst_5FEB15(spec, &fd) != -1) {
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
             TSound_Driver* s = g_game_6645c4->soundManager_90;
             if (s)

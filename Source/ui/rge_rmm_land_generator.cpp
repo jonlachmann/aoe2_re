@@ -1,8 +1,8 @@
 #include "C_vt62388C.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_4BF6B0.hpp"
 #include "matched_mem.h"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
 
@@ -199,7 +199,6 @@ unsigned char RGE_RMM_Land_Generator::DistPenalty_4C32F0(int x, int y, int idx)
 // placement score, neighbours keyed rand - weight*score + 250) until each has
 // its tile target, then repaint cells whose two opposite neighbours share
 // the zone id. Returns 1.
-extern int __cdecl sub_5FCA45();   // rand
 struct RmZone_4C33C0 {
     int target;                 // +0x00 tile target
     unsigned char terrain;      // +0x04
@@ -285,7 +284,7 @@ char RGE_RMM_Land_Generator::GrowLands_4C33C0()
                 continue;
             done = 0;
             int pen = DistPenalty_4C32F0(x, y, i);
-            if (pen <= sub_5FCA45() * 100 / 32767)
+            if (pen <= rand_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &g->tiles[y][x];
                 terr = zones[i].terrain;
@@ -296,16 +295,16 @@ char RGE_RMM_Land_Generator::GrowLands_4C33C0()
                     g->pool_2c[y][x] = zones[i].id;
                     if (x > 0 && g->pool_2c[y][x - 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x - 1, y, 0,
-                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                            (float)(rand_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
                     if (x < wm1 && g->pool_2c[y][x + 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x + 1, y, 0,
-                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                            (float)(rand_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
                     if (y > 0 && g->pool_2c[y - 1][x] == 0xfe)
                         g->Push_4BF700(&heads[i], x, y - 1, 0,
-                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                            (float)(rand_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
                     if (y < hm1 && g->pool_2c[y + 1][x] == 0xfe)
                         g->Push_4BF700(&heads[i], x, y + 1, 0,
-                            (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
+                            (float)(rand_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
                     counts[i]++;
                 }
             }

@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_vt6286E8.cpp
 // TRIBE_Action_Loot — see C_vt6286E8.hpp.
 #include "C_vt6286E8.hpp"
+#include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
 #endif
@@ -60,7 +61,6 @@ public:
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td5413b0 {
 public:
     void Other_5413b0();
@@ -239,7 +239,6 @@ public:
 // pick (SetCode(3) -> edx, its retry SetCode(3) jumps into case 6's copy like
 // the original) but its SetCode(0xd) copy then survives and case 4's retry
 // merges into it: net worse (normalized diff 107 -> 135), reverted.
-extern int __cdecl rand_5FCA45();
 
 #endif
 
@@ -376,7 +375,7 @@ TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
 {
     ((Td5413b0*)this)->Other_5413b0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -4,6 +4,7 @@
 
 // ---- from Source/app/C_vt61C62C.cpp
 #include "C_vt61C62C.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
 extern char g_vt_61C62C;
@@ -13,10 +14,8 @@ extern char g_vt_61C62C;
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C62Cf;
 
-extern int __cdecl rand_5FCA45();
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_cluster_403DC0.hpp"
 

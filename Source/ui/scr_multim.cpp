@@ -1,9 +1,9 @@
 #include "C_vt625DA4.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "ui/S50GetBulk.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x500940 — ctor (campaign a, scenario b, begin c): "Multimedia Screen"
 // base, reset, then find c<a>s<b>_beg/_end.mm/.slp (media dir, else the CD's
@@ -19,7 +19,6 @@ extern void __cdecl sub_5F90B0(void* p);
 #include <string.h>
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);        // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...);       // _open
-extern int __cdecl sub_5FDA2B(int fd);                                     // _close
 extern "C" void __cdecl sub_619980(int a, int b);
 class B500940 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -60,7 +59,7 @@ public:
     TDrawArea* field_b80;         // +0xB80
 };
 #define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#define CD_500940() ((char*)((S4BE010*)g_game_6645c4->registry_1D4)->ReadString_4BE010(0, (int)"CDPath"))
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
 typedef int (__cdecl *SpII_500940)(char*, const char*, int, int);
 typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
 typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
@@ -110,8 +109,8 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
     }
     if (fd1 == -1 || fd2 == -1)
         return;
-    sub_5FDA2B(fd1);
-    sub_5FDA2B(fd2);
+    close_5FDA2B(fd1);
+    close_5FDA2B(fd2);
     ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d.sin", CFG_500940, a);
     int fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
     if (fd == -1) {
@@ -120,12 +119,12 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
             ((SpSI_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\backgrd%d.sin", cd, a);
             fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
             if (fd != -1) {
-                sub_5FDA2B(fd);
+                close_5FDA2B(fd);
                 ((SpSI_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\backgrd%d", cd, a);
             }
         }
     } else {
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
         ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d", CFG_500940, a);
     }
     int dd = g_game_6645c4->drawArea_6C;
@@ -136,14 +135,14 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
     ((SpI_500940)sub_5FCE14)(blend, "campaign\\media\\cam%d.bln", a);
     fd = ((Open_500940)sub_5FDCD4)(blend, 0, 0x100);
     if (fd != -1)
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
     else {
         char* cd = CD_500940();
         if (cd) {
             ((SpSI_500940)sub_5FCE14)(cdblend, "%sgame\\campaign\\media\\cam%d.bln", cd, a);
             fd = ((Open_500940)sub_5FDCD4)(cdblend, 0, 0x100);
             if (fd != -1) {
-                sub_5FDA2B(fd);
+                close_5FDA2B(fd);
                 strcpy(blend, cdblend);
             }
         }
@@ -213,7 +212,7 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 {
     ((Td501790*)this)->Other_501790();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -245,9 +244,9 @@ public:
 };
 typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
-// counter"): 29 enumerators put this body in the middle of its 16..42 match
-// window (otherwise the cd/name spill reloads after the CD strcpy swap).
-enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15, kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19, kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23, kSymPad501120_24, kSymPad501120_25, kSymPad501120_26, kSymPad501120_27, kSymPad501120_28, kSymPad501120_29, kSymPad501120_30, kSymPad501120_31, kSymPad501120_32, kSymPad501120_33, kSymPad501120_34, kSymPad501120_35, kSymPad501120_36, kSymPad501120_37, kSymPad501120_38 };
+// counter"): 16 enumerators (structure pass 4; was 29 in a 16..42 window before the shared
+// CRT/Win32 headers entered the TU) keep the cd/name spill reloads after the CD strcpy swap.
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15 };   // structure pass 4: 16 (13-18, 20-22, 30 match) after crt/crt_callees.hpp and crt/win32_imports.hpp entered the TU
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")
@@ -287,8 +286,8 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     }
     if (fd1 == -1 || fd2 == -1)
         return;
-    sub_5FDA2B(fd1);
-    sub_5FDA2B(fd2);
+    close_5FDA2B(fd1);
+    close_5FDA2B(fd2);
     ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s.slp", CFG_500940, name);
     int fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
     if (fd == -1) {
@@ -297,12 +296,12 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
             ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s.slp", cd, name);
             fd = ((Open_500940)sub_5FDCD4)(path, 0, 0x100);
             if (fd != -1) {
-                sub_5FDA2B(fd);
+                close_5FDA2B(fd);
                 ((SpSS_500940)sub_5FCE14)(path, "%sgame\\campaign\\media\\%s", cd, name);
             }
         }
     } else {
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
         ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name);
     }
     int dd = g_game_6645c4->drawArea_6C;
@@ -313,14 +312,14 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     ((SpS_501120)sub_5FCE14)(blend, "campaign\\media\\%s.bln", name);
     fd = ((Open_500940)sub_5FDCD4)(blend, 0, 0x100);
     if (fd != -1)
-        sub_5FDA2B(fd);
+        close_5FDA2B(fd);
     else {
         char* cd = CD_500940();
         if (cd) {
             ((SpSS_500940)sub_5FCE14)(cdblend, "%sgame\\campaign\\media\\%s.bln", cd, name);
             fd = ((Open_500940)sub_5FDCD4)(cdblend, 0, 0x100);
             if (fd != -1) {
-                sub_5FDA2B(fd);
+                close_5FDA2B(fd);
                 strcpy(blend, cdblend);
             }
         }
@@ -506,7 +505,6 @@ void TRIBE_Screen_Multimedia::Reset_5018A0()
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_cluster_520720.hpp"
 #include "ui/C_cluster_49F630.hpp"
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n); // strncmp
 class T5019A0Obj {
 public:
     virtual void Delete_00(int flags);   // scalar deleting dtor
@@ -516,13 +514,13 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
 {
     if (first_tick_b0c)
     {
-        if (!sub_5FF7F0(name_1c, "Custom", 6))
+        if (!strncmp_5FF7F0(name_1c, "Custom", 6))
         {
             first_tick_b0c = 0;
             M_501AF0();
             first_tick_b0c = 0;
         }
-        else if (!sub_5FF7F0(name_1c, "Multimedia", 10))
+        else if (!strncmp_5FF7F0(name_1c, "Multimedia", 10))
         {
             if (!custom_created_b88)
                 BuildCustom_501EB0();
@@ -542,7 +540,7 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
         g_game_6645c4->Hook_421EC0();
     if (end_on_sound_b04 == 1 && sound_b24 && !sound_b24->IsPlaying_520C40())
         done_afc = 1;
-    if (done_afc == 1 && !sub_5FF7F0(name_1c, "Custom", 6))
+    if (done_afc == 1 && !strncmp_5FF7F0(name_1c, "Custom", 6))
     {
         g_panel_system_66ea48.SetCurrentPanel_49F770("Multimedia Screen", 0);
         if (custom_screen_b84)
@@ -941,10 +939,6 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
 // copy the fields, no sound (-1), fade 0, and a private copy of the text for
 // text/sound/custom entries (kind 0/2/4; a numeric text is a string id, whose
 // lookup result is unused). A kind-3 entry sets the screen duration instead.
-extern void* __cdecl sub_5F8F60(int n);                     // operator new
-extern void* __cdecl sub_5F8F80(int size);                  // malloc
-extern "C" int __cdecl sub_5FD0A0(int c);                   // isdigit
-extern "C" int __cdecl sub_5FD067(const char* s);           // atoi
 struct T5027B0Node {
     T501B10Data* d;               // +0x00
     T5027B0Node* next;            // +0x04
@@ -966,10 +960,10 @@ MATCH_FUNC(0x5027B0)
 void T5027B0::Add_5027B0(T501B10Data* src)
 {
     if (!HEAD5027B0) {
-        HEAD5027B0 = (T5027B0Node*)sub_5F8F60(0xc);
+        HEAD5027B0 = (T5027B0Node*)new_5F8F60(0xc);
         HEAD5027B0->prev = 0;
         HEAD5027B0->next = 0;
-        HEAD5027B0->d = (T501B10Data*)sub_5F8F60(0x3c);
+        HEAD5027B0->d = (T501B10Data*)new_5F8F60(0x3c);
         memset(HEAD5027B0->d, 0, 0x3c);
         if (!HEAD5027B0->d)
             return;
@@ -989,12 +983,12 @@ void T5027B0::Add_5027B0(T501B10Data* src)
         HEAD5027B0->d->time_38 = 0;
         int kind = HEAD5027B0->d->kind_04;
         if (kind == 0 || kind == 2 || kind == 4) {
-            if (sub_5FD0A0(*src->name_28)) {
-                GetString_4A2180(sub_5FD067(src->name_28));
+            if (isdigit_5FD0A0(*src->name_28)) {
+                GetString_4A2180(atoi_5FD067(src->name_28));
                 int len = strlen(src->name_28);
                 if (len <= 0)
                     return;
-                HEAD5027B0->d->name_28 = (char*)sub_5F8F80(len + 1);
+                HEAD5027B0->d->name_28 = (char*)malloc_5F8F80(len + 1);
                 memset(HEAD5027B0->d->name_28, 0, len + 1);
                 strcpy(HEAD5027B0->d->name_28, src->name_28);
                 return;
@@ -1004,7 +998,7 @@ void T5027B0::Add_5027B0(T501B10Data* src)
             int len = strlen(src->name_28);
             if (len <= 0)
                 return;
-            HEAD5027B0->d->name_28 = (char*)sub_5F8F80(len + 1);
+            HEAD5027B0->d->name_28 = (char*)malloc_5F8F80(len + 1);
             memset(HEAD5027B0->d->name_28, 0, len + 1);
             strcpy(HEAD5027B0->d->name_28, src->name_28);
             return;
@@ -1021,12 +1015,12 @@ void T5027B0::Add_5027B0(T501B10Data* src)
         last = p;
         p = p->next;
     }
-    T5027B0Node* n = (T5027B0Node*)sub_5F8F60(0xc);
+    T5027B0Node* n = (T5027B0Node*)new_5F8F60(0xc);
     n->prev = 0;
     n->next = 0;
     n->d = 0;
     if (n) {
-        n->d = (T501B10Data*)sub_5F8F60(0x3c);
+        n->d = (T501B10Data*)new_5F8F60(0x3c);
         memset(n->d, 0, 0x3c);
         if (n->d) {
             n->d->id_00 = src->id_00;
@@ -1047,7 +1041,7 @@ void T5027B0::Add_5027B0(T501B10Data* src)
             if (kind == 0 || kind == 2 || kind == 4) {
                 int len = strlen(src->name_28);
                 if (len > 0) {
-                    n->d->name_28 = (char*)sub_5F8F80(len + 1);
+                    n->d->name_28 = (char*)malloc_5F8F80(len + 1);
                     memset(n->d->name_28, 0, len + 1);
                     strcpy(n->d->name_28, src->name_28);
                 }
@@ -1095,33 +1089,26 @@ void TRIBE_Screen_Multimedia::FreeList_502BA0()
                     }
                 }
                 if (cur->data_00->text_28)
-                    sub_5F90B0((void*)cur->data_00->text_28);
-                sub_5F90B0(cur->data_00);
+                    free_5F90B0((void*)cur->data_00->text_28);
+                free_5F90B0(cur->data_00);
             }
-            sub_5F90B0(cur);
+            free_5F90B0(cur);
         }
         cur = n;
     }
     if (seq_list_b2c) {
         if (seq_list_b2c->data_00) {
             if (seq_list_b2c->data_00->text_28)
-                sub_5F90B0((void*)seq_list_b2c->data_00->text_28);
-            sub_5F90B0(seq_list_b2c->data_00);
+                free_5F90B0((void*)seq_list_b2c->data_00->text_28);
+            free_5F90B0(seq_list_b2c->data_00);
         }
-        sub_5F90B0(seq_list_b2c);
+        free_5F90B0(seq_list_b2c);
     }
 }
 
 // 0x502CB0 — read the sequence file (+0x7E8, else the 'bina' resource
 // +0xB10 extracted to a temp file) and parse it (0x502E00).
-extern "C" void* __cdecl sub_5FCE01(const char* name, const char* mode);  // fopen
-extern "C" int __cdecl sub_5FCD00(void* f);                             // fclose
-extern "C" int __cdecl sub_5FFB8D(void* f, long offset, int origin);    // fseek
-extern "C" long __cdecl sub_5FFE0B(void* f);                            // ftell
-extern "C" unsigned __cdecl sub_5FFD23(void* buf, unsigned size, unsigned n, void* f); // fread
-extern "C" int __cdecl sub_5FCC68(const char* path);                    // _unlink
-extern void* __cdecl sub_5F8F80(int size);                              // malloc
-extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
+#include "ui/tu_4BE0F0.hpp"
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502CB0)
 int TRIBE_Screen_Multimedia::Load_502CB0()
@@ -1131,24 +1118,24 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
     char* data = 0;
     int size = 0;
     tmp[0] = 0;
-    void* f = sub_5FCE01(name_7e8, "r");
+    void* f = fopen_5FCE01(name_7e8, "r");
     if (!f) {
         if (sub_4BE550(0x62696e61, seq_res_id_b10, tmp, &h)) {
-            sub_5FCD00(h);
-            f = sub_5FCE01(tmp, "r");
+            fclose_5FCD00(h);
+            f = fopen_5FCE01(tmp, "r");
         }
         if (!f) {
             if (tmp[0])
-                sub_5FCC68(tmp);
+                unlink_5FCC68(tmp);
             return 0;
         }
     }
-    if (!sub_5FFB8D(f, 0, 2)) {
-        size = sub_5FFE0B(f);
-        sub_5FFB8D(f, 0, 0);
-        data = (char*)sub_5F8F80(size);
+    if (!fseek_5FFB8D(f, 0, 2)) {
+        size = ftell_5FFE0B(f);
+        fseek_5FFB8D(f, 0, 0);
+        data = (char*)malloc_5F8F80(size);
         memset(data, 0, size);
-        int got = sub_5FFD23(data, 1, size, f);
+        int got = fread_5FFD23(data, 1, size, f);
         if (got != size) {
 #ifndef MATCHED_NATIVE
             __asm nop
@@ -1157,12 +1144,12 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
         }
     }
     if (f)
-        sub_5FCD00(f);
+        fclose_5FCD00(f);
     if (tmp[0])
-        sub_5FCC68(tmp);
+        unlink_5FCC68(tmp);
     Parse_502E00(data, size);
     if (data)
-        sub_5F90B0(data);
+        free_5F90B0(data);
     return 1;
 }
 #pragma function(memset)
@@ -1172,9 +1159,6 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
 // r, g, b[, end]); a line starting with a letter is a comment. Each complete
 // line is clipped to 800x600, shortened by the fade time for text/picture
 // entries, given the screen's colour when black, and appended (0x5027B0).
-extern "C" int __cdecl sub_5FD0F0(int c);                   // isalnum
-extern "C" int __cdecl sub_5FD072(int c);                   // isalpha
-extern int __cdecl sub_5FF460(char* a1, char* a2);          // _stricmp
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502E00)
 int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
@@ -1232,40 +1216,40 @@ int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
                     state = 0;
                 break;
             case 1:
-                d.id_00 = sub_5FD067(tok);
+                d.id_00 = atoi_5FD067(tok);
                 break;
             case 2:
-                if (!sub_5FF460(tok, "TEXT"))
+                if (!strcmpi_5FF460(tok, "TEXT"))
                     d.kind_04 = 0;
-                else if (!sub_5FF460(tok, "PICT"))
+                else if (!strcmpi_5FF460(tok, "PICT"))
                     d.kind_04 = 1;
-                else if (!sub_5FF460(tok, "SND"))
+                else if (!strcmpi_5FF460(tok, "SND"))
                     d.kind_04 = 2;
-                else if (!sub_5FF460(tok, "WND"))
+                else if (!strcmpi_5FF460(tok, "WND"))
                     d.kind_04 = 3;
-                else if (!sub_5FF460(tok, "MULT"))
+                else if (!strcmpi_5FF460(tok, "MULT"))
                     d.kind_04 = 4;
                 break;
             case 3:
-                d.x_0c = sub_5FD067(tok);
+                d.x_0c = atoi_5FD067(tok);
                 break;
             case 4:
-                d.y_10 = sub_5FD067(tok);
+                d.y_10 = atoi_5FD067(tok);
                 break;
             case 5:
-                d.pad_14[0] = sub_5FD067(tok);
+                d.pad_14[0] = atoi_5FD067(tok);
                 break;
             case 6:
-                d.pad_14[1] = sub_5FD067(tok);
+                d.pad_14[1] = atoi_5FD067(tok);
                 break;
             case 7:
-                d.start_1c = sub_5FD067(tok);
+                d.start_1c = atoi_5FD067(tok);
                 break;
             case 8:
-                d.len_20 = sub_5FD067(tok);
+                d.len_20 = atoi_5FD067(tok);
                 break;
             case 9:
-                d.frame_24 = sub_5FD067(tok);
+                d.frame_24 = atoi_5FD067(tok);
                 break;
             case 10:
                 if (d.kind_04 == 0 || d.kind_04 == 2 || d.kind_04 == 4)
@@ -1274,13 +1258,13 @@ int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
                     d.name_28 = 0;
                 break;
             case 11:
-                r = (unsigned char)sub_5FD067(tok);
+                r = (unsigned char)atoi_5FD067(tok);
                 break;
             case 12:
-                g = (unsigned char)sub_5FD067(tok);
+                g = (unsigned char)atoi_5FD067(tok);
                 break;
             case 13:
-                d.pad_2c = (r | ((unsigned short)g << 8)) | ((unsigned)(unsigned char)sub_5FD067(tok) << 16);
+                d.pad_2c = (r | ((unsigned short)g << 8)) | ((unsigned)(unsigned char)atoi_5FD067(tok) << 16);
                 if (!nl)
                     break;
             case 14:
@@ -1317,11 +1301,11 @@ int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
                 continue;
             }
         }
-        if (!sub_5FD0F0(data[i]))
+        if (!isalnum_5FD0F0(data[i]))
             continue;
         switch (state) {
         case 1:
-            if (sub_5FD072(data[i])) {
+            if (isalpha_5FD072(data[i])) {
                 state = 0;
                 break;
             }

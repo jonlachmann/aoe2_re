@@ -1,10 +1,9 @@
 #include "C_vt627094.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt622368.hpp"    // authoritative owner-player header (SelectRemove_4AD860)
 #include "sim/C_cluster_525610.hpp"   // +0x10 sprite record (0x526920.., 0x52AD70..)
 #include <math.h>
 
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(unsigned seed);
 
 class T627094Grid {
 public:
@@ -31,7 +30,6 @@ extern int g_772218;
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x526890 — constructor (6 args): field defaults, vtable 0x627094, then
 // Init_526E10(u, o, x, y, z) when `init`. The vtable is a literal store in
@@ -76,7 +74,7 @@ RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
 {
     ((Td526980*)this)->Other_526980();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -194,7 +192,7 @@ C_vt627094_526980::~C_vt627094_526980()
         t->ai_6c = 0;
     }
     if (t->id_list_5c) {
-        sub_5F90B0(t->id_list_5c);
+        free_5F90B0(t->id_list_5c);
         t->id_list_5c = 0;
     }
     t->id_list_count_60 = 0;
@@ -2442,7 +2440,6 @@ void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
     world_z_40 = z;
 }
 
-extern int __cdecl rand_5FCA45();
 class T52B9C0Type {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -2576,17 +2573,16 @@ void S52BC00::Free_52BC10()
     while (head_00)
     {
         T52BC00Node* next = head_00->next_10;
-        sub_5F90B0(head_00);
+        free_5F90B0(head_00);
         head_00 = next;
     }
 }
 
-extern void* __cdecl sub_5F8FF0(int n, int size);      // calloc
 MATCH_FUNC(0x52BC40)
 void S52BC00::Push_52BC40(int a, int b, int c, char d)
 {
     T52BC00Node** head = (T52BC00Node**)this;
-    T52BC00Node* n = (T52BC00Node*)sub_5F8FF0(1, 0x14);
+    T52BC00Node* n = (T52BC00Node*)calloc_5F8FF0(1, 0x14);
     n->next_10 = *head;
     n->a_00 = a;
     n->b_04 = b;
@@ -2603,9 +2599,7 @@ void S52BC00::Push_52BC40(int a, int b, int c, char d)
 typedef int (__cdecl* Fn627094Vsprintf)(char* buf, char* fmt, void* args);
 typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
-extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
-extern "C" void* __cdecl sub_5FCE01(const char* name, const char* mode);
 extern int g_664560;
 extern int g_64d4d4;
 extern void* g_7408e4;
@@ -2620,12 +2614,12 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
     if (g_64d4d4 != -1 && g_64d4d4 != id_04)
         return;
     if (!g_7408e4) {
-        g_7408e4 = sub_5FCE01("c:\\aoeunit.txt", "w");
+        g_7408e4 = fopen_5FCE01("c:\\aoeunit.txt", "w");
         if (!g_7408e4)
             return;
         ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
     }
-    sub_5FD11E(buf, fmt, (char*)&fmt + 4);
+    vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
     if (strlen(buf) != 0 && owner_0c && owner_0c->world_8c)
         ((Fn627094Printf5)sub_5FD58E)(g_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else
@@ -2737,7 +2731,6 @@ int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 
 // 0x52C080 — append v to the growable int list (+0x5C items, +0x60 count,
 // +0x64 capacity; first 24, then doubled, new slots -1).
-extern void* __cdecl sub_5F8F60(int size);     // operator new
 MATCH_FUNC(0x52C080)
 void RGE_Static_Object::Push_52C080(int v)
 {
@@ -2746,7 +2739,7 @@ void RGE_Static_Object::Push_52C080(int v)
             id_list_cap_64 = 0x18;
         else
             id_list_cap_64 = id_list_count_60 * 2;
-        int* p = (int*)sub_5F8F60(id_list_cap_64 * 4);
+        int* p = (int*)new_5F8F60(id_list_cap_64 * 4);
         if (!p)
             return;
         if (id_list_5c) {
@@ -2755,7 +2748,7 @@ void RGE_Static_Object::Push_52C080(int v)
                 p[i] = id_list_5c[i];
             for (; i < id_list_cap_64; i++)
                 p[i] = -1;
-            sub_5F90B0(id_list_5c);
+            free_5F90B0(id_list_5c);
         }
         id_list_5c = p;
     }

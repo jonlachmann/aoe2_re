@@ -7,9 +7,8 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void* __cdecl sub_5F8F60(int n);
-extern void __cdecl sub_5F90B0(void* p);
 
 // Growable id set filled by 0x4A9A00: data, count, (unused), capacity.
 class TIdSet_4A9A00 {
@@ -31,10 +30,10 @@ public:
             nc = n;
         else
             nc = (cap_0c + 32 > n) ? cap_0c + 32 : n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (!p) return;
         for (int j = 0; j < cap_0c && j < nc; j++) p[j] = data_00[j];
-        sub_5F90B0(data_00);
+        free_5F90B0(data_00);
         data_00 = p;
         cap_0c = nc;
     }

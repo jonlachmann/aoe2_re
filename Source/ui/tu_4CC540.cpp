@@ -1,5 +1,6 @@
 // C_vt623C5C — bodies; the class lives in the authoritative C_vt623C5C.hpp.
 #include "C_vt623C5C.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"     // g_game_6645c4 and its inherited CurrentPlayer_41F840
 #include "engine-late/C_vt62D238.hpp"
 
@@ -158,7 +159,6 @@ public:
     void ClearSel_4AD800();
 };
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4ccaf0 {
 public:
     void Other_4ccaf0();
@@ -168,7 +168,7 @@ C_vt623C5C* C_vt623C5C::D_4CCAD0(int flags)
 {
     ((Td4ccaf0*)this)->Other_4ccaf0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

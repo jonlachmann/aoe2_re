@@ -5,6 +5,7 @@
 
 // ---- from Source/ui/C_vt622368.cpp
 #include "C_vt622368.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/S4ACC84.hpp"
@@ -21,8 +22,6 @@ extern double g_6224d8;           // +0x4AB660 attribute gate
 extern double g_6224c8;           // +0x4AB660 tail gate
 extern float g_6224d0;           // +0x4AB660 tab gate
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
@@ -501,14 +500,14 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     field_94 = new T4AA600Obj_436E30(this);
     if (g_6611fc >= g_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
-    diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
+    diplomacy = (char*)calloc_5F8FF0(1, world_8c->player_count_48);
     sub_4BE980(fd, diplomacy, world_8c->player_count_48);
     sub_4BE980(fd, stance_d8, 0x24);
     sub_4BE980(fd, &ally_all_150, 4);
     sub_4BE980(fd, &b154, 1);
     sub_4BE980(fd, &len, 2);
     if (len > 0) {
-        str_98 = (char*)sub_5F8FF0(len, 1);
+        str_98 = (char*)calloc_5F8FF0(len, 1);
         sub_4BE980(fd, str_98, len);
     } else
         str_98 = 0;
@@ -520,9 +519,9 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     if (attr_count > 0) {
         int n = world_8c->defs_54[0]->attr_count_20;
         if (n > attr_count)
-            attrs = (float*)sub_5F8FF0(n, 4);
+            attrs = (float*)calloc_5F8FF0(n, 4);
         else
-            attrs = (float*)sub_5F8FF0(attr_count, 4);
+            attrs = (float*)calloc_5F8FF0(attr_count, 4);
         sub_4BE980(fd, attrs, attr_count * 4);
         if (n > attr_count)
             attr_count = n;
@@ -603,7 +602,7 @@ RGE_Player* RGE_Player::D_4AA5E0(int flags)
 {
     ((Td4aab20*)this)->Other_4aab20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -719,7 +718,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     str_98 = 0;
     if (name)
         sub_499C40((void**)&str_98, name);
-    diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
+    diplomacy = (char*)calloc_5F8FF0(1, world_8c->player_count_48);
     memset(stance_d8, 0xff, sizeof(stance_d8));
     for (short p = 0; p < world_8c->player_count_48; p++) {
         if (p == player_id)
@@ -740,7 +739,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     b154 = 0;
     obj_count = info->obj_count_18;
     if (obj_count > 0) {
-        objs = (S622368Obj**)sub_5F8FF0(obj_count, 4);
+        objs = (S622368Obj**)calloc_5F8FF0(obj_count, 4);
         for (short k = 0; k < obj_count; k++) {
             if (info->objs_1c[k])
                 objs[k] = info->objs_1c[k]->Copy_20();
@@ -766,7 +765,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     field_94 = new T4AA600Obj_436E30(this);
     attr_count = info->attr_count_20;
     if (attr_count > 0) {
-        attrs = (float*)sub_5F8FF0(attr_count, 4);
+        attrs = (float*)calloc_5F8FF0(attr_count, 4);
         memcpy(attrs, info->attrs_24, attr_count * 4);
     } else
         attrs = 0;
@@ -886,60 +885,60 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
     l = list_78;
     if (l) {
         l->D_49A240();
-        sub_5F90B0(l);
+        free_5F90B0(l);
     }
     l = list_7c;
     if (l) {
         l->D_49A240();
-        sub_5F90B0(l);
+        free_5F90B0(l);
     }
     l = list_80;
     if (l) {
         l->D_49A240();
-        sub_5F90B0(l);
+        free_5F90B0(l);
     }
     C_cluster_5D03A0* s = field_84;
     if (s) {
         s->D_5D03A0();
-        sub_5F90B0(s);
+        free_5F90B0(s);
     }
-    sub_5F90B0(diplomacy);
+    free_5F90B0(diplomacy);
     diplomacy = 0;
     if (obj_count > 0) {
         for (short i = 0; i < obj_count; i++) {
             if (objs[i])
                 objs[i]->Del(1);
         }
-        sub_5F90B0(objs);
+        free_5F90B0(objs);
         objs = 0;
         obj_count = 0;
     }
     VisGrid* o88 = field_88;
     if (o88) {
         o88->Free_5DDA80();
-        sub_5F90B0(o88);
+        free_5F90B0(o88);
     }
     C_cluster_45DAB0* o90 = field_90;
     if (o90) {
         o90->Free_45D9B0();
-        sub_5F90B0(o90);
+        free_5F90B0(o90);
     }
     T622368O_436E60* o94 = field_94;
     if (o94) {
         o94->D_436E60();
-        sub_5F90B0(o94);
+        free_5F90B0(o94);
     }
     C_objlists* m = map_164;
     if (m) {
         m->Free_5DD430();
-        sub_5F90B0(m);
+        free_5F90B0(m);
     }
     if (str_98) {
-        sub_5F90B0(str_98);
+        free_5F90B0(str_98);
         str_98 = 0;
     }
     if (attr_count > 0) {
-        sub_5F90B0(attrs);
+        free_5F90B0(attrs);
         attr_count = 0;
     }
 }
@@ -2513,12 +2512,12 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
     char c;
     sub_4BE980(fd, &count, 2);
     if (count > 0) {
-        char* buf = (char*)sub_5F8FF0(count, 1);
+        char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
         if ((int)str_98 == 0)
             str_98 = buf;
         else
-            sub_5F90B0(buf);
+            free_5F90B0(buf);
     }
     sub_4BE980(fd, &view_x_168, 4);
     sub_4BE980(fd, &view_y_16c, 4);
@@ -2583,7 +2582,7 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
     void* sc = score_84;
     if (sc) {
         ((C_cluster_5D03A0*)sc)->D_5D03A0();
-        sub_5F90B0(sc);
+        free_5F90B0(sc);
     }
     this->NewScore_4AE9A0(fd, (int)pl, 0);
 }
@@ -2826,15 +2825,15 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     short count;
     sub_4BE980(fd, &count, 2);
     if (count > 0) {
-        char* buf = (char*)sub_5F8FF0(count, 1);
+        char* buf = (char*)calloc_5F8FF0(count, 1);
         sub_4BE980(fd, buf, count);
 #ifndef MATCHED_NATIVE
         if ((int)str_98 == 0)
             str_98 = buf;
         else
-            sub_5F90B0(buf);
+            free_5F90B0(buf);
 #else
-        sub_5F90B0(buf);
+        free_5F90B0(buf);
 #endif
     }
     sub_4BE980(fd, &view_x_168, 4);
@@ -2925,7 +2924,7 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     if (score_84) {
         C_cluster_5D03A0* sc = (C_cluster_5D03A0*)score_84;
         sc->D_5D03A0();
-        sub_5F90B0(sc);
+        free_5F90B0(sc);
     }
 #ifndef MATCHED_NATIVE
     if (a3 >= g_6224c8)
@@ -3024,7 +3023,7 @@ void RGE_Player::LoadObjs_4AB9A0(int fd)
     int kind;
     sub_4BE980(fd, &obj_count, 4);
     if (obj_count > 0) {
-        masters_74 = (S622368Obj**)sub_5F8FF0(obj_count, 4);
+        masters_74 = (S622368Obj**)calloc_5F8FF0(obj_count, 4);
         sub_4BE980(fd, masters_74, obj_count * 4);
         for (short i = 0; i < obj_count; i++) {
             if (masters_74[i]) {
@@ -10086,7 +10085,7 @@ void RGE_Player::FreeVisible_4AE920()
     if (old != 0)
     {
         old->D_5DDA80();
-        sub_5F90B0(old);
+        free_5F90B0(old);
     }
     visible_88 = new T5DDB90(world_8c->map_34, this);
 }

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -21,7 +22,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td448960 {
 public:
@@ -43,7 +43,6 @@ public:
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
 #endif
@@ -529,7 +528,7 @@ TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
 {
     ((Td448960*)this)->Other_448960();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #undef CTL503350
@@ -641,7 +640,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                         }
                     } else if (!cfg->sound_8a4) {
                         cfg->sound_8a4 = 1;
-                        ((S4BDF50*)g_66451c)->WriteInt_4BDF50(1, (int)"Music Volume", sound_8e8 * 100);
+                        g_registry_66451C->WriteInt_4BDF50(1, "Music Volume", sound_8e8 * 100);
                         g_game_6645c4->SetupMusic_41E2D0();
                         TMusic_System* snd = (TMusic_System*)g_game_6645c4->music_84;
                         if (snd) {
@@ -673,7 +672,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                 SetActive_14(0);
                 Teardown_4A2C70();
                 if (!g_6645d8) {
-                    if (w != 0x640 && !g_game_6645c4->M_422180((int)"FORCE800"))
+                    if (w != 0x640 && !g_game_6645c4->M_422180("FORCE800"))
                         g_game_6645c4->M_421F60(w, h);
                     else {
                         ProgInfo* cfg = g_game_6645c4->progInfo_24;

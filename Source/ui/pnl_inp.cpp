@@ -4,9 +4,8 @@
 
 // ---- from Source/ui/C_pnl_inp.cpp
 #include "C_pnl_inp.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 extern unsigned char g_73e355;
 extern void (__stdcall *g_61C318)(int a1, char* a2);
@@ -75,13 +74,6 @@ public:
 
 #include "sim/C_cluster_520720.hpp"
 #include "crt/win32_imports.hpp"
-extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
-extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
-extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
-extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
-extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
-extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
-extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #include "ui/C_pnl_txt.hpp"
 
@@ -302,7 +294,7 @@ TInputPanel* TInputPanel::D_4B4610(int flags)
 {
     ((Td4b4630*)this)->Other_4b4630();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -312,12 +304,12 @@ C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
 {
     if (field_1c4)
     {
-        sub_5F90B0(field_1c4);
+        free_5F90B0(field_1c4);
         field_1c4 = 0;
     }
     if (field_1c8)
     {
-        sub_5F90B0(field_1c8);
+        free_5F90B0(field_1c8);
         field_1c8 = 0;
     }
     field_1c0 = 0;
@@ -358,10 +350,10 @@ int TInputPanel::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, in
     }
     else
         SetAlign_4BB9E0(0, 5);
-    textA_1c4 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    textA_1c4 = (char*)calloc_5F8FF0(maxlen * 2 + 1, 1);
     if (!textA_1c4)
         return 0;
-    textB_1c8 = (char*)sub_5F8FF0(maxlen * 2 + 1, 1);
+    textB_1c8 = (char*)calloc_5F8FF0(maxlen * 2 + 1, 1);
     if (!textB_1c8)
         return 0;
     text_1c0 = textA_1c4;
@@ -420,11 +412,11 @@ int TInputPanel::Char_4B48B0(int ch, short count)
         switch (inputMode_1bc)
         {
         case 8:
-            if (Mbslen_5FF6C5(GetCurLineValue_4BD490()) < 2 && ch >= '0' && ch <= '9')
+            if (mbslen_5FF6C5(GetCurLineValue_4BD490()) < 2 && ch >= '0' && ch <= '9')
                 break;
-            if (Mbslen_5FF6C5(GetCurLineValue_4BD490()) != 2 || ch != '0')
+            if (mbslen_5FF6C5(GetCurLineValue_4BD490()) != 2 || ch != '0')
                 goto reject;
-            if (Mbscmp_5FF55F(s_10_653700, GetCurLineValue_4BD490()) != 0)
+            if (mbscmp_5FF55F(s_10_653700, GetCurLineValue_4BD490()) != 0)
                 goto reject;
             break;
         case 1:
@@ -440,14 +432,14 @@ int TInputPanel::Char_4B48B0(int ch, short count)
             }
             if (ch != '.')
                 goto reject;
-            if (Mbschr_5FF4EC(text_1c0, ch) == 0 || inputMode_1bc != 1)
+            if (mbschr_5FF4EC(text_1c0, ch) == 0 || inputMode_1bc != 1)
                 goto reject;
             break;
         case 4:
         case 5:
             if (ch == '.')
             {
-                if (inputMode_1bc != 4 || Mbschr_5FF4EC(text_1c0, ch) != 0)
+                if (inputMode_1bc != 4 || mbschr_5FF4EC(text_1c0, ch) != 0)
                     goto reject;
                 break;
             }
@@ -516,7 +508,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
             if (caretLine_104 <= 0)
                 return 1;
             caretLine_104--;
-            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         }
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
@@ -526,7 +518,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         if (field_fc < 1)
             return 1;
         short col = caretColumn_106;
-        if (col < (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+        if (col < (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
         {
             caretColumn_106 = col + 1;
             CaretFromLine_4B56F0();
@@ -547,8 +539,8 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         if (caretLine_104 <= 0)
             return 1;
         caretLine_104--;
-        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
@@ -558,8 +550,8 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         if (caretLine_104 >= field_fc - 1)
             return 1;
         caretLine_104++;
-        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
@@ -588,17 +580,17 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         if (ctrl)
         {
             if (caretLine_104 == field_fc - 1
-                && caretColumn_106 == (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+                && caretColumn_106 == (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
                 return 1;
             caretLine_104 = field_fc - 1;
-            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
             SetRedraw_20(1);
             CaretFromLine_4B56F0();
             return 1;
         }
-        if (caretColumn_106 == (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+        if (caretColumn_106 == (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
             return 1;
-        caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         SetRedraw_20(1);
         CaretFromLine_4B56F0();
         return 1;
@@ -618,8 +610,8 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
             top = topLine_100;
         }
         caretLine_104 = top;
-        if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-            caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+        if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+            caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
         CaretFromLine_4B56F0();
         SetRedraw_20(1);
         return 1;
@@ -638,8 +630,8 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
                 bot = bottomLine_102;
             }
             caretLine_104 = bot;
-            if (caretColumn_106 > (short)Mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
-                caretColumn_106 = Mbslen_5FF6C5(GetLineText_11C(caretLine_104));
+            if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
+                caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
         }
@@ -735,7 +727,7 @@ void TInputPanel::SetText_4B5190(char* text)
             *text_1c0 = 0;
         else
             strcpy(text_1c0, text);
-        short len = Mbslen_5FF6C5(text_1c0);
+        short len = mbslen_5FF6C5(text_1c0);
         textLen_1cc = len;
         caret_1d4 = 0;
         caretLine_104 = 0;
@@ -781,13 +773,13 @@ int TInputPanel::InsertChar_4B5210(char ch)
     *dst = 0;
     if (caret_1d4 > 0)
     {
-        Mbsnbcpy_5FF645(dst, src, caret_1d4);
-        src = Mbsninc_5FD7A5(src, caret_1d4);
-        dst = Mbsninc_5FD7A5(dst, caret_1d4);
+        mbsncpy_5FF645(dst, src, caret_1d4);
+        src = mbsninc_5FD7A5(src, caret_1d4);
+        dst = mbsninc_5FD7A5(dst, caret_1d4);
     }
-    Mbsnbcpy_5FF645(dst, &ch, 1);
-    char* rest = Mbsinc_5FF5E6(dst);
-    Mbsnbcpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
+    mbsncpy_5FF645(dst, &ch, 1);
+    char* rest = mbsinc_5FF5E6(dst);
+    mbsncpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
     textLen_1cc++;
     caret_1d4++;
     ResyncLines_4B5690();
@@ -818,44 +810,44 @@ int TInputPanel::DeleteChar_4B5320()
     char* d = dst;
     if (Caret_4B5320(this) > 0)
     {
-        Mbsnbcpy_5FF645(dst, src, Caret_4B5320(this));
-        s = Mbsninc_5FD7A5(src, Caret_4B5320(this));
-        d = Mbsninc_5FD7A5(dst, Caret_4B5320(this));
+        mbsncpy_5FF645(dst, src, Caret_4B5320(this));
+        s = mbsninc_5FD7A5(src, Caret_4B5320(this));
+        d = mbsninc_5FD7A5(dst, Caret_4B5320(this));
     }
     int n;
     char* next;
     if (*s == '\r')
     {
-        next = Mbsinc_5FF5E6(s);
+        next = mbsinc_5FF5E6(s);
         n = 1;
         if (*next == '\n')
         {
-            next = Mbsinc_5FF5E6(next);
+            next = mbsinc_5FF5E6(next);
             n = 2;
         }
     }
     else if (*s == '\n' && s > src)
     {
-        char* prev = Mbsdec_5FF5FD(src, s);
+        char* prev = mbsdec_5FF5FD(src, s);
         if (*prev == '\r')
         {
-            d = Mbsdec_5FF5FD(dst, d);
-            next = Mbsninc_5FD7A5(prev, 2);
+            d = mbsdec_5FF5FD(dst, d);
+            next = mbsninc_5FD7A5(prev, 2);
             n = 2;
             back = 1;
         }
         else
         {
-            next = Mbsninc_5FD7A5(prev, 2);
+            next = mbsninc_5FD7A5(prev, 2);
             n = 1;
         }
     }
     else
     {
-        next = Mbsinc_5FF5E6(s);
+        next = mbsinc_5FF5E6(s);
         n = 1;
     }
-    Mbsnbcpy_5FF645(d, next, textLen_1cc - Caret_4B5320(this) + 1);
+    mbsncpy_5FF645(d, next, textLen_1cc - Caret_4B5320(this) + 1);
     if (back)
         caret_1d4--;
     textLen_1cc -= n;
@@ -897,11 +889,11 @@ int TInputPanel::Paste_4B54D0()
         char* p = (char*)GlobalLock(h);
         if (p)
         {
-            len = Mbslen_5FF6C5(p);
+            len = mbslen_5FF6C5(p);
             if (len > 0xfff)
                 len = 0xfff;
             memset(buf, 0, sizeof(buf));
-            Mbsnbcpy_5FF645(buf, p, len);
+            mbsncpy_5FF645(buf, p, len);
             GlobalUnlock(h);
         }
     }
@@ -927,12 +919,12 @@ int TInputPanel::Paste_4B54D0()
         src = textB_1c8;
     text_1c0 = dst;
     *dst = 0;
-    Mbsnbcpy_5FF645(dst, src, caret_1d4);
-    src = Mbsninc_5FD7A5(src, caret_1d4);
-    dst = Mbsninc_5FD7A5(dst, caret_1d4);
-    Mbsnbcpy_5FF645(dst, buf, len);
-    char* rest = Mbsninc_5FD7A5(dst, len);
-    Mbsnbcpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
+    mbsncpy_5FF645(dst, src, caret_1d4);
+    src = mbsninc_5FD7A5(src, caret_1d4);
+    dst = mbsninc_5FD7A5(dst, caret_1d4);
+    mbsncpy_5FF645(dst, buf, len);
+    char* rest = mbsninc_5FD7A5(dst, len);
+    mbsncpy_5FF645(rest, src, textLen_1cc - caret_1d4 + 1);
     textLen_1cc += len;
     caret_1d4 += len;
     ResyncLines_4B5690();
@@ -976,7 +968,7 @@ void TInputPanel::CaretFromLine_4B56F0()
     caret_1d4 = 0;
     for (short i = 0; n && i < caretLine_104; i++)
     {
-        caret_1d4 += Mbslen_5FF6C5(n->field_0);
+        caret_1d4 += mbslen_5FF6C5(n->field_0);
         n = n->next_24;
     }
     short col = caretColumn_106;
@@ -1016,7 +1008,7 @@ void TInputPanel::LineFromCaret_4B5810()
     T4BD4B0Node* n = lines_f8;
     while (n && caretLine_104 != field_fc - 1)
     {
-        short len = Mbslen_5FF6C5(n->field_0);
+        short len = mbslen_5FF6C5(n->field_0);
         if (len + total > caret_1d4)
             break;
         total += len;

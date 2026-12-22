@@ -1,4 +1,5 @@
 #include "C_vt6234C8.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
@@ -21,14 +22,13 @@ TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
 }
 
 // 0x4BD990 — deleting dtor (slot 0): dtor body 0x4BDB20, then free.
-extern void __cdecl sub_5F90B0(void* p);
 #include "ui/C_vt6234C8.hpp"
 MATCH_FUNC(0x4BD990)
 TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::D_4BD990(int flags)
 {
     (this)->Destroy_4BDB20();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #endif
@@ -52,7 +52,6 @@ short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
 // 0x4BDE00), copy each of the +0x820 0x66-byte names into a calloc'd
 // pointer table at +0x828, then build the dialog through 0x44BAB0.
 #ifndef MATCHED_NATIVE   // probe TU: must link natively on its own
-extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
 class T44BAB0Dlg {
 public:
     int Setup_44BAB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
@@ -73,12 +72,12 @@ int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a
         return 0;
     Sort_4BDDE0();
     FindCurrent_4BDE00();
-    names_828 = (char**)sub_5F8FF0(count_820, 4);
+    names_828 = (char**)calloc_5F8FF0(count_820, 4);
     if (names_828 == 0)
         return 0;
     for (int i = 0; i < count_820; i++)
     {
-        names_828[i] = (char*)sub_5F8FF0(strlen(records_824 + i * 0x66) + 1, 1);
+        names_828[i] = (char*)calloc_5F8FF0(strlen(records_824 + i * 0x66) + 1, 1);
         if (names_828[i] == 0)
             return 0;
         strcpy(names_828[i], records_824 + i * 0x66);
@@ -113,12 +112,12 @@ void TRIBE_Dialog_Object_List::Destroy_4BDB20()
     if (names_828) {
         for (int i = 0; i < count_820; i++)
             if (names_828[i])
-                sub_5F90B0(names_828[i]);
-        sub_5F90B0(names_828);
+                free_5F90B0(names_828[i]);
+        free_5F90B0(names_828);
         names_828 = 0;
     }
     if (records_824) {
-        sub_5F90B0(records_824);
+        free_5F90B0(records_824);
         records_824 = 0;
     }
     ((T44BA10*)this)->Other_44BA10();
@@ -174,7 +173,7 @@ int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
             count_820++;
     if (count_820 == 0)
         return 0;
-    records_824 = (char*)sub_5F8FF0(count_820, 0x66);
+    records_824 = (char*)calloc_5F8FF0(count_820, 0x66);
     if (!records_824)
         return 0;
     *(short*)(records_824 + 0x64) = -1;
@@ -205,12 +204,10 @@ int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
     return r == 3;
 }
 
-extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
-                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
 MATCH_FUNC(0x4BDDE0)
 void TRIBE_Dialog_Object_List::Sort_4BDDE0()
 {
-    sub_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
+    qsort_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
 }
 
 MATCH_FUNC(0x4BDE00)

@@ -1,9 +1,9 @@
 #include "C_vt628F04.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td548720 {
 public:
@@ -103,7 +103,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
 {
     ((Td548720*)this)->Other_548720();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #ifndef MATCHED_NATIVE

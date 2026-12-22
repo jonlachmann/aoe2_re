@@ -5,6 +5,7 @@
 
 // ---- from Source/engine-late/C_vt62C9CC.cpp
 #include "C_vt62C9CC.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
 
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
@@ -65,9 +66,6 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 
 // 0x5C9B20 — fold a file into the +0x08 seed: xor of all its dwords.
 #ifndef MATCHED_NATIVE
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
-extern int __cdecl fclose_5FCD00(void* f);
 #endif
 
 // 0x5C9E10 — clear the footprint of a new object of `type` for `player`
@@ -222,7 +220,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-extern void* __cdecl malloc_5F8F80(int n);
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #define S84(i) (P5CA(i)->score_84)
 #define O6C ((TRIBE_Scenario*)obj_6c)
@@ -309,15 +306,7 @@ extern int g_7715e8;
 extern int g_664578;
 char* __cdecl AiPath_5CEC20(char* out, char* name);
 void __cdecl sub_556D50(int skip, int useTable, int table);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern int __cdecl fclose_5FCD00(void* f);
-extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
-extern void* __cdecl malloc_5F8F80(int n);
-extern void __cdecl free_5F90B0(void* p);
-extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin);   // fseek
-extern "C" int __cdecl sub_5FFE0B(void* f);                           // ftell
 // WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
 // failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
 // lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
@@ -332,7 +321,6 @@ class TWorld298Load { public: TWorld298Load(int fd, TRIBE_World* w); char pad_00
 extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
 void __cdecl sub_4BE860(int fd);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
-extern int __cdecl fwrite_5FFC19(void* p, int size, int n, void* f);
 
 // 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
 // 32 terrain names, the tile terrain and elevation bytes, then gaia's class
@@ -343,8 +331,6 @@ extern int __cdecl fwrite_5FFC19(void* p, int size, int n, void* f);
 // colours first (tie 270 vs 252) and takes ecx. No change from: count = 0
 // first, no pl local, a list local, a separate cursor for loop 1.
 // Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
-extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
-extern char* __cdecl strtok_5FE735(char* s, const char* delim);
 
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
@@ -425,7 +411,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
         sub_54F640(this, script_1f8);
         script_1f8->M_40E2B0();
         g_7715e8 = 100;
-        g_7715e0 = (char**)sub_5F8FF0(100, 4);
+        g_7715e0 = (char**)calloc_5F8FF0(100, 4);
         if (g_7715e0) {
             for (i = 1; i < player_count_48; i++) {
                 T5CE750Obj6C* o = (T5CE750Obj6C*)obj_6c;
@@ -471,9 +457,9 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
             void* f = fopen_5FCE01(path, "rb");
             size = 0;
             if (f) {
-                if (sub_5FFB8D(f, 0, 2) == 0) {
-                    size = sub_5FFE0B(f);
-                    if (sub_5FFB8D(f, 0, 0) != 0)
+                if (fseek_5FFB8D(f, 0, 2) == 0) {
+                    size = ftell_5FFE0B(f);
+                    if (fseek_5FFB8D(f, 0, 0) != 0)
                         size = 0;
                 }
             }
@@ -525,7 +511,7 @@ char* __cdecl AiPath_5CEC20(char* out, char* name)
         if (strcmp(g_7715e0[i], name) == 0)
             return out;
     if (g_7715e4 < g_7715e8) {
-        g_7715e0[g_7715e4] = (char*)sub_5F8FF0(0x105, 1);
+        g_7715e0[g_7715e4] = (char*)calloc_5F8FF0(0x105, 1);
         strcpy(g_7715e0[g_7715e4], name);
         g_7715e4++;
     }

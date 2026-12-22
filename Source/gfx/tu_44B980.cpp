@@ -1,4 +1,5 @@
 #include "C_vt61F3CC.hpp"
+#include "crt/crt_callees.hpp"
 
 #ifndef MATCHED_NATIVE
 // 0x44B980 — constructor: screen base 0x4B0F30(name), +0x814 = 0xFFFF, the
@@ -43,10 +44,8 @@ int C_vt61F3CC::Get_44B9E0()
     return this->picked_data_818;
 }
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td44ba10 {
 public:
@@ -57,7 +56,7 @@ C_vt61F3CC* C_vt61F3CC::D_44B9F0(int flags)
 {
     ((Td44ba10*)this)->Other_44ba10();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

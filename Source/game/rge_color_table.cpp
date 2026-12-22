@@ -6,6 +6,7 @@
 // RGE_Color_Table — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61E15C.hpp"
 #include "matched_mem.h"
 #include "game/PalEntry422FF0.hpp"
@@ -14,22 +15,18 @@ extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int targ
                                  int percent, int a5, int a6);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward
 // `tint` by `percent` through 0x422E20, then for every blended entry store the
 // index of the nearest original colour (squared RGB distance) in the 256-byte
 // table at +0x08.
-extern void* __cdecl sub_5F8F60(int a1);
 void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                           int percent, int a5, int a6);
 // 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
 // the nine dwords +0x04, +0x0C..+0x28; type 10 loads the 256-entry +0x08 map
 // from data\\shadow.col ("%d" per entry). Clears +0x2C..+0x37.
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                                // fclose
 extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
 typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
 // 0x423380 — ctor from a text line: type into +0x04, then the eight dwords
@@ -59,8 +56,8 @@ RGE_Color_Table* RGE_Color_Table::Init_423260(int fd)
     map_08 = 0;
     if (type_04 == 10)
     {
-        map_08 = (unsigned char*)sub_5F8F60(0x100);
-        void* f = sub_5FCE01("data\\shadow.col", "r");
+        map_08 = (unsigned char*)new_5F8F60(0x100);
+        void* f = fopen_5FCE01("data\\shadow.col", "r");
         if (f != 0)
         {
             for (int i = 0; i < 256; i++)
@@ -69,7 +66,7 @@ RGE_Color_Table* RGE_Color_Table::Init_423260(int fd)
                 ((Fscanf3Fn_423260)sub_5FE1FC)(f, "%d", &v);
                 map_08[i] = (unsigned char)v;
             }
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
         }
     }
     f_2C = 0;
@@ -86,7 +83,7 @@ RGE_Color_Table* RGE_Color_Table::D_423360(int flags)
 {
     Other_4235c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -160,7 +157,7 @@ RGE_Color_Table* RGE_Color_Table::Init_4233E0(TDrawArea* area, int percent, Pale
     b35 = 0xff;
     b36 = 0xff;
     b37 = 0xff;
-    map_08 = (unsigned char*)sub_5F8F60(0x100);
+    map_08 = (unsigned char*)new_5F8F60(0x100);
     Blend_422E20(pal, blended, *(int*)&target, percent, -1, -1);
     for (i = 0; i <= 255; i++)
     {
@@ -196,7 +193,7 @@ void RGE_Color_Table::Other_4235c0()
     vptr_00 = 0x61e15c;
     if (p)
     {
-        sub_5F90B0(p);
+        free_5F90B0(p);
         map_08 = 0;
     }
 }

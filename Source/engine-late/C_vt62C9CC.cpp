@@ -1,4 +1,5 @@
 #include "C_vt62C9CC.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
 
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
@@ -85,9 +86,6 @@ extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
                                  int* e, int* g, int* h);
-extern long __cdecl time_5FD3A5(long* t);
-extern void* __cdecl localtime_5FD245(long* t);
-extern char* __cdecl asctime_5FD16F(void* tm);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
@@ -183,7 +181,6 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
 
 // 0x5C8770 — scalar deleting destructor of the tribe world (vtable 0x62C9CC):
 // run 0x5C8790, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td5c8790 {
 public:
     void Other_5c8790();
@@ -193,7 +190,7 @@ TRIBE_World* TRIBE_World::D_5C8770(int flags)
 {
     ((Td5c8790*)this)->Other_5c8790();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -753,9 +750,6 @@ void TRIBE_World::InitScripts_5C9A50()
 
 // 0x5C9B20 — fold a file into the +0x08 seed: xor of all its dwords.
 #ifndef MATCHED_NATIVE
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
-extern int __cdecl fclose_5FCD00(void* f);
 MATCH_FUNC(0x5C9B20)
 void TRIBE_World::Checksum_5C9B20(char* name)
 {
@@ -1153,10 +1147,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-extern void* __cdecl malloc_5F8F80(int n);
-extern "C" long __cdecl sub_5FEB15(const char* spec, T5CA7E0Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T5CA7E0Find* fd);              // _findnext
-extern "C" int __cdecl sub_5FCC68(char* name);                          // remove
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #define S84(i) (P5CA(i)->score_84)
 #define O6C ((TRIBE_Scenario*)obj_6c)
@@ -1507,7 +1497,7 @@ groups_done:
                     ((T5CA7E0Obj58*)tech_58)->Give_08(((T5CA7E0Civ**)entries_54)[j]->w_2c, P5CA(i));
         }
         if (seen)
-            sub_5F90B0(seen);
+            free_5F90B0(seen);
     }
 
     switch (g_game_6645c4->Get_5BB110()) {
@@ -1672,7 +1662,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
     else if (me)
         ((T5BB_Scene*)this)->RegisterAnims_5C9B90();
     sprintf_5FCE14(spec, "data\\load\\*.per");
-    long h = sub_5FEB15(spec, &fd);
+    long h = findfirst_5FEB15(spec, &fd);
     int n = 0;
     if (h != -1) {
         while (1) {
@@ -1680,7 +1670,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
                 break;
             sprintf_5FCE14(names[n], "data\\load\\%s", fd.name);
             n++;
-            if (sub_5FEBDF(h, &fd) != -1)
+            if (findnext_5FEBDF(h, &fd) != -1)
                 continue;
             break;
         }
@@ -1688,7 +1678,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
     for (i = 0; i < n; i++) {
         if (g_game_6645c4->Get9AA_4217C0() && me)
             Checksum_5C9B20(names[i]);
-        sub_5FCC68(names[i]);
+        unlink_5FCC68(names[i]);
     }
     if (!obj_298)
         obj_298 = (TWorld298*)new T5CA7E0Obj298(this);
@@ -2566,15 +2556,7 @@ extern int g_7715e8;
 extern int g_664578;
 char* __cdecl AiPath_5CEC20(char* out, char* name);
 void __cdecl sub_556D50(int skip, int useTable, int table);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern int __cdecl fclose_5FCD00(void* f);
-extern unsigned int __cdecl fread_5FFD23(void* p, int size, int n, void* f);
-extern void* __cdecl malloc_5F8F80(int n);
-extern void __cdecl free_5F90B0(void* p);
-extern "C" int __cdecl sub_5FFB8D(void* f, int offset, int origin);   // fseek
-extern "C" int __cdecl sub_5FFE0B(void* f);                           // ftell
 // WIP: frame, flow and registers match; only diff: the `size = 0` arm after a
 // failed fseek(f,0,SEEK_SET) is jump-threaded into the else write block (ours
 // lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
@@ -2587,7 +2569,6 @@ extern char** g_7715e0;
 extern int g_7715e4;
 extern int g_7715e8;
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 char* __cdecl AiPath_5CEC20(char* out, char* name);   // moved to Source/engine-late/tribe_world_5CE750.cpp
@@ -2597,12 +2578,7 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);   // moved to Source/engine-
 extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
 extern int g_7715e4;                                 // embedded script count
 void __cdecl sub_4BE860(int fd);
-extern void* __cdecl malloc_5F8F80(int n);
-extern void __cdecl free_5F90B0(void* p);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern int __cdecl fwrite_5FFC19(void* p, int size, int n, void* f);
-extern int __cdecl fclose_5FCD00(void* f);
 
 // 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
 // 32 terrain names, the tile terrain and elevation bytes, then gaia's class
@@ -2613,8 +2589,6 @@ extern int __cdecl fclose_5FCD00(void* f);
 // colours first (tie 270 vs 252) and takes ecx. No change from: count = 0
 // first, no pl local, a list local, a separate cursor for loop 1.
 // Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
-extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
-extern char* __cdecl strtok_5FE735(char* s, const char* delim);
 
 // 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
 // team byte to 1, then give each unteamed valid player and its mutually

@@ -1,5 +1,6 @@
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
@@ -25,7 +26,6 @@ TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(int a1, int a2, int a3
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_tpnl_obj.hpp"   // folded: Td523ac0
 MATCH_FUNC(0x523AA0)
@@ -33,7 +33,7 @@ TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::D_523AA0(int flags)
 {
     this->Dtor_523AC0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -492,7 +492,6 @@ typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 
 // 0x5A9690 — printf-style debug row `row` (0..5) of panel `p`, in black
 // through GDI at y = row*13 + 0x1a.
-extern "C" int __cdecl sub_5FD11E(char* buf, const char* fmt, void* args);   // vsprintf
 void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...);   // moved to Source/sim/tpnl_obj.cpp
 
 // 0x5A9780 — research/training progress page for action `act` (0x67 tech

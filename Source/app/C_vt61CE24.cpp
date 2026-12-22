@@ -1,4 +1,5 @@
 #include "sim/C_vt62983C.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D4E8.hpp"
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt629B74.hpp"
@@ -40,7 +41,6 @@ extern void sub_4114F0();
 #include "app/T4060A0.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "app/C_vt61D604.hpp"
 
@@ -96,7 +96,6 @@ public:
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern "C" int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
 
@@ -210,12 +209,10 @@ extern int g_73e294;
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
 // 0x48E4C0 — vtable +0x1F4: free the 12-byte record array.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
 // and the already-sufficient case, allocate n*0xC, zero every entry, copy the
 // live +0xDC entries, free the old array, then store the new pointer/capacity.
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
@@ -489,7 +486,7 @@ TRIBE_Combat_Object* TRIBE_Combat_Object::D_532DC0(int flags)
 {
     ((Td532eb0*)this)->Other_532eb0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -566,7 +563,7 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 {
     ((Td55cd10*)this)->Other_55cd10();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -1,4 +1,5 @@
 #include "C_cluster_4B7720.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt621F6C.hpp"
 
 #include "crt/win32_imports.hpp"
@@ -6,8 +7,6 @@
 #include "sim/C_cluster_520CE0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern "C" int __cdecl Strncmp_5FF7F0(const char* a, const char* b, unsigned int n);
-extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 // 0x4B6C60 — show (or queue) a message. Unless the same state/text/font is
 // already shown: when no sound is pending here or on the +0x390/+0x394
@@ -17,14 +16,13 @@ extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 // run a10 through 0x4222C0 and start the scenario\a9.mp3 (else .wav) sound
 // (0x521090/0x5215F0). Otherwise append a 0x244-byte copy to the +0x38C queue.
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4B6C60)
 void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsigned char shadow,
                                 int font, int a6, int a7, int a8, char* a9, int a10)
 {
     char buf[100];
-    if (hasText_2fc && state_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
+    if (hasText_2fc && state_f8 == state && !strncmp_5FF7F0(text, text_fc, 0x1ff) &&
         (!font || font == font_308))
         return;
     if (soundId_384 == -1 && (!sibling1_390 || sibling1_390->soundId_384 == -1) &&
@@ -38,7 +36,7 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         }
         state_f8 = state;
         memset(text_fc, 0, sizeof(text_fc));
-        Hook_5FCB40(text_fc, text, 0x1ff);
+        strncpy_5FCB40(text_fc, text, 0x1ff);
         this->field_e4++;
         hasText_2fc = 1;
         timerStart_300 = timeGetTime();
@@ -74,13 +72,13 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         }
         return;
     }
-    T4B77B0Msg* m = (T4B77B0Msg*)sub_5F8FF0(1, sizeof(T4B77B0Msg));
+    T4B77B0Msg* m = (T4B77B0Msg*)calloc_5F8FF0(1, sizeof(T4B77B0Msg));
     if (!m)
         return;
     m->time_00 = timeGetTime();
     m->state_04 = state;
-    Hook_5FCB40(m->text_08, text, 0x1ff);
-    Hook_5FCB40(m->text_208, a9, 0x20);
+    strncpy_5FCB40(m->text_08, text, 0x1ff);
+    strncpy_5FCB40(m->text_208, a9, 0x20);
     m->field_228 = a10;
     m->field_22c = a8;
     m->field_234 = a6;
@@ -112,7 +110,7 @@ MATCH_FUNC(0x4B6F80)
 void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
                                   int a6, int a7, int a8, int a9, int a10, int a11)
 {
-    if (hasText_2fc && state_f8 == state && !Strncmp_5FF7F0(text, text_fc, 0x1ff) &&
+    if (hasText_2fc && state_f8 == state && !strncmp_5FF7F0(text, text_fc, 0x1ff) &&
         (!font || font == font_308) && field_374 == a8 && field_378 == a10 &&
         field_37c == a9 && field_380 == a11)
         return;
@@ -128,7 +126,7 @@ void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int 
     field_380 = a11;
     field_378 = a10;
     memset(text_fc, 0, sizeof(text_fc));
-    Hook_5FCB40(text_fc, text, 0x1ff);
+    strncpy_5FCB40(text_fc, text, 0x1ff);
     hasText_2fc = 1;
     this->field_e4++;
     timerStart_300 = timeGetTime();
@@ -369,7 +367,6 @@ void C_cluster_4B7720::ShowNextQueued_4B7730()
 
 // 0x4B77B0 — pop the first queued message: hide the current one (0x4B70F0),
 // show the queued one through 0x4B6C60, unlink and free it.
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B77B0)
 void C_cluster_4B7720::ShowQueued_4B77B0()
 {
@@ -381,7 +378,7 @@ void C_cluster_4B7720::ShowQueued_4B77B0()
              q->field_234, q->field_238, q->field_22c, q->text_208, q->field_228);
     q = queue_38c;
     queue_38c = q->next_240;
-    sub_5F90B0(q);
+    free_5F90B0(q);
 }
 
 #include "ui/C_pnl_lst.hpp"

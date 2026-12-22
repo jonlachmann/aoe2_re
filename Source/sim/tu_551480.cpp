@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_cluster_456360.cpp
 #include "C_cluster_456360.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_vt622368.hpp"
 #include "sim/C_vt62B5A0.hpp"
 #include "app/C_cluster_40F0C0.hpp"
@@ -353,7 +354,6 @@ extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
 extern int g_ej_741b58[256];
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x559DE0 — offer a map position to the AI players: for up to six probe
 // offsets around (x, y) (steps d1/d2), query the per-player hit lists
@@ -4452,7 +4452,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
                 q = l->head;
                 for (k = 0; k < n && q; k++) {
                     EJ_Hit559* nx = q->next_18;
-                    sub_5F90B0(q);
+                    free_5F90B0(q);
                     q = nx;
                 }
                 l->head = 0;
@@ -4461,7 +4461,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
                 done++;
             }
         }
-        sub_5F90B0(lists);
+        free_5F90B0(lists);
         if (done >= g_ej_741f70->numPlayers - 1)
             break;
     }
@@ -4735,7 +4735,7 @@ void C_cluster_456360::Free_55A440()
     TAIScriptTimers* o = (TAIScriptTimers*)g_ej_741f58;
     if (o) {
         ((S43F8C0*)o)->Empty_43F9B0();
-        sub_5F90B0(o);
+        free_5F90B0(o);
     }
 #endif
 }

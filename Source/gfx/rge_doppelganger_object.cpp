@@ -8,6 +8,7 @@
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
 // cell in the visibility bitmask map g_77227c[y][x].
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt6205D0.hpp"
 
 #include "globals.hpp"
@@ -325,7 +326,6 @@ extern float g_61dd2c;
 #undef V41A210_S8
 
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
-extern void __cdecl sub_5F90B0(void* p);
 #include "app/C_cluster_41A150.hpp"
 #endif
 
@@ -404,7 +404,7 @@ RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
 {
     ((C_cluster_41A150*)this)->M_41A150();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #endif

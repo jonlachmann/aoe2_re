@@ -1,4 +1,5 @@
 #include "C_cluster_469D80.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -24,12 +25,11 @@ C_cluster_469D80* C_cluster_469D80::Init_469C60()
 #pragma function(memset)
 
 // 0x469CB0 — free the id array and zero the counters.
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x469CB0)
 void C_cluster_469D80::Clear_469CB0()
 {
     if (ids_14) {
-        sub_5F90B0(ids_14);
+        free_5F90B0(ids_14);
         ids_14 = 0;
     }
     count_C = 0;
@@ -182,20 +182,19 @@ void C_cluster_469D80::Load_469FE0(int fd)
 }
 
 #pragma function(memset)
-extern void* __cdecl sub_5F8F60(int n);    // operator new
 MATCH_FUNC(0x46A100)
 int C_cluster_469D80::Grow_46A100(int n)
 {
     if (n <= 0 || capacity_10 >= n)
         return 0;
-    int* p = (int*)sub_5F8F60(n * 4);
+    int* p = (int*)new_5F8F60(n * 4);
     if (!p)
         return 0;
     int i = 0;
     if (ids_14) {
         for (; i < count_C; i++)
             p[i] = ids_14[i];
-        sub_5F90B0(ids_14);
+        free_5F90B0(ids_14);
     }
     for (; i < capacity_10; i++)
         p[i] = -1;

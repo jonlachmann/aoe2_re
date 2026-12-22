@@ -1,6 +1,7 @@
 // TRIBE_Action_Transform — vtable class 0x629374 (unit action, code 0x86). This TU carries
 // the two constructors and the 0x54C720 scalar deleting dtor.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt629374.hpp"
 #ifndef MATCHED_NATIVE
 #include "../app/C_vt61CE24.hpp"
@@ -52,7 +53,6 @@ C_vt629374_54C6B0::C_vt629374_54C6B0(int file, int unit)
 
 // 0x54C720 — scalar deleting destructor (vtable slot 0): the 0x54C7D0 dtor,
 // then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td54c7d0 {
 public:
     void Other_54c7d0();
@@ -62,7 +62,7 @@ TRIBE_Action_Transform* TRIBE_Action_Transform::D_54C720(int flags)
 {
     ((Td54c7d0*)this)->Other_54c7d0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

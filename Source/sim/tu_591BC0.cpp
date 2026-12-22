@@ -4,12 +4,10 @@
 
 // ---- from Source/sim/C_cluster_591BC0.cpp
 #include "C_cluster_591BC0.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_cluster_5942E0.hpp"
 
-extern "C" void* __cdecl calloc_5F8FF0(unsigned int n, unsigned int size);
 
-extern void* __cdecl sub_5FCE01(char* name, char* mode);    // fopen
-extern int __cdecl sub_5FCD00(void* f);                     // fclose
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 
 extern float g_6611fc;                                      // data file version
@@ -23,7 +21,6 @@ void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 
 // 0x592960 — destructor body: free every row's id lists, then the four
 // tables.
-extern void __cdecl sub_5F90B0(void* p);
 
 struct T5940C0Civ {
     char pad_00[0x18];
@@ -332,7 +329,7 @@ TRIBE_Tech_Tree* TRIBE_Tech_Tree::LoadText_592110(char* name)
     f_20 = 0;
     ok = 1;
     f_24 = -1;
-    f = sub_5FCE01(name, "r");
+    f = fopen_5FCE01(name, "r");
     if (f) {
         if (fscanf_5FE1FC(f, "%d %d %d %d", &n_00, &n_08, &n_10, &n_18) != -1) {
             r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, 0x90);
@@ -508,7 +505,7 @@ TRIBE_Tech_Tree* TRIBE_Tech_Tree::LoadText_592110(char* name)
                 r3_1c[i].i_04 = 2;
             }
         }
-        sub_5FCD00(f);
+        fclose_5FCD00(f);
     }
     ((C_cluster_5942E0*)this)->Layout_594060();
     return this;
@@ -521,42 +518,42 @@ void C_cluster_5942E0::Free_592960()
     if (arr_4) {
         for (i = 0; i < count_0; i++) {
             if (arr_4[i].list_10)
-                sub_5F90B0(arr_4[i].list_10);
+                free_5F90B0(arr_4[i].list_10);
             if (arr_4[i].list_18)
-                sub_5F90B0(arr_4[i].list_18);
+                free_5F90B0(arr_4[i].list_18);
             if (arr_4[i].list_20)
-                sub_5F90B0(arr_4[i].list_20);
+                free_5F90B0(arr_4[i].list_20);
         }
-        sub_5F90B0(arr_4);
+        free_5F90B0(arr_4);
     }
     if (arr_c) {
         for (i = 0; i < count_8; i++) {
             if (arr_c[i].list_14)
-                sub_5F90B0(arr_c[i].list_14);
+                free_5F90B0(arr_c[i].list_14);
             if (arr_c[i].list_1c)
-                sub_5F90B0(arr_c[i].list_1c);
+                free_5F90B0(arr_c[i].list_1c);
             if (arr_c[i].list_24)
-                sub_5F90B0(arr_c[i].list_24);
+                free_5F90B0(arr_c[i].list_24);
         }
-        sub_5F90B0(arr_c);
+        free_5F90B0(arr_c);
     }
     if (arr_14) {
         for (i = 0; i < count_10; i++) {
             if (arr_14[i].list_1c)
-                sub_5F90B0(arr_14[i].list_1c);
+                free_5F90B0(arr_14[i].list_1c);
         }
-        sub_5F90B0(arr_14);
+        free_5F90B0(arr_14);
     }
     if (arr_1c) {
         for (i = 0; i < count_18; i++) {
             if (arr_1c[i].list_14)
-                sub_5F90B0(arr_1c[i].list_14);
+                free_5F90B0(arr_1c[i].list_14);
             if (arr_1c[i].list_1c)
-                sub_5F90B0(arr_1c[i].list_1c);
+                free_5F90B0(arr_1c[i].list_1c);
             if (arr_1c[i].list_24)
-                sub_5F90B0(arr_1c[i].list_24);
+                free_5F90B0(arr_1c[i].list_24);
         }
-        sub_5F90B0(arr_1c);
+        free_5F90B0(arr_1c);
     }
 }
 

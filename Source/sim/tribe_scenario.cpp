@@ -6,6 +6,7 @@
 // TRIBE_Scenario — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt62C47C.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -18,7 +19,6 @@
 extern void sub_4CE010();
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td5c0ba0 {
 public:
@@ -217,7 +217,7 @@ TRIBE_Scenario* TRIBE_Scenario::D_5C0B80(int flags)
 {
     ((Td5c0ba0*)this)->Other_5c0ba0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

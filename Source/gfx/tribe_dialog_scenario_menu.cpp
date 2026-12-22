@@ -1,6 +1,7 @@
 // TRIBE_Dialog_Scenario_Menu — vtable class 0x61FB64: a panel_ez game screen (base dtor
 // 0x4B11A0) that owns the "Open Dialog" / "New Dialog" popups.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 
@@ -60,7 +61,6 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(TPanel* parent)
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td44d3c0 {
 public:
     void Other_44d3c0();
@@ -70,7 +70,7 @@ TRIBE_Dialog_Scenario_Menu* TRIBE_Dialog_Scenario_Menu::D_44D3A0(int flags)
 {
     ((Td44d3c0*)this)->Other_44d3c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

@@ -1,4 +1,5 @@
 #include "C_vt61DF78.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"   // g_game_6645c4
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -67,13 +68,11 @@ extern "C" int cv_cfg_sound = 0;
 #include "sim/C_cluster_5200F0.hpp"
 // S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
-#include "ui/C_cluster_4BDE90.hpp"   // S4BDE90/S4BDF50/S4BE010/S4BE080 registry-key views
+#include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 extern void __cdecl sub_520120();
 extern int __cdecl sub_5E4610(int a1);
 extern int __cdecl sub_42FD00(int a1);
 
-extern void* __cdecl sub_5F8F60(int a1);
-extern void __cdecl sub_5F90B0(void* p);
 extern "C" int Native_GetSystemMetrics(int index);
 extern "C" int Native_CreateWindow(int clsId);
 extern "C" int Native_RegisterClass(void* wc);
@@ -87,23 +86,17 @@ extern "C" int Native_GlobalMemoryStatus(void* mem);
 int __cdecl sub_41F8B0();        // matched display helper
 
 extern int __cdecl sub_465270();
-extern int __cdecl sub_5FCA3B(unsigned int a1);
 extern int g_664514;
 extern int g_664518;
 extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
-extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 extern int (__stdcall *g_61C2D8)(char* a1);
 extern int g_6645c8;
-extern char* __cdecl sub_5FD7C3(char* a1, char* a2);
-extern char* __cdecl sub_5FD7A5(char* a1, int a2);
-extern int __cdecl sub_5FD716(unsigned int a1);   // _ismbcspace-like: 0x41DC80 zero-extends the byte (xor/mov cl)
-extern char* __cdecl sub_5FD66E(char* a1, char* a2, int a3);
 
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
-// S4BDE90 in ui/C_cluster_4BDE90.hpp (included above).
+// TRegistry in ui/C_cluster_4BDE90.hpp (included above).
 
 #include "crt/win32_imports.hpp"
 extern unsigned char g_6642f0;
@@ -113,7 +106,6 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 // close the profile log, delete the owned subsystems, restore the screen-saver
 // settings, close the help window and free the DLL / sound tables.
 #ifndef MATCHED_NATIVE
-class T41C330Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); void D_4BDF10(); };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 class T41C330Del { public: virtual void Del(int flags); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
@@ -155,7 +147,7 @@ public:
     T41C330Del* obj_1c8;          // +0x1C8
     T41C330Del* obj_1cc;          // +0x1CC
     char pad_1d0[0x1d4 - 0x1d0];
-    T41C330Reg* reg_1d4;          // +0x1D4
+    TRegistry* reg_1d4;          // +0x1D4
     int mode_1d8;                 // +0x1D8
     char pad_1dc[0x1e8 - 0x1dc];
     T41C330Mouse* mouse_1e8;      // +0x1E8
@@ -178,7 +170,6 @@ public:
     char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
     void Dtor_41C330();
 };
-extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
@@ -210,14 +201,14 @@ void V41C330::Dtor_41C330()
     v->reg_1d4->WriteInt_4BDF50(1, "Difficulty", v->diff_1090 + 1);
     v->reg_1d4->WriteInt_4BDF50(1, "Scroll Speed", v->cfg_24->scroll_8cc);
     if (g_664580) {
-        sub_5FCD00(g_664580);
+        fclose_5FCD00(g_664580);
         g_664580 = 0;
     }
     {
         T41C330Any* p = (T41C330Any*)v->log_20;
         if (p) {
             p->D_4CFB00();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             v->log_20 = 0;
         }
     }
@@ -231,7 +222,7 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)v->profile_1c;
         if (p) {
             p->D_464980();
-            sub_5F90B0(p);
+            free_5F90B0(p);
         }
         v->profile_1c = 0;
     }
@@ -245,7 +236,7 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)v->help_10a0;
         if (p) {
             p->D_45FA20();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             v->help_10a0 = 0;
         }
     }
@@ -253,19 +244,19 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)v->mouse_1e8;
         if (p) {
             p->D_48A5D0();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             v->mouse_1e8 = 0;
         }
     }
     if (g_664514_41C330) {
-        sub_5F90B0(g_664514_41C330);
+        free_5F90B0(g_664514_41C330);
         g_664514_41C330 = 0;
     }
     {
         T41C330Any* p = (T41C330Any*)g_saved_game_list_66450c;
         if (p) {
             p->D_438F00();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             g_saved_game_list_66450c = 0;
         }
     }
@@ -273,7 +264,7 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)v->comm_1b0;
         if (p) {
             p->D_426110();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             v->comm_1b0 = 0;
         }
     }
@@ -281,7 +272,7 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)g_chat_log_664524;
         if (p) {
             p->D_422A40();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             g_chat_log_664524 = 0;
         }
     }
@@ -290,7 +281,7 @@ void V41C330::Dtor_41C330()
             if (*(int*)(*rp + 12 * i))
                 DeleteObject(*(void**)(*rp + 12 * i));
         }
-        sub_5F90B0((void*)v->rec_20c);
+        free_5F90B0((void*)v->rec_20c);
         v->rec_20c = 0;
     }
     ((RGE_Base_Game*)this)->Shutdown_41EB60();
@@ -299,7 +290,7 @@ void V41C330::Dtor_41C330()
         T41C330Any* p = (T41C330Any*)v->map_68;
         if (p) {
             p->D_45DE90();
-            sub_5F90B0(p);
+            free_5F90B0(p);
             v->map_68 = 0;
         v->dd_6c = 0;
         }
@@ -313,10 +304,10 @@ void V41C330::Dtor_41C330()
         v->pal_34 = 0;
     }
     {
-        T41C330Any* p = (T41C330Any*)v->reg_1d4;
+        TRegistry* p = v->reg_1d4;
         if (p) {
-            p->D_4BDF10();
-            sub_5F90B0(p);
+            p->~TRegistry();
+            free_5F90B0(p);
             v->reg_1d4 = 0;
         }
     }
@@ -350,10 +341,10 @@ void V41C330::Dtor_41C330()
             T41C330Any* p = (T41C330Any*)v->snd_7c[i];
             if (p) {
                 p->D_51EAE0();
-                sub_5F90B0(p);
+                free_5F90B0(p);
             }
         }
-        sub_5F90B0(v->snd_7c);
+        free_5F90B0(v->snd_7c);
     }
 }
 #endif
@@ -428,7 +419,6 @@ public:
 // 0x41CB00 — load a saved game: same file lookup as 0x41CC10, skip the
 // version dword and the size-prefixed header block, read one dword and let
 // slot +0x3C read the rest.
-extern "C" void* __cdecl sub_5F8F80(int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x41CB00)
 T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
@@ -451,13 +441,13 @@ T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
     sub_4BE920(fd, &ver, 4);
     sub_4BE920(fd, &size, 4);
     if (size > 0) {
-        void* p = sub_5F8F80(size);
+        void* p = malloc_5F8F80(size);
         if (!p) {
             sub_4BE860(fd);
             return 0;
         }
         sub_4BE920(fd, p, size);
-        sub_5F90B0(p);
+        free_5F90B0(p);
     }
     sub_4BE980(fd, &c, 4);
     T41CB00Saved* r = (T41CB00Saved*)((V41CC10*)this)->Load_3C(fd);
@@ -1306,8 +1296,6 @@ void RGE_Base_Game::Set_421C60(unsigned char v)
     field_9AF = v;
 }
 
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8F60(int a1);
 
 // 0x421C70 — conditional one-argument thiscall on the field at +0x41c.
 #include "engine-late/Tc5E3100.hpp"
@@ -1453,16 +1441,14 @@ int RGE_Base_Game::Get_421FB0()
 
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.
 extern int (__stdcall *g_61C2D8)(char* a1);
-extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
-extern int __cdecl sub_5FCC80(char* a1, int a2);
 MATCH_FUNC(0x422180)
-bool RGE_Base_Game::M_422180(int a1)
+bool RGE_Base_Game::M_422180(const char* a1)
 {
     char buf[0x100];
-    sub_5FCB40(buf, progInfo_24->str_518, 0xff);
+    strncpy_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
     g_61C2D8(buf);
-    if (sub_5FCC80(buf, a1))
+    if (strstr_5FCC80(buf, a1))
         return 1;
     return 0;
 }
@@ -1574,27 +1560,17 @@ void RGE_Base_Game::GetMessage_41C950(int a, int b, int c, int d)
 // config's +0x418 path; VC6 emits the EH frame because the constructor can
 // throw and the unwind funclet frees the allocation. The built pointer goes to
 // +0x1D4 and the function returns whether construction produced one.
-class T41DC10Obj {
-public:
-    char pad_00[0x110];
-    T41DC10Obj(int a1);
-};
-
 #ifdef MATCHED_NATIVE
 void* __cdecl operator new(size_t n)
 #else
 void* __cdecl operator new(unsigned int n)
 #endif
 {
-    return sub_5F8F60((int)n);
+    return new_5F8F60(n);
 }
 void __cdecl operator delete(void* p)
 {
-    sub_5F90B0(p);
-}
-T41DC10Obj::T41DC10Obj(int a1)
-{
-    ((S4BDE90*)this)->Open_4BDE90(a1);
+    free_5F90B0(p);
 }
 
 MATCH_FUNC(0x41DC10)
@@ -1604,11 +1580,11 @@ int RGE_Base_Game::SetupRegistry_41DC10()
     ++g_cvt_slot36_hits;
 #endif
 #ifdef MATCHED_NATIVE
-    T41DC10Obj* p = new T41DC10Obj((int)(size_t)cv_config_ptr + 0x418);
+    TRegistry* p = new TRegistry((char*)cv_config_ptr + 0x418);
 #else
-    T41DC10Obj* p = new T41DC10Obj((int)this->progInfo_24->cmdline_418);
+    TRegistry* p = new TRegistry(this->progInfo_24->cmdline_418);
 #endif
-    *(int*)&this->registry_1D4 = (int)(size_t)p;
+    this->registry_1D4 = p;
 #ifdef MATCHED_NATIVE
     cv_regctx = p;
 #endif
@@ -1638,7 +1614,7 @@ S440B40::S440B40()
 }
 extern int g_664540;
 
-// MATCH: the loops are plain `while (!sub_5FD716((unsigned char)*s) && *s)`
+// MATCH: the loops are plain `while (!ismbcspace_5FD716((unsigned char)*s) && *s)`
 // with 0x5FD716 taking an unsigned int (the byte is zero-extended with
 // xor/mov cl), CharUpperA is a real dllimport, the source path is field_24 and
 // the S440B40 ctor stays defined in this TU (inlined `new`; with an
@@ -1655,40 +1631,40 @@ int RGE_Base_Game::slot37_41DC80()
     char* p;
     char* s;
 #ifdef MATCHED_NATIVE
-    sub_5FCB40(buf, (char*)(cv_config_ptr != 0 ? cv_config_ptr : 0) + 0x518, 0xff);
+    strncpy_5FCB40(buf, (char*)(cv_config_ptr != 0 ? cv_config_ptr : 0) + 0x518, 0xff);
     buf[0xff] = 0;
     g_61C2D8(buf);
 #else
-    sub_5FCB40(buf, progInfo_24->str_518, 0xff);
+    strncpy_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
     CharUpperA(buf);
 #endif
 
-    p = sub_5FD7C3(buf, g_str_logdir_64D834);
+    p = mbsstr_5FD7C3(buf, g_str_logdir_64D834);
     if (p != 0)
     {
         while (*p != ':')
-            p = sub_5FD7A5(p, 1);
-        s = sub_5FD7A5(p, 1);
+            p = mbsninc_5FD7A5(p, 1);
+        s = mbsninc_5FD7A5(p, 1);
         *g_str_c_651164 = 0;
-        while (!sub_5FD716((unsigned char)*s) && *s != 0)
+        while (!ismbcspace_5FD716((unsigned char)*s) && *s != 0)
         {
-            sub_5FD66E(g_str_c_651164, s, 1);
-            s = sub_5FD7A5(s, 1);
+            mbsncat_5FD66E(g_str_c_651164, s, 1);
+            s = mbsninc_5FD7A5(s, 1);
         }
     }
 
-    p = sub_5FD7C3(buf, g_str_logname_64D828);
+    p = mbsstr_5FD7C3(buf, g_str_logname_64D828);
     if (p != 0)
     {
         while (*p != ':')
-            p = sub_5FD7A5(p, 1);
-        s = sub_5FD7A5(p, 1);
+            p = mbsninc_5FD7A5(p, 1);
+        s = mbsninc_5FD7A5(p, 1);
         *g_66955C = 0;
-        while (!sub_5FD716((unsigned char)*s) && *s != 0)
+        while (!ismbcspace_5FD716((unsigned char)*s) && *s != 0)
         {
-            sub_5FD66E(g_66955C, s, 1);
-            s = sub_5FD7A5(s, 1);
+            mbsncat_5FD66E(g_66955C, s, 1);
+            s = mbsninc_5FD7A5(s, 1);
         }
     }
 
@@ -1852,17 +1828,17 @@ static char* Cfg() { return (char*)(cv_config_ptr != 0 ? cv_config_ptr : 0); }
 static int CfgI(int off) { char* c = Cfg(); return c != 0 ? *(int*)(c + off) : 0; }
 static short CfgS(int off) { char* c = Cfg(); return c != 0 ? *(short*)(c + off) : 0; }
 static float CfgF(int off) { char* c = Cfg(); return c != 0 ? *(float*)(c + off) : 0.0f; }
-static S4BE080* Regctx() { return (S4BE080*)cv_regctx; }
-static int RegGet(int which, int name)
+static TRegistry* Regctx() { return (TRegistry*)cv_regctx; }
+static int RegGet(int which, const char* name)
 {
-    S4BE080* r = Regctx();
+    TRegistry* r = Regctx();
     if (r == 0)
         return -1;
     return r->ReadInt_4BE080(which, name);
 }
-static int RegSet(int which, int name, int v)
+static int RegSet(int which, const char* name, int v)
 {
-    S4BDF50* r = (S4BDF50*)cv_regctx;
+    TRegistry* r = (TRegistry*)cv_regctx;
     if (r == 0)
         return 0;
     return r->WriteInt_4BDF50(which, name, v);
@@ -1885,8 +1861,6 @@ struct TScreen7B0  { char pad[0x7b0]; };
 // cfg +0x89C == 1 && +0x894 == 1 -> +0x74 = 1, NORMALMOUSE -> +0x74 = 0.
 // Returns 1. The native build keeps the old contract (+0x74 = 0, return 1):
 // the guest +0x24 pointer and the guest globals are not dereferenceable there.
-extern char* __cdecl sub_5FCC80(char* s, char* sub);   // strstr
-extern int __cdecl sub_5FCFDC(char* s);               // atoi
 MATCH_FUNC(0x41D070)
 int RGE_Base_Game::ParseCommandLine_41D070()
 {
@@ -1898,22 +1872,22 @@ int RGE_Base_Game::ParseCommandLine_41D070()
     char num[0x100];
     char copy[0x100];
     char* p;
-    sub_5FCB40(buf, (this->progInfo_24->str_518), 0xff);
+    strncpy_5FCB40(buf, (this->progInfo_24->str_518), 0xff);
     buf[0xff] = 0;
     g_61C2D8(buf);
-    sub_5FCB40(copy, buf, 0xff);
+    strncpy_5FCB40(copy, buf, 0xff);
     this->autoSave_B4C = 0;
-    if (sub_5FCC80(buf, g_str_autosave_64D80C) || sub_5FCC80(buf, g_str_auto_save_64D800)
-        || sub_5FCC80(buf, g_str_auto_save_64D7F4))
+    if (strstr_5FCC80(buf, g_str_autosave_64D80C) || strstr_5FCC80(buf, g_str_auto_save_64D800)
+        || strstr_5FCC80(buf, g_str_auto_save_64D7F4))
         this->autoSave_B4C = 1;
-    if (sub_5FCC80(buf, g_str_nostartup_64D7E8) || sub_5FCC80(buf, g_str_no_startup_64D7DC)
-        || sub_5FCC80(buf, g_str_no_startup_64D7D0))
+    if (strstr_5FCC80(buf, g_str_nostartup_64D7E8) || strstr_5FCC80(buf, g_str_no_startup_64D7DC)
+        || strstr_5FCC80(buf, g_str_no_startup_64D7D0))
         this->progInfo_24->field_890 = 1;
-    if (sub_5FCC80(buf, g_str_systemmemory_64D7C0) || sub_5FCC80(buf, g_str_system_memory_64D7B0)
-        || sub_5FCC80(buf, g_str_system_memory_64D7A0))
+    if (strstr_5FCC80(buf, g_str_systemmemory_64D7C0) || strstr_5FCC80(buf, g_str_system_memory_64D7B0)
+        || strstr_5FCC80(buf, g_str_system_memory_64D7A0))
         this->progInfo_24->field_8a0 = 1;
-    if (sub_5FCC80(buf, g_str_midimusic_64D794) || sub_5FCC80(buf, g_str_midi_music_64D788)
-        || sub_5FCC80(buf, g_str_midi_music_64D77C))
+    if (strstr_5FCC80(buf, g_str_midimusic_64D794) || strstr_5FCC80(buf, g_str_midi_music_64D788)
+        || strstr_5FCC80(buf, g_str_midi_music_64D77C))
     {
         this->progInfo_24->sound_8a4 = 1;
         this->progInfo_24->field_8ac = 0;
@@ -1921,75 +1895,75 @@ int RGE_Base_Game::ParseCommandLine_41D070()
         this->progInfo_24->field_8b4 = 0;
         this->progInfo_24->field_8b8 = 0;
     }
-    if (sub_5FCC80(buf, g_str_msync_64D774))
+    if (strstr_5FCC80(buf, g_str_msync_64D774))
         *(int*)((char*)this + 0x1f0) = 1;
-    g_65299c = sub_5FCC80(buf, g_str_mfill_64D76C) == 0;
-    if (sub_5FCC80(buf, g_str_nosound_64D764) || sub_5FCC80(buf, g_str_no_sound_64D758)
-        || sub_5FCC80(buf, g_str_no_sound_64D74C))
+    g_65299c = strstr_5FCC80(buf, g_str_mfill_64D76C) == 0;
+    if (strstr_5FCC80(buf, g_str_nosound_64D764) || strstr_5FCC80(buf, g_str_no_sound_64D758)
+        || strstr_5FCC80(buf, g_str_no_sound_64D74C))
         this->progInfo_24->field_8a8 = 0;
-    if (sub_5FCC80(buf, g_str_g0_64D748))
+    if (strstr_5FCC80(buf, g_str_g0_64D748))
         g_65E3C0 = 0;
-    if (sub_5FCC80(buf, g_str_g1_64D744))
+    if (strstr_5FCC80(buf, g_str_g1_64D744))
         g_65E3C0 = 1;
-    if (sub_5FCC80(buf, g_str_g2_64D740))
+    if (strstr_5FCC80(buf, g_str_g2_64D740))
         g_65E3C0 = 2;
-    if (sub_5FCC80(buf, g_str_g3_64D73C))
+    if (strstr_5FCC80(buf, g_str_g3_64D73C))
         g_65E3C0 = 3;
-    if (sub_5FCC80(buf, g_str_800_64D738))
+    if (strstr_5FCC80(buf, g_str_800_64D738))
     {
         this->progInfo_24->width_8f4 = 0x320;
         this->progInfo_24->height_8fc = 0x258;
     }
-    if (sub_5FCC80(buf, g_str_1024_64D730))
+    if (strstr_5FCC80(buf, g_str_1024_64D730))
     {
         this->progInfo_24->width_8f4 = 0x400;
         this->progInfo_24->height_8fc = 0x300;
     }
-    if (sub_5FCC80(buf, g_str_1280_64D728))
+    if (strstr_5FCC80(buf, g_str_1280_64D728))
     {
         this->progInfo_24->width_8f4 = 0x500;
         this->progInfo_24->height_8fc = 0x400;
     }
-    p = sub_5FD7C3(buf, g_str_resend1_64D71C);
+    p = mbsstr_5FD7C3(buf, g_str_resend1_64D71C);
     if (p != 0)
     {
         while (*p != '=')
-            p = sub_5FD7A5(p, 1);
-        p = sub_5FD7A5(p, 1);
+            p = mbsninc_5FD7A5(p, 1);
+        p = mbsninc_5FD7A5(p, 1);
         num[0] = 0;
-        while (!sub_5FD716((unsigned char)*p) && *p != 0)
+        while (!ismbcspace_5FD716((unsigned char)*p) && *p != 0)
         {
-            sub_5FD66E(num, p, 1);
-            p = sub_5FD7A5(p, 1);
+            mbsncat_5FD66E(num, p, 1);
+            p = mbsninc_5FD7A5(p, 1);
         }
-        g_66534C = sub_5FCFDC(num);
+        g_66534C = atol_5FCFDC(num);
     }
-    p = sub_5FD7C3(buf, g_str_resend2_64D710);
+    p = mbsstr_5FD7C3(buf, g_str_resend2_64D710);
     if (p != 0)
     {
         while (*p != '=')
-            p = sub_5FD7A5(p, 1);
-        p = sub_5FD7A5(p, 1);
+            p = mbsninc_5FD7A5(p, 1);
+        p = mbsninc_5FD7A5(p, 1);
         num[0] = 0;
-        while (!sub_5FD716((unsigned char)*p) && *p != 0)
+        while (!ismbcspace_5FD716((unsigned char)*p) && *p != 0)
         {
-            sub_5FD66E(num, p, 1);
-            p = sub_5FD7A5(p, 1);
+            mbsncat_5FD66E(num, p, 1);
+            p = mbsninc_5FD7A5(p, 1);
         }
-        g_665350 = sub_5FCFDC(num);
+        g_665350 = atol_5FCFDC(num);
     }
-    if (sub_5FCC80(buf, g_str_logfps_64D708) || sub_5FCC80(buf, g_str_log_fps_64D700)
-        || sub_5FCC80(buf, g_str_log_fps_64D6F8))
+    if (strstr_5FCC80(buf, g_str_logfps_64D708) || strstr_5FCC80(buf, g_str_log_fps_64D700)
+        || strstr_5FCC80(buf, g_str_log_fps_64D6F8))
         g_log_fps_66457C = 1;
     if (this->progInfo_24->field_8a8 == 0
-        || sub_5FCC80(buf, g_str_nomusic_64D6F0) || sub_5FCC80(buf, g_str_no_music_64D6E4)
-        || sub_5FCC80(buf, g_str_no_music_64D6D8))
+        || strstr_5FCC80(buf, g_str_nomusic_64D6F0) || strstr_5FCC80(buf, g_str_no_music_64D6E4)
+        || strstr_5FCC80(buf, g_str_no_music_64D6D8))
         this->progInfo_24->sound_8a4 = 0;
     if (this->progInfo_24->field_89c == 1
         && this->progInfo_24->field_894 == 1)
         this->customMouse_74 = 1;
-    if (sub_5FCC80(buf, g_str_normalmouse_64D6CC) || sub_5FCC80(buf, g_str_normal_mouse_64D6BC)
-        || sub_5FCC80(buf, g_str_normal_mouse_64D6AC))
+    if (strstr_5FCC80(buf, g_str_normalmouse_64D6CC) || strstr_5FCC80(buf, g_str_normal_mouse_64D6BC)
+        || strstr_5FCC80(buf, g_str_normal_mouse_64D6AC))
         this->customMouse_74 = 0;
     return 1;
 #endif
@@ -2287,18 +2261,18 @@ int RGE_Base_Game::SetupMouse_41DAA0()
     int arg0 = 0;
     int result;
 #ifdef MATCHED_NATIVE
-    result = RegGet(arg0, (int)(size_t)g_str_custom_mouse_64D818);
+    result = RegGet(arg0, g_str_custom_mouse_64D818);
 #else
-    result = (((S4BE080 *)this->registry_1D4))
-                 ->ReadInt_4BE080(arg0, (int)(size_t)g_str_custom_mouse_64D818);
+    result = this->registry_1D4
+                 ->ReadInt_4BE080(arg0, g_str_custom_mouse_64D818);
 #endif
     if (result == -1)
     {
 #ifdef MATCHED_NATIVE
-        RegSet(arg0, (int)(size_t)g_str_custom_mouse_64D818, 0);
+        RegSet(arg0, g_str_custom_mouse_64D818, 0);
 #else
-        (((S4BDF50 *)this->registry_1D4))
-            ->WriteInt_4BDF50(arg0, (int)(size_t)g_str_custom_mouse_64D818, 0);
+        this->registry_1D4
+            ->WriteInt_4BDF50(arg0, g_str_custom_mouse_64D818, 0);
 #endif
         arg0 = 0;
     }
@@ -2402,7 +2376,6 @@ public:
     int M_520400();
     void M_520410(int v, int b);
 };
-class TRegApp { public: int M_4BE080(int a, const char* s); char* M_4BE010(int a, const char* s); void WriteInt_4BDF50(int a, const char* s, int v); };
 class T462B50 { public: char pad[0x274]; T462B50(); };
 class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
 class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
@@ -2459,7 +2432,7 @@ public:
     T425750* screen_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;
     char pad1c8[0x1d4 - 0x1c8];
-    TRegApp* reg_1d4;               // +0x1D4
+    TRegistry* reg_1d4;               // +0x1D4
     char pad1d8[0x315 - 0x1d8];
     char dll_315[0x41c - 0x315];    // +0x315
     T5E4610* f41c;                  // +0x41C
@@ -2522,7 +2495,7 @@ int RGE_Base_Game::SetupComm_41DE50()
     char* cfg = (char*)(size_t)*(int*)((char*)this + 0x24);
     int hwnd = (int)(size_t)*(int*)((char*)this + 0x28);
 #endif
-    TScreen47C4* p = (TScreen47C4*)(size_t)sub_5F8F60(0x47c4);
+    TScreen47C4* p = (TScreen47C4*)(size_t)new_5F8F60(0x47c4);
     if (p == 0)
         return 0;
     memset(p, 0, 0x47c4);
@@ -2626,7 +2599,7 @@ int RGE_Base_Game::SetupSound_41E070()
         }
         *(T5200F0**)&g_664518 = APPV->f80;
         int v = 0;
-        int r = APPV->reg_1d4->M_4BE080(1, g_str_sound_volume_64D844);
+        int r = APPV->reg_1d4->ReadInt_4BE080(1, g_str_sound_volume_64D844);
         if (r != -1)
             v = -r;
         APPV->f80->M_520410(v, 1);
@@ -2642,7 +2615,7 @@ int RGE_Base_Game::SetupSound_41E070()
             APPV->f90->CopyName_520E50(APPV->cfg_24->name_1158);
             APPV->f90->CopyName_520E90(APPV->cfg_24->name_1362);
             APPV->f90->SetInt_520F50(APPV->f80->fc);
-            APPV->f90->CopyName_520ED0(APPV->reg_1d4->M_4BE010(0, g_str_cdpath_64D83C));
+            APPV->f90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
             for (i = 0; i < 5; i++)
             {
                 if (APPV->preset_b50[i][0])
@@ -2678,7 +2651,7 @@ int RGE_Base_Game::SetupSound_41E070()
 #endif
     if (cfg != 0 && *(int*)(cfg + 0x8a8) != 0)
     {
-        s1 = (TScreen7B0*)(size_t)sub_5F8F60(0x7b0);
+        s1 = (TScreen7B0*)(size_t)new_5F8F60(0x7b0);
         if (s1 != 0)
         {
             ((TSoundMixer*)s1)->M_5200F0(
@@ -2691,7 +2664,7 @@ int RGE_Base_Game::SetupSound_41E070()
             {
                 g_664518 = (int)(size_t)s1;
                 int r = Regctx()->ReadInt_4BE080(
-                    1, (int)(size_t)g_str_sound_volume_64D844);
+                    1, g_str_sound_volume_64D844);
                 int v = -1;
                 if (r != -1)
                     v = -r;
@@ -2711,7 +2684,7 @@ int RGE_Base_Game::SetupSound_41E070()
             else
             {
                 sub_520120();
-                sub_5F90B0(s1);
+                free_5F90B0(s1);
                 this->soundSystem_80 = 0;
 #ifdef MATCHED_NATIVE
                 cv_s47_80 = 0;
@@ -2722,7 +2695,7 @@ int RGE_Base_Game::SetupSound_41E070()
     TSound_Driver* s2 = 0;
     if (cfg != 0 && *(int*)(cfg + 0x8a8) != 0)
     {
-        s2 = (TSound_Driver*)(size_t)sub_5F8F60(sizeof(TSound_Driver)); // 0x5C0 in the guest; host pointers widen it
+        s2 = (TSound_Driver*)(size_t)new_5F8F60(sizeof(TSound_Driver)); // 0x5C0 in the guest; host pointers widen it
         if (s2 != 0)
         {
             s2->Init_520CC0(
@@ -2753,9 +2726,9 @@ int RGE_Base_Game::SetupSound_41E070()
             if (s1 != 0)
                 v = *(int*)((char*)s1 + 0xc);
             s2->SetInt_520F50(v);
-            void* pn = ((S4BE010*)Regctx())->ReadString_4BE010(
-                0, (int)(size_t)g_str_cdpath_64D83C);
-            s2->CopyName_520ED0((char*)(size_t)pn);
+            char* pn = Regctx()->ReadString_4BE010(
+                0, g_str_cdpath_64D83C);
+            s2->CopyName_520ED0(pn);
             for (int i = 0; i < 5; i++)
             {
                 char* preset = (char*)this + 0xb50 + i * 0x104;
@@ -2821,7 +2794,7 @@ struct AppE2D0 {
     void* f80;                      // +0x80
     T498700* f84;                   // +0x84
     char pad88[0x1d4 - 0x88];
-    TRegApp* reg_1d4;               // +0x1D4
+    TRegistry* reg_1d4;               // +0x1D4
     char pad1d8[0x210 - 0x1d8];
     char dir_210[0x100];            // +0x210
 };
@@ -2834,7 +2807,7 @@ int RGE_Base_Game::SetupMusic_41E2D0()
     if (app->cfg_24->sound_8a4)
     {
         int vol = -5000;
-        int r = app->reg_1d4->M_4BE080(1, g_str_music_volume_64D85C);
+        int r = app->reg_1d4->ReadInt_4BE080(1, g_str_music_volume_64D85C);
         if (r != -1)
         {
             vol = -r;
@@ -2896,7 +2869,6 @@ void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2)
 {
     (void)p; (void)a1; (void)a2;
 }
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 // 0x41E4A0 (slot +0xAC) — seed the +0x78 short to 3, allocate the 3*4 integer
 // array through 0x5F8FF0, store it at +0x7C, zero each slot, then `new` three
@@ -2911,7 +2883,7 @@ int RGE_Base_Game::LoadShapes_41E4A0()
     // host pointer in a side variable and mirrors the same zero-fill plus three
     // 0x1C entries.
     *(short*)((char*)this + 0x78) = 3;
-    int* arr = (int*)sub_5F8FF0(3, 4);
+    int* arr = (int*)calloc_5F8FF0(3, 4);
     cv_e4a0_arr = arr;
     this->shapes_7C = 0;
     if (arr == 0)
@@ -2929,7 +2901,7 @@ int RGE_Base_Game::LoadShapes_41E4A0()
     return 1;
 #else
     *(short*)((char*)this + 0x78) = 3;
-    *(int*)&this->shapes_7C = (int)(size_t)sub_5F8FF0(3, 4);
+    *(int*)&this->shapes_7C = (int)(size_t)calloc_5F8FF0(3, 4);
     if (((int)this->shapes_7C) == 0)
         return 0;
     {
@@ -2993,7 +2965,7 @@ int RGE_Base_Game::LoadSounds_41E5D0()
 {
 #ifdef MATCHED_NATIVE
     this->soundCount_88 = 3;
-    int* arr = (int*)sub_5F8FF0(3, 4);
+    int* arr = (int*)calloc_5F8FF0(3, 4);
     cv_e5d0_arr = arr;
     this->sounds_8C = 0;
     if (arr == 0)
@@ -3020,7 +2992,7 @@ int RGE_Base_Game::LoadSounds_41E5D0()
     return 1;
 #else
     this->soundCount_88 = 3;
-    this->sounds_8C = (int)(size_t)sub_5F8FF0(3, 4);
+    this->sounds_8C = (int)(size_t)calloc_5F8FF0(3, 4);
     if (this->sounds_8C == 0)
         return 0;
     {
@@ -3146,7 +3118,7 @@ int RGE_Base_Game::SetupFonts_41E760()
     *(short*)((char*)this + 0x208) = 0x24;
     // calloc(count, sizeof entry): VC6 still pushes 0x24/0xC, but reading the
     // count field here is what makes the table stores below encode [off+base].
-    this->fonts_20C = (int)(size_t)sub_5F8FF0(*(short*)((char*)this + 0x208), sizeof(TFontEntry41E));
+    this->fonts_20C = (int)(size_t)calloc_5F8FF0(*(short*)((char*)this + 0x208), sizeof(TFontEntry41E));
     if (this->fonts_20C == 0)
         return 0;
     int dc = (((TDrawArea*)this->drawArea_6C))->GetDC_45FE50(g_str_basegame_setup_fonts_64D8C0);
@@ -3500,7 +3472,7 @@ int RGE_Base_Game::SetupMapSaveArea_422340()
         if (old != 0)
         {
             old->M_45FA20();
-            sub_5F90B0(old);
+            free_5F90B0(old);
         }
         *(int*)((char*)this + 0x10a0) = 0;
         return 0;
@@ -3518,17 +3490,6 @@ int RGE_Base_Game::SetupMapSaveArea_422340()
 // "DT2". After the date: `new` the 0x110 registry object (0x4BDE90), set DT2
 // = 1 unless it already reads 1, destroy (0x4BDF10) + free, return 0. Before
 // it: return 0 when DT2 already reads 1 (or the allocation fails: 1), else 1.
-#ifndef MATCHED_NATIVE
-struct TTm41F200 { int sec, min, hour, mday, mon, year, wday, yday, isdst; };
-extern int __cdecl sub_5FD839(TTm41F200* tm);   // mktime
-extern int __cdecl sub_5FD3A5(int* t);          // time
-class T41F200Reg {
-public:
-    char pad_00[0x110];
-    T41F200Reg(char* key);     // 0x4BDE90
-    ~T41F200Reg();             // 0x4BDF10
-};
-#endif
 MATCH_FUNC(0x41F200)
 int RGE_Base_Game::CheckExpiry_41F200()
 {
@@ -3538,15 +3499,15 @@ int RGE_Base_Game::CheckExpiry_41F200()
     int now;
     char name[8];
     char path[0x14];
-    TTm41F200 tm;
+    TTm tm;
     for (int i = 0; i < 9; i++)
         ((int*)&tm)[i] = 0;
     tm.mon = this->progInfo_24->month_880 - 1;
     tm.mday = this->progInfo_24->day_882;
     tm.year = this->progInfo_24->year_884;
-    int expiry = sub_5FD839(&tm);
-    sub_5FD3A5(&now);
-    sub_5FCB40(path, (this->progInfo_24->cmdline_418), 9);
+    int expiry = mktime_5FD839(&tm);
+    time_5FD3A5(&now);
+    strncpy_5FCB40(path, (this->progInfo_24->cmdline_418), 9);
     path[9] = 'X';
     path[10] = 0;
     name[0] = 'D';
@@ -3555,18 +3516,18 @@ int RGE_Base_Game::CheckExpiry_41F200()
     name[3] = 0;
     if (now > expiry)
     {
-        T41F200Reg* reg = new T41F200Reg(path);
+        TRegistry* reg = new TRegistry(path);
         if (reg == 0)
             return 0;
-        if (((S4BE080*)reg)->ReadInt_4BE080(0, (int)name) != 1)
-            ((S4BDF50*)reg)->WriteInt_4BDF50(0, (int)name, 1);
+        if (reg->ReadInt_4BE080(0, name) != 1)
+            reg->WriteInt_4BDF50(0, name, 1);
         delete reg;
         return 0;
     }
-    T41F200Reg* reg = new T41F200Reg(path);
+    TRegistry* reg = new TRegistry(path);
     if (reg == 0)
         return 1;
-    if (((S4BE080*)reg)->ReadInt_4BE080(0, (int)name) == 1)
+    if (reg->ReadInt_4BE080(0, name) == 1)
     {
         delete reg;
         return 0;
@@ -3602,7 +3563,7 @@ int RGE_Base_Game::M_41F3A0()
             cfg, (char*)(cfg + 0x7a));
         if (found != 0)
         {
-            if (M_422180((int)(size_t)g_str_lobby_64D8E8))
+            if (M_422180(g_str_lobby_64D8E8))
             {
                 SendMessageA((void*)found, 0x10, 0, 0);
                 if (*(int*)((char*)this + 0x38) != 0)
@@ -3639,7 +3600,6 @@ int RGE_Base_Game::M_41F3A0()
 // config +0x2FD (0x5FF460 _stricmp).
 #ifndef MATCHED_NATIVE
 class S42D580 { public: int M_42D580(int a1); };
-extern int __cdecl sub_5FF460(char* a1, char* a2);
 #endif
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
@@ -3668,8 +3628,8 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
     }
     if (g_66456C != 0)
         return 1;
-    char* root = (char*)(((S4BE010 *)this->registry_1D4))
-                     ->ReadString_4BE010(0, (int)(size_t)g_str_cdpath_64D83C);
+    char* root = this->registry_1D4
+                     ->ReadString_4BE010(0, g_str_cdpath_64D83C);
     if (root == 0)
         return 0;
     if (GetDriveTypeA(root) != 5)
@@ -3677,7 +3637,7 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
     if (!GetVolumeInformationA(root, volName, 0x100, &serial, &maxLen, &flags,
                                fsName, 0x100))
         return 0;
-    return sub_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
+    return strcmpi_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
 #endif
 }
 
@@ -3743,8 +3703,8 @@ int RGE_Base_Game::Setup_41BC80()
 #ifndef MATCHED_NATIVE
     MemStatApp ms;
     char buf[0x104];
-    sub_5FCA3B(timeGetTime());
-    switch (APPV->reg_1d4->M_4BE080(1, g_str_screen_size_64D67C))
+    srand_5FCA3B(timeGetTime());
+    switch (APPV->reg_1d4->ReadInt_4BE080(1, g_str_screen_size_64D67C))
     {
     case 0x280:
     case 0x320:
@@ -3760,14 +3720,14 @@ int RGE_Base_Game::Setup_41BC80()
         APPV->cfg_24->f8fc = 0x400;
         break;
     }
-    int speed = APPV->reg_1d4->M_4BE080(1, g_str_graphics_detail_level_64D664);
+    int speed = APPV->reg_1d4->ReadInt_4BE080(1, g_str_graphics_detail_level_64D664);
     if (speed != -1)
     {
         M_421F90(speed);
     }
     else
     {
-        int cpu = APPV->reg_1d4->M_4BE080(0, g_str_processor_speed_64D654);
+        int cpu = APPV->reg_1d4->ReadInt_4BE080(0, g_str_processor_speed_64D654);
         if (cpu == -1)
         {
             cpu = (int)CpuSpeed_4BD830();
@@ -3781,25 +3741,25 @@ int RGE_Base_Game::Setup_41BC80()
             M_421F90(3);
         APPV->reg_1d4->WriteInt_4BDF50(1, g_str_graphics_detail_level_64D664, APPV->cfg_24->w8f8);
     }
-    if (APPV->reg_1d4->M_4BE080(1, g_str_rollover_text_64D644) == 2)
+    if (APPV->reg_1d4->ReadInt_4BE080(1, g_str_rollover_text_64D644) == 2)
         APPV->fb48 = 0;
     else
         APPV->fb48 = 1;
-    int v = APPV->reg_1d4->M_4BE080(1, g_str_mouse_style_64D638);
+    int v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_mouse_style_64D638);
     if (v == 2)
         APPV->cfg_24->w8e0 = 2;
     else if (v == 1)
         APPV->cfg_24->w8e0 = 1;
-    v = APPV->reg_1d4->M_4BE080(1, g_str_game_speed_64D62C);
+    v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_game_speed_64D62C);
     if (v > 0 && v <= 0xa0)
         APPV->f108c = v * g_flt_0_1_61E0D4;
-    v = APPV->reg_1d4->M_4BE080(1, g_str_mp_game_speed_64D61C);
+    v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_mp_game_speed_64D61C);
     if (v > 0 && v <= 0x14)
         APPV->f9cc = v * g_flt_0_1_61E0D4;
-    v = APPV->reg_1d4->M_4BE080(1, g_str_difficulty_64D610);
+    v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_difficulty_64D610);
     if (v >= 1 && v <= 5)
         APPV->f1090 = v - 1;
-    v = APPV->reg_1d4->M_4BE080(1, g_str_scroll_speed_64D600);
+    v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_scroll_speed_64D600);
     if (v >= 10 && v <= 200)
     {
         APPV->cfg_24->f8cc = v;
@@ -3839,7 +3799,7 @@ int RGE_Base_Game::Setup_41BC80()
         APPV->field_60 = 4;
         return 0;
     }
-    if (!M_422180((int)(size_t)g_str_nodxcheck_64D5F4) && !sub_465270())
+    if (!M_422180("NODXCHECK") && !sub_465270())
     {
         APPV->field_60 = 0x14;
         return 0;
@@ -3902,10 +3862,10 @@ int RGE_Base_Game::Setup_41BC80()
     ++g_cvt_41bc80_hits;
 #endif
     // timeGetTime -> 0x5FCA3B seed
-    sub_5FCA3B(g_61c3c8());
+    srand_5FCA3B(g_61c3c8());
 
     // resolution selection from the registry "+0x???" key
-    int res = RegGet(1, (int)(size_t)g_str_screen_size_64D67C);
+    int res = RegGet(1, g_str_screen_size_64D67C);
     if (res == 0x280 || res == 0x320)
     {
         if (Cfg() != 0) { *(int*)(Cfg() + 0x8f4) = 0x320; *(int*)(Cfg() + 0x8fc) = 0x258; }
@@ -3920,7 +3880,7 @@ int RGE_Base_Game::Setup_41BC80()
     }
 
     // game speed option: "..." else default 0xD2, selected into three bands
-    int speed = RegGet(1, (int)(size_t)g_str_graphics_detail_level_64D664);
+    int speed = RegGet(1, g_str_graphics_detail_level_64D664);
     if (speed != -1)
     {
         g_65E3C0 = speed;
@@ -3934,29 +3894,29 @@ int RGE_Base_Game::Setup_41BC80()
     if (Cfg() != 0) *(short*)(Cfg() + 0x8f8) = (short)band;
 
     // difficulty flag -> config +0x8E0 word
-    int diff = RegGet(1, (int)(size_t)g_str_mouse_style_64D638);
+    int diff = RegGet(1, g_str_mouse_style_64D638);
     if (Cfg() != 0)
         *(short*)(Cfg() + 0x8e0) = (diff == 2) ? 2 : 1;
 
     // unit speed / game speed floats (registry reads, 0x61E0D4 scale)
-    int us = RegGet(1, (int)(size_t)g_str_game_speed_64D62C);
+    int us = RegGet(1, g_str_game_speed_64D62C);
     if (us > 0 && us <= 0xa0)
     {
         this->field_108C = (float)us * g_flt_0_1_61E0D4;
     }
-    int gs = RegGet(1, (int)(size_t)g_str_mp_game_speed_64D61C);
+    int gs = RegGet(1, g_str_mp_game_speed_64D61C);
     if (gs > 0 && gs <= 0x14)
     {
         this->field_9CC = (float)gs * g_flt_0_1_61E0D4;
     }
 
     // difficulty scale index 1..5 -> +0x1090 = value-1
-    int dscale = RegGet(1, (int)(size_t)g_str_difficulty_64D610);
+    int dscale = RegGet(1, g_str_difficulty_64D610);
     if (dscale >= 1 && dscale <= 5)
         this->field_1090 = dscale - 1;
 
     // scroll speed 10..200 -> config +0x8CC/+0x8D4
-    int scroll = RegGet(1, (int)(size_t)g_str_scroll_speed_64D600);
+    int scroll = RegGet(1, g_str_scroll_speed_64D600);
     if (scroll >= 0xa && scroll <= 0xc8 && Cfg() != 0)
     {
         *(int*)(Cfg() + 0x8cc) = scroll;
@@ -4091,7 +4051,7 @@ int RGE_Base_Game::Setup_41BC80()
 
     // 0x274 pregame object at +0x1B0 / g_664514 (matched 0x462B50 ctor)
     {
-        S462B50* obj = (S462B50*)(size_t)sub_5F8F60(0x274);
+        S462B50* obj = (S462B50*)(size_t)new_5F8F60(0x274);
         if (obj != 0)
         {
             obj->Init_462B50();
@@ -5146,7 +5106,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
                 if (v13 != 0 && *(int*)((char*)(size_t)v13 + 12) != 0)
                 {
                     if (*(void**)(o + 0x80) != 0)
-                        sub_5F8F60(32);
+                        new_5F8F60(32);
                     sub_461CE0(*(int*)g_str_aoe_d_bmp_64D8F0,
                                (int)(size_t)g_64D4EC);
                 }
@@ -5367,7 +5327,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 {
     ((Td41c330*)this)->Other_41c330();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -5446,8 +5406,6 @@ void RGE_Base_Game::M_41CF60()
 // the size 0x2BC when the text contains "B"/"b" else 0x190, set italic when it
 // contains "I"/"i", then run the 0x41EFE0 font setup with
 // (a1, firstfield, converted, size, a3, italic).
-extern int __cdecl sub_5FD067(char* a1);
-extern char* __cdecl sub_5FCC80(char* a1, char* a2);
 MATCH_FUNC(0x41EEE0)
 int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
 {
@@ -5458,12 +5416,12 @@ int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
     if (field1[0] == 0)
         return 0;
     GetString_41C920(a2 + 1, field2, 0xa);
-    int converted = (int)sub_5FD067(field2);
+    int converted = (int)atoi_5FD067(field2);
     GetString_41C920(a2 + 2, field3, 0xa);
-    int size = (sub_5FCC80(field3, g_str_b_64D8E4) != 0 ||
-                sub_5FCC80(field3, g_str_b_64D8E0) != 0) ? 0x2bc : 0x190;
-    int italic = (sub_5FCC80(field3, g_str_i_64D8DC) != 0 ||
-                  sub_5FCC80(field3, g_str_i_64D8D8) != 0) ? 1 : 0;
+    int size = (strstr_5FCC80(field3, g_str_b_64D8E4) != 0 ||
+                strstr_5FCC80(field3, g_str_b_64D8E0) != 0) ? 0x2bc : 0x190;
+    int italic = (strstr_5FCC80(field3, g_str_i_64D8DC) != 0 ||
+                  strstr_5FCC80(field3, g_str_i_64D8D8) != 0) ? 1 : 0;
     return CreateFontEx_41EFE0(a1, field1, converted, size, a3, italic);
 }
 
@@ -5491,7 +5449,6 @@ public:
     unsigned char lfPitchAndFamily; // +0x1B
     char lfFaceName[0x20];        // +0x1C
 };
-extern int __cdecl sub_5FD067(char* a1);
 extern int (__stdcall *g_61c1a4)(int a1, int a2, int a3);
 extern int (__stdcall *g_61c03c)(T41EFE0Font* a1);
 
@@ -5502,7 +5459,7 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     T41EFE0Font font;
     char buf[0x100];
     GetString_41C920(0x65, buf, 0x100);
-    unsigned char charset = (unsigned char)sub_5FD067(buf);
+    unsigned char charset = (unsigned char)atoi_5FD067(buf);
     memset(&font, 0, 0x3c);
     font.lfHeight = -g_61c1a4(a3, 0x60, 0x48);
     font.lfWidth = 0;

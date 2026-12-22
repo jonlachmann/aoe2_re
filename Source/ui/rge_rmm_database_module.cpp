@@ -1,13 +1,13 @@
 // RGE_RMM_Database_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt6237E0.hpp"
 #include "matched_mem.h"
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4C0AE0 — vtable-0x6237E0 text constructor: base grid init 0x4BF1C0(0,0,0),
 // +0x38 = 0, +0x3C = -1, +0x40 = 0, then four text files (fopen 0x5FCE01,
@@ -18,10 +18,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // The terrain-block loop goes through `pp`, a named field pointer first
 // referenced (= 0) before the a2 file: its symbol id (0x17) puts b->p first,
 // the original [p + off] SIB order (docs/matching.md, "SIB base/index order").
-extern void* __cdecl sub_5FCE01(char* name, char* mode);    // fopen
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);     // fscanf
-extern int __cdecl sub_5FCD00(void* f);                     // fclose
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 typedef int (__cdecl* Scan1_4C0AE0)(void* f, char* fmt, void* a);
 typedef int (__cdecl* Scan5_4C0AE0)(void* f, char* fmt, void*, void*, void*, void*, void*);
 typedef int (__cdecl* Scan9_4C0AE0)(void* f, char* fmt, void*, void*, void*, void*, void*,
@@ -47,19 +44,19 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
     world_38 = 0;
     map_type_3c = -1;
     player_count_40 = 0;
-    f = sub_5FCE01((char*)ADDR(a4), g_str_r_64D2B4);
+    f = fopen_5FCE01((char*)ADDR(a4), g_str_r_64D2B4);
     if (f)
     {
         ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_653AB8, &map_count_5718);
         if (map_count_5718 > 0)
         {
-            maps_571c = (S6237E0Map*)sub_5F8FF0(map_count_5718, 0x48);
+            maps_571c = (S6237E0Map*)calloc_5F8FF0(map_count_5718, 0x48);
             for (i = 0; i < map_count_5718; i++)
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, i + maps_571c);
         }
         else
             maps_571c = 0;
-        sub_5FCD00(f);
+        fclose_5FCD00(f);
     }
     else
     {
@@ -68,7 +65,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
     }
     if (map_count_5718 > 0)
     {
-        f = sub_5FCE01((char*)ADDR(a1), g_str_r_64D2B4);
+        f = fopen_5FCE01((char*)ADDR(a1), g_str_r_64D2B4);
         if (f)
         {
             ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n1);
@@ -80,7 +77,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                     &h->f_08, &h->f_0c, &h->b_10, &h->f_14, &h->b_18, &h->pct_1c);
                 if (h->n_24 > 0)
                 {
-                    h->p_28 = (S6237E0MapLand*)sub_5F8FF0(h->n_24, 0x2c);
+                    h->p_28 = (S6237E0MapLand*)calloc_5F8FF0(h->n_24, 0x2c);
                     for (int k = 0; k < h->n_24; k++)
                     {
                         S6237E0MapLand* l = h->p_28 + k;
@@ -98,10 +95,10 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                 else
                     h->p_28 = 0;
             }
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
         }
         S6237E0MapTerr** pp = 0;  // first reference here: SIB order (docs/matching.md)
-        f = sub_5FCE01((char*)ADDR(a2), g_str_r_64D2B4);
+        f = fopen_5FCE01((char*)ADDR(a2), g_str_r_64D2B4);
         if (f)
         {
             ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n2);
@@ -113,7 +110,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                 pp = &b->p;
                 if (b->n > 0)
                 {
-                    b->p = (S6237E0MapTerr*)sub_5F8FF0(b->n, 0x18);
+                    b->p = (S6237E0MapTerr*)calloc_5F8FF0(b->n, 0x18);
                     for (int k = 0; k < b->n; k++)
                     {
                         ((Scan5_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_653A68, &(*pp)[k].f_00, &(*pp)[k].f_04,
@@ -124,9 +121,9 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                 else
                     b->p = 0;
             }
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
         }
-        f = sub_5FCE01((char*)ADDR(a3), g_str_r_64D2B4);
+        f = fopen_5FCE01((char*)ADDR(a3), g_str_r_64D2B4);
         if (f)
         {
             ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n3);
@@ -137,7 +134,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                 ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, b);
                 if (b->n > 0)
                 {
-                    b->p = (S6237E0MapSpot*)sub_5F8FF0(b->n, 0x2c);
+                    b->p = (S6237E0MapSpot*)calloc_5F8FF0(b->n, 0x2c);
                     for (int k = 0; k < b->n; k++)
                     {
                         ((Scan12_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_d_d_d_d_653A78, &b->p[k].f_00, &b->p[k].f_04,
@@ -150,7 +147,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                 else
                     b->p = 0;
             }
-            sub_5FCD00(f);
+            fclose_5FCD00(f);
         }
         return this;
     }
@@ -165,7 +162,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::D_4C0F70(int flags)
 {
     (this)->Destroy_4C1160();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -194,7 +191,6 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::D_4C0F70(int flags)
 // hash (0xEB&3)<<14 = 0xC000), so it wins; it needs a temp id = 0/1 mod 4.
 // An allocation local for the record list leaves the temp ids unchanged.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 
 class B4C0F90 {
 public:
@@ -245,7 +241,7 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
     sub_4BE980(fd, &list_5718, 8);
     if (list_5718.n > 0)
     {
-        list_5718.p = (S4C0F90Rec*)sub_5F8FF0(list_5718.n, 0x48);
+        list_5718.p = (S4C0F90Rec*)calloc_5F8FF0(list_5718.n, 0x48);
         sub_4BE980(fd, list_5718.p, list_5718.n * 0x48);
         for (int i = 0; i < list_5718.n; i++)
         {
@@ -256,25 +252,25 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
             sub_4BE980(fd, h, 0x2c);
             if (h->n_24 > 0)
             {
-                h->p_28 = (S4C0F90Sub2c*)sub_5F8FF0(h->n_24, 0x2c);
+                h->p_28 = (S4C0F90Sub2c*)calloc_5F8FF0(h->n_24, 0x2c);
                 sub_4BE980(fd, h->p_28, h->n_24 * 0x2c);
             }
             sub_4BE980(fd, b1, 8);
             if (b1->n > 0)
             {
-                b1->p = (S4C0F90Sub18*)sub_5F8FF0(b1->n, 0x18);
+                b1->p = (S4C0F90Sub18*)calloc_5F8FF0(b1->n, 0x18);
                 sub_4BE980(fd, b1->p, b1->n * 0x18);
             }
             sub_4BE980(fd, b2, 8);
             if (b2->n > 0)
             {
-                b2->p = (S4C0F90Sub2c*)sub_5F8FF0(b2->n, 0x2c);
+                b2->p = (S4C0F90Sub2c*)calloc_5F8FF0(b2->n, 0x2c);
                 sub_4BE980(fd, b2->p, b2->n * 0x2c);
             }
             sub_4BE980(fd, b3, 8);
             if (b3->n > 0)
             {
-                b3->p = (S4C0F90Sub18*)sub_5F8FF0(b3->n, 0x18);
+                b3->p = (S4C0F90Sub18*)calloc_5F8FF0(b3->n, 0x18);
                 sub_4BE980(fd, b3->p, b3->n * 0x18);
             }
         }
@@ -304,15 +300,15 @@ void RGE_RMM_Database_Module::Destroy_4C1160()
     if (map_count_5718 > 0 && maps_571c) {
         for (int i = 0; i < map_count_5718; i++) {
             if (maps_571c[i].n_28 > 0)
-                sub_5F90B0(maps_571c[i].p_2c);
+                free_5F90B0(maps_571c[i].p_2c);
             if (maps_571c[i].n_30 > 0)
-                sub_5F90B0(maps_571c[i].p_34);
+                free_5F90B0(maps_571c[i].p_34);
             if (maps_571c[i].n_38 > 0)
-                sub_5F90B0(maps_571c[i].p_3c);
+                free_5F90B0(maps_571c[i].p_3c);
             if (maps_571c[i].n_40 > 0)
-                sub_5F90B0(maps_571c[i].p_44);
+                free_5F90B0(maps_571c[i].p_44);
         }
-        sub_5F90B0(maps_571c);
+        free_5F90B0(maps_571c);
         map_count_5718 = 0;
     }
     ((RGE_RANDOM_MAP_MODULE*)this)->D_4BF2A0();
@@ -443,7 +439,6 @@ struct T4C1560Rec {
     int y_18;                     // +0x18
 };
 extern int g_669558;
-extern int __cdecl sub_5FCA45();   // rand
 typedef void (__cdecl* Log4C1560_2)(int, char*);
 typedef void (__cdecl* Log4C1560_3)(int, char*, int);
 typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
@@ -458,7 +453,7 @@ extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 MATCH_FUNC(0x4C1560)
 void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
-    ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
+    ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", rand_5FCA45());
     float d = (right_14 - border * 2) / sqrt((double)count);
     if (count > 3 && count < 7)
         d *= 0.9f;
@@ -488,8 +483,8 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
             int bad;
             do {
                 do {
-                    x = sub_5FCA45() * (right_14 - border * 2) / 32767 + border;
-                    y = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
+                    x = rand_5FCA45() * (right_14 - border * 2) / 32767 + border;
+                    y = rand_5FCA45() * (h_18 - border * 2) / 32767 + border;
                 } while (x > x0 && x < x1 && y > y0 && y < y1);
                 bad = 0;
                 for (j = first; j < i; j++) {
@@ -525,8 +520,8 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
     case 0:
         ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point1) ");
         for (i = first; i < first + count; i++) {
-            land_44[i].x_08 = sub_5FCA45() * (right_14 - border * 2) / 32767 + border;
-            land_44[i].y_0c = sub_5FCA45() * (h_18 - border * 2) / 32767 + border;
+            land_44[i].x_08 = rand_5FCA45() * (right_14 - border * 2) / 32767 + border;
+            land_44[i].y_0c = rand_5FCA45() * (h_18 - border * 2) / 32767 + border;
         }
         break;
     }

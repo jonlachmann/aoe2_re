@@ -7,6 +7,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
@@ -52,7 +53,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 
 #include "game/S43F8C0.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x423A70 (C_cluster_423AC0.cpp) — 0x54C log/timer object ctor, called by 0x425750.
 #include "game/C_cluster_423AC0.hpp"
@@ -191,7 +191,7 @@ void S43F8C0::Clear_43F8C0()
 {
     if (data_08)
     {
-        sub_5F90B0(data_08);
+        free_5F90B0(data_08);
         data_08 = 0;
     }
     count_00 = 0;
@@ -241,7 +241,7 @@ int S43F8C0::Reserve_43F9F0(int n)
     {
         for (int i = 0; i < count_00; i++)
             p[i] = data_08[i];
-        sub_5F90B0(data_08);
+        free_5F90B0(data_08);
     }
     cap_04 = n;
     data_08 = p;

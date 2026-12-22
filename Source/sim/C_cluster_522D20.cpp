@@ -1,8 +1,6 @@
 #include "C_cluster_522D20.hpp"
+#include "crt/crt_callees.hpp"
 
-extern void* __cdecl sub_5F8F80(int size);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void __cdecl Free_5F90B0(void* p);
 
 // 0x522D20 — grow capacity when full, then record size, allocation and totals.
 MATCH_FUNC(0x522D20)
@@ -15,7 +13,7 @@ void C_cluster_522D20::Grow_522D20(int a1)
     field_8 = idx + 1;
     int size = field_28 * a1;
     sizes[idx] = a1;
-    field_0[idx] = (int)sub_5F8F80(size);
+    field_0[idx] = (int)malloc_5F8F80(size);
     field_34++;
     field_1c += a1;
     field_20 += a1;

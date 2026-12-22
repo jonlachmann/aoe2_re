@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
+#include "crt/crt_callees.hpp"
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
@@ -12,18 +13,13 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void* __cdecl sub_5F8F80(unsigned int size);
 extern void __cdecl sub_4BE980(int a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);
 extern void* __cdecl sub_4464E0(void* p);
 extern void __cdecl sub_446840(void* a1, int a2, int a3, int a4);
-extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
-extern void __cdecl sub_5FCD00(int a);
-extern void __cdecl sub_5FCC68(char* s);
+#include "ui/tu_4BE0F0.hpp"
 
 // 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
 // then the 0x428-byte header/palette and the rows when the size is positive.
@@ -207,7 +203,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
         mode_10 = 2;
     if (width_14 > 0 && height_18 > 0)
     {
-        buffer_00 = (int)sub_5F8FF0(
+        buffer_00 = (int)calloc_5F8FF0(
             ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428, 1);
         int sz = ((S4A9F20*)this)->RoundWidth_4A9F20() * height_18 + 0x428;
         sub_4BE980(a1, (void*)buffer_00, sz);
@@ -223,7 +219,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
     detail_0c = 0;
     if (a2 != 0 && buffer_00 != 0)
     {
-        detail_0c = (int)sub_5F8F80(0x18);
+        detail_0c = (int)malloc_5F8F80(0x18);
         if (detail_0c != 0)
         {
             char* b = (char*)buffer_00;
@@ -260,14 +256,14 @@ void C_cluster_4A9AE0::Destroy_4A9CA0()
         char* d = (char*)((void*)this->detail_0c);
         char* bits = *(char**)(d + 0x14);
         if (bits != 0 && *(int*)d != 0)
-            sub_5F90B0(bits);
-        sub_5F90B0(((void*)this->detail_0c));
+            free_5F90B0(bits);
+        free_5F90B0(((void*)this->detail_0c));
     }
     char* handle = ((char*)this->buffer_00);
     if (handle == 0)
         return;
     if (this->mode_10 == 2)
-        sub_5F90B0(handle);
+        free_5F90B0(handle);
     else
         FreeGlobal_446E70(handle);
 }
@@ -299,7 +295,7 @@ MATCH_FUNC(0x4A9D80)
 void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
 {
     char buf[0x104];
-    int v;
+    void* v;
     detail_0c = 0;
     mode_10 = 1;
     if (buffer_00 == 0)
@@ -308,9 +304,9 @@ void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
         {
             if (sub_4BE550(0x62696e61, a2, buf, &v))
             {
-                sub_5FCD00(v);
+                fclose_5FCD00(v);
                 buffer_00 = (int)sub_4464E0(buf);
-                sub_5FCC68(buf);
+                unlink_5FCC68(buf);
             }
         }
         if (buffer_00 == 0)
@@ -337,7 +333,7 @@ void C_cluster_4A9AE0::Load_4A9D80(int a1, int a2, int a3, int a4, int a5)
             sub_446840((void*)buffer_00, a4, a3, a5);
         if (a3 == 0)
             return;
-        detail_0c = (int)sub_5F8F80(0x18);
+        detail_0c = (int)malloc_5F8F80(0x18);
         if (detail_0c != 0)
         {
             char* r = (char*)buffer_00;

@@ -1,14 +1,13 @@
 #include "C_vt61ECBC.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "ui/C_pnl_edit.hpp"
 #include "ui/C_pnl_lst.hpp"
 
 extern int g_652304;
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 // 0x4477D0 — constructor of the "Address List Dialog": screen base 0x4B0F30,
@@ -20,13 +19,12 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/S4AGetBulk.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "ui/C_pnl_btn.hpp"
-class S4BE010;
-extern S4BE010* g_66451c;
+class TRegistry;
+#include "globals.hpp"
 extern char g_662be0[];
 extern char g_6522f0[];
 extern char g_6522dc[];
 extern char g_6522d4[];
-extern void* __cdecl sub_5F8F60(int size);
 typedef int(__cdecl* Fn4477D0Sprintf1)(char* dst, char* fmt, int a);
 typedef int(__cdecl* Fn4477D0Sprintf2)(char* dst, char* fmt, char* a, char* b);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
@@ -86,8 +84,8 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     target_820 = parent;
     int i;
     for (i = 0; i < 10; i++) {
-        buf_830[i] = (char*)sub_5F8F60(0xff);
-        buf_858[i] = (char*)sub_5F8F60(0xff);
+        buf_830[i] = (char*)new_5F8F60(0xff);
+        buf_858[i] = (char*)new_5F8F60(0xff);
     }
     if (!Text_4A4570(this, &f_808, 0x2671, 5, 5, 0x186, 0x1e, 1, 1, 0, 0))
         return;
@@ -116,13 +114,13 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     for (i = 9; i >= 0; i--, p--) {
         have_824[i] = 0;
         ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522f0, i);
-        if (!g_66451c->ReadString_4BE010(1, (int)key))
+        if (!g_registry_66451C->ReadString_4BE010(1, key))
             continue;
-        strcpy(*p, (char*)g_66451c->ReadString_4BE010(1, (int)key));
+        strcpy(*p, (char*)g_registry_66451C->ReadString_4BE010(1, key));
         ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522dc, i);
-        if (!g_66451c->ReadString_4BE010(1, (int)key))
+        if (!g_registry_66451C->ReadString_4BE010(1, key))
             continue;
-        strcpy(p[10], (char*)g_66451c->ReadString_4BE010(1, (int)key));
+        strcpy(p[10], (char*)g_registry_66451C->ReadString_4BE010(1, key));
         ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_6522d4, p[0], p[10]);
         list_814->AddLine_4BCF90((int)key, i, 0);
         have_824[i] = 1;
@@ -147,7 +145,7 @@ TRIBE_Dialog_Address_List* TRIBE_Dialog_Address_List::D_447BE0(int flags)
 {
     ((Td447c10*)this)->Other_447c10();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -190,9 +188,9 @@ C_vt61ECBC_447C10::~C_vt61ECBC_447C10()
 {
     for (int i = 0; i < 10; i++) {
         if (buf_830[i])
-            sub_5F90B0(buf_830[i]);
+            free_5F90B0(buf_830[i]);
         if (buf_858[i])
-            sub_5F90B0(buf_858[i]);
+            free_5F90B0(buf_858[i]);
     }
     Destroy_4A2120(&f_808);
     Destroy_4A2120(&f_80c);

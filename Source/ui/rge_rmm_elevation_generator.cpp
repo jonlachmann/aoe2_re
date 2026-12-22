@@ -6,6 +6,7 @@
 // RGE_RMM_Cliff_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "C_vt6236D0.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include <math.h>
 
@@ -14,10 +15,8 @@
 struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h); };
 #include "ui/RmMap_4C2790.hpp"
 
-extern int __cdecl sub_5FCA45();   // rand
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "types/ui/C_cluster_4C25F0.h"
 
@@ -110,7 +109,7 @@ RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::D_4C25F0(int flags)
 {
     ((C_cluster_4C25F0*)this)->Other_4c99c0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #pragma intrinsic(memcpy)
@@ -389,7 +388,7 @@ char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
             done = 0;
             int yy = y;
             unsigned char* cell = &pool_2c[yy][x];
-            if (*cell <= sub_5FCA45() * 100 / 32767)
+            if (*cell <= rand_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &tiles[yy][x];
                 int t2 = ((RmMap_4C2790*)this)->Check_4C2790((unsigned char)r.v[1], x, y,
@@ -401,22 +400,22 @@ char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
                     int rr;
                     if (x > 0 && t[-1].elevation == r.v[4])
                     {
-                        rr = sub_5FCA45() * 100 / 32767;
+                        rr = rand_5FCA45() * 100 / 32767;
                         Push_4BF700_alias(list, x - 1, y, 0, (float)rr + f);
                     }
                     if (x < wm1 && t[1].elevation == r.v[4])
                     {
-                        rr = sub_5FCA45() * 100 / 32767;
+                        rr = rand_5FCA45() * 100 / 32767;
                         Push_4BF700_alias(list, x + 1, y, 0, (float)rr + f);
                     }
                     if (y > 0 && (t - width)->elevation == r.v[4])
                     {
-                        rr = sub_5FCA45() * 100 / 32767;
+                        rr = rand_5FCA45() * 100 / 32767;
                         Push_4BF700_alias(list, x, y - 1, 0, (float)rr + f);
                     }
                     if (y < hm1 && t[width].elevation == r.v[4])
                     {
-                        rr = sub_5FCA45() * 100 / 32767;
+                        rr = rand_5FCA45() * 100 / 32767;
                         Push_4BF700_alias(list, x, y + 1, 0, (float)rr + f);
                     }
                     placed++;

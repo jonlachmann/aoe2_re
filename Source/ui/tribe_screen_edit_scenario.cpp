@@ -1,10 +1,10 @@
 // TRIBE_Screen_Edit_Scenario — panel_ez screen with vtable 0x626614 (87 slots). Deleting dtor
 // 0x51BE20 (slot 0) runs the dtor body 0x51BE40.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "C_vt626614.hpp"
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x51BB40 — ctor ("Scenario Editor Open", vtable 0x626614): screen base
 // 0x4B9B30, background "scr2"/0xC384; title, prompt, scenario list with its
@@ -114,7 +114,7 @@ TRIBE_Screen_Edit_Scenario* TRIBE_Screen_Edit_Scenario::D_51BE20(int flags)
 {
     ((Td51be40*)this)->Other_51be40();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -167,9 +167,6 @@ struct T51BEE0Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T51BEE0Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T51BEE0Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 MATCH_FUNC(0x51BEE0)
 void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
 {
@@ -179,16 +176,16 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
     ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
-    h = sub_5FEB15(buf, &fd);
+    h = findfirst_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
         {
             int len = strlen(fd.name) - 4;
-            sub_5FCB40(buf, fd.name, len);
+            strncpy_5FCB40(buf, fd.name, len);
             buf[len] = 0;
             list_7ec->AddLine_4BCF90((int)buf, 0, 0);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
 #endif
@@ -200,7 +197,6 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 (+0x1C name)
 #include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
-extern "C" int __cdecl sub_5FCC68(const char* path);              // _unlink
 typedef int (__cdecl *Sprintf3_51BFB0)(char* dst, const char* fmt, char* a, char* b);
 class T51BFB0Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
@@ -217,7 +213,7 @@ int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int
             if (!code) {
                 char* dir = g_game_6645c4->progInfo_24->dir_d44;
                 ((Sprintf3_51BFB0)sub_5FCE14)(text, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
-                sub_5FCC68(text);
+                unlink_5FCC68(text);
                 list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
                 if (!*(char*)list_7ec->GetCurLineValueThunk_4BCE80()) {
                     ok_btn_7f4->SetDisabled_4AF980(1);

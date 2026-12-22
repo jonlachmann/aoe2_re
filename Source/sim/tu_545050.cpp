@@ -1,4 +1,5 @@
 #include "C_vt6289FC.hpp"
+#include "crt/crt_callees.hpp"
 
 
 // 0x545050 — construct via helper then install vtable 0x6289FC.
@@ -16,14 +17,13 @@ C_vt6289FC* C_vt6289FC::Init_545050(int a1)
 }
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x545070)
 C_vt6289FC* C_vt6289FC::D_545070(int flags)
 {
     M_545090();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -213,7 +213,7 @@ int C_vt6289FC::Purge_546180()
                 prev->next_4 = next;
             if (p->obj_0)
                 p->obj_0->Delete(1);
-            sub_5F90B0(p);
+            free_5F90B0(p);
             p = next;
         } else {
             prev = p;

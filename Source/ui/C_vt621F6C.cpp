@@ -7,7 +7,6 @@
 #include "ui/S4ASetBulk.hpp"
 
 // 0x4A0250 — panel base deleting dtor: dtor 0x4A03B0, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A03B0 — panel base destructor body. Reinstall the 0x621F6C vtable word,
 // release mouse capture (0x4A1CD0), drop the panel from the panel system
@@ -16,7 +15,6 @@ extern void __cdecl sub_5F90B0(void* p);
 // the parent for a full redraw and free the name. No members with dtors, so
 // no EH frame; the raw vtable store keeps the native layout (see 0x4A2C00).
 #include "crt/win32_imports.hpp"
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
 // it is either end, relink its neighbours, clear the +0x3C owner slot when it
@@ -112,10 +110,7 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 #include "ui/T45F5C0Entry.hpp"
 
 extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
-extern int __cdecl sub_5FF460(char* a1, char* a2);
-extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
@@ -154,11 +149,6 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern int __cdecl sub_5FDFA4(int fh);
-extern void* __cdecl sub_5F8FF0(int n, int size);
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern int __cdecl sub_5FDA2B(int fh);
 
 #define RGB_4A23E0(r, g, b) \
     ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
@@ -166,7 +156,6 @@ extern int __cdecl sub_5FDA2B(int fh);
 
 // 0x4A33C0 — name setter at +0x100 (0x103-byte buffer terminated at +0x203)
 // and the +0x204 value; a null source clears the first byte.
-extern void __cdecl sub_5FCB40(void* dst, void* src, int n);
 
 // 0x4A3710 — record the two selector bytes and publish a counter from the
 // 0x61C040 allocator after notifying slot +0x10.

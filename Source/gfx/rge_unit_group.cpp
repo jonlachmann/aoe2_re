@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
 #include "C_cluster_46A700.hpp"
+#include "crt/crt_callees.hpp"
 
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -154,7 +155,6 @@ public:
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
 extern unsigned int g_620958[32];
 
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td46ab90 {
 public:
@@ -162,14 +162,12 @@ public:
 };
 
 class TUGOrder;
-extern int __cdecl rand_5FCA45();
 
 // --- 0x470DA0..0x4727D0: unit-group order helpers (batch 25) ---
 #include "gfx/C_cluster_465B10.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
-extern void* __cdecl sub_5F8F60(int n);
 
 struct TUGVec {
     float x, y, z;
@@ -534,7 +532,7 @@ struct TUGNodeNew_46FC10 {
         next_1c = (TUGNode*)this;
         prev_20 = (TUGNode*)this;
     }
-    static void* operator new(size_t size) { return sub_5F8F60((int)size); }
+    static void* operator new(size_t size) { return new_5F8F60((int)size); }
 };
 
 // 0x46ECF0 — vtable slot +0xA4: load the group from a save file. Versioned by
@@ -1163,7 +1161,7 @@ RGE_Unit_Group* RGE_Unit_Group::D_46AB70(int flags)
 {
     ((Td46ab90*)this)->Other_46ab90();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1206,34 +1204,34 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
             }
         }
         int* ids = g->ids_D8;
-        sub_5F90B0(ids);
+        free_5F90B0(ids);
         g->ids_D8 = 0;
     }
     if (g->recs_DC) {
-        sub_5F90B0(g->recs_DC);
+        free_5F90B0(g->recs_DC);
         g->recs_DC = 0;
     }
     g->count_D0 = 0;
     g->cap_D4 = 0;
     if (g->ids_E4) {
-        sub_5F90B0(g->ids_E4);
+        free_5F90B0(g->ids_E4);
         g->ids_E4 = 0;
     }
     g->count_E4 = 0;
     C_cluster_465B10* f = g->form_EC;
     if (f) {
         f->Clear_465B50();
-        sub_5F90B0(f);
+        free_5F90B0(f);
         g->form_EC = 0;
     }
     f = g->form_F0;
     if (f) {
         f->Clear_465B50();
-        sub_5F90B0(f);
+        free_5F90B0(f);
         g->form_F0 = 0;
     }
     if (g->arr_330) {
-        sub_5F90B0(g->arr_330);
+        free_5F90B0(g->arr_330);
         g->arr_330 = 0;
         g->count_334 = 0;
         g->cap_338 = 0;
@@ -1358,11 +1356,11 @@ MATCH_FUNC(0x46B1B0)
 int RGE_Unit_Group::SetIds_46B1B0(int* ids, int n)
 {
     if (ids_E4) {
-        sub_5F90B0(ids_E4);
+        free_5F90B0(ids_E4);
         ids_E4 = 0;
     }
     count_E4 = 0;
-    ids_E4 = (int*)sub_5F8F60(n * 4);
+    ids_E4 = (int*)new_5F8F60(n * 4);
     if (!ids_E4)
         return 0;
     memcpy(ids_E4, ids, n * 4);
@@ -2015,7 +2013,7 @@ void RGE_Unit_Group::M_46C980(int stance)
     if (count_D0 <= 0)
         return;
     if (!form_F0) {
-        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        C_cluster_465B10* mem = (C_cluster_465B10*)new_5F8F60(0x3c);
         form_F0 = mem ? mem->Init_465B10() : 0;
         if (!form_F0)
             return;
@@ -2063,16 +2061,16 @@ void RGE_Unit_Group::M_46C980(int stance)
         C_cluster_465B10* f = form_EC;
         if (f) {
             f->Clear_465B50();
-            sub_5F90B0(f);
+            free_5F90B0(f);
         }
         form_EC = form_F0;
-        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        C_cluster_465B10* mem = (C_cluster_465B10*)new_5F8F60(0x3c);
         form_F0 = mem ? mem->Init_465B10() : 0;
         if (!form_F0) {
             f = form_EC;
             if (f) {
                 f->Clear_465B50();
-                sub_5F90B0(f);
+                free_5F90B0(f);
             }
             form_EC = 0;
             return;
@@ -2903,7 +2901,7 @@ void RGE_Unit_Group::Load_46ECF0(int fd)
     int flag;
     sub_4BE980(fd, &flag, 4);
     if (flag == 1) {
-        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        C_cluster_465B10* mem = (C_cluster_465B10*)new_5F8F60(0x3c);
         form_EC = mem ? mem->Init_465B10() : 0;
         if (!form_EC)
             return;
@@ -2911,7 +2909,7 @@ void RGE_Unit_Group::Load_46ECF0(int fd)
     }
     sub_4BE980(fd, &flag, 4);
     if (flag == 1) {
-        C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+        C_cluster_465B10* mem = (C_cluster_465B10*)new_5F8F60(0x3c);
         form_F0 = mem ? mem->Init_465B10() : 0;
         if (!form_F0)
             return;
@@ -3000,7 +2998,7 @@ void RGE_Unit_Group::Load_46ECF0(int fd)
     if (g_6611fc >= 10.75f) {
         sub_4BE980(fd, &count_E4, 4);
         if (count_E4 > 0) {
-            ids_E4 = (int*)sub_5F8F60(count_E4 * 4);
+            ids_E4 = (int*)new_5F8F60(count_E4 * 4);
             if (!ids_E4)
                 count_E4 = 0;
             else
@@ -3228,7 +3226,7 @@ void RGE_Unit_Group::FireEvents_46FB80()
         event_count_394--;
         n->next_1c->prev_20 = n->prev_20;
         n->prev_20->next_1c = n->next_1c;
-        sub_5F90B0(n);
+        free_5F90B0(n);
         n = next;
     }
 }
@@ -3304,16 +3302,16 @@ void RGE_Unit_Group::SetFormation_46FDE0(TFormSaved* L)
     C_cluster_465B10* f = form_EC;
     if (f) {
         f->Clear_465B50();
-        sub_5F90B0(f);
+        free_5F90B0(f);
     }
     form_EC = form_F0;
-    C_cluster_465B10* mem = (C_cluster_465B10*)sub_5F8F60(0x3c);
+    C_cluster_465B10* mem = (C_cluster_465B10*)new_5F8F60(0x3c);
     form_F0 = mem ? mem->Init_465B10() : 0;
     if (!form_F0) {
         f = form_EC;
         if (f) {
             f->Clear_465B50();
-            sub_5F90B0(f);
+            free_5F90B0(f);
         }
         form_EC = 0;
         return;
@@ -4206,18 +4204,18 @@ int RGE_Unit_Group::Grow_472470(int n)
 {
     if (n <= 0 || cap_D4 >= n)
         return 0;
-    int* ids = (int*)sub_5F8F60(n * 4);
+    int* ids = (int*)new_5F8F60(n * 4);
     if (ids == 0)
         return 0;
     TUGRec* recs = new TUGRec[n];
     if (recs == 0) {
-        sub_5F90B0(ids);
+        free_5F90B0(ids);
         return 0;
     }
-    float* vals = (float*)sub_5F8F60(n * 4);
+    float* vals = (float*)new_5F8F60(n * 4);
     if (vals == 0) {
-        sub_5F90B0(ids);
-        sub_5F90B0(recs);
+        free_5F90B0(ids);
+        free_5F90B0(recs);
         return 0;
     }
     int i;
@@ -4238,9 +4236,9 @@ int RGE_Unit_Group::Grow_472470(int n)
             recs[i].c_24.Zero();
             vals[i] = 3.402823466e+38F;
         }
-        sub_5F90B0(ids_D8);
-        sub_5F90B0(recs_DC);
-        sub_5F90B0(vals_3A0);
+        free_5F90B0(ids_D8);
+        free_5F90B0(recs_DC);
+        free_5F90B0(vals_3A0);
     } else {
         for (i = 0; i < n; i++) {
             ids[i] = -1;
@@ -4267,7 +4265,7 @@ MATCH_FUNC(0x472700)
 int RGE_Unit_Group::Grow_472700(int n)
 {
     if (n > 0 && cap_338 < n) {
-        Vector3* p = (Vector3*)sub_5F8F60(n * 12);
+        Vector3* p = (Vector3*)new_5F8F60(n * 12);
         if (p != 0) {
             int i;
             Vector3* q = p;
@@ -4281,7 +4279,7 @@ int RGE_Unit_Group::Grow_472700(int n)
             if (arr_330 != 0) {
                 for (i = 0; i < count_334; i++)
                     p[i] = arr_330[i];
-                sub_5F90B0(arr_330);
+                free_5F90B0(arr_330);
             }
             arr_330 = p;
             cap_338 = n;
@@ -4300,7 +4298,7 @@ void RGE_Unit_Group::ClearList_4727D0()
     TUGNode* n = events_370.next_1c;
     while (n != &events_370) {
         TUGNode* next = n->next_1c;
-        sub_5F90B0(n);
+        free_5F90B0(n);
         n = next;
     }
     event_count_394 = 0;

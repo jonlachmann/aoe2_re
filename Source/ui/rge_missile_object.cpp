@@ -3,6 +3,7 @@
 // forwarders 0x487A30/0x487BD0/0x487C40 sit outside the native guard. Projectile
 // methods 0x487C50-0x488120 use the RGE_Missile_Object view below.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt621518.hpp"
 #include <string.h>
 
@@ -34,7 +35,6 @@ C_vt621518_4878C0::C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int
 #endif // MATCHED_NATIVE
 
 // 0x487950 — deleting dtor: dtor 0x4879E0, free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
 class Td4879e0 {
 public:
     void Other_4879e0();
@@ -44,7 +44,7 @@ RGE_Missile_Object* RGE_Missile_Object::D_487950(int flags)
 {
     ((Td4879e0*)this)->Other_4879e0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -225,8 +225,6 @@ struct T621518Hit { char pad[8]; RGE_Missile_Object* obj; };
 extern T621518Hit* g_66e380[];
 extern int g_66e3f4;
 extern float g_61C584;
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(int n, int size);
 void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
 
@@ -341,9 +339,9 @@ int RGE_Missile_Object::MakePrivateMaster_488030(RGE_Missile_Object* src)
         master_08->b13c = sm->b13c;
         master_08->w_130 = sm->w_130;
         if (master_08->list_12c)
-            sub_5F90B0(master_08->list_12c);
+            free_5F90B0(master_08->list_12c);
         if (master_08->count_128 > 0) {
-            master_08->list_12c = (int*)sub_5F8FF0(master_08->count_128, 4);
+            master_08->list_12c = (int*)calloc_5F8FF0(master_08->count_128, 4);
             memcpy(master_08->list_12c, sm->list_12c, master_08->count_128 * 4);
         }
     }

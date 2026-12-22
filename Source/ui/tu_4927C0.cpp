@@ -7,6 +7,7 @@
 // C_cluster_493710 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class + Pt2/Box
 
@@ -90,7 +91,6 @@ static inline float Angle_492F80(float dy, float dx)
 #include <string.h>
 #pragma intrinsic(memset)
 
-extern void __cdecl sub_5F90B0(void* p);                    // operator delete / free
 
 extern char g_66E840;                     // obmanager logging enabled
 extern float g_66E810;
@@ -221,7 +221,7 @@ public:
     int f_04;
     int f_08;
     TObVecP7C() : p_00(0), f_04(0), f_08(0) {}
-    ~TObVecP7C() { if (p_00) sub_5F90B0(p_00); }
+    ~TObVecP7C() { if (p_00) free_5F90B0(p_00); }
 };
 class TPtListArrC0 : public TPtList_4A6E60 {
 public:
@@ -1584,19 +1584,19 @@ void TObHelper::M_494570()
         Obs_496480* p = array_0c[i];
         if (p) {
             p->Dtor_492A30();
-            sub_5F90B0(p);
+            free_5F90B0(p);
         }
         i++;
     }
     field_04 = 0;
     count_08 = 0;
     if (array_0c)
-        sub_5F90B0(array_0c);
+        free_5F90B0(array_0c);
     array_0c = 0;
     if (field_ac)
-        sub_5F90B0(field_ac);
+        free_5F90B0(field_ac);
     if (field_98)
-        sub_5F90B0(field_98);
+        free_5F90B0(field_98);
     if (array_c0) {
         delete[] array_c0;
         array_c0 = 0;
@@ -1606,7 +1606,7 @@ void TObHelper::M_494570()
         array_c4 = 0;
     }
     if (field_94) {
-        sub_5F90B0(field_94);
+        free_5F90B0(field_94);
         field_94 = 0;
         byte_88 = 0;
         field_8c = 0;

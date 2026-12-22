@@ -1,6 +1,7 @@
 // TacticalAIGroup — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt629C38.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -58,7 +59,6 @@ C_vt629C38_56F9C0::C_vt629C38_56F9C0()
 #endif
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td56faf0 {
 public:
@@ -69,7 +69,7 @@ TacticalAIGroup* TacticalAIGroup::D_56FAD0(int flags)
 {
     ((Td56faf0*)this)->Other_56faf0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

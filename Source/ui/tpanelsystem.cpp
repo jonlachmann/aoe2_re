@@ -6,6 +6,7 @@
 // Panel system 0x66EA48 (vtable 0x621F64): constructor, list-head allocator,
 // palette cache. Class: ui/C_cluster_49F630.hpp.
 #include "C_cluster_49F630.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
@@ -28,21 +29,16 @@ extern char g_vt_621F64f;
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C378)(int a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
-extern void* __cdecl sub_5F8FF0(int a1, int a2);
-extern void __cdecl sub_5F90B0(void* p);
 #include "crt/win32_imports.hpp"
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern char* __cdecl sub_608887(char* s);
 extern void* __cdecl sub_4461F0(char* name, int id, int flag);
 
 // ---- from Source/ui/C_cluster_49F630.cpp
 #include "C_cluster_49F630.hpp"
 #pragma intrinsic(strcmp)
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 // Registered panel view for 0x49F7C0..0x4A0000 (vtable slots +0x08, +0xD0,
 // +0xE0, +0xE4; +0x40 help/tooltip owner, +0x74 flag). The folded accessors
@@ -247,9 +243,9 @@ void TPanelSystem::Destroy_49F570()
             n = n->next_8;
             if (n->prev_4->panel_0 != 0)
                 n->prev_4->panel_0->Vt_00(1);
-            sub_5F90B0(n->prev_4);
+            free_5F90B0(n->prev_4);
         }
-        sub_5F90B0(head_14);
+        free_5F90B0(head_14);
         head_14 = 0;
     }
     for (int i = 0; i < 10; i++) {
@@ -292,7 +288,7 @@ int TPanelSystem::AddPanel_49F650(T49F650Key* key, int a2, int a3)
     const char* name = (const char*)key->Get_4A2060();
     if (FindNode_49FA50(name) == 0)
     {
-        S49FA50Node* n = (S49FA50Node*)sub_5F8FF0(1, 0xC);
+        S49FA50Node* n = (S49FA50Node*)calloc_5F8FF0(1, 0xC);
         if (n == 0)
             return 0;
         n->panel_0 = key;
@@ -321,7 +317,7 @@ int TPanelSystem::UnlinkPanel_49F6E0(const char* name)
     count_18--;
     node->prev_4->next_8 = node->next_8;
     node->next_8->prev_4 = node->prev_4;
-    sub_5F90B0(node);
+    free_5F90B0(node);
     return 1;
 }
 
@@ -456,7 +452,7 @@ int TPanelSystem::DestroyPanel_49F960(const char* name)
     node->next_8->prev_4 = node->prev_4;
     if (node->panel_0)
         node->panel_0->Vt_00(1);
-    sub_5F90B0(node);
+    free_5F90B0(node);
     return 1;
 }
 
@@ -480,7 +476,7 @@ int TPanelSystem::HasPanel_49F9C0(T49F650Key* key)
 MATCH_FUNC(0x49F9F0)
 int TPanelSystem::AllocList_49F9F0()
 {
-    head_14 = (S49FA50Node*)sub_5F8FF0(1, 0xc);
+    head_14 = (S49FA50Node*)calloc_5F8FF0(1, 0xc);
     if (!head_14)
         return 0;
     head_14->panel_0 = 0;
@@ -542,11 +538,11 @@ int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
     char path[260];
     PaletteEntry entries[256];
     if (name != 0) {
-        if (sub_5FEE50(name, '.') == 0)
+        if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(path, g_str_s_pal_653518, name);
         else
             strcpy(path, name);
-        sub_608887(path);
+        strupr_608887(path);
     } else {
         path[0] = 0;
     }

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt621A28.cpp
 #include "ui/C_vt621A28.hpp"
+#include "crt/crt_callees.hpp"
 
 // Vtable view for the slot +0x284 call.
 class C_vt621A28_VT {
@@ -22,7 +23,6 @@ public:
 };
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621A28_Ctor_48C0B0.hpp"
@@ -59,7 +59,6 @@ public:
 // W4-03: cached `s = sprite_10`, an inline member RandFacing() on a sprite
 // view, explicit n local, `1 < facets`/`>= 2`: no change (19 lines).
 #ifndef MATCHED_NATIVE
-extern int __cdecl rand_5FCA45();
 static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 {
     int n = s->facets_60;
@@ -172,7 +171,6 @@ public:
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
 
@@ -322,7 +320,6 @@ extern int g_73e294;
 // 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
 // and the already-sufficient case, allocate n*0xC, zero every entry, copy the
 // live +0xDC entries, free the old array, then store the new pointer/capacity.
-extern void* __cdecl sub_5F8F60(int n);
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
@@ -738,7 +735,7 @@ RGE_Moving_Object* RGE_Moving_Object::D_48C090(int flags)
 {
     ((Td48c1f0*)this)->Other_48c1f0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1703,7 +1700,7 @@ MATCH_FUNC(0x48E4C0)
 void RGE_Action_Object::ClearWaypoints_48E4C0()
 {
     if (waypoints_D8) {
-        sub_5F90B0(waypoints_D8);
+        free_5F90B0(waypoints_D8);
         waypoints_D8 = 0;
     }
     waypointCount_DC = 0;
@@ -1715,7 +1712,7 @@ int RGE_Action_Object::GrowWaypoints_48E4F0(int n)
 {
     if (n <= 0 || (waypointCapacity_E0 >= n && waypointCapacity_E0 > 0))
         return 0;
-    int* p = (int*)sub_5F8F60(n * 0xC);
+    int* p = (int*)new_5F8F60(n * 0xC);
     if (!p)
         return 0;
     struct T48E4F0Rec { int a, b, c; };
@@ -1730,7 +1727,7 @@ int RGE_Action_Object::GrowWaypoints_48E4F0(int n)
     if (waypoints_D8) {
         for (int i = 0; i < waypointCount_DC; i++)
             ((Vector3*)p)[i] = waypoints_D8[i];
-        sub_5F90B0(waypoints_D8);
+        free_5F90B0(waypoints_D8);
     }
     waypoints_D8 = (Vector3*)p;
     waypointCapacity_E0 = n;

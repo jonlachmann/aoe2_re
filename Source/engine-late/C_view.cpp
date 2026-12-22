@@ -1,4 +1,5 @@
 #include "C_view.hpp"
+#include "crt/crt_callees.hpp"
 #include "ui/C_pnl_edit.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "gfx/TDrawArea.hpp"
@@ -7,7 +8,6 @@
 
 #include "crt/win32_imports.hpp"
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
-extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern struct ViewMousePtr* g_mouse_pointer_66db7c;
 
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
@@ -255,7 +255,6 @@ C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 // pools and the +0x36C table; reset the mouse pointer clip, 0x5DB200, and the
 // panel-base cleanup 0x4A03B0 (called explicitly, then again as the automatic
 // base dtor). Shadow classes give the automatic vptr store + EH frame.
-extern void __cdecl sub_5F90B0(void* p);
 #ifndef MATCHED_NATIVE
 extern int g_772238;
 extern unsigned char** g_771600;
@@ -303,7 +302,7 @@ RGE_View* RGE_View::Delete_5D2210(int flags)
 {
     ((C_view_Dtor_5D2230*)this)->~C_view_Dtor_5D2230();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -323,7 +322,7 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
     g_771600 = 0;
     Sub_5D2FB0();
     if (f340)
-        sub_5F90B0(f340);
+        free_5F90B0(f340);
     if (f18c)
         delete f18c;
     if (f190)
@@ -331,26 +330,26 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
     if (f194)
         delete f194;
     if (f198)
-        sub_5F90B0(f198);
+        free_5F90B0(f198);
     if (f19c)
-        sub_5F90B0(f19c);
+        free_5F90B0(f19c);
     if (f2dc)
-        sub_5F90B0(f2dc);
+        free_5F90B0(f2dc);
     if (f2f0)
-        sub_5F90B0(f2f0);
+        free_5F90B0(f2f0);
     if (f348)
         delete f348;
     if (f34c)
         delete f34c;
     for (int i = 0; i < 5; i++)
         if (hit_pool[i])
-            sub_5F90B0(hit_pool[i]);
+            free_5F90B0(hit_pool[i]);
     if (g_mouse_pointer_66db7c) {
         g_mouse_pointer_66db7c->SetHotRectOn_48A840(0);
         g_mouse_pointer_66db7c->SetHotRectActive_48A850(0);
     }
     if (f36c)
-        sub_5F90B0(f36c);
+        free_5F90B0(f36c);
     Sub_5DB200();
     Other_4A03B0();
 }
@@ -405,10 +404,6 @@ void RGE_View::Focus_5D2590(int on)
 // side bit cancelled by an adjacent corner bit is invalid (-1 at first, then
 // the index of the shape with those bits cleared).
 extern int __cdecl sub_5FDCD4(char* path, int flags);
-extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
-extern int __cdecl sub_5FDFA4(int fh);
-extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
-extern int __cdecl sub_5FDA2B(int fh);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5D25C0)
 void RGE_View::Sub_5D25C0()
@@ -421,12 +416,12 @@ void RGE_View::Sub_5D25C0()
     int k;
     fh = sub_5FDCD4("DATA\\TILEEDGE.DAT", 0x8000);
     if (fh != -1) {
-        sub_5FDFB5(fh, 0, 2);
-        len = sub_5FDFA4(fh);
+        lseek_5FDFB5(fh, 0, 2);
+        len = tell_5FDFA4(fh);
         spans = (ViewSpanSet**)calloc_5F8FF0(1, len);
-        sub_5FDFB5(fh, 0, 0);
-        sub_5FDADE(fh, spans, len);
-        sub_5FDA2B(fh);
+        lseek_5FDFB5(fh, 0, 0);
+        read_5FDADE(fh, spans, len);
+        close_5FDA2B(fh);
         base = (int)spans;
         for (i = 0; i < 17; i++)
             spans[i] = (ViewSpanSet*)((int)spans[i] + base);
@@ -442,12 +437,12 @@ void RGE_View::Sub_5D25C0()
     }
     fh = sub_5FDCD4("DATA\\BLKEDGE.DAT", 0x8000);
     if (fh != -1) {
-        sub_5FDFB5(fh, 0, 2);
-        len = sub_5FDFA4(fh);
+        lseek_5FDFB5(fh, 0, 2);
+        len = tell_5FDFA4(fh);
         blk_19c = (int**)calloc_5F8FF0(1, len);
-        sub_5FDFB5(fh, 0, 0);
-        sub_5FDADE(fh, blk_19c, len);
-        sub_5FDA2B(fh);
+        lseek_5FDFB5(fh, 0, 0);
+        read_5FDADE(fh, blk_19c, len);
+        close_5FDA2B(fh);
         base = (int)blk_19c;
         for (i = 0; i < 17; i++)
             blk_19c[i] = (int*)((int)blk_19c[i] + base);
@@ -746,46 +741,46 @@ void RGE_View::Free_5D2FB0()
     int i;
     for (i = 0; i < 9; i++)
         if (icm_378[i]) {
-            sub_5F90B0(icm_378[i]);
+            free_5F90B0(icm_378[i]);
             icm_378[i] = 0;
         }
     for (i = 0; i < 17; i++)
         if (templ_39c[i]) {
-            sub_5F90B0(templ_39c[i]);
+            free_5F90B0(templ_39c[i]);
             templ_39c[i] = 0;
         }
     for (i = 0; i < 17; i++)
         if (filter_3e0[i]) {
-            sub_5F90B0(filter_3e0[i]);
+            free_5F90B0(filter_3e0[i]);
             filter_3e0[i] = 0;
         }
     for (i = 0; i < 18; i++)
         if (light_468[i]) {
-            sub_5F90B0(light_468[i]);
+            free_5F90B0(light_468[i]);
             light_468[i] = 0;
         }
     for (i = 0; i < 40; i++)
         if (pattern_4b0[i]) {
-            sub_5F90B0(pattern_4b0[i]);
+            free_5F90B0(pattern_4b0[i]);
             pattern_4b0[i] = 0;
         }
     for (i = 0; i < 4; i++) {
         for (int j = 0; j < 31; j++)
             if (blends_550[i].tiles[j]) {
-                sub_5F90B0(blends_550[i].tiles[j]);
+                free_5F90B0(blends_550[i].tiles[j]);
                 blends_550[i].tiles[j] = 0;
                 blends_550[i].used[j] = 0;
             }
         if (blends_550[i].bits)
-            sub_5F90B0(blends_550[i].bits);
+            free_5F90B0(blends_550[i].bits);
         blends_550[i].bits = 0;
     }
     if (edge_mask_8a4) {
-        sub_5F90B0(edge_mask_8a4);
+        free_5F90B0(edge_mask_8a4);
         edge_mask_8a4 = 0;
     }
     if (edge_list_8a8) {
-        sub_5F90B0(edge_list_8a8);
+        free_5F90B0(edge_list_8a8);
         edge_list_8a8 = 0;
     }
     map->FreeShapes_483010();
@@ -795,7 +790,7 @@ void RGE_View::Free_5D2FB0()
     }
     for (i = 0; i < 17; i++)
         if (loq_424[i]) {
-            sub_5F90B0(loq_424[i]);
+            free_5F90B0(loq_424[i]);
             loq_424[i] = 0;
         }
 }
@@ -1625,8 +1620,6 @@ struct ViewScroll {               // 32 bytes, +0x2F0 table
     TRect src;                 // +0x00 source rect (clip-relative)
     TRect dst;                 // +0x10 destination (left/top used)
 };
-extern void* __cdecl calloc_5F8FF0(int n, int size);
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x5D42B0)
 void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
 {
@@ -1670,7 +1663,7 @@ void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
     }
     if (n > max_scrolls_2f8) {
         if (scrolls_2f0)
-            sub_5F90B0(scrolls_2f0);
+            free_5F90B0(scrolls_2f0);
         scrolls_2f0 = 0;
     }
     if (!scrolls_2f0) {
@@ -2903,7 +2896,6 @@ struct ViewOutline {              // outline view of a draw-list node
 
 // 0x5D8280 — rebuild the per-row pixel pointer table (+0x340, +0x344 rows)
 // for the clip rect of the draw area (+0x20).
-extern void* __cdecl sub_5F8F80(int size);
 MATCH_FUNC(0x5D8280)
 void RGE_View::Post_5D8280()
 {
@@ -2916,8 +2908,8 @@ void RGE_View::Post_5D8280()
         return;
     if (n != this->num_rows_344 || !this->rows_340) {
         if (this->rows_340)
-            sub_5F90B0(this->rows_340);
-        this->rows_340 = (unsigned char**)sub_5F8F80(n * 4);
+            free_5F90B0(this->rows_340);
+        this->rows_340 = (unsigned char**)malloc_5F8F80(n * 4);
         this->num_rows_344 = n;
     }
     for (int i = 0; i < n; i++)
@@ -4387,7 +4379,7 @@ void RGE_View::FreeAnims_5DB200()
     ViewAnimNode* p = anims_368;
     while (p) {
         ViewAnimNode* n = p->next;
-        sub_5F90B0(p);
+        free_5F90B0(p);
         p = n;
     }
     anims_368 = 0;

@@ -1,6 +1,7 @@
 // RGE_Action_Missile — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61CC40.hpp"
 #include "matched_mem.h"
 #include "app/C_vt61CE24.hpp"
@@ -8,7 +9,6 @@
 
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td406600 {
 public:
@@ -76,7 +76,7 @@ RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 {
     ((Td406600*)this)->Other_406600();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #ifndef MATCHED_NATIVE
@@ -148,7 +148,6 @@ void RGE_Action_Missile::M_406670(bool a1)
 // the shooter is class 0x36); the scatter is divided by the +0x164 count for
 // unit 0x210.
 #include <math.h>
-extern int __cdecl rand_5FCA45();
 struct M4066B0 {
     char pad_00[0x10];
     short field_10;               // +0x10

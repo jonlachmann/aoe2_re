@@ -1,4 +1,5 @@
 #include "C_vt624100.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -100,7 +101,6 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4d3e70 {
 public:
     void Other_4d3e70();
@@ -110,7 +110,7 @@ TRIBE_Screen_Aftermath* TRIBE_Screen_Aftermath::D_4D3E50(int flags)
 {
     ((Td4d3e70*)this)->Other_4d3e70();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

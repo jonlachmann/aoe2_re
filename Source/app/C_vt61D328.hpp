@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 
 #include "C_vt61D324.hpp"
 
@@ -55,7 +56,6 @@ public:
 // Load-ctor view of this module (0x40A5E0, defined in app/C_vt61D328.cpp):
 // match.py needs the address in the ctor's class name. Derived modules'
 // load ctors (sim 0x54FDB0) construct this base.
-extern void __cdecl sub_5F90B0(void* p);
 // AI module base (ctor 0x411450, dtor 0x4114F0).
 class B40A480 {
 public:
@@ -82,7 +82,7 @@ struct A40A5E0 {
     ~A40A5E0()
     {
         if (p_00) {
-            sub_5F90B0(p_00);
+            free_5F90B0(p_00);
             p_00 = 0;
         }
         a_04 = 0;

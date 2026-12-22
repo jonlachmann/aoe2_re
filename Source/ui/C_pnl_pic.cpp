@@ -1,4 +1,5 @@
 #include "C_pnl_pic.hpp"
+#include "crt/crt_callees.hpp"
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
@@ -8,7 +9,6 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // A valid shape (+0x14) sets +0x208/+0x20C. Otherwise the shape is deleted and
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
-extern char* __cdecl sub_5FCC80(char* s, char* sub);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 #include "ui/T4A5920Ctl.hpp"
@@ -17,20 +17,13 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_5F90B0(void* p);
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void* __cdecl sub_5F8F80(unsigned int size);
 extern void __cdecl sub_4BE980(int a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
-extern int __cdecl sub_5FCB40(void* dst, void* src, int n);
-extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern void __cdecl FreeGlobal_446E70(void* p);
 extern void* __cdecl sub_4464E0(void* p);
 extern void __cdecl sub_446840(void* a1, int a2, int a3, int a4);
-extern int __cdecl sub_4BE550(unsigned name, int a, char* out, int* v);
-extern void __cdecl sub_5FCD00(int a);
-extern void __cdecl sub_5FCC68(char* s);
+#include "ui/tu_4BE0F0.hpp"
 
 // 0x4A9D00 — save counterpart of 0x4A9B30: mode, width, height, sign word,
 // then the 0x428-byte header/palette and the rows when the size is positive.
@@ -86,17 +79,17 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
 {
     if (((int*)this)[a2 + 105])
     {
-        sub_5F90B0((void*)((int*)this)[a2 + 105]);
+        free_5F90B0((void*)((int*)this)[a2 + 105]);
         ((int*)this)[a2 + 105] = 0;
     }
     if (((int*)this)[a2 + 114])
     {
-        sub_5F90B0((void*)((int*)this)[a2 + 114]);
+        free_5F90B0((void*)((int*)this)[a2 + 114]);
         ((int*)this)[a2 + 114] = 0;
     }
     if (Source != 0 && *Source != 0)
     {
-        char* v4 = sub_5FEE50(Source, 10);
+        char* v4 = strchr_5FEE50(Source, 10);
         char* v5 = v4;
         __int16 v6;
         if (v4 != 0)
@@ -104,16 +97,16 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
         else
             v6 = (__int16)strlen(Source);
         size_t v7 = v6;
-        char* v8 = (char*)sub_5F8FF0(v6 + 1, 1);
+        char* v8 = (char*)calloc_5F8FF0(v6 + 1, 1);
         ((int*)this)[a2 + 105] = (int)v8;
         if (v8 != 0)
         {
-            sub_5FCB40(v8, Source, (int)v7);
+            strncpy_5FCB40(v8, Source, (int)v7);
             ((char*)((int*)this)[a2 + 105])[v7] = 0;
             if (v5 != 0)
             {
                 char* v9 = v5 + 1;
-                char* v10 = (char*)sub_5F8FF0(strlen(v9) + 1, 1);
+                char* v10 = (char*)calloc_5F8FF0(strlen(v9) + 1, 1);
                 ((int*)this)[a2 + 114] = (int)v10;
                 if (v10 != 0)
                     strcpy(v10, v9);

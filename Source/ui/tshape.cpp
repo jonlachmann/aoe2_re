@@ -3,11 +3,11 @@
 // the SLP pixel classifier 0x51ECE0, and draw 0x51EFF0. Moved out of
 // sim/free_sim.cpp; the 0x51EB90 frame rect moved in from ui/free_ui.cpp.
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x51EAE0 — dispose a 0x51Exx state object: conditional release of +0x0C,
 // a possible 0x4BE6D0 transfer, then per-index 0x51FA10 resets over +0x18 and
@@ -31,11 +31,6 @@ extern char s_655AC8[];
 extern char s_655AC4[];
 extern char __cdecl sub_4BEF00(char* path);
 extern int __cdecl sub_5FDCD4(char* path, int flags);     // _open
-extern int __cdecl sub_5FDFB5(int fd, int off, int whence); // _lseek
-extern int __cdecl sub_5FDFA4(int fd);                    // _tell
-extern void* __cdecl sub_5F8F80(int size);                // malloc
-extern int __cdecl sub_5FDADE(int fd, void* buf, int n);  // _read
-extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
 // 0x51E9E0 — shape constructor from an in-memory single-frame image: one
@@ -57,7 +52,7 @@ MATCH_FUNC(0x51E9E0)
 TShape* TShape::Build_51E9E0(TShapeSrc51E9E0* src)
 {
     int hdr = src->height_04 * 8 + 0x40;
-    char* buf = (char*)sub_5F8F80(src->data_size_10 + hdr);
+    char* buf = (char*)malloc_5F8F80(src->data_size_10 + hdr);
     rows_10 = (TShapeRow*)(buf + 0x20);
     slp_0c = buf;
     valid_14 = 1;
@@ -92,7 +87,7 @@ void TShape::Dtor_51EAE0()
     if (slp_0c)
     {
         if (malloced_00 == 1)
-            sub_5F90B0(slp_0c);
+            free_5F90B0(slp_0c);
         if (malloced_00 == 0)
             sub_4BE6D0((int)slp_0c, size_04);
     }
@@ -100,7 +95,7 @@ void TShape::Dtor_51EAE0()
     {
         for (int i = 0; i < count_18; i++)
             FreeCache_51FA10(i);
-        sub_5F90B0(frame_buf_08);
+        free_5F90B0(frame_buf_08);
     }
 }
 
@@ -409,14 +404,13 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
 
 // 0x51F360 — frame index's span cache record (+0x08 table, allocated and
 // cleared on first use; built by 0x51F3D0); 0 when out of range.
-extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
 MATCH_FUNC(0x51F360)
 void* TShape::Cache_51F360(int index)
 {
     if (index < 0 || index >= count_18)
         return 0;
     if (!frame_buf_08) {
-        frame_buf_08 = (TFrameCache51FA10**)sub_5F8F60(count_18 * 4);
+        frame_buf_08 = (TFrameCache51FA10**)new_5F8F60(count_18 * 4);
         for (int i = 0; i < count_18; i++)
             ((void**)frame_buf_08)[i] = 0;
     }
@@ -437,7 +431,6 @@ extern int g_7407bc;                  // run length
 extern TSpan51F* g_7407c0;            // pair list
 extern int g_7407c4;                  // pair count
 extern int g_7407c8;                  // pair capacity
-extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
 // The recorder entry points are TShape thiscall members that never use
 // `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 
@@ -463,7 +456,7 @@ char TShape::BuildCache_51F3D0(int index)
     if (((void**)frame_buf_08)[index])
         return 1;
     unsigned char* shp = (unsigned char*)slp_0c;
-    TCache51F* rec = (TCache51F*)sub_5F8F60(0x14);
+    TCache51F* rec = (TCache51F*)new_5F8F60(0x14);
     int width = rows_10[index].width_10;
     int rows = rows_10[index].height_14;
     ((void**)frame_buf_08)[index] = rec;
@@ -471,10 +464,10 @@ char TShape::BuildCache_51F3D0(int index)
     rec->rows_04 = rows;
     rec->count_08 = 0;
     int n = rows + 1;
-    int* rowbuf = (int*)sub_5F8F60(n * 4);
+    int* rowbuf = (int*)new_5F8F60(n * 4);
     rec->rows_0c = rowbuf;
     g_7407c8 = (width / 100 + 1) * rows * 4;
-    g_7407c0 = (TSpan51F*)sub_5F8F60(g_7407c8 * 8);
+    g_7407c0 = (TSpan51F*)new_5F8F60(g_7407c8 * 8);
     g_7407c4 = 0;
     g_7407b4 = 0;
     g_7407b8 = 0;
@@ -636,9 +629,9 @@ void TShape::AddSpan_51F910(int start, int end)
 {
     if (g_7407c4 >= g_7407c8) {
         int cap = g_7407c8 * 2;
-        TSpan51F* p = (TSpan51F*)sub_5F8F60(cap * 8);
+        TSpan51F* p = (TSpan51F*)new_5F8F60(cap * 8);
         memcpy(p, g_7407c0, g_7407c4 * 8);
-        sub_5F90B0(g_7407c0);
+        free_5F90B0(g_7407c0);
         g_7407c0 = p;
         g_7407c8 = cap;
     }
@@ -652,9 +645,9 @@ MATCH_FUNC(0x51F9B0)
 void TShape::TrimSpans_51F9B0()
 {
     if (g_7407c4 < g_7407c8) {
-        TSpan51F* p = (TSpan51F*)sub_5F8F60(g_7407c4 * 8);
+        TSpan51F* p = (TSpan51F*)new_5F8F60(g_7407c4 * 8);
         memcpy(p, g_7407c0, g_7407c4 * 8);
-        sub_5F90B0(g_7407c0);
+        free_5F90B0(g_7407c0);
         g_7407c0 = p;
         g_7407c8 = g_7407c4;
     }
@@ -674,9 +667,9 @@ char TShape::FreeCache_51FA10(int index)
     if (!frame_buf_08[index])
         return 0;
     if (frame_buf_08[index]->buf_0c)
-        sub_5F90B0(frame_buf_08[index]->buf_0c);
+        free_5F90B0(frame_buf_08[index]->buf_0c);
     if (frame_buf_08[index]->buf_10)
-        sub_5F90B0(frame_buf_08[index]->buf_10);
-    sub_5F90B0(frame_buf_08[index]);
+        free_5F90B0(frame_buf_08[index]->buf_10);
+    free_5F90B0(frame_buf_08[index]);
     return 1;
 }

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_scr_sed.cpp
 #include "C_scr_sed.hpp"
+#include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -25,8 +26,6 @@ class T516Entry { public: char Check_5BFC40(); };
 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 extern char g_662be0[];   // ""
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
-extern "C" void __cdecl sub_5F90B0(void* p);                // free
 extern "C" int __stdcall sub_4A2140(int id, char* buf, int len);  // display string fetch
 #ifndef MATCHED_NATIVE
 struct T5135Find {
@@ -35,9 +34,6 @@ struct T5135Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T5135Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T5135Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 #endif
 
 // World views used by the player/trigger helpers below (completing the
@@ -475,7 +471,6 @@ public:
 // map types, sizes, AI files (ai\*.ai), cinematics (*.avi), bitmaps, colours,
 // civilisations, numbers 1..256, ...; then select its default.
 #include "sim/C_cluster_58F260.hpp"
-extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char* b);
 #define SEDTECH ((C_cluster_58F260*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_1f4)
 // WIP: same size (3140 of 3143 B); 2 diffs, both tail-merge/rotation: (1) the
@@ -545,9 +540,7 @@ public:
 #define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 #include "globals.hpp"
-extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
 #ifndef MATCHED_NATIVE
-extern int __cdecl sub_5FCA45();                                  // rand
 #endif
 
 // 0x507160 — scenario editor screen destructor: drop the save/menu dialogs
@@ -1148,8 +1141,6 @@ public:
 // own +0xAD8 table for the empty name (as the original does).
 #include "ui/C_vt6234C8.hpp"
 struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
-extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
-                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
 #define PL515780 ((TSedPlayer*)p)
 #define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #define FILL515780()                                                        \
@@ -1362,11 +1353,7 @@ static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
 // listing every trigger and, for its chat / instruction effects, whether the
 // effect is valid, the player culture, the string table id / message and the
 // sound id / file. 0 without triggers or when the file can't be opened.
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                                 // fclose
 extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
-extern "C" char* __cdecl sub_5FED10(char* d, const char* s, unsigned n);       // strncat
-extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     // strrchr
 class T519B40Eff {
 public:
     int Get_48F970();
@@ -1394,7 +1381,6 @@ static inline T514World* W519B40() { return (T514World*)g_game_6645c4->world_41C
 #define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
 #undef TRIGS519B40
 
-extern void* __cdecl Open_5FCE01(const char* name, const char* mode);  // = sub_5FCE01 (second name keeps the arms apart)
 typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* name);
 typedef int (__cdecl *Sprintf51A120b)(char* dst, const char* fmt);
 typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
@@ -1413,8 +1399,6 @@ typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
 // callee-alias trick doesn't apply. (2) From the trigger loop's Get_5C06B0 call (orig +0x12CE) to the end
 // the scratch-register round-robin is one step off (orig eax/eax/ecx, ours
 // ecx/edx/ecx), source order of the trigger part otherwise verified.
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n);   // strncmp
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n);       // strncpy
 typedef int (__cdecl *Sprintf51A2E0)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Fprintf51A2E0a)(void* f, const char* fmt);
 typedef int (__cdecl *Fprintf51A2E0b)(void* f, const char* fmt, char* a);
@@ -1427,20 +1411,20 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
         for (j = 0, o = 0; j < len && o < 0x401; j++)                    \
         {                                                                \
             char* s = &buf[j];                                           \
-            if (sub_5FF7F0(s, "\n", 1))                                  \
+            if (strncmp_5FF7F0(s, "\n", 1))                                  \
             {                                                            \
-                sub_5FED10(out, s, 1);                                   \
+                strncat_5FED10(out, s, 1);                                   \
                 o++;                                                     \
             }                                                            \
-            if (!sub_5FF7F0(s, "\"", 1) && o < 0x400)                    \
+            if (!strncmp_5FF7F0(s, "\"", 1) && o < 0x400)                    \
             {                                                            \
-                sub_5FED10(out, "\"", 1);                                \
+                strncat_5FED10(out, "\"", 1);                                \
                 o++;                                                     \
             }                                                            \
-            if (!sub_5FF7F0(s, "\n", 1) && o < 0x3ff)                    \
+            if (!strncmp_5FF7F0(s, "\n", 1) && o < 0x3ff)                    \
             {                                                            \
-                sub_5FED10(out, "\\", 1);                                \
-                sub_5FED10(out, "n", 1);                                 \
+                strncat_5FED10(out, "\\", 1);                                \
+                strncat_5FED10(out, "n", 1);                                 \
                 o += 2;                                                  \
             }                                                            \
         }
@@ -2740,7 +2724,7 @@ TRIBE_Screen_Sed* TRIBE_Screen_Sed::D_5061F0(int flags)
 {
     ((Td507160*)this)->Other_507160();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -2994,7 +2978,7 @@ both_978:
         g_game_6645c4->GetString_41C920(0x29d4, name, 0x100);
         for (i = 1; i <= 0x100; i++) {
             num[0] = 0;
-            sub_6087FE(i, num, 10);
+            itoa_6087FE(i, num, 10);
             ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
             drop_down_panel_e90->AddText_4B2910(line, i);
         }
@@ -3004,7 +2988,7 @@ both_978:
         g_game_6645c4->GetString_41C920(0x2a15, name, 0x100);
         for (i = 0; i <= 0xff; i++) {
             num[0] = 0;
-            sub_6087FE(i, num, 10);
+            itoa_6087FE(i, num, 10);
             ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
             drop_down_panel_e98->AddText_4B2910(line, i);
         }
@@ -3170,7 +3154,7 @@ C_scr_sed_507160::~C_scr_sed_507160()
         Destroy_4A2120(&field_b14[i]);
     if (field_ad8)
     {
-        sub_5F90B0(field_ad8);
+        free_5F90B0(field_ad8);
         field_ad8 = 0;
     }
     if (field_b40)
@@ -3644,7 +3628,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
                 if (!buf[0])
                     v = -1;
                 else
-                    v = sub_5FD067(buf);
+                    v = atoi_5FD067(buf);
                 world_eb4->scn_6c->Set_4CF870(v, field_bf4);
                 M_50A190(0, 0);
                 panel_90c->SetActive_14(1);
@@ -4262,16 +4246,16 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
     SEDPL->SelectClear_4AD800();
     if (save)
     {
-        v = sub_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
         SCN5099A0->SetRes0_5C1550(old, v);
         PL5099A0->attrs[0] = (float)v;
-        v = sub_5FD067(SEDCTL(field_a54[1])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(field_a54[1])->Get_4B32E0());
         SCN5099A0->SetRes1_5C1530(old, v);
         PL5099A0->attrs[1] = (float)v;
-        v = sub_5FD067(SEDCTL(field_a54[2])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(field_a54[2])->Get_4B32E0());
         SCN5099A0->SetRes2_5C1570(old, v);
         PL5099A0->attrs[2] = (float)v;
-        v = sub_5FD067(SEDCTL(field_a54[3])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(field_a54[3])->Get_4B32E0());
         SCN5099A0->SetRes3_5C1510(old, v);
         PL5099A0->attrs[3] = (float)v;
         SCN5099A0->SetName_4CE5B0(old, SEDCTL(panel_a74)->Get_4B32E0());
@@ -4280,7 +4264,7 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
         if (!buf[0])
             n = -1;
         else
-            n = sub_5FD067(buf);
+            n = atoi_5FD067(buf);
         SCN5099A0->SetVal_4CE5F0(old, n);
         SCN5099A0->SetCiv_4CE550(old, ((TDropDownPanel*)drop_down_panel_a84[0])->M_4B2710());
         SCN5099A0->SetColor_4CE570(old, ((TDropDownPanel*)drop_down_panel_a84[1])->M_4B2710() + 1);
@@ -4400,7 +4384,7 @@ void TRIBE_Screen_Sed::M_509F70(int player)
     list_ad0->Clear_4BD5E0();
     if (rec_table_ad8)
     {
-        sub_5F90B0(rec_table_ad8);
+        free_5F90B0(rec_table_ad8);
         rec_table_ad8 = 0;
     }
     if (np)
@@ -4454,14 +4438,14 @@ void TRIBE_Screen_Sed::M_50A060(short sel)
                     if (u->master_18->foundation_a_60 == 1)
                     {
                         n = (*masterp)->border_terrain_b_5E;
-                        v = sub_5FCA45() * n / 0x7fff;
+                        v = rand_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
                     else
                     {
                         n = (*masterp)->foundation_a_60;
-                        v = sub_5FCA45() * n / 0x7fff;
+                        v = rand_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
@@ -4945,7 +4929,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 strcpy(buf, SEDCTL(panel_bf0)->Get_4B32E0());
                 if (buf[0])
                 {
-                    v = sub_5FD067(buf);
+                    v = atoi_5FD067(buf);
                     world_eb4->scn_6c->Set_4CF870(v, field_bf4);
                     SEDCTL(panel_bc0)->Set_4B3160(world_eb4->scn_6c->Text_4CFA00(field_bf4));
                 }
@@ -4959,7 +4943,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             if (buf[0] == 0)
                 v = -1;
             else
-                v = sub_5FD067(buf);
+                v = atoi_5FD067(buf);
             world_eb4->scn_6c->Set_4CF870(v, field_bf4);
             for (i = 0; i < 5; i++)
                 if (who == field_bc4[i])
@@ -5033,7 +5017,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 {
                     saved = SEDGAME->seed_48;
                     if (gen_mode_8dc == 3)
-                        SEDGAME->seed_48 = sub_5FD067(SEDCTL(panel_980)->Get_4B32E0());
+                        SEDGAME->seed_48 = atoi_5FD067(SEDCTL(panel_980)->Get_4B32E0());
                     else
                         SEDGAME->seed_48 = -1;
                     for (i = 0; i < 9; i++)
@@ -5043,9 +5027,9 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                     world_eb4->map_34->Gen_2c(cells, cells, SEDCTL(drop_down_panel_978)->GetSelectedText_4B2A50(), seed + 1);
                     g_664544 = 0;
                     SEDGAME->seed_48 = saved;
-                    sub_6087FE(SEDGAME->seed_50, buf, 10);
+                    itoa_6087FE(SEDGAME->seed_50, buf, 10);
                     SEDCTL(panel_988)->SetText_FC(buf, 0);
-                    sub_5FCA45();
+                    rand_5FCA45();
                 }
                 half = cells / 2;
                 fhalf = (float)half;
@@ -5254,11 +5238,11 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             if (text[0])
             {
                 name[0] = 0;
-                sub_5FCB40(name, SEDCTL(panel_a74)->Get_4B32E0(), 0x400);
+                strncpy_5FCB40(name, SEDCTL(panel_a74)->Get_4B32E0(), 0x400);
                 world_eb4->scn_6c->SetName_4CE5B0(p, name);
-                world_eb4->scn_6c->SetVal_4CE5F0(p, sub_5FD067(text));
+                world_eb4->scn_6c->SetVal_4CE5F0(p, atoi_5FD067(text));
                 cur[0] = 0;
-                sub_5FCB40(cur, world_eb4->scn_6c->Name_4CED60(p), 0x400);
+                strncpy_5FCB40(cur, world_eb4->scn_6c->Name_4CED60(p), 0x400);
                 if (strcmp(cur, ""))
                     SEDCTL(panel_a74)->Set_4B3160(cur);
             }
@@ -5364,7 +5348,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                         {
                             ((TSedB24V*)field_b24)->Add_ec(obj);
                             ((TSedPlV*)SEDPL)->Place_114(obj, 0, 0, 0);
-                            sub_5F90B0(obj);
+                            free_5F90B0(obj);
                             M_515120();
                         }
                     }
@@ -6110,7 +6094,7 @@ void TRIBE_Screen_Sed::SaveVictory_50D710()
         world_eb4->scn_6c->SetFlag_5C1590(1);
     else
         world_eb4->scn_6c->SetFlag_5C1590(0);
-    int n = sub_5FD067(SEDCTL(panel_b80)->Get_4B32E0());
+    int n = atoi_5FD067(SEDCTL(panel_b80)->Get_4B32E0());
     if (button_b4c->GetState_4AF9F0())
     {
         if (n < 1)
@@ -6121,7 +6105,7 @@ void TRIBE_Screen_Sed::SaveVictory_50D710()
     }
     else
         world_eb4->scn_6c->SetVal_5C15F0(0);
-    n = sub_5FD067(SEDCTL(panel_b84)->Get_4B32E0());
+    n = atoi_5FD067(SEDCTL(panel_b84)->Get_4B32E0());
     if (button_b50->GetState_4AF9F0())
         world_eb4->scn_6c->SetVal_5C15D0(n);
     else
@@ -6183,7 +6167,7 @@ void TRIBE_Screen_Sed::LoadVictory_50D960()
     if (v)
     {
         button_b4c->SetState_F4(1);
-        sub_6087FE(v, buf, 10);
+        itoa_6087FE(v, buf, 10);
         SEDCTL(panel_b80)->Set_4B3160(buf);
     }
     else
@@ -6195,7 +6179,7 @@ void TRIBE_Screen_Sed::LoadVictory_50D960()
     if (v)
     {
         button_b50->SetState_F4(1);
-        sub_6087FE(v, buf, 10);
+        itoa_6087FE(v, buf, 10);
         SEDCTL(panel_b84)->Set_4B3160(buf);
     }
     else
@@ -7856,7 +7840,7 @@ int TRIBE_Screen_Sed::FillFiles_5135E0(TDropDownPanel* list, const char* dir,
     if (none2)
         list->AddString_4B2940(0x277b, -1);
     sub_5FCE14(spec, "%s*%s", dir, ext);
-    long h = sub_5FEB15(spec, &fd);
+    long h = findfirst_5FEB15(spec, &fd);
     extLen = strlen(ext);
     if (h != -1)
     {
@@ -7868,10 +7852,10 @@ int TRIBE_Screen_Sed::FillFiles_5135E0(TDropDownPanel* list, const char* dir,
                 len = strlen(fd.name);
             else
                 len = strlen(fd.name) - extLen;
-            sub_5FCB40(name, fd.name, len);
+            strncpy_5FCB40(name, fd.name, len);
             name[len] = 0;
             list->AddText_4B2910(name, count);
-        } while (sub_5FEBDF(h, &fd) != -1);
+        } while (findnext_5FEBDF(h, &fd) != -1);
     }
     return count;
 #else
@@ -8833,25 +8817,25 @@ int TRIBE_Screen_Sed::M_5152D0()
         return 0;
     if (rec_table_ad8)
     {
-        sub_5F90B0(rec_table_ad8);
+        free_5F90B0(rec_table_ad8);
         rec_table_ad8 = 0;
     }
     rec_count_b44 = (short)(M_5154F0((TSedPlayer*)p, rec_filter_8f0) + 1);
     rec_table_ad8 = 0;
-    rec_table_ad8 = (TSedRec*)sub_5F8FF0(rec_count_b44, 0x66);
+    rec_table_ad8 = (TSedRec*)calloc_5F8FF0(rec_count_b44, 0x66);
     if (rec_table_ad8 == 0)
         return 0;
     rec_table_ad8[0].id_64 = -1;
     M_506270(rec_table_ad8[0].name, 0x2775, 0x14);
     if (!M_515780(rec_table_ad8, rec_count_b44, p, rec_filter_8f0))
         return 0;
-    rows = (char**)sub_5F8FF0(rec_count_b44, 4);
+    rows = (char**)calloc_5F8FF0(rec_count_b44, 4);
     if (rows == 0)
         return 0;
     sel = 0;
     for (i = 0; i < rec_count_b44; i++)
     {
-        rows[i] = (char*)sub_5F8FF0(0x64, 1);
+        rows[i] = (char*)calloc_5F8FF0(0x64, 1);
         if (rows[i] == 0)
             goto done;
         strcpy(rows[i], rec_table_ad8[i].name);
@@ -8864,9 +8848,9 @@ done:
     for (i = 0; i < rec_count_b44; i++)
     {
         if (rows[i])
-            sub_5F90B0(rows[i]);
+            free_5F90B0(rows[i]);
     }
-    sub_5F90B0(rows);
+    free_5F90B0(rows);
     return 1;
 #else
     return 0;
@@ -9051,7 +9035,7 @@ int TRIBE_Screen_Sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mod
             break;
         }
     }
-    sub_5FF9BF(recs, max, 0x66, TRIBE_Dialog_Object_List::Cmp_4BDDB0);
+    qsort_5FF9BF(recs, max, 0x66, TRIBE_Dialog_Object_List::Cmp_4BDDB0);
     return 1;
 }
 #pragma function(strcpy)
@@ -9370,7 +9354,7 @@ int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
     SEDCTL(panel_da0)->Set_4B3160(g_662be0);
     if (num >= 0)
     {
-        sub_6087FE(num, buf, 10);
+        itoa_6087FE(num, buf, 10);
         SEDCTL(panel_da0)->Set_4B3160(buf);
     }
     SEDCTL(panel_dc4)->Set_4B3160(" ");
@@ -9378,7 +9362,7 @@ int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
     int v = tr->Get_47D9F0();
     if (v >= 0)
     {
-        sub_6087FE(v, buf, 10);
+        itoa_6087FE(v, buf, 10);
         SEDCTL(panel_dc4)->Set_4B3160(buf);
     }
     if (tr->State_5BFBC0() == 1)
@@ -9639,7 +9623,7 @@ void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
                 panel_e2c->SetFocus_D0(1);
                 SEDCTL(panel_e2c)->Set_4B3160(g_662be0);
                 if (val >= 0) {
-                    sub_6087FE(val, buf, 10);
+                    itoa_6087FE(val, buf, 10);
                     SEDCTL(panel_e2c)->Set_4B3160(buf);
                 }
             }
@@ -9698,7 +9682,7 @@ void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
             panel_dec->SetFocus_D0(1);
             SEDCTL(panel_dec)->Set_4B3160(g_662be0);
             if (val >= 0) {
-                sub_6087FE(val, buf, 10);
+                itoa_6087FE(val, buf, 10);
                 SEDCTL(panel_dec)->Set_4B3160(buf);
             }
             break;
@@ -9823,7 +9807,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
             panel_e2c->SetFocus_D0(1);
             SEDCTL(panel_e2c)->Set_4B3160(g_662be0);
             if (val >= 0) {
-                sub_6087FE(val, buf, 10);
+                itoa_6087FE(val, buf, 10);
                 SEDCTL(panel_e2c)->Set_4B3160(buf);
             }
             break;
@@ -9851,7 +9835,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
             panel_e34->SetActive_14(1);
             panel_e34->SetFocus_D0(1);
             if (val >= 0) {
-                sub_6087FE(val, buf, 10);
+                itoa_6087FE(val, buf, 10);
                 SEDCTL(panel_e34)->Set_4B3160(buf);
             } else {
                 SEDCTL(panel_e34)->Set_4B3160("0");
@@ -9990,7 +9974,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
             }
             if (e->Text_5BEBB0(&text, &num) == 1) {
                 if (num >= 0 && g_game_6645c4->Get9B4_421850() == 1) {
-                    sub_6087FE(num, buf, 10);
+                    itoa_6087FE(num, buf, 10);
                     SEDCTL(panel_e80)->Set_4B3160(buf);
                 }
                 if (text)
@@ -10010,7 +9994,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
             if (e->Sound_5BEBE0(&snd, &snum) == 1) {
                 if (snum >= 0) {
                     if (g_game_6645c4->Get9B4_421850() == 1) {
-                        sub_6087FE(snum, buf, 10);
+                        itoa_6087FE(snum, buf, 10);
                         SEDCTL(panel_e70)->Set_4B3160(buf);
                     }
                     drop_down_panel_e64->SelectByValue_4B2810(0);
@@ -10025,11 +10009,11 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
             panel_dec->SetFocus_D0(1);
             SEDCTL(panel_dec)->Set_4B3160(g_662be0);
             if (type == 0x14 && val < 0) {
-                sub_6087FE(10, buf, 10);
+                itoa_6087FE(10, buf, 10);
                 SEDCTL(panel_dec)->Set_4B3160(buf);
             }
             if (val >= 0) {
-                sub_6087FE(val, buf, 10);
+                itoa_6087FE(val, buf, 10);
                 SEDCTL(panel_dec)->Set_4B3160(buf);
             }
             break;
@@ -10123,7 +10107,7 @@ int TRIBE_Screen_Sed::M_518110()
     T518110Trig* t = ((T518110Trigs*)W518110()->trig_298)->Add_5C05B0();
     int n = W518110()->trig_298->Count_5C05A0() - 1;
     Hook_4A2140(0x29ef, fmt, 0x80);
-    sub_6087FE(n, num, 10);
+    itoa_6087FE(n, num, 10);
     ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
     t->SetName_5BFAF0(name);
     return n;
@@ -10189,7 +10173,7 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
             if (c)
             {
                 Hook_4A2140(0x29f4, fmt, 0x80);
-                sub_6087FE(id, num, 10);
+                itoa_6087FE(id, num, 10);
                 ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
                 L5181C0->Add_4BCF90(name, id, 0);
                 if (c->Valid_5BDC20(W518110(), 0, 0, 0) == 1)
@@ -10210,7 +10194,7 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
             if (e)
             {
                 Hook_4A2140(0x29f5, fmt, 0x80);
-                sub_6087FE(id, num, 10);
+                itoa_6087FE(id, num, 10);
                 ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
                 L5181C0->Add_4BCF90(name, id, 0);
                 if (e->Valid_5BEC70(W518110(), 0, 0, 0, 0, 0) == 1)
@@ -10365,9 +10349,9 @@ int TRIBE_Screen_Sed::M_518850(int t)
     T518110Trig* tr = ((T518110Trigs*)W518110()->trig_298)->Get_5C06B0(t);
     if (!tr)
         return 0;
-    tr->SetText_5BFB30(SEDCTL(panel_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(panel_da0)->Get_4B32E0()));
+    tr->SetText_5BFB30(SEDCTL(panel_d98)->Get_4B32E0(), atoi_5FD067(SEDCTL(panel_da0)->Get_4B32E0()));
     tr->SetName_5BFAF0(SEDCTL(panel_da8)->Get_4B32E0());
-    tr->SetInt_5BFB20(sub_5FD067(SEDCTL(panel_dc4)->Get_4B32E0()));
+    tr->SetInt_5BFB20(atoi_5FD067(SEDCTL(panel_dc4)->Get_4B32E0()));
     if (!SEDCTL(field_db0[0])->Get_4AF9F0())
         tr->SetState_5BFB50(0);
     else
@@ -10419,7 +10403,7 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
             {
                 buf[0] = 0;
                 strcpy(buf, SEDCTL(panel_e2c)->Get_4B32E0());
-                c->Set_5BDBF0(0, sub_5FD067(buf));
+                c->Set_5BDBF0(0, atoi_5FD067(buf));
             }
             break;
         case 1:
@@ -10443,7 +10427,7 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
         case 7:
             buf[0] = 0;
             strcpy(buf, SEDCTL(panel_dec)->Get_4B32E0());
-            c->Set_5BDBF0(7, sub_5FD067(SEDCTL(panel_dec)->Get_4B32E0()));
+            c->Set_5BDBF0(7, atoi_5FD067(SEDCTL(panel_dec)->Get_4B32E0()));
             break;
         case 8:
             c->Set_5BDBF0(8, SEDCTL(drop_down_panel_e5c)->M_4B2AB0(SEDCTL(drop_down_panel_e5c)->M_4B29F0()));
@@ -10527,7 +10511,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
         case 1:
             buf[0] = 0;
             strcpy(buf, SEDCTL(panel_e2c)->Get_4B32E0());
-            e->SetE_5BE8E0(1, sub_5FD067(SEDCTL(panel_e2c)->Get_4B32E0()));
+            e->SetE_5BE8E0(1, atoi_5FD067(SEDCTL(panel_e2c)->Get_4B32E0()));
             break;
         case 2:
             if (type == 5)
@@ -10548,7 +10532,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
         case 22:
             buf[0] = 0;
             strcpy(buf, SEDCTL(panel_e34)->Get_4B32E0());
-            e->SetE_5BE8E0(22, sub_5FD067(buf));
+            e->SetE_5BE8E0(22, atoi_5FD067(buf));
             break;
         case 4:
             e->ClearUnits_5BEA30();
@@ -10582,7 +10566,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
         case 10:
             buf[0] = 0;
             strcpy(buf, SEDCTL(panel_e80)->Get_4B32E0());
-            if (strcmp(buf, g_662be0) == 0 || (n = sub_5FD067(buf)) <= 0)
+            if (strcmp(buf, g_662be0) == 0 || (n = atoi_5FD067(buf)) <= 0)
                 n = -1;
             text[0] = 0;
             strcpy(text, SEDCTL(panel_e78)->Get_4B32E0());
@@ -10591,7 +10575,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
         case 11:
             buf[0] = 0;
             strcpy(buf, SEDCTL(panel_e70)->Get_4B32E0());
-            if (strcmp(buf, g_662be0) == 0 || (n = sub_5FD067(buf)) <= 0)
+            if (strcmp(buf, g_662be0) == 0 || (n = atoi_5FD067(buf)) <= 0)
                 n = -1;
             name[0] = 0;
             if (SEDCTL(drop_down_panel_e64)->M_4B29F0() >= 1)
@@ -10600,7 +10584,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
             break;
         case 12:
             buf[0] = 0;
-            e->SetE_5BE8E0(12, sub_5FD067(SEDCTL(panel_dec)->Get_4B32E0()));
+            e->SetE_5BE8E0(12, atoi_5FD067(SEDCTL(panel_dec)->Get_4B32E0()));
             break;
         case 13:
             v = SEDCTL(drop_down_panel_e5c)->M_4B2AB0(SEDCTL(drop_down_panel_e5c)->M_4B29F0());
@@ -10951,12 +10935,12 @@ int TRIBE_Screen_Sed::M_519890()
         return 0;
     if (unit_recs_89c)
     {
-        sub_5F90B0(unit_recs_89c);
+        free_5F90B0(unit_recs_89c);
         unit_recs_89c = 0;
     }
     unit_rec_count_8a0 = M_5154F0((TSedPlayer*)p, field_8f4) + 1;
     unit_recs_89c = 0;
-    unit_recs_89c = (TSedRec*)sub_5F8FF0(unit_rec_count_8a0, 0x66);
+    unit_recs_89c = (TSedRec*)calloc_5F8FF0(unit_rec_count_8a0, 0x66);
     if (!unit_recs_89c)
         return 0;
     unit_recs_89c->id_64 = -1;
@@ -11025,15 +11009,15 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
     ((Sprintf0_519B40)sub_5FCE14)(text, "trigger_text.txt");
     if (*scn)
     {
-        char* dot = sub_5FEE50(scn, '.');
+        char* dot = strchr_5FEE50(scn, '.');
         if (dot)
         {
             text[0] = 0;
-            sub_5FED10(text, scn, dot - scn + 1);
-            sub_5FED10(text, "txt", 3);
+            strncat_5FED10(text, scn, dot - scn + 1);
+            strncat_5FED10(text, "txt", 3);
         }
     }
-    f = sub_5FCE01(text, "w");
+    f = fopen_5FCE01(text, "w");
     if (!f)
         return 0;
     ((Fprintf_519B40)sub_5FD58E)(f, text);
@@ -11132,7 +11116,7 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
             }
         }
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
     return 1;
 }
 #pragma function(strcmp)
@@ -11177,13 +11161,13 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
         return 0;
     if (*world_eb4->scn_6c->Name_4CE680() == 0)
     {
-        f = sub_5FCE01("trigger_info.txt", "w");
+        f = fopen_5FCE01("trigger_info.txt", "w");
         if (!f)
             return 0;
     }
     else
     {
-        f = sub_5FCE01("trigger_info.txt", "w");
+        f = fopen_5FCE01("trigger_info.txt", "w");
         if (!f)
             return 0;
     }
@@ -11205,7 +11189,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
         for (j = 0; j < t->Effs_5BF820(); j++)
             t->Eff_5BF970(j);
     }
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
     return 1;
 }
 #undef SEDCTL
@@ -11223,20 +11207,20 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
         for (j = 0, o = 0; j < len && o < 0x401; j++)                    \
         {                                                                \
             char* s = &buf[j];                                           \
-            if (sub_5FF7F0(s, "\n", 1))                                  \
+            if (strncmp_5FF7F0(s, "\n", 1))                                  \
             {                                                            \
-                sub_5FED10(out, s, 1);                                   \
+                strncat_5FED10(out, s, 1);                                   \
                 o++;                                                     \
             }                                                            \
-            if (!sub_5FF7F0(s, "\"", 1) && o < 0x400)                    \
+            if (!strncmp_5FF7F0(s, "\"", 1) && o < 0x400)                    \
             {                                                            \
-                sub_5FED10(out, "\"", 1);                                \
+                strncat_5FED10(out, "\"", 1);                                \
                 o++;                                                     \
             }                                                            \
-            if (!sub_5FF7F0(s, "\n", 1) && o < 0x3ff)                    \
+            if (!strncmp_5FF7F0(s, "\n", 1) && o < 0x3ff)                    \
             {                                                            \
-                sub_5FED10(out, "\\", 1);                                \
-                sub_5FED10(out, "n", 1);                                 \
+                strncat_5FED10(out, "\\", 1);                                \
+                strncat_5FED10(out, "n", 1);                                 \
                 o += 2;                                                  \
             }                                                            \
         }
@@ -11257,7 +11241,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // the three exits (12 combinations): no change.
 // wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
 // exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27, kSymPad51A2E0_28, kSymPad51A2E0_29 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {
@@ -11351,16 +11335,16 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     sub_5FCE14(buf, "ScnStrTbl.txt");
     if (*name)
     {
-        char* dot = sub_5FEE50(name, '.');
+        char* dot = strchr_5FEE50(name, '.');
         if (dot)
         {
             buf[0] = 0;
-            sub_5FCB40(buf, name, dot - name + 1);
-            sub_5FED10(buf, "txt", 3);
+            strncpy_5FCB40(buf, name, dot - name + 1);
+            strncat_5FED10(buf, "txt", 3);
             ((Sprintf51A2E0)sub_5FCE14)(out, "StrTbl_%s", buf);
         }
     }
-    f = sub_5FCE01(out, "wb");
+    f = fopen_5FCE01(out, "wb");
     if (!f)
         goto fail_3;
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   ////////////////////////////////////////// \n");
@@ -11372,16 +11356,16 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     {
         buf[0] = 0;
         buf2[0] = 0;
-        sub_5FCB40(buf2, world_eb4->scn_6c->Name_4CED60(i), 0x400);
+        strncpy_5FCB40(buf2, world_eb4->scn_6c->Name_4CED60(i), 0x400);
         world_eb4->scn_6c->SetVal_4CE5F0(i, id);
-        sub_5FCB40(buf, world_eb4->scn_6c->Name_4CED60(i), 0x400);
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Name_4CED60(i), 0x400);
         ((Fprintf51A2E0c)sub_5FD58E)(f, "   %d \"%s\" \n", id, buf);
         id++;
     }
     buf[0] = 0;
     if (world_eb4->scn_6c->Text_4CFA00(0))
-        sub_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(0), 0x400);
-    if (sub_5FF7F0(buf, g_662be0, 0x400))
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(0), 0x400);
+    if (strncmp_5FF7F0(buf, g_662be0, 0x400))
     {
         SED_ESCAPE()
         strcat(out, g_662be0);
@@ -11392,8 +11376,8 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     }
     buf[0] = 0;
     if (world_eb4->scn_6c->Text_4CFA00(1))
-        sub_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(1), 0x400);
-    if (sub_5FF7F0(buf, g_662be0, 0x400))
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(1), 0x400);
+    if (strncmp_5FF7F0(buf, g_662be0, 0x400))
     {
         ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario hints\n");
         world_eb4->scn_6c->Set_4CF870(id, 1);
@@ -11404,8 +11388,8 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     }
     buf[0] = 0;
     if (world_eb4->scn_6c->Text_4CFA00(2))
-        sub_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(2), 0x400);
-    if (sub_5FF7F0(buf, g_662be0, 0x400))
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(2), 0x400);
+    if (strncmp_5FF7F0(buf, g_662be0, 0x400))
     {
         ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario victory\n");
         world_eb4->scn_6c->Set_4CF870(id, 2);
@@ -11416,8 +11400,8 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     }
     buf[0] = 0;
     if (world_eb4->scn_6c->Text_4CFA00(3))
-        sub_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(3), 0x400);
-    if (sub_5FF7F0(buf, g_662be0, 0x400))
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(3), 0x400);
+    if (strncmp_5FF7F0(buf, g_662be0, 0x400))
     {
         ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario loss\n");
         world_eb4->scn_6c->Set_4CF870(id, 3);
@@ -11428,8 +11412,8 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
     }
     buf[0] = 0;
     if (world_eb4->scn_6c->Text_4CFA00(4))
-        sub_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(4), 0x400);
-    if (sub_5FF7F0(buf, g_662be0, 0x400))
+        strncpy_5FCB40(buf, world_eb4->scn_6c->Text_4CFA00(4), 0x400);
+    if (strncmp_5FF7F0(buf, g_662be0, 0x400))
     {
         ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario history\n");
         world_eb4->scn_6c->Set_4CF870(id, 4);
@@ -11458,7 +11442,7 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
                     buf[0] = 0;
                     num = -1;
                     trig->Desc_5BFBD0(&text, &num);
-                    sub_5FCB40(buf, text, 0x400);
+                    strncpy_5FCB40(buf, text, 0x400);
                     trig->SetDesc_5BFB30(buf, id);
                     SED_ESCAPE()
                     strcat(out, g_662be0);
@@ -11482,7 +11466,7 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
                             buf[0] = 0;
                             num = -1;
                             eff->Text_5BEBB0(&text, &num);
-                            sub_5FCB40(buf, text, 0x400);
+                            strncpy_5FCB40(buf, text, 0x400);
                             eff->SetText_5BE9B0(buf, id);
                             SED_ESCAPE()
                             strcat(out, g_662be0);
@@ -11500,7 +11484,7 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
         i = 1;
     i--;
     buf[0] = 0;
-    sub_5FCB40(buf, world_eb4->scn_6c->Name_4CED60(i), 0x400);
+    strncpy_5FCB40(buf, world_eb4->scn_6c->Name_4CED60(i), 0x400);
     SEDCTL(panel_a74)->Set_4B3160(buf);
     panel_a74->SetRedraw_20(2);
     n = world_eb4->scn_6c->Val_4CED70(i);
@@ -11521,7 +11505,7 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
         sub_5FCE14(buf2, "%d", n);
     SEDCTL(panel_bf0)->Set_4B3160(buf2);
     panel_bf0->SetRedraw_20(2);
-    sub_5FCD00(f);
+    fclose_5FCD00(f);
     return 1;
 fail_1: fail_2: fail_3:
     return 0;

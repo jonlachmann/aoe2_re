@@ -4,8 +4,8 @@
 
 // ---- from Source/sim/C_cluster_411D20.cpp
 #include "sim/C_cluster_411D20.hpp"
+#include "crt/crt_callees.hpp"
 
-extern int __cdecl sub_5FCA45();
 
 class S411MasterUnit {
 public:
@@ -41,8 +41,6 @@ extern int g_6642E4;
 extern int g_6642E8;
 extern int g_6642EC;
 
-void* __cdecl sub_5F8F60(int);
-extern void __cdecl sub_5F90B0(void* p);
 
 struct S412C30E24 { char pad[0x24]; };
 struct S412C30E18 { char pad[0x18]; };
@@ -58,10 +56,10 @@ struct S412C30List {
             int nc;
             if (n < cap) nc = n;
             else nc = (cap + 32 > n) ? cap + 32 : n;
-            int* p = (int*)sub_5F8F60(nc * 4);
+            int* p = (int*)new_5F8F60(nc * 4);
             if (p) {
                 for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-                sub_5F90B0(data);
+                free_5F90B0(data);
                 data = p;
                 cap = nc;
             }
@@ -185,8 +183,6 @@ public:
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern int __cdecl rand_5FCA45();
-extern void __cdecl srand_5FCA3B(unsigned seed);
 extern int g_77224C[5];
 extern unsigned int g_61D804;
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
@@ -222,7 +218,7 @@ struct S9CArray {
     ~S9CArray()
     {
         if (data_00 != 0) {
-            sub_5F90B0(data_00);
+            free_5F90B0(data_00);
             data_00 = 0;
         }
         count_04 = 0;
@@ -719,7 +715,6 @@ public:
 // format (fmt,val) into a 0x400 buffer through the CRT va helper 0x5FD11E, then,
 // when the +0x04 unit is non-null, forward the buffer through its cdecl slot
 // +0x16C (the implicit unit pointer is pushed as the first stack argument).
-extern void __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 
 #pragma function(memset)
 
@@ -761,7 +756,7 @@ extern void __stdcall sub_419700(int a1);
 WIP_FUNC(0x411D20)
 C_cluster_411D20::C_cluster_411D20(int a, int b)
     : C_cluster_411D20Base(a, b),
-      field_98((unsigned int)sub_5FCA45() % 500u),
+      field_98((unsigned int)rand_5FCA45() % 500u),
       field_12c(0), field_130(0), field_134(0), period_13c(3000), field_140(0), field_144(0),
       field_148(1000), field_15c(1.0f), types_160(0), count_164(0), f168(0), f169(3),
       field_16c(((S411CtorUnit*)a)->x_38), field_170(((S411CtorUnit*)a)->y_3c), field_174(0), f178(0),
@@ -795,7 +790,7 @@ UnitAIModule* UnitAIModule::DeletingDtor_411F60(int flags)
 {
     ((T_411F80*)this)->~T_411F80();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 #endif
@@ -811,25 +806,25 @@ MATCH_FUNC(0x411F80)
 T_411F80::~T_411F80()
 {
     if (f_18 != 0) {
-        sub_5F90B0(f_18);
+        free_5F90B0(f_18);
         f_18 = 0;
     }
     if (f_24 != 0) {
-        sub_5F90B0(f_24);
+        free_5F90B0(f_24);
         f_24 = 0;
     }
     if (f_160 != 0) {
-        sub_5F90B0(f_160);
+        free_5F90B0(f_160);
         f_160 = 0;
     }
     TPtList_4A6E60* list = f_180;
     if (list != 0) {
         list->ClearThunk_4A6ED0();
-        sub_5F90B0(list);
+        free_5F90B0(list);
         f_180 = 0;
     }
     if (ent_19c != 0) {
-        sub_5F90B0(ent_19c);
+        free_5F90B0(ent_19c);
         ent_19c = 0;
     }
     nent_194 = 0;
@@ -3870,14 +3865,14 @@ int UnitAIModule::AddEvent_419200(int a, int t)
         int nc = eventCap_198 * 2;
         if (nc <= 0)
             nc = 10;
-        S413Ent* p = (S413Ent*)sub_5F8F60(nc * 8);
+        S413Ent* p = (S413Ent*)new_5F8F60(nc * 8);
         if (p == 0)
             return 0;
         int i = 0;
         if (events_19C != 0) {
             for (; i < nevents_194; i++)
                 p[i] = events_19C[i];
-            sub_5F90B0(events_19C);
+            free_5F90B0(events_19C);
         }
         for (; i < eventCap_198; i++) {
             p[i].a = -1;
@@ -3912,7 +3907,7 @@ int UnitAIModule::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, floa
 {
     int i;
     if (orderCap_14 == norders_10) {
-        S413Ord* p = (S413Ord*)sub_5F8F60(orderCap_14 * 2 * 0x24);
+        S413Ord* p = (S413Ord*)new_5F8F60(orderCap_14 * 2 * 0x24);
         if (!p)
             return 0;
         for (i = 0; i < norders_10; i++) {
@@ -3927,7 +3922,7 @@ int UnitAIModule::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, floa
             *(int*)&p[i].r_20 = *(int*)&orders_18[i].r_20;
         }
         if (orders_18)
-            sub_5F90B0(orders_18);
+            free_5F90B0(orders_18);
         orders_18 = p;
         orderCap_14 *= 2;
     }
@@ -3999,7 +3994,7 @@ int UnitAIModule::AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
             p[i].p3_14 = notes_24[i].p3_14;
         }
         if (notes_24)
-            sub_5F90B0(notes_24);
+            free_5F90B0(notes_24);
         notes_24 = p;
         noteCap_20 = noteCap_20 * 2;
     }
@@ -4057,7 +4052,7 @@ void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
 {
     char buf[0x400];
     if (unit_04 != 0) {
-        sub_5FD11E(buf, fmt, &val);
+        vsprintf_5FD11E(buf, fmt, &val);
         unit_04->Log_16C(buf);
     }
 }
@@ -4131,7 +4126,7 @@ void UnitAIModule::FreePath_419980()
     TPtList_4A6E60* p = path_180;
     if (p != 0) {
         p->ClearThunk_4A6ED0();
-        sub_5F90B0(p);
+        free_5F90B0(p);
         path_180 = 0;
     }
     field_184 = 0;
@@ -4284,7 +4279,7 @@ void UnitAIModule::ClearRing_419F20()
     S4199Rec* p = ring_60.prev_2c;
     while (p != sent) {
         S4199Rec* next = p->prev_2c;
-        sub_5F90B0(p);
+        free_5F90B0(p);
         p = next;
     }
     ring_60.prev_2c = sent;

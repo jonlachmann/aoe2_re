@@ -5,11 +5,10 @@
 // ---- from Source/sim/C_global_751A28.cpp
 // C_global_751A28 — global object at 0x751A28 (see the header).
 #include "Function.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "sim/C_global_751A28.hpp"
 
-extern void* __cdecl sub_5F8F60(int size);   // operator new
-extern void __cdecl sub_5F90B0(void* p);     // operator delete
 
 // 0x5680B0 — append a candidate for object o (AI record `rec`): its id, the
 // class flags (+0x0C wonders/0x27, +0x08 not a dock/fishing type), its
@@ -42,11 +41,11 @@ static inline int& Ref5680B0(List55FA40* l, int i)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (p) {
             for (int k = 0; k < l->cap && k < nc; k++)
                 p[k] = l->data[k];
-            sub_5F90B0(l->data);
+            free_5F90B0(l->data);
             l->data = p;
             l->cap = nc;
         }
@@ -513,7 +512,7 @@ struct Ids568DA0 : List55FA40 {
     ~Ids568DA0()
     {
         if (data) {
-            sub_5F90B0(data);
+            free_5F90B0(data);
             data = 0;
         }
         count = 0;
@@ -523,7 +522,6 @@ struct Ids568DA0 : List55FA40 {
 };
 int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
                        float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
-extern void __cdecl sub_5FD62D(void (__cdecl* fn)());   // atexit
 extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
 extern List55FA40 g_751a18;         // function-local static of 0x568DA0
 extern unsigned char g_75fa50;      // their guard bits
@@ -698,10 +696,10 @@ static inline int& RefA56A0A0(List55FA40* l, int i)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)sub_5F8F60(nc * 4);
+        int* p = (int*)new_5F8F60(nc * 4);
         if (p) {
             for (int j = 0; j < l->cap && j < nc; j++) p[j] = l->data[j];
-            sub_5F90B0(l->data);
+            free_5F90B0(l->data);
             l->data = p;
             l->cap = nc;
         }
@@ -1075,13 +1073,13 @@ MATCH_FUNC(0x568CF0)
 int C_global_751A28::Grow_568CF0(int n)
 {
     if (n > 0 && cap_e024 < n) {
-        Rec751A28* p = (Rec751A28*)sub_5F8F60(n * 16);
+        Rec751A28* p = (Rec751A28*)new_5F8F60(n * 16);
         if (p) {
             int i = 0;
             if (recs_e01c) {
                 for (; i < count_e020; i++)
                     p[i] = recs_e01c[i];
-                sub_5F90B0(recs_e01c);
+                free_5F90B0(recs_e01c);
             }
             recs_e01c = p;
             cap_e024 = n;
@@ -1115,7 +1113,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         for (int cn = 0x400; cn; cn--, c++)
             c->Reset_569BC0();
         ((S569C00*)&g_751a28)->Reset_569C00();
-        sub_5FD62D(M_569C70);
+        atexit_5FD62D(M_569C70);
     }
     if (!((AcG568DA0_2(g).bits & g_6298cc[6]) > 0)) {
         int zone = -1;
@@ -1215,7 +1213,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 g_751a18.count = 0;
                 g_751a18.limit = 0;
                 g_751a18.cap = 0;
-                sub_5FD62D(Free_569C40);
+                atexit_5FD62D(Free_569C40);
             }
             ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_751a18);
             g_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_751a18, &sum.x, zone, (RGE_Action_Object*)o, i);
@@ -1381,7 +1379,7 @@ MATCH_FUNC(0x569C40)
 void Free_569C40()
 {
     if (g_751a18.data) {
-        sub_5F90B0(g_751a18.data);
+        free_5F90B0(g_751a18.data);
         g_751a18.data = 0;
     }
     g_751a18.count = 0;
@@ -1459,7 +1457,7 @@ void C_cluster_55FA40::Track_569DD0(int id, int targetId)
     Unit569DD0* t = ((Unit569DD0*)World_567BF0()->GetObject_5EA420(targetId));
     if (!o)
         return;
-    void* p = sub_5F8F60(sizeof(Node569DD0));
+    void* p = new_5F8F60(sizeof(Node569DD0));
     if (!p)
         return;
     Node569DD0* n = new (p) Node569DD0;

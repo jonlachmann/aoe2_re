@@ -4,6 +4,7 @@
 
 // ---- from Source/app/C_vt61CE24.cpp
 #include "sim/C_vt62983C.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61D4E8.hpp"
 #include "sim/C_vt629C5C.hpp"
 #include "sim/C_vt629B74.hpp"
@@ -42,7 +43,6 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 #include "app/T4060A0.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 #include "app/C_vt61D604.hpp"
 
@@ -773,7 +773,7 @@ RGE_Action_Object* RGE_Action_Object::D_407D30(int flags)
 {
     Dtor_407DC0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

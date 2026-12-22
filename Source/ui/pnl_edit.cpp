@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_edit.cpp
 #include "C_pnl_edit.hpp"
+#include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 
 extern void (*g_pfn_61c0b8)();
@@ -11,7 +12,6 @@ extern void (*g_pfn_61c0bc)();
 extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td4b2e30 {
 public:
@@ -90,7 +90,6 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 // stays because the if/else assigns in both arms). Returns 1, 0 on failure.
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
-extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern char s_edit_6536F8[];                                 // "edit"
 extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long l);
 
@@ -99,10 +98,6 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 // without leading and trailing (multi-byte) spaces; returns out.
 // Matched with the trailing-space loop as `while (1) { ...; if (space)
 // continue; return out; }` (top-tested header kept, no rotation).
-extern "C" int __cdecl Ismbcspace_5FD716(unsigned int c);
-extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
-extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
-extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 
 // 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
 
@@ -201,8 +196,6 @@ extern int (__stdcall *g_61C284)(void* cursor);                               //
 // copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
 // an inline Beep0() helper for them: identical code (63).
 extern int g_73E34C;
-extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
-extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #endif  // MATCHED_NATIVE
 
@@ -227,11 +220,9 @@ extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, uns
 // ---- from Source/ui/C_pnl_inp.cpp
 #include "C_pnl_inp.hpp"
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 
 extern unsigned char g_73e355;
 extern void (__stdcall *g_61C318)(int a1, char* a2);
-extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -387,7 +378,7 @@ TEditPanel* TEditPanel::D_4B2E10(int flags)
 {
     ((Td4b2e30*)this)->Other_4b2e30();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -404,7 +395,7 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
     }
     if (field_100 != 0)
     {
-        sub_5F90B0((void*)field_100);
+        free_5F90B0((void*)field_100);
         field_100 = 0;
     }
     if (field_f8 != 0)
@@ -458,7 +449,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     SetWindowLongA(hwnd_f8, -21, (long)this);
     field_114[0] = GetWindowLongA(hwnd_f8, -4);
     SetWindowLongA(hwnd_f8, -4, (long)WndProc_4B3120);
-    text_100 = (char*)sub_5F8FF0(maxLen_fc + 2, 1);
+    text_100 = (char*)calloc_5F8FF0(maxLen_fc + 2, 1);
     if (text_100 == 0)
         return 0;
     *text_100 = 0;
@@ -506,7 +497,7 @@ void TInputPanel::SetText_4B3160(char* a2)
         if (a2 != 0)
         {
             memset(field_100, 0, field_fc);
-            Hook_5FCB40(field_100, a2, field_fc - 1);
+            strncpy_5FCB40(field_100, a2, field_fc - 1);
             field_100[field_fc - 1] = 0;
             field_104 = strlen(field_100);
         }
@@ -691,9 +682,9 @@ int TInputPanel::SetCapacity_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;
-    sub_5F90B0(field_100);
+    free_5F90B0(field_100);
     field_100 = 0;
-    char* result = (char*)sub_5F8FF0(a2 + 2, 1);
+    char* result = (char*)calloc_5F8FF0(a2 + 2, 1);
     field_100 = result;
     if (result == 0)
         return (int)result;
@@ -964,7 +955,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
             return 1;
         if (textLen_104 != 2 || ch != '0')
             break;
-        if (Mbscmp_5FF55F(s_10_653700, text_100) == 0)
+        if (mbscmp_5FF55F(s_10_653700, text_100) == 0)
             return 1;
         MessageBeep(0xffffffff);
         return 0;
@@ -985,7 +976,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         }
         if (ch != '.')
             break;
-        if (!Mbschr_5FF4EC(text_100, ch))
+        if (!mbschr_5FF4EC(text_100, ch))
             break;
         if (editStyle_12c == 1)
             return 1;
@@ -998,7 +989,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         {
             if (editStyle_12c != 4)
                 break;
-            if (!Mbschr_5FF4EC(text_100, ch))
+            if (!mbschr_5FF4EC(text_100, ch))
                 return 1;
             MessageBeep(0xffffffff);
             return 0;
@@ -1152,21 +1143,21 @@ char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
     memset(out, 0, n);
     char* p = buf;
     char* q = out;
-    while (Ismbcspace_5FD716((unsigned char)*p))
-        p = Mbsinc_5FF5E6(p);
+    while (ismbcspace_5FD716((unsigned char)*p))
+        p = mbsinc_5FF5E6(p);
     while (*p)
     {
-        Mbsnbcpy_5FF645(q, p, 1);
-        q = Mbsinc_5FF5E6(q);
-        p = Mbsinc_5FF5E6(p);
+        mbsncpy_5FF645(q, p, 1);
+        q = mbsinc_5FF5E6(q);
+        p = mbsinc_5FF5E6(p);
     }
     while (1)
     {
         *q = 0;
         if (q == out)
             break;
-        q = Mbsdec_5FF5FD(out, q);
-        if (Ismbcspace_5FD716((unsigned char)*q))
+        q = mbsdec_5FF5FD(out, q);
+        if (ismbcspace_5FD716((unsigned char)*q))
             continue;
         return out;
     }

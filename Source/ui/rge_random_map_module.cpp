@@ -1,11 +1,10 @@
 #include "C_cluster_4BF6B0.hpp"
+#include "crt/crt_callees.hpp"
 #include <math.h>
 #include "ui/S47GetBulk.hpp"
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
-extern void __cdecl sub_5F90B0(void* p);
 
 // The child payload destroys through virtual slot +0 with argument 1.
 class TVt4BF2A0 {
@@ -63,7 +62,7 @@ RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::D_4BF280(int flags)
 {
     D_4BF2A0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -115,7 +114,6 @@ public:
 };
 struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
 extern int g_669558;
-extern int __cdecl rand_5FCA45();
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 MATCH_FUNC(0x4BF310)
@@ -165,7 +163,7 @@ char RGE_RANDOM_MAP_MODULE::AddChild_4BF410(RGE_RANDOM_MAP_MODULE* obj)
 {
     if (!obj)
         return 0;
-    GridLink4BF6B0* l = (GridLink4BF6B0*)sub_5F8FF0(1, 8);
+    GridLink4BF6B0* l = (GridLink4BF6B0*)calloc_5F8FF0(1, 8);
     l->next = children;
     l->obj = obj;
     children = l;
@@ -206,7 +204,7 @@ char RGE_RANDOM_MAP_MODULE::Remove_4BF450(RGE_RANDOM_MAP_MODULE* obj)
     }
     if (gone)
     {
-        sub_5F90B0(gone);
+        free_5F90B0(gone);
         return 1;
     }
     return 0;
@@ -220,12 +218,12 @@ void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
 {
     int i;
     int j;
-    pool_28 = (int*)sub_5F8FF0(width * height, 1);
-    pool_2c = (unsigned char**)(int*)sub_5F8FF0(height, 4);
+    pool_28 = (int*)calloc_5F8FF0(width * height, 1);
+    pool_2c = (unsigned char**)(int*)calloc_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
         pool_2c[i] = (unsigned char*)(int)((char*)pool_28 + i * width);
-    cells_30 = (int*)sub_5F8FF0(width * height, 0x18);
-    rows = (GridNode4BF6B0**)sub_5F8FF0(height, 4);
+    cells_30 = (int*)calloc_5F8FF0(width * height, 0x18);
+    rows = (GridNode4BF6B0**)calloc_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
         rows[i] = (GridNode4BF6B0*)((char*)cells_30 + i * width * 0x18);
     for (i = 0; i < height; i++)
@@ -243,16 +241,16 @@ MATCH_FUNC(0x4BF590)
 void RGE_RANDOM_MAP_MODULE::Clear_4BF590()
 {
     if (pool_28)
-        sub_5F90B0(pool_28);
+        free_5F90B0(pool_28);
     pool_28 = 0;
     if (pool_2c)
-        sub_5F90B0(pool_2c);
+        free_5F90B0(pool_2c);
     pool_2c = 0;
     if (cells_30)
-        sub_5F90B0(cells_30);
+        free_5F90B0(cells_30);
     cells_30 = 0;
     if (rows)
-        sub_5F90B0(rows);
+        free_5F90B0(rows);
     rows = 0;
 }
 
@@ -700,7 +698,6 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
 
-extern int __cdecl rand_5FCA45();
 extern float g_61c584;   // 0.0f
 extern float g_61c588;   // 0.5f
 

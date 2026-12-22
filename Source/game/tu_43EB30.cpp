@@ -1,4 +1,5 @@
 #include "C_cluster_43EB70.hpp"
+#include "crt/crt_callees.hpp"
 
 // 0x43EB30..0x43EB60 — static construction of the 0x665660 instance: 0x43EB30
 // runs the ctor (0x43EB40 -> 0x43EB70) and registers the atexit thunk 0x43EB60.
@@ -23,11 +24,10 @@ int __cdecl sub_43EB40()
 
 // 0x43EB50 — register the thunk at 0x43EB60 with the CRT callback helper.
 extern void sub_43EB60();
-extern void __cdecl sub_5FD62D(void* fn);
 MATCH_FUNC(0x43EB50)
 void __cdecl sub_43EB50()
 {
-    sub_5FD62D((void*)&sub_43EB60);
+    atexit_5FD62D((void*)&sub_43EB60);
 }
 
 // 0x43EB70 — clear the object through its init helper and return itself.

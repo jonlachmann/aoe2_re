@@ -4,15 +4,14 @@
 
 // ---- from Source/app/C_vt61DE70.cpp
 #include "C_vt61DE70.hpp"
+#include "crt/crt_callees.hpp"
 #include "C_vt61DEB8.hpp"
 
 // Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 // 0x41AC60 — constructor: vtable, graphic, a random start frame for
 // graphics flagged 4 (rand() * frames / 0x7FFF, clamped to the last frame),
 // and with `shadow` the graphic's 0x525880 setup at (a2, a3).
-extern int __cdecl rand_5FCA45();
 class G41AC60 { public: void Sound_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
 
 // 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
@@ -80,7 +79,7 @@ RGE_Active_Sprite* RGE_Active_Sprite::D_41AD00(int flags)
 {
     Init_41ADA0();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 

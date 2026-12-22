@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6258F8.cpp
 #include "ui/C_vt6258F8.hpp"
+#include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "matched_mem.h"
 
@@ -52,9 +53,6 @@ struct T4920Find {
     unsigned long size;
     char name[260];
 };
-extern "C" long __cdecl sub_5FEB15(const char* spec, T4920Find* fd);   // _findfirst
-extern "C" int __cdecl sub_5FEBDF(long h, T4920Find* fd);              // _findnext
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal,
     unsigned long color);
 
@@ -293,7 +291,6 @@ public:
 static inline int DA_4F4920() { return g_game_6645c4->drawArea_6C; }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
 class Td4f6080 {
 public:
     void Other_4f6080();
@@ -454,7 +451,6 @@ typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
 
 // 0x4F8D70 — when the colour drop-down offers enough colours, give every
 // human (state 2/4) a random free colour (first free one as fallback).
-extern int __cdecl rand_5FCA45();
 
 // 0x4F8EE0 — show our host names/addresses (0x423670 resolver) in an
 // "IPDialog" message box, or string 0x238D when there are none.
@@ -501,7 +497,6 @@ public:
 #include "ui/C_cluster_49F630.hpp"
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two colour ladders apart)
 #pragma intrinsic(memset)
 
 // 0x4FE070 — multiplayer: show the +0xD30 button unless the host's settings
@@ -702,7 +697,6 @@ typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 
 #include "ui/C_cluster_49F630.hpp"
 
-extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 class T4F5AB0Prof {
 public:
     void ApplySetup_465110();
@@ -840,15 +834,15 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         }
         if (g_game_6645c4->Get9A9_4217B0()) {
             sub_5FCE14(spec, "ai\\*.ai");
-            long h = sub_5FEB15(spec, &fd);
+            long h = findfirst_5FEB15(spec, &fd);
             if (h != -1) {
                 do {
                     int n = strlen(fd.name) - 3;
-                    sub_5FCB40(name, fd.name, n);
+                    strncpy_5FCB40(name, fd.name, n);
                     name[n] = 0;
                     sub_5FCE14(text, "%s%s", GetString_4A2180(0x34bd), name);
                     field_9a0[i]->AddText_4B2910(text, 4);
-                } while (sub_5FEBDF(h, &fd) != -1);
+                } while (findnext_5FEBDF(h, &fd) != -1);
             }
             if (i > 0 && *g_game_6645c4->M_5BB060(i)) {
                 sub_5FCE14(text, "%s%s", GetString_4A2180(0x34bd),
@@ -1028,7 +1022,7 @@ TRIBE_Screen_MP_Setup* TRIBE_Screen_MP_Setup::D_4F5A90(int flags)
 {
     ((Td4f6080*)this)->Other_4f6080();
     if (flags & 1)
-        sub_5F90B0(this);
+        free_5F90B0(this);
     return this;
 }
 
@@ -1178,7 +1172,7 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
         g_game_6645c4->SetByte_5BB1F0(0);
         g_game_6645c4->SetByte_5BB210(0);
         g_game_6645c4->Set9AE_421B40(0);
-        sub_5FCA3B(timeGetTime());
+        srand_5FCA3B(timeGetTime());
         for (i = 0; i < 8; i++) {
             default_colors_d38[i] = (unsigned char)(i + 1);
             g_game_6645c4->SetByte_5BAFA0(i, 0x1e);
@@ -1196,7 +1190,7 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
             settings_dirty_d88 = 0;
         }
     } else {
-        sub_5FCA3B(timeGetTime());
+        srand_5FCA3B(timeGetTime());
         g_game_6645c4->playerProfile_1C->ApplySetup_465110();
         g_game_6645c4->Set9D4_421AB0(0);
         g_game_6645c4->Set9D8_421AC0(0);
@@ -2153,7 +2147,7 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
             else if (rA < 100)
                 color = 0x17;
         } else {
-            int rB = sub_5FCA45() % 100;
+            int rB = rand_5FCA45() % 100;
             if (rB < 9)
                 color = 10;
             else if (rB < 18)
