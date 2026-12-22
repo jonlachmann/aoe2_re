@@ -751,7 +751,6 @@ void TribeTacticalAIModule::Refresh_573CC0()
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
-
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 struct S574CA0Obj {
@@ -1438,8 +1437,6 @@ static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float 
 // ours pushes ecx (oid) before it; (2) at +0x390 the original builds k=i+1 in
 // eax, spills it to [esp+0x10] and reloads ecx from there after result++; ours
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
-#ifndef MATCHED_NATIVE
-#endif
 void* __cdecl S576120_new_5F8F60(int);
 void __cdecl S576120_delete_5F90B0(void*);
 
@@ -2965,7 +2962,6 @@ void TribeTacticalAIModule::Prune_579070()
             h->sub_f8 = 0xd;
     }
 }
-
 
 MATCH_FUNC(0x579580)
 int TribeTacticalAIModule::Get_579580()
@@ -5092,19 +5088,4 @@ int TribeTacticalAIModule::Gather_580240(T629C5CGroup* g)
         return 0;
     SetGroupTarget(g, o->world_x_38, o->world_y_3c, o->world_z_40);
     return 1;
-}
-
-// 0x582CE0 — mark e's slot tried and re-assign it (0x57CCA0); on failure
-// clear the entry's slot/counts.
-MATCH_FUNC(0x582CE0)
-char S57BAC0::Keep_582CE0(S57BAC0Ent* e, int* tried, unsigned long t0)
-{
-    tried[e->slot] = 1;
-    int r = Assign_57CCA0(e->id, e->slot, 0, t0, 0);
-    if (r == 1)
-        return (char)r;
-    e->slot = -1;
-    e->f8 = -1;
-    e->fc = -1;
-    return 0;
 }

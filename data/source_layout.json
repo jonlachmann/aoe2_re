@@ -13659,7 +13659,9 @@
    "0x583DD0",
    "0x583E60",
    "0x583F60"
-  ]
+  ],
+  "path": "Source/sim/tribetacticalaimodule_580B60.cpp",
+  "path_name": "inferred: 33 of 35 functions are TribeTacticalAIModule; TU236 holds more of the class"
  },
  "TU239": {
   "kind": "game",

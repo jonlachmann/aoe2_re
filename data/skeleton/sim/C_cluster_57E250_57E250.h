@@ -11,5 +11,5 @@ public:
     void method_002();  // sub_57EDF0 [matched] — Source/sim/C_vt629C5C.cpp
     void method_003();  // sub_57F0E0 [matched] — Source/sim/C_vt629C5C.cpp
     void method_004();  // sub_580240 [matched] — Source/sim/C_vt629C5C.cpp
-    void method_005();  // sub_581340 [matched] — Source/sim/C_cluster_580060.cpp
+    void method_005();  // sub_581340 [matched] — Source/sim/tribetacticalaimodule_580B60.cpp
 };

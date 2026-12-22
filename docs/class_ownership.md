@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 295 have split owner files.
+- 531 classes in the map; 296 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -130,7 +130,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_560BE0` | sim | — | Source/sim/C_cluster_560BE0.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
 | `C_cluster_566E60` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/C_cluster_566E60.cpp | 2/2 |
 | `C_cluster_5795E0` | sim | — | Source/sim/C_cluster_5795E0.cpp | Source/sim/C_cluster_580060.cpp | 2/2 |
-| `C_cluster_57E250` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/C_cluster_580060.cpp | 6/6 |
+| `C_cluster_57CCA0` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/tribetacticalaimodule_580B60.cpp | 2/2 |
+| `C_cluster_57E250` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/tribetacticalaimodule_580B60.cpp | 6/6 |
 | `C_cluster_585FF0` | sim | — | Source/sim/tribemonkunitaimodule.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
 | `C_cluster_594060` | sim | — | Source/sim/C_cluster_5942E0.cpp | Source/sim/C_cluster_594060.cpp | 5/5 |
 | `C_cluster_595540` | sim | — | Source/sim/C_cluster_595540.cpp | Source/sim/C_cluster_5942E0.cpp | 2/2 |
@@ -170,7 +171,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6299CC` | sim | 0x6299CC | Source/sim/tribemaindecisionaimodule.cpp | Source/app/aimodule.cpp, Source/app/rge_action_object.cpp, Source/app/tu_40A190.cpp, Source/app/tu_4108D0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 26/26 |
 | `C_vt629AB0` | sim | 0x629AB0 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/triberesourceaimodule.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt629B74` | sim | 0x629B74 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribestrategyaimodule.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt629C5C` | sim | 0x629C5C | Source/sim/C_vt629C5C.cpp | Source/app/aimodule.cpp, Source/app/rge_action_object.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_580060.cpp, Source/ui/C_pnl_edit.cpp | 20/20 |
+| `C_vt629C5C` | sim | 0x629C5C | Source/sim/C_vt629C5C.cpp | Source/app/aimodule.cpp, Source/app/rge_action_object.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribetacticalaimodule_580B60.cpp, Source/ui/C_pnl_edit.cpp | 20/20 |
 | `C_vt629E10` | sim | 0x629E10 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepreyunitaimodule.cpp | 57/57 |
 | `C_vt629EF4` | sim | 0x629EF4 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp | 57/57 |
 | `C_vt629FD8` | sim | 0x629FD8 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepredatorunitaimodule.cpp | 58/58 |

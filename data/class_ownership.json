@@ -4503,8 +4503,8 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
     "Source/engine-late/C_vt62D238.cpp": 2,
-    "Source/sim/C_cluster_580060.cpp": 1,
     "Source/sim/C_vt629C5C.cpp": 6,
+    "Source/sim/tribetacticalaimodule_580B60.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
@@ -4512,7 +4512,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/app/tu_40A190.cpp",
     "Source/engine-late/C_vt62D238.cpp",
-    "Source/sim/C_cluster_580060.cpp",
+    "Source/sim/tribetacticalaimodule_580B60.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -10603,11 +10603,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_vt629C5C.cpp",
    "owner_files": {
-    "Source/sim/C_vt629C5C.cpp": 2
+    "Source/sim/C_vt629C5C.cpp": 1,
+    "Source/sim/tribetacticalaimodule_580B60.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/sim/tribetacticalaimodule_580B60.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_57E250",
@@ -10620,11 +10623,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_vt629C5C.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_580060.cpp": 1,
-    "Source/sim/C_vt629C5C.cpp": 5
+    "Source/sim/C_vt629C5C.cpp": 5,
+    "Source/sim/tribetacticalaimodule_580B60.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_cluster_580060.cpp"
+    "Source/sim/tribetacticalaimodule_580B60.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10672,9 +10675,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_580060.cpp",
+   "primary_file": "Source/sim/tribetacticalaimodule_580B60.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_580060.cpp": 2
+    "Source/sim/tribetacticalaimodule_580B60.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
