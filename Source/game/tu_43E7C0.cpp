@@ -11,13 +11,7 @@
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
 
-// 0x43E7D0 — clear 0x200 records of three dwords (stride 12) at 0x667958.
-struct S43E7D0 {
-public:
-    int field_00;                 // +0
-    int field_04;                 // +4
-    int field_08;                 // +8
-};
+#include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
 extern S43E7D0 g_667958[0x200];
 
 void sub_43E7D0();
@@ -32,7 +26,6 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 // g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
-class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
 extern Vector3 g_667958_43E7F0[0x200];
 
 #endif

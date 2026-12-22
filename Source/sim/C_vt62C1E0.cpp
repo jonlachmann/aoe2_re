@@ -434,22 +434,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 
-// 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
-// constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
-// 0x41B760, out-of-line non-trivial dtor) is "constructed" state 0. Member
-// stores, the literal vtable store, the 0x5BAxxx/0x5BBxxx setters, the nine
-// 0x75FExx globals, the +0x1AB8 loop (rep stosd), 0x421B90(4), 0x5BC460 and
-// 0x5B17D0 when the flag is set. The base dtor here is an empty stand-in for
-// the unwind path only (the original's ~TApp is not reconstructed).
-class CvAppBase {
-public:
-    CvAppBase(void* parent, int flag) { ((TRIBE_Game*)this)->M_41B760(parent, flag); }
-    ~CvAppBase();
-};
-class CvApp_5B0EC0 : public CvAppBase {
-public:
-    CvApp_5B0EC0(void* parent, int flag);
-};
+#include "sim/C_vt62C1E0_tribe_game_shared.hpp"   // CvAppBase, CvApp_5B0EC0
 CvAppBase::~CvAppBase() {}
 
 // Entry used by TRIBE_Game::M_5B0EC0 (inline in the header; WinMain's

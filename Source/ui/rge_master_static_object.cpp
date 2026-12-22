@@ -321,11 +321,7 @@ class T47AC40Map {
 public:
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
 };
-class T47AC40List {
-public:
-    void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                     int a10, int a11, int a12, int a13);
-};
+#include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
 // 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C

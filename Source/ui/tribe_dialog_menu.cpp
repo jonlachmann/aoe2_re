@@ -111,12 +111,7 @@ public:
 #endif
 #ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
-class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
-public:
-    void* f_800[11];
-    virtual void vslot_00();
-    ~C_vt61F5B8_44C170();
-};
+#include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
 #endif
 
 #ifndef MATCHED_NATIVE

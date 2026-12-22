@@ -853,24 +853,7 @@ void __cdecl operator delete(void* p)
     free_5F90B0(p);
 }
 
-// 0x41DC80 — parse LOGDIR:/LOGNAME: out of the module path and build the
-// 0xCEC logging/device object from the config's +0x518 path. The body keeps a
-// 0x100 path buffer, uses 0x5FCB40 (bounded copy), 0x5FD7C3 (substring search)
-// and the 0x5FD7A5/0x5FD716/0x5FD66E character walk into 0x651164/0x66955C, and
-// finally constructs the 0x440A90 object at +0x1C8 (with +0x1D0 and 0x664540
-// passed to its setters).
-// Shared with Source/gfx/free_gfx.cpp: the 0xCEC object's constructor body is
-// modelled there as Init_440A90 (0x440A90) and its setters SetToFile_440B40/SetToOutput_440B80/
-// SetTimestamp_440BC0 are byte-verified members of the same class.
-class S440B40 {
-public:
-    char pad_00[0xcec];
-    S440B40();
-    S440B40* Init_440A90();
-    void SetToFile_440B40(int a1);
-    void SetToOutput_440B80(int a1);
-    void SetTimestamp_440BC0(int a1);
-};
+#include "app/basegame_rge_game_world_shared2.hpp"   // S440B40, T41D7F0Draw
 S440B40::S440B40()
 {
     Init_440A90();
@@ -992,17 +975,6 @@ extern void __cdecl Hook_49FE60Noop();
 #include "gfx/C_cluster_45DF20.hpp"
 class S45EA60 { public: void Present_45EF10(int* a1); void Clear_45EA60(); };
 #include "gfx/TDrawArea.hpp"
-// The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
-class T41D7F0Draw {
-public:
-    char pad_00[0xc];
-    void* field_0c;                 // +0x0C primary draw area
-    char pad_10[0x4b8 - 0x10];
-    T41D7F0Draw();
-    int M_45E2C0(int w, int a2, int bpp);
-    int Open_45E4C0(int inst, int hwnd, int pal, char fullscreen, char mode,
-                 int w, int h, int flag);
-};
 T41D7F0Draw::T41D7F0Draw()
 {
     ((TDrawSystem*)this)->Init_45DDB0();

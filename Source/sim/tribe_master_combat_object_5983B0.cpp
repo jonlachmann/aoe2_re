@@ -8,11 +8,7 @@
 
 #ifndef MATCHED_NATIVE
 #include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared.hpp"   // T474D10Calls, TMasterCopyBase50s
-class TMasterCopy70_5979C0 : public TMasterCopyBase50s {
-public:
-    TMasterCopy70_5979C0(void* src, int copy);
-    char pad_01[0x1b8];           // guest object size 0x1B8
-};
+#include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared2.hpp"   // TMasterCopy70_5979C0
 #endif
 
 // 0x598AA0 — clone this type object: allocate a guest 0x1B8-byte copy and run

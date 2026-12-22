@@ -51,118 +51,13 @@ extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-// Child panel interface used by the screen (vtable slots used here only).
-class T6251Panel {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05(int a1);                                     // +0x14
-    virtual void Vt_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                       int a8, int a9, int a10, int a11, int a12, int a13);  // +0x18
-    virtual void Vt_07(int x, int y, int w, int h);                 // +0x1C
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();
-    virtual void Vt_60();
-    virtual void Vt_61();
-    virtual void Vt_62(int id);                                     // +0xF8
-    virtual void Vt_63();
-    virtual void Vt_64();
-    virtual void Vt_65();
-    virtual void Vt_66();
-    virtual void Vt_67(int a1, int a2, int a3, int a4, int a5, int a6, int a7);  // +0x10C
-
-    void M_4A1E50(int a1, short a2);
-    void SetTextColors_4BBA80(int a1, int a2);
-    void SetBackground_4BBAC0(int a1, unsigned char a2);
-    int M_4BD6A0(TRect* r);
-    void SetNotifyIds_4AF4B0(short a1, int a2, int a3);
-    void SetSound_4AF860(int a1);
-    void M_4B0EA0(int a1);
-    void M_5A6780();
-    void M_5A67A0();
-    void M_5A67B0(int a1);
-    void M_5A6830(int a1);
-
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC
-    char pad_e0[0x174 - 0xe0];
-    int field_174;                // +0x174
-
-    void Set174(int v) { field_174 = v; }
-};
+#include "ui/pnl_pic_tribe_screen_main_menu_shared.hpp"   // T6251Panel, T6251Pic
 
 // 0x624-byte button (ctor 0x5A5C50).
 class T6251Button : public T6251Panel {
 public:
     T6251Button(int a1, void* a2, int a3, int a4, int a5, int a6, void* a7);
     char pad_178[0x624 - 0x178];
-};
-
-// 0x244-byte picture (ctor 0x4B7F20). The name buffer and resource/flags the
-// 0x4B8040 setter writes live at +0xF8/+0x1FC/+0x200/+0x204/+0x20C/+0x210/
-// +0x214 are addressed as raw offsets so this declaration keeps the original
-// 0x244-byte tail layout (naming them in the class changed the 4EB4B0 EH frame).
-class T6251Pic : public T6251Panel {
-public:
-    T6251Pic();
-    int M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6, char* a7,
-                 int a8, int a9, int a10);
-    int GetX_47DA00();
-    int Get_5C07A0();
-    char pad_178[0x244 - 0x178];
 };
 
 // Callees of the picture setter, matched elsewhere and called on this object.
@@ -499,15 +394,9 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
     return !memcmp(&x, &y, sizeof(T6251Guid));
 }
 extern T6251Guid g_62e3a8;
-class T4EE340Svcs {
-public:
-    T6251Guid M_4379E0(int i);
-};
+#include "ui/C_vt6251E4_tribe_screen_main_menu_shared2.hpp"   // T4EE340Svcs
 
-class T4EE340Join {
-public:
-    int M_437C40();
-};
+#include "game/tu_4378D0_tribe_screen_main_menu_shared.hpp"   // T4EE340Join
 
 class T44CBD0_4EE340 {
 public:

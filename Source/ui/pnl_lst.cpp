@@ -30,7 +30,6 @@ extern "C" int __stdcall sub_4BCF50(int v);
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-
 #include "ui/C_cluster_4BD5A0.hpp"
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
@@ -73,24 +72,7 @@ public:
 // caret line already starts with it, and select it.
 extern "C" int __cdecl toupper(int c);
 
-// The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
-class T4B60B0Owner {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
-    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
-    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
-    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
-    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
-    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
-    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
-    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
-    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
-    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
-    virtual void Vt_48();
-    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
-};
+#include "ui/C_pnl_lst_shared.hpp"   // T4B60B0Owner
 
 // 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
 // a2 (clamped to 0..+0xFC-1, scrolling the +0x100/+0x102 window into view),

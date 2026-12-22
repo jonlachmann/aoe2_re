@@ -26,21 +26,7 @@ public:
     void SetAction_412BF0(int id);
 };
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
-class T5461F0Action {
-public:
-    T5461F0Action(int file, int unit, int a3);
-    T5461F0Action(int unit, int a2);
-    ~T5461F0Action();
-    virtual void V0();
-    void Hook_409AD0(int target);
-    short code_04;                // +0x04
-    short pad_06;
-    RGE_Static_Object* unit_08;         // +0x08
-    char pad_0c[0x20 - 0x0c];
-    float x_20, y_24, z_28;       // +0x20
-    char pad_2c[4];
-    int type_30;                  // +0x30
-};
+#include "sim/tribe_action_deposit_tribe_action_pickup_shared.hpp"   // T5461F0Action, C_vt628A9C_546350
 class C_vt628A9C_5461F0 : public T5461F0Action {
 public:
     C_vt628A9C_5461F0(int file, int unit);
@@ -54,12 +40,6 @@ public:
     C_vt628A9C_5462A0(int unit, int type, int target);
 };
 
-// 0x546350 — dtor: stop the unit's work sound (unit slot +0x170), then the
-// base action dtor 0x409630.
-class C_vt628A9C_546350 : public T5461F0Action {
-public:
-    ~C_vt628A9C_546350();
-};
 #endif
 
 // 0x5463D0 — vtable +0x5C: store the state; state 4 queues a 0x44 move-to-

@@ -1651,21 +1651,7 @@ extern int g_73e29c[];            // 4ADD70 collected-entry table
 // 0x4AB240 — increment the dword at +0x10.
 
 #include "sim/tribe_player_rge_player_shared.hpp"   // T4AA600SlotVT, T4AA600Def
-struct T4AA600World {
-    char pad_00[0x34];
-    S622368Map34* map_34;         // +0x34
-    char pad_38[0x48 - 0x38];
-    short player_count_48;        // +0x48
-    char pad_4a[0x54 - 0x4a];
-    T4AA600Def** defs_54;         // +0x54 (defs_54[0]->attr_count_20)
-    T4AA600SlotVT* slot_58;       // +0x58
-};
-class T4AA600Vec_4AF060 {
-public:
-    char pad_00[0x14];
-    T4AA600Vec_4AF060(int n);     // 0x4AF060
-    ~T4AA600Vec_4AF060();         // 0x4AF0A0
-};
+#include "sim/tribe_player_rge_player_shared2.hpp"   // T4AA600World, T4AA600Vec_4AF060
 // One field list for the player-ctor views (0x4A9FD0 load, 0x4AA600 new).
 #define C622368_VIEW_FIELDS \
     int vt_00; \

@@ -578,16 +578,7 @@ static inline int Get4FE070(T4FF020Settings* s)
 typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
 
 #include "ui/tribe_screen_mp_setup_tribe_screen_mp_setup_load_shared.hpp"   // T4F6850Ctl, T4F6850Text
-class T6256Label {
-public:
-    char pad_00[0x108];
-    int field_108;                  // +0x108
-    int M_4B2A10(int a1);
-    int SelectByValue_4B2810(int a1);
-    int GetSelectedText_4B2A50();
-    int M_4B28B0(int v);
-    int M_4B2A90();
-};
+#include "ui/tribe_screen_mp_setup_tribe_screen_mp_setup_load_shared2.hpp"   // T6256Label
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"
 #include "sim/C_cluster_520CE0.hpp"

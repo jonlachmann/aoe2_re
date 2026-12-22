@@ -1336,13 +1336,7 @@ extern "C" int cv_ui_425650;
 extern "C" int cv_ui_425680;
 extern "C" int cv_ui_4256a0;
 
-// 0x43E7D0 — clear 0x200 records of three dwords (stride 12) at 0x667958.
-struct S43E7D0 {
-public:
-    int field_00;                 // +0
-    int field_04;                 // +4
-    int field_08;                 // +8
-};
+#include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
 extern S43E7D0 g_667958[0x200];
 
 void sub_43E7D0();
@@ -1357,7 +1351,6 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 // g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
-class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
 extern Vector3 g_667958_43E7F0[0x200];
 #ifndef MATCHED_NATIVE
 void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj, int a6, int a7, R43E7F0* rot, Vector3 d, int mode);   // moved to Source/game/tu_43E7C0.cpp

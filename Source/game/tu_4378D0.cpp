@@ -155,10 +155,7 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
 }
 extern T6251Guid g_62e3a8;
 
-class T4EE340Join {
-public:
-    int M_437C40();
-};
+#include "game/tu_4378D0_tribe_screen_main_menu_shared.hpp"   // T4EE340Join
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 

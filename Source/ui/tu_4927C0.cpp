@@ -110,32 +110,7 @@ extern unsigned char g_653360[];          // terrain -> obstruction class
 // and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
 
 #include "ui/rge_object_manager_tu_4927C0_shared.hpp"   // TPtListC0, TObRec64, TObVecP7C, TPtListArrC0, TObDrawNode
-class TObHelper {
-public:
-    TObHelper(void* owner);               // 0x494320
-    void Dtor_494390();
-    void M_494570();
-    void Clear_494680();
-    void* owner_00;                       // +0x00
-    void* field_04;                       // +0x04
-    int count_08;                         // +0x08
-    Obs_496480** array_0c;                // +0x0C
-    char pad_10[0x88 - 0x10];
-    unsigned char byte_88;                // +0x88
-    char pad_89[0x8c - 0x89];
-    int field_8c;                         // +0x8C
-    int field_90;                         // +0x90
-    void* field_94;                       // +0x94
-    void* field_98;                       // +0x98
-    char pad_9c[0xa4 - 0x9c];
-    void* field_a4;                       // +0xA4
-    void* field_a8;                       // +0xA8
-    void* field_ac;                       // +0xAC
-    char pad_b0[0xc0 - 0xb0];
-    TPtListC0* array_c0;                  // +0xC0
-    TPtListC0* array_c4;                  // +0xC4
-    char pad_c8[0xd8 - 0xc8];
-};
+#include "ui/rge_object_manager_tu_4927C0_shared2.hpp"   // TObHelper, TObDrawList
 
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 
@@ -214,11 +189,6 @@ public:
     return 0; \
 }
 
-class TObDrawList {
-public:
-    TObDrawNode* Add_5DC8F0(int kind, int key, int a3, int a4, int a5, int a6, int a7, int a8,
-                            int a9, int a10, int layer, int color, int id);
-};
 extern TObDrawList* g_7407b0;
 
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and

@@ -132,33 +132,7 @@ public:
 #endif
 #ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
-class C_vt61EEA0_448960 : public B448960_4B11A0 {
-public:
-    void* f_804;
-    void* a_808[4];
-    void* a_818[3];
-    void* a_824[4];
-    void* a_834[3];
-    void* a_840[3];
-    void* f_84c;
-    void* a_850[3];
-    void* f_85c;
-    void* a_860[3];
-    void* f_86c;
-    void* a_870[5];
-    void* a_884[4];
-    void* a_894[3];
-    void* a_8a0[2];
-    void* f_8a8;
-    void* f_8ac;
-    void* a_8b0[4];
-    void* a_8c0[3];
-    void* f_8cc;
-    void* f_8d0;
-    void* f_8d4;
-    virtual void vslot_00();
-    ~C_vt61EEA0_448960();
-};
+#include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
 #endif
 #ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the

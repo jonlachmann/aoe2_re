@@ -208,33 +208,7 @@ extern unsigned char g_64d4ac;
 #endif
 #ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
-class C_vt61EEA0_448960 : public B448960_4B11A0 {
-public:
-    void* f_804;
-    void* a_808[4];
-    void* a_818[3];
-    void* a_824[4];
-    void* a_834[3];
-    void* a_840[3];
-    void* f_84c;
-    void* a_850[3];
-    void* f_85c;
-    void* a_860[3];
-    void* f_86c;
-    void* a_870[5];
-    void* a_884[4];
-    void* a_894[3];
-    void* a_8a0[2];
-    void* f_8a8;
-    void* f_8ac;
-    void* a_8b0[4];
-    void* a_8c0[3];
-    void* f_8cc;
-    void* f_8d0;
-    void* f_8d4;
-    virtual void vslot_00();
-    ~C_vt61EEA0_448960();
-};
+#include "game/rge_combat_object_shared6.hpp"   // C_vt61EEA0_448960
 #ifndef MATCHED_NATIVE
 C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_config.cpp
 #endif
@@ -273,12 +247,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #endif
 #ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
-class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
-public:
-    void* f_800[11];
-    virtual void vslot_00();
-    ~C_vt61F5B8_44C170();
-};
+#include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
 #ifndef MATCHED_NATIVE
 C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_menu.cpp
 #endif
@@ -604,24 +573,7 @@ public:
 #undef S16
 #undef I32
 
-// The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
-class T4B60B0Owner {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
-    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
-    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
-    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
-    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
-    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
-    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
-    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
-    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
-    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
-    virtual void Vt_48();
-    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
-};
+#include "ui/C_pnl_lst_shared.hpp"   // T4B60B0Owner
 
 // 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
 // a2 (clamped to 0..+0xFC-1, scrolling the +0x100/+0x102 window into view),

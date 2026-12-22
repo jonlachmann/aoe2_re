@@ -31,16 +31,7 @@ extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 extern int g_655ad0;
 extern TShapeComment51E g_655ad8;
 
-// 0x51EFF0 — draw frame `frame` at (x, y) less its hotspot. With the 0x7407AC
-// hardware path set, hand everything to the 0x7407B0 renderer (0x5DC6D0);
-// otherwise set the optional 0x74079C colour-key/mask modes (0x619780), clip
-// to the area (0x619820, height = min of the two +0x50 extents - 1), apply
-// the optional colour (0x6199C0), blit (0x619BC0) and undo the mask mode.
-class TDrawSys51E {
-public:
-    void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
-                  int a8, int a9, int a10, void* shape, int frame);
-};
+#include "ui/tshape_tshape_51E7F0_shared2.hpp"   // TDrawSys51E
 extern TDrawSys51E* g_7407B0;
 
 extern unsigned char g_7407b4;        // run open

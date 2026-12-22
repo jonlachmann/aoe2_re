@@ -77,10 +77,7 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
     return !memcmp(&x, &y, sizeof(T6251Guid));
 }
 extern T6251Guid g_62e3a8;
-class T4EE340Svcs {
-public:
-    T6251Guid M_4379E0(int i);
-};
+#include "ui/C_vt6251E4_tribe_screen_main_menu_shared2.hpp"   // T4EE340Svcs
 
 // 0x4379E0 — copy the 0x10-byte guid of row i (stride 0x60) from this+0x50;
 // out-of-range indexes return row 0's guid (struct return, ret 8).

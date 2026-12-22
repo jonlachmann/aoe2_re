@@ -94,21 +94,7 @@ struct T4AA600Info {
     short s_2a;                   // +0x2A
     short s_2c;                   // +0x2C
 };
-struct T4AA600World {
-    char pad_00[0x34];
-    S622368Map34* map_34;         // +0x34
-    char pad_38[0x48 - 0x38];
-    short player_count_48;        // +0x48
-    char pad_4a[0x54 - 0x4a];
-    T4AA600Def** defs_54;         // +0x54 (defs_54[0]->attr_count_20)
-    T4AA600SlotVT* slot_58;       // +0x58
-};
-class T4AA600Vec_4AF060 {
-public:
-    char pad_00[0x14];
-    T4AA600Vec_4AF060(int n);     // 0x4AF060
-    ~T4AA600Vec_4AF060();         // 0x4AF0A0
-};
+#include "sim/tribe_player_rge_player_shared2.hpp"   // T4AA600World, T4AA600Vec_4AF060
 class T4AA600List_49A160 { public: T4AA600List_49A160(int size, int grow); char pad_00[0x18]; };
 class T4AA600Obj_45D960 { public: T4AA600Obj_45D960(void* p, int n); char pad_00[0x1c]; };
 class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14]; };

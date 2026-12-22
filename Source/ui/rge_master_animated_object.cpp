@@ -216,25 +216,7 @@ extern float g_61c5a8;
 
 #include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
-class T408370Maker {
-public:
-    virtual void s00();
-    virtual T408370Task* Make_04(RGE_Action_Object* u, T408370Master* m, void* target,
-                                 float x, float y, float z, int a6, int zero);
-};
-class T408370Master {
-public:
-    char pad_00[4];
-    char b_04;                    // +0x04
-    char pad_05[0x16 - 5];
-    short id_16;                  // +0x16 class
-    char pad_18[0xc4 - 0x18];
-    float range_c4;               // +0xC4
-    char pad_c8[0xf8 - 0xc8];
-    T408370Maker* maker_f8;       // +0xF8
-    char pad_fc[0x10c - 0xfc];
-    char b_10c;                   // +0x10C
-};
+#include "app/C_vt61CE24_shared4.hpp"   // T408370Maker, T408370Master
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
@@ -531,11 +513,7 @@ extern float g_62128c;
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-class T47AC40List {
-public:
-    void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                     int a10, int a11, int a12, int a13);
-};
+#include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
 extern double g_61c690;

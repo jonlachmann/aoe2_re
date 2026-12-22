@@ -264,11 +264,7 @@ extern float g_61c598;
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-class T47AC40List {
-public:
-    void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                     int a10, int a11, int a12, int a13);
-};
+#include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
 extern double g_61c690;

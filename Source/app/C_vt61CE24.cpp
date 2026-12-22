@@ -63,25 +63,7 @@ extern float g_6611fc;
 
 #include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
-class T408370Maker {
-public:
-    virtual void s00();
-    virtual T408370Task* Make_04(RGE_Action_Object* u, T408370Master* m, void* target,
-                                 float x, float y, float z, int a6, int zero);
-};
-class T408370Master {
-public:
-    char pad_00[4];
-    char b_04;                    // +0x04
-    char pad_05[0x16 - 5];
-    short id_16;                  // +0x16 class
-    char pad_18[0xc4 - 0x18];
-    float range_c4;               // +0xC4
-    char pad_c8[0xf8 - 0xc8];
-    T408370Maker* maker_f8;       // +0xF8
-    char pad_fc[0x10c - 0xfc];
-    char b_10c;                   // +0x10C
-};
+#include "app/C_vt61CE24_shared4.hpp"   // T408370Maker, T408370Master
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
@@ -136,19 +118,7 @@ extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vecto
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
-// Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
-class T48D8D0Pts {
-public:
-    T48D8D0Pts(int id);           // 0x4A6E60
-    ~T48D8D0Pts();                // 0x4A6ED0
-    void Len_4A70C0();            // 0x4A70C0 computes +0x18
-    Vector3 GetAt_4A6EE0(int i);
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    char pad_10[0x18 - 0x10];
-    float len_18;                 // +0x18
-    char pad_1c[0x34 - 0x1c];
-};
+#include "app/C_vt61CE24_shared5.hpp"   // T48D8D0Pts
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_66dfc0;
 static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }

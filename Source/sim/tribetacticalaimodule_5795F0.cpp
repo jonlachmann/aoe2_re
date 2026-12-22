@@ -144,9 +144,7 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 }
 
 #ifndef MATCHED_NATIVE
-// Local views for 0x577890: the target's unit type (+0x08) and RGE_Action_Object slot +0xFC
-// (declared void M_407B50 in the owner header; here it returns the stance byte).
-struct T577890Type { char pad_00[4]; unsigned char class_4; char pad_05[0x6d - 5]; char f6d; };
+#include "sim/tribetacticalaimodule_tribetacticalaimodule_5795F0_shared.hpp"   // T577890Type, T577D20Obj
 class T577890Slot {
 public:
 #define S577890(n) virtual void s##n();
@@ -187,13 +185,6 @@ static inline int Has2B_577B30(TribeTacticalAIModule* ai, T629C5CGroup* g)
 
 // Local views for the candidate scans (0x577D20/0x577E20).
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class T577D20Obj {
-public:
-    int vtbl_00;
-    int id_4;                     // +0x4
-    RGE_Master_Static_Object* type_8;          // +0x8
-    int Owner_52BDA0();
-};
 
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 // The tile is taken from three by-value copies of the centre (x, then z, then y: sic).
