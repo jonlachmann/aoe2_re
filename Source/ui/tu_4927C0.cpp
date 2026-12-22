@@ -2102,6 +2102,11 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (359 -> 346): the !Clear arm jumps into the goalIdx block's `node = Add(goal)` (the
+// original's cross-jumped tail, written as a goto). Left: the frame slots (sx/sy copies, the target object,
+// shifted by 4/8) and the out-of-line `goto finish` blocks: the original lays the goalIdx block, then the
+// target-found block, between the Expand tail and the four Reset/return groups; ours puts them after the
+// return groups in the reverse order (target/!target arm order: 373).
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -2384,15 +2389,14 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             char hasSub = node->vertex_20 >= 0;
             if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert)) {
                 map->Line_49BF00(node->x, NY496480(node), goal.x, goal.y, p7);
-                if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12)) {
-                    node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
-                    found = 1;
-                    goto finish;
-                }
+                if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12))
+                    goto addGoal;
                 if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(NV496480(node)) >= 0) {
                     goalIdx = obs[goalObs]->Find_4937A0(NV496480(node));
-                    if (goalIdx < 0)
+                    if (goalIdx < 0) {
+                    addGoal:
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
+                    }
                     found = 1;
                     goto finish;
                 }
