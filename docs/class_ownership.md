@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 294 have split owner files.
+- 531 classes in the map; 295 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -113,6 +113,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6205D0` | gfx | 0x6205D0 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action.cpp, Source/app/rge_animated_object.cpp, Source/gfx/rge_doppelganger_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_master_animated_object.cpp | 190/190 |
 | `C_vt620A64` | gfx | 0x620A64 | Source/gfx/rge_unit_group.cpp | Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/ui/tu_488160.cpp | 44/44 |
 | `C_vt627D4C` | gfx | 0x627D4C | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action.cpp, Source/app/rge_animated_object.cpp, Source/app/tu_53CBC0.cpp, Source/gfx/rge_doppelganger_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_master_animated_object.cpp | 186/186 |
+| `C_cluster_522D20` | sim | — | Source/sim/C_cluster_522D20.cpp | Source/sim/tu_5DC3F0.cpp | 3/3 |
 | `C_cluster_527A10` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 3/3 |
 | `C_cluster_527A90` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 3/3 |
 | `C_cluster_52A680` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 2/2 |
