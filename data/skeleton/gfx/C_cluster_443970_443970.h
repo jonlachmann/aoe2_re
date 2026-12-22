@@ -16,7 +16,7 @@ public:
     void method_007();  // sub_4B4570 [matched] — Source/ui/C_pnl_inp.cpp
     void method_008();  // sub_4B5950 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_009();  // sub_4B6890 [matched] — Source/ui/C_pnl_msg.cpp
-    void method_010();  // sub_4B7F20 [matched] — Source/ui/C_pnl_pic.cpp
+    void method_010();  // sub_4B7F20 [matched] — Source/ui/pnl_pic.cpp
     void method_011();  // sub_4B8730 [matched] — Source/ui/C_pnl_scbr.cpp
     void method_012();  // sub_4B9D20 [matched] — Source/ui/tu_4B9D20.cpp
     void method_013();  // sub_4B9E20 [matched] — Source/ui/tu_4B9D20.cpp

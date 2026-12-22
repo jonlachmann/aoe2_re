@@ -7740,7 +7740,9 @@
    "0x4B84F0",
    "0x4B8510",
    "0x4B8580"
-  ]
+  ],
+  "path": "Source/ui/pnl_pic.cpp",
+  "path_name": "stem"
  },
  "TU136": {
   "kind": "game",

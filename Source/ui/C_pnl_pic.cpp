@@ -29,31 +29,6 @@ int TPanel::M_4A1160()
     return 0;
 }
 
-// 0x4B8510 — tick a picture panel: when the +0x21C gate is set and the elapsed
-// time since +0x22C reaches the +0x228 threshold, advance the +0x218 phase
-// counter (wrapping at +0x224), drive slot +0x20 with one and stamp the clock
-// into +0x22C; then forward the same-object 0x4A1160 update.
-MATCH_FUNC(0x4B8510)
-void TPicturePanel::Tick_4B8510()
-{
-    if (animate_21c != 0)
-    {
-        int t = g_61C3C8();
-        unsigned int diff = (unsigned int)(t - lastTick_22c);
-        if (diff >= (unsigned int)frameDelay_228)
-        {
-            int phase = frame_218;
-            if (phase == frameCount_224)
-                frame_218 = 0;
-            else
-                frame_218 = phase + 1;
-            SetRedraw_20(1);
-            lastTick_22c = t;
-        }
-    }
-    M_4A1160();
-}
-
 // 0x4B88B0 — configure the display geometry: the +0x1B8 mode, the +0x120/
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
@@ -119,74 +94,6 @@ public:
 };
 #include "ui/T4A5920Ctl.hpp"
 extern int (__cdecl *g_61C3C8)();
-
-// 0x4B8160 — release the old picture and adopt the external shape a1 with
-// resource id a2 (owned-gate +0x208 clear), then redraw.
-MATCH_FUNC(0x4B8160)
-void T4A5920Ctl::M_4B8160(int a1, int a2)
-{
-    FreePicture_4B83D0();
-    field_20c = 1;
-    shape_214 = (T4A5920Shape*)a1;
-    resId_1fc = a2;
-    ownsPicture_208 = 0;
-    SetRedraw_20(1);
-}
-
-// 0x4B81A0 — store the two +0x23C/+0x23D bytes, then redraw.
-MATCH_FUNC(0x4B81A0)
-void T4A5920Ctl::M_4B81A0(int a1, int a2)
-{
-    field_23c = (unsigned char)a1;
-    field_23d = (unsigned char)a2;
-    SetRedraw_20(1);
-}
-
-MATCH_FUNC(0x4B81C0)
-int TPicturePanel::LoadPicture_4B81C0()
-{
-    char buf[80];
-    FreePicture_4B83D0();
-    if (resId_1fc != -1 && *(char*)&fileName_f8 != 0)
-    {
-        if (sub_5FCC80((char*)&fileName_f8, ".slp") != 0)
-        {
-            sub_5FCE14(buf, "%s", (char*)&fileName_f8);
-            shape_214 = new TShape(buf, resId_1fc);
-        }
-        else
-        {
-            sub_5FCE14(buf, "%s.shp", (char*)&fileName_f8);
-            shape_214 = new TShape(buf, resId_1fc);
-        }
-    }
-    if (shape_214 == 0 && resId_1fc != -1)
-        shape_214 = new TShape("", resId_1fc);
-    if (shape_214 == 0)
-        return 0;
-    if (shape_214->valid_14 != 0)
-    {
-        field_20c = 1;
-        ownsPicture_208 = 1;
-        return 1;
-    }
-    delete shape_214;
-    shape_214 = 0;
-    sub_5FCE14(buf, "%s.bmp", (char*)&fileName_f8);
-    T4B81C0Bitmap* bmp = new T4B81C0Bitmap(buf, -1, 0, 0, 0);
-    picture_210 = (C_cluster_4A9AE0*)bmp;
-    if (bmp == 0)
-        return 0;
-    if (bmp->field_00 != 0)
-    {
-        field_20c = 0;
-        ownsPicture_208 = 1;
-        return 1;
-    }
-    delete bmp;
-    picture_210 = 0;
-    return 0;
-}
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
@@ -438,70 +345,6 @@ void C_cluster_4A9AE0::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
                    width_14, height_18, 1, a4, a5);
 }
 
-MATCH_FUNC(0x4B83D0)
-void TPicturePanel::FreePicture_4B83D0()
-{
-    void* p = picture_210;
-    if (p != 0)
-    {
-        if (ownsPicture_208 != 0 && picture_210 != 0)
-        {
-            picture_210->Destroy_4A9CA0();
-            sub_5F90B0(p);
-        }
-        picture_210 = 0;
-    }
-    p = shape_214;
-    if (p != 0)
-    {
-        if (ownsPicture_208 != 0 && shape_214 != 0)
-        {
-            shape_214->Dtor_51EAE0();
-            sub_5F90B0(p);
-        }
-        shape_214 = 0;
-    }
-    ownsPicture_208 = 0;
-}
-
-// 0x4B8440 — show frame a1; with a valid shape resize the control to the
-// frame size (0x51EB40) at its current position (slot +0x0C).
-MATCH_FUNC(0x4B8440)
-void T4A5920Ctl::SetFrame_4B8440(int a1)
-{
-    int w;
-    int h;
-    frame_218 = a1;
-    if (field_200 && field_20c == 1 && shape_214)
-    {
-        shape_214->Size_51EB40(a1, &w, &h);
-        SetPosSize_0C(x_0c, y_10, w, h);
-    }
-}
-
-// 0x4B84A0 — animate frames a1..a2 every a3 ms starting at a1: redraw and
-// stamp the clock into +0x22C.
-MATCH_FUNC(0x4B84A0)
-void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
-{
-    field_220 = a1;
-    frameCount_224 = a2;
-    frame_218 = a1;
-    animate_21c = 1;
-    frameDelay_228 = a3;
-    SetRedraw_20(1);
-    lastTick_22c = g_61C3C8();
-}
-
-// sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
-// slot 0x20 with the constant 1.
-MATCH_FUNC(0x4B84F0)
-void TPicturePanel::M_4B84F0(int v)
-{
-    shape_238 = v;
-    SetRedraw_20(1);
-}
-
 // 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
 // (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
 // the background (+0x23C mode 0: the +0x238 shape or the parent's background;
@@ -513,87 +356,6 @@ public:
     int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
                     TDrawArea* area, int a9);
 };
-MATCH_FUNC(0x4B8580)
-void TPicturePanel::Draw_4B8580()
-{
-    if (render_area_20 && visible_70 && active_6c)
-    {
-        BeginDraw_28(0);
-        if (ownsPicture_208 && !field_204)
-            LoadPicture_4B81C0();
-        if (render_area_20->Lock_45FD90(0x6537c0, 1))
-        {
-            if (field_23c == 0)
-            {
-                if (shape_238)
-                    ((TShape*)shape_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
-                else if (parent_40)
-                    parent_40->DrawBackground_34(clip_rect_24);
-            }
-            else if (field_23c == 1)
-            {
-                render_area_20->FillRect_461490(x_0c, y_10, x_0c + width_14 - 1,
-                                          y_10 + height_18 - 1, field_23d);
-            }
-            if (field_20c == 0)
-            {
-                if (picture_210)
-                    picture_210->Draw_4A9F30(render_area_20,
-                        x_0c + field_230, y_10 + field_234, 0, 0);
-            }
-            else if (field_20c == 1)
-            {
-                if (shape_214)
-                    shape_214->Draw_51EFF0(render_area_20, x_0c + field_230,
-                                           y_10 + field_234, frame_218, 0);
-            }
-            else if (field_20c == 2)
-            {
-                if (field_240)
-                    ((T4B8580Sprite*)field_240)->Draw_525D20(0, frame_218,
-                        field_230 + x_0c, y_10 + field_234,
-                        field_230 + x_0c, y_10 + field_234, 0, render_area_20, 0);
-            }
-            render_area_20->Unlock_45FE10(0x6537c0);
-        }
-        if (ownsPicture_208 && !field_204)
-            FreePicture_4B83D0();
-        EndDraw_2C();
-    }
-}
-
-// 0x4B7F20 — panel-picture reset constructor: run the base 0x4A0270 init and
-// clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
-// 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.
-MATCH_FUNC(0x4B7F20)
-TPicturePanel* TPicturePanel::Init_4B7F20()
-{
-    this->Hook_4A0270();
-    field_204 = 1;
-    field_200 = 0;
-    ownsPicture_208 = 0;
-    field_20c = 0;
-    picture_210 = 0;
-    shape_214 = 0;
-    handle_mouse_80 = 0;
-    ((unsigned char*)this)[0xf8] = 0;
-    frame_218 = 0;
-    animate_21c = 0;
-    field_220 = 0;
-    frameCount_224 = 0;
-    frameDelay_228 = 0;
-    lastTick_22c = 0;
-    field_230 = 0;
-    field_234 = 0;
-    shape_238 = 0;
-    field_23c = 0;
-    field_23d = 0;
-    field_240 = 0;
-    *(int*)this = 0x622D6C;
-    panel_type_f2 = 2;
-    resId_1fc = -1;
-    return this;
-}
 
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
@@ -622,26 +384,6 @@ class Td4b7ff0 {
 public:
     void Other_4b7ff0();
 };
-MATCH_FUNC(0x4B7FD0)
-TPicturePanel* TPicturePanel::D_4B7FD0(int flags)
-{
-    ((Td4b7ff0*)this)->Other_4b7ff0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
-MATCH_FUNC(0x4B7FF0)
-C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
-{
-#ifdef MATCHED_NATIVE
-    *(int*)this = 0x622D6C;
-#endif
-    ((TPicturePanel*)this)->FreePicture_4B83D0();
-#ifdef MATCHED_NATIVE
-    ((T4A03B0*)this)->Other_4A03B0();
-#endif
-}
 
 // 0x4AF510 — free and rebuild the a2-indexed +0x1A4/+0x1C8 string pair. Release
 // both current pointers through 0x5F90B0 and clear them, then when a non-empty

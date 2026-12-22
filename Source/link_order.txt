@@ -139,7 +139,7 @@ TU131  4B2D50-4B4570  medium  Source/ui/C_pnl_edit.cpp(22), Source/ui/C_pnl_inp.
 TU132  4B4570-4B5950  low     Source/ui/C_pnl_inp.cpp(17), Source/ui/C_pnl_lst.cpp(1)  [current]
 TU133  4B5950-4B6890  low     Source/ui/C_pnl_lst.cpp(25), Source/gfx/C_cluster_443970.cpp(1)  [current]
 TU134  4B6890-4B7F20  low     Source/ui/C_cluster_4B7720.cpp(11), Source/ui/C_pnl_msg.cpp(7)  [current]
-TU135  4B7F20-4B8730  medium  Source/ui/C_pnl_pic.cpp(12), Source/ui/C_vt6251E4.cpp(1)  [current]
+TU135  4B7F20-4B8730  medium  Source/ui/pnl_pic.cpp  [stem]
 TU136  4B8730-4B9B30  low     Source/ui/C_pnl_scbr.cpp(14), Source/ui/C_cluster_4B8B20.cpp(4), Source/ui/C_pnl_pic.cpp(2), Source/ui/C_vt622F54.cpp(1), Source/ui/C_vt6230B0.cpp(1)  [current]
 TU137  4B9B30-4B9D20  low     Source/ui/C_vt622F54.cpp(6)  [current]
 TU138  4B9D20-4B9F70  medium  Source/ui/tu_4B9D20.cpp  [placeholder]

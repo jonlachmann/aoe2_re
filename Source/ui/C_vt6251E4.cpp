@@ -194,8 +194,6 @@ public:
     char Size_51EB40(int a2, int* a3, int* a4);
 };
 
-
-
 // 0x2584-byte object at +0x9F8 (ctor 0x4378D0).
 class T6251Obj9F8 {
 public:
@@ -1987,7 +1985,6 @@ struct T4EF220CtlState {
     int field_2c8;                // +0x2C8 disabled
 };
 
-
 static inline int Usable_4EF220(T6251Ctl* c)
 {
     return c->active_6c && !c->f_2c8;
@@ -2758,47 +2755,6 @@ struct T6251PicF {
     char* field_210;              // +0x210
     T51EB40* field_214;           // +0x214
 };
-MATCH_FUNC(0x4B8040)
-int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
-                       char* a7, int a8, int a9, int a10)
-{
-    T6251PicF* f = (T6251PicF*)this;
-    int w;
-    int h;
-    if (a7 != 0)
-    {
-        strcpy(f->name_f8, a7);
-        f->name_f8[strlen(a7)] = 0;
-    }
-    else
-        f->name_f8[0] = 0;
-    f->field_1fc = a8;
-    f->field_200 = a9;
-    f->field_204 = a10;
-    if ((a9 != 0 || a10 != 0) && ((T4B81C0*)this)->M_4B81C0() != 0)
-    {
-        if (f->field_200 != 0)
-        {
-            if (f->field_20c == 0)
-            {
-                a5 = *(int*)(f->field_210 + 0x14);
-                a6 = *(int*)(f->field_210 + 0x18);
-            }
-            else
-            {
-                f->field_214->Size_51EB40(0, &w, &h);
-                a5 = w;
-                a6 = h;
-            }
-        }
-        if (f->field_204 == 0)
-            ((TPicturePanel*)this)->FreePicture_4B83D0();
-    }
-    ((TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
-    return 1;
-}
-#pragma function(strlen)
-#pragma function(strcpy)
 
 // 0x4BD7E0 — read the time-stamp counter into *out (cdecl). Inline-asm
 // rdtsc into two locals, then rebuild the 64-bit value as (hi << 32) | lo.
@@ -3384,5 +3340,3 @@ void TRIBE_Screen_Main_Menu::M_4F2370()
     sub_4EE210();
     ((T4A22A0*)this)->AllOk_4A22A0();
 }
-
-
