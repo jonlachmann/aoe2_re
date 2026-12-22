@@ -52,21 +52,22 @@ extern float g_6611fc;
 // flag byte in cl; 11 lines left: g2 = mov edi,[esi+4] after the call instead
 // of mov edi,eax before it). g2 = g / g2 from field_04 before the call: edi.
 // w8: a named frames local, g = field_04 reassigned in the branch: no gain.
-WIP_FUNC(0x41AC60)
+// wave 7 2026-12-22 (8 -> MATCH): no g local; every gfx read is `((C_vt61DEB8_Gfx*)field_04)->`
+// (the member's CSE web gives the eax load and the in-branch `mov edi,eax` copy).
+MATCH_FUNC(0x41AC60)
 RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
 {
-    C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
-    field_04 = (C_vt61DEB8_Drawer*)(int)g;
+    field_04 = (C_vt61DEB8_Drawer*)gfx;
     field_0C = 0;
     field_10 = 0;
     field_14 = 0;
     field_16 = 0;
-    if (g->flags & 4) {
-        field_14 = (unsigned short)(rand_5FCA45() * g->frames / 0x7fff);
-        if ((short)field_14 >= g->frames)
-            field_14 = g->frames - 1;
+    if (((C_vt61DEB8_Gfx*)field_04)->flags & 4) {
+        field_14 = (unsigned short)(rand_5FCA45() * ((C_vt61DEB8_Gfx*)field_04)->frames / 0x7fff);
+        if ((short)field_14 >= ((C_vt61DEB8_Gfx*)field_04)->frames)
+            field_14 = ((C_vt61DEB8_Gfx*)field_04)->frames - 1;
     } else
         field_14 = 0;
     if (shadow && field_04)
