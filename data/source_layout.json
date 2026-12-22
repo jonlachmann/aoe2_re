@@ -7535,7 +7535,9 @@
    "0x4B0EA0",
    "0x4B0EE0",
    "0x4B0F00"
-  ]
+  ],
+  "path": "Source/ui/pnl_btn.cpp",
+  "path_name": "stem"
  },
  "TU128": {
   "kind": "game",

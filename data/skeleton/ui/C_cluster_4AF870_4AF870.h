@@ -6,6 +6,6 @@
 
 class C_cluster_4AF870 {
 public:
-    void method_000();  // sub_4AF870 [matched] — Source/ui/C_cluster_4AF870.cpp
-    void method_001();  // sub_4B0D30 [matched] — Source/ui/C_pnl_btn.cpp
+    void method_000();  // sub_4AF870 [matched] — Source/ui/pnl_btn.cpp
+    void method_001();  // sub_4B0D30 [matched] — Source/ui/pnl_btn.cpp
 };

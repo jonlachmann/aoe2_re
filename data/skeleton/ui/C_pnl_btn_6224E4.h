@@ -8,10 +8,10 @@
 
 class C_pnl_btn {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4AF250 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_000();  // slot +0x000: sub_4AF250 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4AF9D0 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4AF9D0 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_004();  // slot +0x010: sub_4A0780 [matched] — Source/ui/tpanel.cpp
     virtual void slot_005();  // slot +0x014: sub_4A07A0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
@@ -20,23 +20,23 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: pnl_btn::draw [wip] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_012();  // slot +0x030: pnl_btn::draw [wip] — Source/ui/pnl_btn.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_016();  // slot +0x040: sub_4A0BE0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_017();  // slot +0x044: sub_4A0C90 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_018();  // slot +0x048: sub_4B0AE0 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_018();  // slot +0x048: sub_4B0AE0 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_019();  // slot +0x04C: sub_4A1160 [matched] — Source/ui/tpanel.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_022();  // slot +0x058: sub_4B0820 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_022();  // slot +0x058: sub_4B0820 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
-    virtual void slot_028();  // slot +0x070: sub_4B0390 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_028();  // slot +0x070: sub_4B0390 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_029();  // slot +0x074: sub_4A1830 [matched] — Source/ui/tpanel.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/tpanel.cpp
@@ -45,17 +45,17 @@ public:
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/tpanel.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_037();  // slot +0x094: sub_4B0430 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_037();  // slot +0x094: sub_4B0430 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_039();  // slot +0x09C: sub_4B04D0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_040();  // slot +0x0A0: sub_4B0590 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_041();  // slot +0x0A4: sub_4B03F0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_4B0620 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_039();  // slot +0x09C: sub_4B04D0 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_040();  // slot +0x0A0: sub_4B0590 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_041();  // slot +0x0A4: sub_4B03F0 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_042();  // slot +0x0A8: sub_4B0620 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_4B06D0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_045();  // slot +0x0B4: sub_4B0790 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_044();  // slot +0x0B0: sub_4B06D0 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_045();  // slot +0x0B4: sub_4B0790 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_046();  // slot +0x0B8: sub_5C6880 [matched] — Source/sim/tu_5C5330.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_4B0970 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_4B0970 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_048();  // slot +0x0C0: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
@@ -64,11 +64,11 @@ public:
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_056();  // slot +0x0E0: sub_4B0EE0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_057();  // slot +0x0E4: sub_4B0F00 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_056();  // slot +0x0E0: sub_4B0EE0 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_057();  // slot +0x0E4: sub_4B0F00 [matched] — Source/ui/pnl_btn.cpp
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4AF8D0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_4B0BA0 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_4AF8D0 [matched] — Source/ui/pnl_btn.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_4B0BA0 [matched] — Source/ui/pnl_btn.cpp
 };

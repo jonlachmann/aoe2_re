@@ -16,8 +16,8 @@ public:
     void method_007();  // sub_473110 [matched] — Source/game/thotkeytable.cpp
     void method_008();  // sub_473200 [matched] — Source/game/thotkeytable.cpp
     void method_009();  // sub_4732B0 [matched] — Source/game/thotkeytable.cpp
-    void method_010();  // sub_4B0EA0 [matched] — Source/game/C_global_6645C4.cpp
-    void method_011();  // sub_4B0F00 [matched] — Source/ui/C_pnl_btn.cpp
+    void method_010();  // sub_4B0EA0 [matched] — Source/ui/pnl_btn.cpp
+    void method_011();  // sub_4B0F00 [matched] — Source/ui/pnl_btn.cpp
     void method_012();  // sub_4C7620 [matched] — Source/ui/rge_rmm_script_module.cpp
     void method_013();  // sub_4CE5F0 [matched] — Source/ui/rge_scenario.cpp
     void method_014();  // sub_4D3F00 [matched] — Source/ui/tribe_screen_aftermath.cpp

@@ -2084,7 +2084,7 @@
     "Source/game/rge_combat_object.cpp": 5,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 18,
+    "Source/ui/pnl_btn.cpp": 18,
     "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
@@ -2092,7 +2092,7 @@
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/ui/pnl_btn.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2170,7 +2170,7 @@
     "Source/game/rge_combat_object.cpp": 5,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 17,
+    "Source/ui/pnl_btn.cpp": 17,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tscrollbuttonpanel.cpp": 2
    },
@@ -2179,7 +2179,7 @@
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/pnl_btn.cpp",
     "Source/ui/tscrollbuttonpanel.cpp"
    ],
    "staged_files": [],
@@ -5375,7 +5375,7 @@
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 15,
+    "Source/ui/pnl_btn.cpp": 15,
     "Source/ui/tpanel.cpp": 30,
     "Source/ui/tscrollbuttonpanel.cpp": 1
    },
@@ -5385,7 +5385,7 @@
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/pnl_btn.cpp",
     "Source/ui/tscrollbuttonpanel.cpp"
    ],
    "staged_files": [],
@@ -6006,15 +6006,14 @@
    "primary_file": "Source/ui/C_scr_game.cpp",
    "owner_files": {
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/game/C_global_6645C4.cpp": 1,
     "Source/game/rge_command.cpp": 1,
     "Source/game/thotkeytable.cpp": 5,
     "Source/game/thotkeytable_539B00.cpp": 4,
     "Source/gfx/tplayerprofile.cpp": 4,
     "Source/sim/tribe_game.cpp": 1,
     "Source/sim/tu_54DE00.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_scr_game.cpp": 14,
+    "Source/ui/pnl_btn.cpp": 2,
     "Source/ui/rge_rmm_script_module.cpp": 1,
     "Source/ui/rge_scenario.cpp": 1,
     "Source/ui/scr_sed.cpp": 1,
@@ -6024,14 +6023,13 @@
    },
    "other_files": [
     "Source/engine-late/C_vt62D238.cpp",
-    "Source/game/C_global_6645C4.cpp",
     "Source/game/rge_command.cpp",
     "Source/game/thotkeytable.cpp",
     "Source/game/thotkeytable_539B00.cpp",
     "Source/gfx/tplayerprofile.cpp",
     "Source/sim/tribe_game.cpp",
     "Source/sim/tu_54DE00.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/pnl_btn.cpp",
     "Source/ui/rge_rmm_script_module.cpp",
     "Source/ui/rge_scenario.cpp",
     "Source/ui/scr_sed.cpp",
@@ -7503,10 +7501,10 @@
     "Source/sim/tribe_panel_inven.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 1,
+    "Source/ui/pnl_btn.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
     "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/pnl_lst.cpp": 1,
@@ -7532,10 +7530,10 @@
     "Source/sim/tribe_panel_inven.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
     "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/pnl_btn.cpp",
     "Source/ui/pnl_edit.cpp",
     "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_lst.cpp",
@@ -8840,11 +8838,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/pnl_btn.cpp": 1,
     "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/ui/pnl_btn.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -9302,9 +9300,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4AF360.cpp",
+   "primary_file": "Source/ui/pnl_btn.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4AF360.cpp": 2
+    "Source/ui/pnl_btn.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9319,16 +9317,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4AF870.cpp",
+   "primary_file": "Source/ui/pnl_btn.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4AF870.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/ui/pnl_btn.cpp": 2
    },
-   "other_files": [
-    "Source/ui/C_pnl_btn.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_4B2730",

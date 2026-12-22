@@ -9,7 +9,7 @@ public:
     void method_000();  // sub_443970 [matched] — Source/gfx/diam_map.cpp
     void method_001();  // sub_45A510 [matched] — Source/gfx/tribetechhelpscreen.cpp
     void method_002();  // sub_4A0270 [matched] — Source/ui/tpanel.cpp
-    void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
+    void method_003();  // sub_4AF0E0 [matched] — Source/ui/pnl_btn.cpp
     void method_004();  // sub_4B1230 [matched] — Source/ui/C_pnl_lst.cpp
     void method_005();  // sub_4B2C00 [matched] — Source/ui/tscrollbuttonpanel.cpp
     void method_006();  // sub_4B2D50 [matched] — Source/ui/pnl_edit.cpp

@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 293 have split owner files.
+- 531 classes in the map; 292 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -81,13 +81,13 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_43A0A0` | game | — | Source/ui/tu_4927C0.cpp | Source/game/tsyncchecker.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/rge_command.cpp | Source/sim/tribe_command.cpp | 5/5 |
 | `C_global_664524` | game | — | Source/game/Com_hand.cpp | Source/sim/tu_54DE00.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
-| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/tribe_game.cpp, Source/sim/tu_54DE00.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
+| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/tribe_game.cpp, Source/sim/tu_54DE00.cpp, Source/ui/pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
 | `C_global_669558` | game | — | Source/game/Com_hand.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/tcommspeedcontrol.cpp, Source/game/tlobbyhandler.cpp, Source/game/tsyncchecker_439CB0.cpp, Source/game/tu_4378D0.cpp | 12/12 |
 | `C_vt61E328` | game | 0x61E328 | Source/app/rge_moving_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/rge_combat_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_pnl_edit.cpp | 214/214 |
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
 | `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp | 62/62 |
 | `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 92/92 |
-| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
+| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/pnl_btn.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
 | `C_cluster_443B00` | gfx | — | Source/gfx/diam_map.cpp | Source/ui/pnl_scbr.cpp, Source/ui/tpanel.cpp | 3/3 |
 | `C_cluster_456360` | gfx | — | Source/gfx/tribetechhelpscreen.cpp | Source/sim/tu_551480.cpp | 2/2 |
 | `C_cluster_46A700` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
@@ -212,7 +212,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_498AD0` | ui | — | Source/ui/tmusic_system_498700.cpp | Source/ui/tmusic_system.cpp | 2/2 |
 | `C_cluster_499BC0` | ui | — | Source/sim/rge_sprite.cpp | Source/ui/free_ui.cpp | 4/4 |
 | `C_cluster_49FE60` | ui | — | Source/ui/tpanelsystem.cpp | Source/ui/C_cluster_49FE60.cpp | 2/2 |
-| `C_cluster_4A0630` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_pnl_btn.cpp | 2/2 |
+| `C_cluster_4A0630` | ui | — | Source/ui/tpanel.cpp | Source/ui/pnl_btn.cpp | 2/2 |
 | `C_cluster_4A0C10` | ui | — | Source/ui/tpanel.cpp | Source/ui/panel_ez.cpp | 2/2 |
 | `C_cluster_4A1440` | ui | — | Source/ui/tpanel.cpp | Source/ui/tscreenpanel.cpp | 2/2 |
 | `C_cluster_4A1830` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_pnl_lst.cpp | 2/2 |
@@ -230,7 +230,6 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4A76D0` | ui | — | Source/ui/C_cluster_4A76D0.cpp | Source/ui/C_vt6222D4.cpp | 2/2 |
 | `C_cluster_4AC3E0` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/ui/rge_player.cpp | 3/3 |
 | `C_cluster_4AD450` | ui | — | Source/ui/rge_player.cpp | Source/ui/C_vt622368.cpp | 2/2 |
-| `C_cluster_4AF870` | ui | — | Source/ui/C_cluster_4AF870.cpp | Source/ui/C_pnl_btn.cpp | 2/2 |
 | `C_cluster_4B2730` | ui | — | Source/ui/C_cluster_4B2730.cpp | Source/ui/C_pnl_lst.cpp | 2/2 |
 | `C_cluster_4B4550` | ui | — | Source/ui/pnl_edit.cpp | Source/ui/C_cluster_4B4550.cpp | 2/2 |
 | `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
@@ -243,8 +242,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
 | `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/rge_moving_object.cpp, Source/sim/tribe_building_object.cpp, Source/ui/tu_48BAC0.cpp | 5/5 |
-| `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp | 63/63 |
-| `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
+| `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp | 63/63 |
+| `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_pnl_edit` | ui | 0x622934 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/pnl_edit.cpp | 66/66 |
 | `C_pnl_inp` | ui | 0x622A28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp | 74/74 |
 | `C_pnl_lst` | ui | 0x622B50 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp | 87/87 |
@@ -257,7 +256,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_scr_game` | ui | 0x624914 | Source/ui/panel_ez.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_scr_game.cpp, Source/ui/scr_sed.cpp, Source/ui/tpanel.cpp, Source/ui/tribe_dialog_about.cpp | 88/88 |
 | `C_scr_sed` | ui | 0x626338 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
 | `C_scr_vc` | ui | 0x626B28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_vc.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tscreenpanel.cpp | 88/88 |
-| `C_tpnl_btn` | ui | 0x62B970 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
+| `C_tpnl_btn` | ui | 0x62B970 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_vt620C7C` | ui | 0x620C7C | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 26/26 |
 | `C_vt620D6C` | ui | 0x620D6C | Source/ui/rge_master_animated_object.cpp | Source/app/rge_action_object.cpp, Source/ui/rge_master_static_object.cpp | 26/26 |
 | `C_vt620E50` | ui | 0x620E50 | Source/ui/rge_master_combat_object.cpp | Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 26/26 |

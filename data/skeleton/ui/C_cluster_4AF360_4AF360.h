@@ -6,6 +6,6 @@
 
 class C_cluster_4AF360 {
 public:
-    void method_000();  // sub_4AF360 [matched] — Source/ui/C_cluster_4AF360.cpp
-    void method_001();  // sub_4AF4D0 [matched] — Source/ui/C_cluster_4AF360.cpp
+    void method_000();  // sub_4AF360 [matched] — Source/ui/pnl_btn.cpp
+    void method_001();  // sub_4AF4D0 [matched] — Source/ui/pnl_btn.cpp
 };
