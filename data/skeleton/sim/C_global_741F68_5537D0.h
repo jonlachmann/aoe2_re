@@ -6,12 +6,12 @@
 
 class C_global_741F68 {
 public:
-    void method_000();  // sub_5537D0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_001();  // sub_553CC0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_002();  // sub_553CF0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_003();  // sub_553D20 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_004();  // sub_554370 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_005();  // sub_554400 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_006();  // sub_5549C0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_007();  // sub_554A20 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_000();  // sub_5537D0 [matched] — Source/sim/tu_551480.cpp
+    void method_001();  // sub_553CC0 [matched] — Source/sim/tu_551480.cpp
+    void method_002();  // sub_553CF0 [matched] — Source/sim/tu_551480.cpp
+    void method_003();  // sub_553D20 [matched] — Source/sim/tu_551480.cpp
+    void method_004();  // sub_554370 [matched] — Source/sim/tu_551480.cpp
+    void method_005();  // sub_554400 [matched] — Source/sim/tu_551480.cpp
+    void method_006();  // sub_5549C0 [matched] — Source/sim/tu_551480.cpp
+    void method_007();  // sub_554A20 [matched] — Source/sim/tu_551480.cpp
 };

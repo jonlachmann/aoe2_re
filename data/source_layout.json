@@ -12942,7 +12942,9 @@
    "0x55A1D0",
    "0x55A440",
    "0x55A460"
-  ]
+  ],
+  "path": "Source/sim/tu_551480.cpp",
+  "path_name": "placeholder"
  },
  "TU229": {
   "kind": "game",

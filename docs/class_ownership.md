@@ -91,7 +91,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 92/92 |
 | `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/engine-late/C_vt62D080.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
 | `C_cluster_443B00` | gfx | — | Source/gfx/diam_map.cpp | Source/ui/pnl_scbr.cpp, Source/ui/tpanel.cpp | 3/3 |
-| `C_cluster_456360` | gfx | — | Source/gfx/tribetechhelpscreen.cpp | Source/sim/C_cluster_456360.cpp | 2/2 |
+| `C_cluster_456360` | gfx | — | Source/gfx/tribetechhelpscreen.cpp | Source/sim/tu_551480.cpp | 2/2 |
 | `C_cluster_46A700` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
 | `C_cluster_46E890` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
 | `C_diam_map` | gfx | 0x61E9CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/diam_map.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 67/67 |
@@ -124,7 +124,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_54E420` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E420.cpp | 2/2 |
 | `C_cluster_54E580` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E580.cpp | 2/2 |
 | `C_cluster_54E750` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E750.cpp | 2/2 |
-| `C_cluster_55A0D0` | sim | — | Source/sim/C_cluster_55A0D0.cpp | Source/sim/C_vt62B5A0.cpp | 2/2 |
+| `C_cluster_55A0D0` | sim | — | Source/sim/tu_551480.cpp | Source/sim/C_vt62B5A0.cpp | 2/2 |
 | `C_cluster_55FA40` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/tu_5680B0.cpp | 2/2 |
 | `C_cluster_55FF90` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/C_cluster_55FF90.cpp | 5/5 |
 | `C_cluster_560BE0` | sim | — | Source/sim/C_cluster_560BE0.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
@@ -140,7 +140,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_5B4530` | sim | — | Source/sim/C_cluster_5B4530.cpp | Source/sim/C_vt62C1E0.cpp | 3/3 |
 | `C_cluster_5B4540` | sim | — | Source/sim/C_cluster_5B4540.cpp | Source/sim/C_vt62C1E0.cpp | 2/2 |
 | `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
-| `C_global_741F58` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_456360.cpp | 3/3 |
+| `C_global_741F58` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/tu_551480.cpp | 3/3 |
 | `C_tpnl_inv` | sim | 0x62BAEC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
 | `C_tpnl_obj` | sim | 0x626E04 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 64/64 |
 | `C_tpnl_obj` | sim | 0x62BC64 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 66/66 |
@@ -240,7 +240,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4B4550` | ui | — | Source/ui/pnl_edit.cpp | Source/ui/C_cluster_4B4550.cpp | 2/2 |
 | `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
 | `C_cluster_4BE550` | ui | — | Source/ui/tu_4BE0F0.cpp | Source/ui/tribe_screen_campaign_game.cpp | 2/2 |
-| `C_cluster_4BE650` | ui | — | Source/sim/C_vt62C1E0.cpp | Source/sim/C_cluster_456360.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
+| `C_cluster_4BE650` | ui | — | Source/sim/C_vt62C1E0.cpp | Source/sim/tu_551480.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
 | `C_cluster_4BF6B0` | ui | — | Source/ui/rge_random_map_module.cpp | Source/ui/rge_rmm_elevation_generator.cpp, Source/ui/rge_rmm_object_generator.cpp | 6/6 |
 | `C_cluster_4C25F0` | ui | — | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_cluster_4CD260` | ui | — | Source/ui/rge_scenario_header.cpp | Source/sim/tribe_scenario_header.cpp | 2/2 |

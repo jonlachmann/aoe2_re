@@ -6,11 +6,11 @@
 
 class C_global_741F5C {
 public:
-    void method_000();  // sub_553300 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_001();  // sub_553380 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_002();  // sub_5546D0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_003();  // sub_554770 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_004();  // sub_5562E0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_005();  // sub_5565C0 [matched] — Source/sim/C_cluster_456360.cpp
-    void method_006();  // sub_556C40 [matched] — Source/sim/C_cluster_456360.cpp
+    void method_000();  // sub_553300 [matched] — Source/sim/tu_551480.cpp
+    void method_001();  // sub_553380 [matched] — Source/sim/tu_551480.cpp
+    void method_002();  // sub_5546D0 [matched] — Source/sim/tu_551480.cpp
+    void method_003();  // sub_554770 [matched] — Source/sim/tu_551480.cpp
+    void method_004();  // sub_5562E0 [matched] — Source/sim/tu_551480.cpp
+    void method_005();  // sub_5565C0 [matched] — Source/sim/tu_551480.cpp
+    void method_006();  // sub_556C40 [matched] — Source/sim/tu_551480.cpp
 };
