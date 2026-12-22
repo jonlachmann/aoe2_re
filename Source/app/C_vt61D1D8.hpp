@@ -10,7 +10,8 @@ class U4093F0;   // TU-local view in app/C_vt61D1D8.cpp
 class RGE_Task;   // TU-local view in app/C_vt61D1D8.cpp
 class RGE_Action_List;  // app/C_vt61CAB4.hpp (+0x34 action list)
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61D1D8_Base
-class C_vt61D1D8 : public RGE_Action {
+// vtable 0x61D1D8 (was C_vt61D1D8)
+class RGE_Action_Transport : public RGE_Action {
 public:
     void Start_408F40(char a1);                                 // +0x1C   // slot body (the slot is the base's)
     char Update_4090D0();                                       // +0x28   // slot body (the slot is the base's)
@@ -19,7 +20,7 @@ public:
     void SetState_408F90(unsigned char st);                     // +0x5C   // slot body (the slot is the base's)
     virtual int Reached_4093F0();                                       // +0x60
 
-    C_vt61D1D8* Init_408ED0(int a1, int a2);
-    C_vt61D1D8* Init_408F00(int a1, int a2, float a3, float a4, float a5);
+    RGE_Action_Transport* Init_408ED0(int a1, int a2);
+    RGE_Action_Transport* Init_408F00(int a1, int a2, float a3, float a4, float a5);
     int M_409560();
 };

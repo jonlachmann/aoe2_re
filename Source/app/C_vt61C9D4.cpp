@@ -9,7 +9,7 @@
 // 0x405680 — three-argument constructor wrapper with type word 0xd.
 extern char g_vt_61C9D4;
 MATCH_FUNC(0x405680)
-C_vt61C9D4* C_vt61C9D4::Init_405680(int a1, int a2)
+RGE_Action_Guard* RGE_Action_Guard::Init_405680(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C9D4;
@@ -48,7 +48,7 @@ public:
                       float z, float r, int a9, int a10, int a11);   // +0x10
 };
 MATCH_FUNC(0x405710)
-void C_vt61C9D4::M_405710(char a1)
+void RGE_Action_Guard::M_405710(char a1)
 {
     if (a1 && actor_08->GetAI_52BDA0() && target_10)
         ((N405710*)actor_08->GetAI_52BDA0())->V_10(actor_08->owner_0c->player_id, 0x2bd,

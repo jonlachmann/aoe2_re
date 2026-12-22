@@ -14,7 +14,7 @@ public:
     void Other_54c110();
 };
 MATCH_FUNC(0x54C040)
-C_vt629294* C_vt629294::D_54C040(int flags)
+TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 {
     ((Td54c110*)this)->Other_54c110();
     if (flags & 1)
@@ -143,7 +143,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54C1A0)
-void C_vt629294::Save_54C1A0(int file)
+void TRIBE_Action_Unpack_Attack::Save_54C1A0(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
@@ -153,7 +153,7 @@ void C_vt629294::Save_54C1A0(int file)
 }
 
 MATCH_FUNC(0x54C1F0)
-void C_vt629294::Activate_54C1F0(unsigned char v)
+void TRIBE_Action_Unpack_Attack::Activate_54C1F0(unsigned char v)
 {
     if (v != 0)
         SetState_4015F0(0xb);
@@ -205,7 +205,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x54C210)
-void C_vt629294::SetState_54C210(unsigned char s)
+void TRIBE_Action_Unpack_Attack::SetState_54C210(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -307,7 +307,7 @@ public:
     virtual T54C3D0Unit* Make_1C(RGE_Player* pl, float x, float y, float z); // +0x1C
 };
 MATCH_FUNC(0x54C3D0)
-unsigned char C_vt629294::Update_54C3D0()
+unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
 {
     if (target_10 && targetId_18 == -1)
         target_10 = 0;

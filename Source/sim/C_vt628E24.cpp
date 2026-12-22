@@ -61,7 +61,7 @@ public:
     void Other_5482b0();
 };
 MATCH_FUNC(0x548200)
-C_vt628E24* C_vt628E24::D_548200(int flags)
+TRIBE_Action_Pack* TRIBE_Action_Pack::D_548200(int flags)
 {
     ((Td5482b0*)this)->Other_5482b0();
     if (flags & 1)
@@ -210,7 +210,7 @@ public:
     K548440* att_1c8[4];          // +0x1C8
 };
 MATCH_FUNC(0x548400)
-void C_vt628E24::Save_548400(int file)
+void TRIBE_Action_Pack::Save_548400(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
@@ -221,7 +221,7 @@ void C_vt628E24::Save_548400(int file)
 // 0x548440 — vtable +0x5C: set the code; code 6 flags +0x44, switches the
 // unit to its type's +0x1BC graphic and kills the four +0x1C8 attachments.
 MATCH_FUNC(0x548440)
-void C_vt628E24::SetCode_548440(unsigned char c)
+void TRIBE_Action_Pack::SetCode_548440(unsigned char c)
 {
     state_0c = c;
     if (c == 6) {
@@ -242,7 +242,7 @@ void C_vt628E24::SetCode_548440(unsigned char c)
 // and turns the unit into the type's +0x1FA successor.
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x548490)
-char C_vt628E24::Update_548490()
+char TRIBE_Action_Pack::Update_548490()
 {
     switch (state_0c) {
     case 6: {
@@ -276,7 +276,7 @@ char C_vt628E24::Update_548490()
 
 // 0x548550 — progress in percent (100 when state 1).
 MATCH_FUNC(0x548550)
-void C_vt628E24::Percent_548550(short* pct)
+void TRIBE_Action_Pack::Percent_548550(short* pct)
 {
     if (state_0c == 1) {
         *pct = 100;

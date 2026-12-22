@@ -58,7 +58,7 @@ public:
     void Other_54c7d0();
 };
 MATCH_FUNC(0x54C720)
-C_vt629374* C_vt629374::D_54C720(int flags)
+TRIBE_Action_Transform* TRIBE_Action_Transform::D_54C720(int flags)
 {
     ((Td54c7d0*)this)->Other_54c7d0();
     if (flags & 1)
@@ -115,7 +115,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x54C850)
-void C_vt629374::SetState_54C850(unsigned char s)
+void TRIBE_Action_Transform::SetState_54C850(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -223,7 +223,7 @@ public:
 // source: it is cross-jumped away but still makes its round-robin register
 // pick, which gives SetState(6) its eax vptr load.
 MATCH_FUNC(0x54CAB0)
-char C_vt629374::Update_54CAB0()
+char TRIBE_Action_Transform::Update_54CAB0()
 {
     A54CAB0* self = (A54CAB0*)this;
     if (self->target_id_18 != -1) {

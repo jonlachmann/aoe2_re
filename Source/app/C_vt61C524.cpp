@@ -326,7 +326,7 @@ T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) :
 }
 #endif
 MATCH_FUNC(0x402DF0)
-C_vt61C71C* C_vt61C71C::D_402DF0(int flags)
+RGE_Action_Enter* RGE_Action_Enter::D_402DF0(int flags)
 {
     Dtor_402EB0();
     if (flags & 1)
@@ -334,7 +334,7 @@ C_vt61C71C* C_vt61C71C::D_402DF0(int flags)
     return this;
 }
 MATCH_FUNC(0x402EB0)
-void C_vt61C71C::Dtor_402EB0()
+void RGE_Action_Enter::Dtor_402EB0()
 {
     *(void**)this = (void*)0x61C71C;
     sub_409630();
@@ -355,7 +355,7 @@ public:
 class G403490;
 extern G403490* g_6645c4;   // game object (view type as at 0x403490)
 MATCH_FUNC(0x402EC0)
-void C_vt61C71C::M_402EC0(char a1)
+void RGE_Action_Enter::M_402EC0(char a1)
 {
     if (actor_08->inside_obj_20)
     {
@@ -380,7 +380,7 @@ void C_vt61C71C::M_402EC0(char a1)
 // point and tells the target where to meet); 2/1/13/14 restart the actor's
 // 0x40 slot (2 also sets the +0x2C delay).
 MATCH_FUNC(0x402F50)
-void C_vt61C71C::SetState_402F50(unsigned char st)
+void RGE_Action_Enter::SetState_402F50(unsigned char st)
 {
 #ifndef MATCHED_NATIVE
     subActions_34->Clear_4058C0();
@@ -475,7 +475,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
 #undef V8
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 MATCH_FUNC(0x403250)
-char C_vt61C71C::Update_403250()
+char RGE_Action_Enter::Update_403250()
 {
     if ((targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
         (target_10 && target_10->object_state_48 >= 3) ||
@@ -693,7 +693,7 @@ public:
 };
 extern G403490* g_6645c4;
 MATCH_FUNC(0x403490)
-int C_vt61C71C::Complete_403490()
+int RGE_Action_Enter::Complete_403490()
 {
     U403490* u = ((U403490*)actor_08);
     if (u->master_08->cls_16 == 4)
@@ -768,7 +768,7 @@ struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
 MATCH_FUNC(0x403740)
-int C_vt61C71C::TargetPoint_403740(float* x, float* y)
+int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
 {
     int b[2];
     int a[2];
@@ -828,7 +828,7 @@ tail:
 }
 #endif
 MATCH_FUNC(0x406330)
-void C_vt61CB58::M_406330(char a1)
+void RGE_Action_Make::M_406330(char a1)
 {
     this->state_0c = a1;
     if (a1 == 6)

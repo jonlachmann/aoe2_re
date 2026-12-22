@@ -31,13 +31,14 @@ public:
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C800_Base
-class C_vt61C800 : public RGE_Action {
+// vtable 0x61C800 (was C_vt61C800)
+class RGE_Action_Explore : public RGE_Action {
 public:
     int M_403C90(float unused, float a1, float a2, float a3);  // slot +0x34   // slot body (the slot is the base's)
 
 
-    C_vt61C800* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
-    C_vt61C800* Init_4039E0(int a1, int a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
+    RGE_Action_Explore* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
+    RGE_Action_Explore* Init_4039E0(int a1, int a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
     void M_403A20(int unused);
     void SetState_403A40(unsigned char s);
     char Update_403BD0();

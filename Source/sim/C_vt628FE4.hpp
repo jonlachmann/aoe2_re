@@ -117,7 +117,8 @@ public:
     }
 };
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628FE4_Base
-class C_vt628FE4 : public RGE_Action {
+// vtable 0x628FE4 (was C_vt628FE4)
+class TRIBE_Action_Shear : public RGE_Action {
 public:
     char Update_549B20();         // slot +0x28
     void Scan_54A7B0();           // claim nearby 0x252 objects
@@ -127,5 +128,5 @@ public:
     int MoveTo_54A470(T628FE4Obj* o, float x, float y, float z);
     int Work_54A5A0(T628FE4Obj* o, float x, float y, float z);
     void Stop_54A720(int force);
-    C_vt628FE4* D_549330(int flags);   // 0x549330 scalar deleting dtor
+    TRIBE_Action_Shear* D_549330(int flags);   // 0x549330 scalar deleting dtor
 };

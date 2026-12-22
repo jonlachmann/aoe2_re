@@ -7,7 +7,7 @@
 #include "app/C_vt61CAB4.hpp"
 extern char g_vt_6280B4;
 MATCH_FUNC(0x53CC60)
-C_vt6280B4* C_vt6280B4::Init_53CC60(int a1, int a2)
+TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6280B4;
@@ -45,7 +45,7 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
 MATCH_FUNC(0x53CD00)
-C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, RGE_Task* a2, float a3, float a4, float a5)
+TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
@@ -71,7 +71,7 @@ void C_vt628448::Save_53CD40(int a1)
 // 0x53CD50 — vtable +0x1C: on a set flag re-enter state 5 (target held),
 // 4 (a move position is set) or 6.
 MATCH_FUNC(0x53CD50)
-void C_vt6280B4::Activate_53CD50(unsigned char on)
+void TRIBE_Action_Auto_Convert::Activate_53CD50(unsigned char on)
 {
     if (on)
     {
@@ -96,7 +96,7 @@ void C_vt6280B4::Activate_53CD50(unsigned char on)
 // a failed new calls slot +0x54(0) and resets the position to -1. Source
 // case order 4,5,10 gives the EH state numbers (0, 1).
 MATCH_FUNC(0x53CD90)
-void C_vt6280B4::SetState_53CD90(unsigned char s)
+void TRIBE_Action_Auto_Convert::SetState_53CD90(unsigned char s)
 {
     state_0c = s;
     switch (s)
@@ -156,7 +156,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
 // 0x53D0E0 (queue it, else state 10), 100 = stop the unit and re-target, then
 // state 6; 1 = done (returns 1). Case order follows the body addresses.
 MATCH_FUNC(0x53CF70)
-unsigned char C_vt6280B4::Update_53CF70()
+unsigned char TRIBE_Action_Auto_Convert::Update_53CF70()
 {
     if (subActions_34->Check_4060A0())
     {
@@ -225,7 +225,7 @@ extern float g_628114;
 // logic-check 2026-12-16: imms 0/1 = codegen: x-3 is add edi,-3 in ours vs lea ebp,[edi-3] in the original
 // close-WIP 2026-12-18: no cx local; x0/x1 both from (short)u->x_38 (CSE'd short temp gives `mov di,ax`) -> MATCH.
 MATCH_FUNC(0x53D0E0)
-int C_vt6280B4::PickEnemy_53D0E0()
+int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
 {
     RGE_Static_Object* u = actor_08;
     short x0 = (short)u->world_x_38 - 3;
@@ -337,7 +337,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
 // 0x53D750 — vtable +0x2C: drop a running action (clear the list, reset the
 // position, clear the target), then state 6.
 MATCH_FUNC(0x53D750)
-int C_vt6280B4::Stop_53D750()
+int TRIBE_Action_Auto_Convert::Stop_53D750()
 {
     if (subActions_34->Check_4060A0())
     {
@@ -354,7 +354,7 @@ int C_vt6280B4::Stop_53D750()
 // 0x53D790 — vtable +0x30: attack a target object (state 5) or move to a
 // position (state 4).
 MATCH_FUNC(0x53D790)
-int C_vt6280B4::MoveTo_53D790(RGE_Static_Object* t, float x, float y, float z)
+int TRIBE_Action_Auto_Convert::MoveTo_53D790(RGE_Static_Object* t, float x, float y, float z)
 {
     if (t)
     {
@@ -372,7 +372,7 @@ int C_vt6280B4::MoveTo_53D790(RGE_Static_Object* t, float x, float y, float z)
 
 // 0x53D7F0 — vtable +0x34: as 0x53D790 without dropping the old target first.
 MATCH_FUNC(0x53D7F0)
-int C_vt6280B4::Work_53D7F0(RGE_Static_Object* t, float x, float y, float z)
+int TRIBE_Action_Auto_Convert::Work_53D7F0(RGE_Static_Object* t, float x, float y, float z)
 {
     if (t)
     {

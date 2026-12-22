@@ -68,7 +68,7 @@ public:
     void Other_5413b0();
 };
 MATCH_FUNC(0x5412C0)
-C_vt6286E8* C_vt6286E8::D_5412C0(int flags)
+TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
 {
     ((Td5413b0*)this)->Other_5413b0();
     if (flags & 1)
@@ -217,7 +217,7 @@ public:
 MATCH_FUNC(0x5413B0)
 C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 {
-    ((C_vt6286E8*)this)->Release_5429A0(1);
+    ((TRIBE_Action_Loot*)this)->Release_5429A0(1);
     if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
         u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
@@ -236,7 +236,7 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 // Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
 extern float g_61c584;
 MATCH_FUNC(0x541440)
-void C_vt6286E8::Activate_541440(char a)
+void TRIBE_Action_Loot::Activate_541440(char a)
 {
     Release_5429A0(0);
     T5429A0Unit* unit = (T5429A0Unit*)actor_08;
@@ -310,7 +310,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x5415A0)
-void C_vt6286E8::SetState_5415A0(unsigned char s)
+void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -454,7 +454,7 @@ extern int __cdecl rand_5FCA45();
 // 2026-12-21 wave 4 (blk 26 -> 21): greedy break/return-0 flips over the 37 exits (scripted): case 6's
 // !target_10 SetState(3) and case 7's gatherType 1 SetState(2) exits as `break`.
 WIP_FUNC(0x541A80)
-char C_vt6286E8::Update_541A80()
+char TRIBE_Action_Loot::Update_541A80()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
@@ -744,7 +744,7 @@ char C_vt6286E8::Update_541A80()
 // As 0x54A720: the `i != -1` arm falls through to the final drop (VC6
 // duplicates that short tail back into the arm).
 MATCH_FUNC(0x5429A0)
-void C_vt6286E8::Release_5429A0(int all)
+void TRIBE_Action_Loot::Release_5429A0(int all)
 {
     T5429A0Unit* u = (T5429A0Unit*)actor_08;
     if (!(u->f44 > 0.0f)) {
@@ -928,7 +928,7 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
         targetY_24 = o->y_3c;
         targetZ_28 = o->z_40;
         SetTarget2_409B50(0);
-        ((C_vt6286E8*)this)->Release_5429A0(0);
+        ((TRIBE_Action_Loot*)this)->Release_5429A0(0);
         SetState_4015F0(4);
         return 1;
     }

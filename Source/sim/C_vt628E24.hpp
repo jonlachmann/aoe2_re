@@ -22,7 +22,8 @@ public:
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628E24_Base
-class C_vt628E24 : public RGE_Action {
+// vtable 0x628E24 (was C_vt628E24)
+class TRIBE_Action_Pack : public RGE_Action {
 public:
     int f40;                      // +0x40 target
     unsigned char b44;            // +0x44
@@ -30,5 +31,5 @@ public:
     void SetCode_548440(unsigned char c);        // slot +0x5C
     void Percent_548550(short* pct);
     char Update_548490();
-    C_vt628E24* D_548200(int flags);   // 0x548200 scalar deleting dtor
+    TRIBE_Action_Pack* D_548200(int flags);   // 0x548200 scalar deleting dtor
 };

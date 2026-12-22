@@ -116,7 +116,7 @@ T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
 MATCH_FUNC(0x403EF0)
-C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
@@ -139,7 +139,7 @@ extern void __stdcall sub_4098D0(void* a1);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x403F50 — clear six sub-fields then the +0x51 byte.
 MATCH_FUNC(0x403F50)
-void C_vt61C8E4::Clear_403F50(void* a1)
+void RGE_Action_Gather::Clear_403F50(void* a1)
 {
     sub_4098D0(a1);
     sub_4BEBD0((int)a1, &this->field_40, 4);
@@ -264,7 +264,7 @@ public:
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
 MATCH_FUNC(0x403FC0)
-void C_vt61C8E4::Restart_403FC0(char a1)
+void RGE_Action_Gather::Restart_403FC0(char a1)
 {
     if (actor_08->attribute_type_held_4c != task_30->resIn_14)
         ((U403FC0*)actor_08)->V_88(task_30->resIn_14, 0);
@@ -306,7 +306,7 @@ extern float g_61c584;
 // the target (a random spot around a non-unit target), 6 adopts the
 // target's owner, 7 starts work (sound), 8 returns the load, 1/0xD/0xE idle.
 MATCH_FUNC(0x4040D0)
-void C_vt61C8E4::SetState_4040D0(unsigned char st)
+void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 {
     subActions_34->Clear_4058C0();
     state_0c = st;
@@ -490,7 +490,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
 static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_48F970(); }
 // 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
 WIP_FUNC(0x404850)
-char C_vt61C8E4::Update_404850()
+char RGE_Action_Gather::Update_404850()
 {
     U403FC0* u;
     U403FC0* t;
@@ -811,7 +811,7 @@ extern float g_61c584;
 
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
 MATCH_FUNC(0x4053A0)
-int C_vt61C8E4::M_4053A0()
+int RGE_Action_Gather::M_4053A0()
 {
     RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
@@ -838,7 +838,7 @@ public:
     int field_18;                 // +0x18
 };
 MATCH_FUNC(0x4053F0)
-int C_vt61C8E4::M_4053F0()
+int RGE_Action_Gather::M_4053F0()
 {
     RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
@@ -862,7 +862,7 @@ int C_vt61C8E4::M_4053F0()
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
 MATCH_FUNC(0x405440)
-int C_vt61C8E4::SetTarget_405440(U403FC0* t, float x, float y, float z)
+int RGE_Action_Gather::SetTarget_405440(U403FC0* t, float x, float y, float z)
 {
     U403FC0* t2 = t;
     if (t) {
@@ -897,7 +897,7 @@ int C_vt61C8E4::SetTarget_405440(U403FC0* t, float x, float y, float z)
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
 MATCH_FUNC(0x405510)
-int C_vt61C8E4::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
+int RGE_Action_Gather::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
 {
     if (t) {
         if (t == ((U403FC0*)target_10)) {
@@ -945,7 +945,7 @@ int C_vt61C8E4::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
 #endif
 
 MATCH_FUNC(0x54BE10)
-int C_vt61C8E4::M_54BE10()
+int RGE_Action_Gather::M_54BE10()
 {
     SetState_4015F0(2);
     return 1;

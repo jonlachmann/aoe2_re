@@ -8,12 +8,13 @@
 class RGE_Task;   // sim/S589AF0.hpp (RGE task)
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628528_Base
-class C_vt628528 : public RGE_Action {
+// vtable 0x628528 (was C_vt628528)
+class TRIBE_Action_Discovery : public RGE_Action {
 public:
 
     char* seen_40;                // +0x40 per-player flags (calloc'd)
 
-    C_vt628528* Init_540D30(int a1, int a2, float x, float y, float z);
+    TRIBE_Action_Discovery* Init_540D30(int a1, int a2, float x, float y, float z);
     void Activate_540DD0(unsigned char v);
     void SetState_540DF0(unsigned char v);
     char Update_540E10();

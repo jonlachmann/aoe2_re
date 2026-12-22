@@ -7,7 +7,7 @@
 // 0x53E820 — three-argument constructor wrapper with type word 0x87.
 extern char g_vt_628280;
 MATCH_FUNC(0x53E820)
-C_vt628280* C_vt628280::Init_53E820(int a1, int a2)
+TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628280;
@@ -19,7 +19,7 @@ C_vt628280* C_vt628280::Init_53E820(int a1, int a2)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x53E850)
-C_vt628280* C_vt628280::D_53E850(int flags)
+TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::D_53E850(int flags)
 {
     Init_53E8D0();
     if (flags & 1)
@@ -52,7 +52,7 @@ C_vt628280_53E870::C_vt628280_53E870(void* unit, void* target)
 #endif
 
 MATCH_FUNC(0x53E8D0)
-void C_vt628280::Init_53E8D0()
+void TRIBE_Action_Kidnap::Init_53E8D0()
 {
     *(int*)((char*)this) = 0x628280;
     Dtor_409630();
@@ -73,7 +73,7 @@ public:
     void SetAction_412BF0(int id);
 };
 MATCH_FUNC(0x53E8E0)
-void C_vt628280::Activate_53E8E0(char ok)
+void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
 {
     if (ok) {
         if (!target_10) {
@@ -118,7 +118,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x53E9B0)
-void C_vt628280::SetState_53E9B0(unsigned char s)
+void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -438,9 +438,9 @@ char C_vt628280_53ECA0::Update_53ECA0()
 #include "sim/Bb53F020.hpp"
 #include "sim/Cc53F020.hpp"
 MATCH_FUNC(0x53F020)
-int C_vt628280::M_53F020()
+int TRIBE_Action_Kidnap::M_53F020()
 {
-    int r = ((C_vt61C62C*)this)->M_409A10();
+    int r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
     return ((Cc53F020*)this->actor_08->master_08)->field_c8;
@@ -451,9 +451,9 @@ int C_vt628280::M_53F020()
 #include "sim/Bb53F040.hpp"
 #include "sim/Cb53F040.hpp"
 MATCH_FUNC(0x53F040)
-int C_vt628280::M_53F040()
+int TRIBE_Action_Kidnap::M_53F040()
 {
-    int r = ((C_vt61C62C*)this)->M_409A10();
+    int r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
     return ((Cb53F040*)this->actor_08->master_08)->field_18;
@@ -464,7 +464,7 @@ int C_vt628280::M_53F040()
 #define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x53F070)
-int C_vt628280::Stop_53F070()
+int TRIBE_Action_Kidnap::Stop_53F070()
 {
     if (actor_08->GetAI_52BDA0())
         ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
@@ -473,7 +473,7 @@ int C_vt628280::Stop_53F070()
 }
 
 MATCH_FUNC(0x53F060)
-int C_vt628280::Get_53F060()
+int TRIBE_Action_Kidnap::Get_53F060()
 {
     int* p = ((int *)actor_08->master_08);
     return *(int*)((char*)p + 0x11c);
@@ -482,7 +482,7 @@ int C_vt628280::Get_53F060()
 // 0x53F0B0 — vtable +0x30 (new target while carrying): drop at o (code 8)
 // or move to the point (code 0xB).
 MATCH_FUNC(0x53F0B0)
-int C_vt628280::MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, float z)
+int TRIBE_Action_Kidnap::MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, float z)
 {
     RGE_Action_Object* p = o;
     if (o) {
@@ -507,7 +507,7 @@ int C_vt628280::MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, float z)
 // 0x53F150 — vtable +0x34: as 0x53F0B0 but keeps a current target and
 // reports failure (0) instead of moving.
 MATCH_FUNC(0x53F150)
-int C_vt628280::Work_53F150(RGE_Action_Object* o, float x, float y, float z)
+int TRIBE_Action_Kidnap::Work_53F150(RGE_Action_Object* o, float x, float y, float z)
 {
     if (o) {
         if (o == (RGE_Action_Object*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -573,7 +573,7 @@ public:
     short res_4c;                 // +0x4C
 };
 MATCH_FUNC(0x53F200)
-void C_vt628280::M_53F200()
+void TRIBE_Action_Kidnap::M_53F200()
 {
     U53F200* u = (U53F200*)actor_08;
     if (u->res_4c == 0x39) {

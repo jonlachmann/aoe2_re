@@ -17,14 +17,15 @@ struct C544FD0 {
 #include "sim/C_vt627094.hpp"   // folded: A544FD0
 
 class RGE_Action_Object;   // the worked unit view (sim/C_vt628998.cpp)
-class C_vt628998 : public RGE_Action {
+// vtable 0x628998 (was C_vt628998)
+class TRIBE_Action_Housing : public RGE_Action {
 public:
     // +0x08 unit_08: the unit (chains through +0x0C player -> +0xA8 attributes)
     // +0x2C timer_2c: job time left (from attribute +0xF8)
     int field_40;                 // +0x40
 
-    C_vt628998* D_544D60(int flags);   // 0x544D60 scalar deleting dtor
-    C_vt628998* Init_544D80(int a1, int a2);
+    TRIBE_Action_Housing* D_544D60(int flags);   // 0x544D60 scalar deleting dtor
+    TRIBE_Action_Housing* Init_544D80(int a1, int a2);
     void Activate_544E20(char a);                       // slot +0x1C
     void SetState_544E70(unsigned char v);              // slot +0x5C
     char Update_544EA0();                        // slot +0x28

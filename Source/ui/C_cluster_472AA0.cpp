@@ -42,7 +42,7 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     char* v7;
     char* v8;
     int v9;
-    v4 = ((C_vt61C62C*)g_6645c4)->M_409A10();
+    v4 = ((RGE_Action_Bird*)g_6645c4)->M_409A10();
     v5 = g_6645c4->playerProfile_1C;
     if (v5 == 0)
         goto fail;

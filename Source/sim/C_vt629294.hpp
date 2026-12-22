@@ -9,7 +9,8 @@
 
 // Unit action 0x629294 (code 0x7D): the generic action layout (TActView,
 // slot +0x5C = set state) plus its own +0x40..+0x48.
-class C_vt629294 : public RGE_Action {
+// vtable 0x629294 (was C_vt629294)
+class TRIBE_Action_Unpack_Attack : public RGE_Action {
 public:
     int f40;                      // +0x40
     unsigned char b44;            // +0x44
@@ -20,5 +21,5 @@ public:
     void SetState_54C210(unsigned char s);   // 0x54C210 slot +0x5C set state
     unsigned char Update_54C3D0();           // 0x54C3D0 update
     void Activate_54C1F0(unsigned char v);
-    C_vt629294* D_54C040(int flags);   // 0x54C040 scalar deleting dtor
+    TRIBE_Action_Unpack_Attack* D_54C040(int flags);   // 0x54C040 scalar deleting dtor
 };

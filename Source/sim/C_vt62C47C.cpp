@@ -265,10 +265,10 @@ void TRIBE_Scenario::SetFlag_5C1590(int on)
 {
     if (on) {
         f1b74 = 1;
-        ((C_vt61C9D4*)this)->SetByte_54ADD0(1);
+        ((RGE_Action_Guard*)this)->SetByte_54ADD0(1);
     } else {
         f1b74 = 0;
-        ((C_vt61C9D4*)this)->SetByte_54ADD0(0);
+        ((RGE_Action_Guard*)this)->SetByte_54ADD0(0);
     }
 }
 

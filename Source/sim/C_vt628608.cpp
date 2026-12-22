@@ -4,7 +4,7 @@
 // 0x541020 — three-argument constructor wrapper with type word 0x79.
 extern char g_vt_628608;
 MATCH_FUNC(0x541020)
-C_vt628608* C_vt628608::Init_541020(int a1, int a2)
+TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541020(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
@@ -15,7 +15,7 @@ C_vt628608* C_vt628608::Init_541020(int a1, int a2)
 // 0x541050 — two-argument constructor wrapper, field +0x30.
 extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
-C_vt628608* C_vt628608::Init_541050(int a1, int a2)
+TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(int a1, int a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
@@ -29,7 +29,7 @@ C_vt628608* C_vt628608::Init_541050(int a1, int a2)
 #include "ui/C_vt622368.hpp"
 #include "sim/C_vt627094.hpp"   // folded: U541080
 MATCH_FUNC(0x541080)
-void C_vt628608::Activate_541080(char a)
+void TRIBE_Action_Deselect_When_Tasked::Activate_541080(char a)
 {
     SetState_4015F0(100);
     RGE_Static_Object* u = actor_08;
@@ -42,7 +42,7 @@ void C_vt628608::Activate_541080(char a)
 #endif
 
 MATCH_FUNC(0x5410B0)
-void C_vt628608::SetState_5410B0(unsigned char v)
+void TRIBE_Action_Deselect_When_Tasked::SetState_5410B0(unsigned char v)
 {
     state_0c = v;
     if (v == 0x64) {
@@ -61,7 +61,7 @@ void C_vt628608::SetState_5410B0(unsigned char v)
 #include "ui/C_vt622368.hpp"   // folded: U5410E0Player
 #include "sim/C_vt627428.hpp"   // folded: U5410E0
 MATCH_FUNC(0x5410E0)
-char C_vt628608::Update_5410E0()
+char TRIBE_Action_Deselect_When_Tasked::Update_5410E0()
 {
     switch (state_0c) {
     case 100:

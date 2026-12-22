@@ -33,7 +33,7 @@ C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628D40f;
 MATCH_FUNC(0x5478B0)
-C_vt628D40* C_vt628D40::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = a2;
@@ -51,7 +51,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "app/C_vt61CAB4.hpp"
 // 0x547900 — helper then two subobject appends at +0x40 and +0x44.
 MATCH_FUNC(0x547900)
-void C_vt628D40::Save_547900(int a1)
+void TRIBE_Action_Off_Map_Trade::Save_547900(int a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);
@@ -63,7 +63,7 @@ void C_vt628D40::Save_547900(int a1)
 #include "sim/TActionView.hpp"
 #include "sim/C_vt627094.hpp"   // folded: U547930
 MATCH_FUNC(0x547930)
-void C_vt628D40::Activate_547930(char a)
+void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
 {
     short t = ((RGE_Static_Object*)actor_08)->attribute_type_held_4c;
     if (t != 9 && t != 3) {
@@ -121,7 +121,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x547980)
-void C_vt628D40::SetState_547980(unsigned char s)
+void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -227,7 +227,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
 #endif
 
 MATCH_FUNC(0x547EF0)
-int C_vt628D40::Value_547EF0()
+int TRIBE_Action_Off_Map_Trade::Value_547EF0()
 {
     RGE_Task* t = task_30;
     if (t->resIn_14 != -1 && ((RGE_Static_Object*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
@@ -236,7 +236,7 @@ int C_vt628D40::Value_547EF0()
 }
 
 MATCH_FUNC(0x547F20)
-int C_vt628D40::Value_547F20()
+int TRIBE_Action_Off_Map_Trade::Value_547F20()
 {
     RGE_Task* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == ((RGE_Static_Object*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
@@ -258,7 +258,7 @@ public:
     U628D40Player* player_0c;     // +0x0C
 };
 MATCH_FUNC(0x547F60)
-int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
+int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
 {
     if (o) {
         U628D40Obj* u = (U628D40Obj*)actor_08;
@@ -286,7 +286,7 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
 }
 
 MATCH_FUNC(0x548060)
-int C_vt628D40::Work_548060(U628D40Obj* o, float x, float y, float z)
+int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, float z)
 {
     if (o) {
         if (o == (U628D40Obj*)target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -312,7 +312,7 @@ int C_vt628D40::Work_548060(U628D40Obj* o, float x, float y, float z)
 // 0x548110 — set the +0x40 value (caller 0x5A5883 finds the unit's code-0x83
 // action through 0x406180, then stores it).
 MATCH_FUNC(0x548110)
-void C_vt628D40::SetInt_548110(int v)
+void TRIBE_Action_Off_Map_Trade::SetInt_548110(int v)
 {
     this->f40 = v;
 }

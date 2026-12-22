@@ -45,7 +45,7 @@ C_vt628998_544CF0::C_vt628998_544CF0(int file, int unit)
 #endif
 
 MATCH_FUNC(0x544D60)
-C_vt628998* C_vt628998::D_544D60(int flags)
+TRIBE_Action_Housing* TRIBE_Action_Housing::D_544D60(int flags)
 {
     ((Td544db0*)this)->Other_544db0();
     if (flags & 1)
@@ -53,7 +53,7 @@ C_vt628998* C_vt628998::D_544D60(int flags)
     return this;
 }
 MATCH_FUNC(0x544D80)
-C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
+TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(int a1, int a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628998f;
@@ -76,7 +76,7 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
     if (State() == 6) {
         RGE_Game_World* w = g_6645c4->world_41C;
         if (!w->game_state_29)
-            ((C_vt628998*)this)->Stop_544FD0();
+            ((TRIBE_Action_Housing*)this)->Stop_544FD0();
     }
 }
 #endif
@@ -86,7 +86,7 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
 #include "sim/TActionView.hpp"
 extern float g_6289f8;
 MATCH_FUNC(0x544E20)
-void C_vt628998::Activate_544E20(char a)
+void TRIBE_Action_Housing::Activate_544E20(char a)
 {
     if (!a)
         return;
@@ -100,7 +100,7 @@ void C_vt628998::Activate_544E20(char a)
 }
 
 MATCH_FUNC(0x544E70)
-void C_vt628998::SetState_544E70(unsigned char v)
+void TRIBE_Action_Housing::SetState_544E70(unsigned char v)
 {
     state_0c = v;
     if (v == 6) {
@@ -120,7 +120,7 @@ void C_vt628998::SetState_544E70(unsigned char v)
 #include "ui/C_vt621200.hpp"   // folded: U544EA0Master
 #include "app/C_vt61CE24.hpp"   // folded: U544EA0Unit
 MATCH_FUNC(0x544EA0)
-char C_vt628998::Update_544EA0()
+char TRIBE_Action_Housing::Update_544EA0()
 {
     switch (state_0c) {
     case 13:
@@ -165,7 +165,7 @@ char C_vt628998::Update_544EA0()
 }
 
 MATCH_FUNC(0x544FD0)
-int C_vt628998::Stop_544FD0()
+int TRIBE_Action_Housing::Stop_544FD0()
 {
     SetState_4015F0(1);
     C544FD0* c = ((C544FD0*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
@@ -178,7 +178,7 @@ int C_vt628998::Stop_544FD0()
 // 0x545000 — progress in percent: 100 once done (state 1), else the share of
 // the job time (+0x2C) used so far.
 MATCH_FUNC(0x545000)
-void C_vt628998::Progress_545000(short* pct)
+void TRIBE_Action_Housing::Progress_545000(short* pct)
 {
     if (state_0c == 1) {
         *pct = 100;

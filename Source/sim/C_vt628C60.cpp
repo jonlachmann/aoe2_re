@@ -58,7 +58,7 @@ public:
     void Other_5472f0();
 };
 MATCH_FUNC(0x547220)
-C_vt628C60* C_vt628C60::D_547220(int flags)
+TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
 {
     ((Td5472f0*)this)->Other_5472f0();
     if (flags & 1)
@@ -117,7 +117,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x547380)
-void C_vt628C60::SetState_547380(unsigned char s)
+void TRIBE_Action_Pickup::SetState_547380(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -189,7 +189,7 @@ public:
     unsigned char state_48;       // +0x48
 };
 MATCH_FUNC(0x547470)
-unsigned char C_vt628C60::Update_547470()
+unsigned char TRIBE_Action_Pickup::Update_547470()
 {
     if (targetId_18 != -1) {
         T547470Unit* o = ((T547470Unit*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18));
@@ -270,7 +270,7 @@ unsigned char C_vt628C60::Update_547470()
 #endif
 
 MATCH_FUNC(0x5477D0)
-int C_vt628C60::Get_5477D0()
+int TRIBE_Action_Pickup::Get_5477D0()
 {
     return *(int*)((char*)task_30 + 0x34);
 }
@@ -279,7 +279,7 @@ int C_vt628C60::Get_5477D0()
 // kept when already the target), otherwise code 0xD.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x5477E0)
-int C_vt628C60::Work_5477E0(RGE_Action_Object* t, float x, float y, float z)
+int TRIBE_Action_Pickup::Work_5477E0(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t && t->master_08->cls_16 == 0x2a) {
         if (t != ((RGE_Action_Object*)target_10)) {

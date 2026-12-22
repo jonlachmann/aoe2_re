@@ -58,7 +58,7 @@ C_vt628A9C_5461F0::C_vt628A9C_5461F0(int file, int unit)
 #endif
 
 MATCH_FUNC(0x546280)
-C_vt628A9C* C_vt628A9C::D_546280(int flags)
+TRIBE_Action_Deposit* TRIBE_Action_Deposit::D_546280(int flags)
 {
     ((Td546350*)this)->Other_546350();
     if (flags & 1)
@@ -116,7 +116,7 @@ public:
     char pad_00[0x44];
 };
 MATCH_FUNC(0x5463D0)
-void C_vt628A9C::SetState_5463D0(unsigned char s)
+void TRIBE_Action_Deposit::SetState_5463D0(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -170,7 +170,7 @@ class T5464C0Res { public: char pad_00[0x1f4]; int f1f4; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: T5464C0Obj
 MATCH_FUNC(0x5464C0)
-char C_vt628A9C::Update_5464C0()
+char TRIBE_Action_Deposit::Update_5464C0()
 {
     if (targetId_18 != -1 && !((RGE_Static_Object*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
@@ -238,7 +238,7 @@ char C_vt628A9C::Update_5464C0()
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x546720)
-int C_vt628A9C::Work_546720(RGE_Action_Object* t, float x, float y, float z)
+int TRIBE_Action_Deposit::Work_546720(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t && t->master_08->id_10 == 0x68) {
         if (t == ((RGE_Action_Object*)target_10))
@@ -252,7 +252,7 @@ int C_vt628A9C::Work_546720(RGE_Action_Object* t, float x, float y, float z)
 }
 
 MATCH_FUNC(0x547370)
-void C_vt628A9C::Activate_547370(int unused)
+void TRIBE_Action_Deposit::Activate_547370(int unused)
 {
     (void)unused;
     SetState_4015F0(4);

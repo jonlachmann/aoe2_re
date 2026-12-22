@@ -5,7 +5,7 @@
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
 extern char g_vt_61C800f;
 MATCH_FUNC(0x4039B0)
-C_vt61C800* C_vt61C800::Init_4039B0(int a1, int a2)
+RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C800f;
@@ -16,7 +16,7 @@ C_vt61C800* C_vt61C800::Init_4039B0(int a1, int a2)
 // 0x4039E0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C800f;
 MATCH_FUNC(0x4039E0)
-C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
+RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -30,7 +30,7 @@ C_vt61C800* C_vt61C800::Init_4039E0(int a1, int a2, float a3, float a4, float a5
 
 extern float g_61c584;
 MATCH_FUNC(0x403C90)
-int C_vt61C800::M_403C90(float unused, float a1, float a2, float a3)
+int RGE_Action_Explore::M_403C90(float unused, float a1, float a2, float a3)
 {
     (void)unused;
     if (a1 >= g_61c584 && a2 >= g_61c584)
@@ -46,7 +46,7 @@ int C_vt61C800::M_403C90(float unused, float a1, float a2, float a3)
 }
 
 MATCH_FUNC(0x403A20)
-void C_vt61C800::M_403A20(int unused)
+void RGE_Action_Explore::M_403A20(int unused)
 {
     (void)unused;
     if (*(int*)&this->targetX_20 == (int)0xbf800000)
@@ -73,7 +73,7 @@ void C_vt61C800::M_403A20(int unused)
 // (72 forms, the fix that matched 0x403250): every form gives the same diff.
 // W12: as the first function of the TU (0x503350's lever): unchanged.
 WIP_FUNC(0x403A40)
-void C_vt61C800::SetState_403A40(unsigned char s)
+void RGE_Action_Explore::SetState_403A40(unsigned char s)
 {
 #ifndef MATCHED_NATIVE
     subActions_34->Clear_4058C0();
@@ -116,7 +116,7 @@ void C_vt61C800::SetState_403A40(unsigned char s)
 // 0x403BD0 — slot +0x28 (update). Case 13 re-reads unit_08 for every use (no
 // cached local): that gives the original's dead spill slot (Scripts/permute.py).
 MATCH_FUNC(0x403BD0)
-char C_vt61C800::Update_403BD0()
+char RGE_Action_Explore::Update_403BD0()
 {
 #ifndef MATCHED_NATIVE
     switch (state_0c) {

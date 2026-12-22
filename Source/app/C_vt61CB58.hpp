@@ -9,12 +9,13 @@
 class RGE_Static_Object;   // TU-local view in app/C_vt61C524.cpp
 class RGE_Task;   // TU-local view in app/C_vt61C524.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CB58_Base
-class C_vt61CB58 : public RGE_Action {
+// vtable 0x61CB58 (was C_vt61CB58)
+class RGE_Action_Make : public RGE_Action {
 public:
     void Start_406300(char a1);   // +0x1C (0x406300)   // slot body (the slot is the base's)
     char Update_406380();         // +0x28 (0x406380)   // slot body (the slot is the base's)
     void M_406330(char a1);       // +0x5C set state (0x406330)   // slot body (the slot is the base's)
 
     float field_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
-    C_vt61CB58* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
+    RGE_Action_Make* Init_4062D0(int a1, int a2);   // 0x4062D0 ctor body (unit, target)
 };

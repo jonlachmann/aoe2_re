@@ -10,7 +10,7 @@
 // 0x408ED0 — three-argument constructor wrapper with type word 0xc.
 extern char g_vt_61D1D8;
 MATCH_FUNC(0x408ED0)
-C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
+RGE_Action_Transport* RGE_Action_Transport::Init_408ED0(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61D1D8;
@@ -22,7 +22,7 @@ C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
 // 0x408F00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61D1D8f;
 MATCH_FUNC(0x408F00)
-C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
+RGE_Action_Transport* RGE_Action_Transport::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -45,7 +45,7 @@ public:
 
 // 0x408F40 — slot +0x1C: state 0xB when the point is valid (x, y >= 0), else 2.
 MATCH_FUNC(0x408F40)
-void C_vt61D1D8::Start_408F40(char a1)
+void RGE_Action_Transport::Start_408F40(char a1)
 {
     if (a1) {
         if (targetX_20 >= 0.0f && targetY_24 >= 0.0f)
@@ -71,7 +71,7 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: U408F90
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 MATCH_FUNC(0x408F90)
-void C_vt61D1D8::SetState_408F90(unsigned char st)
+void RGE_Action_Transport::SetState_408F90(unsigned char st)
 {
     subActions_34->Clear_4058C0();
     state_0c = st;
@@ -129,7 +129,7 @@ public:
 };
 #undef V8
 MATCH_FUNC(0x4090D0)
-char C_vt61D1D8::Update_4090D0()
+char RGE_Action_Transport::Update_4090D0()
 {
     switch (state_0c) {
     case 11: {
@@ -183,7 +183,7 @@ char C_vt61D1D8::Update_4090D0()
 
 // 0x4092B0 — slot +0x30: new target point, clear +0x1C, state 0xB.
 MATCH_FUNC(0x4092B0)
-int C_vt61D1D8::SetPoint_4092B0(int a1, float x, float y, float z)
+int RGE_Action_Transport::SetPoint_4092B0(int a1, float x, float y, float z)
 {
     targetX_20 = x;
     targetY_24 = y;
@@ -197,7 +197,7 @@ int C_vt61D1D8::SetPoint_4092B0(int a1, float x, float y, float z)
 // 2.0 and its zone passes the unit's 0x52BF20 test; else, for a valid point,
 // state 4 (unit == the actor) or 0xB.
 MATCH_FUNC(0x4092E0)
-int C_vt61D1D8::MoveTo_4092E0(void* unit, float x, float y, float z)
+int RGE_Action_Transport::MoveTo_4092E0(void* unit, float x, float y, float z)
 {
     target2Id_1C = 1;
     int zone = ((V61D1D8Unit*)actor_08)->Zone_52BDB0((int)x, (int)y);
@@ -239,7 +239,7 @@ public:
     unsigned char Zone_52BDB0(int x, int y);
 };
 MATCH_FUNC(0x4093F0)
-int C_vt61D1D8::Reached_4093F0()
+int RGE_Action_Transport::Reached_4093F0()
 {
     if (task_30 && task_30->terrain_0e == -1)
         return 1;

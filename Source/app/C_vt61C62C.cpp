@@ -5,7 +5,7 @@ extern char g_vt_61C62C;
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
 MATCH_FUNC(0x402990)
-C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
+RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C62C;
@@ -16,7 +16,7 @@ C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C62Cf;
 MATCH_FUNC(0x4029C0)
-C_vt61C62C* C_vt61C62C::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
+RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -33,7 +33,7 @@ extern int __cdecl rand_5FCA45();
 // 0x402A00 — slot +0x1C: nothing when the flag is 0; otherwise drive the
 // unit's +0x38 slot with its two fields and 9.0f, then set state 3.
 MATCH_FUNC(0x402A00)
-void C_vt61C62C::M_402A00(char a1)
+void RGE_Action_Bird::M_402A00(char a1)
 {
     if (a1)
     {
@@ -49,7 +49,7 @@ void C_vt61C62C::M_402A00(char a1)
 // and notify the unit's +0x40 slot with target 0x38/0x34 (or the unit's +8
 // object's +0x18 when zero); any other state clears the action list.
 MATCH_FUNC(0x402A40)
-void C_vt61C62C::M_402A40(unsigned char state)
+void RGE_Action_Bird::M_402A40(unsigned char state)
 {
     state_0c = state;
     int v;
@@ -80,7 +80,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
 // 0x402AF0 — slot +0x28 update: random wander (state 3 picks a map point and
 // queues a 0x61CD2C move action), waits in states 4/6 on the action list.
 MATCH_FUNC(0x402AF0)
-char C_vt61C62C::Update_402AF0()
+char RGE_Action_Bird::Update_402AF0()
 {
     if (timer_2C > 0.0)
         timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
@@ -144,7 +144,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_cluster_403DC0.hpp"
 MATCH_FUNC(0x403DC0)
-C_vt61C62C* C_vt61C62C::D_403DC0(int flags)
+RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
 {
     ((C_cluster_403DC0*)this)->M_540780();
     if (flags & 1)
@@ -157,7 +157,7 @@ C_vt61C62C* C_vt61C62C::D_403DC0(int flags)
 // to the new one; a non-null new target stores its +4 id and gets the unit,
 // this's +4 code and 0 through its +0xCC slot; null stores -1.
 MATCH_FUNC(0x409AD0)
-void C_vt61C62C::M_409AD0(T402AF0Unit* t)
+void RGE_Action_Bird::M_409AD0(T402AF0Unit* t)
 {
     if (target_10 && ((T402AF0Unit*)target_10) != t)
     {
@@ -181,13 +181,13 @@ void C_vt61C62C::M_409AD0(T402AF0Unit* t)
 }
 
 MATCH_FUNC(0x409A10)
-int C_vt61C62C::M_409A10()
+int RGE_Action_Bird::M_409A10()
 {
     return 0;
 }
 
 MATCH_FUNC(0x409CB0)
-void C_vt61C62C::M_409CB0(int a, int b, int c)
+void RGE_Action_Bird::M_409CB0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
 }

@@ -91,7 +91,8 @@ public:
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6280B4_Base
-class C_vt6280B4 : public RGE_Action {
+// vtable 0x6280B4 (was C_vt6280B4)
+class TRIBE_Action_Auto_Convert : public RGE_Action {
 public:
     void Activate_53CD50(unsigned char on); // +0x1C   // slot body (the slot is the base's)
     unsigned char Update_53CF70();        // +0x28   // slot body (the slot is the base's)
@@ -104,6 +105,6 @@ public:
     void M_53D4A0(int a1);
 
     // +0x00 vtable
-    C_vt6280B4* Init_53CC60(int a1, int a2);
-    C_vt6280B4* Init_53CD00(int a1, RGE_Task* a2, float x, float y, float z);
+    TRIBE_Action_Auto_Convert* Init_53CC60(int a1, int a2);
+    TRIBE_Action_Auto_Convert* Init_53CD00(int a1, RGE_Task* a2, float x, float y, float z);
 };

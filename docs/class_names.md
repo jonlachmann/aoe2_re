@@ -124,28 +124,28 @@ DAT layouts, and body behaviour. "Group" is the naming-pass group that recorded 
 | C_vt627094 | 0x627094 | RGE_Static_Object (source stat_obj) | `RGE_Static_Object` | "stat_obj::draw_frame_3d_square_back/front" asserts referenced only from 0x5283B0/0x528570 (its methods); root of the unit chain (size 0xA4); save 0x529B90 writes type, owner id, master id, sprite id, inside-obj id, hp, state, sleep/dopple/goto-sleep flags, id, facet, world x/y/z, screen/shadow offsets, attribute type/amount, worker count, damage percent: the RGE_Static_Object save order | N7 |
 | C_vt627428 | 0x627428 | TRIBE_Building_Object | `TRIBE_Building_Object` | type-80 object: made by the type-80 master record's Make slots 0x596E50/0x596ED0 -> ctors 0x52C930/0x52CB90; its 0x52F480 body logs "TribeBuildingObj ROO 1." | N8 |
 | C_vt627844 | 0x627844 | TRIBE_Combat_Object | `TRIBE_Combat_Object` | type-70 (creatable) unit object: made by the type-70 master record's Make slot 0x598A20 -> ctor 0x532CD0; derived from the RGE combat object 0x61E328 | N8 |
-| C_vt6280B4 | 0x6280B4 | TRIBE action code 0x6B (107; attack-style: finds and engages the next target) | - (view; pass 2 folds it) | action type word +0x04 = 0x6B stored by ctors 0x53CC60/0x53CD00 | N8 |
+| C_vt6280B4 | 0x6280B4 | TRIBE action code 0x6B (107; attack-style: finds and engages the next target) | `TRIBE_Action_Auto_Convert` (DAT action type, pass 2) | action type word +0x04 = 0x6B stored by ctors 0x53CC60/0x53CD00 | N8 |
 | C_vt62819C | 0x62819C | TRIBE_Action_Build (code 0x65 = 101 build) | `TRIBE_Action_Build` | type 0x65 in ctors 0x53D850..0x53D9F0; works a foundation's +0x194 worker count | N8 |
-| C_vt628280 | 0x628280 | TRIBE action code 0x87 (135) | - (view; pass 2 folds it) | type 0x87 in ctors 0x53E820/0x53E870 | N8 |
+| C_vt628280 | 0x628280 | TRIBE action code 0x87 (135) | `TRIBE_Action_Kidnap` (DAT action type, pass 2) | type 0x87 in ctors 0x53E820/0x53E870 | N8 |
 | C_vt628368 | 0x628368 | TRIBE_Action_Convert (code 0x68 = 104 convert) | `TRIBE_Action_Convert` | type 0x68 in ctor 0x53F310; target + range from master +0x2C | N8 |
 | C_vt628448 | 0x628448 | TRIBE action code 0x85 (133) | - (view; pass 2 folds it) | type 0x85 in ctor 0x540750 | N8 |
-| C_vt628528 | 0x628528 | TRIBE action code 0x6C (108) | - (view; pass 2 folds it) | type 0x6C in ctors 0x540C10..0x540D30 | N8 |
-| C_vt628608 | 0x628608 | TRIBE action code 0x79 (121) | - (view; pass 2 folds it) | type 0x79 in ctor 0x541020 | N8 |
-| C_vt6286E8 | 0x6286E8 | TRIBE action code 0x7A (122) | - (view; pass 2 folds it) | type 0x7A in ctors 0x541250..0x5413B0 | N8 |
+| C_vt628528 | 0x628528 | TRIBE action code 0x6C (108) | `TRIBE_Action_Discovery` (DAT action type, pass 2) | type 0x6C in ctors 0x540C10..0x540D30 | N8 |
+| C_vt628608 | 0x628608 | TRIBE action code 0x79 (121) | `TRIBE_Action_Deselect_When_Tasked` (DAT action type, pass 2) | type 0x79 in ctor 0x541020 | N8 |
+| C_vt6286E8 | 0x6286E8 | TRIBE action code 0x7A (122) | `TRIBE_Action_Loot` (DAT action type, pass 2) | type 0x7A in ctors 0x541250..0x5413B0 | N8 |
 | C_vt6287CC | 0x6287CC | TRIBE_Action_Heal (code 0x69 = 105 heal) | `TRIBE_Action_Heal` | type 0x69 in ctors 0x542A50..0x542B00 | N8 |
 | C_vt6288B8 | 0x6288B8 | TRIBE_Action_Hunt (code 0x6E = 110 hunt) | `TRIBE_Action_Hunt` | type 0x6E in ctors 0x5431C0..0x5433C0 | N8 |
-| C_vt628998 | 0x628998 | TRIBE action code 0x7B (123) | - (view; pass 2 folds it) | type 0x7B in ctors 0x544CF0..0x544DB0 | N8 |
-| C_vt628A9C | 0x628A9C | TRIBE action code 0x88 (136) | - (view; pass 2 folds it) | type 0x88 in ctors 0x5461F0..0x546350 | N8 |
+| C_vt628998 | 0x628998 | TRIBE action code 0x7B (123) | `TRIBE_Action_Housing` (DAT action type, pass 2) | type 0x7B in ctors 0x544CF0..0x544DB0 | N8 |
+| C_vt628A9C | 0x628A9C | TRIBE action code 0x88 (136) | `TRIBE_Action_Deposit` (DAT action type, pass 2) | type 0x88 in ctors 0x5461F0..0x546350 | N8 |
 | C_vt628B7C | 0x628B7C | TRIBE_Action_Make_Obj (code 0x66 = 102 make/train) | `TRIBE_Action_Make_Obj` | type 0x66 in ctors 0x546770..0x546900; trains type +0x40 against its +0x17E build time | N8 |
-| C_vt628C60 | 0x628C60 | TRIBE action code 0x84 (132) | - (view; pass 2 folds it) | type 0x84 in ctors 0x547190..0x5472F0 | N8 |
-| C_vt628D40 | 0x628D40 | TRIBE action code 0x83 (131) | - (view; pass 2 folds it) | type 0x83 in ctors 0x547830/0x5478B0 | N8 |
-| C_vt628E24 | 0x628E24 | TRIBE action code 0x7C (124) | - (view; pass 2 folds it) | type 0x7C in ctors 0x548120..0x5482B0 | N8 |
+| C_vt628C60 | 0x628C60 | TRIBE action code 0x84 (132) | `TRIBE_Action_Pickup` (DAT action type, pass 2) | type 0x84 in ctors 0x547190..0x5472F0 | N8 |
+| C_vt628D40 | 0x628D40 | TRIBE action code 0x83 (131) | `TRIBE_Action_Off_Map_Trade` (DAT action type, pass 2) | type 0x83 in ctors 0x547830/0x5478B0 | N8 |
+| C_vt628E24 | 0x628E24 | TRIBE action code 0x7C (124) | `TRIBE_Action_Pack` (DAT action type, pass 2) | type 0x7C in ctors 0x548120..0x5482B0 | N8 |
 | C_vt628F04 | 0x628F04 | TRIBE_Action_Repair (code 0x6A = 106 repair) | `TRIBE_Action_Repair` | type 0x6A in ctors 0x5485A0..0x548720 | N8 |
-| C_vt628FE4 | 0x628FE4 | TRIBE action code 0x95 (149) | - (view; pass 2 folds it) | type 0x95 in ctors 0x5492A0..0x549400 | N8 |
+| C_vt628FE4 | 0x628FE4 | TRIBE action code 0x95 (149) | `TRIBE_Action_Shear` (DAT action type, pass 2) | type 0x95 in ctors 0x5492A0..0x549400 | N8 |
 | C_vt6290C4 | 0x6290C4 | TRIBE_Action_Make_Tech (code 0x67 = 103 research) | `TRIBE_Action_Make_Tech` | type 0x67 in ctors 0x54AB40..0x54AC20; researches tech +0x40 | N8 |
 | C_vt6291AC | 0x6291AC | TRIBE_Action_Trade (code 0x6F = 111 trade) | `TRIBE_Action_Trade` | type 0x6F in ctors 0x54AFE0..0x54B1F0; pickup point +0x40, last delivered amount +0x50 | N8 |
-| C_vt629294 | 0x629294 | TRIBE action code 0x7D (125) | - (view; pass 2 folds it) | type 0x7D in ctors 0x54BF70..0x54C110 | N8 |
-| C_vt629374 | 0x629374 | TRIBE action code 0x86 (134) | - (view; pass 2 folds it) | type 0x86 in ctors 0x54C6B0..0x54C7D0 | N8 |
+| C_vt629294 | 0x629294 | TRIBE action code 0x7D (125) | `TRIBE_Action_Unpack_Attack` (DAT action type, pass 2) | type 0x7D in ctors 0x54BF70..0x54C110 | N8 |
+| C_vt629374 | 0x629374 | TRIBE action code 0x86 (134) | `TRIBE_Action_Transform` (DAT action type, pass 2) | type 0x86 in ctors 0x54C6B0..0x54C7D0 | N8 |
 | C_vt629458 | 0x629458 | TRIBE_Action_Gen_Wonder_Victory (code 0x78 = 120) | `TRIBE_Action_Gen_Wonder_Victory` | type 0x78 in ctors 0x54CC60..0x54CDE0; monument hold countdown (+0x40, default 2000) | N8 |
 | C_vt6295D8 | 0x6295D8 | TribeBuildAIModule | `TribeBuildAIModule` | ctor 0x54FD40 calls the "Build AI" module base 0x40A480 (pushes string 0x64D108 "Build AI") | N8 |
 | C_vt6296A0 | 0x6296A0 | TribeConstructionAIModule | `TribeConstructionAIModule` | ctor 0x550900 calls base 0x40B6B0 (module name "ConAI" 0x64D250) | N8 |

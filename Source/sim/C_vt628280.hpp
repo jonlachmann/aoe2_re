@@ -9,10 +9,11 @@
 #include "sim/TActionView.hpp"
 
 class RGE_Action_Object;   // the unit / drop site (TActUnit + carried resource), sim/C_vt628280.cpp
-class C_vt628280 : public RGE_Action {
+// vtable 0x628280 (was C_vt628280)
+class TRIBE_Action_Kidnap : public RGE_Action {
 public:
-    C_vt628280* Init_53E820(int a1, int a2);
-    C_vt628280* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
+    TRIBE_Action_Kidnap* Init_53E820(int a1, int a2);
+    TRIBE_Action_Kidnap* D_53E850(int flags);   // 0x53E850 scalar deleting dtor
     void Init_53E8D0();
     void Activate_53E8E0(char ok);                      // slot +0x1C
     void SetState_53E9B0(unsigned char s);       // slot +0x5C

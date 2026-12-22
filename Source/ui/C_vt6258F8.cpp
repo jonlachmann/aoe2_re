@@ -922,7 +922,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     MessageBox_4A5D40(GetString_4A2180(0x2f50), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
-                if (!((C_vt61C62C*)g_664520)->M_409A10() && !g_664520->Get26A4_432B50()) {
+                if (!((RGE_Action_Bird*)g_664520)->M_409A10() && !g_664520->Get26A4_432B50()) {
                     sub_4378C0(g_669558, "$$$ SELECTED I'M READY");
                     if (g_664520->IsHost_42D490()) {
                         StoreSettings_4FED00();
@@ -956,7 +956,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     UpdateControls_4FE3B0(0);
                 } else {
                     ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
-                    if (((C_vt61C62C*)g_664520)->M_409A10())
+                    if (((RGE_Action_Bird*)g_664520)->M_409A10())
                         MessageBox_4A5D40(GetString_4A2180(0x25f4), 0, 0x1c2, 0x64, 1);
                     else
                         MessageBox_4A5D40(GetString_4A2180(0x25f5), 0, 0x1c2, 0x64, 1);

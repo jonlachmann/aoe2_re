@@ -6,9 +6,10 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628C60 : public RGE_Action {
+// vtable 0x628C60 (was C_vt628C60)
+class TRIBE_Action_Pickup : public RGE_Action {
 public:
-    C_vt628C60* D_547220(int flags);   // 0x547220 scalar deleting dtor (slot 0)
+    TRIBE_Action_Pickup* D_547220(int flags);   // 0x547220 scalar deleting dtor (slot 0)
     void SetState_547380(unsigned char s);       // slot +0x5C
     unsigned char Update_547470();               // slot +0x28
     int Get_5477D0();

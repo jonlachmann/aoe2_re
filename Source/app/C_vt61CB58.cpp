@@ -37,7 +37,7 @@ T_406230::T_406230(int fd, int a2) : BActApp(fd, a2, 1)
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 extern char g_vt_61CB58f;
 MATCH_FUNC(0x4062D0)
-C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
+RGE_Action_Make* RGE_Action_Make::Init_4062D0(int a1, int a2)
 {
     Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
@@ -53,7 +53,7 @@ C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
 #include "app/C_vt61CE24.hpp"   // folded: Bb53F020, Bb53F040, T629EF4Obj, V406300Unit, O43E7F0, T5BD640ObjV
 #undef V4
 MATCH_FUNC(0x406300)
-void C_vt61CB58::Start_406300(char a1)
+void RGE_Action_Make::Start_406300(char a1)
 {
     SetState_4015F0(6);
     short id = task_30->resIn_14;
@@ -109,7 +109,7 @@ struct D406380 {
     short field_30;               // +0x30
 };
 MATCH_FUNC(0x406380)
-char C_vt61CB58::Update_406380()
+char RGE_Action_Make::Update_406380()
 {
     switch ((state_0c)) {
     case 1:

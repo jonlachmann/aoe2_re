@@ -57,7 +57,7 @@ C_vt628528_540CA0::C_vt628528_540CA0(int unit, int type, int target)
 extern char g_vt_628528f;
 extern int __cdecl sub_5F8FF0(int a1, int a2);
 MATCH_FUNC(0x540D30)
-C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
@@ -75,7 +75,7 @@ C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
-void C_vt628528::Save_540D90(int file)
+void TRIBE_Action_Discovery::Save_540D90(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&actor_08)->owner_0c->world_8c->player_count_48);
@@ -83,14 +83,14 @@ void C_vt628528::Save_540D90(int file)
 #endif
 
 MATCH_FUNC(0x540DD0)
-void C_vt628528::Activate_540DD0(unsigned char v)
+void TRIBE_Action_Discovery::Activate_540DD0(unsigned char v)
 {
     if (v != 0)
         SetState_4015F0(6);
 }
 
 MATCH_FUNC(0x540DF0)
-void C_vt628528::SetState_540DF0(unsigned char v)
+void TRIBE_Action_Discovery::SetState_540DF0(unsigned char v)
 {
     state_0c = v;
     if (v == 10)
@@ -124,7 +124,7 @@ struct T540E70Tile {
 // 0x540E10 — vtable update: state 1 done; state 6 reveals then goes to 10;
 // state 10 counts +0x2C down by the world tick and returns to 6 at zero.
 MATCH_FUNC(0x540E10)
-char C_vt628528::Update_540E10()
+char TRIBE_Action_Discovery::Update_540E10()
 {
     switch (state_0c) {
     case 1:
@@ -143,7 +143,7 @@ char C_vt628528::Update_540E10()
 }
 
 MATCH_FUNC(0x540E70)
-void C_vt628528::Reveal_540E70()
+void TRIBE_Action_Discovery::Reveal_540E70()
 {
     RGE_Static_Object* u = actor_08;
     RGE_Master_Static_Object* m = u->master_08;

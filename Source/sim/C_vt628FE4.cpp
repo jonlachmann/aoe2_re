@@ -64,7 +64,7 @@ public:
     void Other_549400();
 };
 MATCH_FUNC(0x549330)
-C_vt628FE4* C_vt628FE4::D_549330(int flags)
+TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
 {
     ((Td549400*)this)->Other_549400();
     if (flags & 1)
@@ -105,7 +105,7 @@ public:
 MATCH_FUNC(0x549400)
 C_vt628FE4_549400::~C_vt628FE4_549400()
 {
-    ((C_vt628FE4*)this)->Stop_54A720(1);
+    ((TRIBE_Action_Shear*)this)->Stop_54A720(1);
     if (unit_08->Get_52BDA0()) {
         T628FE4Obj* u = (T628FE4Obj*)unit_08;
         ((RGE_Action_Object*)u)->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
@@ -126,7 +126,7 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
 // 0x54A470/0x54A5A0: in 0x54A5A0 the original pushes/pops ebp only around the
 // unit's short range, so id must be coloured before the unit.
 MATCH_FUNC(0x549480)
-void C_vt628FE4::Activate_549480(char ok)
+void TRIBE_Action_Shear::Activate_549480(char ok)
 {
     Stop_54A720(0);
     if (ok) {
@@ -163,7 +163,7 @@ void C_vt628FE4::Activate_549480(char ok)
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_54A3E0.hpp"
 MATCH_FUNC(0x5495B0)
-void C_vt628FE4::SetState_5495B0(unsigned char s)
+void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -293,7 +293,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 // cross-jumps case 7's copy into 0xCA's at the fcomp (`fld [eax+0x44]; jmp`), ours keeps both copies.
 // A `goto` from case 7 into 0xCA's block: 23.
 WIP_FUNC(0x549B20)
-char C_vt628FE4::Update_549B20()
+char TRIBE_Action_Shear::Update_549B20()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
@@ -535,7 +535,7 @@ char C_vt628FE4::Update_549B20()
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
 MATCH_FUNC(0x54A470)
-int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
+int TRIBE_Action_Shear::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 {
     int id = -1;
     switch (actor_08->attribute_type_held_4c) {
@@ -583,7 +583,7 @@ int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 // in ecx and the unit in ebp; ours swaps them (tried inline member/static
 // switch, switch returns, no unit local, int tid compare, permuter).
 MATCH_FUNC(0x54A5A0)
-int C_vt628FE4::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
+int TRIBE_Action_Shear::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
 {
     if (o) {
         if (o == ((T628FE4Obj*)target_10) && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -626,7 +626,7 @@ int C_vt628FE4::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
 // short tail into the arm (dupB) and merges the final copy into the f44<=0
 // arm's call, which is what the original's round-robin picks need.
 MATCH_FUNC(0x54A720)
-void C_vt628FE4::Stop_54A720(int force)
+void TRIBE_Action_Shear::Stop_54A720(int force)
 {
     T628FE4Obj* u = ((T628FE4Obj*)actor_08);
     if (!(u->f44 > 0.0f)) {
@@ -656,7 +656,7 @@ void C_vt628FE4::Stop_54A720(int force)
 // 0x54A7B0 — scan the visible tiles within the unit type's range (+0x2C)
 // for objects of type 0x252 and try to claim each (0x54A8F0).
 MATCH_FUNC(0x54A7B0)
-void C_vt628FE4::Scan_54A7B0()
+void TRIBE_Action_Shear::Scan_54A7B0()
 {
     T628FE4Obj* u = ((T628FE4Obj*)actor_08);
     RGE_Master_Action_Object* m = u->master_08;
@@ -689,7 +689,7 @@ void C_vt628FE4::Scan_54A7B0()
 // 0x54A8F0 — claim object o unless one of its owner's type-0x46 objects
 // (other than 0x252) stands in range; human owners then pick a drop site.
 MATCH_FUNC(0x54A8F0)
-void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
+void TRIBE_Action_Shear::Take_54A8F0(T628FE4Obj* o)
 {
     RGE_Master_Action_Object* m = ((T628FE4Obj*)actor_08)->master_08;
     int x0 = (int)(o->x_38 - m->line_of_sight_2c);
