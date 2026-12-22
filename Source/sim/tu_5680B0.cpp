@@ -1027,6 +1027,9 @@ int C_global_751A28::Grow_568CF0(int n)
 // variable or a CSE temp carried from another block (the `now <= 900000` compare block), `sub r,K` only for an
 // expression temp loaded in the same block (`return g->t - 900000;`); every two-block spelling (inline Lim(),
 // re-read through another pointer type, 15 * 60000, 900000UL, -900000 + now) gave add, SP3's c2 too.
+// 2026-12-22 wave 9 (150 -> 63): the shore x-loop skips an off-map column with `continue` instead of wrapping
+// the y-loop in `if (x in map)` (B8 cwgreedy, 150 -> 68), and the j-loop as `if (g->f138 > 0) for (int j =
+// g->f138 - 1; ..)` (the original's `lea ebp,[eax-1]; test ebp,ebp; jl` re-test, 68 -> 63).
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
@@ -1061,9 +1064,8 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
         if (!Center_569C80(g->units_50, g->count_f0, &water, &zone, (Vec569C80*)&sum, &all12, &first))
             goto fail;
         Unit568DA0* u12 = (Unit568DA0*)W568DA0()->GetObject_5EA420(first);
-        int j = g->f138;
-        if (j > 0) {
-            for (j--; j >= 0; j--) {
+        if (g->f138 > 0) {
+            for (int j = g->f138 - 1; j >= 0; j--) {
                 Unit568DA0* o = (Unit568DA0*)player_100->Get_410F20(g->Get_5716A0(j));
                 if (o && leader->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c) == zone
                     && sub_4A7CC0(leader, o, leader->Pos_23C(), o->Pos_23C(), 0, 0, -1, -1, 0, 0, 0) == 1) {
@@ -1123,13 +1125,13 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 char hit = 0;
                 RGE_Map* map = W568DA0()->map_34;
                 for (int x = (int)o->x_38 - 3; x <= (int)o->x_38 + 3 && !hit; x++) {
-                    if (x >= 0 && x < map->width) {
-                        for (int y = (int)o->y_3c - 3; y <= (int)o->y_3c + 3; y++) {
-                            if (y >= 0 && y < map->height) {
-                                if (leader->ZoneAt_52BDB0(x, y) == leader->Zone_52BEA0()) {
-                                    hit = 1;
-                                    break;
-                                }
+                    if (x < 0 || x >= map->width)
+                        continue;
+                    for (int y = (int)o->y_3c - 3; y <= (int)o->y_3c + 3; y++) {
+                        if (y >= 0 && y < map->height) {
+                            if (leader->ZoneAt_52BDB0(x, y) == leader->Zone_52BEA0()) {
+                                hit = 1;
+                                break;
                             }
                         }
                     }
