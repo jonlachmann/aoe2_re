@@ -375,7 +375,7 @@ def free_head(src, a, b):
         txt.append(c)
     t = ' '.join(' '.join(txt).split())
     m = re.search(r'([A-Za-z_][\w:]*)\s*\(', t)
-    if not m or '::' in m.group(1) or re.search(r'\b(static|inline|__inline|__forceinline)\b', t) \
+    if not m or '::' in t.split('(', 1)[0] or re.search(r'\b(static|inline|__inline|__forceinline)\b', t) \
             or ';' in t or ')' not in t or t.startswith(('typedef', 'extern', 'class', 'struct')):
         return None
     t = re.sub(r'\)\s*:[^)]*$', ')', t)
