@@ -36,7 +36,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x586820": {
-  "file": "Source/sim/C_vt62A1AC.cpp",
+  "file": "Source/sim/tribemonkunitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "Base_418880 arm keeps its own epilogue in the original; ours jumps to the shared return-6 block (w3: dx*dx parens undone, 9 -> 5)",
@@ -361,7 +361,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x586330": {
-  "file": "Source/sim/C_vt62A1AC.cpp",
+  "file": "Source/sim/tribemonkunitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "n spilled (frame 0x20 vs 0x1c); n/row/i register roles (w6: int id local before CanReach, 35 -> 24)",

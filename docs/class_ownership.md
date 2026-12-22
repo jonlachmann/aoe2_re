@@ -130,7 +130,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_566E60` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/C_cluster_566E60.cpp | 2/2 |
 | `C_cluster_5795E0` | sim | — | Source/sim/C_cluster_5795E0.cpp | Source/sim/C_cluster_580060.cpp | 2/2 |
 | `C_cluster_57E250` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/C_cluster_580060.cpp | 6/6 |
-| `C_cluster_585FF0` | sim | — | Source/sim/C_cluster_585FF0.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
+| `C_cluster_585FF0` | sim | — | Source/sim/tribemonkunitaimodule.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
 | `C_cluster_594060` | sim | — | Source/sim/C_cluster_5942E0.cpp | Source/sim/C_cluster_594060.cpp | 5/5 |
 | `C_cluster_595540` | sim | — | Source/sim/C_cluster_595540.cpp | Source/sim/C_cluster_5942E0.cpp | 2/2 |
 | `C_cluster_595560` | sim | — | Source/sim/C_cluster_595560.cpp | Source/sim/C_cluster_5942E0.cpp | 2/2 |
@@ -174,7 +174,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt629EF4` | sim | 0x629EF4 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp | 57/57 |
 | `C_vt629FD8` | sim | 0x629FD8 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepredatorunitaimodule.cpp | 58/58 |
 | `C_vt62A0C0` | sim | 0x62A0C0 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A0C0.cpp, Source/sim/C_vt62A8D8.cpp | 59/59 |
-| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/sim/C_vt62A1AC.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetowerunitaimodule.cpp | 59/59 |
+| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribemonkunitaimodule.cpp, Source/sim/tribetowerunitaimodule.cpp | 59/59 |
 | `C_vt62A298` | sim | 0x62A298 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |
 | `C_vt62A37C` | sim | 0x62A37C | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetransportshipunitaimodule.cpp | 57/57 |
 | `C_vt62A460` | sim | 0x62A460 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribefishingshipunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |

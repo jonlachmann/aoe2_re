@@ -13538,7 +13538,9 @@
    "0x5866B0",
    "0x586820",
    "0x5869D0"
-  ]
+  ],
+  "path": "Source/sim/tribemonkunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A1AC TribeMonkUnitAIModule"
  },
  "TU244": {
   "kind": "game",

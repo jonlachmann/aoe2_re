@@ -1,3 +1,8 @@
+// tribemonkunitaimodule.cpp: TU243 of the original link order (0x585DE0-0x586A00), medium confidence; name: inferred: core vt:0x62A1AC TribeMonkUnitAIModule.
+// Classes: vt:0x62A1AC; unit AI for monks (role)
+// Assembled by Scripts/tu_move.py from Source/sim/C_cluster_585FF0.cpp, Source/sim/C_vt62A1AC.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt62A1AC.cpp
 #include "C_vt62A1AC.hpp"
 #include <math.h>
 #include "C_cluster_411D20.hpp"
@@ -9,47 +14,6 @@ public:
     virtual void vslot_00();
 };
 
-// 0x585DE0 — TribeMonkUnitAIModule constructor: 30-entry type table.
-MATCH_FUNC(0x585DE0)
-C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
-{
-    count_164 = 0x1e;
-    types_160 = new int[0x1e];
-    if (types_160) {
-        types_160[0] = 3;
-        types_160[1] = 0;
-        types_160[2] = 4;
-        types_160[3] = 0x1a;
-        types_160[4] = 0x18;
-        types_160[5] = 6;
-        types_160[6] = 0x19;
-        types_160[7] = 0x11;
-        types_160[8] = 0xa;
-        types_160[9] = 0xc;
-        types_160[10] = 0x23;
-        types_160[11] = 0x17;
-        types_160[12] = 0x24;
-        types_160[13] = 0x1c;
-        types_160[14] = 0x12;
-        types_160[15] = 0xd;
-        types_160[16] = 0x2c;
-        types_160[17] = 0x2e;
-        types_160[18] = 0x2b;
-        types_160[19] = 0x2d;
-        types_160[20] = 0x2f;
-        types_160[21] = 0x32;
-        types_160[22] = 0x33;
-        types_160[23] = 0x36;
-        types_160[24] = 0x37;
-        types_160[25] = 0x38;
-        types_160[26] = 0x39;
-        types_160[27] = 0x13;
-        types_160[28] = 0x34;
-        types_160[29] = 0x2a;
-    }
-    f169 = 1;
-    period_13c = 0x1f4;
-}
 #endif
 
 // Slot view of the 0x62A1AC expert for the bodies below (unit at +0x04,
@@ -99,6 +63,127 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x586090 — slot 48 (+0xC0): whether object id is a target worth attacking.
+// Unit class 0x2B never; below 100 hp only when forced (a). The object's
+// player must be active (+0x9C), the attribute +0x10C positive, and its class
+// not 0x3A. Units of type 0x35 take classes 2/20/21/22/53 only; others skip
+// those while attribute +0x15C is 0, skip walls/gates/neutral ids and the
+// listed classes, and need attribute +0x70 / +0x6C for the guarded classes.
+struct Attr62A1AC {
+    char pad_00[0x6c];
+    float f6c;                    // +0x6C
+    float f70;                    // +0x70
+    char pad_74[0x10c - 0x74];
+    float f10c;                   // +0x10C
+    char pad_110[0x15c - 0x110];
+    float f15c;                   // +0x15C
+};
+struct T586090Obj {
+    char pad_00[8];
+    RGE_Master_Static_Object* type_8;           // +0x08
+    RGE_Player* info_c;           // +0x0C
+};
+
+// 0x586330 — slot 57 (+0xE4): pick a damaged object to repair from the
+// per-distance-band object lists (counts 0x772250, 8-byte rows 0x772264):
+// bands 1..2 (1..4 when the player is inactive); skip our own unit, the
+// listed classes, healthy or dying (state >= 3) objects and rows above *r
+// (above 5 unless a; above 2 when inactive) and unreachable ones; the lowest
+// max hp - hp / workers wins per band. -1 when none (or r is 0).
+extern int g_772250[5];
+#include "sim/T586330Row.hpp"
+extern T586330Row* g_772264[5];
+#include "ui/C_vt621200.hpp"   // folded: T586330Type
+struct T586330Obj {
+    char pad_00[4];
+    int id_4;                     // +0x04
+    RGE_Master_Static_Object* type_8;          // +0x08
+    char pad_0c[0x30 - 0xc];
+    float hp_30;                  // +0x30
+    char pad_34[0x48 - 0x34];
+    unsigned char state_48;       // +0x48
+};
+
+// 0x586570 — slot 58: the g_772270 row whose live object (state < 3,
+// accepted by slot +0xC0, row owner allowed by the player's +0x18) has the
+// best +0x2A value per row count (count clamped to 1, +4 for types
+// 0x1C0/0x222); *out = that row's count.
+extern int g_77225C;
+extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte +5
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
+
+// 0x586820 — slot 54: (not for class 0x2B) pick a target with slot +0xE4
+// within 5 (inactive player) or the unit's range (sometimes, when g_77225C
+// rows exist), else close in on slot +0x3C's object to the unit's +0x128
+// range (slot +0x98). 6 when an order was given, 5 otherwise.
+extern "C" int __cdecl rand_5FCA45();
+// local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
+#include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
+
+#endif
+
+// ---- from Source/sim/C_cluster_585FF0.cpp
+#include "C_vt62A8D8.hpp"
+#include "C_cluster_585FF0.hpp"
+
+// Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+
+
+#ifndef MATCHED_NATIVE
+// 0x585DE0 — TribeMonkUnitAIModule constructor: 30-entry type table.
+MATCH_FUNC(0x585DE0)
+C_vt62A1AC_585DE0::C_vt62A1AC_585DE0(int a, int b) : C_cluster_411D20(a, b)
+{
+    count_164 = 0x1e;
+    types_160 = new int[0x1e];
+    if (types_160) {
+        types_160[0] = 3;
+        types_160[1] = 0;
+        types_160[2] = 4;
+        types_160[3] = 0x1a;
+        types_160[4] = 0x18;
+        types_160[5] = 6;
+        types_160[6] = 0x19;
+        types_160[7] = 0x11;
+        types_160[8] = 0xa;
+        types_160[9] = 0xc;
+        types_160[10] = 0x23;
+        types_160[11] = 0x17;
+        types_160[12] = 0x24;
+        types_160[13] = 0x1c;
+        types_160[14] = 0x12;
+        types_160[15] = 0xd;
+        types_160[16] = 0x2c;
+        types_160[17] = 0x2e;
+        types_160[18] = 0x2b;
+        types_160[19] = 0x2d;
+        types_160[20] = 0x2f;
+        types_160[21] = 0x32;
+        types_160[22] = 0x33;
+        types_160[23] = 0x36;
+        types_160[24] = 0x37;
+        types_160[25] = 0x38;
+        types_160[26] = 0x39;
+        types_160[27] = 0x13;
+        types_160[28] = 0x34;
+        types_160[29] = 0x2a;
+    }
+    f169 = 1;
+    period_13c = 0x1f4;
+}
+#endif
+
+MATCH_FUNC(0x585FF0)
+void C_cluster_585FF0::M_585FF0()
+{
+    ((T411F80*)this)->Init_411F80();
+}
+
+#ifndef MATCHED_NATIVE
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
 // +0x68; else, idle and the player active: slot +0x90 with the unit's range.
 // Matched once slot +0x90 got its third argument (ret 0xC: a2 is pushed
@@ -122,26 +207,6 @@ int TribeMonkUnitAIModule::M_586070(int v)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x586090 — slot 48 (+0xC0): whether object id is a target worth attacking.
-// Unit class 0x2B never; below 100 hp only when forced (a). The object's
-// player must be active (+0x9C), the attribute +0x10C positive, and its class
-// not 0x3A. Units of type 0x35 take classes 2/20/21/22/53 only; others skip
-// those while attribute +0x15C is 0, skip walls/gates/neutral ids and the
-// listed classes, and need attribute +0x70 / +0x6C for the guarded classes.
-struct Attr62A1AC {
-    char pad_00[0x6c];
-    float f6c;                    // +0x6C
-    float f70;                    // +0x70
-    char pad_74[0x10c - 0x74];
-    float f10c;                   // +0x10C
-    char pad_110[0x15c - 0x110];
-    float f15c;                   // +0x15C
-};
-struct T586090Obj {
-    char pad_00[8];
-    RGE_Master_Static_Object* type_8;           // +0x08
-    RGE_Player* info_c;           // +0x0C
-};
 MATCH_FUNC(0x586090)
 int TribeMonkUnitAIModule::Accepts_586090(int id, int force)
 {
@@ -195,7 +260,9 @@ int TribeMonkUnitAIModule::Accepts_586090(int id, int force)
         return 0;
     return c != 0x3b;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x586300 — slot 19: whether the player's +0x9C flag is set and the object
 // passes slot +0xC0.
 MATCH_FUNC(0x586300)
@@ -205,26 +272,9 @@ int TribeMonkUnitAIModule::Handles_586300(RGE_Static_Object* o)
         return V_C0(o->id_04, 0);
     return 0;
 }
+#endif
 
-// 0x586330 — slot 57 (+0xE4): pick a damaged object to repair from the
-// per-distance-band object lists (counts 0x772250, 8-byte rows 0x772264):
-// bands 1..2 (1..4 when the player is inactive); skip our own unit, the
-// listed classes, healthy or dying (state >= 3) objects and rows above *r
-// (above 5 unless a; above 2 when inactive) and unreachable ones; the lowest
-// max hp - hp / workers wins per band. -1 when none (or r is 0).
-extern int g_772250[5];
-#include "sim/T586330Row.hpp"
-extern T586330Row* g_772264[5];
-#include "ui/C_vt621200.hpp"   // folded: T586330Type
-struct T586330Obj {
-    char pad_00[4];
-    int id_4;                     // +0x04
-    RGE_Master_Static_Object* type_8;          // +0x08
-    char pad_0c[0x30 - 0xc];
-    float hp_30;                  // +0x30
-    char pad_34[0x48 - 0x34];
-    unsigned char state_48;       // +0x48
-};
+#ifndef MATCHED_NATIVE
 // WIP: register choice only -- the original keeps the row count byte n in dl
 // and the index i in ebx (ebp = switch temp, then the row pointer); ours puts
 // n in bl, i in ebp. Tried n as int / function-scope / via a row pointer,
@@ -284,14 +334,9 @@ int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
     }
     return -1;
 }
+#endif
 
-// 0x586570 — slot 58: the g_772270 row whose live object (state < 3,
-// accepted by slot +0xC0, row owner allowed by the player's +0x18) has the
-// best +0x2A value per row count (count clamped to 1, +4 for types
-// 0x1C0/0x222); *out = that row's count.
-extern int g_77225C;
-extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte +5
-#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x586570)
 int TribeMonkUnitAIModule::Best_586570(float* out)
 {
@@ -322,7 +367,9 @@ int TribeMonkUnitAIModule::Best_586570(float* out)
     }
     return best;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x5866B0 — slot 53: on 0x1F9/0x1FB/0x202 retry the 0x25C/0x25B task
 // (slots +0xE8/+0x68, +0xE4/+0x6C; 3 when it sticks) or drop it (2); on
 // 0x1FC give up when the target tile is unreachable (0x416E20 == 0xF).
@@ -380,14 +427,9 @@ done2:
         return Notify_417A40(n, t);
     }
 }
+#endif
 
-// 0x586820 — slot 54: (not for class 0x2B) pick a target with slot +0xE4
-// within 5 (inactive player) or the unit's range (sometimes, when g_77225C
-// rows exist), else close in on slot +0x3C's object to the unit's +0x128
-// range (slot +0x98). 6 when an order was given, 5 otherwise.
-extern "C" int __cdecl rand_5FCA45();
-// local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
-#include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
+#ifndef MATCHED_NATIVE
 // W5: logic checked against the asm (complete, correct). Remaining: after
 // `Base_418880(1) == 6` the original returns eax through its own epilogue (no
 // mov eax,6); VC6 here jumps to the final `return 6` block. Tried `k = Base;
@@ -452,7 +494,9 @@ int TribeMonkUnitAIModule::Update_586820(int a)
 #endif
     return 6;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x5869D0 — slot 55: 9 while on task 0x2DB or the player is active, else
 // the base update 0x418930.
 MATCH_FUNC(0x5869D0)
