@@ -622,7 +622,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x520170": {
-  "file": "Source/sim/C_cluster_5200F0.cpp",
+  "file": "Source/sim/tsound_driver.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "spill reload register only (edx vs eax)",
@@ -946,7 +946,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5207B0": {
-  "file": "Source/sim/C_cluster_520720.cpp",
+  "file": "Source/sim/tsound_driver.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "orig computes src (lea esi,[ebx+0x2c]) before the malloc; every early-src form gives blk 58 (this takes ebx)",

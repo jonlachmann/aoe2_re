@@ -77808,13 +77808,13 @@
     "address": "0x5200F0",
     "name": "sub_5200F0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520130",
     "name": "sub_520130",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
@@ -77834,25 +77834,25 @@
     "address": "0x520120",
     "name": "sub_520120",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520370",
     "name": "sub_520370",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520410",
     "name": "sub_520410",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5206D0",
     "name": "sub_5206D0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
@@ -77872,13 +77872,13 @@
     "address": "0x520170",
     "name": "sub_520170",
     "state": "wip",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5203C0",
     "name": "sub_5203C0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_5200F0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
@@ -77898,13 +77898,13 @@
     "address": "0x520720",
     "name": "sub_520720",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520720.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520750",
     "name": "sub_520750",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520720.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
@@ -77924,13 +77924,13 @@
     "address": "0x5207B0",
     "name": "sub_5207B0",
     "state": "wip",
-    "file": "Source/sim/C_cluster_520720.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520A80",
     "name": "sub_520A80",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520720.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
@@ -77950,121 +77950,121 @@
     "address": "0x520CE0",
     "name": "sub_520CE0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520F10",
     "name": "sub_520F10",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x520F70",
     "name": "sub_520F70",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521470",
     "name": "sub_521470",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5214E0",
     "name": "sub_5214E0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521500",
     "name": "sub_521500",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521580",
     "name": "sub_521580",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5215F0",
     "name": "sub_5215F0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521720",
     "name": "sub_521720",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521780",
     "name": "sub_521780",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5217F0",
     "name": "sub_5217F0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521870",
     "name": "sub_521870",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521970",
     "name": "sub_521970",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5219B0",
     "name": "sub_5219B0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x5219E0",
     "name": "sub_5219E0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521A10",
     "name": "sub_521A10",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521AC0",
     "name": "sub_521AC0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x521BE0",
     "name": "sub_521BE0",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x522C30",
     "name": "sub_522C30",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    },
    {
     "address": "0x522C50",
     "name": "sub_522C50",
     "state": "matched",
-    "file": "Source/sim/C_cluster_520CE0.cpp"
+    "file": "Source/sim/tsound_driver.cpp"
    }
   ],
   "extra_methods": []
