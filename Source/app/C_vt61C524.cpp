@@ -311,31 +311,7 @@ public:
     void Hook_409AD0(RGE_Action_Object* t);
     int TargetPoint_403740(float* x, float* y);
 };
-MATCH_FUNC(0x402E10)
-T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) : BActApp(unit, 1), field_40(1)
-{
-    this->type_04 = 3;
-    this->field_30 = a2;
-    if (target != 0 && ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->field_1c4 != 0)
-        target = ((TRIBE_Building_Object*)target)->field_1c4;
-    Hook_409AD0(target);
-    TargetPoint_403740(&this->field_20, &this->field_24);
-}
 #endif
-MATCH_FUNC(0x402DF0)
-RGE_Action_Enter* RGE_Action_Enter::D_402DF0(int flags)
-{
-    Dtor_402EB0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x402EB0)
-void RGE_Action_Enter::Dtor_402EB0()
-{
-    *(void**)this = (void*)0x61C71C;
-    sub_409630();
-}
 #ifndef MATCHED_NATIVE
 // 0x402EC0 — type-3 action slot +0x1C: a busy actor (+0x20) fails (0xD); no
 // target, or a target whose slot +0xDC refuses, moves on (state 4); else post
@@ -351,112 +327,7 @@ public:
 };
 class G403490;
 extern G403490* g_game_6645c4;   // game object (view type as at 0x403490)
-MATCH_FUNC(0x402EC0)
-void RGE_Action_Enter::M_402EC0(char a1)
-{
-    if (actor_08->inside_obj_20)
-    {
-        SetState_4015F0(0xd);
-        return;
-    }
-    if (((RGE_Action_Object*)target_10) == 0 || target_10->CanAttach_DC())
-    {
-        SetState_4015F0(4);
-        return;
-    }
-    if (((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
-        ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
-    else
-        ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
-    SetState_4015F0(0xb);
-}
 #endif
-// 0x402F50 — type-3 action state change: 11 queues a move to the target
-// point; 4 posts 0xBF9/0xBFA for a refused target, completes in range through
-// 0x403490, else queues a move (to a type-80 target, or to the 0x403740
-// point and tells the target where to meet); 2/1/13/14 restart the actor's
-// 0x40 slot (2 also sets the +0x2C delay).
-MATCH_FUNC(0x402F50)
-void RGE_Action_Enter::SetState_402F50(unsigned char st)
-{
-#ifndef MATCHED_NATIVE
-    subActions_34->Clear_4058C0();
-    state_0c = st;
-    switch (st)
-    {
-    case 11:
-    {
-        TargetPoint_403740(&targetX_20, &targetY_24);
-        N4073F0* a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
-        if (a == 0)
-        {
-            SetState_4015F0(0xd);
-            return;
-        }
-        subActions_34->Prepend_405F00(a);
-        a->SetByte_409E10(1);
-        a->field_3d = 2;
-        return;
-    }
-    case 4:
-    {
-        int is50 = 0;
-        if (((RGE_Action_Object*)target_10) != 0 && ((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
-            is50 = 1;
-        if (((RGE_Action_Object*)target_10) != 0 && !target_10->CanAttach_DC())
-        {
-            if (is50)
-                ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
-            else
-                ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
-            SetState_4015F0(0xb);
-            return;
-        }
-        if (((RGE_Action_Object*)target_10) != 0 && actor_08->Dist_52B460(((RGE_Action_Object*)target_10)) <= task_30->workRange_24 && Complete_403490())
-        {
-            SetState_4015F0(1);
-            return;
-        }
-        int r = 0;
-        N4073F0* a;
-        if (is50)
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, ((int)task_30->moveGfx_34));
-        else
-        {
-            r = TargetPoint_403740(&targetX_20, &targetY_24);
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
-        }
-        if (a == 0)
-        {
-            SetState_4015F0(0xd);
-            return;
-        }
-        subActions_34->Prepend_405F00(a);
-        a->SetByte_409E10(1);
-        a->field_3d = 2;
-        if (!is50 && ((RGE_Action_Object*)target_10) != 0)
-        {
-            if (r == 1)
-                target_10->M_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
-            else if (r == 2)
-                target_10->M_407C30(actor_08->world_x_38, actor_08->world_y_3c, target_10->world_z_40, 0, 1, 0);
-        }
-        return;
-    }
-    case 2:
-        timer_2C = 1.0f;
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
-        return;
-    case 1:
-    case 13:
-    case 14:
-        if (subActions_34 != 0)
-            subActions_34->Clear_4058C0();
-        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
-        return;
-    }
-#endif
-}
 #ifndef MATCHED_NATIVE
 // 0x403250 — type-3 action update: drop a vanished/finished/hostile target
 // (state 0xB), then per state: 11 waits for the approach, 4 checks range and
@@ -471,80 +342,6 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
 #undef V8
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-MATCH_FUNC(0x403250)
-char RGE_Action_Enter::Update_403250()
-{
-    if ((targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
-        (target_10 && target_10->object_state_48 >= 3) ||
-        (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) &&
-         target_10->owner_0c->player_id != 0)) {
-        SetTarget_402960(0);
-        SetState_4015F0(0xb);
-    }
-    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
-        SetTarget2_409B50(0);
-    if (target_10 && target_10->objects_24 &&
-        target_10->master_08->garrison_capacity_30 <= target_10->objects_24->count_4) {
-        SetTarget_402960(0);
-        SetState_4015F0(0xb);
-    }
-    switch (state_0c) {
-    case 11: {
-        unsigned char r = subActions_34->Status_10();
-        if (r > 0 && r <= 3) {
-            SetState_4015F0(1);
-            break;
-        }
-        break;
-    }
-    case 4:
-        if (target_10 && !target_10->M_52AD50()) {
-            switch (subActions_34->Status_10()) {
-            case 4:
-            case 5:
-                SetTarget_402960(0);
-                SetState_4015F0(0xb);
-                break;
-            case 3:
-                if (field_40 == 1) {
-                    field_40 = 0;
-                    SetState_4015F0(4);
-                    return 0;
-                }
-                SetState_4015F0(2);
-                return 0;
-            case 1:
-            case 2:
-                if (actor_08->Dist_52B460(target_10) <= task_30->workRange_24) {
-                    if (Complete_403490()) {
-                        SetState_4015F0(1);
-                        return 0;
-                    }
-                    SetState_4015F0(2);
-                    return 0;
-                }
-                SetState_4015F0(2);
-                break;
-            }
-        } else {
-            SetTarget_402960(0);
-            SetState_4015F0(0xb);
-        }
-        break;
-    case 2:
-        timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
-        if (timer_2C > 0.0f)
-            break;
-        SetState_4015F0(4);
-        break;
-    case 1:
-        return 1;
-    case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
-        return 3;
-    }
-    return 0;
-}
 #endif
 #ifndef MATCHED_NATIVE
 // 0x403490 — type-3 action (gather/attack-object) completion step: a
@@ -689,67 +486,6 @@ public:
     H403490* CurrentPlayer_41F840();
 };
 extern G403490* g_game_6645c4;
-MATCH_FUNC(0x403490)
-int RGE_Action_Enter::Complete_403490()
-{
-    U403490* u = ((U403490*)actor_08);
-    if (u->master_08->cls_16 == 4)
-    {
-        RGE_Master_Static_Object* m = target_10->master_08;
-        if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->field_44 > 0.0f &&
-            m->type_04 == 0x50)
-        {
-            short type = u->field_4c;
-            if (type == 0xf || type == 0x10 || type == 0x11)
-                type = 0;
-            if (type == 0 || type == 1 || type == 2 || type == 3 || type == 0x38)
-            {
-            u->field_44 = (float)(int)(u->field_44 + 0.5f);
-            actor_08->owner_0c->AddAttr_4AC310(type, actor_08->attribute_amount_held_44, 1);
-            u = ((U403490*)actor_08);
-            u->owner_0c->AddSN_4AA5D0(u->id_04, type, (int)u->field_44);
-            ((U403490*)actor_08)->V_88(-1, 0);
-            }
-        }
-    }
-    RGE_Static_Object* t = target_10;
-    if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->hp_30)
-    {
-        g_game_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
-        if (!field_3c)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
-        SetState_4015F0(0xd);
-        return 0;
-    }
-    unsigned char flags = actor_08->selected_36;
-    actor_08->Attach_E0(t, 0);
-    if (((U403490*)actor_08)->field_20 != 0)
-    {
-        int x, y;
-        if (target_10->master_08->type_04 == 0x50 && actor_08->SoundPos_52C240(&y, &x) &&
-            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660 != 0)
-            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
-        if (target_10->owner_0c->player_id == 0)
-            target_10->ChangeOwner_408960(actor_08->owner_0c);
-        if (!field_3c)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
-        SetState_4015F0(1);
-        if (flags & 1)
-        {
-            H403490* h = g_game_6645c4->CurrentPlayer_41F840();
-            if (h->field_24c == 0)
-                h->SelectAdd_4AD680(target_10, 1);
-        }
-        return 1;
-    }
-    if (target_10->master_08->type_04 == 0x50)
-        g_game_6645c4->V_44(0xbf9, actor_08->owner_0c->player_id);
-    else
-        g_game_6645c4->V_44(0xbfa, actor_08->owner_0c->player_id);
-    SetTarget_402960(0);
-    SetState_4015F0(0xd);
-    return 0;
-}
 #endif
 #ifndef MATCHED_NATIVE
 // 0x403740 — type-3 action target point: the target's position, a free tile
@@ -764,65 +500,6 @@ struct W403740 { char pad_00[0x34]; RGE_Map* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
-MATCH_FUNC(0x403740)
-int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
-{
-    int b[2];
-    int a[2];
-    int c[2];
-    if (((RGE_Action_Object*)target_10) != 0)
-    {
-        if (((T5836B0Units*)target_10->objects_24) != 0 &&
-            target_10->master_08->garrison_capacity_30 <= target_10->objects_24->count_4)
-        {
-            *x = target_10->world_x_38;
-            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
-            return 0;
-        }
-        if (!(target_10->Get_48E2D0() > 0.0f))
-            goto tail;
-        if ((target_10->ActionState_408B90() == 2 || target_10->ActionState_408B90() == 0) &&
-            target_10->CanAttach_DC() == 1)
-        {
-            RGE_Action_Object* u = actor_08;
-            a[0] = (int)u->world_x_38;
-            a[1] = (int)u->world_y_3c;
-            RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
-            b[0] = (int)t->world_x_38;
-            b[1] = (int)t->world_y_3c;
-            int r = u->Line_48E120(a, b, c, 2, 2, 1);
-            if (r == 1)
-            {
-                *x = c[0] + 0.5f;
-                *y = c[1] + 0.5f;
-                return r;
-            }
-            u = actor_08;
-            if (u->owner_0c->world_8c->map_34->TerrainAt_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
-                target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
-                target_10->ActionState_408B90() != 3)
-            {
-                *x = (float)floor(actor_08->world_x_38) + 0.5f;
-                *y = (float)floor(actor_08->world_y_3c) + 0.5f;
-                return 1;
-            }
-            *x = target_10->world_x_38;
-            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
-            return 0;
-        }
-        if (target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
-            target_10->ActionState_408B90() != 3)
-        {
-tail:
-            *x = target_10->world_x_38;
-            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
-            return 0;
-        }
-        *x = ((S406170P*)((RGE_Action_Object*)target_10)->actions_130)->CurrentAction_406170()->TargetX_409DE0();
-        *y = ((S406170P*)((RGE_Action_Object*)target_10)->actions_130)->CurrentAction_406170()->Get_409DF0();
-    }
-    return 0;
-}
 #endif
 MATCH_FUNC(0x4095E0)
 RGE_Action* RGE_Action::D_4095E0(int flags)

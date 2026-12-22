@@ -122,7 +122,9 @@
    "0x403250",
    "0x403490",
    "0x403740"
-  ]
+  ],
+  "path": "Source/app/rge_action_enter.cpp",
+  "path_name": "inferred: core vt:0x61C71C RGE_Action_Enter"
  },
  "TU004": {
   "kind": "game",
