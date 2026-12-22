@@ -1,3 +1,5 @@
+// Function order: not address order on purpose (structure pass 5, decision 4): these hand-written
+// CRT stubs match with their padding only in this order.
 // free_crt_s — size-optimized CRT leaves migrated from Source/simple.
 // CRT code at 0x5FE000+ is compiled with #pragma optimize("s", on).
 #include "Function.hpp"

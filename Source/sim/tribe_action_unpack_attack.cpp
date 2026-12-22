@@ -1,3 +1,5 @@
+// Function order: not address order on purpose (structure pass 5, decision 4): 0x54C040 stays
+// before the EH constructor 0x54BF70; this is the order in which every function here matches.
 #include "C_vt629294.hpp"
 #include "crt/crt_callees.hpp"
 #ifndef MATCHED_NATIVE

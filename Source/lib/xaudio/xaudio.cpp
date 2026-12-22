@@ -1,3 +1,5 @@
+// Function order: not address order on purpose (structure pass 5, decision 4): library code with
+// macro-written bodies; this is the order in which every function here matches.
 // xaudio — the XAudio MP3 decoder library ("XAUDIO", 0x5EDA00..), used by the
 // music player (sim/C_cluster_520CE0.cpp: 0x5EDA60 open, 0x5EDCC0 add module).
 // Layouts are local views of the decoder object and its private block.
