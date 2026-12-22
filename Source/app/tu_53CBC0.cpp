@@ -342,12 +342,6 @@ public:
 };
 #endif
 
-#undef UNIT
-#undef OWNER
-#undef P48
-#undef OW48
-#undef CLS48
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53CBC0)
 T_53CBC0::T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6)

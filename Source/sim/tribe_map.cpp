@@ -380,10 +380,6 @@ struct S599Obj {
 // through a mutual ally go into +0x128 / +0x12C. Finally refresh the game's
 // +0x2C and +0x30 objects (slot +0x20 with 2).
 #include "ui/C_vt622368.hpp"
-#define PL(i) ((RGE_Player*)players_4c[i])
-#undef PL
-
-#undef PL
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x599220)
@@ -775,8 +771,8 @@ S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x599FD0)
 TRect TRIBE_Map::ItemRect_599FD0(S599FD0Item* item)
 {
@@ -1327,7 +1323,6 @@ void TRIBE_Map::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
         }
     }
 }
-#undef T59AC20
 
 MATCH_FUNC(0x59AF30)
 bool TRIBE_Map::Free_59AF30(int x, int y)

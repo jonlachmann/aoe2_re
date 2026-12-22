@@ -91,10 +91,9 @@ typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b
 // 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
-
+#pragma intrinsic(memset)
 // The 0x58A780 ctor argument must come through an inline const getter: a plain
 // ->field_80 read makes VC6 load it into edx instead of the original's ecx.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x422980)
 TChatLog* TChatLog::Init_422980(int a1)
 {
@@ -111,9 +110,8 @@ TChatLog* TChatLog::Init_422980(int a1)
         SetChatTo_422D50(i4, 0);
     return this;
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x422A40)
 void TChatLog::Destroy_422A40()
 {

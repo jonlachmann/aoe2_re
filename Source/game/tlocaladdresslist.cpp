@@ -66,7 +66,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
@@ -317,16 +316,6 @@ public:
 
 // 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(abs)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x423670)
 TLocalAddressList* TLocalAddressList::Ctor_423670(int owner)
@@ -353,14 +342,10 @@ R423670* R423670::Init_423740()
     return this;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4237A0)
 void TRIBE_Screen_Options::Nop_4237A0()
 {
 }
-#undef CTL503350
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4237B0)

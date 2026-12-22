@@ -381,9 +381,6 @@ extern float g_61c584;
 // Data at [this+0x08] used by the same guards.
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 
-#undef T5_FIELDS
-#undef U4_403FC0
-
 #ifndef MATCHED_NATIVE
 // Matches only in this TU: compiled alone the >= 10.07 read branch shares
 // one exit instead of getting its own EH epilogue (per-TU VC6 state).
@@ -495,12 +492,6 @@ void TRIBE_Action_Trade::Activate_54B270(char a)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
-#define T54B2B0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T54B2B0_P8(p) T54B2B0_P4(p##a) T54B2B0_P4(p##b)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54B2B0)
 void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
@@ -644,8 +635,6 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
     }
 }
 #endif
-#undef T54B2B0_P4
-#undef T54B2B0_P8
 
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x54B9D0)
@@ -808,34 +797,12 @@ int TRIBE_Action_Trade::Get_54BDE0()
     return *(int*)((char*)*(int*)((char*)v1 + 8) + 24);
 }
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 MATCH_FUNC(0x54BE10)
 int RGE_Action_Gather::M_54BE10()
 {
     SetState_4015F0(2);
     return 1;
 }
-#undef T5_FIELDS
 
 MATCH_FUNC(0x54BE20)
 int TRIBE_Action_Trade::MoveTo_54BE20(U6291ACObj* o, float x, float y, float z)

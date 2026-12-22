@@ -695,9 +695,7 @@ int TListPanel::Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, i
     SetBackgroundShape_4BBAE0(a10, -1);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BA250 — seventeen-argument sibling: the +0x4A0460 seed/store block, the
 // +0xF4 slot with (a16,a17), 0x4BB990(a7,a8,a9), 0x4BB9E0(3,1) and
 // 0x4BBAE0(a10,-1); returns 1 (the caller 0x4BA390 ignores it).
@@ -720,9 +718,7 @@ int TListPanel::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
     SetBackgroundShape_4BBAE0(a10, -1);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)
@@ -736,9 +732,7 @@ void TListPanel::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int
     Setup16_4BA190(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
              a14, a15, a16);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BA390 — fill a four-int temporary with the seventh argument (a loop:
 // the unrolled stores schedule differently), then forward to the thiscall
 // 0x4BA250 with the temporary in place of a7 and a8..a17 unchanged.
@@ -753,8 +747,8 @@ void TListPanel::SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int
     Setup17_4BA250(a1, a2, a3, a4, a5, a6, tmp, a8, a9, a10, a11, a12, a13,
                 a14, a15, a16, a17);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BA410)
 void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 {
@@ -1210,8 +1204,6 @@ copy:
 }
 #pragma function(memset)
 #endif
-#undef I32
-#pragma function(memset)
 
 // 0x4BADD0 — build a 0x1000-byte stack buffer, pass it through the 0x4A2140
 // capture helper, then hand it to vtable slot 0xFC with the zero mode.
@@ -1246,8 +1238,8 @@ void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
         a2--;
     }
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BAE80)
 void TInputPanel::SetMarkupText_4BAE80(char* text, int id, int mode)
 {
@@ -1746,9 +1738,7 @@ void TListPanel::SetBackgroundShape_4BBAE0(int a1, int a2)
         bgTileH_162 = (short)(rc.r - rc.b + 1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BBBD0 — store the +0x16C value, derive the +0x188 bevel flag, store the
 // +0x170 byte and ask the +0x20 slot to redraw.
 MATCH_FUNC(0x4BBBD0)
@@ -1762,8 +1752,8 @@ void TListPanel::SetFrame_4BBBD0(int a1, unsigned char a2)
     frameColor_170 = a2;
     SetRedraw_20(1);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x4BBC20 — store the first argument at +0x188, the six byte arguments at
 // +0x18C/+0x18D/+0x18E/+0x18F/+0x190/+0x191, then select +0x198 from the
 // (a1-1) switch: 1 for indices 0/1/4, 2 for 2/5, 3 for 3/6 and 0 otherwise;
@@ -1813,6 +1803,7 @@ void TInputPanel::SetActive_4BBCE0(int a1)
     }
 }
 
+#undef I32
 #pragma function(strcmp)
 // 0x4BBD30 — recompute the +0xFE row height and the +0x100/+0x102/+0x104
 // visible window from +0x11C, then update the list child at +0x148. The divisor
@@ -1895,9 +1886,7 @@ int TListPanel::UpdateScroll_4BBD30(int v)
     I32(0x154) = I32(0x14);
     return I32(0x154);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BBF20 — switch on the low byte of the first argument to adjust the
 // +0x100 word (adding/assigning the second short for 0/1, stepping it for 2/3,
 // applying the +0xFE-derived deltas for 4/5, zeroing for 6 and clamping to
@@ -1937,9 +1926,7 @@ void TListPanel::Scroll_4BBF20(int a1, short a2, int a3)
     UpdateScroll_4BBD30(a3);
     SetRedraw_20(1);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BBFE0 — slot +0x58 key: Down/Up/PgDn/PgUp scroll through 0x4BBF20(2..5)
 // and are passed to the parent's key slot (+0xBC) when it accepts them
 // (+0x74); Home/End (6/7) only scroll; other keys are not handled.
@@ -1972,8 +1959,8 @@ int TListPanel::Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift)
         parent_40->OwnKey_BC(key, a5, alt, ctrl, shift);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x4BC0B0 — child notify (slot +0xC4): messages from the +0x148 scrollbar
 // scroll the view (codes 0..3 step, 4 jumps to id1); else 0x4A1BE0.
 MATCH_FUNC(0x4BC0B0)
@@ -2193,7 +2180,6 @@ void TTextPanel::DrawBorder_4BC560()
     render_area_20->Unlock_45FE10("pnl_txt::draw_border");
 }
 
-#define I32(o) (*(int*)((char*)this + o))
 #ifndef MATCHED_NATIVE
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W3-H ralog (277 diff lines): dc esi (452), p ebp (290), cnt edi, x ebx
@@ -2358,9 +2344,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     }
 }
 #endif
-#undef I32
 
-#define I32(o) (*(int*)((char*)this + o))
 #ifndef MATCHED_NATIVE
 // 0x4BCBC0 — place row `row` (a2 = visible slot index) into the 16-byte rect
 // a4. Column 2 (a6) takes the +0x128 alignment and the 0x4BD560 text, column 1
@@ -2458,8 +2442,6 @@ void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int
 }
 #pragma function(memset)
 #endif
-#undef I32
-#pragma function(memset)
 
 MATCH_FUNC(0x4BCE20)
 int TInputPanel::LeftDown_4BCE20(int a, int b, int c, int d)
@@ -2496,17 +2478,15 @@ int __stdcall sub_4BCE70(__int16 a1)
 {
     return sub_4BCEB0(a1);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
 MATCH_FUNC(0x4BCE80)
 int TListPanel::GetCurLineValueThunk_4BCE80()
 {
     return GetCurLineValue_4BD490();
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // S4BCE90: ui/C_pnl_lst.hpp
 MATCH_FUNC(0x4BCE90)
 void S4BCE90::Set_4BCE90(unsigned short v)
@@ -2528,7 +2508,6 @@ void TListPanel::SetCurLine_4BCEB0(short v)
     UpdateScroll_4BBD30(1);
 }
 
-#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BCED0)
 void TListPanel::SelectByText_4BCED0(int a1)
 {
@@ -2545,8 +2524,6 @@ void TListPanel::SelectByText_4BCED0(int a1)
     curLine_104 = (short)sel;
     UpdateScroll_4BBD30(1);
 }
-#pragma function(strcmp)
-#pragma intrinsic(strcmp)
 
 #pragma function(strcmp)
 // 0x4BCF50 — find the +0xF8 node whose dword key at +8 equals a2. Each miss
@@ -2569,8 +2546,8 @@ int TListPanel::FindValueIndex_4BCF50(int a2)
     }
     return -1;
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BCF90)
 void C_cluster_4BAE20::AddLine_4BCF90(int a1, int a2, int a3)
 {
@@ -2584,8 +2561,8 @@ int TListPanel::AppendLine_4BCFB0(int text, int a2, int a3)
 {
     return InsertLine_118(lineCount_fc, text, a2, a3, 0);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x4BCFE0 — re-seat the +0xFC row word as the capture id and pass the pair
 // through 0x4BD260 with the zero mode.
 MATCH_FUNC(0x4BCFE0)
@@ -2600,7 +2577,6 @@ void C_cluster_4BAE20::InsertLineText_4BD000(int a, int b, int c, int d)
     InsertLine_118(a, b, 0, c, d);
 }
 
-#define I32(o) (*(int*)((char*)this + o))
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BD030)
 int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
@@ -2700,7 +2676,6 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     return 1;
 }
 #endif
-#undef I32
 
 // 0x4BD260 — capture a 0x100-byte string for string id a2, then feed that
 // buffer to slot +0x118 (via 0x4BD000) under row a1 with the pair a3/a4.
@@ -2730,9 +2705,7 @@ int TListPanel::ReplaceLine_4BD2B0(int index, int text, int a3, int a4)
     bulkAdd_174 = saved;
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BD310 — unlink and free line index (both texts and the node), shrink
 // the +0xFC count, clamp the +0x104 selection, refresh and redraw.
 MATCH_FUNC(0x4BD310)
@@ -2776,9 +2749,7 @@ int TListPanel::RemoveLine_4BD310(int index)
     SetRedraw_20(1);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4BD3E0 — -1 when the +0xFC row word is 0, else the signed +0x104 word.
 MATCH_FUNC(0x4BD3E0)
 int TListPanel::GetSelection_4BD3E0()
@@ -2787,9 +2758,7 @@ int TListPanel::GetSelection_4BD3E0()
         return -1;
     return curLine_104;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4BD400)
 int S4BD400::FindValue_4BD400(int v)
 {
@@ -2803,11 +2772,9 @@ int S4BD400::FindValue_4BD400(int v)
     }
     return -1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
-// 0x4BD430 — index of the first line whose text equals text, or -1.
 #pragma intrinsic(strcmp)
+// 0x4BD430 — index of the first line whose text equals text, or -1.
 MATCH_FUNC(0x4BD430)
 int TListPanel::FindText_4BD430(char* text)
 {
@@ -2819,8 +2786,6 @@ int TListPanel::FindText_4BD430(char* text)
     }
     return -1;
 }
-#pragma function(strcmp)
-#pragma intrinsic(strcmp)
 
 #pragma function(strcmp)
 // 0x4BD490 — dispatch the +0x104 row word through virtual slot +0x11C.
@@ -2829,8 +2794,8 @@ int TListPanel::GetCurLineValue_4BD490()
 {
     return (int)GetLineText_11C(curLine_104);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BD4B0)
 char* TInputPanel::GetLineText_4BD4B0(int index)
 {

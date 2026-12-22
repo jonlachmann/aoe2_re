@@ -142,7 +142,6 @@ void T49AD80List::Add_49ADD0(int v)
 }
 
 // 0x49AE00 — grow the capacity by the growth step (copy, free the old data).
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x49AE00)
 void T49AD80List::Grow_49AE00()
 {
@@ -153,8 +152,6 @@ void T49AD80List::Grow_49AE00()
     cap_8 = cap;
     data_0 = p;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 // 0x49AE60 — remove v (the last entry takes its slot); not while locked.
@@ -172,9 +169,7 @@ void T49AD80List::Remove_49AE60(int v)
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x49AEB0)
 int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, RGE_Action_Object** out)
@@ -205,4 +200,3 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
     return n;
 }
 #endif
-#pragma intrinsic(memcpy)

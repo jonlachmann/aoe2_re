@@ -25,8 +25,6 @@
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-
-
 class Td447530 {
 public:
     void Other_447530();
@@ -381,19 +379,6 @@ public:
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(abs)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x446EA0)
 C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dialog")
@@ -478,31 +463,19 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     SetCurrChild_4A1DD0(credits_82c);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4474F0)
 int TRIBE_Screen_Options::GetDesignH_4474F0()
 {
     return design_h_FC;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x447500)
 int TRIBE_Screen_Options::GetDesignW_447500()
 {
     return design_w_F8;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x447510)
 TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
 {
@@ -511,11 +484,7 @@ TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x447530)
 C_vt61EAD8_447530::~C_vt61EAD8_447530()
@@ -537,11 +506,7 @@ C_vt61EAD8_447530::~C_vt61EAD8_447530()
     Destroy_4A2120(&f_800[10]);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
 // open the credits screen; anything else goes to the panel_ez handler.
@@ -574,4 +539,3 @@ int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
-#undef CTL503350

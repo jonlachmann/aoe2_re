@@ -295,11 +295,7 @@ public:
 
 #endif
 
-#undef RankW
-#pragma intrinsic(fabs)
 #pragma function(memset)
-#pragma intrinsic(sqrt)
-
 // 0x465490 — tail-call forwarder to the array clear.
 MATCH_FUNC(0x465490)
 void sub_465490()
@@ -359,9 +355,8 @@ int __cdecl sub_4654F0(RGE_Static_Object** units, int n)
         return 2;
     return best;
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x4655B0)
 void __cdecl sub_4655B0(float* p)
 {
@@ -378,7 +373,6 @@ void __cdecl sub_4655B0(float* p)
         p[2] = (float)m->width - 0.1f;
 }
 
-#pragma intrinsic(sqrt)
 MATCH_FUNC(0x465630)
 void __cdecl sub_465630(int n, int* cols, int* rows)
 {
@@ -403,7 +397,6 @@ void __cdecl sub_465630(int n, int* cols, int* rows)
             (*rows)++;
     }
 }
-#pragma intrinsic(sqrt)
 
 // 0x4656D0 — 0x465630 with the two outputs swapped.
 MATCH_FUNC(0x4656D0)
@@ -851,10 +844,8 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
     }
     return 1;
 }
-#pragma function(memset)
-#undef RankW
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x466430)
 int C_cluster_465B10::Box_466430(TFormGroup* g)
 {
@@ -1226,10 +1217,7 @@ void C_cluster_465B10::Assign_467110(TFormGroup* g, int* mode)
         }
     }
 }
-#pragma function(memset)
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x467310)
 void C_cluster_465B10::Assign_467310(TFormGroup* g)
 {
@@ -1317,9 +1305,8 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
         }
     }
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x4676F0 — clamp every used slot's +0x04 vector to length `len`.
 MATCH_FUNC(0x4676F0)
 void C_cluster_465B10::Normalize_4676F0(float len)
@@ -1788,7 +1775,6 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 // 0x468CF0 — spread n points round the lo..hi square (x/z): fixed layouts
 // for 1..8, else walk the perimeter from (hi.x, lo.z) in steps of
@@ -1979,7 +1965,6 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
     return 1;
 }
 
-#pragma intrinsic(fabs)
 MATCH_FUNC(0x4691A0)
 int C_cluster_465B10::M_4691A0(TFormGroup* g)
 {
@@ -2017,7 +2002,6 @@ int C_cluster_465B10::M_4691A0(TFormGroup* g)
     }
     return 1;
 }
-#pragma intrinsic(fabs)
 
 // 0x469340 — grow the slot array to n records (fresh ones free), copying
 // the used slots over.

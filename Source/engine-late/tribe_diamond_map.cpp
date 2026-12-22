@@ -11,8 +11,6 @@
 #include "crt/crt_callees.hpp"
 #include "Function.hpp"
 #include "C_vt62CEE8.hpp"
-#ifndef MATCHED_NATIVE
-#endif
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5DE830 — scalar deleting destructor: dtor body 0x5C3200, then free.
@@ -74,9 +72,6 @@ extern unsigned char g_65DD16;
 extern unsigned char g_65DD17;
 extern unsigned char g_65DD18;
 extern unsigned char g_65DD19;
-#endif
-
-#ifndef MATCHED_NATIVE
 #endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour

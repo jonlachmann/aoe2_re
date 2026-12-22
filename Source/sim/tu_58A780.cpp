@@ -380,18 +380,6 @@ extern int g_669554;              // group order stamp
 // kind-6 loop; the original keeps n in ebx through the Build call and only
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
 
-#undef VD10
-#undef VD100
-#undef g_6645c4X
-#undef world_4x
-#undef FindX
-#undef PB
-#undef PC
-#undef PS
-#undef PI
-#undef PF
-#pragma intrinsic(strcpy)
-
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::Init_58A780(int a1)
 {
@@ -400,8 +388,6 @@ S58A780* S58A780::Init_58A780(int a1)
     M_58A7F0(0);
     return this;
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x58A7E0)
@@ -409,26 +395,19 @@ void sub_58A7E0()
 {
     sub_58A9A0();
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x58A7F0)
 void S58SetBulk::SetInt_58A7F0(int v)
 {
     *(int*)((char*)this + 0x194) = v;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x58A800)
 int T4ED280Bulk::M_58A800()
 {
     return *(int*)((char*)this + 0x194);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
-#pragma intrinsic(strlen)
 MATCH_FUNC(0x58A810)
 int S58A780::Chat_58A810(char* text, char cmd)
 {
@@ -443,11 +422,7 @@ int S58A780::Chat_58A810(char* text, char cmd)
         Play_58A8B0(n);
     return n;
 }
-#pragma function(strlen)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
 #pragma function(strlen)
 // 0x58A8B0 — play taunt n: find "<name>NN*.mp3" and hand "<name><file>" to the
 // sound manager (g_game_6645c4+0x90: 0x521090 then 0x5215F0).
@@ -468,11 +443,7 @@ int S58A780::Play_58A8B0(int n)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x58A970 — taunt number of a chat line (optional leading '!'); 0 above 999.
 MATCH_FUNC(0x58A970)
 int S58A780::Num_58A970(char* text)
@@ -484,11 +455,7 @@ int S58A780::Num_58A970(char* text)
         return n;
     return n > 999 ? 0 : n;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x58A9A0)
 void S58A780::Free_58A9A0()
 {
@@ -499,11 +466,7 @@ void S58A780::Free_58A9A0()
         }
     }
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x58A9D0)
 int S58A780::M_58A9D0(int a1)
 {
@@ -514,5 +477,3 @@ int S58A780::M_58A9D0(int a1)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

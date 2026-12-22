@@ -14,11 +14,9 @@ extern char g_vt_61C62C;
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C62Cf;
 
-
 // Scalar deleting destructor wrappers.
 
 #include "sim/C_cluster_403DC0.hpp"
-
 
 MATCH_FUNC(0x402990)
 RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)

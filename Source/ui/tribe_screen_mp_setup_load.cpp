@@ -156,8 +156,6 @@ public:
     void Apply_465140();
 };
 
-#undef REC
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F3460)
 C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
@@ -468,7 +466,6 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->field_8a0[i]->SetActive_14(0);
     }
 }
-#undef REC
 
 // 0x4F4300 — slot +0x170 override: with a saved game loaded, run the base
 // refresh (0x4FE3B0), disable +0xD30, then per player show the +0x9A0

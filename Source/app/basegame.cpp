@@ -2149,22 +2149,15 @@ extern int (__stdcall *g_61C29C)(void* a1, void* a2, int a3);
 // Basegame (RGE_Base_Game, app/C_vt61DF78.hpp) accessor(s).
 #include "app/C_vt61DF78.hpp"
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 #define CV_CFG() ((char*)cv_config_ptr)
 #endif
 #ifndef MATCHED_NATIVE
 #define CV_CFG() (*(char**)((char*)this + 0x24))
 #endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
+#define CV_I32(o) (*(int*)((char*)this + (o)))
+#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
+#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
 #pragma intrinsic(memset)
 // 0x41B760 — base (application, vtable 0x61DF78) constructor body, entered as
 // a thiscall member by the 0x5B0EC0 constructor. Owner is really RGE_Base_Game
@@ -2370,14 +2363,8 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
 #endif
     return this;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x41BC00)
 void RGE_Base_Game::SetGameMode_41BC00(int v)
 {
@@ -2417,15 +2404,6 @@ int RGE_Base_Game::CommNotify_41BC50(int a, int b)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41BC60)
 RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 {
@@ -2434,16 +2412,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
 #ifndef MATCHED_NATIVE
 #define APPV ((AppView*)this)
 #endif
@@ -2872,9 +2841,6 @@ int RGE_Base_Game::Setup_41BC80()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 #ifndef MATCHED_NATIVE
 // The +0x20C record loop reads the table through `rp`, a named field pointer
@@ -3048,15 +3014,6 @@ void V41C330::Dtor_41C330()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C7A0)
 void RGE_Base_Game::Clear_41C7A0()
 {
@@ -3078,19 +3035,7 @@ void RGE_Base_Game::Clear_41C7A0()
         stats_554[i].field_1c = 0;
     }
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C800)
 void* RGE_Base_Game::Add_41C800(int index, unsigned value)
 {
@@ -3101,135 +3046,48 @@ void* RGE_Base_Game::Add_41C800(int index, unsigned value)
         result->high_water = value;
     return result;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C840)
 void RGE_Base_Game::Inc_41C840()
 {
     ++field_534;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C850)
 void RGE_Base_Game::Inc_41C850()
 {
     ++field_538;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C860)
 void RGE_Base_Game::M_41C860(int index, int value)
 {
     stats_554[index].last_14 = value;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C880)
 unsigned RGE_Base_Game::M_41C880(int index)
 {
     return stats_554[index].field_04;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C8A0)
 unsigned RGE_Base_Game::M_41C8A0(int index)
 {
     return stats_554[index].last_14;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C8C0)
 unsigned RGE_Base_Game::M_41C8C0(int index)
 {
     return stats_554[index].total_00;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41C8E0)
 unsigned RGE_Base_Game::Get_41C8E0()
 {
     return this->statSamples_540;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x41C8F0)
 int RGE_Base_Game::GetError_41C8F0()
@@ -3455,24 +3313,12 @@ char RGE_Base_Game::SelectProfiles_41CF10(int a1, int a2, int a3)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41CF60 — tail-forward to the profile list at +0x1C (RGE_Game_Info::CompleteScenario_465010).
 MATCH_FUNC(0x41CF60)
 void RGE_Base_Game::M_41CF60()
 {
     playerProfile_1C->CompleteScenario_465010();
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x41CF70)
 int RGE_Base_Game::Run_41CF70()
@@ -3788,15 +3634,7 @@ int RGE_Base_Game::CreateMainWindow_41D6A0()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
 MATCH_FUNC(0x41D7F0)
 int RGE_Base_Game::SetupDrawSystem_41D7F0()
 {
@@ -3863,8 +3701,6 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
 
 MATCH_FUNC(0x41DA70)
 int RGE_Base_Game::SetupPalette_41DA70()
@@ -3875,12 +3711,6 @@ int RGE_Base_Game::SetupPalette_41DA70()
     return r != 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
 // 0x41DAA0 matched as a plain if / else-if chain with an explicit final
 // `else arg0 = 0;` (that store is the shared `xor edi,edi` the -1 arm and the
 // default arm both land on). 0x41DAA0
@@ -3935,15 +3765,7 @@ int RGE_Base_Game::SetupMouse_41DAA0()
 #endif
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
 MATCH_FUNC(0x41DBA0)
 int RGE_Base_Game::slot38_41DBA0()
 {
@@ -3951,8 +3773,6 @@ int RGE_Base_Game::slot38_41DBA0()
     *(int*)&g_chat_log_664524 = (int)(size_t)p;
     return p != 0;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
 
 MATCH_FUNC(0x41DC10)
 int RGE_Base_Game::SetupRegistry_41DC10()
@@ -4035,15 +3855,6 @@ int RGE_Base_Game::slot37_41DC80()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41DE50 (slot +0x9C) — build the 0x47C4 main-menu screen: `new` it with
 // (hwnd, config byte +0x878, 0x664524 object, 16-byte config rect +0x900 by
 // value), store it at +0x1B0, then `new` the 0xE5C 0x438ED0 object into
@@ -4136,19 +3947,7 @@ int RGE_Base_Game::SetupComm_41DE50()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41E000)
 void RGE_Base_Game::RebuildScreens_41E000()
@@ -4169,19 +3968,7 @@ void RGE_Base_Game::RebuildScreens_41E000()
     SetupComm_41DE50();
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41E070 (slot +0xA0) — when config +0x8A8 is set, `new` the 0x7B0 screen
 // (0x5200F0(hwnd, config+0xF4E)) into +0x80; if its 0x520400 gate fails it is
 // deleted (0x520120 dtor + free), +0x80 cleared and the slot returns 1 at once.
@@ -4376,19 +4163,7 @@ int RGE_Base_Game::SetupSound_41E070()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41E2D0)
 int RGE_Base_Game::SetupMusic_41E2D0()
 {
@@ -4440,19 +4215,7 @@ int RGE_Base_Game::SetupMusic_41E2D0()
 #endif
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41E4A0 (slot +0xAC) — seed the +0x78 short to 3, allocate the 3*4 integer
 // array through 0x5F8FF0, store it at +0x7C, zero each slot, then `new` three
 // 0x1C entries from the 0x64D888/0x64D878/0x64D86C names and codes
@@ -4507,19 +4270,7 @@ int RGE_Base_Game::LoadShapes_41E4A0()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41E5D0 (slot +0xA8) — the sibling of 0x41E4A0: seed +0x88 to 3, allocate
 // the 3*4 table through 0x5F8FF0 at +0x8C, zero it, `new` three 0x20 entries
 // from the 0x64D8B4/0x64D8A8/0x64D898 names with codes 0xC47C/0xC47D/0xC47E
@@ -4593,19 +4344,7 @@ int RGE_Base_Game::LoadSounds_41E5D0()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41E760)
 int RGE_Base_Game::SetupFonts_41E760()
 {
@@ -4681,19 +4420,7 @@ int RGE_Base_Game::SetupFonts_41E760()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41EA60 (slot +0xB0) — allocate the 0x7E4 dialog through `new` from the
 // 0x64D694 name, run its 0x4B9B60 four-argument setup with the +0x6C pointer,
 // register the name through the 0x49F770 manager at 0x66EA48, mark the +0x420
@@ -4719,9 +4446,6 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
 #endif
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x41EB30)
 void RGE_Base_Game::Init_41EB30()
@@ -4830,11 +4554,7 @@ void RGE_Base_Game::ReadMusicSettings_41ED90()
     }
 }
 #endif
-#undef F41ED90
 
-#ifndef MATCHED_NATIVE
-#define F41ED90 ((T41ED90Fields*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41EDE0)
 int RGE_Base_Game::ApplyMusicSettings_41EDE0()
@@ -4851,11 +4571,7 @@ int RGE_Base_Game::ApplyMusicSettings_41EDE0()
     return 1;
 }
 #endif
-#undef F41ED90
 
-#ifndef MATCHED_NATIVE
-#define F41ED90 ((T41ED90Fields*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41EE80)
 void RGE_Base_Game::ShutdownMusic_41EE80()
@@ -4870,17 +4586,7 @@ void RGE_Base_Game::ShutdownMusic_41EE80()
     }
 }
 #endif
-#undef F41ED90
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41EEE0 — dialog font options parser: read the first text field (0x100) via
 // vtable slot +0x24; when empty return 0. Read a 0xA byte field at a2+1 and
 // convert it through the matched 0x5FD067, read the 0xA field at a2+2, choose
@@ -4905,20 +4611,8 @@ int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
                   strstr_5FCC80(field3, g_str_i_64D8D8) != 0) ? 1 : 0;
     return CreateFontEx_41EFE0(a1, field1, converted, size, a3, italic);
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma intrinsic(memset, strcpy)
+#pragma intrinsic(memset)
 MATCH_FUNC(0x41EFE0)
 int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5, int a6)
 {
@@ -4943,22 +4637,8 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     strcpy(font.lfFaceName, a2);
     return g_61C03C(&font);
 }
-#pragma function(memset, strcpy)
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
+#pragma function(memset)
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
 {
@@ -4998,19 +4678,7 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
     return strcmpi_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41F200 / 0x41F3A0 / 0x41F0C0 / 0x465270 — startup gates. The native build
 // keeps their old success contracts (return 1); the VC6 bodies are the
 // original logic.
@@ -5067,19 +4735,7 @@ int RGE_Base_Game::CheckExpiry_41F200()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41F3A0 should only be reached when the device path is active; it
 // checks the shell: seed +0x38 through the 0x61C190 slot, compare the 0x61C188
 // version with 0xB7, then on that version find the window by the className/
@@ -5135,9 +4791,6 @@ int RGE_Base_Game::M_41F3A0()
     return 1;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x41F470)
 int RGE_Base_Game::M_41F470()
@@ -5198,26 +4851,14 @@ T5E28B0* RGE_Base_Game::Make_41F590()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #pragma function(strcpy)
 MATCH_FUNC(0x41F5F0)
 void RGE_Base_Game::M_41F5F0()
 {
     g_61C2F4(this->hwnd_28, 0x10, 0, 0);
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x41F610)
 void RGE_Base_Game::Set_41F610(int a, int b)
 {
@@ -5237,15 +4878,6 @@ void RGE_Base_Game::SelectPlayer_41F630(short p)
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41F660)
 int RGE_Base_Game::Hook_41F660(int a1)
 {
@@ -5255,19 +4887,7 @@ int RGE_Base_Game::Hook_41F660(int a1)
         return 0;
     return ((T41B0*)comm_1B0)->M_42D210();
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #pragma function(strcpy)
 MATCH_FUNC(0x41F6A0)
 void* RGE_Base_Game::Font_41F6A0(int index)
@@ -5277,21 +4897,7 @@ void* RGE_Base_Game::Font_41F6A0(int index)
         return 0;
     return (void*)(v2 + 12 * index);
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma function(strcpy)
 MATCH_FUNC(0x41F6C0)
 int RGE_Base_Game::Shape_41F6C0(int index)
 {
@@ -5299,21 +4905,7 @@ int RGE_Base_Game::Shape_41F6C0(int index)
     if (p == 0) { return 0; }
     return p[index];
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma function(strcpy)
 MATCH_FUNC(0x41F6E0)
 int RGE_Base_Game::Sound_41F6E0(int i)
 {
@@ -5321,11 +4913,8 @@ int RGE_Base_Game::Sound_41F6E0(int i)
         return 0;
     return ((int*)sounds_8C)[i];
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41F710)
 void RGE_Base_Game::M_41F710()
@@ -5336,15 +4925,6 @@ void RGE_Base_Game::M_41F710()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41F730)
 void RGE_Base_Game::Hook_41F730(int a1, int a2)
 {
@@ -5359,19 +4939,7 @@ void RGE_Base_Game::Hook_41F730(int a1, int a2)
         }
     }
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x41F780 — unpack a mouse message: lParam low/high words into pt (values
 // above 60000 wrap to negative), wParam MK_LBUTTON/MK_RBUTTON/MK_CONTROL/
 // MK_SHIFT bits into the four flags.
@@ -5390,19 +4958,7 @@ void RGE_Base_Game::UnpackMouse_41F780(int keys, int lParam, TMousePt41F780* pt,
     *ctrl = keys & 8;
     *shift = keys & 4;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x41F7F0)
 void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
 {
@@ -5419,19 +4975,7 @@ void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)
     (void)pt;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #pragma function(strcpy)
 MATCH_FUNC(0x41F840)
 T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
@@ -5447,21 +4991,7 @@ T41F840Player* RGE_Base_Game::CurrentPlayer_41F840()
     }
     return 0;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma function(strcpy)
 MATCH_FUNC(0x41F880)
 int RGE_Base_Game::Find_41F880(int value)
 {
@@ -5471,42 +5001,14 @@ int RGE_Base_Game::Find_41F880(int value)
     }
     return -1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma function(strcpy)
 // 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
 MATCH_FUNC(0x41F8A0)
 int RGE_Base_Game::M_41F8A0()
 {
     return g_61C2CC(this->hwnd_28);
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
-#pragma function(strcpy)
 MATCH_FUNC(0x41F8B0)
 void RGE_Base_Game::M_41F8B0()
 {
@@ -5521,11 +5023,8 @@ void RGE_Base_Game::M_41F8B0()
     }
     field_1f4 = 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x41F920)
 void RGE_Base_Game::M_41F920()
 {
@@ -5585,35 +5084,14 @@ void RGE_Base_Game::SetCursor_41FA40(int a1)
     }
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #pragma function(strcpy)
 MATCH_FUNC(0x41FAA0)
 void RGE_Base_Game::SetCursor_41FAA0(int a1)
 {
     mousePtr_1E8->SelectRow_48B3C0(a1);
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x41FAC0)
 #ifndef MATCHED_NATIVE
 int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
@@ -6044,19 +5522,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
     }
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
 // clear. Otherwise, with +0x30 set, +0x1D8 not 1 and a +0x68 child, refresh
 // that child (0x45F8A0) when the tick delta since the guest 0x664550 stamp has
@@ -6119,19 +5585,7 @@ int RGE_Base_Game::Idle_420450()
         slot_084();
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x420590 — mouse-wheel handler stub: every branch on the wheel delta and the
 // MK_* key bits is an `__asm nop` (the inline asm also forces the ebp frame);
@@ -6161,19 +5615,7 @@ int RGE_Base_Game::OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, i
         __asm nop
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x4205E0)
 int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 {
@@ -6198,19 +5640,7 @@ int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 #endif
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4206A0)
 int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
@@ -6243,19 +5673,7 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
     return 0;
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x4207F0)
 bool RGE_Base_Game::OnUserMessage_4207F0(int a1, int a2, int a3, int a4)
 {
@@ -6278,9 +5696,6 @@ bool RGE_Base_Game::OnUserMessage_4207F0(int a1, int a2, int a3, int a4)
     }
     return HandleUserMessage_11C(a3, a4) != 0;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x4208B0)
 bool RGE_Base_Game::OnCommand_4208B0(int a, int b, int c, int d)
@@ -6296,15 +5711,6 @@ bool RGE_Base_Game::OnMciNotify_4208D0(int a, int b, int c, int d)
     return Vat_124();
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x4208F0)
 int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
 {
@@ -6421,9 +5827,6 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     return 0;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x420BE0)
 int RGE_Base_Game::OnActivateApp_420BE0(int a1, int a2, int a3, int a4)
@@ -6483,15 +5886,6 @@ bool RGE_Base_Game::OnExitMenuLoop_420CF0(int a, int b, int c, int d)
     return Vat_134();
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x420D10 (slot +0x0FC) — the display-object update path: when arg3 is one it
 // returns immediately; otherwise it forwards the four arguments to the +0x68
 // device object, copies that object's +0x2C/+0x30 pair into config +0x8E4/+0x8E8,
@@ -6534,19 +5928,7 @@ int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
 #endif
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x420DB0 — activation change (a1 old, a3 new): tell the +0x68 device
 // (0x45EE50); on a real change either re-dispatch through slot +0x104 (device
@@ -6571,19 +5953,7 @@ int RGE_Base_Game::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
     return 1;
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x420E40)
 int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
@@ -6609,19 +5979,7 @@ int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
     return 1;
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x420F20)
 int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
@@ -6636,19 +5994,7 @@ int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
     return 1;
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x420F60 — WM_DESTROY: inactive, kill timer 1 when +0x64 is set, drop the
 // window handle and post the quit message.
@@ -6663,19 +6009,7 @@ int RGE_Base_Game::OnDestroy_420F60(int a1, int a2, int a3, int a4)
     return 1;
 }
 #endif
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x420FA0)
 void RGE_Base_Game::M_420FA0()
 {
@@ -6765,9 +6099,6 @@ void RGE_Base_Game::M_420FA0()
 #else
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 #ifndef MATCHED_NATIVE
 #define U421320(o) (*(unsigned*)((char*)this + (o)))
@@ -6786,7 +6117,6 @@ void RGE_Base_Game::FormatTimingStats_421320()
         U421320(0x558) / n);
 }
 #endif
-#undef U421320
 
 MATCH_FUNC(0x4213B0)
 void RGE_Base_Game::SetText_4213B0()
@@ -7295,15 +6625,6 @@ int RGE_Base_Game::Get_421FB0()
     return progInfo_24->field_8f8;
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x421FC0)
 void RGE_Base_Game::Resize_421FC0(int w, int h)
 {
@@ -7361,9 +6682,6 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
     (void)w; (void)h;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.
 MATCH_FUNC(0x422180)
@@ -7429,15 +6747,6 @@ void RGE_Base_Game::GetBounds_422290(int index, int* out)
         *out = array_A10[index];
 }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x4222C0)
 int RGE_Base_Game::PlaySound_4222C0(int id, int a2, int a3)
 {
@@ -7455,9 +6764,6 @@ int RGE_Base_Game::PlaySound_4222C0(int id, int a2, int a3)
     return 0;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x422320)
 int RGE_Base_Game::Get_422320() { return field_1090; }
@@ -7465,15 +6771,6 @@ int RGE_Base_Game::Get_422320() { return field_1090; }
 MATCH_FUNC(0x422330)
 void RGE_Base_Game::Set_422330(int v) { field_1090 = v; }
 
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 // 0x422340 (slot +0x154) — allocate the 0x208 screen/state object with the
 // 0x64DAA8 name, store it at +0x10A0, then run the 0x45FB60 five-argument mode
 // call with +0x68; a zero result destroys/frees the object, clears +0x10A0 and
@@ -7498,9 +6795,6 @@ int RGE_Base_Game::SetupMapSaveArea_422340()
     }
     return 1;
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
 
 MATCH_FUNC(0x422420)
 void RGE_Base_Game::Mark_422420()

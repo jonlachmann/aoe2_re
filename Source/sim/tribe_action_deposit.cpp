@@ -113,7 +113,6 @@ class T5464C0Res { public: char pad_00[0x1f4]; int f1f4; };
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5461F0)
 C_vt628A9C_5461F0::C_vt628A9C_5461F0(int file, int unit)

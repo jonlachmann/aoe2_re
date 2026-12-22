@@ -20,7 +20,6 @@ public:
 
 #endif
 
-
 #ifndef MATCHED_NATIVE
 // 0x589520 — TribeBuildingUnitAIModule constructor: 38-entry type table.
 MATCH_FUNC(0x589520)

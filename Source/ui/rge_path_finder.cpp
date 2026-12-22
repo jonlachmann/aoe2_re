@@ -298,9 +298,7 @@ RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, int a4, in
             * g_flt_1_4142_6222D0 + g_flt_0_5_61C588);
     return this;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4A82F0)
 RGE_Path_Finder* RGE_Path_Finder::D_4A82F0(int flags)
 {
@@ -309,17 +307,13 @@ RGE_Path_Finder* RGE_Path_Finder::D_4A82F0(int flags)
         free_5F90B0(this);
     return this;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4A8310)
 void RGE_Path_Finder::SetVt_4A8310()
 {
     vtbl_00 = 0x6222d4;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4A8320 — initializer: store the passed extent/step pair, derive +4/+8 from
 // the optional subobject (a3), then clear the three regions and set the tail.
 MATCH_FUNC(0x4A8320)
@@ -353,9 +347,7 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, int a3, int a4)
     id_count_ce638 = 0;
     return true;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x4A83B0)
 unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
@@ -791,8 +783,8 @@ fail:
     return 0;
 }
 #endif
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x4A9630)
 int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 {
@@ -868,9 +860,7 @@ bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
     return false;
 }
 #endif
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A9710)
 bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6)
@@ -951,9 +941,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     return path->PushFront_4A6F50((TPt12&)t) ? true : false;
 }
 #endif
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4A9A00 — copy the ids collected by 0x4A9710 into `set` (cleared first,
 // duplicates skipped). The original walks list[count]..list[0].
 // Matched with AddUnique split into inline Contains/Grow(n) helpers shaped
@@ -966,4 +954,3 @@ void RGE_Path_Finder::CopyIds_4A9A00(TIdSet_4A9A00* set)
         for (int i = id_count_ce638; i >= 0; i--)
             set->AddUnique(list_ce63c[i]);
 }
-#pragma function(memset)

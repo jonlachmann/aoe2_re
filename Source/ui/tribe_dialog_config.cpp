@@ -22,7 +22,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-
 class Td448960 {
 public:
     void Other_448960();
@@ -270,16 +269,6 @@ extern unsigned char g_6645d8;
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 // Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
 // locals, constant locals, parens, reordered expressions; park.
@@ -518,11 +507,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     SetInt_4A38F0(0);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x448940)
 TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
 {
@@ -531,11 +516,7 @@ TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x448960)
 C_vt61EEA0_448960::~C_vt61EEA0_448960()
@@ -578,11 +559,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
     Destroy_4A2120(&f_8d4);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x448B70)
 int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
@@ -744,4 +721,3 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
     return Forward_4A1BE0(who, code, a3, a4);
 }
 #endif
-#undef CTL503350

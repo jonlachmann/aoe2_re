@@ -358,9 +358,7 @@ void __cdecl sub_4B2F30(void* a1, int a2)
     if (p != 0)
         g_61C2F4(p, 0x282, (a2 != 0) + 1, 0);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B2F60)
 int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
@@ -405,8 +403,8 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     return 1;
 }
 #endif
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B3120)
 void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
 {
@@ -444,8 +442,8 @@ void TInputPanel::SetText_4B3160(char* a2)
     }
     SetRedraw_20(1);
 }
-#pragma function(memset)
 
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3220)
 void TEditPanel::ReadWindowText_4B3220()
@@ -538,9 +536,7 @@ void TEditPanel::Focus_4B3330(int on)
     } else
         parent_40->Notify_C4(this, 4, 0, 0);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x4B3550)
 void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 {
@@ -550,9 +546,7 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
         sub_4B2F30(a1, 1);
     }
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4B3580 — geometry for the static-text edit: forward the four origin/size
 // words to the matched 4A0630, then if the +0xF8 window exists move it into
@@ -593,8 +587,8 @@ int TEditPanel::SetPosition_4B3580(int a2, int a3, int a4, int a5)
     return border_160;
 }
 #endif
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // 0x4B3690 — slot 8: clear the +0x6c flag then free the +0xf8 block.
 MATCH_FUNC(0x4B3690)
 void TEditPanel::Hide_4B3690(int a1)
@@ -683,9 +677,7 @@ void TEditPanel::M_4B3830(int a, int b, int c)
     field_16C = b;
     field_170 = c;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x4B3860 — four-argument panel-edit dispatcher. When the guard chain
 // (+0xF8, +0x6C, +0x70 set, +0x108 clear) passes, switch on a2:
 //   7     -> return M_4A0CD0(a1, 7, a3, a4);
@@ -722,9 +714,7 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
     }
     return TPanel::M_4A0CD0(a1, a2, a3, a4);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3950)
 int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
@@ -849,9 +839,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
     return r;
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x4B3DB0)
 int TEditPanel::FilterChar_4B3DB0(int ch)
@@ -953,9 +941,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
     return 0;
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4030)
 void TEditPanel::Draw_4B4030()
@@ -1063,8 +1049,8 @@ void TEditPanel::Draw_4B4030()
     EndDraw_2C();
 }
 #endif
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4B4400)
@@ -1100,7 +1086,6 @@ char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
 #pragma function(memset, strcpy)
 #endif
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B44F0)
 void TEditPanel::SyncFocus_4B44F0()
@@ -1114,9 +1099,7 @@ void TEditPanel::SyncFocus_4B44F0()
     }
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4520)
 void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
@@ -1124,8 +1107,8 @@ void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
     MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
 #endif
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B4550)
 int C_cluster_4B4550::GetImeOpenStatus_4B4550()
 {

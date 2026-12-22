@@ -84,7 +84,6 @@ public:
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-
 // 0x4AF620 — replace the two per-state text-line pointers for one index:
 // release the old +0x1A4/+0x1C8 entries, allocate and copy each non-empty new
 // string through 0x5F8FF0(count,1), then redraw through slot 8.
@@ -149,7 +148,6 @@ static inline TPanel* Par4AFAC0(TButtonPanel* p) { return p->parent_40; }
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
 #include "crt/crt_callees.hpp"
-
 
 // 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
 // Release the old objects (4B83D0); a ".slp" name loads "%s", any other
@@ -303,7 +301,6 @@ public:
 // the +0x10 per-row counts, then fill a 0x20-byte buffer through the global
 // 0x6645C4 object's vtable slot +0x24, parse it with 0x5FCFDC, and write the
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
-
 
 // Scalars in declaration order (VC6's scheduler sinks the zero stores below
 // the non-zero ones), the vtable word, +0xF2, then the nine per-state slots.
@@ -541,14 +538,7 @@ int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
     }
     return SetRedraw_20(1);
 }
-#pragma function(strcpy)
-#pragma function(strlen)
-#pragma function(strlen)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma intrinsic(strlen)
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4AF620)
 void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
 {
@@ -582,10 +572,6 @@ void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
     }
     SetRedraw_20(1);
 }
-#pragma function(strcpy)
-#pragma function(strlen)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
 #pragma function(strcpy)
 #pragma function(strlen)
@@ -598,11 +584,7 @@ int TPicturePanel::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
     Hook_4A2140(stringId, buf, 256);
     return SetText_4AF510_4AF510(a1, buf);
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x4AF760)
 void TButtonPanel::SetTextIds_4AF760(int a1, int a2, int a3)
 {
@@ -612,9 +594,9 @@ void TButtonPanel::SetTextIds_4AF760(int a1, int a2, int a3)
     ((C_cluster_4A2140*)this)->M_4A2140(a3, bufB, 0x100);
     SetText2_4AF620((short)a1, bufA, bufB);
 }
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 MATCH_FUNC(0x4AF7D0)
 void S4AF7D0::SetFont_4AF7D0(int a, int b, int c)
 {
@@ -784,10 +766,8 @@ void TButtonPanel::DrawSelf_4AFAA0()
     Draw_30();
     parent_40 = saved;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
+#pragma intrinsic(strlen)
 WIP_FUNC(0x4AFAC0)
 void TButtonPanel::draw_4AFAC0()
 {
@@ -1024,11 +1004,7 @@ void TButtonPanel::draw_4AFAC0()
     }
     EndDraw_2C();
 }
-#pragma function(strlen)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
 #pragma function(strlen)
 // 0x4B0390 — mouse-down style handler: ignored when hidden (+0x6C clear) or
 // disabled (+0x68 set) or when the hit test (slot +0xF8) misses; otherwise the
@@ -1044,11 +1020,7 @@ int TButtonPanel::MouseDown_4B0390(int a1, int a2, int a3, int a4, int a5)
         return 0;
     return MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B03F0 — tell the parent (code 7) with the current state's notify ids.
 MATCH_FUNC(0x4B03F0)
 int TButtonPanel::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
@@ -1057,11 +1029,7 @@ int TButtonPanel::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
         return parent_40->Notify_C4(this, 7, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     return 0;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0430 — press: unless +0x2C8, restart the +0x154 sound, capture (0x4A1C70),
 // mark pressed with the time, redraw, notify the parent with code 2.
 MATCH_FUNC(0x4B0430)
@@ -1083,11 +1051,7 @@ int TButtonPanel::LeftDown_4B0430(int a1, int a2, int a3, int a4)
         parent_40->Notify_C4(this, 2, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B04D0 — drag over a pressed button: track whether the point is inside
 // (slot +0xCC), redraw on change and notify the parent (2 in, 3 out).
 MATCH_FUNC(0x4B04D0)
@@ -1110,11 +1074,7 @@ int TButtonPanel::LeftMove_4B04D0(int x, int y, int a3, int a4)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0590 — release: drop capture; when pressed, unpress (unless sticky
 // state 2), redraw, poke the window and fire 0x4B0C30; a sticky button in
 // sub-state 1 re-presses.
@@ -1138,11 +1098,7 @@ int TButtonPanel::LeftUp_4B0590(int a1, int a2, int a3, int a4)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0620 — right-press: like 0x4B0430 but gated on +0x2D0, notify code 5.
 MATCH_FUNC(0x4B0620)
 int TButtonPanel::RightDown_4B0620(int a1, int a2, int a3, int a4)
@@ -1165,11 +1121,7 @@ int TButtonPanel::RightDown_4B0620(int a1, int a2, int a3, int a4)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B06D0 — right-drag: 0x4B04D0 with notify codes 5 (in) / 6 (out).
 MATCH_FUNC(0x4B06D0)
 int TButtonPanel::RightMove_4B06D0(int x, int y, int a3, int a4)
@@ -1191,11 +1143,7 @@ int TButtonPanel::RightMove_4B06D0(int x, int y, int a3, int a4)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0790 — right-release: 0x4B0590 firing 0x4B0D30.
 MATCH_FUNC(0x4B0790)
 int TButtonPanel::RightUp_4B0790(int a1, int a2, int a3, int a4)
@@ -1217,11 +1165,7 @@ int TButtonPanel::RightUp_4B0790(int a1, int a2, int a3, int a4)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0820 — hotkey: a key matching +0x2A8 with the +0x2B4/+0x2B0/+0x2AC
 // modifiers presses the button (focus to it, sound, notify 2); else 0x4A1500.
 MATCH_FUNC(0x4B0820)
@@ -1249,11 +1193,7 @@ int TButtonPanel::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
     }
     return Key_4A1500(a1, a2, a3, a4, a5);
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0970 — own key handler: Down/Up move focus to the +0x64/+0x60 tab
 // neighbour; Enter/Space press the button.
 MATCH_FUNC(0x4B0970)
@@ -1302,11 +1242,7 @@ int TButtonPanel::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0AE0 — for message ids 0x101/0x105 with a live +0x2C4 object matching
 // the third argument (and either equal/zero +0x2A8, 0xD or 0x20), clear +0x2C4,
 // reset +0x204 unless +0x148 is 2, notify slot +0x20, poll the +0x20 subobject's
@@ -1338,11 +1274,7 @@ int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
     }
     return TPanel::M_4A0CD0(a1, a2, a3, a4);
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x4B0BA0)
 int TButtonPanel::HitTest_4B0BA0(int x, int y)
 {
@@ -1361,11 +1293,7 @@ int TButtonPanel::HitTest_4B0BA0(int x, int y)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0C30 — fire: advance a multi-state (3) button or toggle (2), pick the
 // notify ids (override pair, state-0 pair for toggles, else per-state), tell
 // the parent (code 3, plus code 1 when +0x150 is 1) or post WM_COMMAND.
@@ -1412,11 +1340,7 @@ void TButtonPanel::Fire_4B0C30(int a1)
         g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0D30 — right-fire: step a multi-state button back (wrapping), toggle a
 // two-state one, notify the parent (6, plus 4 when +0x150 is 1) or post
 // WM_COMMAND when the current state has ids.
@@ -1455,11 +1379,7 @@ void TButtonPanel::RightFire_4B0D30(int a1)
         g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0E30 — cancel: drop capture, clear +0x2C4, unpress and redraw.
 MATCH_FUNC(0x4B0E30)
 void TButtonPanel::Cancel_4B0E30()
@@ -1473,11 +1393,7 @@ void TButtonPanel::Cancel_4B0E30()
         SetRedraw_20(1);
     }
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0E70 — force-cancel: like 0x4B0E30 but always unpresses (no +0x148
 // latched-state check) before the redraw.
 MATCH_FUNC(0x4B0E70)
@@ -1491,9 +1407,9 @@ void TButtonPanel::ForceCancel_4B0E70()
         SetRedraw_20(1);
     }
 }
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 MATCH_FUNC(0x4B0EA0)
 void THotkeyTable::M_4B0EA0(int a1)
 {
@@ -1513,11 +1429,7 @@ void TButtonPanel::ReleaseSound_4B0EE0()
     if (sound_154 != 0)
         sound_154 = 0;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4B0F00 — resolve the +0x2CC sound id into the +0x154 sound object.
 MATCH_FUNC(0x4B0F00)
 int TButtonPanel::LoadSound_4B0F00()
@@ -1526,5 +1438,3 @@ int TButtonPanel::LoadSound_4B0F00()
         sound_154 = g_game_6645c4->Sound_41F6E0(soundId_2cc);
     return 1;
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

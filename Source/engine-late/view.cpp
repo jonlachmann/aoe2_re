@@ -580,8 +580,6 @@ extern V5D_Overlay* g_object_manager_66db74;
 #include "engine-late/V5D_View.hpp"
 #include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
 
-#undef V5D_VT_PAD10
-
 #ifndef MATCHED_NATIVE
 // WIP: 2 bytes. The four +0x17C..+0x188 zero stores use a second zero
 // register (xor edx,edx, scheduled after the +0xF8 reload) where ours reuses
@@ -858,9 +856,8 @@ void RGE_View::Sub_5D25C0()
     }
 #endif
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x5D28D0)
 void RGE_View::Sub_5D28D0()
 {
@@ -2655,10 +2652,10 @@ void RGE_View::Sub_5D5AB0()
     }
 }
 
+#pragma intrinsic(memset)
 // 0x5D5BD0 — tile/object pick at screen (x, y) through the diamond walk
 // 0x5D6140: zero the result (inline memset), run the walk with the result's
 // fields as outs, then store the found object (0x34) or tile data (0x33).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5D5BD0)
 char RGE_View::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                          ViewObject* sel)
@@ -2679,10 +2676,9 @@ char RGE_View::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y
         out->f10 = (int)obj;
     return r;
 }
-#pragma function(memset)
-#pragma function(memset)
 
 #define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
+#pragma function(memset)
 MATCH_FUNC(0x5D5C70)
 char RGE_View::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 {
@@ -2745,9 +2741,7 @@ char RGE_View::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     }
     return 0;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D5F30 — cursor for `obj` under command `mode` by its master's +0x95
 // class: 5 while it is the highlighted object, else per class 2/3/4.
 MATCH_FUNC(0x5D5F30)
@@ -2786,9 +2780,7 @@ int RGE_View::Cursor_5D5F30(ViewObject* obj, int mode)
     }
     return r;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D6000 — screen position of tile (tx, ty) relative to the scroll origin
 // (+0xF8/+0xFC), optionally lifted to the elevated surface (`elev`: half the
 // elevation step, minus a full step on slope shapes 3/5/6/11). Returns 0 off
@@ -2823,9 +2815,7 @@ int RGE_View::Screen_5D6000(short tx, short ty, short* out_x, short* out_y, int 
     *out_y = y;
     return 1;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D6120 — visible tile columns/rows (+0x122/+0x124).
 MATCH_FUNC(0x5D6120)
 void RGE_View::GetSize_5D6120(unsigned short* a, unsigned short* b)
@@ -2833,9 +2823,7 @@ void RGE_View::GetSize_5D6120(unsigned short* a, unsigned short* b)
     *a = *(unsigned short*)&this->cols;
     *b = *(unsigned short*)&this->rows;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D6140 — walk the visible diamond (rows x cols of tiles from the view
 // origin at +0x132..+0x138) for pick/paint mode `mode` (+0x144): clears or
 // counts terrain flags (modes 0xA/0xB/0xE), runs the cursor hooks (0x15/0x1E..
@@ -3098,11 +3086,7 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
         *out_obj = best;
     return result;
 }
-#undef VIEW_MIN
 
-#define V5D_VT_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); \
-    virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
-    virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x5D6B70)
 int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int a5)
 {
@@ -3632,9 +3616,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     return 0;
 #endif
 }
-#undef V5D_VT_PAD10
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D8280 — rebuild the per-row pixel pointer table (+0x340, +0x344 rows)
 // for the clip rect of the draw area (+0x20).
 MATCH_FUNC(0x5D8280)
@@ -3657,9 +3639,7 @@ void RGE_View::Post_5D8280()
         this->rows_340[i] = this->render_area_20->RowPtrs_BC[this->rect_t_94 + i] + this->rect_l_90;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D8340 — add a draw-list node's dirty shape to the clip-span object:
 // kind (+0x2C) 1 quad outline, 2/3 filled rect (4-pixel aligned), 4 rect
 // outline, 5 line, 6 octagon, 7/8 open/closed polyline of +0x2D points.
@@ -3729,9 +3709,7 @@ void RGE_View::Dirty_5D8340(ViewOutline* s, TClipSpan* clip)
             clip->AddLine_5235A0(s->v[n], s->v[8 + n], s->v[0], s->v[8]);
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5D8650)
 void RGE_View::Outline_5D8650(ViewOutline* s, TDrawArea* da)
 {
@@ -3773,9 +3751,7 @@ void RGE_View::Outline_5D8650(ViewOutline* s, TDrawArea* da)
             da->Line_460FC0(s->v[n], s->v[8 + n], s->v[0], s->v[8], s->color);
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5D8990)
 int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edge)
 {
@@ -3809,9 +3785,7 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // logic-check 2026-12-17: +0x50 immediate flag is false positive; original
 // lea ebx,[ebp-0x54] and ours lea ebx,[ebp-0x50] are the same local stack
 // array shifted 4 bytes by spill-slot placement (both frames sub esp,0xc4).
@@ -4025,9 +3999,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5D9410)
 void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned char vis,
                               unsigned char flags, int fog, int lit)
@@ -4072,9 +4044,7 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
     }
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5D95E0)
 int RGE_View::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 {
@@ -4092,9 +4062,7 @@ int RGE_View::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
         return 1;
     return 0;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D9680 — screen point (x, y) -> map tile (c, r) on the diamond grid.
 // Estimate the tile from the pixel row/column, clamp it into the map, then
 // walk along the diagonal against each candidate's screen box (0x5D9990)
@@ -4207,9 +4175,7 @@ int RGE_View::Tile_5D9680(int x, int y, int* out_c, int* out_r)
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D9990 — screen box of tile (c, r): its tile-size index, left/top and
 // inclusive right/bottom. Outside the map: 0 / 0xFFFF and returns 0.
 MATCH_FUNC(0x5D9990)
@@ -4248,9 +4214,7 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D9B00 — collect the queued shapes under screen point (x, y) on draw
 // layers lo..hi (clamped to 0..40), within `slop` pixels. Each hit gets a
 // level: 4 = only in the slop margin, 3 = in the box, 2/1 = on a shadow/colour
@@ -4464,9 +4428,7 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5D9F20 — slot +0x118: collect (into the 0x771F08 hit list, at most 64)
 // the ids of live objects (state 2, master +0x95 >= min_level, owned by
 // `player` unless -1) whose queued shape on draw layers hi..lo (clamped to
@@ -4529,9 +4491,7 @@ int RGE_View::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DA140 — is screen point (x, y) on a solid pixel of a queued shape on
 // draw layers hi..lo (clamped to 0..40)? Walks draw list `l` top layer first;
 // a shape counts when 0x51ECE0 returns 3. Stores the last hit id of the first
@@ -4586,9 +4546,7 @@ int RGE_View::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out
     return 0;
 #endif
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DA280 — shape frame of terrain `terrain` at tile-size `h` for tile
 // (c, r): picks the variant from the terrain's c/r repeat pattern
 // (+0xC4/+0xC2). -1 when the terrain has no shape or no frames for `h`.
@@ -4616,9 +4574,7 @@ short RGE_View::Frame_5DA280(unsigned char terrain, unsigned char h, short c, sh
         k = 0;
     return fs->mul * k + fs->add;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DA370 — is screen point pt inside the tile drawn at (sx, sy)? Box test
 // against the tile size, then (with terrain 7 loaded) a pixel test on the
 // tile's cached image or terrain 7's frame for (tx, ty).
@@ -4648,9 +4604,7 @@ int RGE_View::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty,
     }
     return 1;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DA460 — first pickable object on `tile` under point `pt` (tile origin
 // sx/sy): skips dying objects (+0x48 >= 7), unselectable ones when `flag`, and
 // those below the view's level (+0x145). Modes 0x2B/0x2C only take the
@@ -4718,9 +4672,7 @@ ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, 
     }
     return found;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DA620 — start mouse action `action` at (x, y): 3 = map rect on the
 // picked tile, 9 = slot +0x108 click (0 aborts); remember the action and
 // position, capture the mouse, 2 = rubber band (clears the selection unless
@@ -4765,9 +4717,7 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
     }
     return result;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 #ifndef MATCHED_NATIVE
 // WIP: 144 instructions differ (was 150; permute: if_negate_swap drag branch, removed parens around y condition, reordered m/edge declarations, swapped drag_x/drag_y stores, temp tmp1=pick.x; cleaned pads). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 33/34 = bug fixed: the permuter's `int tmp1 = pick.x` truncated the float x passed to sel_1a4->Move_38 (extra _ftol + fild); pick.x goes straight in, call counts now equal (144 -> 149)
@@ -4946,9 +4896,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
     return 1;
 }
 #endif
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5DAE90)
 void RGE_View::MouseUp_5DAE90()
@@ -4997,9 +4945,7 @@ void RGE_View::MouseUp_5DAE90()
     drag_16c = 0;
 }
 #endif
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DAFC0 — scenario-editor drag from (x0, y0) to tile under (x1, y1):
 // screens 9/10 paint terrain/elevation with the brush (+0x42E) while the
 // button is down, 19 draws cliffs (erase in mode +0x1E0 == 1), 22 a line;
@@ -5039,9 +4985,7 @@ int RGE_View::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
     drag_ty_30c = ty;
     return 1;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DB170 — slot +0xF0 hit query: nothing outside the panel (slot +0xCC);
 // otherwise report the hovered id pair (+0x354/+0x360) or none (0, 0, -1).
 MATCH_FUNC(0x5DB170)
@@ -5062,9 +5006,7 @@ int RGE_View::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* 
         *a7 = 0;
     return 1;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB200)
 void RGE_View::FreeAnims_5DB200()
 {
@@ -5076,9 +5018,7 @@ void RGE_View::FreeAnims_5DB200()
     }
     anims_368 = 0;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DB240 — is object `id` in the last frame's draw list (+0x348, layer 6..40)
 // and, unless `any`, not hidden (flag bit 0)?
 MATCH_FUNC(0x5DB240)
@@ -5091,9 +5031,7 @@ char RGE_View::Visible_5DB240(int id, char any)
         return 0;
     return 1;
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5DB280..0x5DBDF0 (and 0x5DBF90..0x5DC270) — elevation shape lists for the
 // tile heights 1..16 (0x5D8B30): from the 8 neighbour heights `h` pick the
 // PatternMasks (+0x4B0 table) that shade the slope; `out`/`*n` get the masks.
@@ -5149,9 +5087,7 @@ void RGE_View::Elev_5DB280(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB400)
 void RGE_View::Elev_5DB400(int* h, unsigned char** out, int* n)
 {
@@ -5204,9 +5140,7 @@ void RGE_View::Elev_5DB400(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB580)
 void RGE_View::Elev_5DB580(int* h, unsigned char** out, int* n)
 {
@@ -5235,9 +5169,7 @@ void RGE_View::Elev_5DB580(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB680)
 void RGE_View::Elev_5DB680(int* h, unsigned char** out, int* n)
 {
@@ -5266,9 +5198,7 @@ void RGE_View::Elev_5DB680(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB780)
 void RGE_View::Elev_5DB780(int* h, unsigned char** out, int* n)
 {
@@ -5328,9 +5258,7 @@ void RGE_View::Elev_5DB780(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DB920)
 void RGE_View::Elev_5DB920(int* h, unsigned char** out, int* n)
 {
@@ -5394,9 +5322,7 @@ void RGE_View::Elev_5DB920(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DBAD0)
 void RGE_View::Elev_5DBAD0(int* h, unsigned char** out, int* n)
 {
@@ -5456,9 +5382,7 @@ void RGE_View::Elev_5DBAD0(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DBC70)
 void RGE_View::Elev_5DBC70(int* h, unsigned char** out, int* n)
 {
@@ -5514,9 +5438,7 @@ void RGE_View::Elev_5DBC70(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DBDF0)
 void RGE_View::Elev_5DBDF0(int* h, unsigned char** out, int* n)
 {
@@ -5579,9 +5501,7 @@ void RGE_View::Elev_5DBDF0(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DBF90)
 void RGE_View::Elev_5DBF90(int* h, unsigned char** out, int* n)
 {
@@ -5628,9 +5548,7 @@ void RGE_View::Elev_5DBF90(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DC0F0)
 void RGE_View::Elev_5DC0F0(int* h, unsigned char** out, int* n)
 {
@@ -5687,9 +5605,7 @@ void RGE_View::Elev_5DC0F0(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5DC270)
 void RGE_View::Elev_5DC270(int* h, unsigned char** out, int* n)
 {
@@ -5746,4 +5662,3 @@ void RGE_View::Elev_5DC270(int* h, unsigned char** out, int* n)
         (*n)++;
     }
 }
-#undef VIEW_MIN

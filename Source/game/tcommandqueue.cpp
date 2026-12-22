@@ -56,7 +56,6 @@ public:
     unsigned int field_14;          // +0x14
 };
 
-
 // 0x437100 — initializer: clamp the first argument to at least 0x14 and store
 // it at +0x08; clear +0x00/+0x04/+0x10C/+0x8E8/+0x8EC/+0x8F0, set +0x110 = 1,
 // fill the 0x1F4-int table at +0x118 with -1 and the 0x20-int table at +0x8FC

@@ -163,7 +163,6 @@ public:
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-
 #define APP6251 ((T6251App*)g_game_6645c4)
 #define REG6251 g_registry_66451C
 
@@ -496,22 +495,8 @@ void TSessionList::Clear_437C10()
     count_0 = 0;
     memset(rec, 0, sizeof(rec));
 }
-#pragma function(memset)
-#pragma function(memset)
 
-#define APP ((T4EFD70App*)g_game_6645c4)
-#define SCREENS (&g_panel_system_66ea48)
-#define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 g_registry_66451C
-#ifndef MATCHED_NATIVE
-#define APP340 ((T4EE340App*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define CTL340(p) ((T4EE340Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define REG340 g_registry_66451C
-#endif
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 // 0x437C40 — log the join object's +0 word, then return it.
 MATCH_FUNC(0x437C40)
@@ -521,13 +506,6 @@ int T4EE340Join::M_437C40()
     return *(int*)this;
 }
 #endif
-#undef APP
-#undef SCREENS
-#undef APP6251
-#undef REG6251
-#undef APP340
-#undef CTL340
-#undef REG340
 
 MATCH_FUNC(0x437C60)
 R437B50* TSessionList::Get_437C60(int i)
@@ -623,9 +601,8 @@ void TSessionList::Enum_437FD0(int all, int fast)
         fl = 0x11;
     g_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x438080)
 int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
                         unsigned long flags, void* ctx)

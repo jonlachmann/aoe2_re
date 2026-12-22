@@ -429,8 +429,6 @@ struct T4A6570Self {
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
@@ -1091,11 +1089,7 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
         free_5F90B0(buf);
     return 1;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A2AC0 — initialize the 0x622060 object's extension fields. No calls and
 // no arguments; the stores follow the binary order exactly, including the
 // split -1/0 defaults at +0x204/+0x318/+0x458, the 0xFFFFFF triple block, the
@@ -1150,7 +1144,6 @@ void TEasy_Panel::Init_4A2AC0()
     *(int*)((char*)this + 0x7e0) = 0;
     *(int*)((char*)this + 0x48c) = 0;
 }
-#undef RGB_4A23E0
 
 MATCH_FUNC(0x4A2C00)
 C_vt622060_4A2C00::~C_vt622060_4A2C00()
@@ -1280,9 +1273,6 @@ void TEasy_Panel::Draw_4A2F40()
         ((S4A2F40*)this)->Dispatch_fc(0);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A2F90 — panel_ez::draw_background(alt). Open the draw cycle (slot +0x28),
 // then either draw the +0x480 shape (alt set and a shape present: at the
 // panel origin, centred or tiled per +0x31C, after an optional +0x469 fill
@@ -1393,11 +1383,7 @@ void TEasy_Panel::DrawBackground_4A2F90(int alt)
     }
     EndDraw_2C();
 }
-#undef CTL503350
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A3370 — mouse dispatch (slot +0x70): give the +0x470 pending-cursor
 // check 0x4A6290 (a1..a3) the first look; otherwise forward all five args to
 // the 0x4A16C0 base handler.
@@ -1408,11 +1394,7 @@ int TEasy_Panel::M_4A3370(int a1, int a2, int a3, int a4, int a5)
         return 1;
     return MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A33C0)
 void TEasy_Panel::SetBackground_4A33C0(char* a1, int a2)
 {
@@ -1428,22 +1410,14 @@ void TEasy_Panel::SetBackground_4A33C0(char* a1, int a2)
         bg_id_204 = a2;
     }
 }
-#undef RGB_4A23E0
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A3410)
 void TEasy_Panel::SetDesignSize_4A3410(int a, int b)
 {
     design_w_F8 = a;
     design_h_FC = b;
 }
-#undef CTL503350
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A3430 — load the object's +0x208 entry. Release any old entry (0x51EAE0
 // then 0x5F90B0), seed the 0x104-byte name buffer, and, when a1 names a
 // non-empty entry containing "none", build "%s" or "%s.shp" and allocate a
@@ -1484,11 +1458,7 @@ int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
     }
     return ((int)this->bg_pic_208) != 0;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A35A0 — sibling of 0x4A3430 for the +0x20C entry. Same release/load/build/
 // allocate/validate sequence; the only difference is the entry field offset.
 MATCH_FUNC(0x4A35A0)
@@ -1524,11 +1494,7 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
     }
     return ((int)this->bg_pic_alt_20C) != 0;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3710)
 void TEasy_Panel::M_4A3710(int a1, int a2)
 {
@@ -1539,11 +1505,7 @@ void TEasy_Panel::M_4A3710(int a1, int a2)
     field_474 = 1;
     edit_color2_47C = 0;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A3760 — rebuild the +0x210/+0x460 pair. Clear +0x210 through the
 // 0x66EA48 record remover, release a +0x460 object through its slot 0 with 1,
 // then when Delimiter != -1 (or a valid "none" string names it) build the
@@ -1586,11 +1548,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     }
     return 0;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 // 0x4A38A0 — copy the name into +0x214, store the value at +0x318, return 1.
 MATCH_FUNC(0x4A38A0)
 int TEasy_Panel::SetAltBackground_4A38A0(char* a1, int a2)
@@ -1599,41 +1557,25 @@ int TEasy_Panel::SetAltBackground_4A38A0(char* a1, int a2)
     alt_bg_id_318 = a2;
     return 1;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A38F0)
 void TEasy_Panel::SetInt_4A38F0(int v)
 {
     draw_fill_320 = v;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3900)
 void TEasy_Panel::SetInt_4A3900(int v)
 {
     draw_bevel_324 = v;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3910)
 void TEasy_Panel::SetInt_4A3910(int v)
 {
     bg_mode_31C = v;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3920)
 void TEasy_Panel::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
                             unsigned char d, unsigned char e, unsigned char f)
@@ -1645,65 +1587,41 @@ void TEasy_Panel::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
     bevel_colors_328[4] = e;
     bevel_colors_328[5] = f;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3960)
 void TEasy_Panel::Set_4A3960(int a, int b)
 {
     btn_color0_330 = a;
     btn_color0b_334 = b;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A3980)
 void TEasy_Panel::Set_4A3980(int a, int b)
 {
     btn_color1_338 = a;
     btn_color1b_33C = b;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A39A0)
 void TEasy_Panel::Set_4A39A0(int a, int b)
 {
     btn_color2_340 = a;
     btn_color2b_344 = b;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A39C0)
 void TEasy_Panel::Set_4A39C0(int a, int b)
 {
     text_color_348 = a;
     text_color2_34C = b;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A39E0)
 void TEasy_Panel::SetInt_4A39E0(int v)
 {
     text_style_350 = v;
 }
-#undef RGB_4A23E0
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4A39F0)
 void TEasy_Panel::SetButtonShape_4A39F0(char* a1, int a2)
 {
@@ -1716,13 +1634,7 @@ void TEasy_Panel::SetButtonShape_4A39F0(char* a1, int a2)
     name_354[0] = 0;
     btn_shape_id_458 = a2;
 }
-#pragma function(strcpy)
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 // 0x4A3A50 — load the +0x45C button shape (sibling of 0x4A3430/0x4A35A0 for
 // +0x208/+0x20C, but void): release the old one, build "%s.shp"/"%s" from a
@@ -1757,9 +1669,8 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
         btn_shape_45C = 0;
     }
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // 0x4A3BB0 — rebuild the +0x460 owned object. Store a1 at +0x464 (0 when a1 is
 // -1); release an existing +0x460 object through its slot 0 with 1 and clear
 // it. Then, when +0x210 is present and the +0x464 count is positive, format
@@ -1792,106 +1703,57 @@ void C_cluster_4A3BB0::SetCount_4A3BB0(int a1)
         SetRedraw_20(2);
 }
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
 #pragma function(strcpy)
 MATCH_FUNC(0x4A3CB0)
 char* S4AGetBulk::Get_4A3CB0()
 {
     return (char*)this + 0x100;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3CC0)
 int S4AGetBulk::Get_4A3CC0()
 {
     return *(int*)((char*)this + 0x204);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3CD0)
 int S4AGetBulk::Get_4A3CD0()
 {
     return *(int*)((char*)this + 0x208);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3CE0)
 int S4AGetBulk::Get_4A3CE0()
 {
     return *(int*)((char*)this + 0x210);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3CF0)
 void TEasy_Panel::Get_4A3CF0(int* a, int* b)
 {
     *a = text_color_348;
     *b = text_color2_34C;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3D10)
 int S4AGetBulk::Get_4A3D10()
 {
     return *(int*)((char*)this + 0x350);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3D20)
 char* S4AGetBulk::Get_4A3D20()
 {
     return (char*)this + 0x354;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A3D30)
 int S4AGetBulk::Get_4A3D30()
 {
     return *(int*)((char*)this + 0x458);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
+#pragma intrinsic(strcpy)
 // 0x4A3D40 — format the third and fourth arguments into two 0x78-byte local
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
@@ -1906,11 +1768,7 @@ void TEasy_Panel::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
     Hook_4A2140(a4, buf2, 0x78);
     slot_66(a1, a2, (int)buf1, (int)buf2, a5, a6, a7, a8, a9, a10, a11);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A3DE0 — panel_ez::create_button. Scale the design-space rectangle by the
 // panel size over the +0xF8/+0xFC design size, allocate a 0x2D4-byte button
 // (ctor 0x4AF0E0) into *out, init it with (+0x20, parent, rect, 3, font, 1,
@@ -1964,11 +1822,7 @@ int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
     (*out)->SetHiTextColors_4AF830(1, btn_color1_338, btn_color1b_33C);
     return 1;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4010 — create a style-6 button panel: font a7 (0 when negative) for
 // 0x4AF2E0, then font slot, state 2, the 0x41F6A0(0) colour triple, the
 // shape/colour setup and the +0x330..+0x33C pairs for both states.
@@ -2016,11 +1870,7 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4270 — style-2 sibling of 0x4A4010: with a +0x45C shape it uses
 // shape frames 4/6, otherwise the 0x41F6A0(0) colour triple and 0x653680.
 MATCH_FUNC(0x4A4270)
@@ -2069,11 +1919,7 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A44D0 — slot +0x114: create a text panel from string id `id`: load
 // it into a 0x200 buffer (0x4A2140) and forward to slot +0x11C (0x4A4600).
 MATCH_FUNC(0x4A44D0)
@@ -2090,11 +1936,7 @@ int TEasy_Panel::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
     return 0;
 #endif
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4570 — format the third argument into a 0x200-byte local buffer through
 // 0x4A2140 (which returns 1 on success), then dispatch slot +0x128 with the
 // eleven arguments, substituting the buffer for the fourth position.
@@ -2107,11 +1949,7 @@ void TEasy_Panel::M_4A4570(int a1, int a2, int a3, int a4, int a5,
     Hook_4A2140(a3, buf, 0x200);
     slot_74(a1, a2, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4600 — create a text panel: resolve the four a8[] font slots through
 // 0x41F6A0 (10 when negative) into a local font table, tracking the largest
 // +4/+8 metrics, set it up through 0x4BA190, pick the 0x4BB9E0 alignment from
@@ -2178,11 +2016,7 @@ int TEasy_Panel::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4830 — fill a four-int local block with a8 (a loop: explicit stores
 // sink below the pushes) and dispatch it with a1..a7, a9..a11 and the trailing
 // -1/0 to the +0x11C slot.
@@ -2196,11 +2030,7 @@ void TEasy_Panel::M_4A4830(int a1, int a2, int a3, int a4, int a5,
         block[i] = a8;
     slot_71(a1, a2, a3, a4, a5, a6, a7, block, a9, a10, a11, -1, 0);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4890 — slot +0x118: like 0x4A4600 (text panel, four fonts from a9
 // with the largest +4/+8 metrics) but the text comes from the a3/a4 pair:
 // slot +0xF4(a3, a4) when a12 < 0, else +0x100(a3, a4, a12, a13); then
@@ -2267,11 +2097,7 @@ int TEasy_Panel::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4AC0 — slot +0x124: 0x4A4890 with one font (a9) for all four slots
 // and the trailing -1/0 text pair.
 MATCH_FUNC(0x4A4AC0)
@@ -2283,11 +2109,7 @@ int TEasy_Panel::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
         block[i] = font;
     return slot_70(a1, out, a3, a4, x, y, w, h, block, a10, a11, -1, 0);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A4B20 — slot +0x12C: create the 0x1D8-byte panel with a scaled rect,
 // the font (10 when negative) triple, set it up through 0x4B46C0 with
 // a3/a4/a5, then the +0x328 bevel colours and +0x330..+0x33C pairs.
@@ -2323,11 +2145,7 @@ int TEasy_Panel::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 // 0x4A4CE0 — create an edit panel: scale x/y/w (h is a line count), new the
 // 0x174-byte panel, set it up through 0x4B2F60 with font a10 (10 when
@@ -2371,19 +2189,13 @@ int TEasy_Panel::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
     error_dc = 1;
     return 0;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
+#pragma intrinsic(strcpy)
 // 0x4A4ED0 — panel_ez slot +0x134: create a drop-down list. Scale x/y/w/h and
 // the a3/a4 list extents plus an 18-unit item height, build a one-entry " "
 // string table (as 0x4A5230), new the 0x170-byte panel and set it up through
 // 0x4B1390 with the font a9, then apply the +0x45C shape, +0x328 bevel and
 // +0x330..+0x33C colours to it and its two children, clear and activate it.
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A4ED0)
 int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
                          int y, int w, int h, int font)
@@ -2450,19 +2262,12 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
     free_5F90B0(list);
     return error_dc == 0;
 }
-#pragma function(strcpy)
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A5230 — create a list panel with one empty entry: allocate a one-slot
 // string table (failure sets +0xDC) holding a 0x14-byte "" string, then,
 // unless +0xDC is already set, new the list panel, set it up through 0x4BA390
 // with the a7 font metrics and select entry 0 via 0x4B60B0. The temporary
 // table is freed either way; colours from +0x320/+0x328 and +0x330..+0x33C.
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5230)
 int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
                                      int w, int h, int font)
@@ -2514,13 +2319,7 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
     (*out)->M_4BBAA0(btn_color1_338, btn_color1b_33C);
     return 1;
 }
-#pragma function(strcpy)
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 // 0x4A5480 — create a scrollbar (fixed width w, scaled x/y/h) for the
 // owner panel a3, attach it to the owner, then apply the +0x45C shape and the
@@ -2548,13 +2347,7 @@ int TEasy_Panel::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A55F0)
 int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
 {
@@ -2564,13 +2357,7 @@ int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
     ((T4BA530_4A55F0*)list)->SetScrollbar_4BA530(*(int*)out, 1);
     return 1;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 // 0x4A5640 — create the 0x1D0-byte scroll panel with a scaled rectangle,
 // set it up through 0x4B9D80(a3, a4, a5, 1, 0), then the +0x45C shape and
 // +0x328 bevel colours.
@@ -2596,13 +2383,7 @@ int TEasy_Panel::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 // 0x4A57B0 — slot +0x148: 0x4A5640 for the 0x4B9E20 scroll panel.
 MATCH_FUNC(0x4A57B0)
 int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
@@ -2625,13 +2406,7 @@ int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 // 0x4A5920 — slot +0x150: create the 0x244-byte control (setup a3/a4),
 // range a9..a10 step a11 (0x4B84A0) or a single value a9 (0x4B8440), the
 // +0x208 picture and the a12/a13 pair (0x4B81A0).
@@ -2657,13 +2432,7 @@ int TEasy_Panel::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
     (*out)->M_4B81A0(a12, a13);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 // 0x4A5A60 — slot +0x14C: 0x4A5920 with setup (0, -1) and the a3 value
 // set through 0x4B8160(a3, -1).
 MATCH_FUNC(0x4A5A60)
@@ -2689,13 +2458,7 @@ int TEasy_Panel::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
     (*out)->M_4B81A0(a11, a12);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 // 0x4A5BB0 — slot +0x158: place a child at a rect given in the +0xF8/+0xFC
 // design resolution, scaled to this panel's size (+0x14/+0x18).
 MATCH_FUNC(0x4A5BB0)
@@ -2704,13 +2467,7 @@ void TEasy_Panel::Place_4A5BB0(TPanel* child, int x, int y, int w, int h)
     child->slot_07(x * width_14 / design_w_F8, y * height_18 / design_h_FC,
                    w * width_14 / design_w_F8, h * height_18 / design_h_FC);
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A5C10 — refresh the pop-up help state through 4A1E20, then when +0x78 is
 // set optionally reload the cursor set (g_game_6645c4+0x1E8 through 48A8C0 when the
 // +0x214 flag or +0x318 index permits), and repaint the +0x20 draw object: if
@@ -2758,13 +2515,7 @@ void* T4A5C10::Other_4A5C10(int a2)
     }
     return result;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5CE0)
 void TEasy_Panel::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
@@ -2774,13 +2525,7 @@ void TEasy_Panel::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
     MessageBox_4A5D40(buf, a2, a3, a4, a5);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5D40)
@@ -2798,13 +2543,7 @@ void TEasy_Panel::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
 }
 #pragma function(strcpy)
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5E50)
 int TEasy_Panel::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
@@ -2814,13 +2553,7 @@ int TEasy_Panel::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
     return YesNoBox_4A5EA0(buf, name, w, h);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5EA0)
 int TEasy_Panel::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
@@ -2833,13 +2566,7 @@ int TEasy_Panel::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 2, text, 0x78, 0x1e, 1);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A5F70)
 int TEasy_Panel::M_4A5F70(char* text, int a2, char* name, int w, int h)
@@ -2852,13 +2579,7 @@ int TEasy_Panel::M_4A5F70(char* text, int a2, char* name, int w, int h)
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 2, text, 0x78, 0x1e, 1);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6040)
 int TEasy_Panel::YesNoCancelId_4A6040(int text, char* name, int w, int h)
@@ -2868,13 +2589,7 @@ int TEasy_Panel::YesNoCancelId_4A6040(int text, char* name, int w, int h)
     return YesNoCancel_4A6090(buf, name, w, h);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6090)
 int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
@@ -2887,13 +2602,7 @@ int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
     return d->Setup_44C870(this, name_354, btn_shape_id_458, w, h, 4, text, 0x78, 0x1e, 1);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6160)
 void TEasy_Panel::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
@@ -2902,13 +2611,7 @@ void TEasy_Panel::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
         new T4A6160Dlg(this, a1, a2, a3, a4, a5);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
@@ -2920,13 +2623,7 @@ void TEasy_Panel::BusyOn_4A61E0()
     ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(0);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
@@ -2937,13 +2634,7 @@ void TEasy_Panel::BusyOff_4A6240()
     ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(*(int*)((char*)this + 0x488));
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A6290 — consume the +0x470 pending-cursor flag: when set, clear it,
 // restore the arrow cursor through the app (0x41FA40 with LoadCursorA
 // IDC_ARROW, 0x41FAA0(0), +0x1E8 0x48A850 with +0x488) and, for a1 == 1, let
@@ -2970,13 +2661,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     }
     return 0;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A6360 — child-action handler (slot +0xC4). A child named "OKDialog" or
 // "YesNoDialog" closes that dialog for action 0/1, "YesNoCancelDialog" for
 // 0/1/2, and the event is consumed. Anything else goes to the 0x4A1BE0 base.
@@ -3002,49 +2687,25 @@ int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     }
     return Forward_4A1BE0((TPanel*)a1, a2, a3, a4);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A64F0)
 void TEasy_Panel::Set_4A64F0()
 {
     *(int*)((char*)this + 0x494) = 0x0;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A6500)
 void S4ASetBulk::SetInt_4A6500(int v)
 {
     *(int*)((char*)this + 0x490) = v;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A6510)
 void S4ASetBulk::SetInt_4A6510(int v)
 {
     *(int*)((char*)this + 0x48c) = v;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
 MATCH_FUNC(0x4A6520)
 void TEasy_Panel::M_4A6520(TPanel* child, int a2, int a3)
@@ -3057,13 +2718,7 @@ void TEasy_Panel::M_4A6520(TPanel* child, int a2, int a3)
     *(int*)((char*)this + field_494 * 4 + 0x6c8) = a3;
     field_494++;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A6570 — mouse-move (slot +0x74): find the first +0x498 hot spot whose
 // +0xCC hit test accepts (a1, a2). A new hot spot becomes +0x7E0, plays its
 // +0x6C8 sound through 0x4222C0 and shows its +0x5B0 help string on the
@@ -3101,13 +2756,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
     }
     return MouseMove_4A1830(a1, a2, a3, a4);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A66A0 — apply the +0x348/+0x34C text colours and the +0x350 style to a
 // text panel.
 MATCH_FUNC(0x4A66A0)
@@ -3119,13 +2768,7 @@ void TEasy_Panel::ApplyTextColors_4A66A0(S4BBA00* a1)
     a1->M_4BBA40(text_style_350);
     a1->M_4BBA60(text_style_350);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 MATCH_FUNC(0x4A66F0)
 void TEasy_Panel::M_4A66F0(S4BBA00* a1)
@@ -3136,13 +2779,7 @@ void TEasy_Panel::M_4A66F0(S4BBA00* a1)
     a1->M_4BBA40(2);
     a1->M_4BBA60(2);
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)
 
-#define RGB_4A23E0(r, g, b) \
-    ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
-           (((unsigned int)(unsigned char)(b)) << 16)))
-#pragma function(strcpy)
 MATCH_FUNC(0x4A6730)
 int TEasy_Panel::M_4A6730(TPanel* parent, TRIBE_Panel_Timeline** out, int a3, int a4,
                          int a5, int a6, int c7, int c8, int c9, int c10,
@@ -3165,5 +2802,3 @@ int TEasy_Panel::M_4A6730(TPanel* parent, TRIBE_Panel_Timeline** out, int a3, in
     (*out)->Rebuild_5B0530();
     return 1;
 }
-#undef RGB_4A23E0
-#pragma intrinsic(strcpy)

@@ -248,28 +248,6 @@ public:
 
 #include "sim/C_cluster_403DC0.hpp"
 
-
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x403CF0)
 T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
@@ -287,7 +265,6 @@ T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
     }
 }
 #endif
-#undef T5_FIELDS
 
 MATCH_FUNC(0x403DC0)
 RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
@@ -298,27 +275,6 @@ RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x403DE0)
 T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
@@ -353,29 +309,7 @@ T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
     }
 }
 #endif
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 MATCH_FUNC(0x403EF0)
 RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
@@ -395,29 +329,7 @@ RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(int a1, RGE_Task* a2, float a3
     this->field_44 = 1;
     return this;
 }
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 // 0x403F50 — clear six sub-fields then the +0x51 byte.
 MATCH_FUNC(0x403F50)
 void RGE_Action_Gather::Clear_403F50(void* a1)
@@ -431,29 +343,7 @@ void RGE_Action_Gather::Clear_403F50(void* a1)
     sub_4BEBD0((int)a1, &this->field_50, 1);
     sub_4BEBD0((int)a1, &this->field_51, 1);
 }
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x403FC0 — (re)start: match the unit's carried type to the data, then
 // return the load to the target's drop site or go idle/search.
@@ -492,29 +382,7 @@ void RGE_Action_Gather::Restart_403FC0(char a1)
         SetState_4015F0(3);
 }
 #endif
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4040D0 — type-5 (gather) action state change (slot +0x5C): 3 searches
 // a drop site, 2 stops, 0xB/0xF/0xF2 move to the point, 4 moves next to
@@ -679,29 +547,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
     }
 }
 #endif
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 // 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
 WIP_FUNC(0x404850)
@@ -1014,29 +860,7 @@ char RGE_Action_Gather::Update_404850()
     return 0;
 }
 #endif
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
 MATCH_FUNC(0x4053A0)
 int RGE_Action_Gather::M_4053A0()
@@ -1058,29 +882,7 @@ int RGE_Action_Gather::M_4053A0()
     }
     return ((int)node->moveGfx_34);
 }
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 MATCH_FUNC(0x4053F0)
 int RGE_Action_Gather::M_4053F0()
 {
@@ -1101,29 +903,7 @@ int RGE_Action_Gather::M_4053F0()
     }
     return ((T4053F0Inner*)((int)this->actor_08->master_08))->field_18;
 }
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x405440 — new target: a drop site of the carried type takes the load
 // (state 8), anything else moves to the point (state 0xF).
@@ -1158,29 +938,7 @@ int RGE_Action_Gather::SetTarget_405440(U403FC0* t, float x, float y, float z)
     return 1;
 }
 #endif
-#undef T5_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define T5_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
-    RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */ \
-    unsigned char field_44;       /* +0x44 */ \
-    unsigned char field_45;       /* +0x45 */ \
-    char pad_46[2]; \
-    float field_48;               /* +0x48 */ \
-    int field_4c;                 /* +0x4C */ \
-    unsigned char field_50;       /* +0x50 */ \
-    unsigned char field_51;       /* +0x51 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x405510 — new work target: keep a running gather, refuse an occupied
 // 0x31 source, take a drop site (state 8), else approach it (state 4).
@@ -1231,4 +989,3 @@ int RGE_Action_Gather::SetWorkTarget_405510(U403FC0* t, float x, float y, float 
     return 1;
 }
 #endif
-#undef T5_FIELDS

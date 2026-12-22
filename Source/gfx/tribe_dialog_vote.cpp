@@ -373,7 +373,6 @@ public:
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-
 class Td45c8b0 {
 public:
     void Other_45c8b0();
@@ -626,16 +625,6 @@ public:
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(abs)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45B600)
 C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int status)
@@ -780,9 +769,6 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x45BDA0)
 TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
 {
@@ -791,7 +777,6 @@ TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CTL503350
 
 // 0x45BDC0 — slot +0x64: a resign command (0x17BC/0x17BD) for player 1..8
 // marks that player's vote state 4 (0x45C2F0); then the screen base handler.

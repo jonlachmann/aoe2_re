@@ -9,7 +9,6 @@
 
 #define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 
-
 #ifndef MATCHED_NATIVE
 // 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
 // +0xF4 / +0x11C / +0x144 entries from the save file.
@@ -361,13 +360,6 @@ class TRIBE_Combat_Object;
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 
-#undef UNIT
-#undef OWNER
-#undef P48
-#undef OW48
-#undef CLS48
-
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CA70)
 DiplomacyAIModule* DiplomacyAIModule::Init_40CA70(int a1, int a2)
 {
@@ -382,9 +374,7 @@ DiplomacyAIModule* DiplomacyAIModule::Init_40CA70(int a1, int a2)
     }
     return this;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CAD0)
 DiplomacyAIModule* DiplomacyAIModule::D_40CAD0(int flags)
 {
@@ -393,9 +383,7 @@ DiplomacyAIModule* DiplomacyAIModule::D_40CAD0(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40CAF0)
 T_40CAF0::T_40CAF0(int player, int fd) : B40CAF0((char*)0x64d2ec, 0x3eb, player, 0)
@@ -409,9 +397,7 @@ T_40CAF0::T_40CAF0(int player, int fd) : B40CAF0((char*)0x64d2ec, 0x3eb, player,
     }
 }
 #endif
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 // 0x40CBA0 — destructor body: vtable 0x61D460, drop the player, then the AI
 // module base destructor 0x4114F0.
 MATCH_FUNC(0x40CBA0)
@@ -421,7 +407,6 @@ void DiplomacyAIModule::Dtor_40CBA0()
     this->player_f0 = 0;
     Dtor_4114F0();
 }
-#undef COUNT_61D460
 
 MATCH_FUNC(0x40CBC0)
 void S40SetBulk::SetInt_40CBC0(int v)
@@ -445,9 +430,7 @@ int DiplomacyAIModule::M_40CBD0(int a1)
     }
     return 1;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CC70)
 int DiplomacyAIModule::Save_40CC70(int fd)
 {
@@ -458,9 +441,7 @@ int DiplomacyAIModule::Save_40CC70(int fd)
     }
     return 1;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CCC0)
 int DiplomacyAIModule::Get_40CCC0(int p, int kind)
 {
@@ -489,9 +470,7 @@ int DiplomacyAIModule::Get_40CCC0(int p, int kind)
     }
     return -1;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 // 0x40CD50 — 0x40CE70 with v added to the current entry.
 MATCH_FUNC(0x40CD50)
 void DiplomacyAIModule::Add_40CD50(int p, int kind, int d)
@@ -539,9 +518,7 @@ void DiplomacyAIModule::Add_40CD50(int p, int kind, int d)
         }
     }
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CE70)
 void DiplomacyAIModule::Set_40CE70(int p, int kind, int v)
 {
@@ -586,9 +563,7 @@ void DiplomacyAIModule::Set_40CE70(int p, int kind, int v)
         }
     }
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40CF70)
 int DiplomacyAIModule::M_40CF70(int p)
 {
@@ -596,9 +571,7 @@ int DiplomacyAIModule::M_40CF70(int p)
         return 1;
     return 0;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 // 0x40CFB0 — set the +0x144 per-player flag when the player index is in
 // range (callers pass the module at AI +0x1348). Kept on its raw view.
 MATCH_FUNC(0x40CFB0)
@@ -609,9 +582,7 @@ int DiplomacyAIModule::Set_40CFB0(int index, unsigned char value)
         this->field_144[index] = value;
     return result;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 // 0x40CFE0 — 0x40D030 with the player's +0x48 values 0x7C, 0x80, 0xBC, 0xC3.
 // Natural repeated `this->player_f0` reads: VC6 CSEs the pointer into esi, spills
 // the dead copy into the pushed ecx slot and alternates the vptr loads edx/eax
@@ -622,9 +593,7 @@ int DiplomacyAIModule::M_40CFE0()
     return M_40D030(this->player_f0->V_48(0x7c), this->player_f0->V_48(0x80),
                     this->player_f0->V_48(0xbc), this->player_f0->V_48(0xc3));
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40D030)
 int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
 {
@@ -661,9 +630,7 @@ int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
     }
     return bestIdx;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40D160)
 int DiplomacyAIModule::M_40D160(int a1, int a2)
 {
@@ -685,9 +652,7 @@ int DiplomacyAIModule::M_40D160(int a1, int a2)
     }
     return bestIdx;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 // 0x40D230 — player p (1..count, not this player) has stance 3 in +0xD4.
 MATCH_FUNC(0x40D230)
 int DiplomacyAIModule::M_40D230(int p)
@@ -700,9 +665,7 @@ int DiplomacyAIModule::M_40D230(int p)
     }
     return 0;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40D280)
 int DiplomacyAIModule::M_40D280(int p)
 {
@@ -714,9 +677,7 @@ int DiplomacyAIModule::M_40D280(int p)
     }
     return 0;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40D2D0)
 int DiplomacyAIModule::M_40D2D0(int p)
 {
@@ -727,9 +688,7 @@ int DiplomacyAIModule::M_40D2D0(int p)
         return 1;
     return 0;
 }
-#undef COUNT_61D460
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 MATCH_FUNC(0x40D320)
 int DiplomacyAIModule::M_40D320(int p)
 {
@@ -745,4 +704,3 @@ int DiplomacyAIModule::M_40D320(int p)
     }
     return 0;
 }
-#undef COUNT_61D460

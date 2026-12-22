@@ -177,13 +177,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, 
 // `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
 // line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
 #include "ui/T51E7F0Entry.hpp"
-#define A4B7850 ((TDrawArea*)drawArea_334)
-#define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
-
-#undef P4B7170
-#undef RGB_4B7170
-#undef A4B7850
-#undef DC4B7850
 
 #ifndef MATCHED_NATIVE
 // 0x4B6890 — constructor: panel base, keep a1/a2/a3 at +0x308/+0x30C/+0x310,
@@ -397,8 +390,6 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
     else
         queue_38c = m;
 }
-#pragma function(memset)
-#pragma function(memset)
 
 // 0x4B6F80 — show a message: unless the same text/state/font/a8..a11 are
 // already shown, record the font triple (when a5 is given), the state and
@@ -406,7 +397,6 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
 // shown, bump the +0xE4 counter, restart the timer, take the colours, redraw
 // through 0x4B7850 when a draw area is attached, then activate (slot +0x14)
 // and request a redraw of this panel and its parent (slot +0x20).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4B6F80)
 void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int shadow, int font,
                                   int a6, int a7, int a8, int a9, int a10, int a11)
@@ -441,9 +431,8 @@ void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int 
     if (this->parent_40)
         this->parent_40->SetRedraw_20(1);
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x4B70F0 — hide the message: when shown, clear the shown flag and timer,
 // deactivate (slot +0x14) and redraw this panel and its parent (slot +0x20);
 // clear +0x370 and release a pending sound id through 0x521470 (then 0x4B7730).
@@ -470,9 +459,6 @@ void C_cluster_4B7720::Hide_4B70F0()
     }
 }
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7170)
 void C_cluster_4B7720::Draw_4B7170()
 {
@@ -573,8 +559,6 @@ void C_cluster_4B7720::Draw_4B7170()
     }
     P4B7170->EndDraw_2C();
 }
-#undef P4B7170
-#undef RGB_4B7170
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B75E0)
@@ -588,9 +572,6 @@ void TMessagePanel::GetRect_4B75E0(int* out)
 }
 #endif
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
 // once the +0x300/+0x304 timer expires. With a pending id at +0x384, poll the
@@ -629,12 +610,7 @@ int C_cluster_4B7720::Tick_4B7650()
     }
     return 0;
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7720)
 int C_cluster_4B7720::GetQueueTime_4B7720()
 {
@@ -643,12 +619,7 @@ int C_cluster_4B7720::GetQueueTime_4B7720()
         return *(int*)p;
     return 0;
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B7730 — of this panel and its two siblings (+0x390/+0x394), show the
 // queued message that is due first (smallest non-zero due time) via 0x4B77B0.
 MATCH_FUNC(0x4B7730)
@@ -679,12 +650,7 @@ void C_cluster_4B7720::ShowNextQueued_4B7730()
     if (who)
         who->ShowQueued_4B77B0();
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B77B0 — pop the first queued message: hide the current one (0x4B70F0),
 // show the queued one through 0x4B6C60, unlink and free it.
 MATCH_FUNC(0x4B77B0)
@@ -700,34 +666,19 @@ void C_cluster_4B7720::ShowQueued_4B77B0()
     queue_38c = q->next_240;
     free_5F90B0(q);
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7830)
 int S4BGetBulk::Get_4B7830()
 {
     return *(int*)((char*)this + 0x300);
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7840)
 void S4BSetBulk::SetInt_4B7840(int v)
 {
     *(int*)((char*)this + 0x300) = v;
 }
-#undef P4B7170
-#undef RGB_4B7170
 
-#define P4B7170 ((TPanel*)this)
-#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 #define A4B7850 ((TDrawArea*)drawArea_334)
 #define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
 // W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
@@ -915,10 +866,6 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     blitBottom_364 = savedRect_348[3] + P4B7170->rect_t_94;
     return field_370;
 }
-#undef P4B7170
-#undef RGB_4B7170
-#undef A4B7850
-#undef DC4B7850
 
 #ifndef MATCHED_NATIVE
 // 0x4B7EE0 — set the message (a1) with its two parameters; on change mark

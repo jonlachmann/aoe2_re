@@ -9,7 +9,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt62551C.hpp"
 
-
 // 0x4F25D0 — constructor ("Load Multiplayer Saved Game Screen", vtable
 // 0x62551C, "scr2"): title and two captions, the saved game list (+0x7F0)
 // with its scroll bar, the player list (+0x7F4), the load / delete / cancel
@@ -178,8 +177,6 @@ public:
 #include "game/C_cluster_422A40.hpp"
 
 #include "ui/C_cluster_49F630.hpp"
-
-#undef REC
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F25D0)
@@ -389,8 +386,6 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
 #pragma function(strcpy, strcat)
 #endif
 
-#pragma function(strcat)
-#pragma function(strcpy)
 MATCH_FUNC(0x4F30F0)
 void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
 {
@@ -405,11 +400,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
             list_7f0->AddLine_4BCF90((int)name, i, 0);
     }
 }
-#pragma intrinsic(strcat)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcat)
-#pragma function(strcpy)
 MATCH_FUNC(0x4F3190)
 void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
 {
@@ -421,11 +412,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
         }
     }
 }
-#pragma intrinsic(strcat)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcat)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F31E0)
 int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3, int a4)
@@ -479,9 +466,9 @@ int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
+
 #pragma intrinsic(strcat)
 #pragma intrinsic(strcpy)
-
 MATCH_FUNC(0x4F3440)
 TRIBE_Screen_MP_Setup_Load* TRIBE_Screen_MP_Setup_Load::D_4F3440(int flags)
 {

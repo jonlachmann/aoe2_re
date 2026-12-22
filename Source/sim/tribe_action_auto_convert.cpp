@@ -164,8 +164,6 @@ public:
 
 #endif
 
-#undef V53
-
 MATCH_FUNC(0x53CC60)
 TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, int a2)
 {

@@ -91,7 +91,6 @@ static inline float Angle_492F80(float dy, float dx)
 #include <string.h>
 #pragma intrinsic(memset)
 
-
 extern char g_66E840;                     // obmanager logging enabled
 extern float g_66E810;
 extern float g_66E814;
@@ -144,7 +143,6 @@ public:
 };
 
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
-
 
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
@@ -620,7 +618,6 @@ bool Obs_496480::Overlaps_492DC0(Obs_496480* o)
 }
 
 // 0x492EC0 — append box b (with f == 1 a box with the same id rejects it).
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x492EC0)
 char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
 {
@@ -642,8 +639,6 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
     nBoxes++;
     return 1;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 // WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
@@ -774,11 +769,7 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         cur = best;
     }
 }
-#pragma function(memcpy)
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 #pragma function(memcpy)
 // 0x493460 — merge o into this: its boxes (deduplicated), then its points.
 MATCH_FUNC(0x493460)
@@ -789,11 +780,7 @@ char Obs_496480::Merge_493460(Obs_496480* o)
     AddPts_492F80(o->pts, o->count);
     return 1;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x4934B0 — point in polygon (even-odd crossing test).
 MATCH_FUNC(0x4934B0)
 bool Obs_496480::Contains_4934B0(float x, float y)
@@ -809,11 +796,7 @@ bool Obs_496480::Contains_4934B0(float x, float y)
     }
     return in;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493580 — nearest crossing of segment a..b with the polygon edges: the
 // point to *out, the edge to *edge (wrapping count to 0). Without `ends` a hit
 // at a itself (within 1e-7) is ignored.
@@ -862,11 +845,7 @@ bool Obs_496480::Cross_493580(char ends, Pt2_496480* a, Pt2_496480* b, Pt2_49648
         *edge = 0;
     return *edge >= 0;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493710 — insert point p with value v at index `at` (0 = append).
 MATCH_FUNC(0x493710)
 void Obs_496480::Insert_493710(Pt2_496480* p, int at, int v)
@@ -881,11 +860,7 @@ void Obs_496480::Insert_493710(Pt2_496480* p, int at, int v)
     pts[at] = *p;
     vals[at] = v;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493780 — set every per-point value to -1.
 MATCH_FUNC(0x493780)
 void Obs_496480::Reset_493780()
@@ -893,11 +868,7 @@ void Obs_496480::Reset_493780()
     for (int i = 0; i < count; ++i)
         vals[i] = -1;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x4937A0 — per-point value of point a2 (-1 when out of range).
 MATCH_FUNC(0x4937A0)
 int Obs_496480::Find_4937A0(int a2)
@@ -907,13 +878,9 @@ int Obs_496480::Find_4937A0(int a2)
     else
         return vals[a2];
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
-// 0x4937C0 — set the point count to n, growing both arrays by 16 if needed.
 #pragma intrinsic(memcpy)
+// 0x4937C0 — set the point count to n, growing both arrays by 16 if needed.
 MATCH_FUNC(0x4937C0)
 void Obs_496480::Reserve_4937C0(int n)
 {
@@ -934,11 +901,7 @@ void Obs_496480::Reserve_4937C0(int n)
         vals = nv;
     }
 }
-#pragma function(memcpy)
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 #pragma function(memcpy)
 // 0x493860 — ray from p in direction dir (0 -y, 1 +y, 2 -x, 3 +x) to the
 // nearest box edge.
@@ -957,11 +920,7 @@ char Obs_496480::Ray_493860(Pt2_496480* p, int dir, int skip, Pt2_496480* out, i
     }
     return 0;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493910 — ray toward -y: nearest box edge below p (box `skip` only when
 // strictly past it); the edge to out->y, box/side to *hit/*side.
 MATCH_FUNC(0x493910)
@@ -995,11 +954,7 @@ char Obs_496480::RayDown_493910(Pt2_496480* p, int skip, Pt2_496480* out, int* h
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x4939E0 — ray toward +y.
 MATCH_FUNC(0x4939E0)
 char Obs_496480::RayUp_4939E0(Pt2_496480* p, int skip, Pt2_496480* out, int* hit, int* side)
@@ -1032,11 +987,7 @@ char Obs_496480::RayUp_4939E0(Pt2_496480* p, int skip, Pt2_496480* out, int* hit
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493AB0 — ray toward -x.
 MATCH_FUNC(0x493AB0)
 char Obs_496480::RayLeft_493AB0(Pt2_496480* p, int skip, Pt2_496480* out, int* hit, int* side)
@@ -1069,11 +1020,7 @@ char Obs_496480::RayLeft_493AB0(Pt2_496480* p, int skip, Pt2_496480* out, int* h
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493B80 — ray toward +x.
 MATCH_FUNC(0x493B80)
 char Obs_496480::RayRight_493B80(Pt2_496480* p, int skip, Pt2_496480* out, int* hit, int* side)
@@ -1106,11 +1053,7 @@ char Obs_496480::RayRight_493B80(Pt2_496480* p, int skip, Pt2_496480* out, int* 
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493C50 — ray from p in direction dir (0 -y, 1 +y, 2 -x, 3 +x) to the
 // nearest polygon edge.
 MATCH_FUNC(0x493C50)
@@ -1133,11 +1076,7 @@ char Obs_496480::PolyRay_493C50(Pt2_496480* p, int dir, Pt2_496480* out, int* ed
     }
     return r;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493CD0 — polygon ray toward -y: the nearest edge at or below p within its
 // x span (a horizontal edge clamps to p); point to out->y, edge to *edge.
 MATCH_FUNC(0x493CD0)
@@ -1188,11 +1127,7 @@ char Obs_496480::PolyDown_493CD0(Pt2_496480* p, Pt2_496480* out, int* edge)
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493E60 — polygon ray toward +y.
 MATCH_FUNC(0x493E60)
 char Obs_496480::PolyUp_493E60(Pt2_496480* p, Pt2_496480* out, int* edge)
@@ -1242,11 +1177,7 @@ char Obs_496480::PolyUp_493E60(Pt2_496480* p, Pt2_496480* out, int* edge)
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x493FE0 — polygon ray toward -x (note: seeds out->x, not out->y).
 MATCH_FUNC(0x493FE0)
 char Obs_496480::PolyLeft_493FE0(Pt2_496480* p, Pt2_496480* out, int* edge)
@@ -1296,11 +1227,7 @@ char Obs_496480::PolyLeft_493FE0(Pt2_496480* p, Pt2_496480* out, int* edge)
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x494150 — polygon ray toward +x.
 MATCH_FUNC(0x494150)
 char Obs_496480::PolyRight_494150(Pt2_496480* p, Pt2_496480* out, int* edge)
@@ -1350,11 +1277,7 @@ char Obs_496480::PolyRight_494150(Pt2_496480* p, Pt2_496480* out, int* edge)
     }
     return found;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
-#pragma function(memcpy)
 // 0x4942C0 — is p strictly inside any of the axis boxes?
 MATCH_FUNC(0x4942C0)
 char Obs_496480::InBox_4942C0(Pt2_496480* p)
@@ -1365,31 +1288,8 @@ char Obs_496480::InBox_4942C0(Pt2_496480* p)
     }
     return 0;
 }
-#undef GV_492F80
-#pragma intrinsic(memcpy)
 
-#ifndef MATCHED_NATIVE
-#define TOBHELPER_FIELDS \
-    void* owner_00; \
-    int f_04; \
-    int f_08; \
-    int f_0c; \
-    int f_10; \
-    int f_14, f_18; \
-    int f_1c, f_20, f_24; \
-    char pad_28[0x44 - 0x28]; \
-    int f_44, f_48, f_4c; \
-    char pad_50[0x64 - 0x50]; \
-    TObRec64 closed_64[2]; \
-    TObVecP7C pool_7c; \
-    unsigned char f_88; \
-    char pad_89[3]; \
-    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
-    int f_b0, f_b4, f_b8, f_bc; \
-    TPtListArrC0* c0; \
-    TPtListArrC0* c4; \
-    int f_c8, f_cc, f_d0, f_d4;
-#endif
+#pragma intrinsic(memcpy)
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494320)
@@ -1399,32 +1299,7 @@ TObHelper_494320::TObHelper_494320(void* owner)
     owner_00 = owner;
 }
 #endif
-#undef TOBHELPER_FIELDS
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define TOBHELPER_FIELDS \
-    void* owner_00; \
-    int f_04; \
-    int f_08; \
-    int f_0c; \
-    int f_10; \
-    int f_14, f_18; \
-    int f_1c, f_20, f_24; \
-    char pad_28[0x44 - 0x28]; \
-    int f_44, f_48, f_4c; \
-    char pad_50[0x64 - 0x50]; \
-    TObRec64 closed_64[2]; \
-    TObVecP7C pool_7c; \
-    unsigned char f_88; \
-    char pad_89[3]; \
-    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
-    int f_b0, f_b4, f_b8, f_bc; \
-    TPtListArrC0* c0; \
-    TPtListArrC0* c4; \
-    int f_c8, f_cc, f_d0, f_d4;
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494390)
 TObHelper_494390::~TObHelper_494390()
@@ -1433,32 +1308,7 @@ TObHelper_494390::~TObHelper_494390()
     Init_494400();
 }
 #endif
-#undef TOBHELPER_FIELDS
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define TOBHELPER_FIELDS \
-    void* owner_00; \
-    int f_04; \
-    int f_08; \
-    int f_0c; \
-    int f_10; \
-    int f_14, f_18; \
-    int f_1c, f_20, f_24; \
-    char pad_28[0x44 - 0x28]; \
-    int f_44, f_48, f_4c; \
-    char pad_50[0x64 - 0x50]; \
-    TObRec64 closed_64[2]; \
-    TObVecP7C pool_7c; \
-    unsigned char f_88; \
-    char pad_89[3]; \
-    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
-    int f_b0, f_b4, f_b8, f_bc; \
-    TPtListArrC0* c0; \
-    TPtListArrC0* c4; \
-    int f_c8, f_cc, f_d0, f_d4;
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x494400)
 void TObHelperData::Init_494400()
@@ -1495,37 +1345,14 @@ void TObHelperData::Init_494400()
     c4 = new TPtListArrC0[4];
 }
 #endif
-#undef TOBHELPER_FIELDS
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x494560)
 void __cdecl sub_494560()
 {
     sub_4A6E60(-1);
 }
 
-#ifndef MATCHED_NATIVE
-#define TOBHELPER_FIELDS \
-    void* owner_00; \
-    int f_04; \
-    int f_08; \
-    int f_0c; \
-    int f_10; \
-    int f_14, f_18; \
-    int f_1c, f_20, f_24; \
-    char pad_28[0x44 - 0x28]; \
-    int f_44, f_48, f_4c; \
-    char pad_50[0x64 - 0x50]; \
-    TObRec64 closed_64[2]; \
-    TObVecP7C pool_7c; \
-    unsigned char f_88; \
-    char pad_89[3]; \
-    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
-    int f_b0, f_b4, f_b8, f_bc; \
-    TPtListArrC0* c0; \
-    TPtListArrC0* c4; \
-    int f_c8, f_cc, f_d0, f_d4;
-#endif
 #pragma intrinsic(memset)
 // 0x49AFB0 — constructor: filter -2, clear the scratch buffer pointers, reset,
 // and open c:\aoeobmanager.txt when LOGOBMANAGER is on the command line.
@@ -1572,9 +1399,8 @@ void TObHelper::M_494570()
     }
     Clear_494680();
 }
-#undef TOBHELPER_FIELDS
-#pragma function(memset)
 
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 // 0x494680 — release both searches' nodes to the pool, then delete every
 // pooled node and empty the pool.
@@ -1612,9 +1438,7 @@ void Path_496480_Sys::Prep_494750(int a)
 }
 #pragma function(memcpy)
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494970 — move open list a onto closed list a, then clear every closed
 // node's obstacle/vertex tags.
@@ -1633,9 +1457,7 @@ void Path_496480_Sys::Step_494970(int a)
     }
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(fmod)
 MATCH_FUNC(0x494A80)
@@ -1666,11 +1488,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
 }
 #pragma function(fmod)
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494BF0 — append id to the ignore list (grows by 16).
 #pragma intrinsic(memcpy)
@@ -1691,11 +1509,7 @@ void Path_496480_Sys::AddIgnore_494BF0(int id)
 }
 #pragma function(memcpy)
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494C80 — grow the obstacle table to at least n (by 16 minimum), zeroed.
 #pragma intrinsic(memset, memcpy)
@@ -1718,12 +1532,7 @@ void Path_496480_Sys::ReserveObs_494C80(int n)
 }
 #pragma function(memset, memcpy)
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494D00 — size the hit list for n entries (0 frees it).
 #pragma intrinsic(memcpy)
@@ -1751,11 +1560,7 @@ void Path_496480_Sys::Clear_494D00(int n)
 }
 #pragma function(memcpy)
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494DA0 — set the search bounds (+0xC8..+0xD4) to the map rectangle
 // inset by r; returns the map pointer (eax left over).
@@ -1772,11 +1577,7 @@ int Path_496480_Sys::Radius_494DA0(float r)
     return (int)m;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494DE0 — is (x,y) inside the search bounds (+0xC8..+0xD4)?
 MATCH_FUNC(0x494DE0)
@@ -1793,11 +1594,7 @@ bool Path_496480_Sys::Check_494DE0(float x, float y)
     return 1;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x494E40 — build the obstacles inside the search bounds (+0xB0..+0xBC,
 // clamped to the map): each row's runs of blocked tiles become one box
@@ -1851,11 +1648,7 @@ void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, int p11, int p12)
     Ring_495100(r);
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495100 — block the units on the tiles of the 2-tile ring around the
 // search bounds (class-6 tiles only, see 0x4956A0).
@@ -1889,11 +1682,7 @@ void Path_496480_Sys::Ring_495100(float r)
             BlockIf_4956A0(x, y, r);
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495260 — grow the search bounds by 2 tiles (clamped to the map) when the
 // grown area is at most 100 tiles: block the tiles of the new margin, store
@@ -1938,11 +1727,7 @@ char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p1
     return 1;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x4954F0 — block tile (x,y) for a unit of half-size r: if the tile's flag
 // row matches `mask` and its key isn't already in the +0x94 list, add the
@@ -1985,11 +1770,7 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
     }
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x4956A0 — block the units of tile (x,y) when its flag row says class 6
 // ((flags & 0x3F00) == 0x600).
@@ -2000,11 +1781,7 @@ void Path_496480_Sys::BlockIf_4956A0(int x, int y, float r)
         BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[y][x], r, 0, -1, 0, 0);
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495700 — add every solid unit on tile `t` (footprint grown by r) as an
 // obstacle box, unless vcall +0x2E0 rejects it or its id is already blocked
@@ -2047,11 +1824,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
     }
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495880 — the obstacle for the box lo..hi: the first one it overlaps
 // (partly: its outside corners are added; edge-only: all four) grows to
@@ -2153,11 +1926,7 @@ done:
     return found;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x495A40)
 Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
@@ -2170,11 +1939,7 @@ Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
     return obs[*idx];
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495AD0 — add a search node at p (parent, goal give g/h costs). With b set
 // it goes into open list `a` (sorted by g+h), else onto closed list `a`.
@@ -2296,11 +2061,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
     return node;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x495F80 — unlink n from the open list and push it on closed list a.
 MATCH_FUNC(0x495F80)
@@ -2315,11 +2076,7 @@ void Path_496480_Sys::Remove_495F80(int a, Node_496480* n)
     closed[a].data[c] = n;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x496040 — nearest crossing of the segment n..g with any obstacle: the hit
 // point goes to *out, the obstacle/edge to *obs/*vert. `out` is cached in a
@@ -2349,11 +2106,7 @@ bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496
     return found;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x496100 — try a straight path s..g: clear (or only blocked by the target
 // `id`) appends s, g. Else, if a single box is in the way, try the two
@@ -2428,11 +2181,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
     return 0;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
@@ -2818,11 +2567,7 @@ cleanup:
     return result;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497620)
 int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok)
@@ -2974,11 +2719,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
     return 2;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x497C80 — smooth the node chain (drop a middle node whenever the line past
 // it is clear) and append the remaining points to the path.
@@ -3002,11 +2743,7 @@ void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, in
     }
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x497D40 — clear the four path slots' +0x0C count word (stride 0x34).
 MATCH_FUNC(0x497D40)
@@ -3017,11 +2754,7 @@ void Path_496480_Sys::Reset_497D40()
         *(int*)((char*)c0 + off + 0xc) = 0;
 }
 #endif
-#pragma intrinsic(fmod)
-#pragma intrinsic(memcpy)
 
-#pragma function(fmod)
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x497D60 — the same clear over the c4 path slots.
 MATCH_FUNC(0x497D60)
@@ -3032,9 +2765,9 @@ void Path_496480_Sys::Reset_497D60()
         *(int*)((char*)c4 + off + 0xc) = 0;
 }
 #endif
+
 #pragma intrinsic(fmod)
 #pragma intrinsic(memcpy)
-
 MATCH_FUNC(0x497D80)
 S497D80* S497D80::Reset_497D80()
 {

@@ -7,7 +7,6 @@
 #include "crt/crt_callees.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-
 // 0x4B8730 — scrollbar constructor: run the base 0x4A0270 init, clear the
 // +0xF8..+0x15C state (intervals +0x160 = 100, +0x164 = 250 ms), set mode
 // +0x1BC = 1, install vtable 0x622E60 with panel kind 5 at +0xF2, and empty the
@@ -703,9 +702,6 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
     return 0;
 }
 
-#define R168 ((int*)upRect_168)
-#define R178 ((int*)downRect_178)
-#define R188 ((int*)thumbRect_188)
 // 0x4B9360 — mouse up: tell the parent the final position (code 5), drop
 // capture, clear the pressed part and auto-repeat, redraw.
 MATCH_FUNC(0x4B9360)
@@ -720,13 +716,7 @@ int TScrollBarPanel::MouseUp_4B9360(int x, int y, int ctrl, int shift)
     SetRedraw_20(1);
     return 0;
 }
-#undef R168
-#undef R178
-#undef R188
 
-#define R168 ((int*)upRect_168)
-#define R178 ((int*)downRect_178)
-#define R188 ((int*)thumbRect_188)
 // 0x4B93B0 — scroll: forward to the target panel (+0xF8) when there is one;
 // else step (0/1 by +0x100, 2/3 by the page +0x104) or jump (4) the position,
 // clamp it to 0..+0xFC-1 and on change move the thumb (0x4B8B20) and notify
@@ -771,9 +761,6 @@ void TScrollBarPanel::Scroll_4B93B0(int a1, int a2)
             parent_40->Notify_C4(this, 4, v, 0);
     }
 }
-#undef R168
-#undef R178
-#undef R188
 
 #define R168 ((int*)upRect_168)
 #define R178 ((int*)downRect_178)
@@ -812,13 +799,7 @@ void TScrollBarPanel::Draw_4B9470()
         EndDraw_2C();
     }
 }
-#undef R168
-#undef R178
-#undef R188
 
-#define R168 ((int*)upRect_168)
-#define R178 ((int*)downRect_178)
-#define R188 ((int*)thumbRect_188)
 // 0x4B9600 — the unconditional draw: let the parent repaint the panel rect,
 // then the same frame/arrow/thumb passes as 0x4B9470.
 MATCH_FUNC(0x4B9600)
@@ -847,26 +828,14 @@ void TScrollBarPanel::DrawAll_4B9600()
     }
     EndDraw_2C();
 }
-#undef R168
-#undef R178
-#undef R188
 
-#define R168 ((int*)upRect_168)
-#define R178 ((int*)downRect_178)
-#define R188 ((int*)thumbRect_188)
 // 0x4B9780 — bevel a rect: 0x4B97B0 with its four corners.
 MATCH_FUNC(0x4B9780)
 void TScrollBarPanel::BevelRect_4B9780(int a, int b, int* rect)
 {
     Bevel_4B97B0(a, b, rect[0], rect[1], rect[2], rect[3]);
 }
-#undef R168
-#undef R178
-#undef R188
 
-#define R168 ((int*)upRect_168)
-#define R178 ((int*)downRect_178)
-#define R188 ((int*)thumbRect_188)
 // 0x4B97B0 — bevel (x0,y0)-(x1,y1) in the +0x1BC style: 1 = plain frame
 // (inner/outer when a), 2..4 = two/three/six-colour bevels from the
 // +0x1C0..+0x1C5 colours, reversed when pressed.
@@ -922,9 +891,6 @@ void TScrollBarPanel::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, i
         return;
     }
 }
-#undef R168
-#undef R178
-#undef R188
 
 MATCH_FUNC(0x4B99C0)
 void TScrollBarPanel::DrawFrame_4B99C0()

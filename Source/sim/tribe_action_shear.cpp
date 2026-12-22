@@ -133,7 +133,6 @@ struct T54A3E0Tbl { char pad_00[0x1904]; int f1904; char pad_1908[0x1e98 - 0x190
 // table local put the master in eax and the global in ecx).
 static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world_41C->sprites_44); }
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5492A0)
 C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)

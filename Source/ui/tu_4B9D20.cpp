@@ -80,7 +80,6 @@ public:
 // 0x4B9E60 — install the vtable at 0x6231A4 and forward to 0x4B9D70.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
 
-
 MATCH_FUNC(0x4B9D20)
 C_vt6230B0* C_vt6230B0::Init_4B9D20()
 {

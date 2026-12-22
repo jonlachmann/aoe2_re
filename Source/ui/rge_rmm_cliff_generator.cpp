@@ -14,7 +14,6 @@
 #include "ui/C_vt623804.hpp"   // the elevation generator (0x4C25B0..0x4C2B50)
 #include "ui/RmMap_4C2790.hpp"
 
-
 // 0x4C09F0 — clear and unlink the occupied cells inside the square around
 // (a1,a2) with radius a3, on the 3x3-band coordinate scale: lower bounds clamp
 // 0x4C0630 — one random walk: pop occupied start cells off the +0x4FC list,
@@ -39,7 +38,6 @@ public:
 
 // 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C02F0)
 RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 {
@@ -49,8 +47,6 @@ RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(int a1, int a2, T4
     this->field_24 = 1.75f;
     return this;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 // 0x4C0330 — run the 4C0380 reset, then repeat 4C0630 a random-scaled count
@@ -70,9 +66,8 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
         PlaceCliff_4C0630();
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
+#pragma intrinsic(memset)
 // 0x4C0380 — rebuild the grid occupancy/list from the map terrain. Divides
 // width/height into 3x3 bands; a band whose nine tiles share one elevation and
 // contain no special terrain increments the +0x2C row cell and pushes it into
@@ -86,7 +81,6 @@ char RGE_RMM_Cliff_Generator::Generate_4C0330()
 // roles only — orig this in ebx, h3/rx-counter in ebp, ok in dl, band ptr
 // edi, tile ptr esi; ours this ebp, h3/ok ebx, tile ptr edx. Tried bool ok,
 // def orders of elev/ok/special, a row pointer local, permute x5.
-#pragma intrinsic(memset)
 // W5-06: ralog: ok (char, prio -72) is forced into bl because the rx tile IV
 // (prio 112) takes edx first; a tile pointer local, bool/int ok and SIB-order
 // index spellings change nothing (or worse).
@@ -179,11 +173,8 @@ void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
     }
     TestShuffle_4BF890(&head_4fc);
 }
-#pragma function(memset)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
 
-#pragma function(memcpy)
+#pragma function(memset)
 MATCH_FUNC(0x4C0630)
 void RGE_RMM_Cliff_Generator::PlaceCliff_4C0630()
 {
@@ -263,9 +254,7 @@ void RGE_RMM_Cliff_Generator::PlaceCliff_4C0630()
         ClearArea_4C09F0(x, y, spacing_50);
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C0910 — step one tile along direction dir%3 (0:-y, 1:+x, 2:+y, 3:-x)
 // inside the width/3 x height/3 band; return 1 when the stepped cell's byte at
 // pool_2c[y][x] equals terr, storing the new x/y, else 0.
@@ -311,9 +300,7 @@ char RGE_RMM_Cliff_Generator::Step_4C0910(int dir, int* px, int* py, int terr)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // to 0, upper bounds to width/3-1 and height/3-1, then walk the bands row by
 // row (countdown) and clear/unlink each occupied cell inside.
 // Original bug kept: the y1 clamp tests x1 against height/3-1
@@ -347,4 +334,3 @@ void RGE_RMM_Cliff_Generator::ClearArea_4C09F0(int a1, int a2, int a3)
         }
     }
 }
-#pragma intrinsic(memcpy)

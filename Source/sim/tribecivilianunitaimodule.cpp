@@ -110,8 +110,6 @@ public:
 #include "app/C_vt61CE24.hpp"   // folded: T585C50Unit
 #endif
 
-#undef U_585060
-
 #ifndef MATCHED_NATIVE
 // 0x584C90 — TribeCivilianUnitAIModule constructor: 37-entry type table.
 MATCH_FUNC(0x584C90)
@@ -469,7 +467,6 @@ dflt:
     return Notify_417A40(n, t);
 }
 #endif
-#undef U_585060
 
 // 0x585BB0 — slot 57: take over object id (unless the 0x278 task is already
 // set and a2 is 0): when the unit accepts it (0x537DE0), switch to task 0x278

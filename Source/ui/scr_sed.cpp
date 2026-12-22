@@ -1795,20 +1795,10 @@ class RGE_Static_Object;
 // body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
 #include "ui/C_vt622F54.hpp"
 
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef CNT_4E1060
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
-#pragma function(memset)
-#pragma intrinsic(strcpy)
-
 #ifndef MATCHED_NATIVE
 #define G505C60 ((T505C60Game*)g_game_6645c4)
 #endif
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x505C60)
 C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Editor Screen")
@@ -1960,7 +1950,6 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     field_eb4->map_34->SetByte_47C200(0);
 }
 #endif
-#undef G505C60
 
 MATCH_FUNC(0x5061F0)
 TRIBE_Screen_Sed* TRIBE_Screen_Sed::D_5061F0(int flags)
@@ -2051,7 +2040,6 @@ int TRIBE_Screen_Sed::M_506450(TPanel* parent, void* out, const char* text,
     return 1;
 }
 
-#define SEDTECH ((C_cluster_58F260*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_1f4)
 // wave 3 2026-12-21: MATCH: the tech table read through a world accessor W5064B0() (one rr pick less
 // before the e3c loop, as the 2026-12-17 pickwhatif predicted) and the permuter's `&field_de4 == out`
 // swap undone (`out == &field_de4`, cmp esi,ecx).
@@ -2282,7 +2270,6 @@ both_978:
     }
     return error_dc == 0;
 }
-#undef SEDTECH
 
 // 0x507100 — list factory: create the list, hide and clear it, attach the
 // scroll bar (0x4A55F0, 0x14).
@@ -2297,9 +2284,6 @@ int TRIBE_Screen_Sed::MakeList_507100(TPanel* parent, void* out, void* scroll)
     return M_4A55F0(scroll, *o, 0x14) != 0;
 }
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x507160)
 C_scr_sed_507160::~C_scr_sed_507160()
@@ -2599,12 +2583,8 @@ C_scr_sed_507160::~C_scr_sed_507160()
         field_eb4->Shutdown_0cc();
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
 #define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
 #define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 14 -> 7: block-scoped `scn` pointer for the first SetName156c call.
@@ -3079,13 +3059,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
     mark_unsaved_901 = 1;
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 MATCH_FUNC(0x509000)
 void TRIBE_Screen_Sed::M_509000()
 {
@@ -3101,13 +3075,7 @@ void TRIBE_Screen_Sed::M_509000()
     }
     g_game_6645c4->slot_004(8, g_game_6645c4->field_1E0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509060 — switch the map-generation mode (1..3): hide the old mode's
 // controls, show the new one's (when `show`), mark its button, redraw.
 MATCH_FUNC(0x509060)
@@ -3163,13 +3131,7 @@ void TRIBE_Screen_Sed::M_509060(int mode, int show)
     field_948[mode - 1]->SelectRadio_4AF870();
     ctl_parent_914->SetRedraw_20(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x5091B0 — switch the "units" tab sub-mode (3..5): hide the old mode's
 // controls, show the new one's (when `show`), mark its button, redraw.
 MATCH_FUNC(0x5091B0)
@@ -3229,13 +3191,7 @@ void TRIBE_Screen_Sed::M_5091B0(int mode, int show)
     panel_908->SetRedraw_20(2);
     ctl_parent_914->SetRedraw_20(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509320 — brush size button i (1..5): mark it and set the game's brush
 // size 1/3/5/7/9 (2 otherwise).
 MATCH_FUNC(0x509320)
@@ -3269,13 +3225,8 @@ void TRIBE_Screen_Sed::M_509320(int i)
         g_game_6645c4->editorBrushSize_42E = sz;
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
 #define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x5093F0 — switch the terrain/map tab sub-mode (1..5): hide the old
 // mode's controls, show the new one's (when `show`), mark its button.
 MATCH_FUNC(0x5093F0)
@@ -3434,13 +3385,7 @@ void TRIBE_Screen_Sed::M_5093F0(int mode, int show)
     field_9c4[mode - 1]->SelectRadio_4AF870();
     ctl_parent_914->SetRedraw_20(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509930 — select terrain v: store it in the game (+0x42A) and select its
 // line in the +0x9F0 list.
 MATCH_FUNC(0x509930)
@@ -3449,13 +3394,7 @@ void TRIBE_Screen_Sed::M_509930(short v)
     g_game_6645c4->editorTerrain_42A = v;
     list_9f0->MoveSelection_4B60B0(1, list_9f0->FindValue_4BD400(v), 1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509970 — select elevation line v: store it in the game (+0x42C), select
 // it in the +0x9F0 list.
 MATCH_FUNC(0x509970)
@@ -3464,15 +3403,9 @@ void TRIBE_Screen_Sed::M_509970(int v)
     g_game_6645c4->editorElevation_42C = v;
     list_9f0->MoveSelection_4B60B0(1, v, 1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#define SCN5099A0 ((T5099A0Scn*)world_eb4->scn_6c)
 #define PL5099A0 ((RGE_Player*)world_eb4->players_4c[player_sel_8f8])
+#define SCN5099A0 ((T5099A0Scn*)world_eb4->scn_6c)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5099A0)
@@ -3583,31 +3516,13 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
 }
 #pragma function(strcpy)
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef SCN5099A0
-#undef PL5099A0
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x509F50)
 void TRIBE_Screen_Sed::M_509F50(short player, int v)
 {
     ((T509F50Scn*)world_eb4->scn_6c)->M_4CE590(player, v);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x509F70)
 void TRIBE_Screen_Sed::M_509F70(int player)
 {
@@ -3633,15 +3548,7 @@ void TRIBE_Screen_Sed::M_509F70(int player)
     if (np)
         M_5152D0();
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -3704,15 +3611,7 @@ void TRIBE_Screen_Sed::M_50A060(short sel)
     list_ad0->MoveSelection_4B60B0(1, sel, 1);
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50A190 — show/hide the +0xBC0 edit box, redraw the editor panel.
 MATCH_FUNC(0x50A190)
 void TRIBE_Screen_Sed::M_50A190(int a1, int on)
@@ -3720,15 +3619,7 @@ void TRIBE_Screen_Sed::M_50A190(int a1, int on)
     panel_bc0->SetActive_14(on);
     ctl_parent_914->SetRedraw_20(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50A1C0 — slot +0x50 (resize): base resize, re-layout (0x511830), base
 // resize again.
 MATCH_FUNC(0x50A1C0)
@@ -3739,15 +3630,7 @@ int TRIBE_Screen_Sed::Resize_50A1C0(int w, int h)
     Resize_4A11F0(w, h);
     return 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50A1F0 — slot +0x4C (tick): in the editor (mode 7) follow the current
 // player's +0x1A4 object, periodically redraw +0x908/+0x90C; base tick.
 MATCH_FUNC(0x50A1F0)
@@ -3775,15 +3658,7 @@ int TRIBE_Screen_Sed::Tick_50A1F0()
     }
     return M_4A1160();
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x50A2A0)
 int TRIBE_Screen_Sed::Mouse_50A2A0(int x, int y, int a3, int a4)
 {
@@ -3832,15 +3707,7 @@ done:
     help_text_910->SetRedraw_20(2);
     return M_4A6570(x, y, a3, a4);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x50A3E0)
 int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 {
@@ -3988,14 +3855,8 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
     }
     return 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma intrinsic(strcpy)
 // wave 6 2026-12-21 (blk 356 -> 296): the age-combo test written `field_a30 == who` (an operand swap
 // of one of the ~200 compares, scripted: scratchpad B6/tools/swapcmp.py; no other single swap moves).
 // Then (296 -> 293) the list-mode-5 selection passed to slot_004 as a named local `v5` (D5 argloc.py);
@@ -5194,15 +5055,7 @@ done:
     return 0;
 #endif
 }
-#pragma function(strcpy)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #pragma function(strcpy)
 // 0x50D4C0 — scr_sed::draw: panel_ez draw, then bevel the strips above and
 // below the +0x908 map view when it fills the screen's width.
@@ -5228,30 +5081,14 @@ void TRIBE_Screen_Sed::Draw_50D4C0()
         EndDraw_2C();
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x50D610)
 void TRIBE_Screen_Sed::M_50D610()
 {
     ((T50D610Player*)g_game_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
     ((T50D610Player*)g_game_6645c4->CurrentPlayer_41F840())->Reset_4ADF40();
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x50D640)
 int TRIBE_Screen_Sed::M_50D640()
 {
@@ -5263,15 +5100,7 @@ int TRIBE_Screen_Sed::M_50D640()
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50D6D0 — "new scenario": with unsaved changes ask through the
 // "NewSaveDialog", else start the new scenario directly.
 MATCH_FUNC(0x50D6D0)
@@ -5282,15 +5111,7 @@ void TRIBE_Screen_Sed::New_50D6D0()
     else
         g_game_6645c4->M_5BA080(0, 0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50D710 — store the victory tab into the scenario (inverse of 0x50D960):
 // mode from +0x8E0 and again from the +0xB9C toggles, score/time values, the
 // +0xB54 toggle, the check buttons and their (clamped 1..100) edit values.
@@ -5354,15 +5175,7 @@ void TRIBE_Screen_Sed::SaveVictory_50D710()
     else
         world_eb4->scn_6c->SetVal_5C15D0(0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50D960 — fill the victory tab from the scenario: victory mode (1..5),
 // score/time drop-downs (defaults 900 / 9000), the two toggles and the three
 // check buttons with their edit boxes, then refresh the scenario (0x5C1C30).
@@ -5432,15 +5245,7 @@ void TRIBE_Screen_Sed::LoadVictory_50D960()
     }
     world_eb4->scn_6c->Refresh_5C1C30(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x50DB40)
 void TRIBE_Screen_Sed::M_50DB40(int player)
 {
@@ -5460,15 +5265,7 @@ void TRIBE_Screen_Sed::M_50DB40(int player)
         ((RGE_Player*)world_eb4->players_4c[player + 1])->ResetStance_4AD420(v);
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50DC00 — show player's diplomacy row and allied-victory check.
 MATCH_FUNC(0x50DC00)
 void TRIBE_Screen_Sed::M_50DC00(int player)
@@ -5489,15 +5286,7 @@ void TRIBE_Screen_Sed::M_50DC00(int player)
         SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)world_eb4->scn_6c)->GetAllied_5C1A20(player));
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50DCA0 — zero the editor control pointers and state (+0x7E8..+0xEB4);
 // called by the ctor before the controls are created.
 MATCH_FUNC(0x50DCA0)
@@ -5763,15 +5552,7 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     drop_down_panel_eb0 = 0;
     world_eb4 = 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x50E2C0 — build every editor control (map, terrain, players, units,
 // diplomacy, victory, triggers ... tabs) on the +0x914 child panel, set their
 // help texts and radio groups, the tab rings and the unit-button shapes; any
@@ -6684,15 +6465,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     panel_e34->SetTabLinks_D4(0, 0);
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x511830 — lay out the editor's controls (called from Resize_50A1C0):
 // the ten tab buttons, the per-tab control groups (+0x18 anchored layout,
 // +0x1C absolute rects) and, for tabs 4 / 10, the unit lists with their
@@ -7055,15 +6828,7 @@ void TRIBE_Screen_Sed::Layout_511830()
     panel_e34->slot_07(510, 22, 40, 20);
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x5135E0 — fill a drop-down with the files matching dir*ext (optionally
 // prefixed by the "none" rows 0x2775/0x277B); keepExt==1 keeps the extension.
 MATCH_FUNC(0x5135E0)
@@ -7105,15 +6870,7 @@ int TRIBE_Screen_Sed::FillFiles_5135E0(TDropDownPanel* list, const char* dir,
     return 0;
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x513700 — reload the +0xA30 drop-down with the five rows 0x1069..0x106D.
 MATCH_FUNC(0x513700)
 int TRIBE_Screen_Sed::M_513700(int unused)
@@ -7128,15 +6885,7 @@ int TRIBE_Screen_Sed::M_513700(int unused)
     drop_down_panel_a30->SetActive_14(0);
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x513790 — re-seat the per-player controls for the current player count
 // (+0xA2C + 1): enable the scenario's player slots, refill the player
 // drop-downs ("none" + 0x2865.. rows) and re-select the edited player.
@@ -7175,15 +6924,7 @@ void TRIBE_Screen_Sed::M_513790()
     drop_down_panel_d90->SelectByValue_4B2810(player_sel_8f8);
     drop_down_panel_e44->SelectByValue_4B2810(player_sel_8f8);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x513970)
 int TRIBE_Screen_Sed::MakeCheckButton_513970(TPanel* parent, void* out)
 {
@@ -7197,15 +6938,7 @@ int TRIBE_Screen_Sed::MakeCheckButton_513970(TPanel* parent, void* out)
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x513A00)
 int TRIBE_Screen_Sed::MakeToggleButton_513A00(TPanel* parent, void* out)
 {
@@ -7219,15 +6952,7 @@ int TRIBE_Screen_Sed::MakeToggleButton_513A00(TPanel* parent, void* out)
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x513A90)
 int TRIBE_Screen_Sed::Setup_513A90(int load, int unused, int mode, int w, int h, int progress)
 {
@@ -7324,15 +7049,7 @@ int TRIBE_Screen_Sed::Setup_513A90(int load, int unused, int mode, int w, int h,
     return 0;
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x513DB0)
 void TRIBE_Screen_Sed::Open_513DB0()
 {
@@ -7344,15 +7061,7 @@ void TRIBE_Screen_Sed::Open_513DB0()
     new T513DB0Open;
     g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x513E50 — leave the editor: store the edited player, ask to save when
 // dirty, else reopen the editor screen (or fall back to the main menu).
 MATCH_FUNC(0x513E50)
@@ -7373,15 +7082,7 @@ void TRIBE_Screen_Sed::Quit_513E50()
     }
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Screen");
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x513EE0)
 void TRIBE_Screen_Sed::M_513EE0(int close, int mode)
@@ -7431,15 +7132,7 @@ void TRIBE_Screen_Sed::M_513EE0(int close, int mode)
     }
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x514140)
 void TRIBE_Screen_Sed::SaveAs_514140(int mode)
@@ -7461,15 +7154,7 @@ void TRIBE_Screen_Sed::SaveAs_514140(int mode)
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Menu Dialog");
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x514260)
 char* TRIBE_Screen_Sed::Name_514260()
@@ -7485,15 +7170,7 @@ char* TRIBE_Screen_Sed::Name_514260()
     return world_eb4->scn_6c->Name_4CE680();
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x5142D0 — make sure the scenario has a name, then 0x513EE0(0, 0).
 MATCH_FUNC(0x5142D0)
 void TRIBE_Screen_Sed::M_5142D0()
@@ -7501,15 +7178,7 @@ void TRIBE_Screen_Sed::M_5142D0()
     Name_514260();
     M_513EE0(0, 0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5142F0)
 char* TRIBE_Screen_Sed::SaveDefault_5142F0()
@@ -7535,28 +7204,14 @@ char* TRIBE_Screen_Sed::SaveDefault_5142F0()
     return g_740698;
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x514400)
 unsigned char C_cluster_4A6040::Get_514400()
 {
     return this->field_900;
 }
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x514410)
 void TRIBE_Screen_Game::SetActive_514410(int a)
 {
@@ -7568,17 +7223,7 @@ void TRIBE_Screen_Game::SetActive_514410(int a)
         g_game_6645c4->M_41F980(1);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #pragma function(strcpy)
 // 0x514450 — show/hide the map-setup controls; on show with the +0xA28
 // drop-down at row 0, hide its dependent controls again.
@@ -7620,15 +7265,7 @@ void TRIBE_Screen_Sed::SetVisible_514450(int on)
         drop_down_panel_a84[0]->SetActive_14(0);
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x5145C0 — give player `player` civilisation `civ`: re-seat its master
 // object table from the civ's (cloning missing types, copying over existing
 // ones but keeping their +0x14/+0x56), re-point every object at its new type,
@@ -7688,15 +7325,7 @@ int TRIBE_Screen_Sed::SetCiv_5145C0(int player, int civ)
 #endif
     return 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x514730 — set player `player`'s starting age (2..6): re-seat its master
 // table from its civ (as 0x5145C0), reset its tech state, research the age
 // tech, re-point its objects and redraw. Returns 0 if already at that age.
@@ -7787,17 +7416,9 @@ int TRIBE_Screen_Sed::SetAge_514730(int player, int age)
 #endif
     return 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define PL514980 ((T514980Pl*)g_game_6645c4->CurrentPlayer_41F840())
 #define SCN514980 ((T514980Scn*)world_eb4->scn_6c)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 // MATCH 2026-12-18: blk-near (world pointer local after standalone CurrentPlayer
@@ -7917,17 +7538,7 @@ int TRIBE_Screen_Sed::FillUnitLists_514980(int kind, int player)
 }
 #pragma function(strcpy)
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef PL514980
-#undef SCN514980
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x514FE0 — rebuild one of the scenario's three per-player id sets
 // (kind 1..3, at the +0xEB4 world's +0x6C object) from the +0xC50 list rows.
 MATCH_FUNC(0x514FE0)
@@ -7954,15 +7565,7 @@ int TRIBE_Screen_Sed::Fill_514FE0(int kind, int player)
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x515120)
 #pragma intrinsic(strcpy)
 void TRIBE_Screen_Sed::M_515120()
@@ -7991,15 +7594,7 @@ void TRIBE_Screen_Sed::M_515120()
     }
 #endif
 }
-#pragma function(strcpy)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #pragma function(strcpy)
 // 0x515210 / 0x515270 — hide / show the nine +0xAF0 buttons and the four
 // +0xADC panels (the nine are always hidden).
@@ -8014,15 +7609,7 @@ void TRIBE_Screen_Sed::Hide_515210()
     panel_ae4->SetActive_14(0);
     panel_ae8->SetActive_14(0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x515270)
 void TRIBE_Screen_Sed::Show_515270()
 {
@@ -8034,15 +7621,7 @@ void TRIBE_Screen_Sed::Show_515270()
     panel_ae4->SetActive_14(1);
     panel_ae8->SetActive_14(1);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x5152D0)
 #pragma intrinsic(strcpy)
 int TRIBE_Screen_Sed::M_5152D0()
@@ -8099,15 +7678,7 @@ done:
     return 0;
 #endif
 }
-#pragma function(strcpy)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #pragma function(strcpy)
 // 0x5154F0 — count the player's master object types listed by the record
 // filter `mode` (1..4: unit/building groups by type, id and +0x1B1; any
@@ -8172,16 +7743,7 @@ int TRIBE_Screen_Sed::M_5154F0(TSedPlayer* p, int mode)
     }
     return count;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#define PL515780 ((TSedPlayer*)p)
-#define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #define FILL515780()                                                        \
     r = &recs[n];                                                           \
     r->id_64 = (short)i;                                                    \
@@ -8191,7 +7753,8 @@ int TRIBE_Screen_Sed::M_5154F0(TSedPlayer* p, int mode)
     if (!r->name[0])                                                        \
         strcpy(r->name, UNIT515780->name_8);                                \
     n++;
-#pragma function(strcpy)
+#define PL515780 ((TSedPlayer*)p)
+#define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x515780)
@@ -8283,18 +7846,7 @@ int TRIBE_Screen_Sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mod
 }
 #pragma function(strcpy)
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef PL515780
-#undef UNIT515780
-#undef FILL515780
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x515F00 — with a current player whose +0x1A4 is set, label button 0 "wk".
 MATCH_FUNC(0x515F00)
 void TRIBE_Screen_Sed::M_515F00()
@@ -8305,15 +7857,7 @@ void TRIBE_Screen_Sed::M_515F00()
         field_af0[0]->SetNotifyIds_4AF4B0(0, 1, 0);
     }
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x515F40 — fill the +0x9F0 list for the trigger/goal editor `mode`
 // (1: resource rows, 2: "%s %d" numbered rows, 4: player rows into +0xA14,
 // 5: the two type rows).
@@ -8376,15 +7920,7 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
     }
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x516220 — slot handler: while the editor's units tab (+0xA10 state 1) is
 // up, give every placed record whose unit (in the selected player's table) is
 // a building (0x50) or living unit (0x46) to player `player`.
@@ -8415,15 +7951,7 @@ int TRIBE_Screen_Sed::M_516220(int player)
     }
     return 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x5162E0)
 int TRIBE_Screen_Sed::M_5162E0(int sel)
 {
@@ -8501,15 +8029,7 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
     return 0;
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x516540 — fill the +0xE5C drop-down with the world's +0x298 entries
 // (or the "none" row 0x2775) and select `sel` (0 when negative).
 MATCH_FUNC(0x516540)
@@ -8545,15 +8065,7 @@ void TRIBE_Screen_Sed::M_516540(int sel)
     }
 #endif
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x516600)
 int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
 {
@@ -8622,15 +8134,7 @@ int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
         field_dbc[1]->SelectRadio_4AF870();
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x5168A0 — fill the +0xDE4 drop-down with the 24 rows 0x2936.. (value = index).
 MATCH_FUNC(0x5168A0)
 void TRIBE_Screen_Sed::M_5168A0()
@@ -8641,15 +8145,7 @@ void TRIBE_Screen_Sed::M_5168A0()
         drop_down_panel_de4->AddString_4B2940(i + 0x2936, i);
     drop_down_panel_de4->SelectByValue_4B2810(0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x5168E0 — fill the +0xDDC drop-down with the 20 condition names
 // (0x2904..) and select the first.
 MATCH_FUNC(0x5168E0)
@@ -8661,15 +8157,7 @@ void TRIBE_Screen_Sed::M_5168E0()
         drop_down_panel_ddc->AddString_4B2940(i + 0x2904, i);
     drop_down_panel_ddc->SelectByValue_4B2810(0);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x516920 — hide every trigger / condition / effect editor control
 // (slot +0x14 off; edit boxes also lose focus through slot +0xD0).
 MATCH_FUNC(0x516920)
@@ -8764,15 +8252,7 @@ void TRIBE_Screen_Sed::M_516920()
     drop_down_panel_eb0->SetActive_14(0);
 
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x516DB0)
 int TRIBE_Screen_Sed::M_516DB0(int a, int b, int c)
 {
@@ -8790,15 +8270,7 @@ int TRIBE_Screen_Sed::M_516DB0(int a, int b, int c)
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x516E20)
 int TRIBE_Screen_Sed::M_516E20(int a, int b, int c)
 {
@@ -8818,15 +8290,7 @@ int TRIBE_Screen_Sed::M_516E20(int a, int b, int c)
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x516EA0)
 void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
@@ -8988,18 +8452,10 @@ void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
         SEDCTL(panel_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 #define SEDW517440 W517440()
 #endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x517440)
 void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
@@ -9328,16 +8784,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
         SEDCTL(panel_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef SEDW517440
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x518110)
 int TRIBE_Screen_Sed::M_518110()
@@ -9356,18 +8803,10 @@ int TRIBE_Screen_Sed::M_518110()
     return n;
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 #define L5181C0 ((T5181C0List*)list_d6c)
 #endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // Same scroll code as 0x5162E0: `first - 1` is a named local defined after
 // the first call and slot_08(2) is written in both arms (VC6 merges them).
@@ -9520,16 +8959,7 @@ hide:
     return 1;
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef L5181C0
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 MATCH_FUNC(0x518730)
 int TRIBE_Screen_Sed::M_518730(int t, int sel)
 {
@@ -9572,15 +9002,7 @@ int TRIBE_Screen_Sed::M_518730(int t, int sel)
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x518850 — store the trigger controls into trigger t (name, description
 // edit boxes, state/loop/objective toggles); 0 without the trigger.
@@ -9610,19 +9032,11 @@ int TRIBE_Screen_Sed::M_518850(int t)
     return 1;
 }
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
+#pragma intrinsic(strcpy)
 // 0x518950 — store the condition editor controls into condition c: for each
 // of the 16 fields the condition type uses (0x5BEB10), the drop-down value,
 // edit-box number or picked unit/area into field i (0x5BDBF0).
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x518950)
 int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
 {
@@ -9700,16 +9114,7 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
     }
     return 1;
 }
-#pragma function(strcpy)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcpy)
 // 0x518C20 — store the effect editor controls into effect e: for each of
 // the 23 fields the effect type uses (0x5BEB10), the drop-down value,
 // edit-box number/text, picked units, point or area.
@@ -9717,7 +9122,6 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
 // (cases 10/11): the original loads both bytes (mov cl,[esi]; mov dl,[edi];
 // mov al,cl; cmp cl,dl) with buf in esi; ours compares dl against memory with
 // buf in eax. Tried literal "", swapped args, inline helper.
-#pragma intrinsic(strcpy, strcmp)
 // W7-6: ours expands strcmp with buf in eax (cmp dl,[esi]); the original's
 // template has buf in esi and g in edi. Swapped args, !strcmp, &buf[0]: same.
 // WIP: 30 instructions differ (was 48; permute: duplicated merged case 16 body, parenthesised SEDCTL(field_e44)->M_4B29F0() call). Left: earlier register/template diff below.
@@ -9863,16 +9267,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
     }
     return 1;
 }
-#pragma function(strcpy, strcmp)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #pragma function(strcmp)
 #pragma function(strcpy)
 // 0x519230 — show line sel (condition or effect) of trigger t in the editor
@@ -9910,17 +9305,7 @@ int TRIBE_Screen_Sed::M_519230(int t, int sel)
         ReadEffect_518C20(((TSedTrig*)tr)->Eff_5BF970(v));
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // 0x519380 — clear the picked units (+0x838[25] = -1, count 0).
 MATCH_FUNC(0x519380)
 void TRIBE_Screen_Sed::M_519380()
@@ -9929,17 +9314,7 @@ void TRIBE_Screen_Sed::M_519380()
         pick_ids_838[i] = -1;
     pick_count_834 = 0;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // 0x5193A0 / 0x519420 — fill the +0xD90 (+0xE44) player drop-down: optional
 // "none" (0x2776), one line per player of the +0xA2C count (0x2865..), then
 // select the current player.
@@ -9954,17 +9329,7 @@ void TRIBE_Screen_Sed::M_5193A0(int none)
         drop_down_panel_d90->AddString_4B2940(i + 0x2865, i + 1);
     drop_down_panel_d90->SelectByValue_4B2810(player_sel_8f8);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 MATCH_FUNC(0x519420)
 void TRIBE_Screen_Sed::M_519420(int none)
 {
@@ -9976,17 +9341,7 @@ void TRIBE_Screen_Sed::M_519420(int none)
         drop_down_panel_e44->AddString_4B2940(i + 0x2865, i + 1);
     drop_down_panel_e44->SelectByValue_4B2810(player_sel_8f8);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // 0x5194A0 / 0x5195E0 — move the selected condition/effect line of the
 // selected trigger up (down) one place and refresh the list.
 MATCH_FUNC(0x5194A0)
@@ -10030,17 +9385,7 @@ int TRIBE_Screen_Sed::M_5194A0()
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // 0x5195E0: the new index as its own local (`int n = sel + 1`) lowers sel's
 // weight below this's (this=esi, sel=edi).
 MATCH_FUNC(0x5195E0)
@@ -10084,17 +9429,7 @@ int TRIBE_Screen_Sed::M_5195E0()
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 MATCH_FUNC(0x519720)
 int TRIBE_Screen_Sed::M_519720()
 {
@@ -10118,17 +9453,7 @@ int TRIBE_Screen_Sed::M_519720()
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 MATCH_FUNC(0x5197D0)
 int TRIBE_Screen_Sed::M_5197D0()
 {
@@ -10153,17 +9478,7 @@ int TRIBE_Screen_Sed::M_5197D0()
     }
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // 0x519890 — fill the +0xE24 unit drop-down: rebuild the +0x89C record
 // table for the current player (line 0 = string 0x2775, id -1) and add
 // every record.
@@ -10194,17 +9509,7 @@ int TRIBE_Screen_Sed::M_519890()
         drop_down_panel_e24->AddText_4B2910(unit_recs_89c[i].name, unit_recs_89c[i].id_64);
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // W7-6: SymPad scan 0..63: no change.
 // W10: `mode += 2; return mode;` also folds to mov eax,3; an `!=`/&& last arm
 // or a ternary loses the return-in-arm layout (448 bytes). Park candidate.
@@ -10219,18 +9524,8 @@ int TRIBE_Screen_Sed::Mode_5199A0(int id)
         return 0;
     return Mode5199A0(p, id, mode);
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
-#pragma function(strcmp)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x519B40)
@@ -10364,18 +9659,7 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
 }
 #pragma function(strcmp)
 #endif
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef TRIGS519B40
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
-#pragma function(strcmp)
-#pragma function(strcpy)
 // logic-check 2026-12-16: imms 0x108 vs 0x104 = codegen: frame size (f spilled in the original); push-count flags = alignment noise, every call has the same args
 // WIP: blk 65 -> 57 via blk-near: removed fp1 local (direct field_eb4->scn_6c,
 // keeping this in esi) and dropped the initial name=0 before the loop;
@@ -10435,15 +9719,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
     fclose_5FCD00(f);
     return 1;
 }
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
 
-#define SEDCTL(p) ((TSedCtl*)(p))
-#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
-#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define SED_ESCAPE()                                                     \
         out[0] = 0;                                                      \
         len = strlen(buf);                                               \
@@ -10467,9 +9743,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
                 o += 2;                                                  \
             }                                                            \
         }
-#pragma function(strcmp)
-#pragma function(strcpy)
-#pragma intrinsic(strcmp, strlen, strcat)
+#pragma intrinsic(strcmp)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
@@ -10753,12 +10027,3 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 fail_1: fail_2: fail_3:
     return 0;
 }
-#pragma function(strcmp, strlen, strcat)
-#undef SEDCTL
-#undef SEDGAME
-#undef SEDPL
-#undef SED_ESCAPE
-#pragma intrinsic(strcat)
-#pragma intrinsic(strcmp)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

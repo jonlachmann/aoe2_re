@@ -55,7 +55,6 @@ public:
 };
 #endif
 
-
 #ifndef MATCHED_NATIVE
 // 0x583FA0 — TribePreyUnitAIModule constructor: 28-entry type table, 4 s period,
 // home point = the unit's position; class 0x3B units get +0x169 = 0.

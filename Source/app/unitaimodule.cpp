@@ -6,7 +6,6 @@
 #include "sim/C_cluster_411D20.hpp"
 #include "crt/crt_callees.hpp"
 
-
 class S411MasterUnit {
 public:
     char pad_00[0x16];
@@ -40,7 +39,6 @@ extern int g_6642E0;
 extern int g_6642E4;
 extern int g_6642E8;
 extern int g_6642EC;
-
 
 struct S412C30E24 { char pad[0x24]; };
 struct S412C30E18 { char pad[0x18]; };
@@ -1572,9 +1570,8 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
     }
     return -1;
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x414300)
 void M_414300()
 {
@@ -1778,9 +1775,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
         }
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x414AD0)
 float UnitAIModule::F_414AD0_414AD0()
 {
@@ -1805,9 +1800,7 @@ float UnitAIModule::F_414AD0_414AD0()
         return 1.0f;
     return r;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x414BD0 — slot +0x34 twin: reset the unit position, then scan g_77225C rows and
 // for each live object compute the unit's V_10C/V_7C distance pair, keeping the
 // first/nearest row id (bestRec) by that distance. The out pointer receives the
@@ -1833,9 +1826,7 @@ int UnitAIModule::F_414BD0(float* out)
         *out = best;
     return bestRec;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x414CA0 — slot +0x34: reset the unit position, then scan g_77225C rows of the
 // g_772270 pair table, keeping the first/nearest row id (bestRec) by the object's
 // +0x30 range. When the out pointer is non-null the best range goes there; the
@@ -1859,9 +1850,7 @@ int UnitAIModule::F_414CA0(float* out)
         *out = best;
     return bestRec;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x414D30 — slot +0x38: walk the +0x9C id array (count +0xA0, cap +0xA8) with
 // the At(n) grow accessor; for each id ask the unit's owner world for the object,
 // compute Dist_52B460, and keep the first/nearest id by that distance. The out
@@ -1892,9 +1881,7 @@ int UnitAIModule::NearestTracked_414D30(float* out)
         *out = best;
     return bestId;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x414F00)
 int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp, int* val)
 {
@@ -1953,9 +1940,7 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
         *val = (int)best;
     return bestId;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 // 2026-12-21 wave 5: the permuter's fp1 slot pointer removed (unit_04->object_state_48 read in place): 56, same.
 // WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
@@ -2044,9 +2029,7 @@ int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
     return -1;
 }
 #endif
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4153F0)
 int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
@@ -2123,9 +2106,7 @@ int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
     return 0;
 }
 #endif
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4156B0 — append an (x, y) position pair to the 8-entry +0xAC ring
 // (wrapping to 0 at 8) and bump the +0x12C count; always returns 1.
 MATCH_FUNC(0x4156B0)
@@ -2138,9 +2119,7 @@ int UnitAIModule::AddVisited_4156B0(int a1, int a2)
     nvisited_12C++;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415700 — scan the +0xAC position ring for an exact (x, y) pair; 1 when
 // found, 0 otherwise.
 MATCH_FUNC(0x415700)
@@ -2152,18 +2131,14 @@ int UnitAIModule::WasVisited_415700(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x415750)
 int UnitAIModule::M_415750(int unused)
 {
     (void)unused;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x415760)
 int UnitAIModule::F_415760_415760(int a)
 {
@@ -2181,9 +2156,7 @@ int UnitAIModule::F_415760_415760(int a)
     action_30 = -1;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4157E0 — gate on a2, look up object a1; fail when it misses or slot
 // +0x4C(o) answers 0; else unit V_178(a1,a2)==1 arms 0x258 and targets a1 at
 // the found object's +0x38/+0x3C/+0x40, returning 1; 0 otherwise.
@@ -2202,9 +2175,7 @@ int UnitAIModule::F_4157E0(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415870 — fail early when target_34 equals a1; look up object a1 and fail
 // when it misses or V_4C(o) answers 0. When a live order exists, pull the unit
 // range V_128 and require the unit V_1BC(a1, range, 0,-1,-1,0) to be non-zero.
@@ -2227,9 +2198,7 @@ int UnitAIModule::F_415870(int a1)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415920 — gate on a2 and order 0x265; re-arm +0x54(1), require the unit
 // V_18C(a1,a2)==1, then arm 0x265 and set the target via 0x416DA0: a1 at the
 // world object's +0x38/+0x3C/+0x40 with its master type when the lookup hits,
@@ -2252,9 +2221,7 @@ int UnitAIModule::F_415920(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4159D0 — gate on a2 and order 0x25C; require the unit V_194(a1,a2)==1,
 // then arm 0x25C and set the target via 0x416DA0: a1 at the world object's
 // +0x38/+0x3C/+0x40 with its master type when the lookup hits, else a1 with
@@ -2281,9 +2248,7 @@ int UnitAIModule::F_4159D0(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415A70 — gate on a2 and arm 0x25b; require unit slot +0x90(a1,a2)==1, then
 // target a1 at the world object with the object's type/x/y/z, return 1; 0 on a
 // failed gate. Same shape as the 4159D0 family.
@@ -2297,9 +2262,7 @@ int UnitAIModule::F_415A70(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415B10 — gate on a2 and order != 0x261; ask unit slot +0x190(a1,a2) for 1,
 // arm 0x261, then target a1 with the world object's type/x/y/z, or (-1,0,0,0)
 // when the lookup misses. Returns 1; 0 on a failed gate.
@@ -2319,9 +2282,7 @@ int UnitAIModule::F_415B10(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415BB0 — same wrapper for order 0x26a and unit slot +0x198.
 MATCH_FUNC(0x415BB0)
 int UnitAIModule::F_415BB0(int a1, int a2)
@@ -2339,9 +2300,7 @@ int UnitAIModule::F_415BB0(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415C50 — same wrapper for order 0x25a and unit slot +0x19C.
 MATCH_FUNC(0x415C50)
 int UnitAIModule::F_415C50(int a1, int a2)
@@ -2359,9 +2318,7 @@ int UnitAIModule::F_415C50(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415CF0 — same wrapper for order 0x267 and unit slot +0x1A0.
 MATCH_FUNC(0x415CF0)
 int UnitAIModule::F_415CF0(int a1, int a2)
@@ -2379,9 +2336,7 @@ int UnitAIModule::F_415CF0(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415D90 — slot +0x7C: ask the unit's +0x1A4 slot with (a1,a2,a3); when it
 // answers 1 arm the +0x30 order to 0x25D and pass (float a1, float a2, 1.0f)
 // through 0x416D50, else 0. a3==0 with a live (non -1) order fails early.
@@ -2397,9 +2352,7 @@ int UnitAIModule::F_415D90_415D90(int a1, int a2, int a3)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415E00 — gate on a2==0 && field_30 != -1, ask unit V_1A8(a1,a2) for 1,
 // then arm 0x269 and target object a1 with -1/-1/-1; else 0.
 MATCH_FUNC(0x415E00)
@@ -2414,9 +2367,7 @@ int UnitAIModule::F_415E00(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415E60 — same gate on a4, ask unit V_1B0(a1,a2,a3,a4) for 1, arm 0x266
 // and target no object (-1) at (a1,a2,a3); else 0.
 MATCH_FUNC(0x415E60)
@@ -2431,9 +2382,7 @@ int UnitAIModule::F_415E60(float a1, float a2, float a3, int a4)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415ED0 — gate on a1 and a live order; require unit V_1AC(a1,a2,a3,z) == 1,
 // arm 0x26d and target unit_04->id_04 at the unit itself (or (-1,0,0,0) when the
 // unit pointer is null). Returns 1; 0 on a failed gate.
@@ -2453,9 +2402,7 @@ int UnitAIModule::F_415ED0(int a1, float a2, float a3)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x415F70 — same gate on a2, ask unit V_184(a1,a2) for 1, then arm 0x262 and
 // target a1 either at origin (when the world lookup misses) or at the found
 // object's +0x38/+0x3C/+0x40; else 0.
@@ -2475,9 +2422,7 @@ int UnitAIModule::F_415F70(int a1, int a2)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416000 — gate on a3 and a live order; ask unit V_180(a1,a2,a3) for 1, arm
 // 0x262, then target a1 either at origin (world lookup miss) or at the found
 // object's +0x38/+0x3C/+0x40. Returns 1; 0 on a failed gate.
@@ -2497,9 +2442,7 @@ int UnitAIModule::F_416000(int a1, int a2, int a3)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x416090)
 int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
 {
@@ -2512,9 +2455,7 @@ int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x416100)
 int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
 {
@@ -2555,9 +2496,7 @@ int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416360 — slot +0x9C: move next to (x, y): clamp to the map, try the tile
 // under the point, then walk the 8 tiles 2 apart around it (a closer one is
 // skipped with the next step unless a4) until unit slot +0x1C0 accepts one;
@@ -2622,9 +2561,7 @@ int UnitAIModule::MoveNear_416360(float x, float y, float z, int a4, int a5)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // The first loop reads the id through a named field pointer `pa` (symbol id 7,
 // so its [pa] hash beats the strength-reduced offset): the original
 // [arr+off] SIB order (docs/matching.md, "SIB base/index order").
@@ -2707,9 +2644,7 @@ int UnitAIModule::Flee_416610(int a, int id)
     }
     return V_98(x, y, unit_04->world_z_40, 1);
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416AC0 — gate on a3 and a live order; fail early when the world lookup for
 // a1 misses. Arm 0x264, target a1 at the object's +0x38/+0x3C/+0x40, store
 // a2 into +0x48 range, and when the unit distance to the object differs from
@@ -2733,9 +2668,7 @@ int UnitAIModule::F_416AC0(int a1, float a2, int a3)
         V_90(target_34, r, 1);
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416B60 — gate on a3 and a live order; fail early when the world lookup for
 // a1 misses. Arm 0x259, target a1 at the object's +0x38/+0x3C/+0x40, store a1
 // into +0x4c and a2 into +0x48 range, return 1; 0 on a failed gate.
@@ -2753,9 +2686,7 @@ int UnitAIModule::F_416B60(int a1, float a2, int a3)
     range_48 = a2;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416BE0 — gate on a4 and a live order. Arm 0x259 and target no object (-1)
 // at (a1, a2, unit z); then clear +0x4c and store a3 into +0x48 range. Returns
 // 1; 0 on a failed gate.
@@ -2770,9 +2701,7 @@ int UnitAIModule::F_416BE0(float a1, float a2, float a3, int a4)
     range_48 = a3;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416C40 — gate on a4 and a live order; require unit V_178(a1,a4)==1, then
 // arm 0x26e and target a1 at (a2,a3,1.0f). Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x416C40)
@@ -2787,9 +2716,7 @@ int UnitAIModule::F_416C40(int a1, int a2, int a3, int a4)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416CB0 — gate on a3 and a live order; require unit slot +0x1A4(a1,a2,a3)==1,
 // then arm 0x26f and target -1 at (float a2, float a3, 1.0f). Returns 1; 0 on a
 // failed gate.
@@ -2805,8 +2732,8 @@ int UnitAIModule::F_416CB0(int a1, int a2, int a3)
     }
     return 0;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x416D20 / 0x416D50 — unit-AI (UnitAIModule) target snapshot/reset and set.
 MATCH_FUNC(0x416D20)
 void UnitAIModule::F_416D20()
@@ -2855,9 +2782,7 @@ void UnitAIModule::SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5
     ty_40 = a4;
     tz_44 = a5;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416DE0 — scan the +0x160 column-id array (count +0x164) for v; 1 when
 // found, 0 otherwise.
 MATCH_FUNC(0x416DE0)
@@ -2869,9 +2794,7 @@ int UnitAIModule::F_416DE0(int v)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416E20 — relation flags for (x, y) from the g_77227c[y][x] table; 0xF when
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
 // Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
@@ -2885,9 +2808,7 @@ unsigned char UnitAIModule::F_416E20(int a, int x, int y)
         return 0x80;
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x416E60 — re-arm the +0x138 timer with a random delay in [3p/4, 5p/4)
 // of the +0x13C period.
 MATCH_FUNC(0x416E60)
@@ -2895,9 +2816,7 @@ void UnitAIModule::ResetTimer_416E60()
 {
     timer_138 = rand_5FCA45() % (period_13c >> 1) + (period_13c * 3 >> 2);
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
 MATCH_FUNC(0x416E90)
 void UnitAIModule::F_416E90_416E90(unsigned int t)
@@ -2906,8 +2825,8 @@ void UnitAIModule::F_416E90_416E90(unsigned int t)
         t = 1000;
     field_188 = rand_5FCA45() % (t >> 1) + (t * 3 >> 2);
 }
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x416ED0)
 void __cdecl sub_416ED0()
 {
@@ -2944,9 +2863,7 @@ void UnitAIModule::F_416EE0_416EE0()
     field_144 = 0;
     field_148 = rand_5FCA45() % 1000 + 4000;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x417040 — collect up to `max` candidate target ids into ids[*count..]:
 // player 0 = the gaia list (row 0, type 10 only), else rows 4..2 filtered by
 // owner (-1 = any; row 3 also by V_50(type)), skipping ids already listed.
@@ -3000,9 +2917,7 @@ void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int m
         }
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Head home (+0x16C/+0x170) when away from it.
 // 0x417220 — scan the +0x18 order list (count +0x10) for a record whose
 // +0x04 type equals a1; 1 when found, 0 otherwise.
@@ -3015,9 +2930,7 @@ int UnitAIModule::HasOrderType_417220(int a1)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x417250)
 void UnitAIModule::CallForHelp_417250(int id)
@@ -3062,8 +2975,8 @@ void UnitAIModule::CallForHelp_417250(int id)
     }
 }
 #endif
-#pragma function(memset)
 
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 // 0x4174A0 — method_001: store the stance byte and the unit's x/y as the
 // +0x16C/+0x170 floats, then on stance 3 with either of the two town
@@ -3095,9 +3008,7 @@ int UnitAIModule::F_4174F0_4174F0()
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x417560 — slot +0xC4: return one of the five cached name strings by index
 // (0..3), or the shared default address for anything larger.
 MATCH_FUNC(0x417560)
@@ -3111,9 +3022,7 @@ char* UnitAIModule::Name_417560(int a1)
     default: return (char*)0x64d074;
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4175B0 — returns 1 only when flag_178 == 1, the +0xa0 entry count is 0
 // and field_30 is -1; 0 otherwise.
 MATCH_FUNC(0x4175B0)
@@ -3123,9 +3032,7 @@ int UnitAIModule::F_4175B0()
         return 1;
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4175E0)
 int UnitAIModule::F_4175E0_4175E0(int id)
 {
@@ -3145,9 +3052,7 @@ int UnitAIModule::F_4175E0_4175E0(int id)
         return 0;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x417690)
 int UnitAIModule::F_417690_417690(S413Ord* o, int idx)
 {
@@ -3266,9 +3171,7 @@ out:
     }
     return r == 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -3581,9 +3484,7 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
     }
     return 2;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x418880)
 int UnitAIModule::F_418880_418880(int a)
 {
@@ -3598,9 +3499,7 @@ int UnitAIModule::F_418880_418880(int a)
         return 6;
     return 5;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x418930)
 int UnitAIModule::Order_418930()
 {
@@ -3817,9 +3716,7 @@ int UnitAIModule::Order_418930()
         return 9;
     return 10;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x419120)
 int UnitAIModule::F_419120_419120()
 {
@@ -3836,9 +3733,7 @@ int UnitAIModule::F_419120_419120()
     }
     return 7;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x419190)
 void UnitAIModule::F_419190_419190()
 {
@@ -3853,9 +3748,7 @@ void UnitAIModule::F_419190_419190()
         }
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419200 — append (a, t) to the +0x19C pair list, doubling it (min 10)
 // when full; new slots past the old count are filled with (-1, 0).
 MATCH_FUNC(0x419200)
@@ -3886,9 +3779,7 @@ int UnitAIModule::AddEvent_419200(int a, int t)
     nevents_194++;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419310 — unpack an order record into the 0x419350 call.
 MATCH_FUNC(0x419310)
 void UnitAIModule::AddOrderRecord_419310(S413Ord* o, int a2)
@@ -3896,9 +3787,7 @@ void UnitAIModule::AddOrderRecord_419310(S413Ord* o, int a2)
     AddOrder_419350(o->f_0, o->type_4, o->id_c, o->f_10, o->x_14, o->y_18, o->z_1c,
              o->r_20, a2, o->f_8);
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419350 — add an order record (front when a9 and the list isn't empty,
 // shifting every record up one; else append), doubling the +0x18 vector
 // when it is full.
@@ -3962,18 +3851,14 @@ int UnitAIModule::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, floa
     norders_10++;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4195B0 — unpack a note record into the 0x4195E0 append.
 MATCH_FUNC(0x4195B0)
 int UnitAIModule::AddNoteRecord_4195B0(S413Note* n)
 {
     return AddNote_4195E0(n->caller_0, n->recip_4, n->type_8, n->p1_c, n->p2_10, n->p3_14);
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x4195E0 — grow/append the +0x24 S413Note vector: when count == capacity,
 // allocate cap*2 records, copy the live ones, free the old array and double the
 // capacity; then write the six distinct arguments into a record and count++.
@@ -4008,9 +3893,7 @@ int UnitAIModule::AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
     nnotes_1C++;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x419700)
 void UnitAIModule::F_419700_419700(unsigned long t)
 {
@@ -4027,9 +3910,7 @@ void UnitAIModule::F_419700_419700(unsigned long t)
     nnotes_1C = 0;
     t_130 = t;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x419790)
 RGE_Action_Object* UnitAIModule::Lookup_419790(int id)
 {
@@ -4044,9 +3925,7 @@ RGE_Action_Object* UnitAIModule::Lookup_419790(int id)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4197C0)
 void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
 {
@@ -4056,17 +3935,13 @@ void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
         unit_04->Log_16C(buf);
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x419810)
 bool UnitAIModule::HasPath_419810()
 {
     return path_180 != 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419820 — fetch the unit's current path list (+0x180, index into +0x184).
 MATCH_FUNC(0x419820)
 int UnitAIModule::CurrentPath_419820()
@@ -4074,9 +3949,7 @@ int UnitAIModule::CurrentPath_419820()
     path_180 = ((TPtList_4A6E60*)unit_04->CopyPath_48E5C0(&field_184));
     return path_180 != 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419850 — replay the stored path: every point as a waypoint (V_1EC),
 // then move to the last one (V_17C) and set the order (0x2C7 / 0x263).
 // WIP: the original recomputes n - 1 for each of the three GetAt(n - 1)
@@ -4105,9 +3978,7 @@ int UnitAIModule::ReplayPath_419850()
     field_140 = 0;
     return 1;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419960 — whether the path list carries any of the 0x61D804 flag bits.
 MATCH_FUNC(0x419960)
 int UnitAIModule::PathHasFlags_419960()
@@ -4116,9 +3987,7 @@ int UnitAIModule::PathHasFlags_419960()
         return 1;
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419980 — free the path list and clear its index.
 MATCH_FUNC(0x419980)
 void UnitAIModule::FreePath_419980()
@@ -4131,9 +4000,7 @@ void UnitAIModule::FreePath_419980()
     }
     field_184 = 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Remember an event about object `target` (max 8; when full the oldest record
 // from 0x419EE0 is recycled).
 MATCH_FUNC(0x4199C0)
@@ -4163,9 +4030,7 @@ bool UnitAIModule::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S41
     F_419E80_419E80(r);
     return true;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419B20 — back away from object id: skip when the unit can't move or id
 // is the unit itself / unknown / (unless f) beyond 0.9 * r; queue a 0x2BC
 // order (slot +0x10), sum the offsets to id and every tracked +0x9C object
@@ -4222,9 +4087,7 @@ int UnitAIModule::BackAway_419B20(int id, float r, int f)
     }
     return 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Append a record at the ring's tail.
 MATCH_FUNC(0x419E80)
 bool UnitAIModule::F_419E80_419E80(S4199Rec* r)
@@ -4236,9 +4099,7 @@ bool UnitAIModule::F_419E80_419E80(S4199Rec* r)
     nring_94++;
     return true;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Insert a record at the ring's head.
 MATCH_FUNC(0x419EB0)
 bool UnitAIModule::F_419EB0(S4199Rec* r)
@@ -4250,9 +4111,7 @@ bool UnitAIModule::F_419EB0(S4199Rec* r)
     nring_94++;
     return true;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // Unlink and return the head record (0 when the ring is empty).
 MATCH_FUNC(0x419EE0)
 S4199Rec* UnitAIModule::F_419EE0()
@@ -4267,9 +4126,7 @@ S4199Rec* UnitAIModule::F_419EE0()
     nring_94--;
     return p;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419F20 — clear the event ring: walk sentinel.prev_2c to the sentinel freeing
 // every node through its stored +0x2C link, then reset the head/tail links and count.
 MATCH_FUNC(0x419F20)
@@ -4286,9 +4143,7 @@ void UnitAIModule::ClearRing_419F20()
     ring_60.next_30 = sent;
     nring_94 = 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x419F60 — the +0x0C value of the first order record (+0x18, +0x10 count)
 // that has one and belongs to this unit; -1 when none.
 MATCH_FUNC(0x419F60)
@@ -4299,4 +4154,3 @@ int UnitAIModule::F_419F60()
             return orders_18[i].id_c;
     return -1;
 }
-#pragma function(memset)

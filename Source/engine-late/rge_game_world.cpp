@@ -1787,13 +1787,6 @@ public:
     void LoadTiles_47D8B0(int a1, int a2);
 };
 
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
-#undef PZ
-#undef COMMZ
-
 // The +0x6C store goes through a pointer local: that raises its scheduler
 // priority so it lands right after the +0x94 word store, ahead of the
 // `lea edi`/`xor eax` of the +0xD4 clear, as in the original.
@@ -2025,47 +2018,19 @@ void RGE_Game_World::InitSounds_5E30D0(char on)
             sounds_3c[i]->Stop_5200A0();
 }
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5E3100)
 void Tc5E3100::Other_5E3100(int v)
 {
     if (map_34 != 0)
         ((RGE_Map*)map_34)->SetByte_47C1F0(v);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5E3120)
 void Tc5E3120::Other_5E3120(int v)
 {
     if (map_34 != 0)
         ((RGE_Map*)map_34)->SetByte_47C200(v);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 // 0x5E3140 — slot +0x14: sounds from a text file ("%hd %hd" count / lines,
 // then "%hd" index + the 0x51FA70 sound per line).
@@ -2286,25 +2251,11 @@ void RGE_Game_World::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, shor
     map_34->LoadTerrainObjects_480AD0(a9);
 }
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5E3BE0)
 void RGE_Game_World::M_5E3BE0(int a, int b, int c, int d)
 {
     map_34->Make_008(a, b, c, d);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 // 0x5E3C00 — slot +0x00: init from a text file: seventeen names and three
 // shorts, then the text loaders (slots +0x04..+0x24), the map (+0x28) and
@@ -2476,25 +2427,11 @@ void RGE_Game_World::Load58_5E4320(int fd)
     tech_58 = (int)new TWorld58New(fd);
 }
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5E4380)
 void RGE_Game_World::LoadEntries_5E4380(int arg)
 {
     LoadEntries_5E3E70(arg);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 // 0x5E4390 — slot +0x58: the 0x25C4-byte sim object (0x43A380).
 MATCH_FUNC(0x5E4390)
@@ -2880,27 +2817,22 @@ fail:
 }
 #pragma function(memset, strcmp)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5160 — set the game speed (+0x24, stored as raw dword).
 MATCH_FUNC(0x5E5160)
 void RGE_Game_World::SetSpeed_5E5160(int v)
 {
     *(int*)&this->game_speed_24 = v;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5170 — slot +0x60: player 0 is GAIA (0x4AA600 over entry 0).
 MATCH_FUNC(0x5E5170)
 void RGE_Game_World::InitGaia_5E5170()
 {
     players_4c[0] = (RGE_Player*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x5E51F0)
 bool RGE_Game_World::InitGaia_5E51F0()
 {
@@ -2919,9 +2851,7 @@ void RGE_Game_World::InitPlayers_5E5200(TWorldScen* setup)
                                                                 setup->names[i - 1], setup->civs[i - 1], 1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E52C0 — slot +0xBC: give players 1..n their scenario colors (first
 // come first served, at most +0x294 of them), the rest the lowest free
 // color; player 0 (gaia) gets color 6. (Declaration order next/limit/n
@@ -2962,9 +2892,7 @@ void RGE_Game_World::AssignColors_5E52C0(TWorldScen* scen)
     free_5F90B0(done);
     players_4c[0]->SetTab_4ACB40(6);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E53F0 — give players 1..n the lowest free colors in turn; player 0
 // (gaia) gets color 6.
 MATCH_FUNC(0x5E53F0)
@@ -2983,9 +2911,7 @@ void RGE_Game_World::DefaultColors_5E53F0()
     free_5F90B0(used);
     players_4c[0]->SetTab_4ACB40(6);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5E5450)
@@ -3129,10 +3055,7 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5A00 — slot +0xEC: start a new world from a setup block: shut down,
 // seed the RNG (a2, or the sim's path seed when 0), size the map, create
 // the players, reset the clocks, then load the scenario (slot +0x80) or
@@ -3177,9 +3100,7 @@ char RGE_Game_World::Start_5E5A00(int a1, int a2)
     }
     return r;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5B30 — slot +0x6C: world init after load — assign colors (slot +0xBC),
 // slot +0x10C, map generation (+0x34 slot +0x2C), three player-update passes
 // with the current player cleared, logging the RNG state between steps.
@@ -3216,9 +3137,7 @@ char RGE_Game_World::Init_5E5B30(TWorldScen* scen)
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_player_update (rand=%d)", random_seed_90);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5C70 — tick one sound per call, round robin over +0x38 (+0x2C cursor).
 MATCH_FUNC(0x5E5C70)
 void RGE_Game_World::SyncA_5E5C70(unsigned now)
@@ -3228,9 +3147,7 @@ void RGE_Game_World::SyncA_5E5C70(unsigned now)
     sounds_3c[sound_cycle_2c]->Release_51FEB0(now);
     sound_cycle_2c++;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5CB0 — tick one sprite per call, round robin over +0x40 (+0x30 cursor).
 MATCH_FUNC(0x5E5CB0)
 void RGE_Game_World::SyncB_5E5CB0(unsigned now)
@@ -3241,9 +3158,7 @@ void RGE_Game_World::SyncB_5E5CB0(unsigned now)
         sprites_44[sprite_cycle_30]->Age_526810(now);
     sprite_cycle_30++;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E5CF0 — world update (vtable slot +0xD0). Scales +0x114 by the game
 // speed, polls the +0x68->+0x25C0 turn source (0x426740, stats slot 0x0E),
 // advances world time by the real/turn elapsed ms, runs the comm handler
@@ -3619,9 +3534,7 @@ char RGE_Game_World::Update_5E5CF0()
     }
     return game_state_29;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E6850 — slot +0xD4: timeout: save the game to the +0x120 name
 // (slot +0xF0) inside the game object's 0x41F730 bracket, then re-arm the
 // timer at 300 s.
@@ -3633,9 +3546,7 @@ void RGE_Game_World::Timeout_5E6850()
     timeout_188 = 300000;
     g_game_6645c4->Hook_41F730(0, 0);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E68A0 / 0x5E68C0 — is it player id's turn (+0xD0); player id's clock
 // (+0xD4[id]).
 MATCH_FUNC(0x5E68A0)
@@ -3643,35 +3554,19 @@ int RGE_Game_World::IsTurn_5E68A0(int v)
 {
     return turn_player_d0 == v;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E68C0)
 int RGE_Game_World::PlayerTime_5E68C0(int index)
 {
     return *(int*)((char*)this + 0xd4 + index * 4);
 }
-#pragma intrinsic(strcmp)
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x5E68D0)
 char RGE_Game_World::Get_5E68D0()
 {
     return this->game_state_29;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 #pragma function(strcmp)
 // 0x5E68E0 — settle the game state: any winner ends the game for everyone
@@ -3731,9 +3626,7 @@ char RGE_Game_World::CheckGameOver_5E68E0()
     }
     return game_state_29;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E6A70)
 void RGE_Game_World::Save_5E6A70(int fd, int a2)
 {
@@ -3816,9 +3709,7 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
         p->Save_4A7370(fd);
     SaveEffects_5EAE40(fd);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E6E50)
 char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
 {
@@ -3866,9 +3757,7 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
     srand_5FCA3B(rand_5FCA45());
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E7060)
 void RGE_Game_World::Save_5E7060(int fd)
 {
@@ -3921,9 +3810,7 @@ void RGE_Game_World::Save_5E7060(int fd)
     for (i = 0; i < entry_count_50; i++)
         entries_54[i]->Save_014(fd);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E7250 — slot +0xF4: create `name` and write the world through slot +0xF8.
 MATCH_FUNC(0x5E7250)
 void RGE_Game_World::Save_5E7250(char* name)
@@ -3934,9 +3821,7 @@ void RGE_Game_World::Save_5E7250(char* name)
         sub_4BE860(fd);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E7290)
 char RGE_Game_World::SaveFile_5E7290(char* name)
 {
@@ -3954,9 +3839,7 @@ char RGE_Game_World::SaveFile_5E7290(char* name)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // WIP: full size, frame and flow match; left: the two write loops load the
 // master type byte into cl where ours uses al (one byte each, 6 lines). Tried
 // t/m locals, char/int t, continue-style filters, permute (38 lines best).
@@ -4073,9 +3956,7 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
     for (i = 1; i < n; i++)
         players_4c[i]->LoadState_4AB560(fd);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E7710)
 char RGE_Game_World::Load_5E7710(int a1, int a2)
 {
@@ -4161,9 +4042,7 @@ char RGE_Game_World::Load_5E7710(int a1, int a2)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E7A00)
 char RGE_Game_World::Load_5E7A00(int a1)
 {
@@ -4220,9 +4099,7 @@ char RGE_Game_World::Load_5E7A00(int a1)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E7C20 — slot +0x74: type 0 adds base player `id` (0x4AA600 over the
 // civ entry).
 MATCH_FUNC(0x5E7C20)
@@ -4232,27 +4109,13 @@ void RGE_Game_World::AddPlayer_5E7C20(short id, char a2, char type, char civ, ch
         players_4c[id] = (RGE_Player*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
                                                             name, civ, 1);
 }
-#pragma intrinsic(strcmp)
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x5E7CB0)
 void RGE_Game_World::M_5E7CB0(int a1)
 {
     (*(T47D8B0 **)&this->map_34)->LoadTiles_47D8B0(a1, 0);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 #pragma function(strcmp)
 MATCH_FUNC(0x5E7CD0)
@@ -4329,9 +4192,7 @@ void RGE_Game_World::LoadPlayers_5E7CD0(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E7FA0 — slot +0x88: 0x5E7CD0 for a v1.02/1.03 saved game (clears
 // g_7726b8 first, version 1.03, objects need only a mapped player).
 MATCH_FUNC(0x5E7FA0)
@@ -4409,9 +4270,7 @@ void RGE_Game_World::LoadPlayers_5E7FA0(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E8290 — slot +0x8C: 0x5E7FA0 for a v1.04 saved game (skips a leading
 // raw block first).
 MATCH_FUNC(0x5E8290)
@@ -4500,9 +4359,7 @@ void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E85D0 — slot +0x90: v1.05 saved game, 0x5E88C0 without the second
 // per-player block (LoadA only, version 1.04).
 MATCH_FUNC(0x5E85D0)
@@ -4583,9 +4440,7 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E8C20 / 0x5E8F80 / 0x5E92E0 (slots +0x98..+0xA0) below are byte-identical
 // except the version float (1.07 / 1.08 / 1.11).
 MATCH_FUNC(0x5E88C0)
@@ -4674,9 +4529,7 @@ void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E8C20 — slot +0x98: 0x5E88C0 for a v1.07 saved game.
 MATCH_FUNC(0x5E8C20)
 void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
@@ -4764,9 +4617,7 @@ void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E8F80 — slot +0x9C: 0x5E88C0 for a v1.08 saved game.
 MATCH_FUNC(0x5E8F80)
 void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
@@ -4854,9 +4705,7 @@ void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E92E0 — slot +0xA0: 0x5E88C0 for a v1.11 saved game.
 MATCH_FUNC(0x5E92E0)
 void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
@@ -4944,9 +4793,7 @@ void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5E9640 — slot +0xA4: 0x5E88C0 for a v1.12 saved game, plus slot +0x64
 // before the close.
 MATCH_FUNC(0x5E9640)
@@ -5034,9 +4881,7 @@ void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E9990)
 void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
 {
@@ -5136,9 +4981,7 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5E9D50)
 void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
 {
@@ -5257,9 +5100,7 @@ void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
                 ((S4CGetBulk*)obj_6c)->Type_4CECF0(q), -1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when
 // +0x11C is -1, else the next one after +0x11C (wrapping).
 MATCH_FUNC(0x5EA1F0)
@@ -5287,9 +5128,7 @@ void RGE_Game_World::NextPlayer_5EA1F0(int id)
         k++;
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA290 — subtract a2 from the +0x118 ms counter, saturating at 0;
 // returns the old value when it saturates, else the new one.
 MATCH_FUNC(0x5EA290)
@@ -5304,9 +5143,7 @@ unsigned RGE_Game_World::SubMs_5EA290(unsigned a2)
     this->scaled_ms_118 = result;
     return result;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA2C0 — id of the first object of master type `type` on tile (x, y),
 // filtered by owner (flag: only `player`'s / only others'); *count gets the
 // tile's object count. -1 when none.
@@ -5335,9 +5172,7 @@ int RGE_Game_World::FindObj_5EA2C0(int player, int type, int x, int y, int* coun
     *count = 0;
     return -1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EA3A0)
 int RGE_Game_World::Get194_5EA3A0()
 {
@@ -5345,9 +5180,7 @@ int RGE_Game_World::Get194_5EA3A0()
         field_194 = g_game_6645c4->Get9BE_4219E0();
     return field_194;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA3D0 / 0x5EA3F0 — map flags +0x8ECD (all visible; true without a
 // map) and +0x8ECE (explored; false without a map).
 MATCH_FUNC(0x5EA3D0)
@@ -5358,9 +5191,7 @@ bool RGE_Game_World::AllVisible_5EA3D0()
         return true;
     return *(bool*)(p + 0x8ecd);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EA3F0)
 bool RGE_Game_World::Explored_5EA3F0()
 {
@@ -5369,18 +5200,14 @@ bool RGE_Game_World::Explored_5EA3F0()
         return false;
     return *(bool*)(p + 0x8ece);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EA410)
 int RGE_Game_World::M_5EA410(int unused)
 {
     (void)unused;
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA420 — object registered under `id` (+0xB8[-id] for negative ids,
 // +0xAC[id] otherwise), or 0 when out of range.
 MATCH_FUNC(0x5EA420)
@@ -5395,9 +5222,7 @@ RGE_Action_Object* RGE_Game_World::GetObject_5EA420(int id)
         return (RGE_Action_Object*)ids_ac[id];
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA470 — hand out the next free non-negative id (skipping used slots),
 // or the fixed id while +0x8C is set.
 MATCH_FUNC(0x5EA470)
@@ -5410,9 +5235,7 @@ int RGE_Game_World::NextId_5EA470()
     }
     return fixed_id_88;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA4D0 — hand out the next negative id (counting down), or the fixed id
 // while +0x8C is set (keeping the counter below it).
 MATCH_FUNC(0x5EA4D0)
@@ -5425,9 +5248,7 @@ int RGE_Game_World::NextNegId_5EA4D0()
     }
     return next_neg_id_84--;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EA510)
 int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
 {
@@ -5484,9 +5305,7 @@ int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
     return 0;
 #endif
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8
 // (count +0xC0), others +0xAC (count +0xB4). Returns 1 when in range.
 MATCH_FUNC(0x5EA6E0)
@@ -5505,9 +5324,7 @@ int RGE_Game_World::ClearId_5EA6E0(int id)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA740 — tell the 0x66FA50 manager about the map size.
 MATCH_FUNC(0x5EA740)
 int RGE_Game_World::MapNotify_5EA740()
@@ -5518,9 +5335,7 @@ int RGE_Game_World::MapNotify_5EA740()
     g_66FA50.Init_4A8320(map->width, map->height, map, this);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
 // 0 for any other list id.
 MATCH_FUNC(0x5EA770)
@@ -5538,9 +5353,7 @@ char RGE_Game_World::PushList_5EA770(unsigned char which, int v)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EA880 — pop the head value of list 10/20/25/30/40/50/60 (+0xF8..+0x110);
 // cases in body-address order (25 last).
 MATCH_FUNC(0x5EA880)
@@ -5581,10 +5394,8 @@ int RGE_Game_World::PopList_5EA880(int which)
     }
     return v;
 }
-#pragma intrinsic(strcmp)
 
 #define PL(i) ((RGE_Player*)players_4c[i])
-#pragma function(strcmp)
 MATCH_FUNC(0x5EA9D0)
 void RGE_Game_World::UpdateAllies_5EA9D0()
 {
@@ -5641,10 +5452,7 @@ void RGE_Game_World::UpdateAllies_5EA9D0()
     if (o)
         o->Refresh_20(2);
 }
-#undef PL
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EACB0 — the path with this id in the +0x19C ring, or 0.
 MATCH_FUNC(0x5EACB0)
 TWorldPath* RGE_Game_World::FindPath_5EACB0(int id)
@@ -5656,9 +5464,7 @@ TWorldPath* RGE_Game_World::FindPath_5EACB0(int id)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EACE0 — append a new path (id +0x1D4) to the ring at +0x19C.
 MATCH_FUNC(0x5EACE0)
 TWorldPath* RGE_Game_World::AddPath_5EACE0()
@@ -5675,9 +5481,7 @@ TWorldPath* RGE_Game_World::AddPath_5EACE0()
     p->time_1c = world_time_10;
     return p;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EAD90)
 int RGE_Game_World::RemovePath_5EAD90(TWorldPath* p)
 {
@@ -5689,9 +5493,7 @@ int RGE_Game_World::RemovePath_5EAD90(TWorldPath* p)
     delete p;
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EADE0)
 void RGE_Game_World::ClearPaths_5EADE0()
 {
@@ -5707,9 +5509,7 @@ void RGE_Game_World::ClearPaths_5EADE0()
     path_count_1d0 = 0;
     next_path_id_1d4 = 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EAE40 — save the effect count / next id, then each effect (slot +0xA0).
 MATCH_FUNC(0x5EAE40)
 void RGE_Game_World::SaveEffects_5EAE40(int fd)
@@ -5719,9 +5519,7 @@ void RGE_Game_World::SaveEffects_5EAE40(int fd)
     for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc)
         e->Save_0a0(fd);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EAEA0 — from data version 9.64: load the effect count / next id, then
 // that many new effects (0x5EB120, slot +0xA4).
 MATCH_FUNC(0x5EAEA0)
@@ -5737,9 +5535,7 @@ void RGE_Game_World::LoadEffects_5EAEA0(int fd)
         }
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EAF10)
 void RGE_Game_World::ClearEffects_5EAF10()
 {
@@ -5754,9 +5550,7 @@ void RGE_Game_World::ClearEffects_5EAF10()
     effect_count_1dc = 0;
     field_1e0 = 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EAF70)
 void RGE_Game_World::UpdateViews_5EAF70()
 {
@@ -5784,9 +5578,7 @@ void RGE_Game_World::UpdateViews_5EAF70()
         }
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EB0F0)
 T5E5CF0Effect* RGE_Game_World::FindEffect_5EB0F0(int id)
 {
@@ -5797,9 +5589,7 @@ T5E5CF0Effect* RGE_Game_World::FindEffect_5EB0F0(int id)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EB120 — allocate an effect (0x46A700) at the tail of the +0x1D8 list;
 // with assign == 1 give it the next id (0x46AE40) and count it.
 MATCH_FUNC(0x5EB120)
@@ -5819,9 +5609,7 @@ T5E5CF0Effect* RGE_Game_World::NewEffect_5EB120(int assign)
     }
     return e;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EB210 — unlink and delete the effect with this id; 1 when found.
 MATCH_FUNC(0x5EB210)
 int RGE_Game_World::DeleteEffect_5EB210(int id)
@@ -5837,9 +5625,7 @@ int RGE_Game_World::DeleteEffect_5EB210(int id)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x5EB290 — the group (+0x78) shared by every existing object in ids[n];
 // -1 when one has none or they differ.
 MATCH_FUNC(0x5EB290)
@@ -5861,9 +5647,7 @@ int RGE_Game_World::CommonGroup_5EB290(int* ids, int n)
     }
     return g;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x5EB2F0)
 float RGE_Game_World::DeltaSec_5EB2F0()
 {
@@ -5871,4 +5655,3 @@ float RGE_Game_World::DeltaSec_5EB2F0()
         return delta_sec_a8;
     return g_64d4bc;
 }
-#pragma intrinsic(strcmp)

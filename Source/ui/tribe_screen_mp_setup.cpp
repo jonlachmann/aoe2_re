@@ -727,8 +727,6 @@ public:
 // copies (31), gotos into the -1 block (22..31) tried.
 static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_90; }
 
-#undef REC
-
 #ifndef MATCHED_NATIVE
 // wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
 // (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
@@ -2256,8 +2254,8 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
         g_comm_handler_664520->ResetSaveChecksum_4266D0();
     return 1;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x4F8D70)
 void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
 {
@@ -3919,9 +3917,7 @@ void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
     FillOptions_4FD4A0();
     UpdateSummary_4FB500();
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4FE070)
 void TRIBE_Screen_MP_Setup::UpdateResetButton_4FE070()
 {
@@ -3952,11 +3948,7 @@ ok:
     }
     reset_btn_d30->SetActive_14(0);
 }
-#pragma function(strcpy)
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma intrinsic(memset)
 #pragma function(strcpy)
 // 0x4FE3B0 — show/hide and enable the setup controls for the current
 // multiplayer role (a1 = force read-only).
@@ -4160,11 +4152,7 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
     }
     ReadSettings_4FF020();
 }
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma intrinsic(memset)
-#pragma function(strcpy)
 // 0x4FED00 — copy the option drop-downs/check boxes into the game settings
 // (map type, scenario name, map/size/style, ages, resources, population,
 // victory, cheats, path finding, speed, lock teams, ...), then the settings
@@ -4251,10 +4239,8 @@ void TRIBE_Screen_MP_Setup::StoreSettings_4FED00()
     g_game_6645c4->slot_019();
     settings_dirty_d88 = 0;
 }
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma intrinsic(memset)
+#pragma intrinsic(strcpy)
 // 0x4FF020 - read the game-settings block from the comm object (+0x15F0)
 // and apply each present value to its control. The defaults come from the
 // same inline as 0x4FE070 (Init4FE070): its inlined symbols shift the C2 temp
@@ -4555,4 +4541,3 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
         }
     }
 }
-#pragma function(memset)

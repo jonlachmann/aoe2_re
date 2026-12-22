@@ -105,7 +105,6 @@ public:
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-
 #include <string.h>
 
 // 0x4AF760 — build two 0x100-byte strings through 0x4A2140 for a2/a3, then hand
@@ -142,7 +141,6 @@ public:
 
 // 0x4B2C40 — tail-call forwarder to 0x4AF270.
 extern void sub_4AF270();
-
 
 MATCH_FUNC(0x4B2C00)
 C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)

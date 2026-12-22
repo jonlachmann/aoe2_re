@@ -15,7 +15,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 typedef int (__cdecl *Sprintf3_629B74)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 
-
 // 0x56DEA0 — vtable-0x629B74 constructor: base 0x411980 (a1, a2), then the
 // AI module defaults: owning AI 0 / level -1, the four -1 ids and two -1
 // amounts, zero change counter, the three empty 0x10-byte strategic-number
@@ -504,8 +503,6 @@ extern List55FA40 g_751a18;
 
 #include "sim/C_vt629C5C.hpp"
 
-#undef MAP_5633D0
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x56DEA0)
 C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
@@ -809,7 +806,6 @@ int TribeStrategyAIModule::SetNames_56F350(char* name, int setFile, char* file)
 
 // 0x56F3B0 — parse the .per script into the rule context; on failure free
 // the context and flag it. 1 unless the parse failed.
-#pragma intrinsic(strcmp)
 MATCH_FUNC(0x56F3B0)
 int TribeStrategyAIModule::Load_56F3B0()
 {
@@ -824,7 +820,6 @@ int TribeStrategyAIModule::Load_56F3B0()
     }
     return 1;
 }
-#pragma function(strcmp)
 
 #pragma function(strcmp)
 // 0x56F470 — rebuild the strategic-number lists: the fixed set to check, then
@@ -881,9 +876,8 @@ void TribeStrategyAIModule::Refresh_56F470(int arg)
         }
     }
 }
-#pragma intrinsic(strcmp)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+#pragma intrinsic(strcmp)
 #pragma function(strcpy)
 // 0x56F940 — List55FA40: element i, growing the storage to fit it.
 MATCH_FUNC(0x56F940)
@@ -893,5 +887,3 @@ int* List55FA40::At_56F940(int i)
         Grow(i + 1);
     return &data[i];
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)

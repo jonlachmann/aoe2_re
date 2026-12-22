@@ -74,9 +74,6 @@ LOADCLS(406230, 0x44)   // type 0x15
 // keeps the value in eax (mov/test/setne, no xor eax).
 #include "app/S4060A0.hpp"
 
-
-#undef LOADCLS
-
 MATCH_FUNC(0x405790)
 C_cluster_405790* C_cluster_405790::Init_405790(int v)
 {
@@ -236,7 +233,6 @@ TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3,
     return 0;
 #endif
 }
-#undef G
 
 MATCH_FUNC(0x405E60)
 char RGE_Action_List::M_405E60()

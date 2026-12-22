@@ -7,7 +7,6 @@
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
-
 // 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
 // Release the old objects (4B83D0); a ".slp" name loads "%s", any other
 // "%s.shp", as a 0x1C shape (51E7F0); with no name the id alone is tried.
@@ -283,7 +282,6 @@ public:
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
-
 
 #define APP6251 ((T6251App*)g_game_6645c4)
 #define REG6251 g_registry_66451C
@@ -564,17 +562,6 @@ struct Alias_4F1F50
 
 #include "ui/T4A22A0.hpp"
 
-#undef APP
-#undef SCREENS
-#undef APP6251
-#undef REG6251
-#undef APP340
-#undef CTL340
-#undef REG340
-#undef APP480
-#undef NET480
-#undef AL4F1F50
-
 // 0x4B7F20 — panel-picture reset constructor: run the base 0x4A0270 init and
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
 // 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.
@@ -629,25 +616,6 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 #endif
 }
 
-#define APP ((T4EFD70App*)g_game_6645c4)
-#define SCREENS (&g_panel_system_66ea48)
-#define APP6251 ((T6251App*)g_game_6645c4)
-#define REG6251 g_registry_66451C
-#ifndef MATCHED_NATIVE
-#define APP340 ((T4EE340App*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define CTL340(p) ((T4EE340Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define REG340 g_registry_66451C
-#endif
-#ifndef MATCHED_NATIVE
-#define APP480 ((T4F0480App*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define NET480 ((T4F0480Net*)g_comm_handler_664520)
-#endif
 MATCH_FUNC(0x4B8040)
 int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
                        char* a7, int a8, int a9, int a10)
@@ -687,18 +655,9 @@ int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
     ((TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
     return 1;
 }
-#pragma function(strlen)
-#pragma function(strcpy)
-#undef APP
-#undef SCREENS
-#undef APP6251
-#undef REG6251
-#undef APP340
-#undef CTL340
-#undef REG340
-#undef APP480
-#undef NET480
 
+#pragma function(strcpy)
+#pragma function(strlen)
 // 0x4B8160 — release the old picture and adopt the external shape a1 with
 // resource id a2 (owned-gate +0x208 clear), then redraw.
 MATCH_FUNC(0x4B8160)

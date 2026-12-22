@@ -157,8 +157,8 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     }
     return this;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x4734B0)
 C_vt620BF8* C_vt620BF8::D_4734B0(int flags)
 {
@@ -179,17 +179,16 @@ void C_vt620BF8::Dtor_4734D0()
         free_5F90B0(row_ptrs_18);
 }
 
-// 0x473500 — fill the whole width*count buffer with the low byte of value.
 #pragma intrinsic(memset)
+// 0x473500 — fill the whole width*count buffer with the low byte of value.
 MATCH_FUNC(0x473500)
 int C_vt620BF8::Fill_473500(int value)
 {
     memset(buffer_14, value & 0xff, rows_8 * row_width_4);
     return 1;
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x473540 — save: the four header ints, the +0x24 ceiling, then every cell.
 MATCH_FUNC(0x473540)
 void C_vt620BF8::Save_473540(int fd)
@@ -397,9 +396,7 @@ int C_vt620BF8::Max_473AB0()
     return best;
 }
 
-#pragma function(memcpy)
 #pragma function(strlen)
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x473AE0)
 int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
 {
@@ -447,12 +444,8 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
     SetLastError(0);
     return p - a3;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)
 
 #pragma function(memcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x473BF0)
 void sub_473BF0()
 {
@@ -462,5 +455,3 @@ void sub_473BF0()
         g_66db6c = 0;
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)

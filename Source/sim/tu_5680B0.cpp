@@ -9,7 +9,6 @@
 #include "crt/win32_imports.hpp"
 #include "sim/C_global_751A28.hpp"
 
-
 // 0x5680B0 — append a candidate for object o (AI record `rec`): its id, the
 // class flags (+0x0C wonders/0x27, +0x08 not a dock/fishing type), its
 // distance to pos (+0x18), the summed threat ratio of the n ids (+0x10:
@@ -1046,9 +1045,8 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         j++;
     }
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x568C30 — append a record, growing to 10 / doubling when full.
 MATCH_FUNC(0x568C30)
 int C_global_751A28::Add_568C30(int a, int b, int c, int d)
@@ -1088,7 +1086,6 @@ int C_global_751A28::Grow_568CF0(int n)
     return 0;
 }
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 #pragma intrinsic(memset)
 #pragma function(strcpy)
 // 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
@@ -1322,12 +1319,8 @@ fail:
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
+#pragma function(memset)
 // 0x569BC0 — reset a 0x34-byte AI record: ids -1, bounds FLT_MAX, counters 0.
 // local view kept: a separate 0x34-byte record, not the cluster object (owner class unknown)
 MATCH_FUNC(0x569BC0)
@@ -1346,14 +1339,10 @@ void S569BC0::Reset_569BC0()
     f24 = 0;
     f20 = 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
+#pragma intrinsic(memset)
 // 0x569C00 — reset a map-sized influence record: three (FLT_MAX, -1) pairs,
 // the 0x3400-entry table and two counters.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x569C00)
 void S569C00::Reset_569C00()
 {
@@ -1367,13 +1356,8 @@ void S569C00::Reset_569C00()
     fd018 = 0;
     fe020 = 0;
 }
-#pragma function(memset)
-#undef MAP_5633D0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
+#pragma function(memset)
 MATCH_FUNC(0x569C40)
 void Free_569C40()
 {
@@ -1385,22 +1369,14 @@ void Free_569C40()
     g_751a18.limit = 0;
     g_751a18.cap = 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x569C70 — empty static helper of this TU (bare ret, no code/data refs;
 // follows the 0x569C40 static-table cleanup).
 MATCH_FUNC(0x569C70)
 void M_569C70()
 {
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x569C80)
 int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
 {
@@ -1443,11 +1419,7 @@ int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec5
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x569DD0)
 void C_cluster_55FA40::Track_569DD0(int id, int targetId)
 {
@@ -1482,11 +1454,7 @@ void C_cluster_55FA40::Track_569DD0(int id, int targetId)
     ((Node569DD0*)&this->tracks_2094)->prev_30 = n;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x569F40 — the nearest listed (+0x338) class-0x68 object to (x, y) whose
 // hit points (+0x30) exceed a fifth of its type's maximum (+0x2A); -1 if none.
 MATCH_FUNC(0x569F40)
@@ -1510,11 +1478,7 @@ int C_cluster_55FA40::Nearest_569F40(float x, float y)
     return -1;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x56A0A0)
 int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
 {
@@ -1556,11 +1520,7 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
     return -1;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x56A3B0 — rebuild the three candidate lists from the record table (only
 // while the player still has its 0x6D unit) and push the next refresh 15 s out.
 MATCH_FUNC(0x56A3B0)
@@ -1581,11 +1541,7 @@ void C_cluster_55FA40::Refresh_56A3B0()
     }
     next_2090 += 15000;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // Filter a candidate object (within attr 0x4a range of the 0x6d unit) into one
 // of the three id lists.
 MATCH_FUNC(0x56A470)
@@ -1613,11 +1569,7 @@ void C_cluster_55FA40::FilterCandidate_56A470(Obj55FA40* o)
     else
         list_2080.AddInline(o->id_4);
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x56A720)
 char C_cluster_55FA40::Crowded_56A720(int id)
 {
@@ -1637,5 +1589,3 @@ char C_cluster_55FA40::Crowded_56A720(int id)
     }
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)

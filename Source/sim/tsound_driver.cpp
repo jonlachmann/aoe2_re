@@ -62,8 +62,6 @@ struct TWaveFmt {
 // control and the current value. On success keep the HMIXER in +0x128, set
 // the +0x124 gate and store the value as a -10000..0 attenuation in +0x18 and
 // +0x1C, returning 1; otherwise close the device and try the next one.
-#ifndef MATCHED_NATIVE
-#endif
 
 // ---- from Source/sim/C_cluster_520CE0.cpp
 #include "C_cluster_520CE0.hpp"
@@ -274,7 +272,6 @@ struct TWavHdr520 {
 struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
-
 MATCH_FUNC(0x5200F0)
 TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)
 {
@@ -401,9 +398,7 @@ int TSoundMixer::Hook_520170(int a1, int a2)
     return flag_04;
 #endif
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x520370 — close the mixer, then stop/release the primary buffer and the
 // IDirectSound when the ready flag is set.
 MATCH_FUNC(0x520370)
@@ -426,9 +421,7 @@ void TSoundMixer::Shutdown_520370()
         flag_04 = 0;
     }
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x5203C0 — guarded string copy into +0x20 (C_cluster_520170 view).
 MATCH_FUNC(0x5203C0)
 void C_cluster_520170::SetName_5203C0(char* src)
@@ -438,9 +431,7 @@ void C_cluster_520170::SetName_5203C0(char* src)
     else
         field_20 = 0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x520400 — the +0x04 "sound available" flag (the app tests it after the
 // 0x5200F0 ctor, caller 0x41E0E4).
 MATCH_FUNC(0x520400)
@@ -448,9 +439,7 @@ int TSoundMixer::Get_520400()
 {
     return this->flag_04;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520410)
 void S520410::M_520410(int a1, int a2)
 {
@@ -465,9 +454,7 @@ void S520410::M_520410(int a1, int a2)
     field_298 = scaled;
     field_14 = g_61C3D4(field_128, (&this->field_280), 0);
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x520470 — queue a sound (and its byte arg) unless the queue is full or
 // sound is unavailable.
 MATCH_FUNC(0x520470)
@@ -481,39 +468,7 @@ int TSoundMixer::QueueSound_520470(C_cluster_520720* s, int a)
     }
     return 0;
 }
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x5204C0 — walk the +0x79C count, +0x29C pointer table and +0x69C byte
 // table on the object pointed to by g_game_6645c4+0x80, dispatching each entry.
 // Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
@@ -525,22 +480,13 @@ void TSound_Driver::M_5204C0()
         ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Play_520A80(
             *((char*)this + i + 0x69c));
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520500)
 void TSoundMixer::Set_520500()
 {
     this->field_79C = 0x0;
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520510)
 int TSoundMixer::M_520510()
 {
@@ -591,9 +537,7 @@ int TSoundMixer::M_520510()
     return 0;
 #endif
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 // 0x5206D0 — restore the saved +0x18 volume (0x520410), close the HMIXER and
 // clear the +0x124 gate.
 MATCH_FUNC(0x5206D0)
@@ -616,8 +560,8 @@ void TSoundMixer::MixerClose_5206D0()
     }
 #endif
 }
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x520720)
 C_cluster_520720* C_cluster_520720::M_520720(int a1, int a2, int a3)
 {
@@ -663,7 +607,6 @@ void C_cluster_520720::Destroy_520770()
     }
 }
 
-#pragma intrinsic(memcpy)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 4 instructions differ (was 37; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
 // logic-check 2026-12-16: calls 13/15 = codegen: the original's fail path (vcall +8) jumps back into the shared cleanup (+0 store, two 0x5F90B0 frees); ours keeps its own copy of the two free calls
@@ -760,7 +703,6 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
     return 0;
 #endif
 }
-#pragma intrinsic(memcpy)
 
 // 0x520A40 — release the buffer of the root shared sound.
 MATCH_FUNC(0x520A40)
@@ -900,7 +842,6 @@ TSound_Driver* TSound_Driver::Init_520CC0(int a1, int a2)
     Reset_520D20();
     return this;
 }
-#pragma function(memset)
 
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_520CE0 ;
@@ -908,7 +849,6 @@ TSound_Driver* TSound_Driver::Init_520CC0(int a1, int a2)
 #ifndef MATCHED_NATIVE
 #define TRACE_NOP_520CE0 __asm nop
 #endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520CE0)
 void TSound_Driver::Teardown_520CE0()
 {
@@ -921,40 +861,7 @@ void TSound_Driver::Teardown_520CE0()
     if (next_id_59c)
         TRACE_NOP_520CE0
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x520D20 — full reset: zero the five +0x84/+0x188/+0x28C/+0x390/+0x494
 // 0x104-byte blocks, the +0x10 0x60-byte block and the +0x70..+0x80 scalars
 // (setting +0x78 to 6), then clear the +0x598..+0x5BC counters and the key.
@@ -985,21 +892,7 @@ void TSound_Driver::Reset_520D20()
     field_5b8 = 0;
     disabled_0 = 0;
 }
-#pragma function(memset)
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520DD0)
 void TSound_Driver::CopyName_520DD0(char* a1)
 {
@@ -1009,16 +902,7 @@ void TSound_Driver::CopyName_520DD0(char* a1)
     if (a1)
         strcpy(name_84, a1);
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520E10)
 void TSound_Driver::CopyName_520E10(char* a1)
 {
@@ -1028,16 +912,7 @@ void TSound_Driver::CopyName_520E10(char* a1)
     if (a1)
         strcpy(name_188, a1);
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520E50)
 void TSound_Driver::CopyName_520E50(char* a1)
 {
@@ -1047,16 +922,7 @@ void TSound_Driver::CopyName_520E50(char* a1)
     if (a1)
         strcpy(name_28c, a1);
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520E90)
 void TSound_Driver::CopyName_520E90(char* a1)
 {
@@ -1066,16 +932,7 @@ void TSound_Driver::CopyName_520E90(char* a1)
     if (a1)
         strcpy(name_390, a1);
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520ED0)
 void TSound_Driver::CopyName_520ED0(char* a1)
 {
@@ -1085,16 +942,7 @@ void TSound_Driver::CopyName_520ED0(char* a1)
     if (a1)
         strcpy(name_494, a1);
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x520F10 — stop everything: free the +0x7C list, release each +0x598 entry,
 // then clear the counters.
 MATCH_FUNC(0x520F10)
@@ -1109,16 +957,7 @@ void TSound_Driver::StopAll_520F10()
     entry_count_598 = 0;
     field_5a8 = 0;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520F50)
 void TSound_Driver::SetInt_520F50(int v)
 {
@@ -1127,31 +966,13 @@ void TSound_Driver::SetInt_520F50(int v)
 #endif
     dsound_70 = v;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520F60)
 int TSound_Driver::NextId_520F60()
 {
     return next_id_59c++;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x520F70)
 int TSound_Driver::Seek_520F70(int id, int v)
 {
@@ -1165,16 +986,7 @@ int TSound_Driver::Seek_520F70(int id, int v)
     lseek_5FDFB5(rec->fh_214, v, 0);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x520FB0 — list the playing sounds: for each +0x7C record whose buffer
 // reports playing/looping, copy its name into names (0x104 stride) and its
 // streamed position into pos; stops after max entries. Returns the count.
@@ -1208,16 +1020,7 @@ int TSound_Driver::ListPlaying_520FB0(int max, char* names, int* pos)
     }
     return count;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x521090)
 int TSound_Driver::LoadEx_521090(int a1, int a2, int a3, int a4)
 {
@@ -1230,16 +1033,7 @@ int TSound_Driver::LoadEx_521090(int a1, int a2, int a3, int a4)
         field_5b0++;
     return r;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x5210D0 — load a sound: unless a3, probe "<+0x84><name>" and remember
 // whether it is missing; append a new {prev,next,rec} node to the +0x7C list
 // with a zeroed 0x2E4 record, build its path (missing: "<+0x494>game\<+0x84>
@@ -1376,16 +1170,7 @@ have:
         }
     }
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521470 — release one key. Gate on +0x00; remember the Find_5219B0 hit in a
 // register across Find_5219E0. A +0x7C hit releases through 0x521AC0 and
 // decrements +0x5A4; on that miss the remembered +0x80 hit releases through
@@ -1418,16 +1203,7 @@ int TSound_Driver::Release_521470(int a1)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5214E0)
 void TSound_Driver::M_5214E0()
 {
@@ -1437,40 +1213,7 @@ void TSound_Driver::M_5214E0()
         this->ResetList_522C30();
     }
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521500 — sweep the +0x598 entries through Find_5219E0; for each hit,
 // either hand it to 0x521BE0 when 0x5217F0 accepts the +0x00 key, or, when the
 // +0x04 bit 1 and +0x210 byte are set, decrement +0x5B0 and pass the key to
@@ -1498,44 +1241,7 @@ void TSound_Driver::Hook_521500()
         }
     }
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521580 — sweep the +0x598 entries through Find_5219B0; for each entry with
 // a non-zero +0x2C byte and +0x08 bit 1, when 0x5217F0 rejects the +0x00 key,
 // decrement +0x5B0 and pass the key to 0x521470.
@@ -1558,43 +1264,8 @@ void TSound_Driver::Hook_521580()
         }
     }
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
+#pragma function(memset)
 // 0x5215F0 — one-argument activation of a found entry. Gate on +0x00; resolve
 // Find_5219B0 then Find_5219E0; the first hit (t) drives its +0x4C subobject's
 // +0x24 flags probe, and on bit 0 clear it runs the +0x3C/+0x34/+0x30
@@ -1653,42 +1324,7 @@ int TSound_Driver::Play_5215F0(int a1)
 success:
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
 // 0x521720 — stop one key: gate on +0x00; a +0x7C hit stops its +0x258
 // buffer, otherwise a +0x80 hit stops its +0x4C buffer. 1 when stopped.
 MATCH_FUNC(0x521720)
@@ -1713,42 +1349,7 @@ int TSound_Driver::Stop_521720(int a1)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
 #pragma intrinsic(memset)
 // 0x521780 — two-argument lookup: gate on +0x00, find through
 // Find_5219B0/Find_5219E0, then report success of the +0x258 object's +0x3C
@@ -1787,44 +1388,7 @@ int TSound_Driver::SetVolume_521780(int a1, int a2)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5217F0)
 int TSound_Driver::IsPlaying_5217F0(int a1)
 {
@@ -1847,20 +1411,7 @@ int TSound_Driver::IsPlaying_5217F0(int a1)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521870 — free the +0x7C sound list: close each record's file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521870)
@@ -1897,16 +1448,7 @@ void TSound_Driver::FreeSounds_521870()
         sounds_7c = 0;
     }
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521970 — for each of the field_598 entries, look it up on the +0x80 chain
 // and hand its id to 0x521A10.
 MATCH_FUNC(0x521970)
@@ -1919,16 +1461,7 @@ void TSound_Driver::ReleaseAll_521970()
             FreeBuffer_521A10(*e);
     }
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5219B0)
 int TSound_Driver::Find_5219B0(int a2)
 {
@@ -1940,16 +1473,7 @@ int TSound_Driver::Find_5219B0(int a2)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5219E0)
 int TSound_Driver::Find_5219E0(int a2)
 {
@@ -1961,16 +1485,7 @@ int TSound_Driver::Find_5219E0(int a2)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521A10 — unlink the +0x80 entry with this id: stop and release its
 // buffer, then free record and node. 0 when not found.
 MATCH_FUNC(0x521A10)
@@ -2008,16 +1523,7 @@ found:
     free_5F90B0(n);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#pragma intrinsic(memset)
 // 0x521AC0 — unlink the +0x7C sound with this id: close its file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521AC0)
@@ -2067,22 +1573,13 @@ found:
     free_5F90B0(n);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_521BE0
 #endif
 #ifndef MATCHED_NATIVE
 #define TRACE_NOP_521BE0 __asm nop
 #endif
-#pragma intrinsic(memset)
 // 0x521BE0 — streaming poll for rec: read the play cursor; when it crossed
 // into the other half, refill the half just played (0x521DC0 / 0x521F30) or,
 // once the data end was reached in that half and passed, stop and rewind
@@ -2157,35 +1654,7 @@ int TSound_Driver::StreamPoll_521BE0(int a1)
     rec->field_23c = play;
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x521DC0 — refill streaming half 0 (+0x280/+0x288) of rec's buffer: lock
 // it, pre-fill silence (0x522190), then unless the lock came up short or the
 // data already ended, decode mp3 frames (0x5221D0) or read the next wav data;
@@ -2243,37 +1712,7 @@ int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
     rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x521F30 — the same refill for streaming half 1 (+0x28C/+0x294).
 // Same source shape as 0x521DC0.
 MATCH_FUNC(0x521F30)
@@ -2326,37 +1765,7 @@ int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
     rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x5220B0 — rewind rec (not for flag-1 records): seek the file back to the
 // data start (mp3: to 0, reset the decoder and clear its work buffers),
 // then clear the streamed count and end flag.
@@ -2385,37 +1794,7 @@ int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
     rec->eof_22c = 0;
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x522190 — fill n bytes at p with silence for rec's format (0x80 for
 // 8-bit samples, else 0).
 MATCH_FUNC(0x522190)
@@ -2429,23 +1808,12 @@ int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
         memset(p, 0, n);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
 #ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
+#define TRACE_INT3_5221D0 ;
 #endif
 #ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
+#define TRACE_INT3_5221D0 __asm int 3
 #endif
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_5221D0
@@ -2453,13 +1821,6 @@ int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
 #ifndef MATCHED_NATIVE
 #define TRACE_NOP_5221D0 __asm nop
 #endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x5221D0 — decode mp3 frames into a locked buffer half: until +0x2DC
 // frames are done, read the next 0x1000 file bytes (0x522370) into the
 // decoder and decode frames (0x5223C0) into p while it reports ok/need-more
@@ -2509,37 +1870,7 @@ int TSound_Driver::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, i
     }
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x522370 — read the next 0x1000 bytes of rec's file into +0x2CC, adding
 // them to +0x21C; at end of file run 0x5FFF63 on the handle. Bytes read.
 MATCH_FUNC(0x522370)
@@ -2554,74 +1885,14 @@ int TSound_Driver::ReadChunk_522370(T5210D0Rec* rec)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x5223C0 — decode the next frame of rec's mp3 into buf.
 MATCH_FUNC(0x5223C0)
 int TSound_Driver::DecodeFrame_5223C0(T5210D0Rec* rec, void* buf)
 {
     return sub_5EF7A0(rec->dec_29c, buf);
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x5223E0 — open a wav record: _open the path into +0x214 and read the
 // 0x2C-byte RIFF header (an open failure falls through with the header
 // unread: original bug), require "RIFF" and PCM, skip a "fact" chunk before
@@ -2689,37 +1960,7 @@ fail:
     close_5FDA2B(rec->fh_214);
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#pragma intrinsic(memset)
 // 0x522640 — prime an mp3 record: open the decoder on +0x29C, read its info
 // block, seek and probe it, feed the first 0x1000 file bytes and decode one
 // frame; derive the WAVEFORMATEX (16-bit-style from the stream info), size
@@ -2800,43 +2041,13 @@ int TSound_Driver::PrimeMp3_522640(T5210D0Rec* rec)
     sub_5F0190(rec->dec_29c);
     return 1;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_522920
 #endif
 #ifndef MATCHED_NATIVE
 #define TRACE_NOP_522920 __asm nop
 #endif
-#pragma intrinsic(memset)
 // 0x522920 — open an mp3 record: _open(path, _O_BINARY) into +0x214, allocate
 // and clear the 0x1000/0x1200 work buffers, prime it through 0x522640, open
 // the decoder on +0x29C (0x5EDA60), read its info block (0x5F08B0/0x5EDCC0)
@@ -2943,44 +2154,7 @@ int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
     }
     return 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x522C30)
 void TSound_Driver::ResetList_522C30()
 {
@@ -2988,53 +2162,10 @@ void TSound_Driver::ResetList_522C30()
     if (p)
         g_pfn_61c2f4(p, 0x184, 0, 0);
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_520CE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_521BE0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_521BE0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_5221D0
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_5221D0 __asm nop
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 ;
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_INT3_5221D0 __asm int 3
-#endif
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_522920
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_522920 __asm nop
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x522C50)
 void TSound_Driver::DestroyWnd_522C50()
 {
     g_pfn_61c2ec(list_wnd_5bc);
     list_wnd_5bc = 0;
 }
-#undef TRACE_NOP_520CE0
-#undef TRACE_NOP_521BE0
-#undef TRACE_NOP_5221D0
-#undef TRACE_INT3_5221D0
-#undef TRACE_NOP_522920
-#pragma function(memset)

@@ -51,7 +51,6 @@ extern void sub_472DE0();
 
 #include "ui/C_vt620B74.hpp"
 
-
 MATCH_FUNC(0x472AA0)
 C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 {

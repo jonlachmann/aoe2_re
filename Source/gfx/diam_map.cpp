@@ -253,7 +253,6 @@ public:
 // ---- from Source/game/C_vt61E9CC.cpp
 #include "game/C_vt61E9CC.hpp"
 
-
 // 0x443970 — constructor body: panel-base init 0x4A0270, clear the map state,
 // vtable 0x61E9CC, last view tile -1/-1, full redraw pending, +0x15C = 0xFF.
 // Store order found with Scripts/hc_order.py (mask_164 between the -1 stores).

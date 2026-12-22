@@ -201,10 +201,6 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 #include <string.h>
 
 #ifndef MATCHED_NATIVE
-
-#endif
-
-#ifndef MATCHED_NATIVE
 // logic-check 2026-12-17: +0x934 field flag is false positive; original
 // [edx+esi+0x934] indexes stance_930[k+1] (0x938/0x930 are k+2/k), ours uses
 // cached pointers in ebp/ebx/edi for the same slots; 3->1 0x4AF870 call count

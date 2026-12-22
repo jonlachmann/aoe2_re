@@ -1305,43 +1305,8 @@ typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 // 0x5BD510 — forward through the global object at 0x75FF58.
 extern char g_75FF58;
 
-#ifndef MATCHED_NATIVE
-#pragma intrinsic(strcpy)
-
-#undef GAME_5BBD40
-#endif // !MATCHED_NATIVE
-
-#undef U_5B5AB0
-#undef V4_5B5D00
-#undef PL_5B5D00
-#undef SCR_5B5D00
-#undef COMM_5B5D00
-#undef LOG_5B5D00
-#undef DRAW_5BC550
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B1560
-#undef SND_5B1EB0
-#undef PANELS_5B4590
-#undef VIEW_5B4590
-#undef PANELS_5B4B10
-#undef PANELS_5B50D0
-#undef PANELREM_5B50D0
-#undef SLOTS_5B88C0
-#undef WORLD_5B88C0
-#undef GAME_5B9430
-#undef WORLD_5B9430
-#undef CFG_5B9DF0
-#undef CHAT_5B9DF0
-#undef COMM_5BB930
-#undef GAME_5BBD40
 #pragma function(memset)
 #pragma intrinsic(strcpy)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C85D0)
 C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
@@ -1906,28 +1871,6 @@ void TRIBE_World::Checksum_5C9B20(char* name)
 }
 #endif
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
-#endif
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 // 0x5C9B90 — scene helper: register 27 animation-name records through the
@@ -1965,39 +1908,7 @@ void T5BB_Scene::RegisterAnims_5C9B90()
     sub_4BE650(0x62696e61, 0xea7b, g_str_data_load_petersen_constants_65DE40);
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#undef GAME_5BBD40
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 // 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
 // RegisterAnims_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
@@ -2015,17 +1926,9 @@ void T5BB_Scene::ResetScripts_5C9DC0()
 }
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#undef GAME_5BBD40
+
 #pragma function(memset)
 #pragma intrinsic(strcpy)
-
 MATCH_FUNC(0x5C9E10)
 void TRIBE_World::ClearFootprint_5C9E10(short player, short type, float x, float y, char force)
 {
@@ -2240,13 +2143,13 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
 }
 
 #ifndef MATCHED_NATIVE
+#define O6C ((TRIBE_Scenario*)obj_6c)
+#endif
+#ifndef MATCHED_NATIVE
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #endif
 #ifndef MATCHED_NATIVE
 #define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
 #endif
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -2806,20 +2709,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
 }
 #pragma function(memset)
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
 MATCH_FUNC(0x5CC840)
 char TRIBE_World::Start_5CC840(int a1, int a2)
 {
@@ -2851,19 +2741,7 @@ char TRIBE_World::Start_5CC840(int a1, int a2)
     return 0;
 #endif
 }
-#undef P5CA
-#undef S84
-#undef O6C
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
 MATCH_FUNC(0x5CC990)
 char TRIBE_World::Update_5CC990()
 {
@@ -3065,19 +2943,7 @@ char TRIBE_World::Update_5CC990()
     }
     return CheckGameOver_5E68E0();
 }
-#undef P5CA
-#undef S84
-#undef O6C
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CD1A0)
 int TRIBE_World::SimQuery_5CD1A0(int a1)
@@ -3085,19 +2951,7 @@ int TRIBE_World::SimQuery_5CD1A0(int a1)
     return ((T5CD1A0Sim*)sim_68)->Send103Sub6_58E1A0(curr_player_94, a1);
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CD1C0)
@@ -3200,26 +3054,12 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
     }
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
 #ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
+#define COMMZ (((C_cluster_43D450*)sim_68)->path_25c0)
 #endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 #ifndef MATCHED_NATIVE
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define COMMZ (((C_cluster_43D450*)sim_68)->path_25c0)
 #endif
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -3376,24 +3216,7 @@ void TRIBE_World::SendZoneScore_5CD6B0()
 }
 #pragma function(memset)
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
-#undef PZ
-#undef COMMZ
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CE1C0 / 0x5CE640 — per-kind rate (+0x228..+0x234, -1 = none) and
 // limit (+0x25C..+0x268, 0 = none) for kinds 1, 0, 2 and 56.
 MATCH_FUNC(0x5CE1C0)
@@ -3415,21 +3238,7 @@ void TRIBE_World::GetRate_5CE1C0(unsigned char kind, float* out)
     }
     *out = -1.0f;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CE280)
 void TRIBE_World::RateUp_5CE280(unsigned char kind)
 {
@@ -3485,21 +3294,7 @@ void TRIBE_World::RateUp_5CE280(unsigned char kind)
     }
     g_game_6645c4->Notify_40(0x80, kind, 0, 0, 0);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CE3F0)
 void TRIBE_World::RateDown_5CE3F0(unsigned char kind)
 {
@@ -3555,21 +3350,7 @@ void TRIBE_World::RateDown_5CE3F0(unsigned char kind)
     }
     g_game_6645c4->Notify_40(0x80, kind, 0, 0, 0);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CE560 — rate step for an accumulated time t: 0.03 * 100 per step,
 // returns the new accumulator and the step rounded to 1/100.
 MATCH_FUNC(0x5CE560)
@@ -3590,21 +3371,7 @@ int TRIBE_World::Step_5CE560(int n, float t, float* t_out, float* step_out)
     *step_out = (int)d * g_61d9a0;
     return 1;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CE600 — slot +0xD0: base world update 0x5E5CF0, then the +0x298
 // object's 0x5BFF90 when game time advanced (+0xA8 > 0).
 MATCH_FUNC(0x5CE600)
@@ -3616,21 +3383,7 @@ char TRIBE_World::Update_5CE600()
         obj_298->Tick_5BFF90();
     return game_state_29;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CE640)
 int TRIBE_World::GetLimit_5CE640(unsigned char kind)
 {
@@ -3646,21 +3399,7 @@ int TRIBE_World::GetLimit_5CE640(unsigned char kind)
     }
     return 0;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CE6E0)
 int TRIBE_World::HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b)
@@ -3674,7 +3413,3 @@ int TRIBE_World::HasEntry_5CE6E0(int player, int index, unsigned char a, unsigne
     return 0;
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD

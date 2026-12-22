@@ -22,7 +22,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-
 class Td44c170 {
 public:
     void Other_44c170();
@@ -200,16 +199,6 @@ class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 // WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 36 (baseline), no drop.
@@ -318,11 +307,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     SetInt_4A38F0(0);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x44C150)
 TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
 {
@@ -331,11 +316,7 @@ TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44C170)
 C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
@@ -344,11 +325,7 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
         Destroy_4A2120(&f_800[i]);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44C1E0)
 int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
@@ -457,4 +434,3 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
     return M_4A6360((T4A6360Panel*)who, code, id, id2);
 }
 #endif
-#undef CTL503350

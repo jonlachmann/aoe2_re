@@ -88,8 +88,6 @@ extern char g_662be0[];
 // `last` keeps +0x2F2B8 from the range check in a register for the loops'
 // first test, like the original. Guest-only (RmsVt6239A8 vcall view).
 
-#pragma intrinsic(strcpy)
-
 MATCH_FUNC(0x4CBD40)
 TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::Init_4CBD40(int a1, int a2)
 {
@@ -286,4 +284,3 @@ char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
     return r;
 }
 #endif
-#pragma intrinsic(strcmp)

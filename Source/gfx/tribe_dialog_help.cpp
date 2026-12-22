@@ -58,11 +58,6 @@ public:
 struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
 #ifndef MATCHED_NATIVE
-
-#endif
-
-
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44B400)
 C_vt61F268_44B400::C_vt61F268_44B400(int a1, int a2, int a3, int a4, int a5, int a6)
     : B44B400_4B0F30("Help Dialog")

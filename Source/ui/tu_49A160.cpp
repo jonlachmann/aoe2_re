@@ -65,7 +65,6 @@ public:
 
 #endif
 
-
 // 0x49A160 — constructor: cap slots, grow step.
 MATCH_FUNC(0x49A160)
 C_vt621ECC* C_vt621ECC::Ctor_49A160(int cap, int grow)

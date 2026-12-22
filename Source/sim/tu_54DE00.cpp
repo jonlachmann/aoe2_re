@@ -300,9 +300,6 @@ void __cdecl sub_54E750(int id);   // defined below
 // 0x54E830 — remainder plus first argument forwarded to the helper.
 extern void __cdecl sub_54E750(int a1);
 
-
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54DE00)
 void __cdecl sub_54DE00(int id, int v)
 {
@@ -337,19 +334,13 @@ void __cdecl sub_54DE00(int id, int v)
         g_740E58[*(int*)(g_player_7409ec + 0x9c)][v - 1] &= ~(1 << (id - 1));
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54DF30)
 void __cdecl sub_54DF30()
 {
     (((C_cluster_57E250*)ADDR(g_7409E0)))->Form_581340();
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54DF40 — AI rule action (once per tick): queue id in the build list
 // unless it is one of the excluded ids or not available/affordable.
 MATCH_FUNC(0x54DF40)
@@ -376,10 +367,7 @@ void __cdecl sub_54DF40(int id)
     ((T7409E8List*)g_7409E8)->Add_550870(t, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E010 — AI rule action (once per tick): as 0x54DF40, but the build-list
 // entry is queued with flag 1.
 MATCH_FUNC(0x54E010)
@@ -406,10 +394,7 @@ void __cdecl sub_54E010(int id)
     ((T7409E8List*)g_7409E8)->Add_550870(t, 1);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E0E0 — AI rule action: build unit 0x1E7 at a placement the AI picks
 // for slot a1-1 (0x562920), tagged 10000*a1 + the returned value.
 MATCH_FUNC(0x54E0E0)
@@ -434,10 +419,7 @@ void __cdecl sub_54E0E0(int a1)
     ((T7409ECPlayer*)g_player_7409ec)->Build_158(-1, r, x, y, v + (a1 + 1) * 10000);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E190 — AI rule action: place building id (0x48/0x75/0x9B or the
 // resolved -399 class) at the AI's slot a1-1 rectangle.
 MATCH_FUNC(0x54E190)
@@ -467,10 +449,7 @@ void __cdecl sub_54E190(int a1, int id)
     s->id_04 = id;
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54E260)
 void __cdecl sub_54E260(int a)
 {
@@ -479,10 +458,7 @@ void __cdecl sub_54E260(int a)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F750(a);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E280 — AI rule action: player slot +0x150 (a, b) for a in 0..3.
 MATCH_FUNC(0x54E280)
 void __cdecl sub_54E280(int a, int b)
@@ -493,10 +469,7 @@ void __cdecl sub_54E280(int a, int b)
     ((T7409ECPlayer*)g_player_7409ec)->Set_150(a, b);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E2B0 — AI chat: send language string id through the comm object.
 MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
@@ -505,10 +478,7 @@ void __cdecl sub_54E2B0(int id)
     g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E2E0 — AI chat: send the game object's string id (vslot +0x24).
 MATCH_FUNC(0x54E2E0)
 void __cdecl sub_54E2E0(int id)
@@ -518,10 +488,7 @@ void __cdecl sub_54E2E0(int id)
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54E320 — AI chat: send a random string id in a .. a+b-1.
 MATCH_FUNC(0x54E320)
 void __cdecl sub_54E320(int a, int b)
@@ -532,10 +499,7 @@ void __cdecl sub_54E320(int a, int b)
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54E370)
 void __cdecl sub_54E370(int a)
 {
@@ -544,12 +508,9 @@ void __cdecl sub_54E370(int a)
         g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(a), -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-// 0x54E3C0 — AI chat to all players: string id with every recipient flag set.
 #pragma intrinsic(memset)
+// 0x54E3C0 — AI chat to all players: string id with every recipient flag set.
 MATCH_FUNC(0x54E3C0)
 void __cdecl sub_54E3C0(int id)
 {
@@ -562,12 +523,7 @@ void __cdecl sub_54E3C0(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#pragma intrinsic(memset)
 // 0x54E420 — AI chat to all players: the game object's string id (+0x24).
 MATCH_FUNC(0x54E420)
 void __cdecl sub_54E420(int id)
@@ -581,17 +537,14 @@ void __cdecl sub_54E420(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x54E490)
 void __cdecl sub_54E490(int a1, int a2)
 {
     sub_54E420(rand_5FCA45() % a2 + a1);
 }
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #pragma intrinsic(memset)
 // 0x54E4B0 — AI chat to allies: recipients are the players (1..8) allied
 // both ways (stance 0), both with +0x154 == 1.
@@ -618,12 +571,7 @@ void __cdecl sub_54E4B0(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#pragma intrinsic(memset)
 // 0x54E580 — AI chat to allies with the game object's string id (as 0x54E4B0).
 MATCH_FUNC(0x54E580)
 void __cdecl sub_54E580(int id)
@@ -648,17 +596,14 @@ void __cdecl sub_54E580(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x54E660)
 void __cdecl sub_54E660(int a1, int a2)
 {
     sub_54E580(rand_5FCA45() % a2 + a1);
 }
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #pragma intrinsic(memset)
 // 0x54E680 — AI chat to enemies: the complement of 0x54E4B0's test.
 MATCH_FUNC(0x54E680)
@@ -684,12 +629,7 @@ void __cdecl sub_54E680(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#pragma intrinsic(memset)
 // 0x54E750 — AI chat to enemies with the game object's string id (as 0x54E680).
 MATCH_FUNC(0x54E750)
 void __cdecl sub_54E750(int id)
@@ -714,21 +654,17 @@ void __cdecl sub_54E750(int id)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
-#pragma function(memset)
-#undef T7409_PAD10
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x54E830)
 void __cdecl sub_54E830(int a1, int a2)
 {
     sub_54E750(rand_5FCA45() % a2 + a1);
 }
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#pragma intrinsic(memset)
 // 0x54E850 / 0x54E9D0 — AI chat to player id (ids expand as in 0x54EBD0):
 // string table text v / the game object's string id v (+0x24).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x54E850)
 void __cdecl sub_54E850(int id, int v)
 {
@@ -770,12 +706,7 @@ void __cdecl sub_54E850(int id, int v)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(v));
 #endif
 }
-#undef T7409_PAD10
-#pragma function(memset)
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#pragma intrinsic(memset)
 MATCH_FUNC(0x54E9D0)
 void __cdecl sub_54E9D0(int id, int v)
 {
@@ -817,21 +748,14 @@ void __cdecl sub_54E9D0(int id, int v)
     g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_7409F8, 0x100));
 #endif
 }
-#pragma function(memset)
-#undef T7409_PAD10
-#pragma function(memset)
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#pragma function(memset)
 MATCH_FUNC(0x54EB60)
 void __cdecl sub_54EB60(int a, int b, int c)
 {
     sub_54E9D0(a, rand() % c + b);
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54EB80 — AI rule action: chat "Trace %d".
 MATCH_FUNC(0x54EB80)
 void __cdecl sub_54EB80(int v)
@@ -842,10 +766,7 @@ void __cdecl sub_54EB80(int v)
     g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), buf, -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54EBD0)
 void __cdecl sub_54EBD0(int id, int kind)
 {
@@ -895,10 +816,7 @@ done:
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54ED50)
 void __cdecl sub_54ED50(int id)
 {
@@ -932,10 +850,7 @@ void __cdecl sub_54ED50(int id)
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54EE00)
 void __cdecl sub_54EE00(int id)
 {
@@ -987,10 +902,7 @@ void __cdecl sub_54EE00(int id)
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54EF20)
 void __cdecl sub_54EF20(int a)
 {
@@ -998,20 +910,14 @@ void __cdecl sub_54EF20(int a)
     g_ai_rule_engine_7409f0->Disable_40E620(a);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54EF40 — global-object no-argument forwarder.
 MATCH_FUNC(0x54EF40)
 void __cdecl sub_54EF40()
 {
     (((T40E600*)ADDR(g_ai_rule_engine_7409f0)))->Other_40E600();
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
@@ -1019,10 +925,7 @@ void __cdecl sub_54EF50(int a)
     g_741f58->DisableTimer_411AF0(*(int*)(g_player_7409ec + 0x9c), a);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54EF70 — AI rule action: enable the rule chain a (0x40E680 on the rule engine).
 MATCH_FUNC(0x54EF70)
 void __cdecl sub_54EF70(int a)
@@ -1031,10 +934,7 @@ void __cdecl sub_54EF70(int a)
     g_ai_rule_engine_7409f0->Enable_40E680(a);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54EF90)
 void __cdecl sub_54EF90(int a, int b)
 {
@@ -1042,10 +942,7 @@ void __cdecl sub_54EF90(int a, int b)
     g_741f58->EnableTimer_411B10(*(int*)(g_player_7409ec + 0x9c), a, b);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54EFC0 — AI rule action: for (a1-1) in 0..1, call the AI object's 0x562520.
 MATCH_FUNC(0x54EFC0)
 void __cdecl sub_54EFC0(int a1)
@@ -1057,10 +954,7 @@ void __cdecl sub_54EFC0(int a1)
         return;
     ((T7409E4Ai*)g_7409E4)->SetSlot_562520(a1);
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54EFE0 — AI rule action: [g_7409E4 + 0x1A8] = random 1..n.
 MATCH_FUNC(0x54EFE0)
 void __cdecl sub_54EFE0(int n)
@@ -1070,10 +964,7 @@ void __cdecl sub_54EFE0(int n)
     *(int*)(g + 0x1a8) = rand() % n + 1;
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F000)
 void __cdecl sub_54F000(int id)
 {
@@ -1081,10 +972,7 @@ void __cdecl sub_54F000(int id)
     sub_4108A0(g_7409DC, "%s", g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F030)
 void __cdecl sub_54F030(int v)
 {
@@ -1092,19 +980,13 @@ void __cdecl sub_54F030(int v)
     sub_4108A0(g_7409DC, "Trace %d", v);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F050)
 void __cdecl sub_54F050(int a1)
 {
     (((T4AED50*)ADDR(g_player_7409ec)))->Clear_4AED50(a1);
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F070)
 void __cdecl sub_54F070(int id)
 {
@@ -1117,10 +999,7 @@ void __cdecl sub_54F070(int id)
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F0D0)
 void __cdecl sub_54F0D0()
 {
@@ -1130,10 +1009,7 @@ void __cdecl sub_54F0D0()
         ((T54F0D0Player*)g_player_7409ec)->Slot_D8(me, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54F100 — AI rule action: player 0x59F6B0(a) when its +0xA1C count >= 1.
 MATCH_FUNC(0x54F100)
 void __cdecl sub_54F100(int a)
@@ -1143,10 +1019,7 @@ void __cdecl sub_54F100(int a)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F6B0(a);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F120)
 void __cdecl sub_54F120(int kind, int v)
 {
@@ -1161,19 +1034,13 @@ void __cdecl sub_54F120(int kind, int v)
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F160)
 extern "C" void __cdecl sub_54F160(int v)
 {
     *(int*)(g_7409E4 + 0x104) = v;
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54F180 — AI rule action: two-argument player forwarder (0x4AECF0).
 MATCH_FUNC(0x54F180)
 void __cdecl sub_54F180(int a, int b)
@@ -1182,40 +1049,28 @@ void __cdecl sub_54F180(int a, int b)
     ((T54E260Player*)g_player_7409ec)->SetPct_4AECF0(a, b);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54F1A0 — AI rule action: forward (a1-1, a2) to the AI object's 0x562F00.
 MATCH_FUNC(0x54F1A0)
 void __cdecl sub_54F1A0(int a1, int a2)
 {
     ((T7409E4Ai*)g_7409E4)->M_562F00(a1 - 1, a2);
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F1C0)
 void Set_54F1C0(int index, int value)
 {
     if (index >= 1 && index <= 0x100)
         g_740b54[index] = value;
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F1E0)
 void Set_54F1E0(int index)
 {
     if (index >= 0 && index < 0x100)
         g_741b58[index] = 1;
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F200)
 void __cdecl sub_54F200(int id, int v)
 {
@@ -1251,10 +1106,7 @@ done:
         ((T54F200Player*)g_player_7409ec)->Set_28(id, v);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F320)
 void __cdecl sub_54F320(int kind, int v)
 {
@@ -1275,10 +1127,7 @@ void __cdecl sub_54F320(int kind, int v)
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F380)
 void __cdecl sub_54F380()
 {
@@ -1287,10 +1136,7 @@ void __cdecl sub_54F380()
         ((T54F380Player*)g_player_7409ec)->Slot_180();
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F3B0)
 void __cdecl sub_54F3B0(int v)
 {
@@ -1299,10 +1145,7 @@ void __cdecl sub_54F3B0(int v)
     g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F3F0)
 void __cdecl sub_54F3F0(int a, int b)
 {
@@ -1311,10 +1154,7 @@ void __cdecl sub_54F3F0(int a, int b)
     g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x54F430 — AI rule action: train id (or a resolved -299..-271 class id)
 // at the building that makes it.
 MATCH_FUNC(0x54F430)
@@ -1338,10 +1178,7 @@ void __cdecl sub_54F430(int id)
     ((T7409ECPlayer*)g_player_7409ec)->Train_168(id, b, -1);
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x54F4D0)
 void __cdecl sub_54F4D0(int id, int kind, int amount)
 {
@@ -1383,10 +1220,7 @@ done:
     }
 #endif
 }
-#undef T7409_PAD10
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
 MATCH_FUNC(0x54F640)
 void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
@@ -1502,12 +1336,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
     s->AddAction_40ED40("train", 1, (int)sub_54F430);
     s->AddAction_40ED40("tribute-to-player", 3, (int)sub_54F4D0);
 }
-#undef T7409_PAD10
-#undef LOG_54F640
 
-#define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
 // 0x54FCF0 — bind the AI rule globals to AI player ai (+0x1068 = its AI).
 MATCH_FUNC(0x54FCF0)
 void __cdecl sub_54FCF0(char* ai)
@@ -1520,5 +1349,3 @@ void __cdecl sub_54FCF0(char* ai)
     g_740AF8 = 0;
 #endif
 }
-#undef T7409_PAD10
-#undef LOG_54F640

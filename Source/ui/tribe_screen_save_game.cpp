@@ -9,7 +9,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt62615C.hpp"
 
-
 // 0x504EB0 — ctor (vtable 0x62615C, "Save Game Screen"-style picker): screen
 // base 0x4B9B30, background "scr2"/0xC384; title (save game / scenario),
 // name edit box (default 0x5B42E0's name), file list + scroll bar, save /
@@ -297,13 +296,6 @@ public:
 // 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x504EB0)
 C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
@@ -399,23 +391,6 @@ C_vt62615C_5052C0::~C_vt62615C_5052C0()
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_504970 __asm nop
-#endif
-#ifndef MATCHED_NATIVE
-#define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 MATCH_FUNC(0x505380)
@@ -427,15 +402,9 @@ void TRIBE_Screen_Options::LogName_505380(char* out)
     sub_5FCE14_5d(out, "commandlog - %d.%d.%d - %d.%d", tm->mday, tm->mon, tm->year, tm->hour,
                   tm->min);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5053C0)
 void TRIBE_Screen_Save_Game::Fill_5053C0()
@@ -466,10 +435,10 @@ void TRIBE_Screen_Save_Game::Fill_5053C0()
 #endif
 
 #ifndef MATCHED_NATIVE
-#define WHO5054C0 ((T5054C0Who*)who)
+#define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
 #endif
 #ifndef MATCHED_NATIVE
-#define EDIT5054C0 ((T5054C0Edit*)name_edit_7e8)
+#define WHO5054C0 ((T5054C0Who*)who)
 #endif
 #ifndef MATCHED_NATIVE
 // Matched (w9): the "%s.gam"/"%s%s" sprintfs go through a variadic typedef (the
@@ -619,8 +588,6 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
-#undef WHO5054C0
-#undef EDIT5054C0
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x505AE0)

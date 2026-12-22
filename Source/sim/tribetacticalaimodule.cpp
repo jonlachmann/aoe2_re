@@ -337,8 +337,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 // At returning by value are what make the global register split match.
 // WIP: 1983/1983 bytes, one SIB byte off: inline At's data[i] read gives
 // [edx+ecx] where the original has [ecx+edx] (0x574F98, case 11 loop).
-#ifndef MATCHED_NATIVE
-#endif
 
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
@@ -1166,12 +1164,6 @@ class TRIBE_Combat_Object;
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 
-#undef UNIT
-#undef OWNER
-#undef P48
-#undef OW48
-#undef CLS48
-
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x571760)
 T_571760::T_571760(int a, int b)
@@ -1463,7 +1455,6 @@ T_571B70::T_571B70(int player, int fd)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 MATCH_FUNC(0x573360)
 #ifndef MATCHED_NATIVE

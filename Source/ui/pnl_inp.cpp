@@ -213,8 +213,6 @@ public:
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
 
-#undef Owner40
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B4570)
 C_pnl_inp_4B4570::C_pnl_inp_4B4570()
@@ -670,10 +668,10 @@ void TInputPanel::Draw_4B5040()
     }
 }
 
+#pragma function(strcpy)
 // 0x4B5190 — set text (slot +0x124): copy (or clear) into the current
 // buffer, reset length/caret/view, put the caret at the end unless mode 7,
 // refresh the line view.
-#pragma function(strcpy)
 MATCH_FUNC(0x4B5190)
 void TInputPanel::SetText_4B5190(char* text)
 {
@@ -696,9 +694,8 @@ void TInputPanel::SetText_4B5190(char* text)
         ResyncLines_4B5690();
     }
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // 0x4B5210 — insert one character at the caret: refuse (sound or MessageBeep,
 // 0) when full; otherwise rebuild the text into the other buffer as
 // prefix + ch + rest, advance length and caret, refresh the line view and
@@ -826,9 +823,9 @@ int TInputPanel::Backspace_4B54B0()
     return 0;
 }
 
+#pragma intrinsic(memset)
 // 0x4B54D0 — paste CF_TEXT from the clipboard (at most 0xFFF bytes) at the
 // caret; refuse (sound or MessageBeep, 0) when it would not fit.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4B54D0)
 int TInputPanel::Paste_4B54D0()
 {
@@ -889,8 +886,8 @@ int TInputPanel::Paste_4B54D0()
     editTime_1b0 = timeGetTime();
     return 1;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 #pragma function(strcmp)
 // 0x4B5690 — flush the +0x1C0 subobject through 0x4BA5C0, clamp both captured
 // +0x100/+0x104 shorts against +0xFC-1, store the clamped +0x104, dispatch the
@@ -911,8 +908,8 @@ void TListPanel::ResyncLines_4B5690()
     Scroll_4BBF20(1, old100, 1);
     SetRedraw_20(1);
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x4B56F0 — caret position from the caret line/column: sum the lengths of
 // the lines before +0x104, add the +0x106 column, step back over a line end's
 // LF and CR, then scroll the view (0x4BBF20 3/2) until the caret line is

@@ -357,37 +357,6 @@ extern float g_6611fc;
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 #endif
 
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef V8
-#undef ACT
-#undef TGT
-
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x401000 — move-to action load ctor: base 0x4095A0(fd, a2, 1), the saved
 // fields, the three master-object references rebuilt from saved ids, and the
@@ -418,33 +387,7 @@ T_401000::T_401000(int fd, int a2) : BActApp(fd, a2, 1)
     }
 }
 #endif
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 MATCH_FUNC(0x401150)
 RGE_Action_Attack* RGE_Action_Attack::D_401150(int flags)
 {
@@ -453,33 +396,7 @@ RGE_Action_Attack* RGE_Action_Attack::D_401150(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x401170)
 T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
@@ -544,33 +461,7 @@ T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, i
     }
 }
 #endif
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4012F0 — move-to action ctor to a point: no target, defaults from the
 // actor's master object for zero arguments.
@@ -621,66 +512,14 @@ T_4012F0::T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, i
     }
 }
 #endif
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 MATCH_FUNC(0x4013E0)
 void RGE_Action_Attack::Dtor_4013E0()
 {
     *(void**)this = (void*)0x61C524;
     sub_409630();
 }
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4013F0)
 void RGE_Action_Attack::Save_4013F0(int fd)
@@ -705,46 +544,7 @@ void RGE_Action_Attack::Save_4013F0(int fd)
     sub_4BEBD0(fd, &field_64, 4);
 }
 #endif
-#undef MOVE_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
 // The final state choice is a nested `if (r == 0) { out == 1 ? 6 : 0xd; return; } 6`:
 // its codegen order gives the original's eax/edx vtable loads.
 MATCH_FUNC(0x401500)
@@ -785,100 +585,14 @@ void RGE_Action_Attack::M_401500(char a1)
     }
     SetState_4015F0(6);
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
 MATCH_FUNC(0x4015E0)
 int RGE_Action_Attack::M_4015E0()
 {
     SetState_4015F0(1);
     return 1;
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 // State change: 2 resets the retry count; 4/5/11 (re)queue the sub-move
 // (to the stored point for 5/11, else to the target, the +0x20 point or the
 // +0x5C point), giving up with state 1 when there is nothing to move to;
@@ -968,55 +682,7 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
     }
 #endif
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x401930 — attack action update (slot +0x28). Advances the +0x2C timer,
 // drops stale targets, follows a moving target (re-queueing the approach),
@@ -1278,55 +944,7 @@ char RGE_Action_Attack::Update_401930()
     return 0;
 }
 #endif
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x402110)
 int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4)
@@ -1362,55 +980,7 @@ set:
     return 1;
 }
 #endif
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x402230)
 int RGE_Action_Attack::M_402230(int* out)
@@ -1562,55 +1132,7 @@ int RGE_Action_Attack::M_402230(int* out)
     return ACT->V_84() != 0;
 }
 #endif
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 MATCH_FUNC(0x402850)
 void RGE_Action_Attack::M_402850()
 {
@@ -1623,55 +1145,7 @@ void RGE_Action_Attack::M_402850()
     ((TRIBE_Combat_Object*)this->actor_08)->Slot_334(this->targetX_20, this->targetY_24, this->targetZ_28, this->actor_08);
     this->field_58 = 0;
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
-#ifndef MATCHED_NATIVE
-#define ACT ((U401930*)actor_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define TGT ((U401930*)target_10)
-#endif
 MATCH_FUNC(0x402890)
 void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to)
 {
@@ -1701,49 +1175,7 @@ void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from
             field_48 = ((int)(RGE_Sprite*)m->standing_graphic_18);
     }
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS
-#undef ACT
-#undef TGT
 
-#ifndef MATCHED_NATIVE
-#define MOVE_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
-    float field_4c;               /* +0x4C */ \
-    int field_50;                 /* +0x50 */ \
-    short field_54;               /* +0x54 */ \
-    short field_56;               /* +0x56 */ \
-    unsigned char field_58;       /* +0x58 */ \
-    unsigned char field_59;       /* +0x59 */ \
-    unsigned char field_5a;       /* +0x5A */ \
-    char pad_5b; \
-    float field_5c;               /* +0x5C */ \
-    float field_60;               /* +0x60 */ \
-    float field_64;               /* +0x64 */
-#endif
-#ifndef MATCHED_NATIVE
-#define T3_FIELDS \
-    short type_04;                /* +0x04 */ \
-    char pad_06[2]; \
-    RGE_Action_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
-    float field_20;               /* +0x20 */ \
-    float field_24;               /* +0x24 */ \
-    char pad_28[0x30 - 0x28]; \
-    int field_30;                 /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
-    int field_40;                 /* +0x40 */
-#endif
 MATCH_FUNC(0x402960)
 void RGE_Action_Attack::SetTarget_402960(RGE_Static_Object* a1)
 {
@@ -1754,5 +1186,3 @@ void RGE_Action_Attack::SetTarget_402960(RGE_Static_Object* a1)
     }
     this->SetTarget_409AD0(a1);
 }
-#undef MOVE_FIELDS
-#undef T3_FIELDS

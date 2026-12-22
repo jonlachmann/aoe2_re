@@ -27,7 +27,6 @@ extern "C" int __cdecl abs(int);
 // The +0x108 field points at the comm object (TCommunications_Handler); 0x42AAF0 is its
 // pending-entry check.
 
-
 #include "types/game/C_global_665344.h"
 
 #pragma function(strcpy, strcat)
@@ -60,7 +59,6 @@ extern void __cdecl sub_4378C0_3(int, char*, int);
 extern void sub_438F10();
 
 #include "matched_mem.h"
-
 
 struct WIN32_FIND_DATAA_439030 {
     unsigned long dwFileAttributes;     // +0x00
@@ -114,9 +112,6 @@ struct T439410 {
     R439410 recs[10];             // +0x5C4
 };
 
-
-
-
 #pragma pack(push, 4)
 struct WIN32_FIND_DATAA_439980 {
     unsigned long dwFileAttributes;     // +0x00
@@ -132,7 +127,6 @@ struct WIN32_FIND_DATAA_439980 {
 };
 #pragma pack(pop)
 
-
 // ---- from Source/game/C_cluster_439840.cpp
 // C_cluster_439840 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
@@ -145,7 +139,6 @@ class T439840 {
 public:
     int Load_439840(void* dst, char* str);
 };
-
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer
 // and the +0x118..+0x240 counters, fills the five 10-entry per-slot arrays and
@@ -897,9 +890,8 @@ void TSavedGameList::Default_439410(R439840Hdr* h)
     Hook_5FCE14_439410(a1->name_1c, 0x662be0);
     memset(a1, 0, 16);
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x439460 — find the saved game whose header GUID equals guid; copy its
 // name into out and stop early when its +0x58C value equals v.
 MATCH_FUNC(0x439460)

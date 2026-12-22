@@ -74,8 +74,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 // At returning by value are what make the global register split match.
 // WIP: 1983/1983 bytes, one SIB byte off: inline At's data[i] read gives
 // [edx+ecx] where the original has [ecx+edx] (0x574F98, case 11 loop).
-#ifndef MATCHED_NATIVE
-#endif
 
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
@@ -934,7 +932,6 @@ extern int g_75FC54;
 
 #endif
 
-
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
 // sequence and copy it into the sender's slot of player; a = 0 answers it at
@@ -1088,13 +1085,13 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
 }
 
 #ifndef MATCHED_NATIVE
+#define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
+#endif
+#ifndef MATCHED_NATIVE
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
 #endif
 #ifndef MATCHED_NATIVE
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
-#endif
-#ifndef MATCHED_NATIVE
-#define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
 #endif
 MATCH_FUNC(0x579AF0)
 void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, int a5, int a6)
@@ -1306,9 +1303,6 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
     }
 #endif
 }
-#undef Own579AF0
-#undef Type579AF0
-#undef Act579AF0
 
 // 0x57A910 — collect the +0x118 candidates (live, not in +0xCC8) whose
 // action value (0x5BFA50) is below / above / equal to v (by the sign of cmp)

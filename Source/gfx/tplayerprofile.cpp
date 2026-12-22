@@ -405,19 +405,16 @@ int TPlayerProfile::Get_464290()
 
 // 0x4642A0 — copy the caller's string into this record's 0xff-byte name at
 // +0x00 with VC6's inline strcpy (scan + rep movsd/movsb).
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4642A0)
 void TPlayerProfile::SetName_4642A0(char* src)
 {
     strcpy(name_00, src);
 }
-#pragma function(strcpy)
 
 #pragma function(strcpy)
 // 0x4642D0 — select the progress record for campaign file `idx` of the
 // shared table (+0x114, count +0x110), appending a fresh one (0x462E00)
 // when none carries its name.
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4642D0)
 char TPlayerProfile::SelectCampaign_4642D0(int idx)
 {
@@ -441,11 +438,8 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
 #endif
     return 1;
 }
-#pragma function(memcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(memcpy)
-#pragma function(strcpy)
 // 0x464420 — index in the shared campaign table of the selected progress
 // record's campaign, -1 when nothing matches.
 MATCH_FUNC(0x464420)
@@ -460,21 +454,13 @@ int TPlayerProfile::CampaignIndex_464420()
 #endif
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464480)
 void TPlayerProfile::SetInt_464480(int v)
 {
     field_104 = v;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x464490..0x464580 — forwarders to the selected progress record
 // items_10c[field_100]; 0x464490/0x4644C0 also require a non-zero
 // campaign-table slot (+0x114)[field_100].
@@ -488,11 +474,7 @@ int TPlayerProfile::GetScenario_464490()
         return -1;
     return items_10c[i]->Get_463260();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x4644C0)
 char TPlayerProfile::SelectScenario_4644C0(int a1, int a2)
 {
@@ -501,11 +483,7 @@ char TPlayerProfile::SelectScenario_4644C0(int a1, int a2)
         return items_10c[i]->Select_463130(a1, a2);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464500)
 int TPlayerProfile::ScenarioNames_464500(int a1, int a2)
 {
@@ -514,11 +492,7 @@ int TPlayerProfile::ScenarioNames_464500(int a1, int a2)
         return items_10c[i]->ScenarioNames_4631D0(a1, a2);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464530)
 void TPlayerProfile::CompleteScenario_464530()
 {
@@ -526,11 +500,7 @@ void TPlayerProfile::CompleteScenario_464530()
     if (i > -1)
         items_10c[i]->Complete_463270();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464550)
 char TPlayerProfile::IsScenarioDone_464550(int a1)
 {
@@ -539,11 +509,7 @@ char TPlayerProfile::IsScenarioDone_464550(int a1)
         return items_10c[i]->IsDone_4632D0(a1);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x464580 — tail-forward the selected record's 0x463300 string-table access,
 // or -1 when no index is selected.
 MATCH_FUNC(0x464580)
@@ -554,11 +520,7 @@ int TPlayerProfile::OpenScenario_464580()
         return items_10c[i]->OpenSelected_463300();
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4645A0 — read-back counterpart of 0x464610: run 0x5BAC30 on +0x134, then
 // copy the game object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
@@ -576,11 +538,7 @@ void TPlayerProfile::Other_4645A0()
     b_13c = g_game_6645c4->GetCA_421D60();
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x464610 — sync the game object's read/write bytes and nine-cell table:
 // read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on +0x134, write the
@@ -604,11 +562,7 @@ void TPlayerProfile::Other_464610()
     g_game_6645c4->ConditionCA_421D90(b_13c);
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4646D0 — read back the second setup slot: run 0x5BAC30 on +0x138, then
 // copy the game object's +0x9BE int and conditions CA/C9 into +0x124/+0x13D/+0x13E.
@@ -621,11 +575,7 @@ void TPlayerProfile::Other_4646D0()
     b_13e = g_game_6645c4->GetC9_421D50();
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x464720 — apply the second setup slot (+0x138) like 0x464610: keep the
 // +0x123D/+0x123E bytes across 0x5BAB10, set +0x9BE from +0x124 and
@@ -643,9 +593,8 @@ void TPlayerProfile::M_464720()
     g_game_6645c4->ConditionCA_421D90(b_13d);
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(memcpy)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4647C0)
 RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
@@ -685,7 +634,6 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
     items_8 = 0;
     return this;
 }
-#pragma function(strcpy)
 
 #pragma function(strcpy)
 // 0x464980 — save the list (when it has a file name) and release the
@@ -718,4 +666,3 @@ void RGE_Game_Info::Free_464980()
         items_8 = 0;
     }
 }
-#pragma intrinsic(strcpy)

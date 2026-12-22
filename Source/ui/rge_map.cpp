@@ -605,7 +605,6 @@ struct S481DA0Tile {            // 0x1C bytes
 // ---- from Source/ui/C_cluster_47DA00.cpp
 #include "C_cluster_47DA00.hpp"
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47B730)
 RGE_Map* RGE_Map::Load_47B730(int fd, int* remap, char loadTiles)
@@ -658,10 +657,10 @@ RGE_Map* RGE_Map::D_47B820(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-#define S8(o) (*(short*)((char*)this + (o)))
+#define I8(o) (*(int*)((char*)this + (o)))
 #endif
 #ifndef MATCHED_NATIVE
-#define I8(o) (*(int*)((char*)this + (o)))
+#define S8(o) (*(short*)((char*)this + (o)))
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47B840)
@@ -768,8 +767,6 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
     return this;
 }
 #endif
-#undef S8
-#undef I8
 
 #ifndef MATCHED_NATIVE
 // The tile test reads t->f10 and only then loads it into o (`if (t->f10) { o =
@@ -859,6 +856,7 @@ void RGE_Map::Dtor_47BC70()
 }
 #endif
 
+#undef S8
 #define S8(o) (*(short*)((char*)this + (o)))
 MATCH_FUNC(0x47BED0)
 void RGE_Map::InitOffsets_47BED0()
@@ -888,7 +886,6 @@ void RGE_Map::InitOffsets_47BED0()
     SetOff_4813D0(17, halfTileX_8eb4, S8(0x8eb0), 0);
     SetOff_4813D0(18, halfTileX_8eb4, S8(0x8eb0), 0);
 }
-#undef S8
 
 MATCH_FUNC(0x47C120)
 void RGE_Map::Load_47C120(int fd)
@@ -2179,7 +2176,6 @@ char RGE_Map::Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* m
     return 1;
 }
 #endif
-#undef COPY_8EF8
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47F260)
@@ -2213,9 +2209,6 @@ bool RGE_Map::BrushLine_47F260(int x0, int y0, int x1, int y1)
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define COPY_8EF8 field_9150
-#endif
 #ifndef MATCHED_NATIVE
 #define TLIST(y, x) ((M6213List*)&rows[y][x])
 #endif
@@ -2296,8 +2289,6 @@ char RGE_Map::Copy_47F3F0(int x0, int y0, int x1, int y1)
     return 1;
 }
 #endif
-#undef COPY_8EF8
-#undef TLIST
 
 MATCH_FUNC(0x47F770)
 char RGE_Map::Get_47F770(int* a2, int* a3)
@@ -2311,9 +2302,6 @@ char RGE_Map::Get_47F770(int* a2, int* a3)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define COPY_8EF8 field_9150
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47F7A0)
 char RGE_Map::Rotate_47F7A0(char cw)
@@ -2369,11 +2357,7 @@ char RGE_Map::Rotate_47F7A0(char cw)
     return 1;
 }
 #endif
-#undef COPY_8EF8
 
-#ifndef MATCHED_NATIVE
-#define COPY_8EF8 ((M6213Copy*)self->field_9150)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47F9F0)
 char RGE_Map::Flip_47F9F0(char horiz)
@@ -2384,7 +2368,6 @@ char RGE_Map::Flip_47F9F0(char horiz)
     return Flip47F9F0(this, c, horiz);
 }
 #endif
-#undef COPY_8EF8
 
 #ifndef MATCHED_NATIVE
 // 0x47FC30 — random map from the 0x4C5540 generator: seed (fixed +0x48 or
@@ -2524,7 +2507,6 @@ void RGE_Map::LoadTerrainShapes_480360(int* remap)
         free_5F90B0(name);
 }
 
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x480430)
 void RGE_Map::LoadTerrains_480430(char* name, int* remap)
 {
@@ -2590,8 +2572,6 @@ void RGE_Map::LoadTerrains_480430(char* name, int* remap)
     }
     fclose_5FCD00(f);
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 // 0x480750 — the same for the 16 border records.
@@ -2614,9 +2594,7 @@ void RGE_Map::LoadBorderShapes_480750(int* remap)
     if (name)
         free_5F90B0(name);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x480820)
 void RGE_Map::LoadBorders_480820(char* name, int* remap)
@@ -2676,8 +2654,6 @@ void RGE_Map::LoadBorders_480820(char* name, int* remap)
     }
     fclose_5FCD00(f);
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x480AD0)
@@ -2700,8 +2676,8 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
     }
     fclose_5FCD00(f);
 }
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // WIP (807 vs 752): (1) the original keeps the two RemoveObj_482670 branches
 // separate (tile reloaded from [esp+1c] via eax / edx) where ours cross-jumps
 // them; (2) the original does not CSE (int)x/(int)y from the rows[y][x]
@@ -2923,8 +2899,8 @@ void RGE_Map::SetOff_4813D0(unsigned char i, short a, short b, short c)
     off_18[i][1] = b;
     off_18[i][2] = c;
 }
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x481410)
 void RGE_Map::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
 {
@@ -3270,9 +3246,7 @@ void RGE_Map::Edge_482080(int x, int y)
     if (higher) t->flags |= 1;
     else t->flags &= ~1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x482270 — tile (x, y, z) to screen: sx = (x + y) * half-width + ox,
 // sy = (y + 1 - x - z) * half-height - half-height + oy.
 MATCH_FUNC(0x482270)
@@ -3281,9 +3255,7 @@ void RGE_Map::ToScreen_482270(short* sx, short* sy, float x, float y, float z, i
     *sx = (short)((int)((x + y) * halfTileX_8eb4) + ox);
     *sy = (short)((int)((y + 1.0f - x - z) * halfTileY_8eb2) - halfTileY_8eb2 + oy);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4822E0 — build the object-list pools: size-class thresholds 2/4/12/250
 // and block growth (map area / 8, / 32, 32, 16), the length -> class table
@@ -3328,9 +3300,7 @@ void RGE_Map::InitPools_4822E0()
     poolsInit_8efc = 1;
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482410 — free every pool block, the block/count arrays and the class
 // table.
@@ -3355,9 +3325,7 @@ void RGE_Map::FreePools_482410()
     poolsInit_8efc = 0;
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4824B0 — grow pool p's block/count arrays to n entries (no-op when they
 // already hold more), carrying the old entries over.
@@ -3385,10 +3353,7 @@ void RGE_Map::Grow_4824B0(M6213Pool* p, int n)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482570 — add a block of n cells to pool p.
 MATCH_FUNC(0x482570)
@@ -3410,9 +3375,7 @@ void RGE_Map::AddBlock_482570(M6213Pool* p, int n)
     }
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4825F0 — delete every object of a tile's list (busy flag +0x0F set
 // meanwhile) and return its cells to the pool.
@@ -3433,9 +3396,7 @@ void RGE_Map::Clear_4825F0(M6213List* list)
     list->busy_0f = 0;
 }
 #endif
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482670 — delete the object at index i of a tile's list; the last one
 // fills the hole and the list moves to the next smaller size class when its
@@ -3470,11 +3431,7 @@ void RGE_Map::RemoveAt_482670(M6213List* list, int i)
 }
 #pragma function(memcpy)
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482760 — remove u from a tile's object list; moves the list to the
 // next smaller size class when its length crosses a class boundary.
@@ -3512,10 +3469,7 @@ found:
     }
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482860 — append u to a tile's object list (at most 250 entries),
 // moving the list to the next size class when needed.
@@ -3545,11 +3499,7 @@ void RGE_Map::Add_482860(M6213List* list, M6213Unit* u)
 }
 #pragma function(memcpy)
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482920 — take one cell from size class cls: the free list first, else
 // carve the current block (adding a block when none is available).
@@ -3580,11 +3530,7 @@ void** RGE_Map::Alloc_482920(int cls)
     return c;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4829B0)
 extern "C" void __stdcall sub_4829B0(S4829B0* node, void** head)
@@ -3594,11 +3540,7 @@ extern "C" void __stdcall sub_4829B0(S4829B0* node, void** head)
     node->field_28++;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4829D0)
 extern "C" void __stdcall sub_4829D0(S4829D0* p)
@@ -3609,11 +3551,7 @@ extern "C" void __stdcall sub_4829D0(S4829D0* p)
     p->field_40 = 0;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x4829F0 — the object of a tile's list with type +0x10 == id (and owner
 // byte +0x48 == owner when checkOwner) nearest to (x, y), restricted to the
@@ -3649,11 +3587,7 @@ M6213Unit* RGE_Map::Nearest_4829F0(M6213List* list, int id, float x, float y, ch
     return best;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x482B60 — first object of a tile's list whose type id (+0x16) is id
 // (this unused).
@@ -3666,11 +3600,7 @@ M6213Unit* RGE_Map::Find_482B60(M6213List* list, int id)
     return 0;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x482BB0 — draw one tile's object list (this unused). mode 15 = plain,
 // 0 = with highlight surface prep, 0x80 = also draw fogged objects.
 MATCH_FUNC(0x482BB0)
@@ -3724,11 +3654,7 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
         }
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #pragma intrinsic(memset)
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 MATCH_FUNC(0x482D90)
@@ -3766,16 +3692,9 @@ void RGE_Map::InitShapes_482D90(int* res)
             shapes_9114[k] = 0;
     }
 }
-#pragma function(memset)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x482F10 — flush the shape cache: free every spare shape on the free
 // lists and every cached object's shape, empty the lists and the cache.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x482F10)
 void RGE_Map::Flush_482F10()
 {
@@ -3811,13 +3730,8 @@ void RGE_Map::Flush_482F10()
     memset(cache_903c, 0, cap_9040 * 8);
     n_9044 = 0;
 }
-#pragma function(memset)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
+#pragma function(memset)
 // 0x483010 — free the shape cache: flush, release the cache block and the
 // 17 preloaded shapes.
 MATCH_FUNC(0x483010)
@@ -3840,11 +3754,7 @@ void RGE_Map::FreeShapes_483010()
     n_9044 = 0;
     res_9034 = 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // WIP: 95 instructions differ (was 110; permute: swapped x0/x1/y0/y1 update order; cleaned parens). Left: register/scheduling differences.
 // WIP: 63 instructions differ (was 95; permute: moved y0 decl later and reordered loop updates for gain; removed neutral fp1/tmp1 temps, restored n_9044 increment, and cleaned extra parens). Left: register/scheduling differences.
@@ -3970,11 +3880,7 @@ evict:
     tab_908c[k] = (int)n;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x483470)
 void RGE_Map::Touch_483470(M6213Tile* t)
@@ -4002,5 +3908,3 @@ void RGE_Map::Touch_483470(M6213Tile* t)
     tab_90d0[k] = (int)n;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)

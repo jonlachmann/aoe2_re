@@ -1325,16 +1325,6 @@ public:
 // 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(abs)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x434740)
 C_vt61E328_434740::C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int a6)
@@ -1572,19 +1562,6 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
 }
 #endif
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // 0x434FB0 — stance update of a target command: for a master with a negative
 // +0x144 row, call this's +0x33C slot with the order record and return; else
 // compute the rotated spawn position/radius from the master's +0x14C/+0x150/
@@ -1635,14 +1612,6 @@ bool TRIBE_Building_Object::sub_434FB0(RGE_Static_Object* target, int a2)
     }
     return true;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
 #ifndef MATCHED_NATIVE
 // W10: matched with parentheses on the first square, `(w * w) + h * h` (the no-op
@@ -1842,9 +1811,7 @@ void RGE_Combat_Object::Attack_435840(short* a, short* b)
     }
     *b = TY_435840->w_15c;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x435900 — best armor amount: the highest class-4/3 entry, else the
 // highest entry; *b = the type's +0x15E.
 MATCH_FUNC(0x435900)
@@ -1869,27 +1836,21 @@ void RGE_Combat_Object::Armor_435900(short* a, short* b)
     }
     *b = TY_435840->w_15e;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x4359B0)
 void RGE_Combat_Object::M_4359B0(int* a, int* b)
 {
     *a = *(int*)&master_08->f134;
     *b = *(int*)((char*)master_08 + 0x160);
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x4359E0)
 void RGE_Combat_Object::M_4359E0(int* a, int* b)
 {
     *a = *(int*)((char*)master_08 + 0x140);
     *b = *(int*)((char*)master_08 + 0x164);
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x435A10)
 void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 {
@@ -1899,9 +1860,7 @@ void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
         V_170(o->id_04, id_04, 0x2bb, o->master_08->w_16, 0, 0);
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x435A50 — update the attached object (`persist` via 52AE50), then if the
 // object is alive move its sprites off the visibility map and clear the mask.
 MATCH_FUNC(0x435A50)
@@ -1916,9 +1875,7 @@ void RGE_Combat_Object::M_435A50(int a1, int a2)
     }
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x435AD0)
 unsigned char RGE_Combat_Object::Update_435AD0()
 {
@@ -2004,7 +1961,6 @@ unsigned char RGE_Combat_Object::Update_435AD0()
     return 0;
 #endif
 }
-#undef TY_435840
 
 // 0x435DF0 — re-target gate: when this's +0x10 matches the subobject's +0x11C,
 // forward a non-null target +0x11C through slot +0x40, then run the base update 408990.
@@ -2021,7 +1977,6 @@ void RGE_Combat_Object::M_435DF0(RGE_Combat_Object* a1)
 #endif
 }
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x435E30)
 void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
 {
@@ -2032,9 +1987,7 @@ void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
         }
     }
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x435EB0)
 int RGE_Combat_Object::M_435EB0(int id, int a2)
 {
@@ -2074,9 +2027,7 @@ int RGE_Combat_Object::M_435EB0(int id, int a2)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x4360A0)
 int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
 {
@@ -2097,17 +2048,13 @@ int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436220)
 void RGE_Combat_Object::M_436220(int a, int b)
 {
     Vat_180(a, 1.0f, b);
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436240)
 int RGE_Combat_Object::Attack_436240(int id, int a2, int a3)
 {
@@ -2129,9 +2076,7 @@ int RGE_Combat_Object::Attack_436240(int id, int a2, int a3)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436370)
 int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6)
 {
@@ -2161,20 +2106,14 @@ int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4
 #endif
     return 1;
 }
-#undef TY_435840
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4364F0)
 int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
 {
     (void)a; (void)b;
     return 0;
 }
-#undef CTL503350
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436500)
 int RGE_Combat_Object::M_436500(int id, int a2)
 {
@@ -2201,9 +2140,7 @@ int RGE_Combat_Object::M_436500(int id, int a2)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436690)
 int RGE_Combat_Object::M_436690(int a1, int a2, int a3)
 {
@@ -2222,9 +2159,7 @@ int RGE_Combat_Object::M_436690(int a1, int a2, int a3)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x4367C0)
 int RGE_Combat_Object::M_4367C0(int id, int a2)
 {
@@ -2247,9 +2182,7 @@ int RGE_Combat_Object::M_4367C0(int id, int a2)
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x436900 — existing kind-0xC task moves to the caller's position; otherwise
 // build a 0x61D1D8 kind-0xC entry and move that instead.
 MATCH_FUNC(0x436900)
@@ -2275,9 +2208,7 @@ int RGE_Combat_Object::M_436900(float x, float y, float c, int d)
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x4369F0 — same kind-0xC move, but the new entry uses this's stored x/y/c and
 // the existing-task arm moves to this's stored x/y/c.
 MATCH_FUNC(0x4369F0)
@@ -2303,9 +2234,7 @@ int RGE_Combat_Object::M_4369F0(int a1, float x, float y, float c)
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436AF0)
 int RGE_Combat_Object::M_436AF0()
 {
@@ -2316,26 +2245,20 @@ int RGE_Combat_Object::M_436AF0()
 #endif
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436B20)
 int RGE_Combat_Object::M_436B20()
 {
     Vat_40(master_08->field_18);
     return 1;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436B40)
 float RGE_Combat_Object::Get_436B40()
 {
     return *(float*)((char*)master_08 + 0x140);
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436B50)
 float RGE_Combat_Object::Sum_436B50()
 {
@@ -2352,9 +2275,7 @@ float RGE_Combat_Object::Sum_436B50()
     }
     return r;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x436BA0 — project a target's entry list into this's +0x7C slot with the
 // target's V_10C(this) distance scaled by the target's master list.
 MATCH_FUNC(0x436BA0)
@@ -2364,9 +2285,7 @@ void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
     T435AD0Type* g = target->master_08;
     V_7C(g->count_128, (int)g->ents_12c, f, target->owner_0c, target);
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436BE0)
 int RGE_Combat_Object::M_436BE0(int a, int* out)
 {
@@ -2378,25 +2297,19 @@ int RGE_Combat_Object::M_436BE0(int a, int* out)
 #endif
     return 0;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436C50)
 float RGE_Combat_Object::Get_436C50()
 {
     return master_08->f134;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436C60)
 float RGE_Combat_Object::Get_436C60()
 {
     return master_08->f158;
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x436C70 — current-task id: queue must be active, task +0x4C must be non-null.
 MATCH_FUNC(0x436C70)
 int RGE_Combat_Object::TargetId_436C70()
@@ -2414,9 +2327,7 @@ int RGE_Combat_Object::TargetId_436C70()
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436CC0)
 float RGE_Combat_Object::Get_436CC0()
 {
@@ -2428,9 +2339,7 @@ float RGE_Combat_Object::Get_436CC0()
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x436CF0 — current task's 409DF0 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436CF0)
 float RGE_Combat_Object::Get_436CF0()
@@ -2443,9 +2352,7 @@ float RGE_Combat_Object::Get_436CF0()
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 // 0x436D20 — current task's 409E00 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436D20)
 float RGE_Combat_Object::Get_436D20()
@@ -2458,9 +2365,7 @@ float RGE_Combat_Object::Get_436D20()
     return 0;
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436D50)
 void RGE_Combat_Object::SetLocation_436D50(float a, float b, float c)
 {
@@ -2483,9 +2388,7 @@ void RGE_Combat_Object::SetLocation_436D50(float a, float b, float c)
     }
 #endif
 }
-#undef TY_435840
 
-#define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x436DD0)
 char RGE_Combat_Object::GetVisibility_436DD0(T436DD0Player* p)
 {
@@ -2502,4 +2405,3 @@ char RGE_Combat_Object::GetVisibility_436DD0(T436DD0Player* p)
     return 0;
 #endif
 }
-#undef TY_435840

@@ -467,40 +467,6 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 // sim/free_sim.cpp); natively built.
 #include <math.h>
 
-#ifndef MATCHED_NATIVE
-
-#undef GAME_5BBD40
-#endif // !MATCHED_NATIVE
-
-#undef U_5B5AB0
-#undef V4_5B5D00
-#undef PL_5B5D00
-#undef SCR_5B5D00
-#undef COMM_5B5D00
-#undef LOG_5B5D00
-#undef DRAW_5BC550
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B1560
-#undef SND_5B1EB0
-#undef PANELS_5B4590
-#undef VIEW_5B4590
-#undef PANELS_5B4B10
-#undef PANELS_5B50D0
-#undef PANELREM_5B50D0
-#undef SLOTS_5B88C0
-#undef WORLD_5B88C0
-#undef GAME_5B9430
-#undef WORLD_5B9430
-#undef CFG_5B9DF0
-#undef CHAT_5B9DF0
-#undef COMM_5BB930
-#undef GAME_5BBD40
-
 #define G41B020 ((C_vt61DEB8_Gfx*)field_04)
 MATCH_FUNC(0x41B020)
 RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int a2, int a3)
@@ -534,7 +500,6 @@ RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int
     field_24 = 1;
     return this;
 }
-#undef G41B020
 
 MATCH_FUNC(0x41B170)
 RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::D_41B170(int flags)

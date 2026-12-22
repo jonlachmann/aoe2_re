@@ -24,7 +24,6 @@ class TMk532DE0 { public: TMk532DE0(int, int, int); char p_[0x1ac]; };
 class TMk52CD90 { public: TMk52CD90(int, int, int); char p_[0x258]; };
 #endif
 
-
 MATCH_FUNC(0x59BB70)
 TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)
 {

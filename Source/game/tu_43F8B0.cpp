@@ -54,7 +54,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 
 #include "game/S43F8C0.hpp"
 
-
 // 0x423A70 (C_cluster_423AC0.cpp) — 0x54C log/timer object ctor, called by 0x425750.
 #include "game/C_cluster_423AC0.hpp"
 
@@ -149,29 +148,6 @@ extern TDebugLog* g_669558o;
 // The +0x1318 zeroing must be an intrinsic memset (xor ecx + 4 stores).
 // MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
 // bookkeeping) because the faithful one needs ctor symbols the boot lacks.
-#ifdef MATCHED_NATIVE
-#ifdef MATCHED_NATIVE
-#else
-#endif
-#else
-#pragma intrinsic(strcpy, memset)
-#define I32(o) (*(int*)((char*)this + (o)))
-#define U16(o) (*(unsigned short*)((char*)this + (o)))
-#define U8(o) (*(unsigned char*)((char*)this + (o)))
-#define A32(o) ((int*)((char*)this + (o)))
-#undef I32
-#undef U16
-#undef U8
-#undef A32
-#pragma function(strcpy, memset)
-#endif
-
-#undef I32
-#undef U16
-#undef U8
-#undef A32
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
 // 0x43F8B0 — record vector ctor: empty, no storage.
 MATCH_FUNC(0x43F8B0)

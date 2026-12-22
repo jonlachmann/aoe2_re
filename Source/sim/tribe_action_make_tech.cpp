@@ -56,7 +56,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // ---- from Source/sim/C_vt61C9D4.cpp
 #include "C_vt61C9D4.hpp"
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54AB40)
 C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, int unit)

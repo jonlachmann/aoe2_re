@@ -15,7 +15,6 @@
 struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h); };
 #include "ui/RmMap_4C2790.hpp"
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 #include "types/ui/C_cluster_4C25F0.h"
@@ -81,16 +80,10 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 extern float g_61c584;   // 0.0f
 extern float g_61c588;   // 0.5f
 
-#undef BF_POOL
-#undef BF_PX
-#undef BF_PY
-#undef BF_COST
-
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the
 // 0x3E0-dword block from a3 to +0x38, literal vtable store, +0x24 = 1.5f.
 // (Caller 0x4C1487 passes a1=ecx_value, a2=esi, a3=esi+0x4798; the post-call
 // reload at [esp+0x18] is a3.)
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C25B0)
 RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(int a1, int a2, int a3)
 {
@@ -100,8 +93,6 @@ RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(int a1, in
     this->field_24 = 1.5f;
     return this;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 MATCH_FUNC(0x4C25F0)
@@ -112,9 +103,7 @@ RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::D_4C25F0(int flags)
         free_5F90B0(this);
     return this;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C2610 — generate: reset the node links; with records, clear the
 // elevation byte of every map tile, grade the occupancy grid (0x4C2900), then
 // place each of the +0x38 records (0x4C2B50, by value) and settle the whole
@@ -137,8 +126,8 @@ char RGE_RMM_Elevation_Generator::Generate_4C2610()
     }
     return 1;
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 // 0x4C26C0 — validate a radius-r box of tiles around (x,y): every tile must
 // have terrain byte == arg3, elevation byte >= arg4 (unsigned), and arg3 must
 // not be 0xFF. Returns 1 when the whole box passes, 0 on the first miss. The
@@ -225,11 +214,11 @@ unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int r
 }
 
 #pragma function(memcpy)
+#pragma intrinsic(memset)
 // 0x4C2900 — clear the occupancy grid, then grade each cell from the 99
 // {x,y,radius,weight} records at +0x984: distance = sqrt(dx^2+dy^2), and for
 // records whose radius exceeds it add weight*(radius-distance) to the sum;
 // a sum above 0x64 becomes 0x65, otherwise the low byte is stored.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4C2900)
 void RGE_RMM_Elevation_Generator::GradeGrid_4C2900()
 {
@@ -259,10 +248,9 @@ void RGE_RMM_Elevation_Generator::GradeGrid_4C2900()
         }
     }
 }
-#pragma function(memset)
+
 #pragma intrinsic(memcpy)
 #pragma function(memset)
-
 // 0x4C2A00 — scale helper: float(250 - a1*15) over three __stdcall args.
 MATCH_FUNC(0x4C2A00)
 float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
@@ -429,4 +417,3 @@ char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
         Detach_4BF6E0(&nodes[m]);
     return 1;
 }
-#pragma intrinsic(memcpy)

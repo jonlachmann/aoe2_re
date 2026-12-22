@@ -365,7 +365,6 @@ public:
 class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
 class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
 
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C3A50)
 C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
                                      unsigned char paint)
@@ -392,8 +391,6 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
     obj->Init_4873F0(arg);
     array_1c48 = 0;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 MATCH_FUNC(0x4C3B40)
@@ -404,9 +401,7 @@ RGE_RMM_Object_Generator* RGE_RMM_Object_Generator::D_4C3B40(int flags)
         free_5F90B0(this);
     return this;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x4C3B60)
 C_vt623920_4C3B60::~C_vt623920_4C3B60()
 {
@@ -433,9 +428,7 @@ C_vt623920_4C3B60::~C_vt623920_4C3B60()
         free_5F90B0(arr);
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C3C20)
 char RGE_RMM_Object_Generator::Generate_4C3C20()
@@ -460,11 +453,8 @@ char RGE_RMM_Object_Generator::Generate_4C3C20()
     ((TZoneMapList*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
     return 1;
 }
-#pragma function(memset)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
 
-#pragma function(memcpy)
+#pragma function(memset)
 MATCH_FUNC(0x4C3CD0)
 void RGE_RMM_Object_Generator::PlaceRow_4C3CD0(S4C3Row* a2)
 {
@@ -510,8 +500,8 @@ void RGE_RMM_Object_Generator::PlaceRow_4C3CD0(S4C3Row* a2)
             PlaceScattered_4C41A0(a2, a2->min_dist_24);
     }
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 // 0x4C3DB0 — clear the head node's links, choose the square around (a2,a3)
 // with radius a5 (a five-arg method; a4 is unused; negative coordinates fall
 // back to the whole grid), then chain every occupied cell in row/column order
@@ -605,9 +595,7 @@ char RGE_RMM_Object_Generator::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C3FD0 — paint a minimap square: for every tile in the radius-r box
 // around (x,y), look up the player's terrain colour table and, when the
 // tile's terrain entry is not the 0.0f barrier constant, write the colour
@@ -659,8 +647,8 @@ void RGE_RMM_Object_Generator::PaintSquare_4C3FD0(int x, int y, int r, unsigned 
         }
     }
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 // 0x4C4100 — unlink the square around (a1,a2) with radius a3: clamp the lower
 // bounds to 0 and the upper bounds to width-1/height-1, then for each row walk
 // the cell nodes from x0..x1 through Unlink_4BF810, stepping a node 0x18.
@@ -756,9 +744,7 @@ void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
     }
     Detach_4BF6E0(&node);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C4460 — row id -1: random pass over all occupied cells; each cell with a
 // uniform terrain ring (4C5170), the wanted terrain and a free slot (type
 // slot 0x24) places the object (mode 0 direct via slot 0xA4, 1 = 4C4C00,
@@ -828,9 +814,7 @@ void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
     }
     Detach_4BF6E0(&node);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C4700 — place the row's objects around entry (x,y) (radius a4): zone-map
 // costs from the type's terrain table with the start terrain forced to 1.0,
 // cells must share the start zone and lie on the box border; type kind 0x1B
@@ -945,8 +929,8 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
     region_1c40 = 0;
     Detach_4BF6E0(&node);
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C4C00)
 void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
 {

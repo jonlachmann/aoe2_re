@@ -66,7 +66,6 @@ public:
 
 #include "ui/T45F5C0Entry.hpp"
 
-
 // 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
 // blocks) and let the base destructor at 0x4A03B0 finish. Carries the dtor
@@ -162,8 +161,6 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 #include "game/C_global_6645C4.hpp"
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
-
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -464,7 +461,6 @@ public:
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-
 #include <string.h>
 
 // 0x4AF760 — build two 0x100-byte strings through 0x4A2140 for a2/a3, then hand
@@ -561,7 +557,6 @@ public:
 
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
-
 
 #include "ui/T4A5920Ctl.hpp"
 
@@ -983,9 +978,6 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
         free_5F90B0(p->name_1c);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 MATCH_FUNC(0x4A0460)
@@ -1027,10 +1019,9 @@ int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
     }
     return 1;
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 // 0x4A0530 — link a node: append at the +0x5C tail when no anchor, otherwise
 // insert after/before the anchor by the mode, then fix head/tail when the new
 // node is either end.
@@ -1093,9 +1084,6 @@ void TPanel::M_4A05D0(T4A2280Node* node)
         curr_child_3c = 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0630 — rectangle configuration: store the +0x0C/+0x10/+0x14/+0x18
 // corners and the +0x90..+0x9C/+0x24..+0x30 copy, clamp against the +0x40
 // object's +0x24..+0x30 edges when its +0xF5 byte is set, clamp to the +0x20
@@ -1156,7 +1144,6 @@ void TPanel::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
     if (active_6c != 0)
         SetRedraw_20(2);
 }
-#undef CTL503350
 
 MATCH_FUNC(0x4A0750)
 void TPanel::slot02_4A0750(TRect r)
@@ -1164,9 +1151,6 @@ void TPanel::slot02_4A0750(TRect r)
     this->SetPosSize_0C(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A0780)
 void TPanel::M_4A0780(unsigned char v)
 {
@@ -1174,11 +1158,7 @@ void TPanel::M_4A0780(unsigned char v)
     if (active_6c)
         SetRedraw_20(2);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A07A0)
 void TPanel::SetActive_4A07A0(int v)
 {
@@ -1193,11 +1173,7 @@ void TPanel::SetActive_4A07A0(int v)
     if (parent_40)
         parent_40->SetRedraw_20(1);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A07E0 — thirteen-argument display configuration: store the +0x34,
 // +0xA0..+0xBC and +0x44..+0x50 fields in argument order, then
 // dispatch slot +0x50 with the +0x20 subobject's +0x18/+0x1C pair (or two
@@ -1227,17 +1203,12 @@ void TPanel::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
     if (active_6c != 0)
         SetRedraw_20(2);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A0890)
 void TPanel::M_4A0890(int a1, int a2, int a3, int a4)
 {
     SetPositioning_18(0, a1, a2, 0, 0, a3, a3, a4, a4, 0, 0, 0, 0);
 }
-#undef CTL503350
 
 MATCH_FUNC(0x4A08C0)
 void TPanel::Hook_4A08C0(int a1)
@@ -1259,9 +1230,6 @@ void TPanel::Hook_4A08C0(int a1)
     g_61C278(render_area_20->Wnd_4, (int)((char*)this + 0x24), 0);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0920 (slot +0x24) — walk the +0x58 chain and dispatch slot +0x20 on
 // every node object (other than item/skip) with a higher +0xE0 priority whose
 // rect overlaps item's rect, testing q-in-r first, then r-in-q.
@@ -1292,7 +1260,6 @@ void TPanel::RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg)
             o->SetRedraw_20(arg);
     }
 }
-#undef CTL503350
 
 // 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
 // panel has a draw area and is visible and active, erase its rect: through
@@ -1314,9 +1281,6 @@ void TPanel::Draw_4A0A50()
     render_area_20->Fill_460180(clip_rect_24, color_f3);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0AB0 — swap the four +0x24 dwords with an incoming four-dword object,
 // notify slot +0x30, then restore the original quad.
 MATCH_FUNC(0x4A0AB0)
@@ -1329,11 +1293,7 @@ void TPanel::DrawRect_4A0AB0(int* a1)
     Draw_30();
     *q = old;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0B10 — slot +0x38: draw offset by (dx, dy) into the given rect: shift
 // +0x0C/+0x10, swap the +0x24 rect for *rect around the draw slot (+0x30),
 // then restore both.
@@ -1349,11 +1309,7 @@ void TPanel::M_4A0B10(int dx, int dy, int* rect)
     x_0c -= dx;
     y_10 -= dy;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A0BB0)
 void TPanel::M_4A0BB0(int* rect)
 {
@@ -1361,11 +1317,7 @@ void TPanel::M_4A0BB0(int* rect)
     DrawBackground_34(rect);
     draw_rect2_f6 = 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0BE0 — slot +0x40: the +0x38 offset draw with +0xF6 set.
 MATCH_FUNC(0x4A0BE0)
 void TPanel::M_4A0BE0(int dx, int dy, int* rect)
@@ -1374,7 +1326,6 @@ void TPanel::M_4A0BE0(int dx, int dy, int* rect)
     DrawOffset_38(dx, dy, rect);
     draw_rect2_f6 = 0;
 }
-#undef CTL503350
 
 MATCH_FUNC(0x4A0C10)
 void S4A0C10::M_4A0C10(int a1)
@@ -1388,9 +1339,6 @@ void S4A0C10::M_4A0C10(int a1)
         ((T4A0C20*)field_20)->Fill_460180(node_24, field_f3);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A0C60)
 void TPanel::M_4A0C60()
 {
@@ -1401,11 +1349,7 @@ void TPanel::M_4A0C60()
     render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A0C90 — slot +0x44: for an active visible panel with a draw area,
 // present the +0x24 rect (0x45EF10 on the area's surface) and validate it
 // in the area's window.
@@ -1419,11 +1363,7 @@ void TPanel::Present_4A0C90()
     }
 #endif
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A0CD0 (slot +0x48) — shared screen input dispatcher. It returns 0 when
@@ -1520,10 +1460,9 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     return 0;
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 // 0x4A1160 — advance the +0xF0 state machine when the +0x6C subobject and
 // one-shot state are present, dispatching by the +0xF1 mode, then scan the
 // +0x5C chain for the first object whose slot +0x4C reports success.
@@ -1551,9 +1490,6 @@ int TPanel::M_4A1160()
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A11F0 — lay the panel out inside its parent (+0x40, or a w x h area):
@@ -1668,10 +1604,9 @@ int TPanel::Resize_4A11F0(int w, int h)
     }
     return 0;
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 // 0x4A1440 — reject when any of the +0x20/+0x70/+0x6C gates, the 0x6645C4 +0x30
 // gate or the +0x20 object's +0x04 word is missing; then when +0x38 is set,
 // walk the +0x58 chain dispatching slot +0x20, invoke the +0x40 object's
@@ -1703,9 +1638,6 @@ int TribePopUpHelp::M_4A1440()
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A1500 — slot +0x58 (key): inactive panels ignore it; offer it to the
 // children (tail back), then slot +0xBC; an unhandled plain Tab moves the
 // parent's current child to the +0x60 (shift) / +0x64 tab neighbour.
@@ -1739,11 +1671,7 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
     }
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A15B0 — slot +0x5C (char): inactive (+0x78 clear) panels ignore it;
 // offer it to the children from the +0x5C tail back, else to slot +0xC0.
 // WIP: only the a4/a5 registers swap (original edi=a4, ebx=a5); for/while,
@@ -1765,11 +1693,7 @@ int TPanel::Char_4A15B0(unsigned a4, int a5)
     }
     return OwnChar_C0(a4, a5);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A1600 — slot +0x88: inactive panels ignore it; offer it to the children
 // (tail back), else to slot +0x8C.
 MATCH_FUNC(0x4A1600)
@@ -1784,11 +1708,7 @@ int TPanel::M_4A1600(unsigned msg, unsigned w, int l)
     }
     return slot_35(msg, w, l);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A1660 — slot +0x80: same shape with child slot +0x80 / own +0x84.
 MATCH_FUNC(0x4A1660)
 int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
@@ -1802,11 +1722,7 @@ int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
     }
     return slot_33(msg, w, l);
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A16C0 — mouse-down (button, x, y, ctrl, shift). Inactive (+0x6C/+0x88)
@@ -1854,15 +1770,7 @@ int TPanel::MouseDown_4A16C0(int button, int x, int y,
         res = slot_42(x, y, ctrl, shift);
     return res;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4A1830 — mouse-move (x, y, ctrl, shift). Without capture: hit test,
 // child chain slot +0x74, then own +0x90. With capture: a latched press
 // (+0xF0 1/2) that stays within +0xC4 (left) or 40 px (other) is ignored;
@@ -1909,15 +1817,7 @@ int TPanel::MouseMove_4A1830(int x, int y, int ctrl, int shift)
         slot_36(x, y, ctrl, shift);
     return 1;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4A19E0 — mouse-up (button, x, y, ctrl, shift). Without capture: hit test
 // and the child chain slot +0x78. With capture: the left/other release slot
 // (+0xA0/+0xB4); a zero result clears the latch when the same button rose.
@@ -1957,10 +1857,9 @@ int TPanel::MouseUp_4A19E0(int button, int x, int y,
     }
     return 1;
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 // 0x4A1AF0 — slot +0x7C double click: active panels without capture test the
 // point and offer it to the children (tail first); then, when mouse input is
 // enabled, button 1/2 go to slots +0xA4/+0xB8 and anything unhandled falls
@@ -1993,9 +1892,6 @@ int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
     return MouseDown_70(button, x, y, ctrl, shift);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A1BE0 — forward four arguments to the +0x40 parent's slot +0xC4.
@@ -2006,15 +1902,7 @@ int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
         return parent_40->Notify_C4(who, code, id1, id2);
     return 0;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4A1C10 — split a packed short pair into the two caller-provided outputs:
 // the low word goes to a3[0] and the high word to a3[1], each corrected by
 // -0x10000 when above 0xEA60; the first argument's bit 4 goes to a5 and bit 8
@@ -2034,15 +1922,7 @@ int __stdcall sub_4A1C10(int a1, unsigned int a2, int* a3, int* a4, int* a5)
     *a5 = a1 & 4;
     return a1 & 4;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4A1C70 — capture the mouse: fail when another panel holds the 0x66EA48
 // capture, succeed at once when this one does; else SetCapture on the draw
 // area's window, register with 0x66EA48 and set +0x68.
@@ -2059,10 +1939,9 @@ int TPanel::CaptureMouse_4A1C70()
     mouse_captured_68 = 1;
     return 1;
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 MATCH_FUNC(0x4A1CD0)
 void TPanel::Hook_4A1CD0()
 {
@@ -2077,9 +1956,6 @@ void TPanel::Hook_4A1CD0()
     }
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A1D10 — active (+0x6C) and the point lies inside the +0x24 rect.
@@ -2091,11 +1967,10 @@ int TPanel::Contains_4A1D10(int x, int y)
         return 1;
     return 0;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
 #pragma function(strcmp)
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 // 0x4A1D50 — inclusive rectangle containment test. The third stack argument is
 // the rect/box pointer holding left/right at +0/+8 and top/bottom at +4/+0xC.
 // Returns 1 when x is between the first pair and y between the second; each
@@ -2106,9 +1981,7 @@ int __stdcall sub_4A1D50(int a1, int a2, int* a3)
 {
     return a1 >= a3[0] && a1 <= a3[2] && a2 >= a3[1] && a2 <= a3[3];
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4A1D80 — clamp (*x, *y) strictly inside the panel rect (+0x24..+0x30);
 // 1 when either moved.
 MATCH_FUNC(0x4A1D80)
@@ -2130,11 +2003,8 @@ int TPanel::Clamp_4A1D80(int* x, int* y)
     }
     return r;
 }
-#pragma intrinsic(strcmp)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
+#pragma intrinsic(strcmp)
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A1DD0 — set the focused child (+0x3C): the old one loses focus and the
@@ -2150,10 +2020,9 @@ void TPanel::SetCurrChild_4A1DD0(TPanel* child)
     if (child && have_focus_78)
         child->SetFocus_D0(1);
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 MATCH_FUNC(0x4A1E20)
 void TribePopUpHelp::SetFocus_4A1E20(int v)
 {
@@ -2190,9 +2059,6 @@ void S4A1E50::M_4A1E50(int a1, short a2)
     }
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x4A1EA0 — re-order a child in the +0x58 chain by its +0xE0 priority.
@@ -2256,15 +2122,7 @@ void TPanel::SetChildOrder_4A1EA0(TPanel* child,
         }
     curr_child_3c = saved;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x4A1FF0 — link a ring of n panels: each gets (previous, next) through
 // slot +0xD4, wrapping at both ends. `this` is unused (`ret 8`).
 MATCH_FUNC(0x4A1FF0)
@@ -2277,13 +2135,9 @@ void __stdcall sub_4A1FF0(TPanel** list, short n)
         list[i]->SetTabLinks_D4(prev, next);
     }
 }
-#undef CTL503350
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A2040)
 void TPanel::SetTabLinks_4A2040(int a, int b)
 {
@@ -2291,7 +2145,6 @@ void TPanel::SetTabLinks_4A2040(int a, int b)
     tab_next_64 = b;
     tab_stop_74 = 1;
 }
-#undef CTL503350
 
 MATCH_FUNC(0x4A2060)
 int TPanel::Get_4A2060()
@@ -2299,9 +2152,6 @@ int TPanel::Get_4A2060()
     return ((int)this->name_1c);
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A2070 — replace the +0x1C name buffer: empty/NULL input frees the buffer
 // and clears the pointer; otherwise reuse the buffer when it already fits,
 // or free and allocate strlen(input) bytes, then inline-strcpy the text in.
@@ -2324,11 +2174,6 @@ void TPanel::SetName_4A2070(char* a1)
         name_1c = 0;
     }
 }
-#pragma function(strlen)
-#pragma function(strcpy)
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
 #pragma function(memcpy)
 #pragma function(strlen)
@@ -2341,9 +2186,9 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
         *slot = 0;
     }
 }
+
 #pragma intrinsic(memcpy)
 #pragma intrinsic(strlen)
-
 MATCH_FUNC(0x4A2140)
 int __stdcall sub_4A2140(int a1, char* buf, int a3)
 {
@@ -2376,9 +2221,6 @@ void S4A2100::SetE8_4A21B0(int a, int b)
     help_page_ec = b;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A21D0 — slot +0xDC: help text at (x, y). An active panel containing
 // the point asks its children (tail first, slot +0xDC); otherwise its own
 // +0xE8 string (0x4A2180) is copied to *text and +0xEC stored to *id.
@@ -2398,11 +2240,7 @@ unsigned char TPanel::HelpAt_4A21D0(char** text, int* id, int x, int y)
     }
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A2280)
 void TPanel::M_4A2280()
 {
@@ -2413,11 +2251,7 @@ void TPanel::M_4A2280()
         n = n->field_8;
     }
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A22A0 — slot +0xE4: 1 when every child (head chain) answers slot +0xE4.
 MATCH_FUNC(0x4A22A0)
 int TPanel::AllOk_4A22A0()
@@ -2429,11 +2263,7 @@ int TPanel::AllOk_4A22A0()
     }
     return ok;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A22D0)
 void TPanel::M_4A22D0()
 {
@@ -2444,11 +2274,7 @@ void TPanel::M_4A22D0()
         n = n->field_8;
     }
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x4A22F0)
 void TPanel::Get_4A22F0(int* out)
 {
@@ -2457,11 +2283,7 @@ void TPanel::Get_4A22F0(int* out)
     out[2] = rect_r_98;
     out[3] = rect_b_9c;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 // 0x4A2320 — slot +0xF0: point query default: outside (slot +0xCC) gives 0;
 // inside clears *a3/*a4, sets *a6 = -1, empties a7 and returns 1.
 MATCH_FUNC(0x4A2320)
@@ -2477,4 +2299,3 @@ int TPanel::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
         *a7 = 0;
     return 1;
 }
-#undef CTL503350

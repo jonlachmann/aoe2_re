@@ -131,7 +131,6 @@ extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte 
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
 
-
 #ifndef MATCHED_NATIVE
 // 0x585DE0 — TribeMonkUnitAIModule constructor: 30-entry type table.
 MATCH_FUNC(0x585DE0)

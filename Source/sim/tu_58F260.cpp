@@ -270,7 +270,6 @@ inline T5A2800Entry* FindEntry5A2800(T5A2800Entry* arr, int cnt, int id)
 
 #endif
 
-
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the
 // sequence and copy it into the sender's slot of player; a = 0 answers it at
@@ -283,10 +282,6 @@ inline T5A2800Entry* FindEntry5A2800(T5A2800Entry* arr, int cnt, int id)
 // objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
 // lists and stamp +0x114 with the world time.
 extern int g_75fbec[25];
-
-#undef P59CE70
-#undef B5_MARK
-#undef P59E910
 
 // 0x58F260 — read the table from fd (version-dependent fields; the name is a
 // length-prefixed string). Under /Od the local stack slots follow the names:
@@ -399,9 +394,7 @@ C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
 #endif
     return this;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FA2F — free every record name, then the table.
 MATCH_FUNC(0x58FA2F)
 void C_cluster_58F260::Free_58FA2F()
@@ -415,9 +408,7 @@ void C_cluster_58F260::Free_58FA2F()
         recs_0 = 0;
     }
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FAA3 — range-check record i and forward its id (+0x28, if set) to the
 // owner's +0x58 sink (slot +0x08).
 MATCH_FUNC(0x58FAA3)
@@ -431,9 +422,7 @@ bool C_cluster_58F260::Forward_58FAA3(short i, int a)
 #endif
     return true;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 MATCH_FUNC(0x58FB0F)
 void C_cluster_58F260::Save_58FB0F(int fd)
 {
@@ -474,9 +463,7 @@ void C_cluster_58F260::Save_58FB0F(int fd)
     }
 #endif
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FE5A / 0x58FE93 / 0x58FECC — return record i's dword at +0x38 / +0x3C /
 // +0x40; -1 when i is outside [0, count_4] (an index equal to count is valid).
 MATCH_FUNC(0x58FE5A)
@@ -486,9 +473,7 @@ int C_cluster_58F260::M_58FE5A(short i)
         return -1;
     return recs_0[i].i38;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 MATCH_FUNC(0x58FE93)
 int C_cluster_58F260::M_58FE93(short i)
 {
@@ -496,9 +481,7 @@ int C_cluster_58F260::M_58FE93(short i)
         return -1;
     return recs_0[i].i3c;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 MATCH_FUNC(0x58FECC)
 int C_cluster_58F260::M_58FECC(short i)
 {
@@ -506,9 +489,7 @@ int C_cluster_58F260::M_58FECC(short i)
         return -1;
     return recs_0[i].i40;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FF05 — return record i's +0x2C short as int; -1 when out of range.
 MATCH_FUNC(0x58FF05)
 int C_cluster_58F260::M_58FF05(short i)
@@ -517,9 +498,7 @@ int C_cluster_58F260::M_58FF05(short i)
         return -1;
     return recs_0[i].w2c;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FF3F — return record i's +0x00 name pointer; out-of-range returns the
 // shared default string at 0x75FBE4 (original behaviour).
 MATCH_FUNC(0x58FF3F)
@@ -529,9 +508,7 @@ char* C_cluster_58F260::GetName_58FF3F(short i)
         return (char*)0x75fbe4;
     return recs_0[i].name_0;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FF79 — return record i's +0x32 short; -1 when out of range.
 MATCH_FUNC(0x58FF79)
 short C_cluster_58F260::M_58FF79(short i)
@@ -540,9 +517,7 @@ short C_cluster_58F260::M_58FF79(short i)
         return -1;
     return recs_0[i].w32;
 }
-#pragma intrinsic(strlen)
 
-#pragma function(strlen)
 // 0x58FFB4 — fill the six cost-pair out shorts from record i: each of the
 // three slots with a non-zero +0x22 flag copies its +0x16 value into the even
 // out pointer and, when that value is >= 0, its +0x1C value into the odd one;
@@ -583,8 +558,8 @@ void C_cluster_58F260::GetCosts_58FFB4(short i, short* p0, short* p1, short* p2,
     if (*p5 <= 0)
         *p4 = -1;
 }
-#pragma intrinsic(strlen)
 
+#pragma intrinsic(strlen)
 // 0x5900E6 — load ctor: read the entry count and the 0x10-byte entries
 // (version-dependent: float/short +0x00, the three +0x06 slots, +0x0C);
 // with a3's low byte set, restart every in-progress (status 3) entry

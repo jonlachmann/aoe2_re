@@ -626,15 +626,8 @@ extern int g_6645b0;
 
 // 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
 
-#undef F41ED90
-#undef U421320
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV
-
 // 0x464A30 — write the list file: "1.04" tag, next id, selection, count and
 // every record (0x463DF0).
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x464A30)
 void RGE_Game_Info::Save_464A30(char* name)
 {
@@ -652,8 +645,6 @@ void RGE_Game_Info::Save_464A30(char* name)
         sub_4BE860(fd);
     }
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 // 0x464AF0 — rescan the campaign directory: count the matches, build one
@@ -704,12 +695,9 @@ void RGE_Game_Info::Scan_464AF0()
         ((TPlayerProfile*)items_8[j])->SetCampaigns_464240((int)tables_10, count_c);
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x464CA0 — append a fresh record named `name` (next id, current campaign
 // files) and select it.
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x464CA0)
 char RGE_Game_Info::Add_464CA0(char* name)
 {
@@ -725,12 +713,8 @@ char RGE_Game_Info::Add_464CA0(char* name)
 #endif
     return 1;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464D70)
 char RGE_Game_Info::SetName_464D70(char* a1)
 {
@@ -740,11 +724,7 @@ char RGE_Game_Info::SetName_464D70(char* a1)
     ((TPlayerProfile*)items_8[i])->SetName_4642A0(a1);
     return 1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464D90)
 bool RGE_Game_Info::Set_464D90(int value)
 {
@@ -755,11 +735,7 @@ bool RGE_Game_Info::Set_464D90(int value)
     index_0 = -1;
     return false;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464DB0)
 char RGE_Game_Info::SelectCampaign_464DB0(int a1)
 {
@@ -768,11 +744,7 @@ char RGE_Game_Info::SelectCampaign_464DB0(int a1)
         return ((TPlayerProfile*)items_8[i])->SelectCampaign_4642D0(a1);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464DE0)
 char RGE_Game_Info::SelectScenario_464DE0(int a1, int a2)
 {
@@ -781,11 +753,7 @@ char RGE_Game_Info::SelectScenario_464DE0(int a1, int a2)
         return ((TPlayerProfile*)items_8[i])->SelectScenario_4644C0(a1, a2);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x464E10 — copy every record name into a new string table at *out and
 // report the selection.
 MATCH_FUNC(0x464E10)
@@ -799,11 +767,7 @@ int RGE_Game_Info::Names_464E10(char*** out, int* sel)
     }
     return count_4;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x464E80 — copy every campaign file name into a new string table at *out
 // and report the selected record's campaign (0x464420).
 MATCH_FUNC(0x464E80)
@@ -819,11 +783,7 @@ int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
     }
     return count_c;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464F00)
 int RGE_Game_Info::ScenarioNames_464F00(int a1, int* sel)
 {
@@ -835,11 +795,7 @@ int RGE_Game_Info::ScenarioNames_464F00(int a1, int* sel)
     *sel = -1;
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464F50)
 int RGE_Game_Info::GetScenario_464F50()
 {
@@ -848,11 +804,7 @@ int RGE_Game_Info::GetScenario_464F50()
         return ((TPlayerProfile*)items_8[i])->GetScenario_464490();
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464F70)
 int RGE_Game_Info::CampaignIndex_464F70()
 {
@@ -861,11 +813,7 @@ int RGE_Game_Info::CampaignIndex_464F70()
         return ((TPlayerProfile*)items_8[i])->CampaignIndex_464420();
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464F90)
 int RGE_Game_Info::ScenarioCount_464F90()
 {
@@ -874,11 +822,7 @@ int RGE_Game_Info::ScenarioCount_464F90()
         return ((TCampaignFile*)items_8[i])->Count_5AC760();
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464FB0)
 void RGE_Game_Info::M_464FB0(int v)
 {
@@ -886,11 +830,7 @@ void RGE_Game_Info::M_464FB0(int v)
     if (i < count_4 && i >= 0)
         ((TPlayerProfile*)items_8[i])->SetInt_464480(v);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464FD0)
 char* RGE_Game_Info::Other_464FD0()
 {
@@ -898,11 +838,7 @@ char* RGE_Game_Info::Other_464FD0()
         return 0;
     return ((T43FAB0*)items_8[index_0])->Other_43FAB0();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x464FF0)
 int RGE_Game_Info::ProfileId_464FF0()
 {
@@ -910,11 +846,7 @@ int RGE_Game_Info::ProfileId_464FF0()
         return -1;
     return ((TPlayerProfile*)items_8[index_0])->Get_464290();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x465010)
 void RGE_Game_Info::CompleteScenario_465010()
 {
@@ -923,11 +855,7 @@ void RGE_Game_Info::CompleteScenario_465010()
         ((TPlayerProfile*)items_8[i])->CompleteScenario_464530();
     Save_464A30(name_14);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x465040)
 char RGE_Game_Info::IsScenarioDone_465040(int a1)
 {
@@ -936,11 +864,7 @@ char RGE_Game_Info::IsScenarioDone_465040(int a1)
         return ((TPlayerProfile*)items_8[i])->IsScenarioDone_464550(a1);
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x465070)
 int RGE_Game_Info::OpenScenario_465070()
 {
@@ -949,11 +873,7 @@ int RGE_Game_Info::OpenScenario_465070()
         return ((TPlayerProfile*)items_8[i])->OpenScenario_464580();
     return -1;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x465090 — delete record `idx` (0x463D60 + free), close the gap in +0x08
 // and pull the current index back when it pointed past the new end.
 MATCH_FUNC(0x465090)
@@ -972,33 +892,21 @@ void RGE_Game_Info::Remove_465090(int idx)
             index_0 = count_4 - 1;
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x465100 — dispatch through the array at +8 using the index at +0.
 MATCH_FUNC(0x465100)
 void RGE_Game_Info::ReadSetup_465100()
 {
     ((TPlayerProfile*)items_8[index_0])->Other_4645A0();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x465110 — dispatch through the array at +8 using the index at +0.
 MATCH_FUNC(0x465110)
 void RGE_Game_Info::ApplySetup_465110()
 {
     ((TPlayerProfile*)items_8[index_0])->Other_464610();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x465120 — dispatch unless the index is -1.
 MATCH_FUNC(0x465120)
 void RGE_Game_Info::ReadSetup2_465120()
@@ -1007,11 +915,7 @@ void RGE_Game_Info::ReadSetup2_465120()
         return;
     ((TPlayerProfile*)items_8[index_0])->Other_4646D0();
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x465140 — apply the current record's game settings (0x464720); with no
 // record, apply a default 0x84-byte settings block through the game object
 // (0x5BAB10) while keeping its two bytes 0x5BB140/0x5BB150.
@@ -1055,18 +959,9 @@ void RGE_Game_Info::Apply_465140()
     }
     ((TPlayerProfile*)items_8[index_0])->M_464720();
 }
+
 #pragma intrinsic(memcpy)
 #pragma intrinsic(strcpy)
-
-#ifndef MATCHED_NATIVE
-#define CFG41D6A0 ((char*)progInfo_24)
-#endif
-#ifndef MATCHED_NATIVE
-#define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define APPV ((AppView*)this)
-#endif
 MATCH_FUNC(0x465270)
 int sub_465270()
 {
@@ -1162,6 +1057,3 @@ int sub_465270()
     return ok;
 #endif
 }
-#undef CFG41D6A0
-#undef CI41D6A0
-#undef APPV

@@ -10,7 +10,6 @@
 
 #include "ui/T4BF1C0.hpp"
 
-
 // ---- from Source/ui/C_cluster_4C25F0.cpp
 // C_cluster_4C25F0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
@@ -20,12 +19,10 @@
 // 0x4C99C0 — tail-call forwarder to 0x4BF2A0.
 extern void sub_4BF2A0();
 
-
 // 0x4C9980 — vtable-0x623A5C copy constructor: base init 4BF1C0(a1,a2,1),
 // literal vtable store, +0x24 = 2.1f, copy the 0x8AD6-dword block from src
 // into +0x38 (memcpy intrinsic -> rep movsd), return this. Caller 0x4C585A
 // allocates 0x22B90 and passes (owner+0xC, owner, owner+0x10DC).
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C9980)
 RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(int a1, int a2, void* src)
 {
@@ -35,8 +32,6 @@ RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(int a1, 
     memcpy((char*)this + 0x38, src, 0x8ad6 * 4);
     return this;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 MATCH_FUNC(0x4C99C0)
 void __cdecl sub_4C99C0()
@@ -61,9 +56,7 @@ char RGE_RMM_Connection_Generator::Build_4C99D0()
 #endif
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C9A70 - water terrains 1, 4, 0x16, 0x17.
 MATCH_FUNC(0x4C9A70)
 bool RGE_RMM_Connection_Generator::IsWater_4C9A70(unsigned char terrain)
@@ -78,9 +71,7 @@ bool RGE_RMM_Connection_Generator::IsWater_4C9A70(unsigned char terrain)
         return true;
     return false;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C9AA0 - every land tile with water among its 8 neighbours becomes
 // terrain 2 (beach); a beach tile without water nearby becomes 6.
 MATCH_FUNC(0x4C9AA0)
@@ -115,9 +106,7 @@ void RGE_RMM_Connection_Generator::MarkShore_4C9AA0()
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4C9C30 - link members a and b of group g: route from a to b (0x4BF980,
 // per-terrain costs f_1e4); if the route reaches b, walk it back along the
 // direction bytes in pool_2c, queueing a random-radius box of tiles around
@@ -205,4 +194,3 @@ void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
     }
     Detach_4BF6E0(&node);
 }
-#pragma intrinsic(memcpy)

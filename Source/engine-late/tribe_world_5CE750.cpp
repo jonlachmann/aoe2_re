@@ -65,8 +65,6 @@ void __cdecl sub_5575D0(TRIBE_World* w, T40E8D0* s);
 void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 
 // 0x5C9B20 — fold a file into the +0x08 seed: xor of all its dwords.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5C9E10 — clear the footprint of a new object of `type` for `player`
 // at (x, y): every object on the tiles within 4 of it whose footprint
@@ -375,16 +373,6 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);
 #endif
 
 #ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
-#ifndef MATCHED_NATIVE
 WIP_FUNC(0x5CE750)
 void TRIBE_World::Save_5CE750(int fd, char* name)
 {
@@ -486,21 +474,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
         SaveExplore_5CF1F0(name);
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5CEC20)
 char* __cdecl AiPath_5CEC20(char* out, char* name)
@@ -517,21 +491,7 @@ char* __cdecl AiPath_5CEC20(char* out, char* name)
     return out;
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // Map size index for the game object (0x5BAD80) from the map width.
 // 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.
 MATCH_FUNC(0x5CED00)
@@ -550,21 +510,7 @@ char TRIBE_World::Load_5CED00(int a1, int a2)
     }
     return r;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CEE60 — slot +0x7C: base 0x5E7A00, then the map size index.
 MATCH_FUNC(0x5CEE60)
 char TRIBE_World::Load_5CEE60(int a1)
@@ -582,21 +528,7 @@ char TRIBE_World::Load_5CEE60(int a1)
     }
     return r;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CEFB0)
 void TRIBE_World::Load_5CEFB0(int fd, int a2, int ver)
 {
@@ -649,21 +581,7 @@ done:
     sub_4BE860(fd);
 #endif
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 #ifndef MATCHED_NATIVE
 // 2026-12-17 prio hits: competitor o (loop-1 cursor, 36 t270) vs pl (36 t253); 8 tries (re-assign pl / players_4c
 // re-read: CSE temp, same tie; o++ in the test: both 38; index loops: code moves). Moving count = 0 after
@@ -749,21 +667,7 @@ void TRIBE_World::SaveExplore_5CF1F0(char* name)
     fclose_5FCD00(f);
 }
 #endif
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CF5D0)
 void TRIBE_World::Timeout_5CF5D0()
 {
@@ -778,21 +682,7 @@ void TRIBE_World::Timeout_5CF5D0()
         g_game_6645c4->M_41F8A0();
     }
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CF620 — copy of the +0x29C object for player `id` (1..+0x50), set up
 // for that player (0x593D50 == 1), then 0x5945E0 / 0x594060; else 0.
 MATCH_FUNC(0x5CF620)
@@ -816,21 +706,7 @@ T5C8FF0Obj29C* TRIBE_World::Copy29C_5CF620(int id)
 #endif
     return 0;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CF6E0)
 int TRIBE_World::Score_5CF6E0(short id)
 {
@@ -846,21 +722,7 @@ int TRIBE_World::Score_5CF6E0(short id)
     p->score_84->Best_5D1F20(1);
     return p->score_84->Best_5D1F20(0x50) + a;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // 0x5CF750 — is player `id` the sole leader of its team (team > 1): no
 // team-mate scores higher, and none with a lower id ties.
 MATCH_FUNC(0x5CF750)
@@ -890,21 +752,7 @@ int TRIBE_World::TeamLeader_5CF750(short id)
         return 1;
     return 0;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CF810)
 void TRIBE_World::AutoTeams_5CF810()
 {
@@ -949,21 +797,7 @@ void TRIBE_World::AutoTeams_5CF810()
         }
     }
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 // ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
 MATCH_FUNC(0x5CF950)
 int TRIBE_World::Set_5CF950(int x, int y)
@@ -973,21 +807,7 @@ int TRIBE_World::Set_5CF950(int x, int y)
     *(unsigned char*)((char*)this + 0x28a + x) = (unsigned char)y;
     return 1;
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD
 
-#ifndef MATCHED_NATIVE
-#define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define S84(i) (P5CA(i)->score_84)
-#endif
-#ifndef MATCHED_NATIVE
-#define O6C ((TRIBE_Scenario*)obj_6c)
-#endif
-#define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 MATCH_FUNC(0x5CF980)
 int TRIBE_World::Get_5CF980(int index)
 {
@@ -995,7 +815,3 @@ int TRIBE_World::Get_5CF980(int index)
         return -1;
     return *(unsigned char*)((char*)this + 0x28a + index);
 }
-#undef P5CA
-#undef S84
-#undef O6C
-#undef P5CD

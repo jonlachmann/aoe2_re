@@ -1116,8 +1116,8 @@ void RGE_Action_Object::SyncFacing_48CE80()
     }
 }
 
-#define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
+#define UNIT ((T48CF00Unit*)master_08)
 // Move override: lay a trail of effects (mode 1: one at the old spot, mode 2:
 // one every field_dc along the path, carrying the remainder in field_A8),
 // keep the unit inside the map border, call the base move, then play the
@@ -1248,8 +1248,6 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
     }
     return result;
 }
-#undef UNIT
-#undef OWNER
 
 // 0x48D400 — vtable +0x3C: set the height through the base, enable terrain
 // sounds only when it took the requested value and there is a tile.
@@ -2282,13 +2280,13 @@ int RGE_Action_Object::Follow_48F980()
 }
 
 #ifndef MATCHED_NATIVE
-#define P48 ((C_cluster_4A6990*)path_108)
+#define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
 #endif
 #ifndef MATCHED_NATIVE
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #endif
 #ifndef MATCHED_NATIVE
-#define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
+#define P48 ((C_cluster_4A6990*)path_108)
 #endif
 #ifndef MATCHED_NATIVE
 // logic-check 2026-12-16: imms 0x344/0x350 vs 0x334/0x340 = codegen: frame size (sub/add esp and esp-relative leas); ours has one 16-byte slot fewer
@@ -2874,9 +2872,6 @@ int RGE_Action_Object::FollowPath_48F990()
     return 0;
 }
 #endif
-#undef P48
-#undef OW48
-#undef CLS48
 
 #ifndef MATCHED_NATIVE
 // WIP: only the frame slots of d and len are swapped (original len at

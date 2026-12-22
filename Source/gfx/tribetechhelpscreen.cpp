@@ -2048,32 +2048,17 @@ int TribeTechHelpScreen::M_4522D0()
     TT4522_LAST(rec2, prev, 0x46)
     return count;
 }
-#undef TT4522
-#undef TT4522P
-#undef TT4522_0
-#undef TT4522_LAST
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
-#define TT452_U(q, id) \
-    r470 = tech_80c->Find_595470(id); \
-    cr = tech_80c->Find_595380(tech_80c->M_595500((S5953D0Rec*)r470)); \
-    if (CanPlaceUnit_457460(0, 0, -1, 0, q, (int*)bld, (int*)cr, r470) == 1) \
-        PlaceUnit_456FD0(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r470);
 #define TT452_T(q, id) \
     r420 = tech_80c->Find_595420(id); \
     cr = tech_80c->Find_595380(tech_80c->M_5954C0(r420)); \
     if (CanPlaceTech_4575E0(0, 0, -1, 0, q, (int*)bld, (int*)cr, r420) == 1) \
         PlaceTech_456B60(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r420);
+#define TT452_U(q, id) \
+    r470 = tech_80c->Find_595470(id); \
+    cr = tech_80c->Find_595380(tech_80c->M_595500((S5953D0Rec*)r470)); \
+    if (CanPlaceUnit_457460(0, 0, -1, 0, q, (int*)bld, (int*)cr, r470) == 1) \
+        PlaceUnit_456FD0(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r470);
 #pragma intrinsic(memset)
 // MATCH 2026-12-18: W11 named rid in first pass; blk-near added named int rid
 // in the final unit loop and final tech loop req checks (52 -> 17 -> 2), then
@@ -2287,24 +2272,9 @@ int TribeTechHelpScreen::M_452CE0()
     }
     return count;
 }
-#pragma function(memset)
-#undef TT4522P
-#undef TT452_U
-#undef TT452_T
-#pragma function(memset)
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
+#pragma function(memset)
 // WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (182 -> 176): the Find_5953D0 result as a local before the Deps_5958F0 call (argloc).
 WIP_FUNC(0x453FC0) // 5456 vs 5582 B, ~300 diff lines: column pass and the two link passes match up to stack slots; the orig frame has one more dword: in the cell pass it keeps a separate cell-offset IV ([esp+0x10], g*0xCD0+k*0x290; outer loop `cmp goff,0x4010`) beside ebx=row+cell offset and rebuilds rows+roff+celloff in the kind-3 block, ours folds it into ebx and counts g down (tried cell[0][g*5+k], store orders, permute.py)
@@ -2666,20 +2636,7 @@ int TribeTechHelpScreen::M_453FC0()
     }
     return 1;
 }
-#undef TT4522P
-#undef TT453_CIV
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x455590 — mark rows whose 25 cells are all done (+0x18), then flag the
 // columns of each id run (+0x2BC) that follow a fully-done row.
 MATCH_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain. W8: ralog: cols temp and start tie at prio 254, the temp's tie (90 > 73) colours it first; def-order swaps (id first, arm order, cols[start] in the flag arm) no gain.
@@ -2720,19 +2677,7 @@ void TribeTechHelpScreen::MarkDoneRows_455590()
             flag = 0;
     }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 MATCH_FUNC(0x4556E0)
 void TribeTechHelpScreen::SplitLabels_4556E0()
 {
@@ -2764,19 +2709,7 @@ void TribeTechHelpScreen::SplitLabels_4556E0()
         }
     }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 MATCH_FUNC(0x455930)
 void TribeTechHelpScreen::M_455930()
 {
@@ -2846,19 +2779,7 @@ void TribeTechHelpScreen::M_455930()
     next:;
     }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x455D00 — final column/row layout pass: centre every marked column whose
 // 0x456360 box count is even by half a box; number the column groups (+0x2E4
 // changes) into +0x2D8 / row +0x4050; per column store the top of its group's
@@ -3037,19 +2958,7 @@ void TribeTechHelpScreen::AlignColumns_455D00()
         }
     }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456310 — sum 0x456360 over a prerequisite list.
 MATCH_FUNC(0x456310)
 int TribeTechHelpScreen::SumBoxes_456310(TTechReqList* list)
@@ -3063,19 +2972,7 @@ int TribeTechHelpScreen::SumBoxes_456310(TTechReqList* list)
     }
     return sum;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456360 — boxes a tech needs: its column span (0x594E10) over the per-box
 // width (0x5532F0), rounded up, at least 1; 0 when the record is missing.
 // A tech-data local for the first lookup gives `this` the priority over the
@@ -3095,19 +2992,7 @@ int TribeTechHelpScreen::BoxCount_456360(int id)
         q = 1;
     return q;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x4563C0 — insert a node-A after prev (or at the head).
 MATCH_FUNC(0x4563C0)
 void TribeTechHelpScreen::InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node)
@@ -3129,19 +3014,7 @@ void TribeTechHelpScreen::InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node)
     if (node->next == 0)
         tailA_820 = node;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456410 — insert a node-B after prev (or at the head).
 MATCH_FUNC(0x456410)
 void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
@@ -3163,19 +3036,7 @@ void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
     if (node->next == 0)
         tailB_828 = node;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
 // W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
@@ -3212,19 +3073,7 @@ TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* 
     }
     return node;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456540 — allocate and fill a node-A for record rec.
 MATCH_FUNC(0x456540)
 TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5)
@@ -3270,19 +3119,7 @@ TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec
     n->next = 0;
     return n;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456650 — allocate and fill a node-B under parent.
 MATCH_FUNC(0x456650)
 TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4)
@@ -3318,19 +3155,7 @@ TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechN
     n->next = 0;
     return n;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456730 — is v in the +0x908 table?
 MATCH_FUNC(0x456730)
 int TribeTechHelpScreen::InTable908_456730(int v)
@@ -3343,19 +3168,7 @@ int TribeTechHelpScreen::InTable908_456730(int v)
         }
     return r;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456760 — is v in the +0xB60 table?
 MATCH_FUNC(0x456760)
 int TribeTechHelpScreen::InTableB60_456760(int v)
@@ -3368,19 +3181,7 @@ int TribeTechHelpScreen::InTableB60_456760(int v)
         }
     return r;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456790 / 0x4567C0 — put v in the first free (<= 0) slot of the +0xB60 /
 // +0x908 table.
 MATCH_FUNC(0x456790)
@@ -3392,19 +3193,7 @@ void TribeTechHelpScreen::AddTableB60_456790(int v)
             return;
         }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 MATCH_FUNC(0x4567C0)
 void TribeTechHelpScreen::AddTable908_4567C0(int v)
 {
@@ -3414,19 +3203,7 @@ void TribeTechHelpScreen::AddTable908_4567C0(int v)
             return;
         }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x4567F0 — put v in the first free (<= 0) slot of the +0x840 table;
 // returns that index (50 when full).
 MATCH_FUNC(0x4567F0)
@@ -3441,19 +3218,7 @@ int TribeTechHelpScreen::Add_4567F0(int v)
     }
     return i;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456820 — store child in node->child[node->childCount] (bounds 0..4).
 MATCH_FUNC(0x456820)
 void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
@@ -3461,19 +3226,7 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
     if (node != 0 && node->childCount >= 0 && node->childCount < 5)
         node->child[node->childCount] = child;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456840 — per tech-row box height -> cumulative y offsets in feec.
 // logic-check 2026-12-17: +0xef0 immediate flag was a real logic bug; feec is
 // at +0xEEC, so the original loop stores feec[idx+1] (ours stored feec[idx]);
@@ -3517,19 +3270,7 @@ void TribeTechHelpScreen::M_456840()
     }
     feec[0] = 0;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456980 — height of a row box: base part when the row matches *a1, plus
 // one line per cell of the matching column whose kind is 3, 4 or 5.
 MATCH_FUNC(0x456980)
@@ -3549,19 +3290,7 @@ short TribeTechHelpScreen::RowHeight_456980(int* a1, TTechRow* row)
     }
     return (fe50 + 8) * cnt + h;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456A10 — scroll x by d, clamped to [content-extent, 0]; returns |moved|.
 MATCH_FUNC(0x456A10)
 int TribeTechHelpScreen::ScrollX_456A10(int d)
@@ -3574,19 +3303,7 @@ int TribeTechHelpScreen::ScrollX_456A10(int d)
         fee4 = 0;
     return abs(old - fee4);
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456A70 — set the x scroll, clamped to [content-extent, 0].
 MATCH_FUNC(0x456A70)
 int TribeTechHelpScreen::SetScrollX_456A70(int v)
@@ -3598,19 +3315,7 @@ int TribeTechHelpScreen::SetScrollX_456A70(int v)
         fee4 = 0;
     return fee4;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456AC0 — set the y scroll, clamped to [content-extent, 0].
 MATCH_FUNC(0x456AC0)
 int TribeTechHelpScreen::SetScrollY_456AC0(int v)
@@ -3622,19 +3327,7 @@ int TribeTechHelpScreen::SetScrollY_456AC0(int v)
         fee8 = 0;
     return fee8;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456B10 — column (0..4) of the tech-data 0x90-row whose id is *id, or -1.
 MATCH_FUNC(0x456B10)
 int TribeTechHelpScreen::ColumnOf_456B10(int* id)
@@ -3653,19 +3346,7 @@ int TribeTechHelpScreen::ColumnOf_456B10(int* id)
         r = -1;
     return r;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456B60 — place tech a10 in cell (col of a9, row a4) of node a7 (or of the
 // first free node from a5 up to a6), then recurse over its children.
 MATCH_FUNC(0x456B60)
@@ -3777,19 +3458,7 @@ tail:
     }
     return result;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x456FD0 — the unit twin of 0x456B60: place unit a10 in cell (col of a9,
 // row a4) of node a7 (or of the first free node from a5 up to a6), then
 // recurse over its child units (a child with id 0x65..0x68 only under a
@@ -3903,19 +3572,7 @@ tail:
     }
     return result;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x457460 — can the unit chain of rec be placed from cell (col of colRec,
 // row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
 // whose parent is *parent (same column: next row; other column: row 0).
@@ -3970,19 +3627,7 @@ found:
     }
     return result;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x4575E0 — can the tech chain of rec be placed from cell (col of colRec,
 // row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
 // whose parent is *parent (same column: next row; other column: row 0).
@@ -4036,19 +3681,7 @@ found:
     }
     return result;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x457760)
 void TribeTechHelpScreen::Draw_457760()
@@ -4190,19 +3823,7 @@ void TribeTechHelpScreen::Draw_457760()
     fe0c = 0;
 }
 #endif
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x457EC0 — TribeTechHelpScreen::draw_background_art: without
 // "techback.slp" fill one colour band per age (colour_1cf0[24..27], else
 // [23]; the last band runs to the view bottom), else tile techback frame
@@ -4266,19 +3887,7 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_background_art");
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
 // colour color_1d64[11]: per row cell linked to another cell of its row, a
 // vertical stub; per run of columns with the same id_4, a stub down from the
@@ -4405,19 +4014,7 @@ void TribeTechHelpScreen::DrawLines_458120()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_lines");
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x458960 — TribeTechHelpScreen::draw_highlight: with the hover highlight
 // on (+0xE40) and a placed hovered item (+0xE44, a TTechCell or a column's
 // cell view), frame it in color_1d64[12] and walk up its chain (0x459C90 by
@@ -4563,19 +4160,7 @@ void TribeTechHelpScreen::DrawHighlight_458960()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_highlight");
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x459090 — TribeTechHelpScreen::draw_node_pic: the cell's node frame
 // ("technode.slp": state 2..4 = available, +2 per colour step of +0x200;
 // state 3 adds the researched overlay frame 6) or, without the shape, a box
@@ -4689,19 +4274,7 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
             pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
     }
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #ifndef MATCHED_NATIVE
 // 2026-12-21 (wave 4, 14): h through int* / an inline accessor / a self pointer, f284 through a slot
 // pointer: no change (the load still folds into the post-test sub).
@@ -4728,19 +4301,7 @@ void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
     TextOutA(render_area_20->DC_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
 }
 #endif
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x459400)
 int TribeTechHelpScreen::EdgeScroll_459400()
@@ -4814,19 +4375,7 @@ done:
     return fdf0;
 }
 #endif
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x4596A0 — hit test: the marked column (cell view at +0x10) or row cell
 // whose box contains (x, y); 0 if none. VC6 reproduces the original's odd
 // row return (row offset IV + i * 0x405C, without the rows base) from this
@@ -4877,19 +4426,7 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     }
     return 0;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #ifndef MATCHED_NATIVE
 // 0x4598F0 — hover popup: hit-test (x, y); on a new item fill the popup with
 // its name (split before "(<cost>"), the link caption when it has link icons,
@@ -4999,19 +4536,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     return 0;
 }
 #endif
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
 // the row cells (the last match wins), kind 1 the marked columns (cell
 // view at +0x10); 0 if none.
@@ -5051,19 +4576,7 @@ int TribeTechHelpScreen::FindItem_459C90(int id, int kind)
     }
     return (int)ret;
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 #ifndef MATCHED_NATIVE
 // 0x459E20 — scroll to the selected object: 1 resets the scroll; otherwise
 // centre the view on the selected object's box (a building's column, a unit's
@@ -5146,19 +4659,7 @@ done:
     M_45A1D0();
 }
 #endif
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x45A1D0 — lay out the child panels (slot +0x1C): the civ text, the civ
 // name, the civ selector, the per-age name pairs (centred between the age
 // bands) and the legend / button rows, then reload the civ text.
@@ -5201,7 +4702,6 @@ void TribeTechHelpScreen::M_45A1D0()
     txt_1ce8[1]->slot_07(fe88 + self->fee4 + fe98, fe8c + self->fee8, fe90, fe94);
     text_1c78->SetText_108(text_143c, 0, 0);
 }
-#undef TT4522P
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A510)
@@ -5739,17 +5239,6 @@ void TribePopUpHelp::M_45B520(int a1)
         ((Tc4BD7A0*)this->txt_188)->Other_4BD7A0(a1);
 }
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to
 // the +0x808 panel; the message goes to that panel first, else to the
 // screen base handler.
@@ -5767,19 +5256,7 @@ int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
     }
     return M_4364F0(msg, a2);
 }
-#undef TT4522P
 
-#define TT4522P(r, v, id, aid, pre) \
-    r = tech_80c->Find_5953D0(id); \
-    if (r) { \
-        pre \
-        BoxCount_456360(r->field_0); \
-        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
-        if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
-            Add_4567F0(aid); \
-        } \
-    }
 // 0x45B5A0 — slot +0x48 input: WM_CLOSE (0x10) during a game opens the
 // "CloseProgramDialog" quit box once; else the panel base dispatcher.
 MATCH_FUNC(0x45B5A0)
@@ -5792,4 +5269,3 @@ int TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
     }
     return TPanel::M_4A0CD0(a1, msg, a3, a4);
 }
-#undef TT4522P

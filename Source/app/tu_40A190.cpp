@@ -57,8 +57,6 @@ typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char
 // kind 6 gets the fixed name and a 3x3 footprint, otherwise the object
 // type's name and twice its radii; reset its counters and link it at the
 // tail of the +0xF0 list.
-#ifndef MATCHED_NATIVE
-#endif
 
 // Build list (+0xF0 sentinel node; next +0x15C, prev +0x160) helpers.
 

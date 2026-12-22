@@ -10,7 +10,6 @@
 #include "C_vt62094C.hpp"
 #include "matched_mem.h"
 
-
 // The tech tree (vtable 0x62094C): techs[count] at +4/+8, 0x2C bytes each,
 // with an effect list at +0x24/+0x28.
 struct T4629C0Effect {            // 12 bytes
@@ -92,7 +91,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // MATCHED: calling sprintf through a fixed-arity typedef keeps the pops deferred.
 typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
-
 
 // 0x462500 — constructor: read the tech count, then each tech's name, effect
 // count and effects (type, a, b, c, value) from file fd.
@@ -276,7 +274,6 @@ T4629C0Tech* RGE_Tech::Get_462B20(short id)
     return 0;
 }
 
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x462B50)
 S462B50* S462B50::Init_462B50()
 {
@@ -287,8 +284,6 @@ S462B50* S462B50::Init_462B50()
     strcpy(name_04, src_108);
     return this;
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x462BA0)
@@ -303,4 +298,3 @@ int C_cluster_462B50::Other_462BA0()
     splitpath_5FF0E6(FullPath, Drive, dir, Filename, Ext);
     return ((Sprintf5_462BA0)sub_5FCE14)(dir, g_str_s_s_s_652A28, dir, Filename, Ext);
 }
-#pragma intrinsic(strcpy)

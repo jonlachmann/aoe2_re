@@ -25,7 +25,6 @@ struct T472FB0Cell {
     char pad_0b;
 };
 
-
 MATCH_FUNC(0x472EF0)
 void THotkeyTable::SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
                                int a7)
@@ -173,8 +172,6 @@ bool THotkeyTable::AddRow_473200(int a1, int a2)
     ReserveRow_4732E0(a1, a2);
     return true;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 MATCH_FUNC(0x4732B0)
 void THotkeyTable::InitGroups_4732B0(int a1)
@@ -211,8 +208,6 @@ bool THotkeyTable::ReserveRow_4732E0(int a1, int a2)
     }
     return true;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 // 0x473390 — decode a packed key (bits 30/29/28 = flags, see 0x472E50) into
@@ -244,4 +239,3 @@ T473390Key* __stdcall THotkeyTable::Decode_473390(int v)
     }
     return &g_66db60;
 }
-#pragma intrinsic(memcpy)

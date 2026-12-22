@@ -740,8 +740,6 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // to the last mouse position, 9 = slot +0x108 click; then the game's
 // 0x41F8B0 for 1/2/6/7/8, release capture, clear the action.
 
-#undef VIEW_MIN
-
 // 0x5DEF00 — main game view constructor body: RGE_View init 0x5D1F50, vtable
 // 0x62D080, +0xC4 = 10, clear the edge-scroll state (+0x8BC/+0x8C0 = -1, ten
 // +0x8D0 slots 0 / +0x8F8 slots -1), and reallocate the RGE_View +0x36C table
@@ -1085,7 +1083,6 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
     return 0;
 }
 #endif
-#undef CTLS_5DF7F0
 
 // 0x5DFE40 — slot 39 (button down): in game modes 4..7; while 0x41F660 holds,
 // cancel (+0x16C set: slot 65, else release capture); with +0x16C set forward
@@ -1125,9 +1122,6 @@ int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 8 -> 2: Redraw_20(1) in both selection arms, the
 // `b95 < 2` exit breaks to the final return 1.
@@ -1454,7 +1448,6 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
     return 1;
 }
 #endif
-#undef CTLS_5DF7F0
 
 // 0x5E0B60 — slot 42: unless 0x41F660 holds, in game modes 4..7: on screen
 // 0x13 clear the world selection (0x4AD800, redraw), reset the app screen
@@ -1503,9 +1496,6 @@ int TRIBE_Main_View::Slot44_5E0C10(int a, int b, int c, int d)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 MATCH_FUNC(0x5E0C90)
 int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 {
@@ -1573,7 +1563,6 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     return 0;
 #endif
 }
-#undef CTLS_5DF7F0
 
 // 0x5E0F30 — slot 63: the RGE_View 0x5DA620; on success redraw the +0x8B0 child.
 MATCH_FUNC(0x5E0F30)
@@ -1622,9 +1611,6 @@ void TRIBE_Main_View::Draw_5E0FC0()
 #endif
 }
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
 #ifndef MATCHED_NATIVE
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
 #endif
@@ -1730,15 +1716,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
     return 0;
 }
 #endif
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py, blk 54 -> 1): `d < f158` arm first and the
 // `!a3` exit joined to the later `return 0` fixed every register; left: the original lays
@@ -1884,10 +1862,7 @@ move:
     }
 }
 #endif
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
 
-#define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 // 0x5E1A50 — object pick at screen (x, y) for modes 0x29/0x2A. 0x29: collect
 // candidates through view slot 0x114 into the 0x771F08 hit list (0x5D9B00), map buildings to
 // their owner id, move class-15 entries to the front, then pick: with no `sel`
@@ -2026,14 +2001,7 @@ char RGE_View::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y
         return 0x34;
     return this->Pick_5D5BD0(0x28, level, x, y, out, sel);
 }
-#undef VIEW_MIN
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x5E1F30)
 E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int score_only,
                                 E5E2Kind* kind, E5E2Obj* actor, int a8)
@@ -2129,15 +2097,7 @@ E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int sco
     }
     return found;
 }
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5E2370)
 int TRIBE_Main_View::Cmd_5E2370(int x, int y)
@@ -2160,15 +2120,7 @@ int TRIBE_Main_View::Cmd_5E2370(int x, int y)
     return 0;
 }
 #endif
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 #ifndef MATCHED_NATIVE
 // 0x5E2450 — player command +0xB8 on the object under the point (view slot
 // +0x130; flashes it, or its +0x1C4 owner for kind 0x50), else at the picked
@@ -2209,8 +2161,6 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
     return 0;
 }
 #endif
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
 
 // 0x5E25D0 — slot 75: reset the 0x5D40F0 selection box and redraw.
 MATCH_FUNC(0x5E25D0)
@@ -2221,12 +2171,6 @@ int TRIBE_Main_View::Slot75_5E25D0(int a, int b, int c, int d, int e)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
-#endif
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5E25F0)
@@ -2241,9 +2185,6 @@ char TRIBE_Main_View::Tip_5E25F0(char** text, int* value, int x, int y)
     return Tip_4A21D0(text, value, x, y);
 }
 #endif
-#undef CTLS_5DF7F0
-#undef GAME_5E1070
-#pragma intrinsic(strcpy)
 
 // 0x5E2690 — clamp a map point into [0, size - 1].
 MATCH_FUNC(0x5E2690)

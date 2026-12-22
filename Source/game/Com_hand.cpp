@@ -1696,7 +1696,6 @@ typedef void (__cdecl *Log2Fn_42AFB0)(int h, const char* s);
 // ---- from Source/game/C_cluster_4328E0.cpp
 #include "C_cluster_4328E0.hpp"
 
-
 #ifndef MATCHED_NATIVE
 // 0x425490 — reset both record tables (0x437410), clear the turn, close the
 // +0x1650 dialog (0x4254F0).
@@ -1833,6 +1832,9 @@ int TCommunications_Handler::UpdatePlayerRange_4256C0()
 #endif
 
 #ifndef MATCHED_NATIVE
+#define A32(o) ((int*)((char*)this + (o)))
+#endif
+#ifndef MATCHED_NATIVE
 #define I32(o) (*(int*)((char*)this + (o)))
 #endif
 #ifndef MATCHED_NATIVE
@@ -1840,9 +1842,6 @@ int TCommunications_Handler::UpdatePlayerRange_4256C0()
 #endif
 #ifndef MATCHED_NATIVE
 #define U8(o) (*(unsigned char*)((char*)this + (o)))
-#endif
-#ifndef MATCHED_NATIVE
-#define A32(o) ((int*)((char*)this + (o)))
 #endif
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
@@ -2037,12 +2036,8 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     return this;
 }
 #endif
-#undef I32
-#undef U16
-#undef U8
-#undef A32
-#pragma function(memset)
 
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 // 0x426070 — ten-dword clear constructor, returns this.
 MATCH_FUNC(0x426070)
@@ -2178,22 +2173,14 @@ void TCommunications_Handler::KillAnyMissingPlayers_4262E0()
     }
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 // 0x4263E0 — forward to the +0x15E8 record table (0x437520).
 MATCH_FUNC(0x4263E0)
 int TCommunications_Handler::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
     return cmdQueue_15e8->Add_437520(a1, a2, a3, a4, a5, a6, a7);
 }
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 // 0x426420 — check the +0x1610 player settings: with pending entries
 // (+0x4) poll 0x424430(&result, &b, &d); on 2/0/other-than-1,4 show
 // string 0x2336 (2 only), reset (0x4242F0) and flag the app's +0x149C screen
@@ -2255,11 +2242,7 @@ int TCommunications_Handler::CheckSettings_426420()
     return 0;
 #endif
 }
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x426600 — 0x426620 with a zero third argument.
 MATCH_FUNC(0x426600)
@@ -2268,11 +2251,7 @@ int TCommunications_Handler::NewCommand_426600(int a1, int a2, int a3)
     return NewCommand_426620(a1, a2, 0, a3);
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x426620 — queue a command: in a session (+0x10E4) send it as message 0x3E
 // (an error goes to the +0x1604 reporter as "NewCmnd"); otherwise store it in
@@ -2291,11 +2270,7 @@ int TCommunications_Handler::NewCommand_426620(int a1, int a2, int a3, int a4)
     return 1;
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4266B0)
 void TCommunications_Handler::M_4266B0(int a1)
@@ -2303,11 +2278,7 @@ void TCommunications_Handler::M_4266B0(int a1)
     syncCheck_15fc->SetInt_43A070(a1);
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4266D0)
 void TCommunications_Handler::ResetSaveChecksum_4266D0()
@@ -2321,11 +2292,7 @@ void TCommunications_Handler::ResetSaveChecksum_4266D0()
     ((T4266D0*)g_saved_game_list_66450c)->SaveAuto_439BD0(block_26b0);
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x426740)
 int S426740::StartTurn_426740(unsigned int arg)
@@ -2496,11 +2463,7 @@ int S426740::StartTurn_426740(unsigned int arg)
 #endif
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x426F10 — count a vote (+0x46B8, logged) and mark slots 1..8 of the
 // +0x4738 dialog state.
@@ -2512,11 +2475,7 @@ void TCommunications_Handler::IncrementVoteCount_426F10()
         array_4738[i] = 1;
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x426F50)
 void TCommunications_Handler::MakeSaveName_426F50(char* buf, char* name, int a3)
@@ -2545,11 +2504,7 @@ void TCommunications_Handler::MakeSaveName_426F50(char* buf, char* name, int a3)
     ((Sprintf4_426F50)sub_5FCE14)(buf, "%s - %s %s%s", title, empty, when, ext);
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x427080)
@@ -2563,11 +2518,7 @@ void TCommunications_Handler::Trace_427080(int ser, int from, int exec_turn,
 }
 #endif
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4270D0)
@@ -2581,11 +2532,7 @@ char* TCommunications_Handler::Stats_4270D0()
 }
 #endif
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x427120)
 void TCommunications_Handler::ReceivePump_427120()
@@ -2618,11 +2565,7 @@ void TCommunications_Handler::ReceivePump_427120()
     PingIdlePlayers_427410(0);
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4271C0 — flag +0x12A8, run the world's 0x5CD6B0 after turn 7, then pump.
 MATCH_FUNC(0x4271C0)
@@ -2634,11 +2577,7 @@ void TCommunications_Handler::M_4271C0()
     ReceivePump_427120();
 }
 #endif
-#undef DP_4262E0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #define DP_427200 (*(IDP427200**)&g_665340)
 #endif
@@ -2699,15 +2638,7 @@ void TCommunications_Handler::ReceiveMessages_427200()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x427410 — in a session, ping (0x427490) every live remote slot not heard
 // from for 8 s, or all of them when a1 is set.
@@ -2725,15 +2656,7 @@ void TCommunications_Handler::PingIdlePlayers_427410(int a1)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x427490)
 int TCommunications_Handler::SendPing_427490(int player)
@@ -2753,15 +2676,7 @@ int TCommunications_Handler::SendPing_427490(int player)
     return FastSend_427550(to, (char*)&g_664f18, 8, 0, 0, 1) == 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #define DP_427510 (*(IDP427510**)&g_665340)
 #endif
@@ -2776,19 +2691,7 @@ long TCommunications_Handler::Send_427510(int from, int to, unsigned long flags,
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x427550 — FastTX: Send `size` bytes from the local id to `to`, counting
 // +0x4718; refuses self-sends and a missing local id (E_FAIL).
@@ -2812,19 +2715,7 @@ int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 #define MI427600(o) (*(int*)(buf + (o)))
@@ -3139,10 +3030,6 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
 MATCH_FUNC(0x428460)
 void TCommunications_Handler::PostNotify_428460(int a1)
@@ -3160,20 +3047,6 @@ void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
     sub_4378C0(g_669558, 0x64db80, a1, a2);
 }
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4284B0)
@@ -3309,25 +3182,7 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x428AA0)
 void TCommunications_Handler::SetStopTurn_428AA0(int player, int turn)
@@ -3337,25 +3192,7 @@ void TCommunications_Handler::SetStopTurn_428AA0(int player, int turn)
     stopTurn_13bc[player] = turn;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x428AE0)
 int TCommunications_Handler::Get_428AE0(int index)
@@ -3363,25 +3200,7 @@ int TCommunications_Handler::Get_428AE0(int index)
     return *(int*)((char*)this + 0x13bc + index * 4);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x428AF0)
 void TCommunications_Handler::CheckPlayerStopTurn_428AF0(int turn)
@@ -3412,25 +3231,7 @@ void TCommunications_Handler::CheckPlayerStopTurn_428AF0(int turn)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 // 0x428C10 — clear the +0x1E30 flag.
 MATCH_FUNC(0x428C10)
@@ -3439,25 +3240,7 @@ void TCommunications_Handler::Clear1E30_428C10()
     this->sharedDirty_1e30 = 0x0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 // 0x428C20 — host: send the shared data (the 0x74-byte packed settings,
@@ -3524,25 +3307,7 @@ long TCommunications_Handler::SendSharedData_428C20(int force, unsigned char fla
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 // 0x428E80 — pack the +0x1E30 settings block (D429280) into the 0x74-byte
 // message form (P429280).
@@ -3613,25 +3378,7 @@ void TCommunications_Handler::PackSettings_428E80(P429280* p)
     p->b1 = d->f8;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x429280)
 void TCommunications_Handler::UnpackSettings_429280(D429280* d, P429280* s)
@@ -3731,25 +3478,7 @@ void TCommunications_Handler::UnpackSettings_429280(D429280* d, P429280* s)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x429650)
 void TCommunications_Handler::SetSelfId_429650()
@@ -3767,25 +3496,7 @@ void TCommunications_Handler::SetSelfId_429650()
     ((Log3Fn_429650)sub_4378C0)(g_669558, "SET SELF failed.  We are DCOID=%d", g_665348);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 // 0x429700 — we dropped: post 0x17BB, flag every slot (+0x3630), 0x5B5360.
 MATCH_FUNC(0x429700)
@@ -3798,25 +3509,7 @@ void TCommunications_Handler::SelfDropped_429700()
     g_game_6645c4->GameOver_5B5360();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x429770)
 void TCommunications_Handler::DropPlayer_429770(int slot, int id)
@@ -3863,25 +3556,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
     Nop_408650(slot);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
 #ifndef MATCHED_NATIVE
 #define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
 #endif
@@ -3903,29 +3578,7 @@ void TCommunications_Handler::SendChat_429930(char* text)
     FastSend_427550(dpId_1e44[GetHostPlayer_42FBC0()], (char*)&m, m.len + 0x16, 0, 0, 1);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x429A10 — print a received chat message (text at +0x11) via the app log.
 MATCH_FUNC(0x429A10)
@@ -3936,29 +3589,7 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
         ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", PlayerName_42DB70(player), msg + 0x11);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
@@ -4176,29 +3807,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42A630 — 'Y'/'N' per slot from the +0x18 table (0x422D70), to 0x42A6E0.
 #pragma intrinsic(memset)
@@ -4214,31 +3823,7 @@ void TCommunications_Handler::ChatToSelected_42A630(int a1)
     TXChat_42A6E0(me_10e0, flags, (char*)a1);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 // 0x42A6A0 — send `text` to every player (all flags 'Y') via 0x42A6E0.
 MATCH_FUNC(0x42A6A0)
@@ -4250,30 +3835,7 @@ void TCommunications_Handler::ChatToAll_42A6A0(char* text)
 }
 #pragma function(memset)
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42A6E0)
 long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char* text)
@@ -4322,29 +3884,7 @@ long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42A930)
 void TCommunications_Handler::M_42A930(short a, short b, int turn)
@@ -4360,29 +3900,7 @@ void TCommunications_Handler::M_42A930(short a, short b, int turn)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42A990 — broadcast message '5''8' three times.
 MATCH_FUNC(0x42A990)
@@ -4398,29 +3916,7 @@ void TCommunications_Handler::SendHostExit_42A990()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42A9F0 — networked: mark this player 2 (0x433500), send message 0x51
 // with the command turn, then message 0x44 for the next three turns.
@@ -4445,29 +3941,7 @@ void TCommunications_Handler::M_42A9F0()
     TxMessage_42BAF0(0, 0x44, (int)&m, 0xc, 0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42AAF0 — 1 when every live player (0x42D610) has reached the current
 // turn (+0x203C), 0 when not networked, +0x12A8 is set or state 4.
@@ -4487,29 +3961,7 @@ int TCommunications_Handler::AllReachedTurn_42AAF0()
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42AB80)
 long TCommunications_Handler::SendChecksum_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
@@ -4529,29 +3981,7 @@ long TCommunications_Handler::SendChecksum_42AB80(int a1, int a2, int a3, int a4
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42AC10 — deliver stored guaranteed blocks in order: for every stored
 // +0x1DDC row and every other live player whose id is the row's key, a row
@@ -4588,29 +4018,7 @@ int TCommunications_Handler::DeliverStoredGtd_42AC10()
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42AE00 — reset the five +0x13E4 record fields for every count slot, after
 // the two-argument 0x4378C0 screen helper.
 // Real int-array fields indexed by an unsigned counter; the manual pointer walk
@@ -4628,11 +4036,6 @@ void TCommunications_Handler::ClearSerials_42AE00()
         a_14b0[i] = 0;
     }
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
 // 0x42AE50 — release the 0x1F5 records in the +0x1DDC 0x18-stride array and
 // the 0x1F5 rows in the +0x1DD8 0x38-stride array: free each head pointer and
@@ -4815,23 +4218,6 @@ int TCommunications_Handler::SendGtdAck_42B1C0(int v, int player)
 #endif
 
 #ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42B280)
 int TCommunications_Handler::RxGtdAck_42B280(int id, int player)
 {
@@ -4849,29 +4235,7 @@ int TCommunications_Handler::RxGtdAck_42B280(int id, int player)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42B300 — drop every pending +0x1DD8 row that no live player still owes
 // an acknowledgement for, then add the rows still pending to +0x1DD4.
@@ -4911,29 +4275,7 @@ int TCommunications_Handler::M_42B300()
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #define Rate42B3F0 (*(unsigned int*)((char*)this + 0x46ec))
 #endif
@@ -5024,30 +4366,7 @@ int TCommunications_Handler::ResendOldest_42B3F0()
     return field_132c;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef Rate42B3F0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42B7B0 — player asked for a resend of serial ser (GTD only, at most once
 // per 500 ms per serial): resend every queued +0x1DD8 row of that serial;
@@ -5104,29 +4423,7 @@ int TCommunications_Handler::ResendSerial_42B7B0(unsigned int ser, int player)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42B9C0 — send an 'X' {id} message to player p, at most once per 500 ms
 // per id (GTD only); 1 when sent.
@@ -5155,29 +4452,7 @@ int TCommunications_Handler::M_42B9C0(int id, int p)
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #define N42BA80 (*(unsigned char*)&g_665360)
 #endif
@@ -5206,30 +4481,7 @@ unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
     return N42BA80;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef N42BA80
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
 #endif
@@ -5354,31 +4606,7 @@ tail:
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef Flags42BAF0
-#undef TxBytes42BAF0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #define F42BF00(T, o) (*(T*)((char*)this + (o)))
 #endif
@@ -5495,30 +4723,7 @@ void TCommunications_Handler::M_42BF00()
     ClearRecvWindow_4308C0();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef F42BF00
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42C270 — clear the nine dwords at +0x13C0.
 MATCH_FUNC(0x42C270)
 void TCommunications_Handler::Clear_42C270()
@@ -5526,58 +4731,14 @@ void TCommunications_Handler::Clear_42C270()
     for (int i = 0; i < 9; ++i)
         ((int*)this)[(0x13c0 / 4) + i] = 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42C290 — cache the session status (0x42D0D0) at +0x12D4.
 MATCH_FUNC(0x42C290)
 int TCommunications_Handler::UpdateSessionStatus_42C290()
 {
     return this->sessionStatus_12d4 = SessionStatus_42D0D0();
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #define INIT_PLAYERS_42C2A0() \
     ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "Initialize Player List"); \
@@ -5952,30 +5113,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
     return SessionStatus_42D0D0();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef INIT_PLAYERS_42C2A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D020)
 void TCommunications_Handler::UnlinkToLevel_42D020(int level)
 {
@@ -6000,29 +5138,7 @@ void TCommunications_Handler::UnlinkToLevel_42D020(int level)
     SessionStatus_42D0D0();
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D0D0)
 int TCommunications_Handler::SessionStatus_42D0D0()
 {
@@ -6048,29 +5164,7 @@ int TCommunications_Handler::SessionStatus_42D0D0()
         return 3;
     return me_10e0 == 1 ? 2 : 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D1D0)
 void TCommunications_Handler::ResetPingTimes_42D1D0()
 {
@@ -6081,58 +5175,14 @@ void TCommunications_Handler::ResetPingTimes_42D1D0()
         pingTime_1394[i] = v;
     }
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42D210 — +0x1E38 == 4.
 MATCH_FUNC(0x42D210)
 int TCommunications_Handler::IsPaused_42D210()
 {
     return this->programState_1e38 == 4;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D220 — host with turn <= 6: run 0x42F940 for every player slot.
 MATCH_FUNC(0x42D220)
@@ -6145,29 +5195,7 @@ void TCommunications_Handler::KickAll_42D220()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D260 / 0x42D280 — enter state 5 / 4 and post 0x17A3 / 0x17A2.
 MATCH_FUNC(0x42D260)
@@ -6177,29 +5205,7 @@ void TCommunications_Handler::SetResumed_42D260(int a1)
     PostToWindow_428470(0x17a3, a1);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42D280)
 void TCommunications_Handler::SetPaused_42D280(int a1)
@@ -6208,29 +5214,7 @@ void TCommunications_Handler::SetPaused_42D280(int a1)
     PostToWindow_428470(0x17a2, a1);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D2A0 — networked host: send message 0x50 (a1) or 0x55.
 MATCH_FUNC(0x42D2A0)
@@ -6245,29 +5229,7 @@ void TCommunications_Handler::SendPause_42D2A0(int a1)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D2E0 — pause toggle: refused while +0x12A0 is set; state 4 resumes
 // (0x42D380), else pauses (0x42D320).
@@ -6285,29 +5247,7 @@ int TCommunications_Handler::TogglePause_42D2E0()
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D320 — pause: offline goes straight to state 4; the host broadcasts
 // 0x50 first; a client asks the host (message 0x57).
@@ -6328,29 +5268,7 @@ void TCommunications_Handler::RequestPause_42D320(int a1)
     TxMessage_42BAF0(0, 0x57, 0, 0, 0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42D380)
 void TCommunications_Handler::RequestResume_42D380(int a1)
@@ -6370,29 +5288,7 @@ void TCommunications_Handler::RequestResume_42D380(int a1)
     TxMessage_42BAF0(0, 0x2b, 0, 0, 0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D3F0 / 0x42D440 — host random seed: -1 draws one (srand(time), rand);
 // stored at +0x1FEC and the options pushed (0x428C20); the getter draws one
@@ -6413,29 +5309,7 @@ void TCommunications_Handler::SetRandomSeed_42D3F0(int seed)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42D440)
 int TCommunications_Handler::GetRandomSeed_42D440()
@@ -6448,11 +5322,6 @@ int TCommunications_Handler::GetRandomSeed_42D440()
     return randomSeed_1fec;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
 MATCH_FUNC(0x42D470)
 int C_cluster_42A9F0::GetMe_42D470()
@@ -6462,23 +5331,6 @@ int C_cluster_42A9F0::GetMe_42D470()
     return 1;
 }
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D490)
 int S42D490::IsHost_42D490()
 {
@@ -6486,29 +5338,7 @@ int S42D490::IsHost_42D490()
         return *(int*)((char*)this + 0x1c);
     return 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D4B0)
 char* TCommunications_Handler::ReadyString_42D4B0()
 {
@@ -6529,29 +5359,7 @@ char* TCommunications_Handler::ReadyString_42D4B0()
     }
     return g_664EE0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D580)
 int TCommunications_Handler::PlayerState_42D580(unsigned int player)
 {
@@ -6559,29 +5367,7 @@ int TCommunications_Handler::PlayerState_42D580(unsigned int player)
         return playerState_1fb4[player];
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42D5B0 — set entry a1 of the +0x1FB4 table to a2 when a1 is 1..+0x12D8,
 // then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
 // when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
@@ -6602,29 +5388,7 @@ void TCommunications_Handler::SetPlayerState_42D5B0(unsigned int a1, int a2)
     sharedDirty_1e30 = 1;
     this->SendSharedData_428C20(0, 1);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42D610 / 0x42D650 — player slot i (1..+0x12D8) is in state 2 or 5 /
 // state 4.
 MATCH_FUNC(0x42D610)
@@ -6637,29 +5401,7 @@ int TCommunications_Handler::IsHumanPlayer_42D610(unsigned int i)
     }
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42D650)
 int TCommunications_Handler::IsComputerPlayer_42D650(unsigned int i)
 {
@@ -6667,29 +5409,7 @@ int TCommunications_Handler::IsComputerPlayer_42D650(unsigned int i)
         return playerState_1fb4[i] == 4;
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42D690 — the +0x15F8 per-player value (0x4388F0) of an active slot.
 MATCH_FUNC(0x42D690)
@@ -6700,29 +5420,7 @@ int TCommunications_Handler::M_42D690(unsigned int i)
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42D6C0)
 char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
@@ -6784,29 +5482,7 @@ char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
     return g_6646e0[line];
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42DB70 — record of player index (0x80-byte rows at +0x12C8; the +0x10E0
 // index maps to the +0x10F8 record); 0 past the +0x12D8 count.
 MATCH_FUNC(0x42DB70)
@@ -6819,57 +5495,13 @@ char* TCommunications_Handler::PlayerName_42DB70(int player)
         return text_10f8;
     return (char*)(*(int*)((char*)this + 0x12c8) + (index << 7));
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42DBB0)
 int TCommunications_Handler::IsLobbyLaunched_42DBB0()
 {
     return ((T4337C0*)*(char**)((char*)this + 0x15f0))->Status_4337C0();
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42DBC0 — start from a lobby launch: connect through the lobby object
 // (+0x15F0, 0x433890) into a new DirectPlay object, take the session and our
@@ -6934,29 +5566,7 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
     return r;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42DE50)
 void TCommunications_Handler::InitPlayerList_42DE50()
@@ -6971,29 +5581,7 @@ void TCommunications_Handler::InitPlayerList_42DE50()
         *p++ = 5;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42DEC0 — four-argument player-slot reset: reject a1 outside [1, +0x12D8],
 // zero the per-player array slots at the 0x1DD0..0x203C block, seed +0x2014
 // with 0xE and +0x1E44 with a2, zero the +0x15D0..+0x15E4 counters, then run
@@ -7030,29 +5618,7 @@ void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, int a3,
     cmdQueue_15e8->FlushPlayer_437490((int)a1);
     sub_4378C0(g_669558, 0x64f860, (int)a1, a2, a3, a4);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42DFB0)
 void TCommunications_Handler::M_42DFB0(char* name, void* guid, int n)
 {
@@ -7073,29 +5639,7 @@ void TCommunications_Handler::M_42DFB0(char* name, void* guid, int n)
     strcpy(this->text_11fa, buf);
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42E120)
 void TCommunications_Handler::M_42E120(char* s, char* name, int* num, char* rest)
 {
@@ -7124,29 +5668,7 @@ void TCommunications_Handler::M_42E120(char* s, char* name, int* num, char* rest
         strcpy(rest, s + i + 1);
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 MATCH_FUNC(0x42E1E0)
 int TCommunications_Handler::SetSessionName_42E1E0(char* name, char* keep)
 {
@@ -7167,58 +5689,14 @@ int TCommunications_Handler::SetSessionName_42E1E0(char* name, char* keep)
     return 0;
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42E2C0 — copy the session name to +0x1179.
 MATCH_FUNC(0x42E2C0)
 void TCommunications_Handler::M_42E2C0(char* name)
 {
     strcpy((char*)this + 0x1179, name);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42E2F0 — set our own player name: +0x10F8 and our +0x12C8 row.
 MATCH_FUNC(0x42E2F0)
 void TCommunications_Handler::SetMyName_42E2F0(char* name)
@@ -7226,29 +5704,7 @@ void TCommunications_Handler::SetMyName_42E2F0(char* name)
     strcpy(text_10f8, name);
     strcpy(names_12c8 + me_10e0 * 0x80, name);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42E360 — set player id's name row (ours goes through 0x42E2F0; NULL ->
 // "NameIsNULL").
 MATCH_FUNC(0x42E360)
@@ -7261,58 +5717,14 @@ void TCommunications_Handler::SetName_42E360(int id, char* name)
     else
         strcpy(names_12c8 + id * 0x80, name);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42E3D0 — set the +0x130C window handle.
 MATCH_FUNC(0x42E3D0)
 void TCommunications_Handler::SetWindow_42E3D0(int v)
 {
     this->hwnd_130c = v;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42E3E0 — connect through the lobby: build a DirectPlay address for the
 // service provider 0x62E3B8 from addr (an empty string when null), make it
@@ -7385,29 +5797,7 @@ long TCommunications_Handler::LobbyConnect_42E3E0(int addr)
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42E650)
 long TCommunications_Handler::CreateDirectPlay_42E650()
@@ -7434,29 +5824,7 @@ long TCommunications_Handler::CreateDirectPlay_42E650()
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42E730)
 long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
@@ -7514,29 +5882,7 @@ long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42E920 — close the gaps in the player slots: each slot that is neither
 // live (0x42D610) nor 0x42D650 takes over the next one that is (names and
@@ -7577,29 +5923,7 @@ void TCommunications_Handler::M_42E920()
     SetSelfId_429650();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EB70)
@@ -7628,30 +5952,7 @@ int TCommunications_Handler::AddSelfPlayer_42EB70()
 }
 #pragma function(memset)
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42EC50 — go networked: reset the 0x664524 table (0x422D00), mark +0x10E4,
 // clear the host/session fields, then host (0x42E3E0(a2) or (0) when a1) or
@@ -7678,29 +5979,7 @@ void TCommunications_Handler::M_42EC50(int host, int a2)
     CreateDirectPlay_42E650();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42ECB0 — join the session inst: reset the per-player message times,
 // keep the GUID in +0x12FC, DirectPlay Open (join), then create our player.
@@ -7748,29 +6027,7 @@ int TCommunications_Handler::JoinSession_42ECB0(TCommGuid* inst)
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 // 0x42EE70 — start the session: state 5, first/last slots, our expected
 // serials (player i starts at i * 2000) and own serial, clear the other
 // players' acknowledgements, then the 0x17AE notification.
@@ -7804,29 +6061,7 @@ void TCommunications_Handler::StartGameSession_42EE70()
     ResetPingTimes_42D1D0();
     PostNotify_428460(0x17ae);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
 #define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EFD0)
@@ -7859,94 +6094,21 @@ long TCommunications_Handler::GetPlayerCaps_42EFD0()
     return 0;
 #endif
 }
-#pragma function(memset)
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
+#pragma function(memset)
 MATCH_FUNC(0x42F0A0)
 int Get_42F0A0()
 {
     return g_665340;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 // 0x42F0B0 — store the 16-byte GUID (passed by value) at +0x12DC.
 MATCH_FUNC(0x42F0B0)
 void TCommunications_Handler::SetGuid_42F0B0(TCommGuid r)
 {
     *(TCommGuid*)guid_12dc = r;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 // 0x42F0E0 — refresh every player slot (first..last, 0x42F130(i, 0)) and post
 // 0x17AC.
 MATCH_FUNC(0x42F0E0)
@@ -7956,31 +6118,7 @@ void TCommunications_Handler::UpdateAllPlayers_42F0E0()
         UpdatePlayer_42F130(i, 0);
     PostNotify_428460(0x17ac);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 #ifndef MATCHED_NATIVE
 #define DP_42F130 ((IDP42F130*)g_665340)
 #endif
@@ -8056,35 +6194,7 @@ void TCommunications_Handler::UpdatePlayer_42F130(int a1, int a2)
         PostNotify_428460(0x17ac);
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F3E0 — store our eight readiness settings, log them and (as a client,
 // +0x1C clear) send them as message 0x52; a9/a10 are unused.
 MATCH_FUNC(0x42F3E0)
@@ -8119,35 +6229,7 @@ int TCommunications_Handler::SetMyReadiness_42F3E0(int a1, int a2, int a3, int a
     PostNotify_428460(0x17ae);
     return 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 #define A42F540(o) (*(int*)((char*)this + (o) + player * 4))
 MATCH_FUNC(0x42F540)
 void TCommunications_Handler::GetPlayerOptions_42F540(int player, int* a2, int* civ, unsigned int* slot,
@@ -8162,36 +6244,7 @@ void TCommunications_Handler::GetPlayerOptions_42F540(int player, int* a2, int* 
     *a8 = A42F540(0x1f64);
     *a9 = A42F540(0x1f8c);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef A42F540
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F5C0 — player p's +0x1E74 value (0 outside 1..+0x12D8).
 MATCH_FUNC(0x42F5C0)
 int TCommunications_Handler::IsReady_42F5C0(int player)
@@ -8200,35 +6253,7 @@ int TCommunications_Handler::IsReady_42F5C0(int player)
         return ready_1e74[player];
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F5F0 — 1 when not networked (+0x10E4 == 0), else turn +0x10C8 > 6.
 MATCH_FUNC(0x42F5F0)
 int TCommunications_Handler::M_42F5F0()
@@ -8237,70 +6262,14 @@ int TCommunications_Handler::M_42F5F0()
         return 1;
     return turn_10c8 > 6;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F620 — past turn 6 (+0x10C8 > 6).
 MATCH_FUNC(0x42F620)
 int TCommunications_Handler::Cmp_42F620()
 {
     return turn_10c8 > 6;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F640 — like 0x42F5F0, but before turn 7 run 0x428C20(0, 1) and poll
 // 0x426740(0), returning 0.
 MATCH_FUNC(0x42F640)
@@ -8314,35 +6283,7 @@ int TCommunications_Handler::M_42F640()
     this->StartTurn_426740(0);
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 // 0x42F680 — 0 when an active player slot (0x42D610) still has a zero +0x1E74
 // value, else 1.
 MATCH_FUNC(0x42F680)
@@ -8355,35 +6296,7 @@ int TCommunications_Handler::AllReady_42F680()
     }
     return 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #define DP42F7A0 (*(IDP42F7A0**)&g_665340)
 #endif
@@ -8409,39 +6322,7 @@ long TCommunications_Handler::GetSessionDesc_42F6E0()
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42F7A0 — read the DirectPlay caps (plain, then guaranteed), report both
 // results and enable GTD (+0x1DCC); E_FAIL without DirectPlay.
@@ -8463,39 +6344,7 @@ long TCommunications_Handler::GetCaps_42F7A0()
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42F820)
 long TCommunications_Handler::CloseSession_42F820()
@@ -8514,39 +6363,7 @@ long TCommunications_Handler::CloseSession_42F820()
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42F8E0)
 int TCommunications_Handler::ReleaseComm_42F8E0()
@@ -8561,39 +6378,7 @@ int TCommunications_Handler::ReleaseComm_42F8E0()
     return 0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42F940)
 int TCommunications_Handler::Kick_42F940(unsigned int p)
@@ -8623,39 +6408,7 @@ int TCommunications_Handler::Kick_42F940(unsigned int p)
 #endif
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FA40)
 long TCommunications_Handler::ReleasePlayer_42FA40()
@@ -8678,39 +6431,7 @@ long TCommunications_Handler::ReleasePlayer_42FA40()
     return hr;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FAE0)
 int TCommunications_Handler::SetHostOptions_42FAE0(char* buf, unsigned int len)
 {
@@ -8731,39 +6452,7 @@ int TCommunications_Handler::SetHostOptions_42FAE0(char* buf, unsigned int len)
 #endif
     return 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x42FB70 — host options block (+0x04) and its size (+0x2010 to *out).
 MATCH_FUNC(0x42FB70)
 int TCommunications_Handler::GetHostOptions_42FB70(int* out)
@@ -8771,39 +6460,7 @@ int TCommunications_Handler::GetHostOptions_42FB70(int* out)
     *out = hostOptionsSize_2010;
     return *(int*)((char*)this + 4);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FB90)
 void TCommunications_Handler::FreeHostOptions_42FB90()
@@ -8816,77 +6473,13 @@ void TCommunications_Handler::FreeHostOptions_42FB90()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FBC0)
 int TCommunications_Handler::GetHostPlayer_42FBC0()
 {
     return hostPlayer_2008;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FBD0)
 long TCommunications_Handler::M_42FBD0(int dp, int a2)
@@ -8902,39 +6495,7 @@ long TCommunications_Handler::M_42FBD0(int dp, int a2)
     return r;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FC30)
 int TCommunications_Handler::SendZoneMessage_42FC30(void* data, unsigned int len)
 {
@@ -8956,77 +6517,13 @@ int TCommunications_Handler::SendZoneMessage_42FC30(void* data, unsigned int len
     return 0;
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FD00)
 void TCommunications_Handler::M_42FD00(int a1)
 {
     (*(C_global_669558**)((char*)this + 0x15f8))->Other_438EB0(a1);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FD20)
 void TCommunications_Handler::ResetRecv_42FD20()
 {
@@ -9036,39 +6533,7 @@ void TCommunications_Handler::ResetRecv_42FD20()
     recvPos_17f8 = 0;
     field_1bb4 = 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x42FD60)
 void TCommunications_Handler::ResetSend_42FD60()
 {
@@ -9082,39 +6547,7 @@ void TCommunications_Handler::ResetSend_42FD60()
     field_1bac = 0;
     field_1bb8 = 0x100;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x42FDB0 — dispatch a file-transfer message by its first byte ('#'
 // announce 0x430B20, '$' data 0x430060, '%' none, '^' ack 0x430F40) once the
@@ -9159,39 +6592,7 @@ int TCommunications_Handler::FileXferMessage_42FDB0(int a1, char* msg, int from,
     return r;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x430060 — a file data packet arrived: with no receive file open (+0x17E4
 // -1) resend the "^3" done-ack; an in-order packet is written (0x4302F0), the
@@ -9232,39 +6633,7 @@ void TCommunications_Handler::RecvFilePacket_430060(void* msg, int from)
     ((Log3Fn_430060)sub_4378C0)(log_160c, 3, "ERROR: Finished file, server still sending. Resending Done Ack.");
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x430170 — ack the receive window: with queued blocks send "^5" (pos) at
 // most once a second; otherwise "^0" (pos) every 0x800 bytes. `force` sends now.
@@ -9334,39 +6703,7 @@ void TCommunications_Handler::SendRecvAck_430170(int force)
     time_17ec = timeGetTime();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4302F0)
 void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
@@ -9475,39 +6812,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
     g_registry_66451C->WriteString_4BDFB0(0, "ReceivingFile", "*", 2);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x430890 — index of the first free 0x20C-byte record (empty name) at
 // +0x3860 (8 of them) into *out; 0 when all are used.
 MATCH_FUNC(0x430890)
@@ -9525,78 +6830,14 @@ int TCommunications_Handler::FindFreeRecvSlot_430890(int* out)
     }
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x4308C0)
 void TCommunications_Handler::ClearRecvWindow_4308C0()
 {
     for (int i = 0; i < 8; ++i)
         ((unsigned char*)this)[0x3860 + i * 0x20c] = 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4308E0 — queue a received block into the first free window row; when the
 // window was empty, raise +0x1BB4 and send the ACK (0x430170) at once.
@@ -9621,39 +6862,7 @@ int TCommunications_Handler::QueueRecvBlock_4308E0(Msg4309C0* m)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4309C0 — drop window rows behind the receive position and write the row
 // at the position (0x4302F0) until none matches.
@@ -9682,39 +6891,7 @@ found:
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x430A70)
 void sub_430A70()
@@ -9735,39 +6912,7 @@ void sub_430A70()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 // 0x430AF0 — after the 0x430A70 setup, store `name` (with its NUL) as the
@@ -9780,39 +6925,7 @@ void TCommunications_Handler::SetReceivingFile_430AF0(char* name)
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 #define F430B20(T, o) (*(T*)((char*)this + (o)))
@@ -9906,40 +7019,7 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#undef F430B20
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x430F40 — handle a FILEACK_* reply from the player owning DirectPlay id
 // `from` (slot via the inlined +0x1E44 search).
@@ -10011,39 +7091,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4312B0 — announce a file (kind 1 scenario dir, 2 save dir / c:\, else
 // as given) to `player`: reuse the open send file or open it, fill the 0x1A0
@@ -10141,39 +7189,7 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x431680 — two chained helper calls.
 MATCH_FUNC(0x431680)
 void TCommunications_Handler::AbortTransfers_431680()
@@ -10181,39 +7197,7 @@ void TCommunications_Handler::AbortTransfers_431680()
     this->AbortReceive_4316A0();
     this->AbortSend_431710();
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x4316A0 — close the +0x17E4 handle (unless -1), reset through 0x42FD20, then
 // dispatch a 12-byte "^3" descriptor through 0x427550 using the +0x1E44 table
 // entry selected by 0x42FBC0 (arguments built right-to-left: table id, length,
@@ -10234,39 +7218,7 @@ void TCommunications_Handler::AbortReceive_4316A0()
     if (me_10e0 != 0)
         this->PostToWindow_428470(0x17aa, me_10e0);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x431710 — close the +0x1A50 handle (unless -1) and reset through 0x42FD60;
 // always clear +0x1BE8/+0x1BEC.
 MATCH_FUNC(0x431710)
@@ -10280,116 +7232,20 @@ void TCommunications_Handler::AbortSend_431710()
     field_1bec = 0;
     field_1be8 = 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x431740 / 0x431750 — receive / send file open (+0x17E4 / +0x1A50 != -1).
 MATCH_FUNC(0x431740)
 int TCommunications_Handler::IsReceiving_431740()
 {
     return recvFile_17e4 != -1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x431750)
 int TCommunications_Handler::IsSending_431750()
 {
     return sendFile_1a50 != -1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431760 — receive progress in percent (-1 when no file is open).
 MATCH_FUNC(0x431760)
@@ -10400,39 +7256,7 @@ int TCommunications_Handler::RecvPercent_431760()
     return (int)(recvPos_17f8 / (float)recvSize_17e8 * 100.0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4317A0 — send `player` the next (at most 0x200-byte) block of the open
 // send file, or mark it done (state 6) at the end.
@@ -10473,39 +7297,7 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
     array_1a64[player] += pkt.len_4;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431960 — file transfer tick: time out a stalled receive (120 s), then for
 // the open send file re-prime stalled players (state 2, 5 s, at most 10
@@ -10607,39 +7399,7 @@ int C66451C_431960::FileTransferTick_431960()
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x431CD0)
 int TCommunications_Handler::GetLoadPercent_431CD0(int player)
@@ -10647,39 +7407,7 @@ int TCommunications_Handler::GetLoadPercent_431CD0(int player)
     return *(int*)((char*)this + 0x1bf0 + player * 4);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431CE0 — players whose route state is 0x42 for over 6 s become 0x45.
 MATCH_FUNC(0x431CE0)
@@ -10700,39 +7428,7 @@ void TCommunications_Handler::TimeoutNoRoute_431CE0()
     ((T4378C0_431CE0*)this)->Nop_4378C0();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431D60 — send message 0x38 carrying +0x46B8.
 MATCH_FUNC(0x431D60)
@@ -10743,39 +7439,7 @@ long TCommunications_Handler::M_431D60(char* msg)
     return TxMessage_42BAF0(0, 0x38, (int)msg, 0x10, 0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431D90 — forget the close-game dialog (+0x206C).
 MATCH_FUNC(0x431D90)
@@ -10784,39 +7448,7 @@ void TCommunications_Handler::Clear206C_431D90()
     this->closeDlg_206c = 0x0;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431DA0 — open (once) the close-game dialog over the game screen and
 // report every player's state to it; with the dialog open just update `player`.
@@ -10858,39 +7490,7 @@ void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player
         ((T45B600Dlg*)closeDlg_206c)->SetVote_45C2F0(player, 3);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x431F50 — save the multiplayer game: mark players 1..8 state 4, close the
 // close-game dialog, write the save through the world (slot +0xF0) and the
@@ -10922,39 +7522,7 @@ void TCommunications_Handler::M_431F50(char* name, int checksum)
     PostNotify_428460(0x17c8);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432040 — 0 when +0x10E8 is set, else +0x10E4.
 MATCH_FUNC(0x432040)
@@ -10965,76 +7533,12 @@ int TCommunications_Handler::M_432040()
     return this->multiplayer_10e4;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x432060)
 int TCommunications_Handler::Get2C44_432060() { return field_2c44; }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432070 — the +0x2C74 record for `player` (kinds 3/4 by slot, others by
 // the +0x2014 id): its +0x0C value, or -1.
@@ -11054,39 +7558,7 @@ int TCommunications_Handler::M_432070(int player)
     return -1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4320E0)
 void S4320E0::M_4320E0(unsigned char v)
@@ -11095,76 +7567,12 @@ void S4320E0::M_4320E0(unsigned char v)
         *(unsigned char*)((char*)this + 0x1e31) = v;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x432100)
 int TCommunications_Handler::Get1E31_432100() { return field_1e31; }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432110 — set the save name in the +0x26B0 header and, when hosting a
 // started game (+0x1E31), announce the save file (kind 2) to every slot.
@@ -11184,39 +7592,7 @@ void TCommunications_Handler::M_432110(char* name)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4321B0 — save the multiplayer game: fold the out-of-sync state and world
 // time into the checksum, save through world slot +0xF0 and write the header.
@@ -11243,39 +7619,7 @@ void TCommunications_Handler::M_4321B0()
     g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4322F0 — record the save header (+0x26B0) and hand it to the 0x66450C store.
 MATCH_FUNC(0x4322F0)
@@ -11303,39 +7647,7 @@ void TCommunications_Handler::SaveMultiplayerGameHeader_4322F0(char* name, int v
         ((T66450C*)g_saved_game_list_66450c)->DeleteTemp_439AE0(block_26b0);
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4323F0 — map slot `n` through a save header `p` (+0x2018 is the remapped slot).
 MATCH_FUNC(0x4323F0)
@@ -11352,39 +7664,7 @@ int TCommunications_Handler::M_4323F0(char* p, int n)
     return n;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x432430)
@@ -11397,39 +7677,7 @@ void TCommunications_Handler::M_432430()
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432470 — fill the multiplayer save header: own name/checksum, one 0xA0
 // record per slot (kind 1..4, name, colour data) and the game settings.
@@ -11511,39 +7759,7 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4328E0)
@@ -11564,39 +7780,7 @@ void TCommunications_Handler::M_4328E0(int flag)
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x432970)
@@ -11612,76 +7796,12 @@ void TCommunications_Handler::M_432970(int a1, int* out)
 }
 #endif
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4329B0)
 void TCommunications_Handler::Set1C68_4329B0(int v) { field_1c68 = v; }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4329C0 — SetSaveChecksums.
 MATCH_FUNC(0x4329C0)
@@ -11691,39 +7811,7 @@ void TCommunications_Handler::SetSaveChecksums_4329C0(int v)
     saveChecksum_20f8 = v;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4329F0 — unless the current player is type +0xA2, show `a2` on the game
 // screen (kept at +0x4700) and with `a1` broadcast message 0x7D ("0").
@@ -11743,39 +7831,7 @@ void TCommunications_Handler::M_4329F0(int a1, char* a2)
     g_game_6645c4->M_41F8A0();
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432A60 — queue a save command for `name` (a1 0 = also show the
 // "saving" status first); bumps the +0x20F8 sequence.
@@ -11797,87 +7853,15 @@ int TCommunications_Handler::IssueSave_432A60(char* name, int a1)
     return 1;
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x432B30)
 void TCommunications_Handler::Set_432B30(int index, int v)
 {
     array_267C[index] = v;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x432B50)
 int TCommunications_Handler::Get26A4_432B50() { return field_26a4; }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
 MATCH_FUNC(0x432B60)
 void C_cluster_4328E0::Set26A4_432B60(int v)
@@ -11885,30 +7869,6 @@ void C_cluster_4328E0::Set26A4_432B60(int v)
     field_26A4 = v;
 }
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432B70 — message '0': unless the current player is type +0xA2, show
 // player's 0x42DB70 value on the game screen (kept at +0x4700).
@@ -11923,39 +7883,7 @@ void TCommunications_Handler::M_432B70(char kind, int player)
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x432BD0 — broadcast the receive percentage ("50"); with a name marker and
 // no +0x1E31/+0x475C, also send "52" to the 0x42FBC0 player.
@@ -11974,39 +7902,7 @@ void TCommunications_Handler::BroadcastRecvProgress_432BD0()
     }
 }
 #endif
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x432C50 — when the first argument is zero, run 0x4316A0 and clear the
 // +0x352C marker; otherwise, when a name is supplied, set the marker and copy
 // the name into the +0x3530 buffer.
@@ -12025,74 +7921,10 @@ void TCommunications_Handler::M_432C50(int a1, char* a2)
         strcpy(text_3530, a2);
     }
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 MATCH_FUNC(0x432CB0)
 int TCommunications_Handler::Get352C_432CB0() { return field_352c; }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 // 0x432CC0 — host: mark every player slot's +0x267C flag, flag +0x3528 and
 // keep the announced file name at +0x1C6C.
 MATCH_FUNC(0x432CC0)
@@ -12106,39 +7938,7 @@ void TCommunications_Handler::M_432CC0(char* name)
         strcpy(text_1c6c, name);
     }
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #pragma function(strcpy)
 // 0x432D30 — clear every player slot's +0x267C flag; the host also runs
 // 0x431680.
@@ -12150,41 +7950,7 @@ void TCommunications_Handler::M_432D30()
     if (isHost_1c)
         AbortTransfers_431680();
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
-#pragma function(strcpy)
 // 0x432D70 — handle a '5' game message from a known player: stamp its
 // receive time, and once the game runs (+0x1E38 == 3) dispatch on the
 // subtype digit (cases in body-address order; the +0x15F0 +0x17C branches
@@ -12285,41 +8051,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
     }
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
-#pragma function(strcpy)
 // 0x4332E0 — send a '5' game message to `to` (-1 = everyone).
 MATCH_FUNC(0x4332E0)
 int TCommunications_Handler::SendGameMessage_4332E0(void* msg, int to)
@@ -12331,41 +8063,7 @@ int TCommunications_Handler::SendGameMessage_4332E0(void* msg, int to)
         FastSend_427550(dpId_1e44[to], (char*)msg, 0x10, 0, 0, 1);
     return 0;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
-#pragma function(strcpy)
 // 0x433320 — from turn 7 on, pump messages and stamp this player's receive time.
 MATCH_FUNC(0x433320)
 void TCommunications_Handler::M_433320()
@@ -12376,41 +8074,7 @@ void TCommunications_Handler::M_433320()
         time_1344[me_10e0] = timeGetTime();
     }
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
-#pragma function(strcpy)
 // 0x433350 — per-frame comm tick: pump, stamp our receive time, run the
 // file transfer (0x431960); in state 3 broadcast progress every 2 s and time
 // out silent players (120 s, 420 s while a file moves): the host kicks
@@ -12446,56 +8110,14 @@ int TCommunications_Handler::M_433350()
     }
     return 1;
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
-#pragma function(strcpy)
 MATCH_FUNC(0x4334F0)
 int TCommunications_Handler::Get_4334F0(int index)
 {
     return *(int*)((char*)this + 0x46bc + index * 4);
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x433500)
 int C_cluster_42A9F0::Set_433500(int index, int value)
 {
@@ -12506,30 +8128,6 @@ int C_cluster_42A9F0::Set_433500(int index, int value)
     return result;
 }
 
-#ifndef MATCHED_NATIVE
-#define DP_4262E0 (*(IDP4262E0**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427200 (*(IDP427200**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP_427510 (*(IDP427510**)&g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#ifndef MATCHED_NATIVE
-#define MI427600(o) (*(int*)(buf + (o)))
-#endif
-#endif
-#ifndef MATCHED_NATIVE
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
-#endif
-#define DP42EFD0 (*(IDP42EFD0**)&g_665340)
-#ifndef MATCHED_NATIVE
-#define DP_42F130 ((IDP42F130*)g_665340)
-#endif
-#ifndef MATCHED_NATIVE
-#define DP42F7A0 (*(IDP42F7A0**)&g_665340)
-#endif
 #pragma function(strcpy)
 // 0x433520 — set PlayerOptions.SavedPos[i] (+0x2014) and log it.
 MATCH_FUNC(0x433520)
@@ -12540,12 +8138,3 @@ void TCommunications_Handler::SetSavedPos_433520(int i, int v)
     ((Log5Fn_433520)sub_4378C0)(log_160c, 8, "4: PlayerOptions.SavedPos[%d] = %d", i, v);
 #endif
 }
-#undef DP_4262E0
-#undef DP_427200
-#undef DP_427510
-#undef MI427600
-#undef APP_LOG_429930
-#undef DP42EFD0
-#undef DP_42F130
-#undef DP42F7A0
-#pragma intrinsic(strcpy)

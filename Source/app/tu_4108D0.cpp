@@ -129,7 +129,6 @@ extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
 typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4108D0)
 C_vt61D5A8_4108D0::C_vt61D5A8_4108D0(int a4, int player, C_vt61D5A8_World* w)

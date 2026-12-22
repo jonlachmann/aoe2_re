@@ -7,7 +7,6 @@
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
-
 #include "ui/T4A5920Ctl.hpp"
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is

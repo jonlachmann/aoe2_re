@@ -7,7 +7,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_cluster_5942E0.hpp"
 
-
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 
 extern float g_6611fc;                                      // data file version
@@ -201,7 +200,6 @@ static inline T593D50Effects* Fx_593D50(T593D50World* w) { return w->effects_58;
 // 0x59A3B0 (opposite direction) is TRIBE_Map::Opposite_59A3B0 in sim/C_vt62B308.cpp.
 
 #include "sim/C_539A60.hpp"
-
 
 // 0x591BC0 — load constructor body: clear, then read from fd (0x592AF0)
 // when it is valid.
@@ -1228,8 +1226,8 @@ int C_cluster_5942E0::Update_5942E0()
     return 1;
 }
 
-// 0x5945E0 — clear the per-row link/depth state of all four tables.
 #pragma intrinsic(memset)
+// 0x5945E0 — clear the per-row link/depth state of all four tables.
 MATCH_FUNC(0x5945E0)
 void C_cluster_5942E0::Clear_5945E0()
 {
@@ -1258,9 +1256,8 @@ void C_cluster_5942E0::Clear_5945E0()
         r->f80 = 0;
     }
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x5946C0 — set every row's state (v in 1..6) except rows already in
 // state keep.
 MATCH_FUNC(0x5946C0)

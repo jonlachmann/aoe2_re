@@ -38,7 +38,6 @@ extern void* __cdecl sub_4461F0(char* name, int id, int flag);
 #include "C_cluster_49F630.hpp"
 #pragma intrinsic(strcmp)
 
-
 // Registered panel view for 0x49F7C0..0x4A0000 (vtable slots +0x08, +0xD0,
 // +0xE0, +0xE4; +0x40 help/tooltip owner, +0x74 flag). The folded accessors
 // 0x48F970/0x5BE8D0 (+0x04), 0x47D9F0 (+0x08) and 0x5BFB20 (set +0x08)
@@ -196,7 +195,6 @@ public:
 
 extern void (*g_pfn_61c0a8)();
 extern int __stdcall sub_5ED9D6(int a1, int a2);   // unresolved callee at 0x5ED9D6
-
 
 // 0x49F4E0 — vtable constructor clearing the four ten-entry record arrays.
 MATCH_FUNC(0x49F4E0)
@@ -467,8 +465,6 @@ int TPanelSystem::HasPanel_49F9C0(T49F650Key* key)
     }
     return 0;
 }
-#pragma function(strcmp)
-#pragma intrinsic(strcmp)
 
 // 0x49F9F0 — allocate the +0x14 pool and the two +0xADC/+0xAE0 node pools.
 MATCH_FUNC(0x49F9F0)
@@ -520,8 +516,8 @@ void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
     if (a2)
         RefreshFocus_49F8E0();
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x49FB60 — palette cache lookup/load. Normalise `name` ("%s.pal" when it
 // has no extension, then lower-cased), return the cached HPALETTE of a slot
 // whose id (when id != -1) or name matches and bump its +0xA70 count. Else
@@ -659,33 +655,25 @@ void TPanelSystem::M_49FF20()
     }
     g_61C2F8(0x6f, field_ad0, 0, 0);
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x49FFA0)
 int TPanelSystem::Get_49FFA0()
 {
     return field_ad4;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x49FFB0)
 void TPanelSystem::Set_49FFB0()
 {
     field_ad4 = 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x49FFC0)
 void TPanelSystem::Clear_49FFC0()
 {
     field_ad4 = 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x49FFD0 — vtable slot +0x00: broadcast panel slot +0xE0 over the list.
 MATCH_FUNC(0x49FFD0)
 void TPanelSystem::Slot00_49FFD0()
@@ -695,9 +683,7 @@ void TPanelSystem::Slot00_49FFD0()
             ((T49FPanel*)n->panel_0)->Vt_E0();
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4A0000 — vtable slot +0x04: 1 unless some panel's slot +0xE4 says 0.
 MATCH_FUNC(0x4A0000)
 int TPanelSystem::Slot01_4A0000()
@@ -709,9 +695,7 @@ int TPanelSystem::Slot01_4A0000()
     }
     return r;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4A0040)
 void TPanelSystem::M_4A0040()
 {
@@ -727,9 +711,7 @@ void TPanelSystem::M_4A0040()
         }
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4A00B0)
 void TPanelSystem::Mark_4A00B0()
 {
@@ -741,4 +723,3 @@ void TPanelSystem::Mark_4A00B0()
         n = n->next_8;
     }
 }
-#pragma intrinsic(strcmp)

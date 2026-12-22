@@ -1375,8 +1375,6 @@ reset_ret1:
     return 1;
 }
 #endif
-#undef ORD
-#undef POS
 
 // 0x489C60 — p advanced along dir by (+0x6C + +0x78 * dt) * dt.
 // The separate `s *= dt` statement puts the fmul right after the call.

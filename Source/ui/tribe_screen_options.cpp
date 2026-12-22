@@ -23,8 +23,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
@@ -272,7 +270,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 
 // Text child at +0x828 of the options screen (pnl_txt layout: +0x100/+0x104
@@ -447,16 +444,6 @@ public:
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #ifndef MATCHED_NATIVE
 // Placed first in the TU on purpose: VC6 gives the own-epilogue shape (the 0x4B9B60 failure
 // `field_dc = 1; return;` keeps an inline `mov eax,esi; pop...; ret` copy instead of jumping to
@@ -558,11 +545,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     SetCurrChild_4A1DD0(group_list_81c);
 }
 #endif
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 #pragma function(strcpy)
 #pragma function(strlen)
 MATCH_FUNC(0x503880)
@@ -573,15 +556,7 @@ TRIBE_Screen_Options* TRIBE_Screen_Options::D_503880(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5038A0)
 C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350("Options")
@@ -680,15 +655,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     SetCurrChild_4A1DD0(group_list_81c);
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x503E00)
 C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
@@ -731,15 +698,7 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
     }
 }
 #endif
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x503F40 — slot +0x4C (tick): re-activate the game object when its +0x200
 // flag is clear, blink the caret (+0x840 toggled every +0x848 ms, redraw
 // through slot +0x20) or hide it when blinking is off, then the base tick.
@@ -764,15 +723,7 @@ int TRIBE_Screen_Options::Tick_503F40()
     }
     return M_4A1160();
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x503FE0 — slot +0x30 (draw): the base draw, then for a visible active
 // screen with blinking on and the caret shown: measure the +0x828 text
 // (0x4BCBC0 with its font selected) and draw a two-line 14-pixel caret under
@@ -806,18 +757,7 @@ void TRIBE_Screen_Options::Draw_503FE0()
         EndDraw_2C();
     }
 }
-#undef CTL503350
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x504110)
 int TRIBE_Screen_Options::Notify_504110(TPanel* who, int code, int id1, int id2)
@@ -905,21 +845,7 @@ int TRIBE_Screen_Options::Notify_504110(TPanel* who, int code, int id1, int id2)
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
 }
 #endif
-#undef CTL503350
-#undef Hk504110
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x504560)
 void TRIBE_Screen_Options::FillKeys_504560(int group)
@@ -955,24 +881,8 @@ void TRIBE_Screen_Options::FillKeys_504560(int group)
     }
     Lst504560(keyList_828)->SetCurLine_4BCEB0(sel);
 }
-#pragma function(strcpy)
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
 #pragma function(strcpy)
-#pragma function(strlen)
 // 0x504720 — refill the hotkey list from the hotkey table's group names.
 MATCH_FUNC(0x504720)
 void TRIBE_Screen_Options::FillGroups_504720()
@@ -987,23 +897,7 @@ void TRIBE_Screen_Options::FillGroups_504720()
     }
     field_834 = 0;
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x5047A0 — reload the player's hotkeys, refill the list and reselect the
 // current group.
 MATCH_FUNC(0x5047A0)
@@ -1013,45 +907,13 @@ void TRIBE_Screen_Options::Reload_5047A0()
     FillGroups_504720();
     FillKeys_504560(group_838);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x5047D0)
 void TRIBE_Screen_Options::M_5047D0()
 {
     (*(T472CC0 **)&this->hotkeys_83c)->Save_472CC0(0, 0);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x5047E0 — slot +0x7C (double click): the panel-base handler.
 MATCH_FUNC(0x5047E0)
 int TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
@@ -1059,23 +921,7 @@ int TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
 {
     return TPanel::DblClick_7C(button, x, y, ctrl, shift);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x504810 — slot +0x70 (mouse down): while waiting for a key (+0x7E8) a
 // middle click (3) is bound as hotkey 0xFD; stop waiting, redraw, base handler.
 MATCH_FUNC(0x504810)
@@ -1088,23 +934,7 @@ int TRIBE_Screen_Options::MouseDown_504810(int button, int x, int y,
     SetRedraw_20(1);
     return M_4A3370(button, x, y, ctrl, shift);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x504870 — slot +0x88: inactive -> 0; waiting for a key -> slot +0x8C,
 // else the panel-base handler.
 MATCH_FUNC(0x504870)
@@ -1116,23 +946,7 @@ int TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
         return M_4A1600(msg, w, l);
     return slot_35(msg, w, l);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x5048C0 — slot +0x8C: while waiting for a key, mouse buttons 4/5
 // (0x20/0x40) bind as hotkeys 0xFC/0xFB.
 MATCH_FUNC(0x5048C0)
@@ -1153,23 +967,7 @@ int TRIBE_Screen_Options::Msg_5048C0(unsigned msg, unsigned w, int l)
     }
     return 0;
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x504920 — slot +0x80: inactive -> 0; waiting for a key -> slot +0x84,
 // else the panel-base handler.
 MATCH_FUNC(0x504920)
@@ -1181,29 +979,7 @@ int TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
         return M_4A1660(msg, w, l);
     return slot_33(msg, w, l);
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_504970 __asm nop
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x504970 — slot +0x84 (wheel): while waiting for a key, wheel up/down bind
 // as hotkeys 0xFF/0xFE with the MK_CONTROL/MK_SHIFT bits of the wparam.
 MATCH_FUNC(0x504970)
@@ -1226,32 +1002,8 @@ int TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
     }
     return 0;
 }
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_504970 __asm nop
-#endif
-#ifndef MATCHED_NATIVE
-#define Lst5049E0(p) ((TListPanel*)(p))
-#endif
-#pragma function(strlen)
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 // W12: ralog: col's late split piece (prio 71) takes edi; the original reloads col into eax at the
 // SetHotkey call (no register piece). raforce on `_col$` (5/30/-50) leaves the diff unchanged.
@@ -1297,33 +1049,7 @@ void TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
 }
 #pragma function(strcpy)
 #endif
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
-#ifndef MATCHED_NATIVE
-#define Hk504110(p) ((T504110Hk*)(p))
-#endif
-#define Lst504560(p) ((TListPanel*)(p))
-#define Hk504560(p) ((T504560Hk*)(p))
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#endif
-#ifndef MATCHED_NATIVE
-#define TRACE_NOP_504970 __asm nop
-#endif
-#ifndef MATCHED_NATIVE
-#define Lst5049E0(p) ((TListPanel*)(p))
-#endif
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x504BB0)
@@ -1381,11 +1107,3 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
 }
 #pragma function(strcpy)
 #endif
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

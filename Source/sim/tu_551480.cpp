@@ -354,7 +354,6 @@ extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
 extern int g_ej_741b58[256];
 
-
 // 0x559DE0 — offer a map position to the AI players: for up to six probe
 // offsets around (x, y) (steps d1/d2), query the per-player hit lists
 // (0x485620) and hand the first entry of kind > 3 with its flag set to that
@@ -432,7 +431,6 @@ extern char* g_741F68;
 #include "C_cluster_55A0D0.hpp"
 
 extern int gTab_741758[];
-
 
 MATCH_FUNC(0x551480)
 extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
@@ -1009,38 +1007,14 @@ int Fact_553300(int op, int x)
     int v = g_ej_741f5c->Sum_5812E0();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553380)
 int Fact_553380(int op, int x)
 {
     int v = g_ej_741f5c->Sum_581310();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553400)
 int Fact_553400(int id)
 {
@@ -1048,57 +1022,21 @@ int Fact_553400(int id)
         return g_ej_741f60->Map_5612F0(id) != -1;
     return g_ej_741f68->Has_4AB180(id);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553440)
 int Fact_553440(int op, int x)
 {
     int v = g_ej_741f68->f101e;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5534C0)
 int Fact_5534C0(int op, int x)
 {
     int v = g_ej_741f68->f101a;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553540)
 int Fact_553540(int id, int op, int x)
 {
@@ -1112,19 +1050,7 @@ int Fact_553540(int id, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553610)
 int Fact_553610(int id, int op, int x)
 {
@@ -1138,19 +1064,7 @@ int Fact_553610(int id, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5536E0)
 int Fact_5536E0(int id)
 {
@@ -1161,19 +1075,7 @@ int Fact_5536E0(int id)
     }
     return (unsigned char)g_ej_741f68->Can_59F7F0(id, 0, 1.0f, 1, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553730)
 int Fact_553730(int index, int id)
 {
@@ -1191,37 +1093,13 @@ int Fact_553730(int index, int id)
     }
     return (unsigned char)g_ej_741f68->Can_59F7F0(id, 0, (float)g_ej_741f60->Sum_5625F0(index), 1, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5537D0)
 int Fact_5537D0(int id)
 {
     return (unsigned char)((TRIBE_Player*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5537F0)
 int Fact_5537F0(int id)
 {
@@ -1232,19 +1110,7 @@ int Fact_5537F0(int id)
     }
     return (unsigned char)g_ej_741f68->Can_59F7F0(id, 0, 1.0f, 1, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553840)
 int Fact_553840(int id)
 {
@@ -1263,19 +1129,7 @@ int Fact_553840(int id)
         return 0;
     return g_ej_741f64->Get_5508F0(id) <= 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5538E0)
 int Fact_5538E0(int index)
 {
@@ -1289,19 +1143,7 @@ int Fact_5538E0(int index)
     int a, b, c;
     return g_ej_741f60->Find_562920(i, &a, &b, &c, 0) != -1;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553960)
 int Fact_553960(int index)
 {
@@ -1315,19 +1157,7 @@ int Fact_553960(int index)
     int a, b, c;
     return g_ej_741f60->Find_562920(i, &a, &b, &c, 0) != -1;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 // Register-only diff: original keeps index-1 in edi and the id copy in esi (ours
 // swap); tried index--, a separate id local, Map(t)/Has(t), switch, if-nesting.
 // Also tried (W4-11): all 32 combos of definition order x Has(t|id) x compare
@@ -1367,19 +1197,7 @@ int Fact_5539E0(int index, int id)
     EJ_Me552* g = g_ej_741f68;
     return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 // Same register swap as 0x5539E0 (wave 6: same fix, 6 -> 4, same g-load scheduling left).
 WIP_FUNC(0x553A80)
 int Fact_553A80(int index, int id)
@@ -1403,19 +1221,7 @@ int Fact_553A80(int index, int id)
     EJ_Me552* g = g_ej_741f68;
     return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553B20)
 int Fact_553B20(int id)
 {
@@ -1434,19 +1240,7 @@ int Fact_553B20(int id)
         return 0;
     return g_ej_741f64->Get_5508F0(id) <= 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553BC0)
 int Fact_553BC0(int id)
 {
@@ -1455,19 +1249,7 @@ int Fact_553BC0(int id)
     int r = 0;
     return g_ej_741f68->M_5A4D90(id, &r, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553C00)
 int Fact_553C00(int id)
 {
@@ -1477,19 +1259,7 @@ int Fact_553C00(int id)
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553C60)
 int Fact_553C60(int id)
 {
@@ -1499,19 +1269,7 @@ int Fact_553C60(int id)
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553CC0)
 int Fact_553CC0(int id)
 {
@@ -1519,19 +1277,7 @@ int Fact_553CC0(int id)
         return 0;
     return g_ej_741f68->Can_5A4D40(id, 1, 1);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553CF0)
 int Fact_553CF0()
 {
@@ -1539,19 +1285,7 @@ int Fact_553CF0()
         return 0;
     return g_ej_741f68->Can_59FA90(1, 1) != 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553D20)
 int Fact_553D20()
 {
@@ -1559,19 +1293,7 @@ int Fact_553D20()
         return 0;
     return g_ej_741f68->Can_59FA90(1, 0) != 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553D50)
 int Fact_553D50(int id)
 {
@@ -1586,19 +1308,7 @@ int Fact_553D50(int id)
         return 0;
     return g_ej_741f60->Find_55F170(id) != -1;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553DD0)
 int Fact_553DD0(int id)
 {
@@ -1613,19 +1323,7 @@ int Fact_553DD0(int id)
         return 0;
     return g_ej_741f60->Find_55F170(id) != -1;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553E50)
 int Fact_553E50(int player, int op, int x)
 {
@@ -1637,19 +1335,7 @@ int Fact_553E50(int player, int op, int x)
     int v = p->f101a;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x553F20)
 int Fact_553F20(int player, int id, int op, int x)
 {
@@ -1657,19 +1343,7 @@ int Fact_553F20(int player, int id, int op, int x)
         return ForEachPlayer_552AE0(player, Fact_553F20, id, op, x);
     return PlayerCount2d0_553F20(player, id, op, x);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554040)
 int Fact_554040(int player, int op, int x)
 {
@@ -1681,19 +1355,7 @@ int Fact_554040(int player, int op, int x)
     int v = p->f101c;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554110)
 int Fact_554110(int player, int id, int op, int x)
 {
@@ -1701,112 +1363,40 @@ int Fact_554110(int player, int id, int op, int x)
         return ForEachPlayer_552AE0(player, Fact_554110, id, op, x);
     return PlayerCount974_554110(player, id, op, x);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5542B0)
 int Get_5542B0()
 {
     return g_741f90;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5542C0)
 int Check_5542C0(int value)
 {
     return *(unsigned char*)(((char*)ADDR(g_741f68)) + 0x155) == value;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5542E0)
 int Fact_5542E0(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[37];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554370)
 int Fact_554370(int id, int op, int x)
 {
     int v = g_ej_741f68->Count_5A4E00(id, 1);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554400)
 int Fact_554400(int id, int op, int x)
 {
     int v = g_ej_741f68->Count_5A4E00(id, 2);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554490)
 int Fact_554490(int op, int x)
 {
@@ -1821,19 +1411,7 @@ int Fact_554490(int op, int x)
     int v = (int)g_ej_741f68->attrs[6];
     EJ_CMP(v, op, age)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554550)
 int Fact_554550(int op, int x)
 {
@@ -1851,56 +1429,20 @@ int Fact_554550(int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554630)
 int Fact_554630(int op, int x)
 {
     int v = g_ej_741f68->obj_84->Get_4A2060();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5546C0)
 int Get_5546C0()
 {
     return g_741f78;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5546D0)
 int Fact_5546D0(int op, int x)
 {
@@ -1908,19 +1450,7 @@ int Fact_5546D0(int op, int x)
     int v = g_ej_741f5c->Get_5795D0() - a;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554770)
 int Fact_554770(int op, int x)
 {
@@ -1928,55 +1458,19 @@ int Fact_554770(int op, int x)
     int v = g_ej_741f5c->Get_5795F0() - a;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554810)
 int Fact_554810(int op, int x)
 {
     EJ_CMP(g_ej_741f94, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5548B0)
 extern "C" bool __cdecl sub_5548B0(int v)
 {
     return *(int*)(g_741F60 + 0x104) == v;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5548D0)
 int Fact_5548D0(int which, int op, int x)
 {
@@ -1989,37 +1483,13 @@ int Fact_5548D0(int which, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5549A0)
 bool Has_5549A0()
 {
     return g_741f60->field_2064 > 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5549C0)
 int Fact_5549C0()
 {
@@ -2029,38 +1499,14 @@ int Fact_5549C0()
     }
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554A20)
 int Fact_554A20(int id, int op, int x)
 {
     int v = (int)g_ej_741f68->Get50_4AECC0(id);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554AB0)
 int Fact_554AB0(int unused, int i)
 {
@@ -2068,57 +1514,21 @@ int Fact_554AB0(int unused, int i)
         return g_ej_741758[i];
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554AD0)
 int Fact_554AD0(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[0];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554B60)
 int Fact_554B60(int op, int x)
 {
     int v = g_ej_741f70->time_10 / 1000;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554BF0)
 int Fact_554BF0(int index, int op, int x)
 {
@@ -2128,75 +1538,27 @@ int Fact_554BF0(int index, int op, int x)
     int v = g_ej_741f60->Get_562550(index);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554C80)
 int Fact_554C80(int index, int v)
 {
     return g_ej_741f60->Get_562EE0(index - 1) == v;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554CA0)
 int Fact_554CA0(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[3];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554D30)
 int Fact_554D30(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[4];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554DC0)
 int Fact_554DC0(int op, int x)
 {
@@ -2204,74 +1566,26 @@ int Fact_554DC0(int op, int x)
     int v = me->counts_974[50] - me->counts_2d0[259] - me->counts_2d0[214];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554E50)
 bool IsFirst_554E50(int value)
 {
     return value == g_741f80;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554E70)
 bool IsSecond_554E70(int value)
 {
     return value == g_741f84;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554E90)
 int Fact_554E90(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[40];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554F20)
 int Fact_554F20(int player)
 {
@@ -2282,19 +1596,7 @@ int Fact_554F20(int player)
         return 0;
     return p->IsActive_48F970();
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554F70)
 int Fact_554F70(int player)
 {
@@ -2305,19 +1607,7 @@ int Fact_554F70(int player)
         return 0;
     return p->IsActive_48F970() == 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x554FC0)
 int Fact_554FC0(int player)
 {
@@ -2328,7 +1618,6 @@ int Fact_554FC0(int player)
         return 0;
     return p->fa2 == 0;
 }
-#undef EJ_CMP
 
 MATCH_FUNC(0x555010)
 extern "C" bool __cdecl sub_555010(int v)
@@ -2336,17 +1625,6 @@ extern "C" bool __cdecl sub_555010(int v)
     return *(int*)(g_741F68 + 0x9c) == v;
 }
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555030)
 int Fact_555030(int player)
 {
@@ -2357,19 +1635,7 @@ int Fact_555030(int player)
         return 0;
     return p->fa3;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555080)
 int Fact_555080(int player)
 {
@@ -2379,19 +1645,7 @@ int Fact_555080(int player)
         return 0;
     return 1;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5550D0)
 int Fact_5550D0(int player, int op, int x)
 {
@@ -2402,19 +1656,7 @@ int Fact_5550D0(int player, int op, int x)
     int v = g_ej_741f60->Get_567BC0(player);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5551A0)
 int Fact_5551A0(int player, int id, int op, int x)
 {
@@ -2422,19 +1664,7 @@ int Fact_5551A0(int player, int id, int op, int x)
         return ForEachPlayer_552AE0(player, Fact_5551A0, id, op, x);
     return PlayerCount_5551A0(player, id, op, x);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555340)
 int Fact_555340(int player, int x)
 {
@@ -2445,19 +1675,7 @@ int Fact_555340(int player, int x)
         return 0;
     return p->b155 == x;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5553A0)
 int Fact_5553A0(int player, int op, int x)
 {
@@ -2469,19 +1687,7 @@ int Fact_5553A0(int player, int op, int x)
     int v = (int)p->attrs[37];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555470)
 int Fact_555470(int player, int op, int x)
 {
@@ -2501,19 +1707,7 @@ int Fact_555470(int player, int op, int x)
     int v = (int)p->attrs[6];
     EJ_CMP(v, op, age)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555570)
 int Fact_555570(int player, int op, int x)
 {
@@ -2535,19 +1729,7 @@ int Fact_555570(int player, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555690)
 int Fact_555690(int player, int op, int x)
 {
@@ -2559,19 +1741,7 @@ int Fact_555690(int player, int op, int x)
     int v = (int)p->attrs[40];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555760)
 int Fact_555760(int player, int op, int x)
 {
@@ -2583,19 +1753,7 @@ int Fact_555760(int player, int op, int x)
     int v = (int)p->attrs[11];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555830)
 int Fact_555830(int player, int op, int x)
 {
@@ -2607,19 +1765,7 @@ int Fact_555830(int player, int op, int x)
     int v = p->obj_84->Get_4A2060();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555900)
 int Fact_555900(int player, int x)
 {
@@ -2633,19 +1779,7 @@ int Fact_555900(int player, int x)
         return 0;
     return (unsigned char)p->Stance_4AD440(me) == x;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555980)
 int Fact_555980(int player, int which, int op, int x)
 {
@@ -2662,19 +1796,7 @@ int Fact_555980(int player, int which, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555AB0)
 int Fact_555AB0(int player, int which, int op, int x)
 {
@@ -2691,19 +1813,7 @@ int Fact_555AB0(int player, int which, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555BE0)
 int Fact_555BE0(int player, int op, int x)
 {
@@ -2714,19 +1824,7 @@ int Fact_555BE0(int player, int op, int x)
     int v = g_ej_741f60->Get_567BE0(player);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555CB0)
 int Fact_555CB0(int player, int id, int op, int x)
 {
@@ -2734,57 +1832,21 @@ int Fact_555CB0(int player, int id, int op, int x)
         return ForEachPlayer_552AE0(player, Fact_555CB0, id, op, x);
     return PlayerCount974_555CB0(player, id, op, x);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x555F80)
 int Fact_555F80(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[11];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556010)
 int Fact_556010(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[32];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5560A0)
 int Fact_5560A0(int op, int x)
 {
@@ -2792,56 +1854,20 @@ int Fact_5560A0(int op, int x)
     int v = (int)(a[32] - (a[11] + a[4]));
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556130)
 int Fact_556130(int op, int x)
 {
     int v = g_ej_741f60->rec_19c[0].d;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5561B0)
 int Get_5561B0()
 {
     return g_741f7c;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5561C0)
 int Fact_5561C0(int id)
 {
@@ -2849,19 +1875,7 @@ int Fact_5561C0(int id)
         return g_ej_741f68->list_102c->table_00[id].kind_4 == 1;
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556200)
 int Fact_556200(int id)
 {
@@ -2869,19 +1883,7 @@ int Fact_556200(int id)
         return g_ej_741f68->list_102c->table_00[id].kind_4 == 3;
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556240)
 int Fact_556240(int which)
 {
@@ -2893,19 +1895,7 @@ int Fact_556240(int which)
     }
     return 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5562A0)
 extern "C" int __cdecl sub_5562A0(int id, int v)
 {
@@ -2913,56 +1903,20 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
         return 0;
     return g_740B54[id] == v;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5562D0)
 int Get_5562D0()
 {
     return *(int*)(((char*)ADDR(g_741f60)) + 0x1320);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5562E0)
 int Fact_5562E0(int op, int x)
 {
     int v = g_ej_741f5c->Get_5795D0();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556360)
 int Fact_556360(int player, int x)
 {
@@ -2972,19 +1926,7 @@ int Fact_556360(int player, int x)
         return 0;
     return (unsigned char)g_ej_741f68->Stance_4AD440(player) == x;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5563C0)
 int Fact_5563C0(int op, int x)
 {
@@ -2998,75 +1940,27 @@ int Fact_5563C0(int op, int x)
     }
     EJ_CMP(g_ej_741f8c, op, age)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556490)
 int Fact_556490(int op, int x)
 {
     EJ_CMP(g_ej_741f88, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556530)
 int Fact_556530(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[2];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5565C0)
 int Fact_5565C0(int attr, int op, int x)
 {
     int v = g_ej_741f5c->Get_579640(attr);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556650)
 int Fact_556650(int player, int x)
 {
@@ -3078,19 +1972,7 @@ int Fact_556650(int player, int x)
         return 0;
     return (g_ej_740e58[g_ej_741f68->id][x - 1] & (unsigned char)(1 << (player - 1))) != 0;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
@@ -3100,37 +1982,13 @@ int Get_5566D0(int b)
     return 0;
 #endif
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5566F0)
 int Get_5566F0()
 {
     return *(int*)(((char*)ADDR(g_741f5c)) + 0x1074);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556700)
 int Fact_556700(int id)
 {
@@ -3138,57 +1996,21 @@ int Fact_556700(int id)
         return g_ej_741f60->Map_5612F0(id) != -1;
     return g_ej_741f68->Has_4AB180(id);
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556740)
 int Fact_556740(int op, int x)
 {
     int v = g_ej_741f68->f1018;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5567C0)
 int Fact_5567C0(int op, int x)
 {
     int v = g_ej_741f68->f101c;
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556840)
 int Fact_556840(int id, int op, int x)
 {
@@ -3206,19 +2028,7 @@ int Fact_556840(int id, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x5569A0)
 int Fact_5569A0(int id, int op, int x)
 {
@@ -3236,37 +2046,13 @@ int Fact_5569A0(int id, int op, int x)
     }
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556B00)
 int Fact_556B00(int v)
 {
     return v == g_ej_741f70->f200;
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556B20)
 int Fact_556B20(int index, int op, int x)
 {
@@ -3276,19 +2062,7 @@ int Fact_556B20(int index, int op, int x)
     int v = g_ej_741f60->Pct_562580(index);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556BB0)
 int Fact_556BB0(int index, int op, int x)
 {
@@ -3298,57 +2072,21 @@ int Fact_556BB0(int index, int op, int x)
     int v = g_ej_741f60->Ratio_5625B0(index);
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556C40)
 int Fact_556C40(int op, int x)
 {
     int v = g_ej_741f5c->Get_5795F0();
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 MATCH_FUNC(0x556CC0)
 int Fact_556CC0(int op, int x)
 {
     int v = (int)g_ej_741f68->attrs[1];
     EJ_CMP(v, op, x)
 }
-#undef EJ_CMP
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
 #ifdef MATCHED_NATIVE
 #define TBL_556D50(t) ((int*)ADDR(t))
 #endif
@@ -3710,26 +2448,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
     if (g_game_6645c4->GetCA_421D60())
         g_ai_rule_engine_741f6c->AddFlag_40EC60("TEAMS-LOCKED");
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 MATCH_FUNC(0x5575D0)
 void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
 {
@@ -4388,26 +3107,7 @@ void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
     s->AddOp_40ECE0("wood-amount", 1, 2, (int)Fact_556CC0);
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 MATCH_FUNC(0x559DE0)
 void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 {
@@ -4467,26 +3167,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
     }
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 MATCH_FUNC(0x55A010)
 void Init_55A010()
 {
@@ -4497,26 +3178,7 @@ void Init_55A010()
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 MATCH_FUNC(0x55A060)
 void SetPlayer_55A060(EJ_Player552* p)
 {
@@ -4531,33 +3193,12 @@ void SetPlayer_55A060(EJ_Player552* p)
     }
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 MATCH_FUNC(0x55A0C0)
 int Get_55A0C0(int index)
 {
     return g_741b58[index];
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
 MATCH_FUNC(0x55A0D0)
 void __cdecl C_cluster_55A0D0::M_55A0D0(int index)
@@ -4565,23 +3206,6 @@ void __cdecl C_cluster_55A0D0::M_55A0D0(int index)
     gTab_741758[index] = 1;
 }
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 // 0x55A0E0 — set player's bit in row's entry x (1..256) of the 0x740E58 table.
 MATCH_FUNC(0x55A0E0)
 void Set_55A0E0(int player, int row, int x)
@@ -4590,26 +3214,7 @@ void Set_55A0E0(int player, int row, int x)
         return;
     g_ej_740e58[row][x - 1] |= (unsigned char)(1 << (player - 1));
 }
-#undef EJ_CMP
-#undef TBL_556D50
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 #pragma intrinsic(memset)
 MATCH_FUNC(0x55A110)
 C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* ctx)
@@ -4627,29 +3232,8 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
 #endif
     return this;
 }
-#undef EJ_CMP
-#undef TBL_556D50
-#pragma function(memset)
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
 #define EJ_VER (*(float*)&g_ej_741f98)
-#pragma intrinsic(memset)
 MATCH_FUNC(0x55A1D0)
 C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, TAIRuleEngine* ctx)
 {
@@ -4704,30 +3288,8 @@ done:
 #endif
     return this;
 }
-#pragma function(memset)
-#undef EJ_CMP
-#undef TBL_556D50
-#undef EJ_VER
-#pragma function(memset)
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
-#define EJ_VER (*(float*)&g_ej_741f98)
+#pragma function(memset)
 MATCH_FUNC(0x55A440)
 void C_cluster_456360::Free_55A440()
 {
@@ -4739,28 +3301,7 @@ void C_cluster_456360::Free_55A440()
     }
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
-#undef EJ_VER
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
-#define EJ_VER (*(float*)&g_ej_741f98)
 MATCH_FUNC(0x55A460)
 int C_cluster_456360::Save_55A460(int fd)
 {
@@ -4790,6 +3331,3 @@ int C_cluster_456360::Save_55A460(int fd)
 #endif
     return 1;
 }
-#undef EJ_CMP
-#undef TBL_556D50
-#undef EJ_VER

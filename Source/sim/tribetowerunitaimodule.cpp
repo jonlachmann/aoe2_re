@@ -45,7 +45,6 @@ public:
 
 #endif
 
-
 #ifndef MATCHED_NATIVE
 // 0x5888D0 — TribeTowerUnitAIModule constructor: 39-entry type table.
 MATCH_FUNC(0x5888D0)

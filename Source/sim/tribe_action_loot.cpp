@@ -359,7 +359,6 @@ static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_game_6645c4
 // 0x542660 — helper test then nested field at +0xc8.
 #include "sim/C_cluster_542410.hpp"
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x541250)
 C_vt6286E8_541250::C_vt6286E8_541250(int file, int unit)

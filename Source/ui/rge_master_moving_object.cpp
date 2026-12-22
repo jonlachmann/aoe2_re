@@ -223,7 +223,6 @@ public:
     char pad_04[0x12c - 4];
 };
 
-
 // Local virtual view of the +0x60 slot for 4779C0.
 #define V_V620(n) virtual void v620_##n();
 class Vt620C7C {
@@ -313,34 +312,6 @@ extern double g_61c690;
 extern double g_61c948;
 
 #ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
-#ifndef MATCHED_NATIVE
 // 0x477240 — type-30 copy ctor (vtable 0x621110): range defaults, then copy.
 MATCH_FUNC(0x477240)
 TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBase20(src)
@@ -356,12 +327,6 @@ TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBas
         self->Copy_4774C0((RGE_Master_Moving_Object*)src);
 }
 #endif
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
 MATCH_FUNC(0x4772D0)
 RGE_Master_Moving_Object* RGE_Master_Moving_Object::D_4772D0(int flags)
@@ -372,34 +337,6 @@ RGE_Master_Moving_Object* RGE_Master_Moving_Object::D_4772D0(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 #ifndef MATCHED_NATIVE
 // 0x4772F0 — type-30 load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x4772F0)
@@ -417,41 +354,7 @@ TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, RGE_Sprite** tbl2, RGE_Sound*
         self->Load_477570(fd, tbl2, tbl3);
 }
 #endif
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 #ifndef MATCHED_NATIVE
 // 0x477380 — type-30 text-read ctor (vtable 0x621110): range defaults, then read.
 MATCH_FUNC(0x477380)
@@ -469,41 +372,7 @@ TMasterRead30_477380::TMasterRead30_477380(void* f, int a2, int a3, int a4, int 
         self->Read_4776E0(f, a2, a3, a4);
 }
 #endif
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 #ifndef MATCHED_NATIVE
 // 0x477420 — type-30 table-load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x477420)
@@ -521,41 +390,7 @@ TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, int a3, int a4, int
         self->Load_4777D0(fd, tbl, a3, a4);
 }
 #endif
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 // 0x4774C0 — copy the type-30 (moving) record from src after the base copy;
 // the range floats reset to their defaults and v50 recomputes them.
 MATCH_FUNC(0x4774C0)
@@ -579,41 +414,7 @@ int RGE_Master_Moving_Object::Copy_4774C0(RGE_Master_Moving_Object* src)
     ((C_vt620D6C_VT*)this)->InitTurning_50();
     return 1;
 }
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 MATCH_FUNC(0x477570)
 int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
@@ -652,41 +453,7 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
     return 1;
 #endif
 }
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 // 0x4776E0 — text-read the type-30 (moving) record after the type-20 read;
 // the range floats reset to their defaults and v50 recomputes them.
 MATCH_FUNC(0x4776E0)
@@ -713,41 +480,7 @@ int RGE_Master_Moving_Object::Read_4776E0(void* f, int a2, int a3, int a4)
 #endif
     return 1;
 }
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
-#ifndef MATCHED_NATIVE
-#define TMASTER_COPY_BASE(B, FN) \
-    class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_BASE(B, FN) \
-    class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_BASE(B, FN) \
-    class B { public: B(int fd, void** tbl, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_READ_CTOR(C, B) \
-    class C : public B { public: C(void* f, int a2, int a3, int a4, int rd); };
-#endif
-#ifndef MATCHED_NATIVE
-#define TMASTER_TBL_CTOR(C, B) \
-    class C : public B { public: C(int fd, void** tbl, int a3, int a4, int ld); };
-#endif
 // 0x4777D0 — table-load the type-30 record: base load, copy the type-30
 // fields from the same-id record in tbl (if any), reset the ranges, v50, then
 // read +0xd0.
@@ -776,12 +509,6 @@ int RGE_Master_Moving_Object::Load_4777D0(int fd, void** tbl, int a3, int a4)
     sub_4BE980(fd, &turn_speed_D0, 4);
     return 1;
 }
-#undef TMASTER_COPY_BASE
-#undef TMASTER_LOAD_BASE
-#undef TMASTER_READ_BASE
-#undef TMASTER_TBL_BASE
-#undef TMASTER_READ_CTOR
-#undef TMASTER_TBL_CTOR
 
 MATCH_FUNC(0x4778B0)
 void RGE_Master_Moving_Object::Dtor_4778B0()
@@ -824,7 +551,6 @@ float RGE_Master_Moving_Object::Get_4779B0(int unused)
     return g_621178;
 }
 
-#define V_V620(n) virtual void v620_##n();
 // 0x4779C0 — vtable +0x50: reset the four radius floats when +0xD0 is zero;
 // otherwise scale the node's +0x60 by it through slot 0x60 and copy +0xF4 to
 // +0xEC. 0 when there is no node.
@@ -846,9 +572,7 @@ int RGE_Master_Moving_Object::InitTurning_4779C0()
     max_yaw_moving_EC = max_yaw_stationary_F4;
     return 1;
 }
-#undef V_V620
 
-#define V_V620(n) virtual void v620_##n();
 // 0x477A40 — vtable +0x54: rejects a==0/b==0 (x87 C3 test), stores both raw
 // values at +0xE4/+0xE8 and derives +0xEC = g_62117c / (a*g_62117c/b).
 MATCH_FUNC(0x477A40)
@@ -863,7 +587,6 @@ int RGE_Master_Moving_Object::SetTurnRadius_477A40(float a, float b)
     max_yaw_moving_EC = g_62117c / (t / b);
     return 1;
 }
-#undef V_V620
 
 // 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
 // float when zero). The constants are literals: the rdata globals
@@ -879,15 +602,12 @@ void RGE_Master_Moving_Object::SetStationaryYawTime_477AA0(float v)
         max_yaw_stationary_F4 = 6.2831855f / v;
 }
 
-#define V_V620(n) virtual void v620_##n();
 MATCH_FUNC(0x477AE0)
 void* RGE_Master_Moving_Object::Clone_477AE0()
 {
     return new SNew477AE0(this, 1);
 }
-#undef V_V620
 
-#define V_V620(n) virtual void v620_##n();
 // 0x477B50 — vtable +0x04: copy the +0xC8..+0xE0 state block from another
 // object after its 474C00 update.
 MATCH_FUNC(0x477B50)
@@ -903,9 +623,7 @@ void RGE_Master_Moving_Object::Update_477B50(RGE_Master_Moving_Object* src)
     trail_spacing_DC = src->trail_spacing_DC;
     old_move_algorithm_E0 = src->old_move_algorithm_E0;
 }
-#undef V_V620
 
-#define V_V620(n) virtual void v620_##n();
 // 0x477BD0 — vtable +0x08: id 6 replaces +0xD0 with the value; other ids go
 // through 474C20.
 MATCH_FUNC(0x477BD0)
@@ -917,9 +635,7 @@ void RGE_Master_Moving_Object::Set_477BD0(float v, char id)
     }
     turn_speed_D0 = v;
 }
-#undef V_V620
 
-#define V_V620(n) virtual void v620_##n();
 // 0x477C00 — vtable +0x0C: id 6 adds the value to +0xD0; other ids go through
 // the 474C50 dispatcher (still thiscall, ecx = this).
 MATCH_FUNC(0x477C00)
@@ -931,9 +647,7 @@ void RGE_Master_Moving_Object::Add_477C00(float v, char id)
     }
     turn_speed_D0 += v;
 }
-#undef V_V620
 
-#define V_V620(n) virtual void v620_##n();
 // 0x477C30 — vtable +0x10: id 6 multiplies +0xD0 by the value; other ids go
 // through 474C80.
 MATCH_FUNC(0x477C30)
@@ -945,7 +659,6 @@ void RGE_Master_Moving_Object::Mul_477C30(float v, char id)
     }
     turn_speed_D0 *= v;
 }
-#undef V_V620
 
 MATCH_FUNC(0x477C60)
 void Sb477C60::M_477C60(int a1)

@@ -32,7 +32,6 @@ extern "C" int __stdcall sub_4BCF50(int v);
 
 extern char g_662be0[];
 
-
 #include "ui/C_cluster_4BD5A0.hpp"
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
@@ -109,8 +108,6 @@ public:
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
 
-#undef Owner40
-
 // 0x4B5950 — cluster reset: run the base 0x4B9F70 init, zero the +0xC4 and
 // +0x1A8..+0x1C8 fields, write the 0x622B50 vtable pointer, set the +0xF2
 // mode byte to 4, the +0x1B0 value to 0x32 and the +0x80/+0x188/+0x198/+0x19C/
@@ -148,26 +145,20 @@ TListPanel* TListPanel::D_4B59D0(int flags)
         free_5F90B0(this);
     return this;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4B59F0)
 void TListPanel::Destroy_4B59F0()
 {
     *(void**)this = (void*)0x622B50;
     ((T4BA100*)this)->Other_4BA100();
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4B5A00)
 void S4BSetBulk::SetInt_4B5A00(int v)
 {
     *(int*)((char*)this + 0x1a8) = v;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5A10 — set the +0x19C display mode from the seven-case argument, forward
 // all seven arguments to 0x4BBC20, then activate +0x198 once with 0x4BBD30.
 MATCH_FUNC(0x4B5A10)
@@ -199,9 +190,7 @@ void TListPanel::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6,
         UpdateScroll_4BBD30(1);
     }
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5AB0 — tick gate: run the 0x4A1160 update, return 0 when both +0x1B4/
 // +0x1B8 are clear or the unsigned elapsed time since +0x1AC is still below
 // the +0x1B0 interval; on expiry record the current tick, then when +0x1B4 is
@@ -233,9 +222,7 @@ int TListPanel::Tick_4B5AB0()
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5B60 — classify the high word of the second stack argument: a negative
 // halfword forwards mode 2 to 0x4BBF20(2,0,1), a positive halfword forwards
 // mode 3, and a zero halfword returns 0. Both nonzero paths return 1. The method
@@ -257,9 +244,7 @@ int TListPanel::Wheel_4B5B60(int a1, int a2, int a3)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5BA0 — key/grid hit forwarding. When the +0x1A8 gate is zero return 0.
 // Otherwise dispatch slot +0xCC (slot_051) with the first two stack arguments
 // and return its zero unchanged on failure. On success compute the row through
@@ -280,9 +265,7 @@ int TListPanel::M_4B5BA0(int a2, int a3, int a4, int a5)
         SelectRowAt_4B5E30(a2, a3);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5C10 — clear the object's transient state through the method at 0x4A1C70,
 // then forward the first two of its four stack arguments to the row helper
 // 0x4B5E30(a2,a3) and return 1. The two trailing arguments are unused but kept
@@ -294,9 +277,7 @@ int TListPanel::LeftDown_4B5C10(int a2, int a3, int a4, int a5)
     SelectRowAt_4B5E30(a2, a3);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5C40 — mouse move while held: inside the list select the row under the
 // point; above/below it arm the auto-scroll one-shot (+0x1B4 up / +0x1B8
 // down) with the tick base backdated by +0x1B0.
@@ -334,9 +315,7 @@ int TListPanel::MouseMove_4B5C40(int x, int y, int ctrl, int shift)
     autoScrollDown_1b8 = 0;
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5D10 — mouse up: release capture, stop auto-scroll, notify the parent
 // (code 2) with the selected row.
 MATCH_FUNC(0x4B5D10)
@@ -349,9 +328,7 @@ int TListPanel::MouseUp_4B5D10(int x, int y, int ctrl, int shift)
         parent_40->Notify_C4(this, 2, curLine_104, 1);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5D60 — double click: select the row under the point; when it was
 // already selected, notify the parent (code 3).
 MATCH_FUNC(0x4B5D60)
@@ -365,9 +342,7 @@ int TListPanel::DblClick_4B5D60(int x, int y, int ctrl, int shift)
         parent_40->Notify_C4(this, 3, curLine_104, 0);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5DD0 — compute the visible row from the third stack argument. The stride
 // at +0x158 is enlarged by 2*(+0x19C)-1 when the +0x19C mode is set; the
 // quotient of (a3 - +0x198 - +0x10 - +0x19C) by that stride is added to the
@@ -389,9 +364,7 @@ __int16 TListPanel::RowAt_4B5DD0(int a2, int a3)
         return -1;
     return (__int16)v5;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5E30 — re-run the row helper 0x4B5DD0(a2,a3) and, when the result is not
 // -1, forward 0x4B60B0(1, result, 1) and return its value; on the -1 path return
 // the row result unchanged. Releases eight stack bytes (`ret 8`).
@@ -403,9 +376,7 @@ __int16 TListPanel::SelectRowAt_4B5E30(int a2, int a3)
         result = MoveSelection_4B60B0(1, result, 1);
     return result;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B5E60 — key handler: arrows/Page/Home/End move the selection through
 // 0x4B60B0 (notify code 2 on change); Enter notifies code 3.
 MATCH_FUNC(0x4B5E60)
@@ -443,9 +414,7 @@ int TListPanel::Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift)
         parent_40->Notify_C4(this, 2, curLine_104, 2);
     return 1;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4B5F60)
 int TListPanel::Char_4B5F60(int ch, int count)
 {
@@ -489,9 +458,7 @@ int TListPanel::Char_4B5F60(int ch, int count)
     }
     return 0;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 // 0x4B6090 — four-argument forwarder to the row/scroll dispatcher 4BC0B0.
 MATCH_FUNC(0x4B6090)
 int TListPanel::Notify_4B6090(int a1, int a2, int a3, int a4)
@@ -500,10 +467,8 @@ int TListPanel::Notify_4B6090(int a1, int a2, int a3, int a4)
     return Notify_4BC0B0(a1, a2, a3, a4);
 #endif
 }
-#pragma intrinsic(strcmp)
 
 #define Owner40() (((T4B60B0Owner *)this->parent_40))
-#pragma function(strcmp)
 MATCH_FUNC(0x4B60B0)
 __int16 TListPanel::MoveSelection_4B60B0(int a1, short a2, int a3)
 {
@@ -574,9 +539,8 @@ __int16 TListPanel::MoveSelection_4B60B0(int a1, short a2, int a3)
         return Owner40()->Vt_49(this, 1, cur, 0);
     return cur;
 }
-#undef Owner40
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 MATCH_FUNC(0x4B6330)
 void TListPanel::Draw_4B6330()
 {
@@ -735,12 +699,9 @@ void TListPanel::SetSeparator_4B6860(int a, unsigned char b)
     field_1c0 = a;
     separatorColor_1c4 = b;
 }
-#pragma intrinsic(strcmp)
 
-#pragma function(strcmp)
 MATCH_FUNC(0x4B6880)
 void S4BSetBulk::SetInt_4B6880(int v)
 {
     *(int*)((char*)this + 0x1c8) = v;
 }
-#pragma intrinsic(strcmp)

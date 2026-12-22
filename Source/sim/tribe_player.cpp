@@ -1874,7 +1874,6 @@ extern int g_65e578;
 // (x, y) clamped to the map: start, end, delta, distance, elapsed = 0.
 extern "C" double __cdecl sqrt(double v);
 
-
 // Local thiscall view for the +0x84 score subobject's 0x5D03A0 clear.
 #include "types/engine-late/C_cluster_5D03A0.h"
 
@@ -1895,8 +1894,6 @@ extern "C" double __cdecl sqrt(double v);
 // the first town centre (type 0x6D) in the +0x78 object list, else the stored
 // +0x170/+0x172 words.
 #include "ui/C_vt622368.hpp"
-
-#undef C622368_VIEW_FIELDS
 
 #ifndef MATCHED_NATIVE
 // W11 (247): first real miss is the 9.17/9.18 buffer clears: the orig zeroes
@@ -2094,7 +2091,6 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 MATCH_FUNC(0x59C5E0)
 TRIBE_Player* TRIBE_Player::D_59C5E0(int flags)
@@ -2222,7 +2218,6 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x59CBE0)
@@ -2390,7 +2385,6 @@ void TRIBE_Player::Save_59CE70(int fd)
     sub_4BEBD0(fd, &g_65ca24, 1);
 #endif
 }
-#undef P59CE70
 
 MATCH_FUNC(0x59D370)
 void TRIBE_Player::Update_59D370()
@@ -2615,7 +2609,6 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
     B5_MARK(fd);
 #endif
 }
-#undef B5_MARK
 
 MATCH_FUNC(0x59DF30)
 void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
@@ -2923,9 +2916,7 @@ void TRIBE_Player::List_59E910(T59E740Item** out, short* count, short kind)
         (*out)[j].f_24 = P59E910(0x26d)->Get_47ADA0();
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59EC80 — build command for object o: types 0x165 / 0x116 queue master
 // object 0x32 / 0xC7 at o (0x59ED30) when affordable, else notify 0x7E;
 // anything else goes to the base (0x4AE130).
@@ -2943,9 +2934,7 @@ char TRIBE_Player::Build_59EC80(TB5Obj* o, int a2, int a3)
     }
     return CmdOrder_4AE130(o, a2, a3);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x59ED30)
 char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
 {
@@ -2971,9 +2960,7 @@ char TRIBE_Player::Cmd_59ED30(short id, float x, float y, int a4)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59EE50 — queue master object id (0x58DBF0) for the selection (kind 4)
 // with the same slot +0x30 hook.
 MATCH_FUNC(0x59EE50)
@@ -2997,9 +2984,7 @@ char TRIBE_Player::Cmd_59EE50(short id, int a2, int a3, int a4, int a5)
     return 0;
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59EF10 — command 0x65 for the +0x1A4 object when it is a building.
 MATCH_FUNC(0x59EF10)
 char TRIBE_Player::Cmd_59EF10(int a)
@@ -3011,9 +2996,7 @@ char TRIBE_Player::Cmd_59EF10(int a)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59EF50 — command 0x6A for one of our own buildings / type-0x46 objects.
 MATCH_FUNC(0x59EF50)
 char TRIBE_Player::Cmd_59EF50(TB5Obj* o)
@@ -3027,9 +3010,7 @@ char TRIBE_Player::Cmd_59EF50(TB5Obj* o)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59EF90 — command for the current selection (kind 5).
 MATCH_FUNC(0x59EF90)
 char TRIBE_Player::Cmd_59EF90(int a)
@@ -3045,9 +3026,7 @@ char TRIBE_Player::Cmd_59EF90(int a)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F000 — command 0x?? (a, player, b).
 MATCH_FUNC(0x59F000)
 char TRIBE_Player::Cmd_59F000(int a, int b)
@@ -3055,9 +3034,7 @@ char TRIBE_Player::Cmd_59F000(int a, int b)
     ((TB5World68*)world_8c->sim_68)->Send109_58E2E0(a, player_id, b);
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F030 — command for the current selection (kind 4).
 MATCH_FUNC(0x59F030)
 char TRIBE_Player::Cmd_59F030(int a, int b)
@@ -3073,9 +3050,7 @@ char TRIBE_Player::Cmd_59F030(int a, int b)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F0A0 — command 6 for the selection; the first live (+0x44 > 0)
 // member that is a class-0x15 type, or a class-4 unit whose civ (+0x4C)
 // selects one of the per-civ types, gets its type's slot +0x30(this) hook.
@@ -3131,9 +3106,7 @@ char TRIBE_Player::Cmd_59F0A0()
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F250 — command slot +0x18 (player, a1, a2, a3, a4) unless a2 is -1 or a3 is 0.
 MATCH_FUNC(0x59F250)
 char TRIBE_Player::Cmd_59F250(int a1, int a2, float a3, int a4)
@@ -3145,9 +3118,7 @@ char TRIBE_Player::Cmd_59F250(int a1, int a2, float a3, int a4)
 #endif
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x59F2A0)
 char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
 {
@@ -3177,9 +3148,7 @@ char TRIBE_Player::Repair_59F2A0(TB5Obj* t)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F400 — selection command (kind -1): the leader's slot +0xC8 result
 // gets slot +0x30(this); then command 0x58E4A0 (type 5).
 MATCH_FUNC(0x59F400)
@@ -3198,9 +3167,7 @@ char TRIBE_Player::Cmd_59F400(int a)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F490 — selection command (kind 7) 0x58E5E0.
 MATCH_FUNC(0x59F490)
 char TRIBE_Player::Cmd_59F490(int a1, int a2)
@@ -3216,9 +3183,7 @@ char TRIBE_Player::Cmd_59F490(int a1, int a2)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F500 — attack-building command (needs the +0x1A4 object and attribute
 // 0x52 > 0): enemy buildings with +0x48 < 3 above ~half health use mode 1;
 // a class-0x39 +0x1A4 object against enemy class-4 objects uses mode 2.
@@ -3255,9 +3220,7 @@ char TRIBE_Player::Cmd_59F500(TB5Obj* t)
 #endif
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F6B0 / 0x59F750 — commands 0x58E910 / 0x58E950 for kinds 0, 1, 2 and
 // 0x38 with the +0x1A4 object's id (-1 none).
 // The original's byte-indexed jump table (2 entries) needs explicit labels for
@@ -3284,9 +3247,7 @@ char TRIBE_Player::Cmd_59F6B0(unsigned char a)
         return 0;
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x59F750)
 char TRIBE_Player::Cmd_59F750(unsigned char a)
 {
@@ -3308,9 +3269,7 @@ char TRIBE_Player::Cmd_59F750(unsigned char a)
         return 0;
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59F7F0 — can the player afford master object id (cost scaled by mult)?
 // Buildings with an upgrade use the upgraded type's cost. Kind 4 is the
 // population check (skipped with noPop): *why = 0x20 when housed out, 4 when
@@ -3377,26 +3336,7 @@ char TRIBE_Player::CanAfford_59F7F0(short id, short* why, float mult, int noPop,
     }
     return 1;
 }
-#undef P59E910
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
-#define EJ_VER (*(float*)&g_ej_741f98)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x59F980)
 char TRIBE_Player::Can_59F980(int id, float f, int b)
@@ -3421,12 +3361,8 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
     return 0;
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
-#undef EJ_VER
-#pragma function(memset)
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
+#pragma function(memset)
 // 0x59FA00 — add master object id's flagged cost entries (types >= 0x46) to
 // the attributes.
 MATCH_FUNC(0x59FA00)
@@ -3440,26 +3376,7 @@ void TRIBE_Player::AddCost_59FA00(short id)
         }
     }
 }
-#undef P59E910
 
-#define EJ_CMP(v, op, x) \
-    { int r = 0; \
-    switch (op) { \
-    case 0: r = v < x; break; \
-    case 1: r = v <= x; break; \
-    case 2: r = v > x; break; \
-    case 3: r = v >= x; break; \
-    case 4: r = v == x; break; \
-    case 5: r = v != x; break; \
-    } \
-    return r; }
-#ifdef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)ADDR(t))
-#endif
-#ifndef MATCHED_NATIVE
-#define TBL_556D50(t) ((int*)(t))   // ADDR() here moves a reload
-#endif
-#define EJ_VER (*(float*)&g_ej_741f98)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x59FA60)
 char TRIBE_Player::Can_59FA60(int id, int a, int b, int c)
@@ -3470,12 +3387,8 @@ char TRIBE_Player::Can_59FA60(int id, int a, int b, int c)
     return 0;
 #endif
 }
-#undef EJ_CMP
-#undef TBL_556D50
-#undef EJ_VER
-#pragma function(memset)
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
+#pragma function(memset)
 // 0x59FA90 — attribute 3 (net of the +0x4C / +0x5C reservations when asked)
 // is at least 400.
 MATCH_FUNC(0x59FA90)
@@ -3490,9 +3403,7 @@ int TRIBE_Player::M_59FA90(int a1, int a2)
         return 0;
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59FAD0 — tech tree +0x102C: 0x591A3D when flag is set, else 0x5919A5.
 MATCH_FUNC(0x59FAD0)
 void TRIBE_Player::Tech_59FAD0(int a1, char flag)
@@ -3502,9 +3413,7 @@ void TRIBE_Player::Tech_59FAD0(int a1, char flag)
     else
         tech_102c->M_5919A5(a1);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x59FB00 — age advance a (0x17..0x19, 0x27, 0x3A): apply the previous
 // stages first (recursively), then push the age attributes into the tech
 // tree (0x5919A5 / 0x5918FC / 0x591A3D / 0x5904DD); always clears attr 99.
@@ -3542,9 +3451,7 @@ void TRIBE_Player::Age_59FB00(int a)
     }
     attrs[99] = 0.0f;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x59FCF0)
 // 0x59FCF0 — AI resource-site tracker feed: below threshold sends (0,0,0).
 void TRIBE_Player::Res_59FCF0()
@@ -3555,9 +3462,7 @@ void TRIBE_Player::Res_59FCF0()
     else
         res_1674->Add_539720(0, (float)(short)attr[0x94 / 4], (float)(short)attr[0xa0 / 4]);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x59FD70)
 void TRIBE_Player::Start_59FD70()
 {
@@ -3619,9 +3524,7 @@ void TRIBE_Player::Start_59FD70()
         }
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A01F0)
 void TRIBE_Player::AddCost_5A01F0(short id, int a2, T5A01F0Out* out, int a4)
 {
@@ -3631,9 +3534,7 @@ void TRIBE_Player::AddCost_5A01F0(short id, int a2, T5A01F0Out* out, int a4)
     out->Add_4118E0(k1, a1);
     out->Add_4118E0(k2, a2_);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A0270 — total cost (sum of the three amounts) of master object id.
 MATCH_FUNC(0x5A0270)
 int TRIBE_Player::TotalCost_5A0270(short id)
@@ -3642,9 +3543,7 @@ int TRIBE_Player::TotalCost_5A0270(short id)
     GetCost_59E300(id, 0, &k0, &a0, &k1, &a1, &k2, &a2, 1.0f);
     return a0 + a1 + a2;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A02C0)
 int TRIBE_Player::Check_5A02C0(int index)
 {
@@ -3653,9 +3552,7 @@ int TRIBE_Player::Check_5A02C0(int index)
         return 1;
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A02F0)
 void Cv_5A02F0::MakeAi_5A02F0()
 {
@@ -3726,9 +3623,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
     }
     ai_1068->plan_3818.Start_30(0);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 43 -> 15: the AI-status sprintf jumps to the shared `return lines_106c[0]` (done:), `task` read before units/type.
 // MATCH 2026-12-21 (wave 4): the volatile NthUnit read replaced by a slot pointer `TacticalAIGroup** pg =
 // &..group_f0; (*pg)->NthUnit_570AA0(0)` (15 -> 11), then the four group reads in the binary's load order
@@ -3840,9 +3735,7 @@ char* TRIBE_Player::Status_5A0640(int line)
     }
     return "Invalid status line number.";
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A0EB0 — read strategic number a from the +0x40E4 stat holder; -1 when
 // there is no view.
 MATCH_FUNC(0x5A0EB0)
@@ -3852,9 +3745,7 @@ int TRIBE_Player::GetSN_5A0EB0(int a)
         return view_1068->tact_40e4.Get_579640(a);
     return -1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A0EE0)
 void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
 {
@@ -3866,9 +3757,7 @@ void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
     }
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A0F30 — forward five command args to the +0x1068 view entry 0x56BE30;
 // returns 0 when there is no view.
 MATCH_FUNC(0x5A0F30)
@@ -3878,9 +3767,7 @@ int TRIBE_Player::M_5A0F30(int a1, int a2, int a3, int a4, int a5)
         return 0;
     return view_1068->Notify_56BE30(a1, a2, a3, a4, a5);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A0F60 — vtable +0x110: base add (0x4AE810), then (unless proto id 11)
 // register the object with the +0x1068 view and its +0x104 list (flag 0 in
 // game modes 2/3), and with the +0x1BD8 / +0x1C00 sets by proto id/kind.
@@ -3906,9 +3793,7 @@ int TRIBE_Player::AddObject_5A0F60(void* obj, int a2, int a3)
         ((T5A0F60Set*)self->set_1c00)->Add_499D90(o);
     return r;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1020 — counterpart of 0x5A0F60: unregister from the view, base remove
 // (0x4AE880), then drop from the +0x1BD8 / +0x1C00 sets.
 MATCH_FUNC(0x5A1020)
@@ -3922,9 +3807,7 @@ void TRIBE_Player::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
     if (o->proto_08->type_04 == 0x50 && o->proto_08->field_1fa >= 0)
         set_1c00->Remove_499DD0(o, 0);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A10B0 — apply float change a2 to player command a1 on the world +0x68
 // manager entry (0x43D9A0).
 MATCH_FUNC(0x5A10B0)
@@ -3932,17 +3815,13 @@ void TRIBE_Player::M_5A10B0(int a1, int a2)
 {
     ((TB5World68*)world_8c->sim_68)->SendAddAttribute_43D9A0(player_id, a1, (float)a2);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A10E0)
 void TRIBE_Player::M_5A10E0(int a1)
 {
     sub_55A0D0(a1);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A10F0)
 void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
@@ -3951,9 +3830,7 @@ void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
     ((TB5World68*)world_8c->sim_68)->Send102_58DB40(player_id, p, 1, a2, a3, a4, a5);
     free_5F90B0(p);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1150)
 void TRIBE_Player::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
@@ -3962,9 +3839,7 @@ void TRIBE_Player::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int 
     ((TB5World68*)world_8c->sim_68)->Send105_58DD40(player_id, p, 1, a2, a3, a4, a5, a6, a7);
     free_5F90B0(p);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A11B0)
 void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
@@ -3974,26 +3849,20 @@ void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int 
             view_1068->obj_1658.M_408650(a6);
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1210)
 void TRIBE_Player::M_5A1210(int a1, int a2)
 {
     if (view_1068)
         view_1068->list_104.BindUnit_550380(a1, a2);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1240)
 void TRIBE_Player::M_5A1240(int a1, int a2, int a3)
 {
     ((TB5World68*)world_8c->sim_68)->Send100_58D8D0(player_id, a2, a1, a3);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1270 / 0x5A12D0 — when the +0x1068 view exists, forward a2 to its
 // +0x40E4 sub-object entry (0x56BC40). The unused args keep the original
 // 0x10 / 0xc stack pops.
@@ -4004,25 +3873,19 @@ void TRIBE_Player::M_5A1270(int a1, int a2, int a3, int a4)
     if (view_1068)
         view_1068->M_56BC40(a2);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1290)
 void TRIBE_Player::M_5A1290(int a1, int a2, int a3)
 {
     ((TB5World68*)world_8c->sim_68)->Send101_58D9D0(player_id, a2, a1, a3);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A12C0)
 void TRIBE_Player::M_5A12C0(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A12D0)
 void TRIBE_Player::M_5A12D0(int a1, int a2, int a3)
 {
@@ -4030,9 +3893,7 @@ void TRIBE_Player::M_5A12D0(int a1, int a2, int a3)
     if (view_1068)
         view_1068->M_56BC40(a2);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A12F0 — forward the object's short id to the +0x68 world manager entry
 // (0x58DFD0).
 MATCH_FUNC(0x5A12F0)
@@ -4040,9 +3901,7 @@ void TRIBE_Player::M_5A12F0()
 {
     ((TB5World68*)world_8c->sim_68)->Send103Sub10_58DFD0((short)player_id);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1310)
 void TRIBE_Player::M_5A1310(int a1, int a2, int a3, int a4, int a5)
 {
@@ -4051,18 +3910,14 @@ void TRIBE_Player::M_5A1310(int a1, int a2, int a3, int a4, int a5)
     ((TB5World68*)world_8c->sim_68)->Cmd02_43D7B0(player_id, p, 1, a2, a3, a4, a5);
     free_5F90B0(p);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1370 — short-id variant of the same world +0x68 command entry (0x58DE90).
 MATCH_FUNC(0x5A1370)
 void TRIBE_Player::M_5A1370(int a1, int a2)
 {
     ((TB5World68*)world_8c->sim_68)->SendStance_58DE90((short)player_id, (short)a1, (short)a2);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A13A0)
 void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
 {
@@ -4147,9 +4002,7 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
     srand_5FCA3B(seed);
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A19A0 — when the +0x1068 view exists, tail-forward to the object embedded
 // at view+0x3818 (0x56F3B0).
 MATCH_FUNC(0x5A19A0)
@@ -4163,9 +4016,7 @@ int TRIBE_Player::M_5A19A0()
     return 0;
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A19C0)
 void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)
 {
@@ -4244,9 +4095,7 @@ void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a
         this->M_5A1D30(a1, a2, code, a4, a5, a6);
     srand_5FCA3B(seed);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1CD0 — nonzero test on the +0x40E4 stat holder entry (0x580180); 0 when
 // there is no view.
 MATCH_FUNC(0x5A1CD0)
@@ -4256,9 +4105,7 @@ int TRIBE_Player::M_5A1CD0(int a)
         return 0;
     return view_1068->tact_40e4.M_580180(a);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
 // setup with a2 and then its two-argument update with (a1, a2).
 MATCH_FUNC(0x5A1CF0)
@@ -4269,9 +4116,7 @@ void TRIBE_Player::M_5A1CF0(int a1, int a2)
         view_1068->obj_1658.Track_569DD0(a1, a2);
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A1D30 — AI notification a3 about object a1: unless a3 is one of the
 // always-forwarded codes, the object must exist and be active. Then one switch
 // (VC6 lowers it to the original's compare tree + 0x202..0x20D table): shared
@@ -4340,9 +4185,7 @@ void TRIBE_Player::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         return;
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A1FC0)
 void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
 {
@@ -4385,9 +4228,7 @@ void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
         ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", view_1068->tact_40e4.Get_5795D0());
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A2310 — forward the three command args to the +0x40E4 stat holder entry
 // (0x580B30) when the view exists.
 MATCH_FUNC(0x5A2310)
@@ -4396,26 +4237,20 @@ void TRIBE_Player::AddSN_5A2310(int a1, int a2, int a3)
     if (view_1068)
         view_1068->tact_40e4.AddSN_580B30(a1, a2, a3);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A2340 — replace the +0x84 object (0x5C3090 ctor).
 MATCH_FUNC(0x5A2340)
 void TRIBE_Player::New84_5A2340(int a1, int a2, int a3)
 {
     score_84 = (new TB5Obj84(this, a1, a2, a3));
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A23B0)
 void TRIBE_Player::New84_5A23B0()
 {
     score_84 = (new TB5Obj84(this));
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A2410 — set attribute (base 0x4AC250); attr 0x32 / 0xB7 refresh the world.
 MATCH_FUNC(0x5A2410)
 void TRIBE_Player::SetAttr_5A2410(short attr, float v)
@@ -4430,9 +4265,7 @@ void TRIBE_Player::SetAttr_5A2410(short attr, float v)
         g_game_6645c4->Notify_40(0x8b, player_id, 0, 0, 0);
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A2480 — add to an attribute (base 0x4AC310) with the side effects of
 // food/wood/stone/gold (running totals 0xA6..0xA9); notify 0x80 when a
 // resource crosses zero.
@@ -4469,9 +4302,7 @@ void TRIBE_Player::AddAttr_5A2480(short attr, float v, char flag)
         g_game_6645c4->Notify_40(0x80, 3, 0, 0, 0);
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A2640)
 void TRIBE_Player::Flags_5A2640()
 {
@@ -4525,9 +4356,7 @@ void TRIBE_Player::Flags_5A2640()
         }
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // Hover help for the object under the cursor: writes cursor id / help string id.
 // Catalog size 703 is wrong: the body runs to 0x5A3308 (+ jump tables); the
 // catalog "start" 0x5A2ABF is a chunk of this function. size_overrides.json
@@ -4935,9 +4764,7 @@ garrison:
     return 0;
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3480 / 0x5A3500 — wrap base 0x4ACFC0 / 0x4AD150 with 0x537610 before
 // and 0x537690 after on every object of type 0x46/0x50 in the +0x78 list.
 // 0x5A3400 / 0x5A3480 / 0x5A3500 — wrap base 0x4ACE30 / 0x4ACFC0 / 0x4AD150 with
@@ -4957,9 +4784,7 @@ void TRIBE_Player::Notify_5A3400(int a1, int a2, int a3, int a4)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A3480)
 void TRIBE_Player::Notify_5A3480(int a1, int a2, int a3, int a4)
 {
@@ -4974,9 +4799,7 @@ void TRIBE_Player::Notify_5A3480(int a1, int a2, int a3, int a4)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A3500)
 void TRIBE_Player::Notify_5A3500(int a1, int a2, int a3, int a4)
 {
@@ -4991,9 +4814,7 @@ void TRIBE_Player::Notify_5A3500(int a1, int a2, int a3, int a4)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3580 — wrap base 0x4AD2E0 with 0x537610 before and 0x537690 after.
 MATCH_FUNC(0x5A3580)
 void TRIBE_Player::M_5A3580(int a1, int a2)
@@ -5009,9 +4830,7 @@ void TRIBE_Player::M_5A3580(int a1, int a2)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3600 — add the cost of a tech (tech != 0, via 0x59088F) or of a master
 // object (its three +0x16C cost entries) to the four resource counters.
 MATCH_FUNC(0x5A3600)
@@ -5047,9 +4866,7 @@ void TRIBE_Player::Costs_5A3600(short id, int tech, short* c0, short* c1, short*
         }
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A3760)
 void TRIBE_Player::Add_5A3760(int index, float value)
 {
@@ -5059,9 +4876,7 @@ void TRIBE_Player::Add_5A3760(int index, float value)
     t += *p;
     *p = t;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3780 — accumulate that cost into the float totals at +0x40..+0x4C.
 MATCH_FUNC(0x5A3780)
 void TRIBE_Player::AddCosts_5A3780(short id, int tech)
@@ -5076,9 +4891,7 @@ void TRIBE_Player::AddCosts_5A3780(short id, int tech)
     field_40[2] += c2;
     field_40[3] += c3;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A3810)
 void TRIBE_Player::Sub_5A3810(int index, float value)
 {
@@ -5086,9 +4899,7 @@ void TRIBE_Player::Sub_5A3810(int index, float value)
     float* p = (float*)((char*)this + 0x40 + idx * 4);
     *p -= value;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3830 — subtract that cost from the float totals at +0x40..+0x4C.
 MATCH_FUNC(0x5A3830)
 void TRIBE_Player::SubCosts_5A3830(int id, int tech)
@@ -5103,9 +4914,7 @@ void TRIBE_Player::SubCosts_5A3830(int id, int tech)
     field_40[2] -= (float)(short)c2;
     field_40[3] -= (float)(short)c3;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A38C0 — town bell around object id (type 0x6D): every type 0x6D /
 // class 0x34 / type 0x52 building within 25 tiles opens for garrison (sound,
 // +0x184 = 1), then the class-4 units there are sent, in rings of growing
@@ -5195,9 +5004,7 @@ void TRIBE_Player::TownBell_5A38C0(int id)
             break;
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3C10 — town bell all-clear around object id (type 0x6D): every type
 // 0x6D / class 0x34 / type 0x52 object within 25 tiles releases its
 // garrison (0x52C240 + sound, contained type-0x46 objects flagged +0x184 go
@@ -5246,9 +5053,7 @@ void TRIBE_Player::AllClear_5A3C10(int id)
         if (!units[k]->parent_20)
             units[k]->Resume_538200();
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3E00 — every selected object of type 0x50 gets world command 0x58EA20.
 MATCH_FUNC(0x5A3E00)
 void TRIBE_Player::M_5A3E00()
@@ -5265,9 +5070,7 @@ void TRIBE_Player::M_5A3E00()
     }
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3E70 — type-0x50 object o: for each contained type-0x46 class-4 object
 // (last first), 0x530460 with its +0x18C/+0x190; stop on failure, else mark
 // +0x184 and resume it (0x538200).
@@ -5299,9 +5102,7 @@ void TRIBE_Player::Unload_5A3E70(TB5Obj* o)
         }
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A3EE0 — every selected object of type id 0x6D gets world command
 // 0x58E9D0 with !+0x184.
 MATCH_FUNC(0x5A3EE0)
@@ -5323,9 +5124,7 @@ void TRIBE_Player::M_5A3EE0()
     }
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A3F60)
 void TRIBE_Player::Reveal_5A3F60()
 {
@@ -5357,7 +5156,6 @@ void TRIBE_Player::Reveal_5A3F60()
     }
 #endif
 }
-#undef P59E910
 
 MATCH_FUNC(0x5A40D0)
 C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
@@ -5556,88 +5354,8 @@ int UnitAIModule::M_5A4790(int unused)
     (void)unused;
     return -1;
 }
-#pragma function(memset)
 
-#define C622368_VIEW_FIELDS \
-    int vt_00; \
-    int field_4; \
-    int field_8; \
-    int field_c; \
-    int field_10; \
-    int total_14; \
-    int total_18; \
-    int total_1c; \
-    char b20; \
-    char pad_21[3]; \
-    int field_24; \
-    int field_28; \
-    int field_2c; \
-    int field_30; \
-    int field_34; \
-    float field_38; \
-    int field_3c; \
-    float field_40[4]; \
-    float field_50[4]; \
-    float field_60[4]; \
-    int obj_count; \
-    S622368Obj** objs; \
-    void* list_78; \
-    void* list_7c; \
-    void* list_80; \
-    void* score_84; \
-    void* visible_88; \
-    T4AA600World* world_8c; \
-    void* field_90; \
-    void* field_94; \
-    char* str_98; \
-    int player_id; \
-    char b_a0; \
-    char b_a1; \
-    char b_a2; \
-    char b_a3; \
-    int attr_count; \
-    float* attrs; \
-    T4AA600Vec_4AF060 member_ac; \
-    T4AA600Vec_4AF060 member_c0; \
-    char* diplomacy; \
-    int stance_d8[9]; \
-    int shared_fc[9]; \
-    int mask_120; \
-    int mask_124; \
-    int mask_128; \
-    int via_12c[9]; \
-    int ally_all_150; \
-    unsigned char b154; \
-    unsigned char b155; \
-    char pad_156[2]; \
-    int field_158; \
-    int field_15c; \
-    int field_160; \
-    void* map_164; \
-    float view_x_168; \
-    float view_y_16c; \
-    short view_170; \
-    short view_172; \
-    float scroll_dx_174; \
-    float scroll_dy_178; \
-    float scroll_end_x_17c; \
-    float scroll_end_y_180; \
-    float scroll_start_x_184; \
-    float scroll_start_y_188; \
-    float scroll_time_18c; \
-    float scroll_elapsed_190; \
-    char pad_194[0x2d0 - 0x194]; \
-    short type_count_2d0[750]; \
-    short class_count_8ac[100]; \
-    short type_count2_974[750]; \
-    short class_count2_f50[100]; \
-    short field_1018; \
-    short field_101a; \
-    short field_101c; \
-    short field_101e; \
-    int f1020; \
-    int f1024; \
-    char f1028;
+#pragma function(memset)
 // 0x5A47A0 — set one player's +0x16C6 stance byte, then map stances 1..5 to
 // the 3/1/0 stance class through 0x4AD450.
 MATCH_FUNC(0x5A47A0)
@@ -5658,25 +5376,19 @@ void TRIBE_Player::SetStance_5A47A0(short p, char v)
         break;
     }
 }
-#undef C622368_VIEW_FIELDS
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A4800)
 void TRIBE_Player::SetA_5A4800(short index, unsigned char v)
 {
     ((unsigned char*)this)[0x16cf + index] = v;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A4820)
 void TRIBE_Player::SetB_5A4820(short index, unsigned char v)
 {
     ((unsigned char*)this)[0x16d8 + index] = v;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A4840)
 int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b,
                          unsigned char c, unsigned char d, char e, short f, char* text)
@@ -5738,17 +5450,13 @@ int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, u
     }
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A4A60)
 int TRIBE_Player::M_5A4A60(short idx, char b, char code, short a4, void* a5)
 {
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4A70 — distance-scaled cost for o: from the nearest other object of
 // its type (edge to edge, 0x49A920), (d / map width + 0.3) * d * 0.46,
 // rounded; 100 when there is none.
@@ -5776,9 +5484,7 @@ int TRIBE_Player::Cost_5A4A70(TB5Obj* o)
     }
     return cost;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4B70 — market sale: when the stock of resource res covers the trade
 // amount (+0x1C24) and its price is positive, lower the price (0x5CE3F0),
 // credit gold (attribute 3) less the +0x138 commission and debit res.
@@ -5802,9 +5508,7 @@ char TRIBE_Player::Sell_5A4B70(unsigned char res)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4C50 — market purchase of the trade amount of resource res: gold cost
 // (price plus the +0x138 commission, at least 25) when affordable; raises the
 // price (0x5CE280).
@@ -5834,9 +5538,7 @@ char TRIBE_Player::Buy_5A4C50(unsigned char res)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4D40 — whether resource res, optionally minus the +0x40 / +0x50
 // reservations, is at least 100.
 MATCH_FUNC(0x5A4D40)
@@ -5852,9 +5554,7 @@ int TRIBE_Player::Has_5A4D40(unsigned char res, int sub40, int sub50)
         r = 1;
     return r;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4D90 — whether the commission-inclusive price of id (0x5A4E00) is
 // covered by gold (attribute 3) less the optional reservations; *out = 100.
 MATCH_FUNC(0x5A4D90)
@@ -5871,9 +5571,7 @@ int TRIBE_Player::M_5A4D90(int id, int* out, int a, int b)
         r = 1;
     return r;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4E00 — resource id's market price as a percentage: plain, or with the
 // +0x138 commission added (a = 1, at least 25) or taken off (a = 2).
 // Case 2 assigns v and breaks to the shared return (a direct return kept v live
@@ -5898,9 +5596,7 @@ int TRIBE_Player::Count_5A4E00(int id, unsigned char a)
     }
     return (int)v;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A4E90 — tribute amount of resource res to player to: the fee (rate, 1.0
 // = this player's attribute 46) comes on top, the gift is capped to what
 // is left; both sides' tribute statistics (0x35/0xAF/0x66+to, 0xAB/0x9C+id)
@@ -5990,9 +5686,7 @@ char TRIBE_Player::Tribute_5A4E90(int to, int res, float amount, int a4, float r
     world_8c->players_4c[to]->Notify_4AE900(player_id, to, 0x20a, res, n, 0);
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5190 / 0x5A51E0 — bump the +0x1C04 counter and re-run 0x49BBB0 /
 // 0x49B660 on g_object_manager_66db74 for every +0x1C00 object whose slot +0x2E0 accepts a1.
 MATCH_FUNC(0x5A5190)
@@ -6003,9 +5697,7 @@ void TRIBE_Player::Inc_5A5190(int a1)
         if (n->obj_00->Test_2E0(a1))
             g_object_manager_66db74->Remove_49BBB0(n->obj_00);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A51E0)
 void TRIBE_Player::Dec_5A51E0(int a1)
 {
@@ -6014,9 +5706,7 @@ void TRIBE_Player::Dec_5A51E0(int a1)
         if (n->obj_00->Test_2E0(a1))
             g_object_manager_66db74->Add_49B660(n->obj_00);
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5230 — run 0x5A5310 on object id (when the id is valid and live): 1,
 // else 0.
 MATCH_FUNC(0x5A5230)
@@ -6029,9 +5719,7 @@ int TRIBE_Player::M_5A5230(int id)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5270 — run 0x5A52C0 on object id unless its slot +0x2D8 says 1.
 MATCH_FUNC(0x5A5270)
 int TRIBE_Player::M_5A5270(int id)
@@ -6043,9 +5731,7 @@ int TRIBE_Player::M_5A5270(int id)
     }
     return 0;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A52C0 — 0x5A5340 for an object whose type +0x3C is at least 1 and whose
 // slot +0x2D8 is not 1.
 MATCH_FUNC(0x5A52C0)
@@ -6058,9 +5744,7 @@ char TRIBE_Player::M_5A52C0(TB5Obj* o)
     Upgrade_5A5340(o);
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5310 — 0x5A5340 for an object whose type +0x3C is not positive.
 MATCH_FUNC(0x5A5310)
 char TRIBE_Player::M_5A5310(TB5Obj* o)
@@ -6070,9 +5754,7 @@ char TRIBE_Player::M_5A5310(TB5Obj* o)
     Upgrade_5A5340(o);
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A5340)
 void TRIBE_Player::Upgrade_5A5340(TB5Obj* o)
 {
@@ -6095,9 +5777,7 @@ void TRIBE_Player::Upgrade_5A5340(TB5Obj* o)
         }
     }
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5400 — claim a random free slot of the ten at +0x1BC2 (+10 unless
 // o's class is 0x14); -1 when all are taken.
 MATCH_FUNC(0x5A5400)
@@ -6123,17 +5803,13 @@ int TRIBE_Player::Claim_5A5400(TB5Obj* o)
     }
     return -1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A5490)
 void TRIBE_Player::Set_5A5490(int unused, int index)
 {
     *(unsigned char*)((char*)this + 0x1bae + index) = 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A54A0 — random value for slot k (0..19, the two halves share one
 // range table); -1 otherwise.
 MATCH_FUNC(0x5A54A0)
@@ -6174,9 +5850,7 @@ int TRIBE_Player::Roll_5A54A0(int k)
     }
     return r;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A56C0 — slot k's value/chance pair: an object in state 9 keeps value *
 // +0x44 unless a 0..100 roll is within the chance (then 0); state becomes 3.
 MATCH_FUNC(0x5A56C0)
@@ -6235,9 +5909,7 @@ void TRIBE_Player::Apply_5A56C0(int k, TB5Obj* o)
     o->civ_4c = 3;
     o->f44 = f;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5840 — o's +0x130 component 0x83 (created through o's slot +0x310
 // when missing) gets value a.
 // The found case's own `SetInt; return;` (cross-jumped into the second one)
@@ -6257,9 +5929,7 @@ void TRIBE_Player::M_5A5840(int a, TB5Obj* o)
         r->SetInt_548110(a);
 #endif
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5890 — on resigning (state 2, not +0xA3 == 1): the other player with
 // the highest of attributes 69..76 (one per player id) gets an AI site node
 // (mode 0x14, 0x5397F0) with its id and the value.
@@ -6328,9 +5998,7 @@ int TRIBE_Player::Resign_5A5890()
     res_1674->AddSite_5397F0(0x14, (float)who, (float)best, 0);
     return 1;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5AD0 — negated sum of the type-4 cost slots (+0x72 words, +0x78
 // floats) of master a2 in the +0x74 table.
 MATCH_FUNC(0x5A5AD0)
@@ -6352,88 +6020,7 @@ double TRIBE_Player::Sum_5A5AD0(int a2)
     }
     return result;
 }
-#undef P59E910
 
-#define C622368_VIEW_FIELDS \
-    int vt_00; \
-    int field_4; \
-    int field_8; \
-    int field_c; \
-    int field_10; \
-    int total_14; \
-    int total_18; \
-    int total_1c; \
-    char b20; \
-    char pad_21[3]; \
-    int field_24; \
-    int field_28; \
-    int field_2c; \
-    int field_30; \
-    int field_34; \
-    float field_38; \
-    int field_3c; \
-    float field_40[4]; \
-    float field_50[4]; \
-    float field_60[4]; \
-    int obj_count; \
-    S622368Obj** objs; \
-    void* list_78; \
-    void* list_7c; \
-    void* list_80; \
-    void* score_84; \
-    void* visible_88; \
-    T4AA600World* world_8c; \
-    void* field_90; \
-    void* field_94; \
-    char* str_98; \
-    int player_id; \
-    char b_a0; \
-    char b_a1; \
-    char b_a2; \
-    char b_a3; \
-    int attr_count; \
-    float* attrs; \
-    T4AA600Vec_4AF060 member_ac; \
-    T4AA600Vec_4AF060 member_c0; \
-    char* diplomacy; \
-    int stance_d8[9]; \
-    int shared_fc[9]; \
-    int mask_120; \
-    int mask_124; \
-    int mask_128; \
-    int via_12c[9]; \
-    int ally_all_150; \
-    unsigned char b154; \
-    unsigned char b155; \
-    char pad_156[2]; \
-    int field_158; \
-    int field_15c; \
-    int field_160; \
-    void* map_164; \
-    float view_x_168; \
-    float view_y_16c; \
-    short view_170; \
-    short view_172; \
-    float scroll_dx_174; \
-    float scroll_dy_178; \
-    float scroll_end_x_17c; \
-    float scroll_end_y_180; \
-    float scroll_start_x_184; \
-    float scroll_start_y_188; \
-    float scroll_time_18c; \
-    float scroll_elapsed_190; \
-    char pad_194[0x2d0 - 0x194]; \
-    short type_count_2d0[750]; \
-    short class_count_8ac[100]; \
-    short type_count2_974[750]; \
-    short class_count2_f50[100]; \
-    short field_1018; \
-    short field_101a; \
-    short field_101c; \
-    short field_101e; \
-    int f1020; \
-    int f1024; \
-    char f1028;
 MATCH_FUNC(0x5A5B10)
 int TRIBE_Player::ViewX_5A5B10()
 {
@@ -6442,88 +6029,7 @@ int TRIBE_Player::ViewX_5A5B10()
         return (int)u->x_38;
     return view_170;
 }
-#undef C622368_VIEW_FIELDS
 
-#define C622368_VIEW_FIELDS \
-    int vt_00; \
-    int field_4; \
-    int field_8; \
-    int field_c; \
-    int field_10; \
-    int total_14; \
-    int total_18; \
-    int total_1c; \
-    char b20; \
-    char pad_21[3]; \
-    int field_24; \
-    int field_28; \
-    int field_2c; \
-    int field_30; \
-    int field_34; \
-    float field_38; \
-    int field_3c; \
-    float field_40[4]; \
-    float field_50[4]; \
-    float field_60[4]; \
-    int obj_count; \
-    S622368Obj** objs; \
-    void* list_78; \
-    void* list_7c; \
-    void* list_80; \
-    void* score_84; \
-    void* visible_88; \
-    T4AA600World* world_8c; \
-    void* field_90; \
-    void* field_94; \
-    char* str_98; \
-    int player_id; \
-    char b_a0; \
-    char b_a1; \
-    char b_a2; \
-    char b_a3; \
-    int attr_count; \
-    float* attrs; \
-    T4AA600Vec_4AF060 member_ac; \
-    T4AA600Vec_4AF060 member_c0; \
-    char* diplomacy; \
-    int stance_d8[9]; \
-    int shared_fc[9]; \
-    int mask_120; \
-    int mask_124; \
-    int mask_128; \
-    int via_12c[9]; \
-    int ally_all_150; \
-    unsigned char b154; \
-    unsigned char b155; \
-    char pad_156[2]; \
-    int field_158; \
-    int field_15c; \
-    int field_160; \
-    void* map_164; \
-    float view_x_168; \
-    float view_y_16c; \
-    short view_170; \
-    short view_172; \
-    float scroll_dx_174; \
-    float scroll_dy_178; \
-    float scroll_end_x_17c; \
-    float scroll_end_y_180; \
-    float scroll_start_x_184; \
-    float scroll_start_y_188; \
-    float scroll_time_18c; \
-    float scroll_elapsed_190; \
-    char pad_194[0x2d0 - 0x194]; \
-    short type_count_2d0[750]; \
-    short class_count_8ac[100]; \
-    short type_count2_974[750]; \
-    short class_count2_f50[100]; \
-    short field_1018; \
-    short field_101a; \
-    short field_101c; \
-    short field_101e; \
-    int f1020; \
-    int f1024; \
-    char f1028;
 MATCH_FUNC(0x5A5B50)
 int TRIBE_Player::ViewY_5A5B50()
 {
@@ -6532,9 +6038,7 @@ int TRIBE_Player::ViewY_5A5B50()
         return (int)u->y_3c;
     return view_172;
 }
-#undef C622368_VIEW_FIELDS
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 // 0x5A5B90 — summed attribute 0x25 (+0x94) of every other live player that
 // is not mutually allied with this one.
 MATCH_FUNC(0x5A5B90)
@@ -6552,13 +6056,10 @@ int TRIBE_Player::M_5A5B90()
 #endif
     return total;
 }
-#undef P59E910
 
-#define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 MATCH_FUNC(0x5A5C20)
 void TRIBE_Player::M_5A5C20(int a1, int a2)
 {
     if (view_1068)
         view_1068->obj_1658.Clear_55EB20(a1, a2);
 }
-#undef P59E910

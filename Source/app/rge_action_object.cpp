@@ -578,10 +578,6 @@ public:
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
 
-#undef I32
-
-#undef I32
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407AA0)
 T_407AA0::T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6)
@@ -664,27 +660,19 @@ void RGE_Action_Object::M_407BF0(int a, int b, int c, int d, int e, int f)
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x407C00)
 int TRIBE_Screen_Options::Nop_407C00(int a, int b)
 {
     (void)a; (void)b;
     return 0;
 }
-#undef CTL503350
 
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x407C10)
 int TRIBE_Screen_Options::Nop_407C10(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return 0;
 }
-#undef CTL503350
 
 MATCH_FUNC(0x407C20)
 int TribePopUpHelp::Nop_407C20(int a, int b, int c)

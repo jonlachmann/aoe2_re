@@ -7,11 +7,9 @@
 #include "C_cluster_522D20.hpp"
 #include "crt/crt_callees.hpp"
 
-
 extern char g_772214;
 extern char g_772215;
 extern int g_772218;
-
 
 // 0x5DC3F0 — initialise the draw list: the base block (stride a3, grow
 // increment a2), bucket range [a4,a5] (+0x64 bias, +0x68 count), up to 0x28
@@ -373,9 +371,9 @@ void TDrawList5DC::Scroll_5DCA40(int dx, int dy)
     }
 }
 
+#pragma intrinsic(memset)
 // 0x5DCBB0 — clear the buckets and per-layer arrays, rewind the record
 // pool (like 0x522E90) and empty the +0x6C list.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5DCBB0)
 void TDrawList5DC::Clear_5DCBB0()
 {
@@ -389,5 +387,3 @@ void TDrawList5DC::Clear_5DCBB0()
     count = 0;
     field_38++;
 }
-#pragma function(memset)
-#pragma function(memset)

@@ -52,7 +52,6 @@ struct S499A60Status {
     int track;
 };
 
-
 MATCH_FUNC(0x498E00)
 void TMusic_System::SetVolume_498E00(int a1, int a2)
 {

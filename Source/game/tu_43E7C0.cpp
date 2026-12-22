@@ -99,22 +99,6 @@ extern Vector3 g_667958_43E7F0[0x200];
 // The +0x1318 zeroing must be an intrinsic memset (xor ecx + 4 stores).
 // MATCHED_NATIVE keeps the previous boot-proof body (7-int signature, cv_s47_*
 // bookkeeping) because the faithful one needs ctor symbols the boot lacks.
-#ifdef MATCHED_NATIVE
-#else
-#define I32(o) (*(int*)((char*)this + (o)))
-#define U16(o) (*(unsigned short*)((char*)this + (o)))
-#define U8(o) (*(unsigned char*)((char*)this + (o)))
-#define A32(o) ((int*)((char*)this + (o)))
-#undef I32
-#undef U16
-#undef U8
-#undef A32
-#endif
-
-#undef I32
-#undef U16
-#undef U8
-#undef A32
 
 // 0x43E7C0 — tail-call forwarder to the array clear.
 MATCH_FUNC(0x43E7C0)

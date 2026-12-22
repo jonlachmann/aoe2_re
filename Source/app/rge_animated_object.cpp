@@ -501,11 +501,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #include "app/S4116E0_4116E0.hpp"
 
-#pragma function(memset, strcpy)
-
 #pragma function(memset)
-#pragma intrinsic(strcpy)
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x419FA0)
 T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)

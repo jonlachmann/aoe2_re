@@ -48,9 +48,7 @@ void THotkeyTable::InitHotkeys_539B00(int a1)
     M_53A1C0(a1);
     SetDefaultHotkeys_539C80();
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x539C80 / 0x53A1C0 / 0x53BD10 — table-driven grid setup. 0x53BD10 is a
 // nested switch (a = row, b = column) that issues one 0x472EF0 store per
 // entry; 0x539C80 calls it for the fixed list of cells, 0x53A1C0 writes the
@@ -181,9 +179,7 @@ void THotkeyTable::SetDefaultHotkeys_539C80()
     SetDefaultHotkey_53BD10(0xd, 0);
     SetDefaultHotkey_53BD10(0xd, 1);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x53A1C0)
 void THotkeyTable::M_53A1C0(int unused)
 {
@@ -309,9 +305,7 @@ void THotkeyTable::M_53A1C0(int unused)
     SetCellId_4730D0(0xd, 0, 0x4b79);
     SetCellId_4730D0(0xd, 1, 0x4b7a);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x53A960 — hotkey of a unit-command button id: map the id to its cell in
 // hotkey row 3 and return the cell's key (0x472E50; modifier flags dropped).
 MATCH_FUNC(0x53A960)
@@ -412,9 +406,7 @@ int C_cluster_472E50::Hotkey_53A960(int id)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x53AE30 — hotkey of a building/unit-train button id (rows 0, 1, 3, 4, 12).
 MATCH_FUNC(0x53AE30)
 int C_cluster_472E50::Hotkey_53AE30(int id)
@@ -503,9 +495,7 @@ int C_cluster_472E50::Hotkey_53AE30(int id)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x53B3D0 — hotkey of a game-screen command id (rows 4-11, 13).
 MATCH_FUNC(0x53B3D0)
 int C_cluster_472E50::Hotkey_53B3D0(int id)
@@ -611,9 +601,7 @@ int C_cluster_472E50::Hotkey_53B3D0(int id)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x53B9E0 — find the hotkey cell already bound to key + modifiers: search
 // *row first (or, when *row is 1, every row but 1), then rows 1 and 2; on a
 // hit in another row store that row in *row and return the column, else -1.
@@ -676,9 +664,7 @@ int THotkeyTable::ClearKey_53B9E0(int* row, int key, int a3, int ctrl, int shift
     }
     return -1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x53BD10)
 void THotkeyTable::SetDefaultHotkey_53BD10(int a, int b)
 {
@@ -1101,4 +1087,3 @@ void THotkeyTable::SetDefaultHotkey_53BD10(int a, int b)
         break;
     }
 }
-#pragma intrinsic(memcpy)

@@ -81,7 +81,6 @@ public:
 
 #endif
 
-
 #ifndef MATCHED_NATIVE
 // 0x588330 — C_vt62A628 constructor: 32-entry type table.
 MATCH_FUNC(0x588330)

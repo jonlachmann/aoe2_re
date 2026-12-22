@@ -24,7 +24,6 @@ struct Obj {
     int countdown;    // 0x88
 };
 
-
 // 0x40B4F0 — default constructor: base 0x409F50, vtable 0x61D380, links zero.
 MATCH_FUNC(0x40B4F0)
 C_vt61D380* C_vt61D380::Init_40B4F0()

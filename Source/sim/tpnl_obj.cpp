@@ -11,7 +11,6 @@
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
-
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
 // 0x523A40 / 0x523AD0 unit-info panel view (vtable 0x626E04, 0x970 bytes).
@@ -304,7 +303,6 @@ static inline int Pressed_5AB8B0(TRIBE_Panel_Object* t) { return t->pressed_82c;
 // 0x5AC070 — draw one panel cell: clip to (x, y, w, h), optionally clear it,
 // draw frame of shape there (frame -1 = none), then restore the panel clip.
 #include "ui/T51E7F0Entry.hpp"
-
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A7420)

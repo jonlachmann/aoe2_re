@@ -65,7 +65,6 @@ extern int g_7407c8;                  // pair capacity
 // The recorder entry points are TShape thiscall members that never use
 // `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 
-#pragma intrinsic(strcpy, strlen)
 MATCH_FUNC(0x51E7F0)
 TShape* TShape::Init_51E7F0(char* name, int id)
 {
@@ -111,6 +110,3 @@ TShape* TShape::Init_51E7F0(char* name, int id)
     }
     return this;
 }
-#pragma function(strcpy, strlen)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

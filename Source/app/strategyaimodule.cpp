@@ -328,12 +328,6 @@ class TRIBE_Combat_Object;
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 
-#undef UNIT
-#undef OWNER
-#undef P48
-#undef OW48
-#undef CLS48
-
 MATCH_FUNC(0x411980)
 StrategyAIModule* StrategyAIModule::Init_411980(int a4, int player)
 {

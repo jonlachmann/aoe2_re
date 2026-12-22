@@ -155,7 +155,6 @@ public:
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
 extern unsigned int g_620958[32];
 
-
 class Td46ab90 {
 public:
     void Other_46ab90();
@@ -1351,7 +1350,6 @@ void RGE_Unit_Group::Vote_46B080()
 }
 
 // 0x46B1B0 — replace the +0xE4 id list with a copy of ids[n].
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x46B1B0)
 int RGE_Unit_Group::SetIds_46B1B0(int* ids, int n)
 {
@@ -1367,8 +1365,6 @@ int RGE_Unit_Group::SetIds_46B1B0(int* ids, int n)
     count_E4 = n;
     return 1;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 // 0x46B230 — replace id in the +0xE4 list with -1.
@@ -1383,9 +1379,7 @@ int RGE_Unit_Group::Drop_46B230(int id)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int RGE_Unit_Group::Update_46B270()
@@ -1562,17 +1556,13 @@ int RGE_Unit_Group::Update_46B270()
     return count_D0 > 0;
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46BB90)
 int RGE_Unit_Group::M_46BB90()
 {
     return g_game_6645c4->world_41C->players_4c[player_C8]->Get_48F970();
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // 0x46BBB0 — push the current waypoint onto the +0x130 path when slot
 // +0x94(0) holds, refresh (0x488900) and raise mask bit 1 of +0xFC once
@@ -1589,9 +1579,7 @@ void RGE_Unit_Group::PushPath_46BBB0()
         flags_FC |= g_620958[1];
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x46BC20)
 void RGE_Unit_Group::DebugDraw_46BC20()
@@ -1613,9 +1601,7 @@ void RGE_Unit_Group::DebugDraw_46BC20()
     g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p.x, p.z, 0xfe, 3);
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46BCE0)
 int RGE_Unit_Group::Add_46BCE0(int id, int a2)
 {
@@ -1648,9 +1634,7 @@ int RGE_Unit_Group::Add_46BCE0(int id, int a2)
     flags_FC |= g_620958[1];
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46BE70 — remove member id: clear the unit's +0x78 group link, close the
 // id / record gap, reset the last record, drop it from its rank group and
 // raise mask bit 1 of +0xFC.
@@ -1674,9 +1658,7 @@ int RGE_Unit_Group::Remove_46BE70(int id)
     flags_FC |= g_620958[1];
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46BF90 — disband: unlink every member (+0x78), stop the ones that may
 // rejoin (0x46C4B0), drop them from the rank groups, clear the id / record
 // arrays and raise mask bits 1 and 0x62096C of +0xFC.
@@ -1700,17 +1682,13 @@ void RGE_Unit_Group::Disband_46BF90()
     { unsigned* p = &flags_FC; *p |= g_620958[1]; }
     flags_FC |= g_62096c;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C0C0)
 int RGE_Unit_Group::Has_46C0C0(int id)
 {
     return Index_472440(id) != -1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C0E0 — the unit's formation slot has +0x2C == 3.
 MATCH_FUNC(0x46C0E0)
 int RGE_Unit_Group::SlotIs3_46C0E0(int id)
@@ -1724,9 +1702,7 @@ int RGE_Unit_Group::SlotIs3_46C0E0(int id)
         return 0;
     return form_F0->slots_0c[i].kind_2c == 3;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C130)
 int RGE_Unit_Group::AllMovable_46C130()
 {
@@ -1740,9 +1716,7 @@ int RGE_Unit_Group::AllMovable_46C130()
     }
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C1B0)
 int RGE_Unit_Group::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
 {
@@ -1775,9 +1749,7 @@ int RGE_Unit_Group::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int 
     }
     return bestId;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C330 — as 0x46C1B0 (rank vs no target), skipping members whose
 // formation slot in `f` has +0x30 <= `lim`.
 MATCH_FUNC(0x46C330)
@@ -1815,9 +1787,7 @@ int RGE_Unit_Group::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_clus
     }
     return bestId;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C4B0)
 int RGE_Unit_Group::CanJoin_46C4B0(int id)
 {
@@ -1831,9 +1801,7 @@ int RGE_Unit_Group::CanJoin_46C4B0(int id)
         return 0;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C530)
 int RGE_Unit_Group::RecId_46C530(int id)
 {
@@ -1842,9 +1810,7 @@ int RGE_Unit_Group::RecId_46C530(int id)
         return 0;
     return *(int*)((char*)recs_DC + 48 * i);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C560 — fill member `id`'s record (a3 == -1 resets it); +0x24 takes
 // the unit's 0x23C vector.
 MATCH_FUNC(0x46C560)
@@ -1869,9 +1835,7 @@ int RGE_Unit_Group::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, 
     *(Vector3*)&recs_DC[i].c_24 = u->Position_407CB0();
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C690)
 int RGE_Unit_Group::RecField8_46C690(int id)
 {
@@ -1880,9 +1844,7 @@ int RGE_Unit_Group::RecField8_46C690(int id)
         return -1;
     return *(int*)((char*)recs_DC + 48 * i + 8);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C6C0 — the member's record +0x0C position (garbage when not a member).
 MATCH_FUNC(0x46C6C0)
 Vector3 RGE_Unit_Group::RecPos_46C6C0(int id)
@@ -1893,9 +1855,7 @@ Vector3 RGE_Unit_Group::RecPos_46C6C0(int id)
         return v;
     return *(Vector3*)((char*)recs_DC + 48 * i + 12);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C730 / 0x46C750 — clear / bump the +0x1C counter of the per-unit
 // 0x30-byte record `i` (+0xDC); -1 is ignored.
 MATCH_FUNC(0x46C730)
@@ -1908,9 +1868,7 @@ int RGE_Unit_Group::Clear_46C730(int i)
     }
     return result;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C750)
 int* RGE_Unit_Group::Count_46C750(int i)
 {
@@ -1921,9 +1879,7 @@ int* RGE_Unit_Group::Count_46C750(int i)
     }
     return result;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 2026-12-21 wave 5 (50 -> 40): d computed by its own if/else before the stance tests (`if (t) d =
 // t->Dist(..); else d = u->Dist(..); if (t) {..} else {..}`, VC6 threads the second test). Left: this and
 // t swap esi/edi; d stays on the x87 stack in the no-target arm (orig: fstp, fld per test).
@@ -1959,9 +1915,7 @@ int RGE_Unit_Group::InRange_46C770(int id, int targetId)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
 MATCH_FUNC(0x46C910)
 void RGE_Unit_Group::AdoptStance_46C910(int stance)
@@ -1974,9 +1928,7 @@ void RGE_Unit_Group::AdoptStance_46C910(int stance)
     M_46C980(stance);
     M_46AED0(1, stance);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46C950)
 void RGE_Unit_Group::ClearStance_46C950()
 {
@@ -1985,9 +1937,7 @@ void RGE_Unit_Group::ClearStance_46C950()
     M_46C980(-1);
     M_46AED0(1, active_stance_F8);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // Left: VC6 hoists and CSEs the 2D distance sqrt(z*z + x*x) above the ft
 // test; the original recomputes it in each of the three tests (ft read first,
@@ -2128,9 +2078,7 @@ void RGE_Unit_Group::M_46C980(int stance)
     }
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46CDF0 — formation type of the current layout (+0xF0), -1 without one.
 MATCH_FUNC(0x46CDF0)
 int RGE_Unit_Group::FormType_46CDF0()
@@ -2140,10 +2088,7 @@ int RGE_Unit_Group::FormType_46CDF0()
         return *(int*)p;
     return -1;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46CE10)
 void RGE_Unit_Group::Refresh_46CE10(char force)
 {
@@ -2253,9 +2198,7 @@ void RGE_Unit_Group::Refresh_46CE10(char force)
     if (Check_94(1) == 1)
         Vote_46B080();
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46D390)
 void RGE_Unit_Group::GoNearest_46D390()
 {
@@ -2284,9 +2227,7 @@ void RGE_Unit_Group::GoNearest_46D390()
     FaceMembers_46D500();
     flags_FC |= g_620980;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46D500)
 void RGE_Unit_Group::FaceMembers_46D500()
 {
@@ -2310,9 +2251,7 @@ void RGE_Unit_Group::FaceMembers_46D500()
     ((Vector3*)&sum)->Normalize();
     Face_18(*(Vector3*)&sum, up, 1);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46D640 — head for the member nearest (x/z) to the point k along the
 // heading +0x10 from the group position +0x04 (slot +0x08).
 MATCH_FUNC(0x46D640)
@@ -2345,9 +2284,7 @@ void RGE_Unit_Group::GoAhead_46D640(float k)
         SetGoal_08(v);
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46D7B0)
 void RGE_Unit_Group::M_46D7B0(float k)
 {
@@ -2436,9 +2373,7 @@ void RGE_Unit_Group::M_46D7B0(float k)
         SetGoal_08(t->Position_407CB0());
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46DCE0 — order the group at target / (x, z): the first member whose
 // +0x30 >= 1 picks the order (unit slot +0xA4); all movable -> 0x46FE80,
 // else by order: attack-type 0x46E6D0, move 0x46DEF0 / 0x46E2D0; success
@@ -2483,9 +2418,7 @@ int RGE_Unit_Group::Order_46DCE0(RGE_Action_Object* t, float x, float z)
 done:
     return result;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // The goal-distance square: Z(d)*Z(d) gives `fld z; fld st0; fmulp`, and the
 // parentheses around it (a no-op node in the x87 scheduler window) keep z*z
@@ -2554,9 +2487,7 @@ int RGE_Unit_Group::M_46DEF0(RGE_Action_Object* t, float x, float z, float r, in
     return 1;
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E1B0)
 int RGE_Unit_Group::AddWaypoint_46E1B0(float x, float z)
 {
@@ -2579,9 +2510,7 @@ int RGE_Unit_Group::AddWaypoint_46E1B0(float x, float z)
     count_334++;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E290)
 int RGE_Unit_Group::Reset_46E290()
 {
@@ -2594,9 +2523,7 @@ int RGE_Unit_Group::Reset_46E290()
     }
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E2D0)
 int RGE_Unit_Group::M_46E2D0(RGE_Action_Object* t, float x, float z)
 {
@@ -2640,9 +2567,7 @@ int RGE_Unit_Group::M_46E2D0(RGE_Action_Object* t, float x, float z)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E470)
 int RGE_Unit_Group::Regroup_46E470()
 {
@@ -2670,9 +2595,7 @@ int RGE_Unit_Group::Regroup_46E470()
     form_F0->field_1c = form_F0->field_1c == 0;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46E620 — drop the current target (+0x34C block), reset the per-unit
 // state, clear the +0x130 path, run 0x48A010(a), raise mask bit 1 of +0xFC
 // and restamp the formation.
@@ -2695,9 +2618,7 @@ int RGE_Unit_Group::DropTarget_46E620(int a)
     form_F0->SetStamp_468530(0);
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E6D0)
 int RGE_Unit_Group::Order_46E6D0(int order, RGE_Action_Object* target, float x, float z, float range)
 {
@@ -2729,9 +2650,7 @@ int RGE_Unit_Group::Order_46E6D0(int order, RGE_Action_Object* target, float x, 
     order_33C = order;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46E810 — the group counts as idle for `mode`.
 MATCH_FUNC(0x46E810)
 int RGE_Unit_Group::IsIdle_46E810(int mode)
@@ -2751,9 +2670,7 @@ int RGE_Unit_Group::IsIdle_46E810(int mode)
     }
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E890)
 int RGE_Unit_Group::M_46E890()
 {
@@ -2762,9 +2679,7 @@ int RGE_Unit_Group::M_46E890()
         return 1;
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46E8B0)
 void RGE_Unit_Group::Save_46E8B0(int fd)
 {
@@ -2843,9 +2758,7 @@ void RGE_Unit_Group::Save_46E8B0(int fd)
     if (count_E4 > 0)
         sub_4BEBD0(fd, responders_3A8, responder_count_3A4 * 4);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46ECF0)
 void RGE_Unit_Group::Load_46ECF0(int fd)
 {
@@ -3017,9 +2930,7 @@ void RGE_Unit_Group::Load_46ECF0(int fd)
     } else
         responder_count_3A4 = 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46F530 — load a pre-9.73 group save: id, path flags (9.69+), two skipped
 // per-unit record lists, the state bits, goal and the +0x10C..+0x118 fields,
 // (9.68+) the attack range and two dropped words, then the formation path.
@@ -3072,9 +2983,7 @@ void RGE_Unit_Group::Load_46F530(int fd)
     }
     path_130.Load_469B70(fd);
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 MATCH_FUNC(0x46F770)
 int RGE_Unit_Group::IsResponder_46F770(int id)
 {
@@ -3084,9 +2993,7 @@ int RGE_Unit_Group::IsResponder_46F770(int id)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46F7B0 — pick up to count/4 (1..4) members to answer target into the
 // +0x3A8 list: up to three of master 0x2E and three of the 0x149/0x14A/0x11A/
 // 0x22C classes by target type, else the first rank groups (0x46A500).
@@ -3160,9 +3067,7 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46FA60 — a whole world group (+0xF4) that may act (0x46E810(0)) sends
 // every member that can join (0x46C4B0) and is in range (0x46C770) at the
 // target: path (+0x1BC) at its own range, then stop (+0x290) and attack (+0xA0).
@@ -3203,9 +3108,7 @@ void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46FB80 — fire every +0x370 node whose time has come (0x2712 re-lays
 // the formation via 0x46E620) and free it.
 MATCH_FUNC(0x46FB80)
@@ -3230,9 +3133,7 @@ void RGE_Unit_Group::FireEvents_46FB80()
         n = next;
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x46FC10 — queue a timed event: allocate a 0x24-byte node (inline ctor:
 // zero position, -1 type/arg, self-linked), fill it and append it before the
 // +0x370 sentinel; 0 when out of memory.
@@ -3256,9 +3157,7 @@ int RGE_Unit_Group::AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsi
     event_count_394++;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x46FCC0)
 void RGE_Unit_Group::Sort_46FCC0(int* ids, int n)
@@ -3287,8 +3186,6 @@ void RGE_Unit_Group::Sort_46FCC0(int* ids, int n)
         g_66d9cc[g_66d9c8] = bestId;
     }
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 #ifndef MATCHED_NATIVE
@@ -3319,9 +3216,7 @@ void RGE_Unit_Group::SetFormation_46FDE0(TFormSaved* L)
     form_F0->Load_466730((TFormGroup*)this, L, (int)form_EC);
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x46FE80)
 int RGE_Unit_Group::M_46FE80(int order, RGE_Action_Object* t, float x, float z, float flag)
@@ -3382,9 +3277,7 @@ int RGE_Unit_Group::M_46FE80(int order, RGE_Action_Object* t, float x, float z, 
     return 1;
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #ifndef MATCHED_NATIVE
 // The second distance test squares v.z with `fld; fld st(0); fmulp` ahead of
 // x*x: Z(v)*Z(v) in parentheses (as in 0x46DEF0).
@@ -3586,9 +3479,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
     ai->goal_z_170 = z;
 }
 #endif
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
 // its 0x30-byte record.
 MATCH_FUNC(0x470D00)
@@ -3603,9 +3494,7 @@ void RGE_Unit_Group::HaltMembers_470D00()
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x470DA0 — idle/finish check: done when slot +0x94(1) reports done with
 // no +0xF4 pending order, or slot +0x78 reports done. Otherwise, unless +0xB4
 // is set or 0x4886C0 is busy, drop the order: re-lay the formation (0x472170
@@ -3642,9 +3531,8 @@ int RGE_Unit_Group::CheckDone_470DA0(int* done)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
+#pragma intrinsic(memcpy)
 // 0x470EA0 — per-tick group step (slot +0xA8 caller 0x46B270): pick the
 // target (+0x350 == 1: object +0x34C, else the first unit of effect +0x34C);
 // without one, reset and walk to the +0x354 point (0x46DEF0). Per rank 0..3
@@ -3668,7 +3556,6 @@ int RGE_Unit_Group::CheckDone_470DA0(int* done)
 // parenthesised member `(rk->radius_1c)` fix both fld/fstp slips. Tried for the
 // store: n after memcpy (218), `(n = count)` in the memcpy arg (same), copy
 // loop (252), `< 7.0f` arms swapped (76).
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x470EA0)
 int RGE_Unit_Group::Step_470EA0(int* done)
 {
@@ -3755,8 +3642,6 @@ int RGE_Unit_Group::Step_470EA0(int* done)
     }
     return 0;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 WIP_FUNC(0x4712D0)
@@ -3901,9 +3786,7 @@ int RGE_Unit_Group::AttackStep_4712D0(int* done)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471A90 — attack the +0x34C target: done when slot +0x78 says so and the
 // target is gone or out of +0x360 range; otherwise order every unit at it
 // (0x2713 = attack-move via slot +0x308, else slot +0xA0), then reset.
@@ -3937,9 +3820,7 @@ int RGE_Unit_Group::Attack_471A90(int* done)
     *pf &= ~g_620960;
     return pending_F4 == 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471BE0 — slot +0x80, then clear the order/target block.
 MATCH_FUNC(0x471BE0)
 void RGE_Unit_Group::Reset_471BE0()
@@ -3954,9 +3835,7 @@ void RGE_Unit_Group::Reset_471BE0()
     range_360 = 0;
     target_radius_364 = 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471C30 — stop every unit of the +0xEC layout that the +0xF0 layout
 // no longer holds (slots +0x290, +0x2D4).
 MATCH_FUNC(0x471C30)
@@ -3977,9 +3856,7 @@ void RGE_Unit_Group::StopDropped_471C30()
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471CB0 — path every +0xF0 layout slot's unit to its slot point
 // (0x4A7720); hand good paths to the unit (+0x250) and 0x46C560.
 MATCH_FUNC(0x471CB0)
@@ -4011,9 +3888,7 @@ void RGE_Unit_Group::Path_471CB0()
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471E30 — order n units at the target object; optionally drop them from
 // the group (0x46BE70) and set their AI timer to 2000 ms per speed unit.
 MATCH_FUNC(0x471E30)
@@ -4039,9 +3914,7 @@ void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
         } while (--k);
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x471F60 — saved-formation variant of 0x471E30: per record, path the unit
 // to its point (0x4A7720) and give the path (+0x254), then order it at the
 // record's target.
@@ -4083,9 +3956,7 @@ void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
         }
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472170 — move the units of layout f to their slots (mode 1) or at the
 // target (mode 9); slots of type 3 only take the mode-9 target order.
 MATCH_FUNC(0x472170)
@@ -4132,9 +4003,7 @@ void RGE_Unit_Group::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targe
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
     }
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472380 — hand every unit in range of target over to it (0x46BE70 +
 // slot +0xA0). Note: a missing unit does not advance i (original behaviour).
 MATCH_FUNC(0x472380)
@@ -4155,8 +4024,8 @@ void RGE_Unit_Group::HandOver_472380(RGE_Action_Object* target)
         }
     }
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 MATCH_FUNC(0x472420)
 S472420* __stdcall C_cluster_46E2D0::Resolve_472420(S472420* p)
 {
@@ -4179,9 +4048,7 @@ int RGE_Unit_Group::Index_472440(int id)
     }
     return -1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472470 — grow the unit arrays (+0xD8 ids, +0xDC records, +0x3A0 floats)
 // to n entries. logic-check 2026-12-17: fields/imms flags are false positives;
 // original base +0x14 and ours +0x8 have matching shifted store displacements
@@ -4257,9 +4124,7 @@ int RGE_Unit_Group::Grow_472470(int n)
     recs_DC = recs;
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472700 — grow the +0x330 12-byte array to n entries (zeroed).
 MATCH_FUNC(0x472700)
 int RGE_Unit_Group::Grow_472700(int n)
@@ -4288,9 +4153,7 @@ int RGE_Unit_Group::Grow_472700(int n)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x4727D0 — free every node of the +0x370 list and clear +0x394.
 MATCH_FUNC(0x4727D0)
 void RGE_Unit_Group::ClearList_4727D0()
@@ -4303,9 +4166,7 @@ void RGE_Unit_Group::ClearList_4727D0()
     }
     event_count_394 = 0;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472820 — reseed the +0x36C timer to rand() % 750 (callers reset it once
 // it passes 3000).
 MATCH_FUNC(0x472820)
@@ -4313,9 +4174,7 @@ void RGE_Unit_Group::RandTimer_472820()
 {
     timer_36C = (unsigned int)rand_5FCA45() % 750;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 // 0x472840 — +0xB8 = the live member closest to the group centre +0x04.
 MATCH_FUNC(0x472840)
 void RGE_Unit_Group::Nearest_472840()
@@ -4334,8 +4193,8 @@ void RGE_Unit_Group::Nearest_472840()
         }
     }
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 MATCH_FUNC(0x472930)
 void C_cluster_46BF90::SaveValues_472930()
 {
@@ -4373,8 +4232,8 @@ void RGE_Unit_Group::M_472970(int a)
         Add_46BCE0(g_66d4c0[i], a);
     }
 }
-#pragma intrinsic(memcpy)
 
+#pragma intrinsic(memcpy)
 // 0x472A70 — fill `count` consecutive float slots from values with +inf.
 MATCH_FUNC(0x472A70)
 int C_cluster_46BF90::FillPositiveInf_472A70()

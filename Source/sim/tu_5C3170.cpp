@@ -16,9 +16,6 @@
 #include "gfx/C_diam_map_rge.hpp"
 extern int g_740680;
 
-#ifndef MATCHED_NATIVE
-#endif
-
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
 // re-target the command issuer, refresh the active ping if it is the same
 // object, else write the next slot of the 5-entry ring (+0x18D).
@@ -96,7 +93,6 @@ public:
 
 // 0x5C4B20 / 0x5C4B90 — mouse down on the map: in game modes 4..7 try the
 // map click (0x5C4C00, 1 = left / 0 = right), else the base handler.
-
 
 // 0x5C3170 — constructor body of the game minimap (vtable 0x62C634): base
 // init 0x5DE810, clear the mode/blink state (+0x1AC = -1) and the 5 pings.

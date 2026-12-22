@@ -91,10 +91,8 @@ extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
 extern float g_61d998;
 
-
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
 // when full. 0 when an allocation fails.
-
 
 MATCH_FUNC(0x4A6930)
 S4A6930* S4A6930::Init_4A6930()

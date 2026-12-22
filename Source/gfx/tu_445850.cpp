@@ -164,8 +164,6 @@ static inline unsigned char* DibBits(TBmpInfoHdr* p)
 
 #endif
 
-#undef RGB446840
-
 #ifndef MATCHED_NATIVE
 // 0x445850 — blit (sx,sy,sw,sh) of the 8-bit source DIB onto (x,y,w,h) of the
 // destination, clipped to `clip` (or the bitmap) when `doclip`; 1:1 rows go
@@ -734,10 +732,6 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
 #endif
 
 #ifndef MATCHED_NATIVE
-#define RGB446840(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
-                                            | (((unsigned long)(unsigned char)(b)) << 16)))
-#endif
-#ifndef MATCHED_NATIVE
 // 0x446840 — map a locked DIB onto the palette `pal`: build an index table
 // from the DIB colours (GetNearestPaletteIndex), resize the colour table to
 // the palette's entry count (moving the bits), remap the pixels (BI_RGB 8/4,
@@ -838,7 +832,6 @@ void __cdecl sub_446840(void* dib, int pal, int remap, int keep0)
     }
 }
 #endif
-#undef RGB446840
 
 // 0x446C30 — remap n pixel bytes in place through a 256-byte table.
 MATCH_FUNC(0x446C30)

@@ -122,8 +122,6 @@ public:
 #include "app/C_cluster_41A150.hpp"
 #endif
 
-#undef V41A210_S8
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547830)
 C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
@@ -175,9 +173,6 @@ void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
         SetState_4015F0(3);
 }
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547980)
 void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
@@ -284,7 +279,6 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
     }
 }
 #endif
-#undef T547980_P4
 
 MATCH_FUNC(0x547EE0)
 bool RGE_Animated_Object::M_547EE0()
@@ -292,9 +286,6 @@ bool RGE_Animated_Object::M_547EE0()
     return false;
 }
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x547EF0)
 int TRIBE_Action_Off_Map_Trade::Value_547EF0()
 {
@@ -303,11 +294,7 @@ int TRIBE_Action_Off_Map_Trade::Value_547EF0()
         return ((int)t->carryGfx_40);
     return ((int)t->moveGfx_34);
 }
-#undef T547980_P4
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x547F20)
 int TRIBE_Action_Off_Map_Trade::Value_547F20()
 {
@@ -316,11 +303,7 @@ int TRIBE_Action_Off_Map_Trade::Value_547F20()
         return ((int)t->carryGfx_40);
     return ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18);
 }
-#undef T547980_P4
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x547F60)
 int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
 {
@@ -348,11 +331,7 @@ int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, f
     SetState_4015F0(4);
     return 1;
 }
-#undef T547980_P4
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x548060)
 int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, float z)
 {
@@ -376,11 +355,7 @@ int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, flo
     SetState_4015F0(0xb);
     return 1;
 }
-#undef T547980_P4
 
-#ifndef MATCHED_NATIVE
-#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 // 0x548110 — set the +0x40 value (caller 0x5A5883 finds the unit's code-0x83
 // action through 0x406180, then stores it).
 MATCH_FUNC(0x548110)
@@ -388,4 +363,3 @@ void TRIBE_Action_Off_Map_Trade::SetInt_548110(int v)
 {
     this->f40 = v;
 }
-#undef T547980_P4

@@ -329,8 +329,6 @@ extern float g_61dd2c;
 #include "app/C_cluster_41A150.hpp"
 #endif
 
-#undef V41A210_S8
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45CEA0)
 C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t)

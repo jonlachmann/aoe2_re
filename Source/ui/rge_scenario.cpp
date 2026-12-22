@@ -12,7 +12,6 @@
 #include "C_vt623E5C.hpp"
 #include "matched_mem.h"
 
-
 #ifndef MATCHED_NATIVE
 // 0x4CD4D0 — constructor: literal vtable 0x623E5C, owner a1 at +0x08, a new
 // 0x14-byte 0x595DF0 helper for it at +0x04, the five +0x1068..+0x1078 slots
@@ -269,7 +268,6 @@ extern float g_61c584;
 // when present.
 #include "sim/C_vt62B024.hpp"
 
-
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4CD4D0)
@@ -294,7 +292,6 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 MATCH_FUNC(0x4CD5A0)
 RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
@@ -559,10 +556,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
 }
 #pragma function(memset, strcpy)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x4CE010 — destructor body: delete the +0x04 helper, free the owned
 // strings (+0x1054..+0x1064 when set, +0x1050 always), destroy and free the
 // +0x19F0 object, then the six 16-entry string tables.
@@ -603,9 +597,7 @@ void RGE_Scenario::Dtor_4CE010()
             free_5F90B0(str_146c[i]);
     }
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CE130)
@@ -653,12 +645,10 @@ void RGE_Scenario::Reset_4CE130()
 }
 #pragma function(memset, strcpy)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // 0x4CE380 — copy s into the +0x1050 owned string; a null s writes an empty
 // string through the existing buffer (no allocation).
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4CE380)
 void S4CGetBulk::M_4CE380(char* s)
 {
@@ -667,7 +657,6 @@ void S4CGetBulk::M_4CE380(char* s)
     else
         *str_1050 = 0;
 }
-#pragma intrinsic(strcpy)
 
 // 0x4CE3C0..0x4CE480 — copy s into one of the four inline name buffers (an
 // empty string for a null s).
@@ -706,8 +695,6 @@ void S4CGetBulk::SetName180c_4CE480(char* s)
     else
         name_180c[0] = 0;
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x4CE4C0)
@@ -715,12 +702,10 @@ void S4CGetBulk::Set_4CE4C0(int index, unsigned char v)
 {
     array_13dc[index] = v;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
+#pragma intrinsic(strcpy)
 // 0x4CE4E0 — copy s into the +0x139C[index] file-name buffer (empty for a
 // null s); strip_ext == 1 cuts the last four characters (".scx").
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4CE4E0)
 void S4CGetBulk::SetFile_4CE4E0(int index, char* s, int strip_ext)
 {
@@ -731,8 +716,6 @@ void S4CGetBulk::SetFile_4CE4E0(int index, char* s, int strip_ext)
     if (strip_ext == 1)
         str_139c[index][strlen(s) - 4] = 0;
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x4CE550)
@@ -741,18 +724,14 @@ void S4CGetBulk::Set_4CE550(int index, int value)
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x1930 + index * 4) = value;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x4CE570)
 void S4CGetBulk::Set_4CE570(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x1970 + index * 4) = value;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // S4CE590: ui/S4CGetBulk.hpp
 MATCH_FUNC(0x4CE590)
 void S4CE590::Set_4CE590(int index, int value)
@@ -760,22 +739,15 @@ void S4CE590::Set_4CE590(int index, int value)
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x19b0 + index * 4) = value;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x4CE5B0 — copy s into the 0x100-byte row at +0x0D + index*0x100.
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4CE5B0)
 void S4CGetBulk::SetRow_4CE5B0(int index, char* s)
 {
     memcpy((char*)this + 0xd + index * 0x100, s, strlen(s) + 1);
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x4CE5F0)
 void S4CGetBulk::SetRowId_4CE5F0(int index, int id)
 {
@@ -787,76 +759,50 @@ void S4CGetBulk::SetRowId_4CE5F0(int index, int id)
             SetRow_4CE5B0(index, buf);
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE680 — the first +0x1050 owned-string pointer.
 MATCH_FUNC(0x4CE680)
 int S4CGetBulk::Get_4CE680()
 {
     return ((int)this->str_1050);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE690 — the second +0x1054 owned-string pointer.
 MATCH_FUNC(0x4CE690)
 int S4CGetBulk::Get_4CE690()
 {
     return ((int)this->str_1054);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE6A0 — the first inline path buffer at +0x156c.
 MATCH_FUNC(0x4CE6A0)
 char* S4CGetBulk::Get_4CE6A0()
 {
     return this->name_156c;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE6B0 — the second inline path buffer at +0x164c.
 MATCH_FUNC(0x4CE6B0)
 char* S4CGetBulk::Get_4CE6B0()
 {
     return this->name_164c;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE6C0 — the third inline path buffer at +0x172c.
 MATCH_FUNC(0x4CE6C0)
 char* S4CGetBulk::Get_4CE6C0()
 {
     return this->name_172c;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CE6D0 — the fourth inline path buffer at +0x180c.
 MATCH_FUNC(0x4CE6D0)
 char* S4CGetBulk::Get_4CE6D0()
 {
     return this->name_180c;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4CE6E0)
 char* S4CGetBulk::AiFile_4CE6E0(int index, int build_list)
 {
@@ -864,12 +810,7 @@ char* S4CGetBulk::AiFile_4CE6E0(int index, int build_list)
         return str_131c[index];
     return AiFileBody_4CE6E0(this, index, build_list);
 }
-#pragma function(strcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4CE8D0)
 char* S4CGetBulk::CityFile_4CE8D0(int index, int build_list)
 {
@@ -877,31 +818,20 @@ char* S4CGetBulk::CityFile_4CE8D0(int index, int build_list)
         return str_135c[index];
     return CityFileBody_4CE8D0(this, index, build_list);
 }
-#pragma function(strcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
 #pragma function(strcpy)
 MATCH_FUNC(0x4CEAD0)
 float Get_4CEAD0()
 {
     return g_623e70;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x4CEAE0)
 char S4CGetBulk::Get_4CEAE0(int index)
 {
     return *((char*)this + 0x13dc + index);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4CEAF0)
 char* S4CGetBulk::RulesFile_4CEAF0(int index, int build_list)
@@ -910,11 +840,7 @@ char* S4CGetBulk::RulesFile_4CEAF0(int index, int build_list)
         return str_139c[index];
     return RulesFileBody_4CEAF0(this, index, build_list);
 }
-#pragma function(strcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
 #pragma function(strcpy)
 // 0x4CECF0 — player's +0x18F0 type 1..5, 0 for anything else.
 MATCH_FUNC(0x4CECF0)
@@ -938,9 +864,9 @@ int S4CGetBulk::Type_4CECF0(int player)
     }
     return 0;
 }
+
 #pragma intrinsic(memcpy)
 #pragma intrinsic(strcpy)
-
 MATCH_FUNC(0x4CED60)
 char* C_cluster_4CED80::Ref_4CED60(int index)
 {
@@ -1162,8 +1088,8 @@ void RGE_Scenario::Save_4CEDF0(int fd)
     sub_4BEBD0(fd, &dummy, 4);
 }
 #endif
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 // 0x4CF690 / 0x4CF6C0 — count the 16 players with 0x4CEDC0 set (and, for
 // 0x4CF6C0, 0x4CED80 == 1).
 MATCH_FUNC(0x4CF690)
@@ -1195,11 +1121,7 @@ char S4CGetBulk::Get_4CF6F0()
 {
     return this->name_00[12];
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CF700 — set the +0x1054 owned string: an existing value is appended to,
 // otherwise a fresh heap copy replaces it. The address of the field is passed.
 MATCH_FUNC(0x4CF700)
@@ -1210,11 +1132,7 @@ void S4CGetBulk::M_4CF700(char* s)
     else
         sub_499BC0(&str_1054, str_1054, s);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4CF740)
 void S4CGetBulk::SetStr_4CF740(char* s, int which)
@@ -1260,12 +1178,8 @@ void S4CGetBulk::SetStr_4CF740(char* s, int which)
     if (copy)
         free_5F90B0(copy);
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CF870 — set string id `which` (+0x1068..+0x1078) and, for a valid id
 // with a non-empty game string, store the string through 0x4CF740.
 MATCH_FUNC(0x4CF870)
@@ -1315,11 +1229,7 @@ void S4CGetBulk::SetStrId_4CF870(int id, int which)
         break;
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 // 0x4CFA00 / 0x4CFA60 — owned string / string id `which` (0..4), else 0.
 MATCH_FUNC(0x4CFA00)
 char* S4CGetBulk::GetStr_4CFA00(int which)
@@ -1338,11 +1248,7 @@ char* S4CGetBulk::GetStr_4CFA00(int which)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x4CFA60)
 int S4CGetBulk::GetStrId_4CFA60(int which)
 {
@@ -1360,13 +1266,9 @@ int S4CGetBulk::GetStrId_4CFA60(int which)
     }
     return 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
-// 0x4CFAC0 — copy a1 into the +0x00 name buffer, clear +0x104/+0x108.
 #pragma intrinsic(strcpy)
+// 0x4CFAC0 — copy a1 into the +0x00 name buffer, clear +0x104/+0x108.
 MATCH_FUNC(0x4CFAC0)
 char* S4CGetBulk::M_4CFAC0(char* a1)
 {
@@ -1375,11 +1277,7 @@ char* S4CGetBulk::M_4CFAC0(char* a1)
     recs_108 = 0;
     return (char*)this;
 }
-#pragma function(strcpy)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
 #pragma function(strcpy)
 // 0x4CFB00 — save the list (0x4CFB70), then delete every record object and
 // free the record table.
@@ -1397,11 +1295,7 @@ void S4CGetBulk::Close_4CFB00()
         field_104 = 0;
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)
 
-#pragma function(memcpy)
-#pragma function(strcpy)
 MATCH_FUNC(0x4CFB70)
 void S4CGetBulk::Save_4CFB70()
 {
@@ -1416,5 +1310,3 @@ void S4CGetBulk::Save_4CFB70()
     }
     sub_4BE860(fd);
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strcpy)

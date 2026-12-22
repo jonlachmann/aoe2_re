@@ -311,8 +311,6 @@ extern char g_75fcc4[0x100];
 
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
-#ifndef MATCHED_NATIVE
-#endif
 
 extern int g_65C928;
 extern int g_65C92C;
@@ -596,8 +594,6 @@ extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fo
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
 // constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
@@ -1276,21 +1272,7 @@ extern char g_75FF58;
 #include "C_cluster_5B4540.hpp"
 
 #define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
 #define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5B0EC0)
 CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
@@ -1407,31 +1389,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
     *(void**)this = s_vt62;
 #endif
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5B1170)
 TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
 {
@@ -1440,31 +1398,7 @@ TRIBE_Game* TRIBE_Game::D_5B1170(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B1190)
 CvApp_5B1190::~CvApp_5B1190()
@@ -1538,34 +1472,10 @@ CvApp_5B1190::~CvApp_5B1190()
         ((T5B1190Obj*)self->hotkeys_10A4)->Vt_00(1);
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define PANELS_5B1560 (&g_panel_system_66ea48)
 #endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)
@@ -1615,32 +1525,20 @@ void TRIBE_Game::UnregisterPanels_5B1560(int a1)
     }
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B1560
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 #define CV_CFG() ((char*)cv_config_ptr)
 #endif
 #ifndef MATCHED_NATIVE
 #define CV_CFG() (*(char**)((char*)this + 0x24))
 #endif
+#define CV_PTR(o) (*(char**)((char*)this + (o)))
 #ifdef MATCHED_NATIVE
 #define CV_REGCTX() ((TRegistry*)cv_regctx)
 #endif
 #ifndef MATCHED_NATIVE
 #define CV_REGCTX() (this->registry_1D4)
 #endif
-#pragma intrinsic(memset)
 // 0x5B17D0 — vtable 0x62C1E0 slot +0x74 (override of 0x41BC80): game-session
 // bring-up. Five 0x4BE0F0 registry writes, the base 0x41BC80, a hidden
 // CreateWindowExA child at +0x204, ICInfo('vidc','iv50'), two registry flags
@@ -1795,31 +1693,7 @@ int TRIBE_Game::SetupGame_5B17D0()
     M_5B1CD0();
     return 1;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5B1CD0)
 void TRIBE_Game::M_5B1CD0()
 {
@@ -1827,31 +1701,7 @@ void TRIBE_Game::M_5B1CD0()
         ((T5B1CD0Field*)hotkeys_10A4)->Vt_00(1);
     hotkeys_10A4 = (SGNameTbl*)new C_539A60(0, 0);
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5B1D40)
 int TRIBE_Game::CmdLine_5B1D40()
 {
@@ -1902,64 +1752,18 @@ int TRIBE_Game::CmdLine_5B1D40()
     return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::ParseCommandLine_41D070();
 #endif
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
+#pragma function(memset)
 #pragma function(strcpy)
 MATCH_FUNC(0x5B1EA0)
 int __cdecl sub_5B1EA0()
 {
     return sub_41DA70() != 0;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
       ((int*)(size_t)sounds_8C)[slot] = (int)(size_t)p; }
-#pragma function(strcpy)
 MATCH_FUNC(0x5B1EB0)
 int TRIBE_Game::LoadSounds_5B1EB0()
 {
@@ -2029,15 +1833,8 @@ int TRIBE_Game::LoadSounds_5B1EB0()
     }
     return 1;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef SND_5B1EB0
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B2C60)
 RGE_Game_World* TRIBE_Game::NewWorld_5B2C60()
 {
@@ -2623,22 +2420,6 @@ unsigned char TRIBE_Game::Get_5B4580()
     return this->f_145d;
 }
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define PANELS_5B4590 (&g_panel_system_66ea48)
 #endif
@@ -2760,33 +2541,7 @@ fail:
     return 0;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B4590
-#undef VIEW_5B4590
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // 0x5B4AE0 — the MCI video window's subclass proc: forward to the game
 // object's 0x5BC480.
@@ -2796,34 +2551,10 @@ extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, 
     return g_game_6645c4->VideoWndProc_5BC480(hwnd, msg, wp, lp);
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define PANELS_5B4B10 (&g_panel_system_66ea48)
 #endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
@@ -2987,38 +2718,13 @@ void TRIBE_Game::Hook_5B4B10(int a1)
     }
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B4B10
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
 #ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
+#define PANELREM_5B50D0 (&g_panel_system_66ea48)
 #endif
 #ifndef MATCHED_NATIVE
 #define PANELS_5B50D0 (&g_panel_system_66ea48)
 #endif
-#ifndef MATCHED_NATIVE
-#define PANELREM_5B50D0 (&g_panel_system_66ea48)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)
@@ -3067,16 +2773,8 @@ int TRIBE_Game::OpenEditor_5B50D0(int a1)
     return 1;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef PANELS_5B50D0
-#undef PANELREM_5B50D0
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5360)
 void TRIBE_Game::GameOver_5B5360()
@@ -3346,7 +3044,6 @@ void TRIBE_Game::TimingStats_5B5AB0()
     sub_5FCE14(this->text_430, g_str_avg_view_time_u_count_u_65D8E4, U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
 #endif
 }
-#undef U_5B5AB0
 
 MATCH_FUNC(0x5B5C50)
 void TRIBE_Game::Wrap_5B5C50()
@@ -3376,16 +3073,16 @@ char* TRIBE_Game::Name_5B5CB0(int i)
 }
 
 #ifndef MATCHED_NATIVE
-#define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
-#endif
-#ifndef MATCHED_NATIVE
-#define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
-#endif
-#ifndef MATCHED_NATIVE
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
 #define LOG_5B5D00 g_chat_log_664524
+#endif
+#ifndef MATCHED_NATIVE
+#define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
+#endif
+#ifndef MATCHED_NATIVE
+#define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5D00)
@@ -3986,27 +3683,7 @@ void TRIBE_Game::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     }
 }
 #endif
-#undef PL_5B5D00
-#undef SCR_5B5D00
-#undef COMM_5B5D00
-#undef LOG_5B5D00
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B7B60)
@@ -4018,31 +3695,7 @@ void TRIBE_Game::M_5B7B60(int a1, int player)
     }
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7BC0)
@@ -4088,31 +3741,7 @@ fail:
 }
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B7D90)
@@ -4229,31 +3858,7 @@ fail:
 }
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B81B0)
@@ -4275,31 +3880,7 @@ int TRIBE_Game::StartScenario_5B81B0(char* name)
 }
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8260)
 int TRIBE_Game::M_5B8260(char* name, int a2)
@@ -4375,31 +3956,7 @@ int TRIBE_Game::M_5B8260(char* name, int a2)
     return StartGame_5B7BC0(a2);
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
@@ -4496,32 +4053,7 @@ int TRIBE_Game::M_5B84F0(char* name, int a2)
 #pragma function(memset)
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B8800)
 void TRIBE_Game::QuitGame_5B8800()
@@ -4548,30 +4080,7 @@ void TRIBE_Game::QuitGame_5B8800()
     }
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
 #endif
@@ -4579,6 +4088,7 @@ void TRIBE_Game::QuitGame_5B8800()
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
 #endif
 #pragma intrinsic(memset)
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 // WIP: structure and size match (frame 0xA24); remaining diffs are spill-slot
 // numbering of the scalar locals (count/nextId, anyHuman/dup, p/ptype/k/idx and
@@ -4904,34 +4414,7 @@ named:
 }
 #pragma function(memset, strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef SLOTS_5B88C0
-#undef WORLD_5B88C0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9240)
 int TRIBE_Game::QuickSave_5B9240()
@@ -4978,37 +4461,13 @@ fail:
     return 0;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define GAME_5B9430 ((T5B9430Game*)screen_game_149c)
 #endif
 #ifndef MATCHED_NATIVE
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
 #endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9430)
 int TRIBE_Game::M_5B9430()
@@ -5077,33 +4536,7 @@ int TRIBE_Game::M_5B9430()
     return 1;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef GAME_5B9430
-#undef WORLD_5B9430
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5B9740)
@@ -5216,37 +4649,13 @@ int TRIBE_Game::Cheat_5B9740(int player, char* text)
 }
 #pragma function(strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
 #define CHAT_5B9DF0 g_chat_log_664524
 #endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B9DF0)
 void TRIBE_Game::M_5B9DF0()
@@ -5312,33 +4721,7 @@ void TRIBE_Game::M_5B9DF0()
     Hook_421EC0();
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef CFG_5B9DF0
-#undef CHAT_5B9DF0
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA080)
 int TRIBE_Game::M_5BA080(char* name, int a2)
@@ -5372,31 +4755,7 @@ int TRIBE_Game::M_5BA080(char* name, int a2)
     return 1;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA220)
 void TRIBE_Game::PackOptions_5BA220()
@@ -5481,31 +4840,7 @@ void TRIBE_Game::PackOptions_5BA220()
     free_5F90B0(buf);
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BA5C0)
 void TRIBE_Game::ApplyOptions_5BA5C0()
@@ -5616,14 +4951,8 @@ void TRIBE_Game::ApplyOptions_5BA5C0()
     }
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma intrinsic(strcpy)
 
+#pragma intrinsic(strcpy)
 MATCH_FUNC(0x5BAB10)
 void TRIBE_Game::M_5BAB10(int a1)
 {
@@ -6061,22 +5390,6 @@ int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5
     return sub_41FAC0(a1, a2, a3, a4, a5);
 }
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #pragma intrinsic(memset)
 // 0x5BB2D0 (vtable slot +0xD0) — the menu/game idle tick. (1) When the
 // 0x75FF3C media object reports done (0x501950), end it via 0x5B4B10(1).
@@ -6387,31 +5700,7 @@ done:
     return result;
 #endif
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BB840)
 int TRIBE_Game::Repaint_5BB840(int a1, int a2, int a3, int a4)
@@ -6425,14 +5714,8 @@ int TRIBE_Game::Repaint_5BB840(int a1, int a2, int a3, int a4)
     return r;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x5BB8A0 — 4-argument reset handler: forward the arguments to the base
 // 0x420BE0 init, then when the +0x1D8 state is 1 and the +0x1460 handle is
 // present, toggle the +0x146C flag through the 0x61C2F4 printer with code
@@ -6463,22 +5746,6 @@ int TRIBE_Game::OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4)
     return 1;
 }
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
 #ifndef MATCHED_NATIVE
 #define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 #endif
@@ -6600,38 +5867,11 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
 }
 #pragma function(memset, strcpy)
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
 #ifndef MATCHED_NATIVE
 #define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
 #endif
+#pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE
 // Matches only in this TU: compiled alone, VC6 duplicates the EH epilogue on
 // the mode-3 exits instead of jumping into the shared epilogue tail.
@@ -6765,14 +6005,6 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
     return 1;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#undef GAME_5BBD40
 
 // 0x5BC2E0 — slot +0x118 override: while a video plays (mode 1) Esc ends it
 // and Enter/Space end it too (0x5B4B10 flag 0 / 1); else pass (1).
@@ -6962,7 +6194,6 @@ int TRIBE_Game::StartVideo_5BC550()
     return 1;
 }
 #endif
-#undef DRAW_5BC550
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5BC7C0)
@@ -7382,28 +6613,6 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
 }
 #endif
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
-#endif
 #ifndef MATCHED_NATIVE
 // 0x5BD3E0 — true unless the +0x11D8 status is 2 or 3.
 MATCH_FUNC(0x5BD3E0)
@@ -7415,37 +6624,7 @@ char TRIBE_Game::Check_5BD3E0()
     return 1;
 }
 #endif
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#undef GAME_5BBD40
 
-#define CV_I32(o) (*(int*)((char*)this + (o)))
-#define CV_U16(o) (*(unsigned short*)((char*)this + (o)))
-#define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
-#define CV_PTR(o) (*(char**)((char*)this + (o)))
-#ifdef MATCHED_NATIVE
-#define CV_CFG() ((char*)cv_config_ptr)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_CFG() (*(char**)((char*)this + 0x24))
-#endif
-#ifdef MATCHED_NATIVE
-#define CV_REGCTX() ((TRegistry*)cv_regctx)
-#endif
-#ifndef MATCHED_NATIVE
-#define CV_REGCTX() (this->registry_1D4)
-#endif
-#ifndef MATCHED_NATIVE
-#define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-#endif
-#ifndef MATCHED_NATIVE
-#define GAME_5BBD40 ((C_global_664524*)screen_game_149c)
-#endif
 #pragma function(strcpy)
 // 0x5BD400 — rebuild the radian and degree trigonometric lookup tables on the
 // 0x75FF58 object. The radian pass fills 4096 entries at +0x0000 (sin),
@@ -7489,12 +6668,3 @@ TRIBE_Game* TRIBE_Game::Other_5BD400()
     }
     return this;
 }
-#undef CV_I32
-#undef CV_U16
-#undef CV_U8
-#undef CV_PTR
-#undef CV_CFG
-#undef CV_REGCTX
-#undef COMM_5BB930
-#undef GAME_5BBD40
-#pragma intrinsic(strcpy)

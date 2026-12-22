@@ -60,7 +60,6 @@ class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 // ---- from Source/sim/C_cluster_403DC0.cpp
 #include "C_cluster_403DC0.hpp"
 
-
 MATCH_FUNC(0x540750)
 C_vt628448* C_vt628448::Init_540750(int a1, int a2)
 {

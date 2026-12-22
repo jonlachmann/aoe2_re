@@ -13,7 +13,6 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 
-
 // 0x4D6930 — constructor (vtable 0x624770): pnl_txt base ctor 0x4B9F70, scroll
 // delay/step from a7/a8, clear the scroll state, set up the list (0x4BA310)
 // and, on success, its mode, the credits text (0x4D6A50) and colours.
@@ -200,7 +199,6 @@ extern int g_73fe50;                  // percent
 
 #endif
 
-
 MATCH_FUNC(0x4D6930)
 C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay,
                                      int step, int f0, int f4, int f8, char* text)
@@ -247,8 +245,8 @@ int TListPanel::SetTextResetTimer_4D6A50(int a1)
     timerGate_1a8 = 0;
     return result;
 }
-#pragma intrinsic(strcmp)
 
+#pragma intrinsic(strcmp)
 // 0x4D6A90 — slot +0x4C idle: every +0x1B4 ms advance the scroll offset by
 // +0x1B8 and redraw; once the end timer expired tell the parent (code 1).
 MATCH_FUNC(0x4D6A90)
@@ -381,11 +379,7 @@ void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, cha
     g_73fe50 = g_740660 == 1 ? 0 : 100;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(memcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6E50)
 int __cdecl FadeStep_4D6E50()
@@ -418,11 +412,7 @@ int __cdecl FadeStep_4D6E50()
     return done;
 }
 #endif
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(memcpy)
-#pragma function(strlen)
 // 0x4D6FC0 — the text / shadow colour pair of colour selector `v` (white
 // otherwise).
 MATCH_FUNC(0x4D6FC0)
@@ -466,5 +456,3 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade)
     *color = 0xffffff;
     *shade = 0;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)

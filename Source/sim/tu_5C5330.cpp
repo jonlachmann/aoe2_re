@@ -299,8 +299,6 @@ struct G7AB0Tile {          // 28 bytes
 // the loads (orig: load 8c4, load 8c8, mov edi,eax, sub). Without volatile
 // the mov lands right (after both loads) but the sub sinks; local copies of
 // both fields, a volatile 8c8, `now -= last` forms: no exact form.
-#ifndef MATCHED_NATIVE
-#endif
 #include "app/ProgInfo.hpp"   // folded: G7E60World
 struct G7E60Wnd {
     int f0;
@@ -629,13 +627,6 @@ extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
-
-#undef CTL503350
-#undef Hk504110
-#undef Lst504560
-#undef Hk504560
-#undef TRACE_NOP_504970
-#undef Lst5049E0
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C5330)
@@ -1178,19 +1169,15 @@ int TButtonPanel::RightDblClick_5C6880(int a, int b, int c, int d)
     (void)a; (void)b; (void)c; (void)d;
     return 0;
 }
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
-#ifndef MATCHED_NATIVE
-#define CTL503350(p) ((T503350Ctl*)(p))
-#endif
 MATCH_FUNC(0x5C6890)
 int TRIBE_Screen_Options::Nop_5C6890(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
     return 0;
 }
-#undef CTL503350
 
 MATCH_FUNC(0x5C68A0)
 void C_vt62C7CC::Draw_5C68A0()

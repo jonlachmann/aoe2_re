@@ -21,7 +21,6 @@
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
 extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
 
-
 MATCH_FUNC(0x439CB0)
 TSyncChecker* TSyncChecker::Init_439CB0(int a1)
 {
