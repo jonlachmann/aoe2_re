@@ -12362,7 +12362,9 @@
    "0x54ADE0",
    "0x54AF10",
    "0x54AFA0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_make_tech.cpp",
+  "path_name": "inferred: core vt:0x6290C4 TRIBE_Action_Make_Tech"
  },
  "TU220": {
   "kind": "game",

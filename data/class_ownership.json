@@ -130,14 +130,14 @@
    "owner_files": {
     "Source/app/rge_action.cpp": 19,
     "Source/app/rge_action_guard.cpp": 1,
-    "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/rge_action_gather.cpp": 1,
+    "Source/sim/tribe_action_make_tech.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_guard.cpp",
-    "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/rge_action_gather.cpp",
+    "Source/sim/tribe_action_make_tech.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
@@ -299,12 +299,12 @@
    "owner_files": {
     "Source/app/rge_action.cpp": 20,
     "Source/app/rge_action_object.cpp": 1,
-    "Source/sim/C_vt61C9D4.cpp": 1,
+    "Source/sim/tribe_action_make_tech.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/sim/C_vt61C9D4.cpp",
+    "Source/sim/tribe_action_make_tech.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
@@ -4174,13 +4174,11 @@
    "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
     "Source/app/rge_action.cpp": 16,
-    "Source/sim/C_vt61C9D4.cpp": 1,
-    "Source/sim/C_vt6290C4.cpp": 6,
+    "Source/sim/tribe_action_make_tech.cpp": 7,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/sim/C_vt61C9D4.cpp",
-    "Source/sim/C_vt6290C4.cpp",
+    "Source/sim/tribe_action_make_tech.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
@@ -10212,10 +10210,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt61C9D4.cpp",
+   "primary_file": "Source/sim/tribe_action_make_tech.cpp",
    "owner_files": {
-    "Source/sim/C_vt61C9D4.cpp": 1,
-    "Source/sim/C_vt62C47C.cpp": 1
+    "Source/sim/C_vt62C47C.cpp": 1,
+    "Source/sim/tribe_action_make_tech.cpp": 1
    },
    "other_files": [
     "Source/sim/C_vt62C47C.cpp"

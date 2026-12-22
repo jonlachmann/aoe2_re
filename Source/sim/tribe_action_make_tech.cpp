@@ -1,3 +1,8 @@
+// tribe_action_make_tech.cpp: TU219 of the original link order (0x54AB40-0x54AFE0), low confidence; name: inferred: core vt:0x6290C4 TRIBE_Action_Make_Tech.
+// Classes: vt:0x6290C4; TRIBE_Action_Make_Tech (code 0x67 = 103 research)
+// Assembled by Scripts/tu_move.py from Source/sim/C_vt61C9D4.cpp, Source/sim/C_vt6290C4.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt6290C4.cpp
 // TRIBE_Action_Make_Tech — see C_vt6290C4.hpp.
 #include "C_vt6290C4.hpp"
 
@@ -20,14 +25,6 @@ class C_vt6290C4_54AB40 : public T54AB40Action {
 public:
     C_vt6290C4_54AB40(int file, int unit);
 };
-MATCH_FUNC(0x54AB40)
-C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, int unit)
-    : T54AB40Action(file, unit, 1)
-{
-    code_04 = 0x67;
-    sub_4BE980(file, &type_40, 2);
-    sub_4BE980(file, &f44, 4);
-}
 #endif
 
 // Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
@@ -36,28 +33,10 @@ class Td54ac20 {
 public:
     void Other_54ac20();
 };
-MATCH_FUNC(0x54ABC0)
-TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
-{
-    ((Td54ac20*)this)->Other_54ac20();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x54ABE0 — three-argument constructor wrapper, word +0x40, dword +0x44.
 extern char g_vt_6290C4f;
-MATCH_FUNC(0x54ABE0)
-TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(int a1, int a2, int a3)
-{
-    Init_409600(a1, 1);
-    this->f44 = a3;
-    *(void**)this = &g_vt_6290C4f;
-    this->actionType_04 = 0x67;
-    this->type_40 = a2;
-    return this;
-}
 
 // 0x54AC20 — dtor: an unfinished research in a running game is cancelled
 // in the tech tree (0x5910EE), reported (0x65) and refunded (owner slot
@@ -69,6 +48,47 @@ class C_vt6290C4_54AC20 : public T54AB40Action {
 public:
     ~C_vt6290C4_54AC20();
 };
+#endif
+
+extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
+#include "sim/Ta4098D0.hpp"
+
+// ---- from Source/sim/C_vt61C9D4.cpp
+#include "C_vt61C9D4.hpp"
+
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x54AB40)
+C_vt6290C4_54AB40::C_vt6290C4_54AB40(int file, int unit)
+    : T54AB40Action(file, unit, 1)
+{
+    code_04 = 0x67;
+    sub_4BE980(file, &type_40, 2);
+    sub_4BE980(file, &f44, 4);
+}
+#endif
+
+MATCH_FUNC(0x54ABC0)
+TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
+{
+    ((Td54ac20*)this)->Other_54ac20();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x54ABE0)
+TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(int a1, int a2, int a3)
+{
+    Init_409600(a1, 1);
+    this->f44 = a3;
+    *(void**)this = &g_vt_6290C4f;
+    this->actionType_04 = 0x67;
+    this->type_40 = a2;
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54AC20)
 C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 {
@@ -85,8 +105,6 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 }
 #endif
 
-extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
-#include "sim/Ta4098D0.hpp"
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
 MATCH_FUNC(0x54AD00)
 void TRIBE_Action_Make_Tech::Save_54AD00(int a1)
@@ -113,7 +131,15 @@ void TRIBE_Action_Make_Tech::Start_54AD30(char ok)
         SetState_4015F0(1);
     }
 }
+#endif
 
+MATCH_FUNC(0x54ADD0)
+void RGE_Action_Guard::SetByte_54ADD0(unsigned char v)
+{
+    this->state_0c = v;
+}
+
+#ifndef MATCHED_NATIVE
 // 0x54ADE0 — vtable +0x28 update: state 6 advances the research (difficulty-
 // scaled for human players, instant with the cheat flag); when it completes,
 // stop, report (0x64) and finish through owner slot +0x17C.
@@ -149,7 +175,9 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
     }
     return 0;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x54AF10 — cancel the research: stop, cancel in the tech tree, report
 // (0x65), refund (owner slot +0x178), cancel sound.
 MATCH_FUNC(0x54AF10)

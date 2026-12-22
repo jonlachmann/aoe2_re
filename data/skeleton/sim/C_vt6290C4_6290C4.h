@@ -9,18 +9,18 @@
 
 class C_vt6290C4 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_54ABC0 [matched] — Source/sim/C_vt6290C4.cpp
+    virtual void slot_000();  // slot +0x000: sub_54ABC0 [matched] — Source/sim/tribe_action_make_tech.cpp
     virtual void slot_001();  // slot +0x004: sub_4097C0 [matched] — Source/app/rge_action.cpp
     virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/rge_action.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/rge_action.cpp
     virtual void slot_004();  // slot +0x010: sub_409880 [matched] — Source/app/rge_action.cpp
-    virtual void slot_005();  // slot +0x014: sub_54AD00 [matched] — Source/sim/C_vt6290C4.cpp
+    virtual void slot_005();  // slot +0x014: sub_54AD00 [matched] — Source/sim/tribe_action_make_tech.cpp
     virtual void slot_006();  // slot +0x018: sub_409A00 [matched] — Source/app/rge_action.cpp
-    virtual void slot_007();  // slot +0x01C: sub_54AD30 [matched] — Source/sim/C_vt6290C4.cpp
+    virtual void slot_007();  // slot +0x01C: sub_54AD30 [matched] — Source/sim/tribe_action_make_tech.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/rge_action.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/rge_action.cpp
-    virtual void slot_010();  // slot +0x028: sub_54ADE0 [matched] — Source/sim/C_vt6290C4.cpp
-    virtual void slot_011();  // slot +0x02C: sub_54AF10 [matched] — Source/sim/C_vt6290C4.cpp
+    virtual void slot_010();  // slot +0x028: sub_54ADE0 [matched] — Source/sim/tribe_action_make_tech.cpp
+    virtual void slot_011();  // slot +0x02C: sub_54AF10 [matched] — Source/sim/tribe_action_make_tech.cpp
     virtual void slot_012();  // slot +0x030: sub_5C6880 [matched] — Source/sim/tu_5C5330.cpp
     virtual void slot_013();  // slot +0x034: sub_5C6880 [matched] — Source/sim/tu_5C5330.cpp
     virtual void slot_014();  // slot +0x038: sub_409A20 [matched] — Source/app/rge_action.cpp
@@ -32,6 +32,6 @@ public:
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/rge_action.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/rge_action.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/rge_action.cpp
-    virtual void slot_023();  // slot +0x05C: sub_54ADD0 [matched] — Source/sim/C_vt61C9D4.cpp
-    void method_000();  // sub_54AC20 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt6290C4.cpp
+    virtual void slot_023();  // slot +0x05C: sub_54ADD0 [matched] — Source/sim/tribe_action_make_tech.cpp
+    void method_000();  // sub_54AC20 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_action_make_tech.cpp
 };

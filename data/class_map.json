@@ -952,7 +952,7 @@
     "address": "0x54ADD0",
     "name": "sub_54ADD0",
     "state": "matched",
-    "file": "Source/sim/C_vt61C9D4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    }
   ],
   "extra_methods": []
@@ -3065,7 +3065,7 @@
     "address": "0x54ADD0",
     "name": "sub_54ADD0",
     "state": "matched",
-    "file": "Source/sim/C_vt61C9D4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    }
   ],
   "extra_methods": []
@@ -54365,7 +54365,7 @@
     "address": "0x54ABC0",
     "name": "sub_54ABC0",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x4097C0",
@@ -54395,7 +54395,7 @@
     "address": "0x54AD00",
     "name": "sub_54AD00",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x409A00",
@@ -54407,7 +54407,7 @@
     "address": "0x54AD30",
     "name": "sub_54AD30",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x409A40",
@@ -54425,13 +54425,13 @@
     "address": "0x54ADE0",
     "name": "sub_54ADE0",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x54AF10",
     "name": "sub_54AF10",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x5C6880",
@@ -54503,7 +54503,7 @@
     "address": "0x54ADD0",
     "name": "sub_54ADD0",
     "state": "matched",
-    "file": "Source/sim/C_vt61C9D4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    }
   ],
   "extra_methods": [
@@ -54511,7 +54511,7 @@
     "address": "0x54AC20",
     "name": "sub_54AC20",
     "state": "matched",
-    "file": "Source/sim/C_vt6290C4.cpp",
+    "file": "Source/sim/tribe_action_make_tech.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -78646,7 +78646,7 @@
     "address": "0x54ADD0",
     "name": "sub_54ADD0",
     "state": "matched",
-    "file": "Source/sim/C_vt61C9D4.cpp"
+    "file": "Source/sim/tribe_action_make_tech.cpp"
    },
    {
     "address": "0x5C1590",
