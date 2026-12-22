@@ -6,6 +6,6 @@
 
 class C_cluster_4873F0 {
 public:
-    void method_000();  // sub_4873F0 [matched] — Source/ui/C_cluster_4872D0.cpp
-    void method_001();  // sub_487420 [matched] — Source/ui/C_cluster_4872D0.cpp
+    void method_000();  // sub_4873F0 [matched] — Source/ui/tu_4872D0.cpp
+    void method_001();  // sub_487420 [matched] — Source/ui/tu_4872D0.cpp
 };
