@@ -787,7 +787,8 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 #define XK_SMP(c) \
     if (p->bits_4[c] != 0) { \
         if (p->q_c[c].group_4 != 0) { \
-            code = sub_5F32C0(b, p->q_c[c].nbits_0); \
+            int tmp1 = sub_5F32C0(b, p->q_c[c].nbits_0); \
+            code = tmp1; \
             float s = p->sf_34[c][k]; \
             p->smp_4c[c][gr][0] = p->q_c[c].group_4[code][0] * s; \
             p->smp_4c[c][gr][1] = p->q_c[c].group_4[code][1] * s; \
@@ -814,6 +815,10 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 // guided_search 14 -> 14 (15 -> 15).
 // 2026-12-21 wave 6 (14): a named `float (**gp)[3]` group pointer (before or after the code read), `code[group]`
 // and symbol-order changes at the top (p first, k late, a mode local): 14; an XkQuant* local 495.
+// 2026-12-22 (wave 7, 14 -> 5): the jstereo branch's `int tmp1` code local in XK_SMP too (the group load
+// takes the original's [code*12+group] SIB order in every copy). Left: the first copy (case 0/2, c=0) has
+// the plain order in the original; a plain first instance flips the second one instead (P/T/two-temp/
+// local-code/unused-local per instance for the first two: all 5); the jstereo fxch.
 WIP_FUNC(0x5F7CE0)
 void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 {
