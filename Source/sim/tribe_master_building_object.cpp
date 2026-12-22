@@ -224,30 +224,30 @@ int TRIBE_Master_Building_Object::Copy_596320(TRIBE_Master_Building_Object* src)
     int i;
     this->Copy_597BB0(src);
     type_04 = 80;
-    f1bc = src->f1bc;
-    f1c0 = src->f1c0;
-    f1c2 = src->f1c2;
-    f1c4 = src->f1c4;
-    f1c6 = src->f1c6;
-    f1c8 = src->f1c8;
-    f1ca = src->f1ca;
-    f1cc = src->f1cc;
-    f1ce = src->f1ce;
+    construction_graphic_1bc = src->construction_graphic_1bc;
+    adjacent_mode_1c0 = src->adjacent_mode_1c0;
+    graphics_angle_1c2 = src->graphics_angle_1c2;
+    disappears_when_built_1c4 = src->disappears_when_built_1c4;
+    stack_unit_1c6 = src->stack_unit_1c6;
+    foundation_terrain_1c8 = src->foundation_terrain_1c8;
+    old_overlay_1ca = src->old_overlay_1ca;
+    research_id_1cc = src->research_id_1cc;
+    can_burn_1ce = src->can_burn_1ce;
     for (i = 0; i < 4; i++) {
-        f1d0[i] = src->f1d0[i];
-        f1d8[i] = src->f1d8[i];
-        f1e8[i] = src->f1e8[i];
+        annex_unit_1d0[i] = src->annex_unit_1d0[i];
+        annex_x_1d8[i] = src->annex_x_1d8[i];
+        annex_y_1e8[i] = src->annex_y_1e8[i];
     }
-    f1f8 = src->f1f8;
-    f1fa = src->f1fa;
-    f1fc = src->f1fc;
-    f1b8 = src->f1b8;
-    f200 = src->f200;
-    f204 = src->f204;
-    f208 = src->f208;
-    f20c = src->f20c;
+    head_unit_1f8 = src->head_unit_1f8;
+    transform_unit_1fa = src->transform_unit_1fa;
+    transform_sound_1fc = src->transform_sound_1fc;
+    construction_sound_1b8 = src->construction_sound_1b8;
+    garrison_type_200 = src->garrison_type_200;
+    garrison_heal_rate_204 = src->garrison_heal_rate_204;
+    garrison_repair_rate_208 = src->garrison_repair_rate_208;
+    pile_unit_20c = src->pile_unit_20c;
     for (i = 0; i < 6; i++)
-        f20e[i] = src->f20e[i];
+        looting_table_20e[i] = src->looting_table_20e[i];
     return 1;
 }
 
@@ -266,50 +266,50 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
     Load_597CE0(fd, tbl2, tbl3);
     type_04 = 0x50;
     sub_4BE980(fd, &b, 2);
-    sub_4BE980(fd, &f1c0, 1);
-    sub_4BE980(fd, &f1c2, 2);
-    sub_4BE980(fd, &f1c4, 1);
-    sub_4BE980(fd, &f1c6, 2);
-    sub_4BE980(fd, &f1c8, 2);
-    sub_4BE980(fd, &f1ca, 2);
-    sub_4BE980(fd, &f1cc, 2);
-    sub_4BE980(fd, &f1ce, 1);
+    sub_4BE980(fd, &adjacent_mode_1c0, 1);
+    sub_4BE980(fd, &graphics_angle_1c2, 2);
+    sub_4BE980(fd, &disappears_when_built_1c4, 1);
+    sub_4BE980(fd, &stack_unit_1c6, 2);
+    sub_4BE980(fd, &foundation_terrain_1c8, 2);
+    sub_4BE980(fd, &old_overlay_1ca, 2);
+    sub_4BE980(fd, &research_id_1cc, 2);
+    sub_4BE980(fd, &can_burn_1ce, 1);
     for (i = 0; i < 4; i++) {
-        sub_4BE980(fd, &f1d0[i], 2);
-        sub_4BE980(fd, &f1d8[i], 4);
-        sub_4BE980(fd, &f1e8[i], 4);
+        sub_4BE980(fd, &annex_unit_1d0[i], 2);
+        sub_4BE980(fd, &annex_x_1d8[i], 4);
+        sub_4BE980(fd, &annex_y_1e8[i], 4);
     }
     if (g_6611fc >= 9.89f)
-        sub_4BE980(fd, &f1f8, 2);
+        sub_4BE980(fd, &head_unit_1f8, 2);
     else
-        f1f8 = -1;
-    sub_4BE980(fd, &f1fa, 2);
+        head_unit_1f8 = -1;
+    sub_4BE980(fd, &transform_unit_1fa, 2);
     sub_4BE980(fd, &a, 2);
     sub_4BE980(fd, &c, 2);
-    sub_4BE980(fd, &f200, 1);
-    sub_4BE980(fd, &f204, 4);
-    sub_4BE980(fd, &f208, 4);
+    sub_4BE980(fd, &garrison_type_200, 1);
+    sub_4BE980(fd, &garrison_heal_rate_204, 4);
+    sub_4BE980(fd, &garrison_repair_rate_208, 4);
     if (g_6611fc >= 9.26f) {
-        sub_4BE980(fd, &f20c, 2);
+        sub_4BE980(fd, &pile_unit_20c, 2);
         for (i = 0; i < 6; i++)
-            sub_4BE980(fd, &f20e[i], 1);
+            sub_4BE980(fd, &looting_table_20e[i], 1);
     } else if (g_6611fc >= 9.06f) {
         short t0;
-        sub_4BE980(fd, &f20c, 2);
+        sub_4BE980(fd, &pile_unit_20c, 2);
         for (i = 0; i < 5; i++) {
             sub_4BE980(fd, &t0, 2);
             sub_4BE980(fd, &t0, 2);
         }
         for (i = 0; i < 6; i++)
-            f20e[i] = 0;
+            looting_table_20e[i] = 0;
     } else {
-        f20c = -1;
+        pile_unit_20c = -1;
         for (i = 0; i < 6; i++)
-            f20e[i] = 0;
+            looting_table_20e[i] = 0;
     }
-    f1fc = a > -1 ? tbl3[a] : 0;
-    f1bc = b > -1 ? tbl2[b] : 0;
-    f1b8 = c > -1 ? tbl3[c] : 0;
+    transform_sound_1fc = a > -1 ? tbl3[a] : 0;
+    construction_graphic_1bc = b > -1 ? tbl2[b] : 0;
+    construction_sound_1b8 = c > -1 ? tbl3[c] : 0;
     return 1;
 #endif
 }
@@ -328,23 +328,23 @@ int TRIBE_Master_Building_Object::Read_596720(void* f, int a2, int a3, int a4)
     Read_597FC0(f, a2, a3, a4);
     type_04 = 0x50;
     fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %hd %hd %hd %hd",
-                  &s1bc, &s1c0, &f1c2, &s1c4, &f1c6, &f1c8, &f1ca, &f1cc, &s1ce);
+                  &s1bc, &s1c0, &graphics_angle_1c2, &s1c4, &stack_unit_1c6, &foundation_terrain_1c8, &old_overlay_1ca, &research_id_1cc, &s1ce);
     int i;
     for (i = 0; i < 4; i++)
-        fscanf_5FE1FC(f, "%hd %f %f", &f1d0[i], &f1d8[i], &f1e8[i]);
+        fscanf_5FE1FC(f, "%hd %f %f", &annex_unit_1d0[i], &annex_x_1d8[i], &annex_y_1e8[i]);
     fscanf_5FE1FC(f, "%hd %hd %hd %hd %hd %f %f %hd",
-                  &f1f8, &f1fa, &s1fc, &s1b8, &s200, &f204, &f208, &f20c);
+                  &head_unit_1f8, &transform_unit_1fa, &s1fc, &s1b8, &s200, &garrison_heal_rate_204, &garrison_repair_rate_208, &pile_unit_20c);
     for (i = 0; i < 6; i++) {
         fscanf_5FE1FC(f, "%hd", &a4);
-        f20e[i] = (char)a4;
+        looting_table_20e[i] = (char)a4;
     }
-    f1c0 = (char)s1c0;
-    f1c4 = (char)s1c4;
-    f1fc = s1fc > -1 ? ((void**)a3)[s1fc] : 0;
-    f1bc = s1bc > -1 ? ((void**)a2)[s1bc] : 0;
-    f1b8 = s1b8 > -1 ? ((void**)a3)[s1b8] : 0;
-    f1ce = (char)s1ce;
-    f200 = (char)s200;
+    adjacent_mode_1c0 = (char)s1c0;
+    disappears_when_built_1c4 = (char)s1c4;
+    transform_sound_1fc = s1fc > -1 ? ((void**)a3)[s1fc] : 0;
+    construction_graphic_1bc = s1bc > -1 ? ((void**)a2)[s1bc] : 0;
+    construction_sound_1b8 = s1b8 > -1 ? ((void**)a3)[s1b8] : 0;
+    can_burn_1ce = (char)s1ce;
+    garrison_type_200 = (char)s200;
     return 1;
 #else
     return 1;
@@ -358,32 +358,32 @@ int TRIBE_Master_Building_Object::Load_5968C0(int fd, void** tbl, int a3, int a4
     TRIBE_Master_Building_Object* src = (TRIBE_Master_Building_Object*)tbl[this->copy_id_12];
     type_04 = 0x50;
     if (src) {
-        f1bc = src->f1bc;
-        f1c0 = src->f1c0;
-        f1c2 = src->f1c2;
-        f1c4 = src->f1c4;
-        f1c6 = src->f1c6;
-        f1c8 = src->f1c8;
-        f1ca = src->f1ca;
-        f1cc = src->f1cc;
-        f1ce = src->f1ce;
+        construction_graphic_1bc = src->construction_graphic_1bc;
+        adjacent_mode_1c0 = src->adjacent_mode_1c0;
+        graphics_angle_1c2 = src->graphics_angle_1c2;
+        disappears_when_built_1c4 = src->disappears_when_built_1c4;
+        stack_unit_1c6 = src->stack_unit_1c6;
+        foundation_terrain_1c8 = src->foundation_terrain_1c8;
+        old_overlay_1ca = src->old_overlay_1ca;
+        research_id_1cc = src->research_id_1cc;
+        can_burn_1ce = src->can_burn_1ce;
         for (int i = 0; i < 4; i++) {
-            f1d0[i] = src->f1d0[i];
-            f1d8[i] = src->f1d8[i];
-            f1e8[i] = src->f1e8[i];
+            annex_unit_1d0[i] = src->annex_unit_1d0[i];
+            annex_x_1d8[i] = src->annex_x_1d8[i];
+            annex_y_1e8[i] = src->annex_y_1e8[i];
         }
-        f1f8 = src->f1f8;
-        f1fa = src->f1fa;
-        f1fc = src->f1fc;
-        f1b8 = src->f1b8;
-        f200 = src->f200;
-        f204 = src->f204;
-        f208 = src->f208;
-        f20c = src->f20c;
+        head_unit_1f8 = src->head_unit_1f8;
+        transform_unit_1fa = src->transform_unit_1fa;
+        transform_sound_1fc = src->transform_sound_1fc;
+        construction_sound_1b8 = src->construction_sound_1b8;
+        garrison_type_200 = src->garrison_type_200;
+        garrison_heal_rate_204 = src->garrison_heal_rate_204;
+        garrison_repair_rate_208 = src->garrison_repair_rate_208;
+        pile_unit_20c = src->pile_unit_20c;
         for (int j = 0; j < 6; j++)
-            f20e[j] = src->f20e[j];
+            looting_table_20e[j] = src->looting_table_20e[j];
     }
-    sub_4BE980(fd, &f1c2, 2);
+    sub_4BE980(fd, &graphics_angle_1c2, 2);
     return 1;
 }
 
@@ -399,30 +399,30 @@ MATCH_FUNC(0x596A70)
 void TRIBE_Master_Building_Object::Copy_596A70(TRIBE_Master_Building_Object* src)
 {
     Copy_5983B0(src);
-    f1bc = src->f1bc;
-    f1b8 = src->f1b8;
-    f1c0 = src->f1c0;
-    f1c2 = src->f1c2;
-    f1c4 = src->f1c4;
-    f1c6 = src->f1c6;
-    f1c8 = src->f1c8;
-    f1ca = src->f1ca;
-    f1cc = src->f1cc;
-    f1ce = src->f1ce;
+    construction_graphic_1bc = src->construction_graphic_1bc;
+    construction_sound_1b8 = src->construction_sound_1b8;
+    adjacent_mode_1c0 = src->adjacent_mode_1c0;
+    graphics_angle_1c2 = src->graphics_angle_1c2;
+    disappears_when_built_1c4 = src->disappears_when_built_1c4;
+    stack_unit_1c6 = src->stack_unit_1c6;
+    foundation_terrain_1c8 = src->foundation_terrain_1c8;
+    old_overlay_1ca = src->old_overlay_1ca;
+    research_id_1cc = src->research_id_1cc;
+    can_burn_1ce = src->can_burn_1ce;
     for (int i = 0; i < 4; i++) {
-        f1d0[i] = src->f1d0[i];
-        f1d8[i] = src->f1d8[i];
-        f1e8[i] = src->f1e8[i];
+        annex_unit_1d0[i] = src->annex_unit_1d0[i];
+        annex_x_1d8[i] = src->annex_x_1d8[i];
+        annex_y_1e8[i] = src->annex_y_1e8[i];
     }
-    f1f8 = src->f1f8;
-    f1fa = src->f1fa;
-    f1fc = src->f1fc;
-    f200 = src->f200;
-    f204 = src->f204;
-    f208 = src->f208;
-    f20c = src->f20c;
+    head_unit_1f8 = src->head_unit_1f8;
+    transform_unit_1fa = src->transform_unit_1fa;
+    transform_sound_1fc = src->transform_sound_1fc;
+    garrison_type_200 = src->garrison_type_200;
+    garrison_heal_rate_204 = src->garrison_heal_rate_204;
+    garrison_repair_rate_208 = src->garrison_repair_rate_208;
+    pile_unit_20c = src->pile_unit_20c;
     for (int j = 0; j < 6; j++)
-        f20e[j] = src->f20e[j];
+        looting_table_20e[j] = src->looting_table_20e[j];
 }
 
 // 0x596BD0 — slot +0x08 (set): id 17 sets the word at +0x1C2, others go to
@@ -433,7 +433,7 @@ void TRIBE_Master_Building_Object::Set_596BD0(float v, int id)
     if ((char)id != 17)
         Set_5984D0(v, id);
     else
-        f1c2 = (short)v;
+        graphics_angle_1c2 = (short)v;
 }
 
 // 0x596C00 — slot +0x0C (add): id 17 adds to the word at +0x1C2, others go
@@ -444,7 +444,7 @@ void TRIBE_Master_Building_Object::Add_596C00(float v, int id)
     if ((char)id != 17)
         Add_5985E0(v, id);
     else
-        f1c2 += (short)v;
+        graphics_angle_1c2 += (short)v;
 }
 
 MATCH_FUNC(0x596C30)
@@ -470,33 +470,33 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
     short id1bc;
     short id1b8;
     short id1fc;
-    id1bc = f1bc ? *(short*)((char*)(void*)f1bc + 0x72) : -1;
-    id1b8 = f1b8 ? *(short*)((char*)(void*)f1b8 + 0xc) : -1;
-    id1fc = f1fc ? *(short*)((char*)(void*)f1fc + 0xc) : -1;
+    id1bc = construction_graphic_1bc ? *(short*)((char*)(void*)construction_graphic_1bc + 0x72) : -1;
+    id1b8 = construction_sound_1b8 ? *(short*)((char*)(void*)construction_sound_1b8 + 0xc) : -1;
+    id1fc = transform_sound_1fc ? *(short*)((char*)(void*)transform_sound_1fc + 0xc) : -1;
     sub_4BEBD0(fd, &id1bc, 2);
-    sub_4BEBD0(fd, &f1c0, 1);
-    sub_4BEBD0(fd, &f1c2, 2);
-    sub_4BEBD0(fd, &f1c4, 1);
-    sub_4BEBD0(fd, &f1c6, 2);
-    sub_4BEBD0(fd, &f1c8, 2);
-    sub_4BEBD0(fd, &f1ca, 2);
-    sub_4BEBD0(fd, &f1cc, 2);
-    sub_4BEBD0(fd, &f1ce, 1);
+    sub_4BEBD0(fd, &adjacent_mode_1c0, 1);
+    sub_4BEBD0(fd, &graphics_angle_1c2, 2);
+    sub_4BEBD0(fd, &disappears_when_built_1c4, 1);
+    sub_4BEBD0(fd, &stack_unit_1c6, 2);
+    sub_4BEBD0(fd, &foundation_terrain_1c8, 2);
+    sub_4BEBD0(fd, &old_overlay_1ca, 2);
+    sub_4BEBD0(fd, &research_id_1cc, 2);
+    sub_4BEBD0(fd, &can_burn_1ce, 1);
     for (int i = 0; i < 4; i++) {
-        sub_4BEBD0(fd, &f1d0[i], 2);
-        sub_4BEBD0(fd, &f1d8[i], 4);
-        sub_4BEBD0(fd, &f1e8[i], 4);
+        sub_4BEBD0(fd, &annex_unit_1d0[i], 2);
+        sub_4BEBD0(fd, &annex_x_1d8[i], 4);
+        sub_4BEBD0(fd, &annex_y_1e8[i], 4);
     }
-    sub_4BEBD0(fd, &f1f8, 2);
-    sub_4BEBD0(fd, &f1fa, 2);
+    sub_4BEBD0(fd, &head_unit_1f8, 2);
+    sub_4BEBD0(fd, &transform_unit_1fa, 2);
     sub_4BEBD0(fd, &id1fc, 2);
     sub_4BEBD0(fd, &id1b8, 2);
-    sub_4BEBD0(fd, &f200, 1);
-    sub_4BEBD0(fd, &f204, 4);
-    sub_4BEBD0(fd, &f208, 4);
-    sub_4BEBD0(fd, &f20c, 2);
+    sub_4BEBD0(fd, &garrison_type_200, 1);
+    sub_4BEBD0(fd, &garrison_heal_rate_204, 4);
+    sub_4BEBD0(fd, &garrison_repair_rate_208, 4);
+    sub_4BEBD0(fd, &pile_unit_20c, 2);
     for (int j = 0; j < 6; j++)
-        sub_4BEBD0(fd, &f20e[j], 1);
+        sub_4BEBD0(fd, &looting_table_20e[j], 1);
 }
 
 #ifndef MATCHED_NATIVE
@@ -545,8 +545,8 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     T596FC0Sprite* spr = *(T596FC0Sprite**)((char*)this + 0x18);
     if (!spr)
         return;
-    int f = f1c2;
-    if (f1c0) {
+    int f = graphics_angle_1c2;
+    if (adjacent_mode_1c0) {
         f = frame;
         if (!f) {
             f = 2;
@@ -555,7 +555,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
         }
     }
     spr->Draw_525D20(f, a6, sx, sy, sx, sy, pal, area, 10);
-    if (f1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
+    if (stack_unit_1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
         short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
         if (n > 1) {
             int save = g_7407a0;

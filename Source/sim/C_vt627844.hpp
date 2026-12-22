@@ -67,7 +67,7 @@ public:
     char field_194;               // +0x194
     char own_master_195;               // +0x195
     char pad_196[2];
-    float work_rate_198;              // +0x198 work rate (0x533A00 fadd/fstp, 0x533A30 fmul/fstp, 0x531740 fld)
+    float total_projectiles_198;              // +0x198 work rate (0x533A00 fadd/fstp, 0x533A30 fmul/fstp, 0x531740 fld)
     char field_19C;               // +0x19C
     char overlayShown_19D;               // +0x19D sprite overlay shown (0x5336C0)
     char pad_19E[2];

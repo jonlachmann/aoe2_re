@@ -784,5 +784,239 @@
 "name": "f540",
 "new": "sn_group_form_distance_540",
 "why": "strategic number 230 (sn-group-form-distance): +0x1A8 + 4*230 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f17e",
+"new": "train_time_17e",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): TrainTime"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f180",
+"new": "train_location_180",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): TrainLocationID"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f182",
+"new": "button_id_182",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): ButtonID"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f188",
+"new": "rear_attack_mod_188",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): RearAttackModifier"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f18c",
+"new": "flank_attack_mod_18c",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): FlankAttackModifier"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f190",
+"new": "creatable_type_190",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): CreatableType"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1b1",
+"new": "hero_mode_1b1",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): HeroMode (>= 10.49)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1b4",
+"new": "garrison_graphic_1b4",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): GarrisonGraphic (>= 10.73, graphics table)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f194",
+"new": "total_projectiles_194",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): TotalProjectiles (default 1.0)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f198",
+"new": "max_total_projectiles_198",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): MaxTotalProjectiles (default 10)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f19c",
+"new": "spawn_area_width_19c",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): ProjectileSpawningArea[0] (default 2.0)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1a0",
+"new": "spawn_area_length_1a0",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): ProjectileSpawningArea[1] (default 0.5)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1a4",
+"new": "spawn_area_randomness_1a4",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): ProjectileSpawningArea[2] (default 1.0)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1a8",
+"new": "secondary_projectile_1a8",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): SecondaryProjectileUnit (>= 9.08)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1ac",
+"new": "special_graphic_1ac",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): SpecialGraphic (>= 9.2)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f1b0",
+"new": "special_ability_1b0",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): SpecialAbility (>= 9.2)"
+},
+{
+"cls": "TRIBE_Master_Combat_Object",
+"name": "f184",
+"new": "displayed_pierce_armor_184",
+"why": "DAT Creatable read order in Load_597CE0 (genieutils Creatable): DisplayedPierceArmour (>= 7.01; older: max armour class 3 amount or base_armor_120)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1bc",
+"new": "construction_graphic_1bc",
+"why": "DAT Building read order in Load_596480 (genieutils Building): ConstructionGraphicID (graphics table)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1c0",
+"new": "adjacent_mode_1c0",
+"why": "DAT Building read order in Load_596480 (genieutils Building): AdjacentMode"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1c2",
+"new": "graphics_angle_1c2",
+"why": "DAT Building read order in Load_596480 (genieutils Building): GraphicsAngle"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1c4",
+"new": "disappears_when_built_1c4",
+"why": "DAT Building read order in Load_596480 (genieutils Building): DisappearsWhenBuilt"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1c6",
+"new": "stack_unit_1c6",
+"why": "DAT Building read order in Load_596480 (genieutils Building): StackUnitID"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1c8",
+"new": "foundation_terrain_1c8",
+"why": "DAT Building read order in Load_596480 (genieutils Building): FoundationTerrainID"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1ca",
+"new": "old_overlay_1ca",
+"why": "DAT Building read order in Load_596480 (genieutils Building): OldOverlayID"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1cc",
+"new": "research_id_1cc",
+"why": "DAT Building read order in Load_596480 (genieutils Building): ResearchID"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1ce",
+"new": "can_burn_1ce",
+"why": "DAT Building read order in Load_596480 (genieutils Building): CanBurn"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1d0",
+"new": "annex_unit_1d0",
+"why": "DAT Building read order in Load_596480 (genieutils Building): Annexes[4].UnitID"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1d8",
+"new": "annex_x_1d8",
+"why": "DAT Building read order in Load_596480 (genieutils Building): Annexes[4].Misplacement x"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1e8",
+"new": "annex_y_1e8",
+"why": "DAT Building read order in Load_596480 (genieutils Building): Annexes[4].Misplacement y"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1f8",
+"new": "head_unit_1f8",
+"why": "DAT Building read order in Load_596480 (genieutils Building): HeadUnit (>= 9.89)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1fa",
+"new": "transform_unit_1fa",
+"why": "DAT Building read order in Load_596480 (genieutils Building): TransformUnit"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1fc",
+"new": "transform_sound_1fc",
+"why": "DAT Building read order in Load_596480 (genieutils Building): TransformSound (sounds table)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f1b8",
+"new": "construction_sound_1b8",
+"why": "DAT Building read order in Load_596480 (genieutils Building): ConstructionSound (sounds table)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f200",
+"new": "garrison_type_200",
+"why": "DAT Building read order in Load_596480 (genieutils Building): GarrisonType"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f204",
+"new": "garrison_heal_rate_204",
+"why": "DAT Building read order in Load_596480 (genieutils Building): GarrisonHealRate"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f208",
+"new": "garrison_repair_rate_208",
+"why": "DAT Building read order in Load_596480 (genieutils Building): GarrisonRepairRate"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f20c",
+"new": "pile_unit_20c",
+"why": "DAT Building read order in Load_596480 (genieutils Building): PileUnit (>= 9.06)"
+},
+{
+"cls": "TRIBE_Master_Building_Object",
+"name": "f20e",
+"new": "looting_table_20e",
+"why": "DAT Building read order in Load_596480 (genieutils Building): LootingTable[6] (>= 9.26)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "work_rate_198",
+"new": "total_projectiles_198",
+"why": "correction of pass-6 batch 1: the unit copy of master TotalProjectiles (attribute 0x66 written by SetHp_5339E0; clamped to master max_total_projectiles_198 in 0x531740; garrisoned creatables add to it in 0x537610 / 0x537690)"
 }
 ]

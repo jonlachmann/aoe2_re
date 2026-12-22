@@ -1022,7 +1022,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Build
             for (int i = 0; i < count; i++) {
                 TlTask62B214* t = list[i];
                 if (t->action_type == 3 && t->f08 == 3 && (action == -1 || action == 3)) {
-                    unsigned char bits = um->f200;
+                    unsigned char bits = um->garrison_type_200;
                     switch (master->cls_16) {
                     case 0: case 6: case 44: case 45: case 46: case 50: case 56:
                         if (!(bits & 2)) continue;

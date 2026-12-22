@@ -2852,7 +2852,7 @@ void TRIBE_Building_Object::M_531720()
 MATCH_FUNC(0x531740)
 int TRIBE_Building_Object::M_531740()
 {
-    int v = (int)work_rate_198;
+    int v = (int)total_projectiles_198;
     int m = ((Master627428*)master_08)->f198;
     if (v > m)
         v = m;
@@ -2996,7 +2996,7 @@ void TRIBE_Building_Object::M_531BC0(int a1)
 MATCH_FUNC(0x531BF0)
 void TRIBE_Building_Object::M_531BF0()
 {
-    if (((TRIBE_Master_Building_Object*)master_08)->f1fa == -1)
+    if (((TRIBE_Master_Building_Object*)master_08)->transform_unit_1fa == -1)
         return;
     if (object_state_48 != 2)
         return;

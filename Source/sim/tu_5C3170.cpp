@@ -447,7 +447,7 @@ void C_diam_map::DrawObjects_5C3730()
                     TRIBE_Master_Building_Object* m = obj->master_08;
                     if (m->cls_16 == 0x14)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                    else if (m->type_04 == 0x50 && (m->f200 & 1) && obj->sub_24
+                    else if (m->type_04 == 0x50 && (m->garrison_type_200 & 1) && obj->sub_24
                              && obj->sub_24->count_04 > 0
                              && obj->sub_24->Collect_49AEB0(-1, -1, 2, -1, -1, -1, -1, 4, 0) > 0)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);

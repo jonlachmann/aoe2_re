@@ -349,15 +349,15 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
         else
             d = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += d;
-        if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
+        if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->train_time_17e)
             break;
         actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         TRIBE_Master_Building_Object* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
-            if (m->f1d0[i] != -1) {
+            if (m->annex_unit_1d0[i] != -1) {
                 T54C3D0Unit* u = ((T54C3D0Unit*)actor_08);
-                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = ((T54C3D0Type**)u->owner_0c->masters_74)[m->f1d0[i]]->Make_1C(u->owner_0c,
-                    u->x_38 + m->f1d8[i], m->f1e8[i] + u->y_3c, u->z_40);
+                ((T54C3D0Unit*)actor_08)->subs_1c8[i] = ((T54C3D0Type**)u->owner_0c->masters_74)[m->annex_unit_1d0[i]]->Make_1C(u->owner_0c,
+                    u->x_38 + m->annex_x_1d8[i], m->annex_y_1e8[i] + u->y_3c, u->z_40);
                 if (((T54C3D0Unit*)actor_08)->subs_1c8[i]) {
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->parent_1c4 = ((T54C3D0Unit*)actor_08);
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->f30 = actor_08->hp_30;

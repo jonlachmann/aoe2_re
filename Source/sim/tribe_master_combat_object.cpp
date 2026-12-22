@@ -162,23 +162,23 @@ int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
         ent_16c[i] = src->ent_16c[i];
-    f17e = src->f17e;
-    f180 = src->f180;
-    f182 = src->f182;
-    f184 = src->f184;
-    f188 = src->f188;
-    f18c = src->f18c;
-    f190 = src->f190;
-    f194 = src->f194;
-    f198 = src->f198;
-    f19c = src->f19c;
-    f1a0 = src->f1a0;
-    f1a4 = src->f1a4;
-    f1a8 = src->f1a8;
-    f1ac = src->f1ac;
-    f1b0 = src->f1b0;
-    f1b1 = src->f1b1;
-    f1b4 = src->f1b4;
+    train_time_17e = src->train_time_17e;
+    train_location_180 = src->train_location_180;
+    button_id_182 = src->button_id_182;
+    displayed_pierce_armor_184 = src->displayed_pierce_armor_184;
+    rear_attack_mod_188 = src->rear_attack_mod_188;
+    flank_attack_mod_18c = src->flank_attack_mod_18c;
+    creatable_type_190 = src->creatable_type_190;
+    total_projectiles_194 = src->total_projectiles_194;
+    max_total_projectiles_198 = src->max_total_projectiles_198;
+    spawn_area_width_19c = src->spawn_area_width_19c;
+    spawn_area_length_1a0 = src->spawn_area_length_1a0;
+    spawn_area_randomness_1a4 = src->spawn_area_randomness_1a4;
+    secondary_projectile_1a8 = src->secondary_projectile_1a8;
+    special_graphic_1ac = src->special_graphic_1ac;
+    special_ability_1b0 = src->special_ability_1b0;
+    hero_mode_1b1 = src->hero_mode_1b1;
+    garrison_graphic_1b4 = src->garrison_graphic_1b4;
 #endif
     return 1;
 }
@@ -194,58 +194,58 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
         sub_4BE980(fd, &ent_16c[i], 6);
-    sub_4BE980(fd, &f17e, 2);
-    sub_4BE980(fd, &f180, 2);
-    sub_4BE980(fd, &f182, 1);
-    sub_4BE980(fd, &f188, 4);
-    sub_4BE980(fd, &f18c, 4);
-    sub_4BE980(fd, &f190, 1);
+    sub_4BE980(fd, &train_time_17e, 2);
+    sub_4BE980(fd, &train_location_180, 2);
+    sub_4BE980(fd, &button_id_182, 1);
+    sub_4BE980(fd, &rear_attack_mod_188, 4);
+    sub_4BE980(fd, &flank_attack_mod_18c, 4);
+    sub_4BE980(fd, &creatable_type_190, 1);
     if (g_6611fc >= 10.49f)
-        sub_4BE980(fd, &f1b1, 1);
+        sub_4BE980(fd, &hero_mode_1b1, 1);
     else
-        f1b1 = 0;
+        hero_mode_1b1 = 0;
     if (g_6611fc >= 10.73f)
         sub_4BE980(fd, &idx, 4);
     else
         idx = -1;
-    f1b4 = idx >= 0 ? (char*)tbl2[idx] : 0;
+    garrison_graphic_1b4 = idx >= 0 ? (char*)tbl2[idx] : 0;
     if (g_6611fc >= 9.07f) {
-        sub_4BE980(fd, &f194, 4);
-        sub_4BE980(fd, &f198, 1);
-        sub_4BE980(fd, &f19c, 4);
-        sub_4BE980(fd, &f1a0, 4);
-        sub_4BE980(fd, &f1a4, 4);
+        sub_4BE980(fd, &total_projectiles_194, 4);
+        sub_4BE980(fd, &max_total_projectiles_198, 1);
+        sub_4BE980(fd, &spawn_area_width_19c, 4);
+        sub_4BE980(fd, &spawn_area_length_1a0, 4);
+        sub_4BE980(fd, &spawn_area_randomness_1a4, 4);
     } else {
-        f194 = 1.0f;
-        f198 = 10;
-        f19c = 2.0f;
-        f1a0 = 0.5f;
-        f1a4 = 1.0f;
+        total_projectiles_194 = 1.0f;
+        max_total_projectiles_198 = 10;
+        spawn_area_width_19c = 2.0f;
+        spawn_area_length_1a0 = 0.5f;
+        spawn_area_randomness_1a4 = 1.0f;
     }
     if (g_6611fc >= 9.08f)
-        sub_4BE980(fd, &f1a8, 4);
+        sub_4BE980(fd, &secondary_projectile_1a8, 4);
     else
-        f1a8 = -1;
+        secondary_projectile_1a8 = -1;
     if (g_6611fc >= 9.2f) {
-        sub_4BE980(fd, &f1ac, 4);
-        sub_4BE980(fd, &f1b0, 1);
+        sub_4BE980(fd, &special_graphic_1ac, 4);
+        sub_4BE980(fd, &special_ability_1b0, 1);
     } else {
-        f1ac = -1;
-        f1b0 = 0;
+        special_graphic_1ac = -1;
+        special_ability_1b0 = 0;
     }
     if (g_6611fc >= 7.01f) {
-        sub_4BE980(fd, &f184, 2);
+        sub_4BE980(fd, &displayed_pierce_armor_184, 2);
         return 1;
     }
-    f184 = -1;
+    displayed_pierce_armor_184 = -1;
     if (armors_124) {
         for (int j = 0; j < armor_count_122; j++) {
-            if (armors_124[j].cls == 3 && armors_124[j].amount > f184)
-                f184 = armors_124[j].amount;
+            if (armors_124[j].cls == 3 && armors_124[j].amount > displayed_pierce_armor_184)
+                displayed_pierce_armor_184 = armors_124[j].amount;
         }
     }
-    if (f184 == -1)
-        f184 = base_armor_120;
+    if (displayed_pierce_armor_184 == -1)
+        displayed_pierce_armor_184 = base_armor_120;
     displayed_armor_15c = 0;
     if (armors_124) {
         for (int j = 0; j < armor_count_122; j++) {
@@ -274,29 +274,29 @@ int TRIBE_Master_Combat_Object::Read_597FC0(void* f, int a2, int a3, int a4)
         ent_16c[i].on = (char)a4;
     }
     fscanf_5FE1FC(f, "%hd %hd %hd %f %f %hd %f %hd %f %f %f %d %d %d %d %d",
-                  &f17e, &f180, &c182, &f188, &f18c, &c190, &f194, &f198, &f19c, &f1a0,
-                  &f1a4, &f1a8, &f1ac, &b1b0, &flag, &idx);
+                  &train_time_17e, &train_location_180, &c182, &rear_attack_mod_188, &flank_attack_mod_18c, &c190, &total_projectiles_194, &max_total_projectiles_198, &spawn_area_width_19c, &spawn_area_length_1a0,
+                  &spawn_area_randomness_1a4, &secondary_projectile_1a8, &special_graphic_1ac, &b1b0, &flag, &idx);
     if (flag == 1)
-        f1b1 = 1;
+        hero_mode_1b1 = 1;
     else
-        f1b1 = 0;
+        hero_mode_1b1 = 0;
     if (b1b0 < 0)
-        f1b0 = 0;
+        special_ability_1b0 = 0;
     else
-        f1b0 = (char)b1b0;
-    f1b0 = 0;
-    f1b4 = idx >= 0 ? ((char**)a2)[idx] : 0;
-    f182 = (char)c182;
-    f190 = (char)c190;
-    f184 = -1;
+        special_ability_1b0 = (char)b1b0;
+    special_ability_1b0 = 0;
+    garrison_graphic_1b4 = idx >= 0 ? ((char**)a2)[idx] : 0;
+    button_id_182 = (char)c182;
+    creatable_type_190 = (char)c190;
+    displayed_pierce_armor_184 = -1;
     if (armors_124) {
         for (i = 0; i < armor_count_122; i++) {
-            if (armors_124[i].cls == 3 && armors_124[i].amount > f184)
-                f184 = armors_124[i].amount;
+            if (armors_124[i].cls == 3 && armors_124[i].amount > displayed_pierce_armor_184)
+                displayed_pierce_armor_184 = armors_124[i].amount;
         }
     }
-    if (f184 == -1)
-        f184 = base_armor_120;
+    if (displayed_pierce_armor_184 == -1)
+        displayed_pierce_armor_184 = base_armor_120;
     displayed_armor_15c = 0;
     if (armors_124) {
         for (i = 0; i < armor_count_122; i++) {
@@ -319,30 +319,30 @@ int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, int a3, int a4)
     if (src) {
         for (int i = 0; i < 3; i++)
             ent_16c[i] = src->ent_16c[i];
-        f17e = src->f17e;
-        f180 = src->f180;
-        f182 = src->f182;
-        f184 = src->f184;
-        f188 = src->f188;
-        f18c = src->f18c;
-        f190 = src->f190;
-        f194 = src->f194;
-        f198 = src->f198;
-        f19c = src->f19c;
-        f1a0 = src->f1a0;
-        f1a4 = src->f1a4;
-        f1a8 = src->f1a8;
-        f1ac = src->f1ac;
-        f1b0 = src->f1b0;
-        f1b1 = src->f1b1;
-        f1b4 = src->f1b4;
+        train_time_17e = src->train_time_17e;
+        train_location_180 = src->train_location_180;
+        button_id_182 = src->button_id_182;
+        displayed_pierce_armor_184 = src->displayed_pierce_armor_184;
+        rear_attack_mod_188 = src->rear_attack_mod_188;
+        flank_attack_mod_18c = src->flank_attack_mod_18c;
+        creatable_type_190 = src->creatable_type_190;
+        total_projectiles_194 = src->total_projectiles_194;
+        max_total_projectiles_198 = src->max_total_projectiles_198;
+        spawn_area_width_19c = src->spawn_area_width_19c;
+        spawn_area_length_1a0 = src->spawn_area_length_1a0;
+        spawn_area_randomness_1a4 = src->spawn_area_randomness_1a4;
+        secondary_projectile_1a8 = src->secondary_projectile_1a8;
+        special_graphic_1ac = src->special_graphic_1ac;
+        special_ability_1b0 = src->special_ability_1b0;
+        hero_mode_1b1 = src->hero_mode_1b1;
+        garrison_graphic_1b4 = src->garrison_graphic_1b4;
     }
     for (int j = 0; j < 3; j++)
         sub_4BE980(fd, &ent_16c[j], 6);
-    sub_4BE980(fd, &f17e, 2);
-    sub_4BE980(fd, &f194, 4);
+    sub_4BE980(fd, &train_time_17e, 2);
+    sub_4BE980(fd, &total_projectiles_194, 4);
     if (g_6611fc >= 11.49f)
-        sub_4BE980(fd, &f198, 1);
+        sub_4BE980(fd, &max_total_projectiles_198, 1);
     return 1;
 }
 

@@ -169,13 +169,13 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
         ((U5482B0*)unit_08)->SetGraphic_40(((int)((U5482B0*)unit_08)->master_08->standing_graphic_18));
         TRIBE_Master_Building_Object* m = ((U5482B0*)unit_08)->master_08;
         for (int i = 0; i < 4; i++) {
-            short id = m->f1d0[i];
+            short id = m->annex_unit_1d0[i];
             if (id != -1) {
                 U5482B0* u = (U5482B0*)unit_08;
                 ((U5482B0*)unit_08)->att_1c8[i] =
-                    ((T5482B0Type**)u->owner_0c->masters_74)[m->f1d0[i]]->Make_1C(
-                        u->owner_0c, u->x_38 + m->f1d8[i],
-                        m->f1e8[i] + u->y_3c, u->z_40);
+                    ((T5482B0Type**)u->owner_0c->masters_74)[m->annex_unit_1d0[i]]->Make_1C(
+                        u->owner_0c, u->x_38 + m->annex_x_1d8[i],
+                        m->annex_y_1e8[i] + u->y_3c, u->z_40);
                 if (((U5482B0*)unit_08)->att_1c8[i]) {
                     ((U5482B0*)unit_08)->att_1c8[i]->owner_1c4 = unit_08;
                     ((U5482B0*)unit_08)->att_1c8[i]->f30 = ((U5482B0*)unit_08)->f30;
@@ -227,7 +227,7 @@ void TRIBE_Action_Pack::SetCode_548440(unsigned char c)
     if (c == 6) {
         b44 = 1;
         U548440* u = (U548440*)actor_08;
-        u->SetGraphic_40(((int)(void*)u->master_08->f1bc));
+        u->SetGraphic_40(((int)(void*)u->master_08->construction_graphic_1bc));
         *(int*)&this->timer_2C = 0;
         for (int i = 0; i < 4; i++) {
             K548440* k = ((U548440*)actor_08)->att_1c8[i];
@@ -252,10 +252,10 @@ char TRIBE_Action_Pack::Update_548490()
         else
             rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((TRIBE_Master_Building_Object*)actor_08->master_08)->work_rate_104;
         timer_2C += rate;
-        if (timer_2C >= ((TRIBE_Master_Building_Object*)actor_08->master_08)->f17e) {
+        if (timer_2C >= ((TRIBE_Master_Building_Object*)actor_08->master_08)->train_time_17e) {
             SetState_4015F0(1);
             RGE_Action_Object* u = actor_08;
-            short id = ((TRIBE_Master_Building_Object*)u->master_08)->f1fa;
+            short id = ((TRIBE_Master_Building_Object*)u->master_08)->transform_unit_1fa;
             if (id != -1) {
                 void* t = ((void**)u->owner_0c->masters_74)[id];
                 if (t) {
@@ -282,5 +282,5 @@ void TRIBE_Action_Pack::Percent_548550(short* pct)
         *pct = 100;
         return;
     }
-    *pct = (short)(timer_2C * 100.0f / ((TRIBE_Master_Building_Object*)actor_08->master_08)->f17e);
+    *pct = (short)(timer_2C * 100.0f / ((TRIBE_Master_Building_Object*)actor_08->master_08)->train_time_17e);
 }

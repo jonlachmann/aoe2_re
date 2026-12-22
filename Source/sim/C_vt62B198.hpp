@@ -60,28 +60,28 @@ class TRIBE_Master_Combat_Object : public RGE_Master_Combat_Object {
 public:
     struct Ent6 { short type; short val; char on; char pad; };
     Ent6 ent_16c[3];        // +0x16c three 6-byte cost entries (type, amount, on)
-    short f17e;             // +0x17e
-    short f180;             // +0x180
-    char f182;              // +0x182
+    short train_time_17e;             // +0x17e
+    short train_location_180;             // +0x180
+    char button_id_182;              // +0x182
     char pad183;
-    short f184;             // +0x184
+    short displayed_pierce_armor_184;             // +0x184
     char pad186[2];
-    float f188;             // +0x188 ('%f' in the 0x597FC0 text read)
-    float f18c;             // +0x18c ('%f' in the 0x597FC0 text read)
-    char f190;              // +0x190
+    float rear_attack_mod_188;             // +0x188 ('%f' in the 0x597FC0 text read)
+    float flank_attack_mod_18c;             // +0x18c ('%f' in the 0x597FC0 text read)
+    char creatable_type_190;              // +0x190
     char pad191[3];
-    float f194;             // +0x194
-    char f198;              // +0x198
+    float total_projectiles_194;             // +0x194
+    char max_total_projectiles_198;              // +0x198
     char pad199[3];
-    float f19c;             // +0x19c (0x597CE0 default 2.0)
-    float f1a0;             // +0x1a0 (default 0.5)
-    float f1a4;             // +0x1a4 (default 1.0)
-    int f1a8;               // +0x1a8
-    int f1ac;               // +0x1ac
-    char f1b0;              // +0x1b0
-    char f1b1;              // +0x1b1
+    float spawn_area_width_19c;             // +0x19c (0x597CE0 default 2.0)
+    float spawn_area_length_1a0;             // +0x1a0 (default 0.5)
+    float spawn_area_randomness_1a4;             // +0x1a4 (default 1.0)
+    int secondary_projectile_1a8;               // +0x1a8
+    int special_graphic_1ac;               // +0x1ac
+    char special_ability_1b0;              // +0x1b0
+    char hero_mode_1b1;              // +0x1b1
     char pad1b2[2];
-    GPTR(char) f1b4;        // +0x1b4 (record with its id short at +0x72)
+    GPTR(char) garrison_graphic_1b4;        // +0x1b4 (record with its id short at +0x72)
 
     int Copy_597BB0(TRIBE_Master_Combat_Object* src);
     int Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);

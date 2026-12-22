@@ -1197,7 +1197,7 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     field_180 = 0;
     this->MakeAI_374();
     own_master_195 = 0;
-    work_rate_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
     field_19C = 0;
     overlayShown_19D = 0;
     sub_532F10(this, 1.0f);
@@ -1234,7 +1234,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     field_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
-    work_rate_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
     if (g_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
@@ -1413,7 +1413,7 @@ MATCH_FUNC(0x5339E0)
 void TRIBE_Building_Object::SetHp_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
-        *(int*)&work_rate_198 = *(volatile int*)&a1;
+        *(int*)&total_projectiles_198 = *(volatile int*)&a1;
     ((T5339Call*)this)->SetHp_52A5A0(a1, a2);
 }
 
@@ -1421,7 +1421,7 @@ MATCH_FUNC(0x533A00)
 void TRIBE_Building_Object::AddHp_533A00(float a1, char a2)
 {
     if (a2 == 0x66) {
-        float* p = &work_rate_198;
+        float* p = &total_projectiles_198;
         *p += a1;
     }
     ((T5339Call*)this)->AddHp_52A680(a1, a2);
@@ -1431,7 +1431,7 @@ MATCH_FUNC(0x533A30)
 void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 {
     if (a2 == 0x66) {
-        float* p = &work_rate_198;
+        float* p = &total_projectiles_198;
         *p *= a1;
     }
     ((T5339Call*)this)->MulHp_52A710(a1, a2);
@@ -1727,7 +1727,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
     if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
         return 0;
     if (m->f198 > 0) {
-        int v = (int)work_rate_198;
+        int v = (int)total_projectiles_198;
         if (!field_19C)
             first = 1;
         if (v > m->f198)
@@ -1820,7 +1820,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             changed = 1;
             goto gate;
         }
-        k = (int)work_rate_198;
+        k = (int)total_projectiles_198;
         tb = field_19C;
         if (tb == 0)
             changed = 1;
@@ -2928,7 +2928,7 @@ void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->AddRate_537290(&work_rate_198, v);
+        o->AddRate_537290(&total_projectiles_198, v);
     }
     this->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
@@ -2943,14 +2943,14 @@ void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->SubRate_5372E0(&work_rate_198, v);
+        o->SubRate_5372E0(&total_projectiles_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 == 1)
         sprite_list_18->Remove_41A820(snd);
     this->Detach_52AF90(o);
     if (!objects_24 || !objects_24->count_4)
-        *(int*)&work_rate_198 = ((M533A80*)master_08)->rate_194;
+        *(int*)&total_projectiles_198 = ((M533A80*)master_08)->rate_194;
 }
 
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
@@ -2964,7 +2964,7 @@ void TRIBE_Building_Object::M_537610()
             for (int i = 0; i < objects_24->count_4; i++) {
                 TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
-                    it->SubRate_5372E0(&work_rate_198, v);
+                    it->SubRate_5372E0(&total_projectiles_198, v);
             }
         }
     }
@@ -2979,7 +2979,7 @@ void TRIBE_Building_Object::M_537690()
             for (int i = 0; i < objects_24->count_4; i++) {
                 TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
-                    it->AddRate_537290(&work_rate_198, v);
+                    it->AddRate_537290(&total_projectiles_198, v);
             }
         }
     }

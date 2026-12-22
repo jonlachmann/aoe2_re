@@ -173,7 +173,7 @@ C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D2
         f169 = 2;
     else if (!unit->owner_0c->F_48F970() && (unit->type_08->id_10 == 0x20f || unit->type_08->id_10 == 0x210))
         f169 = 3;
-    else if (unit->type_08->f1b1)
+    else if (unit->type_08->hero_mode_1b1)
         f169 = 1;
     else
         f169 = 0;

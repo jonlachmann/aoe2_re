@@ -714,7 +714,7 @@ char TRIBE_Action_Loot::Update_541A80()
                     amt = 25.0f;
                 n = 0;
                 for (int i = 0; i < 6; i++) {
-                    if (m->f20e[i] == 1 && t->owner_0c->res_a8[t->GroupIdInv_537090(i)] > 0.0f)
+                    if (m->looting_table_20e[i] == 1 && t->owner_0c->res_a8[t->GroupIdInv_537090(i)] > 0.0f)
                         list[n++] = (short)t->GroupIdInv_537090(i);
                 }
                 if (n > 0) {

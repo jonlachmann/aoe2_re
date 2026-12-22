@@ -13,31 +13,31 @@
 // vtable 0x62B0A8 (was C_vt62B0A8)
 class TRIBE_Master_Building_Object : public TRIBE_Master_Combat_Object {
 public:
-    GPTR(void) f1b8;        // +0x1b8
-    GPTR(void) f1bc;        // +0x1bc
-    char f1c0;              // +0x1c0
+    GPTR(void) construction_sound_1b8;        // +0x1b8
+    GPTR(void) construction_graphic_1bc;        // +0x1bc
+    char adjacent_mode_1c0;              // +0x1c0
     char pad1c1;
-    short f1c2;             // +0x1c2
-    char f1c4;              // +0x1c4
+    short graphics_angle_1c2;             // +0x1c2
+    char disappears_when_built_1c4;              // +0x1c4
     char pad1c5;
-    short f1c6;             // +0x1c6
-    short f1c8;             // +0x1c8
-    short f1ca;             // +0x1ca
-    short f1cc;             // +0x1cc
-    char f1ce;              // +0x1ce
+    short stack_unit_1c6;             // +0x1c6
+    short foundation_terrain_1c8;             // +0x1c8
+    short old_overlay_1ca;             // +0x1ca
+    short research_id_1cc;             // +0x1cc
+    char can_burn_1ce;              // +0x1ce
     char pad1cf;
-    short f1d0[4];          // +0x1d0
-    float f1d8[4];          // +0x1d8 ('%f' in the 0x596720 text read)
-    float f1e8[4];          // +0x1e8 ('%f')
-    short f1f8;             // +0x1f8
-    short f1fa;             // +0x1fa
-    GPTR(void) f1fc;        // +0x1fc
-    unsigned char f200;              // +0x200
+    short annex_unit_1d0[4];          // +0x1d0
+    float annex_x_1d8[4];          // +0x1d8 ('%f' in the 0x596720 text read)
+    float annex_y_1e8[4];          // +0x1e8 ('%f')
+    short head_unit_1f8;             // +0x1f8
+    short transform_unit_1fa;             // +0x1fa
+    GPTR(void) transform_sound_1fc;        // +0x1fc
+    unsigned char garrison_type_200;              // +0x200
     char pad201[3];
-    float f204;             // +0x204 ('%f' in the 0x596720 text read)
-    float f208;             // +0x208 ('%f')
-    short f20c;             // +0x20c
-    unsigned char f20e[6];           // +0x20e
+    float garrison_heal_rate_204;             // +0x204 ('%f' in the 0x596720 text read)
+    float garrison_repair_rate_208;             // +0x208 ('%f')
+    short pile_unit_20c;             // +0x20c
+    unsigned char looting_table_20e[6];           // +0x20e
 
     int Copy_596320(TRIBE_Master_Building_Object* src);
     int Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);

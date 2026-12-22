@@ -571,7 +571,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
             if (o->master_08->interface_kind_97 == 2 || o->master_08->interface_kind_97 == 0xa) {
                 shape = ((int*)field_110)[o->b250];
                 off = 1;
-                frame += o->master_08->f1c2;
+                frame += o->master_08->graphics_angle_1c2;
             } else
                 shape = field_10c;
             if (o->owner_0c->f158)

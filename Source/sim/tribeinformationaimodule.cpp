@@ -2497,7 +2497,7 @@ int C_cluster_55FA40::Find_55F170(int id)
 {
 #ifndef MATCHED_NATIVE
     Player55F170* p = (Player55F170*)player_100;
-    Rec56C0A0* r = p->Find_56C0A0(p->f0f0->types_74[id]->f180);
+    Rec56C0A0* r = p->Find_56C0A0(p->f0f0->types_74[id]->train_location_180);
     if (!r)
         return -1;
     return r->value_4;
