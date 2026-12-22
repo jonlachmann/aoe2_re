@@ -32,7 +32,7 @@ public:
     virtual void slot_022();  // slot +0x058: sub_52A710 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_023();  // slot +0x05C: sub_52A7A0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_024();  // slot +0x060: sub_52A8B0 [matched] — Source/sim/C_vt627094.cpp
-    virtual void slot_025();  // slot +0x064: sub_53CC50 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_025();  // slot +0x064: sub_53CC50 [matched] — Source/app/tu_53CBC0.cpp
     virtual void slot_026();  // slot +0x068: sub_52AA10 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_027();  // slot +0x06C: sub_52AB60 [wip] — Source/sim/C_vt627094.cpp
     virtual void slot_028();  // slot +0x070: sub_52A990 [matched] — Source/sim/C_vt627094.cpp

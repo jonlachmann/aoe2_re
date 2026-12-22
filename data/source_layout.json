@@ -11266,7 +11266,9 @@
   "function_addrs": [
    "0x53CBC0",
    "0x53CC50"
-  ]
+  ],
+  "path": "Source/app/tu_53CBC0.cpp",
+  "path_name": "placeholder"
  },
  "TU200": {
   "kind": "game",

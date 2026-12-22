@@ -3414,19 +3414,7 @@ class T_53CBC0 : public B53CBC0 {
 public:
     T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);
 };
-MATCH_FUNC(0x53CBC0)
-T_53CBC0::T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6)
-    : B53CBC0(a1, a2, a3, a4, a5, 0)
-{
-    if (a6)
-        Init_526E10(a1, a2, a3, a4, a5);
-}
 #endif
-MATCH_FUNC(0x53CC50)
-void C_vt627D4C::M_53CC50(int a1)
-{
-    ((T52AC50*)this)->Other_52AC50(a1);
-}
 MATCH_FUNC(0x55B500)
 TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 {
