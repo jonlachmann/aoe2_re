@@ -1139,13 +1139,13 @@ int C_cluster_483790::Dist_4855D0(int x, int y, int level, int cx, int cy)
     return d;
 }
 
+#pragma intrinsic(memset)
 // 0x485620 — per-player wall analysis: allocate the two width x height byte
 // maps (+0x11C scratch, +0x120 blocker bits), flood the four sides of each
 // player's view box (r1 inner / r2 outer radius, 0x485C00) marking bit
 // 1 << (player - 1), run the passes 0x486210 / 0x4866B0 (and 0x486BC0 when
 // flag), collect the per-player results (8 bytes each, 0x4858E0), free the
 // maps and return the result array. The row clears are the inline memset.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x485620)
 C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag)
 {
@@ -1188,8 +1188,8 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
     operator delete(block);
     return res;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 #ifndef MATCHED_NATIVE
 // 0x4858E0 — collect the wall runs: mark every tile unvisited (+0x11C = 1),
 // then for each unvisited tile and each blocker bit p set on it pick a run
@@ -1555,8 +1555,8 @@ static inline void TryA486210(C_cluster_483790* self, int nx, int ny, unsigned c
             self->Insert_484D80(&self->open, self->NewNode_484DE0(nx, ny, 0, 0, 0, 0, 0, 0, 0), 1);
     }
 }
-// 2026-12-21 wave 5: named neighbour locals xm/xp/ym next to y1 (as the matched sibling 0x486BC0): MATCH.
 #pragma intrinsic(memset)
+// 2026-12-21 wave 5: named neighbour locals xm/xp/ym next to y1 (as the matched sibling 0x486BC0): MATCH.
 MATCH_FUNC(0x486210)
 void C_cluster_483790::Pass_486210(char flag)
 {
@@ -1605,10 +1605,10 @@ void C_cluster_483790::Pass_486210(char flag)
         for (int j = 0; j < height; j++)
             block[i][j] &= mark[i][j];
 }
-#pragma function(memset)
 
 // Player view for the diplomacy slot +0x1C (0 = allied/self with player q).
 
+#pragma function(memset)
 static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned char bits)
 {
     if ((self->mark[nx][ny] & bits) != bits) {
@@ -1618,6 +1618,7 @@ static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned 
     }
 }
 
+#pragma intrinsic(memset)
 // 0x4866B0 — allied reachability: like 0x486210, but each player's flood
 // carries the mask of players it is not hostile to (slot +0x1C == 0), skips
 // tiles already holding that whole mask, and ORs it in. Neighbour visits go
@@ -1634,7 +1635,6 @@ static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned 
 // (nx, y, dy) helper: no change; textual y-1 at that site: 46. Frame: slotlog lists
 // a,p,y1,? (orig order); ours puts the regalloc spill of &mark[..] lowest.
 // 2026-12-21 wave 5: named neighbour locals xm/xp/ym next to y1 (as the matched sibling 0x486BC0): MATCH.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4866B0)
 void C_cluster_483790::Pass_4866B0(char flag)
 {
@@ -1697,7 +1697,6 @@ void C_cluster_483790::Pass_4866B0(char flag)
         for (int j = 0; j < height; j++)
             block[i][j] &= mark[i][j];
 }
-#pragma function(memset)
 
 // 0x486BC0 — wall-gap pass (analysis flag set): clear +0x11C, then from each
 // player's view centre flood bit 1 << (player - 1) carrying a distance
@@ -1709,7 +1708,6 @@ void C_cluster_483790::Pass_4866B0(char flag)
 // bits of reached tiles. The 0 / 1.0 pushes are
 // two NewNode calls in an if/else that cross-jumping merges (a ternary
 // argument spills a float temp instead).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x486BC0)
 void C_cluster_483790::Pass_486BC0()
 {
@@ -1831,4 +1829,3 @@ void C_cluster_483790::Pass_486BC0()
         for (int j = 0; j < height; j++)
             block[i][j] &= mark[i][j];
 }
-#pragma function(memset)

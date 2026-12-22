@@ -74,11 +74,6 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 extern float g_61c584;   // 0.0f
 extern float g_61c588;   // 0.5f
 
-#undef BF_POOL
-#undef BF_PX
-#undef BF_PY
-#undef BF_COST
-
 // 0x4BF1C0 — vtable-0x62363C grid constructor: store the literal vtable, the
 // +0x04 parent object and the +0x0C map object; non-null map derives tiles/
 // width/height and the minus-one bounds, null zeroes them; clear the lists and
@@ -506,10 +501,10 @@ char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, 
     return r;
 }
 
+#define BF_COST ((float*)a5)
 #define BF_POOL ((unsigned char**)pool_2c)
 #define BF_PX ((int*)a3)
 #define BF_PY ((int*)a4)
-#define BF_COST ((float*)a5)
 #pragma intrinsic(memset)
 // wave 6 2026-12-21 (blk 18 -> 4): the six block-scoped `int ny` of the straight and diagonal steps as one
 // function-scope `ny` (scratchpad B6/tools/hoistdecl.py; any single one alone: 18).
@@ -763,9 +758,3 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
     }
     return 0;
 }
-#pragma function(memset)
-#undef BF_POOL
-#undef BF_PX
-#undef BF_PY
-#undef BF_COST
-#pragma function(memset)

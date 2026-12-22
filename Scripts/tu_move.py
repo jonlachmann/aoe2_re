@@ -890,6 +890,11 @@ def dedupe_lines(path):
     ch = src.chunks()
     if not ch:
         return None
+    # State models `optimize("x", on)` as "back to the command line", which is wrong for a flag
+    # the command line leaves off (`optimize("s", on)` switches /Os on): leave such files alone
+    if any(c.lstrip().startswith('#') and re.match(r'\s*#\s*pragma\s+optimize\s*\(\s*"[a-z]+"\s*,\s*on', l)
+           for c, l in zip(src.code, L)):
+        return None
     first = ch[0][1]
     while first > 0 and src.pdepth[first] > 0:
         first -= 1                             # the #if that wraps the first chunk

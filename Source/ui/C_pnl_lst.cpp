@@ -361,8 +361,6 @@ struct TLstNode {
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
 
-#undef Owner40
-
 // 0x4B1230 — TDropDownPanel constructor body: run the panel-base init 0x4A0270,
 // install the 0x622744 vtable, zero the child pointers/geometry/colour block,
 // set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.

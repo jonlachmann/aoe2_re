@@ -1047,10 +1047,7 @@ static inline int& RefA56A0A0(List55FA40* l, int i)
     return l->data[i];
 }
 
-#undef MAP_5633D0
-#pragma function(memset)
 #pragma intrinsic(strcpy)
-
 // 0x55A680 — map a unit type (or, for classes 4 / 0x27, the class) to its
 // column in the per-player tables (0x567B50); -1 if untracked.
 MATCH_FUNC(0x55A680)
@@ -1400,7 +1397,6 @@ T_55AE40::T_55AE40(int a, int player)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 // 0x55B520 SIB note: both stores of the +0x1148/+0x1144 clear loop want the
 // table base first; the 0x55AE40 recipe (named field pointers whose symbol ids
@@ -1784,7 +1780,6 @@ T_55B520::T_55B520(int player, int fd)
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
 
 #ifndef MATCHED_NATIVE
 // W8: first divergence +0x2FA: the `v = list_2e0.count` store is scheduled after the pushes
@@ -2005,17 +2000,13 @@ int V55D580::Update_55D580(int a1)
 #endif
     return 1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55D910)
 void S55SetBulk::SetInt_55D910(int v)
 {
     *(int*)((char*)this + 0x100) = v;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x55D920 — save: the counterpart of the 0x55B520 load ctor (same field
 // order, the newest-version branch of every field), written with 0x4BEBD0.
 // Matched with Scripts/permute (Rule 2: split the first list_2c0 loop
@@ -2187,9 +2178,7 @@ int C_cluster_55FA40::Save_55D920(int fd)
     }
     return 1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x55E640 — mark the clamped tile rectangle (x0,y0)-(x1,y1) as 2 in the
 // +0x300 grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
 MATCH_FUNC(0x55E640)
@@ -2211,9 +2200,7 @@ void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
         }
     }
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // WIP: logic complete (jump table decoded: 0 y+1, 1 x+1, 2 y-1, 3 x-1);
 // frame layout differs: the original's frame is 4 bytes larger and reuses
 // dead param homes (left flag / best in y's, dir%4 / i in x's, j in id's);
@@ -2344,9 +2331,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 #endif
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55EAD0)
 int C_cluster_55FA40::IsSet_55EAD0(int x, int y)
 {
@@ -2355,9 +2340,7 @@ int C_cluster_55FA40::IsSet_55EAD0(int x, int y)
         return 1;
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55EB20)
 void C_cluster_55FA40::Clear_55EB20(int x, int y)
 {
@@ -2365,9 +2348,7 @@ void C_cluster_55FA40::Clear_55EB20(int x, int y)
         return;
     grid_300.Set_4736C0(x, y, 0);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -2534,9 +2515,7 @@ fail:
     return -1;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F0E0)
 int C_cluster_55FA40::Count_55F0E0(int b, int type)
 {
@@ -2551,9 +2530,7 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
     }
     return n;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F170)
 int C_cluster_55FA40::Find_55F170(int id)
 {
@@ -2567,9 +2544,7 @@ int C_cluster_55FA40::Find_55F170(int id)
     return -1;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F1B0)
 int C_cluster_55FA40::Find_55F1B0(int id)
 {
@@ -2584,10 +2559,8 @@ int C_cluster_55FA40::Find_55F1B0(int id)
     return -1;
 #endif
 }
-#pragma intrinsic(strcpy)
 
 #pragma intrinsic(memset)
-#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
@@ -2667,10 +2640,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
 }
 #pragma function(memset)
 #endif
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F5E0)
 int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
 {
@@ -2689,9 +2659,7 @@ int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
     return 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x55F700 — the smallest nonzero tile distance from (x, y) to a listed
 // (+0x338) class-0x2D object; -1 if none.
 MATCH_FUNC(0x55F700)
@@ -2716,9 +2684,7 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
     return -1;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F850)
 int C_cluster_55FA40::Near_55F850(int x, int y, int v)
 {
@@ -2742,9 +2708,7 @@ int C_cluster_55FA40::Near_55F850(int x, int y, int v)
     return 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F910)
 int C_cluster_55FA40::Get_55F910()
 {
@@ -2752,9 +2716,7 @@ int C_cluster_55FA40::Get_55F910()
         this->width_2ac = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 8);
     return this->width_2ac;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F940)
 int C_cluster_55FA40::Get_55F940()
 {
@@ -2762,9 +2724,7 @@ int C_cluster_55FA40::Get_55F940()
         this->height_2b0 = *(int*)((char*)*(int*)((char*)*(int*)((char*)*(int*)((char*)this->player_100 + 21112) + 140) + 52) + 12);
     return this->height_2b0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x55F970 — find the +0x2BC record whose id matches; -1 or no rows -> null.
 MATCH_FUNC(0x55F970)
 Rec55FA40* C_cluster_55FA40::Find_55F970(int id)
@@ -2778,9 +2738,7 @@ Rec55FA40* C_cluster_55FA40::Find_55F970(int id)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55F9B0)
 int C_cluster_55FA40::Add_55F9B0(void* obj)
 {
@@ -2795,9 +2753,7 @@ int C_cluster_55FA40::Add_55F9B0(void* obj)
     return 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x55FA40)
 int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x, unsigned char y,
                                  unsigned char z, char player, short hp, int a9, char a10,
@@ -2918,9 +2874,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
     return 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x55FF90 — take note of an object: (for a carried unit, its carrier) record
 // it in the id lists by type class, optionally forward it to allied AIs, and
 // add it to the record table.
@@ -2965,18 +2919,14 @@ int C_cluster_55FA40::NoteObject_55FF90(Obj55FA40* o, int flag)
         Add_55F9B0(p);
     return 1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x5603C0)
 int C_cluster_55FA40::M_5603C0(int id)
 {
     Obj55FA40* o = (Obj55FA40*)((C_vt61D5A8*)player_100)->Get_410F20(id);
     return NoteObject_55FF90(o, 0);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5603F0 — object-type class test: any of the three type sets.
 MATCH_FUNC(0x5603F0)
 int C_cluster_55FA40::IsType_5603F0(int type)
@@ -2985,9 +2935,7 @@ int C_cluster_55FA40::IsType_5603F0(int type)
         return 1;
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x560430)
 int C_cluster_55FA40::IsType_560430(int type)
 {
@@ -2998,9 +2946,7 @@ int C_cluster_55FA40::IsType_560430(int type)
         type == 0x2f || type == 0x32 || type == 0x33 || type == 0x35 || type == 0x36 || type == 0x37 ||
         type == 0x39 || type == 0x38 || type == 0x34 || type == 0x31 || type == 0x3b || type == 0xa;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x560520)
 int C_cluster_55FA40::IsType_560520(int type)
 {
@@ -3011,9 +2957,7 @@ int C_cluster_55FA40::IsType_560520(int type)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5605B0 — the object's type class (+0x16) is one of 3/27/39/49/52.
 MATCH_FUNC(0x5605B0)
 int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
@@ -3024,9 +2968,7 @@ int C_cluster_55FA40::M_5605B0(Obj55FA40* o)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x560620 — the object's type class (+0x16) is one of 0x15/2/0x14/0x16/0x35.
 MATCH_FUNC(0x560620)
 int C_cluster_55FA40::IsType_560620(Obj55FA40* o)
@@ -3036,36 +2978,28 @@ int C_cluster_55FA40::IsType_560620(Obj55FA40* o)
         return 1;
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x560660)
 int __stdcall sub_560660(int* p)
 {
     char* q = ((S5606*)p)->field_8;
     return *(unsigned short*)(q + 0x16) == 0x1B;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x560680)
 int __stdcall sub_560680(int* p)
 {
     char* q = ((S5606*)p)->field_8;
     return *(unsigned short*)(q + 0x16) == 0x27;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x5606A0)
 int __stdcall sub_5606A0(int* p)
 {
     char* q = ((S5606*)p)->field_8;
     return *(unsigned short*)(q + 0x16) == 4;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5606C0 — map a unit id to its negative upgrade-line class id (inverse of
 // 0x560BE0), -1 if none.
 MATCH_FUNC(0x5606C0)
@@ -3139,9 +3073,7 @@ int C_cluster_55FA40::Class_5606C0(int id)
 
     }
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // Unit-id upgrade map (id -> successor id, -1 if none). Called on the global
 // instance at 0x741F60.
 // logic-check 2026-12-17: immediates flags are false positives; original
@@ -3249,9 +3181,7 @@ int C_cluster_55FA40::Map_560E10(int id)
     }
     return -1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x5612F0)
 int C_cluster_55FA40::Upgrade_5612F0(int id)
 {
@@ -3261,9 +3191,7 @@ int C_cluster_55FA40::Upgrade_5612F0(int id)
             best = i;
     return best;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 2026-12-21 wave 6 (467 -> 423: st->state_10c, player_100->f0f0 and one st->cx_130 read through inline accessors at one site each; E5's accgreedy).
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
@@ -3676,9 +3604,7 @@ fail0:
     return res;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562520 — mark slot i of the +0xF20 table when its count is positive.
 MATCH_FUNC(0x562520)
 void C_cluster_55FA40::SetSlot_562520(int i)
@@ -3686,9 +3612,7 @@ void C_cluster_55FA40::SetSlot_562520(int i)
     if (slots_f20[i].count_4 >= 1)
         slots_f20[i].flag_0 = 1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x562550)
 int C_cluster_55FA40::M_562550(int i)
 {
@@ -3697,9 +3621,7 @@ int C_cluster_55FA40::M_562550(int i)
         return 0;
     return e->value_8;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562580 — percentage of slot i (100 when the slot is unset or empty).
 MATCH_FUNC(0x562580)
 int C_cluster_55FA40::Pct_562580(int i)
@@ -3709,9 +3631,7 @@ int C_cluster_55FA40::Pct_562580(int i)
         return s->pct_10;
     return 100;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5625B0 — sum_18 as a percentage of total_14 for slot i (0 when unset).
 MATCH_FUNC(0x5625B0)
 int C_cluster_55FA40::Ratio_5625B0(int i)
@@ -3721,9 +3641,7 @@ int C_cluster_55FA40::Ratio_5625B0(int i)
         return s->sum_18 * 100 / s->total_14;
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5625F0 — sum_18 + sum_1c of slot i (0 when unset).
 MATCH_FUNC(0x5625F0)
 int C_cluster_55FA40::Sum_5625F0(int i)
@@ -3733,9 +3651,7 @@ int C_cluster_55FA40::Sum_5625F0(int i)
         return s->sum_1c + s->sum_18;
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562620 — reset slot k and fill its path entries from a node list (the
 // nodes are freed as they are consumed).
 // WIP: logic/stores match; register allocation differs: the original keeps n in
@@ -3815,9 +3731,7 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
     s->pct_10 = 100 - (s->sum_1c + s->sum_18) * 100 / s->total_14;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x562790)
 void C_cluster_55FA40::Step_562790()
 {
@@ -3848,9 +3762,7 @@ void C_cluster_55FA40::Step_562790()
         cur_f1c = 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x5628D0 — first path entry of slot k with no last_10 but some last_14.
 MATCH_FUNC(0x5628D0)
 Entry55FA40* C_cluster_55FA40::Open_5628D0(int k)
@@ -3867,9 +3779,7 @@ Entry55FA40* C_cluster_55FA40::Open_5628D0(int k)
     }
     return 0;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562920 — pick the first usable path entry of slot k (f4 set, count_8 not
 // positive, long enough): its index and midpoint (nudged by half a tile for
 // even lengths); optionally take it. Returns a facing id, -1 if none, 0 if the
@@ -3927,9 +3837,7 @@ int C_cluster_55FA40::Pick_562920(int k, int* idx, float* x, float* y, int take)
     }
     return -1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562AD0 — take in an object: stamp its record with the owner, add the id
 // to +0x328 (and, when 0x5605B0 accepts it, to +0x338 with the 0x566E60
 // slot refresh for key unit types), then count it by unit type.
@@ -3964,9 +3872,7 @@ void C_cluster_55FA40::Add_562AD0(Obj55FA40* o)
     }
     counts_348[o->type_8->id_10]++;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562D50 — forget an object id: drop it from both id lists, stamp its record
 // with the owner, refresh the 0x566E60 slots for key unit classes and update
 // the per-class counts.
@@ -4001,9 +3907,7 @@ void C_cluster_55FA40::Remove_562D50(int id)
     if (M_5605B0(o) == 1)
         count_f00--;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x562EE0)
 int C_cluster_55FA40::Get_562EE0(int index)
 {
@@ -4011,18 +3915,14 @@ int C_cluster_55FA40::Get_562EE0(int index)
         return -1;
     return *(int*)((char*)this + 0x108 + index * 4);
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x562F00)
 void C_cluster_55FA40::Set_562F00(int index, int value)
 {
     if (index >= 0 && index < 0x28)
         *(int*)((char*)this + 0x108 + index * 4) = value;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // 0x562F20 — note a new object in the +0x2F0 list when it is of interest:
 // class 0x2A always; own types 0x2D/0x6D and type 0x9F, or unit classes
 // 7/8/0x20, when the matching AI setting (+0x40E4) is positive.
@@ -4092,9 +3992,7 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
     list_2f0.Add(o->id_4);
     return 1;
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 // W8: ralog: dx (prio 180) coalesces with the x byte held across _ftol and takes edi, so this
 // drops to ebx; the original keeps the bytes in ebx and dx in ecx. A shared byte local `c`
 // and an inline Sq() helper: no change. W9: shared `int t` for both bytes,
@@ -4147,10 +4045,7 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
     return 0;
 #endif
 }
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 2026-12-21 wave 6 (190 -> 137): the ally test's record read through the Recs_5633D0 accessor (B5's
 // accx5 this-member mode, third of three recs_2bc sites; the second too: 219).
 // 2026-12-21 wave 6 (234 -> 190): the border test re-reads width_2ac (`x > width_2ac - 5`) instead of
@@ -4683,11 +4578,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x564E20 — clamp a map point into [0,width) x [0,height); 1 if it moved.
 MATCH_FUNC(0x564E20)
 int C_cluster_55FA40::Clamp_564E20(int* pt)
@@ -4710,11 +4601,7 @@ int C_cluster_55FA40::Clamp_564E20(int* pt)
     }
     return r;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x564E80)
 int C_cluster_55FA40::Scale_564E80(int n)
 {
@@ -4722,11 +4609,7 @@ int C_cluster_55FA40::Scale_564E80(int n)
         return 2;
     return n * n;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x564EA0 — are a and b neighbours (mode 0: 4-connected, 1: 8-connected)?
 MATCH_FUNC(0x564EA0)
 int C_cluster_55FA40::Near_564EA0(int* a, int* b, int mode)
@@ -4743,11 +4626,7 @@ int C_cluster_55FA40::Near_564EA0(int* a, int* b, int mode)
     }
     return 1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x564EF0 — compass direction (0..7) from a to b.
 MATCH_FUNC(0x564EF0)
 int C_cluster_55FA40::Dir_564EF0(int* a, int* b)
@@ -4762,11 +4641,7 @@ int C_cluster_55FA40::Dir_564EF0(int* a, int* b)
         return dy < 0 ? 0 : 6;
     return dy < 0 ? 2 : 4;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x564F60 — map a unit class id to a small category index (default 5).
 MATCH_FUNC(0x564F60)
 int C_cluster_55FA40::Category_564F60(int cls)
@@ -4800,11 +4675,7 @@ int C_cluster_55FA40::Category_564F60(int cls)
         return 11;
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x565100 — set the kind of record (id, b5, b6) in the +0xF18 table: update
 // it in place, else take the first free (id -1) entry, else double the table.
 MATCH_FUNC(0x565100)
@@ -4850,11 +4721,7 @@ void C_cluster_55FA40::Set_565100(int id, char b5, char b6, char kind)
         recs_f18[found].kind_4 = kind;
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5652C0 — set the kind of record (id, b5, b6); kind 3 frees the entry.
 MATCH_FUNC(0x5652C0)
 void C_cluster_55FA40::Update_5652C0(int id, char b5, char b6, char kind)
@@ -4873,11 +4740,7 @@ void C_cluster_55FA40::Update_5652C0(int id, char b5, char b6, char kind)
         }
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x565350 — the first kind-0 record for id in the +0xF18 table, or 0.
 MATCH_FUNC(0x565350)
 Rec8_55FA40* C_cluster_55FA40::Find_565350(int id)
@@ -4887,11 +4750,7 @@ Rec8_55FA40* C_cluster_55FA40::Find_565350(int id)
             return &recs_f18[i];
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x565390 — is there a kind-2 record for (id, b5, b6) in the +0xF18 table?
 MATCH_FUNC(0x565390)
 int C_cluster_55FA40::Has_565390(int id, char b5, char b6)
@@ -4902,11 +4761,7 @@ int C_cluster_55FA40::Has_565390(int id, char b5, char b6)
             return 1;
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5653E0 — is there a kind-1 record for id within r tiles of (x, y)?
 MATCH_FUNC(0x5653E0)
 int C_cluster_55FA40::Within_5653E0(int id, unsigned char x, unsigned char y, int r)
@@ -4918,11 +4773,7 @@ int C_cluster_55FA40::Within_5653E0(int id, unsigned char x, unsigned char y, in
             return 1;
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x565470 — add a +0xF7C record for the single tile (x, y).
 MATCH_FUNC(0x565470)
 int C_cluster_55FA40::AddTile_565470(unsigned char b4, unsigned char x, unsigned char y,
@@ -4931,11 +4782,7 @@ int C_cluster_55FA40::AddTile_565470(unsigned char b4, unsigned char x, unsigned
 {
     return Add_5654B0(b4, x, y, x, y, player, kind, fc, fe, time, f14);
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5654B0 — count the record in the 4x4 map-sector grid at +0x1084 (own
 // kind or own player; the sector is computed from x0+x1 for both axes), then
 // store it in a free +0xF7C slot (or the one with the latest +0x10 time).
@@ -4990,11 +4837,7 @@ int C_cluster_55FA40::Add_5654B0(unsigned char b4, unsigned char x0, unsigned ch
     }
     return best;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x565670)
 void C_cluster_55FA40::Learn_565670(char* name)
 {
@@ -5048,21 +4891,13 @@ void C_cluster_55FA40::Learn_565670(char* name)
     sub_4BE860(fd);
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x565B70)
 void C_cluster_55FA40::SetInt_565B70(int v)
 {
     this->f80 = v;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x565B80)
 int C_cluster_55FA40::Target_565B80(int id, int* out)
 {
@@ -5110,11 +4945,7 @@ int C_cluster_55FA40::Target_565B80(int id, int* out)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x565D70 — count +0x2BC records of `player` (-1: any player 0x18 accepts)
 // within r tiles of (x, y).
 MATCH_FUNC(0x565D70)
@@ -5135,11 +4966,7 @@ int C_cluster_55FA40::CountNear_565D70(int player, int x, int y, int r)
     }
     return n;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // WIP: instruction stream matches modulo frame offsets (one rnd/P store pair
 // scheduled before `mov eax,[ecx]`); the original frame is 0x14 bigger: it puts
 // no local in a dead param home, ours puts zu/zt/tt/i/a in the x/y/id/unit/
@@ -5258,11 +5085,7 @@ fail:
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5662B0 — paint the footprints of `player`'s recorded objects into the
 // global byte grid 0x7519C8 (origin x0, y0); returns the grid maximum.
 MATCH_FUNC(0x5662B0)
@@ -5292,11 +5115,7 @@ int C_cluster_55FA40::Paint_5662B0(int player, int x0, int y0)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5663C0 — paint the kind-`kind` +0xF7C rectangles of this AI's player into
 // the global byte grid 0x7519A0 (origin x0, y0); returns the grid maximum.
 MATCH_FUNC(0x5663C0)
@@ -5315,11 +5134,7 @@ int C_cluster_55FA40::Paint_5663C0(int kind, int x0, int y0)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x566470 — append v to id array k (reallocating it one larger).
 MATCH_FUNC(0x566470)
 void C_cluster_55FA40::Append_566470(int k, int v)
@@ -5334,11 +5149,7 @@ void C_cluster_55FA40::Append_566470(int k, int v)
     lists_1144[k] = p;
     counts_1148[k]++;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x566500 — record a building of a tracked class (k: 0 other, 1 class 0xF,
 // 2 class 8, 3 class 0x20) in the +0x114C arrays (grown x2, from 100) with
 // its tile, the distance/id of the nearest usable drop site (0x566A50) and
@@ -5465,11 +5276,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 #endif
     return 1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x566A50)
 float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
 {
@@ -5520,11 +5327,7 @@ float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x566C80 — the nearest listed (+0x338) building in u's map zone whose class
 // suits u's +0x4C kind (0/15-17: 0x44, 1: 0x232, 2/3: 0x248; walls 0x6D always).
 MATCH_FUNC(0x566C80)
@@ -5571,11 +5374,7 @@ Obj55FA40* C_cluster_55FA40::Nearest_566C80(Obj55FA40* u)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x566E60 — per-class nearest-target refresh: reset the class k best/id
 // slots, walk the +0x114C record array (0x18 stride) for active entries with
 // an object whose self-class the nearest-building search can use, clamp the
@@ -5612,11 +5411,7 @@ void C_cluster_55FA40::RefreshNearest_566E60(int k)
     if (best_11bc[k] == 0x7fffffff)
         best_11bc[k] = -1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x566F80 — recompute the best (smallest f_e) unflagged record of class k.
 MATCH_FUNC(0x566F80)
 void C_cluster_55FA40::Best_566F80(int k)
@@ -5632,11 +5427,7 @@ void C_cluster_55FA40::Best_566F80(int k)
     if (best_11bc[k] == 0x7fffffff)
         best_11bc[k] = -1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x567020 — set b_c of record id in class k's array; 1 if found.
 MATCH_FUNC(0x567020)
 int C_cluster_55FA40::Mark_567020(int k, int id, char v)
@@ -5648,11 +5439,7 @@ int C_cluster_55FA40::Mark_567020(int k, int id, char v)
         }
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567070)
 void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out)
 {
@@ -5675,11 +5462,7 @@ void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out
     }
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
@@ -5724,11 +5507,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
     return 0;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5673D0 — class 3 or 2 when its best distance exceeds AI setting 0xA6/0xA5, else -1.
 MATCH_FUNC(0x5673D0)
 int C_cluster_55FA40::Pick_5673D0()
@@ -5739,11 +5518,7 @@ int C_cluster_55FA40::Pick_5673D0()
         return 2;
     return -1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567440)
 void C_cluster_55FA40::Scan_567440()
 {
@@ -5769,11 +5544,7 @@ void C_cluster_55FA40::Scan_567440()
         }
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x5675E0 — map the object's unit class (+0x16) to an AI group index.
 MATCH_FUNC(0x5675E0)
 int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
@@ -5799,11 +5570,7 @@ int C_cluster_55FA40::Group_5675E0(Obj55FA40* o)
         return 8;
     return -1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x5676C0)
 void C_cluster_55FA40::Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi)
 {
@@ -5821,33 +5588,21 @@ void C_cluster_55FA40::Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int*
         hi[1] = (int)o->y_3c + r - 1;
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567770)
 void C_cluster_55FA40::Set_567770(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
         *(unsigned char*)(this->a130c + index) = value;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567790)
 void C_cluster_55FA40::Set_567790(int index, unsigned char value)
 {
     if (index >= 0 && index < 9)
         *(unsigned char*)(this->a1315 + index) = value;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
 {
@@ -5883,11 +5638,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
     }
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567980)
 void C_cluster_55FA40::Add_567980(int id)
 {
@@ -5911,11 +5662,7 @@ void C_cluster_55FA40::Add_567980(int id)
     }
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x567A50)
 void C_cluster_55FA40::Rebuild_567A50(int player, unsigned int since)
@@ -5930,13 +5677,8 @@ void C_cluster_55FA40::Rebuild_567A50(int player, unsigned int since)
             Add_567980(recs_2bc[i].id_0);
     }
 }
-#pragma function(memset)
-#undef MAP_5633D0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
+#pragma function(memset)
 // 0x567AE0 — increment (inc != 0) or decrement a per-player table cell.
 MATCH_FUNC(0x567AE0)
 void C_cluster_55FA40::Bump_567AE0(int player, int col, char inc)
@@ -5948,11 +5690,7 @@ void C_cluster_55FA40::Bump_567AE0(int player, int col, char inc)
             table_1338[player - 1][col]--;
     }
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x567B50 — per-player table lookup (player 1..8, column 0..0x66), -1 if out of range.
 MATCH_FUNC(0x567B50)
 int C_cluster_55FA40::Get_567B50(int player, int col)
@@ -5961,52 +5699,32 @@ int C_cluster_55FA40::Get_567B50(int player, int col)
         return table_1338[player - 1][col];
     return -1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x567B90 — 0x567B50 with the column mapped from a unit class by 0x55A680.
 MATCH_FUNC(0x567B90)
 int C_cluster_55FA40::Get_567B90(int player, int cls)
 {
     return Get_567B50(player, sub_55A680(cls, -1));
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567BC0)
 int S567BC0::Get_567BC0(int index)
 {
     return *(int*)((char*)this + 0x1ff4 + index * 4);
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567BD0)
 int S567BD0::Get_567BD0(int index)
 {
     return *(int*)((char*)this + 0x2014 + index * 4);
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567BE0)
 int C_cluster_55FA40::Get_567BE0(int index)
 {
     return *(int*)((char*)this + 0x2034 + index * 4);
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567BF0)
 float C_cluster_55FA40::Explored_567BF0()
 {
@@ -6025,11 +5743,7 @@ float C_cluster_55FA40::Explored_567BF0()
     return 0.0f;
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x567C90 — raise the three "target in range" flags: any live, unclaimed
 // record object of list 0 (type class 7) / 2 / 3 within attr 0x57/0x56 of the
 // player's 0x6D unit (or any, when that unit is gone).
@@ -6094,11 +5808,7 @@ void C_cluster_55FA40::Check_567C90()
     }
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // The world getter returns a view with a typed map_34 and the body spells
 // `W_567EB0()->map_34->Width()` (a map getter put the chain in other regs).
 MATCH_FUNC(0x567EB0)
@@ -6119,11 +5829,7 @@ void C_cluster_55FA40::MarkZone_567EB0(int id)
     }
 #endif
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 MATCH_FUNC(0x567FC0)
 int List55FA40::Contains_567FC0(const int& v)
 {
@@ -6132,11 +5838,7 @@ int List55FA40::Contains_567FC0(const int& v)
             return 1;
     return 0;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)
 
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
-#pragma function(strcpy)
 // 0x568000 — List55FA40: append v unless present; 1 if added.
 MATCH_FUNC(0x568000)
 int List55FA40::AddUnique_568000(int v)
@@ -6149,5 +5851,3 @@ int List55FA40::AddUnique_568000(int v)
     count++;
     return 1;
 }
-#undef MAP_5633D0
-#pragma intrinsic(strcpy)

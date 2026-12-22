@@ -70,10 +70,9 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
-
+#pragma intrinsic(memset)
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
 // visible / explored bit masks.
-#pragma intrinsic(memset)
 MATCH_FUNC(0x5DD890)
 VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
 {
@@ -100,9 +99,8 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
     and_30 = ~or_2c;
     return this;
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 MATCH_FUNC(0x5DD960)
 VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
 {

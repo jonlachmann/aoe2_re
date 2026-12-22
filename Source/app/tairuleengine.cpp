@@ -48,7 +48,6 @@ struct E410570 {
     int code_188;                 // +0x188
 };
 
-
 // Name registration helpers: insert {kind, id} under `name` and report
 // whether the stored entry is the one just inserted.
 MATCH_FUNC(0x40EBA0)
@@ -203,9 +202,7 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
     return 0;
 #endif
 }
-#pragma function(memset)
 
-#pragma intrinsic(memset)
 #pragma function(memset)
 // Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
 MATCH_FUNC(0x40EF50)
@@ -255,7 +252,6 @@ int TAIRuleEngine::Load_40EF50(const char* name)
     return 0;
 #endif
 }
-#pragma function(memset)
 
 // 0x40F0C0 — id of `name` in the current context's table, else a new id
 // slot (0x40E1C0) registered there as a kind-4 entry; -1 when full.

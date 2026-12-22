@@ -1710,22 +1710,6 @@ class T436220Call { public: int M_436220(int a1, int a2); };
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
-#undef M52DD40
-#undef O52DD40
-#undef VO52DD40
-#undef M52E420
-
 MATCH_FUNC(0x527A10)
 void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 {
@@ -1768,12 +1752,6 @@ void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
     }
 }
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 MATCH_FUNC(0x52C190)
 void RGE_Static_Object::SetSleep_52C190(unsigned char v)
 {
@@ -1793,30 +1771,7 @@ void RGE_Static_Object::SetSleep_52C190(unsigned char v)
     goto_sleep_flag_4b = 1;
     sleep_flag_49 = v;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532CD0)
@@ -1830,37 +1785,7 @@ U_532CD0::U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 #pragma function(memset)
 #endif
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
-#pragma function(memset)
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532DE0)
@@ -1874,73 +1799,14 @@ U_532DE0::U_532DE0(int a1, int a2, int a3)
 }
 #pragma function(memset)
 #endif
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
-#pragma function(memset)
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x532EB0)
 U_532EB0::~U_532EB0()
 {
     M_537C90();
     sub_532F10((TRIBE_Building_Object*)this, -1.0f);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x532F10)
 void __cdecl sub_532F10(TRIBE_Building_Object* u, float f)
 {
@@ -1955,32 +1821,7 @@ void __cdecl sub_532F10(TRIBE_Building_Object* u, float f)
         break;
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 // Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
 // that is what gives the original's fresh `xor eax,eax` stores.
 MATCH_FUNC(0x532FB0)
@@ -2029,30 +1870,7 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     }
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x533170)
 int TRIBE_Building_Object::Load_533170(int fd, int a2)
@@ -2133,59 +1951,13 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     return 1;
 }
 #endif
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x533510)
 T545050* TRIBE_Building_Object::Make_533510()
 {
     return new T545050(this);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x533570)
 void TRIBE_Building_Object::Save_533570(int fd)
 {
@@ -2216,33 +1988,7 @@ void TRIBE_Building_Object::Save_533570(int fd)
     sub_4BEBD0(fd, &regenCarry_1A8, 4);
     sub_4BEBD0(fd, &field_194, 1);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 // WIP: same size/shape; VC6 hoists `mov edx,[esp+4]` before the 0x66 compare
 // and pushes that edx, while the original loads inside the branch and
 // reloads arg1 into eax. Tried float/int arg, int/float bit forms.
@@ -2253,34 +1999,7 @@ void TRIBE_Building_Object::M_5339E0(int a1, char a2)
         *(int*)&field_198 = *(volatile int*)&a1;
     ((T5339Call*)this)->SetHp_52A5A0(a1, a2);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x533A00)
 void TRIBE_Building_Object::AddHp_533A00(float a1, char a2)
 {
@@ -2290,34 +2009,7 @@ void TRIBE_Building_Object::AddHp_533A00(float a1, char a2)
     }
     ((T5339Call*)this)->AddHp_52A680(a1, a2);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x533A30)
 void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 {
@@ -2327,71 +2019,14 @@ void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
     }
     ((T5339Call*)this)->MulHp_52A710(a1, a2);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x533A60)
 void TRIBE_Building_Object::M_533A60(int a1)
 {
     this->M_537C90();
     ((RGE_Combat_Object*)this)->M_434BF0(a1);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x533A80)
 void TRIBE_Building_Object::SetType_533A80(M533A80* t)
 {
@@ -2407,36 +2042,7 @@ void TRIBE_Building_Object::SetType_533A80(M533A80* t)
         unit_ai_6c->SetStance_4174A0(0);
     ((B435DF0*)this)->SetType_435DF0(t);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x533B00)
 void TRIBE_Building_Object::SetState_533B00(unsigned char state)
 {
@@ -2531,35 +2137,7 @@ void TRIBE_Building_Object::SetState_533B00(unsigned char state)
 base:
     this->RGE_Static_Object::SetState_52AC50(state);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 // 0x533FC0 — vtable +0x358: units of master class 0x3A/1/0x2A skip the
 // +0x74 refresh; the others set the +0x1A4 flag and tail-jump to slot +0x74.
 MATCH_FUNC(0x533FC0)
@@ -2571,35 +2149,7 @@ void TRIBE_Building_Object::M_533FC0()
         this->ZeroHp_74();
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x533FF0)
 void TRIBE_Building_Object::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
@@ -2690,31 +2240,7 @@ void TRIBE_Building_Object::Damage_533FF0(int a1, int a2, float a3, Owner531120*
     }
 }
 #endif
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 MATCH_FUNC(0x534580)
 void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
 {
@@ -2751,28 +2277,7 @@ void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
         ((C_cluster_416ED0*)unit_ai_6c)->M_419700(owner_0C->map_8c->f10);
     this->M_407BF0(id_04, id_04, 0x20b, p->id_9c, 0, 0);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // 0x534700 — travel factor: 1.25 when the +0x368 slot accepts a1, else 0.75
 // when this's +0x40 is below a1's, else 1.0; doubled when the master is kind 3
 // and the +0x130 action list has code 0x85.
@@ -2788,28 +2293,7 @@ float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
         return v + v;
     return v;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // 0x534770 — spawn (vtable +0x334): units with a +0x198 batch size emit
 // up to that many (minus the +0x19C pending count) through 0x534C10, each at
 // a random offset in the master's +0x19C/+0x1A0 box; the first spawn of a
@@ -2863,28 +2347,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
         return Fire_435170(x, y, z, a4);
     return 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // 0x534940 — vtable +0x338: stance upkeep for a target command. Random
 // wander increments, posture timer, and a per-unit summon loop.
 // WIP: 736 vs 719 bytes. Decoded structure now correct: initial gate on master
@@ -2992,28 +2455,7 @@ gate:
 fail:
     return false;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 MATCH_FUNC(0x534C10)
 bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float fa, float fb, float dz, RGE_Static_Object* target)
 {
@@ -3061,28 +2503,7 @@ done:
         this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
     return true;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 MATCH_FUNC(0x534E10)
 char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6)
 {
@@ -3116,28 +2537,7 @@ char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, 
         a1->SetAttr_52B350(0.0f, 0, 1);
     return res;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // kind 4 and report the last one's +2 value as the out a, else the +0x120 byte;
 // the out b is the master's +0x15C word.
 // No `n > 0` guard (VC6 tests the bound in memory against i = 0) and a
@@ -3155,28 +2555,7 @@ void TRIBE_Building_Object::Attack_534FB0(short* a, short* b)
     }
     *b = ((Master627428*)master_08)->w_15c;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 // 0x535020 — vtable +0x35C: sibling of 534FB0 for kind 3; the out a starts at
 // -1 and falls back to the master's +0x120 byte when no record matched; the
 // out b is the master's +0x184 word.
@@ -3195,29 +2574,7 @@ void TRIBE_Building_Object::M_535020(short* a, short* b)
         *a = (short)((Master627428*)master_08)->b_120;
     *b = ((Master627428*)master_08)->w_184;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 // WIP: 37 diff lines, loop rotation only: the original reloads y0 in loop 1's
 // latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
 // Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
@@ -3303,22 +2660,7 @@ place:
     this->MoveTo_408200(0, fx, fy, world_z_40);
     hp_30 = 1.0f;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 // 0x5353E0 — can take more: 0x52AE20 passes and, for a class-9 resource
 // holder that is not type 0x50, carried + amount stays below the cap (+0x30).
 MATCH_FUNC(0x5353E0)
@@ -3340,18 +2682,7 @@ bool TRIBE_Building_Object::CanTakeMore_5353E0()
     }
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 // 0x535440 / 0x535480 — garrison into / out of +0x20: a type-0x50 holder
 // also gets the owner's visibility (vtable +0xF0 / +0xF4, kind 5).
 MATCH_FUNC(0x535440)
@@ -3361,18 +2692,7 @@ void TRIBE_Building_Object::Garrison_535440(TRIBE_Building_Object* o, int a2)
     if (inside_obj_20 == o && o->master_08->type_04 == 0x50)
         o->Explore_F0((RGE_Player*)(owner_0C), 0, 5, 0);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 MATCH_FUNC(0x535480)
 void TRIBE_Building_Object::Ungarrison_535480()
 {
@@ -3387,26 +2707,7 @@ void TRIBE_Building_Object::Ungarrison_535480()
     if (inside_obj_20 != g)
         field_180 = 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x5354D0)
 int TRIBE_Building_Object::Task_5354D0(int id, int a2)
 {
@@ -3430,30 +2731,7 @@ int TRIBE_Building_Object::Task_5354D0(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x535660)
 int TRIBE_Building_Object::Task_535660(int id, int a2)
 {
@@ -3477,30 +2755,7 @@ int TRIBE_Building_Object::Task_535660(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x5357F0)
 int TRIBE_Building_Object::Task_5357F0(int id, int a2)
 {
@@ -3524,30 +2779,7 @@ int TRIBE_Building_Object::Task_5357F0(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x535980)
 int TRIBE_Building_Object::Task_535980(int id, int a2)
 {
@@ -3575,30 +2807,7 @@ int TRIBE_Building_Object::Task_535980(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x535B50)
 int TRIBE_Building_Object::Task_535B50(int id, int a2)
 {
@@ -3622,30 +2831,7 @@ int TRIBE_Building_Object::Task_535B50(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
 MATCH_FUNC(0x535CE0)
 int TRIBE_Building_Object::Task_535CE0(int id, int a2)
 {
@@ -3669,19 +2855,7 @@ int TRIBE_Building_Object::Task_535CE0(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x535E70)
 bool __stdcall TRIBE_Building_Object::M_535E70(int id)
 {
@@ -3689,13 +2863,7 @@ bool __stdcall TRIBE_Building_Object::M_535E70(int id)
         return true;
     return false;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x535E90)
 char TRIBE_Building_Object::Check_535E90(int a2)
 {
@@ -3709,13 +2877,7 @@ char TRIBE_Building_Object::Check_535E90(int a2)
         result = 0;
     return result;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x535EC0)
 unsigned char TRIBE_Building_Object::IsOther_535EC0()
 {
@@ -3724,27 +2886,7 @@ unsigned char TRIBE_Building_Object::IsOther_535EC0()
         return 0;
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x535EE0)
 void TRIBE_Building_Object::MakeAI_535EE0()
@@ -3813,34 +2955,7 @@ void TRIBE_Building_Object::MakeAI_535EE0()
     }
 }
 #endif
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x5362A0)
 int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y, float x0, float y0,
                             float x1, float y1, Map531550* map, TRIBE_Building_Object* last,
@@ -3873,34 +2988,7 @@ int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y
     }
     return 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 // 0x536450 — line of sight from this to `from` when this is not higher:
 // step the segment in half-tile increments and, on each new tile, ask slot
 // +0x364 (0x5362A0) about that tile and, failing that, its two neighbours
@@ -3971,34 +3059,7 @@ int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
         count = 1;
     return count > 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x536730)
 char TRIBE_Building_Object::Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip,
                                TRIBE_Building_Object* target)
@@ -4081,35 +3142,7 @@ char TRIBE_Building_Object::Splash_536730(float x, float y, float z, int a4, TRI
     }
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x536B20)
 char TRIBE_Building_Object::Repair_536B20(float amount)
 {
@@ -4127,36 +3160,7 @@ char TRIBE_Building_Object::Repair_536B20(float amount)
     }
     return Heal_52B3A0(amount);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x536BE0)
 char TRIBE_Building_Object::Repair_536BE0(float amount, Own536B20* payer, int a3)
 {
@@ -4174,36 +3178,7 @@ char TRIBE_Building_Object::Repair_536BE0(float amount, Own536B20* payer, int a3
     }
     return Heal_52B3A0(amount);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x536CA0)
 int TRIBE_Building_Object::CanAffordRepair_536CA0()
 {
@@ -4212,35 +3187,7 @@ int TRIBE_Building_Object::CanAffordRepair_536CA0()
     hp = (hp - hp_30) / hp;
     return ((Own536CA0*)owner_0c)->CanAfford_59F7F0(m->f10, 0, hp * 0.5f, 0, 0, 0) != 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x536CE0)
 void TRIBE_Building_Object::Repair_536CE0(TRIBE_Building_Object* t)
 {
@@ -4297,34 +3244,7 @@ void TRIBE_Building_Object::Repair_536CE0(TRIBE_Building_Object* t)
         unit_ai_6c->Flush_416ED0();
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x536E80)
 void TRIBE_Building_Object::Work_536E80(TRIBE_Building_Object* t, unsigned char mode)
 {
@@ -4377,35 +3297,7 @@ void TRIBE_Building_Object::Work_536E80(TRIBE_Building_Object* t, unsigned char 
         unit_ai_6c->Flush_416ED0();
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x536FF0 — grouped id switch: 2->0, 1->1, 0x38->2, 3->3, 0->4, else -1.
 MATCH_FUNC(0x536FF0)
 int TRIBE_Building_Object::GroupId_536FF0(int a1)
@@ -4425,36 +3317,7 @@ int TRIBE_Building_Object::GroupId_536FF0(int a1)
         return -1;
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537090 — inverse of 0x536FF0: 0->2, 1->1, 2->0x38, 3->3, 4->0, else -1.
 MATCH_FUNC(0x537090)
 int TRIBE_Building_Object::GroupIdInv_537090(int a1)
@@ -4474,36 +3337,7 @@ int TRIBE_Building_Object::GroupIdInv_537090(int a1)
         return -1;
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x5370E0)
 void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
 {
@@ -4517,36 +3351,7 @@ void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
         }
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537150)
 void TRIBE_Building_Object::M_537150()
 {
@@ -4564,36 +3369,7 @@ void TRIBE_Building_Object::M_537150()
     if (v != facet_35)
         facet_35 = v;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x5371A0)
 float TRIBE_Building_Object::GatherRate_5371A0()
 {
@@ -4630,36 +3406,7 @@ float TRIBE_Building_Object::GatherRate_5371A0()
     }
     return r;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537290 / 0x5372E0 — for gatherer classes (0, 0x2C, 4, 0x24) and v > 0,
 // add / subtract this object's 0x5371A0 rate divided by v into *acc.
 MATCH_FUNC(0x537290)
@@ -4669,36 +3416,7 @@ void TRIBE_Building_Object::AddRate_537290(float* acc, float v)
     if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > 0.0)
         *acc += GatherRate_5371A0() / v;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x5372E0)
 void TRIBE_Building_Object::SubRate_5372E0(float* acc, float v)
 {
@@ -4706,35 +3424,7 @@ void TRIBE_Building_Object::SubRate_5372E0(float* acc, float v)
     if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > g_61C584)
         *acc -= GatherRate_5371A0() / v;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 // Matched with Scripts/permute (parenthesised 2, duplicated merged switch case bodies for cases 6/44/45/46/50).
 MATCH_FUNC(0x537330)
 int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
@@ -4809,35 +3499,7 @@ int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
 FAIL:
     return 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537510)
 void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
 {
@@ -4852,36 +3514,7 @@ void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
         sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537590)
 void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
 {
@@ -4896,36 +3529,7 @@ void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
     if (!objects_24 || !objects_24->count_4)
         *(int*)&field_198 = ((M533A80*)master_08)->rate_194;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
 // attached object of kind 0x46 through 0x5372E0 / 0x537290.
 MATCH_FUNC(0x537610)
@@ -4942,36 +3546,7 @@ void TRIBE_Building_Object::M_537610()
         }
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537690)
 void TRIBE_Building_Object::M_537690()
 {
@@ -4986,36 +3561,7 @@ void TRIBE_Building_Object::M_537690()
         }
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537710)
 void TRIBE_Building_Object::M_537710(int a1)
 {
@@ -5034,71 +3580,13 @@ void TRIBE_Building_Object::M_537710(int a1)
     facet_35 = t;
 #endif
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537770)
 bool TRIBE_Building_Object::M_537770()
 {
     return ((T537770Call*)acts_130)->HasActionType_4060B0(0x85);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537790 — range gate: id must match the master's +0x1B0; id 3 and a live
 // target then check sqrt(dx^2+dy^2) minus both masters' +0x34 radii against
 // g_61d23c (below -> fail).
@@ -5120,36 +3608,7 @@ bool TRIBE_Building_Object::M_537790(unsigned char id, void* a2)
     }
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x5377F0)
 char TRIBE_Building_Object::Guard_5377F0(void* target)
 {
@@ -5160,36 +3619,7 @@ char TRIBE_Building_Object::Guard_5377F0(void* target)
     }
     return 0;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537880)
 void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
 {
@@ -5254,36 +3684,7 @@ AFTER:
     }
     this->RGE_Action_Object::Order_408370(a1, a2, a3, a4, a5, a6);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
 void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
@@ -5291,36 +3692,7 @@ void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
     field_184 = 0;
     ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
 // else 0; cases 0x66/0x67 pass (b,c,0,0), 0x7b-0x7d pass c; default fails.
 MATCH_FUNC(0x537B60)
@@ -5353,36 +3725,7 @@ int TRIBE_Building_Object::M_537B60(short* a, short* b, short* c, int d, int e)
         return 0;
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537C50)
 int TRIBE_Building_Object::M_537C50()
 {
@@ -5395,36 +3738,7 @@ int TRIBE_Building_Object::M_537C50()
     field_195 = 1;
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537C90)
 void TRIBE_Building_Object::M_537C90()
 {
@@ -5440,36 +3754,7 @@ void TRIBE_Building_Object::M_537C90()
     }
 #endif
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x537CD0)
 void TRIBE_Building_Object::M_537CD0(int a1)
 {
@@ -5478,34 +3763,14 @@ void TRIBE_Building_Object::M_537CD0(int a1)
     if (n)
         ((T537CD0Acts*)acts_130)->Prepend_405F00((int)n);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x537D50)
 int TRIBE_Building_Object::Tick_537D50()
 {
     ++field_1A0;
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x537D70)
 int TRIBE_Building_Object::Pop_537D70()
 {
@@ -5514,13 +3779,7 @@ int TRIBE_Building_Object::Pop_537D70()
     --field_1A0;
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
 MATCH_FUNC(0x537D90)
 float TRIBE_Building_Object::M_537D90()
 {
@@ -5528,16 +3787,7 @@ float TRIBE_Building_Object::M_537D90()
         return g_61C584;
     return Sub_48E2D0();
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 // 0x537DB0 — class-0x2A returns; class-0x3A returns only when the +0x44
 // value is above g_61C584; otherwise tail-jumps to 0x52A9E0.
 MATCH_FUNC(0x537DB0)
@@ -5550,29 +3800,7 @@ void TRIBE_Building_Object::ZeroHp_537DB0()
         return;
     ZeroHp_52A9E0();
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
 MATCH_FUNC(0x537DE0)
 int TRIBE_Building_Object::Task_537DE0(int id, int a2)
 {
@@ -5596,35 +3824,7 @@ int TRIBE_Building_Object::Task_537DE0(int id, int a2)
     this->SetAction_408850(task);
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 // 0x537F70 — vtable +0x324 (override of 0x408C40): for kinds 122/132/135/136 set
 // the AI pair 0x277/0x2DB, for kind 149 0x278/0x2DC, otherwise relay to the
 // base 408C40; then two identical 416DA0 position sets, both CopyE4 vectors
@@ -5670,36 +3870,7 @@ void TRIBE_Building_Object::NotifyAI_537F70(int kind, RGE_Action_Object* target,
     }
     self->unit_ai_6c->Flush_416ED0();
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x538150)
 char TRIBE_Building_Object::Alert_538150(unsigned char prio)
 {
@@ -5722,36 +3893,7 @@ char TRIBE_Building_Object::Alert_538150(unsigned char prio)
     field_190 = t->field_3c;
     return 1;
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x538200)
 void TRIBE_Building_Object::Resume_538200()
 {
@@ -5771,36 +3913,7 @@ void TRIBE_Building_Object::Resume_538200()
         }
     }
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x5382B0)
 int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
 {
@@ -5839,36 +3952,7 @@ int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
     }
     return ((RGE_Combat_Object*)this)->M_435EB0(id, a2);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x538470)
 int TRIBE_Building_Object::M_538470(int a1, int a2)
 {
@@ -5886,36 +3970,7 @@ int TRIBE_Building_Object::M_538470(int a1, int a2)
     }
     return ((T436220Call*)this)->M_436220(a1, a2);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT
 
-#define VO531120(n) virtual void vo_##n();
-#define VS531120(n) virtual void vs_##n();
-#define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
-#define VS627428(n) virtual void vs_##n();
-#define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
-    VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
-#ifndef MATCHED_NATIVE
-#define VF52F(n) virtual void vf_##n();
-#endif
-#ifndef MATCHED_NATIVE
-#define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-#endif
-#define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
-#define VP5350A0(n) virtual void vp_##n();
-#ifndef MATCHED_NATIVE
-#define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-#endif
-#define V_AT(n) virtual void va_##n();
 MATCH_FUNC(0x538560)
 int TRIBE_Building_Object::AttackPoint_538560(float a1, float a2, float a3, float a4, int a5, int a6)
 {
@@ -5933,14 +3988,3 @@ int TRIBE_Building_Object::AttackPoint_538560(float a1, float a2, float a3, floa
     }
     return ((RGE_Combat_Object*)this)->AttackPoint_436370(a1, a2, a3, a4, a5, a6);
 }
-#undef VO531120
-#undef VS531120
-#undef V16_531120
-#undef VS627428
-#undef VS10_627428
-#undef VF52F
-#undef VF52F16
-#undef IS_SET_52F8A0
-#undef VP5350A0
-#undef AI535EE0
-#undef V_AT

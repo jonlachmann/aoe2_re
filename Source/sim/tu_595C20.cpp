@@ -87,8 +87,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
 struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
 
-#undef V4F
-
 MATCH_FUNC(0x595C20)
 C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
 {

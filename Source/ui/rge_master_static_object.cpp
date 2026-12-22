@@ -1796,10 +1796,10 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     return result;
 }
 
-#if ((defined(MATCHED_NATIVE)))
+#if (((defined(MATCHED_NATIVE))))
 #define FreeLibrary_61C1A0 g_61c1a0
 #endif
-#if (!(defined(MATCHED_NATIVE)))
+#if ((!(defined(MATCHED_NATIVE))))
 #define FreeLibrary_61C1A0 FreeLibrary
 #endif
 MATCH_FUNC(0x47B620)

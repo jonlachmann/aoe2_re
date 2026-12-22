@@ -460,9 +460,6 @@ public:
     }
 };
 
-#define FIELD(T, off) (*(T*)((char*)this + (off)))
-#define player_f0 (*(TPlayer6299**)((char*)this + 0xf0))
-
 // WIP: all but the tribute/alliance loop match; there the original keeps i in
 // ebp from `i = 1` (ours stages 1 via eax and reloads [esp+14] at the loop top,
 // +8 bytes) and swaps eax/ecx/edx in the 7-call and loop tails. Loop forms,
@@ -472,6 +469,8 @@ public:
 // accessor (scripted lever 2; only this one of the 12 player_f0->id_9c sites helps, the two code-6 sites
 // and the f216 compare stay plain). Left: the tribute loop's i in ebp from `i = 1` (RA-SPILL above).
 static inline int Id_56B130(TPlayer6299* p) { return p->id_9c; }
+#define FIELD(T, off) (*(T*)((char*)this + (off)))
+#define player_f0 (*(TPlayer6299**)((char*)this + 0xf0))
 WIP_FUNC(0x56B130)
 int TribeMainDecisionAIModule::Update_56B130(int arg)
 {
@@ -620,8 +619,6 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
     return 1;
 #endif
 }
-#undef player_f0
-#undef FIELD
 
 // 0x56B990 — vtable slot +0x3C: save the base, every member subsystem (slot
 // +0x3C; the +0x1658 one directly, 0x55D920), the +0x5284 settings and the
@@ -634,6 +631,8 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38();
     virtual void V3C(int fd);     // +0x3C
 };
+#undef FIELD
+#undef player_f0
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 class T55D920 { public: void Save_55D920(int fd); };
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);

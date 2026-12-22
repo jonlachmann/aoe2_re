@@ -22,8 +22,8 @@ C_cluster_469D80* C_cluster_469D80::Init_469C60()
     memset(type_counts_f0, 0, sizeof(type_counts_f0));
     return this;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x469CB0 — free the id array and zero the counters.
 MATCH_FUNC(0x469CB0)
 void C_cluster_469D80::Clear_469CB0()
@@ -208,7 +208,7 @@ int C_cluster_469D80::Grow_46A100(int n)
 extern int g_66CDA0[50];
 extern int g_66CE68[50];
 #include "ui/C_vt621200.hpp"   // folded: T46A190Proto
-#pragma intrinsic(memset, memcpy)
+#pragma intrinsic(memset)
 MATCH_FUNC(0x46A190)
 void C_cluster_469D80::CountTypes_46A190()
 {
@@ -237,4 +237,3 @@ void C_cluster_469D80::CountTypes_46A190()
     memcpy(type_counts_f0, g_66CE68, sizeof(type_counts_f0));
     type_count_24 = n;
 }
-#pragma function(memset, memcpy)

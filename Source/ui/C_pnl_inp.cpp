@@ -91,11 +91,6 @@ extern int g_73F35C;
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
 
-#undef I32
-
-#undef I32
-#pragma function(memset)
-
 // 0x4BD5F0 — tear down the +0xF8 indexed node chain: free each node's +0x00
 // and +0x04 pointers, unlink and free the +0x0C chain through +0x08, then
 // release the node itself and continue through +0x24; finally clear +0xF8 and

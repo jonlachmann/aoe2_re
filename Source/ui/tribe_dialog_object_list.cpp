@@ -66,7 +66,6 @@ struct T4BDC00List {
 
 #endif
 
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BD970)
 TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
@@ -120,11 +119,7 @@ int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a
 }
 #pragma function(strlen, strcpy)
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDB20)
 void TRIBE_Dialog_Object_List::Destroy_4BDB20()
@@ -144,11 +139,7 @@ void TRIBE_Dialog_Object_List::Destroy_4BDB20()
     ((T44BA10*)this)->Other_44BA10();
 }
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 MATCH_FUNC(0x4BDBB0)
 short TRIBE_Dialog_Object_List::Sel_4BDBB0()
 {
@@ -157,11 +148,7 @@ short TRIBE_Dialog_Object_List::Sel_4BDBB0()
         return s;
     return *(short*)(records_824 + s * 0x66 + 0x64);
 }
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDBE0)
 int TRIBE_Dialog_Object_List::Load_4BDBE0()
@@ -174,11 +161,7 @@ int TRIBE_Dialog_Object_List::Load_4BDBE0()
     return 0;
 }
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4BDC00)
@@ -217,11 +200,7 @@ int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
 }
 #pragma function(strcpy)
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDDB0)
 int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
@@ -232,11 +211,7 @@ int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
     return r == 3;
 }
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDDE0)
 void TRIBE_Dialog_Object_List::Sort_4BDDE0()
@@ -244,11 +219,7 @@ void TRIBE_Dialog_Object_List::Sort_4BDDE0()
     qsort_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
 }
 #endif
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#pragma function(strcpy)
-#pragma function(strlen)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDE00)
 void TRIBE_Dialog_Object_List::FindCurrent_4BDE00()
@@ -268,9 +239,9 @@ void TRIBE_Dialog_Object_List::FindCurrent_4BDE00()
         current_822 = 0;
 }
 #endif
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
 // 0x4BDE70 — switch on the +0x81C mode: case 1 reads the short at +0x424 of
 // the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
 // not an if: the switch form is what picks eax for the global pointer.)

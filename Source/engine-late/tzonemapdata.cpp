@@ -4,7 +4,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_zonemap.hpp"
 
-
 // The ctor (0x5EB500) and dtor (0x5EB690) are defined through one-function
 // alias classes so match.py finds each by its own address suffix.
 class TZoneMap_5EB500 : public TZoneMapData {
@@ -171,8 +170,8 @@ bool TZoneMapData::Refresh_5EB770()
     zone_count_51c = zone;
     return true;
 }
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x5EB8B0 — +0x520[a][b] (n x n bytes, n = +0x51C zone count), 0 when a or
 // b is past the count.
 MATCH_FUNC(0x5EB8B0)
@@ -183,6 +182,7 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
     return links_520[zone_count_51c * a + b];
 }
 
+#pragma intrinsic(memset)
 // 0x5EB8F0 — build the n x n zone tables: +0x520[a][b] = 1 when a tile of
 // zone a touches (8-neighbour, self included) a tile of zone b; +0x524 starts
 // at 0xFF and gets the via zone (0x5EBD00) for every unlinked pair. Both
@@ -194,7 +194,6 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
 // is emitted as (y+1)-2 in the original. Needs a source shape that yields
 // those IVs (try permute.py / helper inline).
 // logic-check 2026-12-16: imms -2/+4/+0x10 = codegen: add edx,-2 (ours lea [edx-2]), `add edi,4` is the y*4 row IV, 0x10 the frame size (ours 8); 9 link stores both sides
-#pragma intrinsic(memset)
 // 2026-12-21 (wave 5, 301 -> 279): the x loop's width read through a slot pointer to map_518
 // (slotcombo.py: subsets of the map_518 reads; the bound is then reloaded through the pointer per
 // row like the original's `mov eax,[esi+0x518]; mov eax,[eax+8]`).
@@ -237,8 +236,8 @@ void TZoneMapData::Compute_5EB8F0()
             if (!Get_5EB8B0(a, b))
                 SetVia_5EBD00(a, b);
 }
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x5EBD00 — store in +0x524[a][b] the first i linked to both a and b
 // (0x5EB8B0); nothing when there is none or a/b is out of range.
 MATCH_FUNC(0x5EBD00)

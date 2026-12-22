@@ -109,8 +109,6 @@ public:
 #endif
 static inline int W_550C70(T6296A0List* p) { return p->f308; }
 
-#undef V550C70
-
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x550900)
 C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
@@ -213,9 +211,6 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
 #endif
 }
 
-#ifndef MATCHED_NATIVE
-#define V550C70(n) virtual void v550c70_##n();
-#endif
 // 2026-12-21 wave 6 (66 -> 4): the inner bounds test reads f308 through an inline accessor (B5's accx5
 // this-member mode, second of two sites; f30c too: 66). Left: two frame slots swapped ([esp+0x24]/[0x30]).
 WIP_FUNC(0x550C70)
@@ -324,11 +319,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
     return 0;
 #endif
 }
-#undef V550C70
 
-#ifndef MATCHED_NATIVE
-#define V550C70(n) virtual void v550c70_##n();
-#endif
 // 0x551330 — create a node for `a` over the area (+0x2FC, +0x300) and append
 // it to the +0x178 list; +0x310 = 5 when the info object refused.
 MATCH_FUNC(0x551330)
@@ -350,11 +341,7 @@ T551330Node* T6296A0List::AddNode_551330(int a)
 #endif
     return 0;
 }
-#undef V550C70
 
-#ifndef MATCHED_NATIVE
-#define V550C70(n) virtual void v550c70_##n();
-#endif
 // 0x5513B0 — a unit was placed: notify the first node of its type at its
 // tile (0x40B660) and record the placement in the AI info (0x565100).
 MATCH_FUNC(0x5513B0)
@@ -370,11 +357,7 @@ void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
     ((T5502B0Info*)ai_314->info_1658)->M_565100(u->type_8->id_10, (int)u->x_38, (int)u->y_3c, 1);
 #endif
 }
-#undef V550C70
 
-#ifndef MATCHED_NATIVE
-#define V550C70(n) virtual void v550c70_##n();
-#endif
 // 0x551450 — the node with the lower 0x40B640 value (b on a tie).
 MATCH_FUNC(0x551450)
 T5502B0Node* T6296A0List::Lower_551450(T5502B0Node* a, T5502B0Node* b)
@@ -383,4 +366,3 @@ T5502B0Node* T6296A0List::Lower_551450(T5502B0Node* a, T5502B0Node* b)
         return b;
     return a;
 }
-#undef V550C70

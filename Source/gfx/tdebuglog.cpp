@@ -43,8 +43,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int g_6514FC;
 extern int g_6514E4;
 
-#pragma intrinsic(strcpy)
-
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and
 // the +0xC68/+0xBE8/+0xCE8 tail fields, then drives the matched 0x440D00/
@@ -261,8 +259,6 @@ void TDebugLog::Open_440D40(char* a1, int a2)
         opened_1c = 0;
     }
 }
-#pragma function(strcpy)
-#pragma intrinsic(strcpy)
 
 #pragma function(strcpy)
 // 0x440F00 — teardown body: only with +0x0C set, log the probe path, run the
@@ -286,12 +282,9 @@ void TDebugLog::Close_440F00()
         opened_1c = 0;
     }
 }
-#pragma intrinsic(strcpy)
 
-#pragma function(strcpy)
 MATCH_FUNC(0x440F70)
 extern "C" int* __stdcall sub_440F70(int flag)
 {
     return flag ? &g_6514FC : &g_6514E4;
 }
-#pragma intrinsic(strcpy)

@@ -1201,17 +1201,7 @@ public:
 // body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
 #include "ui/C_vt622F54.hpp"
 
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef CNT_4E1060
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 #pragma function(memset)
-#pragma intrinsic(strcpy)
-
 // 0x4B28B0 — validate the requested row against the +0x100 owner's chain, then
 // (when the +0xF8 child exists) dispatch owner slot +0x11C with the +0x104 row
 // word and hand the pointer plus 0 to the child's +0xFC slot.
@@ -1229,12 +1219,6 @@ int SGPnl::M_4B28B0(int a)
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21: the first-region diff is the f_11a8 block (the f_1134 block already matches: the
@@ -1995,16 +1979,7 @@ fail:
 }
 #pragma function(memset)
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4D9AF0)
 TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
 {
@@ -2013,15 +1988,7 @@ TRIBE_Screen_Game* TRIBE_Screen_Game::D_4D9AF0(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D9B10)
 C_scr_game_4D9B10::~C_scr_game_4D9B10()
@@ -2115,15 +2082,7 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
     if (map_1068) { delete map_1068; map_1068 = 0; }
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DA260 — re-apply the command buttons' help strings (after a language or
 // mode change): help-mode and +0x1C8C toggles pick the alternative texts.
 MATCH_FUNC(0x4DA260)
@@ -2149,29 +2108,13 @@ void TRIBE_Screen_Game::RefreshHelp_4DA260()
     else
         SetButton_4DFDB0(btn_1074[28], 0, 0xa6, 0, g_game_6645c4->GetStringStatic_020(0x1020), 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4DA4A0)
 void TRIBE_Screen_Game::Hook_4DA4A0(int a1)
 {
     this->Hook_4A08C0(a1);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4DA4B0)
 void TRIBE_Screen_Game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
 {
@@ -2195,15 +2138,7 @@ void TRIBE_Screen_Game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
             cur->Redraw_20(arg);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DA590 - show/hide the eight unit-command buttons +0x10C0/+0x10CC..+0x10DC,
 // +0x10BC and +0x10E4 (panel slot 8, +0x20).
 MATCH_FUNC(0x4DA590)
@@ -2218,15 +2153,7 @@ void TRIBE_Screen_Game::ShowGroup_4DA590(int v)
     btn_1074[18]->SetRedraw_20(v);
     btn_1074[28]->SetRedraw_20(v);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DA600 - game-screen resize (slot +0x50): base resize 0x4A11F0, then (with
 // the view present) lay every panel out for 1280/1024/800 wide screens. The
 // hidden panels are shown for the layout pass and their active flags restored
@@ -2457,15 +2384,7 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
 #endif
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DB5A0 - game-screen draw: on a pending redraw (+0x38) re-flag the
 // children (all of them only when a full redraw is due: +0x38 == 2, the view
 // has 0x40B630 set, or the quick-message / help dialog has focus), then draw
@@ -2514,15 +2433,7 @@ int TRIBE_Screen_Game::Draw_4DB5A0()
     return 0;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DB730 - game-screen slot 19 (+0x4C) idle update: run the app's 0x421EC0
 // hook when app+0x200 is clear, terrain music + tooltip in game modes 4/6,
 // 0x4E6430 when +0x17B8 is set, the button flash, then the panel-base tick.
@@ -2544,15 +2455,7 @@ int TRIBE_Screen_Game::Update_4DB730()
     return 0;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4DB790)
 void TRIBE_Screen_Game::ShowPause_4DB790(int show, char* who)
 {
@@ -2581,15 +2484,7 @@ void TRIBE_Screen_Game::ShowPause_4DB790(int show, char* who)
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4DB890)
 void TRIBE_Screen_Game::Tick_4DB890()
 {
@@ -2785,15 +2680,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
         g_game_6645c4->M_41F8A0();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DC1E0 - game-screen input hook in front of the shared dispatcher
 // 0x4A0CD0: F10 (WM_SYSKEYDOWN) opens the menu, Pause key-up (no modifiers)
 // toggles pause, and the first WM_CLOSE in-game opens the close-program
@@ -2828,15 +2715,7 @@ int TRIBE_Screen_Game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, i
     return 0;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DC330 — slot +0x48 input hook: a right click (kind 3) becomes the 0xFD
 // hotkey (key handler, then a WM_KEYUP 0xFD through the dispatcher).
 MATCH_FUNC(0x4DC330)
@@ -2850,30 +2729,14 @@ int TRIBE_Screen_Game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
     }
     return M_4A3370(a1, a2, a3, a4, a5);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DC3A0 — slot +0x78 mouse up: the panel base handler.
 MATCH_FUNC(0x4DC3A0)
 int TRIBE_Screen_Game::MouseUp_4DC3A0(int button, int x, int y, int ctrl, int shift)
 {
     return this->MouseUp_4A19E0(button, x, y, ctrl, shift);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 // 0x4DC3D0 — slot +0x80 wheel: up / down become the 0xFC / 0xFB hotkeys.
 MATCH_FUNC(0x4DC3D0)
 int TRIBE_Screen_Game::Wheel_4DC3D0(int a1, int a2, int a3)
@@ -2892,16 +2755,7 @@ int TRIBE_Screen_Game::Wheel_4DC3D0(int a1, int a2, int a3)
     }
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DC440)
 int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
@@ -2995,31 +2849,13 @@ int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     return 0;
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
 MATCH_FUNC(0x4DC7B0)
 void TRIBE_Screen_Game::M_4DC7B0(int a1, int a2)
 {
     ((T4364F0*)this)->Other_4364F0(a1, a2);
 }
-#undef APP4D70
-#undef PLAYER4D70
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DC7D0 — show the chat line (+0x11A8) with text 0x2329 and redraw.
 MATCH_FUNC(0x4DC7D0)
 void TRIBE_Screen_Game::ShowChat_4DC7D0()
@@ -3032,17 +2868,7 @@ void TRIBE_Screen_Game::ShowChat_4DC7D0()
     }
     view_1064->V_20(1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DC820 — hide the chat line and redraw.
 MATCH_FUNC(0x4DC820)
 void TRIBE_Screen_Game::HideChat_4DC820()
@@ -3054,17 +2880,7 @@ void TRIBE_Screen_Game::HideChat_4DC820()
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DC860)
 void TRIBE_Screen_Game::AddChat_4DC860(int idx)
@@ -3119,34 +2935,14 @@ void TRIBE_Screen_Game::AddChat_4DC860(int idx)
         chat_shown_171c = chat_n_119c - 1;
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // (0x4DCB10, the sound helper declared above)
 MATCH_FUNC(0x4DCB10)
 void TRIBE_Screen_Game::Sound_4DCB10(char* a1, int a2)
 {
     g_chat_log_664524->AddLine_422A80(0, a1, -1, a2);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DCB30 — show `text` in message line idx (0..2), timed for `secs`
 // seconds when positive; an empty text clears the line.
 MATCH_FUNC(0x4DCB30)
@@ -3164,17 +2960,7 @@ void TRIBE_Screen_Game::SetMessage_4DCB30(char* text, int a2, int secs, int idx)
     else
         pnl_11f4[idx]->Hide_4B70F0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DCBD0 — clear message line idx (0..2).
 MATCH_FUNC(0x4DCBD0)
 void TRIBE_Screen_Game::ClearMessage_4DCBD0(int idx)
@@ -3182,17 +2968,7 @@ void TRIBE_Screen_Game::ClearMessage_4DCBD0(int idx)
     if (idx >= 0 && idx <= 2)
         pnl_11f4[idx]->Hide_4B70F0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4DCBF0)
 int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
 {
@@ -3396,17 +3172,7 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
     return 0;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -3610,17 +3376,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
     return 0;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
 {
@@ -3842,17 +3598,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF1A0 — mode change (a = old, b = new): reset the tooltip state, clear
 // through 0x4E8560 when b is 0, forward to the +0x11A0 overlay; with the
 // command buttons built, drop a pending 3/4 sub-mode when leaving modes 7 or
@@ -3875,17 +3621,7 @@ void TRIBE_Screen_Game::SetMode_4DF1A0(int a, int b)
             FreeButtons_4E8020();
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4DF230)
 void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
 {
@@ -3980,17 +3716,7 @@ void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // wave 6 2026-12-21: no change (3) from a `int* pp = &player_1214` / `SGSelObj**` slot pointer, an
 // `int sel` copy, inline Own()/Sel() helpers taking o, `if (player_1214) { o = ..; if (..) {..; return;} }`
 // with the else tail after it, `o != 0`, swapped compares and zero-test spellings (swapcmp/zsweep).
@@ -4031,17 +3757,7 @@ void TRIBE_Screen_Game::TrackSelected_4DF6B0()
         M_4E8180();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF830 — cache the current player's attribute +0x18 (the age, as int) in
 // +0x1708 and set the +0x11A4 label to string 0x1069 + age (0..3).
 MATCH_FUNC(0x4DF830)
@@ -4066,17 +3782,7 @@ void TRIBE_Screen_Game::CacheAge_4DF830()
     pnl_11a4->V_20(1);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF8F0 — set the +0x11AC text panel unless it already shows `text`.
 MATCH_FUNC(0x4DF8F0)
 void TRIBE_Screen_Game::SetChatText_4DF8F0(int a1, char* text)
@@ -4085,34 +3791,14 @@ void TRIBE_Screen_Game::SetChatText_4DF8F0(int a1, char* text)
     if (!cur || strcmp(cur, text))
         pnl_11ac->V_FC(text, 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF960 — set the +0x1164 status panel text (no timer).
 MATCH_FUNC(0x4DF960)
 void TRIBE_Screen_Game::SetStatusText_4DF960(int a1, char* a2, int a3, int a4)
 {
     pnl_1164->M_4B6C60(a1, a2, a3, a4, 0, 0, 0, -1, 0, -1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF990 — clear the word at +0x1232 and forward to 0x4E8180.
 MATCH_FUNC(0x4DF990)
 void TRIBE_Screen_Game::M_4DF990()
@@ -4120,17 +3806,7 @@ void TRIBE_Screen_Game::M_4DF990()
     f_1232 = 0;
     M_4E8180();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DF9A0 — reset the 15 command buttons: free the slot (+0x3F4), enable,
 // clear the picture/name, background shape = +0x1040, state 0.
 MATCH_FUNC(0x4DF9A0)
@@ -4149,17 +3825,7 @@ void TRIBE_Screen_Game::ResetButtons_4DF9A0()
         ((SGPnl*)btn_1074[i])->V_F4(0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DFA20 — show the used command buttons; hide the free ones and clear
 // their notify ids and help ids.
 MATCH_FUNC(0x4DFA20)
@@ -4177,17 +3843,7 @@ void TRIBE_Screen_Game::ShowButtons_4DFA20()
             ((SGPnl*)btn_1074[i])->V_14(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4DFA70)
 char* TRIBE_Screen_Game::M_4DFA70(char* out, void* rec, int type, int id)
@@ -4239,17 +3895,7 @@ char* TRIBE_Screen_Game::M_4DFA70(char* out, void* rec, int type, int id)
     return out;
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DFC90 — index of a 1-based slot value within its 14-entry bank.
 MATCH_FUNC(0x4DFC90)
 short TRIBE_Screen_Game::SlotIndex_4DFC90(unsigned char c)
@@ -4260,22 +3906,11 @@ short TRIBE_Screen_Game::SlotIndex_4DFC90(unsigned char c)
         return c - 15;
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DFCC0 - type/name text for a command id: with the +0x10A4 table loaded,
 // map the id (type 0x12 -> 0x53B3D0, 0x13 -> 0x53A960, else 0x53AE30(type));
 // split off the 0x40000000/0x20000000/0x10000000 flags, copy the 0x5BCAD0
 // name into out and return the mapped id (flags included).
-#pragma intrinsic(strcpy)
 MATCH_FUNC(0x4DFCC0)
 int TRIBE_Screen_Game::TypeName_4DFCC0(int id, int type, char* out)
 {
@@ -4326,18 +3961,7 @@ int TRIBE_Screen_Game::TypeName_4DFCC0(int id, int type, char* out)
     return id;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#pragma intrinsic(strcpy)
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4DFDB0)
 int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id)
 {
@@ -4384,17 +4008,7 @@ int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int typ
 #endif
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4DFF50 — (re)configure command button idx: reset its state, apply the
 // +0x3F8/+0x2C8 value, and when type / id / frame changed rebuild it (shape
 // set by type range, SetButton_4DFDB0 text, frames, colour, help, redraw).
@@ -4441,17 +4055,7 @@ short TRIBE_Screen_Game::Button_4DFF50(int a1, short idx, int frame, int type, i
     }
     return idx;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E00D0)
 void TRIBE_Screen_Game::ResetTooltip_4E00D0()
 {
@@ -4463,17 +4067,7 @@ void TRIBE_Screen_Game::ResetTooltip_4E00D0()
     g_6542c8 = -1;
     g_6542cc = -1;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E0110 — fill the ten +0x113C score rows: mode 2 shows row kind 3 only;
 // mode 0 walks the players (1..count) adding a kind-4 row for each player
 // with a 0x422290 bound, a kind-5 / kind-6 row when the +0x1670 / +0x166C
@@ -4540,17 +4134,7 @@ void TRIBE_Screen_Game::FillScores_4E0110()
     while (count < 10)
         pnl_113c[count++]->SetPlayer_5AC660(0, 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E0330)
 int __cdecl Compare_4E0330(const void* a, const void* b)
 {
@@ -4568,17 +4152,7 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
     if (pb->f4 < pa->f4) return -1;
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // WIP (full logic; frame and size close: 1680 vs 1669 B): register/slot
 // allocation differs throughout. The original splits `this` (ebx in the
 // first loop, reloaded from [esp+0x14] mid row loop, ebx then = lag frame),
@@ -4766,17 +4340,7 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
             rows_11b0[i]->V_14(1);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E0A40)
 void TRIBE_Screen_Game::M_4E0A40()
 {
@@ -4887,17 +4451,7 @@ void TRIBE_Screen_Game::M_4E0A40()
         rows_11b0[k]->V_14(0);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #define CNT_4E1060(id) (((RGE_Player*)game_1200->objs_4c[game_1200->cur_94])->type_count2_974[id])
 MATCH_FUNC(0x4E1060)
 void TRIBE_Screen_Game::M_4E1060()
@@ -4967,18 +4521,7 @@ void TRIBE_Screen_Game::M_4E1060()
         rows_11b0[k]->V_14(0);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef CNT_4E1060
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E1800 - when the map is shown (game +0x214) redraw the map overlay for
 // the minimap mode (0x5C47D0): 0 -> 0x4E03B0, 1 -> 0x4E1060, 2 -> 0x4E0A40.
 MATCH_FUNC(0x4E1800)
@@ -5000,17 +4543,7 @@ void TRIBE_Screen_Game::RedrawMapOverlay_4E1800()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E1850)
 void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
@@ -5064,21 +4597,7 @@ void TRIBE_Screen_Game::RefreshResource_4E1850(int res)
     ResetTooltip_4E00D0();
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E1AC0)
 void TRIBE_Screen_Game::Draw_4E1AC0()
 {
@@ -5142,25 +4661,7 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
     self->EndDraw_2C();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E1E10 - terrain music: every +0x12C8 ms pick the active player record
 // with the highest terrain byte (+0xD9) and start "terrain\<civ name>" on the
 // music system (app+0x90); once playing, stop it after 6 s (checked each 1 s).
@@ -5216,25 +4717,7 @@ void TRIBE_Screen_Game::TerrainMusic_4E1E10()
     start_12d4 = timeGetTime();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E1FD0 - rollover help / tooltip update for the game screen.
 // Matching notes: the lone `nop` at the start of the panel branch is an
 // `__asm nop` (it also forces the ebp frame). The `inpanel` flag with the
@@ -5330,25 +4813,7 @@ void TRIBE_Screen_Game::UpdateTip_4E1FD0()
     tip_shown_12e4 = 1;
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2370 - help/rollover lookup for screen point (x, y): clears the help
 // state (+0x12E8..+0x1308), then asks in order the map view (+0x1068), the
 // panels +0x1064/+0x1070/+0x106C, the +0x1124 panel, the 29 command buttons
@@ -5512,25 +4977,7 @@ void TRIBE_Screen_Game::GetHelpInfo_4E2370(int x, int y)
     }
     strcpy(help_text_1308, s);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E29E0 — game-screen button: unless the game object's 0x41F660 hook
 // vetoes it, post string 0xBE2 to the +0x1164 message panel and send the game
 // object command 0x67 (slot +0x10).
@@ -5542,25 +4989,7 @@ void TRIBE_Screen_Game::M_4E29E0()
         g_game_6645c4->slot_004(0x67, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2A30 — unless the 0x41F660 hook vetoes it, run 0x4E4CE0.
 MATCH_FUNC(0x4E2A30)
 void TRIBE_Screen_Game::M_4E2A30()
@@ -5568,25 +4997,7 @@ void TRIBE_Screen_Game::M_4E2A30()
     if (!g_game_6645c4->Hook_41F660(0))
         M_4E4CE0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E2A50)
 void TRIBE_Screen_Game::M_4E2A50(int id)
 {
@@ -5622,25 +5033,7 @@ void TRIBE_Screen_Game::M_4E2A50(int id)
     pnl_1164->M_4B6C60(1, buf, 0x24, 0, 0, 0, 0, -1, 0, -1);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2C00 — the menu / escape key: a modal screen closes through 0x4A6240;
 // otherwise (unless vetoed) leave the current game sub-screen, or toggle the
 // in-game menu state +0x17C4.
@@ -5676,25 +5069,7 @@ void TRIBE_Screen_Game::MenuKey_4E2C00()
     pnl_1070->SetMode_5A7920(1);
     M_4E4CE0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E2CD0)
 void TRIBE_Screen_Game::M_4E2CD0()
 {
@@ -5720,25 +5095,7 @@ void TRIBE_Screen_Game::M_4E2CD0()
         return;
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2D80 — open the 0x44D7E0 dialog unless the game is not over and the
 // player may not use it (then post string 0xBFE).
 MATCH_FUNC(0x4E2D80)
@@ -5752,25 +5109,7 @@ void TRIBE_Screen_Game::M_4E2D80()
         g_game_6645c4->Hook_41F730(1, 1);
     new SGDlg_44D7E0(this);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2E60 — same gate, opens the 0x44EE00 dialog.
 MATCH_FUNC(0x4E2E60)
 void TRIBE_Screen_Game::M_4E2E60()
@@ -5783,25 +5122,7 @@ void TRIBE_Screen_Game::M_4E2E60()
         g_game_6645c4->Hook_41F730(1, 1);
     new SGDlg_44EE00(this, 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2F40 — like 0x4E29E0: string 0xBE4, command 0x65.
 MATCH_FUNC(0x4E2F40)
 void TRIBE_Screen_Game::M_4E2F40()
@@ -5811,25 +5132,7 @@ void TRIBE_Screen_Game::M_4E2F40()
         g_game_6645c4->slot_004(0x65, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E2F90 — open the 0x449290 dialog, then 0x4E63F0(0).
 MATCH_FUNC(0x4E2F90)
 void TRIBE_Screen_Game::M_4E2F90()
@@ -5841,25 +5144,7 @@ void TRIBE_Screen_Game::M_4E2F90()
         M_4E63F0(0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3020)
 void TRIBE_Screen_Game::ToggleExplored_4E3020()
 {
@@ -5869,25 +5154,7 @@ void TRIBE_Screen_Game::ToggleExplored_4E3020()
         view_1064->V_20(2);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3070 — like 0x4E29E0: string 0xC00, command 0x6A.
 MATCH_FUNC(0x4E3070)
 void TRIBE_Screen_Game::M_4E3070()
@@ -5897,25 +5164,7 @@ void TRIBE_Screen_Game::M_4E3070()
         g_game_6645c4->slot_004(0x6a, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E30C0)
 void TRIBE_Screen_Game::M_4E30C0()
 {
@@ -5937,25 +5186,7 @@ void TRIBE_Screen_Game::M_4E30C0()
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3140 — step the game speed up (faster != 0: 1.0 -> 1.5 -> 2.0) or down
 // (16 -> 8, 8 -> 4, 4 -> 2, 2 -> 1.5, 1.5 -> 1.0), at most once a second
 // unless 0x4217B0; announce it (string 0xBF3) when 0x4217C0 and apply it.
@@ -5993,25 +5224,7 @@ void TRIBE_Screen_Game::StepSpeed_4E3140(int faster)
     game_1200->mgr_68->SetSpeed_58DF50(speed);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E32D0 — current player 0x4AD970(-1), then refresh (0x4E4CE0).
 MATCH_FUNC(0x4E32D0)
 void TRIBE_Screen_Game::M_4E32D0()
@@ -6021,25 +5234,7 @@ void TRIBE_Screen_Game::M_4E32D0()
         M_4E4CE0();
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3310 — id 0: 0x4E3F10; else current player 0x4AD970(id) + refresh.
 MATCH_FUNC(0x4E3310)
 void TRIBE_Screen_Game::M_4E3310(int id)
@@ -6053,25 +5248,7 @@ void TRIBE_Screen_Game::M_4E3310(int id)
         M_4E4CE0();
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3360 — like 0x4E29E0: string 0xBFF, command 0x6B.
 MATCH_FUNC(0x4E3360)
 void TRIBE_Screen_Game::M_4E3360()
@@ -6081,25 +5258,7 @@ void TRIBE_Screen_Game::M_4E3360()
         g_game_6645c4->slot_004(0x6b, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E33B0 — like 0x4E29E0: string 0xBE3, command 0x66.
 MATCH_FUNC(0x4E33B0)
 void TRIBE_Screen_Game::M_4E33B0()
@@ -6109,25 +5268,7 @@ void TRIBE_Screen_Game::M_4E33B0()
         g_game_6645c4->slot_004(0x66, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3400 — hand the current player's +0x1A4 object to the world's +0x68
 // manager (0x58E990).
 MATCH_FUNC(0x4E3400)
@@ -6138,50 +5279,14 @@ void TRIBE_Screen_Game::M_4E3400()
         w->mgr_68->M_58E990(g_game_6645c4->CurrentPlayer_41F840()->field_1a4);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3440)
 void TRIBE_Screen_Game::M_4E3440()
 {
     if (!g_game_6645c4->Hook_41F660(0))
         ((T4E3440Player*)g_game_6645c4->CurrentPlayer_41F840())->Cmd_59F0A0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3470 — like 0x4E29E0: string 0xBEC, command 0x68.
 MATCH_FUNC(0x4E3470)
 void TRIBE_Screen_Game::M_4E3470()
@@ -6191,25 +5296,7 @@ void TRIBE_Screen_Game::M_4E3470()
         g_game_6645c4->slot_004(0x68, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E34C0 — show/hide the map (+0x214 of the world): retitle the +0x10C0
 // button (strings 0x1014/0x1015, help 0x1334/0x1335), store the map mode
 // (+0x82C, +0x1734 = 2 -> 1, 3 -> 2, else 0) and apply it, toggle the 15
@@ -6243,25 +5330,7 @@ void TRIBE_Screen_Game::Map_4E34C0(int show, int mode)
         RedrawMapOverlay_4E1800();
     view_1064->V_20(1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E35D0 — like 0x4E29E0: string 0xC02, command 0x6C.
 MATCH_FUNC(0x4E35D0)
 void TRIBE_Screen_Game::M_4E35D0()
@@ -6271,25 +5340,7 @@ void TRIBE_Screen_Game::M_4E35D0()
         g_game_6645c4->slot_004(0x6c, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3620 — set the map panel's mode (0x5C47C0) and redraw it.
 MATCH_FUNC(0x4E3620)
 void TRIBE_Screen_Game::SetMapMode_4E3620(int mode)
@@ -6297,25 +5348,7 @@ void TRIBE_Screen_Game::SetMapMode_4E3620(int mode)
     map_1068->SetInt_5C47C0(mode);
     map_1068->V_20(2);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3650)
 void TRIBE_Screen_Game::M_4E3650(int a, int b)
 {
@@ -6328,25 +5361,7 @@ void TRIBE_Screen_Game::M_4E3650(int a, int b)
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E36B0)
 void TRIBE_Screen_Game::M_4E36B0()
 {
@@ -6356,25 +5371,7 @@ void TRIBE_Screen_Game::M_4E36B0()
         g_game_6645c4->Hook_41F730(1, 1);
     new SGDlg_44BD30(this);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3740 — +0x17C4 == 3: 0x4E68A0, == 4: 0x4E6680.
 MATCH_FUNC(0x4E3740)
 void TRIBE_Screen_Game::M_4E3740()
@@ -6386,25 +5383,7 @@ void TRIBE_Screen_Game::M_4E3740()
     if (f17c4 == 4)
         M_4E6680();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3760)
 void TRIBE_Screen_Game::M_4E3760()
 {
@@ -6417,25 +5396,7 @@ void TRIBE_Screen_Game::M_4E3760()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E37F0 — like 0x4E29E0: string 0xC01, command 0x6D; then view 0x5C53B0.
 MATCH_FUNC(0x4E37F0)
 void TRIBE_Screen_Game::M_4E37F0()
@@ -6446,25 +5407,7 @@ void TRIBE_Screen_Game::M_4E37F0()
         view_1064->Reset_5C53B0();
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3850 — pause toggle (at most once a second unless 0x4217B0; string
 // 0xBF4 when 0x4217C0), then flash the pause button: +0x10F8 when the comm
 // object is paused (0x42D210), else by the player-settings +0x53C state
@@ -6503,25 +5446,7 @@ void TRIBE_Screen_Game::TogglePause_4E3850()
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3960)
 void TRIBE_Screen_Game::M_4E3960(int a)
 {
@@ -6533,25 +5458,7 @@ void TRIBE_Screen_Game::M_4E3960(int a)
         g_game_6645c4->SelectPlayer_014(a);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E39D0)
 void TRIBE_Screen_Game::M_4E39D0(int id)
 {
@@ -6571,25 +5478,7 @@ void TRIBE_Screen_Game::M_4E39D0(int id)
     ((SGPly_4E39D0*)g_game_6645c4->CurrentPlayer_41F840())->Cmd_59EF10(id);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3AB0)
 void TRIBE_Screen_Game::M_4E3AB0(int idx)
 {
@@ -6640,50 +5529,14 @@ void TRIBE_Screen_Game::M_4E3AB0(int idx)
     view_1064->V_20(1);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E3CD0)
 void TRIBE_Screen_Game::M_4E3CD0()
 {
     if (!g_game_6645c4->Hook_41F660(0))
         ((T4E3CD0Player*)g_game_6645c4->CurrentPlayer_41F840())->V_C4();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // `need` block-scoped inside `if (n > 0)`: its slot then starts at the first
 // call, so the first (float)n temp packs on top of it like the original.
 MATCH_FUNC(0x4E3D00)
@@ -6735,25 +5588,7 @@ void TRIBE_Screen_Game::M_4E3D00(int id, short n)
     game_1200->mgr_68->M_58E590((void*)player_1214, id, n);
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3F10 — player 0x4ADF60, refresh view and panels (0x4E4CE0).
 MATCH_FUNC(0x4E3F10)
 void TRIBE_Screen_Game::M_4E3F10()
@@ -6764,25 +5599,7 @@ void TRIBE_Screen_Game::M_4E3F10()
         M_4E4CE0();
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E3F50 — set the current player's mode (slot +0xE0) and light the
 // matching one of the four mode buttons (btn_1074[5..8]).
 MATCH_FUNC(0x4E3F50)
@@ -6804,25 +5621,7 @@ void TRIBE_Screen_Game::SetMode_4E3F50(char mode)
     else if (mode == 3)
         ((SGPnl*)btn_1074[8])->V_F4(1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E4030 — like 0x4E29E0: string 0xBED, command 0x69.
 MATCH_FUNC(0x4E4030)
 void TRIBE_Screen_Game::M_4E4030()
@@ -6832,25 +5631,7 @@ void TRIBE_Screen_Game::M_4E4030()
         g_game_6645c4->slot_004(0x69, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E4080 — player 0x4AD800 + 0x4ADF40, refresh.
 MATCH_FUNC(0x4E4080)
 void TRIBE_Screen_Game::M_4E4080()
@@ -6861,25 +5642,7 @@ void TRIBE_Screen_Game::M_4E4080()
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E40D0 — centre the view on the player's +0x1A4 object.
 MATCH_FUNC(0x4E40D0)
 void TRIBE_Screen_Game::CenterOnSelected_4E40D0()
@@ -6895,25 +5658,7 @@ void TRIBE_Screen_Game::CenterOnSelected_4E40D0()
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E4140 — toggle the all-visible view (world +0x8ECD) when allowed and
 // redraw the view and the map.
 MATCH_FUNC(0x4E4140)
@@ -6926,25 +5671,7 @@ void TRIBE_Screen_Game::ToggleAllVisible_4E4140()
         map_1068->V_20(2);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E41A0 — like 0x4E3760: string 0xBE1, command 5.
 MATCH_FUNC(0x4E41A0)
 void TRIBE_Screen_Game::M_4E41A0()
@@ -6958,25 +5685,7 @@ void TRIBE_Screen_Game::M_4E41A0()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E4230 — like 0x4E4030: string 0xBE5, command 0x64.
 MATCH_FUNC(0x4E4230)
 void TRIBE_Screen_Game::M_4E4230()
@@ -6986,50 +5695,14 @@ void TRIBE_Screen_Game::M_4E4230()
         g_game_6645c4->slot_004(0x64, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E4280)
 void TRIBE_Screen_Game::M_4E4280(int a)
 {
     if (g_game_6645c4->Hook_41F660(0) == 0)
         ((SGPly_4E4280*)g_game_6645c4->CurrentPlayer_41F840())->Cmd_59EF90(a);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E42B0 — unless (not over, player +0xA2 set or +0x1730 set): string
 // 0xC19, command 0x88.
 MATCH_FUNC(0x4E42B0)
@@ -7046,25 +5719,7 @@ void TRIBE_Screen_Game::M_4E42B0()
         g_game_6645c4->slot_004(0x88, 0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E4330 — with a player +0x1A4 selection: string 0xBE2, command 0x6E.
 MATCH_FUNC(0x4E4330)
 void TRIBE_Screen_Game::M_4E4330()
@@ -7076,25 +5731,7 @@ void TRIBE_Screen_Game::M_4E4330()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E43A0)
 void TRIBE_Screen_Game::M_4E43A0()
 {
@@ -7118,25 +5755,7 @@ void TRIBE_Screen_Game::M_4E43A0()
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E4490)
 void TRIBE_Screen_Game::M_4E4490()
 {
@@ -7147,25 +5766,7 @@ void TRIBE_Screen_Game::M_4E4490()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E4510)
 int TRIBE_Screen_Game::M_4E4510()
 {
@@ -7189,25 +5790,7 @@ int TRIBE_Screen_Game::M_4E4510()
     }
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E4570)
 void TRIBE_Screen_Game::M_4E4570()
 {
@@ -7218,49 +5801,13 @@ void TRIBE_Screen_Game::M_4E4570()
     }
     this->M_4A2280();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E45B0)
 void TRIBE_Screen_Game::AllOk_4E45B0()
 {
     this->AllOk_4A22A0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E45C0 - show/hide the game-screen side panels and lay them out for the
 // screen width (1280 / 1024 / other), then refresh their state from the
 // current player (+0x1610 of the world) and the game object (+0x1200).
@@ -7389,25 +5936,7 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
         ((SGPnl*)pnl_10fc)->SelectRadio_4AF870();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // WIP: 324 instructions differ (was 333; permute: ++i, duplicated merged case 0/1/2 body, decl reorder has36/has33 ok33/ok36, pads; rejected candidate 320 with break->return skipping remaining function, restored break; cleaned tmp1/pads and case formatting). Left: register/scheduling differences.
 // big-WIP 2026-12-17 (no change, 324): the original stores the four btn_1074[3]
 // hotkey fields through one eax load (a pointer local, like 0x4D70C0's buttons), but
@@ -7756,25 +6285,7 @@ done:
     ShowButtons_4DFA20();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E5E40 — commands 0x4D/0x4E on a selected type-0x50 object with
 // slot +0x218 > 0: pick a target and hand it to the object manager 0x58E5E0.
 MATCH_FUNC(0x4E5E40)
@@ -7801,25 +6312,7 @@ void TRIBE_Screen_Game::M_4E5E40(int cmd, int arg)
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E5F60 — selection slot +0xB8, reselect its +0x78; unless a: select the
 // first group table entry with a nonzero +0x37 id, then 0x4E2C00.
 // The `s` local for the -1 test makes that load a copy-hint pick, so the
@@ -7851,25 +6344,7 @@ void TRIBE_Screen_Game::M_4E5F60(int a)
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6070 — unless vetoed: without a selected unit fall back to 0x4E2C00;
 // else set the player's stance (slot +0xF4) and light the matching one of
 // the four stance buttons (btn_1074[10..13]).
@@ -7897,25 +6372,7 @@ void TRIBE_Screen_Game::M_4E6070(int mode)
     else
         ((SGPnl*)btn_1074[10])->V_F4(1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6160 / 0x4E61F0 — unless vetoed, stop the current player's selected
 // object (slot +0xB8) and send its id through player slot +0xFC / +0x100.
 // Written with direct casts: an inline player getter changes the register
@@ -7933,25 +6390,7 @@ void TRIBE_Screen_Game::M_4E6160(int a1)
     int id = ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->obj_1a4->field_78;
     ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->V_FC(id, a1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E61F0)
 void TRIBE_Screen_Game::M_4E61F0()
 {
@@ -7965,25 +6404,7 @@ void TRIBE_Screen_Game::M_4E61F0()
     int id = ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->obj_1a4->field_78;
     ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->V_100(id);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6280 — with a selection: pick a 0x36 (else 0x6D) target, order 0x58E4A0
 // mode 1.
 MATCH_FUNC(0x4E6280)
@@ -7999,25 +6420,7 @@ void TRIBE_Screen_Game::M_4E6280()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6340 — with a selection: pick a 0x33 target, order 0x58E4A0 mode 2.
 MATCH_FUNC(0x4E6340)
 void TRIBE_Screen_Game::M_4E6340()
@@ -8033,25 +6436,7 @@ void TRIBE_Screen_Game::M_4E6340()
         }
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E63F0)
 void TRIBE_Screen_Game::M_4E63F0(char a)
 {
@@ -8062,25 +6447,7 @@ void TRIBE_Screen_Game::M_4E63F0(char a)
             btn_1074[16]->SetFrame_5A6870(0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6430 — once a second toggle the +0x10B4 button.
 MATCH_FUNC(0x4E6430)
 void TRIBE_Screen_Game::ToggleButton_4E6430()
@@ -8095,25 +6462,7 @@ void TRIBE_Screen_Game::ToggleButton_4E6430()
             b->SetFrame_5A6870(0);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E6480)
 void TRIBE_Screen_Game::Flash_4E6480()
 {
@@ -8136,25 +6485,7 @@ void TRIBE_Screen_Game::Flash_4E6480()
     }
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 // 0x4E6520 / 0x4E65D0 — unless vetoed, with a selection, send the player's
 // pending move (+0x1BE0/+0x1BE4, resp. +0x1BF0/+0x1BF4) through slot +0xB4.
 MATCH_FUNC(0x4E6520)
@@ -8171,25 +6502,7 @@ void TRIBE_Screen_Game::M_4E6520()
     ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->V_B4(0, ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->f1be0,
         ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->f1be4);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E65D0)
 void TRIBE_Screen_Game::M_4E65D0()
 {
@@ -8204,21 +6517,7 @@ void TRIBE_Screen_Game::M_4E65D0()
     ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->V_B4(0, ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->f1bf0,
         ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->f1bf4);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E6680)
 void TRIBE_Screen_Game::M_4E6680()
 {
@@ -8267,17 +6566,7 @@ void TRIBE_Screen_Game::M_4E6680()
     SetupButton_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E68A0 — kind-4 arm: refresh the +0x1224/+0x122C record list, reset the
 // command buttons, then walk each record that maps to a selectable object
 // (id in 0..0xE5, type 0xA) and configure its button row. The original re-reads
@@ -8331,17 +6620,7 @@ void TRIBE_Screen_Game::M_4E68A0()
     SetupButton_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E6A90 — kind-5 arm: set the dispatch word to 5, reset the command buttons,
 // then configure buttons 0..4 plus 0xE through M_4DFF50 (the +0x101C option word
 // is re-read before each push) and show them.
@@ -8358,17 +6637,7 @@ void TRIBE_Screen_Game::M_4E6A90()
     SetupButton_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E6BA0 — set the current dispatch word to 0x11, reset the command buttons,
 // then configure buttons 0 and 0xE through M_4DFF50 with the +0x101C option
 // word and show them. Arguments are pushed reversed in the original.
@@ -8381,17 +6650,7 @@ void TRIBE_Screen_Game::M_4E6BA0()
     SetupButton_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E6C10 — kind-0 arm: reset the command buttons then show them.
 MATCH_FUNC(0x4E6C10)
 void TRIBE_Screen_Game::ResetButtons_4E6C10()
@@ -8399,17 +6658,7 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
     ResetButtons_4DF9A0();
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
@@ -8594,17 +6843,7 @@ void TRIBE_Screen_Game::M_4E6C30()
     ShowButtons_4DFA20();
 #endif
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E7840 — next idle villager (types 4/0x15/0x13/2) after the selection
 // (else after +0x17EC): select it and centre the view; none: sound 3.
 MATCH_FUNC(0x4E7840)
@@ -8630,17 +6869,7 @@ void TRIBE_Screen_Game::NextIdleVillager_4E7840()
     } else
         g_game_6645c4->PlaySound_4222C0(3, 0, 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // wave 3 2026-12-21: MATCH: the selection is read through an inline player accessor (the inline
 // boundary gives the original's s/ecx, t/eax roles); the later player calls stay direct, as in
 // 0x4E7840 (accessor at every site: 26; 2^5 scan, only the first-site forms match).
@@ -8671,17 +6900,7 @@ void TRIBE_Screen_Game::NextIdleMilitary_4E7930()
     } else
         g_game_6645c4->PlaySound_4222C0(3, 0, 0);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // Matched with Scripts/permute (Rule 2 split reassigned idx in loop into idx_s1).
 MATCH_FUNC(0x4E7A80)
 SGUnit_4E7A80* TRIBE_Screen_Game::FindIdleVillager_4E7A80(int id)
@@ -8726,17 +6945,7 @@ SGUnit_4E7A80* TRIBE_Screen_Game::FindIdleVillager_4E7A80(int id)
     HistoryReset_4E7C60(0);
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E7B90 — append v to history table `which` (+0x830 / +0xC1C, 250-entry
 // ring).
 MATCH_FUNC(0x4E7B90)
@@ -8752,17 +6961,7 @@ void TRIBE_Screen_Game::HistoryAdd_4E7B90(int v, int which)
             field_1004 = 0;
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E7C10 — is v in history table `which`?
 MATCH_FUNC(0x4E7C10)
 char TRIBE_Screen_Game::HistoryHas_4E7C10(int v, int which)
@@ -8779,22 +6978,12 @@ char TRIBE_Screen_Game::HistoryHas_4E7C10(int v, int which)
     }
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
+#pragma intrinsic(memset)
 // 0x4E7C60 — mode 0 clears the +0x830 250-dword table and +0xC18; mode 1
 // clears the +0xC1C table and +0x1004. The original expands memset to the
 // `rep stosd` intrinsic, so a local intrinsic pair is required (mode 0 reuses
 // the already-zero eax, mode 1 zeroes it explicitly).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x4E7C60)
 void TRIBE_Screen_Game::HistoryReset_4E7C60(int mode)
 {
@@ -8809,19 +6998,8 @@ void TRIBE_Screen_Game::HistoryReset_4E7C60(int mode)
         field_1004 = 0;
     }
 }
-#pragma function(memset)
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#pragma function(memset)
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
+#pragma function(memset)
 // 0x4E7CA0 — 0x4E7A80 for idle military units (history table 1, +0x17F0).
 // Matched (wave 3, 2026-12-21) with 0x4E7A80's shape: the second loop steps its
 // own copy `idx_s1` of the found index (a separate web, so idx no longer lives
@@ -8872,17 +7050,7 @@ SGUnit_4E7A80* TRIBE_Screen_Game::FindIdleMilitary_4E7CA0(int id)
     HistoryReset_4E7C60(1);
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E7E40)
 void TRIBE_Screen_Game::M_4E7E40(int cmd)
 {
@@ -8897,17 +7065,7 @@ void TRIBE_Screen_Game::M_4E7E40(int cmd)
     case 0x86: ((SGPly_4E7E40*)g_game_6645c4->CurrentPlayer_41F840())->Cmd_59F750(0x38); break;
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E7EC0)
 void TRIBE_Screen_Game::M_4E7EC0()
 {
@@ -8922,17 +7080,7 @@ void TRIBE_Screen_Game::M_4E7EC0()
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E7F70 — the same for the second stored view target (+0x1BDC/+0x1BE0/+0x1BE4).
 MATCH_FUNC(0x4E7F70)
 void TRIBE_Screen_Game::M_4E7F70()
@@ -8948,17 +7096,7 @@ void TRIBE_Screen_Game::M_4E7F70()
         view_1064->V_20(1);
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E8020 — free the 15 command buttons and show the base set (the extra
 // 0x1355 button in game state 0x6F).
 MATCH_FUNC(0x4E8020)
@@ -8972,17 +7110,7 @@ void TRIBE_Screen_Game::FreeButtons_4E8020()
     Button_4DFF50(f101c, 0xe, 0, 0x89, 0, 0x132f, -1, 0, 0, 0, 0, 0);
     ShowButtons_4DFA20();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E80B0)
 void TRIBE_Screen_Game::TechTree_4E80B0()
@@ -9003,17 +7131,7 @@ void TRIBE_Screen_Game::TechTree_4E80B0()
     }
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E8180 — tie the current player id into +0x1214, clear +0x17C4 when it is
 // zero, then dispatch on that current-id word. Byte table 0x4E821C maps kinds
 // 3/4/5/17/10/0; the other kinds fall to the shared default. Case bodies must
@@ -9036,17 +7154,7 @@ void TRIBE_Screen_Game::M_4E8180()
     default: M_4E4CE0(); return;
     }
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8230)
 char TRIBE_Screen_Game::Check_4E8230(int a2)
 {
@@ -9059,51 +7167,21 @@ char TRIBE_Screen_Game::Check_4E8230(int a2)
         return (char)1;
     return (char)0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8270)
 int TRIBE_Screen_Game::Get_4E8270(int index)
 {
     int* p = ((int *)game_1200->objs_4c);
     return *(short*)((char*)p[index] + 0x4f8);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8290)
 void TRIBE_Screen_Game::Set_4E8290(unsigned char a, unsigned char b)
 {
     field_17fa = a;
     field_17f9 = b;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E82B0)
 void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
@@ -9182,17 +7260,7 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
     chat_pos_17e0 = pos;
 }
 #endif
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E84C0 — set the +0x1138 panel mode and the game's +0x215 flag, refresh
 // the score rows and redraw.
 MATCH_FUNC(0x4E84C0)
@@ -9206,98 +7274,38 @@ void TRIBE_Screen_Game::SetPanelMode_4E84C0(char on)
     FillScores_4E0110();
     view_1064->V_20(1);
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8510)
 int TRIBE_Screen_Game::M_4E8510()
 {
     return arr_1028[((T4E8510Player*)g_game_6645c4->CurrentPlayer_41F840())->field_a1];
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8530)
 int TRIBE_Screen_Game::Get_4E8530()
 {
     return this->research_shape_1020;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8540)
 int TRIBE_Screen_Game::Get_4E8540()
 {
     return this->train_shape_1024;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 MATCH_FUNC(0x4E8550)
 int TRIBE_Screen_Game::Get_4E8550()
 {
     return this->f101c;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E8560 — tail-call through the member pointer at +0x1164 (the message panel).
 MATCH_FUNC(0x4E8560)
 void TRIBE_Screen_Game::HideMessage_4E8560()
 {
     pnl_1164->Hide_4B70F0();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E8570 — propagate the current interface-set value (g_game_6645c4+0x1C8C) into
 // +0x1814 and the five interface button panels (btn_1074[26],[19],[22],[23],
 // [24], each V slot +0x14 = TRIBE_Panel_Button::slot_005), then refresh the dispatch.
@@ -9312,17 +7320,7 @@ void TRIBE_Screen_Game::M_4E8570()
     ((SGPnl*)btn_1074[24])->V_14(f1814);
     M_4E8180();
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 // 0x4E85F0 — true when the help panel pointer exists and its +0x6C active
 // flag is set.
 MATCH_FUNC(0x4E85F0)
@@ -9332,30 +7330,9 @@ int TRIBE_Screen_Game::HelpActive_4E85F0()
         return 1;
     return 0;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
 
-#ifndef MATCHED_NATIVE
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
-#endif
-#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E8610)
 void TRIBE_Screen_Game::SetInt_4E8610(int v)
 {
     this->f1818 = v;
 }
-#undef APP4D70
-#undef PLAYER4D70
-#undef KEYS472
-#undef PX_
-#undef PY_
-#undef PW_
-#undef PH_

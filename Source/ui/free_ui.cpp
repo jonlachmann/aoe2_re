@@ -169,8 +169,6 @@ char __cdecl sub_499BA0(unsigned char* a1)
 
 // 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
 // the calloc); the old *dst is freed.
-#pragma intrinsic(strlen)
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x499BC0)
 void __cdecl sub_499BC0(char** dst, char* a, char* b)
 {
@@ -183,10 +181,6 @@ void __cdecl sub_499BC0(char** dst, char* a, char* b)
         free_5F90B0(*dst);
     *dst = p;
 }
-#pragma function(memcpy)
-#pragma function(strlen)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)
 
 #pragma function(memcpy)
 #pragma function(strlen)
@@ -209,7 +203,3 @@ void __cdecl sub_499C40(void** a1, char* a2)
         memcpy(*a1, a2, n);
     }
 }
-#pragma function(memcpy)
-#pragma function(strlen)
-#pragma intrinsic(memcpy)
-#pragma intrinsic(strlen)

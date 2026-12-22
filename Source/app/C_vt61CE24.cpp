@@ -464,12 +464,6 @@ public:
     char flag_10;
 };
 
-#undef UNIT
-#undef OWNER
-#undef P48
-#undef OW48
-#undef CLS48
-
 MATCH_FUNC(0x5274A0)
 void* RGE_Action_Object::Make_5274A0()
 {

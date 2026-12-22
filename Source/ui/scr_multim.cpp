@@ -227,16 +227,6 @@ public:
 // +0xB10 extracted to a temp file) and parse it (0x502E00).
 #include "ui/tu_4BE0F0.hpp"
 
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x500940)
 C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
@@ -375,15 +365,7 @@ fail:
     field_dc = 1;
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x501100)
 TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 {
@@ -392,15 +374,7 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
 // counter"): 31 enumerators (structure pass 4; 1-2, 10, 21-41 match since the file went to address order; was 29 before the shared
@@ -515,15 +489,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     field_afc = 0;
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501790)
 C_vt625DA4_501790::~C_vt625DA4_501790()
@@ -561,15 +527,7 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
     FreeList_502BA0();
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 // 0x5018A0 — reset the multimedia state (+0xB04 = 1, +0xB08 = 5000 ms,
 // +0xB60[4] = -1).
 MATCH_FUNC(0x5018A0)
@@ -600,43 +558,19 @@ void TRIBE_Screen_Multimedia::Reset_5018A0()
     field_b60[2] = -1;
     field_b60[3] = -1;
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x501950)
 int S50GetBulk::Get_501950()
 {
     return *(int*)((char*)this + 0xafc);
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x501960)
 int TRIBE_Screen_Multimedia::Action_501960(int a1, int a2, int a3, int a4)
 {
     return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x501980)
 int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
 {
@@ -645,15 +579,7 @@ int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
         this->done_afc = 1;
     return 0;
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x5019A0)
 int TRIBE_Screen_Multimedia::Tick_5019A0()
 {
@@ -696,15 +622,7 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
     }
     return M_4A1160();
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 // 0x501AC0 — slot +0x30 (draw): base draw on a full redraw, then the
 // sequence frame (0x501F70) with the redraw state kept; state cleared.
 MATCH_FUNC(0x501AC0)
@@ -717,29 +635,13 @@ void TRIBE_Screen_Multimedia::Draw_501AC0()
     DrawSequence_501F70();
     need_redraw_38 = 0;
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x501AF0)
 void TRIBE_Screen_Multimedia::M_501AF0()
 {
     this->start_time_af4 = g_61C3C8();
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501B10)
 void TRIBE_Screen_Multimedia::Step_501B10()
@@ -853,15 +755,7 @@ void TRIBE_Screen_Multimedia::Step_501B10()
     }
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501EB0)
 void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
@@ -885,15 +779,7 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
     }
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 WIP_FUNC(0x501F70)
@@ -1073,19 +959,8 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
     }
 }
 #endif
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
 #pragma intrinsic(memset)
-#pragma intrinsic(strlen)
-#pragma intrinsic(strcpy)
 // Matched 2026-12-17 (Scripts/guided_search.py, blk 28 -> 0): the append branch's
 // kind-3 arm clears name_28 itself (`if (kind == 3) {...; name = 0;} else {name = 0;}`).
 // VC6 cross-jumps the two stores back into one, but the extra copy's picks put the
@@ -1193,23 +1068,8 @@ void T5027B0::Add_5027B0(T501B10Data* src)
     n->prev = last;
     last->next = n;
 }
-#pragma function(strcpy)
-#pragma function(strlen)
-#pragma function(memset)
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(memset)
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x502BA0 — free the sequence list from the tail back to the head: stop
@@ -1253,21 +1113,7 @@ void TRIBE_Screen_Multimedia::FreeList_502BA0()
         free_5F90B0(seq_list_b2c);
     }
 }
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
-#pragma function(strcpy)
-#pragma function(strlen)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502CB0)
 int TRIBE_Screen_Multimedia::Load_502CB0()
@@ -1311,29 +1157,12 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
         free_5F90B0(data);
     return 1;
 }
-#pragma function(memset)
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
-#pragma function(strcpy)
-#pragma function(strlen)
 // 0x502E00 — parse the sequence text: whitespace-separated fields per line
 // (id, TEXT/PICT/SND/WND/MULT, x, y, w, h, start, length, frame, "text",
 // r, g, b[, end]); a line starting with a letter is a comment. Each complete
 // line is clipped to 800x600, shortened by the fade time for text/picture
 // entries, given the screen's colour when black, and appended (0x5027B0).
-#pragma intrinsic(memset)
 MATCH_FUNC(0x502E00)
 int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
 {
@@ -1494,23 +1323,8 @@ int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
     }
     return 0;
 }
-#pragma function(memset)
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-#pragma function(memset)
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
-#pragma function(strcpy)
-#pragma function(strlen)
+#pragma function(memset)
 // 0x5032B0 — timer: advance the running/paused time pair (+0xAF4/+0xAF8);
 // without sound-end mode, done once the elapsed time passes +0xB08.
 MATCH_FUNC(0x5032B0)
@@ -1523,18 +1337,9 @@ void TRIBE_Screen_Multimedia::Timer_5032B0()
     if (!end_on_sound_b04 && elapsed_af8 > duration_b08)
         done_afc = 1;
 }
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
+
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
 MATCH_FUNC(0x503310)
 int TRIBE_Screen_Multimedia::Set_503310(int a, int b, int c, int d, int e)
 {
@@ -1542,16 +1347,7 @@ int TRIBE_Screen_Multimedia::Set_503310(int a, int b, int c, int d, int e)
     done_afc = 1;
     return 1;
 }
-#undef CFG_500940
-#undef CD_500940
 
-#ifndef MATCHED_NATIVE
-#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
-#endif
-#ifndef MATCHED_NATIVE
-#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
-#endif
-#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
 #pragma function(strcpy)
 #pragma function(strlen)
 // 0x503320 — slot +0xD0 (focus): base handler, then pause/resume the game
@@ -1565,8 +1361,3 @@ void TRIBE_Screen_Multimedia::Focus_503320(int on)
     else
         g_game_6645c4->M_41F8B0();
 }
-#undef CFG_500940
-#undef CD_500940
-#undef HEAD5027B0
-#pragma intrinsic(strcpy)
-#pragma intrinsic(strlen)

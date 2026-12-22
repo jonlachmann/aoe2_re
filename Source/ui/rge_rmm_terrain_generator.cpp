@@ -22,16 +22,8 @@ extern "C" double __cdecl sqrt(double);
 // claims one seed per +0x1140 player record), then grow every patch by
 // priority until rec[0] tiles are converted to terrain rec[2], then fill
 // single-tile gaps between converted neighbours.
-#define CB_POOL ((unsigned char**)pool_2c)
-#define CB_F1774 ((S5ECB623B20*)field_1774)
-#undef CB_POOL
-#undef CB_F1774
 
-#undef CB_POOL
-#undef CB_F1774
 #pragma function(memset)
-#pragma intrinsic(sqrt)
-
 // 0x4CB0E0 — RMS placement score at (x,y): 0 unless the elevation byte is in
 // [lo,hi] and (radius > 0) every tile of the clamped square is terrain terr or
 // terr2 (and object-free when noObj); else 1 + count of terr tiles in the 5x5.
@@ -46,7 +38,6 @@ extern "C" double __cdecl sqrt(double);
 // 0x4CAE20 — vtable-0x623B20 copy constructor: base grid init 4BF1C0(a1,a2,1),
 // literal vtable store, copy the 0x5CF-dword block from src into +0x38, +0x24
 // = 2.0f, return this. Caller allocates 0x1778 (class size).
-#pragma intrinsic(memcpy)
 MATCH_FUNC(0x4CAE20)
 RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(int a1, int a2, void* src)
 {
@@ -56,8 +47,6 @@ RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(int a1, int a2
     this->field_24 = 2.0f;
     return this;
 }
-#pragma function(memcpy)
-#pragma intrinsic(memcpy)
 
 #pragma function(memcpy)
 // 0x4CAE60 — vtable slot 1 build: reset the base grid, fill a 99-float table
@@ -84,9 +73,7 @@ char RGE_RMM_Terrain_Generator::Build_4CAE60()
     MarkBeach_4CAF60();
     return 1;
 }
-#pragma intrinsic(memcpy)
 
-#pragma function(memcpy)
 #pragma function(sqrt)
 // 0x4CAF60 — vtable slot 3 terrain refinement: for every tile whose terrain
 // 4C9A70() reports as zero, mark it terrain 2 when a neighbour (above/below,
@@ -134,11 +121,7 @@ mark:
         }
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(sqrt)
 
-#pragma function(memcpy)
-#pragma function(sqrt)
 // 0x4CB0E0 — RMS placement test (0x4C2790 family): elevation of (x,y) within
 // [lo,hi]; with radius > 0 every tile of the clamped box must be terr/terr2
 // (and unoccupied when noObj); returns 1 + the count of terr tiles in the 5x5.
@@ -197,11 +180,9 @@ unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int 
     }
     return count;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(sqrt)
 
-#pragma function(memcpy)
 #pragma intrinsic(memset)
+#pragma intrinsic(sqrt)
 // 0x4CB2A0 — vtable-0x623B20 slot 2 scoring field: clear the width*height
 // byte grid at +0x28, then for every (y,x) sum, over the +0x1140 0x10-byte
 // entries (x,y,limit,weight), weight*(limit - (int)sqrt(dx*dx+dy*dy)) when
@@ -237,13 +218,8 @@ void RGE_RMM_Terrain_Generator::GradeGrid_4CB2A0()
         }
     }
 }
-#pragma function(memset)
-#pragma function(sqrt)
-#pragma intrinsic(memcpy)
-#pragma function(memset)
-#pragma intrinsic(sqrt)
 
-#pragma function(memcpy)
+#pragma function(memset)
 #pragma function(sqrt)
 // 0x4CB3A0 — scale helper: float(250 - a1*a4) over four __stdcall args.
 MATCH_FUNC(0x4CB3A0)
@@ -252,11 +228,7 @@ float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
     int r = 0xfa - a1 * a4;
     return (float)r;
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(sqrt)
 
-#pragma function(memcpy)
-#pragma function(sqrt)
 // 0x4CB3C0 — rebuild the doubly linked 0x18-byte node chain over the +0x30
 // cell array: first->prev = head, first->next = first+1, head->next = first,
 // last->prev = last-1, last->next = 0, interior nodes link neighbours; then
@@ -291,13 +263,9 @@ void RGE_RMM_Terrain_Generator::LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2)
         Insert_4BF7D0(head, node);
     }
 }
-#pragma intrinsic(memcpy)
-#pragma intrinsic(sqrt)
 
-#define CB_POOL ((unsigned char**)pool_2c)
 #define CB_F1774 ((S5ECB623B20*)field_1774)
-#pragma function(memcpy)
-#pragma function(sqrt)
+#define CB_POOL ((unsigned char**)pool_2c)
 #pragma intrinsic(sqrt)
 MATCH_FUNC(0x4CB4A0)
 char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
@@ -437,8 +405,3 @@ char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
         Detach_4BF6E0(&heads[i]);
     return 1;
 }
-#pragma function(sqrt)
-#undef CB_POOL
-#undef CB_F1774
-#pragma intrinsic(memcpy)
-#pragma intrinsic(sqrt)

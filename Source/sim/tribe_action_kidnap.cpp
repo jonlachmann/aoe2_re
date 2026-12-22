@@ -231,9 +231,6 @@ public:
     short res_4c;                 // +0x4C
 };
 
-#undef V53E9B0_10
-#undef V628280_10
-
 MATCH_FUNC(0x53E820)
 TRIBE_Action_Kidnap* TRIBE_Action_Kidnap::Init_53E820(int a1, int a2)
 {
@@ -297,10 +294,6 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
     }
 }
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53E9B0)
 void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
@@ -370,12 +363,7 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
     }
 }
 #endif
-#undef V53E9B0_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
 #ifndef MATCHED_NATIVE
 // WIP: 47 instructions differ (was 52; permute: parenthesised Get_5EA420 negation and replaced return 0 with break in case 6 guard, equivalent to final return 0). Left: remaining register/scheduling differences.
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 9 -> 1: case 11 ends with `break` (shared final return 0); left: which SetState arm keeps the inline `xor al,al; ret` tail (6 vs 8).
@@ -514,12 +502,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
     return 0;
 }
 #endif
-#undef V53E9B0_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
 MATCH_FUNC(0x53F020)
 int TRIBE_Action_Kidnap::M_53F020()
 {
@@ -528,12 +511,7 @@ int TRIBE_Action_Kidnap::M_53F020()
         return r;
     return ((Cc53F020*)this->actor_08->master_08)->field_c8;
 }
-#undef V53E9B0_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
 MATCH_FUNC(0x53F040)
 int TRIBE_Action_Kidnap::M_53F040()
 {
@@ -542,29 +520,14 @@ int TRIBE_Action_Kidnap::M_53F040()
         return r;
     return ((Cb53F040*)this->actor_08->master_08)->field_18;
 }
-#undef V53E9B0_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
-#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x53F060)
 int TRIBE_Action_Kidnap::Get_53F060()
 {
     int* p = ((int *)actor_08->master_08);
     return *(int*)((char*)p + 0x11c);
 }
-#undef V53E9B0_10
-#undef V628280_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
-#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x53F070)
 int TRIBE_Action_Kidnap::Stop_53F070()
 {
@@ -573,15 +536,7 @@ int TRIBE_Action_Kidnap::Stop_53F070()
     SetState_4015F0(1);
     return 1;
 }
-#undef V53E9B0_10
-#undef V628280_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
-#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x53F0B0 — vtable +0x30 (new target while carrying): drop at o (code 8)
 // or move to the point (code 0xB).
 MATCH_FUNC(0x53F0B0)
@@ -606,15 +561,7 @@ int TRIBE_Action_Kidnap::MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, f
     SetState_4015F0(0xb);
     return 1;
 }
-#undef V53E9B0_10
-#undef V628280_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
-#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x53F150 — vtable +0x34: as 0x53F0B0 but keeps a current target and
 // reports failure (0) instead of moving.
 MATCH_FUNC(0x53F150)
@@ -638,15 +585,7 @@ int TRIBE_Action_Kidnap::Work_53F150(RGE_Action_Object* o, float x, float y, flo
     }
     return 0;
 }
-#undef V53E9B0_10
-#undef V628280_10
 
-#ifndef MATCHED_NATIVE
-#define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#endif
-#define V628280_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x53F200)
 void TRIBE_Action_Kidnap::M_53F200()
 {
@@ -682,5 +621,3 @@ void TRIBE_Action_Kidnap::M_53F200()
 DROP:
     ((U53F200*)actor_08)->Drop_88(-1, 0);
 }
-#undef V53E9B0_10
-#undef V628280_10

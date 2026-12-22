@@ -147,14 +147,14 @@ void TRIBE_Command::Dispatch_58AAA0(void* c)
 // 0x58AD40 — execute command 0x64 (research/train at a building): charge the
 // player, clear the object's pending flag, start the order through slot
 // +0x36C unless busy; otherwise tell the player (slot +0x16C) it failed.
-#define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
-    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
 
 // 0x58ACE0 — execute command 4 (player-level order at x/y): a tech with
 // +0x70 == 1 forces range 9; then the player's slot +0xA4.
 struct T62AAE0Cmd04 { char kind; char pad1; short id; unsigned char player; char pad5[3]; float x, y, r; };
 struct T58ACE0Tech { char pad_00[0x70]; char b70; };
+#define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
+    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
 #include "ui/C_vt622368.hpp"   // folded: T58ACE0Player
 MATCH_FUNC(0x58ACE0)
 void TRIBE_Command::Do04_58ACE0(T62AAE0Cmd04* c)
@@ -426,10 +426,6 @@ found:
 // C_vt62AAE0_exec.cpp); the view class T62AAE0X mirrors TRIBE_Command (+0x04 world).
 #include "sim/C_vt62C1E0.hpp"   // g_game_6645c4
 
-#define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
-    virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
-
 struct T62AAE0XTech { char pad_00[0x5a]; char on_5a; char pad_5b[0x180 - 0x5b]; short w180; };
 struct T62AAE0XType {
     char pad_00[4]; unsigned char kind_4; char pad_5[0x10 - 5];
@@ -599,14 +595,6 @@ struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:
-#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
-#define FindX(id) ((T62AAE0XObj*)Find_43A700(id))
-
-#define PB(o) (*(unsigned char*)(c + (o)))
-#define PC(o) (*(char*)(c + (o)))
-#define PS(o) (*(short*)(c + (o)))
-#define PI(o) (*(int*)(c + (o)))
-#define PF(o) (*(float*)(c + (o)))
 
 // 0x58B870 — helper of command 105 (0x58B360, wall/line placement): step
 // (dx, dy) from (x, y) up to twice and place building tech t for player p
@@ -652,6 +640,13 @@ struct T58B360Cmd {               // command 105 (0x69): count, player, two tile
     int a2;                       // +0x0C
     int ids[1];                   // +0x10
 };
+#define FindX(id) ((T62AAE0XObj*)Find_43A700(id))
+#define PB(o) (*(unsigned char*)(c + (o)))
+#define PC(o) (*(char*)(c + (o)))
+#define PF(o) (*(float*)(c + (o)))
+#define PI(o) (*(int*)(c + (o)))
+#define PS(o) (*(short*)(c + (o)))
+#define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
 #include "sim/C_vt627094.hpp"   // folded: T58B360Obj
 class T58B5F0Player : public T62AAE0XBPlayer {
 public:
@@ -1718,7 +1713,6 @@ void TRIBE_Command::Do128_58D8B0(unsigned char* c)
         o->owner_c->Unload_5A3E70(o);
 }
 
-
 // 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
 // player's costs and flag the object (+0x220).
 MATCH_FUNC(0x58D8D0)
@@ -1741,7 +1735,6 @@ void TRIBE_Command::Send100_58D8D0(int player, int id, int a, int b)
             o->f_220 = 1;
     }
 }
-
 
 // Outgoing packet views (kind byte at +0).
 struct T62AAE0XC65 {              // 0x65, 0x10 bytes

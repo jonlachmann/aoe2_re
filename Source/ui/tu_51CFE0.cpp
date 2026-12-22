@@ -1,7 +1,6 @@
 #include "C_vt62694C.hpp"
 #include "crt/crt_callees.hpp"
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 // 0x51CFE0 / 0x51D380 — screen ctor / dtor (vtable 0x62694C, "scr_stms"):

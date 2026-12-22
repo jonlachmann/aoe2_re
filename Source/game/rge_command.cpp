@@ -493,8 +493,6 @@ struct TCmd10 {
 // ours shifts by one register. Tried operand order, settings/comm/world locals,
 // reassigning ps, early-return scroll form, abs on locals, x/y copy order.
 
-#undef V4_43BC60
-
 MATCH_FUNC(0x43A380)
 RGE_Command* RGE_Command::Init_43A380(RGE_Game_World* world, TCmdComm* comm)
 {
@@ -547,9 +545,8 @@ int RGE_Command::Init_43A420()
     T43A420Tail* t = (T43A420Tail*)b_d0;
     return (int)memset(t, 0, 9);
 }
-#pragma function(memset)
-#pragma function(memset)
 
+#pragma function(memset)
 // 0x43A440 — empty the order batch (+0x25BC = 0).
 MATCH_FUNC(0x43A440)
 void RGE_Command::ResetBatch_43A440()
@@ -1245,9 +1242,6 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
 }
 
 #ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BC60)
 void RGE_Command::Cmd_43BC60(unsigned char* cmd)
 {
@@ -1255,11 +1249,7 @@ void RGE_Command::Cmd_43BC60(unsigned char* cmd)
     ((TPl43BC60*)((TCmdPlayer**)world_04->players_4c)[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BCA0)
 void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
@@ -1269,11 +1259,7 @@ void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
         ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BD10)
 void RGE_Command::Cmd_43BD10(unsigned char* cmd)
@@ -1288,7 +1274,6 @@ void RGE_Command::Cmd_43BD10(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BDF0)
@@ -1329,9 +1314,6 @@ void RGE_Command::Exec_43BDF0(TCmdBatchEntry* cmd)
 #endif
 
 #ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
-#ifndef MATCHED_NATIVE
 // 0x43BF40 — order every listed unit: retarget (0x43E710), then hand each
 // unit the order with its own position for any coordinate given as -1.
 MATCH_FUNC(0x43BF40)
@@ -1365,11 +1347,7 @@ void RGE_Command::Cmd_43BF40(TCmdOrder* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43C050)
 void RGE_Command::DoResign_43C050(unsigned char* cmd)
@@ -1400,11 +1378,7 @@ void RGE_Command::DoResign_43C050(unsigned char* cmd)
         g_game_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43C160)
 void RGE_Command::Cmd_43C160(unsigned char* cmd)
@@ -1413,11 +1387,7 @@ void RGE_Command::Cmd_43C160(unsigned char* cmd)
         ((TPl43C160*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C1A0 — single-waypoint group order: regroup the player cmd[1] unit
 // list (0x43A660, ids at cmd+5) through 0x665660, give each world group the
@@ -1499,11 +1469,7 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C410 — waypoint group order: regroup the cmd[1] units at cmd+3
 // (0x665660) into world unit groups, give each group the cmd[2] tile points
@@ -1593,11 +1559,7 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C6E0 — stance command: cmd[2] stance for the cmd[1] units at cmd+3;
 // a whole world group (+0xF4 == 1) takes it through 0x46AE50, and every unit
@@ -1632,11 +1594,7 @@ void RGE_Command::DoStance_43C6E0(unsigned char* cmd)
         g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
 // the object *(cmd+4), dropping their world groups first.
@@ -1661,11 +1619,7 @@ void RGE_Command::DoGuard_43C7E0(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C8C0 — as 0x43C7E0 with order 0x2C8 and half the unit type's +0x2C
 // as the range.
@@ -1691,11 +1645,7 @@ void RGE_Command::DoFollow_43C8C0(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43C9B0 — patrol command: regroup the listed units (0x665660, singles
 // in range of the last point allowed) into world unit groups and give each
@@ -1824,11 +1774,7 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43CE30 — order the listed units with an action object to the point
 // (x, y) at their own z (order 0x2DA, range 7).
@@ -1846,11 +1792,7 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
     }
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // 0x43CEC0 — stop command: release the listed units whose action object is
 // on order 0x2BD/0x2C8, regroup the list (0x665660) into world unit groups,
@@ -1949,7 +1891,6 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
         g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 #endif
-#undef V4_43BC60
 
 // 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
 // for the local player (cmd[1]).
@@ -2194,9 +2135,6 @@ void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a
     Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43D7B0 — kind 2 command over a list of unit ids.
 MATCH_FUNC(0x43D7B0)
 void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7)
@@ -2217,11 +2155,7 @@ void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, in
     c->a_10 = a7;
     Submit_43D4A0((unsigned char*)c, size, flag);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43D830 — send a kind-3 command (as 0x43D500, flag from the first unit).
 MATCH_FUNC(0x43D830)
 void RGE_Command::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
@@ -2257,11 +2191,7 @@ void RGE_Command::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int
     if (Submit_43D4A0((unsigned char*)c, size, units[0] ? units[0]->owner_0c->player_id : 0))
         i_2c = 1;
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43D950 — send a kind-4 command.
 MATCH_FUNC(0x43D950)
 void RGE_Command::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
@@ -2275,11 +2205,7 @@ void RGE_Command::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
     c->a_10 = a5;
     Submit_43D4A0((unsigned char*)c, 0x14, a2);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43D9A0 — send a kind-5 command.
 MATCH_FUNC(0x43D9A0)
 void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
@@ -2291,11 +2217,7 @@ void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
     *(int*)(c + 4) = a3;
     Submit_43D4A0(c, 8, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43D9E0 — send a kind-7 command.
 MATCH_FUNC(0x43D9E0)
 void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
@@ -2308,11 +2230,7 @@ void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int 
     *(int*)(c + 4) = a4;
     Submit_43D4A0(c, 8, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DA20 — queue a unit order (kind 10) in the batch (max 200); orders
 // 0x2BC/0x2D9 drop the +0x20 value.
 MATCH_FUNC(0x43DA20)
@@ -2342,11 +2260,7 @@ void RGE_Command::Queue_43DA20(unsigned char flag, unsigned char a2, int unit, i
         e->f20 = 0;
     batch_count_25bc++;
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DAD0 — send the queued unit orders, merging runs of identical orders
 // into one command carrying all their unit ids.
 MATCH_FUNC(0x43DAD0)
@@ -2382,11 +2296,7 @@ void RGE_Command::Flush_43DAD0()
     batch_count_25bc = 0;
     g_665638 = 0;
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DC40 — send a kind-0xB command.
 MATCH_FUNC(0x43DC40)
 void RGE_Command::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
@@ -2398,11 +2308,7 @@ void RGE_Command::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
     c[3] = a3;
     Submit_43D4A0(c, 4, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DC80 — send a kind-0xC (waypoints) command with n 3-byte points.
 MATCH_FUNC(0x43DC80)
 void RGE_Command::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
@@ -2419,11 +2325,7 @@ void RGE_Command::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
     }
     Submit_43D4A0((unsigned char*)c, 0x18, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 MATCH_FUNC(0x43DCF0)
 void RGE_Command::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
 {
@@ -2454,11 +2356,7 @@ void RGE_Command::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3
     if (Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0))
         i_2c = 1;
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DDF0 — send a kind-0x1F command: n ids, then two m-byte arrays.
 MATCH_FUNC(0x43DDF0)
 void RGE_Command::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
@@ -2485,11 +2383,7 @@ void RGE_Command::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
     c[2] = (unsigned char)m;
     Submit_43D4A0(c, size, flag);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DEC0 — send a kind-0x12 command for the n units.
 MATCH_FUNC(0x43DEC0)
 void RGE_Command::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
@@ -2508,11 +2402,7 @@ void RGE_Command::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
     c[2] = a3;
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43DF60 — send a kind-0x13 command for the n units on target.
 MATCH_FUNC(0x43DF60)
 void RGE_Command::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
@@ -2531,11 +2421,7 @@ void RGE_Command::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
     *(int*)(c + 4) = target->id_04;
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E010 — send a kind-0x14 command for the n units on target.
 MATCH_FUNC(0x43E010)
 void RGE_Command::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
@@ -2554,11 +2440,7 @@ void RGE_Command::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
     *(int*)(c + 4) = target->id_04;
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E0C0 — send a kind-0x15 command for the n units with k (a, b) pairs.
 MATCH_FUNC(0x43E0C0)
 void RGE_Command::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
@@ -2582,11 +2464,7 @@ void RGE_Command::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, i
     }
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E1A0 — send a kind-0x16 command for the n units.
 MATCH_FUNC(0x43E1A0)
 void RGE_Command::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
@@ -2606,11 +2484,7 @@ void RGE_Command::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
     *(int*)(c + 8) = a4;
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E240 — send a kind-0x17 command for the n units.
 MATCH_FUNC(0x43E240)
 void RGE_Command::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
@@ -2630,11 +2504,7 @@ void RGE_Command::SendFormation_43E240(TCmdObj** units, short n, unsigned char a
     *(int*)(c + 4) = a4;
     Submit_43D4A0(c, size, units[0] ? units[0]->owner_0c->player_id : 0);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E2E0 — send a kind-0x18 command.
 MATCH_FUNC(0x43E2E0)
 void RGE_Command::Send18_43E2E0(unsigned char a1, int a2)
@@ -2647,11 +2517,7 @@ void RGE_Command::Send18_43E2E0(unsigned char a1, int a2)
     *(int*)(c + 4) = a2;
     Submit_43D4A0(c, 8, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E320 / 0x43E360 / 0x43E3A0 / 0x43E400 / 0x43E440 — player commands
 // 0x19, 0x1A, 0x1C, 0x1D and 0x1E (player byte at +1, dword arguments from
 // +4; 0x1C carries a trailing byte at +0x18).
@@ -2667,11 +2533,7 @@ void RGE_Command::Send19_43E320(unsigned char a1, int a2, int a3)
     *(int*)(c + 8) = a3;
     Submit_43D4A0(c, 0xc, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 MATCH_FUNC(0x43E360)
 void RGE_Command::Send1A_43E360(unsigned char a1, int a2)
 {
@@ -2683,11 +2545,7 @@ void RGE_Command::Send1A_43E360(unsigned char a1, int a2)
     *(int*)(c + 4) = a2;
     Submit_43D4A0(c, 8, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 MATCH_FUNC(0x43E3A0)
 void RGE_Command::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
                                    int a6, unsigned char a7)
@@ -2705,11 +2563,7 @@ void RGE_Command::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5
     c[0x18] = a7;
     Submit_43D4A0(c, 0x1c, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 MATCH_FUNC(0x43E400)
 void RGE_Command::Send1D_43E400(unsigned char a1, int a2)
 {
@@ -2721,11 +2575,7 @@ void RGE_Command::Send1D_43E400(unsigned char a1, int a2)
     *(int*)(c + 4) = a2;
     Submit_43D4A0(c, 8, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 MATCH_FUNC(0x43E440)
 void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
 {
@@ -2738,11 +2588,7 @@ void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
     *(int*)(c + 8) = a3;
     Submit_43D4A0(c, 0xc, a1);
 }
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 #ifndef MATCHED_NATIVE
 // Sweep 2: permuter --loose --types no gain; flipped / cached-settings forms
 // of the second +0x534 check: no change.
@@ -2836,11 +2682,7 @@ void RGE_Command::Target_43E480(int id, int id2, float x, float y)
         p->Scroll_4AED80(x, y);
 }
 #endif
-#undef V4_43BC60
 
-#ifndef MATCHED_NATIVE
-#define V4_43BC60(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
-#endif
 // 0x43E710 — target callback: forward the first id of a non-empty list.
 MATCH_FUNC(0x43E710)
 void RGE_Command::Target_43E710(int* ids, int count, int a3, float x, float y)
@@ -2848,4 +2690,3 @@ void RGE_Command::Target_43E710(int* ids, int count, int a3, float x, float y)
     if (count > 0)
         Target_43E480(ids[0], a3, x, y);
 }
-#undef V4_43BC60

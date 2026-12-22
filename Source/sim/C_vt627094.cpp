@@ -346,10 +346,6 @@ struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x
 #include "ui/C_vt6213C0.hpp"   // folded: Map52C240
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
-
 MATCH_FUNC(0x526890)
 C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init)
 {
@@ -1849,8 +1845,6 @@ void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
         sprite_list_18->Add_41A760(g, a, 0, 0, facet_35);
 }
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // WIP (2 bytes short): the original loads field_08 into edx and copies it
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
 // ours uses one register. Tried: direct field_08 reads, a u local, u read
@@ -1892,10 +1886,7 @@ void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
     GiveAttrs_5275B0();
     this->M_407BF0(id_04, id_04, 0x20b, o->player_id, 0, 0);
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A5A0 — vtable +0x50: set attribute mode to v: 0 = maximum hit points
 // (current hit points keep their fraction), 1 = line of sight (visibility
 // redone through vtable +0xF4 / +0xF0), 0x15 = the carried attribute amount
@@ -1923,10 +1914,7 @@ void RGE_Static_Object::SetHp_52A5A0(float v, unsigned char mode)
         break;
     }
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52A680)
 void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
 {
@@ -1944,10 +1932,7 @@ void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
     }
     }
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52A710)
 void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
 {
@@ -1963,10 +1948,7 @@ void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
         break;
     }
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A7A0 — change the object's type to t (alive states only): keep the
 // hit-point fraction, move the owner's per-type counts and the obstruction
 // entries over, switch to the new type's graphic.
@@ -1998,10 +1980,7 @@ void RGE_Static_Object::SetType_52A7A0(RGE_Master_Static_Object* t)
         UpdateDamage_28();
     GiveMode2Attrs_527620();
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A8B0 — vtable +0x60: switch to type t: redo visibility for its line
 // of sight, keep the hit-point fraction, carry the standing/walking/dying
 // graphic over (vtable +0x40), and run vtable +0x28 under each type.
@@ -2033,10 +2012,7 @@ void RGE_Static_Object::Retype_52A8B0(RGE_Master_Static_Object* t)
         UpdateDamage_28();
     master_08 = old;
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A990 — vtable +0x70: kill (detach, zero hit points, state 7).
 MATCH_FUNC(0x52A990)
 void RGE_Static_Object::Kill_52A990()
@@ -2051,10 +2027,7 @@ void RGE_Static_Object::Kill_52A990()
         SetState_52AC50(7);
     }
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A9E0 — vtable +0x74: deselect, stop, zero hit points.
 MATCH_FUNC(0x52A9E0)
 void RGE_Static_Object::ZeroHp_52A9E0()
@@ -2064,10 +2037,7 @@ void RGE_Static_Object::ZeroHp_52A9E0()
     SetSleep_52C190(0);
     hp_30 = 0;
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
 // `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
 MATCH_FUNC(0x52AA10)
@@ -2097,10 +2067,7 @@ void RGE_Static_Object::NotifyVis_52AA10()
     if (master_08->doppelganger_b2 == 2)
         ((T627094Notify*)owner_0c->field_90)->Remove_45DAB0(this);
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
 // player that sees but has not explored the tile its +0x74 handler slot
 // +0x64 call, then register the unit in its map cell (0x45DA00).
@@ -2132,10 +2099,7 @@ void RGE_Static_Object::TrackVis_52AB60()
     }
     ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
 // side effects.
 MATCH_FUNC(0x52AC50)
@@ -2165,10 +2129,7 @@ void RGE_Static_Object::SetState_52AC50(unsigned char s)
     if (sleep_flag_49 && s != 2 && s != 6)
         SetSleep_52C190(0);
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AD50 — true unless the state byte (+0x48) is below 3 or equal to 6.
 MATCH_FUNC(0x52AD50)
 bool RGE_Static_Object::M_52AD50()
@@ -2178,10 +2139,7 @@ bool RGE_Static_Object::M_52AD50()
         return false;
     return true;
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AD70)
 int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 {
@@ -2195,12 +2153,7 @@ int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
     return ((C_cluster_499BC0*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
 #endif
 }
-#undef T52A460_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AE50)
 void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
 {
@@ -2226,15 +2179,7 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
     if (selected_36 & 1)
         owner_0c->SelectRemove_4AD860((S622368Item*)this);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AF50)
 void RGE_Static_Object::Attach_52AF50(RGE_Static_Object* o)
 {
@@ -2245,16 +2190,7 @@ void RGE_Static_Object::Attach_52AF50(RGE_Static_Object* o)
     o->world_x_38 = world_x_38;
     o->world_y_3c = world_y_3c;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AF90 — detach o from this object's +0x24 attached list and clear its
 // +0x20 owner link.
 MATCH_FUNC(0x52AF90)
@@ -2263,16 +2199,7 @@ void RGE_Static_Object::Detach_52AF90(RGE_Static_Object* o)
     objects_24->Remove_49AE60((int)o);
     o->inside_obj_20 = 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AFB0 — vtable +0xF8: the owner's visibility span table for this
 // type's line of sight.
 MATCH_FUNC(0x52AFB0)
@@ -2284,16 +2211,7 @@ void* RGE_Static_Object::Spans_52AFB0()
     int r = (int)master_08->line_of_sight_2c;
     return ((T627094Vis*)o->visible_88)->Spans_5DDD00(r, 0);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AFE0)
 int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 {
@@ -2319,16 +2237,7 @@ int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
     }
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B110 — the inverse of 0x52AFE0: drop this object's visibility.
 // WIP: only o/vis swap registers (original o=ebx, vis=ebp); 20 variants tried.
 // Batch 12 also tried (no change): the exact 0x52AFE0 shape (x0..y1 temps,
@@ -2364,16 +2273,7 @@ void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
         }
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B220 — vtable +0x78: take the vtable +0x7C damage; below one hit
 // point die (0x52C190(0)); play the type's +0x4C hit sound at the 0x52C240
 // position without disturbing the random sequence.
@@ -2394,16 +2294,7 @@ void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4
         srand_5FCA3B(seed);
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B2C0)
 float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 {
@@ -2415,16 +2306,7 @@ float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, 
     }
     return sum;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B300 — vtable +0x80: turn by d facings, wrapped to the graphic's
 // +0x60 facing count.
 MATCH_FUNC(0x52B300)
@@ -2438,16 +2320,7 @@ void RGE_Static_Object::Turn_52B300(int d)
         f -= n;
     SetFacing_52C200(f);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B350 — vtable +0x8C: set or add to the carried attribute amount,
 // optionally capped at the type's +0x84.
 MATCH_FUNC(0x52B350)
@@ -2463,16 +2336,7 @@ void RGE_Static_Object::SetAttr_52B350(float v, char add, char clamp)
             attribute_amount_held_44 = m;
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B3A0 — vtable +0x94: add v hit points (damage never leaves less than
 // one), capped at the type's maximum; 1 when capped.
 MATCH_FUNC(0x52B3A0)
@@ -2489,16 +2353,7 @@ char RGE_Static_Object::Heal_52B3A0(float v)
     }
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B400)
 void RGE_Static_Object::AddWorker_52B400(int a, int b, int c)
 {
@@ -2507,16 +2362,7 @@ void RGE_Static_Object::AddWorker_52B400(int a, int b, int c)
         worker_num_4f++;
     SetSleep_52C190(0);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B420 — vtable +0xD0: count the +0x4F timer down; at zero, restart
 // (0x52C190(1)) when alive with hit points left or in state 6.
 MATCH_FUNC(0x52B420)
@@ -2531,16 +2377,7 @@ void RGE_Static_Object::Tick_52B420(int a)
             SetSleep_52C190(1);
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Edge-to-edge distance to another object (footprint radii subtracted, each
 // axis clamped at 0); FLT_MAX when there is none.
 MATCH_FUNC(0x52B460)
@@ -2548,16 +2385,7 @@ float RGE_Static_Object::Dist_52B460(RGE_Static_Object* o)
 {
     return Dist_52B480(o, world_x_38, world_y_3c);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B480)
 float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
 {
@@ -2574,16 +2402,7 @@ float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
         d = 0.0f;
     return d;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Distance from this object's footprint edge to a point (z unused).
 MATCH_FUNC(0x52B510)
 float RGE_Static_Object::Dist_52B510(float x, float y, float z)
@@ -2600,16 +2419,7 @@ float RGE_Static_Object::Dist_52B510(float x, float y, float z)
         d = 0.0f;
     return d;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B590 — hit test the sprite at (x, y) relative to the object's screen
 // position minus (ox, oy); with a radius r, also every offset in [-r, r).
 MATCH_FUNC(0x52B590)
@@ -2636,16 +2446,7 @@ char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
     }
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B670 — does the sprite's frame box (at the screen position plus
 // (ox, oy)) intersect the rectangle (l, t)-(r, b)?
 // WIP (~52 lines): structure, stack slots and branch layout match; only the
@@ -2699,16 +2500,7 @@ char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r
     }
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B820 — set the stored position (+0x38/+0x3c/+0x40) without the
 // SetLocation side effects.
 MATCH_FUNC(0x52B820)
@@ -2718,16 +2510,7 @@ void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
     world_y_3c = y;
     world_z_40 = z;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B840 — scatter the attached objects (+0x24, last first) around this
 // one: each is placed next to the most recently placed object on a stack of
 // up to 29 anchors (0x52B9C0), popping anchors that have no room left.
@@ -2772,16 +2555,7 @@ char RGE_Static_Object::Scatter_52B840(int zone)
     return n;
 #endif
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B9C0 — try up to 50 random spots on the four sides of the (w, h) box
 // around (ox, oy), padded by the type's half size: on the map, in `zone` (or
 // a zone 0x52BE30 accepts) when zone != -1, placeable by the type (+0x24)
@@ -2836,32 +2610,14 @@ char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type
     return 0;
 #endif
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BC00)
 S52BC00* S52BC00::Init_52BC00()
 {
     *(int*)((char*)this) = 0;
     return this;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BC10 / 0x52BC40 — free / push onto the singly linked list at +0x00.
 MATCH_FUNC(0x52BC10)
 void S52BC00::Free_52BC10()
@@ -2873,16 +2629,7 @@ void S52BC00::Free_52BC10()
         head_00 = next;
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BC40)
 void S52BC00::Push_52BC40(int a, int b, int c, char d)
 {
@@ -2895,16 +2642,7 @@ void S52BC00::Push_52BC40(int a, int b, int c, char d)
     n->d_0c = d;
     *head = n;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BCA0)
 void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
 {
@@ -2927,32 +2665,14 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
         ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "UNIT #%5d\n", id_04);
 #endif
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BDA0 — the unit's action/AI object (+0x6C).
 MATCH_FUNC(0x52BDA0)
 T52BDA0Pos* RGE_Static_Object::GetAI_52BDA0()
 {
     return (T52BDA0Pos*)ai_6c;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BDB0)
 char RGE_Static_Object::Sound_52BDB0(int a, int b)
@@ -2970,16 +2690,7 @@ char RGE_Static_Object::Sound_52BDB0(int a, int b)
         return e->M_5EC090(a, b);
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BE30 — the sound entry's 0x5EB8B0(z, zone) test (entry resolved as
 // in 0x52BDB0).
 MATCH_FUNC(0x52BE30)
@@ -2996,16 +2707,7 @@ char RGE_Static_Object::M_52BE30(char z, int zone)
         return e->M_5EB8B0(z, zone);
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BEA0 — 0x52BDB0 at the object's own tile position.
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BEA0)
@@ -3022,16 +2724,7 @@ char RGE_Static_Object::Sound_52BEA0()
         return e->M_5EC090((int)world_x_38, (int)world_y_3c);
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BF20 / 0x52BFB0 — the sound entry's 0x5EC0F0 (at the object's tile)
 // and 0x5EC270 calls (entry resolved as in 0x52BDB0).
 MATCH_FUNC(0x52BF20)
@@ -3050,16 +2743,7 @@ int RGE_Static_Object::Sound_52BF20(int a, int b)
         return e->Find_5EC0F0(a, x, y, b, 0);
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BFB0)
 int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 {
@@ -3074,16 +2758,7 @@ int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
         return e->Nearest_5EC270(a, b, c, d, f, g);
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
 MATCH_FUNC(0x52C040)
 int RGE_Static_Object::HasGroup_52C040()
@@ -3096,16 +2771,7 @@ int RGE_Static_Object::HasGroup_52C040()
     }
     return r;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C080 — append v to the growable int list (+0x5C items, +0x60 count,
 // +0x64 capacity; first 24, then doubled, new slots -1).
 MATCH_FUNC(0x52C080)
@@ -3132,16 +2798,7 @@ void RGE_Static_Object::Push_52C080(int v)
     id_list_5c[id_list_count_60] = v;
     id_list_count_60++;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C130 — mark the map rectangle covered by the unit's footprint
 // (radius +0x34/+0x38, height +0x3c) via map 0x47C740.
 MATCH_FUNC(0x52C130)
@@ -3152,16 +2809,7 @@ void RGE_Static_Object::Set_52C130()
         (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
         (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Set the facing byte and re-orient the sprite at the current tile position.
 MATCH_FUNC(0x52C200)
 void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
@@ -3172,16 +2820,7 @@ void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
             sprite_list_18->SetFacing(facing, (int)world_x_38, (int)world_y_3c);
     }
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
 // inline fail helper on either copy and an outer tx>=0 if still merge.
@@ -3249,16 +2888,7 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
     }
     return *y > -5000;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10
 
-#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
-    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),
 // 1 = the type has a non-zero 3D size (+0x34/+0x38/+0x3C all > 0), 3/4 always.
 MATCH_FUNC(0x52C620)
@@ -3278,6 +2908,3 @@ int RGE_Static_Object::IsMode_52C620(int mode)
         return 1;
     return 0;
 }
-#undef T52A460_PAD10
-#undef T52AE50_PAD10
-#undef T52AF50_PAD10

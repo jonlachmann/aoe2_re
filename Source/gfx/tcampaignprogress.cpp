@@ -14,7 +14,6 @@ extern void __cdecl sub_499C40(int* slot, char* src);
 // matching scenario table in list[0..n): when the table's scenario count
 // differs, the flag array is cut down (never grown) and the cursor and
 // selection are clamped.
-#pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462C10)
 TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
 {
@@ -97,8 +96,9 @@ TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
 #endif
     return this;
 }
-#pragma function(strcmp, memcpy)
 
+#pragma function(memcpy)
+#pragma function(strcmp)
 // 0x462F00 — release the flag array (destructor body).
 MATCH_FUNC(0x462F00)
 void TCampaignProgress::Free_462F00()
@@ -129,9 +129,10 @@ void TCampaignProgress::Save_462F30(int fd)
         sub_4BEBD0(fd, flags_108, scenario_count_104);
 }
 
+#pragma intrinsic(memcpy)
+#pragma intrinsic(strcmp)
 // 0x462FD0 — rebind to the matching scenario table in list[0..n) and resize
 // the flag array to its scenario count, clamping cursor and selection.
-#pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462FD0)
 void TCampaignProgress::Rebind_462FD0(int a1, int a2)
 {
@@ -159,8 +160,9 @@ void TCampaignProgress::Rebind_462FD0(int a1, int a2)
     }
 #endif
 }
-#pragma function(strcmp, memcpy)
 
+#pragma function(memcpy)
+#pragma function(strcmp)
 // 0x463130 — select index a1 into field_100 for this record when a1 is inside
 // [field_104) and, for the flagged form (a2 == 0), the flag byte is 1; the
 // cursor field_10c caps the stored index.
@@ -190,9 +192,9 @@ char TCampaignProgress::Select_463130(int a1, int a2)
     return 1;
 }
 
+#pragma intrinsic(strcmp)
 // 0x463180 — true when this record's name_00 equals a1 (intrinsic strcmp;
 // the if/return form gives the bare `sete al` tail).
-#pragma intrinsic(strcmp)
 MATCH_FUNC(0x463180)
 bool TCampaignProgress::NameIs_463180(char* a1)
 {
@@ -200,8 +202,8 @@ bool TCampaignProgress::NameIs_463180(char* a1)
         return true;
     return false;
 }
-#pragma function(strcmp)
 
+#pragma function(strcmp)
 // 0x4631D0 — allocate the +0x10c+1 path-pointer table at the caller's out
 // pointer, fill entries 0..field_10c from the +0x110 string table, then report
 // the selected index (+0x100) in the other out slot and return count+1.
@@ -227,7 +229,6 @@ int TCampaignProgress::Get_463260()
 {
     return selected_100;
 }
-
 
 // 0x463270 — commit the current selection: flag it 1, advance the cursor
 // field_10c through 0x463130 and then either flag the cursor 2 or pull the

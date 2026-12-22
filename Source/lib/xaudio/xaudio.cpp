@@ -2715,7 +2715,6 @@ void __cdecl XaRingWrite_5F4020(XaRing* r, const void* src, unsigned n)
         r->wr_8 = r->base_0;
 }
 
-
 // Under VC6 (matches under VC5): the original pops after each call (add esp,4 twice); VC6 merges them (see 0x5EE520).
 // 0x5F4130 — read n bytes from the ring (dst 0: just skip).
 MATCH_FUNC(0x5F4130)
@@ -3350,7 +3349,6 @@ void __cdecl XaL3SideInfo2_5F4B20(XaBits* b, XaL3* s)
         g->c1t_50 = sub_5F32C0(b, 1);
     }
 }
-
 
 extern int __cdecl sub_5F5080(XaBits* b, XaL3* s, int gr, int ch);
 extern void __cdecl sub_5F5C60(XaBits* b, XaL3* s, int gr, int ch);

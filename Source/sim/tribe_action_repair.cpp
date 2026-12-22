@@ -210,13 +210,6 @@ public:
 // 2, 53) take a free spot next to it (FindSpot +0x1DC) unless another
 // unit of type 0x9C already works it, then send the target there.
 
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4
-
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5485A0)
 C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
@@ -228,11 +221,7 @@ C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
     code_04 = 0x6a;
 }
 #endif
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x548620)
 TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
 {
@@ -241,11 +230,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
         free_5F90B0(this);
     return this;
 }
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548640)
 C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
@@ -264,11 +249,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
     }
 }
 #endif
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x5486D0)
 TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
 {
@@ -283,11 +264,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, 
     this->targetZ_28 = a5;
     return this;
 }
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548720)
 C_vt628F04_548720::~C_vt628F04_548720()
@@ -300,11 +277,7 @@ C_vt628F04_548720::~C_vt628F04_548720()
     }
 }
 #endif
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548790)
 int TRIBE_Action_Repair::Load_548790(int file, int unit)
@@ -321,11 +294,7 @@ int TRIBE_Action_Repair::Load_548790(int file, int unit)
     return r;
 }
 #endif
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x548810)
 void TRIBE_Action_Repair::Save_548810(int a1)
 {
@@ -333,11 +302,7 @@ void TRIBE_Action_Repair::Save_548810(int a1)
     sub_4BEBD0(a1, (char*)this + 0x40, 1);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x548840)
 void TRIBE_Action_Repair::Activate_548840(unsigned char v)
 {
@@ -346,14 +311,7 @@ void TRIBE_Action_Repair::Activate_548840(unsigned char v)
     else
         SetState_4015F0(3);
 }
-#undef T5485A0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548870)
 void TRIBE_Action_Repair::SetState_548870(unsigned char s)
@@ -437,18 +395,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
     }
 }
 #endif
-#undef T5485A0_P4
-#undef T548870_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548BC0)
 char TRIBE_Action_Repair::Update_548BC0()
@@ -578,19 +525,7 @@ char TRIBE_Action_Repair::Update_548BC0()
     return 0;
 }
 #endif
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x548FF0)
 int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, float z)
 {
@@ -601,19 +536,7 @@ int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, f
     SetState_4015F0(0xb);
     return 1;
 }
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 // 0x549030 — vtable +0x30: work object t (aim 0x5490C0, code 4) or go to
 // the point (code 0xB).
 MATCH_FUNC(0x549030)
@@ -637,19 +560,7 @@ int TRIBE_Action_Repair::Work_549030(RGE_Action_Object* t, float x, float y, flo
     SetState_4015F0(0xb);
     return 1;
 }
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5490C0)
 void TRIBE_Action_Repair::Aim_5490C0()
@@ -690,19 +601,7 @@ void TRIBE_Action_Repair::Aim_5490C0()
     }
 }
 #endif
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4
 
-#ifndef MATCHED_NATIVE
-#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
-#ifndef MATCHED_NATIVE
-#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-#endif
 MATCH_FUNC(0x549260)
 void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
 {
@@ -716,6 +615,3 @@ void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
     }
     M_409AD0(t);
 }
-#undef T5485A0_P4
-#undef T548870_P4
-#undef T548BC0_P4

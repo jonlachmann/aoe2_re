@@ -894,9 +894,3 @@ void __cdecl sub_5BD510()
 {
     ((TRIBE_Game*)&g_75FF58)->Other_5BD400();
 }
-
-#ifndef MATCHED_NATIVE
-#pragma intrinsic(strcpy)
-
-#undef GAME_5BBD40
-#endif // !MATCHED_NATIVE
