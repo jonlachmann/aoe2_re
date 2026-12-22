@@ -43,7 +43,9 @@
    "0x402850",
    "0x402890",
    "0x402960"
-  ]
+  ],
+  "path": "Source/app/rge_action_attack.cpp",
+  "path_name": "inferred: core vt:0x61C524 RGE_Action_Attack"
  },
  "TU002": {
   "kind": "game",

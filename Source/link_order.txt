@@ -5,7 +5,7 @@
 # stem = scoped assert strings, inferred = guessed from the class it holds, placeholder =
 # no core to name it after, current = not moved yet).
 
-TU001  401000-402990  medium  Source/app/C_vt61C524.cpp(15)  [current]
+TU001  401000-402990  medium  Source/app/rge_action_attack.cpp  [inferred: core vt:0x61C524 RGE_Action_Attack]
 TU002  402990-402D50  medium  Source/app/rge_action_bird.cpp  [inferred: core vt:0x61C62C RGE_Action_Bird]
 TU003  402D50-4039B0  medium  Source/app/rge_action_enter.cpp  [inferred: core vt:0x61C71C RGE_Action_Enter]
 TU004  4039B0-403CF0  medium  Source/app/rge_action_explore.cpp  [inferred: core vt:0x61C800 RGE_Action_Explore]

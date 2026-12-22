@@ -12,10 +12,12 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 24,
+    "Source/app/C_vt61C524.cpp": 14,
+    "Source/app/rge_action_attack.cpp": 10,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
+    "Source/app/rge_action_attack.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -4055,14 +4057,16 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
+    "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 1,
     "Source/sim/tribe_action_pack.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
+    "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_discovery.cpp",
     "Source/sim/tribe_action_pack.cpp",
     "Source/ui/C_pnl_btn.cpp"
@@ -4181,13 +4185,15 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
+    "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_unpack_attack.cpp": 6,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
+    "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_unpack_attack.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],

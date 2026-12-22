@@ -1,6 +1,6 @@
 {
  "0x401930": {
-  "file": "Source/app/C_vt61C524.cpp",
+  "file": "Source/app/rge_action_attack.cpp",
   "parked": "2026-12-15",
   "attempts": "~120 turns + large-function pass",
   "remaining": "poll-switch case 4 loads SetState vtable into edx (orig eax): cross-jump, 5 bytes short",
