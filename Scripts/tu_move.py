@@ -403,8 +403,8 @@ def has_external_storage(src, idx):
     """An unmarked definition with external linkage: a global variable definition or a
     non-inline, non-static function definition (not a class/struct/typedef/extern decl)."""
     text = ' '.join(src.code[k] for k in idx if not src.lines[k].lstrip().startswith('//')).strip()
-    if not text or STORAGE_SKIP.match(text):
-        return False
+    if not text or STORAGE_SKIP.match(text) or re.match(r'^[A-Z][A-Z0-9_]*\s*\(', text):
+        return False                           # (a macro invocation declares, e.g. a class)
     if re.match(r'^\s*extern\s+"C"\s*\{', text):
         return False
     head = text.split('{', 1)[0]
@@ -580,8 +580,15 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                     head += list(st.opts.values())
                     odd = [nm for nm in sorted(intr_names) if st.intr[nm] != default_intr(nm)]
                     head += ['#pragma %s(%s)' % (st.intr[nm], nm) for nm in odd]
+                    # names the chunk itself switches (a leading `#pragma intrinsic(memset)` whose
+                    # reset in the source belonged to the next function) are set back too
+                    touched = set(odd)
+                    for l in s.lines[a:b + 1]:
+                        mi = INTR.match(l)
+                        if mi:
+                            touched.update(x.strip() for x in mi.group(2).split(','))
                     tail = ['#undef %s' % d for d in st.defs] + (['#pragma optimize("", on)'] if st.opts else []) \
-                        + ['#pragma %s(%s)' % (default_intr(nm), nm) for nm in odd]
+                        + ['#pragma %s(%s)' % (default_intr(nm), nm) for nm in sorted(touched)]
                     body = wrap(fix_includes(s.lines[a:b + 1], os.path.dirname(s.path), os.path.dirname(destabs)), st.key())
                     moved.append((addrs[0], '\n'.join(head + body + tail)))
                 for kk in range(a, b + 1):
@@ -610,7 +617,11 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                 # member types of a class header)
                 fdef = kind == 'decl' and '{' in code and '(' in code.split('{', 1)[0] \
                     and not re.match(r'^\s*(class|struct|union|enum|typedef|namespace|extern\s+""\s*\{)', code)
-                names.append(defined_name(code) if fdef or (kind == 'decl' and proto_of(code)) else None)
+                nm = defined_name(code) if fdef or (kind == 'decl' and proto_of(code)) else None
+                if nm and (re.match(r'^[A-Z0-9_]+$', nm) or re.match(r'^\s*[A-Z][A-Z0-9_]*\s*\(', code)
+                           or nm.startswith('operator')):
+                    nm = None                  # a macro invocation (declares something): keep
+                names.append(nm)
             changed = True
             take = set()
             while changed:
@@ -626,10 +637,18 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
             items = [it if it[0] != 'decl' or i in take else ('conds', it[1], it[2]) for i, it in enumerate(items)]
         out = ['', '// ---- from %s' % os.path.relpath(s.path, ROOT)]
         macros = []
+        pintr = set()
         for kind, idx, key in items:
             if kind == 'dir':
                 l = s.lines[idx[0]]
-                if OPT.match(l) or INTR.match(l):
+                if OPT.match(l):
+                    continue
+                mi = INTR.match(l)
+                if mi:
+                    # kept: an inline helper defined after it compiles in that state; reset
+                    # to the default at the end of this source's declarations
+                    pintr.update(x.strip() for x in mi.group(2).split(','))
+                    out.append(l)
                     continue
                 m = DEF.match(l)
                 if m and m.group(1) not in macros:
@@ -643,6 +662,13 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                 continue
             if kind == 'decl':
                 pr = proto_of(' '.join(s.code[k] for k in idx))
+                if pr and '...' in pr[3]:
+                    # two variadic spellings of one callee from different sources make a cast
+                    # of its address ambiguous; the first spelling serves both
+                    other = [v for (n2, p2), v in protos.items() if n2 == pr[0] and '...' in p2
+                             and v[1] != os.path.abspath(s.path) and key[:len(v[0])] == v[0]]
+                    if other:
+                        continue
                 if pr:
                     prev = protos.get((pr[0], pr[3]))
                     if prev and key[:len(prev[0])] == prev[0] and prev[1] != os.path.abspath(s.path):
@@ -668,6 +694,7 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
             out.extend(s.lines[k] for k in idx)
         if macros:
             out.append('#undef ' + '\n#undef '.join(macros))
+        out += ['#pragma %s(%s)' % (default_intr(nm), nm) for nm in sorted(pintr)]
         pre.extend(fix_includes(out, os.path.dirname(s.path), os.path.dirname(destabs)))
     movedcode = set(IDENT.findall(' '.join(t for _, t in moved)))
     stay = []
