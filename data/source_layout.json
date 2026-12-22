@@ -7987,7 +7987,9 @@
    "0x4B9B90",
    "0x4B9BA0",
    "0x4B9BB0"
-  ]
+  ],
+  "path": "Source/ui/tscreenpanel.cpp",
+  "path_name": "inferred: core vt:0x622F54 TScreenPanel"
  },
  "TU138": {
   "kind": "game",

@@ -31,7 +31,7 @@ public:
     virtual void slot_018();  // slot +0x048: sub_45B5A0 [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_019();  // slot +0x04C: sub_451A60 [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/C_vt622F54.cpp
+    virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/tscreenpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -62,7 +62,7 @@ public:
     virtual void slot_049();  // slot +0x0C4: sub_451440 [wip] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_4B9BB0 [matched] — Source/ui/C_vt622F54.cpp
+    virtual void slot_052();  // slot +0x0D0: sub_4B9BB0 [matched] — Source/ui/tscreenpanel.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
