@@ -3935,18 +3935,10 @@ void C_cluster_55FA40::Set_562F00(int index, int value)
 // 0x562F20 — note a new object in the +0x2F0 list when it is of interest:
 // class 0x2A always; own types 0x2D/0x6D and type 0x9F, or unit classes
 // 7/8/0x20, when the matching AI setting (+0x40E4) is positive.
-// WIP: logic and layout match; only VC6's cross-jumping differs: our 0x2D case
-// merges its whole Add (search loop + append) into the 0x2A path, the original
-// keeps the 0x2D/0x6D search loops separate and merges only the append tail.
-// Tried: if/else vs early-return 0x2A test, inner default, decl order.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W9 (jumps.sh): the original cross-jumps the 0x6D/0x2D loop-exit grow checks
-// into 0x9F's copy (their loops `jmp`/`jge` to it); ours keeps all three; the
-// 4-pred join gets no @J comparison at all. Pad scan: flat.
-// guided search 2026-12-17: blk 14 -> 2 via L3583 break -> `return 0;` (the statement after the switch); L3589 break -> `return 0;` (the statement after the switch); L3617 `return 0;` -> goto the one at L3620
-// Left (2026-12-17): only the inner switch's case 0x20 test: original `sub ecx,0x18; jne default`
-// (falls into 0x20), ours `je`; case order, inner default break/goto/none: no change.
-WIP_FUNC(0x562F20)
+// MATCH 2026-12-22 (wave 7, blk 2 -> 0): the case exits from a scripted cross product (break /
+// `return 0` / goto to the shared return for 0x9F and the three inner cases, four inner defaults):
+// 0x9F's fail arm `return 0;`, the inner cases' fail arms `break;`, inner `default: return 0;`.
+MATCH_FUNC(0x562F20)
 int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 {
     int cls = o->type_8->cls_16;
@@ -3970,7 +3962,7 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
                 list_2f0.Add(o->id_4);
                 return 1;
             }
-            break;
+            return 0;
         default:
             switch (cls) {
             case 7:
@@ -3992,10 +3984,9 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
                 }
                 break;
             default:
-                goto gs_j327;
+                return 0;
             }
         }
-        gs_j327:
         return 0;
     }
     list_2f0.Add(o->id_4);
