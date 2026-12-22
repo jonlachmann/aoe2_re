@@ -1,17 +1,322 @@
+// tu_488160.cpp: TU106 of the original link order (0x488160-0x48A410), low confidence; name: placeholder.
+// Classes: vt:0x6218FC nv:0x489C60
+// Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_46A700.cpp, Source/gfx/C_vt620A64.cpp, Source/ui/C_cluster_489C60.cpp, Source/ui/C_vt6218FC.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_cluster_46A700.cpp
+#include "gfx/C_cluster_46A700.hpp"
+
+// 0x46A280 — free every rank group of the circular list, then the sentinel.
+extern void __cdecl sub_5F90B0(void* p);
+class S46A260_46A280 {
+public:
+    int field_0;                  // +0x00
+    C_cluster_469D80 sub_4;       // +0x04 sentinel (its dtor clears it)
+
+    ~S46A260_46A280();
+};
+
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "app/C_vt61CE24.hpp"
+static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
+extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
+extern void* __cdecl sub_5F8F60(int n);                    // operator new
+
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern float g_6611fc;                     // data file version
+
+#ifndef MATCHED_NATIVE
+// 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
+// the +0x130 path list (0x469570), the +0x174 rank groups (0x46A260), the
+// +0x340 saved formation (0x43F8B0), the +0x34C order record and the +0x370
+// self-linked node, vtable, self pointers at +0xBC/+0xC0, flags +0xFC from
+// the 0x620978 mask, and the +0x36C timer (0x472820).
+// Layout notes (measured): the original's lea placement needs +0x10C..+0x12C
+// and +0x368/+0x36C as inline-ctor subobjects, and the +0x174 ctor nothrow
+// (no EH state 1 store before it).
+extern unsigned g_620978;
+extern unsigned g_621880;
+// 0x488310 — 3-int subobject initialiser (body in ui/free_ui.cpp).
+#include "ui/S488310.hpp"
+// 0x4A6930 — 0x34-byte order-list holder initialiser (body in
+// ui/C_cluster_4A6990.cpp).
+#include "ui/S4A6930.hpp"
+// +0x88 and +0x98 are sub-objects cleared by inline members: their stores go
+// through another base, so C2's scheduler chains them to the later `this`
+// stores and the FLT_MAX / `push 0x34` loads land where the original has them.
+struct Q488160_88 {
+    int a, b, c, d;
+    void Clear() { a = 0; b = 0; c = 0; d = 0; }
+};
+struct R488160_98 {
+    float radius_98, period_9c;   // +0x98/+0x9C
+    int f_a0;                     // +0xA0
+    float f_a4;                   // +0xA4
+    S4A6930* list_a8;             // +0xA8 order list
+    int flags_ac;                 // +0xAC
+    void Reset()
+    {
+        radius_98 = 3.402823466e+38F;
+        period_9c = 3.402823466e+38F;
+        f_a0 = 0;
+        f_a4 = 3.402823466e+38F;
+        list_a8 = 0;
+        flags_ac = 0;
+    }
+};
+class B46A700_488160 {
+public:
+    B46A700_488160();
+    ~B46A700_488160();
+    char pad_00[4];
+    int pos_04a, pos_04b, pos_04c;   // +0x04
+    S488310 dir_10;               // +0x10
+    S488310 f_1c;                 // +0x1C
+    S488310 f_28;                 // +0x28
+    int pos_34a, pos_34b, pos_34c; // +0x34
+    S488310 vec_40;               // +0x40
+    S488310 vec_4c;               // +0x4C
+    S488310 vec_58;               // +0x58
+    int f_64, f_68, f_6c, f_70, f_74, f_78, f_7c;   // +0x64..+0x78
+    int f_80, f_84;               // +0x80
+    Q488160_88 q_88;              // +0x88..+0x94
+    R488160_98 r_98;              // +0x98..+0xAC
+    int f_b0, f_b4, f_b8;         // +0xB0..+0xB8
+    void* self_bc;                // +0xBC
+    void* self_c0;                // +0xC0
+    void M_488380(Vector3 a, Vector3 b, int c);
+};
+class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
+class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
+class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
+struct V46A700 {
+    float x, y, z;
+    V46A700() { x = 0; y = 0; z = 0; }
+};
+struct R46A700_34C {
+    int target_00;                // +0x00
+    int field_04;                 // +0x04
+    V46A700 pos_08;               // +0x08
+    R46A700_34C()
+    {
+        field_04 = -1;
+        target_00 = -1;
+        pos_08.x = 0;
+        pos_08.y = 0;
+        pos_08.z = 0;
+    }
+};
+struct G46A700_10C {
+    int f_10c, f_110, f_114, f_118, f_11c, f_120, f_124, f_128, f_12c;
+    G46A700_10C()
+    {
+        f_10c = 0; f_110 = 0; f_114 = 0; f_118 = 0; f_11c = 0;
+        f_120 = 0; f_124 = 0; f_128 = 0; f_12c = 0;
+    }
+};
+struct G46A700_368 { int a0, a1; G46A700_368() { a0 = 0; a1 = 0; } };
+struct N46A700_370 {
+    int field_00;
+    int field_04;
+    int field_08;
+    V46A700 pos_0c;
+    int field_18;
+    N46A700_370* next_1c;
+    N46A700_370* prev_20;
+    N46A700_370()
+    {
+        field_04 = -1;
+        field_00 = -1;
+        field_08 = 0;
+        pos_0c.x = 0;
+        pos_0c.y = 0;
+        pos_0c.z = 0;
+        field_18 = 0;
+        next_1c = this;
+        prev_20 = this;
+    }
+};
+class C_vt620A64_46A700 : public B46A700_488160 {
+public:
+    C_vt620A64_46A700();
+    void RandTimer_472820();
+    int f_c4, f_c8, f_cc, f_d0, f_d4, f_d8, f_dc, f_e0, f_e4, f_e8, f_ec, f_f0, f_f4, f_f8;
+    unsigned int f_fc;            // +0xFC flags
+    int f_100, f_104, f_108;
+    G46A700_10C g_10c;            // +0x10C
+    M46A700_130 m_130;            // +0x130 path list
+    M46A700_174 m_174;            // +0x174 rank groups
+    int f_330, f_334, f_338, f_33c;
+    M46A700_340 m_340;            // +0x340
+    R46A700_34C r_34c;            // +0x34C
+    float f_360, f_364;           // order range, target radius (C_vt620A64.hpp)
+    G46A700_368 g_368;            // +0x368
+    N46A700_370 n_370;            // +0x370
+    int f_394, f_398;
+    float f_39c;                  // +0x39C (float in C_vt620A64.hpp)
+    int f_3a0, f_3a4;
+    char pad_3a8[0x480 - 0x3a8];
+    int f_480;                    // +0x480
+};
+
+S4A6930::S4A6930()
+{
+    Init_4A6930();
+}
+#endif
+
+// ---- from Source/ui/free_ui.cpp
+// free_ui — ui-region free functions migrated from Source/simple.
+// Sections keep per-file order; preambles are carried only when the file's
+// first marker lives in another module.
+#include "Function.hpp"
+#include "globals.hpp"
+#include "matched_mem.h"
+#include "ui/C_vt622060.hpp"   // panel base TPanel + panel_ez TEasy_Panel
+#include "ui/C_pnl_lst.hpp"
+#include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
+#include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
+#include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class
+
+// 0x4927D0 — fill the 24-float 0x653290 view/screen scale table from the
+// three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
+// the matched 0x4927C0 forwarder. Each entry reads the source directly (no
+// locals) so VC6 interleaves the integer copies with the fchs/fst chain.
+extern float g_621ddc[3];   // view scale x, y, z
+extern float g_653290[24];  // derived scale table
+
+// 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
+// [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
+#include "ui/C_cluster_49B030.hpp"
+
+// Batch 20: verified leaf helpers written manually as class methods.
+// Direct translations of Source/autopilot/auto_*.c with `self[N]` replaced by
+// declared fields at the same byte offsets; arithmetic order preserved.
+
+// 0x4A9630 — line-length helper: sort the two coordinate pairs, derive the
+// smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
+// The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
+// with xchg); the native build keeps the C equivalent.
+extern int g_66f64c[];
+
+// 0x4A9F20 — round a byte field up to a multiple of four.
+#include "ui/S4A9F20.hpp"
+
+#include "ui/S488310.hpp"
+
+#include "ui/C_cluster_49F630.hpp"
+
+#include "ui/S4ACC84.hpp"
+#include "ui/C_pnl_btn.hpp"
+
+// sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
+class S48D440 {
+public:
+    char pad_00[0xac];
+    int field_a;
+    int field_b;
+    int field_c;
+    void M_48D440(int a, int b, int c);
+};
+
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
+#endif
+
+// Tail-jump forwarders (address order), unclassed ui-region starts.
+
+#include "ui/T49AD80List.hpp"
+
+// 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
+#include "ui/C_cluster_49A240.hpp"   // TCollectMaster
+
+// 0x48F980 (tail-call forwarder to 0x48F990) is RGE_Action_Object::Follow_48F980
+// in app/C_vt61CE24.cpp.
+
+// 0x497D90 — call the helper on the nonzero field at +0.
+// 0x4B27DF is not a function: the catalog entry is the `if (f8) f8->V53(0,0)`
+// tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
+
+#include "ui/S498DC0.hpp"
+
+// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
+// with the delete flag, then clear the slot. Used on every +0x800-series
+// child pointer in the view/screen objects.
+class T4A2120Obj {
+public:
+    virtual void Vt_00(int a1);
+};
+
+// 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+// 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
+// to the stdcall destructor through the import slot at 0x61C168 and clear the
+// global so a second call is a no-op.
+extern void (__stdcall *g_61c168)(void* a1);
+extern int g_66db6c;
+
+#include "sim/C_cluster_520CE0.hpp"
+
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_pic.hpp"
+
+// 0x4D6D40 / 0x4D6E50 — the incremental form of the timed palette fade
+// 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
+// palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
+#include "game/PalEntry422FF0.hpp"
+#ifndef MATCHED_NATIVE
+class S4D6D40Area {
+public:
+    void CopyPalette_461C70(PaletteEntry* dest);
+    void SetPalette_461CA0(PaletteEntry* pal);
+};
+extern PaletteEntry g_740260[256];  // start palette
+extern PaletteEntry g_73fe60[256];  // blended palette
+extern char g_740660;                 // fade in
+extern int g_740664;                  // target colour
+extern float g_73fe58;                // duration (s)
+extern int g_73fe4c;                  // kept entry 1
+extern int g_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_740668;         // draw area
+extern int g_73fe5c;                  // start time
+extern float g_73fe54;                // duration squared
+extern int g_73fe50;                  // percent
+
+#endif
+
+// ---- from Source/ui/C_vt6218FC.cpp
+// C_vt6218FC — vtable class 0x6218FC. Authoritative owner TU for the base
+// formation/form-list class (anchor 0x488330): its scalar deleting destructor
+// and destructor body, in address order. The +0xA8 order-list view is shared
+// through ui/TUGOrder.hpp.
 #include "ui/C_vt6218FC.hpp"
-#include "C_vt620A64.hpp"
+#include "ui/TUGOrder.hpp"
+
+// Accessor view for the base vtable slot at +0x98, used by 0x488380.
+class T488380Vt {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(int a, int b);   // +0x98
+};
+
+// ---- from Source/gfx/C_vt620A64.cpp
+#include "ui/C_vt6218FC.hpp"
+#include "gfx/C_vt620A64.hpp"
 
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
 extern unsigned int g_620958[32];
-
-// 0x46AB00 — set (on == 1) or clear bit `bit` (0..31) of +0xAC via the
-// 0x620958 mask table.
-extern unsigned int g_620958[32];
-
-extern void __cdecl sub_5F90B0(void* p);
-
-// Scalar deleting destructor wrappers.
-extern void __cdecl sub_5F90B0(void* p);
 
 class Td46ab90 {
 public:
@@ -25,8 +330,6 @@ extern int __cdecl rand_5FCA45();
 #include "gfx/C_cluster_465B10.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
-extern void* __cdecl sub_5F8F60(int n);
 
 struct TUGVec {
     float x, y, z;
@@ -148,17 +451,12 @@ static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z +=
 // clean record, add it to the rank groups (0x46A300), track the largest
 // doubled speed at +0x118 and raise mask bit 1 of +0xFC.
 extern float __cdecl sub_465860(void* u);
-extern int __cdecl sub_465770(void* unit, void* target);
 
 extern unsigned int g_62096c;
 
 // 0x46C130 — 0 when a member's master type is not one of 4, 0x3A, 0x15, 2,
 // 0x14, 0x16, 0x35.
 #include "ui/C_vt621200.hpp"   // folded: TUGMasterIds, TUGFoot, TUGMasterCls, TUGMasterSize, TUGMasterType
-
-// 0x46C1B0 — nearest member to `pos` with 0x465770 rank `rank` (-1 any) vs
-// the target (+0x34C), master +0x10 class `cls` (-1 any), not in `excl`.
-extern int __cdecl sub_465770(void* unit, void* target);
 
 class T5BF820 { public: int Id_5BF820(); };
 
@@ -247,7 +545,6 @@ static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v
 extern int g_66ccd8[];
 
 extern unsigned int g_620960;
-extern unsigned int g_62096c;
 class T416E90 { public: void M_416E90(int ms); };
 // Unit view for the float-returning slot +0x118 (RGE_Action_Object declares double).
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
@@ -403,13 +700,7 @@ struct TUGNodeNew_46FC10 {
 // the data-file version g_6611fc; files older than 9.73 go through 0x46F530.
 #include "ui/C_cluster_489C60.hpp"
 #include "host/matched_pe_aliases.hpp"
-extern float g_6611fc;
 extern int g_669554;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
-// 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
-// newest version). The responder list is guarded by the +0xE8 count, as in
-// the original.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Unit slot +0x1BC (RGE_Action_Object::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.
@@ -723,8 +1014,6 @@ public:
     virtual char M_fc(int a);
 };
 extern float g_6209d8;
-extern unsigned int g_620964;
-extern unsigned int g_620968;
 extern int g_66d4c0[];
 
 // 0x4712D0 — per-tick attack step (slot +0xA8 caller 0x46B270, `done` set when
@@ -782,6 +1071,233 @@ extern int g_66d4bc;
 
 // Views of the +0xA8 order list moved to the authoritative ui/TUGOrder.hpp.
 #include "ui/TUGOrder.hpp"
+
+// 0x488850 — per-tick motion: 0x488930, integrate the +0x6C rate by +0x78,
+// rotate by the three rates (+0x6C 0x489EF0, +0x64 0x489FB0, +0x68 0x489F50)
+// scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
+struct TUG30 { int v[12]; };
+
+#ifndef MATCHED_NATIVE
+// 0x488930 — per-tick path following of the +0xA8 order list (Tick_488850):
+// count down the order's wait timer; then (at most 20 passes) take the order's
+// path (+0x10, else by id), advance its step and update the state: 4/5 at the
+// end of the path pops to the next order (link kind 1/2/3); 2 replans the
+// leg to the current waypoint (quadtree 0x483F00, short-range 0x4A7720, a
+// straight line when the way is clear, else the 0x66FA50 tile search) into a
+// new order node pushed in front. Then steer one step towards the waypoint:
+// scan the line for blocking units (0x48BAF0) and turn the heading.
+extern unsigned int g_62187c;     // order category bit 0 (1)
+extern unsigned int g_621880;     // order category bit 1 (2)
+extern unsigned int g_621884;     // order category bit 2 (4)
+extern int g_64d4dc;              // use the short-range planner 0x4A7720
+extern int g_64d4e0;              // use the quadtree planner 0x483F00
+extern int g_64d4e4;              // use the tile search 0x4A83B0
+extern int g_66e3fc;              // exclusion list count (0x48BD20)
+extern int g_66dfe4[128];         // exclusion list
+extern double g_61c590;           // |d| epsilon (1e-7f)
+struct THit_488930 { char pad_00[8]; RGE_Action_Object* obj_08; };
+extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
+void Clear_48BD10();
+unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
+void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
+extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
+                              int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
+                              int a12, int a13);
+class TUGPath_488930 : public TPtList_4A6E60 {
+public:
+    Vector3 At_4A6EE0(int i);
+    int PushFrontV_4A6F50(const Vector3& p);
+    int AppendV_4A6FF0(const Vector3& p);
+};
+#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
+struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+static inline float Z488930(const Vector3& v) { return v.z; }
+static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z; return (float)sqrt(v.x * v.x + (z * z + y * y)); }
+#define ORD ((TUGOrder*)orders_A8)
+#define POS (*(Vector3*)pos_04)
+// WIP: 4880 vs 4910 B, logic and call sequence complete. Normalized diff 485 lines, 351 ignoring
+// [esp+X] offsets, ~80 ignoring registers too. Open: (1) frame 0x1a4 vs 0x1bc and a different slot
+// order (orig: r/ok 10, pf/res/blocked 14, dist/dist2 18, last/xx 1c, no 20, target 24, player 2c,
+// quad 30, d2 34, h 40, tr 4c, zz 50, iter 54, tdist 58, d 5c, d5 68, d3 74, n 80, next 84, self 90,
+// self2 98, dir a0, temps from ac); (2) the timer's own `slot_31(); return 0;` copy fixes the loop
+// top's rr picks but stays inline (the orig cross-jumps it into the shared tail at the end); zero
+// const in ebp (orig, shared with `no` after new) vs edi (ours: the World temp of
+// FindPath(PathId()) takes ebp, and `if (!no)` compares with the zero reg, orig `test`); (3) exits:
+// orig keeps the Retry(1) fail copy (vptr in eax) apart from the shared Fail/Reset/slot_31/return 0
+// tail (edx), ours merges them (3 calls fewer), and the AddPath/Retry(0) vs ok==1 exits swap eax/edx;
+// (4) the zz temp of the d3 compare is copied with mov (orig) vs fld/fstp (ours, Z488930 accessor).
+// Tried: goto-shared exits (put the early returns at the end like the orig), turn tail after the
+// loop (epilogue placement), World() local for the 4A7720 call pair (head merge), ids local in the
+// exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
+// WIP: 343 instructions differ (was 466; permute: field ptr fp1=&ORD->kind_0c, decl reorder self2/grp, temp tmp1 d6, compound expand h.z/=m, swapped orders_A8/path, comm swap 4==field_1c, swapped nx field/ORD next, ++blocked; cleaned pads; kept fp1 and tmp1 for gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 133/131 = codegen: per-callee counts match except one Fail_4A6B70 + one Reset_4A6990 the original keeps in its separate Retry(1) fail copy (item 3 above: ours merges it into the shared tail); imms 0x1bc/0x1c8 vs 0x1a8/0x1b4 = codegen: frame size (item 1)
+// 2026-12-18 slot wave (333, unchanged): orig frame 0x1bc vs ours 0x1a8 (orig is 0x14 bigger). Orig slots,
+// listing offsets: r/ok -452, pf/res/blocked -448, dist/dist2 -444, last/k/xx -440, hitTarget -436, target
+// -432, ids/turn -428, player -424, quad -420, d2/d6 -416(12), h -404(12), tr -392, zz -388, iter -384,
+// tdist -380, d -376(12), d5 -364(12), d3 + d6's operator- temp -352(12), n -340, next -336(12), self -324,
+// self2 -316, dir -308(12). Ours shares d with h and d5 with tmp1, keeps hitTarget with pf/res. Findings:
+// fp1 is not in the orig (it reloads ORD->kind_0c) but removing it costs registers 98 -> 197; the orig builds
+// h after the Turn call's `push 1` (an inline `Vector3* Flat(Vector3& h, const Vector3& d)` argument
+// reproduces that, 333 -> 340); `float zz = d2.z;` (orig copies d2.z with mov into its own slot) makes VC6
+// CSE the whole sqrt with dist2; dist via a by-value MagV(POS - At()) inline gives the same frame ($T joins h).
+// 2026-12-21 (333 -> 295): the nearest member's group id read through an inline accessor
+// at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
+static inline int NearGroup488930(RGE_Unit_Group* t) { return t->nearest_B8->group_id_78; }
+// 2026-12-21 wave 5 (295 -> 287): `nx->field_1c = 2;` before `ORD->next_04 = 0;` (statement swap sweep).
+// 2026-12-21 wave 6 (287 -> 254): `Vector3 h;` declared at function scope (block-scope hoist sweep, 278)
+// and the permuter's `tmp1` copy for d6 dropped (254; the hoisted tmp1 also gave 254): h and d no
+// longer share a frame slot. Dropping fp1 is still worse (408).
+// 2026-12-21 wave 6 (254 -> 248): `self2 = nearest_B8->id_04` read before the FindEffect call, as the
+// original does (it stores the id to [esp+0x98] before the push). Swap-sweep hits that reverse the
+// original's call order (Inc/field_B4, fail_ret0's Reset/slot_31: 247/249) rejected.
+// 2026-12-21 wave 6 (248 -> 224): path->count_0c (two sites) and path->flags_20 (two sites) read through inline
+// accessors (accgreedy).
+static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
+static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
+#undef ORD
+#undef POS
+#endif
+
+#undef ORD
+#undef POS
+
+// ---- from Source/ui/C_cluster_489C60.cpp
+#include "C_cluster_489C60.hpp"
+
+extern double g_61c590;           // |d| epsilon (1e-7f)
+
+// Copy a by-value vector into *d (gives the original's load-then-store copy).
+static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
+
+// 0x489DD0 — 0 when a3 is no farther from a2 than a1 (flat distance);
+// 2 when a1 is nearer a2 than a3 or a3 is within 0.1 of a2; else 1.
+// B's `fld z; fld st(0); fmulp` square comes from two calls of the inline
+// accessor Z489DD0 (docs/matching.md, x87 squares).
+static inline float Z489DD0(const Vector3& v) { return v.z; }
+
+struct T48A110Node {
+    char pad_00[4];
+    T48A110Node* next_04;         // +0x04
+    void Save_4A6BF0(int fd);
+};
+static inline T48A110Node* Nth48A110(T48A110Node* p, int k)
+{
+    for (; k > 0; k--)
+        p = p->next_04;
+    return p;
+}
+
+class T48A260Node {
+public:
+    T48A260Node();                // 0x4A6930
+    void Load_4A6C90(int fd);
+    char pad_00[4];
+    T48A260Node* next_04;         // +0x04
+    char pad_08[0x34 - 0x08];
+};
+
+
+#ifndef MATCHED_NATIVE
+// 0x488160 — base constructor of the vtable-0x6218FC group object: clear the
+// two position vectors and six 3-int subobjects, set the radius/period floats
+// to FLT_MAX, allocate the +0xA8 order list (0x34 bytes), install vtable
+// 0x6218FC at the end, then run the 0x488380 setup with the two axis vectors
+// (1,0,0)/(0,1,0) and flag 1.
+MATCH_FUNC(0x488160)
+B46A700_488160::B46A700_488160()
+{
+    pos_04a = 0; pos_04b = 0; pos_04c = 0;
+    dir_10.Init_488310(0, 0, 0);
+    f_1c.Init_488310(0, 0, 0);
+    f_28.Init_488310(0, 0, 0);
+    pos_34a = 0; pos_34b = 0; pos_34c = 0;
+    vec_40.Init_488310(0, 0, 0);
+    vec_4c.Init_488310(0, 0, 0);
+    vec_58.Init_488310(0, 0, 0);
+    f_64 = 0; f_68 = 0; f_6c = 0; f_70 = 0; f_74 = 0; f_78 = 0; f_7c = 0;
+    f_80 = 0; f_84 = 0;
+    q_88.Clear();
+    r_98.Reset();
+    f_b0 = 0; f_b4 = 0; f_b8 = 0;
+    *(int*)this = 0x6218fc;
+    S4A6930* p = new S4A6930;
+    r_98.list_a8 = p;
+    Vector3 a;
+    Vector3 b;
+    a.x = 1.0f; a.y = 0.0f; a.z = 0.0f;
+    b.x = 0.0f; b.y = 1.0f; b.z = 0.0f;
+    M_488380(a, b, 1);
+    { unsigned int* p = (unsigned int*)&r_98.flags_ac; *p |= g_621880; }
+}
+#endif
+
+MATCH_FUNC(0x488310)
+S488310* S488310::Init_488310(int a, int b, int c)
+{
+    field_0 = a;
+    field_4 = b;
+    field_8 = c;
+    return this;
+}
+
+MATCH_FUNC(0x488330)
+C_vt6218FC* C_vt6218FC::D_488330(int flags)
+{
+    this->Other_488350();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+// 0x488350 — vtable-0x6218FC destructor body: delete the +0xA8 order list.
+MATCH_FUNC(0x488350)
+void C_vt6218FC::Other_488350()
+{
+    TUGOrder* p = a8;
+    *(int*)this = 0x6218fc;
+    if (p)
+        delete p;
+}
+
+// 0x488380 — reject near-parallel input (dot not above 0.05), then normalize
+// the a/b copies and their cross product: write the three vectors into
+// +0x40/+0x4C/+0x58 (duplicated into +0x10/+0x1C/+0x28 when c==1) and call
+// the base slot +0x98 with (0,1).
+MATCH_FUNC(0x488380)
+int C_vt6218FC::M_488380(Vector3 a, Vector3 b, int c)
+{
+    float dot = a.x*b.x + b.y*a.y + b.z*a.z;
+    if (dot < -0.05f)
+        goto fail;
+    if (dot <= 0.05f) {
+        Vector3 ca = a;
+        Vector3 cr;
+        Vector3 cb = b;
+        Vector3 cc;
+        cr = cb.Cross(ca);
+        cc = cr;
+        ca.Normalize();
+        cb.Normalize();
+        cc.Normalize();
+        if (c == 1) {
+            vec_40 = ca;
+            vec_10 = ca;
+            vec_4c = cb;
+            vec_1c = cb;
+            vec_58 = cc;
+            vec_28 = cc;
+            ((T488380Vt*)this)->s38(0, 1);
+            return 1;
+        }
+        vec_40 = ca;
+        vec_4c = cb;
+        vec_58 = cc;
+        ((T488380Vt*)this)->s38(0, 1);
+        return 1;
+    }
+fail:
+    return 0;
+}
 
 // 0x4885E0 — set the two radii (+0x94/+0x98) and the derived +0x9C
 // (2pi / (2pi * a / b)); 0 when either is zero.
@@ -911,10 +1427,6 @@ int RGE_Unit_Group::PathDone_488800()
     return e->step_18 >= ((TUGPathEnt*)path)->count_0c - 1;
 }
 
-// 0x488850 — per-tick motion: 0x488930, integrate the +0x6C rate by +0x78,
-// rotate by the three rates (+0x6C 0x489EF0, +0x64 0x489FB0, +0x68 0x489F50)
-// scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
-struct TUG30 { int v[12]; };
 MATCH_FUNC(0x488850)
 int RGE_Unit_Group::Tick_488850(int a, int b)
 {
@@ -938,82 +1450,12 @@ void RGE_Unit_Group::M_488900()
 }
 
 #ifndef MATCHED_NATIVE
-// 0x488930 — per-tick path following of the +0xA8 order list (Tick_488850):
-// count down the order's wait timer; then (at most 20 passes) take the order's
-// path (+0x10, else by id), advance its step and update the state: 4/5 at the
-// end of the path pops to the next order (link kind 1/2/3); 2 replans the
-// leg to the current waypoint (quadtree 0x483F00, short-range 0x4A7720, a
-// straight line when the way is clear, else the 0x66FA50 tile search) into a
-// new order node pushed in front. Then steer one step towards the waypoint:
-// scan the line for blocking units (0x48BAF0) and turn the heading.
-extern unsigned int g_62187c;     // order category bit 0 (1)
-extern unsigned int g_621880;     // order category bit 1 (2)
-extern unsigned int g_621884;     // order category bit 2 (4)
-extern int g_64d4dc;              // use the short-range planner 0x4A7720
-extern int g_64d4e0;              // use the quadtree planner 0x483F00
-extern int g_64d4e4;              // use the tile search 0x4A83B0
-extern int g_66e3fc;              // exclusion list count (0x48BD20)
-extern int g_66dfe4[128];         // exclusion list
-extern double g_61c590;           // |d| epsilon (1e-7f)
-struct THit_488930 { char pad_00[8]; RGE_Action_Object* obj_08; };
-extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
-void Clear_48BD10();
-unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
-void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
-extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
-                              int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
-                              int a12, int a13);
-class TUGPath_488930 : public TPtList_4A6E60 {
-public:
-    Vector3 At_4A6EE0(int i);
-    int PushFrontV_4A6F50(const Vector3& p);
-    int AppendV_4A6FF0(const Vector3& p);
-};
-#include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
-static inline float Z488930(const Vector3& v) { return v.z; }
-static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z; return (float)sqrt(v.x * v.x + (z * z + y * y)); }
 #define ORD ((TUGOrder*)orders_A8)
+#endif
+#ifndef MATCHED_NATIVE
 #define POS (*(Vector3*)pos_04)
-// WIP: 4880 vs 4910 B, logic and call sequence complete. Normalized diff 485 lines, 351 ignoring
-// [esp+X] offsets, ~80 ignoring registers too. Open: (1) frame 0x1a4 vs 0x1bc and a different slot
-// order (orig: r/ok 10, pf/res/blocked 14, dist/dist2 18, last/xx 1c, no 20, target 24, player 2c,
-// quad 30, d2 34, h 40, tr 4c, zz 50, iter 54, tdist 58, d 5c, d5 68, d3 74, n 80, next 84, self 90,
-// self2 98, dir a0, temps from ac); (2) the timer's own `slot_31(); return 0;` copy fixes the loop
-// top's rr picks but stays inline (the orig cross-jumps it into the shared tail at the end); zero
-// const in ebp (orig, shared with `no` after new) vs edi (ours: the World temp of
-// FindPath(PathId()) takes ebp, and `if (!no)` compares with the zero reg, orig `test`); (3) exits:
-// orig keeps the Retry(1) fail copy (vptr in eax) apart from the shared Fail/Reset/slot_31/return 0
-// tail (edx), ours merges them (3 calls fewer), and the AddPath/Retry(0) vs ok==1 exits swap eax/edx;
-// (4) the zz temp of the d3 compare is copied with mov (orig) vs fld/fstp (ours, Z488930 accessor).
-// Tried: goto-shared exits (put the early returns at the end like the orig), turn tail after the
-// loop (epilogue placement), World() local for the 4A7720 call pair (head merge), ids local in the
-// exclusion loop, double locals for d6, sqrt(x*x + z*z) operand order for h; permute.py (no gain).
-// WIP: 343 instructions differ (was 466; permute: field ptr fp1=&ORD->kind_0c, decl reorder self2/grp, temp tmp1 d6, compound expand h.z/=m, swapped orders_A8/path, comm swap 4==field_1c, swapped nx field/ORD next, ++blocked; cleaned pads; kept fp1 and tmp1 for gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 133/131 = codegen: per-callee counts match except one Fail_4A6B70 + one Reset_4A6990 the original keeps in its separate Retry(1) fail copy (item 3 above: ours merges it into the shared tail); imms 0x1bc/0x1c8 vs 0x1a8/0x1b4 = codegen: frame size (item 1)
-// 2026-12-18 slot wave (333, unchanged): orig frame 0x1bc vs ours 0x1a8 (orig is 0x14 bigger). Orig slots,
-// listing offsets: r/ok -452, pf/res/blocked -448, dist/dist2 -444, last/k/xx -440, hitTarget -436, target
-// -432, ids/turn -428, player -424, quad -420, d2/d6 -416(12), h -404(12), tr -392, zz -388, iter -384,
-// tdist -380, d -376(12), d5 -364(12), d3 + d6's operator- temp -352(12), n -340, next -336(12), self -324,
-// self2 -316, dir -308(12). Ours shares d with h and d5 with tmp1, keeps hitTarget with pf/res. Findings:
-// fp1 is not in the orig (it reloads ORD->kind_0c) but removing it costs registers 98 -> 197; the orig builds
-// h after the Turn call's `push 1` (an inline `Vector3* Flat(Vector3& h, const Vector3& d)` argument
-// reproduces that, 333 -> 340); `float zz = d2.z;` (orig copies d2.z with mov into its own slot) makes VC6
-// CSE the whole sqrt with dist2; dist via a by-value MagV(POS - At()) inline gives the same frame ($T joins h).
-// 2026-12-21 (333 -> 295): the nearest member's group id read through an inline accessor
-// at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
-static inline int NearGroup488930(RGE_Unit_Group* t) { return t->nearest_B8->group_id_78; }
-// 2026-12-21 wave 5 (295 -> 287): `nx->field_1c = 2;` before `ORD->next_04 = 0;` (statement swap sweep).
-// 2026-12-21 wave 6 (287 -> 254): `Vector3 h;` declared at function scope (block-scope hoist sweep, 278)
-// and the permuter's `tmp1` copy for d6 dropped (254; the hoisted tmp1 also gave 254): h and d no
-// longer share a frame slot. Dropping fp1 is still worse (408).
-// 2026-12-21 wave 6 (254 -> 248): `self2 = nearest_B8->id_04` read before the FindEffect call, as the
-// original does (it stores the id to [esp+0x98] before the push). Swap-sweep hits that reverse the
-// original's call order (Inc/field_B4, fail_ret0's Reset/slot_31: 247/249) rejected.
-// 2026-12-21 wave 6 (248 -> 224): path->count_0c (two sites) and path->flags_20 (two sites) read through inline
-// accessors (accgreedy).
-static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
-static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
+#endif
+#ifndef MATCHED_NATIVE
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, int b)
 {
@@ -1430,6 +1872,181 @@ reset_ret1:
     slot_31();
     return 1;
 }
+#endif
 #undef ORD
 #undef POS
-#endif
+
+// 0x489C60 — p advanced along dir by (+0x6C + +0x78 * dt) * dt.
+// The separate `s *= dt` statement puts the fmul right after the call.
+MATCH_FUNC(0x489C60)
+Vector3 C_cluster_489C60::Advance_489C60(Vector3* p, Vector3* dir, float dt)
+{
+    Vector3 r;
+    float s = (float)MultiplyAdd_489EE0(speed_6c, accel_78, dt, (int)p);
+    s *= dt;
+    r = *p + s * *dir;
+    return r;
+}
+
+// 0x489CD0 — flat unit direction from -> to (y dropped); same body as
+// RGE_Action_Object 0x4919E0 minus its a == b branch.
+MATCH_FUNC(0x489CD0)
+int C_cluster_489C60::Dir_489CD0(Vector3* from, Vector3* to, Vector3* out)
+{
+    CopyV(out, *to - *from);
+    out->y = 0.0f;
+    out->Normalize();
+    return 1;
+}
+
+// 0x489D40 — signed turn angle from a2 to a1, optionally clamped to
+// a3 * +0x9C; negative when the cross product points up.
+MATCH_FUNC(0x489D40)
+float C_cluster_489C60::Turn_489D40(Vector3* a1, Vector3* a2, float a3, int clamp)
+{
+    float ang = a2->Angle(*a1);
+    float lim = a3 * angleScale_9c;
+    if (clamp == 1 && ang > lim)
+        ang = lim;
+    Vector3 c;
+    c = a2->Cross(*a1);
+    if (c.y > 0.0f)
+        return -ang;
+    return ang;
+}
+
+MATCH_FUNC(0x489DD0)
+int C_cluster_489C60::Side_489DD0(Vector3* a1, Vector3* a2, Vector3* a3, int unused)
+{
+    Vector3 A, B, C;
+    A = *a1 - *a2;
+    B = *a1 - *a3;
+    C = *a3 - *a2;
+    float dA = (float)sqrt(A.x * A.x + A.z * A.z);
+    float dC = C.Magnitude();
+    if (dC > dA) {
+        if (dA < (float)sqrt(Z489DD0(B) * Z489DD0(B) + B.x * B.x) || dC < 0.1f)
+            return 2;
+        return 1;
+    }
+    return 0;
+}
+
+// 0x489EE0 — factorA * factorB + addend; the fourth argument is unused.
+MATCH_FUNC(0x489EE0)
+double C_cluster_489C60::MultiplyAdd_489EE0(float addend, float factorA,
+                                            float factorB, int unused)
+{
+    (void)unused;
+    return factorA * factorB + addend;
+}
+
+// 0x489EF0 / 0x489F50 / 0x489FB0 — move along axis +0x40 / +0x4C / +0x58.
+MATCH_FUNC(0x489EF0)
+void C_cluster_489C60::Move_489EF0(float d)
+{
+    if (fabs(d) > g_61c590) {
+        pos_34 += d * axis_40;
+        Changed_98(0, 1);
+    }
+}
+
+MATCH_FUNC(0x489F50)
+void C_cluster_489C60::Move_489F50(float d)
+{
+    if (fabs(d) > g_61c590) {
+        pos_34 += d * axis_4c;
+        Changed_98(0, 1);
+    }
+}
+
+MATCH_FUNC(0x489FB0)
+void C_cluster_489C60::Move_489FB0(float d)
+{
+    if (fabs(d) > g_61c590) {
+        pos_34 += d * axis_58;
+        Changed_98(0, 1);
+    }
+}
+
+// 0x48A010 — rotate axes +0x40/+0x58 about +0x4C and renormalise them.
+MATCH_FUNC(0x48A010)
+void C_cluster_489C60::Rotate_48A010(float angle)
+{
+    if (fabs(angle) > g_61c590) {
+        Matrix3 m;
+        m.Rotation_4875B0(angle, &axis_4c);
+        axis_40 = m * axis_40;
+        axis_58 = m * axis_58;
+        axis_40.Normalize();
+        axis_58.Normalize();
+        Changed_98(0, 1);
+    }
+}
+
+MATCH_FUNC(0x48A110)
+void C_cluster_489C60::Save_48A110(int fd)
+{
+    char* b = (char*)this;
+    sub_4BEBD0(fd, b + 0x04, 0x30);
+    sub_4BEBD0(fd, b + 0x34, 0x30);
+    sub_4BEBD0(fd, b + 0x64, 0xc);
+    sub_4BEBD0(fd, b + 0x70, 0xc);
+    sub_4BEBD0(fd, b + 0x7c, 0xc);
+    sub_4BEBD0(fd, b + 0x88, 0xc);
+    sub_4BEBD0(fd, b + 0x94, 4);
+    sub_4BEBD0(fd, b + 0x98, 4);
+    sub_4BEBD0(fd, b + 0x9c, 4);
+    sub_4BEBD0(fd, b + 0xa0, 4);
+    sub_4BEBD0(fd, b + 0xa4, 4);
+    int n = 0;
+    T48A110Node* p = *(T48A110Node**)(b + 0xa8);
+    while (p) {
+        p = p->next_04;
+        n++;
+    }
+    sub_4BEBD0(fd, &n, 4);
+    for (int i = 0; i < n; i++)
+        Nth48A110(*(T48A110Node**)(b + 0xa8), n - i - 1)->Save_4A6BF0(fd);
+    int v = *(int*)(b + 0xac);
+    sub_4BEBD0(fd, &v, 4);
+    sub_4BEBD0(fd, b + 0xb0, 4);
+    sub_4BEBD0(fd, b + 0xb4, 4);
+}
+
+MATCH_FUNC(0x48A260)
+void C_cluster_489C60::Load_48A260(int fd)
+{
+    char* b = (char*)this;
+    sub_4BE980(fd, b + 0x04, 0x30);
+    sub_4BE980(fd, b + 0x34, 0x30);
+    sub_4BE980(fd, b + 0x64, 0xc);
+    sub_4BE980(fd, b + 0x70, 0xc);
+    sub_4BE980(fd, b + 0x7c, 0xc);
+    sub_4BE980(fd, b + 0x88, 0xc);
+    sub_4BE980(fd, b + 0x94, 4);
+    sub_4BE980(fd, b + 0x98, 4);
+    sub_4BE980(fd, b + 0x9c, 4);
+    sub_4BE980(fd, b + 0xa0, 4);
+    sub_4BE980(fd, b + 0xa4, 4);
+    int n;
+    T48A260Node* head = 0;
+    sub_4BE980(fd, &n, 4);
+    for (int i = 0; i < n; i++) {
+        T48A260Node* p = new T48A260Node;
+        if (!p)
+            break;
+        p->Load_4A6C90(fd);
+        p->next_04 = head;
+        head = p;
+    }
+    *(T48A260Node**)(b + 0xa8) = head;
+    int v;
+    sub_4BE980(fd, &v, 4);
+    *(int*)(b + 0xac) = v;
+    sub_4BE980(fd, b + 0xb0, 4);
+    if (g_6611fc >= 10.6f)
+        sub_4BE980(fd, b + 0xb4, 4);
+    else
+        *(int*)(b + 0xb4) = 0;
+}

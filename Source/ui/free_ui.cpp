@@ -89,15 +89,6 @@ extern int g_66f64c[];
 
 #include "ui/S488310.hpp"
 
-MATCH_FUNC(0x488310)
-S488310* S488310::Init_488310(int a, int b, int c)
-{
-    field_0 = a;
-    field_4 = b;
-    field_8 = c;
-    return this;
-}
-
 #include "ui/C_cluster_49F630.hpp"
 
 #include "ui/S4ACC84.hpp"

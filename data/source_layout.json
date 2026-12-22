@@ -6042,7 +6042,9 @@
    "0x48A010",
    "0x48A110",
    "0x48A260"
-  ]
+  ],
+  "path": "Source/ui/tu_488160.cpp",
+  "path_name": "placeholder"
  },
  "TU107": {
   "kind": "game",

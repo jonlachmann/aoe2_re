@@ -15,7 +15,7 @@ public:
     virtual void slot_003();  // slot +0x00C: sub_46A940 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_004();  // slot +0x010: sub_46A950 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_005();  // slot +0x014: sub_46A960 [matched] — Source/gfx/rge_unit_group.cpp
-    virtual void slot_006();  // slot +0x018: sub_488380 [matched] — Source/ui/C_vt6218FC.cpp
+    virtual void slot_006();  // slot +0x018: sub_488380 [matched] — Source/ui/tu_488160.cpp
     virtual void slot_007();  // slot +0x01C: sub_46A970 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_008();  // slot +0x020: sub_46A980 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_009();  // slot +0x024: sub_46A9A0 [matched] — Source/gfx/rge_unit_group.cpp
@@ -35,14 +35,14 @@ public:
     virtual void slot_023();  // slot +0x05C: sub_46AA90 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_024();  // slot +0x060: sub_46AAA0 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_025();  // slot +0x064: sub_46AAB0 [matched] — Source/gfx/rge_unit_group.cpp
-    virtual void slot_026();  // slot +0x068: sub_4885E0 [matched] — Source/gfx/C_vt620A64.cpp
+    virtual void slot_026();  // slot +0x068: sub_4885E0 [matched] — Source/ui/tu_488160.cpp
     virtual void slot_027();  // slot +0x06C: sub_46AAC0 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_028();  // slot +0x070: sub_407C70 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_029();  // slot +0x074: sub_488640 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_030();  // slot +0x078: sub_488680 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_031();  // slot +0x07C: sub_4886F0 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_032();  // slot +0x080: sub_488710 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_033();  // slot +0x084: sub_488850 [matched] — Source/gfx/C_vt620A64.cpp
+    virtual void slot_029();  // slot +0x074: sub_488640 [matched] — Source/ui/tu_488160.cpp
+    virtual void slot_030();  // slot +0x078: sub_488680 [matched] — Source/ui/tu_488160.cpp
+    virtual void slot_031();  // slot +0x07C: sub_4886F0 [matched] — Source/ui/tu_488160.cpp
+    virtual void slot_032();  // slot +0x080: sub_488710 [matched] — Source/ui/tu_488160.cpp
+    virtual void slot_033();  // slot +0x084: sub_488850 [matched] — Source/ui/tu_488160.cpp
     virtual void slot_034();  // slot +0x088: sub_46BBB0 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_5E2CC0 [matched] — Source/app/C_vt61DF78.cpp
