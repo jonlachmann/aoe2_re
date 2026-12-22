@@ -579,6 +579,12 @@ void S5BE940::Adjust_5BEC40(int limit)
 // void* ok (61), ok=0 at declaration (34), swapped comparison operands (34); guided_search 34 -> 34.
 // 2026-12-21 (wave 5): goto-unset forms 52/65/61; `v == -1 && (i == 10 ? !f6c : (i != 11 || !f70))`
 // is 31 but materialises a sete the original does not have (not kept).
+// 2026-12-22 (wave 7, 34 -> 15): the unset test as `if (v == -1 && (i == 10 ? !field_6c : (i != 11 ||
+// !field_70))) goto unset;` with the unset block (`if (used != 2) return 0;`) after the switch behind a
+// `continue` (the original's layout: unset at the end of the if(used) arm), and in the case-4 loop
+// `found = 1` written before `if (units) *out = u;` (34 -> 18 alone; NOT the binary's order: the original
+// sets bl=1 after the store, the binary-order forms are 34). Left: the ternary's i == 10 arm materialises
+// `sete` (if/else-if goto forms 32..44, switch 44, inline helpers 18/19), cl vs dl for `used`.
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int* count, RGE_Action_Object** obj,
                            RGE_Player** player1, RGE_Player** player2)
@@ -595,20 +601,8 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
         char used = ((char*)array_0[type_4])[i];
         if (used) {
             int v = F_5BEC70(i);
-            if (v == -1) {
-                int ok;
-                if (i == 10)
-                    ok = field_6c != 0;
-                else if (i == 11)
-                    ok = field_70 != 0;
-                else
-                    ok = 0;
-                if (!ok) {
-                    if (used != 2)
-                        return 0;
-                    continue;
-                }
-            }
+            if (v == -1 && (i == 10 ? !field_6c : (i != 11 || !field_70)))
+                goto unset;
             if (used == 2) {
                 optional = 1;
                 set++;
@@ -624,9 +618,9 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
                             found = 0;
                             RGE_Action_Object* u = world->GetObject_5EA420(((int*)field_68)[j]);
                             if (u) {
+                                found = 1;
                                 if (units)
                                     *out = u;
-                                found = 1;
                                 n++;
                                 out++;
                             }
@@ -661,6 +655,10 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
                     break;
                 }
             }
+            continue;
+        unset:
+            if (used != 2)
+                return 0;
         } else {
             F_5BEC70(i) = -1;
             if (i == 10) {
