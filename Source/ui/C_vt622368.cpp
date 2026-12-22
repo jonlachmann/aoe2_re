@@ -30,7 +30,7 @@ public:
 };
 
 MATCH_FUNC(0x4AA5D0)
-void RGE_Player::M_4AA5D0(int a, int b, int c)
+void RGE_Player::AddSN_4AA5D0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
 }
@@ -658,7 +658,7 @@ void RGE_Player::FreeVisible_4AE920()
 }
 
 MATCH_FUNC(0x4AAFC0)
-void RGE_Player::M_4AAFC0(char* a, char* b, char* c, int d, int e)
+void RGE_Player::InitAI_4AAFC0(char* a, char* b, char* c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
 }
@@ -808,7 +808,7 @@ float RGE_Player::Get50_4AECC0(int i)
 }
 
 MATCH_FUNC(0x4ADF90)
-int __stdcall RGE_Player::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
+int __stdcall RGE_Player::GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                    int* p6, int* p7)
 {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
@@ -818,7 +818,7 @@ int __stdcall RGE_Player::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
 }
 
 MATCH_FUNC(0x4AE900)
-void RGE_Player::M_4AE900(int a, int b, int c, int d, int e, int f)
+void RGE_Player::Notify_4AE900(int a, int b, int c, int d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
@@ -1575,7 +1575,7 @@ int RGE_Player::M_4AB200(int v)
 // The result must be a `p = 0` initialiser returned once: the original prezeroes
 // eax after saving esi (this in edx, receiver in ecx) and has no tail zeroing.
 MATCH_FUNC(0x4AB250)
-S622368ObjVT2* RGE_Player::M_4AB250(float a1, float a2, float a3, short a4,
+S622368ObjVT2* RGE_Player::Create_4AB250(float a1, float a2, float a3, short a4,
                                     unsigned char a5, int a6)
 {
     S622368ObjVT2* p = 0;
@@ -2047,7 +2047,7 @@ void RGE_Player::M_4AC420(short id, int v)
 }
 
 MATCH_FUNC(0x4AC440)
-void RGE_Player::M_4AC440()
+void RGE_Player::Update_4AC440()
 {
     if (g_mouse_pointer_66db7c)
         g_mouse_pointer_66db7c->Poll_48B5B0();
@@ -2396,7 +2396,7 @@ void RGE_Player::SetDiplomacy_4AD450(int p, char v)
 }
 
 MATCH_FUNC(0x4AD4F0)
-RGE_Static_Object* RGE_Player::M_4AD4F0(int id, float a, float b, float c, int d)
+RGE_Static_Object* RGE_Player::Make_4AD4F0(int id, float a, float b, float c, int d)
 {
     if (id >= 0 && masters_74[id])
         return ((S622368ObjVT*)masters_74[id])->V1C(this, a, b, c);

@@ -56,11 +56,11 @@ int TribeTransportShipUnitAIModule::Notify_5870B0(S62ANote* n, unsigned long t)
     }
     NotifyGroup_413580((S413Note*)n);
     if (n->p2_10 <= 0) {
-        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
+        unit_04->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
         F_419700(t);
         return 4;
     }
-    unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
+    unit_04->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
     if (!Contains(n->caller_0) && !unit_04->owner_0c->Get_48F970() && target_34 != n->caller_0)
         CallForHelp_417250(n->caller_0);
     AddUnique(n->caller_0);

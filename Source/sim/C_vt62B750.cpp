@@ -267,7 +267,7 @@ MATCH_FUNC(0x5A46A0)
 void TRIBE_Gaia::Update_5A46A0()
 {
     time_1C34 = world_8c->delta_sec_a8 + time_1C34;
-    this->RGE_Player::M_4AC440();
+    this->RGE_Player::Update_4AC440();
 }
 
 // 0x5A46C0 — clear five consecutive (offset pair) dwords from 0x1C40 through

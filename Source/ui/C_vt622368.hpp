@@ -220,7 +220,7 @@ public:
     virtual int IsAlly_4AAF30(int p);                                                // +0x020
     virtual int AllAllied_4AAF70();                                                  // +0x024
     virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 M_5A1370
-    virtual void M_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
+    virtual void InitAI_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
     virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
@@ -231,8 +231,8 @@ public:
     virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 M_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
-    virtual void M_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
-    virtual S622368ObjVT2* M_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
+    virtual void AddSN_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
+    virtual S622368ObjVT2* Create_4AB250(float a1, float a2, float a3, short a4, unsigned char a5, int a6); // +0x05C (TRIBE 59CD30 Create_59CD30)
     virtual void Slot_060(int fd);                                                   // +0x060 408650 M_408650 (RGE_Action_Object::M_408650); TRIBE 59D800 Save_59D800
     virtual void Load_4AB2C0(int fd, int* players, float a3);                        // +0x064 (TRIBE 59D890 Load_59D890) load of one player record
     virtual void LoadState_4AB560(int stream);                                       // +0x068
@@ -240,7 +240,7 @@ public:
     virtual void LoadObjs_4AB9A0(int fd);                                            // +0x070 (TRIBE 59DB40 LoadObjs_59DB40)
     virtual void SetAttr_4AC250(short i, float v);                                   // +0x074 (TRIBE 5A2410 SetAttr_5A2410)
     virtual void AddAttr_4AC310(short i, float v, char unused);                      // +0x078 (TRIBE 5A2480 AddAttr_5A2480)
-    virtual void M_4AC440();                                                         // +0x07C (TRIBE 59D370 Update_59D370)
+    virtual void Update_4AC440();                                                         // +0x07C (TRIBE 59D370 Update_59D370)
     virtual void M_4AC4B0();                                                         // +0x080 (TRIBE 59D7F0 sub_59D7F0)
     virtual void Save_4AC4E0(int stream);                                            // +0x084 (TRIBE 59CE70 Save_59CE70)
     virtual void LoadObjTable_4AC890(int stream);                                    // +0x088
@@ -250,7 +250,7 @@ public:
     virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
     virtual void M_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
-    virtual RGE_Static_Object* M_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
+    virtual RGE_Static_Object* Make_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
@@ -280,7 +280,7 @@ public:
     virtual int Added_4AE810(void* obj, int a, int b);                               // +0x110 (TRIBE 5A0F60 AddObject_5A0F60)
     virtual void Removed_4AE880(void* obj, int a, int b, int c);                     // +0x114 (TRIBE 5A1020 Remove_5A1020)
     virtual void Slot_118();                                                         // +0x118 4378C0 M_4378C0 (shared stub); TRIBE 5A0EE0 Log_5A0EE0
-    virtual void M_4AE900(int a, int b, int c, int d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
+    virtual void Notify_4AE900(int a, int b, int c, int d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
     virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 M_5A1CF0
     virtual int Slot_124(int a);                                                     // +0x124 407B80 M_407B80 (shared stub); TRIBE 5A1CD0 M_5A1CD0
     virtual void Slot_128(void* f, int detail);                                      // +0x128 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1FC0 Dump_5A1FC0
@@ -381,7 +381,7 @@ public:
 
     int Get_48F970();                     // 0x48F970 (linker-folded `return field_4`, shared with other classes)
     unsigned char State_4ACD30();  // 0x4ACD30 state 0 playing / 1 won / 2 lost
-    static int __stdcall M_4ADF90(int a1, int a2, int a3, int a4, int a5,
+    static int __stdcall GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                   int* p6, int* p7);
     void FreeVisible_4AE920();
     void ResetSelection_4AD530();

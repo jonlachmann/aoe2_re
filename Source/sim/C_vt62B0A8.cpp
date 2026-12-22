@@ -424,7 +424,7 @@ public:
     int Snap_47A930(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x597210)
-int TRIBE_Master_Building_Object::M_597210(int a1, int a2, int a3, int a4)
+int TRIBE_Master_Building_Object::Snap_597210(int a1, int a2, int a3, int a4)
 {
     (void)a4;
     return ((S47A930Fwd*)this)->Snap_47A930(a1, a2, a3, 1);

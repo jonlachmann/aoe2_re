@@ -32,7 +32,7 @@ public:
     int cellT_917c;               // +0x917C
     T599220Entry tab_9180[0x100]; // +0x9180 transition entries
 
-    void M_5995C0();
+    void InitOffsets_5995C0();
     void Init_5995B0();
     void Vt_599820(int a1);
     void Vt_599880(int p1, int p2, int p3, int p4);

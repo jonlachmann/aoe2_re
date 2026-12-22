@@ -43,7 +43,7 @@ C_diam_map* C_diam_map::Init_5C3170()
 }
 
 MATCH_FUNC(0x5C3200)
-void C_diam_map::M_5C3200()
+void C_diam_map::Init_5C3200()
 {
     ((T443A70*)this)->Init_443A70();
 }
@@ -954,7 +954,7 @@ extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x5DE830)
 C_diam_map* C_diam_map::D_5DE830(int flags)
 {
-    M_5C3200();
+    Init_5C3200();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

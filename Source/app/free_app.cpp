@@ -22,7 +22,7 @@ public:
     void SetType_52A7A0(int a1);
 };
 MATCH_FUNC(0x41A3E0)
-void RGE_Animated_Object::M_41A3E0(int a1)
+void RGE_Animated_Object::SetType_41A3E0(int a1)
 {
     ((T52A7A0*)this)->SetType_52A7A0(a1);
 }
@@ -34,7 +34,7 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "sim/C_vt627094.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x41A3B0)
-void RGE_Animated_Object::M_41A3B0(int a1)
+void RGE_Animated_Object::Save_41A3B0(int a1)
 {
     ((RGE_Static_Object*)this)->Save_529B90(a1);
     sub_4BEBD0(a1, (char*)this + 0xa4, 4);

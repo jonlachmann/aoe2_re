@@ -248,7 +248,7 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
 
 // 0x41A3F0 — vtable +0xCC: forward to the base slot body 0x52B400.
 MATCH_FUNC(0x41A3F0)
-void RGE_Animated_Object::M_41A3F0(int a, int b, int c)
+void RGE_Animated_Object::AddWorker_41A3F0(int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
     AddWorker_52B400(a, b, c);

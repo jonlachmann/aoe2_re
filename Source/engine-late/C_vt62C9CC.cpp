@@ -658,7 +658,7 @@ MATCH_FUNC(0x5C9790)
 char TRIBE_World::InitGaia_5C9790()
 {
 #ifndef MATCHED_NATIVE
-    RGE_Game_World::M_5E51F0();
+    RGE_Game_World::InitGaia_5E51F0();
     if (!obj_6c)
         return 0;
     if (!players_4c[0])
@@ -3138,7 +3138,7 @@ char RGE_Game_World::Get_5E68D0()
 }
 
 MATCH_FUNC(0x5E4380)
-void RGE_Game_World::M_5E4380(int arg)
+void RGE_Game_World::LoadEntries_5E4380(int arg)
 {
     LoadEntries_5E3E70(arg);
 }

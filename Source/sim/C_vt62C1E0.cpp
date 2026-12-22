@@ -2957,7 +2957,7 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
 // 0x855 when the third argument is 1 (clearing the flag) or 0x809 otherwise
 // (setting it); every path returns 1.
 MATCH_FUNC(0x5BB8A0)
-int TRIBE_Game::M_5BB8A0(int a1, int a2, int a3, int a4)
+int TRIBE_Game::OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4)
 {
     OnActivateApp_420BE0(a1, a2, a3, a4);
     if (gameMode_1D8 != 1)

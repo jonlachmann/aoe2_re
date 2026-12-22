@@ -100,7 +100,7 @@ C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int
 #endif
 
 MATCH_FUNC(0x5995C0)
-void TRIBE_Map::M_5995C0()
+void TRIBE_Map::InitOffsets_5995C0()
 {
     InitOffsets_47BED0();
 }

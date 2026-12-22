@@ -81,11 +81,11 @@ public:
     void Face_52C470(const V3_52C470& dir, int unused);
     float Get_52C610();
     bool M_547EE0();
-    void M_41A3F0(int a, int b, int c);
+    void AddWorker_41A3F0(int a, int b, int c);
     void AddWorker_52B400(int a, int b, int c);   // 0x52B400, RGE_Static_Object slot +0xCC
     RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
-    void M_41A3E0(int a1);
-    void M_41A3B0(int a1);
+    void SetType_41A3E0(int a1);
+    void Save_41A3B0(int a1);
     void Reinit_526B00(int a1, int a2, int a3, int a4, int a5);
     void SetSleep_52C190(int v);
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);

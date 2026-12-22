@@ -66,11 +66,11 @@ public:
 class RGE_Action_Bird : public RGE_Action {
 public:
     void M_402A00(char a1);   // slot body (the slot is the base's)
-    void M_409AD0(T402AF0Unit* t);   // slot body (the slot is the base's)
+    void SetTarget_409AD0(T402AF0Unit* t);   // slot body (the slot is the base's)
     void M_402A40(unsigned char state);   // slot body (the slot is the base's)
     char Update_402AF0();         // slot +0x28
     int M_409A10();
-    void M_409CB0(int a, int b, int c);
+    void Remap_409CB0(int a, int b, int c);
 
     RGE_Action_Bird* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     RGE_Action_Bird* Init_402990(int a1, int a2);

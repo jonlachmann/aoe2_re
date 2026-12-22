@@ -407,7 +407,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && target_10->owner_0c->player_id > 0)
-            target_10->owner_0c->M_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
+            target_10->owner_0c->Make_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
         timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);
         if (field_48 < 0.0f)
             field_48 = 0;
@@ -598,7 +598,7 @@ char C_vt628368_53FE60::Update_53FE60()
         if (timer_2c > 0.0f)
             break;
         if (target_10 && target_10->owner_0c->player_id > 0)
-            target_10->owner_0c->M_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
+            target_10->owner_0c->Make_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
         int roll = rand_5FCA45() * 100 / 0x7fff;
         RGE_Action_Object* u = unit_08;
         float bonus = 0;

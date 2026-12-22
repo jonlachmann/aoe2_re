@@ -752,7 +752,7 @@ void UnitAIModule::ForwardNotify_413510(S413Note* n)
 MATCH_FUNC(0x413540)
 int UnitAIModule::Notify_413540(int caller, int recip, int type, int p1, int p2, int p3)
 {
-    unit_04->owner_0c->M_4AE900(caller, recip, type, p1, p2, p3);
+    unit_04->owner_0c->Notify_4AE900(caller, recip, type, p1, p2, p3);
     return 1;
 }
 
@@ -800,7 +800,7 @@ void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
                 flag_178 = 1;
                 if (f == 1) {
                     if (timer_174 > 10.0f)
-                        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x210, 0, 0, 0);
+                        unit_04->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x210, 0, 0, 0);
                     timer_174 = 0;
                 }
             } else {
@@ -2374,14 +2374,14 @@ void UnitAIModule::F_416EE0_416EE0()
     for (j = 0; j < g_77224C[0]; j++) {
         RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[0][j].id);
         if (obj != 0 && obj->master_08->cls_16 != 0xf)
-            unit_04->owner_0c->M_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
+            unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
     }
     int n = unit_04->owner_0c->Get_48F970() ? 2 : 3;
     for (i = 4; i >= n; i--) {
         for (j = 0; j < g_77224C[i]; j++) {
             RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[i][j].id);
             if (obj != 0 && obj->object_state_48 <= 2)
-                unit_04->owner_0c->M_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
+                unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
         }
     }
     srand_5FCA3B(seed);
@@ -2876,11 +2876,11 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
         int already = self->Contains(n->caller_0);
         self->V_1C(n);
         self->F_413580(n);
-        self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
+        self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x201, n->caller_0, 0, 0);
         self->AddUnique(n->caller_0);
         self->unit_04->V_108(1);
         if (n->p2_10 <= 0) {
-            self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
+            self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x209, n->caller_0, 0, 0);
             self->F_419700(time);
             return 4;
         }
@@ -3015,7 +3015,7 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
         break;
     case 0x1F9:
         if (self->order_28 == 0x2DA)
-            self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+            self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
         if (self->order_28 != -1 || (grp != 0 && grp->field_33c != -1)) {
             self->hx_16c = self->unit_04->x_38;
             self->hy_170 = self->unit_04->y_3c;
@@ -3116,7 +3116,7 @@ int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
                 return 3;
             }
             if (self->order_28 == 0x2DA) {
-                self->unit_04->owner_0c->M_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
+                self->unit_04->owner_0c->Notify_4AE900(self->unit_04->id_04, self->unit_04->id_04, 0x211, 0, 0, 0);
                 self->hx_16c = self->unit_04->x_38;
                 self->hy_170 = self->unit_04->y_3c;
             }

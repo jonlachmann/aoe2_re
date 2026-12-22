@@ -425,7 +425,7 @@ public:
     int M_41BC20();
     int HandleMouse_41BC30(int a, int b, int c, int d, int e, int f);
     int HandleKey_41BC40(int a, int b, int c, int d, int e);
-    int M_41BC50(int a, int b);
+    int CommNotify_41BC50(int a, int b);
     int GetError_41C8F0();
     int OnActivateApp_420BE0(int a1, int a2, int a3, int a4);
     int Hook_41F660(int a1);

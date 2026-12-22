@@ -352,7 +352,7 @@ void RGE_Game_World::Reset_5E3090()
 }
 
 MATCH_FUNC(0x5E51F0)
-bool RGE_Game_World::M_5E51F0()
+bool RGE_Game_World::InitGaia_5E51F0()
 {
     return true;
 }
@@ -1674,7 +1674,7 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
     if (gen == 1) {
         for (i = 1; i < player_count_48; i++) {
             if (players_4c[i])
-                players_4c[i]->M_4AAFC0(ai, ai, ai, 0, setup->ai_2a0);
+                players_4c[i]->InitAI_4AAFC0(ai, ai, ai, 0, setup->ai_2a0);
         }
     }
     time_5FD3A5(&t);
@@ -1763,7 +1763,7 @@ char RGE_Game_World::Init_5E5B30(TWorldScen* scen)
         {
             if (players_4c[i])
             {
-                players_4c[i]->M_4AC440();
+                players_4c[i]->Update_4AC440();
                 ((S4AF060Vec*)players_4c[i]->member_ac)->Reset_4AF020();
             }
         }
@@ -2061,7 +2061,7 @@ char RGE_Game_World::Update_5E5CF0()
                 }
                 e = next;
             }
-            players_4c[i]->M_4AC440();
+            players_4c[i]->Update_4AC440();
             if (i != 0)
             {
                 for (j = 1; j < player_count_48; j++)
@@ -2884,7 +2884,7 @@ void RGE_Game_World::LoadPlayers_5E7CD0(int fd, void* setup)
             if (k < player_count_48 && map[k] >= 0 && players_4c[k] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -2903,7 +2903,7 @@ void RGE_Game_World::LoadPlayers_5E7CD0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j])
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -2962,7 +2962,7 @@ void RGE_Game_World::LoadPlayers_5E7FA0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -2981,7 +2981,7 @@ void RGE_Game_World::LoadPlayers_5E7FA0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3051,7 +3051,7 @@ void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3070,7 +3070,7 @@ void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3140,7 +3140,7 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3151,7 +3151,7 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3230,7 +3230,7 @@ void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3249,7 +3249,7 @@ void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3318,7 +3318,7 @@ void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3337,7 +3337,7 @@ void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3406,7 +3406,7 @@ void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3425,7 +3425,7 @@ void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3494,7 +3494,7 @@ void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3513,7 +3513,7 @@ void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3581,7 +3581,7 @@ void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3601,7 +3601,7 @@ void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3684,7 +3684,7 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                T5E9990Obj* o = ((T5E9990Obj*)players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20));
+                T5E9990Obj* o = ((T5E9990Obj*)players_4c[map[k]]->Create_4AB250(a, b, c, f28, f24, f20));
                 fixed_8c = 0;
                 if (extra > 0)
                     o->field_20 = extra;
@@ -3715,7 +3715,7 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3816,7 +3816,7 @@ void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                T5E9D50Obj* o = ((T5E9D50Obj*)players_4c[map[k]]->M_4AB250(x, y, z, f28, f24, f20));
+                T5E9D50Obj* o = ((T5E9D50Obj*)players_4c[map[k]]->Create_4AB250(x, y, z, f28, f24, f20));
                 fixed_8c = 0;
                 if (o) {
                     if (attr != -1) {
@@ -3857,7 +3857,7 @@ void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            players_4c[map[j]]->M_4AAFC0(
+            players_4c[map[j]]->InitAI_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),

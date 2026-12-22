@@ -710,7 +710,7 @@ int RGE_Action_Enter::Complete_403490()
             u->field_44 = (float)(int)(u->field_44 + 0.5f);
             actor_08->owner_0c->AddAttr_4AC310(type, actor_08->attribute_amount_held_44, 1);
             u = ((U403490*)actor_08);
-            u->owner_0c->M_4AA5D0(u->id_04, type, (int)u->field_44);
+            u->owner_0c->AddSN_4AA5D0(u->id_04, type, (int)u->field_44);
             ((U403490*)actor_08)->V_88(-1, 0);
             }
         }

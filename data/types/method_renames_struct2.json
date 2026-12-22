@@ -1,0 +1,310 @@
+[
+ {
+  "cls": "RGE_Action_Bird",
+  "name": "M_409CB0",
+  "new": "Remap_409CB0",
+  "why": "vtable 0x61C62C slot 17 (+0x44): related vtables name the slot Remap"
+ },
+ {
+  "cls": "RGE_Action_Bird",
+  "name": "M_409AD0",
+  "new": "SetTarget_409AD0",
+  "why": "vtable 0x61C62C slot 21 (+0x54): related vtables name the slot SetTarget"
+ },
+ {
+  "cls": "RGE_Animated_Object",
+  "name": "M_41A3B0",
+  "new": "Save_41A3B0",
+  "why": "vtable 0x61DA40 slot 12 (+0x30): related vtables name the slot Save"
+ },
+ {
+  "cls": "RGE_Animated_Object",
+  "name": "M_41A3E0",
+  "new": "SetType_41A3E0",
+  "why": "forwards to SetType_52A7A0",
+  "file": "Source/app/free_app.cpp"
+ },
+ {
+  "cls": "RGE_Animated_Object",
+  "name": "M_41A3F0",
+  "new": "AddWorker_41A3F0",
+  "why": "forwards to AddWorker_52B400",
+  "file": "Source/app/C_vt61DA40.cpp"
+ },
+ {
+  "cls": "RGE_Base_Game",
+  "name": "M_41BC50",
+  "new": "CommNotify_41BC50",
+  "why": "vtable 0x61DF78 slot 71 (+0x11C): related vtables name the slot CommNotify"
+ },
+ {
+  "cls": "RGE_Combat_Object",
+  "name": "M_435AD0",
+  "new": "Update_435AD0",
+  "why": "vtable 0x61E328 slot 9 (+0x24): related vtables name the slot Update"
+ },
+ {
+  "cls": "RGE_Combat_Object",
+  "name": "M_436D50",
+  "new": "SetLocation_436D50",
+  "why": "vtable 0x61E328 slot 14 (+0x38): related vtables name the slot SetLocation"
+ },
+ {
+  "cls": "RGE_Missile_Object",
+  "name": "M_488000",
+  "new": "SetZ_488000",
+  "why": "vtable 0x621518 slot 15 (+0x3C): related vtables name the slot SetZ"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AAFC0",
+  "new": "InitAI_4AAFC0",
+  "why": "vtable 0x622368 slot 11 (+0x2C): related vtables name the slot InitAI"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AA5D0",
+  "new": "AddSN_4AA5D0",
+  "why": "vtable 0x622368 slot 22 (+0x58): related vtables name the slot AddSN"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AB250",
+  "new": "Create_4AB250",
+  "why": "vtable 0x622368 slot 23 (+0x5C): related vtables name the slot Create"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AC440",
+  "new": "Update_4AC440",
+  "why": "vtable 0x622368 slot 31 (+0x7C): related vtables name the slot Update"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AD4F0",
+  "new": "Make_4AD4F0",
+  "why": "vtable 0x622368 slot 41 (+0xA4): related vtables name the slot Make"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4ADF90",
+  "new": "GetHelp_4ADF90",
+  "why": "vtable 0x622368 slot 44 (+0xB0): related vtables name the slot GetHelp"
+ },
+ {
+  "cls": "RGE_Player",
+  "name": "M_4AE900",
+  "new": "Notify_4AE900",
+  "why": "vtable 0x622368 slot 71 (+0x11C): related vtables name the slot Notify"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "Vt_5317D0",
+  "new": "Draw_5317D0",
+  "why": "vtable 0x627428 slot 3 (+0xC): related vtables name the slot Draw"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_531860",
+  "new": "Draw_531860",
+  "why": "vtable 0x627428 slot 4 (+0x10): related vtables name the slot Draw"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_5318E0",
+  "new": "Draw_5318E0",
+  "why": "vtable 0x627428 slot 5 (+0x14): related vtables name the slot Draw"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "Vt_52E420",
+  "new": "Update_52E420",
+  "why": "vtable 0x627428 slot 9 (+0x24): related vtables name the slot Update"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "Vt_52E380",
+  "new": "Relink_52E380",
+  "why": "vtable 0x627428 slot 11 (+0x2C): related vtables name the slot Relink"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_5308A0",
+  "new": "SetLocation_5308A0",
+  "why": "vtable 0x627428 slot 14 (+0x38): related vtables name the slot SetLocation"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_532CC0",
+  "new": "SetGraphic_532CC0",
+  "why": "vtable 0x627428 slot 16 (+0x40): related vtables name the slot SetGraphic"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_533A00",
+  "new": "AddHp_533A00",
+  "why": "vtable 0x627428 slot 21 (+0x54): related vtables name the slot AddHp"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_533A30",
+  "new": "MulHp_533A30",
+  "why": "vtable 0x627428 slot 22 (+0x58): related vtables name the slot MulHp"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_52DB60",
+  "new": "Kill_52DB60",
+  "why": "vtable 0x627428 slot 28 (+0x70): related vtables name the slot Kill"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_537DB0",
+  "new": "ZeroHp_537DB0",
+  "why": "vtable 0x627428 slot 29 (+0x74): related vtables name the slot ZeroHp"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_537B30",
+  "new": "MoveTo_537B30",
+  "why": "vtable 0x627428 slot 42 (+0xA8): related vtables name the slot MoveTo"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_530770",
+  "new": "Corpse_530770",
+  "why": "vtable 0x627428 slot 49 (+0xC4): related vtables name the slot Corpse"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_530360",
+  "new": "Attach_530360",
+  "why": "vtable 0x627428 slot 58 (+0xE8): related vtables name the slot Attach"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_5303E0",
+  "new": "Detach_5303E0",
+  "why": "vtable 0x627428 slot 59 (+0xEC): related vtables name the slot Detach"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_538560",
+  "new": "AttackPoint_538560",
+  "why": "vtable 0x627428 slot 95 (+0x17C): related vtables name the slot AttackPoint"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "Vt_531B20",
+  "new": "HasAction_531B20",
+  "why": "vtable 0x627428 slot 120 (+0x1E0): related vtables name the slot HasAction"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_537880",
+  "new": "Order_537880",
+  "why": "vtable 0x627428 slot 194 (+0x308): related vtables name the slot Order"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_537F70",
+  "new": "NotifyAI_537F70",
+  "why": "vtable 0x627428 slot 201 (+0x324): related vtables name the slot NotifyAI"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "Vt_533510",
+  "new": "Make_533510",
+  "why": "vtable 0x627428 slot 203 (+0x32C): related vtables name the slot Make"
+ },
+ {
+  "cls": "TRIBE_Building_Object",
+  "name": "M_534FB0",
+  "new": "Attack_534FB0",
+  "why": "vtable 0x627428 slot 208 (+0x340): related vtables name the slot Attack"
+ },
+ {
+  "cls": "TRIBE_Master_Building_Object",
+  "name": "M_597210",
+  "new": "Snap_597210",
+  "why": "vtable 0x62B0A8 slot 10 (+0x28): related vtables name the slot Snap"
+ },
+ {
+  "cls": "TRIBE_Player",
+  "name": "M_59DAC0",
+  "new": "LoadGated_59DAC0",
+  "why": "vtable 0x62B5A0 slot 27 (+0x6C): related vtables name the slot LoadGated"
+ },
+ {
+  "cls": "TRIBE_Player",
+  "name": "M_5A3400",
+  "new": "Notify_5A3400",
+  "why": "vtable 0x62B5A0 slot 37 (+0x94): related vtables name the slot Notify"
+ },
+ {
+  "cls": "TRIBE_Player",
+  "name": "M_5A3480",
+  "new": "Notify_5A3480",
+  "why": "vtable 0x62B5A0 slot 38 (+0x98): related vtables name the slot Notify"
+ },
+ {
+  "cls": "TRIBE_Player",
+  "name": "M_5A3500",
+  "new": "Notify_5A3500",
+  "why": "vtable 0x62B5A0 slot 39 (+0x9C): related vtables name the slot Notify"
+ },
+ {
+  "cls": "TRIBE_Game",
+  "name": "M_5BB8A0",
+  "new": "OnActivateApp_5BB8A0",
+  "why": "vtable 0x62C1E0 slot 60 (+0xF0): related vtables name the slot OnActivateApp"
+ },
+ {
+  "cls": "RGE_Game_World",
+  "name": "M_5E51F0",
+  "new": "InitGaia_5E51F0",
+  "why": "vtable 0x62D238 slot 25 (+0x64): related vtables name the slot InitGaia"
+ },
+ {
+  "cls": "TRIBE_Screen_Game",
+  "name": "M_4DA4A0",
+  "new": "Hook_4DA4A0",
+  "why": "forwards to Hook_4A08C0",
+  "file": "Source/ui/C_scr_game.cpp"
+ },
+ {
+  "cls": "TRIBE_Screen_Game",
+  "name": "M_4E45B0",
+  "new": "AllOk_4E45B0",
+  "why": "forwards to AllOk_4A22A0",
+  "file": "Source/ui/C_scr_game.cpp"
+ },
+ {
+  "cls": "RGE_Game_World",
+  "name": "M_5E4380",
+  "new": "LoadEntries_5E4380",
+  "why": "forwards to LoadEntries_5E3E70",
+  "file": "Source/engine-late/C_vt62C9CC.cpp"
+ },
+ {
+  "cls": "TRIBE_Tech",
+  "name": "M_595AD0",
+  "new": "Dtor_595AD0",
+  "why": "forwards to Dtor_462850",
+  "file": "Source/sim/C_vt62AF98.cpp"
+ },
+ {
+  "cls": "C_diam_map",
+  "name": "M_5C3200",
+  "new": "Init_5C3200",
+  "why": "forwards to Init_443A70",
+  "file": "Source/sim/C_diam_map.cpp"
+ },
+ {
+  "cls": "TRIBE_Map",
+  "name": "M_5995C0",
+  "new": "InitOffsets_5995C0",
+  "why": "forwards to InitOffsets_47BED0",
+  "file": "Source/sim/C_vt62B308.cpp"
+ }
+]

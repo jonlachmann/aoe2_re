@@ -493,7 +493,7 @@ public:
     void LoadGated_4AB660(int a1, int a2, int a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
-    void M_59DAC0(int a1, int a2, int a3);
+    void LoadGated_59DAC0(int a1, int a2, int a3);
     int TotalCost_5A0270(short id);
     void New84_5A2340(int a1, int a2, int a3);
     int M_5A5270(int id);
@@ -572,9 +572,9 @@ public:
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
-    void M_5A3400(int a1, int a2, int a3, int a4);
-    void M_5A3480(int a1, int a2, int a3, int a4);
-    void M_5A3500(int a1, int a2, int a3, int a4);
+    void Notify_5A3400(int a1, int a2, int a3, int a4);
+    void Notify_5A3480(int a1, int a2, int a3, int a4);
+    void Notify_5A3500(int a1, int a2, int a3, int a4);
     void M_5A3580(int a1, int a2);
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);

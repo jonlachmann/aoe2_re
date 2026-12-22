@@ -81,16 +81,16 @@ int TribeBuildingUnitAIModule::Notify_5897A0(S62ANote* n, unsigned long t)
     switch (n->type_8) {
     case 0x1f4: {
         if (n->p2_10 <= 0) {
-            unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
+            unit_04->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
             F_419700(t);
             return 4;
         }
-        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
+        unit_04->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
         if (unit_04->objects_24) {
             for (int i = 0; i < ((S62AList*)unit_04->objects_24)->n_4; i++) {
                 RGE_Action_Object* m = ((S62AList*)unit_04->objects_24)->p_0[i];
                 if (((TRIBE_Player*)m->owner_0c) != ((TRIBE_Player*)unit_04->owner_0c))
-                    m->owner_0c->M_4AE900(m->id_04, m->id_04, 0x201, n->caller_0, 0, 0);
+                    m->owner_0c->Notify_4AE900(m->id_04, m->id_04, 0x201, n->caller_0, 0, 0);
             }
         }
         T629C5CList* l = (T629C5CList*)&arr_9c;

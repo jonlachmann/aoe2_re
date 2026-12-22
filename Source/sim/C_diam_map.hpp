@@ -341,7 +341,7 @@ public:
     void SetRedraw_5C3210(int v);
     void DrawPings_5C3420();
     void Mark_5C40B0(short x, short y, unsigned char color, short shape, DmObj* obj);
-    void M_5C3200();
+    void Init_5C3200();
     void AddPing_5C3260(DmObj* obj, int notify);
     void JumpPing_5C3660();
     void DrawX_5C41F0(short x, short y, int color, short size);

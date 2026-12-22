@@ -309,14 +309,14 @@ public:
     int M_436BE0(int a, int* out);
     float Get_436CC0();
     void SetLocation_48CF00(float a, float b, float c);
-    void M_436D50(float a, float b, float c);
+    void SetLocation_436D50(float a, float b, float c);
     char GetVisibility_436DD0(class T436DD0Player* p);
     float Get_434BE0(int unused);
     unsigned char M_435810();
     void M_4359B0(int* a, int* b);
     void M_4359E0(int* a, int* b);
     unsigned char M_4088C0();
-    unsigned char M_435AD0();
+    unsigned char Update_435AD0();
     int M_436B20();
     float Get_436B40();
     float Get_436C50();

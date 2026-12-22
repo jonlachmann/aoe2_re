@@ -149,20 +149,20 @@ char RGE_Action_Transport::Update_4090D0()
                 if (Reached_4093F0()) {
                     if (actor_08->Scatter_52B840(M_409560())) {
                         if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0)
-                            actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x206, 0x266, 0, 0);
+                            actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x206, 0x266, 0, 0);
                     } else
-                        actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
+                        actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
                 } else {
                     RGE_Map* map = actor_08->owner_0c->world_8c->map_34;
                     if (targetX_20 == -1.0f ||
                         (map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x17))
-                        actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
+                        actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
                 }
             }
         } else
-            actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
+            actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
         SetState_4015F0(2);
         return 0;
     }

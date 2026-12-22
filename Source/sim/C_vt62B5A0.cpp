@@ -1718,7 +1718,7 @@ void TRIBE_Player::Update_59D370()
             attrs[0xb4 / 4] = 0.0f;
         }
     }
-    RGE_Player::M_4AC440();
+    RGE_Player::Update_4AC440();
     int seed = rand_5FCA45();
     int cur = world_8c->player_index_11c;
     if (cur == -1 || (cur == player_id && (!view_1068 || b_a2)))
@@ -1927,7 +1927,7 @@ void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
 
 // relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
 MATCH_FUNC(0x59DAC0)
-void TRIBE_Player::M_59DAC0(int a1, int a2, int a3)
+void TRIBE_Player::LoadGated_59DAC0(int a1, int a2, int a3)
 {
     LoadGated_4AB660(a1, a2, a3);
     for (int i = 1; i < world_8c->player_count_48; i++) {
@@ -4287,7 +4287,7 @@ garrison:
 // 0x537610 before and 0x537690 after on every object of type 0x46/0x50 in the
 // +0x78 list.
 MATCH_FUNC(0x5A3400)
-void TRIBE_Player::M_5A3400(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3400(int a1, int a2, int a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4302,7 +4302,7 @@ void TRIBE_Player::M_5A3400(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5A3480)
-void TRIBE_Player::M_5A3480(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3480(int a1, int a2, int a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4317,7 +4317,7 @@ void TRIBE_Player::M_5A3480(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5A3500)
-void TRIBE_Player::M_5A3500(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3500(int a1, int a2, int a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4766,7 +4766,7 @@ void TRIBE_Player::Reveal_5A3F60()
             o = o->parent_20;
         for (int j = 1; j < world_8c->player_count_48; j++) {
             if (this->IsSelf_4AAEE0(j)) {
-                ((TB5Obj*)world_8c->players_4c[j]->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
+                ((TB5Obj*)world_8c->players_4c[j]->Make_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
                 if (j == world_8c->curr_player_94)
                     g_game_6645c4->PlaySound_4222C0(0x11, 0, 0);
                 TB5Map30* m = (TB5Map30*)g_game_6645c4->slot_012();
@@ -5187,7 +5187,7 @@ char TRIBE_Player::Tribute_5A4E90(int to, int res, float amount, int a4, float r
     }
     int n = (int)give;
     g_game_6645c4->Notify_40(7, player_id, to, res, n);
-    world_8c->players_4c[to]->M_4AE900(player_id, to, 0x20a, res, n, 0);
+    world_8c->players_4c[to]->Notify_4AE900(player_id, to, 0x20a, res, n, 0);
     return 1;
 }
 

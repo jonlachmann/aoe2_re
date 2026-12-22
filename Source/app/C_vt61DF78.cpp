@@ -651,7 +651,7 @@ int RGE_Base_Game::HandleKey_41BC40(int a, int b, int c, int d, int e)
 }
 
 MATCH_FUNC(0x41BC50)
-int RGE_Base_Game::M_41BC50(int a, int b)
+int RGE_Base_Game::CommNotify_41BC50(int a, int b)
 {
     (void)a; (void)b;
     return 1;

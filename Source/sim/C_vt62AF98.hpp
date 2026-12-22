@@ -32,7 +32,7 @@ public:
     T595AE0Tech* techs_04;       // +0x04
     int count_08;                // +0x08
     TRIBE_Tech* Init_595A90(int a1);   // 0x595A90 ctor body (base 0x462500, vptr 0x62AF98)
-    void M_595AD0();
+    void Dtor_595AD0();
     void ApplyTech_595AE0(short id, TRIBE_Player* p);
     void M_595B60(short id, TRIBE_Player* p);
     TRIBE_Tech* D_595AB0(int flags);   // 0x595AB0 scalar deleting dtor

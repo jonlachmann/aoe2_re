@@ -57,7 +57,7 @@ public:
     void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, int a7);
     int Move_487DE0();
     T621518List* LineHits_487E90(float x, float y, float z);
-    float M_488000(int a);
+    float SetZ_488000(int a);
     float SetZ_48D400(int a);
     int MakePrivateMaster_488030(RGE_Missile_Object* src);
     void RestoreMaster_488120();

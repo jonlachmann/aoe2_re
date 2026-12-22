@@ -157,7 +157,7 @@ RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
 // to the new one; a non-null new target stores its +4 id and gets the unit,
 // this's +4 code and 0 through its +0xCC slot; null stores -1.
 MATCH_FUNC(0x409AD0)
-void RGE_Action_Bird::M_409AD0(T402AF0Unit* t)
+void RGE_Action_Bird::SetTarget_409AD0(T402AF0Unit* t)
 {
     if (target_10 && ((T402AF0Unit*)target_10) != t)
     {
@@ -187,7 +187,7 @@ int RGE_Action_Bird::M_409A10()
 }
 
 MATCH_FUNC(0x409CB0)
-void RGE_Action_Bird::M_409CB0(int a, int b, int c)
+void RGE_Action_Bird::Remap_409CB0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
 }

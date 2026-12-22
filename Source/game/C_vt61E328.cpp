@@ -589,7 +589,7 @@ void RGE_Combat_Object::Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Co
             who = a5->id_04;
         V_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, master_08->hp_2a);
         if (a5->owner_0c != owner_0c)
-            owner_0c->M_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
+            owner_0c->Notify_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
                                              master_08->hp_2a);
     }
     if (hp_30 < 1.0) {
@@ -763,7 +763,7 @@ void RGE_Combat_Object::M_435A50(int a1, int a2)
 }
 
 MATCH_FUNC(0x435AD0)
-unsigned char RGE_Combat_Object::M_435AD0()
+unsigned char RGE_Combat_Object::Update_435AD0()
 {
 #ifndef MATCHED_NATIVE
     if (field_168 > g_61C584) {
@@ -854,7 +854,7 @@ void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
     if (state_48 == 2 || (state_48 == 0 && a3 == 0x1f4)) {
         if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
             if (a3 != 0x2bb)
-                owner_0c->M_4AE900(a1, a2, a3, a4, a5, a6);
+                owner_0c->Notify_4AE900(a1, a2, a3, a4, a5, a6);
         }
     }
 }
@@ -1269,7 +1269,7 @@ float RGE_Combat_Object::Get_436D20()
 }
 
 MATCH_FUNC(0x436D50)
-void RGE_Combat_Object::M_436D50(float a, float b, float c)
+void RGE_Combat_Object::SetLocation_436D50(float a, float b, float c)
 {
 #ifndef MATCHED_NATIVE
     int ox = (int)x_38;

@@ -265,7 +265,7 @@ void TRIBE_Command::Do04_58ACE0(T62AAE0Cmd04* c)
 #ifndef MATCHED_NATIVE
     if (((T58ACE0Tech**)((RGE_Player*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
         c->r = 9.0f;
-    ((RGE_Player*)world_4->players_4c[c->player])->M_4AD4F0(c->id, c->x, c->y, c->r, 1);
+    ((RGE_Player*)world_4->players_4c[c->player])->Make_4AD4F0(c->id, c->x, c->y, c->r, 1);
 #endif
 }
 

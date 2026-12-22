@@ -1426,7 +1426,7 @@ void TRIBE_Screen_Game::RefreshHelp_4DA260()
 }
 
 MATCH_FUNC(0x4DA4A0)
-void TRIBE_Screen_Game::M_4DA4A0(int a1)
+void TRIBE_Screen_Game::Hook_4DA4A0(int a1)
 {
     this->Hook_4A08C0(a1);
 }
@@ -6532,7 +6532,7 @@ void TRIBE_Screen_Game::M_4E4570()
 }
 
 MATCH_FUNC(0x4E45B0)
-void TRIBE_Screen_Game::M_4E45B0()
+void TRIBE_Screen_Game::AllOk_4E45B0()
 {
     this->AllOk_4A22A0();
 }

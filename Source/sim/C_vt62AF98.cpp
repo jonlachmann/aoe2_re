@@ -28,14 +28,14 @@ public:
 MATCH_FUNC(0x595AB0)
 TRIBE_Tech* TRIBE_Tech::D_595AB0(int flags)
 {
-    M_595AD0();
+    Dtor_595AD0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
 }
 
 MATCH_FUNC(0x595AD0)
-void TRIBE_Tech::M_595AD0()
+void TRIBE_Tech::Dtor_595AD0()
 {
     ((RGE_Tech*)this)->Dtor_462850();
 }

@@ -245,7 +245,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         if (m->size_38 != 1.0f && m->size_38 != 2.0f)
             y += 0.5f;
         if (!m->Make_24(p1, x, y, 0, 0, 1, 0, 0, 1, 1, 0, 0))
-            p1->M_4AD4F0(unitConst_24, x, y, 0, 1);
+            p1->Make_4AD4F0(unitConst_24, x, y, 0, 1);
         return 1;
     }
     case 12:

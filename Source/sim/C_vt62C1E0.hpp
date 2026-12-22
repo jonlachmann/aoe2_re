@@ -111,7 +111,7 @@ public:
     void M_5BAD80(int a1);
     void ApplyOptions_5BA5C0();              // 0x5BA5C0 apply the host's packed options (0x5BA220 format)
     void Hook_5B4B10(int a1);
-    int M_5BB8A0(int a1, int a2, int a3, int a4);
+    int OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4);
     void M_5BCA10(int a1, int a2);
     // Derived constructor 0x5B0EC0 is the real C++ constructor
     // CvApp_5B0EC0::CvApp_5B0EC0 in C_vt62C1E0.cpp; this inline entry keeps

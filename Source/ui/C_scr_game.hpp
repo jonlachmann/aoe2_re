@@ -419,7 +419,7 @@ public:
     int SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id);
     short Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
                         int a8, int color, char* text, char* text2, int a12);
-    void M_4E45B0();
+    void AllOk_4E45B0();
     void ShowScores_4E03B0();
     void Flash_4E6480();
     void ToggleButton_4E6430();
@@ -679,7 +679,7 @@ public:
     int f1818;                    // +0x1818
     TRIBE_Screen_Game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
     void RefreshHelp_4DA260();    // re-apply the button help strings
-    void M_4DA4A0(int a1);
+    void Hook_4DA4A0(int a1);
     int Resize_4A11F0(int w, int h);
     int M_4DA600(int w, int h);  // slot +0x50 resize
     void M_4DC7B0(int a1, int a2);

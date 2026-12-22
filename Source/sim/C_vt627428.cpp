@@ -892,7 +892,7 @@ void TRIBE_Building_Object::M_52F020(int a1)
     this->M_533A60(a1);
 }
 MATCH_FUNC(0x532CC0)
-void TRIBE_Building_Object::M_532CC0(int a1)
+void TRIBE_Building_Object::SetGraphic_532CC0(int a1)
 {
     this->M_537710(a1);
 }
@@ -1220,7 +1220,7 @@ void TRIBE_Building_Object::Ungarrison_535480()
 // +0x1F8, class-0x2A with the owner busy flag adds +0x1F0 and +1.0 to the
 // resource's +0x1C float.
 MATCH_FUNC(0x530360)
-void TRIBE_Building_Object::M_530360(TRIBE_Building_Object* a1)
+void TRIBE_Building_Object::Attach_530360(TRIBE_Building_Object* a1)
 {
     this->Attach_537510(a1);
     if (a1->master_08->cls_16 == 4)
@@ -1271,7 +1271,7 @@ short TRIBE_Building_Object::CarriedType_530F40(int a1)
 
 // 0x5303E0 — the subtract counterpart of 0x530360.
 MATCH_FUNC(0x5303E0)
-void TRIBE_Building_Object::M_5303E0(TRIBE_Building_Object* a1)
+void TRIBE_Building_Object::Detach_5303E0(TRIBE_Building_Object* a1)
 {
     this->Detach_537590(a1);
     if (a1->master_08->cls_16 == 4)
@@ -1553,7 +1553,7 @@ found:
 // 0x537DB0 — class-0x2A returns; class-0x3A returns only when the +0x44
 // value is above g_61C584; otherwise tail-jumps to 0x52A9E0.
 MATCH_FUNC(0x537DB0)
-void TRIBE_Building_Object::M_537DB0()
+void TRIBE_Building_Object::ZeroHp_537DB0()
 {
     short cls = master_08->cls_16;
     if (cls == 0x2a)
@@ -2419,7 +2419,7 @@ done:
 // No `n > 0` guard (VC6 tests the bound in memory against i = 0) and a
 // record pointer `&arr[i]`.
 MATCH_FUNC(0x534FB0)
-void TRIBE_Building_Object::M_534FB0(short* a, short* b)
+void TRIBE_Building_Object::Attack_534FB0(short* a, short* b)
 {
     *a = (short)((Master627428*)master_08)->b_120;
     if (((Master627428*)master_08)->arr_124 != 0) {
@@ -2640,7 +2640,7 @@ void TRIBE_Building_Object::M_531770()
 }
 
 MATCH_FUNC(0x5317D0)
-void TRIBE_Building_Object::Vt_5317D0(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::Draw_5317D0(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2652,7 +2652,7 @@ void TRIBE_Building_Object::Vt_5317D0(int a1, int a2, int a3, int a4)
 
 
 MATCH_FUNC(0x531860)
-void TRIBE_Building_Object::M_531860(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::Draw_531860(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2661,7 +2661,7 @@ void TRIBE_Building_Object::M_531860(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5318E0)
-void TRIBE_Building_Object::M_5318E0(int a1, int a2, int a3)
+void TRIBE_Building_Object::Draw_5318E0(int a1, int a2, int a3)
 {
     if (object_state_48 || build_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2670,7 +2670,7 @@ void TRIBE_Building_Object::M_5318E0(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x531B20)
-bool TRIBE_Building_Object::Vt_531B20()
+bool TRIBE_Building_Object::HasAction_531B20()
 {
     if (acts_130->M_4060A0())
         return 1;
@@ -2928,7 +2928,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
 #endif
 
 MATCH_FUNC(0x533510)
-T545050* TRIBE_Building_Object::Vt_533510()
+T545050* TRIBE_Building_Object::Make_533510()
 {
     return new T545050(this);
 }
@@ -3708,7 +3708,7 @@ void TRIBE_Building_Object::M_5339E0(int a1, char a2)
 }
 
 MATCH_FUNC(0x533A00)
-void TRIBE_Building_Object::M_533A00(float a1, char a2)
+void TRIBE_Building_Object::AddHp_533A00(float a1, char a2)
 {
     if (a2 == 0x66) {
         float* p = &field_198;
@@ -3718,7 +3718,7 @@ void TRIBE_Building_Object::M_533A00(float a1, char a2)
 }
 
 MATCH_FUNC(0x533A30)
-void TRIBE_Building_Object::M_533A30(float a1, char a2)
+void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 {
     if (a2 == 0x66) {
         float* p = &field_198;
@@ -4022,7 +4022,7 @@ void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 MATCH_FUNC(0x52E380)
-void TRIBE_Building_Object::Vt_52E380()
+void TRIBE_Building_Object::Relink_52E380()
 {
 #ifndef MATCHED_NATIVE
     RGE_Action_Object::Relink_407FB0();
@@ -4084,7 +4084,7 @@ class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Pur
 #define M52E420 ((Master52E420*)master_08)
 static inline int Cnt52E420(GarList52E420* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52E420)
-char TRIBE_Building_Object::Vt_52E420()
+char TRIBE_Building_Object::Update_52E420()
 {
     if (field_249) {
         if (goto_sleep_flag_4b) {
@@ -4939,7 +4939,7 @@ void TRIBE_Building_Object::SubRate_5372E0(float* acc, float v)
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void TRIBE_Building_Object::M_537B30(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
 {
     field_184 = 0;
     ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);
@@ -4986,7 +4986,7 @@ public:
     char pad_00[0x48];
 };
 MATCH_FUNC(0x537880)
-void TRIBE_Building_Object::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
+void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
 {
     if (master_08->cls_16 == 0x36) {
         Obj406170* o = ((T406170*)acts_130)->M_406170();
@@ -5344,7 +5344,7 @@ void TRIBE_Building_Object::NotifyAttrs_52DB00()
 // 0x52DB60 — vtable +0x37C when alive, base 0x408030, then drop the
 // map-cell registration (owner +0x90, 0x45DAB0).
 MATCH_FUNC(0x52DB60)
-void TRIBE_Building_Object::M_52DB60()
+void TRIBE_Building_Object::Kill_52DB60()
 {
 #ifndef MATCHED_NATIVE
     if (object_state_48 == 2)
@@ -6102,7 +6102,7 @@ static inline T530770Type* Type530770(RGE_Game_World* w, short id) { return ((T5
 // loop shape; computing t directly from g_game_6645c4 while keeping the local w for
 // Make_1c's first arg stops the list_4c[0] CSE and gives the original reload.
 MATCH_FUNC(0x530770)
-void TRIBE_Building_Object::M_530770()
+void TRIBE_Building_Object::Corpse_530770()
 {
     short id = *(short*)((char*)master_08 + 0x20c);
     if (id != -1 && !field_1A4) {
@@ -6145,7 +6145,7 @@ void TRIBE_Building_Object::M_530770()
 // (x + 1)*c (fadd before fmul), the literal/global pair keeps fmul, fadd.
 class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 MATCH_FUNC(0x5308A0)
-float TRIBE_Building_Object::M_5308A0(float a1, float a2, float a3)
+float TRIBE_Building_Object::SetLocation_5308A0(float a1, float a2, float a3)
 {
     if (tile_1c != 0 && field_1c4 == 0) {
         ((RGE_Game_World*)owner_0C->map_8c)->map_34->Place_47CB80(
@@ -6176,7 +6176,7 @@ float TRIBE_Building_Object::M_5308A0(float a1, float a2, float a3)
 // The first set sits behind its own `if (target)` (VC6 threads the second
 // test; that fixes the register rotation and the shared notify tail).
 MATCH_FUNC(0x537F70)
-void TRIBE_Building_Object::M_537F70(int kind, RGE_Action_Object* target, float x, float y, float z)
+void TRIBE_Building_Object::NotifyAI_537F70(int kind, RGE_Action_Object* target, float x, float y, float z)
 {
     RGE_Action_Object* self = this;
     if (!self->unit_ai_6c)
@@ -6286,7 +6286,7 @@ int TRIBE_Building_Object::M_538470(int a1, int a2)
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x538560)
-int TRIBE_Building_Object::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
+int TRIBE_Building_Object::AttackPoint_538560(float a1, float a2, float a3, float a4, int a5, int a6)
 {
     if (master_08->cls_16 == 0x36 ||
         master_08->cls_16 == 0x33) {
