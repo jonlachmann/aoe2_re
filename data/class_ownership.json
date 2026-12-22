@@ -3380,7 +3380,7 @@
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 7,
     "Source/ui/C_vt622F54.cpp": 3,
-    "Source/ui/C_vt62615C.cpp": 3
+    "Source/ui/tribe_screen_save_game.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -3388,7 +3388,7 @@
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
-    "Source/ui/C_vt62615C.cpp"
+    "Source/ui/tribe_screen_save_game.cpp"
    ],
    "staged_files": [],
    "split": true

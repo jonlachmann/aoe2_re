@@ -3633,12 +3633,3 @@ struct T505380Tm {
 extern int __cdecl sub_5FD3A5(int* t);                    // time
 extern T505380Tm* __cdecl sub_5FD245(int* t);             // localtime
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
-MATCH_FUNC(0x505380)
-void TRIBE_Screen_Options::LogName_505380(char* out)
-{
-    int t;
-    sub_5FD3A5(&t);
-    T505380Tm* tm = sub_5FD245(&t);
-    sub_5FCE14_5d(out, "commandlog - %d.%d.%d - %d.%d", tm->mday, tm->mon, tm->year, tm->hour,
-                  tm->min);
-}

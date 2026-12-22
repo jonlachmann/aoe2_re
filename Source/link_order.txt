@@ -183,7 +183,7 @@ TU175  4FFC10-4FFE70  medium  Source/ui/tribe_screen_mp_wait.cpp  [inferred: cor
 TU176  4FFE70-500940  medium  Source/ui/tribe_screen_mp_save_game.cpp  [inferred: core vt:0x625C48 TRIBE_Screen_MP_Save_Game]
 TU177  500940-503350  medium  Source/ui/scr_multim.cpp  [stem]
 TU178  503350-504EB0  medium  Source/ui/C_TRIBE_Screen_Options.cpp(19)  [current]
-TU179  504EB0-505C60  medium  Source/ui/C_vt62615C.cpp(6), Source/ui/C_TRIBE_Screen_Options.cpp(1)  [current]
+TU179  504EB0-505C60  medium  Source/ui/tribe_screen_save_game.cpp  [inferred: core vt:0x62615C TRIBE_Screen_Save_Game]
 TU180  505C60-51BB40  low     Source/ui/C_scr_sed.cpp(97), Source/ui/C_cluster_4A6040.cpp(1), Source/ui/C_scr_game.cpp(1)  [current]
 TU181  51BB40-51C320  low     Source/ui/tribe_screen_edit_scenario.cpp  [inferred: core vt:0x626614 TRIBE_Screen_Edit_Scenario]
 TU182  51C320-51CFE0  medium  Source/ui/tribe_screen_select_scenario.cpp  [inferred: core vt:0x6267F0 TRIBE_Screen_Select_Scenario]

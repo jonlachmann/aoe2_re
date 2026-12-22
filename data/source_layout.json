@@ -9977,7 +9977,9 @@
    "0x5053C0",
    "0x5054C0",
    "0x505AE0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_save_game.cpp",
+  "path_name": "inferred: core vt:0x62615C TRIBE_Screen_Save_Game"
  },
  "TU180": {
   "kind": "game",
