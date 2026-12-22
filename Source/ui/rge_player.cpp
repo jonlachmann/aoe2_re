@@ -14,7 +14,6 @@
 #include "sim/C_cluster_48F830.hpp"
 #include "game/C_global_66451C.hpp"
 
-extern float g_61c588;            // 0.5f
 extern double g_6224c0;           // +0x4AB2C0 lower gate
 extern double g_61c948;           // +0x4AB2C0 second gate
 extern double g_6224b8;           // +0x4AB2C0/4AB660 stance gate
@@ -271,7 +270,6 @@ public:
 #include "app/C_vt61CE24.hpp"   // unit class (slot +0x210, +0x38..+0x40)
 
 // 0x4AEC90 / 0x4AECC0 — the +0x40 / +0x50 per-resource floats (0..3), else 0.
-extern float g_61c584;  // 0.0f
 
 // 0x4AE9A0/0x4AEA10 — replace the +0x84 score subobject with a fresh 0x28-byte
 // RGE_Victory_Conditions (its init 0x5D0370 / ctor 0x5CFFB0). Local placeholder

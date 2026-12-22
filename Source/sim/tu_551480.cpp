@@ -144,11 +144,11 @@ public:
 };
 extern EJ_Info553* g_ej_741f60;
 extern EJ_Ctx553* g_ej_741f64;
-extern int g_ej_740af8;
+extern int g_740af8;
 extern int g_ej_741f88;
 extern int g_ej_741f94;
 extern int g_ej_741f8c;
-extern int g_ej_741758[256];
+extern int g_741758[256];
 extern unsigned char g_ej_740e58[][256];
 
 int Fact_553F20(int player, int id, int op, int x);
@@ -310,7 +310,7 @@ extern int g_741f7c;
 
 // sub_5562A0 (VA 0x5562A0) - cdecl: whether global table 0x740B54[id]
 // equals the second arg, for id in [1,0x100].
-extern int g_740B54[];
+extern int g_740b54[];
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
@@ -352,7 +352,7 @@ extern int g_ej_629780;
 extern int g_ej_62977c;
 extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
-extern int g_ej_741b58[256];
+extern int g_741b58[256];
 
 // 0x559DE0 — offer a map position to the AI players: for up to six probe
 // offsets around (x, y) (steps d1/d2), query the per-player hit lists
@@ -369,7 +369,6 @@ class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
 
-extern int g_741b58[];
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;
@@ -1114,7 +1113,7 @@ int Fact_5537F0(int id)
 MATCH_FUNC(0x553840)
 int Fact_553840(int id)
 {
-    if (g_ej_740af8)
+    if (g_740af8)
         return 0;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return 0;
@@ -1225,7 +1224,7 @@ int Fact_553A80(int index, int id)
 MATCH_FUNC(0x553B20)
 int Fact_553B20(int id)
 {
-    if (g_ej_740af8)
+    if (g_740af8)
         return 0;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return 0;
@@ -1511,7 +1510,7 @@ MATCH_FUNC(0x554AB0)
 int Fact_554AB0(int unused, int i)
 {
     if (i >= 0 && i <= 255)
-        return g_ej_741758[i];
+        return g_741758[i];
     return 0;
 }
 
@@ -1901,7 +1900,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 {
     if (id < 1 || id > 0x100)
         return 0;
-    return g_740B54[id] == v;
+    return g_740b54[id] == v;
 }
 
 MATCH_FUNC(0x5562D0)
@@ -3226,8 +3225,8 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
     g_ai_rule_engine_741f6c = ctx;
     g_ej_741f58 = (int)new EJ_Obj411A40(w);
     memset(g_ej_740b58, -1, sizeof(g_ej_740b58));
-    memset(g_ej_741b58, 0, sizeof(g_ej_741b58));
-    memset(g_ej_741758, 0, sizeof(g_ej_741758));
+    memset(g_741b58, 0, sizeof(g_741b58));
+    memset(g_741758, 0, sizeof(g_741758));
     memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
 #endif
     return this;
@@ -3274,15 +3273,15 @@ done:
     }
     if (EJ_VER >= 0.08f) {
         for (i = 0; i < 256; i++)
-            sub_4BE980(fd, &g_ej_741b58[i], 4);
+            sub_4BE980(fd, &g_741b58[i], 4);
         for (i = 0; i < 256; i++)
-            sub_4BE980(fd, &g_ej_741758[i], 4);
+            sub_4BE980(fd, &g_741758[i], 4);
         for (i = 0; i < 8; i++)
             for (int j = 0; j < 256; j++)
                 sub_4BE980(fd, &((unsigned char (*)[256])g_ej_740f58)[i][j], 1);
     } else {
-        memset(g_ej_741b58, 0, sizeof(g_ej_741b58));
-        memset(g_ej_741758, 0, sizeof(g_ej_741758));
+        memset(g_741b58, 0, sizeof(g_741b58));
+        memset(g_741758, 0, sizeof(g_741758));
         memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
     }
 #endif
@@ -3322,9 +3321,9 @@ int C_cluster_456360::Save_55A460(int fd)
     for (i = 0; i < 256; i++)
         sub_4BEBD0(fd, &g_ej_740b58[i], 4);
     for (i = 0; i < 256; i++)
-        sub_4BEBD0(fd, &g_ej_741b58[i], 4);
+        sub_4BEBD0(fd, &g_741b58[i], 4);
     for (i = 0; i < 256; i++)
-        sub_4BEBD0(fd, &g_ej_741758[i], 4);
+        sub_4BEBD0(fd, &g_741758[i], 4);
     for (i = 0; i < 8; i++)
         for (int j = 0; j < 256; j++)
             sub_4BEBD0(fd, &((unsigned char (*)[256])g_ej_740f58)[i][j], 1);

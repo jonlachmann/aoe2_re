@@ -104,7 +104,6 @@ public:
     C_vt6256F8_4F3460(char* game);
     void Load_4F3560(char* game);
 };
-extern char g_662be0[];
 
 // 0x4F3560 — load saved game `game` into the +0xDDC header, take over our
 // name, player number and checksum, copy our civ/colour/team into the
@@ -170,7 +169,7 @@ C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
         f_dbc[i]->SetVisible_14(0);
     }
     for (i = 0; i < 8; i++)
-        name_840[i]->SetText_fc(g_662be0, 0);
+        name_840[i]->SetText_fc(g_str_empty_662BE0, 0);
     if (game)
         Load_4F3560(game);
 }
@@ -200,7 +199,7 @@ void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
     saved_loaded_da4 = 1;
     int i;
     for (i = 0; i < 8; i++)
-        ((T4F6850Text*)name_label_840[i])->SetText_fc(g_662be0, 0);
+        ((T4F6850Text*)name_label_840[i])->SetText_fc(g_str_empty_662BE0, 0);
     s87();
     s88();
     for (i = 0; i < 8; i++) {

@@ -17,7 +17,7 @@
 #endif
 
 extern float g_61e690;   // 0x456840 line-height factor
-extern float g_61c584;   // 0x456840 top margin
+#include "globals.hpp"
 
 // 0x44F1D0 — constructor ("One Button Tech Tree Screen", vtable 0x620090,
 // background "scr6"/0xC357) for the parent screen, a player (or none) and a
@@ -42,7 +42,6 @@ extern float g_61c584;   // 0x456840 top margin
 #include "ui/C_TribePopUpHelp.hpp"
 #include "ui/C_pnl_lst.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
-extern char g_662be0[];
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
 typedef int (__cdecl* TSprintf44)(char* buf, const char* fmt, char* a, char* b);
 typedef int (__cdecl* TSprintf44i)(char* buf, const char* fmt, int a);
@@ -1076,10 +1075,10 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     if (s->shp_1c68 && s->shp_1c68->valid_14 == 1) {
         s->btn_1c70->SetShape_4AF4D0(0, s->shp_1c68, 1);
         s->btn_1c70->SetInt_5AED50(9);
-        s->btn_1c70->SetText_4AF510(0, g_662be0);
+        s->btn_1c70->SetText_4AF510(0, g_str_empty_662BE0);
         s->btn_1c74->SetShape_4AF4D0(0, s->shp_1c68, 0);
         s->btn_1c74->SetInt_5AED50(9);
-        s->btn_1c74->SetText_4AF510(0, g_662be0);
+        s->btn_1c74->SetText_4AF510(0, g_str_empty_662BE0);
     }
     shp = new TShape("technode.slp", 0xc4a3);
     s->shp_1c58 = shp;

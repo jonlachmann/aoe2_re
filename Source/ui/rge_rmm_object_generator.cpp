@@ -12,7 +12,7 @@
 #include "ui/C_cluster_4C5170.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern float g_61c584;   // 0.0f barrier constant
+#include "globals.hpp"
 
 // 0x4C3A50 — vtable-0x623920 constructor. Shadow base carries the proven
 // 0x38-byte grid prefix and a non-virtual out-of-line dtor (EH frame); the
@@ -96,7 +96,6 @@ public:
 };
 
 // ---- 0x4C41A0..0x4C4700 placement passes ----
-extern float g_61c588;   // 0.5f
 struct S4C4Costs { float v[0x20]; };
 class S4C4Zones {
 public:
@@ -710,13 +709,13 @@ void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
                     if (ty->f34 - (short)ty->f34 > g_61c584)
                     {
                         float t = fx;
-                        t += g_61c588;
+                        t += g_flt_0_5_61C588;
                         fx = t;
                     }
                     if (ty->f38 - (short)ty->f38 > g_61c584)
                     {
                         float t = fy;
-                        t += g_61c588;
+                        t += g_flt_0_5_61C588;
                         fy = t;
                     }
                     if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
@@ -780,13 +779,13 @@ void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
                     if (ty->f34 - (short)ty->f34 > g_61c584)
                     {
                         float t = fx;
-                        t += g_61c588;
+                        t += g_flt_0_5_61C588;
                         fx = t;
                     }
                     if (ty->f38 - (short)ty->f38 > g_61c584)
                     {
                         float t = fy;
-                        t += g_61c588;
+                        t += g_flt_0_5_61C588;
                         fy = t;
                     }
                     if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
@@ -883,13 +882,13 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
         if (ty->f34 - (short)ty->f34 > g_61c584)
         {
             float t = fx;
-            t += g_61c588;
+            t += g_flt_0_5_61C588;
             fx = t;
         }
         if (ty->f38 - (short)ty->f38 > g_61c584)
         {
             float t = fy;
-            t += g_61c588;
+            t += g_flt_0_5_61C588;
             fy = t;
         }
         if (!ty->V24(pl, fx, fy, 0, 0, 1, 1, 1, 1, 1, 0, 1))
@@ -967,13 +966,13 @@ void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
                 if (tile->f34 - (short)tile->f34 > g_61c584)
                 {
                     float t = fa;
-                    t += g_61c588;
+                    t += g_flt_0_5_61C588;
                     fa = t;
                 }
                 if (tile->f38 - (short)tile->f38 > g_61c584)
                 {
                     float t = fb;
-                    t += g_61c588;
+                    t += g_flt_0_5_61C588;
                     fb = t;
                 }
                 char ok = tile->V24(obj, fa, fb, 0, 0, 1, 1, 1, 0, 1, 0, 1);
@@ -1033,13 +1032,13 @@ void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
         if (tile->f34 - (short)tile->f34 > g_61c584)
         {
             float t = fx;
-            t += g_61c588;
+            t += g_flt_0_5_61C588;
             fx = t;
         }
         if (tile->f38 - (short)tile->f38 > g_61c584)
         {
             float t = fy;
-            t += g_61c588;
+            t += g_flt_0_5_61C588;
             fy = t;
         }
         tile->V28(&fx, &fy, *(void**)((char*)this + 0x38), 1);
@@ -1113,9 +1112,9 @@ void RGE_RMM_Object_Generator::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
             int y = n->y_0c;
             int cnt = 0;
             for (;;) {
-                float fy = y + g_61c588;
+                float fy = y + g_flt_0_5_61C588;
                 cnt++;
-                pl->VA4(row->type_00, x + g_61c588, fy, 0, 1);
+                pl->VA4(row->type_00, x + g_flt_0_5_61C588, fy, 0, 1);
                 char more = 0;
                 if (x < n->x2_10) {
                     x++;
@@ -1148,11 +1147,11 @@ void RGE_RMM_Object_Generator::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
                     type = 0x293;
                 } else if (n->x_08 < n->x2_10) {
                     fx = (n->x2_10 - n->x_08) / 2 + n->x_08;
-                    fy = (n->y2_14 - n->y_0c) / 2 + n->y_0c + g_61c588;
+                    fy = (n->y2_14 - n->y_0c) / 2 + n->y_0c + g_flt_0_5_61C588;
                     k = 2;
                     type = 0x40;
                 } else {
-                    fx = (n->x2_10 - n->x_08) / 2 + n->x_08 + g_61c588;
+                    fx = (n->x2_10 - n->x_08) / 2 + n->x_08 + g_flt_0_5_61C588;
                     fy = (n->y2_14 - n->y_0c) / 2 + n->y_0c;
                     k = 3;
                     type = 0x58;

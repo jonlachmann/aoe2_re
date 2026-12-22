@@ -27,7 +27,7 @@ typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
 // a dead call in each list's inline ctor that the optimizer then dropped, and
 // the 0x56C630 member ctor is nothrow. Guest-only (base/member ctors carry no
 // address in their names).
-extern char g_662be0[];   // the shared empty string
+#include "globals.hpp"
 #ifndef MATCHED_NATIVE
 class B56DEA0 {                  // 0x61D6C8 base module: ctor 0x411980, dtor 0x4119D0
 public:
@@ -87,7 +87,6 @@ public:
 // paths (the first two inline, the third via 0x440A20).
 #ifndef MATCHED_NATIVE
 extern float g_6611fc;
-extern char g_662be0[];
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class B56E030 {
 public:
@@ -516,8 +515,8 @@ C_vt629B74_56DEA0::C_vt629B74_56DEA0(int a1, int a2)
     f31c[2] = -1.0f;
     f728 = 0;
     vtbl_00 = (void*)0x629b74;
-    strcpy(name_f8, g_662be0);
-    strcpy(file_1f9, g_662be0);
+    strcpy(name_f8, g_str_empty_662BE0);
+    strcpy(file_1f9, g_str_empty_662BE0);
     f734 = 0;
     f736 = 0;
     f738 = 0;
@@ -560,7 +559,7 @@ C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
     sub_4BE980(fd, name_f8, v);
     name_f8[v] = 0;
     SetNames_56F350(name_f8, 0, 0);
-    strcpy(file_1f9, g_662be0);
+    strcpy(file_1f9, g_str_empty_662BE0);
     int cnt;
     int i;
     sub_4BE980(fd, &cnt, 4);

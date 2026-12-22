@@ -90,7 +90,6 @@ struct P438FA0 {
     int field_c;
 };
 
-extern char g_662be0[];
 
 // 0x439410 — default header: version 0x11, clear +0x14/+0x18, the ten
 // 0xA0-stride records at +0x5C4 and the name, then the GUID (an inlined
@@ -872,7 +871,7 @@ void TSavedGameList::Scan_439030()
 MATCH_FUNC(0x4393A0)
 void TSavedGameList::GetName_4393A0(int i, char* out)
 {
-    strcpy(out, g_662be0);
+    strcpy(out, g_str_empty_662BE0);
     if (records_E54 != 0 && i < count_E58)
         strcpy(out, records_E54[i].fileName_0);
 }

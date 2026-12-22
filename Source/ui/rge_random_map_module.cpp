@@ -71,8 +71,6 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
 
-extern float g_61c584;   // 0.0f
-extern float g_61c588;   // 0.5f
 
 // 0x4BF1C0 — vtable-0x62363C grid constructor: store the literal vtable, the
 // +0x04 parent object and the +0x0C map object; non-null map derives tiles/

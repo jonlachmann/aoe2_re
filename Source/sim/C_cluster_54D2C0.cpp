@@ -292,7 +292,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
 }
 #endif
 
-extern int g_741758[];
+#include "globals.hpp"
 MATCH_FUNC(0x54DDE0)
 void Zero_54DDE0(int unused, int index)
 {

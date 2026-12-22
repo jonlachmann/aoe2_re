@@ -37,7 +37,6 @@ extern char g_vt_624914;
 extern unsigned g_740674;
 extern int g_740678;
 extern int g_740680;
-extern unsigned char g_6645d8;
 
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
@@ -539,7 +538,6 @@ static inline int SndSys_4DB890() { int s = (int)g_game_6645c4->soundSystem_80; 
 // 0x4DC860 — a new chat line `idx` arrived: before the window has scrolled to
 // the end, clear the eight lines and fill them from idx down; afterwards
 // shift every line up one (keeping its timer) and show idx in the last one.
-extern char g_662be0[];
 
 // 0x4DCBF0 — key_down_action: unless a modal panel is up, offer the key to
 // the +0x11A0 overlay first; Ctrl+Alt+Shift+letter/digit (not multiplayer
@@ -553,7 +551,6 @@ extern char g_662be0[];
 // gave key ebx instead of ctrl); the Alt and Esc/F1 tests are switches.
 #ifndef MATCHED_NATIVE
 #include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
-extern int g_6542c0;
 #include "globals.hpp"
 // local views kept: the save-screen ctors have no class header yet; the
 // overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
@@ -628,7 +625,7 @@ static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
 static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
-// arguments a, b). With g_6542C0 clear only the map, score, speed, chat and
+// arguments a, b). With g_6542c0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
 // logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
 // the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
@@ -643,7 +640,6 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
 // this function do happen); the operand mismatch is not visible in the log.
 #ifndef MATCHED_NATIVE
-extern int g_6542C0;
 // local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
 class SGRec820 {
 public:
@@ -885,7 +881,7 @@ extern int g_75FF18;
 // ignored) of the selected trade object: its stock button (count, enabled,
 // tooltip, help text) and the matching market button (price, limit, shape).
 
-// 0x4E1AC0 - game-screen draw (slot 12, +0x30). With g_6645D8 set: pre-draw,
+// 0x4E1AC0 - game-screen draw (slot 12, +0x30). With g_6645d8 set: pre-draw,
 // fill the +0x106C panel's +0x90 rect (colour 0x74) and grow the clip top to
 // its bottom, draw the +0x1008 shape, post-draw, restore the clip. Otherwise:
 // draw the +0x1008 shape (+ the +0x1050 overlay, x 0x56, y 10 at 1280 wide
@@ -894,7 +890,6 @@ extern int g_75FF18;
 // The slot_10 argument is a flag set in both arms of an if/else: the
 // `== 2` setcc form took one round-robin pick too many before the draw3
 // area load (ecx instead of the original's eax).
-extern unsigned char g_6645D8;
 #include "ui/C_cluster_47DA00.hpp"
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
@@ -2501,7 +2496,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
                 }
                 if (won_17a8)
                     st = 4;
-                if (g_6645B4)
+                if (g_6645b4)
                     return;
                 if (st == 1 || st == 4) {
                     over_17a4 = 1;
@@ -2519,7 +2514,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
                 if (g_game_6645c4->soundManager_90)
                     g_game_6645c4->soundManager_90->StopAll_520F10();
             }
-            if (g_6645B4)
+            if (g_6645b4)
                 return;
             {
             unsigned now = timeGetTime();
@@ -2869,7 +2864,7 @@ void TRIBE_Screen_Game::AddChat_4DC860(int idx)
     {
         for (i = 0; i < chat_n_119c; i++)
         {
-            sprintf(buf, g_662be0);
+            sprintf(buf, g_str_empty_662BE0);
             chat_117c[chat_n_119c - 1 - i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
             chat_117c[chat_n_119c - 1 - i]->SetInt_4B7840(0);
         }
@@ -3356,7 +3351,7 @@ WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    if (g_6542C0) {
+    if (g_6542c0) {
         switch (cmd) {
         case 1: M_4E41A0(); return;
         case 2: M_4E3760(); return;
@@ -4578,7 +4573,7 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
 {
 #ifndef MATCHED_NATIVE
     TPanel* self = this;
-    if (g_6645D8) {
+    if (g_6645d8) {
         TRect saved = *(TRect*)self->clip_rect_24;
         self->BeginDraw_28(0);
         if (pnl_106c && self->render_area_20->Lock_45FD90("scr_game::draw", 1)) {
@@ -7214,7 +7209,7 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
     }
     for (i = 0; i < chat_n_119c; i++)
     {
-        sprintf(buf, g_662be0);
+        sprintf(buf, g_str_empty_662BE0);
         chat_117c[chat_n_119c - 1 - i]->M_4B6C60(3, buf, 0xff, 0, 0, 0, 0, -1, 0, -1);
         chat_117c[chat_n_119c - 1 - i]->SetInt_4B7840(0);
     }

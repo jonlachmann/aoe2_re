@@ -49,7 +49,7 @@ public:
 // (mode +0x800: 0 ok, 1-3 two buttons, 4 three) spread evenly across the
 // width, their captions, Esc on the last, the tab ring and focus.
 #include "ui/S4AGetBulk.hpp"
-extern char g_662be0[];
+#include "globals.hpp"
 
 
 #ifndef MATCHED_NATIVE
@@ -125,7 +125,7 @@ int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, c
     int y = height_18 - bh - 7;
     int x = gap;
     for (int i = 0; i < n; i++) {
-        if (!slot_66((int)this, (int)&buttons_808[i], (int)g_662be0, (int)g_662be0, x, y, bw, bh,
+        if (!slot_66((int)this, (int)&buttons_808[i], (int)g_str_empty_662BE0, (int)g_str_empty_662BE0, x, y, bw, bh,
                      0, 0, 0))
             return 0;
         x += gap + bw;

@@ -194,7 +194,6 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 
 // 0x479830 / 0x479910 — tech effect on a type attribute: add / multiply.
 // attr 0 hp, 1 +0x2C, 2 +0x30, 3 +0x34, 4 +0x38, 14 +0x84, 21 +0x78.
-extern float g_61c588;   // 0.5f
 
 #include <string.h>
 
@@ -210,7 +209,6 @@ extern float g_61c588;   // 0.5f
 extern float g_61dd2c;
 extern float g_621178;
 extern float g_62117c;
-extern float g_61c584;
 
 // 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object
 // when +0xB0 is set; if found, run its +4 slot with (this, arg, a2..a4) and
@@ -306,7 +304,6 @@ public:
                      int a10, int a11, int a12, int a13);
 };
 extern T47AC40List* g_7407b0;
-extern int g_7407a8;
 
 extern double g_61c690;
 extern double g_61c948;

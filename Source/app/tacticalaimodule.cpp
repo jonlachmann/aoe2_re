@@ -19,8 +19,6 @@
 
 extern float g_61c598;
 extern float g_61c5a8;
-extern float g_61c584;
-extern float g_61C584;
 
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -107,7 +105,6 @@ extern float g_621404;
 extern float g_621d4c;
 extern float g_621d48;
 
-extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
 

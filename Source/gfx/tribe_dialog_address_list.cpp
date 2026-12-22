@@ -21,7 +21,6 @@ extern int g_652304;
 #include "ui/C_pnl_btn.hpp"
 class TRegistry;
 #include "globals.hpp"
-extern char g_662be0[];
 extern char g_6522f0[];
 extern char g_6522dc[];
 extern char g_6522d4[];
@@ -107,7 +106,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     if (!M_4A55F0(&f_800, list_814, 0x14))
         return;
     list_814->Clear_4BD5E0();
-    if (!CreateEdit_4A4CE0(this, &edit_804, g_662be0, 0xfe, 0, 0xa, 0xc8, 0x181, 0x19, 0xb, 1, 0, 1))
+    if (!CreateEdit_4A4CE0(this, &edit_804, g_str_empty_662BE0, 0xfe, 0, 0xa, 0xc8, 0x181, 0x19, 0xb, 1, 0, 1))
         return;
     char key[500];
     char** p = &buf_830[9];

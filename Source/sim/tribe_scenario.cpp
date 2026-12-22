@@ -146,7 +146,6 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 // ---- from Source/ui/C_cluster_4CED80.cpp
 #include "ui/C_cluster_4CED80.hpp"
 
-extern float g_61c584;
 
 // sub_4CEDE0 (VA 0x4CEDE0, 0xD bytes) - member: tail-calls the object at +4
 // when present.

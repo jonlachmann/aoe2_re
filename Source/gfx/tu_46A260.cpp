@@ -34,8 +34,6 @@ extern float g_6611fc;                     // data file version
 // Layout notes (measured): the original's lea placement needs +0x10C..+0x12C
 // and +0x368/+0x36C as inline-ctor subobjects, and the +0x174 ctor nothrow
 // (no EH state 1 store before it).
-extern unsigned g_620978;
-extern unsigned g_621880;
 // 0x488310 — 3-int subobject initialiser (body in ui/free_ui.cpp).
 #include "ui/S488310.hpp"
 // 0x4A6930 — 0x34-byte order-list holder initialiser (body in

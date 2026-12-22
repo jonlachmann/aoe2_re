@@ -96,8 +96,6 @@ public:
 
 extern float g_61c598;
 extern float g_61c5a8;
-extern float g_61c584;
-extern float g_61C584;
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
 #include "app/S40GetBulk.hpp"
@@ -209,7 +207,6 @@ extern float g_621d4c;
 extern float g_621d48;
 
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
-extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
 
@@ -806,7 +803,7 @@ int RGE_Action_Object::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     RGE_Sprite* g = sprite_10;
     if (g && (g->field_70 & 2) && g->count_60 > 1) {
         angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
-        if (angle_B8 < g_61C584)
+        if (angle_B8 < g_61c584)
             angle_B8 += g_62117c;
         else if (angle_B8 > g_62117c)
             angle_B8 -= g_62117c;
@@ -1001,7 +998,7 @@ void RGE_Moving_Object::Set_48CB50(int a1)
 MATCH_FUNC(0x48CB90)
 unsigned char RGE_Action_Object::M_48CB90()
 {
-    if (field_A4 > g_61C584)
+    if (field_A4 > g_61c584)
         return 1;
     return 0;
 }
@@ -1107,8 +1104,8 @@ void RGE_Action_Object::SyncFacing_48CE80()
     if (g != 0 && g->count_60 > 0) {
         float fn = (float)n;
         float v = (angle_B8 - g_620b10) * fn;
-        v = v * g_621d48 + g_61c588;
-        if (v < g_61C584)
+        v = v * g_621d48 + g_flt_0_5_61C588;
+        if (v < g_61c584)
             v += fn;
         SetFacing_52C200((int)v);
     } else {
@@ -1765,13 +1762,13 @@ float RGE_Action_Object::PathDist_48E6A0()
 {
 #ifndef MATCHED_NATIVE
     if (!path_108)
-        return g_61C584;
+        return g_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
-            return g_61C584;
+            return g_61c584;
     }
     return p->Dist_4A71D0(position_E4);
 #else
@@ -1784,13 +1781,13 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 {
 #ifndef MATCHED_NATIVE
     if (!path_108)
-        return g_61C584;
+        return g_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
-            return g_61C584;
+            return g_61c584;
     }
     return p->Dist_4A71D0(pos);
 #else
@@ -2079,7 +2076,7 @@ MATCH_FUNC(0x48F2A0)
 void RGE_Action_Object::SetPathPos_48F2A0(Vector3* v)
 {
     if (!mover_110) {
-        if (v->Magnitude() == g_61C584)
+        if (v->Magnitude() == g_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2104,7 +2101,7 @@ MATCH_FUNC(0x48F3C0)
 void RGE_Action_Object::SetPathVel_48F3C0(Vector3* v)
 {
     if (!mover_110) {
-        if (v->Magnitude() == g_61C584)
+        if (v->Magnitude() == g_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2118,7 +2115,7 @@ float RGE_Action_Object::PathZ_48F470()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 8);
-    return g_61C584;
+    return g_61c584;
 }
 
 // 0x48F490 / 0x48F540 — vtable +0x274/+0x27C: store into the +0x110 movement
@@ -2127,7 +2124,7 @@ MATCH_FUNC(0x48F490)
 void RGE_Action_Object::SetPathZ_48F490(float a)
 {
     if (!mover_110) {
-        if (a == g_61C584)
+        if (a == g_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2141,14 +2138,14 @@ float RGE_Action_Object::PathSpeed_48F520()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 0x14);
-    return g_61C584;
+    return g_61c584;
 }
 
 MATCH_FUNC(0x48F540)
 void RGE_Action_Object::SetSpeed_48F540(float speed)
 {
     if (!mover_110) {
-        if (speed == g_61C584)
+        if (speed == g_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -3069,11 +3066,11 @@ int RGE_Action_Object::UpdateSpeed_491CF0(Vector3* target, int atEnd, int mode)
         SetPathZ_48F490(0);
         return 1;
     }
-    if (((TPath492040*)mover_110)->pos.z > g_61C584 && fabs(ang) > 0.0000001f) {
+    if (((TPath492040*)mover_110)->pos.z > g_61c584 && fabs(ang) > 0.0000001f) {
         Vector3 c;
         c = dir.Cross(forward_F0);
         Vector3 u = side_FC;
-        if (c.y > g_61C584)
+        if (c.y > g_61c584)
             u = -u;
         u.x *= speed;
         u.y *= speed;

@@ -25,7 +25,6 @@
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -195,8 +194,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -489,10 +486,10 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
         return;
     int i = 1;
     for (int y = 0x91; y < 0x145; i++, y += 0x2d) {
-        if (!M_4A3DE0(this, &btn_7fc[i], g_662be0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
+        if (!M_4A3DE0(this, &btn_7fc[i], g_str_empty_662BE0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
             return;
     }
-    M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
+    M_4A4830(this, &info_7f0, g_str_empty_662BE0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
     SetInt_4A6500(info_7f0);
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);
@@ -599,10 +596,10 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
         return;
     int i = 1;
     for (int y = 0x91; y < 0x145; i++, y += 0x2d) {
-        if (!M_4A3DE0(this, &btn_7fc[i], g_662be0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
+        if (!M_4A3DE0(this, &btn_7fc[i], g_str_empty_662BE0, 0, 0xa, y, 0xc8, 0x28, 0, 0, i))
             return;
     }
-    M_4A4830(this, &info_7f0, g_662be0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
+    M_4A4830(this, &info_7f0, g_str_empty_662BE0, 0x188, 0x203, 0x189, 0x5e, 0xb, 0, 0, 1);
     SetInt_4A6500(info_7f0);
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);

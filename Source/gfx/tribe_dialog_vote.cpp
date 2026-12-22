@@ -27,7 +27,6 @@
 extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 #include "crt/win32_imports.hpp"
 extern "C" void __cdecl sub_619860(int a1);
-extern char g_662be0[];
 
 // Local views of the world's per-player record and its palette entry at
 // +0x158, exactly as the tpnl button draw uses them.
@@ -240,7 +239,7 @@ inline int TRIBE_Dialog_Vote::ChatEdit_Inline_45CBA0(int a2)
         parent->Sound_4DCB10(buf, 0);
     }
 done:
-    chatEdit_884->SetText_4B3160(g_662be0);
+    chatEdit_884->SetText_4B3160(g_str_empty_662BE0);
     return 1;
 }
 
@@ -379,7 +378,6 @@ public:
 };
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -486,8 +484,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -730,7 +726,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
         if (!Button_4A3D40(this, &btnDrop_87c, 0x333c, 0, 0xb4, 0x1ef, 0xb4, 0x1e, 0xa, 0, 0))
             return;
     }
-    if (!Label_4A4830(this, &list_890, g_662be0, 0xa, 0x165, 0x1f4, 0x60, 0xa, 0, 0, 0))
+    if (!Label_4A4830(this, &list_890, g_str_empty_662BE0, 0xa, 0x165, 0x1f4, 0x60, 0xa, 0, 0, 0))
         return;
     if (!Scroll_4A55F0(&field_880, list_890, 0x14))
         return;
@@ -739,7 +735,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     list_890->Clear_4BD5E0();
     if (!Text_4A4570(this, &field_888, 0x2668, 0, 0x1c9, 0x4b, 0x1e, 4, 1, 1, 0))
         return;
-    if (!Edit_4A4CE0(this, &chatEdit_884, g_662be0, 0x41, 0, 0x42, 0x1ce, 0x1bb, 0x17, 0xb, 1, 0, 1))
+    if (!Edit_4A4CE0(this, &chatEdit_884, g_str_empty_662BE0, 0x41, 0, 0x42, 0x1ce, 0x1bb, 0x17, 0xb, 1, 0, 1))
         return;
     chatEdit_884->SetHelp_4A21B0(0x7850, -1);
     int n;
@@ -879,7 +875,7 @@ void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else {
             buf[0] = 0;
-            ((TTextPanel*)arr_830[i])->SetTextLines_FC(g_662be0, 0);
+            ((TTextPanel*)arr_830[i])->SetTextLines_FC(g_str_empty_662BE0, 0);
             ((TTextPanel*)arr_830[i])->SetActive_14(0);
         }
         if (state_8e4[i + 1] == 5)

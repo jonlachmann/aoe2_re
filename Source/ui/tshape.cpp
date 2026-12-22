@@ -312,11 +312,6 @@ public:
     void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
                   int a8, int a9, int a10, void* shape, int frame);
 };
-extern int g_7407AC;
-extern int g_7407A4;
-extern int g_7407A8;
-extern int g_7407A0;
-extern int g_74079C;
 extern TDrawSys51E* g_7407B0;
 extern int __cdecl sub_6198E0();
 extern void __cdecl sub_619780(int a1, int a2, int a3, int a4);
@@ -331,20 +326,20 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
     TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    if (g_7407AC)
+    if (g_7407ac)
     {
-        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
-                           sub_6198E0(), g_7407A4, g_7407A8, this, frame);
+        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407a0, x - row->hx18, y - row->hy1c, g_74079c, color,
+                           sub_6198E0(), g_7407a4, g_7407a8, this, frame);
         return 1;
     }
-    if ((g_74079C & 4) == 4)
+    if ((g_74079c & 4) == 4)
     {
         sub_619780(0xffffff, 0, 0xffff00ff, 0);
         restore = 1;
     }
-    if ((g_74079C & 8) == 8)
+    if ((g_74079c & 8) == 8)
     {
-        int c = (g_74079C >> 4) & 0xff;
+        int c = (g_74079c >> 4) & 0xff;
         int v = c << 16 | c;
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
@@ -355,7 +350,7 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (color)
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079C & 3);
+    sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079c & 3);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
     return 1;
@@ -371,20 +366,20 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
     TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    if (g_7407AC)
+    if (g_7407ac)
     {
-        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
-                           color, sub_6198E0(), g_7407A4, g_7407A8, this, frame);
+        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407a0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079c | 2,
+                           color, sub_6198E0(), g_7407a4, g_7407a8, this, frame);
         return 1;
     }
-    if ((g_74079C & 4) == 4)
+    if ((g_74079c & 4) == 4)
     {
         sub_619780(0xffffff, 0, 0xffff00ff, 0);
         restore = 1;
     }
-    if ((g_74079C & 8) == 8)
+    if ((g_74079c & 8) == 8)
     {
-        int c = (g_74079C >> 4) & 0xff;
+        int c = (g_74079c >> 4) & 0xff;
         int v = c << 16 | c;
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
@@ -396,7 +391,7 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     sub_619BC0(slp_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
-               (g_74079C & 1) | 2);
+               (g_74079c & 1) | 2);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
     return 1;

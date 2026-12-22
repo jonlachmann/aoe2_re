@@ -249,7 +249,6 @@ extern int g_75ff38;
 #ifndef MATCHED_NATIVE
 extern int g_65d3e4;
 extern char g_75fc60[];
-extern char g_662be0[];
 #endif // !MATCHED_NATIVE
 
 #ifdef MATCHED_NATIVE
@@ -821,7 +820,6 @@ extern "C" int Native_GlobalMemoryStatus(void* mem);
 extern int __cdecl sub_465270();
 extern int g_664514;
 extern int g_664518;
-extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -903,7 +901,6 @@ public:
 };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
-extern void* g_664580;
 extern void* g_664514_41C330;
 #endif
 
@@ -1039,7 +1036,6 @@ public:
 };
 class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
 class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); };
-extern TChatLog* g_664524_41EB60;   // 0x664524
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -2618,7 +2614,7 @@ int RGE_Base_Game::Setup_41BC80()
     int speed = RegGet(1, g_str_graphics_detail_level_64D664);
     if (speed != -1)
     {
-        g_65E3C0 = speed;
+        g_65e3c0 = speed;
         if (Cfg() != 0) *(short*)(Cfg() + 0x8f8) = (short)speed;
     }
     else
@@ -2852,9 +2848,9 @@ void V41C330::Dtor_41C330()
     v->reg_1d4->WriteInt_4BDF50(1, "MP Game Speed", (int)(v->speed_9cc * 10.0f));
     v->reg_1d4->WriteInt_4BDF50(1, "Difficulty", v->diff_1090 + 1);
     v->reg_1d4->WriteInt_4BDF50(1, "Scroll Speed", v->cfg_24->scroll_8cc);
-    if (g_664580) {
-        fclose_5FCD00(g_664580);
-        g_664580 = 0;
+    if (g_fps_log_664580) {
+        fclose_5FCD00(g_fps_log_664580);
+        g_fps_log_664580 = 0;
     }
     {
         T41C330Any* p = (T41C330Any*)v->log_20;
@@ -3453,13 +3449,13 @@ int RGE_Base_Game::ParseCommandLine_41D070()
         || strstr_5FCC80(buf, g_str_no_sound_64D74C))
         this->progInfo_24->field_8a8 = 0;
     if (strstr_5FCC80(buf, g_str_g0_64D748))
-        g_65E3C0 = 0;
+        g_65e3c0 = 0;
     if (strstr_5FCC80(buf, g_str_g1_64D744))
-        g_65E3C0 = 1;
+        g_65e3c0 = 1;
     if (strstr_5FCC80(buf, g_str_g2_64D740))
-        g_65E3C0 = 2;
+        g_65e3c0 = 2;
     if (strstr_5FCC80(buf, g_str_g3_64D73C))
-        g_65E3C0 = 3;
+        g_65e3c0 = 3;
     if (strstr_5FCC80(buf, g_str_800_64D738))
     {
         this->progInfo_24->width_8f4 = 0x320;
@@ -4451,8 +4447,8 @@ void RGE_Base_Game::Init_41EB30()
 MATCH_FUNC(0x41EB60)
 void RGE_Base_Game::Shutdown_41EB60()
 {
-    if (g_664524_41EB60)
-        g_664524_41EB60->M_422DD0();
+    if (g_chat_log_664524)
+        g_chat_log_664524->M_422DD0();
     (&g_panel_system_66ea48)->Slot00_49FFD0();
     RGE_Game_World* w = world_41C;
     if (w && w->sounds_3c) {
@@ -6602,7 +6598,7 @@ void RGE_Base_Game::M_421F60(int a, int b)
 MATCH_FUNC(0x421F90)
 void RGE_Base_Game::M_421F90(int v)
 {
-    g_65E3C0 = v;
+    g_65e3c0 = v;
     progInfo_24->field_8f8 = v;
 }
 

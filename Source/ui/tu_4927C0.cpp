@@ -310,7 +310,6 @@ extern float g_6611fc;
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern float g_61c584;
 
 // Guest-only TU: the bodies use guest pointers and the 0x6645C4 world.
 #ifndef MATCHED_NATIVE
@@ -1476,7 +1475,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         for (int j = 0; j < n; j++) {
             RGE_Static_Object* u = World_4954F0()->GetObject_5EA420(ids[j]);
             if (u && u->master_08 && u->master_08->radius_x_34 == 0.5f && u->master_08->radius_y_38 == 0.5f) {
-                if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
+                if ((float)fmod(u->world_x_38, 1.0) == g_flt_0_5_61C588 && (float)fmod(u->world_y_3c, 1.0) == g_flt_0_5_61C588) {
                     int x = (int)floor(u->world_x_38);
                     int y = (int)floor(u->world_y_3c);
                     if (map->rows[y][x] & mask)
@@ -1813,7 +1812,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
                     b.x1 = rx + u->world_x_38 + r;
                     b.y1 = ry + u->world_y_3c + r;
                     int k;
-                    if (idx != 0 && u->master_08->radius_x_34 <= g_61c588 && u->master_08->radius_y_38 <= g_61c588)
+                    if (idx != 0 && u->master_08->radius_x_34 <= g_flt_0_5_61C588 && u->master_08->radius_y_38 <= g_flt_0_5_61C588)
                         k = *idx;
                     else
                         k = FindObs_495880(&b.x0, &b.x1);

@@ -95,7 +95,6 @@ public:
 // line, then the players of records 0..4 and 5..8 (0x2654) skipping the
 // ones whose +0x0C equals the header's +0x594.
 #include "game/C_cluster_438F10.hpp"
-extern char g_662be0[];
 struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
     int used_00;                  // +0x00
     int field_04;                 // +0x04
@@ -351,7 +350,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
             }
         }
         player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
-        player_list_7f4->AddLine_4BCF90((int)g_662be0, 0, 0);
+        player_list_7f4->AddLine_4BCF90((int)g_str_empty_662BE0, 0, 0);
         ((Sprintf4F2A70a)sub_5FCE14)(line, GetString_4A2180(0x2654));
         first = 1;
         for (i = 0; i < 5; i++) {

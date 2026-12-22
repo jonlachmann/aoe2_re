@@ -19,7 +19,6 @@
 
 extern float g_61c598;
 extern float g_61c5a8;
-extern float g_61c584;
 extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);

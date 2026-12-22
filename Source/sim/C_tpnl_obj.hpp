@@ -515,5 +515,4 @@ public:
     int Lookup_524320();
 };
 #ifndef MATCHED_NATIVE
-extern int g_O5AAD_772210;       // 0x772210
 #endif

@@ -164,7 +164,6 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "ui/S4CGetBulk.hpp"
 #include "engine-late/C_cluster_5C30C0.hpp"
 #include "sim/T5BB.hpp"
-extern char g_662be0[];
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };

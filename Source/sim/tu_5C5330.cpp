@@ -179,8 +179,6 @@ struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 // its slot 14. The `float a/b` partial sums stop VC6 factoring w*(dx+dy); the
 // second loop indexes t->annex_1d0 directly (Scripts/permute.py), which keeps
 // `ann` spilled as in the original.
-extern int g_74079c;
-extern int g_7407a0;
 class G68A0Type {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -229,7 +227,6 @@ struct G68A0Player {
 // The 0x59ED30 arguments go through locals in the original's load order
 // (g, pick.y, pick.x, frame); that alone fixed every later register role.
 extern "C" int __cdecl rand(void);
-extern int g_6542c0;
 class G73C0Type {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

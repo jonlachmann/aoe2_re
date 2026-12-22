@@ -185,8 +185,6 @@ public:
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the

@@ -9,7 +9,7 @@ extern int g_7715f0;              // temp vector (x; y at +4, z at +8)
 extern double g_61c590;           // |dot| epsilon
 extern float g_61c598;            // dot upper clamp
 extern float g_61c5a8;            // dot lower clamp
-extern float g_61c584;            // angle for dot >= upper
+#include "globals.hpp"
 extern float g_621400;            // angle for |dot| < epsilon
 extern float g_621404;            // angle for dot <= lower
 

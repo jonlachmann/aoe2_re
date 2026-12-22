@@ -19,7 +19,6 @@
 #endif
 
 // 0x423740 — clear the two name strings at +0x00 / +0x20; returns this.
-extern char g_662BE0[];
 
 #ifndef MATCHED_NATIVE
 // 0x4237B0 — teardown: reset (0x423A30), WSACleanup (thunk 0x6087E6) when
@@ -68,7 +67,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -175,8 +173,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -337,8 +333,8 @@ TLocalAddressList* TLocalAddressList::Ctor_423670(int owner)
 MATCH_FUNC(0x423740)
 R423670* R423670::Init_423740()
 {
-    strcpy(name_00, g_662BE0);
-    strcpy(name_20, g_662BE0);
+    strcpy(name_00, g_str_empty_662BE0);
+    strcpy(name_20, g_str_empty_662BE0);
     return this;
 }
 
@@ -440,7 +436,7 @@ int TLocalAddressList::Resolve_423930(char* out)
 MATCH_FUNC(0x423A30)
 void TLocalAddressList::Reset_423A30()
 {
-    strcpy(host_194, g_662BE0);
+    strcpy(host_194, g_str_empty_662BE0);
     count_21c = 0;
     count_218 = 0;
 }

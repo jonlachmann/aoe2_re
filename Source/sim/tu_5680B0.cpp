@@ -28,7 +28,6 @@ public:
     virtual int Knows_C0(int id, int a2);   // +0xC0
 };
 extern float g_61d998;   // 1e-7
-extern float g_61e0d4;   // 0.1
 static inline RGE_Game_World* W5680B0() { return g_game_6645c4->world_41C; }
 // List55FA40::Ref with the grow test inverted (the 0x56A0A0 layout).
 static inline int& Ref5680B0(List55FA40* l, int i)

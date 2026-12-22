@@ -38,7 +38,6 @@ struct T411Rec8 { int f_0, f_4; };
 extern int g_6642E0;
 extern int g_6642E4;
 extern int g_6642E8;
-extern int g_6642EC;
 
 struct S412C30E24 { char pad[0x24]; };
 struct S412C30E18 { char pad[0x18]; };
@@ -181,7 +180,6 @@ public:
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern int g_77224C[5];
 extern unsigned int g_61D804;
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
 extern S413Rec* g_772260[5];
@@ -1107,7 +1105,7 @@ int S412C30AI::Update_412C30(unsigned long time)
     g_6642E0 = 0;
     g_6642E4 = 0;
     g_6642E8 = 0;
-    g_6642EC = 0;
+    g_6642ec = 0;
     timer_174 += unit_04->owner_0c->world_8c->delta_sec_a8;
     field_18c = -1;
     if (unit_04->state_48 > 2)
@@ -1452,7 +1450,7 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
     for (pass = 4; pass >= lo; pass--) {
         if (s.count_1468 >= 0x80)
             break;
-        for (i = 0; i < g_77224C[pass]; i++) {
+        for (i = 0; i < g_77224c[pass]; i++) {
             if (s.count_1468 >= 0x80)
                 break;
             int pid = g_772260[pass][i].id;
@@ -1892,7 +1890,7 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
     for (int k = 0; k < 9; k++)
         seen[k] = 0;
     for (int i = 0; i <= 4; i++) {
-        for (int j = 0; j < g_77224C[i]; j++) {
+        for (int j = 0; j < g_77224c[i]; j++) {
             seen[g_772260[i][j].kind_5] = 1;
             if (unit_04->id_04 == g_772260[i][j].id)
                 continue;
@@ -1932,10 +1930,10 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
             }
         }
     }
-    g_6642EC = 0;
+    g_6642ec = 0;
     for (int m = 1; m < 9; m++)
         if (seen[m] == 1)
-            g_6642EC++;
+            g_6642ec++;
     if (val != 0)
         *val = (int)best;
     return bestId;
@@ -2846,14 +2844,14 @@ void UnitAIModule::F_416EE0_416EE0()
     int me = unit_04->id_04;
     int player = unit_04->owner_0c->player_id;
     RGE_Game_World* world = unit_04->owner_0c->world_8c;
-    for (j = 0; j < g_77224C[0]; j++) {
+    for (j = 0; j < g_77224c[0]; j++) {
         RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[0][j].id);
         if (obj != 0 && obj->master_08->cls_16 != 0xf)
             unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
     }
     int n = unit_04->owner_0c->Get_48F970() ? 2 : 3;
     for (i = 4; i >= n; i--) {
-        for (j = 0; j < g_77224C[i]; j++) {
+        for (j = 0; j < g_77224c[i]; j++) {
             RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[i][j].id);
             if (obj != 0 && obj->object_state_48 <= 2)
                 unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
@@ -2876,7 +2874,7 @@ void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int m
     int start = *count;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     if (player == 0) {
-        for (int i = 0; i < g_77224C[0]; i++) {
+        for (int i = 0; i < g_77224c[0]; i++) {
             RGE_Action_Object* o = w->GetObject_5EA420(g_772260[0][i].id);
             if (o == 0 || o->object_state_48 > 2 || o->master_08->cls_16 != 10)
                 continue;
@@ -2895,7 +2893,7 @@ void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int m
         return;
     }
     for (int k = 4; k > 1; k--) {
-        for (int i = 0; i < g_77224C[k]; i++) {
+        for (int i = 0; i < g_77224c[k]; i++) {
             RGE_Action_Object* o = w->GetObject_5EA420(g_772260[k][i].id);
             if (o == 0 || o->object_state_48 > 2)
                 continue;
@@ -2940,7 +2938,7 @@ void UnitAIModule::CallForHelp_417250(int id)
         return;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     for (int i = 1; i <= 2; i++) {
-        for (int j = 0; j < g_77224C[i]; j++) {
+        for (int j = 0; j < g_77224c[i]; j++) {
             if (unit_04->id_04 == g_772260[i][j].id)
                 continue;
             RGE_Action_Object* o = Lookup_419790(g_772260[i][j].id);

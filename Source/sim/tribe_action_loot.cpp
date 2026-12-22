@@ -197,7 +197,7 @@ public:
 // prio 14) and the id later (edi, prio 11), so edi is saved at entry. Tried
 // an int index local, a static inline DropId helper, permute.py (no gain).
 // Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
-extern float g_61c584;
+#include "globals.hpp"
 
 // 0x5415A0 — vtable +0x5C: store the state; 3 reports 0x202/0x261 for
 // kind-0 types with +0x28 set and waits 10 s, 2/1/13/14 idle the unit

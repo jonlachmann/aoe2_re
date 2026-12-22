@@ -263,7 +263,7 @@ void C_cluster_483790::Update_483970(unsigned char level, int x, int y, unsigned
 // blocked (0x4000 in g_object_manager_66db74+0x1C rows); then +2 left, +1 up, +4 right,
 // +8 down for each passable, unblocked neighbour.
 struct S483D70Vis { char pad0[0x1c]; int** rows; };
-extern float g_61c584;  // 0.0f
+#include "globals.hpp"
 extern S483D70Vis* g_object_manager_66db74;
 
 MATCH_FUNC(0x483D70)

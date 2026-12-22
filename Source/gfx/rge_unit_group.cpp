@@ -21,8 +21,7 @@ extern float g_6611fc;                     // data file version
 // Layout notes (measured): the original's lea placement needs +0x10C..+0x12C
 // and +0x368/+0x36C as inline-ctor subobjects, and the +0x174 ctor nothrow
 // (no EH state 1 store before it).
-extern unsigned g_620978;
-extern unsigned g_621880;
+#include "globals.hpp"
 // 0x488310 — 3-int subobject initialiser (body in ui/free_ui.cpp).
 #include "ui/S488310.hpp"
 // 0x4A6930 — 0x34-byte order-list holder initialiser (body in
@@ -437,7 +436,6 @@ struct TUGA8_46DEF0 {
     void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
 };
 #include "ui/C_vt622368.hpp"   // folded: TUGPlayer46DEF0
-extern unsigned int g_620978;
 struct TUGGoal46DEF0 {
     float x, y, z;
     TUGGoal46DEF0(float a, float b, float c) { x = a; y = b; z = c; }
@@ -925,7 +923,6 @@ extern int g_66d4bc;
 // new order node pushed in front. Then steer one step towards the waypoint:
 // scan the line for blocking units (0x48BAF0) and turn the heading.
 extern unsigned int g_62187c;     // order category bit 0 (1)
-extern unsigned int g_621880;     // order category bit 1 (2)
 extern unsigned int g_621884;     // order category bit 2 (4)
 extern int g_64d4dc;              // use the short-range planner 0x4A7720
 extern int g_64d4e0;              // use the quadtree planner 0x483F00

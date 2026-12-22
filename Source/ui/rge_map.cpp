@@ -267,7 +267,6 @@ struct M6213CopyWorld {
     M6213CopyPlayer** players;  // +0x4C
     void Make(int i, float x, float y, M6213CopyObj* o) { players[i]->Make_5c(x, y, 0.0f, o->id, 2, o->angle); }
 };
-extern float g_61c584;   // 0.0f
 #define COPY_8EF8 field_9150
 #undef COPY_8EF8
 
@@ -328,8 +327,6 @@ typedef int (__cdecl* M6213Scan16)(void* f, char* fmt, short*, char*, char*, int
 // (at most 30 each). fclose runs even when fopen failed (original).
 typedef int (__cdecl* M6213Scan4)(void* f, char* fmt, short* a, short* b, short* c, short* d);
 
-extern int g_74079c;
-extern int g_772210;
 extern int g_77220c;
 
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).

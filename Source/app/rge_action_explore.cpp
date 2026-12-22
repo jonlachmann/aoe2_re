@@ -5,7 +5,7 @@
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
 extern char g_vt_61C800f;
 
-extern float g_61c584;
+#include "globals.hpp"
 
 
 MATCH_FUNC(0x4039B0)

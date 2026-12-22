@@ -52,7 +52,7 @@ struct T5812A0Type { char pad_00[0x1b1]; char f1b1; };
 #include "game/C_cluster_43EB70.hpp"
 extern T43EB70 g_665660;
 extern int g_6670ac_581340;
-extern unsigned int g_629d04_581340;
+#include "globals.hpp"
 
 // 0x5815E0 — respond to an attack on unit `id` by `target`: collect nearby
 // defenders (candidate list +0x118, then list +0xF8), estimate the fight with
@@ -533,13 +533,11 @@ public:
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
 #ifndef MATCHED_NATIVE
-extern unsigned int g_629d04;
 #endif
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"
 extern int g_6670ac;
-extern unsigned int g_629d04;
 
 #undef Own579AF0
 #undef Type579AF0
@@ -818,7 +816,7 @@ void TribeTacticalAIModule::Form_581340()
             g->f_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
-            { unsigned* p = &g->flags_1a0.bits; *p |= g_629d04_581340; }
+            { unsigned* p = &g->flags_1a0.bits; *p |= g_629d04; }
             for (int j = 0; j < cnt; j++) {
                 if (done >= n)
                     break;

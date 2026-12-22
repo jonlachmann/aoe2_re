@@ -69,7 +69,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 #include "gfx/C_cluster_465B10.hpp"
 #include "ui/C_cluster_489C60.hpp"
 #include "game/T5E2CF0Obj1E4.hpp"
-extern float g_61c584;            // 0.0f (rdata)
 extern int g_669158[];            // id scratch list for 0x43E7F0
 extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids

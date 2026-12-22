@@ -95,7 +95,6 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 extern int __cdecl sub_465270();
 extern int g_664514;
 extern int g_664518;
-extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -116,7 +115,6 @@ extern unsigned char g_6642f0;
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
-extern void* g_664580;
 extern void* g_664514_41C330;
 #endif
 
@@ -146,7 +144,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // 
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-extern TChatLog* g_664524_41EB60;   // 0x664524
 #endif
 
 #ifndef MATCHED_NATIVE

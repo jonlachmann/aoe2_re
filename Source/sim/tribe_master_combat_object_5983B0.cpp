@@ -53,9 +53,9 @@ public:
 extern float g_6611fc;
 
 // 0x598700 — slot +0x10, the scaled counterpart of 5985E0: multiply the
-// selected combat entry by v, add the 0.5 rounding constant g_61c588 and
+// selected combat entry by v, add the 0.5 rounding constant g_flt_0_5_61C588 and
 // truncate through __ftol; other ids forward to base slot 0x476090.
-extern float g_61c588;   // 0.5f
+#include "globals.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -238,7 +238,7 @@ void TRIBE_Master_Combat_Object::Mul_598700(float v, int id)
             for (int i = 3; i != 0; i--) {
                 if (*((char*)p + 2)) {
                     if (sel == -1 || *(short*)((char*)p - 2) == sel) {
-                        *p = (short)(*p * v + g_61c588);
+                        *p = (short)(*p * v + g_flt_0_5_61C588);
                     }
                 }
                 p = (short*)((char*)p + 6);
@@ -246,14 +246,14 @@ void TRIBE_Master_Combat_Object::Mul_598700(float v, int id)
         }
         return;
     case 101:
-        this->f17e = (short)(this->f17e * v + g_61c588);
+        this->f17e = (short)(this->f17e * v + g_flt_0_5_61C588);
         return;
     case 102:
         this->f194 *= v;
         return;
     case 107:
         *(unsigned char*)&this->f198 =
-            (unsigned char)(*(unsigned char*)&this->f198 * v + g_61c588);
+            (unsigned char)(*(unsigned char*)&this->f198 * v + g_flt_0_5_61C588);
         return;
     default:
         Mul_476090(v, id);

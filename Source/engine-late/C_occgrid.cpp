@@ -17,7 +17,7 @@ public:
 struct V5DD_Src;
 extern V5DD_Src** g_772274;       // 0x772274 object table by id
 
-extern int g_77224c[5];
+#include "globals.hpp"
 extern void* g_772260[5];
 extern OccGrid* g_occ_grid_772278;         // 0x772278 the live grid
 #include "engine-late/VisSpan.hpp"

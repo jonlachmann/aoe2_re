@@ -156,8 +156,7 @@ public:
                      int a10, int a11, int a12, int a13);
 };
 extern T596FC0List* g_7407b0_596FC0;
-extern int g_7407a8_596FC0;
-extern int g_7407a0_596FC0;
+#include "globals.hpp"
 
 // 0x597680 — make room for a building of this type at (x, y): every object
 // overlapping the footprint (tiles within 8; not self/skip, not dead, no
@@ -559,7 +558,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     if (f1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
         short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
         if (n > 1) {
-            int save = g_7407a0_596FC0;
+            int save = g_7407a0;
             for (short i = 0; i < n; i++) {
                 T596FC0Sprite* s = *(T596FC0Sprite**)((char*)this + 0x18);
                 T596FC0Part* p = s->Part(i);
@@ -568,11 +567,11 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
                 int dy = p->dy_a;
                 if (!dy)
                     continue;
-                g_7407a0_596FC0 = save + dy;
+                g_7407a0 = save + dy;
                 int y = dy + sy;
                 p->sprite_4->Draw_525D20(f, a6, p->dx_8 + sx, y, p->dx_8 + sx, y, pal, area, 10);
             }
-            g_7407a0_596FC0 = save;
+            g_7407a0 = save;
         }
     }
     if (outline) {
@@ -585,7 +584,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     map->ToScreen_482270(&x1, &y1, w, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x2, &y2, nw, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
-    g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8_596FC0);
+    g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8);
     }
 }
 

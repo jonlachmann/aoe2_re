@@ -164,7 +164,6 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -271,8 +270,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -612,7 +609,6 @@ public:
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-extern char g_662be0[];
 
 #include "ui/C_cluster_4BD5A0.hpp"
 

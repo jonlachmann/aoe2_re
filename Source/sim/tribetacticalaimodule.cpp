@@ -824,14 +824,12 @@ public:
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
 #ifndef MATCHED_NATIVE
-extern unsigned int g_629d04;
 #endif
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"
 extern T43EB70 g_665660;
 extern int g_6670ac;
-extern unsigned int g_629d04;
 
 #undef Own579AF0
 #undef Type579AF0
@@ -854,8 +852,6 @@ extern unsigned int g_629d04;
 
 extern float g_61c598;
 extern float g_61c5a8;
-extern float g_61c584;
-extern float g_61C584;
 
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -938,7 +934,6 @@ extern float g_621404;
 extern float g_621d4c;
 extern float g_621d48;
 
-extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
 

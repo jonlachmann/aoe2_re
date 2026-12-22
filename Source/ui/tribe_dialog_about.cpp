@@ -32,7 +32,6 @@ public:
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -240,8 +239,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -406,10 +403,10 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x244, 0x1f6,
                       ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
-    Text_4A4830(this, &back_824, g_662be0, 10, 10, 0x230, 0x1ae, 4, 0, 0, 0);
+    Text_4A4830(this, &back_824, g_str_empty_662BE0, 10, 10, 0x230, 0x1ae, 4, 0, 0, 0);
     back_824->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
                            colors_328[4], colors_328[5]);
-    Text_4A4830(this, &back_828, g_662be0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
+    Text_4A4830(this, &back_828, g_str_empty_662BE0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
     back_828->SetBackground_4BBAC0(1, 0);
     Label_4A4570(this, &title_800, 0x2419, 0x14, 0x14, 0x21c, 0x32, 4, 0, 0, 0);
     sprintf(line, GetString_4A2180(0x241a), g_game_6645c4->M_4218A0(g_64d4ac));

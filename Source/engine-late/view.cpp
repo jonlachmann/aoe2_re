@@ -343,7 +343,6 @@ struct ViewSurface {
     ViewSurfaceVt* vt;
 };
 
-extern int g_74079c;
 
 extern int g_77222c;
 extern int g_772228;
@@ -367,8 +366,6 @@ extern int g_772220;
 // shifted; the two +0x38 calls share one call in the original.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621110.hpp"
-extern int g_74079C;
-extern int g_7407A0;
 extern char g_65E3C5;
 extern char g_65E3C7;
 // WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
@@ -423,7 +420,6 @@ extern int g_65e3c8;
 struct ViewNb { int dx, dy, bit; };
 extern ViewNb g_65e4d8[8];
 extern int g_65e474[][5];
-extern int g_65e3c0;
 struct ViewHOff { int a, b; };
 extern ViewHOff g_65e3ec[];
 extern int g_772208;
@@ -560,11 +556,7 @@ extern "C" void __cdecl sub_61B1E0(int a1, int a2, int a3, int a4, int a5, int a
 #include "globals.hpp"
 #include "crt/win32_imports.hpp"
 extern int g_77220c;
-extern int g_772210;
 extern V5D_List* g_7407b0;
-extern int g_7407ac;
-extern int g_7407a8;
-extern int g_7407a4;
 extern int g_772248;
 extern int g_65e578;
 extern unsigned long g_77223c;
@@ -2579,27 +2571,27 @@ place:
         (S47A080Obj*)(g_game_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
-        g_74079C = 5;
+        g_74079c = 5;
     } else {
         unsigned f = (table_108->f10 >> 7) & 7;
         if (f < 4)
             f += 0x22;
         else
             f = 0x2a - f;
-        g_74079C = (f << 4) | 9;
+        g_74079c = (f << 4) | 9;
         if (res == 9 && g_game_6645c4->gameMode_1D8 == 7 && g_game_6645c4->field_1DC == 8) {
             unsigned f2 = (table_108->f10 >> 8) & 3;
             if (f2 < 4)
                 f2 += 0x33;
             else
                 f2 = 0x37 - f2;
-            g_74079C = (f2 << 4) | 9;
+            g_74079c = (f2 << 4) | 9;
         }
     }
     sx += (x - x1) / 2 + x1;
     sy += (y0 - fh) / 2 + fh;
     if (m->standing_graphic_18) {
-        g_7407A0 = sy;
+        g_7407a0 = sy;
         int fl = m->selection_effect_b4 & 1;
         char col = g_65E3C5;
         if (res)
@@ -2621,7 +2613,7 @@ place:
                                             fl, col);
         }
     }
-    g_74079C = 0;
+    g_74079c = 0;
 }
 #endif
 

@@ -8,7 +8,6 @@
 #include <math.h>
 
 extern float g_61c598;
-extern float g_61C584;
 extern float g_61c5a8;
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
@@ -596,7 +595,6 @@ public:
     VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 #include "sim/C_vt627428.hpp"   // folded: Vt627428G
 
-extern float g_61c588;  // 0.5f
 extern float g_61c950;
 extern float g_61d23c;  // distance threshold
 extern float g_623e70;
@@ -703,7 +701,6 @@ public:
 };
 
 extern float g_61cca0;
-extern float g_61c584;
 
 // 0x5350A0 — drop this unit on the nearest free tile around its container
 // (+0x20) or itself: grow a square ring tile by tile, skip tiles whose
@@ -1063,7 +1060,6 @@ extern RGE_Action_Object* g_object_74098c;
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
 // and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
@@ -1170,8 +1166,6 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-extern int g_6542c0;
-extern unsigned char g_6645d8;
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
@@ -1683,7 +1677,7 @@ bool RGE_Combat_Object::M_4354E0(RGE_Combat_Object* target, int a2, int a3, int 
 {
     if (!target)
         return false;
-    if (master_08->f138 > g_61C584) {
+    if (master_08->f138 > g_61c584) {
         V_330(a3, a4, a5, a2, 0, target);
         return true;
     }
@@ -1774,7 +1768,7 @@ float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4
 MATCH_FUNC(0x435810)
 unsigned char RGE_Combat_Object::M_435810()
 {
-    if (field_168 > g_61C584)
+    if (field_168 > g_61c584)
         return 0;
     else
         return 1;
@@ -1880,9 +1874,9 @@ MATCH_FUNC(0x435AD0)
 unsigned char RGE_Combat_Object::Update_435AD0()
 {
 #ifndef MATCHED_NATIVE
-    if (field_168 > g_61C584) {
+    if (field_168 > g_61c584) {
         field_168 -= owner_0c->world_8c->delta_sec_a8;
-        if (field_168 < g_61C584)
+        if (field_168 < g_61c584)
             field_168 = 0;
     }
     unsigned char r = M_4088C0();
@@ -2262,14 +2256,14 @@ float RGE_Combat_Object::Get_436B40()
 MATCH_FUNC(0x436B50)
 float RGE_Combat_Object::Sum_436B50()
 {
-    float r = g_61C584;
+    float r = g_61c584;
     T435AD0Type* t = master_08;
     S436B50Ent* e = t->ents_12c;
     int n;
     if (e && (n = t->count_128) > 0) {
         for (int i = 0; i < n; i++) {
             float v = (float)e[i].v;
-            if (v > g_61C584)
+            if (v > g_61c584)
                 r += v;
         }
     }

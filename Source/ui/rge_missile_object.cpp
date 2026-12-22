@@ -224,7 +224,6 @@ public:
 struct T621518Hit { char pad[8]; RGE_Missile_Object* obj; };
 extern T621518Hit* g_66e380[];
 extern int g_66e3f4;
-extern float g_61C584;
 void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
 

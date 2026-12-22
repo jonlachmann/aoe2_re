@@ -634,7 +634,6 @@ static inline int Usable_4EF220(T6251Ctl* c)
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-extern char g_662be0[];
 #endif
 
 // 0x4F0480 — run a main-menu sub-panel button (a1 = button index): set the
@@ -1835,7 +1834,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
             if (field_c25)
                 game_list_8e8->SetPicture_FC((int)fmt, 0);
             else
-                game_list_8e8->SetPicture_FC((int)g_662be0, 0);
+                game_list_8e8->SetPicture_FC((int)g_str_empty_662BE0, 0);
         }
         if (sel[0])
         {
@@ -1958,7 +1957,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         goto base;
     if (code == 4 && from == field_9b8)
     {
-        if (strcmp(CTL340(field_9b8)->M_4B32E0(), g_662be0) == 0)
+        if (strcmp(CTL340(field_9b8)->M_4B32E0(), g_str_empty_662BE0) == 0)
             CTL340(field_9b8)->SetText_4B3160("My Game");
         REG340->WriteString_4BDFB0(1, "Default Age Of Empires MP Gamename",
             CTL340(field_9b8)->M_4B32E0(), strlen(CTL340(field_9b8)->M_4B32E0()) + 1);
@@ -2435,7 +2434,7 @@ int TRIBE_Screen_Main_Menu::MultiplayerPanel_4EF780()
     for (i = 0; i < 9; i++)
     {
         g_comm_handler_664520->SetPlayerState_42D5B0(i, 0);
-        g_comm_handler_664520->SetName_42E360(i, g_662be0);
+        g_comm_handler_664520->SetName_42E360(i, g_str_empty_662BE0);
     }
     title_8fc->SetTextId_F8(0x251d);
     title_8fc->SetActive_14(1);

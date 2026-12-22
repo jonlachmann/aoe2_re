@@ -17,7 +17,6 @@
 class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_object_manager_66db74;
 extern float g_61d990;          // 0.0f
-extern float g_61c584;          // x87 scale threshold
 extern double g_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
@@ -519,7 +518,6 @@ class T5A01F0Out { public: void Add_4118E0(int kind, int amount); };
 // 0x6D when there is one), add the player's own objects (+0x40) and start
 // the plan (+0x3818 slot +0x30).
 extern "C" int __cdecl abs(int);
-extern char g_662be0[];
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 struct T5A02F0Obj {
@@ -901,11 +899,9 @@ public:
 };
 extern EJ_Info553* g_ej_741f60;
 extern EJ_Ctx553* g_ej_741f64;
-extern int g_ej_740af8;
 extern int g_ej_741f88;
 extern int g_ej_741f94;
 extern int g_ej_741f8c;
-extern int g_ej_741758[256];
 extern unsigned char g_ej_740e58[][256];
 
 int Fact_553F20(int player, int id, int op, int x);
@@ -1067,7 +1063,6 @@ extern int g_741f7c;
 
 // sub_5562A0 (VA 0x5562A0) - cdecl: whether global table 0x740B54[id]
 // equals the second arg, for id in [1,0x100].
-extern int g_740B54[];
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
@@ -1109,14 +1104,12 @@ extern int g_ej_629780;
 extern int g_ej_62977c;
 extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
-extern int g_ej_741b58[256];
 
 #ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
 
-extern int g_741b58[];
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;
@@ -1268,7 +1261,6 @@ public:
 extern int g_6642E0;
 extern int g_6642E4;
 extern int g_6642E8;
-extern int g_6642EC;
 
 class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
@@ -1318,7 +1310,6 @@ public:
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern int g_77224C[5];
 extern unsigned int g_61D804;
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
 extern S413Rec* g_772260[5];
@@ -1699,7 +1690,6 @@ public:
 #include "sim/C_cluster_48F830.hpp"
 #include "game/C_global_66451C.hpp"
 
-extern float g_61c588;            // 0.5f
 extern double g_6224c0;           // +0x4AB2C0 lower gate
 extern double g_61c948;           // +0x4AB2C0 second gate
 extern double g_6224b8;           // +0x4AB2C0/4AB660 stance gate
@@ -3540,7 +3530,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
         return;
     b_a0 = 3;
     f_04 = 1;
-    ai_1068 = new T5A02F0Ai(0, id_9c, name_98, this, g_662be0, g_662be0, g_662be0);
+    ai_1068 = new T5A02F0Ai(0, id_9c, name_98, this, g_str_empty_662BE0, g_str_empty_662BE0, g_str_empty_662BE0);
     g_game_6645c4->GetString_41C920(0x277b, buf, 0x100);
     Name_2C(buf, buf, buf, 0, g_game_6645c4->Get_5BAEA0());
     int x = -1;
@@ -3911,8 +3901,8 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
     if (view_1068) {
         g_game_6645c4->GetString_41C920(0x2775, noplan, 256);
         g_game_6645c4->GetString_41C920(0x277b, none, 256);
-        strcpy(tmp, g_662be0);
-        strcpy(sel, g_662be0);
+        strcpy(tmp, g_str_empty_662BE0);
+        strcpy(sel, g_str_empty_662BE0);
         if (plan) {
             if (strcmp(plan, none) == 0) {
                 ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
@@ -3927,8 +3917,8 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
         }
         view_1068->obj_1658.M_55F910();
         view_1068->obj_1658.M_55F940();
-        strcpy(path, g_662be0);
-        strcpy(rname, g_662be0);
+        strcpy(path, g_str_empty_662BE0);
+        strcpy(rname, g_str_empty_662BE0);
         if (*g_game_6645c4->M_5BB060(player_id - 1)) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_game_6645c4->M_5BB060(player_id - 1));
             char* dir = g_game_6645c4->progInfo_24->dir_156c;
@@ -3941,7 +3931,7 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
                 ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->aiNames_1398[player_id]);
                 ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, rname);
             }
-            if (strcmp(rname, g_662be0) != 0)
+            if (strcmp(rname, g_str_empty_662BE0) != 0)
                 view_1068->plan_3818.SetNames_56F350(rules, path, rname);
         } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
@@ -5425,7 +5415,7 @@ int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, u
             }
         }
     } else {
-        M_5A4A60(player, seq, 3, 0, g_662be0);
+        M_5A4A60(player, seq, 3, 0, g_str_empty_662BE0);
     }
     return 1;
 }

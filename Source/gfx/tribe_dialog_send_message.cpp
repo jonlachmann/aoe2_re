@@ -23,7 +23,6 @@ extern "C" void __cdecl sub_619860(int a1);
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-extern char g_662be0[];
 extern int g_66bda4;
 extern int g_66bda8;
 class B44D7E0_4B0F30 {
@@ -223,7 +222,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
         field_8f8 = rows * 30 + 0x60;
     else
         field_8f8 = rows * 30 + 0x50;
-    if (!Text_4A4830(this, (void**)&chat_8ac, g_662be0, 0x26, y, 0x1f4, field_8f8, 10, 0, 0, 0))
+    if (!Text_4A4830(this, (void**)&chat_8ac, g_str_empty_662BE0, 0x26, y, 0x1f4, field_8f8, 10, 0, 0, 0))
         return;
     if (!Scroll_4A55F0(&field_894, chat_8ac, 0x14))
         return;
@@ -234,7 +233,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     if (!Label_4A4570(this, &label_8a8, 0x2668, 0x1c, y, 0x63, 0x1e, 4, 1, 1, 0))
         return;
     y += 5;
-    if (!Edit_4A4CE0(this, &edit_8a4, g_662be0, 0x41, 0, 0x7f, y, 0x183, 0x17, 0xb, 1,
+    if (!Edit_4A4CE0(this, &edit_8a4, g_str_empty_662BE0, 0x41, 0, 0x7f, y, 0x183, 0x17, 0xb, 1,
                      g_66bda8, 1))
         return;
     edit_8a4->SetHelp_4A21B0(0x7850, -1);
@@ -390,7 +389,6 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 // the custom radio button. Then the rows go into the 0x664524 table.
 #include "ui/C_cluster_49F630.hpp"
 extern int g_66bda8;
-extern char g_662be0[];
 #include "ui/C_vt622368.hpp"   // folded: T44E450Player
 // WIP: 1504/1504 B, layout, calls and frame exact; two instructions differ
 // twice: the &buf argument of the chat-command call (game slot +0x5C, both
@@ -441,7 +439,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                                 chat_8ac->Scroll_4BBF20(7, 0, 1);
                             }
                         }
-                        edit_8a4->SetText_4B3160(g_662be0);
+                        edit_8a4->SetText_4B3160(g_str_empty_662BE0);
                         return 1;
                     }
                 }

@@ -23,7 +23,7 @@ TServiceProviderList* TServiceProviderList::EnumProviders_4378D0()
     int n = 100;
     do
     {
-        strcpy(e->name_0, g_662be0);
+        strcpy(e->name_0, g_str_empty_662BE0);
         e->guid_50 = 0;
         e->usable_5c = 0;
         e->field_58 = 0;

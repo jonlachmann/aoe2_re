@@ -43,7 +43,6 @@ public:
 // to the 51-slot ring at +0x54, post 0x400/(0x17D5|0x17D6) to the window at +0,
 // and echo the line to the on-screen chat object at +0x128 (0x58A810) unless
 // the sender is muted in +0x2C. A leading ';' marks a system line (prefix 0x2F4C).
-extern char g_662BE0[];
 typedef int (__cdecl* Sprintf3_422A80)(char* buf, const char* fmt, const char* a, const char* b, const char* c);
 typedef int (__cdecl* Sprintf2_422A80)(char* buf, const char* fmt, const char* a, const char* b);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
@@ -141,7 +140,7 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
         msg[strlen(text) - 1] = 0;
     } else {
         strcpy(msg, text);
-        strcpy(prefix, g_662BE0);
+        strcpy(prefix, g_str_empty_662BE0);
     }
     if (!msg)
         return 0;

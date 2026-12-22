@@ -36,7 +36,7 @@ static inline ProgInfo* Cfg62CEE8() { return g_game_6645c4->progInfo_24; }
 #endif
 
 #ifndef MATCHED_NATIVE
-extern int g_6542c0;
+#include "globals.hpp"
 
 #endif
 

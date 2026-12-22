@@ -7,6 +7,7 @@
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
 // the unit-group class itself lives in sim/C_vt629C38.cpp.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include <math.h>
@@ -513,7 +514,7 @@ static inline void AddU_57D850(T629C5CList& l, int v)
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
 #ifndef MATCHED_NATIVE
-extern unsigned int g_629d04;
+#include "globals.hpp"
 struct T57DE40List : T629C5CList {
     T57DE40List() { data = 0; count = 0; limit = 0; cap = 0; }
     ~T57DE40List() { if (data) free_5F90B0(data); }
@@ -549,7 +550,6 @@ static inline int CeilDiv_57E780(int a, const int& b)
 #include "game/C_cluster_43EB70.hpp"
 extern T43EB70 g_665660;
 extern int g_6670ac;
-extern unsigned int g_629d04;
 
 // Group deletion goes through the group's virtual deleting destructor (slot 0).
 class T57FCD0Del { public: virtual void Delete(int flags); };
@@ -655,7 +655,6 @@ static inline C_vt629C5C_Owner* PlayerF4_5806B0(TribeTacticalAIModule* t) { retu
 // helper (0x43F460, radius sn[230]) and fill one numbered group per split.
 #include "game/C_cluster_43EB70.hpp"
 extern int g_6670ac_581340;
-extern unsigned int g_629d04_581340;
 
 // 0x5815E0 — respond to an attack on unit `id` by `target`: collect nearby
 // defenders (candidate list +0x118, then list +0xF8), estimate the fight with
@@ -754,7 +753,6 @@ extern float g_629d88;    // 8.0f
 class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_object_manager_66db74;
 extern float g_61d990;          // 0.0f
-extern float g_61c584;          // x87 scale threshold
 extern double g_61c690;         // tech-tree output clamp threshold
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
@@ -843,7 +841,6 @@ public:
 // +0x48 < 3; the selection leader's slot +0xC8 result gets slot +0x30(this),
 // then command 0x58E330.
 
-extern char g_662be0[];
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 #include "ui/C_vt6213C0.hpp"   // folded: T5A02F0Map

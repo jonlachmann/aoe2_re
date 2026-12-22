@@ -11,8 +11,7 @@ class RGE_Game_World;
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 #include "engine-late/C_vt62D238.hpp"   // folded: W416D50
 #include "sim/C_vt627094.hpp"   // folded: U416D50
-
-extern int g_6642ec;                 // +0x6642ec
+#include "globals.hpp"   // g_6642ec
 
 class C_vt62A628 {
 public:

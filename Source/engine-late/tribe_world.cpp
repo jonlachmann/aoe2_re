@@ -328,7 +328,6 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "sim/T5BB.hpp"
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
-extern char g_662be0[];
 class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
@@ -2262,7 +2261,7 @@ groups_done:
 
     if ((!g_game_6645c4->Get9D4_421780() && g_game_6645c4->IsZero928_421770()) || g_game_6645c4->Get_5BAF50()) {
         if (!g_game_6645c4->Get9D4_421780() && g_game_6645c4->IsZero928_421770())
-            ((S4CGetBulk*)obj_6c)->M_4CE380(g_662be0);
+            ((S4CGetBulk*)obj_6c)->M_4CE380(g_str_empty_662BE0);
         if (g_game_6645c4->Get_5BB150())
             g_game_6645c4->GetString_41C920(0x2676, text, 0x1000);
         else switch (g_game_6645c4->Get_5BAF50()) {
@@ -3077,7 +3076,7 @@ void TRIBE_World::SendZoneScore_5CD6B0()
     if (obj_6c)
         strcpy(rec.name_00, ((TZoneName*)obj_6c)->Name_4CE680());
     else
-        strcpy(rec.name_00, g_662be0);
+        strcpy(rec.name_00, g_str_empty_662BE0);
     rec.alive_21 = alive;
     rec.time_24 = world_time_10 / 1000;
     rec.b28 = g_game_6645c4->Get9AE_421800();

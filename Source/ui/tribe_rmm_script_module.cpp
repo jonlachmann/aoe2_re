@@ -71,7 +71,6 @@ extern int g_73fe44;                                       // RmsParser log hand
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_73fe44;
-extern char g_662be0[];
 
 #endif // MATCHED_NATIVE
 

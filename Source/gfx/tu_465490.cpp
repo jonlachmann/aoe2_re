@@ -153,7 +153,6 @@ extern float g_6611fc;                     // data file version
 #include "engine-late/C_vt62D238.hpp"
 int __cdecl sub_465770(void* unit, void* target);   // defined below
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
-extern unsigned g_620978;
 // Inline world accessor (the original evaluates the game pointer before the
 // GetObject argument).
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }

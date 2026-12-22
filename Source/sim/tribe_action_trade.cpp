@@ -344,7 +344,6 @@ public:
 #endif
 
 #ifndef MATCHED_NATIVE
-extern float g_61c584;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -375,7 +374,6 @@ static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_
 // 0x4053A0 / 0x4053F0 — the work-rate pickers called from the 0x4040D0
 // slot (ecx = this): the target record's alternate value while the unit
 // carries its resource, else the default (cf. TRIBE_Action_Off_Map_Trade 0x547EF0/0x547F20).
-extern float g_61c584;
 // Node at [this+0x30] used by the 0x4053A0/0x4053F0 guards.
 #include "sim/S589AF0.hpp"   // folded: T4053A0Node (native: the include above is guest-only)
 // Data at [this+0x08] used by the same guards.

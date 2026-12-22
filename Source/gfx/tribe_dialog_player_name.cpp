@@ -14,7 +14,7 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_edit.hpp"
 #include "ui/S4AGetBulk.hpp"
-extern char g_662be0[];
+#include "globals.hpp"
 class B44CBD0_4B0F30 {
 public:
     B44CBD0_4B0F30(char* name);   // 0x4B0F30
@@ -91,7 +91,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
     }
     if (!Label_4A4570(this, &label_810, 0xc354, 0x41, 0x46, 0x3c, 0x16, 0xb, 0, 0, 0))
         return;
-    if (!Edit_4A4CE0(this, &edit_820, g_662be0, 0xf, 0, 0x7d, 0x46, 0xa0, 0x16, 0xb, 1, 0, 1))
+    if (!Edit_4A4CE0(this, &edit_820, g_str_empty_662BE0, 0xf, 0, 0x7d, 0x46, 0xa0, 0x16, 0xb, 1, 0, 1))
         return;
     if (!Add_4A3D40(this, &ok_818, 0xfa1, 0, 0x23, 0x78, 0x90, 0x1e, 0, 0, 0))
         return;

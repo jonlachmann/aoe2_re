@@ -24,7 +24,6 @@ class TAIRuleEngine;
 extern TAIRuleEngine* g_ai_rule_engine_7409f0;   // the rule engine (app/C_cluster_40F0C0.hpp)
 #include "globals.hpp"
 extern char* g_7409E8;
-extern int g_740AF8;
 
 // AI rule globals as typed views (g_7409E4 = AI build/strategy object,
 // g_player_7409ec = the AI player, g_7409E8 = AI build list).
@@ -188,9 +187,7 @@ public:
     void SendAISettings_58E030(short player, int kind, int v);
 };
 
-extern int g_740b54[];
 
-extern int g_741b58[];
 
 // 0x54F200 — AI rule action: player vslot +0x28 (player id, v) for a valid
 // player id; ids -101..-205 expand through 0x54D2C0, 101..111 through the
@@ -219,7 +216,6 @@ public:
 
 // 0x54F3B0 / 0x54F3F0 — AI chat: "%d" of v / of a random a .. a+b-1, sent
 // from the empty name at 0x662BE0.
-extern char g_662be0[];
 
 // 0x54F4D0 — AI rule action: give `amount` of resource kind (0..3) to
 // player id through player vslot +0x14C (with the +0xB8 resource) when the
@@ -348,9 +344,9 @@ void __cdecl sub_54DF40(int id)
 {
 #ifndef MATCHED_NATIVE
     int t = id;
-    if (g_740AF8)
+    if (g_740af8)
         return;
-    g_740AF8 = 1;
+    g_740af8 = 1;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return;
     if (id < -397 && id > -400) {
@@ -375,9 +371,9 @@ void __cdecl sub_54E010(int id)
 {
 #ifndef MATCHED_NATIVE
     int t = id;
-    if (g_740AF8)
+    if (g_740af8)
         return;
-    g_740AF8 = 1;
+    g_740af8 = 1;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return;
     if (id < -397 && id > -400) {
@@ -1142,7 +1138,7 @@ void __cdecl sub_54F3B0(int v)
 {
 #ifndef MATCHED_NATIVE
     sprintf(g_7409F8, "%d", v);
-    g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_7409F8, -1, 0);
 #endif
 }
 
@@ -1151,7 +1147,7 @@ void __cdecl sub_54F3F0(int a, int b)
 {
 #ifndef MATCHED_NATIVE
     sprintf(g_7409F8, "%d", rand() % b + a);
-    g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_7409F8, -1, 0);
 #endif
 }
 
@@ -1346,6 +1342,6 @@ void __cdecl sub_54FCF0(char* ai)
     g_7409E8 = *(char**)(ai + 0x1068) + 0x104;
     g_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
     g_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;
-    g_740AF8 = 0;
+    g_740af8 = 0;
 #endif
 }

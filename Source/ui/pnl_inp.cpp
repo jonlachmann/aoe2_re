@@ -154,7 +154,6 @@ extern int g_73F35C;
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-extern char g_662be0[];
 
 #include "ui/C_cluster_4BD5A0.hpp"
 

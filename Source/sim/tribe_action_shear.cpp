@@ -121,7 +121,7 @@ public:
 // 0x54A430 — helper test then nested field at +0xc8.
 
 // 0x54A450 — helper test then nested field at +0x18.
-extern float g_61c584;
+#include "globals.hpp"
 // 0x54A3E0 — for a class-4 unit with a positive +0x44 amount: the world's
 // +0x44 table entry +0x1904 (type 0x250) or +0x1E98; else 0.
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

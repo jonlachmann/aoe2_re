@@ -219,7 +219,6 @@ public:
 
 // 0x479830 / 0x479910 — tech effect on a type attribute: add / multiply.
 // attr 0 hp, 1 +0x2C, 2 +0x30, 3 +0x34, 4 +0x38, 14 +0x84, 21 +0x78.
-extern float g_61c588;   // 0.5f
 
 // 0x479B10 — save the full base (type-10) record: the field order of the
 // loader 0x4781E0; graphic/sound pointers written as their ids (+0x72 / +0xC,
@@ -267,7 +266,6 @@ extern char g_vt_621028;
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
 extern float g_62117c;
-extern float g_61c584;
 
 #include "ui/C_vt620D6C.hpp"
 
@@ -367,7 +365,6 @@ public:
                      int a10, int a11, int a12, int a13);
 };
 extern T47AC40List* g_7407b0;
-extern int g_7407a8;
 
 // 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
 // array (stride 4, starting +2) when the +0x128 count is positive, keeping only
@@ -1168,13 +1165,13 @@ MATCH_FUNC(0x479910)
 void RGE_Master_Static_Object::Mul_479910(float v, unsigned char attr)
 {
     switch (attr) {
-    case 0: hit_points_2a = (short)(hit_points_2a * v + g_61c588); break;
+    case 0: hit_points_2a = (short)(hit_points_2a * v + g_flt_0_5_61C588); break;
     case 1: line_of_sight_2c *= v; break;
-    case 2: garrison_capacity_30 = (unsigned char)((unsigned char)garrison_capacity_30 * v + g_61c588); break;
+    case 2: garrison_capacity_30 = (unsigned char)((unsigned char)garrison_capacity_30 * v + g_flt_0_5_61C588); break;
     case 3: radius_x_34 *= v; break;
     case 4: radius_y_38 *= v; break;
-    case 14: resource_capacity_84 = (short)(resource_capacity_84 * v + g_61c588); break;
-    case 21: { float t = resource_amount_78[0]; t *= v; resource_amount_78[0] = (short)(t + g_61c588); } break;
+    case 14: resource_capacity_84 = (short)(resource_capacity_84 * v + g_flt_0_5_61C588); break;
+    case 21: { float t = resource_amount_78[0]; t *= v; resource_amount_78[0] = (short)(t + g_flt_0_5_61C588); } break;
     }
 }
 
@@ -1555,20 +1552,20 @@ char RGE_Master_Moving_Object::Snap_47A930(float* px, float* py, S47A930Arg* arg
         if (radius_x_34 - (short)radius_x_34 == g_61c584) {
             short r2 = (short)*px;
             float v = (float)r2;
-            if (*px - v > g_61c588)
+            if (*px - v > g_flt_0_5_61C588)
                 v += g_61c598;
             *px = v;
         } else {
-            *px = (float)((short)*px) + g_61c588;
+            *px = (float)((short)*px) + g_flt_0_5_61C588;
         }
         if (radius_y_38 - (short)radius_y_38 == g_61c584) {
             short r2 = (short)*py;
             float v = (float)r2;
-            if (*py - v > g_61c588)
+            if (*py - v > g_flt_0_5_61C588)
                 v += g_61c598;
             *py = v;
         } else {
-            *py = (float)((short)*py) + g_61c588;
+            *py = (float)((short)*py) + g_flt_0_5_61C588;
         }
     }
     return 1;

@@ -4,7 +4,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
-extern float g_6289F8;
+#include "globals.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -84,7 +84,6 @@ C_vt628998_544DB0::~C_vt628998_544DB0()
 // 0x544E20 — vtable +0x1C: when a, pay the cost (player attribute 1) and go
 // to code 6, or code 0xD when it cannot be paid.
 #include "sim/TActionView.hpp"
-extern float g_6289f8;
 MATCH_FUNC(0x544E20)
 void TRIBE_Action_Housing::Activate_544E20(char a)
 {
@@ -170,7 +169,7 @@ int TRIBE_Action_Housing::Stop_544FD0()
     SetState_4015F0(1);
     C544FD0* c = ((C544FD0*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
     float t = c->field_4;
-    t += g_6289F8;
+    t += g_6289f8;
     c->field_4 = t;
     return 1;
 }

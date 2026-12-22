@@ -43,11 +43,6 @@ public:
     void Add_5DC6D0(void* data, TShpRow51E* row, int a3, int x, int y, int flags, int color,
                   int a8, int a9, int a10, void* shape, int frame);
 };
-extern int g_7407AC;
-extern int g_7407A4;
-extern int g_7407A8;
-extern int g_7407A0;
-extern int g_74079C;
 extern TDrawSys51E* g_7407B0;
 
 // 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:

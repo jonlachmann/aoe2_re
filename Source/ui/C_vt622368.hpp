@@ -184,7 +184,7 @@ struct S622368Obj {
     short s14;                    // +0x14
     short s16;                    // +0x16, class (0..99)
     char pad_18[0x2c - 0x18];
-    float r_2C;                   // +0x2C radius scaled by g_61c588 in 4AE030
+    float r_2C;                   // +0x2C radius scaled by g_flt_0_5_61C588 in 4AE030
     char pad_30[0x5a - 0x30];
     unsigned char b5a;            // +0x5A
     char pad_5b[0x95 - 0x5b];

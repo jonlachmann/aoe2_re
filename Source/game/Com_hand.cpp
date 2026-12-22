@@ -756,7 +756,6 @@ extern char g_664EE0[];
 // hoists the `lea &tag` above the branch); the ternary argument had moved `now`
 // to esi and the lea after the test.
 extern char g_6646e0[7][0x100];
-extern char g_662be0[];
 typedef int (__cdecl *Sprintf1_42D6C0)(char* buf, const char* fmt, int a);
 typedef int (__cdecl *Sprintf2_42D6C0)(char* buf, const char* fmt, int a, int b);
 typedef int (__cdecl *Sprintf2s_42D6C0)(char* buf, const char* fmt, char* a, int b);
@@ -1389,7 +1388,6 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 #include "gfx/C_cluster_465B10.hpp"
 #include "ui/C_cluster_489C60.hpp"
 #include "game/T5E2CF0Obj1E4.hpp"
-extern float g_61c584;            // 0.0f (rdata)
 extern int g_669158[];            // id scratch list for 0x43E7F0
 extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids
@@ -5446,7 +5444,7 @@ char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
     }
     for (int i = 0; i < 7; i++)
         strcpy(g_6646e0[i], " ");
-    strcpy(tag, g_662be0);
+    strcpy(tag, g_str_empty_662BE0);
     if (isHost_1c)
         strcpy(tag, "Host");
     else
@@ -6806,7 +6804,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _write of buf - tgthandle %d", out);
         saveChecksum_20f8 = 0;
         unlink_5FCC68(dst);
-        g_chat_log_664524->AddLine_422A80(g_662be0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
+        g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
         return;
     }
     g_registry_66451C->WriteString_4BDFB0(0, "ReceivingFile", "*", 2);

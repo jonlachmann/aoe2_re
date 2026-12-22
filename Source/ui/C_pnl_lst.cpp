@@ -89,7 +89,7 @@ public:
                      void* a13, int a14, int a15);
     char pad_04[0x1c8 - 4];
 };
-extern char g_662be0[];
+#include "globals.hpp"
 
 class Td4b1310 {
 public:
@@ -467,8 +467,8 @@ int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6,
     scrollbar_104 = (TScrollBarPanel*)scb;
     if (scb == 0)
         return 0;
-    if (!scb->Setup_4B88B0(render_area_20, this, 0, 0, scroll_w_128, list_h_124, g_662be0,
-                           g_662be0, g_662be0, g_662be0, field_12c, field_130,
+    if (!scb->Setup_4B88B0(render_area_20, this, 0, 0, scroll_w_128, list_h_124, g_str_empty_662BE0,
+                           g_str_empty_662BE0, g_str_empty_662BE0, g_str_empty_662BE0, field_12c, field_130,
                            list_100, (short)a22, 0))
         return 0;
     ((T4B1390Lst*)list_100)->SetScrollbar_4BA530(scrollbar_104, 0);

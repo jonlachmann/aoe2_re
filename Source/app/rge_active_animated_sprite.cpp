@@ -7,7 +7,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt61DE70.hpp"
 
-extern int g_74079c;
 
 // 0x41B020 — constructor: base 0x41AC60 without the shadow, then pick the
 // frame rate and (for random-start graphics) a random first frame.

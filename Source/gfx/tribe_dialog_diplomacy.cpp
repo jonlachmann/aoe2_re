@@ -148,8 +148,6 @@ public:
 // 100 (or what is left after the fee) to that player's queue.
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_cluster_49F630.hpp"
-extern int g_6542c0;
-extern char g_662BE0[];
 #endif
 
 // ---- from Source/gfx/C_vt61F268.cpp
@@ -604,13 +602,13 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
             time_9b0 = 0;
             for (i = 0; i < 8; i++) {
                 if (buttons_8b0[i])
-                    buttons_8b0[i]->SetText_4AF510(0, g_662BE0);
+                    buttons_8b0[i]->SetText_4AF510(0, g_str_empty_662BE0);
                 if (buttons_8f0[i])
-                    buttons_8f0[i]->SetText_4AF510(0, g_662BE0);
+                    buttons_8f0[i]->SetText_4AF510(0, g_str_empty_662BE0);
                 if (buttons_8d0[i])
-                    buttons_8d0[i]->SetText_4AF510(0, g_662BE0);
+                    buttons_8d0[i]->SetText_4AF510(0, g_str_empty_662BE0);
                 if (buttons_910[i])
-                    buttons_910[i]->SetText_4AF510(0, g_662BE0);
+                    buttons_910[i]->SetText_4AF510(0, g_str_empty_662BE0);
                 arr_9cc[i] = 0;
                 arr_9ec[i] = 0;
                 arr_a0c[i] = 0;

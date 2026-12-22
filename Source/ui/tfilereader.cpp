@@ -5,7 +5,7 @@
 #include "matched_mem.h"
 #include "C_cluster_4BEC90.hpp"
 
-extern char g_662be0[];
+#include "globals.hpp"
 extern int __cdecl sub_5FDCD4(char* path, int flags);           // _open
 
 // 0x4BEC90 — ctor: reset, then copy the path.
@@ -30,7 +30,7 @@ void TFileReader::CloseIfOpen_4BECB0()
 MATCH_FUNC(0x4BECC0)
 void TFileReader::Reset_4BECC0()
 {
-    SetPath_4BECF0(g_662be0);
+    SetPath_4BECF0(g_str_empty_662BE0);
     fd_108 = -1;
     open_105 = 0;
     size_10c = 0;

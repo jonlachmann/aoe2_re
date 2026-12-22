@@ -409,7 +409,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // this TU, whose original also calls GetKeyState). Immediate flags +0xb and
 // +0xb080706 are junk decoded from the switch jump table after 0xbb8.
 #ifndef MATCHED_NATIVE
-extern int g_6542c0;
 #endif
 
 // 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
@@ -419,7 +418,6 @@ extern int g_6542c0;
 // with `shift`, move the player view to the picked point and drop marker
 // 0xB92; screen 0x15 resets the box; else clear the markers / selection.
 #ifndef MATCHED_NATIVE
-extern int g_6542c0;
 #endif
 
 // 0x5E1070 — slot 71 (+0x11C): click at (x, y) on the map. Picks the map
@@ -552,7 +550,6 @@ public:
 };
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
-extern int g_6542c0;
 extern int g_65e578;              // last clicked object id
 extern int g_772240;              // last click x
 extern int g_772244;              // last click y
@@ -581,7 +578,6 @@ struct E5E1Tasks {
 // unless the pick hit the 0x32 class; a successful command drops marker
 // 0xB91 there. Then game slot 4. (Only with 0x6542C0 and a mouse position.)
 #ifndef MATCHED_NATIVE
-extern int g_6542c0;
 
 // 0x5E25F0 — tooltip: an object picked in mode 0x29 (class 0x34) gives its
 // kind's name string (copied to *text) and value; otherwise the base 0x4A21D0.

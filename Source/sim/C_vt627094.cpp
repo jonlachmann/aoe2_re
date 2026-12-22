@@ -21,8 +21,6 @@ public:
 };
 extern T49B660* g_object_manager_66db74;
 
-extern int g_7407a8;
-extern int g_7407a0;
 extern char g_772214;
 extern char g_772215;
 extern int g_772218;
@@ -64,9 +62,7 @@ public:
 class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
 class T627094Del { public: virtual ~T627094Del(); };
-extern float g_61c584;
 extern float g_61c598;              // 1.0f
-extern float g_61c588;              // 0.5f
 
 // 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
 // 0x52AA10 teardown, return carried attributes, delete the sprite, detach
@@ -111,7 +107,6 @@ struct T5276E0Ext {
 // 0x527AE0 — draw the object's shadow/outline when enabled (0x7407AC) and
 // not on game screen 1: game modes 0/1 go to two empty (linker-folded
 // 0x409CB0) hooks, 2/3 to 0x527B60.
-extern int g_7407ac;
 class S527AE0Hooks {
 public:
     void Hook0_409CB0(int area, short x, short y);

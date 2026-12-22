@@ -309,9 +309,7 @@ class T62AAE0XView { public: void AddPing_5C3260(T62AAE0XObj* o, int a); };
 #include "game/C_global_66451C.hpp"
 #include "ui/C_vt622368.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld
-extern int g_6645b4;
 extern int g_62aadc;
-extern char g_662be0[];
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 #endif
@@ -324,7 +322,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 // 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
 // The two fee products take their operand order from inline accessors:
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
-extern float g_61c584;
 extern double g_61c690;
 
 #endif

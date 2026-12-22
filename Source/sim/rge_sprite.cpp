@@ -357,7 +357,7 @@ bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
 void __cdecl sub_619860(int color);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_7407a4;
+#include "globals.hpp"
 struct S7407B0 { char pad_00[0x78]; short* field_78; };
 extern S7407B0* g_7407b0;
 #endif

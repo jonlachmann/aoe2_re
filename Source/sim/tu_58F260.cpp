@@ -40,7 +40,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
 extern TGlobal66DB74* g_object_manager_66db74;
 extern float g_61d990;          // 0.0f
-extern float g_61c584;          // x87 scale threshold
+#include "globals.hpp"
 extern double g_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
@@ -157,7 +157,6 @@ static inline int Hurt59F2A0(TB5Obj* t) { return (float)t->proto_08->hp_2a > t->
 // 0x6D when there is one), add the player's own objects (+0x40) and start
 // the plan (+0x3818 slot +0x30).
 extern "C" int __cdecl abs(int);
-extern char g_662be0[];
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 #include "ui/C_vt6213C0.hpp"   // folded: T5A02F0Map

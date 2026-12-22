@@ -336,7 +336,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // this TU, whose original also calls GetKeyState). Immediate flags +0xb and
 // +0xb080706 are junk decoded from the switch jump table after 0xbb8.
 #ifndef MATCHED_NATIVE
-extern int g_6542c0;
 #endif
 
 // 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
@@ -630,7 +629,6 @@ struct ViewSurface {
     ViewSurfaceVt* vt;
 };
 
-extern int g_74079c;
 
 extern int g_77222c;
 extern int g_772228;
@@ -654,8 +652,6 @@ extern int g_772220;
 // shifted; the two +0x38 calls share one call in the original.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621110.hpp"
-extern int g_74079C;
-extern int g_7407A0;
 extern char g_65E3C5;
 extern char g_65E3C7;
 // WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
@@ -699,7 +695,6 @@ extern int g_65e3c8;
 struct ViewNb { int dx, dy, bit; };
 extern ViewNb g_65e4d8[8];
 extern int g_65e474[][5];
-extern int g_65e3c0;
 struct ViewHOff { int a, b; };
 extern ViewHOff g_65e3ec[];
 extern int g_772208;

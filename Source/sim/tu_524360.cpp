@@ -242,7 +242,7 @@ int __stdcall sub_5247E0(int a1, int a2)
 // 0x524810 — draw an owner chain of entries at (x, y): the frame comes from
 // the elapsed (world or real) time over the frame period, wrapped when looping.
 void __cdecl sub_619860(int color);
-extern int g_7407a0;
+#include "globals.hpp"
 MATCH_FUNC(0x524810)
 void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, unsigned char vis)
 {

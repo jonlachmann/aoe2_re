@@ -41,7 +41,6 @@ void __cdecl sub_4A7710()
 // stamps the world time into the path, sets the ignore list for the terrain
 // mask of `weights` and returns Find_496480's verdict. Points use +0/+8 as
 // the planar pair. Matched once the world came through an inline accessor.
-extern float g_61c584;
 #include "sim/C_vt627094.hpp"   // folded: PUnit_4A7720
 #include "ui/C_vt6213C0.hpp"   // folded: PMap_4A7720
 struct PQuads_4A8010;

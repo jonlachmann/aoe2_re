@@ -397,7 +397,6 @@ public:
 #ifndef MATCHED_NATIVE
 extern int g_65d3e4;
 extern char g_75fc60[];
-extern char g_662be0[];
 // WIP (first 0x412 bytes match): SP5 cross-jumps the "second GetKeyNameText
 // failed" slot08 arm into the id >= 0 arm's identical copy (jumps.sh: L2963 ->
 // kept L2974, n=10), the original keeps all three slot08 sprintf arms apart.
@@ -3709,7 +3708,7 @@ int TRIBE_Game::StartGame_5B7BC0(int a1)
         Hook_421E60();
     g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
     g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
-    M_5B4420(g_662be0, name, id, Get9AA_4217C0());
+    M_5B4420(g_str_empty_662BE0, name, id, Get9AA_4217C0());
     if (world_41C == 0) {
         if (g_664544 == 0 || g_75ff34 != 0)
             M_5B44D0(0x44d, name, id, Get9AA_4217C0());
@@ -3743,7 +3742,7 @@ int TRIBE_Game::LoadGame_5B7D90(char* name)
     char buf[260];
     int i;
     int ok;
-    M_5B4420(g_662be0, 0, -1, 0);
+    M_5B4420(g_str_empty_662BE0, 0, -1, 0);
     g_75ff38 = 0;
     field_1C54 = 0;
     T5B7D90Panel* prev = (T5B7D90Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
@@ -4426,7 +4425,7 @@ int TRIBE_Game::QuickSave_5B9240()
         g_664530 = old;
         time_5FD3A5(&t);
         localtime_5FD245(&t);
-        ((FnSpr5B9240_2)sub_5FCE14)(who, g_662be0);
+        ((FnSpr5B9240_2)sub_5FCE14)(who, g_str_empty_662BE0);
         GetDateFormatA(0x400, 0, 0, "dd'-'MMM'-'yyyy", date, 0x100);
         GetTimeFormatA(0x400, 0, 0, "HH'`'mm'`'ss", clock, 0x100);
         ((FnSpr5B9240_4)sub_5FCE14)(stamp, "%s %s", date, clock);
@@ -4882,7 +4881,7 @@ void TRIBE_Game::ApplyOptions_5BA5C0()
     if (id)
         M_5BAEE0(GetStringStatic_020(id));
     else
-        M_5BAEE0(g_662be0);
+        M_5BAEE0(g_str_empty_662BE0);
     SetInt_5BAD60(p->f08);
     Set_5BAF70(p->f14, (short)p->f18);
     SetByte_5BB180(p->b5f);
@@ -4939,7 +4938,7 @@ void TRIBE_Game::ApplyOptions_5BA5C0()
                 return;
             }
         }
-        M_421A80(g_662be0);
+        M_421A80(g_str_empty_662BE0);
     }
 }
 #endif
@@ -5478,7 +5477,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 }
             }
             else if ((v6 == 4 || v6 == 6 || v6 == 5)
-                     && g_6645B4 == 0)
+                     && g_6645b4 == 0)
             {
                 if (g_75ff35 != 0)
                 {
@@ -5766,7 +5765,7 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
         s.field_0f = 0;
         s.field_10 = 0;
         s.field_11 = 0;
-        strcpy(s.name_12, g_662be0);
+        strcpy(s.name_12, g_str_empty_662BE0);
         s.field_126 = 0;
         memset(s.flags_116, 1, sizeof(s.flags_116));
         s.field_127 = 2;
@@ -6574,33 +6573,33 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
                     break;
                 }
                 if (GetKeyNameTextA((scan << 16) | ext, name, 0x80))
-                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                               shift ? shift_s : g_662be0, name);
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                               shift ? shift_s : g_str_empty_662BE0, name);
                 else if (GetKeyNameTextA(scan << 16, name, 0x80))
-                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                               shift ? shift_s : g_662be0, name);
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                               shift ? shift_s : g_str_empty_662BE0, name);
                 else
-                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                               shift ? shift_s : g_662be0, GetStringStatic_020(id));
+                    sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                               shift ? shift_s : g_str_empty_662BE0, GetStringStatic_020(id));
                 return g_75fc60;
             }
             if (key == 0x6f)
-                sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                           shift ? shift_s : g_662be0, GetStringStatic_020(id));
+                sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                           shift ? shift_s : g_str_empty_662BE0, GetStringStatic_020(id));
             return g_75fc60;
         }
     }
     if (id >= 0) {
-        char* c = alt ? alt_s : g_662be0;
-        sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, c,
-                   shift ? shift_s : g_662be0, GetStringStatic_020(id));
+        char* c = alt ? alt_s : g_str_empty_662BE0;
+        sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_str_empty_662BE0, c,
+                   shift ? shift_s : g_str_empty_662BE0, GetStringStatic_020(id));
     }
     else if (key >= '0' && key <= '9')
-        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                   shift ? shift_s : g_662be0, (char)key);
+        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                   shift ? shift_s : g_str_empty_662BE0, (char)key);
     else if (key >= 'A' && key <= 'Z')
-        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
-                   shift ? shift_s : g_662be0, (char)key);
+        sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_str_empty_662BE0, alt ? alt_s : g_str_empty_662BE0,
+                   shift ? shift_s : g_str_empty_662BE0, (char)key);
     return g_75fc60;
 }
 #endif

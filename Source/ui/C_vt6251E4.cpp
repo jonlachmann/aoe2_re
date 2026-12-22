@@ -198,7 +198,6 @@ static inline int Usable_4EF220(T6251Ctl* c)
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-extern char g_662be0[];
 #endif
 
 // 0x4F0480 — run a main-menu sub-panel button (a1 = button index): set the

@@ -64,7 +64,7 @@ TCampaignProgress::TCampaignProgress(int fd, int a2, int a3)
 
 // 0x462E00 — fresh record for scenario table t (or an empty one when t is
 // 0): name from the table, every scenario flag clear except the first (2).
-extern char g_662be0[];
+#include "globals.hpp"
 MATCH_FUNC(0x462E00)
 TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
 {
@@ -88,7 +88,7 @@ TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
         return this;
     }
     campaign_110 = 0;
-    strcpy(name_00, g_662be0);
+    strcpy(name_00, g_str_empty_662BE0);
     selected_100 = 0;
     unlocked_10c = 0;
     scenario_count_104 = 0;

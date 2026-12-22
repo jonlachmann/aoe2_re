@@ -801,9 +801,7 @@ void TRIBE_Command::Do104_58BA00(T62AAE0XIds* c)
 #include "game/C_global_66451C.hpp"
 #include "ui/C_vt622368.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld
-extern int g_6645b4;
 extern int g_62aadc;
-extern char g_662be0[];
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 class T58BA90Screen {
 public:
@@ -861,7 +859,7 @@ void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
         break;
     case 8: {
         g_6645b4 = 1;
-        new T58BA90Screen("Temp Screen", g_662be0, 0, -1, 0);
+        new T58BA90Screen("Temp Screen", g_str_empty_662BE0, 0, -1, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Temp Screen", 0);
         g_game_6645c4->UnregisterPanels_5B1560(1);
         char buf[260];
@@ -960,7 +958,6 @@ void TRIBE_Command::Do107_58BEA0(unsigned char* c)
 // 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
 // The two fee products take their operand order from inline accessors:
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
-extern float g_61c584;
 extern double g_61c690;
 struct T58BF30Cmd {               // command 108 (0x6C): tribute
     char kind;                    // +0x00

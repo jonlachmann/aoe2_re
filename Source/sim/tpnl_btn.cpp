@@ -54,7 +54,7 @@ struct S5A6030Player {
     C_tpnl_btn_shape* field_158;
 };
 
-extern int g_74079c;
+#include "globals.hpp"
 // GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
 extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);

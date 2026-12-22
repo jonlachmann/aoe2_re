@@ -513,7 +513,7 @@ static inline void Init4FE070(T4FF020Settings* s)
     s->civs_set_0f = 0;
     s->game_type_10 = 0;
     s->game_type_set_11 = 0;
-    strcpy(s->name_12, g_662be0);
+    strcpy(s->name_12, g_str_empty_662BE0);
     s->map_types_set_126 = 0;
     memset(s->map_types_116, 1, sizeof(s->map_types_116));
     s->map_size_127 = 2;
@@ -562,7 +562,7 @@ static inline int Get4FE070(T4FF020Settings* s)
     return src->GetSettings_434530(s);
 }
 
-#include "globals.hpp"               // g_662be0
+#include "globals.hpp"               // g_str_empty_662BE0
 #include <string.h>
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
@@ -670,7 +670,6 @@ public:
     C_vt6256F8_4F3460(char* game);
     void Load_4F3560(char* game);
 };
-extern char g_662be0[];
 
 // 0x4F3560 — load saved game `game` into the +0xDDC header, take over our
 // name, player number and checksum, copy our civ/colour/team into the
@@ -760,7 +759,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
-    Make_4A4830(this, &field_7f8, g_662be0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
+    Make_4A4830(this, &field_7f8, g_str_empty_662BE0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_7f8);
     SetInt_4A6500(field_7f8);
     if (g_game_6645c4->Get9AA_4217C0()) {
@@ -868,11 +867,11 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9e0[i]->M_4B1AE0(field_350);
         field_9e0[i]->M_4B1B40(0);
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_9e0[i], 0x75fb, -1);
-        if (!M_4A3DE0(this, &field_960[i], g_662be0, 0, 0x16f, y, 0x1e, 0x18, 0xb, 0, 1))
+        if (!M_4A3DE0(this, &field_960[i], g_str_empty_662BE0, 0, 0x16f, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_960[i], 0x7604, -1);
         { T4920Btn* p = field_960[i]; p->field_2d0 = 1; }
-        if (!M_4A4830(this, &field_900[i], g_662be0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
+        if (!M_4A4830(this, &field_900[i], g_str_empty_662BE0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         field_900[i]->SetAlign_4BB9E0(0, 0);
         field_900[i]->slot_05(0);
@@ -889,31 +888,31 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             field_980[i]->SetText_4AF510_4AF510(k, num);
             field_980[i]->SetNotifyIds_4AF4B0(k, k + 1, 0);
         }
-        if (!M_4A4830(this, &field_920[i], g_662be0, 0x1c4, y, 0x28, 0x18, 0xb, 1, 1, 0))
+        if (!M_4A4830(this, &field_920[i], g_str_empty_662BE0, 0x1c4, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         field_920[i]->SetAlign_4BB9E0(0, 0);
-        if (!M_4A4830(this, &field_840[i], g_662be0, 0x35, y, 0x8b, 0x18, 0xb, 0, 0, 0))
+        if (!M_4A4830(this, &field_840[i], g_str_empty_662BE0, 0x35, y, 0x8b, 0x18, 0xb, 0, 0, 0))
             return;
         field_840[i]->SetAlign_4BB9E0(0, 1);
         if (g_game_6645c4->Get9AA_4217C0())
             ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
-        if (!M_4A4830(this, &field_860[i], g_662be0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
+        if (!M_4A4830(this, &field_860[i], g_str_empty_662BE0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
             return;
         ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_860[i]);
-        if (!M_4A4830(this, &field_880[i], g_662be0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
+        if (!M_4A4830(this, &field_880[i], g_str_empty_662BE0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
             return;
         field_880[i]->SetAlign_4BB9E0(0, 1);
-        if (!M_4A4830(this, &field_8a0[i], g_662be0, 0x172, y, 0x28, 0x18, 0xb, 0, 0, 0))
+        if (!M_4A4830(this, &field_8a0[i], g_str_empty_662BE0, 0x172, y, 0x28, 0x18, 0xb, 0, 0, 0))
             return;
         field_8a0[i]->SetAlign_4BB9E0(0, 1);
         if (!M_4A4570(this, &field_8c0[i], 0x25df, 0x194, y, 0x14, 0x18, 6, 0, 0, 0))
             return;
         field_8c0[i]->SetAlign_4BB9E0(0, 1);
-        if (!M_4A4830(this, &field_8e0[i], g_662be0, 0x1a6, y, 0x1d, 0x18, 6, 0, 0, 0))
+        if (!M_4A4830(this, &field_8e0[i], g_str_empty_662BE0, 0x1a6, y, 0x1d, 0x18, 6, 0, 0, 0))
             return;
         field_8e0[i]->SetAlign_4BB9E0(0, 1);
         field_8c0[i]->slot_05(0);
-        field_860[i]->slot_63(g_662be0, 0);
+        field_860[i]->slot_63(g_str_empty_662BE0, 0);
         field_860[i]->slot_05(1);
     }
 
@@ -930,20 +929,20 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a10, 0x75fc, -1);
     }
-    if (!M_4A4830(this, &field_a14, g_662be0, 0x20d, 0x54, 0xdc, 0x44, 0xb, 0, 0, 1))
+    if (!M_4A4830(this, &field_a14, g_str_empty_662BE0, 0x20d, 0x54, 0xdc, 0x44, 0xb, 0, 0, 1))
         return;
     for (i = 0; i < 20; i++) {
-        if (!M_4A4830(this, &field_a1c[i], g_662be0, 0x20d, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
+        if (!M_4A4830(this, &field_a1c[i], g_str_empty_662BE0, 0x20d, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
             return;
     }
     if (g_game_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &field_a04, 0x25d7, 0x23, 0x11b, 0x64, 0x14, 4, 0, 1, 0))
             return;
-        if (!M_4A4830(this, &field_a08, g_662be0, 0x23, 0x12f, 0x1c4, 0x88, 0xa, 0, 0, 0))
+        if (!M_4A4830(this, &field_a08, g_str_empty_662BE0, 0x23, 0x12f, 0x1c4, 0x88, 0xa, 0, 0, 0))
             return;
         if (!((TEasy_Panel*)this)->M_4A55F0(&field_a0c, field_a08, 0x14))
             return;
-        if (!M_4A4CE0(this, &field_a00, g_662be0, 0xf7, 0, 0x23, 0x1bd, 0x1c4, 0x17, 0xa, 1, 0, 1))
+        if (!M_4A4CE0(this, &field_a00, g_str_empty_662BE0, 0xf7, 0, 0x23, 0x1bd, 0x1c4, 0x17, 0xa, 1, 0, 1))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a00, 0x75fe, -1);
         field_a08->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
@@ -1153,7 +1152,7 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
         g_game_6645c4->Set9D4_421AB0(0);
         g_game_6645c4->Set9D8_421AC0(0);
         g_game_6645c4->Set928_421A60(0);
-        g_game_6645c4->M_421A80(g_662be0);
+        g_game_6645c4->M_421A80(g_str_empty_662BE0);
         g_game_6645c4->playerProfile_1C->Apply_465140();
         g_game_6645c4->SetInt_5BAF20(1);
         g_game_6645c4->SetInt_5BAF40(1);
@@ -1399,7 +1398,7 @@ int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
                     } else {
                         latency_time_d68[i] = 0;
                         buf[0] = 0;
-                        latency_860[i]->SetText_fc(g_662be0, 0);
+                        latency_860[i]->SetText_fc(g_str_empty_662BE0, 0);
                         latency_860[i]->SetVisible_14(0);
                     }
                     if ((unsigned int)lat <= 400)
@@ -1706,7 +1705,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             } else {
                 g_comm_handler_664520->ChatToAll_42A6A0(((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             }
-            ((TEditPanel*)chat_input_a00)->SetText_4B3160(g_662be0);
+            ((TEditPanel*)chat_input_a00)->SetText_4B3160(g_str_empty_662BE0);
             return 1;
         }
         if (who == game_type_aec && code == 0) {
@@ -3894,7 +3893,7 @@ void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
     g_game_6645c4->SetInt_5BB1C0(0);
     g_game_6645c4->SetByte_5BB1D0(0);
     g_game_6645c4->SetByte_5BB200(0x4b);
-    g_game_6645c4->M_5BAEE0(g_662be0);
+    g_game_6645c4->M_5BAEE0(g_str_empty_662BE0);
     if (!g_game_6645c4->Get9AA_4217C0()) {
         for (int i = 0; i < 8; i++) {
             g_game_6645c4->Set_421C30(i, 1);
@@ -3905,7 +3904,7 @@ void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
         g_game_6645c4->Set9B3_421B90(3);
     } else {
         g_game_6645c4->Set928_421A60(0);
-        g_game_6645c4->M_421A80(g_662be0);
+        g_game_6645c4->M_421A80(g_str_empty_662BE0);
         g_game_6645c4->SetByte_5BB1E0(0);
         g_game_6645c4->SetByte_5BB1F0(0);
     }
@@ -4167,7 +4166,7 @@ void TRIBE_Screen_MP_Setup::StoreSettings_4FED00()
             g_game_6645c4->M_421A80((char*)((TListPanel*)info_text_a14)->GetCurLineValue_4BD490());
         } else {
             g_game_6645c4->Set928_421A60(0);
-            g_game_6645c4->M_421A80(g_662be0);
+            g_game_6645c4->M_421A80(g_str_empty_662BE0);
         }
         g_game_6645c4->SetByte_5BB1E0(game_type_aec->M_4B2A90() == 2);
         g_game_6645c4->SetByte_5BB1F0(game_type_aec->M_4B2A90() == 1);

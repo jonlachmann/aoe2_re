@@ -19,7 +19,7 @@
 // background, objtabs.slp tab shapes (+0x818), title, objectives text with
 // scroll bar, the two tab buttons (+0x810/+0x814, hidden without a second
 // page) and the close button (+0x80C).
-extern char g_662be0[];
+#include "globals.hpp"
 class T58EA60Aux {                // 0x1C bytes: shape file (ctor 0x51E7F0, dtor 0x51EAE0)
 public:
     T58EA60Aux(char* name, int id);
@@ -123,7 +123,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     }
     if (!Label_4A4570(this, &p_800, 0x2a9e, 0x28, 0x12, 0x18c, 0x28, 1, 1, 1, 0))
         return;
-    if (!Text_4A4830(this, &p_804, g_662be0, 0x28, 0x42, 0x181, 0x167, 0x16, 0, 0, 1))
+    if (!Text_4A4830(this, &p_804, g_str_empty_662BE0, 0x28, 0x42, 0x181, 0x167, 0x16, 0, 0, 1))
         return;
     if (!Scroll_4A55F0(&p_808, p_804, 0x14))
         return;

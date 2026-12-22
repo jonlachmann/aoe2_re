@@ -116,7 +116,7 @@ public:
 #ifndef MATCHED_NATIVE
 #include "ui/C_pnl_txt.hpp"
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
-extern char g_662be0[];   // empty string
+#include "globals.hpp"
 extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
 // Slot +0xF4 (0x5B0A90) is the screen's own first virtual.
 class Scr5AD5E0 : public TPanel {
@@ -512,11 +512,11 @@ int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4,
     }
     for (i = 0; i < 8; i++) {
         ((Scr5AD5E0*)this)->MakeText_F4(this, &civ_23c[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
-        civ_23c[i]->SetTextLines_FC(g_662be0, 0);
+        civ_23c[i]->SetTextLines_FC(g_str_empty_662BE0, 0);
         civ_23c[i]->SetTextColors_4BBA80(color_138, color_134);
         civ_23c[i]->SetActive_14(0);
         ((Scr5AD5E0*)this)->MakeText_F4(this, &name_25c[i], 0, 0, 0, 0, 0, 0xd, 0, 0, 0);
-        name_25c[i]->SetTextLines_FC(g_662be0, 0);
+        name_25c[i]->SetTextLines_FC(g_str_empty_662BE0, 0);
         name_25c[i]->SetTextColors_4BBA80(color_138, color_134);
         name_25c[i]->SetActive_14(0);
     }

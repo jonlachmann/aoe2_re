@@ -11,7 +11,7 @@
 #include "ui/C_vt621F6C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 extern char g_vt_625340;
-extern char g_662be0[];
+#include "globals.hpp"
 class TScr4F2390 {                // local view kept: real base ctor/dtor for the EH frame
 public:
     TScr4F2390(char* name);       // 0x4B9B30
@@ -47,7 +47,7 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
         return;
     }
     SetF8_4A3410(0x280, 0x1e0);
-    M_4A4830(this, &field_7e4, g_662be0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
+    M_4A4830(this, &field_7e4, g_str_empty_662BE0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
     M_4A3D40(this, &field_7e8, 0xfa1, 0, 0xc8, 0x1b8, 0xf0, 0x1e, 0, 0, 0);
     if (M_4A3D40(this, &field_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
         field_7ec->SetActive_14(1);

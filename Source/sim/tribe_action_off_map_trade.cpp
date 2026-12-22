@@ -49,7 +49,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl rand();
 extern float g_61cca0;              // 1 / 32767
-extern float g_61e0d4;              // 0.1
+#include "globals.hpp"
 #define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class RGE_Static_Object;
 class T547980Map { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, RGE_Static_Object* u); };
@@ -229,7 +229,7 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
                 return;
             }
             timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f44);
-            float j = ((float)rand() * timer_2C) * g_61e0d4 * g_61cca0;
+            float j = ((float)rand() * timer_2C) * g_flt_0_1_61E0D4 * g_61cca0;
             timer_2C = j + timer_2C;
         } else
             timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f40);

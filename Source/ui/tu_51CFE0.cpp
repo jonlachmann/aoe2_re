@@ -1,4 +1,5 @@
 #include "C_vt62694C.hpp"
+#include "globals.hpp"
 #include "crt/crt_callees.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -51,7 +52,6 @@ public:
     P51CFE0* text_7e4;            // +0x7E4
     P51CFE0* rows_7e8[20];        // +0x7E8
 };
-extern char g_662be0[];
 
 MATCH_FUNC(0x51CFE0)
 C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int show)
@@ -70,7 +70,7 @@ C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int
     if (show) {
         M_4A4830(this, &text_7e4, text, 0x28, 0x28, 0x1cc, 0x190, 4, 1, 1, 1);
         for (int k = 0; k < 20; k++)
-            if (!M_4A4830(this, &rows_7e8[k], g_662be0, 0x1a4, k * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
+            if (!M_4A4830(this, &rows_7e8[k], g_str_empty_662BE0, 0x1a4, k * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
                 return;
         Refresh_51D500();
     } else {
@@ -139,7 +139,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
     M_4A4570(this, &text_7e4, text, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
     if (show) {
         for (int k = 0; k < 20; k++)
-            if (!M_4A4830(this, &rows_7e8[k], g_662be0, 0x1a4, k * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
+            if (!M_4A4830(this, &rows_7e8[k], g_str_empty_662BE0, 0x1a4, k * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
                 return;
         Refresh_51D500();
     }
@@ -162,7 +162,6 @@ C_vt62694C_51D380::~C_vt62694C_51D380()
 // (panel_ez slot +0x128, 0x14 apart from y 0x53) and activate them before the
 // 0x51D500 refresh; otherwise widen the text to 0x230 and deactivate the rows.
 #include "ui/C_pnl_txt.hpp"
-extern char g_662be0[];
 MATCH_FUNC(0x51D400)
 void C_vt62694C::Show_51D400(char* text, char show)
 {
@@ -171,7 +170,7 @@ void C_vt62694C::Show_51D400(char* text, char show)
         SetChildRect_158(text_7e4, 0x28, 0x28, 0x1cc, 0x190);
         if (rows_7e8[0] == 0) {
             for (int i = 0; i < 20; i++)
-                if (!MakeText_128(this, &rows_7e8[i], g_662be0, 0x1a4, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
+                if (!MakeText_128(this, &rows_7e8[i], g_str_empty_662BE0, 0x1a4, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
                     return;
         }
         for (int i = 0; i < 20; i++)

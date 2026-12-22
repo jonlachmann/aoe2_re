@@ -26,7 +26,7 @@
 #include "ui/C_cluster_4B8B20.hpp"
 #include "ui/C_cluster_4BAE20.hpp"
 extern char g_vt_624E2C;
-extern char g_662be0[];
+#include "globals.hpp"
 class TScr4EA260 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr4EA260(char* name);
@@ -93,7 +93,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
-    if (!M_4A4830(this, &f_7ec, g_662be0, 0x13c, 0x26, 0x1a9, 0x18, 0x18, 1, 0, 0))
+    if (!M_4A4830(this, &f_7ec, g_str_empty_662BE0, 0x13c, 0x26, 0x1a9, 0x18, 0x18, 1, 0, 0))
         return;
     if (!CreateList_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
         return;
@@ -128,7 +128,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    if (!M_4A4830(this, &f_7f0, g_662be0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
+    if (!M_4A4830(this, &f_7f0, g_str_empty_662BE0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
         return;
     if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;

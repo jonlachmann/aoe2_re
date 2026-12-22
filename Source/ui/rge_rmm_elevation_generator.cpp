@@ -77,8 +77,6 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
 
-extern float g_61c584;   // 0.0f
-extern float g_61c588;   // 0.5f
 
 // 0x4C25B0 — vtable-0x623804 constructor: base init 4BF1C0(a1,a2,1), copy the
 // 0x3E0-dword block from a3 to +0x38, literal vtable store, +0x24 = 1.5f.

@@ -737,7 +737,6 @@ int __cdecl sub_41F8B0();        // matched display helper
 extern int __cdecl sub_465270();
 extern int g_664514;
 extern int g_664518;
-extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
@@ -762,7 +761,6 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
-extern void* g_664580;
 extern void* g_664514_41C330;
 #endif
 
@@ -792,7 +790,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // 
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-extern TChatLog* g_664524_41EB60;   // 0x664524
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -1601,7 +1598,6 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "sim/T5BB.hpp"
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
-extern char g_662be0[];
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };

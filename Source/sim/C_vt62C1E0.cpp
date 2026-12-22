@@ -278,7 +278,6 @@ extern int g_75ff38;
 #ifndef MATCHED_NATIVE
 extern int g_65d3e4;
 extern char g_75fc60[];
-extern char g_662be0[];
 #endif // !MATCHED_NATIVE
 
 int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5);   // moved to Source/sim/tribe_game.cpp
@@ -581,7 +580,6 @@ extern unsigned char g_772224;
 #ifndef MATCHED_NATIVE
 extern unsigned char g_75ff34;
 extern int g_75ff38;
-extern char g_662be0[];
 #endif // !MATCHED_NATIVE
 
 // 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
@@ -598,7 +596,6 @@ extern int g_64d4c8;
 extern int g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern char g_662be0[];
 #endif // !MATCHED_NATIVE
 
 // 0x5B81B0 — start the scenario <name> (copied into +0x1254): drop the
@@ -665,7 +662,6 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // cross-jumps it away, but its register pick lines up the round-robin.
 extern int g_664530;
 extern int g_64d4b8;
-extern char g_662be0[];
 typedef int (__cdecl* FnSpr5B9240_2)(char* dst, const char* fmt);
 typedef int (__cdecl* FnSpr5B9240_4)(char* dst, const char* fmt, char* a, char* b);
 typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* b, char* c);

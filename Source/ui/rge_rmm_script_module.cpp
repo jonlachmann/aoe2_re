@@ -125,7 +125,7 @@ static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_73fe44;
-extern char g_662be0[];
+#include "globals.hpp"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
@@ -801,7 +801,7 @@ MATCH_FUNC(0x4C70E0)
 char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
 {
     char buf[100];
-    buf[0] = g_662be0[0];
+    buf[0] = g_str_empty_662BE0[0];
     memset(buf + 1, 0, 99);
     if (!label_28858) {
         if (!ReadWord_4C70C0((int)tok, buf))
@@ -824,7 +824,7 @@ MATCH_FUNC(0x4C7190)
 char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
 {
     char buf[100];
-    buf[0] = g_662be0[0];
+    buf[0] = g_str_empty_662BE0[0];
     memset(buf + 1, 0, 99);
     if (!ReadWord_4C70C0(tok, buf))
         return 0;

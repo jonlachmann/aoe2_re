@@ -98,9 +98,8 @@ extern float g_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 // 0x598700 — slot +0x10, the scaled counterpart of 5985E0: multiply the
-// selected combat entry by v, add the 0.5 rounding constant g_61c588 and
+// selected combat entry by v, add the 0.5 rounding constant g_flt_0_5_61C588 and
 // truncate through __ftol; other ids forward to base slot 0x476090.
-extern float g_61c588;   // 0.5f
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 

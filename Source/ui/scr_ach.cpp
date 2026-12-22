@@ -65,7 +65,6 @@ struct TAchPl { char pad_00[0x98]; char* name_98; char pad_9c[0x158 - 0x9c]; TAc
 struct TAchWorld { char pad_00[0x10]; unsigned time_10; char pad_14[0x48 - 0x14]; short count_48;
                    char pad_4a[2]; TAchPl** players_4c; };
 extern int g_74067C;
-extern char g_662be0[];
 typedef int (__cdecl *AchCtorSprintf)(char* dst, const char* fmt, int a, int b, int c);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 class C_scr_ach_4CFC10 : public B4CFC10 {
@@ -313,7 +312,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     }
     field_c80 = 1;
     field_c7c = g_game_6645c4->Sound_41F6E0(1);
-    if (!CreateButton_4A3DE0(this, &field_ac8, g_662be0, 0, 0x282, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
+    if (!CreateButton_4A3DE0(this, &field_ac8, g_str_empty_662BE0, 0, 0x282, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
         field_dc = 1;
         return;
     }

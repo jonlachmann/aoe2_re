@@ -8,7 +8,7 @@ extern char g_61c2dc[0x1000];
 extern char g_61c2e0[0x1000];
 extern char g_61c2e4[0x1000];
 extern char g_61c2e8[0x1000];
-extern char g_662be0[];
+extern char g_str_empty_662BE0[];
 extern int g_66e3e8;
 extern int g_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
 extern float g_61d998;
@@ -318,7 +318,7 @@ extern int g_6645A0;                                         // 0x6645A0 read as
 extern int g_6645A4;                                         // 0x6645A4 read as int
 extern int g_6645A8;                                         // 0x6645A8 read as int
 extern int g_6645AC;                                         // 0x6645AC read as int
-extern int g_6645B4;                                         // 0x6645B4 read as int
+extern int g_6645b4;                                         // 0x6645B4 read as int
 extern int g_6645C0;                                         // 0x6645C0 read as int
 extern int g_6645c8;                                         // 0x6645C8 read as int
 extern unsigned long g_fps_time_6645CC;                      // 0x6645CC timeGetTime() of the last once-a-second frame-rate update
@@ -354,3 +354,23 @@ class TMousePointer;
 extern TMousePointer* g_mouse_pointer_66db7c;                 // 0x66DB7C mouse pointer (ui/C_mouseptr.hpp)
 class Vector3;
 extern Vector3 g_66d7e8[0x28];                               // 0x66D7E8 formation scratch directions (gfx/C_cluster_465B10.cpp, cleared by 0x4654A0)
+extern float g_61c584;
+extern int g_6542c0;
+extern int g_7407a8;
+extern unsigned char g_6645d8;
+extern int g_74079c;
+extern int g_7407a0;
+extern unsigned g_620978;
+extern int g_741b58[256];
+extern int g_65e3c0;
+extern unsigned g_629d04;
+extern unsigned g_621880;
+extern int g_7407ac;
+extern int g_7407a4;
+extern int g_77224c[5];
+extern int g_772210;
+extern int g_741758[256];
+extern int g_740b54[];
+extern int g_740af8;
+extern int g_6642ec;
+extern float g_6289f8;
