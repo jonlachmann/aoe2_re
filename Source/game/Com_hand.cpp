@@ -2515,7 +2515,7 @@ char* TCommunications_Handler::Stats_4270D0()
     g_comm_stats_text_664F20[0] = 0;
     ((Sprintf7Fn_4270D0)sub_5FCE14)(g_comm_stats_text_664F20, "%ld,%ld,%ld,%ld,%ld",
         (int)this->field_10f4, (int)this->field_10f0,
-        this->f_4728, g_665344, ((int)this->field_47c0));
+        this->f_4728, g_665344, ((int)this->max_turn_time_47c0));
     return g_comm_stats_text_664F20;
 }
 #endif
@@ -2872,13 +2872,13 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
             if (turn_10c8 > 6) {
                 pkt.a = ((T426740Q*)turnTiming_15f8)->M_438880();
                 pkt.b = ((T426740Q*)turnTiming_15f8)->M_438C00();
-                field_47c0 = 0;
+                max_turn_time_47c0 = 0;
                 for (int i = 0; i < 20; i++)
-                    field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
-                field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
-                field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
-                field_47c0 = (field_47c0 + 5) / 10;
-                pkt.a += (unsigned char)field_47c0;
+                    max_turn_time_47c0 = max_turn_time_47c0 > turn_times_4768[i] ? max_turn_time_47c0 : turn_times_4768[i];
+                max_turn_time_47c0 = max_turn_time_47c0 > 0 ? max_turn_time_47c0 : 0;
+                max_turn_time_47c0 = max_turn_time_47c0 < 200 ? max_turn_time_47c0 : 200;
+                max_turn_time_47c0 = (max_turn_time_47c0 + 5) / 10;
+                pkt.a += (unsigned char)max_turn_time_47c0;
                 if (turn_20f4 == 0)
                     turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
@@ -2937,13 +2937,13 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
             if (turn_10c8 > 6) {
                 pkt.a = ((T426740Q*)turnTiming_15f8)->M_438880();
                 pkt.b = ((T426740Q*)turnTiming_15f8)->M_438C00();
-                field_47c0 = 0;
+                max_turn_time_47c0 = 0;
                 for (int i = 0; i < 20; i++)
-                    field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
-                field_47c0 = field_47c0 > 0 ? field_47c0 : 0;
-                field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
-                field_47c0 = (field_47c0 + 5) / 10;
-                pkt.a += (unsigned char)field_47c0;
+                    max_turn_time_47c0 = max_turn_time_47c0 > turn_times_4768[i] ? max_turn_time_47c0 : turn_times_4768[i];
+                max_turn_time_47c0 = max_turn_time_47c0 > 0 ? max_turn_time_47c0 : 0;
+                max_turn_time_47c0 = max_turn_time_47c0 < 200 ? max_turn_time_47c0 : 200;
+                max_turn_time_47c0 = (max_turn_time_47c0 + 5) / 10;
+                pkt.a += (unsigned char)max_turn_time_47c0;
                 if (turn_20f4 == 0)
                     turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
@@ -4330,7 +4330,7 @@ int TCommunications_Handler::ResendOldest_42B3F0()
                                   rows_1DD8[oldest].field_c);
             fastTxBytes_4718 += rows_1DD8[oldest].field_c;
             if (!hr) {
-                field_132c++;
+                resend_count_132c++;
                 bytesTx_12c0 += rows_1DD8[oldest].field_c;
                 Rate42B3F0 += rows_1DD8[oldest].field_c;
             } else {
@@ -4351,7 +4351,7 @@ int TCommunications_Handler::ResendOldest_42B3F0()
             }
         }
     }
-    return field_132c;
+    return resend_count_132c;
 }
 #endif
 
@@ -4474,7 +4474,7 @@ unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
 #endif
 #ifndef MATCHED_NATIVE
-#define TxBytes42BAF0 (this->f_4710)
+#define TxBytes42BAF0 (this->tx_bytes_4710)
 #endif
 #ifndef MATCHED_NATIVE
 // guided search 2026-12-17: blk 17 -> 12 via L2970: ternary `gtdEnabled_1dcc ? "GTD" : "!GTD"` -> if/else of two statements
@@ -4585,7 +4585,7 @@ none:
     hr = 0;
 tail:
     if (!hr) {
-        field_1338++;
+        tx_count_1338++;
         if (c == '>')
             QueueCommand_4263E0(turn, data, len, me_10e0, hdr->count, 0, -1);
     }
@@ -4759,7 +4759,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         last_settings_check_1614 = 0;
         field_3528 = 0;
         name_marker_352c = 0;
-        field_20f0 = 0;
+        next_autosave_20f0 = 0;
         word_46fc = 0;
         field_26c4 = 0;
         field_2070 = 0;
@@ -4776,11 +4776,11 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_2100 = 0;
         me_10e0 = 0;
         field_1340 = 0;
-        field_1338 = 0;
+        tx_count_1338 = 0;
         msgsRx_1334 = 0;
         gtdEnabled_1dcc = 0;
         field_1328 = 0;
-        field_132c = 0;
+        resend_count_132c = 0;
         storedOutOfOrder_1330 = 0;
         field_1310 = 0;
         mySerial_1d9c = 0;
@@ -4868,7 +4868,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         last_settings_check_1614 = 0;
         field_3528 = 0;
         name_marker_352c = 0;
-        field_20f0 = 0;
+        next_autosave_20f0 = 0;
         word_46fc = 0;
         field_26c4 = 0;
         field_2070 = 0;
@@ -4885,11 +4885,11 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_2100 = 0;
         me_10e0 = 0;
         field_1340 = 0;
-        field_1338 = 0;
+        tx_count_1338 = 0;
         msgsRx_1334 = 0;
         gtdEnabled_1dcc = 0;
         field_1328 = 0;
-        field_132c = 0;
+        resend_count_132c = 0;
         storedOutOfOrder_1330 = 0;
         field_1310 = 0;
         mySerial_1d9c = 0;
@@ -4966,11 +4966,11 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         playerState_1fb4[1] = 2;
         break;
     case 4:
-        field_1338 = 0;
+        tx_count_1338 = 0;
         msgsRx_1334 = 0;
         gtdEnabled_1dcc = 1;
         field_1328 = 0;
-        field_132c = 0;
+        resend_count_132c = 0;
         storedOutOfOrder_1330 = 0;
         field_1310 = 0;
         shuttingDown_12a8 = 0;
@@ -5012,7 +5012,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         delete (D439D40*)syncCheck_15fc;
         for (i = 1; i < 9; i++)
             array_4738[i] = 1;
-        field_475c = 0;
+        receiving_file_475c = 0;
         turnTiming_15f8 = (TCommSpeedControl*)new C438120_42C2A0(this);
         syncCheck_15fc = (TSyncChecker*)new C439CB0_42C2A0(this);
         {
@@ -5078,10 +5078,10 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         if (g_game_6645c4->world_41C && turn_10c8 > 7)
             g_game_6645c4->world_41C->SendZoneScore_5CD6B0();
         for (i = 0; i < 20; i++)
-            field_4768[i] = 0;
-        field_47b8 = 0;
-        field_47bc = 0;
-        field_47c0 = 0;
+            turn_times_4768[i] = 0;
+        turn_time_index_47b8 = 0;
+        turn_start_47bc = 0;
+        max_turn_time_47c0 = 0;
         chatLog_18->ClearLines_422D00();
         ((Log2Fn_42C2A0)sub_4378C0)(g_debug_log_669558, "UNLINK GameIsRunning");
         time_12d0 = 0;
@@ -5442,9 +5442,9 @@ char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
     ((Sprintf8_42D6C0)sub_5FCE14)(g_comm_debug_lines_6646e0[0], "P%d T#%6ld [%.7s] %s, TX: %0.1f, RX: %0.1f, RESTX: %ld, ResentToOther %d",
                                   me_10e0, turn_10c8, tag, ReadyString_42D4B0(),
                                   field_10f4, field_10f0,
-                                  this->f_46ec, field_132c);
+                                  this->f_46ec, resend_count_132c);
     ((Sprintf2s_42D6C0)sub_5FCE14)(g_comm_debug_lines_6646e0[1], "%s - highMissed=%ld",
-                                   (char*)turnTiming_15f8->LatencyText_438950(), field_47c0 * 10);
+                                   (char*)turnTiming_15f8->LatencyText_438950(), max_turn_time_47c0 * 10);
     ((Sprintf2d_42D6C0)sub_5FCE14)(g_comm_debug_lines_6646e0[4], "Speed Adjusts=%d %s",
                                    turnTiming_15f8->GetSpeedAdjusts_438630(), turnTiming_15f8->BufText_438A40(0));
     ((Sprintf1s_42D6C0)sub_5FCE14)(g_comm_debug_lines_6646e0[2], "%s", turnTiming_15f8->PlrSpeedText_438AA0());
@@ -6703,7 +6703,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
     char dst[0x104];
     char name[0x104];
     char hdr[0xe48];
-    if (field_475c) {
+    if (receiving_file_475c) {
         ResetRecv_42FD20();
         ClearReceivingFile_430A70();
         return;
@@ -6726,7 +6726,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         ResetRecv_42FD20();
         ClearReceivingFile_430A70();
         PostNotify_428460(0x17c9);
-        field_475c = 1;
+        receiving_file_475c = 1;
         return;
     }
     PostToWindow_428470(0x17a8, me_10e0);
@@ -6969,7 +6969,7 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
             PostNotify_428460(0x17c9);
             ResetRecv_42FD20();
             ClearReceivingFile_430A70();
-            field_475c = 1;
+            receiving_file_475c = 1;
             return;
         }
     } else {
@@ -6984,7 +6984,7 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
         PostNotify_428460(0x17c9);
         ResetRecv_42FD20();
         ClearReceivingFile_430A70();
-        field_475c = 1;
+        receiving_file_475c = 1;
         return;
     }
     strcpy((char*)this + 0x1654, a->name_2);
@@ -7021,7 +7021,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
     case 0:
         if (ack->pos_4 > array_1a8c[p])
         {
-            field_1be8 += ack->pos_4 - array_1a8c[p];
+            acked_bytes_1be8 += ack->pos_4 - array_1a8c[p];
             array_1a8c[p] = ack->pos_4;
             array_1ab4[p] = 1;
             array_1c40[p] = 0;
@@ -7034,7 +7034,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
         ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_ALREADY_RECEIVING from player %i", p);
         break;
     case 2:
-        field_1be8 += sendSize_1a54 - array_1a8c[p];
+        acked_bytes_1be8 += sendSize_1a54 - array_1a8c[p];
         array_1ab4[p] = 4;
         if (kind_1a60 == 2)
             array_267C[FindPlayer_430F40(from)] = 0;
@@ -7043,7 +7043,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
         ((Log5sFn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_EXISTS from player %i - %s", p, text_18c0);
         break;
     case 3:
-        field_1be8 += sendSize_1a54 - array_1a8c[p];
+        acked_bytes_1be8 += sendSize_1a54 - array_1a8c[p];
         if (array_1ab4[p] != 6)
             ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Got FILEACK_DONE when not waiting for done from player %i", p);
         array_1ab4[p] = 4;
@@ -7223,7 +7223,7 @@ void TCommunications_Handler::AbortSend_431710()
         this->ResetSend_42FD60();
     }
     field_1bec = 0;
-    field_1be8 = 0;
+    acked_bytes_1be8 = 0;
 }
 
 // 0x431740 / 0x431750 — receive / send file open (+0x17E4 / +0x1A50 != -1).
@@ -7888,7 +7888,7 @@ void TCommunications_Handler::BroadcastRecvProgress_432BD0()
     msg.sub_1 = 0x30;
     msg.pct_c = RecvPercent_431760();
     FastSend_427550(0, (char*)&msg, 0x10, 0, 0, 1);
-    if (!Get1E31_432100() && name_marker_352c && !field_475c)
+    if (!Get1E31_432100() && name_marker_352c && !receiving_file_475c)
     {
         msg.sub_1 = 0x32;
         FastSend_427550(dpId_1e44[GetHostPlayer_42FBC0()], (char*)&msg, 0x10, 0, 0, 1);

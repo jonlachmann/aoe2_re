@@ -180,10 +180,10 @@ public:
     char pad_1314[0x1318 - 0x1314];
     unsigned char guid_1318[0x10]; // +0x1318 GUID compared with +0x12FC/+0x12DC (0x42D0D0)
     int field_1328;               // +0x1328
-    int field_132c;               // +0x132C
+    int resend_count_132c;               // +0x132C
     int storedOutOfOrder_1330;               // +0x1330 out-of-order GTD messages stored (0x427600)
     int msgsRx_1334;               // +0x1334 messages received (0x427200)
-    int field_1338;               // +0x1338
+    int tx_count_1338;               // +0x1338
     char pad_133c[0x1340 - 0x133c];
     int field_1340;               // +0x1340
     unsigned long time_1344[1];   // +0x1344 per-player receive time, indexed by +0x10E0 (0x433320)
@@ -252,7 +252,7 @@ public:
     int field_1bb8;               // +0x1BB8
     int recv_errors_1bbc;               // +0x1BBC receive error count (0x430060)
     char pad_1bc0[0x1be8 - 0x1bc0];
-    int field_1be8;               // +0x1BE8 (0x431710)
+    int acked_bytes_1be8;               // +0x1BE8 (0x431710)
     int field_1bec;               // +0x1BEC (0x431710)
     int array_1bf0[10];           // +0x1BF0 per-player value from '5'/'0' messages (0x432D70)
     unsigned long time_1c18[10];  // +0x1C18 per-player send-done time (0x4317A0)
@@ -307,7 +307,7 @@ public:
     int field_20bc;               // +0x20BC
     char pad_20C0[0x2C];
     int f_20ec;  // +0x20EC
-    int field_20f0;               // +0x20F0
+    int next_autosave_20f0;               // +0x20F0
     unsigned int turn_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
     int saveChecksum_20f8;               // +0x20F8 save checksum (0x4329C0)
     char pad_20fc[0x2100 - 0x20fc];
@@ -345,7 +345,7 @@ public:
     int field_4704;               // +0x4704
     int field_4708;               // +0x4708
     int dropRx_470c;               // +0x470C drop received game messages (0x427200)
-    unsigned int f_4710;  // +0x4710
+    unsigned int tx_bytes_4710;  // +0x4710
     char pad_4714[0x4];
     unsigned long fastTxBytes_4718;     // +0x4718 FastTX bytes sent (0x427550)
     char pad_471C[0xC];
@@ -354,13 +354,13 @@ public:
     int field_4730;               // +0x4730
     unsigned int turn_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
     int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
-    int field_475c;               // +0x475C (0x432BD0)
+    int receiving_file_475c;               // +0x475C (0x432BD0)
     char pad_4760[0x4764 - 0x4760];
     int close_dialog_guard_4764;               // +0x4764 close-game dialog re-entry guard (0x431DA0)
-    unsigned int field_4768[20];  // +0x4768 (0x426740/0x427600 max scan)
-    int field_47b8;               // +0x47B8
-    int field_47bc;               // +0x47BC
-    unsigned int field_47c0;      // +0x47C0
+    unsigned int turn_times_4768[20];  // +0x4768 (0x426740/0x427600 max scan)
+    int turn_time_index_47b8;               // +0x47B8
+    int turn_start_47bc;               // +0x47BC
+    unsigned int max_turn_time_47c0;      // +0x47C0
     // sizeof == 0x47C4 (operator new size of the 0x425750 object)
 
     void M_425490();              // 0x425490

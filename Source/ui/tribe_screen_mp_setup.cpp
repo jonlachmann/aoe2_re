@@ -1438,7 +1438,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     MessageBox_4A5D40(GetString_4A2180(0x263b), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
-                if (g_comm_handler_664520->field_475c) {
+                if (g_comm_handler_664520->receiving_file_475c) {
                     ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBoxId_4A5CE0(0x3341, 0, 0x1c2, 0x64, 1);
                     return 1;
