@@ -1766,3 +1766,223 @@ little because infer.py's view-to-class resolution by name now sees the source n
   (`// C_vt61D890 — ...`); the trace line keeps them traceable. A comment pass could rewrite them.
 - Files: every renamed class still lives in its address-named file (Source/ui/C_vt622368.hpp declares RGE_Player)
   until the file-layout pass.
+
+## Structure pass 2: names finished, views folded, members / globals / methods named (2026-12-22, branch struct2)
+
+Second structure pass. Decisions given by the user's delegate: a constructor-aware symbol lookup, then the blocked
+class names; action names from the DAT task records, not from numbering tables; a comment pass; files keep their
+names. Then, in order: fold TU-local views into the named classes, name members from usage, name globals, name
+methods. Every group gated (full match.py with no WIP worse, check_calls 0 MATCH mismatches, native clang of the
+changed TUs and their includers, build_matched.sh with the PE alias TU and probe links), committed per group.
+Scratch scripts: scratchpad S2/ (foldcls.py, memberbatch.py, members.py, mem_copy.py, vslotnames.py, methods.py,
+addr2glob.py, gnames.py, dattab.py, tu.py, cmplogs.py).
+
+### 1. Constructor-aware symbol lookup; the blocked class names
+
+- `Scripts/match.py` `find_symbol`: when no symbol carries the marker's address, `xtor_markers()` (a scan of every
+  MATCH/WIP marker in Source/ followed by `X::X(` / `X::~X(`) gives the class and kind, and the obj's only
+  `??0X@@` / `??1X@@` symbol is the body (with overloads: the one at the marker's position among the class's
+  ctors in that file). check_calls, lookup, permute, guided_search, wip_triage and the c2 tools all go through
+  find_symbol. `Scripts/check_calls.py`: a call to `??0X@@` / `??1X@@` is now checked when X has exactly one marked
+  ctor / dtor (73 more relocations checked, 0 mismatches); before, every ctor/dtor call was skipped.
+- Applied: `C_cluster_591BC0` -> `TRIBE_Tech_Tree` (the four genieutils TechTree arrays, pass 1),
+  `C_cluster_522EB0` -> `TClipSpan` (the name its typedefs already used; the two typedefs are gone, and 0x51A2E0's
+  SymPad went 10 -> 11 enumerators to keep its 4 / 5), `C_cluster_4BEC90` -> `TFileReader` (inferred: a 0x104-byte
+  path, open flag, CRT fd and length; open / seek / read / close). Left: `C_cluster_411D20` is the VC6-only ctor
+  view of `UnitAIModule` (its 0x411D20 ctor needs the view's own EH layout); it is a fold, not a rename.
+
+### 2. Action classes named from the DAT action types
+
+The task record's +0x06 (`RGE_Task::id_06`) is the DAT task's action type; the factories `RGE_Action_List::Make_405B70`
+and `C_vt6289FC::Make_545850` switch on it and build the action classes, whose ctors store the class's own type word
+at +0x04. `dattab.py` parses the world's task-list table in game/data/empires2.dat (the per-unit-id table that
+0x5E43F0 loads: count, then per id a present byte and a 0x3B-byte record list) and lists which unit ids carry each
+action type. Names from the openage / AGE format tables, checked against those units and the bodies:
+
+| was | code | applied name | evidence |
+|---|---|---|---|
+| C_vt61C71C | 3 | `RGE_Action_Enter` | TRIBE factory 0x545850 case 3 (task +0x06 = DAT action type); DAT: 315 task records, targets class 20 (transport boat) / 3 (building) = garrison ("Enter") |
+| C_vt61C800 | 4 | `RGE_Action_Explore` | RGE factory 0x405B70 case 4; no DAT task carries 4 (made by the unit command 0x436690); format tables: explore (inferred) |
+| C_vt61C8E4 | 5 | `RGE_Action_Gather` | 0x405B70 case 5; DAT: 21 records (targets fish classes 5 / 31 / 33, resource units) |
+| C_vt61C62C | 0xA | `RGE_Action_Bird` | 0x405B70 case 10; DAT: units 96 / 544 only (the hawks) |
+| C_vt61D1D8 | 0xC | `RGE_Action_Transport` | 0x545850 case 12; DAT: units 250 / 533 / 545 (boats); made by the unload-at-point command 0x436900 |
+| C_vt61C9D4 | 0xD | `RGE_Action_Guard` | 0x405B70 case 13; DAT: 146 records, military units |
+| C_vt61CB58 | 0x15 | `RGE_Action_Make` | 0x405B70 case 21; DAT: units 50 / 199 (farm, fish trap) |
+| C_vt6280B4 | 0x6B | `TRIBE_Action_Auto_Convert` | 0x545850 case 107; DAT: units 159 / 594 (herdables: "get auto-converted") |
+| C_vt628528 | 0x6C | `TRIBE_Action_Discovery` | 0x545850 case 108; no DAT record; format tables only (inferred) |
+| C_vt628608 | 0x79 | `TRIBE_Action_Deselect_When_Tasked` | 0x545850 case 121; DAT: units 50 / 199; body 0x541080 deselects the selected unit |
+| C_vt6286E8 | 0x7A | `TRIBE_Action_Loot` | 0x545850 case 122; DAT: villagers / scouts on class 3 / 40 / 41 (buildings, piles) |
+| C_vt628998 | 0x7B | `TRIBE_Action_Housing` | 0x545850 case 123; no DAT record; format tables only (inferred) |
+| C_vt628E24 | 0x7C | `TRIBE_Action_Pack` | not in the factories: 0x537880 makes it for master class 0x36 (unpacked siege) with no target in range |
+| C_vt629294 | 0x7D | `TRIBE_Action_Unpack_Attack` | 0x545850 case 125; 0x537880 makes it for class 0x33 (packed unit) with a target; DAT: the packed siege units |
+| C_vt628D40 | 0x83 | `TRIBE_Action_Off_Map_Trade` | 0x545850 case 131; DAT: units 128 / 204 / 436 / 733 (trade carts / cogs) |
+| C_vt628C60 | 0x84 | `TRIBE_Action_Pickup` | 0x545850 case 132; DAT: monks (125 / 163 / 177) with target unit 285 (relic) |
+| C_vt629374 | 0x86 | `TRIBE_Action_Transform` | not in the factories: command 125 (0x58D470 -> 0x537CD0); body hands the owner's master table[+0x40] to the unit's set-type slot +0x5C |
+| C_vt628280 | 0x87 | `TRIBE_Action_Kidnap` | 0x545850 case 135; DAT: scouts / light cavalry (448 / 546 / 575 / 577) with target class 4 (civilian) |
+| C_vt628A9C | 0x88 | `TRIBE_Action_Deposit` | 0x545850 case 136; DAT: monks with relic (286, 300..309) with target unit 104 (monastery) |
+| C_vt628FE4 | 0x95 | `TRIBE_Action_Shear` | 0x545850 case 149; no DAT record; format tables only (inferred) |
+
+Left: C_vt628448 (0x85 = 133): not in a factory, no DAT record; 0x5377F0 makes it for masters with +0x1B0 == 3 and a target; it walks to the target (range 2) and hands it to the unit's slot +0x338. AGE says "Charge Attack", openage "PICKUP_133" (they disagree); the body names neither: left address-named.
+
+### 3. Comment pass
+
+842 mentions of the old address labels (and the other renamed keys of data/types/class_renames.json) in 422 files'
+comments became the engine names: lead lines (`// RGE_Player — vtable class 0x622368 ...`), field comments,
+"view of ..." notes. Not touched: file names in comments (`ui/C_vt622368.hpp`), the one trace line per class
+(219 classes, one each: `// vtable 0x... (was ...)` / `// was ...`).
+
+### 5. Views folded into the named classes
+
+- **Duplicates first** (structure_report.py --dups, 13 -> 2): the generated `Source/types/` headers that repeated a
+  hand header were replaced by it (C_cluster_524360, VisBits; TZoneMapData's generated header was the zone *list*,
+  now `TZoneMapList` from engine-late/C_zonemap.hpp; C_cluster_498AD0's one declaration agrees on `int`;
+  T5836B0Units); the local `M401930` master view was folded into `RGE_Master_Combat_Object` (cls_16,
+  fog_visibility_6d, projectile_144); `Ctor_40A480` (the build-AI ctor body run by TribeBuildAIModule's ctor) is a
+  `BuildAIModule` method and types/app/T_40A480.h is gone; views that only shared a name were renamed (the 0x34-byte
+  path list `PPath_4A7900`, the 0x10-byte player tech `T102CPlayerTech` - its `new` is 0x10 bytes while the
+  generated T59C600Tech is a merge of several objects -, the ctor-call views `TMasterLoadCall50/70`). Left: the two
+  in the host PE-alias TU (T48B3C0, TInputPanel), which declares the binary's mangled shapes on purpose.
+- **Folds** (`foldcls.py CLASS`): the views collect.py maps to a named class, rated by foldplan.py; the foldable
+  ones folded in one `rename.py fold`, then `uncast --all --remap` over the TUs that see a changed file; the uncast
+  edits are undone in any TU where a WIP got worse; the fold is kept when the touched files' pointer casts do not go
+  up and no WIP of a touched TU is worse (else views are tried one at a time and the bad ones backed off). Classes
+  whose mapping came only from shared base methods were skipped (RGE_Action_Bird's 20 "views" are base-action
+  views, TRIBE_Screen_Options' 46 are dialog-base views).
+
+| class | views folded | views | casts in the touched files |
+|---|---|---|---|
+| RGE_Player | 19 | P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100 | 2132 -> 2132 |
+| RGE_Action_Object | 11 | O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj | 440 -> 433 |
+| VisGrid | 7 | Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap | 856 -> 856 |
+| T49AD80List | 7 | AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units | 823 -> 806 |
+| RGE_Sprite | 6 | CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430 | 373 -> 370 |
+| RGE_Map | 4 | Map531470, Map531960, Map55F850, T48DA30Map | 992 -> 992 |
+| TPanel | 3 | T4A1440Field40, T4A1440Obj, T4BBCE0Sub | 136 -> 135 |
+| TDrawSystem | 3 | T41C330Map, TDraw4208F0, TDrawFC0 | 804 -> 803 |
+| RGE_Static_Object | 2 | U531BF0, T52BDA0 | 780 -> 780 |
+| RGE_Master_Static_Object | 2 | T542B80Master, T48CAE0Unit | 274 -> 274 |
+| TChatLog | 2 | T41C330G524, T41EB60Obj | 804 -> 804 |
+| RGE_Action_List | 2 | L4090D0, B4058E0 | 23 -> 22 |
+| TCommunications_Handler | 2 | S4647C0App, S664520App | 646 -> 641 |
+| TribePopUpHelp | 2 | T4A1160, T4A1440 | 14 -> 14 |
+| TDebugLog | 2 | B410850, T440A90 | 16 -> 16 |
+| RGE_Color_Table | 2 | O5AADPal, TTechCiv | 260 -> 259 |
+| TRIBE_Building_Object | 1 | Vt627428G | 531 -> 531 |
+| RGE_Game_World | 1 | W416100 | 100 -> 100 |
+| TRIBE_Game | 1 | W531BC0 | 531 -> 531 |
+| RGE_Active_Sprite_List | 1 | T41A820 | 2 -> 2 |
+| RGE_Base_Game | 1 | G7E60Game | 78 -> 78 |
+| TRIBE_Screen_Game | 1 | T59D370Main | 383 -> 382 |
+| RGE_Animated_Object | 1 | C_vt61DA40_InitUnit | 12 -> 12 |
+| TRIBE_Player | 1 | T5C1A50Player | 105 -> 99 |
+| RGE_Sound | 1 | T5BB_Obj | 3 -> 3 |
+| TRIBE_Master_Building_Object | 1 | T6205D0Master | 14 -> 14 |
+| TRIBE_Screen_Achievements | 1 | T4D30E0Vt | 31 -> 30 |
+| TMessagePanel | 1 | S4B6AAVT | 21 -> 19 |
+| T5836B0Units | 1 | G4090D0 | 14 -> 14 |
+| RGE_Tech | 1 | Tc462500 | 6 -> 6 |
+| S58A780 | 1 | Tr58A810 | 19 -> 19 |
+| RGE_RANDOM_MAP_MODULE | 1 | T4BF1C0 | 0 -> 0 |
+| S4BEF50 | 1 | T4BEFD0 | 0 -> 0 |
+| S4781E0Entry | 1 | Snd533B00 | 519 -> 519 |
+| AIModule | 1 | T4114F0 | 0 -> 0 |
+
+95 views in 35 classes (first batch: the 25 most-mapped classes plus RGE_Player, 67; second batch: the other 232 classes, 28). Nothing kept for TribeMainDecisionAIModule, TribeTacticalAIModule, BuildAIModule, RGE_Moving_Object, TAIRuleEngine, TZoneMapData, THotkeyTable, RGE_Combat_Object, TEasy_Panel and most of the small classes.
+
+  Most candidate views are refused by fold itself (members past the class, slot signatures that differ, ctors in
+  the view, a field typed differently: `unsigned char` vs `char` at the same offset), or break a body when the
+  canonical header enters a TU: the known ones (M6213Zone 0x4829F0, TArrUnitRef / TArrZoneRef 0x49A6F0 / 0x49A920 /
+  0x49AAD0, U4093F0, U403490), and the symbol-counter TUs (0x556D50, 0x51A2E0, 0x561340).
+
+### 6. Members named from usage
+
+1758 placeholder fields (`field_xx`, `f_xx`, `fxx`, `bxx`, `wxx`, ...) in 132 named classes. Evidence collected by
+script, one name per evidence item, the `_<offset>` suffix kept as the codebase does (members.py, mem_copy.py):
+the field is a pointer to a named class (269: `panel_7e4`, `master_868`, `color_table_158`, `command_queue_15ec`,
+`screen_game_149c`), it is cast to a named class pointer in the class's own method bodies (18: `TPanel*` fields
+used as `TTextPanel*` / `TDropDownPanel*` / `TRIBE_Panel_Button*`, `RGE_View` +0x190 / +0x194 `clip_span_*`), or a
+method copies it to / from a named member (29: TRIBE_Panel_Object's cached unit fields `hp_88c`, `owner_920`,
+`line_of_sight_910`, `attribute_amount_held_874`, ...; action targets `world_x_5c`). Conflicts skipped (RGE_Path_Finder
++0x10 is typed `RGE_Game_World*` but cast to `RGE_Static_Object*`). Getter / setter names gave nothing usable: the
+getters are themselves placeholders (`Get9BF_421740`). 306 applied in one gate by `memberbatch.py` (rename.py's
+member scan for all renames on one AST per TU); list in data/types/member_renames_struct2.json. DAT field names
+were not needed: the master classes' fields are already in DAT order with names.
+
+### 7. Globals
+
+- **ADDR(0x...)**: 636 of the 639 uses (325 addresses) are named, typed externs (`addr2glob.py`), declared in
+  Source/globals.hpp with the evidence as a comment: strings and buffers as `char[]` named from their contents
+  (`g_str_status_screen_64D90C`, `g_str_c_fps_txt_64D59C`), scalars typed from their reads (`g_log_fps_66457C`:
+  the LOGFPS switches; `g_fps_log_664580`: the fopen'd c:\fps.txt; `g_low_memory_664538`; `g_lang_dll_664510`;
+  `g_DPSPGUID_TCPIP_62E3B8`: {36E95EE0-8577-11CF-960C-0080C7534E82}; unknown ones keep `g_<addr>`), the four
+  .rdata float constants as `g_flt_*` (literals changed 0x4A8240's code), the panel system / game / comm pointers
+  through their existing header externs, the window-setup IAT calls as `dllimport` calls (CreateMutexA,
+  GetLastError, ReleaseMutex, IsIconic, SetForegroundWindow, GetLastActivePopup, BringWindowToTop, ShowWindow,
+  SendMessageA, CloseHandle, LoadIconA, RegisterClassA). Left: 0x7DF (a resource id), 0x41D670 (the window
+  procedure's address), 0x61C2F0 (FindWindowA's IAT slot: its declaration in the TU takes pointers and the call
+  passes ints). check_calls found one case where the source order matters: VC6 emits 0x4A8240's two float
+  multiplies in the other order once both are symbols; the source is written so the loads match the original.
+  0x4F1440's SymPad 20 -> 16 (the TU gained globals.hpp).
+- **Native plumbing**: build_matched.sh seeds and syncs any `g_<name>_<addr>` global from the image (it matched
+  only `g_<addr>` / `g_pfn_` / `g_vt_`), so the descriptive names keep their image contents natively.
+- **Hex-named globals**: the 16 addresses whose declarations type them as one named class got that class's name
+  (`g_panel_system_66ea48`, `g_game_6645c4` for g_6645c4 / g_6645C4, `g_comm_handler_664520`,
+  `g_object_manager_66db74`, `g_chat_log_664524`, `g_saved_game_list_66450c`, `g_mouse_pointer_66db7c`,
+  `g_occ_grid_772278`, `g_sound_mixer_7407e0`, `g_world_7409f4`, `g_player_7409ec`, `g_ai_rule_engine_7409f0` /
+  `_741f6c`, ...; data/types/global_renames_struct2.json). Left: 742 addresses with only `g_<addr>` names (no typed
+  evidence), and 3 addresses whose spellings meet in one file (g_app_6645c4 & co., g_ej_741f58, g_ej_741f5c).
+
+### 8. Methods
+
+763 placeholder methods with bodies on named classes. 50 named (data/types/method_renames_struct2.json): 42 from
+their vtable slot (the class's own vtable; related vtables - same slot functions at >= 40% of the indices - give
+that slot exactly one non-generic name: `RGE_Player::Update_4AC440`, `InitAI_4AAFC0`,
+`TRIBE_Building_Object::Kill_52DB60`, `SetLocation_5308A0`, `RGE_Combat_Object::Update_435AD0`, ...), 8 forwarders
+named after their callee. The 7 RGE_Action_Object slot names (Tick, Ungarrison, GetVisibility, ...) were backed
+off: each moves 55+ MATCH bodies.
+
+### Numbers
+
+Before = main 8f63d24a, after = struct2 tip, same scripts (collect.py / infer.py re-run first).
+
+| | before | after |
+|---|---|---|
+| match.py | [6797/6797], 246 WIP | [6797/6797], 246 WIP (none worse) |
+| check_calls | 0 mismatches, 38927 relocations checked | 0 mismatches, 39613 checked (ctor/dtor calls, named globals) |
+| measure.py: views / unmapped / byte-offset casts / pointer casts / `*(int*)&` | 4752 / 2345 / 1098 / 12887 / 142 | 4650 / 2341 / 1100 / 12293 / 145 |
+| measure.py: unit views left | 137 | 133 |
+| measure.py: header disagreements info / low / medium | 1351 / 624 / 161 | 1333 / 624 / 156 |
+| structure_report: header-class / view / free MATCH bodies | 5722 / 344 / 731 | 5719 / 347 / 731 |
+| structure_report: names defined in >1 file | 13 | 2 |
+| structure_report: placeholder fields (field_XX) / methods (M_xxxxxx) / unnamed slots in headers | 812 / 848 / 525 | 660 / 808 / 520 |
+| native weak stubs (build_matched) | 2442 | 2426 |
+| address-named header classes (C_vt / C_cluster / C_global) | 173 | 150 |
+| ADDR(0x...) uses | 639 | 3 |
+| `g_<addr>` uses / distinct names | 11461 / 793 | 6446 / 794 (ADDR conversion added ~50 `g_<addr>`; 16 typed ones renamed) |
+
+The view count falls by 102 (95 folded, the rest from the duplicate cleanup). Pointer casts fall by 594: the
+folds' uncast step and the ADDR conversion (`(char*)ADDR(...)` became a plain array name).
+
+### Left, and what needs a decision
+
+- **Folds**: 2341 unmapped views are left, and the mapped views the planner refused. The planner refuses most (a member past the
+  class, a slot signature that differs, a view ctor, `char` vs `unsigned char` at one offset), and the symbol-counter
+  TUs (C_scr_sed.cpp 0x51A2E0, C_cluster_55FA40.cpp 0x561340, 0x556D50) move when a canonical header enters them.
+  The next useful step is per-class: give the class the members the refused views need (into pads, from the
+  binary's access types), then refold.
+- **Members**: 1452 placeholder fields of named classes have no evidence the scripts accept (most are ints read
+  and written only inside their own class). Getter names are placeholders too (`Get9BF_421740`); naming those
+  getters and fields needs reading the bodies.
+- **Globals**: 742 addresses are still only `g_<addr>`; the game object has several per-TU spellings (g_app_6645c4,
+  g_app5A2800_6645C4, g_tpnl_inv_6645C4, ...) typed as different views; they can merge into g_game_6645c4 once
+  those views fold into TRIBE_Game. 0x61C2F0 (FindWindowA's IAT slot) stays an ADDR: the TU's FindWindowA takes
+  pointers, the body passes ints (a cast would be added).
+- **Methods**: 713 placeholder methods left. Needs a decision: RGE_Action_Object's slot names (Tick_407B40,
+  Ungarrison_52AF30, GetVisibility_407B50, TargetId_407BA0, IsOther_407BE0, AttackPoint_407C30,
+  IsVisiblePlayer_407B80) each move 55+ MATCH bodies when applied (not diagnosed: likely another declaration of the
+  old name in the unit family that the AST rename does not reach); they are left as M_.
+- **Classes**: C_cluster_411D20 (the UnitAIModule ctor view) and C_vt628448 (action type 0x85 = 133, whose name
+  the two format tables disagree on and the body does not settle) keep their address names; the two duplicate
+  names in the host PE-alias TU stay by design.
+- `data/types/*_struct2.json` record every applied member / method / global rename (old -> new, evidence) for
+  carrying them into other trees.

@@ -40,16 +40,16 @@
    "views": [
     {
      "name": "V00",
-     "views": 5,
+     "views": 4,
      "sigs": {
-      "void ()": 5
+      "void ()": 4
      }
     },
     {
-     "name": "slot_000",
-     "views": 1,
+     "name": "p00",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -81,7 +81,7 @@
      }
     },
     {
-     "name": "p00",
+     "name": "p000",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -126,17 +126,17 @@
    },
    "views": [
     {
-     "name": "V04",
-     "views": 3,
+     "name": "p01",
+     "views": 2,
      "sigs": {
-      "void ()": 3
+      "void ()": 2
      }
     },
     {
-     "name": "slot_004",
-     "views": 1,
+     "name": "V04",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -168,7 +168,7 @@
      }
     },
     {
-     "name": "p01",
+     "name": "p004",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -213,16 +213,16 @@
    "views": [
     {
      "name": "V08",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
+      "void ()": 3
      }
     },
     {
-     "name": "slot_008",
-     "views": 1,
+     "name": "p02",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -254,7 +254,7 @@
      }
     },
     {
-     "name": "p02",
+     "name": "p008",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -292,16 +292,16 @@
    "views": [
     {
      "name": "V0C",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
+      "void ()": 3
      }
     },
     {
-     "name": "slot_00c",
-     "views": 1,
+     "name": "p03",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -333,7 +333,7 @@
      }
     },
     {
-     "name": "p03",
+     "name": "p00c",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -379,16 +379,9 @@
    "views": [
     {
      "name": "V10",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "slot_010",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -414,6 +407,20 @@
     },
     {
      "name": "p1_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p010",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p04",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -466,16 +473,9 @@
    "views": [
     {
      "name": "V14",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "slot_014",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -501,6 +501,20 @@
     },
     {
      "name": "p1_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p014",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p05",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -545,16 +559,9 @@
    "views": [
     {
      "name": "V18",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "slot_018",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -580,6 +587,20 @@
     },
     {
      "name": "p1_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p018",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p06",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -624,16 +645,9 @@
    "views": [
     {
      "name": "V1C",
-     "views": 4,
+     "views": 3,
      "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "slot_01c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -659,6 +673,20 @@
     },
     {
      "name": "p1_3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Ally_1C",
+     "views": 1,
+     "sigs": {
+      "int (int)": 1
+     }
+    },
+    {
+     "name": "p07",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -703,16 +731,9 @@
    "views": [
     {
      "name": "V20",
-     "views": 3,
+     "views": 2,
      "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "slot_020",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -738,6 +759,13 @@
     },
     {
      "name": "p2_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p08",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -789,16 +817,9 @@
    "views": [
     {
      "name": "V24",
-     "views": 3,
+     "views": 2,
      "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "slot_024",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -824,6 +845,13 @@
     },
     {
      "name": "p2_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p09",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -883,16 +911,9 @@
    "views": [
     {
      "name": "V28",
-     "views": 3,
+     "views": 2,
      "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "slot_028",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -918,6 +939,13 @@
     },
     {
      "name": "p2_2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p0a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -956,8 +984,8 @@
      "level": "RGE_Player",
      "addr": "0x4AAFC0",
      "stub": false,
-     "sym": "RGE_Player::M_4AAFC0",
-     "name": "M_4AAFC0",
+     "sym": "RGE_Player::InitAI_4AAFC0",
+     "name": "InitAI_4AAFC0",
      "state": "MATCH"
     },
     {
@@ -971,24 +999,10 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AAFC0",
+    "name": "InitAI_4AAFC0",
     "sig": "void (char *, char *, char *, int, int)"
    },
    "views": [
-    {
-     "name": "V2C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_02c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
     {
      "name": "vs_b1",
      "views": 1,
@@ -1018,6 +1032,13 @@
      }
     },
     {
+     "name": "p0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p83",
      "views": 1,
      "sigs": {
@@ -1032,6 +1053,13 @@
      }
     },
     {
+     "name": "V2C",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s92",
      "views": 1,
      "sigs": {
@@ -1039,7 +1067,7 @@
      }
     }
    ],
-   "canonical": "M_4AAFC0",
+   "canonical": "InitAI_4AAFC0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -1069,20 +1097,6 @@
    },
    "views": [
     {
-     "name": "V30",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_030",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b2",
      "views": 1,
      "sigs": {
@@ -1111,7 +1125,21 @@
      }
     },
     {
+     "name": "p0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p120",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V30",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1155,20 +1183,6 @@
    },
    "views": [
     {
-     "name": "V34",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_034",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b3",
      "views": 1,
      "sigs": {
@@ -1197,7 +1211,21 @@
      }
     },
     {
+     "name": "p0d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p121",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V34",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1241,20 +1269,6 @@
    },
    "views": [
     {
-     "name": "V38",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_038",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b4",
      "views": 1,
      "sigs": {
@@ -1283,7 +1297,21 @@
      }
     },
     {
+     "name": "p0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p122",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V38",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1335,20 +1363,6 @@
    },
    "views": [
     {
-     "name": "V3C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_03c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b5",
      "views": 1,
      "sigs": {
@@ -1377,7 +1391,21 @@
      }
     },
     {
+     "name": "p0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p123",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V3C",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1421,20 +1449,6 @@
    },
    "views": [
     {
-     "name": "V40",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_040",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b6",
      "views": 1,
      "sigs": {
@@ -1463,7 +1477,21 @@
      }
     },
     {
+     "name": "p10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p160",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V40",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1507,20 +1535,6 @@
    },
    "views": [
     {
-     "name": "V44",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_044",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b7",
      "views": 1,
      "sigs": {
@@ -1549,7 +1563,21 @@
      }
     },
     {
+     "name": "p11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p161",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V44",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1593,20 +1621,6 @@
    },
    "views": [
     {
-     "name": "V48",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_048",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b8",
      "views": 1,
      "sigs": {
@@ -1635,7 +1649,21 @@
      }
     },
     {
+     "name": "p12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p162",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V48",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1687,20 +1715,6 @@
    },
    "views": [
     {
-     "name": "V4C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_04c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_b9",
      "views": 1,
      "sigs": {
@@ -1729,7 +1743,21 @@
      }
     },
     {
+     "name": "p13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p163",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V4C",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1781,20 +1809,6 @@
    },
    "views": [
     {
-     "name": "V50",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_050",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_c0",
      "views": 1,
      "sigs": {
@@ -1823,7 +1837,21 @@
      }
     },
     {
+     "name": "p14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p200",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V50",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1875,20 +1903,6 @@
    },
    "views": [
     {
-     "name": "V54",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_054",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vs_c1",
      "views": 1,
      "sigs": {
@@ -1917,7 +1931,21 @@
      }
     },
     {
+     "name": "p15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p201",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V54",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1949,8 +1977,8 @@
      "level": "RGE_Player",
      "addr": "0x4AA5D0",
      "stub": false,
-     "sym": "RGE_Player::M_4AA5D0",
-     "name": "M_4AA5D0",
+     "sym": "RGE_Player::AddSN_4AA5D0",
+     "name": "AddSN_4AA5D0",
      "state": "MATCH"
     },
     {
@@ -1964,24 +1992,10 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AA5D0",
+    "name": "AddSN_4AA5D0",
     "sig": "void (int, int, int)"
    },
    "views": [
-    {
-     "name": "V58",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "slot_058",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
     {
      "name": "vs_c2",
      "views": 1,
@@ -2011,7 +2025,21 @@
      }
     },
     {
+     "name": "p16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p202",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V58",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2025,7 +2053,7 @@
      }
     }
    ],
-   "canonical": "M_4AA5D0",
+   "canonical": "AddSN_4AA5D0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -2043,8 +2071,8 @@
      "level": "RGE_Player",
      "addr": "0x4AB250",
      "stub": false,
-     "sym": "RGE_Player::M_4AB250",
-     "name": "M_4AB250",
+     "sym": "RGE_Player::Create_4AB250",
+     "name": "Create_4AB250",
      "state": "MATCH"
     },
     {
@@ -2058,24 +2086,10 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AB250",
+    "name": "Create_4AB250",
     "sig": "S622368ObjVT2 * (float, float, float, short, unsigned char, int)"
    },
    "views": [
-    {
-     "name": "V5C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "Load_05c",
-     "views": 1,
-     "sigs": {
-      "T5E9D50Obj * (float, float, float, short, char, int)": 1
-     }
-    },
     {
      "name": "vs_c3",
      "views": 1,
@@ -2105,7 +2119,21 @@
      }
     },
     {
+     "name": "p17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p203",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V5C",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2119,7 +2147,7 @@
      }
     }
    ],
-   "canonical": "M_4AB250",
+   "canonical": "Create_4AB250",
    "why": "base implementation",
    "status": "declared"
   },
@@ -2157,13 +2185,6 @@
    },
    "views": [
     {
-     "name": "V60",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "vs_c4",
      "views": 1,
      "sigs": {
@@ -2192,7 +2213,21 @@
      }
     },
     {
+     "name": "p18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p240",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V60",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2244,13 +2279,6 @@
    },
    "views": [
     {
-     "name": "V64",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "vs_c5",
      "views": 1,
      "sigs": {
@@ -2279,7 +2307,21 @@
      }
     },
     {
+     "name": "p19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p241",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V64",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2323,13 +2365,6 @@
    },
    "views": [
     {
-     "name": "V68",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "vs_c6",
      "views": 1,
      "sigs": {
@@ -2358,7 +2393,21 @@
      }
     },
     {
+     "name": "p1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p242",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V68",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2398,8 +2447,8 @@
      "level": "TRIBE_Player",
      "addr": "0x59DAC0",
      "stub": false,
-     "sym": "TRIBE_Player::M_59DAC0",
-     "name": "M_59DAC0",
+     "sym": "TRIBE_Player::LoadGated_59DAC0",
+     "name": "LoadGated_59DAC0",
      "state": "MATCH"
     }
    ],
@@ -2409,13 +2458,6 @@
     "sig": "void (int, short *, float)"
    },
    "views": [
-    {
-     "name": "V6C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
     {
      "name": "vs_c7",
      "views": 1,
@@ -2445,7 +2487,21 @@
      }
     },
     {
+     "name": "p1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p243",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V6C",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2497,13 +2553,6 @@
    },
    "views": [
     {
-     "name": "V70",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "vs_c8",
      "views": 1,
      "sigs": {
@@ -2532,7 +2581,21 @@
      }
     },
     {
+     "name": "p1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p280",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "V70",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2612,6 +2675,13 @@
      }
     },
     {
+     "name": "p1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p281",
      "views": 1,
      "sigs": {
@@ -2623,13 +2693,6 @@
      "views": 1,
      "sigs": {
       "void ()": 1
-     }
-    },
-    {
-     "name": "SetAttr_74",
-     "views": 1,
-     "sigs": {
-      "void (int, float)": 1
      }
     },
     {
@@ -2714,6 +2777,13 @@
      }
     },
     {
+     "name": "p1e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p282",
      "views": 1,
      "sigs": {
@@ -2739,8 +2809,8 @@
      "level": "RGE_Player",
      "addr": "0x4AC440",
      "stub": false,
-     "sym": "RGE_Player::M_4AC440",
-     "name": "M_4AC440",
+     "sym": "RGE_Player::Update_4AC440",
+     "name": "Update_4AC440",
      "state": "MATCH"
     },
     {
@@ -2754,7 +2824,7 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AC440",
+    "name": "Update_4AC440",
     "sig": "void ()"
    },
    "views": [
@@ -2774,6 +2844,13 @@
     },
     {
      "name": "i00",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p1f",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2801,7 +2878,7 @@
      }
     }
    ],
-   "canonical": "M_4AC440",
+   "canonical": "Update_4AC440",
    "why": "base implementation",
    "status": "declared"
   },
@@ -2854,6 +2931,13 @@
     },
     {
      "name": "i01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p20",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2940,6 +3024,13 @@
      }
     },
     {
+     "name": "p21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p321",
      "views": 1,
      "sigs": {
@@ -3012,6 +3103,13 @@
      }
     },
     {
+     "name": "p22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p322",
      "views": 1,
      "sigs": {
@@ -3078,6 +3176,13 @@
     },
     {
      "name": "i10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p23",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3164,6 +3269,13 @@
      }
     },
     {
+     "name": "p24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p360",
      "views": 1,
      "sigs": {
@@ -3211,8 +3323,8 @@
      "level": "TRIBE_Player",
      "addr": "0x5A3400",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A3400",
-     "name": "M_5A3400",
+     "sym": "TRIBE_Player::Notify_5A3400",
+     "name": "Notify_5A3400",
      "state": "MATCH"
     }
    ],
@@ -3238,6 +3350,13 @@
     },
     {
      "name": "i12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p25",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3291,8 +3410,8 @@
      "level": "TRIBE_Player",
      "addr": "0x5A3480",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A3480",
-     "name": "M_5A3480",
+     "sym": "TRIBE_Player::Notify_5A3480",
+     "name": "Notify_5A3480",
      "state": "MATCH"
     }
    ],
@@ -3318,6 +3437,13 @@
     },
     {
      "name": "i13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p26",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3371,8 +3497,8 @@
      "level": "TRIBE_Player",
      "addr": "0x5A3500",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A3500",
-     "name": "M_5A3500",
+     "sym": "TRIBE_Player::Notify_5A3500",
+     "name": "Notify_5A3500",
      "state": "MATCH"
     }
    ],
@@ -3398,6 +3524,13 @@
     },
     {
      "name": "i20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p27",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3484,6 +3617,13 @@
      }
     },
     {
+     "name": "p28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p400",
      "views": 1,
      "sigs": {
@@ -3523,8 +3663,8 @@
      "level": "RGE_Player",
      "addr": "0x4AD4F0",
      "stub": false,
-     "sym": "RGE_Player::M_4AD4F0",
-     "name": "M_4AD4F0",
+     "sym": "RGE_Player::Make_4AD4F0",
+     "name": "Make_4AD4F0",
      "state": "MATCH"
     },
     {
@@ -3538,7 +3678,7 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AD4F0",
+    "name": "Make_4AD4F0",
     "sig": "RGE_Static_Object * (int, float, float, float, int)"
    },
    "views": [
@@ -3558,6 +3698,13 @@
     },
     {
      "name": "i22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p29",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3585,7 +3732,7 @@
      }
     }
    ],
-   "canonical": "M_4AD4F0",
+   "canonical": "Make_4AD4F0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -3630,6 +3777,13 @@
     },
     {
      "name": "i23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3709,6 +3863,13 @@
      }
     },
     {
+     "name": "p2b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "Vac_AC",
      "views": 1,
      "sigs": {
@@ -3741,8 +3902,8 @@
      "level": "RGE_Player",
      "addr": "0x4ADF90",
      "stub": false,
-     "sym": "RGE_Player::M_4ADF90",
-     "name": "M_4ADF90",
+     "sym": "RGE_Player::GetHelp_4ADF90",
+     "name": "GetHelp_4ADF90",
      "state": "MATCH"
     },
     {
@@ -3782,6 +3943,13 @@
      }
     },
     {
+     "name": "p2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s440",
      "views": 1,
      "sigs": {
@@ -3789,9 +3957,9 @@
      }
     }
    ],
-   "canonical": "Slot_0B0",
-   "why": "static body",
-   "status": "declared"
+   "canonical": "GetHelp_4ADF90",
+   "why": "base implementation",
+   "status": "rename"
   },
   {
    "slot": 45,
@@ -3834,6 +4002,13 @@
     },
     {
      "name": "i32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2d",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3892,6 +4067,13 @@
     },
     {
      "name": "i33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p2e",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3964,6 +4146,13 @@
      }
     },
     {
+     "name": "p2f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "V47",
      "views": 1,
      "sigs": {
@@ -4016,6 +4205,13 @@
     },
     {
      "name": "j01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p30",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4080,6 +4276,13 @@
      }
     },
     {
+     "name": "p31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s490",
      "views": 1,
      "sigs": {
@@ -4132,6 +4335,13 @@
     },
     {
      "name": "j03",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p32",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4196,6 +4406,13 @@
      }
     },
     {
+     "name": "p33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f51_",
      "views": 1,
      "sigs": {
@@ -4248,6 +4465,13 @@
     },
     {
      "name": "j11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p34",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4312,6 +4536,13 @@
      }
     },
     {
+     "name": "p35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f53_",
      "views": 1,
      "sigs": {
@@ -4364,6 +4595,13 @@
     },
     {
      "name": "j13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p36",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4428,6 +4666,13 @@
      }
     },
     {
+     "name": "p37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f55_",
      "views": 1,
      "sigs": {
@@ -4480,6 +4725,13 @@
     },
     {
      "name": "j21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p38",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4544,6 +4796,13 @@
      }
     },
     {
+     "name": "p39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f57_",
      "views": 1,
      "sigs": {
@@ -4596,6 +4855,13 @@
     },
     {
      "name": "j23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4660,6 +4926,13 @@
      }
     },
     {
+     "name": "p3b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f59_",
      "views": 1,
      "sigs": {
@@ -4712,6 +4985,13 @@
     },
     {
      "name": "j31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3c",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4776,6 +5056,13 @@
      }
     },
     {
+     "name": "p3d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f61_",
      "views": 1,
      "sigs": {
@@ -4828,6 +5115,13 @@
     },
     {
      "name": "j33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p3e",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4892,6 +5186,13 @@
      }
     },
     {
+     "name": "p3f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f63_",
      "views": 1,
      "sigs": {
@@ -4944,6 +5245,13 @@
     },
     {
      "name": "k01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p40",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5008,6 +5316,13 @@
      }
     },
     {
+     "name": "p41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f65_",
      "views": 1,
      "sigs": {
@@ -5066,6 +5381,13 @@
      }
     },
     {
+     "name": "p42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f66_",
      "views": 1,
      "sigs": {
@@ -5118,6 +5440,13 @@
     },
     {
      "name": "k10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p43",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5190,6 +5519,13 @@
      }
     },
     {
+     "name": "p44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f68_",
      "views": 1,
      "sigs": {
@@ -5250,6 +5586,13 @@
     },
     {
      "name": "k12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p45",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5322,6 +5665,13 @@
      }
     },
     {
+     "name": "p46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f70_",
      "views": 1,
      "sigs": {
@@ -5347,8 +5697,8 @@
      "level": "RGE_Player",
      "addr": "0x4AE900",
      "stub": false,
-     "sym": "RGE_Player::M_4AE900",
-     "name": "M_4AE900",
+     "sym": "RGE_Player::Notify_4AE900",
+     "name": "Notify_4AE900",
      "state": "MATCH"
     },
     {
@@ -5362,7 +5712,7 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AE900",
+    "name": "Notify_4AE900",
     "sig": "void (int, int, int, int, int, int)"
    },
    "views": [
@@ -5388,6 +5738,13 @@
      }
     },
     {
+     "name": "p47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f71_",
      "views": 1,
      "sigs": {
@@ -5395,7 +5752,7 @@
      }
     }
    ],
-   "canonical": "M_4AE900",
+   "canonical": "Notify_4AE900",
    "why": "base implementation",
    "status": "declared"
   },
@@ -5448,6 +5805,13 @@
     },
     {
      "name": "k21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p48",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5520,6 +5884,13 @@
      }
     },
     {
+     "name": "p49",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f73_",
      "views": 1,
      "sigs": {
@@ -5580,6 +5951,13 @@
     },
     {
      "name": "k23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p4a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5652,6 +6030,13 @@
      }
     },
     {
+     "name": "p4b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "slot_075",
      "views": 1,
      "sigs": {
@@ -5716,6 +6101,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p4c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "NewScore_4AEA10",
@@ -5771,6 +6163,13 @@
     },
     {
      "name": "k32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p4d",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5834,6 +6233,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p4e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_138",
@@ -5885,6 +6291,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p4f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_13C",
@@ -5932,6 +6345,13 @@
     },
     {
      "name": "l01",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p50",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5995,6 +6415,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p51",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_144",
@@ -6054,6 +6481,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p52",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_148",
@@ -6100,6 +6534,13 @@
     },
     {
      "name": "l10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p53",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6154,6 +6595,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p54",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "M_5A10B0",
@@ -6200,6 +6648,13 @@
     },
     {
      "name": "l12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p55",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6254,6 +6709,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p56",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "M_5A10F0",
@@ -6300,6 +6762,13 @@
     },
     {
      "name": "l20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p57",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6354,6 +6823,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p58",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "M_5A11B0",
@@ -6397,6 +6873,13 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "p59",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "M_5A1210",
@@ -6429,6 +6912,13 @@
    "views": [
     {
      "name": "l23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p5a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6469,6 +6959,13 @@
      "sigs": {
       "void (int, int, int, int)": 1
      }
+    },
+    {
+     "name": "p5b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "Slot_16C",
@@ -6498,7 +6995,15 @@
     "name": "M_5A1270",
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
-   "views": [],
+   "views": [
+    {
+     "name": "p5c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
    "canonical": "M_5A1270",
    "why": "base implementation",
    "status": "declared"
@@ -6526,7 +7031,15 @@
     "name": "M_5A1290",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
-   "views": [],
+   "views": [
+    {
+     "name": "p5d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
    "canonical": "M_5A1290",
    "why": "base implementation",
    "status": "declared"
@@ -6554,7 +7067,15 @@
     "name": "Slot_178",
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
-   "views": [],
+   "views": [
+    {
+     "name": "Done_178",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, int)": 1
+     }
+    }
+   ],
    "canonical": "Slot_178",
    "why": "shared stub / other class",
    "status": "declared"
@@ -6582,7 +7103,15 @@
     "name": "M_5A12D0",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
-   "views": [],
+   "views": [
+    {
+     "name": "Done_17C",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int)": 1
+     }
+    }
+   ],
    "canonical": "M_5A12D0",
    "why": "base implementation",
    "status": "declared"

@@ -11,7 +11,7 @@
   "RGE_Doppelganger_Object": 190,
   "RGE_Missile_Object": 214
  },
- "views_with_slots": 119,
+ "views_with_slots": 111,
  "slots": [
   {
    "slot": 0,
@@ -104,9 +104,9 @@
    "views": [
     {
      "name": "s00",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -138,18 +138,18 @@
      }
     },
     {
-     "name": "v00",
-     "views": 6,
-     "sigs": {
-      "void ()": 5,
-      "void (int)": 1
-     }
-    },
-    {
      "name": "v0_0",
      "views": 5,
      "sigs": {
       "void ()": 5
+     }
+    },
+    {
+     "name": "v00",
+     "views": 5,
+     "sigs": {
+      "void ()": 4,
+      "void (int)": 1
      }
     },
     {
@@ -160,24 +160,10 @@
      }
     },
     {
-     "name": "vs_a0",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "V00",
      "views": 4,
      "sigs": {
       "void ()": 4
-     }
-    },
-    {
-     "name": "u_000",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -196,7 +182,7 @@
      }
     },
     {
-     "name": "u00",
+     "name": "vs_a0",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -204,13 +190,6 @@
     },
     {
      "name": "a0",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a0_0",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -231,7 +210,21 @@
      }
     },
     {
+     "name": "u_000",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s000",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "a0_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -350,13 +343,6 @@
      }
     },
     {
-     "name": "o000",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V0a",
      "views": 1,
      "sigs": {
@@ -365,6 +351,13 @@
     },
     {
      "name": "sm0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "u00",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -476,14 +469,14 @@
    },
    "views": [
     {
-     "name": "s01",
-     "views": 12,
+     "name": "v004",
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
-     "name": "v004",
+     "name": "s01",
      "views": 11,
      "sigs": {
       "void ()": 11
@@ -505,20 +498,6 @@
     },
     {
      "name": "vs_a1",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_004",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v01",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -526,13 +505,6 @@
     },
     {
      "name": "a1",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a0_1",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -553,7 +525,21 @@
      }
     },
     {
+     "name": "u_004",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_04",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v01",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -567,7 +553,7 @@
      }
     },
     {
-     "name": "u01",
+     "name": "a0_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -694,13 +680,6 @@
     },
     {
      "name": "u004",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o004",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -854,9 +833,9 @@
    "views": [
     {
      "name": "s02",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -881,27 +860,6 @@
      }
     },
     {
-     "name": "vs_a2",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_008",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v02",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Destroy_526CA0",
      "views": 3,
      "sigs": {
@@ -909,14 +867,14 @@
      }
     },
     {
-     "name": "a2",
+     "name": "vs_a2",
      "views": 3,
      "sigs": {
       "void ()": 3
      }
     },
     {
-     "name": "a0_2",
+     "name": "a2",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -937,6 +895,20 @@
      }
     },
     {
+     "name": "u_008",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v02",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s002",
      "views": 2,
      "sigs": {
@@ -944,7 +916,7 @@
      }
     },
     {
-     "name": "u02",
+     "name": "a0_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -1084,13 +1056,6 @@
      }
     },
     {
-     "name": "o008",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V0c",
      "views": 1,
      "sigs": {
@@ -1202,8 +1167,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x5317D0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::Vt_5317D0",
-     "name": "Vt_5317D0",
+     "sym": "TRIBE_Building_Object::Draw_5317D0",
+     "name": "Draw_5317D0",
      "state": "MATCH"
     }
    ],
@@ -1215,9 +1180,9 @@
    "views": [
     {
      "name": "s03",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -1235,27 +1200,6 @@
      }
     },
     {
-     "name": "vs_a3",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_00C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v03",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Draw_0C",
      "views": 3,
      "sigs": {
@@ -1264,14 +1208,14 @@
      }
     },
     {
-     "name": "a3",
+     "name": "vs_a3",
      "views": 3,
      "sigs": {
       "void ()": 3
      }
     },
     {
-     "name": "a0_3",
+     "name": "a3",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -1306,7 +1250,21 @@
      }
     },
     {
+     "name": "u_00C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_0C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v03",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -1327,7 +1285,7 @@
      }
     },
     {
-     "name": "u03",
+     "name": "a0_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -1453,13 +1411,6 @@
      }
     },
     {
-     "name": "o00c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V0d",
      "views": 1,
      "sigs": {
@@ -1571,8 +1522,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x531860",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_531860",
-     "name": "M_531860",
+     "sym": "TRIBE_Building_Object::Draw_531860",
+     "name": "Draw_531860",
      "state": "MATCH"
     }
    ],
@@ -1584,9 +1535,9 @@
    "views": [
     {
      "name": "s04",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -1611,27 +1562,6 @@
      }
     },
     {
-     "name": "vs_a4",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_010",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v04",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "DrawShadow_10",
      "views": 3,
      "sigs": {
@@ -1640,7 +1570,7 @@
      }
     },
     {
-     "name": "a1_0",
+     "name": "vs_a4",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -1661,7 +1591,21 @@
      }
     },
     {
+     "name": "u_010",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_10",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v04",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -1675,14 +1619,14 @@
      }
     },
     {
-     "name": "u04",
+     "name": "a4",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a4",
+     "name": "a1_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -1815,13 +1759,6 @@
      }
     },
     {
-     "name": "o010",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V1a",
      "views": 1,
      "sigs": {
@@ -1926,8 +1863,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x5318E0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_5318E0",
-     "name": "M_5318E0",
+     "sym": "TRIBE_Building_Object::Draw_5318E0",
+     "name": "Draw_5318E0",
      "state": "MATCH"
     }
    ],
@@ -1939,9 +1876,9 @@
    "views": [
     {
      "name": "s05",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -1966,27 +1903,6 @@
      }
     },
     {
-     "name": "vs_a5",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_014",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v05",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "DrawObj_14",
      "views": 3,
      "sigs": {
@@ -1995,7 +1911,7 @@
      }
     },
     {
-     "name": "a1_1",
+     "name": "vs_a5",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -2016,7 +1932,21 @@
      }
     },
     {
+     "name": "u_014",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_14",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v05",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -2030,14 +1960,14 @@
      }
     },
     {
-     "name": "u05",
+     "name": "a5",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a5",
+     "name": "a1_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -2170,13 +2100,6 @@
      }
     },
     {
-     "name": "o014",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V1b",
      "views": 1,
      "sigs": {
@@ -2286,9 +2209,9 @@
    "views": [
     {
      "name": "s06",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -2322,27 +2245,6 @@
     },
     {
      "name": "vs_a6",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_018",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v06",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a1_2",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -2363,6 +2265,20 @@
      }
     },
     {
+     "name": "u_018",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v06",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s006",
      "views": 2,
      "sigs": {
@@ -2370,14 +2286,14 @@
      }
     },
     {
-     "name": "u06",
+     "name": "a6",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a6",
+     "name": "a1_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -2517,13 +2433,6 @@
      }
     },
     {
-     "name": "o018",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V1c",
      "views": 1,
      "sigs": {
@@ -2633,9 +2542,9 @@
    "views": [
     {
      "name": "s07",
-     "views": 12,
+     "views": 11,
      "sigs": {
-      "void ()": 12
+      "void ()": 11
      }
     },
     {
@@ -2662,27 +2571,6 @@
     },
     {
      "name": "vs_a7",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_01C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v07",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a1_3",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -2717,7 +2605,21 @@
      }
     },
     {
+     "name": "u_01C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_1C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v07",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -2738,14 +2640,14 @@
      }
     },
     {
-     "name": "u07",
+     "name": "a7",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a7",
+     "name": "a1_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -2871,13 +2773,6 @@
      }
     },
     {
-     "name": "o01c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V1d",
      "views": 1,
      "sigs": {
@@ -2994,9 +2889,9 @@
     },
     {
      "name": "s08",
-     "views": 9,
+     "views": 8,
      "sigs": {
-      "void ()": 9
+      "void ()": 8
      }
     },
     {
@@ -3014,27 +2909,6 @@
      }
     },
     {
-     "name": "vs_a8",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_020",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v08",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "DrawBox_20",
      "views": 3,
      "sigs": {
@@ -3043,7 +2917,7 @@
      }
     },
     {
-     "name": "a2_0",
+     "name": "vs_a8",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -3071,7 +2945,21 @@
      }
     },
     {
+     "name": "u_020",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_20",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v08",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -3085,14 +2973,14 @@
      }
     },
     {
-     "name": "u08",
+     "name": "a8",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a8",
+     "name": "a2_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -3219,13 +3107,6 @@
     },
     {
      "name": "u020",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o020",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3360,8 +3241,8 @@
      "level": "RGE_Combat_Object",
      "addr": "0x435AD0",
      "stub": false,
-     "sym": "RGE_Combat_Object::M_435AD0",
-     "name": "M_435AD0",
+     "sym": "RGE_Combat_Object::Update_435AD0",
+     "name": "Update_435AD0",
      "state": "MATCH"
     },
     {
@@ -3376,8 +3257,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x52E420",
      "stub": false,
-     "sym": "TRIBE_Building_Object::Vt_52E420",
-     "name": "Vt_52E420",
+     "sym": "TRIBE_Building_Object::Update_52E420",
+     "name": "Update_52E420",
      "state": "MATCH"
     },
     {
@@ -3412,9 +3293,9 @@
     },
     {
      "name": "s09",
-     "views": 9,
+     "views": 8,
      "sigs": {
-      "void ()": 9
+      "void ()": 8
      }
     },
     {
@@ -3432,27 +3313,6 @@
      }
     },
     {
-     "name": "vs_a9",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_024",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v09",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Update_4088C0",
      "views": 3,
      "sigs": {
@@ -3461,7 +3321,7 @@
      }
     },
     {
-     "name": "a2_1",
+     "name": "vs_a9",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -3489,7 +3349,21 @@
      }
     },
     {
+     "name": "u_024",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_24",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v09",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -3503,14 +3377,14 @@
      }
     },
     {
-     "name": "u09",
+     "name": "a9",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "a9",
+     "name": "a2_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -3637,13 +3511,6 @@
     },
     {
      "name": "u024",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o024",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3786,31 +3653,10 @@
      }
     },
     {
-     "name": "vs_b0",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "a10",
      "views": 4,
      "sigs": {
       "void ()": 4
-     }
-    },
-    {
-     "name": "u_028",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0a",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -3821,7 +3667,7 @@
      }
     },
     {
-     "name": "a2_2",
+     "name": "vs_b0",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -3842,6 +3688,20 @@
      }
     },
     {
+     "name": "u_028",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0a",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s010",
      "views": 2,
      "sigs": {
@@ -3849,14 +3709,7 @@
      }
     },
     {
-     "name": "u0a",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s10",
+     "name": "a2_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -3996,6 +3849,13 @@
      }
     },
     {
+     "name": "s10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "c2",
      "views": 1,
      "sigs": {
@@ -4004,13 +3864,6 @@
     },
     {
      "name": "u028",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o028",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4136,8 +3989,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x52E380",
      "stub": false,
-     "sym": "TRIBE_Building_Object::Vt_52E380",
-     "name": "Vt_52E380",
+     "sym": "TRIBE_Building_Object::Relink_52E380",
+     "name": "Relink_52E380",
      "state": "MATCH"
     },
     {
@@ -4185,13 +4038,6 @@
      }
     },
     {
-     "name": "vs_b1",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "a11",
      "views": 4,
      "sigs": {
@@ -4199,21 +4045,7 @@
      }
     },
     {
-     "name": "u_02C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0b",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a2_3",
+     "name": "vs_b1",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -4248,6 +4080,20 @@
      }
     },
     {
+     "name": "u_02C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0b",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s011",
      "views": 2,
      "sigs": {
@@ -4262,14 +4108,7 @@
      }
     },
     {
-     "name": "u0b",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s11",
+     "name": "a2_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -4409,6 +4248,13 @@
      }
     },
     {
+     "name": "s11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "c3",
      "views": 1,
      "sigs": {
@@ -4417,13 +4263,6 @@
     },
     {
      "name": "u02c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o02c",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4548,8 +4387,8 @@
      "level": "RGE_Animated_Object",
      "addr": "0x41A3B0",
      "stub": false,
-     "sym": "RGE_Animated_Object::M_41A3B0",
-     "name": "M_41A3B0",
+     "sym": "RGE_Animated_Object::Save_41A3B0",
+     "name": "Save_41A3B0",
      "state": "MATCH"
     },
     {
@@ -4644,13 +4483,6 @@
      }
     },
     {
-     "name": "vs_b2",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "a12",
      "views": 4,
      "sigs": {
@@ -4658,21 +4490,7 @@
      }
     },
     {
-     "name": "u_030",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0c",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "a3_0",
+     "name": "vs_b2",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -4693,6 +4511,20 @@
      }
     },
     {
+     "name": "u_030",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0c",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s012",
      "views": 2,
      "sigs": {
@@ -4700,14 +4532,7 @@
      }
     },
     {
-     "name": "u0c",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s12",
+     "name": "a3_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -4847,6 +4672,13 @@
      }
     },
     {
+     "name": "s12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "d0",
      "views": 1,
      "sigs": {
@@ -4855,13 +4687,6 @@
     },
     {
      "name": "u030",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o030",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5018,31 +4843,10 @@
      }
     },
     {
-     "name": "vs_b3",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "a13",
      "views": 4,
      "sigs": {
       "void ()": 4
-     }
-    },
-    {
-     "name": "u_034",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0d",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -5053,7 +4857,7 @@
      }
     },
     {
-     "name": "a3_1",
+     "name": "vs_b3",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -5074,6 +4878,20 @@
      }
     },
     {
+     "name": "u_034",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0d",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s013",
      "views": 2,
      "sigs": {
@@ -5081,14 +4899,7 @@
      }
     },
     {
-     "name": "u0d",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s13",
+     "name": "a3_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -5221,6 +5032,13 @@
      }
     },
     {
+     "name": "s13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "d1",
      "views": 1,
      "sigs": {
@@ -5229,13 +5047,6 @@
     },
     {
      "name": "u034",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o034",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5361,16 +5172,16 @@
      "level": "RGE_Combat_Object",
      "addr": "0x436D50",
      "stub": false,
-     "sym": "RGE_Combat_Object::M_436D50",
-     "name": "M_436D50",
+     "sym": "RGE_Combat_Object::SetLocation_436D50",
+     "name": "SetLocation_436D50",
      "state": "MATCH"
     },
     {
      "level": "TRIBE_Building_Object",
      "addr": "0x5308A0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_5308A0",
-     "name": "M_5308A0",
+     "sym": "TRIBE_Building_Object::SetLocation_5308A0",
+     "name": "SetLocation_5308A0",
      "state": "MATCH"
     }
    ],
@@ -5409,27 +5220,6 @@
      }
     },
     {
-     "name": "vs_b4",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_038",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0e",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SetLocation_48CF00",
      "views": 3,
      "sigs": {
@@ -5438,7 +5228,7 @@
      }
     },
     {
-     "name": "a3_2",
+     "name": "vs_b4",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -5466,6 +5256,20 @@
      }
     },
     {
+     "name": "u_038",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0e",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s014",
      "views": 2,
      "sigs": {
@@ -5473,14 +5277,7 @@
      }
     },
     {
-     "name": "u0e",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s14",
+     "name": "a3_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -5613,6 +5410,13 @@
      }
     },
     {
+     "name": "s14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "d2",
      "views": 1,
      "sigs": {
@@ -5621,13 +5425,6 @@
     },
     {
      "name": "u038",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o038",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5760,8 +5557,8 @@
      "level": "RGE_Missile_Object",
      "addr": "0x488000",
      "stub": false,
-     "sym": "RGE_Missile_Object::M_488000",
-     "name": "M_488000",
+     "sym": "RGE_Missile_Object::SetZ_488000",
+     "name": "SetZ_488000",
      "state": "MATCH"
     }
    ],
@@ -5793,31 +5590,10 @@
      }
     },
     {
-     "name": "vs_b5",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "a15",
      "views": 4,
      "sigs": {
       "void ()": 4
-     }
-    },
-    {
-     "name": "u_03C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v0f",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -5829,7 +5605,7 @@
      }
     },
     {
-     "name": "a3_3",
+     "name": "vs_b5",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -5864,6 +5640,20 @@
      }
     },
     {
+     "name": "u_03C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v0f",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s015",
      "views": 2,
      "sigs": {
@@ -5878,14 +5668,7 @@
      }
     },
     {
-     "name": "u0f",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s15",
+     "name": "a3_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -6018,6 +5801,13 @@
      }
     },
     {
+     "name": "s15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "d3",
      "views": 1,
      "sigs": {
@@ -6026,13 +5816,6 @@
     },
     {
      "name": "u03c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o03c",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6166,8 +5949,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x532CC0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_532CC0",
-     "name": "M_532CC0",
+     "sym": "TRIBE_Building_Object::SetGraphic_532CC0",
+     "name": "SetGraphic_532CC0",
      "state": "MATCH"
     }
    ],
@@ -6206,32 +5989,18 @@
      }
     },
     {
-     "name": "vs_b6",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_040",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v10",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SetGraphic_52A380",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (int)": 1
+     }
+    },
+    {
+     "name": "vs_b6",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -6249,21 +6018,21 @@
      }
     },
     {
+     "name": "u_040",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v10",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s016",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u10",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s16",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -6274,13 +6043,6 @@
      "views": 2,
      "sigs": {
       "void (int)": 2
-     }
-    },
-    {
-     "name": "a4_0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
      }
     },
     {
@@ -6417,6 +6179,13 @@
      }
     },
     {
+     "name": "s16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "e0",
      "views": 1,
      "sigs": {
@@ -6431,7 +6200,7 @@
      }
     },
     {
-     "name": "o040",
+     "name": "a4_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6595,32 +6364,18 @@
      }
     },
     {
-     "name": "vs_b7",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_044",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v11",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SpriteGraphic_44",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (int, int)": 1
+     }
+    },
+    {
+     "name": "vs_b7",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -6638,28 +6393,21 @@
      }
     },
     {
+     "name": "u_044",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v11",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s017",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u11",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s17",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a4_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -6785,6 +6533,13 @@
      }
     },
     {
+     "name": "s17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "e1",
      "views": 1,
      "sigs": {
@@ -6799,7 +6554,7 @@
      }
     },
     {
-     "name": "o044",
+     "name": "a4_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6957,20 +6712,6 @@
     },
     {
      "name": "vs_b8",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_048",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v12",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -6991,28 +6732,21 @@
      }
     },
     {
+     "name": "u_048",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v12",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s018",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u12",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s18",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a4_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -7145,6 +6879,13 @@
      }
     },
     {
+     "name": "s18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "e2",
      "views": 1,
      "sigs": {
@@ -7159,7 +6900,7 @@
      }
     },
     {
-     "name": "o048",
+     "name": "a4_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -7341,20 +7082,6 @@
     },
     {
      "name": "vs_b9",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_04C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v13",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -7389,11 +7116,25 @@
      }
     },
     {
+     "name": "u_04C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "V_4C",
      "views": 2,
      "sigs": {
       "void ()": 1,
       "void (P403FC0 *)": 1
+     }
+    },
+    {
+     "name": "v13",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
      }
     },
     {
@@ -7405,27 +7146,6 @@
     },
     {
      "name": "v04C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u13",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s19",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a4_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -7551,6 +7271,13 @@
      }
     },
     {
+     "name": "s19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "e3",
      "views": 1,
      "sigs": {
@@ -7565,7 +7292,7 @@
      }
     },
     {
-     "name": "o04c",
+     "name": "a4_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -7745,32 +7472,18 @@
      }
     },
     {
-     "name": "vs_c0",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_050",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v14",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SetHp_50",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (float, unsigned char)": 1
+     }
+    },
+    {
+     "name": "vs_c0",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -7781,28 +7494,21 @@
      }
     },
     {
+     "name": "u_050",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v14",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s020",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u14",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s20",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a5_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -7935,6 +7641,13 @@
      }
     },
     {
+     "name": "s20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f0",
      "views": 1,
      "sigs": {
@@ -7949,7 +7662,7 @@
      }
     },
     {
-     "name": "o050",
+     "name": "a5_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -8081,8 +7794,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x533A00",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_533A00",
-     "name": "M_533A00",
+     "sym": "TRIBE_Building_Object::AddHp_533A00",
+     "name": "AddHp_533A00",
      "state": "MATCH"
     }
    ],
@@ -8121,32 +7834,18 @@
      }
     },
     {
-     "name": "vs_c1",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_054",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v15",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "AddHp_54",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (float, unsigned char)": 1
+     }
+    },
+    {
+     "name": "vs_c1",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -8157,28 +7856,21 @@
      }
     },
     {
+     "name": "u_054",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v15",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s021",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u15",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s21",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a5_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -8311,6 +8003,13 @@
      }
     },
     {
+     "name": "s21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f1",
      "views": 1,
      "sigs": {
@@ -8325,7 +8024,7 @@
      }
     },
     {
-     "name": "o054",
+     "name": "a5_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -8457,8 +8156,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x533A30",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_533A30",
-     "name": "M_533A30",
+     "sym": "TRIBE_Building_Object::MulHp_533A30",
+     "name": "MulHp_533A30",
      "state": "MATCH"
     }
    ],
@@ -8497,32 +8196,18 @@
      }
     },
     {
-     "name": "vs_c2",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_058",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v16",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "MulHp_58",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (float, unsigned char)": 1
+     }
+    },
+    {
+     "name": "vs_c2",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -8533,28 +8218,21 @@
      }
     },
     {
+     "name": "u_058",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v16",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s022",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u16",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "s22",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a5_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -8687,6 +8365,13 @@
      }
     },
     {
+     "name": "s22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "f2",
      "views": 1,
      "sigs": {
@@ -8701,7 +8386,7 @@
      }
     },
     {
-     "name": "o058",
+     "name": "a5_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -8833,8 +8518,8 @@
      "level": "RGE_Animated_Object",
      "addr": "0x41A3E0",
      "stub": false,
-     "sym": "RGE_Animated_Object::M_41A3E0",
-     "name": "M_41A3E0",
+     "sym": "RGE_Animated_Object::SetType_41A3E0",
+     "name": "SetType_41A3E0",
      "state": "MATCH"
     },
     {
@@ -8906,20 +8591,6 @@
      }
     },
     {
-     "name": "vs_c3",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_05C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "V_5C",
      "views": 3,
      "sigs": {
@@ -8929,7 +8600,7 @@
      }
     },
     {
-     "name": "v17",
+     "name": "vs_c3",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -8957,6 +8628,20 @@
      }
     },
     {
+     "name": "u_05C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v17",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s023",
      "views": 2,
      "sigs": {
@@ -8965,20 +8650,6 @@
     },
     {
      "name": "v05C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u17",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a5_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -9126,17 +8797,10 @@
      }
     },
     {
-     "name": "o05c",
+     "name": "a5_3",
      "views": 1,
      "sigs": {
       "void ()": 1
-     }
-    },
-    {
-     "name": "Morph_5C",
-     "views": 1,
-     "sigs": {
-      "void (void *)": 1
      }
     },
     {
@@ -9331,20 +8995,6 @@
     },
     {
      "name": "vs_c4",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_060",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v18",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -9365,21 +9015,21 @@
      }
     },
     {
+     "name": "u_060",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v18",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s024",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u18",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a6_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -9533,7 +9183,7 @@
      }
     },
     {
-     "name": "o060",
+     "name": "a6_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -9721,32 +9371,18 @@
      }
     },
     {
-     "name": "vs_c5",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_064",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v19",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SetState_52AC50",
      "views": 3,
      "sigs": {
       "void ()": 2,
       "void (unsigned char)": 1
+     }
+    },
+    {
+     "name": "vs_c5",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
      }
     },
     {
@@ -9764,6 +9400,13 @@
      }
     },
     {
+     "name": "u_064",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "SetState_64",
      "views": 2,
      "sigs": {
@@ -9772,21 +9415,14 @@
      }
     },
     {
+     "name": "v19",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s025",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u19",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a6_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -9919,7 +9555,7 @@
      }
     },
     {
-     "name": "o064",
+     "name": "a6_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -10076,28 +9712,14 @@
      }
     },
     {
-     "name": "vs_c6",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_068",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v1a",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "NotifyVis_68",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "vs_c6",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -10118,21 +9740,21 @@
      }
     },
     {
+     "name": "u_068",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v1a",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s026",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u1a",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a6_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -10279,7 +9901,7 @@
      }
     },
     {
-     "name": "o068",
+     "name": "a6_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -10429,28 +10051,14 @@
      }
     },
     {
-     "name": "vs_c7",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_06C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v1b",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "TrackVis_6C",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "vs_c7",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -10485,6 +10093,20 @@
      }
     },
     {
+     "name": "u_06C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v1b",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s027",
      "views": 2,
      "sigs": {
@@ -10493,20 +10115,6 @@
     },
     {
      "name": "v06C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u1b",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a6_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -10653,7 +10261,7 @@
      }
     },
     {
-     "name": "o06c",
+     "name": "a6_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -10786,8 +10394,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x52DB60",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_52DB60",
-     "name": "M_52DB60",
+     "sym": "TRIBE_Building_Object::Kill_52DB60",
+     "name": "Kill_52DB60",
      "state": "MATCH"
     }
    ],
@@ -10819,21 +10427,14 @@
      }
     },
     {
-     "name": "vs_c8",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
-     "name": "u_070",
+     "name": "v28",
      "views": 3,
      "sigs": {
       "void ()": 3
      }
     },
     {
-     "name": "v28",
+     "name": "vs_c8",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -10854,7 +10455,7 @@
      }
     },
     {
-     "name": "v1c",
+     "name": "u_070",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -10862,20 +10463,6 @@
     },
     {
      "name": "s028",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u1c",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a7_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -10966,6 +10553,13 @@
      }
     },
     {
+     "name": "v1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "q28",
      "views": 1,
      "sigs": {
@@ -11050,7 +10644,7 @@
      }
     },
     {
-     "name": "o070",
+     "name": "a7_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -11168,8 +10762,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x537DB0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_537DB0",
-     "name": "M_537DB0",
+     "sym": "TRIBE_Building_Object::ZeroHp_537DB0",
+     "name": "ZeroHp_537DB0",
      "state": "MATCH"
     }
    ],
@@ -11201,13 +10795,6 @@
      }
     },
     {
-     "name": "vs_c9",
-     "views": 4,
-     "sigs": {
-      "void ()": 4
-     }
-    },
-    {
      "name": "v29",
      "views": 3,
      "sigs": {
@@ -11216,6 +10803,13 @@
     },
     {
      "name": "ZeroHp_74",
+     "views": 3,
+     "sigs": {
+      "void ()": 3
+     }
+    },
+    {
+     "name": "vs_c9",
      "views": 3,
      "sigs": {
       "void ()": 3
@@ -11264,20 +10858,6 @@
      }
     },
     {
-     "name": "u1d",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a7_1",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "a29",
      "views": 2,
      "sigs": {
@@ -11289,13 +10869,6 @@
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "Stop_74",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -11425,7 +10998,7 @@
      }
     },
     {
-     "name": "o074",
+     "name": "a7_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -11440,13 +11013,6 @@
     },
     {
      "name": "b23",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "Update_74",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -11608,25 +11174,11 @@
      }
     },
     {
-     "name": "u_078",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "V_78",
      "views": 3,
      "sigs": {
       "void (int, int, int, void *, int, int)": 2,
       "void (int, int, float, void *, int, int)": 1
-     }
-    },
-    {
-     "name": "v1e",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -11644,14 +11196,21 @@
      }
     },
     {
-     "name": "s030",
+     "name": "u_078",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "vs_d0",
+     "name": "v1e",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s030",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -11663,20 +11222,6 @@
      "sigs": {
       "void (int, int, int, void *, int, int)": 1,
       "void (int, int, float, void *, int, int)": 1
-     }
-    },
-    {
-     "name": "u1e",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a7_2",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
      }
     },
     {
@@ -11799,6 +11344,13 @@
      }
     },
     {
+     "name": "vs_d0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s30",
      "views": 1,
      "sigs": {
@@ -11820,7 +11372,7 @@
      }
     },
     {
-     "name": "o078",
+     "name": "a7_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -11980,13 +11532,6 @@
      }
     },
     {
-     "name": "v1f",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Sum_7C",
      "views": 3,
      "sigs": {
@@ -12009,13 +11554,6 @@
      }
     },
     {
-     "name": "u_07C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "u3_7",
      "views": 2,
      "sigs": {
@@ -12030,6 +11568,13 @@
      }
     },
     {
+     "name": "v1f",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s031",
      "views": 2,
      "sigs": {
@@ -12038,27 +11583,6 @@
     },
     {
      "name": "v07C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "vs_d1",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u1f",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a7_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -12184,6 +11708,13 @@
      }
     },
     {
+     "name": "vs_d1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s31",
      "views": 1,
      "sigs": {
@@ -12205,7 +11736,7 @@
      }
     },
     {
-     "name": "o07c",
+     "name": "a7_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -12227,6 +11758,13 @@
     },
     {
      "name": "V7d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "u_07C",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -12371,20 +11909,6 @@
      }
     },
     {
-     "name": "u_080",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v20",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Turn_48E940",
      "views": 3,
      "sigs": {
@@ -12407,28 +11931,21 @@
      }
     },
     {
+     "name": "u_080",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v20",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s032",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "vs_d2",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u20",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a8_0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -12554,6 +12071,13 @@
      }
     },
     {
+     "name": "vs_d2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "s32",
      "views": 1,
      "sigs": {
@@ -12575,7 +12099,7 @@
      }
     },
     {
-     "name": "o080",
+     "name": "a8_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -12733,20 +12257,6 @@
      }
     },
     {
-     "name": "u_084",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v21",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s41",
      "views": 3,
      "sigs": {
@@ -12761,28 +12271,21 @@
      }
     },
     {
+     "name": "u_084",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v21",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s033",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "vs_d3",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u21",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a8_1",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -12922,6 +12425,13 @@
      }
     },
     {
+     "name": "vs_d3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "M_84",
      "views": 1,
      "sigs": {
@@ -12943,7 +12453,7 @@
      }
     },
     {
-     "name": "o084",
+     "name": "a8_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -13100,13 +12610,6 @@
      }
     },
     {
-     "name": "u_088",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Set_52B330",
      "views": 3,
      "sigs": {
@@ -13145,7 +12648,7 @@
      }
     },
     {
-     "name": "v22",
+     "name": "u_088",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -13153,20 +12656,6 @@
     },
     {
      "name": "s034",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u22",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a8_2",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -13250,6 +12739,13 @@
      }
     },
     {
+     "name": "v22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "q34",
      "views": 1,
      "sigs": {
@@ -13265,13 +12761,6 @@
     },
     {
      "name": "m_88",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "vs_d4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -13320,7 +12809,7 @@
      }
     },
     {
-     "name": "o088",
+     "name": "a8_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -13456,20 +12945,6 @@
      }
     },
     {
-     "name": "u_08C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v23",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "SetAttr_52B350",
      "views": 3,
      "sigs": {
@@ -13506,6 +12981,20 @@
      }
     },
     {
+     "name": "u_08C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v23",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s035",
      "views": 2,
      "sigs": {
@@ -13514,20 +13003,6 @@
     },
     {
      "name": "v08C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u23",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "a8_3",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -13639,13 +13114,6 @@
      }
     },
     {
-     "name": "vs_d5",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_23",
      "views": 1,
      "sigs": {
@@ -13681,7 +13149,7 @@
      }
     },
     {
-     "name": "o08c",
+     "name": "a8_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -13839,20 +13307,6 @@
      }
     },
     {
-     "name": "u_090",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v24",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s44",
      "views": 3,
      "sigs": {
@@ -13867,14 +13321,21 @@
      }
     },
     {
-     "name": "s036",
+     "name": "u_090",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "u24",
+     "name": "v24",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s036",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -14000,13 +13461,6 @@
      }
     },
     {
-     "name": "vs_d6",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_24",
      "views": 1,
      "sigs": {
@@ -14028,21 +13482,7 @@
      }
     },
     {
-     "name": "o090",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a9_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "ax0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -14215,20 +13655,6 @@
      }
     },
     {
-     "name": "u_094",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v25",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Heal_94",
      "views": 3,
      "sigs": {
@@ -14251,14 +13677,21 @@
      }
     },
     {
-     "name": "s037",
+     "name": "u_094",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "u25",
+     "name": "v25",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s037",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -14377,13 +13810,6 @@
      }
     },
     {
-     "name": "vs_d7",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_25",
      "views": 1,
      "sigs": {
@@ -14405,24 +13831,10 @@
      }
     },
     {
-     "name": "o094",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a9_1",
      "views": 1,
      "sigs": {
       "void ()": 1
-     }
-    },
-    {
-     "name": "Work_94",
-     "views": 1,
-     "sigs": {
-      "char (float)": 1
      }
     },
     {
@@ -14577,20 +13989,6 @@
      }
     },
     {
-     "name": "u_098",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v26",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s46",
      "views": 3,
      "sigs": {
@@ -14605,14 +14003,21 @@
      }
     },
     {
-     "name": "s038",
+     "name": "u_098",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "u26",
+     "name": "v26",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "s038",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -14738,13 +14143,6 @@
      }
     },
     {
-     "name": "vs_d8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_26",
      "views": 1,
      "sigs": {
@@ -14766,21 +14164,7 @@
      }
     },
     {
-     "name": "o098",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a9_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b0_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -14946,20 +14330,6 @@
      }
     },
     {
-     "name": "u_09C",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v27",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s47",
      "views": 3,
      "sigs": {
@@ -14988,6 +14358,20 @@
      }
     },
     {
+     "name": "u_09C",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v27",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s039",
      "views": 2,
      "sigs": {
@@ -14996,13 +14380,6 @@
     },
     {
      "name": "v09C",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u27",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -15128,13 +14505,6 @@
      }
     },
     {
-     "name": "vs_d9",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_27",
      "views": 1,
      "sigs": {
@@ -15156,21 +14526,7 @@
      }
     },
     {
-     "name": "o09c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a9_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b0_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -15328,13 +14684,6 @@
      }
     },
     {
-     "name": "u_0A0",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s50",
      "views": 3,
      "sigs": {
@@ -15363,7 +14712,7 @@
      }
     },
     {
-     "name": "v28",
+     "name": "u_0A0",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -15378,13 +14727,6 @@
     },
     {
      "name": "v0A0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u28",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -15475,6 +14817,13 @@
      }
     },
     {
+     "name": "v28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "q40",
      "views": 1,
      "sigs": {
@@ -15510,13 +14859,6 @@
      }
     },
     {
-     "name": "vs_e0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_28",
      "views": 1,
      "sigs": {
@@ -15545,21 +14887,7 @@
      }
     },
     {
-     "name": "Place_A0",
-     "views": 1,
-     "sigs": {
-      "void (T546CC0Obj *, float, float, float)": 1
-     }
-    },
-    {
      "name": "a10_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b0_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -15717,20 +15045,6 @@
      }
     },
     {
-     "name": "u_0A4",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v29",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s51",
      "views": 3,
      "sigs": {
@@ -15759,6 +15073,20 @@
      }
     },
     {
+     "name": "u_0A4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v29",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s041",
      "views": 2,
      "sigs": {
@@ -15767,13 +15095,6 @@
     },
     {
      "name": "v0A4",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u29",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -15899,13 +15220,6 @@
      }
     },
     {
-     "name": "vs_e1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_29",
      "views": 1,
      "sigs": {
@@ -15927,21 +15241,7 @@
      }
     },
     {
-     "name": "o0a4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a10_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b0_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -16081,8 +15381,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x537B30",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_537B30",
-     "name": "M_537B30",
+     "sym": "TRIBE_Building_Object::MoveTo_537B30",
+     "name": "MoveTo_537B30",
      "state": "MATCH"
     }
    ],
@@ -16104,20 +15404,6 @@
      "views": 6,
      "sigs": {
       "void ()": 6
-     }
-    },
-    {
-     "name": "u_0A8",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2a",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -16149,6 +15435,20 @@
      }
     },
     {
+     "name": "u_0A8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2a",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s042",
      "views": 2,
      "sigs": {
@@ -16157,13 +15457,6 @@
     },
     {
      "name": "v0A8",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2a",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -16304,13 +15597,6 @@
      }
     },
     {
-     "name": "vs_e2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2a",
      "views": 1,
      "sigs": {
@@ -16325,21 +15611,7 @@
      }
     },
     {
-     "name": "o0a8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a10_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b1_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -16490,20 +15762,6 @@
      }
     },
     {
-     "name": "u_0AC",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2b",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s53",
      "views": 3,
      "sigs": {
@@ -16532,6 +15790,20 @@
      }
     },
     {
+     "name": "u_0AC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2b",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s043",
      "views": 2,
      "sigs": {
@@ -16540,13 +15812,6 @@
     },
     {
      "name": "v0AC",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2b",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -16679,13 +15944,6 @@
      }
     },
     {
-     "name": "vs_e3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2b",
      "views": 1,
      "sigs": {
@@ -16707,21 +15965,7 @@
      }
     },
     {
-     "name": "o0ac",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a10_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b1_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -16888,20 +16132,6 @@
      }
     },
     {
-     "name": "u_0B0",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2c",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s54",
      "views": 3,
      "sigs": {
@@ -16930,6 +16160,20 @@
      }
     },
     {
+     "name": "u_0B0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2c",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s044",
      "views": 2,
      "sigs": {
@@ -16938,13 +16182,6 @@
     },
     {
      "name": "v0B0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2c",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -17077,13 +16314,6 @@
      }
     },
     {
-     "name": "vs_e4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2c",
      "views": 1,
      "sigs": {
@@ -17105,21 +16335,7 @@
      }
     },
     {
-     "name": "o0b0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a11_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b1_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -17270,20 +16486,6 @@
      }
     },
     {
-     "name": "u_0B4",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2d",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s55",
      "views": 3,
      "sigs": {
@@ -17312,6 +16514,20 @@
      }
     },
     {
+     "name": "u_0B4",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2d",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s045",
      "views": 2,
      "sigs": {
@@ -17320,13 +16536,6 @@
     },
     {
      "name": "v0B4",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2d",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -17452,13 +16661,6 @@
      }
     },
     {
-     "name": "vs_e5",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2d",
      "views": 1,
      "sigs": {
@@ -17480,21 +16682,7 @@
      }
     },
     {
-     "name": "o0b4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a11_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b1_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -17645,20 +16833,6 @@
      }
     },
     {
-     "name": "u_0B8",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2e",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Wrap_408660",
      "views": 3,
      "sigs": {
@@ -17694,6 +16868,20 @@
      }
     },
     {
+     "name": "u_0B8",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2e",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s046",
      "views": 2,
      "sigs": {
@@ -17702,13 +16890,6 @@
     },
     {
      "name": "v0B8",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2e",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -17827,13 +17008,6 @@
      }
     },
     {
-     "name": "vs_e6",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2e",
      "views": 1,
      "sigs": {
@@ -17855,21 +17029,7 @@
      }
     },
     {
-     "name": "o0b8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a11_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b2_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -18013,20 +17173,6 @@
      }
     },
     {
-     "name": "u_0BC",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
-     "name": "v2f",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Wrap_408670",
      "views": 3,
      "sigs": {
@@ -18062,6 +17208,20 @@
      }
     },
     {
+     "name": "u_0BC",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
+     "name": "v2f",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s047",
      "views": 2,
      "sigs": {
@@ -18070,13 +17230,6 @@
     },
     {
      "name": "v0BC",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u2f",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -18195,13 +17348,6 @@
      }
     },
     {
-     "name": "vs_e7",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_2f",
      "views": 1,
      "sigs": {
@@ -18223,21 +17369,7 @@
      }
     },
     {
-     "name": "o0bc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a11_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b2_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -18381,13 +17513,6 @@
      }
     },
     {
-     "name": "v30",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s60",
      "views": 3,
      "sigs": {
@@ -18423,6 +17548,13 @@
      }
     },
     {
+     "name": "v30",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s048",
      "views": 2,
      "sigs": {
@@ -18431,13 +17563,6 @@
     },
     {
      "name": "v0C0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u30",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -18462,13 +17587,6 @@
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "Face_C0",
-     "views": 1,
-     "sigs": {
-      "void (float)": 1
      }
     },
     {
@@ -18563,13 +17681,6 @@
      }
     },
     {
-     "name": "vs_e8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_30",
      "views": 1,
      "sigs": {
@@ -18591,21 +17702,7 @@
      }
     },
     {
-     "name": "o0c0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a12_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b2_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -18746,8 +17843,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x530770",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_530770",
-     "name": "M_530770",
+     "sym": "TRIBE_Building_Object::Corpse_530770",
+     "name": "Corpse_530770",
      "state": "MATCH"
     }
    ],
@@ -18769,13 +17866,6 @@
      "views": 7,
      "sigs": {
       "void ()": 7
-     }
-    },
-    {
-     "name": "v31",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -18822,6 +17912,13 @@
      }
     },
     {
+     "name": "v31",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s049",
      "views": 2,
      "sigs": {
@@ -18830,13 +17927,6 @@
     },
     {
      "name": "v0C4",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u31",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -18948,13 +18038,6 @@
      }
     },
     {
-     "name": "vs_e9",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_31",
      "views": 1,
      "sigs": {
@@ -18976,21 +18059,7 @@
      }
     },
     {
-     "name": "o0c4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a12_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b2_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -19127,13 +18196,6 @@
      }
     },
     {
-     "name": "v32",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s62",
      "views": 3,
      "sigs": {
@@ -19169,6 +18231,13 @@
      }
     },
     {
+     "name": "v32",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s050",
      "views": 2,
      "sigs": {
@@ -19177,13 +18246,6 @@
     },
     {
      "name": "v0C8",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u32",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -19302,13 +18364,6 @@
      }
     },
     {
-     "name": "vs_f0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_32",
      "views": 1,
      "sigs": {
@@ -19330,21 +18385,7 @@
      }
     },
     {
-     "name": "o0c8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a12_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b3_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -19462,8 +18503,8 @@
      "level": "RGE_Animated_Object",
      "addr": "0x41A3F0",
      "stub": false,
-     "sym": "RGE_Animated_Object::M_41A3F0",
-     "name": "M_41A3F0",
+     "sym": "RGE_Animated_Object::AddWorker_41A3F0",
+     "name": "AddWorker_41A3F0",
      "state": "MATCH"
     },
     {
@@ -19493,13 +18534,6 @@
      "views": 7,
      "sigs": {
       "void ()": 7
-     }
-    },
-    {
-     "name": "v33",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -19546,6 +18580,13 @@
      }
     },
     {
+     "name": "v33",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s051",
      "views": 2,
      "sigs": {
@@ -19554,13 +18595,6 @@
     },
     {
      "name": "v0CC",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u33",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -19672,13 +18706,6 @@
      }
     },
     {
-     "name": "vs_f1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_33",
      "views": 1,
      "sigs": {
@@ -19700,21 +18727,7 @@
      }
     },
     {
-     "name": "o0cc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "a12_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b3_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -19859,13 +18872,6 @@
      }
     },
     {
-     "name": "v34",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Dec_41A410",
      "views": 3,
      "sigs": {
@@ -19909,6 +18915,13 @@
      }
     },
     {
+     "name": "v34",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s052",
      "views": 2,
      "sigs": {
@@ -19917,13 +18930,6 @@
     },
     {
      "name": "v0D0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u34",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -20035,13 +19041,6 @@
      }
     },
     {
-     "name": "vs_f2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_34",
      "views": 1,
      "sigs": {
@@ -20063,21 +19062,7 @@
      }
     },
     {
-     "name": "o0d0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "ax0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b3_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -20214,13 +19199,6 @@
      }
     },
     {
-     "name": "v35",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s65",
      "views": 3,
      "sigs": {
@@ -20256,6 +19234,13 @@
      }
     },
     {
+     "name": "v35",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s053",
      "views": 2,
      "sigs": {
@@ -20264,13 +19249,6 @@
     },
     {
      "name": "v0D4",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u35",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -20389,13 +19367,6 @@
      }
     },
     {
-     "name": "vs_f3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_35",
      "views": 1,
      "sigs": {
@@ -20417,21 +19388,7 @@
      }
     },
     {
-     "name": "o0d4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "ax1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b3_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -20575,13 +19532,6 @@
      }
     },
     {
-     "name": "v36",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "Busy_D8",
      "views": 3,
      "sigs": {
@@ -20624,6 +19574,13 @@
      }
     },
     {
+     "name": "v36",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s054",
      "views": 2,
      "sigs": {
@@ -20632,13 +19589,6 @@
     },
     {
      "name": "v0D8",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u36",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -20750,13 +19700,6 @@
      }
     },
     {
-     "name": "vs_f4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_36",
      "views": 1,
      "sigs": {
@@ -20778,24 +19721,10 @@
      }
     },
     {
-     "name": "o0d8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Target_D8",
      "views": 1,
      "sigs": {
       "T5485A0Obj * ()": 1
-     }
-    },
-    {
-     "name": "b4_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -20937,13 +19866,6 @@
      }
     },
     {
-     "name": "v37",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s67",
      "views": 3,
      "sigs": {
@@ -20979,6 +19901,13 @@
      }
     },
     {
+     "name": "v37",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s055",
      "views": 2,
      "sigs": {
@@ -20987,13 +19916,6 @@
     },
     {
      "name": "v0DC",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u37",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -21098,13 +20020,6 @@
      }
     },
     {
-     "name": "vs_f5",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_37",
      "views": 1,
      "sigs": {
@@ -21126,21 +20041,7 @@
      }
     },
     {
-     "name": "o0dc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b0_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b4_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -21272,19 +20173,11 @@
     },
     {
      "name": "Attach_E0",
-     "views": 6,
+     "views": 5,
      "sigs": {
       "void ()": 3,
       "void (T53ECA0Obj *, int)": 1,
-      "void (void *, int)": 1,
       "void (RGE_Static_Object *, int)": 1
-     }
-    },
-    {
-     "name": "v38",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -21309,6 +20202,13 @@
      }
     },
     {
+     "name": "v38",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s056",
      "views": 2,
      "sigs": {
@@ -21317,13 +20217,6 @@
     },
     {
      "name": "v0E0",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u38",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -21449,13 +20342,6 @@
      }
     },
     {
-     "name": "vs_f6",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_38",
      "views": 1,
      "sigs": {
@@ -21478,13 +20364,6 @@
     },
     {
      "name": "b0_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b4_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -21642,13 +20521,6 @@
      }
     },
     {
-     "name": "v39",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s057",
      "views": 2,
      "sigs": {
@@ -21657,13 +20529,6 @@
     },
     {
      "name": "v0E4",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u39",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -21754,6 +20619,13 @@
      }
     },
     {
+     "name": "v39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "q57",
      "views": 1,
      "sigs": {
@@ -21776,13 +20648,6 @@
     },
     {
      "name": "w56_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "vs_f7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -21817,21 +20682,7 @@
      }
     },
     {
-     "name": "o0e4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b0_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b4_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -21943,8 +20794,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x530360",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_530360",
-     "name": "M_530360",
+     "sym": "TRIBE_Building_Object::Attach_530360",
+     "name": "Attach_530360",
      "state": "MATCH"
     }
    ],
@@ -21977,13 +20828,6 @@
      }
     },
     {
-     "name": "v3a",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
-     }
-    },
-    {
      "name": "s72",
      "views": 3,
      "sigs": {
@@ -22012,6 +20856,13 @@
      }
     },
     {
+     "name": "v3a",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s058",
      "views": 2,
      "sigs": {
@@ -22020,13 +20871,6 @@
     },
     {
      "name": "v0E8",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u3a",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -22138,13 +20982,6 @@
      }
     },
     {
-     "name": "vs_f8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vf_3a",
      "views": 1,
      "sigs": {
@@ -22166,21 +21003,7 @@
      }
     },
     {
-     "name": "o0e8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b0_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b5_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -22285,8 +21108,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x5303E0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_5303E0",
-     "name": "M_5303E0",
+     "sym": "TRIBE_Building_Object::Detach_5303E0",
+     "name": "Detach_5303E0",
      "state": "MATCH"
     }
    ],
@@ -22308,13 +21131,6 @@
      "views": 6,
      "sigs": {
       "void ()": 6
-     }
-    },
-    {
-     "name": "v3b",
-     "views": 3,
-     "sigs": {
-      "void ()": 3
      }
     },
     {
@@ -22354,6 +21170,13 @@
      }
     },
     {
+     "name": "v3b",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "s059",
      "views": 2,
      "sigs": {
@@ -22362,13 +21185,6 @@
     },
     {
      "name": "v0EC",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u3b",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -22487,13 +21303,6 @@
      }
     },
     {
-     "name": "Ungarrison_EC",
-     "views": 1,
-     "sigs": {
-      "void (TRIBE_Building_Object *)": 1
-     }
-    },
-    {
      "name": "vf_3b",
      "views": 1,
      "sigs": {
@@ -22515,21 +21324,7 @@
      }
     },
     {
-     "name": "o0ec",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b1_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b5_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -22709,20 +21504,6 @@
      }
     },
     {
-     "name": "Vis_F0",
-     "views": 2,
-     "sigs": {
-      "void (void *, int, int, int)": 2
-     }
-    },
-    {
-     "name": "u3c",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "u0f0",
      "views": 2,
      "sigs": {
@@ -22856,21 +21637,7 @@
      }
     },
     {
-     "name": "o0f0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b1_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b5_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -23050,20 +21817,6 @@
      }
     },
     {
-     "name": "Unvis_F4",
-     "views": 2,
-     "sigs": {
-      "void (void *, int, int, int)": 2
-     }
-    },
-    {
-     "name": "u3d",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "u0f4",
      "views": 2,
      "sigs": {
@@ -23197,21 +21950,7 @@
      }
     },
     {
-     "name": "o0f4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b1_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b5_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -23383,13 +22122,6 @@
      }
     },
     {
-     "name": "u3e",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "u0f8",
      "views": 2,
      "sigs": {
@@ -23523,21 +22255,7 @@
      }
     },
     {
-     "name": "o0f8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b1_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b6_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -23682,13 +22400,6 @@
     },
     {
      "name": "s063",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
-     "name": "u3f",
      "views": 2,
      "sigs": {
       "void ()": 2
@@ -23877,21 +22588,7 @@
      }
     },
     {
-     "name": "o0fc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b2_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b6_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -24048,13 +22745,6 @@
      }
     },
     {
-     "name": "u40",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s80",
      "views": 2,
      "sigs": {
@@ -24174,21 +22864,7 @@
      }
     },
     {
-     "name": "o100",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b2_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b6_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -24340,13 +23016,6 @@
      }
     },
     {
-     "name": "u41",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s81",
      "views": 2,
      "sigs": {
@@ -24473,21 +23142,7 @@
      }
     },
     {
-     "name": "o104",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b2_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b6_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -24632,13 +23287,6 @@
      }
     },
     {
-     "name": "u42",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s82",
      "views": 2,
      "sigs": {
@@ -24751,21 +23399,7 @@
      }
     },
     {
-     "name": "o108",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b2_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b7_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -24942,13 +23576,6 @@
      }
     },
     {
-     "name": "u43",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s83",
      "views": 2,
      "sigs": {
@@ -25054,21 +23681,7 @@
      }
     },
     {
-     "name": "o10c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b3_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b7_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -25221,13 +23834,6 @@
      }
     },
     {
-     "name": "u44",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s84",
      "views": 2,
      "sigs": {
@@ -25340,21 +23946,7 @@
      }
     },
     {
-     "name": "o110",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b3_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b7_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -25492,13 +24084,6 @@
      }
     },
     {
-     "name": "u45",
-     "views": 2,
-     "sigs": {
-      "void ()": 2
-     }
-    },
-    {
      "name": "s85",
      "views": 2,
      "sigs": {
@@ -25618,21 +24203,7 @@
      }
     },
     {
-     "name": "o114",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b3_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b7_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -25891,13 +24462,6 @@
      }
     },
     {
-     "name": "Vt_118",
-     "views": 1,
-     "sigs": {
-      "float ()": 1
-     }
-    },
-    {
      "name": "v46",
      "views": 1,
      "sigs": {
@@ -25912,28 +24476,7 @@
      }
     },
     {
-     "name": "o118",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b3_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b8_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u46",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -26212,13 +24755,6 @@
      }
     },
     {
-     "name": "w00",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v47",
      "views": 1,
      "sigs": {
@@ -26233,28 +24769,7 @@
      }
     },
     {
-     "name": "o11c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b4_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b8_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u47",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -26506,13 +25021,6 @@
      }
     },
     {
-     "name": "w01",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v48",
      "views": 1,
      "sigs": {
@@ -26527,28 +25035,7 @@
      }
     },
     {
-     "name": "o120",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b4_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b8_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u48",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -26798,13 +25285,6 @@
      }
     },
     {
-     "name": "w02",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v49",
      "views": 1,
      "sigs": {
@@ -26819,28 +25299,7 @@
      }
     },
     {
-     "name": "o124",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b4_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b8_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u49",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -27110,13 +25569,6 @@
      }
     },
     {
-     "name": "w03",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4a",
      "views": 1,
      "sigs": {
@@ -27131,28 +25583,7 @@
      }
     },
     {
-     "name": "o128",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b4_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b9_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -27401,13 +25832,6 @@
      }
     },
     {
-     "name": "w04",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4b",
      "views": 1,
      "sigs": {
@@ -27422,28 +25846,7 @@
      }
     },
     {
-     "name": "o12c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b5_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b9_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4b",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -27686,13 +26089,6 @@
      }
     },
     {
-     "name": "w05",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4c",
      "views": 1,
      "sigs": {
@@ -27707,28 +26103,7 @@
      }
     },
     {
-     "name": "o130",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b5_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b9_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4c",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -27965,13 +26340,6 @@
      }
     },
     {
-     "name": "w06",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4d",
      "views": 1,
      "sigs": {
@@ -27986,28 +26354,7 @@
      }
     },
     {
-     "name": "o134",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b5_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b9_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4d",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -28229,13 +26576,6 @@
      }
     },
     {
-     "name": "w07",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4e",
      "views": 1,
      "sigs": {
@@ -28250,28 +26590,7 @@
      }
     },
     {
-     "name": "o138",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b5_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b10_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4e",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -28528,13 +26847,6 @@
      }
     },
     {
-     "name": "w08",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v4f",
      "views": 1,
      "sigs": {
@@ -28542,28 +26854,7 @@
      }
     },
     {
-     "name": "o13c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b6_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b10_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u4f",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -28791,13 +27082,6 @@
      }
     },
     {
-     "name": "w09",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v50",
      "views": 1,
      "sigs": {
@@ -28805,28 +27089,7 @@
      }
     },
     {
-     "name": "o140",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b6_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b10_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u50",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -29061,13 +27324,6 @@
      }
     },
     {
-     "name": "w0a",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v51",
      "views": 1,
      "sigs": {
@@ -29075,28 +27331,7 @@
      }
     },
     {
-     "name": "o144",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "b6_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b10_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u51",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -29332,13 +27567,6 @@
      }
     },
     {
-     "name": "w0b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Leave_148",
      "views": 1,
      "sigs": {
@@ -29346,28 +27574,7 @@
      }
     },
     {
-     "name": "Show_148",
-     "views": 1,
-     "sigs": {
-      "void (int)": 1
-     }
-    },
-    {
      "name": "b6_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b11_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u52",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -29609,35 +27816,7 @@
      }
     },
     {
-     "name": "w0c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o14c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "bx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b11_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u53",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -29874,38 +28053,10 @@
      }
     },
     {
-     "name": "w0d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o150",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "State_150",
      "views": 1,
      "sigs": {
       "unsigned char ()": 1
-     }
-    },
-    {
-     "name": "b11_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u54",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -30124,13 +28275,6 @@
      }
     },
     {
-     "name": "w0e",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "M_154",
      "views": 1,
      "sigs": {
@@ -30138,28 +28282,7 @@
      }
     },
     {
-     "name": "o154",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c0_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b11_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u55",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -30394,35 +28517,7 @@
      }
     },
     {
-     "name": "w0f",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o158",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c0_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b14_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u56",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -30665,35 +28760,7 @@
      }
     },
     {
-     "name": "w10",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o15c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c0_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b14_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u57",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -30929,35 +28996,7 @@
      }
     },
     {
-     "name": "w11",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o160",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c0_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b14_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u58",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -31192,35 +29231,7 @@
      }
     },
     {
-     "name": "w12",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o164",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c1_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "b14_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u59",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -31442,35 +29453,7 @@
      }
     },
     {
-     "name": "w13",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o168",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c1_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "bx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u5a",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -31697,35 +29680,7 @@
      }
     },
     {
-     "name": "w14",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o16c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "c1_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "bx1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "u5b",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -31870,13 +29825,6 @@
      }
     },
     {
-     "name": "Sound_170",
-     "views": 2,
-     "sigs": {
-      "void (int, int, int, int, int, int)": 2
-     }
-    },
-    {
      "name": "sb4",
      "views": 2,
      "sigs": {
@@ -31930,20 +29878,6 @@
      "views": 1,
      "sigs": {
       "void (int, int, int, int, int, int)": 1
-     }
-    },
-    {
-     "name": "w15",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o170",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -32168,28 +30102,7 @@
      }
     },
     {
-     "name": "w16",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o174",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "cx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c0_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -32418,28 +30331,7 @@
      }
     },
     {
-     "name": "w17",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o178",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "cx1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c0_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -32537,8 +30429,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x538560",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_538560",
-     "name": "M_538560",
+     "sym": "TRIBE_Building_Object::AttackPoint_538560",
+     "name": "AttackPoint_538560",
      "state": "MATCH"
     }
    ],
@@ -32682,31 +30574,10 @@
      }
     },
     {
-     "name": "w18",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o17c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "SetGoal_17C",
      "views": 1,
      "sigs": {
       "void (float, float, float, int, int, int)": 1
-     }
-    },
-    {
-     "name": "c0_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -32924,28 +30795,7 @@
      }
     },
     {
-     "name": "w19",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o180",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d0_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c0_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -33174,28 +31024,7 @@
      }
     },
     {
-     "name": "w1a",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o184",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d0_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c1_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -33416,28 +31245,7 @@
      }
     },
     {
-     "name": "w1b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o188",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d0_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c1_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -33665,28 +31473,7 @@
      }
     },
     {
-     "name": "w1c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o18c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d0_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c1_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -33907,28 +31694,7 @@
      }
     },
     {
-     "name": "w1d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o190",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d1_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c1_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -34149,28 +31915,7 @@
      }
     },
     {
-     "name": "w1e",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o194",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d1_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c2_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -34391,28 +32136,7 @@
      }
     },
     {
-     "name": "w1f",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o198",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d1_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c2_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -34647,28 +32371,7 @@
      }
     },
     {
-     "name": "w20",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o19c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d1_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c2_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -34903,28 +32606,7 @@
      }
     },
     {
-     "name": "w21",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1a0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d2_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c2_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -35159,28 +32841,7 @@
      }
     },
     {
-     "name": "w22",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1a4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d2_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c3_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -35415,28 +33076,7 @@
      }
     },
     {
-     "name": "w23",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1a8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d2_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c3_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -35671,28 +33311,7 @@
      }
     },
     {
-     "name": "w24",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1ac",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d2_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c3_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -35927,28 +33546,7 @@
      }
     },
     {
-     "name": "w25",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1b0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d3_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c3_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -36183,28 +33781,7 @@
      }
     },
     {
-     "name": "w26",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1b4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d3_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c4_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -36439,28 +34016,7 @@
      }
     },
     {
-     "name": "w27",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1b8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d3_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c4_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -36684,28 +34240,7 @@
      }
     },
     {
-     "name": "w28",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1bc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d3_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c4_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -36929,28 +34464,7 @@
      }
     },
     {
-     "name": "w29",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1c0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d4_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c4_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -37158,28 +34672,7 @@
      }
     },
     {
-     "name": "w2a",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1c4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d4_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c5_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -37395,28 +34888,7 @@
      }
     },
     {
-     "name": "w2b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1c8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d4_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c5_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -37633,28 +35105,7 @@
      }
     },
     {
-     "name": "w2c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1cc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "d4_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c5_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -37864,28 +35315,7 @@
      }
     },
     {
-     "name": "w2d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1d0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "dx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c5_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -38084,28 +35514,7 @@
      }
     },
     {
-     "name": "w2e",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1d4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "dx1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c6_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -38311,28 +35720,7 @@
      }
     },
     {
-     "name": "w2f",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1d8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "dx2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c6_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -38540,31 +35928,10 @@
      }
     },
     {
-     "name": "w30",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1dc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "FindSpot_1DC",
      "views": 1,
      "sigs": {
       "int (int *, int *, int *, int, int, int)": 1
-     }
-    },
-    {
-     "name": "c6_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -38645,8 +36012,8 @@
      "level": "TRIBE_Building_Object",
      "addr": "0x531B20",
      "stub": false,
-     "sym": "TRIBE_Building_Object::Vt_531B20",
-     "name": "Vt_531B20",
+     "sym": "TRIBE_Building_Object::HasAction_531B20",
+     "name": "HasAction_531B20",
      "state": "MATCH"
     }
    ],
@@ -38771,27 +36138,6 @@
     },
     {
      "name": "vs_78",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w31",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1e0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c6_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -38999,27 +36345,6 @@
     },
     {
      "name": "vs_79",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w32",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1e4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c7_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -39234,27 +36559,6 @@
      }
     },
     {
-     "name": "w33",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1e8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c7_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k16",
      "views": 1,
      "sigs": {
@@ -39450,27 +36754,6 @@
     },
     {
      "name": "vs_7b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w34",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1ec",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c7_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -39677,27 +36960,6 @@
      }
     },
     {
-     "name": "w35",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1f0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c7_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k18",
      "views": 1,
      "sigs": {
@@ -39892,27 +37154,6 @@
     },
     {
      "name": "vs_7d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w36",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1f4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c8_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -40120,27 +37361,6 @@
      }
     },
     {
-     "name": "w37",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1f8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c8_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k20",
      "views": 1,
      "sigs": {
@@ -40342,27 +37562,6 @@
      }
     },
     {
-     "name": "w38",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o1fc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c8_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k21",
      "views": 1,
      "sigs": {
@@ -40551,27 +37750,6 @@
     },
     {
      "name": "vs_80",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w39",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o200",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c8_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -40779,27 +37957,6 @@
      }
     },
     {
-     "name": "w3a",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o204",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c9_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k23",
      "views": 1,
      "sigs": {
@@ -40994,27 +38151,6 @@
      }
     },
     {
-     "name": "w3b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o208",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c9_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k24",
      "views": 1,
      "sigs": {
@@ -41076,7 +38212,7 @@
      "level": "RGE_Static_Object",
      "addr": "0x409A10",
      "stub": true,
-     "sym": "C_vt61C62C::M_409A10",
+     "sym": "RGE_Action_Bird::M_409A10",
      "name": "M_409A10",
      "state": "MATCH"
     },
@@ -41215,27 +38351,6 @@
      }
     },
     {
-     "name": "w3c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o20c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c9_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "ActionKey_408BD0",
      "views": 1,
      "sigs": {
@@ -41304,7 +38419,7 @@
      "level": "RGE_Static_Object",
      "addr": "0x409A10",
      "stub": true,
-     "sym": "C_vt61C62C::M_409A10",
+     "sym": "RGE_Action_Bird::M_409A10",
      "name": "M_409A10",
      "state": "MATCH"
     },
@@ -41431,27 +38546,6 @@
     },
     {
      "name": "vs_84",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w3d",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o210",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c9_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -41630,27 +38724,6 @@
     },
     {
      "name": "vs_85",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w3e",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o214",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c10_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -41851,27 +38924,6 @@
      }
     },
     {
-     "name": "w3f",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "Count_218",
-     "views": 1,
-     "sigs": {
-      "int ()": 1
-     }
-    },
-    {
-     "name": "c10_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k28",
      "views": 1,
      "sigs": {
@@ -42052,27 +39104,6 @@
     },
     {
      "name": "vs_87",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w40",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o21c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c10_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -42272,27 +39303,6 @@
      }
     },
     {
-     "name": "w41",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o220",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c10_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Slot_220",
      "views": 1,
      "sigs": {
@@ -42480,27 +39490,6 @@
     },
     {
      "name": "vs_89",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w42",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o224",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c11_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -42695,27 +39684,6 @@
     },
     {
      "name": "vs_8a",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w43",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o228",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c11_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -42972,27 +39940,6 @@
      }
     },
     {
-     "name": "w44",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o22c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c11_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k33",
      "views": 1,
      "sigs": {
@@ -43159,27 +40106,6 @@
     },
     {
      "name": "vs_8c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "w45",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o230",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c11_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -43372,27 +40298,6 @@
      }
     },
     {
-     "name": "w46",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o234",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c12_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k35",
      "views": 1,
      "sigs": {
@@ -43572,27 +40477,6 @@
      }
     },
     {
-     "name": "w47",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o238",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c12_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k36",
      "views": 1,
      "sigs": {
@@ -43689,7 +40573,7 @@
    "views": [
     {
      "name": "Pos_23C",
-     "views": 9,
+     "views": 8,
      "sigs": {
       "Point3i (float, int, int, int *, int, char, char)": 2,
       "Point3i ()": 1,
@@ -43697,7 +40581,7 @@
       "Vec568DA0 ()": 1,
       "Vec569C80 ()": 1,
       "Vec569DD0 ()": 1,
-      "Vector3 ()": 2
+      "Vector3 ()": 1
      }
     },
     {
@@ -43780,20 +40664,6 @@
     },
     {
      "name": "vs_8f",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o23c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c12_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -43987,20 +40857,6 @@
      }
     },
     {
-     "name": "o240",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c12_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k38",
      "views": 1,
      "sigs": {
@@ -44174,20 +41030,6 @@
     },
     {
      "name": "vs_91",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o244",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c13_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -44374,20 +41216,6 @@
      }
     },
     {
-     "name": "o248",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c13_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "HasActionType_408C20",
      "views": 1,
      "sigs": {
@@ -44553,20 +41381,6 @@
     },
     {
      "name": "vs_93",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o24c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c13_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -44753,20 +41567,6 @@
      }
     },
     {
-     "name": "o250",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c13_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k42",
      "views": 1,
      "sigs": {
@@ -44935,20 +41735,6 @@
     },
     {
      "name": "vs_95",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o254",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c14_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -45127,20 +41913,6 @@
      }
     },
     {
-     "name": "o258",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c14_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k44",
      "views": 1,
      "sigs": {
@@ -45301,20 +42073,6 @@
     },
     {
      "name": "vs_97",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o25c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c14_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -45494,20 +42252,6 @@
      }
     },
     {
-     "name": "o260",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c14_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k46",
      "views": 1,
      "sigs": {
@@ -45668,20 +42412,6 @@
     },
     {
      "name": "vs_99",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o264",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c15_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -45854,20 +42584,6 @@
      }
     },
     {
-     "name": "o268",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c15_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k48",
      "views": 1,
      "sigs": {
@@ -46028,20 +42744,6 @@
     },
     {
      "name": "vs_9b",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o26c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c15_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -46214,20 +42916,6 @@
     },
     {
      "name": "vs_9c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o270",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c15_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -46407,20 +43095,6 @@
      }
     },
     {
-     "name": "o274",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c16_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k51",
      "views": 1,
      "sigs": {
@@ -46580,20 +43254,6 @@
     },
     {
      "name": "vs_9e",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o278",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c16_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -46773,20 +43433,6 @@
      }
     },
     {
-     "name": "o27c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c16_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_27C",
      "views": 1,
      "sigs": {
@@ -46947,20 +43593,6 @@
     },
     {
      "name": "vs_a0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o280",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c16_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -47140,20 +43772,6 @@
      }
     },
     {
-     "name": "o284",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c17_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k55",
      "views": 1,
      "sigs": {
@@ -47321,20 +43939,6 @@
     },
     {
      "name": "vs_a2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o288",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c17_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -47515,20 +44119,6 @@
      }
     },
     {
-     "name": "o28c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c17_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_28C",
      "views": 1,
      "sigs": {
@@ -47695,20 +44285,6 @@
     },
     {
      "name": "vs_a4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o290",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c17_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -47888,20 +44464,6 @@
      }
     },
     {
-     "name": "o294",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c18_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k59",
      "views": 1,
      "sigs": {
@@ -48075,20 +44637,6 @@
      }
     },
     {
-     "name": "o298",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c18_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "k60",
      "views": 1,
      "sigs": {
@@ -48248,20 +44796,6 @@
     },
     {
      "name": "vs_a7",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o29c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c18_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -48448,20 +44982,6 @@
      }
     },
     {
-     "name": "o2a0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c18_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_2A0",
      "views": 1,
      "sigs": {
@@ -48628,20 +45148,6 @@
     },
     {
      "name": "vs_a9",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2a4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c19_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -48828,20 +45334,6 @@
      }
     },
     {
-     "name": "o2a8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c19_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_2A8",
      "views": 1,
      "sigs": {
@@ -49009,20 +45501,6 @@
     },
     {
      "name": "vs_ab",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2ac",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c19_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -49202,20 +45680,6 @@
      }
     },
     {
-     "name": "o2b0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c19_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_2B0",
      "views": 1,
      "sigs": {
@@ -49383,20 +45847,6 @@
     },
     {
      "name": "vs_ad",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2b4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c20_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -49576,20 +46026,6 @@
      }
     },
     {
-     "name": "o2b8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c20_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_2B8",
      "views": 1,
      "sigs": {
@@ -49757,20 +46193,6 @@
     },
     {
      "name": "vs_af",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2bc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c20_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -49950,20 +46372,6 @@
      }
     },
     {
-     "name": "o2c0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c20_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "u_2C0",
      "views": 1,
      "sigs": {
@@ -50131,20 +46539,6 @@
     },
     {
      "name": "vs_b1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2c4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c21_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -50324,20 +46718,6 @@
      }
     },
     {
-     "name": "o2c8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c21_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "m2",
      "views": 1,
      "sigs": {
@@ -50498,20 +46878,6 @@
     },
     {
      "name": "vs_b3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2cc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c21_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -50684,20 +47050,6 @@
      }
     },
     {
-     "name": "o2d0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c21_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "m4",
      "views": 1,
      "sigs": {
@@ -50857,20 +47209,6 @@
     },
     {
      "name": "vs_b5",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2d4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c22_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -51049,20 +47387,6 @@
      }
     },
     {
-     "name": "o2d8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c22_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Slot_2D8",
      "views": 1,
      "sigs": {
@@ -51229,20 +47553,6 @@
     },
     {
      "name": "vs_b7",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2dc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c22_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -51421,20 +47731,6 @@
      }
     },
     {
-     "name": "o2e0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "c22_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Slot_2E0",
      "views": 1,
      "sigs": {
@@ -51607,20 +47903,6 @@
      }
     },
     {
-     "name": "o2e4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "cx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "M_407C60",
      "views": 1,
      "sigs": {
@@ -51777,20 +48059,6 @@
     },
     {
      "name": "vs_ba",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2e8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "cx1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -51973,20 +48241,6 @@
      }
     },
     {
-     "name": "o2ec",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "cx2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "n03",
      "views": 1,
      "sigs": {
@@ -52095,14 +48349,6 @@
      }
     },
     {
-     "name": "Reach_2F0",
-     "views": 2,
-     "sigs": {
-      "unsigned char (T53ECA0Obj *, float, float)": 1,
-      "char (RGE_Action_Object *, float, float)": 1
-     }
-    },
-    {
      "name": "Turn_2F0",
      "views": 2,
      "sigs": {
@@ -52153,10 +48399,10 @@
      }
     },
     {
-     "name": "o2f0",
+     "name": "Reach_2F0",
      "views": 1,
      "sigs": {
-      "void ()": 1
+      "unsigned char (T53ECA0Obj *, float, float)": 1
      }
     },
     {
@@ -52302,20 +48548,6 @@
      }
     },
     {
-     "name": "o2f4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d0_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "n05",
      "views": 1,
      "sigs": {
@@ -52442,20 +48674,6 @@
      }
     },
     {
-     "name": "o2f8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d0_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "n06",
      "views": 1,
      "sigs": {
@@ -52569,20 +48787,6 @@
     },
     {
      "name": "u2fc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "o2fc",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d0_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -52708,20 +48912,6 @@
      }
     },
     {
-     "name": "o300",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d0_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "n08",
      "views": 1,
      "sigs": {
@@ -52841,20 +49031,6 @@
      }
     },
     {
-     "name": "o304",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d1_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "n09",
      "views": 1,
      "sigs": {
@@ -52912,8 +49088,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x537880",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_537880",
-     "name": "M_537880",
+     "sym": "TRIBE_Building_Object::Order_537880",
+     "name": "Order_537880",
      "state": "MATCH"
     }
    ],
@@ -52936,14 +49112,6 @@
      "sigs": {
       "void ()": 1,
       "void (void *, float, float, float, int, int)": 1
-     }
-    },
-    {
-     "name": "Garrison_308",
-     "views": 2,
-     "sigs": {
-      "void (T546CC0Obj *, float, float, float, int, int)": 1,
-      "void (TB5Obj *, float, float, float, int, int)": 1
      }
     },
     {
@@ -52982,13 +49150,6 @@
      }
     },
     {
-     "name": "d1_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "V308",
      "views": 1,
      "sigs": {
@@ -53000,6 +49161,13 @@
      "views": 1,
      "sigs": {
       "void ()": 1
+     }
+    },
+    {
+     "name": "Garrison_308",
+     "views": 1,
+     "sigs": {
+      "void (TB5Obj *, float, float, float, int, int)": 1
      }
     },
     {
@@ -53087,13 +49255,6 @@
     },
     {
      "name": "u30c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d1_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -53204,13 +49365,6 @@
     },
     {
      "name": "u310",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d1_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -53334,13 +49488,6 @@
      }
     },
     {
-     "name": "d2_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "M_408830",
      "views": 1,
      "sigs": {
@@ -53439,13 +49586,6 @@
     },
     {
      "name": "u318",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d2_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -53562,13 +49702,6 @@
      }
     },
     {
-     "name": "d2_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "M_408880",
      "views": 1,
      "sigs": {
@@ -53673,13 +49806,6 @@
      }
     },
     {
-     "name": "d2_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "MakeTask_408AB0",
      "views": 1,
      "sigs": {
@@ -53737,8 +49863,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x537F70",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_537F70",
-     "name": "M_537F70",
+     "sym": "TRIBE_Building_Object::NotifyAI_537F70",
+     "name": "NotifyAI_537F70",
      "state": "MATCH"
     }
    ],
@@ -53792,13 +49918,6 @@
     },
     {
      "name": "u324",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d3_0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -53915,13 +50034,6 @@
      }
     },
     {
-     "name": "d3_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "Init_407E80",
      "views": 1,
      "sigs": {
@@ -53979,8 +50091,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x533510",
      "stub": false,
-     "sym": "TRIBE_Building_Object::Vt_533510",
-     "name": "Vt_533510",
+     "sym": "TRIBE_Building_Object::Make_533510",
+     "name": "Make_533510",
      "state": "MATCH"
     }
    ],
@@ -54035,13 +50147,6 @@
     },
     {
      "name": "u32c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d3_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -54140,13 +50245,6 @@
     },
     {
      "name": "u330",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d3_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -54256,13 +50354,6 @@
      }
     },
     {
-     "name": "d4_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v334",
      "views": 1,
      "sigs": {
@@ -54366,13 +50457,6 @@
      }
     },
     {
-     "name": "d4_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v338",
      "views": 1,
      "sigs": {
@@ -54470,13 +50554,6 @@
      }
     },
     {
-     "name": "d4_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v33c",
      "views": 1,
      "sigs": {
@@ -54533,8 +50610,8 @@
      "level": "TRIBE_Combat_Object",
      "addr": "0x534FB0",
      "stub": false,
-     "sym": "TRIBE_Building_Object::M_534FB0",
-     "name": "M_534FB0",
+     "sym": "TRIBE_Building_Object::Attack_534FB0",
+     "name": "Attack_534FB0",
      "state": "MATCH"
     }
    ],
@@ -54567,13 +50644,6 @@
     },
     {
      "name": "u340",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d4_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -54668,13 +50738,6 @@
      }
     },
     {
-     "name": "d5_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v344",
      "views": 1,
      "sigs": {
@@ -54757,13 +50820,6 @@
     },
     {
      "name": "u348",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d5_1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -54858,13 +50914,6 @@
      }
     },
     {
-     "name": "d5_2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v34c",
      "views": 1,
      "sigs": {
@@ -54947,13 +50996,6 @@
     },
     {
      "name": "u350",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d5_3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -55056,13 +51098,6 @@
      }
     },
     {
-     "name": "d6_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v354",
      "views": 1,
      "sigs": {
@@ -55157,13 +51192,6 @@
      }
     },
     {
-     "name": "d6_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v358",
      "views": 1,
      "sigs": {
@@ -55244,13 +51272,6 @@
     },
     {
      "name": "u35c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "d6_2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -55351,13 +51372,6 @@
      }
     },
     {
-     "name": "d6_3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v360",
      "views": 1,
      "sigs": {
@@ -55437,13 +51451,6 @@
      }
     },
     {
-     "name": "dx0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v364",
      "views": 1,
      "sigs": {
@@ -55520,13 +51527,6 @@
      "views": 1,
      "sigs": {
       "int (TRIBE_Building_Object *)": 1
-     }
-    },
-    {
-     "name": "dx1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -55625,13 +51625,6 @@
      }
     },
     {
-     "name": "dx2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "v36c",
      "views": 1,
      "sigs": {
@@ -55688,13 +51681,6 @@
      "views": 1,
      "sigs": {
       "void ()": 1
-     }
-    },
-    {
-     "name": "Gather_370",
-     "views": 1,
-     "sigs": {
-      "char (float, T548BC0Player *, int)": 1
      }
     }
    ],

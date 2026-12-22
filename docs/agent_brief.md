@@ -49,6 +49,10 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   old address label is in the comment above each definition (`// vtable 0x622368 (was C_vt622368)`) and in
   `data/types/class_renames.json`; data/class_map.json / function_map.json keep the labels (`lookup.py` takes
   either). Files keep their address names for now (Source/ui/C_vt622368.hpp).
+- Structure pass 2 (2026-12-22): guest data has names: no new `ADDR(0x...)`; declare a typed extern in
+  Source/globals.hpp (or the class header) named `g_<what>_<addr>` (strings `g_str_<text>_<addr>`), keeping the
+  address in the name (check_calls verifies it, build_matched seeds it natively). A ctor/dtor body is found by its
+  marker, so ctor views no longer need the address in the class name (`X::X(` right after the marker).
 - Background: docs/type_consolidation.md (tooling, conflicts, how the passes run).
 
 ## Proven VC6 fixes (try these before giving up)

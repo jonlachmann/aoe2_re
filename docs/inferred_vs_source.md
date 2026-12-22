@@ -6,11 +6,11 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2136 disagreements in 47 classes (high/medium). By kind: beyond-sizeof (medium) 119, size-wider (medium) 39, sizeof (medium) 3, ptr-vs-int (low) 493, int-vs-ptr (low) 86, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 7, in-pad (info) 1085, undeclared (info) 266
+**Authoritative headers**: 2113 disagreements in 46 classes (high/medium). By kind: beyond-sizeof (medium) 119, size-wider (medium) 34, sizeof (medium) 3, ptr-vs-int (low) 493, int-vs-ptr (low) 86, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 7, in-pad (info) 1084, undeclared (info) 249
 
-**Merged views (layouts.json)**: 5469 disagreements in 90 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, int-vs-float (high) 2, ptr-vs-float (high) 1, beyond-sizeof (medium) 309, size-wider (medium) 26, ptr-vs-int (low) 188, int-vs-ptr (low) 34, vptr-vs-int (low) 31, size-wider (low) 24, size-narrower (low) 11, undeclared (info) 4816
+**Merged views (layouts.json)**: 5456 disagreements in 90 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, int-vs-float (high) 2, ptr-vs-float (high) 1, beyond-sizeof (medium) 309, size-wider (medium) 25, ptr-vs-int (low) 181, int-vs-ptr (low) 34, vptr-vs-int (low) 32, size-wider (low) 24, size-narrower (low) 11, undeclared (info) 4810
 
-Header fields the binary never touches (scalars <= 16 bytes, not pads): 40375 in 113 headers, 158 of them pointers (fine; the gate is the matcher).
+Header fields the binary never touches (scalars <= 16 bytes, not pads): 40374 in 112 headers, 157 of them pointers (fine; the gate is the matcher).
 
 ## Validation: the 41 fields fixed by the 2026-12-18 conflict pass
 
@@ -39,7 +39,7 @@ Expected: the inference types them like the fixed source and raises no high/medi
 | TacticalAIGroup | 0x198 | float | float (0.95) | yes | 4e1e5934 |
 | TacticalAIGroup | 0x19C | float | float (0.95) | yes | 4e1e5934 |
 | TRIBE_Player | 0x1064 | float | float (0.95) | yes | 104e8a0b |
-| C_vt629294 | 0x48 | float | float (0.95) | yes | cbcab4a6 |
+| TRIBE_Action_Unpack_Attack | 0x48 | float | float (0.95) | yes | cbcab4a6 |
 | RGE_Unit_Group | 0x360 | float | float (0.95) | yes | 8ca166cb |
 | RGE_Unit_Group | 0x364 | float | float (0.95) | yes | 8ca166cb |
 | RGE_Unit_Group | 0x39C | float | float (0.95) | yes | 8ca166cb |
@@ -64,14 +64,14 @@ Fields judged "header already right" by the same pass (must not come out high):
 
 | class | off | why | inferred | flags | ok |
 |---|---|---|---|---|---|
-| C_vt61C800 | 0x20 | float (bits compared with 0xBF800000 in 0x403A20) | float (0.95; st-arg 38, st 38, ld 35, fconst 30, x87 24, lea 5, st0 1) | - | yes |
+| RGE_Action_Explore | 0x20 | float (bits compared with 0xBF800000 in 0x403A20) | float (0.95; st-arg 38, st 38, ld 35, fconst 30, x87 24, lea 5, st0 1) | - | yes |
 | C_cluster_469570 | 0x3C | zero stores through a shared int register | float (0.66; x87 7, st0 2, lea 2) | - | yes |
 | C_cluster_469570 | 0x40 | zero stores through a shared int register | float (0.66; x87 3, st0 1) | - | yes |
 | RGE_Map | 0x8E98 | zero stores through a shared int register | float (0.95; x87 3, st0 1) | - | yes |
 | RGE_Base_Game | 0x924 | int-param setter | float (0.95; other 2, lea 1, x87 1, st-arg 1) | - | yes |
 | RGE_Unit_Group | 0xB0 | int-param setter | u32? (0.3; lea 2, st-arg 1, ld 1, st0 1) | - | yes |
 | TRIBE_Action_Hunt | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
-| C_vt628E24 | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
+| TRIBE_Action_Pack | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
 | TRIBE_Dialog_Send_Message | 0x89C | byte read of an int | u32? (0.3; ld 4, st 2) | - | yes |
 
 ## Headers: type disagreements (high/medium)
@@ -112,11 +112,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TRIBE_Player | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
 | medium | TRIBE_Player | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
 | medium | TRIBE_Player | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
-| medium | C_cluster_5942E0 | 0x0 | int /4 (0.52) | count_0 `unsigned char` | ld 26, test0 3, st 3, fmt%d 1 | 0x595380 0x595383 |
-| medium | C_cluster_5942E0 | 0x8 | int /4 (0.52) | count_8 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5942E8 |
-| medium | C_cluster_5942E0 | 0x10 | int /4 (0.52) | count_10 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5943D2 |
-| medium | C_cluster_5942E0 | 0x18 | int /4 (0.52) | count_18 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5944B9 |
-| medium | T59C600Tech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
 
 ## Headers: sizeof
 
@@ -132,10 +127,11 @@ Fields judged "header already right" by the same pass (must not come out high):
 |---|---|---|---|
 | C_cluster_47DA00 | 0x10 | - | 31 |
 | THotkeyTable | 0x2D0 | - | 16 |
-| C_cluster_522D20 | 0x3C | - | 13 |
+| C_cluster_522D20 | 0x3C | - | 8 |
 | C_cluster_4DF1A0 | 0x1168 | - | 8 |
 | C_cluster_4AD860 | 0x250 | - | 8 |
 | C_cluster_4BD5A0 | 0xFC | - | 6 |
+| TRIBE_Tech | 0xC | 0xC | 5 |
 | C_cluster_42A9F0 | 0x10E8 | - | 5 |
 | C_cluster_4BAE20 | 0x100 | - | 4 |
 | C_global_669558 | 0x8 | - | 3 |
@@ -166,12 +162,12 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_vt62B024 | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 3 | 0x595E20 0x595E26 |
 | low | RGE_Color_Table | 0x0 | vptr /4 (0.95) | vptr_00 `int` | vtbl 4 | 0x4235C0 0x4235C6 |
 | low | RGE_Path_Finder | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
-| low | RGE_RMM_Cliff_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C02F0 0x4C0314 |
-| low | RGE_RMM_Connection_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C9980 0x4C99A4 |
-| low | RGE_RMM_Elevation_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C25B0 0x4C25D4 |
-| low | RGE_RMM_Object_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C3B60 0x4C3B7E |
+| low | RGE_RMM_Cliff_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C02F0 0x4C0314 |
+| low | RGE_RMM_Connection_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C9980 0x4C99A4 |
+| low | RGE_RMM_Elevation_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C25B0 0x4C25D4 |
+| low | RGE_RMM_Object_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C3B60 0x4C3B7E |
 | low | RGE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C56B0 0x4C5796 |
-| low | RGE_RMM_Terrain_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4CAE20 0x4CAE44 |
+| low | RGE_RMM_Terrain_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4CAE20 0x4CAE44 |
 | low | TDebugLog | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 6 | 0x440B30 0x440B30 |
 | low | TRIBE_Command | 0x0 | vptr /4 (0.95) | vtable_00 `int` | ld 3, vtcall 3, vtbl 3 | 0x58AAA0 0x58AB1E |
 | low | TRIBE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C56B0 0x4C5796 |
@@ -220,8 +216,8 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | RGE_View | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
 | low | RGE_View | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
 | low | RGE_View | 0x18C | C_cluster_522CD0* /4 (0.90) | clip_18c `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B74 |
-| low | RGE_View | 0x190 | C_cluster_522CD0* /4 (0.90) | f190 `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B9F |
-| low | RGE_View | 0x194 | C_cluster_522CD0* /4 (0.90) | f194 `int` | ld 3, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3BB9 |
+| low | RGE_View | 0x190 | C_cluster_522CD0* /4 (0.90) | clip_span_190 `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B9F |
+| low | RGE_View | 0x194 | C_cluster_522CD0* /4 (0.90) | clip_span_194 `int` | ld 3, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3BB9 |
 
 (564 more in data/types/inferred.json `disagreements_*`)
 
@@ -291,14 +287,14 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | RGE_Combat_Object | 0xFC | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 5, st0 3, st 2, ld 1 | 0x48F190 0x48F1D7 |
 | info | RGE_Combat_Object | 0x100 | float /4 (0.95) | pad_BC `char[96]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
 
-(1291 more in data/types/inferred.json `disagreements_*`)
+(1273 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Merged views: high/medium (top 120)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| high | C_vt61C62C | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
+| high | RGE_Action_Bird | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
 | high | RGE_Moving_Object | 0x0 | vptr /4 (0.95) | x `float` | ld 276, vtcall 262, vtbl 27, st0 1 | 0x48C240 0x48C2DE |
 | high | RGE_Moving_Object | 0xF4 | float /4 (0.95) | f_f4 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
 | high | RGE_Moving_Object | 0xF8 | float /4 (0.95) | f_f8 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
@@ -339,6 +335,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TTextPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B9F70 0x4B9FA1 |
 | medium | TribeTacticalAIModule | 0x2D0 | int /4 (0.85) | counts_2d0 `short[1]` | ld 2, fild 1 | 0x579AF0 0x57A3C0 |
 | medium | TRIBE_Master_Combat_Object | 0x198 | short /2 (0.75) | f_198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
+| medium | TRIBE_Tech | 0x8 | int /4 (0.75) | f_8 `unsigned char` | ld 18, lea 5, st0 4, st 3, fmt%d 2 | 0x4628C0 0x4628CE |
 | medium | RGE_Missile_Object | 0xC0 | int /4 (0.70) | f_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
 | medium | RGE_Moving_Object | 0xC0 | int /4 (0.70) | f_c0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
 | medium | RGE_Player | 0x2D0 | int /4 (0.70) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
@@ -349,9 +346,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TRIBE_Game | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
 | medium | C_cluster_483790 | 0x28 | void* /4 (0.63) | dir `unsigned char` | deref 31, ld 10, st 4, st0 1, st-arg 1 | 0x4834F0 0x483517 |
 | medium | TAIRuleEngine | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
-| medium | C_cluster_5942E0 | 0x0 | int /4 (0.52) | count_0 `unsigned char` | ld 26, test0 3, st 3, fmt%d 1 | 0x595380 0x595383 |
-| medium | C_cluster_5942E0 | 0x8 | int /4 (0.52) | count_8 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5942E8 |
-| medium | C_cluster_5942E0 | 0x10 | int /4 (0.52) | count_10 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5943D2 |
-| medium | C_cluster_5942E0 | 0x18 | int /4 (0.52) | count_18 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5944B9 |
-| medium | T59C600Tech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
+| medium | T102CPlayerTech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
+| medium | TRIBE_Tech | 0x10 | int /4 (0.52) | f_10 `unsigned char` | ld 8, st 3, lea 2, fmt%d 1 | 0x591C10 0x591C34 |
+| medium | TRIBE_Tech | 0x18 | int /4 (0.52) | f_18 `unsigned char` | ld 8, st 3, lea 2, fmt%d 1 | 0x591C10 0x591C37 |
 
