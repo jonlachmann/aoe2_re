@@ -1368,6 +1368,12 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 // track-loop n (orig 0x14, shared with the k-loop count), slot-loop regs.
 // 2026-12-21 wave 6 (117 -> 69): `T_55B520* self = this;` and the count_f14 read target as
 // `&self->count_f14` (B5's accx5 self mode; a greedy self-> pass over the other read targets: no more).
+// 2026-12-22 wave 7 (69 -> 46): frame slots mapped per variable (aligned [esp+X] pairs + the /FAs symbol
+// offsets): the original shares the track-loop n with the k-loop count and len with the list value, and
+// keeps one slot for all list values. `len` and the track-loop `n` block-scoped, one function-scope `lv`
+// for the six list loops (32 scope combinations). Left: the original keeps kv, the skip `d` and the
+// recs_114c inner counter in one slot above j (ours put kv/d/len with the list counts), and has one
+// dword more frame (ours 4 bytes short now).
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -1379,7 +1385,7 @@ T_55B520::T_55B520(int player, int fd)
     int i;
     int j;
     int k;
-    int n;
+    int lv;
     strcpy(name_120c, g_659370);
     sub_4BE980(fd, &f104, 4);
     sub_4BE980(fd, &f1a8, 4);
@@ -1549,7 +1555,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_2c0.AddInline(lv);
         }
@@ -1558,7 +1563,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_2d0.AddInline(lv);
         }
@@ -1567,7 +1571,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_2e0.AddInline(lv);
         }
@@ -1576,7 +1579,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_2f0.AddInline(lv);
         }
@@ -1585,7 +1587,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_338.AddInline(lv);
         }
@@ -1594,7 +1595,6 @@ T_55B520::T_55B520(int player, int fd)
         int ln;
         sub_4BE980(fd, &ln, 4);
         for (i = 0; i < ln; i++) {
-            int lv;
             sub_4BE980(fd, &lv, 4);
             list_328.AddInline(lv);
         }
@@ -1615,10 +1615,12 @@ T_55B520::T_55B520(int player, int fd)
         }
     }
     sub_4BE980(fd, &f80, 4);
-    int len;
-    sub_4BE980(fd, &len, 4);
-    sub_4BE980(fd, name_f84, len);
-    name_f84[len] = 0;
+    {
+        int len;
+        sub_4BE980(fd, &len, 4);
+        sub_4BE980(fd, name_f84, len);
+        name_f84[len] = 0;
+    }
     if (g_6611fc < 11.25f) {
         char buf[256];
         sub_4BE980(fd, buf, 0xff);
@@ -1710,7 +1712,7 @@ T_55B520::T_55B520(int player, int fd)
     tracks_2094.next_2c = &tracks_2094;
     tracks_2094.prev_30 = &tracks_2094;
     if (g_6611fc >= 11.16f) {
-        n = 0;
+        int n = 0;
         sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
             Trk_55B520* p = new Trk_55B520;
@@ -5217,6 +5219,11 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // back because of the return), split in the new path (12), di + di, one i for
 // the copy loops and the search loop: no hit. The found-path di is a split
 // piece (prio 28) vs the i*24 temp (78) and i (53).
+// 2026-12-22 wave 7 (12): declmove: the new-record path's `int id = -1;` moved to the function top gives 2
+// (the found path then allocates like the original: (int)d in edi, i*24 in ebp), but adds the entry store
+// `mov [esp+0x18],-1` the original lacks (its -1 is stored right before the 566A50 call): rejected. The
+// entry store changes the #-1 web and splits p (the grow block's array), which makes p an only-edi
+// neighbour of the i*24 temp (ralog). One function-scope id for both paths: 31.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {

@@ -1280,6 +1280,10 @@ void RGE_Victory_Conditions::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 // W5-14: ralog: `a` (prio 20) is the spilled offset, its loop reload gets eax
 // after the attributes load; `a + attrs`, `off + (char*)attrs`, `&a[attrs]`,
 // a float divisor local: all 9.
+// 2026-12-22 wave 7 (3): pickdiff: no rr phase break; pickwhatif --scan: no single shift matches (@2-1,
+// the reload, gives 4). The original's reload of the spilled offset is scheduled before the fild (edx);
+// ours reloads into eax, which must wait for players[i] to die. q spellings (attributes + a, a[attrs], byte
+// offsets, an `off` local for both reads, p/attrs locals): all 3.
 WIP_FUNC(0x5D1D70)
 void RGE_Victory_Conditions::UpdateMost_5D1D70(ScoreItem5C30C0* it)
 {

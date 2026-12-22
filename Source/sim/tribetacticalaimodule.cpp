@@ -995,6 +995,8 @@ class TRIBE_Combat_Object;
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (14): swap2: nodes_f30 prev before next gives 12 but the binary stores +0x104C
+// (next) first: rejected (store order).
 WIP_FUNC(0x571760)
 T_571760::T_571760(int a, int b)
     : B_571760(a, b), f0f0(0), f0f4(0), recCount_a14(0), fa18(0),
@@ -2800,6 +2802,9 @@ void TribeTacticalAIModule::Recall_578260(T629C5CGroup* g, int unused)
 // movsx eax (coloured, non-rr) but the next statement's rr picks then lag by one (7): the original has movsx eax AND
 // one more rr pick before the f_fc reload. int z local first (4: picks ecx,edx = original phase, wrong order),
 // if/else arms (19/2), unit/sites locals (2/6), ushort/short* reads (2), id = s->id_0 forms (9, 11).
+// 2026-12-22 wave 7 (2): T629C5CSite::f4 is read with movsx word at all four sites (a short field in the
+// binary); typed short with plain `g->f100 = s->f4`: no change (same IL). goto-join copies of the GetObject
+// statement: 12 / 20 (with id reuse).
 WIP_FUNC(0x5782D0)
 void TribeTacticalAIModule::Task_5782D0(T629C5CGroup* g, int start)
 {
@@ -2911,6 +2916,10 @@ int T629C5CList::Remove_578760(int v)
 }
 
 // 2026-12-21 wave 6 (96 -> 78: one g->f_fc and two player_f4 reads through inline accessors; E5's accgreedy).
+// 2026-12-22 wave 7 (78): the original keeps the constant 9 in ebp through loop 1 (`mov ebp,9` at entry,
+// one `sub_f8 = 9` store) and a zero register (ebx) in the reset blocks; ralog: our #9 web is prio -590
+// (w=3), like #8. If/else, inverted, `== 0`/`!`/`<= 0u` and continue spellings of the first loop's test:
+// all 78 (block order unchanged). swap2 L162 (sub_f8 after f_fc): 76, reverses the binary's store order.
 WIP_FUNC(0x5787C0)
 void TribeTacticalAIModule::Groups_5787C0()
 {

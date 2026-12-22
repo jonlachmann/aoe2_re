@@ -468,6 +468,11 @@ int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4)
 // 52 and last (46) comes after them; the original needs last coloured first (edx).
 // 2026-12-21 wave 6 (34): bmp as void*/int*/char* parameter with the width read through it: 34 (the width
 // load stays hoisted above the malloc call; the original loads it after the null test).
+// 2026-12-22 wave 7 (34): column check: match.py's LEFT column is the original. The original loads the
+// width BEFORE malloc (`mov ebx,[esi+4]` stored to its slot) and stores any = 0 after the null test from
+// esi (any's own register, used again at the height <= 0 exit); ours (width after the test) registers the
+// zero in ebp for any = 0, the null test and the row*16 IV. Width first + any = 0 after the test: 35/39;
+// a TBmpInfoHdr* bmp parameter: 34. The notes above had the columns swapped.
 WIP_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {
