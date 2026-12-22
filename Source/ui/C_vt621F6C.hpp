@@ -260,7 +260,7 @@ public:
     int overlap_children_7c;                  // +0x7C default 1
     int handle_mouse_80;                  // +0x80 default 1
     char pad_84[0x88 - 0x84];
-    int field_88;                  // +0x88 default 1
+    int active_88;                  // +0x88 default 1
     int clip_rgn_8c;                  // +0x8C
     int rect_l_90;                  // +0x90
     int rect_t_94;                  // +0x94
@@ -304,58 +304,58 @@ public:
 // constructor symbol is byte-comparable.
 class C_pnl_txt_4B9F70 : public C_vt621F6C_4A0270 {
 public:
-    int field_f8;                  // +0xF8
-    short field_fc;                // +0xFC
-    short field_fe;                // +0xFE
-    short field_100;               // +0x100
-    short field_102;               // +0x102
-    short field_104;               // +0x104
+    int lines_f8;                  // +0xF8
+    short lineCount_fc;                // +0xFC
+    short visibleLines_fe;                // +0xFE
+    short topLine_100;               // +0x100
+    short bottomLine_102;               // +0x102
+    short curLine_104;               // +0x104
     short field_106;               // +0x106
-    int field_108;                 // +0x108
+    int font_108;                 // +0x108
     int field_10c;                 // +0x10C
     int field_110;                 // +0x110
     int field_114;                 // +0x114
     int field_118;                 // +0x118
-    int field_11c;                 // +0x11C
+    int lineHeight_11c;                 // +0x11C
     int field_120;                 // +0x120
     int field_124;                 // +0x124
     int field_128;                 // +0x128 default 7
     int field_12c;                 // +0x12C
     int field_130;                 // +0x130 default 2
     int field_134;                 // +0x134 default 2
-    int field_138;                 // +0x138 default 0xFFFFFF
-    int field_13c;                 // +0x13C
+    int textColor_138;                 // +0x138 default 0xFFFFFF
+    int shadowColor_13c;                 // +0x13C
     int field_140;                 // +0x140 default 0xFFFF
     int field_144;                 // +0x144
-    int field_148;                 // +0x148
+    int scrollbar_148;                 // +0x148
     int field_14c;                 // +0x14C
     short field_150;               // +0x150
     int field_154;                 // +0x154
     int field_158;                 // +0x158
-    int field_15c;                 // +0x15C
-    short field_160;               // +0x160
-    short field_162;               // +0x162
-    int field_164;                 // +0x164
-    unsigned char field_168;       // +0x168 default 0xFF
+    int bgShape_15c;                 // +0x15C
+    short bgTileW_160;               // +0x160
+    short bgTileH_162;               // +0x162
+    int bgMode_164;                 // +0x164
+    unsigned char fillColor_168;       // +0x168 default 0xFF
     char pad_169[0x16c - 0x169];
     int field_16c;                 // +0x16C
-    unsigned char field_170;       // +0x170
+    unsigned char frameColor_170;       // +0x170
     char pad_171[0x174 - 0x171];
     int field_174;                 // +0x174
     int field_178;                 // +0x178
     int field_17c;                 // +0x17C
     int field_180;                 // +0x180
     int field_184;                 // +0x184
-    int field_188;                 // +0x188
-    unsigned char field_18c;       // +0x18C
-    unsigned char field_18d;       // +0x18D
-    unsigned char field_18e;       // +0x18E
-    unsigned char field_18f;       // +0x18F
-    unsigned char field_190;       // +0x190
-    unsigned char field_191;       // +0x191
+    int bevelType_188;                 // +0x188
+    unsigned char bevelColor0_18c;       // +0x18C
+    unsigned char bevelColor1_18d;       // +0x18D
+    unsigned char bevelColor2_18e;       // +0x18E
+    unsigned char bevelColor3_18f;       // +0x18F
+    unsigned char bevelColor4_190;       // +0x190
+    unsigned char bevelColor5_191;       // +0x191
     char pad_192[0x194 - 0x192];
-    int field_194;                 // +0x194
-    int field_198;                 // +0x198
+    int gdiObject_194;                 // +0x194
+    int borderWidth_198;                 // +0x198
     int field_19c;                 // +0x19C
     char pad_1a0[0x1a4 - 0x1a0];
     int field_1a4;                 // +0x1A4
@@ -399,7 +399,7 @@ public:
     int overlap_children_7c;                  // default 1
     int handle_mouse_80;                  // default 1
     int just_drawn_84;
-    int field_88;                  // default 1
+    int active_88;                  // default 1
     int clip_rgn_8c;
     int rect_l_90;
     int rect_t_94;

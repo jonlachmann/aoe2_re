@@ -60,10 +60,10 @@ TShape* TShape::Build_51E9E0(TShapeSrc51E9E0* src)
     ((int*)buf)[1] = 1;
     *(int*)slp_0c = g_slp_version_655ad0;
     *(TShapeComment51E*)(slp_0c + 8) = g_slp_comment_655ad8;
-    rows_10->field_00 = src->height_04 * 4 + 0x40;
-    rows_10->field_04 = 0x40;
-    rows_10->field_08 = 0;
-    rows_10->field_0c = 0;
+    rows_10->malloced_00 = src->height_04 * 4 + 0x40;
+    rows_10->size_04 = 0x40;
+    rows_10->frame_buf_08 = 0;
+    rows_10->slp_0c = 0;
     rows_10->width_10 = src->width_00;
     rows_10->height_14 = src->height_04;
     rows_10->hotspot_x_18 = src->hotspot_x_08;
@@ -449,8 +449,8 @@ char TShape::BuildCache_51F3D0(int index)
     g_span_open_7407b4 = 0;
     g_span_start_7407b8 = 0;
     g_span_length_7407bc = 0;
-    TEdge51F* edge = (TEdge51F*)(shp + rows_10[index].field_04);
-    int* cmds = (int*)(shp + rows_10[index].field_00);
+    TEdge51F* edge = (TEdge51F*)(shp + rows_10[index].size_04);
+    int* cmds = (int*)(shp + rows_10[index].malloced_00);
     int y;
     int pos;
     for (y = 0; y < rows; y++) {

@@ -82,7 +82,7 @@ public:
 class C_vt61FEAC_44EF20 : public B44EF20_4B11A0 {
 public:
     T44EF20Child* ok_800;
-    T44EF20Child* field_804;
+    T44EF20Child* label_804;
     virtual void vslot_00();
     ~C_vt61FEAC_44EF20();
 };
@@ -90,7 +90,7 @@ MATCH_FUNC(0x44EF20)
 C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 {
     delete ok_800;
-    delete field_804;
+    delete label_804;
 }
 #endif
 

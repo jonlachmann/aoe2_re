@@ -28,12 +28,12 @@ public:
     int field_138;                // +0x138 text colour
     int field_13c;                // +0x13C shadow colour
     char pad_140[0x1a8 - 0x140];
-    int field_1a8;                // +0x1A8 finished
-    int field_1ac;                // +0x1AC scroll offset
-    int field_1b0;                // +0x1B0 last tick
+    int timerGate_1a8;                // +0x1A8 finished
+    int lastTick_1ac;                // +0x1AC scroll offset
+    int tickInterval_1b0;                // +0x1B0 last tick
     int field_1b4;                // +0x1B4 tick delay
     int field_1b8;                // +0x1B8 scroll step
-    int field_1bc;                // +0x1BC end timer armed
+    int drawHighlight_1bc;                // +0x1BC end timer armed
     C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay, int step,
                       int f0, int f4, int f8, char* text);
     virtual void Vt_00();
@@ -200,10 +200,10 @@ C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, 
                                      int step, int f0, int f4, int f8, char* text)
     : field_1b4(delay), field_1b8(step)
 {
-    field_1ac = 0;
-    field_1b0 = 0;
-    field_1a8 = 0;
-    field_1bc = 0;
+    lastTick_1ac = 0;
+    tickInterval_1b0 = 0;
+    timerGate_1a8 = 0;
+    drawHighlight_1bc = 0;
     if (M_4BA310(area, parent, x, y, w, h, f0, f4, f8, 0, 0, 0, 0, 0, 0, 0)) {
         SetAlign_4BB9E0(3, 0);
         M_4BBA20(1);

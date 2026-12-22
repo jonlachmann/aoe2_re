@@ -88,7 +88,7 @@ public:
 };
 class C_vt61FB64_44D3C0 : public B44D3C0_4B11A0 {
 public:
-    int field_800;
+    int editor_800;
     P44D3C0* field_804;
     P44D3C0* items_808[7];
     virtual void vslot_00();
@@ -102,7 +102,7 @@ C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
     Destroy_4A2120(&field_804);
     for (int i = 0; i < 7; i++)
         Destroy_4A2120(&items_808[i]);
-    field_800 = 0;
+    editor_800 = 0;
 }
 #endif
 

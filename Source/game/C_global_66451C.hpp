@@ -168,7 +168,7 @@ public:
     unsigned long field_12c4;     // +0x12C4
     GPTR(char) names_12c8;        // +0x12C8 player-name table, 0x80-byte rows (0x42F130)
     GPTR(char) field_12cc;        // +0x12CC second name table, 0x80-byte rows (0x42F130)
-    int field_12d0;               // +0x12D0
+    int time_12d0;               // +0x12D0
     int sessionStatus_12d4;               // +0x12D4 session status (0x42D020)
     unsigned short count_12d8;    // +0x12D8 player/slot count
     char pad_12da[0x12dc - 0x12da];

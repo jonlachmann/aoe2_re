@@ -32,12 +32,12 @@ public:
     int M_4B9B60(int a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
     char pad_00[0x14];
-    int field_14;                 // +0x14 width
+    int width_14;                 // +0x14 width
     int field_18;                 // +0x18 height
     char pad_1c[0x20 - 0x1c];
-    int field_20;                 // +0x20 draw area
+    int render_area_20;                 // +0x20 draw area
     char pad_24[0xdc - 0x24];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x208 - 0xe0];
     TShape* field_208;      // +0x208 background picture
     char pad_20c[0x7e4 - 0x20c];
@@ -45,18 +45,18 @@ public:
 class C_vt624614_4D6120 : public TScr4D6120 {
 public:
     C_vt624614_4D6120();
-    T4D6120List* field_7e4;       // +0x7E4
+    T4D6120List* credits_7e4;       // +0x7E4
     int field_7e8;
     int field_7ec;
-    int field_7f0;
-    int field_7f4;
+    int time_7f0;
+    int time_7f4;
     int field_7f8;
     char pad_7fc[0xc00 - 0x7fc];
-    TShape* field_c00[3];   // +0xC00
+    TShape* pics_c00[3];   // +0xC00
     int field_c0c[4];             // +0xC0C
     int field_c1c;                // +0xC1C
-    int field_c20;                // +0xC20
-    int field_c24;                // +0xC24
+    int code_c20;                // +0xC20
+    int music_c24;                // +0xC24
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6120)
@@ -74,21 +74,21 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     int dd;
 
     *(void**)this = &g_vt_624614;
-    field_7e4 = 0;
+    credits_7e4 = 0;
     field_7e8 = 1;
     field_7ec = 1;
-    field_7f0 = 0;
-    field_7f4 = 0;
+    time_7f0 = 0;
+    time_7f4 = 0;
     field_7f8 = 1;
     field_c1c = 1;
-    field_c20 = 0;
-    field_c24 = -1;
+    code_c20 = 0;
+    music_c24 = -1;
     for (i = 0; i < 7; i++)
-        (&field_c00[0])[i] = 0;
+        (&pics_c00[0])[i] = 0;
     dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_cred", 0xc38b, 1))
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetF8_4A3410(0x320, 0x258);
@@ -123,18 +123,18 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
             step = 4;
         }
     }
-    field_7e4 = new T4D6120List(this, field_20, field_14 / 2 - 200, field_18 / 2 - 150,
+    credits_7e4 = new T4D6120List(this, render_area_20, width_14 / 2 - 200, field_18 / 2 - 150,
                                 400, 300, delay, step, font->f0, font->f4, font->f8, text);
     if (text)
         free_5F90B0(text);
-    field_c00[0] = field_208;
+    pics_c00[0] = field_208;
     for (i = 1; i < 3; i++)
     {
         sub_5FCE14(name, "credits%d.slp", i + 1);
-        field_c00[i] = new TShape(name, i + 0xc3eb);
+        pics_c00[i] = new TShape(name, i + 0xc3eb);
     }
     if (g_game_6645c4->soundManager_90)
-        field_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
+        music_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
 }
 #endif
 
@@ -170,9 +170,9 @@ class C_vt624614_4D63F0 : public B4D63F0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624614_4D63F0();
-    P4D63F0* field_7e4;           // +0x7E4
+    P4D63F0* credits_7e4;           // +0x7E4
     char pad_7e8[0xc00 - 0x7e8];
-    TShape* field_c00[7];   // +0xC00
+    TShape* pics_c00[7];   // +0xC00
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D63F0)
@@ -181,17 +181,17 @@ C_vt624614_4D63F0::~C_vt624614_4D63F0()
     int i;
     for (i = 0; i < 7; i++)
     {
-        if (field_c00[i])
+        if (pics_c00[i])
         {
-            delete field_c00[i];
-            field_c00[i] = 0;
+            delete pics_c00[i];
+            pics_c00[i] = 0;
         }
     }
     field_208 = 0;
-    if (field_7e4)
+    if (credits_7e4)
     {
-        delete field_7e4;
-        field_7e4 = 0;
+        delete credits_7e4;
+        credits_7e4 = 0;
     }
 }
 #endif

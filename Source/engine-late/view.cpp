@@ -35,140 +35,140 @@ public:
     C_view_CtorMid()
     {
         vtbl_00 = 0x62cc3c;
-        f_100 = 0;
+        area_100 = 0;
         f_104 = 0;
-        f_108 = 0;
-        f_10c = 0;
-        f_110 = 0;
-        f_114 = 0;
-        f_116 = 0;
-        f_11a = 0;
-        f_118 = 0;
-        f_11c = 0;
-        f_122 = 0;
-        f_124 = 0;
-        f_126 = 0;
-        f_128 = 0;
-        f_12a = 0;
-        f_12c = 0;
-        f_12e = 0;
-        f_130 = 0;
-        f_132 = 0;
-        f_134 = 0;
-        f_136 = 0;
-        f_138 = 0;
-        f_f8 = 0;
-        f_fc = 0;
-        g_scroll_x_77221c = f_f8;
-        g_scroll_y_772220 = f_fc;
-        f_13c = -9999.0f;
-        f_140 = -9999.0f;
-        f_144 = 0;
-        f_146 = 0;
-        f_338 = 0;
+        table_108 = 0;
+        world = 0;
+        map = 0;
+        tile_w = 0;
+        tile_h = 0;
+        half_h = 0;
+        half_w = 0;
+        elev_h = 0;
+        cols = 0;
+        rows = 0;
+        org_x = 0;
+        org_y = 0;
+        centre_sx = 0;
+        centre_sy = 0;
+        centre_tx = 0;
+        centre_ty = 0;
+        start_x = 0;
+        start_y = 0;
+        start_tx = 0;
+        start_ty = 0;
+        scroll_x = 0;
+        scroll_y = 0;
+        g_scroll_x_77221c = scroll_x;
+        g_scroll_y_772220 = scroll_y;
+        last_x = -9999.0f;
+        last_y = -9999.0f;
+        mode = 0;
+        scroll_cache_ok_146 = 0;
+        back = 0;
         f_158 = -1;
-        f_15c = 0;
-        f_160 = 0;
-        f_164 = 0;
-        f_168 = 0;
-        f_16c = 0;
-        f_170 = -1;
-        f_174 = -1;
-        f_178 = 0;
+        white_pen_15c = 0;
+        red_pen_160 = 0;
+        null_brush_164 = 0;
+        water_168 = 0;
+        drag_16c = 0;
+        drag_x_170 = -1;
+        drag_y_174 = -1;
+        preview_178 = 0;
         for (int z = 0; z < 4; z++)
             f_17c[z] = 0;
     }
     char pad_4[0xf8 - 0x4];
-    int f_f8;               // +0xF8
-    int f_fc;               // +0xFC
-    int f_100;              // +0x100
+    int scroll_x;               // +0xF8
+    int scroll_y;               // +0xFC
+    int area_100;              // +0x100
     int f_104;              // +0x104
-    int f_108;              // +0x108
-    int f_10c;              // +0x10C
-    int f_110;              // +0x110
-    short f_114;            // +0x114
-    short f_116;            // +0x116
-    short f_118;            // +0x118
-    short f_11a;            // +0x11A
-    short f_11c;            // +0x11C
+    int table_108;              // +0x108
+    int world;              // +0x10C
+    int map;              // +0x110
+    short tile_w;            // +0x114
+    short tile_h;            // +0x116
+    short half_w;            // +0x118
+    short half_h;            // +0x11A
+    short elev_h;            // +0x11C
     char pad_11e[0x122 - 0x11e];
-    short f_122;            // +0x122
-    short f_124;            // +0x124
-    short f_126;            // +0x126
-    short f_128;            // +0x128
-    short f_12a;            // +0x12A
-    short f_12c;            // +0x12C
-    short f_12e;            // +0x12E
-    short f_130;            // +0x130
-    short f_132;            // +0x132
-    short f_134;            // +0x134
-    short f_136;            // +0x136
-    short f_138;            // +0x138
+    short cols;            // +0x122
+    short rows;            // +0x124
+    short org_x;            // +0x126
+    short org_y;            // +0x128
+    short centre_sx;            // +0x12A
+    short centre_sy;            // +0x12C
+    short centre_tx;            // +0x12E
+    short centre_ty;            // +0x130
+    short start_x;            // +0x132
+    short start_y;            // +0x134
+    short start_tx;            // +0x136
+    short start_ty;            // +0x138
     char pad_13a[0x13c - 0x13a];
-    float f_13c;            // +0x13C
-    float f_140;            // +0x140
-    unsigned char f_144;    // +0x144
+    float last_x;            // +0x13C
+    float last_y;            // +0x140
+    unsigned char mode;    // +0x144
     char pad_145[0x146 - 0x145];
-    unsigned char f_146;    // +0x146
+    unsigned char scroll_cache_ok_146;    // +0x146
     char pad_147[0x158 - 0x147];
     short f_158;            // +0x158
     char pad_15a[0x15c - 0x15a];
-    int f_15c;              // +0x15C
-    int f_160;              // +0x160
-    int f_164;              // +0x164
-    int f_168;              // +0x168
-    unsigned char f_16c;    // +0x16C
+    int white_pen_15c;              // +0x15C
+    int red_pen_160;              // +0x160
+    int null_brush_164;              // +0x164
+    int water_168;              // +0x168
+    unsigned char drag_16c;    // +0x16C
     char pad_16d[0x170 - 0x16d];
-    int f_170;              // +0x170
-    int f_174;              // +0x174
-    int f_178;              // +0x178
+    int drag_x_170;              // +0x170
+    int drag_y_174;              // +0x174
+    int preview_178;              // +0x178
     int f_17c[4];            // +0x17C..+0x188
-    int f_18c;              // +0x18C
-    int f_190;              // +0x190
-    int f_194;              // +0x194
-    int f_198;              // +0x198
-    int f_19c;              // +0x19C
+    int clip_18c;              // +0x18C
+    int clip_span_190;              // +0x190
+    int clip_span_194;              // +0x194
+    int spans;              // +0x198
+    int blk_19c;              // +0x19C
     char pad_1a0[0x2dc - 0x1a0];
     int f_2dc;              // +0x2DC
     int f_2e0;              // +0x2E0
-    int f_2e4;              // +0x2E4
-    int f_2e8;              // +0x2E8
-    int f_2ec;              // +0x2EC
-    int f_2f0;              // +0x2F0
-    int f_2f4;              // +0x2F4
+    int buf_x;              // +0x2E4
+    int buf_y;              // +0x2E8
+    int scroll_blits_2ec;              // +0x2EC
+    int scrolls_2f0;              // +0x2F0
+    int num_scrolls_2f4;              // +0x2F4
     char pad_2f8[0x2fc - 0x2f8];
-    int f_2fc;              // +0x2FC
-    int f_300;              // +0x300
-    int f_304;              // +0x304
+    int cur_scroll_2fc;              // +0x2FC
+    int scroll_ox_300;              // +0x300
+    int scroll_oy_304;              // +0x304
     char pad_308[0x310 - 0x308];
-    int f_310[5];          // +0x310
-    int f_324[5];          // +0x324
-    int f_338;              // +0x338
-    int f_33c;              // +0x33C
-    int f_340;              // +0x340
-    int f_344;              // +0x344
-    int f_348;              // +0x348
-    int f_34c;              // +0x34C
-    int f_350;              // +0x350
-    int f_354;              // +0x354
+    int hit_pool[5];          // +0x310
+    int hit_used[5];          // +0x324
+    int back;              // +0x338
+    int row_bits_33c;              // +0x33C
+    int rows_340;              // +0x340
+    int num_rows_344;              // +0x344
+    int overlay_348;              // +0x348
+    int overlay_34c;              // +0x34C
+    int highlight_on_350;              // +0x350
+    int highlight_id_354;              // +0x354
     int f_358;              // +0x358
     int f_35c;              // +0x35C
     int f_360;              // +0x360
     int f_364;              // +0x364
-    int f_368;              // +0x368
-    void* f_36c;            // +0x36C
-    int f_370;              // +0x370
-    int f_374;              // +0x374
-    int f_378[9];          // +0x378
-    int f_39c[17];          // +0x39C
-    int f_3e0[17];          // +0x3E0
-    int f_424[17];          // +0x424
-    int f_468[18];          // +0x468
-    int f_4b0[40];          // +0x4B0
+    int anims_368;              // +0x368
+    void* flash_36c;            // +0x36C
+    int num_flash_370;              // +0x370
+    int max_flash_374;              // +0x374
+    int icm_378[9];          // +0x378
+    int templ_39c[17];          // +0x39C
+    int filter_3e0[17];          // +0x3E0
+    int loq_424[17];          // +0x424
+    int light_468[18];          // +0x468
+    int pattern_4b0[40];          // +0x4B0
     char pad_550[0x8a4 - 0x550];
-    int f_8a4;              // +0x8A4
-    int f_8a8;              // +0x8A8
-    int f_8ac;              // +0x8AC
+    int edge_mask_8a4;              // +0x8A4
+    int edge_list_8a8;              // +0x8A8
+    int tile_8ac;              // +0x8AC
 
 };
 class C_view_Ctor_5D1F50 : public C_view_CtorMid {
@@ -196,28 +196,28 @@ public:
 class C_view_Dtor_5D2230 : public C_view_DtorBase {
 public:
     char pad_04[0x160 - 4];
-    void* f160;                   // +0x160 pen
+    void* red_pen_160;                   // +0x160 pen
     char pad_164[4];
-    TShape* f168;           // +0x168
+    TShape* water_168;           // +0x168
     char pad_16c[0x18c - 0x16c];
-    TClipSpan* f18c;       // +0x18C
-    TClipSpan* f190;       // +0x190
-    TClipSpan* f194;       // +0x194
-    void* f198;                   // +0x198
-    void* f19c;                   // +0x19C
+    TClipSpan* clip_18c;       // +0x18C
+    TClipSpan* clip_span_190;       // +0x190
+    TClipSpan* clip_span_194;       // +0x194
+    void* spans;                   // +0x198
+    void* blk_19c;                   // +0x19C
     char pad_1a0[0x2dc - 0x1a0];
     void* f2dc;                   // +0x2DC
     char pad_2e0[0x2f0 - 0x2e0];
-    void* f2f0;                   // +0x2F0
+    void* scrolls_2f0;                   // +0x2F0
     char pad_2f4[0x310 - 0x2f4];
     void* hit_pool[5];            // +0x310
     char pad_324[0x340 - 0x324];
-    void* f340;                   // +0x340
+    void* rows_340;                   // +0x340
     char pad_344[0x348 - 0x344];
-    ViewOverlay* f348;            // +0x348
-    ViewOverlay* f34c;            // +0x34C
+    ViewOverlay* overlay_348;            // +0x348
+    ViewOverlay* overlay_34c;            // +0x34C
     char pad_350[0x36c - 0x350];
-    void* f36c;                   // +0x36C
+    void* flash_36c;                   // +0x36C
 
     ~C_view_Dtor_5D2230();
     void Sub_5D2FB0();
@@ -575,56 +575,56 @@ WIP_FUNC(0x5D1F50)
 C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 {
     SetRect_5D40F0(-1, -1, -1, -1);
-    f_18c = 0;
-    f_190 = 0;
-    f_194 = 0;
-    f_33c = 0;
-    f_340 = 0;
-    f_344 = 0;
-    f_198 = 0;
-    f_19c = 0;
-    f_2e4 = 0;
-    f_2e8 = 0;
+    clip_18c = 0;
+    clip_span_190 = 0;
+    clip_span_194 = 0;
+    row_bits_33c = 0;
+    rows_340 = 0;
+    num_rows_344 = 0;
+    spans = 0;
+    blk_19c = 0;
+    buf_x = 0;
+    buf_y = 0;
     f_2dc = 0;
     f_2e0 = 0;
-    f_2ec = 0;
-    f_2f0 = 0;
-    f_2f4 = 0;
-    f_2fc = 0;
-    f_300 = 0;
-    f_304 = 0;
-    f_348 = 0;
-    f_34c = 0;
+    scroll_blits_2ec = 0;
+    scrolls_2f0 = 0;
+    num_scrolls_2f4 = 0;
+    cur_scroll_2fc = 0;
+    scroll_ox_300 = 0;
+    scroll_oy_304 = 0;
+    overlay_348 = 0;
+    overlay_34c = 0;
     for (int i = 0; i < 5; i++) {
-        f_310[i] = 0;
-        f_324[i] = 0;
+        hit_pool[i] = 0;
+        hit_used[i] = 0;
     }
-    f_350 = 0;
-    f_354 = (int)0x80000000;
+    highlight_on_350 = 0;
+    highlight_id_354 = (int)0x80000000;
     f_358 = 0;
     f_35c = 0;
     f_360 = 0;
     f_364 = 0;
-    f_368 = 0;
-    f_370 = 0;
-    f_374 = 8;
-    f_36c = calloc_5F8FF0(f_374, 0x14);
+    anims_368 = 0;
+    num_flash_370 = 0;
+    max_flash_374 = 8;
+    flash_36c = calloc_5F8FF0(max_flash_374, 0x14);
     int k;
-    for (k = 0; k < (int)(sizeof(f_378) / 4); k++)
-        f_378[k] = 0;
-    for (k = 0; k < (int)(sizeof(f_39c) / 4); k++)
-        f_39c[k] = 0;
-    for (k = 0; k < (int)(sizeof(f_3e0) / 4); k++)
-        f_3e0[k] = 0;
-    for (k = 0; k < (int)(sizeof(f_424) / 4); k++)
-        f_424[k] = 0;
-    for (k = 0; k < (int)(sizeof(f_468) / 4); k++)
-        f_468[k] = 0;
-    for (k = 0; k < (int)(sizeof(f_4b0) / 4); k++)
-        f_4b0[k] = 0;
-    f_8a4 = 0;
-    f_8a8 = 0;
-    f_8ac = 0;
+    for (k = 0; k < (int)(sizeof(icm_378) / 4); k++)
+        icm_378[k] = 0;
+    for (k = 0; k < (int)(sizeof(templ_39c) / 4); k++)
+        templ_39c[k] = 0;
+    for (k = 0; k < (int)(sizeof(filter_3e0) / 4); k++)
+        filter_3e0[k] = 0;
+    for (k = 0; k < (int)(sizeof(loq_424) / 4); k++)
+        loq_424[k] = 0;
+    for (k = 0; k < (int)(sizeof(light_468) / 4); k++)
+        light_468[k] = 0;
+    for (k = 0; k < (int)(sizeof(pattern_4b0) / 4); k++)
+        pattern_4b0[k] = 0;
+    edge_mask_8a4 = 0;
+    edge_list_8a8 = 0;
+    tile_8ac = 0;
 }
 #endif
 
@@ -644,38 +644,38 @@ RGE_View* RGE_View::Delete_5D2210(int flags)
 MATCH_FUNC(0x5D2230)
 C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
 {
-    if (f168) {
-        delete f168;
-        f168 = 0;
+    if (water_168) {
+        delete water_168;
+        water_168 = 0;
     }
     Sub_5D3CC0();
-    if (f160) {
-        DeleteObject(f160);
-        f160 = 0;
+    if (red_pen_160) {
+        DeleteObject(red_pen_160);
+        red_pen_160 = 0;
     }
     g_remap_dirty_772238 = 0;
     g_icm_tables_771600 = 0;
     Sub_5D2FB0();
-    if (f340)
-        free_5F90B0(f340);
-    if (f18c)
-        delete f18c;
-    if (f190)
-        delete f190;
-    if (f194)
-        delete f194;
-    if (f198)
-        free_5F90B0(f198);
-    if (f19c)
-        free_5F90B0(f19c);
+    if (rows_340)
+        free_5F90B0(rows_340);
+    if (clip_18c)
+        delete clip_18c;
+    if (clip_span_190)
+        delete clip_span_190;
+    if (clip_span_194)
+        delete clip_span_194;
+    if (spans)
+        free_5F90B0(spans);
+    if (blk_19c)
+        free_5F90B0(blk_19c);
     if (f2dc)
         free_5F90B0(f2dc);
-    if (f2f0)
-        free_5F90B0(f2f0);
-    if (f348)
-        delete f348;
-    if (f34c)
-        delete f34c;
+    if (scrolls_2f0)
+        free_5F90B0(scrolls_2f0);
+    if (overlay_348)
+        delete overlay_348;
+    if (overlay_34c)
+        delete overlay_34c;
     for (int i = 0; i < 5; i++)
         if (hit_pool[i])
             free_5F90B0(hit_pool[i]);
@@ -683,8 +683,8 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
         g_mouse_pointer_66db7c->SetHotRectOn_48A840(0);
         g_mouse_pointer_66db7c->SetHotRectActive_48A850(0);
     }
-    if (f36c)
-        free_5F90B0(f36c);
+    if (flash_36c)
+        free_5F90B0(flash_36c);
     Sub_5DB200();
     Other_4A03B0();
 }
@@ -1102,9 +1102,9 @@ char RGE_View::Blend_5D3170(TShape* dst, int df, TShape* a, int af,
                           TShape* b, int bf, int edge, int mode, int shift)
 {
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)(dst->slp_0c + fr->field_00);
-    int* arow = (int*)(Slp_5D3170(a) + a->rows_10[af].field_00);
-    int* brow = (int*)(b->slp_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)(dst->slp_0c + fr->malloced_00);
+    int* arow = (int*)(Slp_5D3170(a) + a->rows_10[af].malloced_00);
+    int* brow = (int*)(b->slp_0c + b->rows_10[bf].malloced_00);
     int* bits = blends_550[mode].bits;
     int mask = edge_mask_8a4[edge];
     if (shift > 0 && (mask & 0xffff))
@@ -1160,9 +1160,9 @@ char RGE_View::Blend_5D3320(TShape* dst, int df, TShape* a, int af,
 #ifndef MATCHED_NATIVE
     unsigned char** icm = icm_378;
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)(dst->slp_0c + fr->field_00);
-    int* arow = (int*)(a->slp_0c + a->rows_10[af].field_00);
-    int* brow = (int*)(b->slp_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)(dst->slp_0c + fr->malloced_00);
+    int* arow = (int*)(a->slp_0c + a->rows_10[af].malloced_00);
+    int* brow = (int*)(b->slp_0c + b->rows_10[bf].malloced_00);
     int ids[4];
     unsigned char* alpha[4];
     int i;
@@ -1290,7 +1290,7 @@ char RGE_View::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char*
     map->Update_483080(t);
     TShape* pic = t->pic;
     char* data = pic->slp_0c;
-    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int* rowtab = (int*)(pic->rows_10->malloced_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
     unsigned char* rm;
@@ -1446,7 +1446,7 @@ char RGE_View::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char*
     map->Update_483080(t);
     TShape* pic = t->pic;
     char* data = pic->slp_0c;
-    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int* rowtab = (int*)(pic->rows_10->malloced_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
     unsigned char* rm;
@@ -1568,7 +1568,7 @@ char RGE_View::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
     map->Update_483080(t);
     TShape* pic = t->pic;
     char* data = pic->slp_0c;
-    int* rowtab = (int*)(pic->rows_10->field_00 + data);
+    int* rowtab = (int*)(pic->rows_10->malloced_00 + data);
     int rows = pic->rows_10->height_14;
     void* loq = loq_424[idx];
     unsigned char* rm;
@@ -3350,7 +3350,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             int layer = n->f10;
             V5D_Node* tail = this->draw_list_34c->f60[layer];
             if (!tail)
-                this->draw_list_34c->f5c[layer] = n;
+                this->draw_list_34c->layers[layer] = n;
             else
                 tail->link = n;
             this->draw_list_34c->f60[layer] = n;
@@ -3365,7 +3365,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 
     for (k = 0; k <= 5; k++) {
         V5D_Node* n;
-        for (n = this->draw_list_34c->f5c[k]; n; n = n->link) {
+        for (n = this->draw_list_34c->layers[k]; n; n = n->link) {
             if (n->b2c)
                 continue;
             V5D_Clip* cl = this->f18c;
@@ -3445,7 +3445,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             if (nn) {
                 V5D_Node* tail = this->draw_list_34c->f60[30];
                 if (!tail)
-                    this->draw_list_34c->f5c[30] = nn;
+                    this->draw_list_34c->layers[30] = nn;
                 else
                     tail->link = nn;
                 this->draw_list_34c->f60[30] = nn;
@@ -3537,7 +3537,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 
     for (k = 6; k <= 40; k++) {
         V5D_Node* n;
-        for (n = this->draw_list_34c->f5c[k]; n; n = n->link) {
+        for (n = this->draw_list_34c->layers[k]; n; n = n->link) {
             if (!n->b2c) {
             int flags = n->f1c & 0xffc;
             int tint = 0;
@@ -3895,7 +3895,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         } else
             frame = 0;
         unsigned char* data = (unsigned char*)pic->slp_0c
-            + *(int*)(pic->slp_0c + pic->rows_10[frame].field_00);
+            + *(int*)(pic->slp_0c + pic->rows_10[frame].malloced_00);
         int cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
             if (tile->terrain) {

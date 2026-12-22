@@ -58,10 +58,10 @@ public:
     void SetHelp_4A21B0(int id, int a2);
     void SetDisabled_4AF980(int disabled);
     char pad_04[0x2a8 - 4];
-    int field_2a8;                // +0x2A8 hotkey
-    int field_2ac;
-    int field_2b0;
-    int field_2b4;
+    int hotkey_2a8;                // +0x2A8 hotkey
+    int hotkeyShift_2ac;
+    int hotkeyCtrl_2b0;
+    int hotkeyAlt_2b4;
 };
 class T51C320Drop {
 public:
@@ -88,9 +88,9 @@ public:
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
     void SetCurrChild_4A1DD0(void* child);
     char pad_04[0x14 - 4];
-    int field_14;                 // +0x14
+    int width_14;                 // +0x14
     char pad_18[0xdc - 0x18];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0xf8 - 0xe0];
     int field_f8;                 // +0xF8
     char pad_fc[0x7e4 - 0xfc];
@@ -104,46 +104,46 @@ public:
     void ReadSelection_51CE40();
     void Select_51CE60();
     void Tabs_51CF50();
-    void* field_7e4;              // +0x7E4
-    void* field_7e8;              // +0x7E8
-    void* field_7ec;              // +0x7EC
+    void* title_7e4;              // +0x7E4
+    void* select_label_7e8;              // +0x7E8
+    void* panel_7ec;              // +0x7EC
     int field_7f0;                // +0x7F0 list x
     int field_7f4;                // +0x7F4 list y
     int field_7f8;                // +0x7F8 list w
     int field_7fc;                // +0x7FC list h
-    T51C320List* field_800;       // +0x800
-    void* field_804;              // +0x804
-    int field_808;
-    void* field_80c;
+    T51C320List* scenario_list_800;       // +0x800
+    void* scrollbar_804;              // +0x804
+    int name_count_808;
+    void* names_80c;
     void* field_810;
-    int field_814;                // +0x814
+    int list_filled_814;                // +0x814
     char pad_818[0x834 - 0x818];
-    void* field_834;              // +0x834
-    T51C320Panel* field_838;      // +0x838
-    T51C320Panel* field_83c;      // +0x83C
-    T51C320Panel* field_840;      // +0x840
-    int field_844;
-    void* field_848;              // +0x848
-    T51C320Drop* field_84c;       // +0x84C
-    int field_850;                // +0x850
+    void* mp_setup_834;              // +0x834
+    T51C320Panel* ok_btn_838;      // +0x838
+    T51C320Panel* cancel_btn_83c;      // +0x83C
+    T51C320Panel* help_btn_840;      // +0x840
+    int selected_844;
+    void* difficulty_label_848;              // +0x848
+    T51C320Drop* difficulty_drop_84c;       // +0x84C
+    int relookup_850;                // +0x850
 };
 MATCH_FUNC(0x51C320)
 C_vt6267F0_51C320::C_vt6267F0_51C320()
     : B51C320("Select Scenario Screen")
 {
     Reset_51C790();
-    field_850 = 0;
-    field_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
+    relookup_850 = 0;
+    mp_setup_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x280, 0x1e0);
-    if (!M_4A4570(this, &field_7e4, 0x25fa, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, 0x25fa, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     field_7f8 = 0x1f4;
     field_7f0 = 0x46;
@@ -152,57 +152,57 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
         field_7fc = 0x122;
     else
         field_7fc = 0x15c;
-    if (!CreateList_4A5230(this, &field_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
+    if (!CreateList_4A5230(this, &scenario_list_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
         return;
-    field_800->M_4BD680((field_7f8 - 0x3c) * field_14 / field_f8);
-    field_800->SetText_F8(0x25fd);
-    if (!((TEasy_Panel*)this)->M_4A55F0(&field_804, field_800, 0x14))
+    scenario_list_800->M_4BD680((field_7f8 - 0x3c) * width_14 / field_f8);
+    scenario_list_800->SetText_F8(0x25fd);
+    if (!((TEasy_Panel*)this)->M_4A55F0(&scrollbar_804, scenario_list_800, 0x14))
         return;
-    ((T51C320Panel*)field_804)->SetHelp_4A21B0(-1, -1);
-    if (!M_4A4570(this, &field_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
+    ((T51C320Panel*)scrollbar_804)->SetHelp_4A21B0(-1, -1);
+    if (!M_4A4570(this, &select_label_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
         return;
     if (g_game_6645c4->Get9A9_4217B0()) {
-        if (!M_4A4570(this, &field_848, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
+        if (!M_4A4570(this, &difficulty_label_848, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
             return;
-        if (!M_4A4ED0(this, &field_84c, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
+        if (!M_4A4ED0(this, &difficulty_drop_84c, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
             return;
-        field_84c->Clear_4B2AD0();
-        field_84c->AddString_4B2940(0x2bd4, 4);
-        field_84c->AddString_4B2940(0x2bd3, 3);
-        field_84c->AddString_4B2940(0x2bd2, 2);
-        field_84c->AddString_4B2940(0x2bd1, 1);
-        field_84c->AddString_4B2940(0x2bd0, 0);
+        difficulty_drop_84c->Clear_4B2AD0();
+        difficulty_drop_84c->AddString_4B2940(0x2bd4, 4);
+        difficulty_drop_84c->AddString_4B2940(0x2bd3, 3);
+        difficulty_drop_84c->AddString_4B2940(0x2bd2, 2);
+        difficulty_drop_84c->AddString_4B2940(0x2bd1, 1);
+        difficulty_drop_84c->AddString_4B2940(0x2bd0, 0);
         int level = g_game_6645c4->Get_422320();
         if (level < 0 || level > 4) {
             level = 3;
             g_game_6645c4->Set_422330(level);
         }
         g_game_6645c4->Set9BE_421C20(level);
-        field_84c->SelectByValue_4B2810(field_84c->M_4B2A10(level));
+        difficulty_drop_84c->SelectByValue_4B2810(difficulty_drop_84c->M_4B2A10(level));
     }
-    if (!M_4A3D40(this, &field_838, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &ok_btn_838, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    field_838->SetHelp_4A21B0(0x7531, -1);
-    if (!M_4A3D40(this, &field_83c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    ok_btn_838->SetHelp_4A21B0(0x7531, -1);
+    if (!M_4A3D40(this, &cancel_btn_83c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    field_83c->SetHelp_4A21B0(0x7532, -1);
-    T51C320Panel* b = field_83c;
-    b->field_2a8 = 0x1b;
-    b->field_2ac = 0;
-    b->field_2b0 = 0;
-    b->field_2b4 = 0;
-    if (!M_4A3D40(this, &field_840, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+    cancel_btn_83c->SetHelp_4A21B0(0x7532, -1);
+    T51C320Panel* b = cancel_btn_83c;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
+    if (!M_4A3D40(this, &help_btn_840, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    field_840->SetBevel_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    help_btn_840->SetBevel_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     Fill_51CD10();
-    field_814 = 1;
+    list_filled_814 = 1;
     Select_51CE60();
     ReadSelection_51CE40();
     Tabs_51CF50();
-    SetCurrChild_4A1DD0(field_800);
-    if (field_800->M_4BD3E0() == -1) {
-        field_838->SetDisabled_4AF980(1);
-        SetCurrChild_4A1DD0(field_83c);
+    SetCurrChild_4A1DD0(scenario_list_800);
+    if (scenario_list_800->M_4BD3E0() == -1) {
+        ok_btn_838->SetDisabled_4AF980(1);
+        SetCurrChild_4A1DD0(cancel_btn_83c);
     }
 }
 #endif
@@ -258,63 +258,63 @@ class C_vt6267F0_51C810 : public B51C810 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt6267F0_51C810();
-    void* field_7e4;              // +0x7E4
-    void* field_7e8;              // +0x7E8
-    void* field_7ec;              // +0x7EC
+    void* title_7e4;              // +0x7E4
+    void* select_label_7e8;              // +0x7E8
+    void* panel_7ec;              // +0x7EC
     char pad_7f0[0x800 - 0x7f0];
-    void* field_800;              // +0x800
-    void* field_804;              // +0x804
-    int field_808;                // +0x808
-    void** field_80c;             // +0x80C
+    void* scenario_list_800;              // +0x800
+    void* scrollbar_804;              // +0x804
+    int name_count_808;                // +0x808
+    void** names_80c;             // +0x80C
     void* field_810;              // +0x810
-    int field_814;                // +0x814
-    void* field_818;              // +0x818
+    int list_filled_814;                // +0x814
+    void* panel_818;              // +0x818
     char pad_81c[0x82c - 0x81c];
-    void* field_82c;              // +0x82C
-    void* field_830;              // +0x830
-    void* field_834;              // +0x834
-    void* field_838;              // +0x838
-    void* field_83c;              // +0x83C
-    void* field_840;              // +0x840
-    int field_844;                // +0x844
-    void* field_848;              // +0x848
-    void* field_84c;              // +0x84C
+    void* panel_82c;              // +0x82C
+    void* panel_830;              // +0x830
+    void* mp_setup_834;              // +0x834
+    void* ok_btn_838;              // +0x838
+    void* cancel_btn_83c;              // +0x83C
+    void* help_btn_840;              // +0x840
+    int selected_844;                // +0x844
+    void* difficulty_label_848;              // +0x848
+    void* difficulty_drop_84c;              // +0x84C
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51C810)
 C_vt6267F0_51C810::~C_vt6267F0_51C810()
 {
-    Destroy_4A2120(&field_7e4);
-    Destroy_4A2120(&field_7e8);
-    Destroy_4A2120(&field_7ec);
-    Destroy_4A2120(&field_800);
-    Destroy_4A2120(&field_804);
-    Destroy_4A2120(&field_818);
-    Destroy_4A2120(&field_82c);
-    Destroy_4A2120(&field_830);
-    Destroy_4A2120(&field_838);
-    Destroy_4A2120(&field_83c);
-    Destroy_4A2120(&field_840);
-    if (field_80c)
+    Destroy_4A2120(&title_7e4);
+    Destroy_4A2120(&select_label_7e8);
+    Destroy_4A2120(&panel_7ec);
+    Destroy_4A2120(&scenario_list_800);
+    Destroy_4A2120(&scrollbar_804);
+    Destroy_4A2120(&panel_818);
+    Destroy_4A2120(&panel_82c);
+    Destroy_4A2120(&panel_830);
+    Destroy_4A2120(&ok_btn_838);
+    Destroy_4A2120(&cancel_btn_83c);
+    Destroy_4A2120(&help_btn_840);
+    if (names_80c)
     {
-        for (int i = 0; i < field_808; i++)
+        for (int i = 0; i < name_count_808; i++)
         {
-            if (field_80c[i])
+            if (names_80c[i])
             {
-                free_5F90B0(field_80c[i]);
-                field_80c[i] = 0;
+                free_5F90B0(names_80c[i]);
+                names_80c[i] = 0;
             }
         }
-        free_5F90B0(field_80c);
-        field_80c = 0;
+        free_5F90B0(names_80c);
+        names_80c = 0;
     }
     if (field_810)
     {
         free_5F90B0(field_810);
         field_810 = 0;
     }
-    Destroy_4A2120(&field_848);
-    Destroy_4A2120(&field_84c);
+    Destroy_4A2120(&difficulty_label_848);
+    Destroy_4A2120(&difficulty_drop_84c);
 }
 #endif
 

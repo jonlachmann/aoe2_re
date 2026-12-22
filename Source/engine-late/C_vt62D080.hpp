@@ -114,8 +114,8 @@ public:
     int scrolling_8b8;            // +0x8B8
     int last_x_8bc;               // +0x8BC last select click
     int last_y_8c0;               // +0x8C0
-    int field_8c4;                // +0x8C4
-    int f8c8;                     // +0x8C8
+    int last_8c4;                // +0x8C4
+    int scrolling_8c8;                     // +0x8C8
     E5E2Obj* f8cc;                // +0x8CC
     E5E2Obj* marks_8d0[10];       // +0x8D0 marker objects
     int mark_ids_8f8[10];         // +0x8F8 their type ids

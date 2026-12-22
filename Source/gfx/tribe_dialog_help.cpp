@@ -55,8 +55,8 @@ C_vt61F268_44B470::~C_vt61F268_44B470()
 {
     delete ok_90c;
     delete help_910;
-    delete field_908;
-    delete field_904;
+    delete text_908;
+    delete child_904;
 }
 #endif
 

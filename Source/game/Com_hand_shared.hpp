@@ -5,9 +5,9 @@
 // 0x43E7D0 — clear 0x200 records of three dwords (stride 12) at 0x667958.
 struct S43E7D0 {
 public:
-    int field_00;                 // +0
-    int field_04;                 // +4
-    int field_08;                 // +8
+    int x;                 // +0
+    int y;                 // +4
+    int z;                 // +8
 };
 
 #ifndef MATCHED_NATIVE

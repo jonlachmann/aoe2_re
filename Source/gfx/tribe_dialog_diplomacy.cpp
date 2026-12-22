@@ -114,12 +114,12 @@ class C_vt61F084_44A260 : public B44A260_4B11A0 {
 public:
     TChild44A260* p_800[11];      // +0x800
     TChild44A260* a_82c[8];       // +0x82C
-    TChild44A260* b_84c[8];       // +0x84C
+    TChild44A260* text_84c[8];       // +0x84C
     TChild44A260* c_86c[8];       // +0x86C
     TChild44A260* d_88c[8];       // +0x88C
     TChild44A260* p_8ac;          // +0x8AC
     TChild44A260* e_8b0[8];       // +0x8B0 (buttons_8b0)
-    TChild44A260* f_8d0[8];       // +0x8D0
+    TChild44A260* buttons_8d0[8];       // +0x8D0
     TChild44A260* g_8f0[8];       // +0x8F0
     TChild44A260* h_910[8];       // +0x910
     TChild44A260* p_930[0x18];    // +0x930
@@ -482,11 +482,11 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
     for (i = 0; i < 11; i++)
         delete p_800[i];
     for (i = 0; i < 8; i++) {
-        delete b_84c[i];
+        delete text_84c[i];
         delete a_82c[i];
         delete c_86c[i];
         delete d_88c[i];
-        delete f_8d0[i];
+        delete buttons_8d0[i];
         delete g_8f0[i];
         delete e_8b0[i];
         delete h_910[i];

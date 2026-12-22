@@ -47,18 +47,18 @@ public:
                  int h, int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(P4D3C60* p);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328[6];   // +0x328 bevel colours
+    unsigned char bevel_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
 class C_vt624100_4D3C60 : public TScr4D3C60 {
 public:
     C_vt624100_4D3C60();
-    P4D3C60* field_7e4;           // +0x7E4
-    P4D3C60* field_7e8;           // +0x7E8
-    P4D3C60* field_7ec;           // +0x7EC
-    P4D3C60* field_7f0;           // +0x7F0
+    P4D3C60* title_7e4;           // +0x7E4
+    P4D3C60* text_7e8;           // +0x7E8
+    P4D3C60* scrollbar_7ec;           // +0x7EC
+    P4D3C60* continue_7f0;           // +0x7F0
 };
 #ifndef MATCHED_NATIVE
 // World view through an inline getter: both scenario-text arms load the world
@@ -73,31 +73,31 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     char* text;
 
     *(void**)this = &g_vt_624100;
-    field_7e4 = 0;
-    field_7f0 = 0;
-    field_7e8 = 0;
-    field_7ec = 0;
+    title_7e4 = 0;
+    continue_7f0 = 0;
+    text_7e8 = 0;
+    scrollbar_7ec = 0;
     dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1))
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
-    M_4A4570(this, &field_7e4, 0xc351, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
+    M_4A4570(this, &title_7e4, 0xc351, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
     if (g_game_6645c4->CurrentPlayer_41F840()->field_a2 == 1)
         text = W4D3C60()->obj_6c->Text_4CFA00(2);
     else
         text = W4D3C60()->obj_6c->Text_4CFA00(3);
-    M_4A4830(this, &field_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
-    ((TEasy_Panel*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
-    ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_7e8);
-    field_7e8->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
-                       field_328[4], field_328[5]);
-    M_4A3D40(this, &field_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
-    SetCurrChild_4A1DD0(field_7f0);
+    M_4A4830(this, &text_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
+    ((TEasy_Panel*)this)->M_4A55F0(&scrollbar_7ec, text_7e8, 0x14);
+    ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)text_7e8);
+    text_7e8->slot_67(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
+                       bevel_328[4], bevel_328[5]);
+    M_4A3D40(this, &continue_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
+    SetCurrChild_4A1DD0(continue_7f0);
 }
 #endif
 
@@ -130,23 +130,23 @@ class C_vt624100_4D3E70 : public B4D3E70 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624100_4D3E70();
-    P4D3E70* field_7e4;           // +0x7E4
-    P4D3E70* field_7e8;           // +0x7E8
-    P4D3E70* field_7ec;           // +0x7EC
-    P4D3E70* field_7f0;           // +0x7F0
+    P4D3E70* title_7e4;           // +0x7E4
+    P4D3E70* text_7e8;           // +0x7E8
+    P4D3E70* scrollbar_7ec;           // +0x7EC
+    P4D3E70* continue_7f0;           // +0x7F0
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D3E70)
 C_vt624100_4D3E70::~C_vt624100_4D3E70()
 {
-    if (field_7e4)
-        delete field_7e4;
-    if (field_7e8)
-        delete field_7e8;
-    if (field_7ec)
-        delete field_7ec;
-    if (field_7f0)
-        delete field_7f0;
+    if (title_7e4)
+        delete title_7e4;
+    if (text_7e8)
+        delete text_7e8;
+    if (scrollbar_7ec)
+        delete scrollbar_7ec;
+    if (continue_7f0)
+        delete continue_7f0;
 }
 #endif
 

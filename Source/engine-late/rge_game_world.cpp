@@ -161,8 +161,8 @@ public:
     void ClosePlayback_4242F0();
     int M_424AF0(float* x, float* y, int* z);
 
-    int field_0;                 // +0x000
-    int field_4;                 // +0x004
+    int recording_0;                 // +0x000
+    int playing_4;                 // +0x004
     char pad_008[0x520];
     int field_528;               // +0x528
     char pad_52c[0x8];
@@ -2940,7 +2940,7 @@ char RGE_Game_World::Update_5E5CF0()
             elapsed = now - last_tick_20;
             if (elapsed > 100)
                 elapsed = 100;
-            else if (elapsed < 50 && game_0c->comm_1610->field_4 <= 0)
+            else if (elapsed < 50 && game_0c->comm_1610->playing_4 <= 0)
                 return game_state_29;
         }
     }
@@ -2958,7 +2958,7 @@ char RGE_Game_World::Update_5E5CF0()
         world_time_10 = (int)(elapsed * game_speed_24) + old_world_time_14;
 
     delta = 0;
-    if (game_0c->comm_1610->field_0 > 0)
+    if (game_0c->comm_1610->recording_0 > 0)
     {
         if (game_0c->comm_1610->field_548 != 0)
             res = game_0c->comm_1610->WriteTurn_424560(world_time_10, old_world_time_14, 0);
@@ -2985,7 +2985,7 @@ char RGE_Game_World::Update_5E5CF0()
         }
     }
 
-    if (game_0c->comm_1610->field_4 > 0)
+    if (game_0c->comm_1610->playing_4 > 0)
     {
         unsigned base = saved_time;
         world_time_10 = base;

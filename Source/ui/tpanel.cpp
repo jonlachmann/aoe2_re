@@ -709,7 +709,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     overlap_children_7c = 1;
     handle_mouse_80 = 1;
     just_drawn_84 = 0;
-    field_88 = 1;
+    active_88 = 1;
     clip_rgn_8c = 0;
     field_a0 = 0;
     field_a4 = 0;
@@ -794,7 +794,7 @@ C_vt621F6C_4A0270::C_vt621F6C_4A0270()
     have_focus_78 = 0;
     overlap_children_7c = 1;
     handle_mouse_80 = 1;
-    field_88 = 1;
+    active_88 = 1;
     clip_rgn_8c = 0;
     field_a0 = 0;
     field_a4 = 0;

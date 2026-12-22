@@ -27,36 +27,36 @@ public:
     int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt625A6C_4FFC10 : public TScr4FFC10 {
 public:
     C_vt625A6C_4FFC10();
-    TPanel* field_7e4;        // +0x7E4
-    TPanel* field_7e8;        // +0x7E8
-    TPanel* field_7ec;        // +0x7EC
+    TPanel* text_7e4;        // +0x7E4
+    TPanel* panel_7e8;        // +0x7E8
+    TPanel* x_btn_7ec;        // +0x7EC
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4FFC10)
 C_vt625A6C_4FFC10::C_vt625A6C_4FFC10() : TScr4FFC10("Multiplayer Wait Screen")
 {
     *(void**)this = &g_vt_625a6c;
-    field_7e8 = 0;
-    field_7e4 = 0;
-    field_7ec = 0;
+    panel_7e8 = 0;
+    text_7e4 = 0;
+    x_btn_7ec = 0;
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetF8_4A3410(0x280, 0x1e0);
-    M_4A4830(this, &field_7e4, g_str_empty_662BE0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
-    if (M_4A3D40(this, &field_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
-        field_7ec->SetActive_14(1);
-        field_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    M_4A4830(this, &text_7e4, g_str_empty_662BE0, 0x28, 0x28, 0x230, 0x190, 4, 1, 1, 1);
+    if (M_4A3D40(this, &x_btn_7ec, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
+        x_btn_7ec->SetActive_14(1);
+        x_btn_7ec->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     }
 }
 #endif
@@ -90,16 +90,16 @@ class C_vt625A6C_4FFD70 : public B4FFD70 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt625A6C_4FFD70();
-    void* field_7e4;              // +0x7E4
-    void* field_7e8;              // +0x7E8
-    void* field_7ec;              // +0x7EC
+    void* text_7e4;              // +0x7E4
+    void* panel_7e8;              // +0x7E8
+    void* x_btn_7ec;              // +0x7EC
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4FFD70)
 C_vt625A6C_4FFD70::~C_vt625A6C_4FFD70()
 {
-    Destroy_4A2120(&field_7e4);
-    Destroy_4A2120(&field_7ec);
+    Destroy_4A2120(&text_7e4);
+    Destroy_4A2120(&x_btn_7ec);
 }
 #endif
 

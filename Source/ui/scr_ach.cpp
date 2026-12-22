@@ -49,9 +49,9 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328[6];   // +0x328 bevel colours
+    unsigned char bevel_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
 class T4CFC10Graph {              // local view kept: this caller passes the colours int-widened (owner TRIBE_Panel_Timeline declares 0x5ADE20 with byte params)
@@ -73,12 +73,12 @@ public:
     C_scr_ach_4CFC10(char* title, int mode);
     void ShowPage_4D0D60(int page);
     void GetColors_4D3B00(int index, int* color, int* shadow);
-    int field_7e4;                // +0x7E4
-    int field_7e8;                // +0x7E8
-    int field_7ec;                // +0x7EC
-    int field_7f0;                // +0x7F0
-    int field_7f4;                // +0x7F4
-    int field_7f8;                // +0x7F8
+    int end_mode_7e4;                // +0x7E4
+    int page_7e8;                // +0x7E8
+    int exit_kind_7ec;                // +0x7EC
+    int columns_7f0;                // +0x7F0
+    int tab_hover_7f4;                // +0x7F4
+    int hover_tab_7f8;                // +0x7F8
     int w_7fc;                    // +0x7FC shape frame sizes
     int h_800;                    // +0x800
     int w_804;                    // +0x804
@@ -87,39 +87,39 @@ public:
     int h_810;                    // +0x810
     int w_814;                    // +0x814
     int h_818;                    // +0x818
-    int field_81c;                // +0x81C
-    int field_820;                // +0x820
+    int cell_char_w_81c;                // +0x81C
+    int cell_chars_820;                // +0x820
     TTextPanel* field_824;         // +0x824
-    TTextPanel* field_828;         // +0x828
-    TTextPanel* field_82c;         // +0x82C
+    TTextPanel* title_828;         // +0x828
+    TTextPanel* panel_82c;         // +0x82C
     char pad_830[0xab0 - 0x830];
     TTextPanel* field_ab0[6];      // +0xAB0
     TButtonPanel* field_ac8;         // +0xAC8
-    TButtonPanel* field_acc;         // +0xACC
-    TTextPanel* field_ad0[8][8];   // +0xAD0
-    TTextPanel* field_bd0[8];      // +0xBD0
-    TTextPanel* field_bf0[8];      // +0xBF0
-    TTextPanel* field_c10;         // +0xC10
-    TTextPanel* field_c14[8];      // +0xC14
-    TTextPanel* field_c34;         // +0xC34
-    TTextPanel* field_c38[8];      // +0xC38
-    TTextPanel* field_c58;         // +0xC58
-    TTextPanel* field_c5c;         // +0xC5C
-    TTextPanel* field_c60;         // +0xC60
-    TShape* field_c64;      // +0xC64
-    TShape* field_c68;      // +0xC68
-    TShape* field_c6c;      // +0xC6C
-    TShape* field_c70;      // +0xC70
-    TShape* field_c74;      // +0xC74
-    TShape* field_c78;      // +0xC78
-    int field_c7c;                // +0xC7C
-    int field_c80;                // +0xC80
-    TSound_Driver* field_c84;  // +0xC84
+    TButtonPanel* panel_acc;         // +0xACC
+    TTextPanel* table_ad0[8][8];   // +0xAD0
+    TTextPanel* col_headers_bd0[8];      // +0xBD0
+    TTextPanel* names_bf0[8];      // +0xBF0
+    TTextPanel* panel_c10;         // +0xC10
+    TTextPanel* teams_c14[8];      // +0xC14
+    TTextPanel* panel_c34;         // +0xC34
+    TTextPanel* col_labels_c38[8];      // +0xC38
+    TTextPanel* text_c58;         // +0xC58
+    TTextPanel* panel_c5c;         // +0xC5C
+    TTextPanel* back_btn_c60;         // +0xC60
+    TShape* marker_shape_c64;      // +0xC64
+    TShape* color_shape_c68;      // +0xC68
+    TShape* shape_c6c;      // +0xC6C
+    TShape* tab_shape_c70;      // +0xC70
+    TShape* team_shape_c74;      // +0xC74
+    TShape* shape_c78;      // +0xC78
+    int sound_C7C;                // +0xC7C
+    int sound_id_c80;                // +0xC80
+    TSound_Driver* sound_mgr_c84;  // +0xC84
     int field_c88;                // +0xC88
     int field_c8c;                // +0xC8C
-    TPanel* field_c90;        // +0xC90
-    TTextPanel* field_c94;         // +0xC94
-    int field_c98;                // +0xC98
+    TPanel* panel_c90;        // +0xC90
+    TTextPanel* panel_c94;         // +0xC94
+    int music_started_c98;                // +0xC98
 };
 #define ACH_CW() ((TAchWorld*)g_game_6645c4->world_41C)
 MATCH_FUNC(0x4CFC10)
@@ -136,24 +136,24 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     int y;
     int n;
 
-    field_7e4 = mode;
-    field_7ec = 0;
-    field_7f4 = 0;
-    field_7f8 = 0;
+    end_mode_7e4 = mode;
+    exit_kind_7ec = 0;
+    tab_hover_7f4 = 0;
+    hover_tab_7f8 = 0;
     field_824 = 0;
-    field_82c = 0;
-    field_828 = 0;
-    field_c58 = 0;
-    field_c90 = 0;
-    field_c94 = 0;
-    field_c64 = 0;
-    field_c68 = 0;
-    field_c6c = 0;
-    field_c70 = 0;
-    field_c78 = 0;
-    field_c74 = 0;
-    field_c7c = 0;
-    field_c80 = -1;
+    panel_82c = 0;
+    title_828 = 0;
+    text_c58 = 0;
+    panel_c90 = 0;
+    panel_c94 = 0;
+    marker_shape_c64 = 0;
+    color_shape_c68 = 0;
+    shape_c6c = 0;
+    tab_shape_c70 = 0;
+    shape_c78 = 0;
+    team_shape_c74 = 0;
+    sound_C7C = 0;
+    sound_id_c80 = -1;
     w_7fc = 0;
     h_800 = 0;
     w_804 = 0;
@@ -162,88 +162,88 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     h_810 = 0;
     w_814 = 0;
     h_818 = 0;
-    field_c60 = 0;
+    back_btn_c60 = 0;
     field_c88 = 0;
     field_c8c = 0;
     TSound_Driver* snd = g_game_6645c4->soundManager_90;
-    field_c84 = snd;
-    field_c98 = 0;
+    sound_mgr_c84 = snd;
+    music_started_c98 = 0;
     g_close_requested_74067C = 0;
-    field_81c = 8;
-    field_820 = 0xc;
+    cell_char_w_81c = 8;
+    cell_chars_820 = 0xc;
     {
         int* e = (int*)g_game_6645c4->Font_41F6A0(0x1d);
         if (e) {
             int w = e[1];
-            field_81c = w;
-            field_820 = 0x55 / w;
+            cell_char_w_81c = w;
+            cell_chars_820 = 0x55 / w;
         }
     }
     for (i = 0; i < 6; i++)
         field_ab0[i] = 0;
     for (i = 0; i < 8; i++)
         for (j = 0; j < 8; j++)
-            field_ad0[i][j] = 0;
+            table_ad0[i][j] = 0;
     field_ac8 = 0;
-    field_acc = 0;
+    panel_acc = 0;
     for (i = 0; i < 8; i++)
-        field_bd0[i] = 0;
+        col_headers_bd0[i] = 0;
     for (i = 0; i < 8; i++) {
-        field_bf0[i] = 0;
-        field_c14[i] = 0;
+        names_bf0[i] = 0;
+        teams_c14[i] = 0;
     }
-    field_c5c = 0;
-    field_c34 = 0;
+    panel_c5c = 0;
+    panel_c34 = 0;
     for (i = 0; i < 8; i++)
-        field_c38[i] = 0;
-    field_c10 = 0;
+        col_labels_c38[i] = 0;
+    panel_c10 = 0;
     strcpy(bg, "scr10");
     SetF8_4A3410(0x320, 0x258);
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38d, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetInt_4A38F0(0);
 
-    field_c64 = new TShape("AchDecal.slp", 0xc64e);
-    if (field_c64 && !field_c64->valid_14) {
-        delete field_c64;
-        field_c64 = 0;
+    marker_shape_c64 = new TShape("AchDecal.slp", 0xc64e);
+    if (marker_shape_c64 && !marker_shape_c64->valid_14) {
+        delete marker_shape_c64;
+        marker_shape_c64 = 0;
     } else
-        field_c64->Size_51EB40(0, &w_7fc, &h_800);
-    field_c68 = new TShape("PNBnr1.slp", 0xc64a);
-    if (field_c68 && !field_c68->valid_14) {
-        delete field_c68;
-        field_c68 = 0;
+        marker_shape_c64->Size_51EB40(0, &w_7fc, &h_800);
+    color_shape_c68 = new TShape("PNBnr1.slp", 0xc64a);
+    if (color_shape_c68 && !color_shape_c68->valid_14) {
+        delete color_shape_c68;
+        color_shape_c68 = 0;
     } else
-        field_c68->Size_51EB40(0, &w_804, &h_808);
-    field_c6c = new TShape("PNBnr2.slp", 0xc64f);
-    if (field_c68 && !field_c68->valid_14) {
-        delete field_c6c;
-        field_c6c = 0;
+        color_shape_c68->Size_51EB40(0, &w_804, &h_808);
+    shape_c6c = new TShape("PNBnr2.slp", 0xc64f);
+    if (color_shape_c68 && !color_shape_c68->valid_14) {
+        delete shape_c6c;
+        shape_c6c = 0;
     } else
-        field_c6c->Size_51EB40(0, &w_80c, &h_810);
-    field_c70 = new TShape("sat_tabs.slp", 0xc64d);
-    if (field_c70 && !field_c70->valid_14) {
-        delete field_c70;
-        field_c70 = 0;
-        field_dc = 1;
+        shape_c6c->Size_51EB40(0, &w_80c, &h_810);
+    tab_shape_c70 = new TShape("sat_tabs.slp", 0xc64d);
+    if (tab_shape_c70 && !tab_shape_c70->valid_14) {
+        delete tab_shape_c70;
+        tab_shape_c70 = 0;
+        error_dc = 1;
         return;
     }
-    field_c70->Size_51EB40(0, &w_814, &h_818);
-    field_c78 = new TShape("sat_btn.slp", 0xc650);
-    if (field_c78 && !field_c78->valid_14) {
-        delete field_c78;
-        field_c78 = 0;
-        field_dc = 1;
+    tab_shape_c70->Size_51EB40(0, &w_814, &h_818);
+    shape_c78 = new TShape("sat_btn.slp", 0xc650);
+    if (shape_c78 && !shape_c78->valid_14) {
+        delete shape_c78;
+        shape_c78 = 0;
+        error_dc = 1;
         return;
     }
-    field_c74 = new TShape("AchTeam.slp", 0xc651);
-    if (field_c74 && !field_c74->valid_14) {
-        delete field_c74;
-        field_c74 = 0;
-        field_dc = 1;
+    team_shape_c74 = new TShape("AchTeam.slp", 0xc651);
+    if (team_shape_c74 && !team_shape_c74->valid_14) {
+        delete team_shape_c74;
+        team_shape_c74 = 0;
+        error_dc = 1;
         return;
     }
 
@@ -261,47 +261,47 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         }
         ((AchCtorSprintf)sub_5FCE14)(text, "%02ld:%02ld:%02ld", hrs, mins, secs);
     }
-    M_4A4830(this, &field_82c, text, 0x276, 0x10, 0x6e, 0x19, 0xb, 0, 0, 0);
-    field_82c->SetAlign_4BB9E0(3, 2);
+    M_4A4830(this, &panel_82c, text, 0x276, 0x10, 0x6e, 0x19, 0xb, 0, 0, 0);
+    panel_82c->SetAlign_4BB9E0(3, 2);
     if (!Text_4A4570(this, &field_824, 0x26d0, 0x113, 1, 0x12c, 0x23, 1, 1, 1, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
-    if (!Text_4A4570(this, &field_828, 0x26d2, 0x140, 0x1c, 0xc8, 0x19, 4, 1, 1, 1)) {
-        field_dc = 1;
+    if (!Text_4A4570(this, &title_828, 0x26d2, 0x140, 0x1c, 0xc8, 0x19, 4, 1, 1, 1)) {
+        error_dc = 1;
         return;
     }
-    if (!Text_4A4570(this, &field_c58, 0, 0x41, 0x1e7, 0x1c2, 0x37, 0x1d, 0, 0, 1)) {
-        field_dc = 1;
+    if (!Text_4A4570(this, &text_c58, 0, 0x41, 0x1e7, 0x1c2, 0x37, 0x1d, 0, 0, 1)) {
+        error_dc = 1;
         return;
     }
-    if (!M_4A6730(this, &field_c90, 0x1e, 0x23, 0x2ee, 0x1c3, 0xd, 0xd, 0xd, 0xd, 0x320, 0x258)) {
-        field_dc = 1;
+    if (!M_4A6730(this, &panel_c90, 0x1e, 0x23, 0x2ee, 0x1c3, 0xd, 0xd, 0xd, 0xd, 0x320, 0x258)) {
+        error_dc = 1;
         return;
     }
-    ((T4CFC10Graph*)field_c90)->Set_5ADE20(3, field_328[0], field_328[1], field_328[2],
-                                         field_328[3], field_328[4], field_328[5]);
-    ((T4CFC10Graph*)field_c90)->SetMarkerShapeX_5AE260("AchDecal.slp", 0xc64e);
-    ((T4CFC10Graph*)field_c90)->SetBackgroundShape_5ADF80("tml_bck.slp", 0xc64b);
-    field_c90->SetActive_14(0);
-    ((S4A1E50*)field_c90)->M_4A1E50(1, 0);
-    if (!Text_4A4570(this, &field_c94, 0, 0x21, 0x26, 0x2d4, 0x1c1, 0x1d, 0, 0, 0)) {
-        field_dc = 1;
+    ((T4CFC10Graph*)panel_c90)->Set_5ADE20(3, bevel_328[0], bevel_328[1], bevel_328[2],
+                                         bevel_328[3], bevel_328[4], bevel_328[5]);
+    ((T4CFC10Graph*)panel_c90)->SetMarkerShapeX_5AE260("AchDecal.slp", 0xc64e);
+    ((T4CFC10Graph*)panel_c90)->SetBackgroundShape_5ADF80("tml_bck.slp", 0xc64b);
+    panel_c90->SetActive_14(0);
+    ((S4A1E50*)panel_c90)->M_4A1E50(1, 0);
+    if (!Text_4A4570(this, &panel_c94, 0, 0x21, 0x26, 0x2d4, 0x1c1, 0x1d, 0, 0, 0)) {
+        error_dc = 1;
         return;
     }
-    field_c94->SetActive_14(1);
-    field_c94->SetHelp_4A21B0(0xa597, -1);
+    panel_c94->SetActive_14(1);
+    panel_c94->SetHelp_4A21B0(0xa597, -1);
     SetInt_4A38F0(1);
-    if (!Button_4A3D40(this, &field_c60, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
-        field_dc = 1;
+    if (!Button_4A3D40(this, &back_btn_c60, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0)) {
+        error_dc = 1;
         return;
     }
     SetInt_4A38F0(0);
-    field_c60->SetActive_14(0);
-    field_c60->SetPositioning_18(9, 4, 4, 4, 4, 0x14, 0x14, 0x14, 0x14, 0, 0, 0, 0);
+    back_btn_c60->SetActive_14(0);
+    back_btn_c60->SetPositioning_18(9, 4, 4, 4, 4, 0x14, 0x14, 0x14, 0x14, 0, 0, 0, 0);
     for (i = 0; i < 6; i++) {
         if (!Text_4A4570(this, &field_ab0[i], 0, i * 0x6c + 0x50, 0x217, 0x64, 0x3c, 0xb, 1, 1, 1)) {
-            field_dc = 1;
+            error_dc = 1;
             return;
         }
         field_ab0[i]->SetText_104(i + 0x268f, 0, 0);
@@ -310,70 +310,70 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         ((S4A1E50*)field_ab0[i])->M_4A1E50(1, 0);
         field_ab0[i]->SetActive_14(1);
     }
-    field_c80 = 1;
-    field_c7c = g_game_6645c4->Sound_41F6E0(1);
+    sound_id_c80 = 1;
+    sound_C7C = g_game_6645c4->Sound_41F6E0(1);
     if (!CreateButton_4A3DE0(this, &field_ac8, g_str_empty_662BE0, 0, 0x282, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     field_ac8->SetInt_5AED50(4);
     field_ac8->SetBevelStyle_4AF350(0);
-    field_ac8->SetShape_4AF4D0(0, field_c78, 0);
-    field_ac8->SetShape_4AF4D0(1, field_c78, 1);
-    if (field_7e4 == 0) {
+    field_ac8->SetShape_4AF4D0(0, shape_c78, 0);
+    field_ac8->SetShape_4AF4D0(1, shape_c78, 1);
+    if (end_mode_7e4 == 0) {
         field_ac8->SetTextId_4AF720(0, 0x2699);
         field_ac8->SetHelp_4A21B0(0xa4f3, -1);
-        field_7ec = 1;
+        exit_kind_7ec = 1;
     } else {
-        field_c60->SetActive_14(1);
+        back_btn_c60->SetActive_14(1);
         if (g_game_6645c4->Get9A9_4217B0() != 1) {
-            if (field_7e4 == 1) {
+            if (end_mode_7e4 == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
-                field_7ec = 2;
+                exit_kind_7ec = 2;
             } else if (g_comm_handler_664520 && g_comm_handler_664520->IsLobbyLaunched_42DBB0() == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x269c);
                 field_ac8->SetHelp_4A21B0(0xa4f6, -1);
-                field_7ec = 3;
+                exit_kind_7ec = 3;
             } else {
                 field_ac8->SetTextId_4AF720(0, 0x269a);
                 field_ac8->SetHelp_4A21B0(0xa4f5, -1);
-                field_7ec = 4;
+                exit_kind_7ec = 4;
             }
         } else if (g_game_6645c4->Get9D4_421780() == 1 && g_game_6645c4->IsZero928_421770() != 1) {
-            if (field_7e4 == 1) {
+            if (end_mode_7e4 == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
-                field_7ec = 2;
+                exit_kind_7ec = 2;
             } else {
                 field_ac8->SetTextId_4AF720(0, 0x269b);
                 field_ac8->SetHelp_4A21B0(0xa4f4, -1);
-                field_7ec = 5;
+                exit_kind_7ec = 5;
             }
         } else if (g_game_6645c4->Get9D4_421780() == 1 && g_game_6645c4->Get9D8_421790() == 1) {
             field_ac8->SetTextId_4AF720(0, 0x269b);
             field_ac8->SetHelp_4A21B0(0xa4f4, -1);
-            field_7ec = 5;
-        } else if (field_7e4 == 1) {
+            exit_kind_7ec = 5;
+        } else if (end_mode_7e4 == 1) {
             field_ac8->SetTextId_4AF720(0, 0x2699);
             field_ac8->SetHelp_4A21B0(0xa4f3, -1);
-            field_7ec = 2;
+            exit_kind_7ec = 2;
         } else {
             field_ac8->SetTextId_4AF720(0, 0x269a);
             field_ac8->SetHelp_4A21B0(0xa4f5, -1);
-            field_7ec = 4;
+            exit_kind_7ec = 4;
         }
     }
-    if (field_7e4 && g_game_6645c4->Get9A9_4217B0()) {
-        if (!Button_4A3D40(this, &field_acc, 0x26da, 0, 0x1fe, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
-            field_dc = 1;
+    if (end_mode_7e4 && g_game_6645c4->Get9A9_4217B0()) {
+        if (!Button_4A3D40(this, &panel_acc, 0x26da, 0, 0x1fe, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
+            error_dc = 1;
             return;
         }
-        field_acc->SetInt_5AED50(4);
-        field_acc->SetBevelStyle_4AF350(0);
-        field_acc->SetShape_4AF4D0(0, field_c78, 0);
-        field_acc->SetShape_4AF4D0(1, field_c78, 1);
-        field_acc->SetHelp_4A21B0(0xa4f2, -1);
+        panel_acc->SetInt_5AED50(4);
+        panel_acc->SetBevelStyle_4AF350(0);
+        panel_acc->SetShape_4AF4D0(0, shape_c78, 0);
+        panel_acc->SetShape_4AF4D0(1, shape_c78, 1);
+        panel_acc->SetHelp_4A21B0(0xa4f2, -1);
     }
     for (i = 0; i < 8; i++) {
         char* name;
@@ -384,43 +384,43 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             name = 0;
         color = 0xffffff;
         shadow = 0;
-        if (!M_4A4830(this, &field_bf0[i], name, 0x19, y - 0xb, 0x6e, 0x2d, 0x1d, 1, 0, 1)) {
-            field_dc = 1;
+        if (!M_4A4830(this, &names_bf0[i], name, 0x19, y - 0xb, 0x6e, 0x2d, 0x1d, 1, 0, 1)) {
+            error_dc = 1;
             return;
         }
-        field_bf0[i]->SetTextColors_4BBA80(color, shadow);
-        field_bf0[i]->SetAlign_4BB9E0(0, 1);
-        if (!Text_4A4570(this, &field_c14[i], 0, 0x2dd, y, 0x1e, 0x14, 0x1d, 1, 1, 0)) {
-            field_dc = 1;
+        names_bf0[i]->SetTextColors_4BBA80(color, shadow);
+        names_bf0[i]->SetAlign_4BB9E0(0, 1);
+        if (!Text_4A4570(this, &teams_c14[i], 0, 0x2dd, y, 0x1e, 0x14, 0x1d, 1, 1, 0)) {
+            error_dc = 1;
             return;
         }
         color = 0xffffff;
         shadow = 0;
-        field_c14[i]->SetTextColors_4BBA80(color, shadow);
+        teams_c14[i]->SetTextColors_4BBA80(color, shadow);
     }
-    if (!Text_4A4570(this, &field_c10, 0, 5, 0x55, 0x7d, 0x186, 0x1d, 0, 0, 0)) {
-        field_dc = 1;
+    if (!Text_4A4570(this, &panel_c10, 0, 5, 0x55, 0x7d, 0x186, 0x1d, 0, 0, 0)) {
+        error_dc = 1;
         return;
     }
-    field_c10->SetActive_14(1);
-    field_c10->SetHelp_4A21B0(0xa596, -1);
-    if (!Text_4A4570(this, &field_c5c, 0x26d1, 0x19, 0x37, 0x82, 0x37, 0x1d, 1, 0, 0)) {
-        field_dc = 1;
+    panel_c10->SetActive_14(1);
+    panel_c10->SetHelp_4A21B0(0xa596, -1);
+    if (!Text_4A4570(this, &panel_c5c, 0x26d1, 0x19, 0x37, 0x82, 0x37, 0x1d, 1, 0, 0)) {
+        error_dc = 1;
         return;
     }
-    field_c5c->SetAlign_4BB9E0(3, 1);
-    if (!Text_4A4570(this, &field_c34, 0x26d9, 0x2d5, 0x38, 0x50, 0x19, 0x1d, 1, 0, 0)) {
-        field_dc = 1;
+    panel_c5c->SetAlign_4BB9E0(3, 1);
+    if (!Text_4A4570(this, &panel_c34, 0x26d9, 0x2d5, 0x38, 0x50, 0x19, 0x1d, 1, 0, 0)) {
+        error_dc = 1;
         return;
     }
-    field_c34->SetAlign_4BB9E0(3, 1);
+    panel_c34->SetAlign_4BB9E0(3, 1);
     for (i = 0; i < 8; i++) {
-        if (!Text_4A4570(this, &field_c38[i], 0, i * 0x5f + 0x8c, 0x3a, 0x64, 0x32, 0x1d, 0, 0, 1)) {
-            field_dc = 1;
+        if (!Text_4A4570(this, &col_labels_c38[i], 0, i * 0x5f + 0x8c, 0x3a, 0x64, 0x32, 0x1d, 0, 0, 1)) {
+            error_dc = 1;
             return;
         }
-        field_c38[i]->SetText_104(i + 0x269e, 0, 0);
-        field_c38[i]->SetAlign_4BB9E0(3, 1);
+        col_labels_c38[i]->SetText_104(i + 0x269e, 0, 0);
+        col_labels_c38[i]->SetAlign_4BB9E0(3, 1);
     }
     for (i = 0; i < 8; i++) {
         if (i + 1 < ACH_CW()->count_48)
@@ -430,30 +430,30 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             shadow = 0xffffff;
         }
         for (j = 0; j < 8; j++) {
-            if (!Text_4A4570(this, &field_ad0[i][j], 0, j * 0x5e + 0x8c, i * 0x34 + 0x5a, 0x69, 0x19, 0x1d, 0, 0, 1)) {
-                field_dc = 1;
+            if (!Text_4A4570(this, &table_ad0[i][j], 0, j * 0x5e + 0x8c, i * 0x34 + 0x5a, 0x69, 0x19, 0x1d, 0, 0, 1)) {
+                error_dc = 1;
                 return;
             }
-            field_ad0[i][j]->SetTextColors_4BBA80(color, shadow);
-            field_ad0[i][j]->SetAlign_4BB9E0(3, 0);
-            field_ad0[i][j]->M_4BBA40(0);
+            table_ad0[i][j]->SetTextColors_4BBA80(color, shadow);
+            table_ad0[i][j]->SetAlign_4BB9E0(3, 0);
+            table_ad0[i][j]->M_4BBA40(0);
         }
     }
     for (i = 0; i < 8; i++) {
-        if (!Text_4A4570(this, &field_bd0[i], 0, i * 0x5e + 0x8c, 0x3a, 0x5f, 0x1a4, 0x1d, 0, 0, 0)) {
-            field_dc = 1;
+        if (!Text_4A4570(this, &col_headers_bd0[i], 0, i * 0x5e + 0x8c, 0x3a, 0x5f, 0x1a4, 0x1d, 0, 0, 0)) {
+            error_dc = 1;
             return;
         }
-        field_bd0[i]->SetActive_14(1);
-        field_bd0[i]->SetHelp_4A21B0(-1, -1);
+        col_headers_bd0[i]->SetActive_14(1);
+        col_headers_bd0[i]->SetHelp_4A21B0(-1, -1);
     }
     ((S4A1E50*)field_ac8)->M_4A1E50(1, 0);
-    if (field_acc)
-        ((S4A1E50*)field_acc)->M_4A1E50(1, 0);
+    if (panel_acc)
+        ((S4A1E50*)panel_acc)->M_4A1E50(1, 0);
     list[0] = field_ac8;
     n = 1;
-    if (field_acc) {
-        list[1] = field_acc;
+    if (panel_acc) {
+        list[1] = panel_acc;
         n = 2;
     }
     M_4A1FF0(list, n);
@@ -496,31 +496,31 @@ public:
     ~C_scr_ach_4D0AF0();
     void StopMusic_4D3A70();
     void* field_824;              // +0x824
-    void* field_828;              // +0x828
-    void* field_82c;              // +0x82C
+    void* title_828;              // +0x828
+    void* panel_82c;              // +0x82C
     char pad_830[0xab0 - 0x830];
     void* field_ab0[6];           // +0xAB0 page tabs
     void* field_ac8;              // +0xAC8
-    void* field_acc;              // +0xACC
-    void* field_ad0[8][8];        // +0xAD0
-    void* field_bd0[8];           // +0xBD0
-    void* field_bf0[8];           // +0xBF0
-    void* field_c10;              // +0xC10
-    void* field_c14[8];           // +0xC14
-    void* field_c34;              // +0xC34
-    void* field_c38[8];           // +0xC38
-    void* field_c58;              // +0xC58
-    void* field_c5c;              // +0xC5C
-    void* field_c60;              // +0xC60
-    TShape* field_c64;      // +0xC64
-    TShape* field_c68;      // +0xC68
-    TShape* field_c6c;      // +0xC6C
-    TShape* field_c70;      // +0xC70
-    TShape* field_c74;      // +0xC74
-    TShape* field_c78;      // +0xC78
+    void* panel_acc;              // +0xACC
+    void* table_ad0[8][8];        // +0xAD0
+    void* col_headers_bd0[8];           // +0xBD0
+    void* names_bf0[8];           // +0xBF0
+    void* panel_c10;              // +0xC10
+    void* teams_c14[8];           // +0xC14
+    void* panel_c34;              // +0xC34
+    void* col_labels_c38[8];           // +0xC38
+    void* text_c58;              // +0xC58
+    void* panel_c5c;              // +0xC5C
+    void* back_btn_c60;              // +0xC60
+    TShape* marker_shape_c64;      // +0xC64
+    TShape* color_shape_c68;      // +0xC68
+    TShape* shape_c6c;      // +0xC6C
+    TShape* tab_shape_c70;      // +0xC70
+    TShape* team_shape_c74;      // +0xC74
+    TShape* shape_c78;      // +0xC78
     char pad_c7c[0xc90 - 0xc7c];
-    void* field_c90;              // +0xC90
-    void* field_c94;              // +0xC94
+    void* panel_c90;              // +0xC90
+    void* panel_c94;              // +0xC94
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D0AF0)
@@ -531,62 +531,62 @@ C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
 
     StopMusic_4D3A70();
     g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
-    if (field_c64)
+    if (marker_shape_c64)
     {
-        delete field_c64;
-        field_c64 = 0;
+        delete marker_shape_c64;
+        marker_shape_c64 = 0;
     }
-    if (field_c68)
+    if (color_shape_c68)
     {
-        delete field_c68;
-        field_c68 = 0;
+        delete color_shape_c68;
+        color_shape_c68 = 0;
     }
-    if (field_c6c)
+    if (shape_c6c)
     {
-        delete field_c6c;
-        field_c6c = 0;
+        delete shape_c6c;
+        shape_c6c = 0;
     }
-    if (field_c70)
+    if (tab_shape_c70)
     {
-        delete field_c70;
-        field_c70 = 0;
+        delete tab_shape_c70;
+        tab_shape_c70 = 0;
     }
-    if (field_c78)
+    if (shape_c78)
     {
-        delete field_c78;
-        field_c78 = 0;
+        delete shape_c78;
+        shape_c78 = 0;
     }
-    if (field_c74)
+    if (team_shape_c74)
     {
-        delete field_c74;
-        field_c74 = 0;
+        delete team_shape_c74;
+        team_shape_c74 = 0;
     }
-    Destroy_4A2120(&field_acc);
+    Destroy_4A2120(&panel_acc);
     Destroy_4A2120(&field_ac8);
     Destroy_4A2120(&field_824);
-    Destroy_4A2120(&field_828);
-    Destroy_4A2120(&field_82c);
-    Destroy_4A2120(&field_c58);
-    if (field_c90)
-        Destroy_4A2120(&field_c90);
-    Destroy_4A2120(&field_c94);
-    Destroy_4A2120(&field_c60);
+    Destroy_4A2120(&title_828);
+    Destroy_4A2120(&panel_82c);
+    Destroy_4A2120(&text_c58);
+    if (panel_c90)
+        Destroy_4A2120(&panel_c90);
+    Destroy_4A2120(&panel_c94);
+    Destroy_4A2120(&back_btn_c60);
     for (i = 0; i < 6; i++)
         Destroy_4A2120(&field_ab0[i]);
     for (i = 0; i < 8; i++)
     {
-        Destroy_4A2120(&field_bf0[i]);
-        Destroy_4A2120(&field_c14[i]);
+        Destroy_4A2120(&names_bf0[i]);
+        Destroy_4A2120(&teams_c14[i]);
         for (j = 0; j < 8; j++)
-            Destroy_4A2120(&field_ad0[i][j]);
+            Destroy_4A2120(&table_ad0[i][j]);
     }
     for (i = 0; i < 8; i++)
-        Destroy_4A2120(&field_bd0[i]);
-    Destroy_4A2120(&field_c10);
-    Destroy_4A2120(&field_c5c);
-    Destroy_4A2120(&field_c34);
+        Destroy_4A2120(&col_headers_bd0[i]);
+    Destroy_4A2120(&panel_c10);
+    Destroy_4A2120(&panel_c5c);
+    Destroy_4A2120(&panel_c34);
     for (i = 0; i < 8; i++)
-        Destroy_4A2120(&field_c38[i]);
+        Destroy_4A2120(&col_labels_c38[i]);
     field_dc = -1;
 }
 #endif

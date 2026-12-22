@@ -10,7 +10,7 @@ struct C_tpnl_inv_Res {
     float field_04;                // +0x04
     float field_08;                // +0x08
     float field_0c;                // +0x0C
-    float field_10;                // +0x10
+    float y_10;                // +0x10
     char pad_14[0x2c - 0x14];
     float field_2c;                // +0x2C
     char pad_30[0x80 - 0x30];
@@ -51,7 +51,7 @@ public:
     virtual void vslot_00();
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC setup failed
+    int error_dc;                 // +0xDC setup failed
     char pad_e0[0xf8 - 0xe0];
 };
 class C_tpnl_inv_5A68A0 : public C_tpnl_inv_Base {
@@ -60,21 +60,21 @@ public:
     virtual void vslot_00();
     void SetPlayer_5A70E0(void* p);
     TShape* field_f8;       // +0xF8 "resico.shp"
-    int field_fc;                 // +0xFC player
-    int field_100[7];             // +0x100 cached resources
-    unsigned long field_11c;      // +0x11C
-    unsigned long field_120;      // +0x120 poll interval
-    int field_124;                // +0x124 font
-    int field_128;                // +0x128 text colour
-    int field_12c;                // +0x12C shadow colour
+    int player_fc;                 // +0xFC player
+    int res_cache_100[7];             // +0x100 cached resources
+    unsigned long last_poll_11c;      // +0x11C
+    unsigned long poll_interval_120;      // +0x120 poll interval
+    int font_124;                // +0x124 font
+    int text_color_128;                // +0x128 text colour
+    int shadow_color_12c;                // +0x12C shadow colour
     unsigned char row_on_130[7];  // +0x130
     char pad_137;
-    unsigned long field_138;      // +0x138
-    char field_13c;               // +0x13C
-    char field_13d;               // +0x13D
+    unsigned long last_blink_138;      // +0x138
+    char blink_13c;               // +0x13C
+    char blink_phase_13d;               // +0x13D
     char pad_13e[2];
     int rect_140[5][4];           // +0x140 row rects
-    TShape* field_190;      // +0x190 "pocap.shp"
+    TShape* row_draw_190;      // +0x190 "pocap.shp"
 };
 extern C_tpnl_inv_5A68A0* g_inventory_panel_75fc5c;
 
@@ -87,7 +87,7 @@ public:
     virtual void vslot_00();
     TShape* field_f8;       // +0xF8
     char pad_fc[0x190 - 0xfc];
-    TShape* field_190;      // +0x190
+    TShape* row_draw_190;      // +0x190
 };
 #endif
 
@@ -116,29 +116,29 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
 {
     g_inventory_panel_75fc5c = this;
     field_f8 = 0;
-    field_11c = 0;
-    field_120 = 500;
-    field_fc = 0;
-    field_100[0] = 0;
-    field_100[1] = 0;
-    field_100[2] = 0;
-    field_100[3] = 0;
-    field_100[4] = 0;
-    field_100[5] = 0;
-    field_100[6] = 0;
-    field_124 = font;
-    field_128 = 0xffffff;
-    field_12c = 0;
+    last_poll_11c = 0;
+    poll_interval_120 = 500;
+    player_fc = 0;
+    res_cache_100[0] = 0;
+    res_cache_100[1] = 0;
+    res_cache_100[2] = 0;
+    res_cache_100[3] = 0;
+    res_cache_100[4] = 0;
+    res_cache_100[5] = 0;
+    res_cache_100[6] = 0;
+    font_124 = font;
+    text_color_128 = 0xffffff;
+    shadow_color_12c = 0;
     for (int j = 0; j < 7; j++)
         row_on_130[j] = 0;
-    field_138 = 0;
-    field_13c = 0;
-    field_13d = 0;
-    field_190 = 0;
+    last_blink_138 = 0;
+    blink_13c = 0;
+    blink_phase_13d = 0;
+    row_draw_190 = 0;
     for (int i = 0; i < 5; i++)
         g_iat_SetRect_61C384(rect_140[i], 0, 0, 0, 0);
     if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetPlayer_5A70E0(player);
@@ -147,10 +147,10 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
         delete field_f8;
         field_f8 = 0;
     }
-    field_190 = new TShape("pocap.shp", 0xcf0a);
-    if (field_190 && !field_190->valid_14) {
-        delete field_190;
-        field_190 = 0;
+    row_draw_190 = new TShape("pocap.shp", 0xcf0a);
+    if (row_draw_190 && !row_draw_190->valid_14) {
+        delete row_draw_190;
+        row_draw_190 = 0;
     }
 }
 #endif
@@ -181,9 +181,9 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
         delete field_f8;
         field_f8 = 0;
     }
-    if (field_190) {
-        delete field_190;
-        field_190 = 0;
+    if (row_draw_190) {
+        delete row_draw_190;
+        row_draw_190 = 0;
     }
     ((T4A03B0*)this)->Init_4A03B0();
 }
@@ -263,7 +263,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
                  (int)player_fc->field_a8->field_0c, 0);
         DrawRow_5A6E80(3, xoff + 0x132, idx + 4, 1,
                  (int)player_fc->field_a8->field_08, 0);
-        int t = (int)(player_fc->field_a8->field_10 + player_fc->field_a8->field_2c);
+        int t = (int)(player_fc->field_a8->y_10 + player_fc->field_a8->field_2c);
         a = (int)player_fc->field_a8->field_80;
         if (a >= t)
             a = t;
@@ -379,7 +379,7 @@ int TRIBE_Panel_Inven::HandleIdle_5A6F90()
             if (res_cache_100 != r->field_00 || res_cache_104 != r->field_04 ||
                 res_cache_108 != r->field_08 || res_cache_10c != r->field_0c ||
                 res_cache_110 != r->field_e0 || res_cache_114 != r->field_2c ||
-                res_cache_118 != r->field_10)
+                res_cache_118 != r->y_10)
             {
                 Refresh_5A7100();
                 SetRedraw_20(1);
@@ -415,7 +415,7 @@ void TRIBE_Panel_Inven::Refresh_5A7100()
     res_cache_10c = player_fc->field_a8->field_0c;
     res_cache_110 = player_fc->field_a8->field_e0;
     res_cache_114 = player_fc->field_a8->field_2c;
-    res_cache_118 = player_fc->field_a8->field_10;
+    res_cache_118 = player_fc->field_a8->y_10;
 }
 
 // 0x5A7180 — vtable slot +0xDC help/tooltip formatter: bail when inactive

@@ -70,7 +70,7 @@ public:
     void M_4A1FF0(P4D53F0** list, int n);
     void SetCurrChild_4A1DD0(P4D53F0* p);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt6244B8_4D53F0 : public TScr4D53F0 {
@@ -79,21 +79,21 @@ public:
     void Reset_4D58B0();
     void FillPlayers_4D5C20();
     void FillCampaigns_4D5D40();
-    P4D53F0* field_7e4;           // +0x7E4
-    int field_7e8, field_7ec, field_7f0, field_7f4;
-    P4D53F0* field_7f8;           // +0x7F8
-    P4D53F0* field_7fc;           // +0x7FC
-    P4D53F0* field_800;           // +0x800
-    int field_804, field_808, field_80c, field_810;
-    P4D53F0* field_814;           // +0x814
-    P4D53F0* field_818;           // +0x818
-    P4D53F0* field_81c;           // +0x81C
-    P4D53F0* field_820;           // +0x820
-    P4D53F0* field_824;           // +0x824
-    P4D53F0* field_828;           // +0x828
-    P4D53F0* field_82c;           // +0x82C
-    P4D53F0* field_830;           // +0x830
-    int field_834;                // +0x834
+    P4D53F0* title_7e4;           // +0x7E4
+    int player_x_7e8, player_y_7ec, player_w_7f0, player_h_7f4;
+    P4D53F0* player_label_7f8;           // +0x7F8
+    P4D53F0* player_list_7fc;           // +0x7FC
+    P4D53F0* player_scroll_800;           // +0x800
+    int campaign_x_804, campaign_y_808, campaign_w_80c, campaign_h_810;
+    P4D53F0* campaign_label_814;           // +0x814
+    P4D53F0* campaign_list_818;           // +0x818
+    P4D53F0* campaign_scroll_81c;           // +0x81C
+    P4D53F0* difficulty_label_820;           // +0x820
+    P4D53F0* difficulty_824;           // +0x824
+    P4D53F0* ok_btn_828;           // +0x828
+    P4D53F0* cancel_btn_82c;           // +0x82C
+    P4D53F0* extra_btn_830;           // +0x830
+    int built_834;                // +0x834
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D53F0)
@@ -110,49 +110,49 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1))
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x280, 0x1e0);
-    if (!M_4A4570(this, &field_7e4, 0x2bcd, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, 0x2bcd, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    field_7e8 = 0x46;
-    field_7ec = 0x46;
-    field_7f0 = 0x1f4;
-    field_7f4 = 0x82;
-    if (!CreateList_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
+    player_x_7e8 = 0x46;
+    player_y_7ec = 0x46;
+    player_w_7f0 = 0x1f4;
+    player_h_7f4 = 0x82;
+    if (!CreateList_4A5230(this, &player_list_7fc, player_x_7e8, player_y_7ec, player_w_7f0, player_h_7f4, 0xb))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&field_800, field_7fc, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&player_scroll_800, player_list_7fc, 0x14))
         return;
-    if (!M_4A4570(this, &field_7f8, 0x2bce, field_7e8 + 2, field_7ec - 0x14, 0xc8, 0x14,
+    if (!M_4A4570(this, &player_label_7f8, 0x2bce, player_x_7e8 + 2, player_y_7ec - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))
         return;
-    field_7fc->slot_62(0x2b5d);
-    field_804 = 0x46;
-    field_808 = field_7ec + field_7f4 + 0x1e;
-    field_80c = 0x1f4;
-    field_810 = 0x82;
-    if (!CreateList_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
+    player_list_7fc->slot_62(0x2b5d);
+    campaign_x_804 = 0x46;
+    campaign_y_808 = player_y_7ec + player_h_7f4 + 0x1e;
+    campaign_w_80c = 0x1f4;
+    campaign_h_810 = 0x82;
+    if (!CreateList_4A5230(this, &campaign_list_818, campaign_x_804, campaign_y_808, campaign_w_80c, campaign_h_810, 0xb))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&field_81c, field_818, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&campaign_scroll_81c, campaign_list_818, 0x14))
         return;
-    if (!M_4A4570(this, &field_814, 0x25fe, field_804 + 2, field_808 - 0x14, 0xc8, 0x14,
+    if (!M_4A4570(this, &campaign_label_814, 0x25fe, campaign_x_804 + 2, campaign_y_808 - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))
         return;
-    field_818->field_174 = 0;
-    if (!M_4A4570(this, &field_820, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
+    campaign_list_818->field_174 = 0;
+    if (!M_4A4570(this, &difficulty_label_820, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
         return;
-    if (!M_4A4ED0(this, &field_824, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
+    if (!M_4A4ED0(this, &difficulty_824, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
         return;
-    field_824->Clear_4B2AD0();
-    field_824->AddString_4B2940(0x2bd4, 4);
-    field_824->AddString_4B2940(0x2bd3, 3);
-    field_824->AddString_4B2940(0x2bd2, 2);
-    field_824->AddString_4B2940(0x2bd1, 1);
-    field_824->AddString_4B2940(0x2bd0, 0);
+    difficulty_824->Clear_4B2AD0();
+    difficulty_824->AddString_4B2940(0x2bd4, 4);
+    difficulty_824->AddString_4B2940(0x2bd3, 3);
+    difficulty_824->AddString_4B2940(0x2bd2, 2);
+    difficulty_824->AddString_4B2940(0x2bd1, 1);
+    difficulty_824->AddString_4B2940(0x2bd0, 0);
     d = g_game_6645c4->Get_422320();
     if (d < 0 || d > 4)
     {
@@ -160,31 +160,31 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
         g_game_6645c4->Set_422330(d);
     }
     g_game_6645c4->Set9BE_421C20(d);
-    field_824->SelectByValue_4B2810(field_824->M_4B2A10(d));
-    if (!M_4A3D40(this, &field_828, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    difficulty_824->SelectByValue_4B2810(difficulty_824->M_4B2A10(d));
+    if (!M_4A3D40(this, &ok_btn_828, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_82c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &cancel_btn_82c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    b = field_82c;
+    b = cancel_btn_82c;
     b->field_2a8 = 0x1b;
     b->field_2ac = 0;
     b->field_2b0 = 0;
     b->field_2b4 = 0;
-    if (!M_4A3D40(this, &field_830, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+    if (!M_4A3D40(this, &extra_btn_830, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    field_830->slot_05(1);
-    field_830->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
-    tab[0] = field_7fc;
-    tab[1] = field_818;
-    tab[2] = field_824;
-    tab[3] = field_828;
-    tab[4] = field_82c;
+    extra_btn_830->slot_05(1);
+    extra_btn_830->slot_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    tab[0] = player_list_7fc;
+    tab[1] = campaign_list_818;
+    tab[2] = difficulty_824;
+    tab[3] = ok_btn_828;
+    tab[4] = cancel_btn_82c;
     M_4A1FF0(tab, 5);
-    SetCurrChild_4A1DD0(field_828);
+    SetCurrChild_4A1DD0(ok_btn_828);
     FillPlayers_4D5C20();
     FillCampaigns_4D5D40();
-    SetCurrChild_4A1DD0(field_7fc);
-    field_834 = 1;
+    SetCurrChild_4A1DD0(player_list_7fc);
+    built_834 = 1;
 }
 #endif
 
@@ -203,20 +203,20 @@ class C_vt6244B8_4D5920 : public B4D5920 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt6244B8_4D5920();
-    void* field_7e4;              // +0x7E4
-    int field_7e8[4];             // +0x7E8
-    void* field_7f8;              // +0x7F8
-    void* field_7fc;              // +0x7FC
-    void* field_800;              // +0x800
-    int field_804[4];             // +0x804
-    void* field_814;              // +0x814
-    void* field_818;              // +0x818
-    void* field_81c;              // +0x81C
-    void* field_820;              // +0x820
-    void* field_824;              // +0x824
-    void* field_828;              // +0x828
-    void* field_82c;              // +0x82C
-    void* field_830;              // +0x830
+    void* title_7e4;              // +0x7E4
+    int player_x_7e8[4];             // +0x7E8
+    void* player_label_7f8;              // +0x7F8
+    void* player_list_7fc;              // +0x7FC
+    void* player_scroll_800;              // +0x800
+    int campaign_x_804[4];             // +0x804
+    void* campaign_label_814;              // +0x814
+    void* campaign_list_818;              // +0x818
+    void* campaign_scroll_81c;              // +0x81C
+    void* difficulty_label_820;              // +0x820
+    void* difficulty_824;              // +0x824
+    void* ok_btn_828;              // +0x828
+    void* cancel_btn_82c;              // +0x82C
+    void* extra_btn_830;              // +0x830
 };
 class Td4d5920 {
 public:
@@ -256,18 +256,18 @@ void TRIBE_Screen_Campaign_Selection::Reset_4D58B0()
 MATCH_FUNC(0x4D5920)
 C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
 {
-    Destroy_4A2120(&field_7e4);
-    Destroy_4A2120(&field_7f8);
-    Destroy_4A2120(&field_7fc);
-    Destroy_4A2120(&field_800);
-    Destroy_4A2120(&field_814);
-    Destroy_4A2120(&field_818);
-    Destroy_4A2120(&field_81c);
-    Destroy_4A2120(&field_820);
-    Destroy_4A2120(&field_824);
-    Destroy_4A2120(&field_828);
-    Destroy_4A2120(&field_82c);
-    Destroy_4A2120(&field_830);
+    Destroy_4A2120(&title_7e4);
+    Destroy_4A2120(&player_label_7f8);
+    Destroy_4A2120(&player_list_7fc);
+    Destroy_4A2120(&player_scroll_800);
+    Destroy_4A2120(&campaign_label_814);
+    Destroy_4A2120(&campaign_list_818);
+    Destroy_4A2120(&campaign_scroll_81c);
+    Destroy_4A2120(&difficulty_label_820);
+    Destroy_4A2120(&difficulty_824);
+    Destroy_4A2120(&ok_btn_828);
+    Destroy_4A2120(&cancel_btn_82c);
+    Destroy_4A2120(&extra_btn_830);
 }
 #endif
 

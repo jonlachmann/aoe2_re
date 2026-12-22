@@ -36,22 +36,22 @@ public:
     void SetCurrChild_4A1DD0(TPanel* p);
     void M_4A1FF0(TPanel** list, short n);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt625C48_4FFE70 : public TScr4FFE70 {
 public:
     C_vt625C48_4FFE70(char* name, int a2);
     void Fill_5002D0();
-    TPanel* field_7e4;        // +0x7E4 title
-    TPanel* field_7e8;        // +0x7E8 name edit
-    TListPanel* field_7ec;         // +0x7EC saved game list
-    TPanel* field_7f0;        // +0x7F0 scroll bar
-    TButtonPanel* field_7f4;         // +0x7F4 save
-    TButtonPanel* field_7f8;         // +0x7F8 cancel
-    TButtonPanel* field_7fc;         // +0x7FC delete
+    TPanel* title_7e4;        // +0x7E4 title
+    TPanel* name_edit_7e8;        // +0x7E8 name edit
+    TListPanel* game_list_7ec;         // +0x7EC saved game list
+    TPanel* scrollbar_7f0;        // +0x7F0 scroll bar
+    TButtonPanel* save_btn_7f4;         // +0x7F4 save
+    TButtonPanel* cancel_btn_7f8;         // +0x7F8 cancel
+    TButtonPanel* delete_btn_7fc;         // +0x7FC delete
     char pad_800[0xa0c - 0x800];
-    int field_a0c;                // +0xA0C
+    int save_arg_a0c;                // +0xA0C
 };
 // WIP (61 diff lines, +41 bytes): logic and call args exact; address CSEs
 // differ. The original keeps &field_7e8 in ebp and &field_7f8 in ebx for the
@@ -66,15 +66,15 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
 {
     TPanel* list[5];
     int owned;
-    field_a0c = a2;
+    save_arg_a0c = a2;
     *(void**)this = &g_vt_625c48;
-    field_7e4 = 0;
-    field_7e8 = 0;
-    field_7ec = 0;
-    field_7f0 = 0;
-    field_7f4 = 0;
-    field_7f8 = 0;
-    field_7fc = 0;
+    title_7e4 = 0;
+    name_edit_7e8 = 0;
+    game_list_7ec = 0;
+    scrollbar_7f0 = 0;
+    save_btn_7f4 = 0;
+    cancel_btn_7f8 = 0;
+    delete_btn_7fc = 0;
     owned = 0;
     if (!name) {
         owned = 1;
@@ -83,51 +83,51 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     }
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x280, 0x1e0);
-    if (!M_4A4570(this, &field_7e4, 0x24c3, 0x14, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, 0x24c3, 0x14, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     int len = 0xf6 - strlen(g_game_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_game_6645c4->installDir_210);
-    if (!M_4A4CE0(this, &field_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
+    if (!M_4A4CE0(this, &name_edit_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
         return;
-    field_7e8->SetHelp_4A21B0(0x7670, -1);
-    if (!CreateList_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
+    name_edit_7e8->SetHelp_4A21B0(0x7670, -1);
+    if (!CreateList_4A5230(this, &game_list_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&scrollbar_7f0, game_list_7ec, 0x14))
         return;
-    field_7f0->SetHelp_4A21B0(0x7671, -1);
-    if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x1e, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
+    scrollbar_7f0->SetHelp_4A21B0(0x7671, -1);
+    if (!M_4A3D40(this, &save_btn_7f4, 0xfa1, 0, 0x1e, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_7fc, 0x24c9, 0, 0xe6, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &delete_btn_7fc, 0x24c9, 0, 0xe6, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x1ae, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &cancel_btn_7f8, 0xfa2, 0, 0x1ae, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
         return;
-    field_7f4->SetHelp_4A21B0(0x7531, -1);
-    field_7f8->SetHelp_4A21B0(0x7532, -1);
-    TButtonPanel* b = field_7f8;
+    save_btn_7f4->SetHelp_4A21B0(0x7531, -1);
+    cancel_btn_7f8->SetHelp_4A21B0(0x7532, -1);
+    TButtonPanel* b = cancel_btn_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    b = field_7fc;
+    b = delete_btn_7fc;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
     b->hotkey_2a8 = 0x2e;
     Fill_5002D0();
-    if (!*(char*)field_7ec->GetCurLineValueThunk_4BCE80())
-        field_7fc->SetDisabled_4AF980(1);
-    SetCurrChild_4A1DD0(field_7e8);
-    list[0] = field_7e8;
-    list[1] = field_7ec;
-    list[2] = field_7f4;
-    list[3] = field_7fc;
-    list[4] = field_7f8;
+    if (!*(char*)game_list_7ec->GetCurLineValueThunk_4BCE80())
+        delete_btn_7fc->SetDisabled_4AF980(1);
+    SetCurrChild_4A1DD0(name_edit_7e8);
+    list[0] = name_edit_7e8;
+    list[1] = game_list_7ec;
+    list[2] = save_btn_7f4;
+    list[3] = delete_btn_7fc;
+    list[4] = cancel_btn_7f8;
     M_4A1FF0(list, 5);
     if (owned)
         free_5F90B0(name);
@@ -164,20 +164,20 @@ class C_vt625C48_500210 : public B500210 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt625C48_500210();
-    void* field_7e4[7];           // +0x7E4..+0x7FC child panels
+    void* title_7e4[7];           // +0x7E4..+0x7FC child panels
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x500210)
 C_vt625C48_500210::~C_vt625C48_500210()
 {
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
-    Destroy_4A2120(&field_7e4[0]);
-    Destroy_4A2120(&field_7e4[1]);
-    Destroy_4A2120(&field_7e4[2]);
-    Destroy_4A2120(&field_7e4[3]);
-    Destroy_4A2120(&field_7e4[4]);
-    Destroy_4A2120(&field_7e4[5]);
-    Destroy_4A2120(&field_7e4[6]);
+    Destroy_4A2120(&title_7e4[0]);
+    Destroy_4A2120(&title_7e4[1]);
+    Destroy_4A2120(&title_7e4[2]);
+    Destroy_4A2120(&title_7e4[3]);
+    Destroy_4A2120(&title_7e4[4]);
+    Destroy_4A2120(&title_7e4[5]);
+    Destroy_4A2120(&title_7e4[6]);
 }
 #endif
 

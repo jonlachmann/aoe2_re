@@ -30,9 +30,9 @@ public:
     int M_4A3430(char* name, int a2);
     void SetF8_4A3410(int a, int b);
     char pad_04[0x20 - 4];
-    TDrawArea* field_20;          // +0x20
+    TDrawArea* render_area_20;          // +0x20
     char pad_24[0xdc - 0x24];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x208 - 0xe0];
     TShape* field_208;      // +0x208 background picture
     char pad_20c[0x7e8 - 0x20c];
@@ -45,18 +45,18 @@ public:
     int Load_502CB0();
     char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
     char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
-    int field_afc;                // +0xAFC
+    int done_afc;                // +0xAFC
     char pad_b00[0xb0c - 0xb00];
-    int field_b0c;                // +0xB0C
-    int field_b10;                // +0xB10
+    int first_tick_b0c;                // +0xB0C
+    int seq_res_id_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
-    TShape* field_b28;      // +0xB28
+    TShape* shape_b28;      // +0xB28
     char pad_b2c[0xb70 - 0xb2c];
-    int field_b70;                // +0xB70
-    int field_b74;                // +0xB74
-    TDrawArea* field_b78;         // +0xB78
-    TDrawArea* field_b7c;         // +0xB7C
-    TDrawArea* field_b80;         // +0xB80
+    int fade_mode_b70;                // +0xB70
+    int draw_mode_b74;                // +0xB74
+    TDrawArea* back_area_b78;         // +0xB78
+    TDrawArea* pic_area_b7c;         // +0xB7C
+    TDrawArea* blend_area_b80;         // +0xB80
 };
 #define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
 #define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
@@ -85,18 +85,18 @@ public:
     int Load_502CB0();
     char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
     char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
-    int field_afc;                // +0xAFC
+    int done_afc;                // +0xAFC
     char pad_b00[0xb0c - 0xb00];
-    int field_b0c;                // +0xB0C
-    int field_b10;                // +0xB10
+    int first_tick_b0c;                // +0xB0C
+    int seq_res_id_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
-    TShape* field_b28;      // +0xB28
+    TShape* shape_b28;      // +0xB28
     char pad_b2c[0xb70 - 0xb2c];
-    int field_b70;                // +0xB70
-    int field_b74;                // +0xB74
-    TDrawArea* field_b78;         // +0xB78
-    TDrawArea* field_b7c;         // +0xB7C
-    TDrawArea* field_b80;         // +0xB80
+    int fade_mode_b70;                // +0xB70
+    int draw_mode_b74;                // +0xB74
+    TDrawArea* back_area_b78;         // +0xB78
+    TDrawArea* pic_area_b7c;         // +0xB7C
+    TDrawArea* blend_area_b80;         // +0xB80
 };
 typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
 #endif
@@ -127,16 +127,16 @@ public:
     virtual void vslot_00(int a1);
     ~C_vt625DA4_501790();
     void FreeList_502BA0();
-    TShape* field_b28;      // +0xB28
-    int field_b2c;                // +0xB2C
+    TShape* shape_b28;      // +0xB28
+    int seq_list_b2c;                // +0xB2C
     int field_b30;                // +0xB30
-    TShape* field_b34;      // +0xB34
+    TShape* shape_b34;      // +0xB34
     int field_b38[10];            // +0xB38
     int field_b60[4];             // +0xB60
     char pad_b70[0xb78 - 0xb70];
-    TDrawArea* field_b78;         // +0xB78
-    TDrawArea* field_b7c;         // +0xB7C
-    TDrawArea* field_b80;         // +0xB80
+    TDrawArea* back_area_b78;         // +0xB78
+    TDrawArea* pic_area_b7c;         // +0xB7C
+    TDrawArea* blend_area_b80;         // +0xB80
 };
 
 // 0x5019A0 — slot +0x4C (tick): on the first tick of a "Multimedia" screen
@@ -236,9 +236,9 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
     char blend[260];
     char cdblend[260];
     Reset_5018A0();
-    field_b70 = 0x190;
-    field_b74 = 1;
-    field_afc = 1;
+    fade_mode_b70 = 0x190;
+    draw_mode_b74 = 1;
+    done_afc = 1;
     sub_619980(0, 0);
     if (a > 8 || b > 8 || c > 1)
         return;
@@ -310,59 +310,59 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
             }
         }
     }
-    field_20->LoadTables_462110(blend);
-    field_b10 = -1;
+    render_area_20->LoadTables_462110(blend);
+    seq_res_id_b10 = -1;
     switch (a) {
-    case 1: field_b10 = 0xcb20; break;
-    case 2: field_b10 = 0xcb30; break;
-    case 3: field_b10 = 0xcb40; break;
-    case 4: field_b10 = 0xcb50; break;
-    case 8: field_b10 = 0xcb66; break;
+    case 1: seq_res_id_b10 = 0xcb20; break;
+    case 2: seq_res_id_b10 = 0xcb30; break;
+    case 3: seq_res_id_b10 = 0xcb40; break;
+    case 4: seq_res_id_b10 = 0xcb50; break;
+    case 8: seq_res_id_b10 = 0xcb66; break;
     default: goto fail;
     }
     switch (b) {
     case 1: break;
-    case 2: field_b10 += 2; break;
-    case 3: field_b10 += 4; break;
-    case 4: field_b10 += 6; break;
-    case 5: field_b10 += 8; break;
-    case 6: field_b10 += 10; break;
-    case 7: field_b10 += 12; break;
-    case 8: field_b10 += 14; break;
+    case 2: seq_res_id_b10 += 2; break;
+    case 3: seq_res_id_b10 += 4; break;
+    case 4: seq_res_id_b10 += 6; break;
+    case 5: seq_res_id_b10 += 8; break;
+    case 6: seq_res_id_b10 += 10; break;
+    case 7: seq_res_id_b10 += 12; break;
+    case 8: seq_res_id_b10 += 14; break;
     default: goto fail;
     }
     if (!c)
-        field_b10++;
+        seq_res_id_b10++;
     if (!Load_502CB0())
         goto fail;
-    field_b28 = new TShape(name_8ec, -1);
-    if (!field_b28)
+    shape_b28 = new TShape(name_8ec, -1);
+    if (!shape_b28)
         return;
     SetF8_4A3410(0x320, 0x258);
-    if (field_b70 > 1) {
-        field_b78 = new TDrawArea("scr_mm-bak", 1);
-        if (!field_b78)
+    if (fade_mode_b70 > 1) {
+        back_area_b78 = new TDrawArea("scr_mm-bak", 1);
+        if (!back_area_b78)
             return;
-        field_b78->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
-        if (field_208 && field_b78->Lock_45FD90(0, 1)) {
-            field_208->Draw_51EFF0(field_b78, 0, 0, 0, 0);
-            field_b78->Unlock_45FE10(0);
+        back_area_b78->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
+        if (field_208 && back_area_b78->Lock_45FD90(0, 1)) {
+            field_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
+            back_area_b78->Unlock_45FE10(0);
         }
-        field_b7c = new TDrawArea("scr_mm-pic", 1);
-        if (!field_b7c)
+        pic_area_b7c = new TDrawArea("scr_mm-pic", 1);
+        if (!pic_area_b7c)
             return;
-        field_b7c->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
-        field_b78->Blt_460880(field_b7c, 0, 0, 0, 1);
-        field_b80 = new TDrawArea("scr_mm-bln", 1);
-        if (!field_b80)
+        pic_area_b7c->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
+        back_area_b78->Blt_460880(pic_area_b7c, 0, 0, 0, 1);
+        blend_area_b80 = new TDrawArea("scr_mm-bln", 1);
+        if (!blend_area_b80)
             return;
-        field_b80->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        blend_area_b80->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
     }
-    field_b0c = 1;
-    field_afc = 0;
+    first_tick_b0c = 1;
+    done_afc = 0;
     return;
 fail:
-    field_dc = 1;
+    error_dc = 1;
 }
 #endif
 
@@ -390,9 +390,9 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     if (!name)
         return;
     Reset_5018A0();
-    field_b70 = 0x1f4;
-    field_b74 = 2;
-    field_afc = 1;
+    fade_mode_b70 = 0x1f4;
+    draw_mode_b74 = 2;
+    done_afc = 1;
     sub_619980(0, 0);
     ((SpS_501120)sub_5FCE14)(name_7e8, "%s.mm", name);
     ((SpS_501120)sub_5FCE14)(name_8ec, "%s.slp", name);
@@ -439,7 +439,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     }
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     ((SpS_501120)sub_5FCE14)(blend, "campaign\\media\\%s.bln", name);
@@ -457,36 +457,36 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
             }
         }
     }
-    field_20->LoadTables_462110(blend);
+    render_area_20->LoadTables_462110(blend);
     if (!Load_502CB0()) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
-    field_b28 = new TShape(name_8ec, -1);
-    if (!field_b28)
+    shape_b28 = new TShape(name_8ec, -1);
+    if (!shape_b28)
         return;
     SetF8_4A3410(0x320, 0x258);
-    if (field_b70 > 1) {
-        field_b78 = new TDrawArea("scr_mm-bb", 1);
-        if (!field_b78)
+    if (fade_mode_b70 > 1) {
+        back_area_b78 = new TDrawArea("scr_mm-bb", 1);
+        if (!back_area_b78)
             return;
-        field_b78->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
-        if (field_208 && field_b78->Lock_45FD90(0, 1)) {
-            field_208->Draw_51EFF0(field_b78, 0, 0, 0, 0);
-            field_b78->Unlock_45FE10(0);
+        back_area_b78->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
+        if (field_208 && back_area_b78->Lock_45FD90(0, 1)) {
+            field_208->Draw_51EFF0(back_area_b78, 0, 0, 0, 0);
+            back_area_b78->Unlock_45FE10(0);
         }
-        field_b7c = new TDrawArea("scr_mm-pb", 1);
-        if (!field_b7c)
+        pic_area_b7c = new TDrawArea("scr_mm-pb", 1);
+        if (!pic_area_b7c)
             return;
-        field_b7c->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
-        field_b78->Blt_460880(field_b7c, 0, 0, 0, 1);
-        field_b80 = new TDrawArea("scr_mm-pb", 1);
-        if (!field_b80)
+        pic_area_b7c->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
+        back_area_b78->Blt_460880(pic_area_b7c, 0, 0, 0, 1);
+        blend_area_b80 = new TDrawArea("scr_mm-pb", 1);
+        if (!blend_area_b80)
             return;
-        field_b80->Attach_45FB60(*(int*)field_20, 0x320, 0x258, 0, 0);
+        blend_area_b80->Attach_45FB60(*(int*)render_area_20, 0x320, 0x258, 0, 0);
     }
-    field_b0c = 1;
-    field_afc = 0;
+    first_tick_b0c = 1;
+    done_afc = 0;
 }
 #endif
 
@@ -494,30 +494,30 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
 MATCH_FUNC(0x501790)
 C_vt625DA4_501790::~C_vt625DA4_501790()
 {
-    if (field_b28)
+    if (shape_b28)
     {
-        delete field_b28;
-        field_b28 = 0;
+        delete shape_b28;
+        shape_b28 = 0;
     }
-    if (field_b80)
+    if (blend_area_b80)
     {
-        delete field_b80;
-        field_b80 = 0;
+        delete blend_area_b80;
+        blend_area_b80 = 0;
     }
-    if (field_b7c)
+    if (pic_area_b7c)
     {
-        delete field_b7c;
-        field_b7c = 0;
+        delete pic_area_b7c;
+        pic_area_b7c = 0;
     }
-    if (field_b78)
+    if (back_area_b78)
     {
-        delete field_b78;
-        field_b78 = 0;
+        delete back_area_b78;
+        back_area_b78 = 0;
     }
-    if (field_b34)
+    if (shape_b34)
     {
-        delete field_b34;
-        field_b34 = 0;
+        delete shape_b34;
+        shape_b34 = 0;
     }
     for (int i = 0; i < 10; i++)
     {

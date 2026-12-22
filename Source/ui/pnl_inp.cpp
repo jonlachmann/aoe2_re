@@ -29,20 +29,20 @@ extern int (__stdcall *g_pfn_61c0d0)(char a1);
 // The class name carries the address for the ctor symbol.
 class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
 public:
-    unsigned char field_1a8;      // +0x1A8
+    unsigned char setup_flag_1a8;      // +0x1A8
     char pad_1a9[0x1ac - 0x1a9];
-    unsigned int caret_blink_time_1ac;       // +0x1AC
-    int field_1b0;                // +0x1B0
-    int field_1b4;                // +0x1B4
-    int field_1b8;                // +0x1B8
-    int field_1bc;                // +0x1BC
-    int field_1c0;                // +0x1C0
-    int field_1c4;                // +0x1C4
-    int field_1c8;                // +0x1C8
-    short field_1cc;              // +0x1CC
-    short field_1ce;              // +0x1CE
-    int field_1d0;                // +0x1D0
-    short field_1d4;              // +0x1D4
+    unsigned int blinkInterval_1ac;       // +0x1AC
+    int editTime_1b0;                // +0x1B0
+    int edited_1b4;                // +0x1B4
+    int fullSound_1b8;                // +0x1B8
+    int inputMode_1bc;                // +0x1BC
+    int text_1c0;                // +0x1C0
+    int textA_1c4;                // +0x1C4
+    int textB_1c8;                // +0x1C8
+    short textLen_1cc;              // +0x1CC
+    short maxLen_1ce;              // +0x1CE
+    int insertMode_1d0;                // +0x1D0
+    short caret_1d4;              // +0x1D4
     C_pnl_inp_4B4570();
 };
 #endif
@@ -61,9 +61,9 @@ public:
 };
 class C_pnl_inp_4B4630 : public B4B4630 {
 public:
-    char* field_1c0;              // +0x1C0
-    char* field_1c4;              // +0x1C4
-    char* field_1c8;              // +0x1C8
+    char* text_1c0;              // +0x1C0
+    char* textA_1c4;              // +0x1C4
+    char* textB_1c8;              // +0x1C8
     virtual void vslot_00(int a1);
     ~C_pnl_inp_4B4630();
 };
@@ -198,20 +198,20 @@ extern int g_wrap_time_73F35C;
 MATCH_FUNC(0x4B4570)
 C_pnl_inp_4B4570::C_pnl_inp_4B4570()
 {
-    field_1a8 = 0;
-    caret_blink_time_1ac = GetCaretBlinkTime();
-    field_1b4 = 1;
-    field_1d0 = 1;
+    setup_flag_1a8 = 0;
+    blinkInterval_1ac = GetCaretBlinkTime();
+    edited_1b4 = 1;
+    insertMode_1d0 = 1;
     handle_mouse_80 = 1;
-    field_188 = 1;
-    field_1b0 = 0;
-    field_1b8 = 0;
-    field_1c0 = 0;
-    field_1c4 = 0;
-    field_1c8 = 0;
-    field_1cc = 0;
-    field_1ce = 0;
-    field_1d4 = 0;
+    bevelType_188 = 1;
+    editTime_1b0 = 0;
+    fullSound_1b8 = 0;
+    text_1c0 = 0;
+    textA_1c4 = 0;
+    textB_1c8 = 0;
+    textLen_1cc = 0;
+    maxLen_1ce = 0;
+    caret_1d4 = 0;
     this->field_00 = 0x622A28;
     panel_type_f2 = 7;
     field_124 = 5;
@@ -237,17 +237,17 @@ TInputPanel* TInputPanel::D_4B4610(int flags)
 MATCH_FUNC(0x4B4630)
 C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
 {
-    if (field_1c4)
+    if (textA_1c4)
     {
-        free_5F90B0(field_1c4);
-        field_1c4 = 0;
+        free_5F90B0(textA_1c4);
+        textA_1c4 = 0;
     }
-    if (field_1c8)
+    if (textB_1c8)
     {
-        free_5F90B0(field_1c8);
-        field_1c8 = 0;
+        free_5F90B0(textB_1c8);
+        textB_1c8 = 0;
     }
-    field_1c0 = 0;
+    text_1c0 = 0;
     field_80 = 1;
 }
 #endif

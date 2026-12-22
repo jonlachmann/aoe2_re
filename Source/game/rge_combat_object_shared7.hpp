@@ -5,7 +5,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
 public:
-    void* f_800[11];
+    void* buttons_800[11];
     virtual void vslot_00();
     ~C_vt61F5B8_44C170();
 };

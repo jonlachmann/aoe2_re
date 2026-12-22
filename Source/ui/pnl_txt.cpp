@@ -159,18 +159,18 @@ public:
     virtual void vslot_00(int a1);
     ~C_pnl_txt_4BA100();
     char pad_04[0x15c - 4];
-    TShape* field_15c;       // +0x15C
+    TShape* bgShape_15c;       // +0x15C
     char pad_160[0x194 - 0x160];
-    void* field_194;               // +0x194
+    void* gdiObject_194;               // +0x194
 };
 #else
 class C_pnl_txt_4BA100 {
 public:
     ~C_pnl_txt_4BA100();
     char pad_00[0x15c];
-    int field_15c;                 // +0x15C (guest pointer)
+    int bgShape_15c;                 // +0x15C (guest pointer)
     char pad_160[0x194 - 0x160];
-    int field_194;                 // +0x194 (guest handle)
+    int gdiObject_194;                 // +0x194 (guest handle)
 };
 #endif
 
@@ -550,58 +550,58 @@ extern int __stdcall sub_4BD5B0(int a1);
 MATCH_FUNC(0x4B9F70)
 C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 {
-    field_f8 = 0;
-    field_fc = 0;
-    field_fe = 0;
-    field_100 = 0;
-    field_102 = 0;
-    field_104 = 0;
+    lines_f8 = 0;
+    lineCount_fc = 0;
+    visibleLines_fe = 0;
+    topLine_100 = 0;
+    bottomLine_102 = 0;
+    curLine_104 = 0;
     field_106 = 0;
     field_118 = 0;
-    field_11c = 0;
+    lineHeight_11c = 0;
     field_120 = 0;
     field_124 = 0;
     field_128 = 7;
     field_12c = 0;
     field_130 = 2;
     field_134 = 2;
-    field_138 = 0xffffff;
-    field_13c = 0;
+    textColor_138 = 0xffffff;
+    shadowColor_13c = 0;
     field_140 = 0xffff;
     field_144 = 0;
-    field_148 = 0;
+    scrollbar_148 = 0;
     field_14c = 0;
     field_150 = 0;
     field_154 = 0;
     field_158 = 0;
-    field_15c = 0;
-    field_160 = 0;
-    field_162 = 0;
-    field_164 = 0;
+    bgShape_15c = 0;
+    bgTileW_160 = 0;
+    bgTileH_162 = 0;
+    bgMode_164 = 0;
     field_16c = 0;
-    field_170 = 0;
+    frameColor_170 = 0;
     field_174 = 0;
     field_178 = 0;
     field_17c = 0;
     field_180 = 0;
     field_184 = 0;
-    field_188 = 0;
-    field_18c = 0;
-    field_18d = 0;
-    field_18e = 0;
-    field_18f = 0;
-    field_190 = 0;
-    field_191 = 0;
-    field_194 = 0;
-    field_198 = 0;
+    bevelType_188 = 0;
+    bevelColor0_18c = 0;
+    bevelColor1_18d = 0;
+    bevelColor2_18e = 0;
+    bevelColor3_18f = 0;
+    bevelColor4_190 = 0;
+    bevelColor5_191 = 0;
+    gdiObject_194 = 0;
+    borderWidth_198 = 0;
     field_19c = 0;
     field_1a4 = 0;
     handle_mouse_80 = 0;
-    field_108 = 0;
+    font_108 = 0;
     field_10c = 0;
     field_110 = 0;
     field_114 = 0;
-    field_168 = 0xff;
+    fillColor_168 = 0xff;
     field_00 = 0x623318;
     panel_type_f2 = 1;
 }
@@ -622,15 +622,15 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     *(int*)((char*)this + 0) = 0x623318;
 #endif
     ((TInputPanel*)this)->ClearLines_4BD5F0();
-    if (field_15c != 0)
+    if (bgShape_15c != 0)
     {
-        delete (TShape*)(long)field_15c;
-        field_15c = 0;
+        delete (TShape*)(long)bgShape_15c;
+        bgShape_15c = 0;
     }
-    if (field_194 != 0)
+    if (gdiObject_194 != 0)
     {
-        g_iat_DeleteObject_61C098((void*)(long)field_194);
-        field_194 = 0;
+        g_iat_DeleteObject_61C098((void*)(long)gdiObject_194);
+        gdiObject_194 = 0;
     }
 }
 

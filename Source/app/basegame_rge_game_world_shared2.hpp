@@ -26,7 +26,7 @@ public:
 class T41D7F0Draw {
 public:
     char pad_00[0xc];
-    void* draw_area_0c;                 // +0x0C primary draw area
+    void* back_area_0c;                 // +0x0C primary draw area
     char pad_10[0x4b8 - 0x10];
     T41D7F0Draw();
     int M_45E2C0(int w, int a2, int bpp);

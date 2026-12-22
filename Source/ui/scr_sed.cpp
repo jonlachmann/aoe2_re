@@ -123,7 +123,7 @@ public:
     void M_4A1E50(int a, int b);
     void SetE8_4A21B0(int a, int b);
     char pad_00[0xdc];
-    int field_dc;
+    int error_dc;
     char pad_e0[0x8b0 - 0xe0];
     void* field_8b0;              // +0x8B0 minimap
     char pad_8b4[0x978 - 0x8b4];
@@ -135,7 +135,7 @@ public:
     int M_443B00(void* area, void* parent, int a3, int a4, int a5, int a6, int a7, int a8, int pal);
     void LoadMask_443B50(char* pic, int id);
     char pad_00[0xdc];
-    int field_dc;
+    int error_dc;
     char pad_e0[0x154 - 0xe0];
     T505C60Map* field_154;        // +0x154 map view
     char pad_158[0x228 - 0x158];
@@ -153,14 +153,14 @@ public:
     T505C60Help(int a, int b, int c);
     void M_4B6C30(int a, int b, int c);
     char pad_04[0xdc - 4];
-    int field_dc;
+    int error_dc;
     char pad_e0[0x398 - 0xe0];
 };
 class T505C60Panel : public T505C60Pnl {  // control panel (ctor 0x4A0270, 0xf8 bytes)
 public:
     T505C60Panel();
     char pad_04[0xdc - 4];
-    int field_dc;
+    int error_dc;
     char pad_e0[0xf8 - 0xe0];
 };
 struct T505C60Fonts { int a, b, c; };
@@ -199,56 +199,56 @@ public:
     void M_50A060(short sel);
     int field_7e4;                // +0x7E4
     char pad_7e8[0x7ec - 0x7e8];
-    void* field_7ec;              // +0x7EC
-    void* field_7f0;              // +0x7F0
+    void* pick_unit1_7ec;              // +0x7EC
+    void* pick_unit2_7f0;              // +0x7F0
     char pad_7f4[0x804 - 0x7f4];
     int field_804;                // +0x804
     int field_808;                // +0x808
-    void* field_80c;              // +0x80C
-    int field_810;
-    void* field_814;              // +0x814
-    int field_818;
-    int field_81c, field_820, field_824, field_828; // +0x81C
-    int field_82c, field_830;     // +0x82C
-    int field_834;                // +0x834
-    int field_838[25];
-    void* field_89c;              // +0x89C
-    short field_8a0;
+    void* trig_source_80c;              // +0x80C
+    int trig_source_id_810;
+    void* trig_target_814;              // +0x814
+    int trig_target_id_818;
+    int pick_area_81c, pick_area_820, pick_area_824, pick_area_828; // +0x81C
+    int pick_x_82c, pick_y_830;     // +0x82C
+    int pick_count_834;                // +0x834
+    int pick_ids_838[25];
+    void* unit_recs_89c;              // +0x89C
+    short unit_rec_count_8a0;
     short pad_8a2;
-    int field_8a4, field_8a8, field_8ac, field_8b0;
+    int trig_sel_8a4, cond_sel_8a8, effect_val_8ac, cond_val_8b0;
     int field_8b4, field_8b8, field_8bc, field_8c0;   // +0x8B4
     int field_8c4, field_8c8, field_8cc, field_8d0;   // +0x8C4
-    int field_8d4;
-    int field_8d8;                // +0x8D8
-    int field_8dc;                // +0x8DC
-    int field_8e0;                // +0x8E0
-    int field_8e4;                // +0x8E4
-    int field_8e8;                // +0x8E8
-    int field_8ec;
-    int field_8f0;                // +0x8F0
+    int pick_mode_8d4;
+    int tab_8d8;                // +0x8D8
+    int gen_mode_8dc;                // +0x8DC
+    int mode_8e0;                // +0x8E0
+    int brush_size_8e4;                // +0x8E4
+    int list_mode_8e8;                // +0x8E8
+    int unit_list_kind_8ec;
+    int rec_filter_8f0;                // +0x8F0
     int field_8f4;                // +0x8F4
-    short field_8f8;              // +0x8F8
-    short field_8fa;
+    short player_sel_8f8;              // +0x8F8
+    short edit_player_8fa;
     int field_8fc;                // +0x8FC
-    unsigned char field_900;      // +0x900
-    unsigned char field_901;      // +0x901
+    unsigned char unsaved_900;      // +0x900
+    unsigned char mark_unsaved_901;      // +0x901
     char pad_902[0x908 - 0x902];
-    T505C60Map* field_908;        // +0x908
-    T505C60Mini* field_90c;       // +0x90C
-    T505C60Help* field_910;       // +0x910
-    T505C60Panel* field_914;      // +0x914
+    T505C60Map* panel_908;        // +0x908
+    T505C60Mini* panel_90c;       // +0x90C
+    T505C60Help* help_text_910;       // +0x910
+    T505C60Panel* ctl_parent_914;      // +0x914
     char pad_918[0xa2c - 0x918];
-    TDropDownPanel* field_a2c;        // +0xA2C
+    TDropDownPanel* drop_down_panel_a2c;        // +0xA2C
     char pad_a30[0xad8 - 0xa30];
-    void* field_ad8;              // +0xAD8
+    void* rec_table_ad8;              // +0xAD8
     char pad_adc[0xb24 - 0xadc];
     void* field_b24;              // +0xB24
     char pad_b28[0xeb4 - 0xb28];
-    RGE_Game_World* field_eb4;      // +0xEB4
-    unsigned field_eb8;           // +0xEB8
+    RGE_Game_World* world_eb4;      // +0xEB4
+    unsigned redraw_interval_908_eb8;           // +0xEB8
     unsigned field_ebc;           // +0xEBC
-    unsigned field_ec0;           // +0xEC0
-    unsigned field_ec4;           // +0xEC4
+    unsigned redraw_interval_90c_ec0;           // +0xEC0
+    unsigned last_redraw_90c_ec4;           // +0xEC4
     int field_ec8;                // +0xEC8
     int field_ecc;                // +0xECC
     int field_ed0;                // +0xED0
@@ -558,252 +558,252 @@ public:
     virtual void vslot_00(int a1);
     ~C_scr_sed_507160();
     TShape* field_904;      // +0x904 cursor shape
-    void* field_908;              // +0x908
-    void* field_90c;              // +0x90C
-    void* field_910;              // +0x910
-    void* field_914;              // +0x914
-    void* field_918[10];          // +0x918
-    void* field_940;              // +0x940
-    void* field_944;              // +0x944
+    void* panel_908;              // +0x908
+    void* panel_90c;              // +0x90C
+    void* help_text_910;              // +0x910
+    void* ctl_parent_914;              // +0x914
+    void* buttons_918[10];          // +0x918
+    void* button_940;              // +0x940
+    void* button_944;              // +0x944
     void* field_948[3];           // +0x948
-    void* field_954;              // +0x954
-    void* field_958;              // +0x958
-    void* field_95c;              // +0x95C
-    void* field_960;              // +0x960
-    void* field_964;              // +0x964
-    void* field_968;              // +0x968
-    void* field_96c;              // +0x96C
-    void* field_970;              // +0x970
-    void* field_974;              // +0x974
-    void* field_978;              // +0x978
-    void* field_97c;              // +0x97C
-    void* field_980;              // +0x980
-    void* field_984;              // +0x984
-    void* field_988;              // +0x988
-    void* field_98c;              // +0x98C
-    void* field_990;              // +0x990
-    void* field_994;              // +0x994
+    void* panel_954;              // +0x954
+    void* panel_958;              // +0x958
+    void* panel_95c;              // +0x95C
+    void* panel_960;              // +0x960
+    void* panel_964;              // +0x964
+    void* drop_down_panel_968;              // +0x968
+    void* panel_96c;              // +0x96C
+    void* drop_down_panel_970;              // +0x970
+    void* panel_974;              // +0x974
+    void* drop_down_panel_978;              // +0x978
+    void* panel_97c;              // +0x97C
+    void* panel_980;              // +0x980
+    void* panel_984;              // +0x984
+    void* panel_988;              // +0x988
+    void* button_98c;              // +0x98C
+    void* panel_990;              // +0x990
+    void* panel_994;              // +0x994
     void* field_998[5];           // +0x998
-    void* field_9ac;              // +0x9AC
-    void* field_9b0;              // +0x9B0
-    void* field_9b4;              // +0x9B4
-    void* field_9b8;              // +0x9B8
-    void* field_9bc;              // +0x9BC
-    void* field_9c0;              // +0x9C0
+    void* panel_9ac;              // +0x9AC
+    void* panel_9b0;              // +0x9B0
+    void* panel_9b4;              // +0x9B4
+    void* panel_9b8;              // +0x9B8
+    void* panel_9bc;              // +0x9BC
+    void* panel_9c0;              // +0x9C0
     void* field_9c4[5];           // +0x9C4
-    void* field_9d8;              // +0x9D8
-    void* field_9dc;              // +0x9DC
-    void* field_9e0;              // +0x9E0
-    void* field_9e4;              // +0x9E4
-    void* field_9e8;              // +0x9E8
-    void* field_9ec;              // +0x9EC
-    void* field_9f0;              // +0x9F0
-    void* field_9f4;              // +0x9F4
-    void* field_9f8;              // +0x9F8
-    void* field_9fc;              // +0x9FC
-    void* field_a00;              // +0xA00
-    void* field_a04;              // +0xA04
-    void* field_a08;              // +0xA08
-    void* field_a0c;              // +0xA0C
-    void* field_a10;              // +0xA10
-    void* field_a14;              // +0xA14
-    void* field_a18;              // +0xA18
-    void* field_a1c;              // +0xA1C
-    void* field_a20;              // +0xA20
-    void* field_a24;              // +0xA24
-    void* field_a28;              // +0xA28
-    void* field_a2c;              // +0xA2C
-    void* field_a30;              // +0xA30
+    void* panel_9d8;              // +0x9D8
+    void* panel_9dc;              // +0x9DC
+    void* panel_9e0;              // +0x9E0
+    void* panel_9e4;              // +0x9E4
+    void* panel_9e8;              // +0x9E8
+    void* panel_9ec;              // +0x9EC
+    void* list_9f0;              // +0x9F0
+    void* list_scroll_9f4;              // +0x9F4
+    void* button_9f8;              // +0x9F8
+    void* button_9fc;              // +0x9FC
+    void* button_a00;              // +0xA00
+    void* button_a04;              // +0xA04
+    void* button_a08;              // +0xA08
+    void* text_a0c;              // +0xA0C
+    void* button_a10;              // +0xA10
+    void* drop_down_panel_a14;              // +0xA14
+    void* panel_a18;              // +0xA18
+    void* panel_a1c;              // +0xA1C
+    void* drop_down_panel_a20;              // +0xA20
+    void* panel_a24;              // +0xA24
+    void* drop_down_panel_a28;              // +0xA28
+    void* drop_down_panel_a2c;              // +0xA2C
+    void* drop_down_panel_a30;              // +0xA30
     char pad_a34[0xa38 - 0xa34];
-    void* field_a38[4];           // +0xA38
+    void* label_a38[4];           // +0xA38
     char pad_a48[0xa54 - 0xa48];
-    void* field_a54[4];           // +0xA54
+    void* edit_a54[4];           // +0xA54
     void* field_a64[3];           // +0xA64
-    void* field_a70;              // +0xA70
-    void* field_a74;              // +0xA74
-    void* field_a78[2];           // +0xA78
-    void* field_a80;              // +0xA80
-    void* field_a84[2];           // +0xA84
-    void* field_a8c;              // +0xA8C
-    void* field_a90;              // +0xA90
-    void* field_a94;              // +0xA94
-    void* field_a98;              // +0xA98
-    void* field_a9c;              // +0xA9C
-    void* field_aa0;              // +0xAA0
-    void* field_aa4;              // +0xAA4
+    void* panel_a70;              // +0xA70
+    void* panel_a74;              // +0xA74
+    void* label_a78[2];           // +0xA78
+    void* panel_a80;              // +0xA80
+    void* drop_down_panel_a84[2];           // +0xA84
+    void* drop_down_panel_a8c;              // +0xA8C
+    void* panel_a90;              // +0xA90
+    void* panel_a94;              // +0xA94
+    void* panel_a98;              // +0xA98
+    void* drop_down_panel_a9c;              // +0xA9C
+    void* panel_aa0;              // +0xAA0
+    void* drop_down_panel_aa4;              // +0xAA4
     void* field_aa8[5];           // +0xAA8
-    void* field_abc;              // +0xABC
-    void* field_ac0;              // +0xAC0
-    void* field_ac4;              // +0xAC4
-    void* field_ac8;              // +0xAC8
-    void* field_acc;              // +0xACC
-    void* field_ad0;              // +0xAD0
-    void* field_ad4;              // +0xAD4
-    TSedRec* field_ad8;           // +0xAD8
-    void* field_adc;              // +0xADC
-    void* field_ae0;              // +0xAE0
-    void* field_ae4;              // +0xAE4
-    void* field_ae8;              // +0xAE8
-    void* field_aec;              // +0xAEC
-    void* field_af0[9];           // +0xAF0
+    void* panel_abc;              // +0xABC
+    void* panel_ac0;              // +0xAC0
+    void* panel_ac4;              // +0xAC4
+    void* panel_ac8;              // +0xAC8
+    void* panel_acc;              // +0xACC
+    void* list_ad0;              // +0xAD0
+    void* panel_ad4;              // +0xAD4
+    TSedRec* rec_table_ad8;           // +0xAD8
+    void* panel_adc;              // +0xADC
+    void* list_ae0;              // +0xAE0
+    void* panel_ae4;              // +0xAE4
+    void* panel_ae8;              // +0xAE8
+    void* panel_aec;              // +0xAEC
+    void* button_af0[9];           // +0xAF0
     void* field_b14[4];           // +0xB14
     void* field_b24;              // +0xB24
-    TShape* field_b28;      // +0xB28
-    TShape* field_b2c[5];   // +0xB2C
-    T507160Obj* field_b40;        // +0xB40
-    short field_b44;              // +0xB44
+    TShape* unit_btn_shape_b28;      // +0xB28
+    TShape* bld_icons_b2c[5];   // +0xB2C
+    T507160Obj* unit_panel_b40;        // +0xB40
+    short rec_count_b44;              // +0xB44
     char pad_b46[0xb48 - 0xb46];
-    void* field_b48;              // +0xB48
-    void* field_b4c;              // +0xB4C
-    void* field_b50;              // +0xB50
+    void* button_b48;              // +0xB48
+    void* button_b4c;              // +0xB4C
+    void* button_b50;              // +0xB50
     void* field_b54[2];           // +0xB54
-    void* field_b5c;              // +0xB5C
-    void* field_b60;              // +0xB60
-    void* field_b64;              // +0xB64
-    void* field_b68;              // +0xB68
-    void* field_b6c;              // +0xB6C
-    void* field_b70;              // +0xB70
-    void* field_b74;              // +0xB74
-    void* field_b78;              // +0xB78
-    void* field_b7c;              // +0xB7C
-    void* field_b80;              // +0xB80
-    void* field_b84;              // +0xB84
-    void* field_b88;              // +0xB88
-    void* field_b8c;              // +0xB8C
-    void* field_b90;              // +0xB90
-    void* field_b94;              // +0xB94
-    void* field_b98;              // +0xB98
+    void* panel_b5c;              // +0xB5C
+    void* panel_b60;              // +0xB60
+    void* panel_b64;              // +0xB64
+    void* panel_b68;              // +0xB68
+    void* panel_b6c;              // +0xB6C
+    void* panel_b70;              // +0xB70
+    void* panel_b74;              // +0xB74
+    void* panel_b78;              // +0xB78
+    void* panel_b7c;              // +0xB7C
+    void* panel_b80;              // +0xB80
+    void* panel_b84;              // +0xB84
+    void* panel_b88;              // +0xB88
+    void* panel_b8c;              // +0xB8C
+    void* panel_b90;              // +0xB90
+    void* panel_b94;              // +0xB94
+    void* panel_b98;              // +0xB98
     void* field_b9c[5];           // +0xB9C
-    void* field_bb0;              // +0xBB0
-    void* field_bb4;              // +0xBB4
-    void* field_bb8;              // +0xBB8
-    void* field_bbc;              // +0xBBC
-    void* field_bc0;              // +0xBC0
+    void* panel_bb0;              // +0xBB0
+    void* drop_down_panel_bb4;              // +0xBB4
+    void* panel_bb8;              // +0xBB8
+    void* drop_down_panel_bbc;              // +0xBBC
+    void* panel_bc0;              // +0xBC0
     void* field_bc4[5];           // +0xBC4
-    void* field_bd8[5];           // +0xBD8
-    void* field_bec;              // +0xBEC
-    void* field_bf0;              // +0xBF0
+    void* labels_bd8[5];           // +0xBD8
+    void* panel_bec;              // +0xBEC
+    void* panel_bf0;              // +0xBF0
     int field_bf4;                // +0xBF4
-    void* field_bf8[3];           // +0xBF8
-    void* field_c04;              // +0xC04
-    void* field_c08[4];           // +0xC08
-    void* field_c18;              // +0xC18
-    void* field_c1c;              // +0xC1C
-    void* field_c20;              // +0xC20
-    void* field_c24;              // +0xC24
-    void* field_c28;              // +0xC28
+    void* labels_bf8[3];           // +0xBF8
+    void* panel_c04;              // +0xC04
+    void* drop_downs_c08[4];           // +0xC08
+    void* panel_c18;              // +0xC18
+    void* button_c1c;              // +0xC1C
+    void* drop_down_panel_c20;              // +0xC20
+    void* panel_c24;              // +0xC24
+    void* drop_down_panel_c28;              // +0xC28
     void* field_c2c[3];           // +0xC2C
-    void* field_c38[3];           // +0xC38
-    void* field_c44;              // +0xC44
-    void* field_c48;              // +0xC48
-    void* field_c4c;              // +0xC4C
-    void* field_c50;              // +0xC50
-    void* field_c54;              // +0xC54
-    void* field_c58;              // +0xC58
-    void* field_c5c;              // +0xC5C
-    void* field_c60;              // +0xC60
-    void* field_c64;              // +0xC64
-    void* field_c68;              // +0xC68
-    void* field_c6c;              // +0xC6C
-    void* field_c70;              // +0xC70
-    void* field_c74;              // +0xC74
+    void* labels_c38[3];           // +0xC38
+    void* panel_c44;              // +0xC44
+    void* panel_c48;              // +0xC48
+    void* panel_c4c;              // +0xC4C
+    void* panel_c50;              // +0xC50
+    void* panel_c54;              // +0xC54
+    void* list_c58;              // +0xC58
+    void* panel_c5c;              // +0xC5C
+    void* button_c60;              // +0xC60
+    void* button_c64;              // +0xC64
+    void* button_c68;              // +0xC68
+    void* button_c6c;              // +0xC6C
+    void* button_c70;              // +0xC70
+    void* button_c74;              // +0xC74
     char pad_c78[0xc98 - 0xc78];
-    void* field_c98[8];           // +0xC98
-    void* field_cb8;              // +0xCB8
-    void* field_cbc;              // +0xCBC
-    void* field_cc0;              // +0xCC0
-    void* field_cc4;              // +0xCC4
-    void* field_cc8;              // +0xCC8
-    void* field_ccc[8][3];        // +0xCCC
-    void* field_d2c[8];           // +0xD2C
-    void* field_d4c;              // +0xD4C
-    void* field_d50;              // +0xD50
-    void* field_d54;              // +0xD54
-    void* field_d58;              // +0xD58
-    void* field_d5c;              // +0xD5C
-    void* field_d60;              // +0xD60
-    void* field_d64;              // +0xD64
-    void* field_d68;              // +0xD68
-    void* field_d6c;              // +0xD6C
-    void* field_d70;              // +0xD70
-    void* field_d74;              // +0xD74
-    void* field_d78;              // +0xD78
-    void* field_d7c;              // +0xD7C
-    void* field_d80;              // +0xD80
-    void* field_d84;              // +0xD84
-    void* field_d88;              // +0xD88
-    void* field_d8c;              // +0xD8C
-    void* field_d90;              // +0xD90
-    void* field_d94;              // +0xD94
-    void* field_d98;              // +0xD98
-    void* field_d9c;              // +0xD9C
-    void* field_da0;              // +0xDA0
-    void* field_da4;              // +0xDA4
-    void* field_da8;              // +0xDA8
-    void* field_dac;              // +0xDAC
+    void* texts_c98[8];           // +0xC98
+    void* drop_down_panel_cb8;              // +0xCB8
+    void* panel_cbc;              // +0xCBC
+    void* panel_cc0;              // +0xCC0
+    void* panel_cc4;              // +0xCC4
+    void* panel_cc8;              // +0xCC8
+    void* toggle_rows_ccc[8][3];        // +0xCCC
+    void* check_buttons_d2c[8];           // +0xD2C
+    void* list_d4c;              // +0xD4C
+    void* panel_d50;              // +0xD50
+    void* panel_d54;              // +0xD54
+    void* button_d58;              // +0xD58
+    void* button_d5c;              // +0xD5C
+    void* button_d60;              // +0xD60
+    void* button_d64;              // +0xD64
+    void* button_d68;              // +0xD68
+    void* list_d6c;              // +0xD6C
+    void* panel_d70;              // +0xD70
+    void* panel_d74;              // +0xD74
+    void* button_d78;              // +0xD78
+    void* button_d7c;              // +0xD7C
+    void* button_d80;              // +0xD80
+    void* button_d84;              // +0xD84
+    void* button_d88;              // +0xD88
+    void* panel_d8c;              // +0xD8C
+    void* drop_down_panel_d90;              // +0xD90
+    void* panel_d94;              // +0xD94
+    void* panel_d98;              // +0xD98
+    void* panel_d9c;              // +0xD9C
+    void* panel_da0;              // +0xDA0
+    void* panel_da4;              // +0xDA4
+    void* panel_da8;              // +0xDA8
+    void* panel_dac;              // +0xDAC
     void* field_db0[2];           // +0xDB0
-    void* field_db8;              // +0xDB8
+    void* panel_db8;              // +0xDB8
     void* field_dbc[2];           // +0xDBC
-    void* field_dc4;              // +0xDC4
-    void* field_dc8;              // +0xDC8
-    void* field_dcc;              // +0xDCC
+    void* panel_dc4;              // +0xDC4
+    void* panel_dc8;              // +0xDC8
+    void* panel_dcc;              // +0xDCC
     void* field_dd0[2];           // +0xDD0
-    void* field_dd8;              // +0xDD8
-    void* field_ddc;              // +0xDDC
-    void* field_de0;              // +0xDE0
-    void* field_de4;              // +0xDE4
-    void* field_de8;              // +0xDE8
-    void* field_dec;              // +0xDEC
-    void* field_df0;              // +0xDF0
-    void* field_df4;              // +0xDF4
-    void* field_df8;              // +0xDF8
-    void* field_dfc;              // +0xDFC
-    void* field_e00;              // +0xE00
-    void* field_e04;              // +0xE04
-    void* field_e08;              // +0xE08
-    void* field_e0c;              // +0xE0C
-    void* field_e10;              // +0xE10
-    void* field_e14;              // +0xE14
-    void* field_e18;              // +0xE18
-    void* field_e1c;              // +0xE1C
-    void* field_e20;              // +0xE20
-    void* field_e24;              // +0xE24
-    void* field_e28;              // +0xE28
-    void* field_e2c;              // +0xE2C
-    void* field_e30;              // +0xE30
-    void* field_e34;              // +0xE34
-    void* field_e38;              // +0xE38
-    void* field_e3c;              // +0xE3C
-    void* field_e40;              // +0xE40
-    void* field_e44;              // +0xE44
-    void* field_e48;              // +0xE48
-    void* field_e4c;              // +0xE4C
-    void* field_e50;              // +0xE50
-    void* field_e54;              // +0xE54
-    void* field_e58;              // +0xE58
-    void* field_e5c;              // +0xE5C
-    void* field_e60;              // +0xE60
-    void* field_e64;              // +0xE64
-    void* field_e68;              // +0xE68
-    void* field_e6c;              // +0xE6C
-    void* field_e70;              // +0xE70
-    void* field_e74;              // +0xE74
-    void* field_e78;              // +0xE78
-    void* field_e7c;              // +0xE7C
-    void* field_e80;              // +0xE80
-    void* field_e84;              // +0xE84
-    void* field_e88;              // +0xE88
-    void* field_e8c;              // +0xE8C
-    void* field_e90;              // +0xE90
-    void* field_e94;              // +0xE94
-    void* field_e98;              // +0xE98
-    void* field_e9c;              // +0xE9C
-    void* field_ea0;              // +0xEA0
-    void* field_ea4;              // +0xEA4
-    void* field_ea8;              // +0xEA8
-    void* field_eac;              // +0xEAC
-    void* field_eb0;              // +0xEB0
-    RGE_Game_World* field_eb4;      // +0xEB4
+    void* panel_dd8;              // +0xDD8
+    void* drop_down_panel_ddc;              // +0xDDC
+    void* panel_de0;              // +0xDE0
+    void* drop_down_panel_de4;              // +0xDE4
+    void* panel_de8;              // +0xDE8
+    void* panel_dec;              // +0xDEC
+    void* button_df0;              // +0xDF0
+    void* button_df4;              // +0xDF4
+    void* button_df8;              // +0xDF8
+    void* button_dfc;              // +0xDFC
+    void* button_e00;              // +0xE00
+    void* button_e04;              // +0xE04
+    void* button_e08;              // +0xE08
+    void* button_e0c;              // +0xE0C
+    void* button_e10;              // +0xE10
+    void* button_e14;              // +0xE14
+    void* panel_e18;              // +0xE18
+    void* drop_down_panel_e1c;              // +0xE1C
+    void* panel_e20;              // +0xE20
+    void* drop_down_panel_e24;              // +0xE24
+    void* panel_e28;              // +0xE28
+    void* panel_e2c;              // +0xE2C
+    void* panel_e30;              // +0xE30
+    void* panel_e34;              // +0xE34
+    void* panel_e38;              // +0xE38
+    void* drop_down_panel_e3c;              // +0xE3C
+    void* panel_e40;              // +0xE40
+    void* drop_down_panel_e44;              // +0xE44
+    void* panel_e48;              // +0xE48
+    void* drop_down_panel_e4c;              // +0xE4C
+    void* panel_e50;              // +0xE50
+    void* drop_down_panel_e54;              // +0xE54
+    void* panel_e58;              // +0xE58
+    void* drop_down_panel_e5c;              // +0xE5C
+    void* panel_e60;              // +0xE60
+    void* drop_down_panel_e64;              // +0xE64
+    void* drop_down_panel_e68;              // +0xE68
+    void* panel_e6c;              // +0xE6C
+    void* panel_e70;              // +0xE70
+    void* panel_e74;              // +0xE74
+    void* panel_e78;              // +0xE78
+    void* panel_e7c;              // +0xE7C
+    void* panel_e80;              // +0xE80
+    void* panel_e84;              // +0xE84
+    void* drop_down_panel_e88;              // +0xE88
+    void* panel_e8c;              // +0xE8C
+    void* drop_down_panel_e90;              // +0xE90
+    void* panel_e94;              // +0xE94
+    void* drop_down_panel_e98;              // +0xE98
+    void* panel_e9c;              // +0xE9C
+    void* drop_down_panel_ea0;              // +0xEA0
+    void* panel_ea4;              // +0xEA4
+    void* drop_down_panel_ea8;              // +0xEA8
+    void* panel_eac;              // +0xEAC
+    void* drop_down_panel_eb0;              // +0xEB0
+    RGE_Game_World* world_eb4;      // +0xEB4
 };
 
 // 0x507F10 — switch the editor tab: pass 0 hides the controls of the current
@@ -1757,28 +1757,28 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
 {
     char buf[260];
     field_7e4 = 0;
-    field_8d8 = 0;
-    field_8dc = 0;
-    field_8e0 = 2;
-    field_8e4 = 0;
-    field_ad8 = 0;
-    field_8f0 = 1;
-    field_89c = 0;
+    tab_8d8 = 0;
+    gen_mode_8dc = 0;
+    mode_8e0 = 2;
+    brush_size_8e4 = 0;
+    rec_table_ad8 = 0;
+    rec_filter_8f0 = 1;
+    unit_recs_89c = 0;
     field_8f4 = 1;
-    field_8f8 = 1;
-    field_8e8 = 1;
+    player_sel_8f8 = 1;
+    list_mode_8e8 = 1;
     field_8fc = 0;
-    field_7ec = 0;
-    field_7f0 = 0;
-    field_80c = 0;
-    field_814 = 0;
-    field_81c = -1;
-    field_820 = -1;
-    field_824 = -1;
-    field_828 = -1;
-    field_82c = -1;
-    field_830 = -1;
-    field_834 = 0;
+    pick_unit1_7ec = 0;
+    pick_unit2_7f0 = 0;
+    trig_source_80c = 0;
+    trig_target_814 = 0;
+    pick_area_81c = -1;
+    pick_area_820 = -1;
+    pick_area_824 = -1;
+    pick_area_828 = -1;
+    pick_x_82c = -1;
+    pick_y_830 = -1;
+    pick_count_834 = 0;
     field_8b4 = 0xff00;
     field_8b8 = 0x2e8837;
     field_8bc = 0xffff;
@@ -1788,14 +1788,14 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     field_8cc = 0xffff;
     field_8d0 = 0xffff;
     field_808 = 0;
-    field_900 = 0;
-    field_901 = 0;
+    unsaved_900 = 0;
+    mark_unsaved_901 = 0;
     field_b24 = 0;
     Zero_50DCA0();
-    field_eb8 = 200;
+    redraw_interval_908_eb8 = 200;
     field_ebc = timeGetTime();
-    field_ec0 = 1000;
-    field_ec4 = timeGetTime();
+    redraw_interval_90c_ec0 = 1000;
+    last_redraw_90c_ec4 = timeGetTime();
     field_ecc = 0;
     field_ed0 = 0;
     field_ec8 = 0;
@@ -1808,7 +1808,7 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     }
     ((Sprintf_505C60)sub_5FCE14)(buf, "default%d.scn", G505C60->M_409A10());
     if (name && !strcmp(name, buf))
-        field_900 = 1;
+        unsaved_900 = 1;
     int dd = G505C60->field_6c;
     if (!M_4B9B60(dd, "scr5", 0xc387, 1))
     {
@@ -1816,55 +1816,55 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
         return;
     }
     SetupShadowArea_4A2D50(0);
-    field_908 = new T505C60Map();
-    if (!field_908 || field_908->field_dc)
+    panel_908 = new T505C60Map();
+    if (!panel_908 || panel_908->error_dc)
     {
         field_dc = 1;
         return;
     }
-    if (!field_908->M_5D2410(field_20, this, 0, 0, 0, 0, 0xa1, 0, "bordline"))
+    if (!panel_908->M_5D2410(field_20, this, 0, 0, 0, 0, 0xa1, 0, "bordline"))
     {
         field_dc = 1;
         return;
     }
-    field_908->M_4A1E50(1, 0);
-    field_90c = new T505C60Mini();
-    if (!field_90c || field_90c->field_dc)
+    panel_908->M_4A1E50(1, 0);
+    panel_90c = new T505C60Mini();
+    if (!panel_90c || panel_90c->error_dc)
     {
         field_dc = 1;
         return;
     }
     int pal = G505C60->field_10a0;
-    if (!field_90c->M_443B00(field_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
+    if (!panel_90c->M_443B00(field_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
     {
         field_dc = 1;
         return;
     }
-    field_90c->LoadMask_443B50("map640.bmp", 0xc4e1);
-    field_90c->SetMap(field_908);
-    field_908->SetMini(field_90c);
-    field_908->SetE8_4A21B0(-1, -1);
+    panel_90c->LoadMask_443B50("map640.bmp", 0xc4e1);
+    panel_90c->SetMap(panel_908);
+    panel_908->SetMini(panel_90c);
+    panel_908->SetE8_4A21B0(-1, -1);
     T505C60Fonts* f = G505C60->Font_41F6A0(0xb);
-    field_910 = new T505C60Help(f->a, f->b, f->c);
-    if (!field_910 || field_910->field_dc)
+    help_text_910 = new T505C60Help(f->a, f->b, f->c);
+    if (!help_text_910 || help_text_910->error_dc)
     {
         field_dc = 1;
         return;
     }
-    if (!field_910->Setup_04(field_20, field_908, 0, 0, 0, 0, 0))
+    if (!help_text_910->Setup_04(field_20, panel_908, 0, 0, 0, 0, 0))
     {
         field_dc = 1;
         return;
     }
-    field_910->M_4B6C30(2, 1, 1);
-    field_910->Show_14(1);
-    field_914 = new T505C60Panel();
-    if (!field_914 || field_914->field_dc)
+    help_text_910->M_4B6C30(2, 1, 1);
+    help_text_910->Show_14(1);
+    ctl_parent_914 = new T505C60Panel();
+    if (!ctl_parent_914 || ctl_parent_914->error_dc)
     {
         field_dc = 1;
         return;
     }
-    if (!field_914->Setup_04(field_20, this, 0, 0, 0, 0, 0))
+    if (!ctl_parent_914->Setup_04(field_20, this, 0, 0, 0, 0, 0))
     {
         field_dc = 1;
         return;
@@ -1872,21 +1872,21 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     Setup_50E2C0();
     if (name && *name)
     {
-        ((T505C60Scn*)field_eb4->obj_6c)->M_4CE380(name);
+        ((T505C60Scn*)world_eb4->obj_6c)->M_4CE380(name);
         int i;
         for (i = 0; i < 8; i++)
-            if (!((T505C60Scn*)field_eb4->obj_6c)->M_4CEDC0(i))
+            if (!((T505C60Scn*)world_eb4->obj_6c)->M_4CEDC0(i))
                 break;
-        field_a2c->SelectByValue_4B2810(i - 1);
+        drop_down_panel_a2c->SelectByValue_4B2810(i - 1);
     }
     else
     {
         M_509F50(0, 1);
         M_509F50(1, 1);
-        field_a2c->SelectByValue_4B2810(1);
+        drop_down_panel_a2c->SelectByValue_4B2810(1);
     }
     M_513790();
-    SetCurrChild_4A1DD0(field_914);
+    SetCurrChild_4A1DD0(ctl_parent_914);
     Layout_511830();
     M_506210();
     M_509060(1, 0);
@@ -1898,8 +1898,8 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     M_50A190(1, 0);
     M_507F10(1);
     M_50A060(-1);
-    field_eb4->map_34->SetByte_47C1F0(1);
-    field_eb4->map_34->SetByte_47C200(0);
+    world_eb4->map_34->SetByte_47C1F0(1);
+    world_eb4->map_34->SetByte_47C200(0);
 }
 #endif
 
@@ -2247,292 +2247,292 @@ C_scr_sed_507160::~C_scr_sed_507160()
     g_panel_system_66ea48.DestroyPanel_49F960("NewSaveDialog");
     g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Menu Dialog");
-    Destroy_4A2120(&field_960);
+    Destroy_4A2120(&panel_960);
     for (i = 0; i < 3; i++)
     {
         Destroy_4A2120(&field_948[i]);
-        Destroy_4A2120(&(&field_954)[i]);
+        Destroy_4A2120(&(&panel_954)[i]);
     }
-    Destroy_4A2120(&field_964);
-    Destroy_4A2120(&field_968);
-    Destroy_4A2120(&field_96c);
-    Destroy_4A2120(&field_970);
-    Destroy_4A2120(&field_978);
-    Destroy_4A2120(&field_974);
-    Destroy_4A2120(&field_990);
-    Destroy_4A2120(&field_97c);
-    Destroy_4A2120(&field_980);
-    Destroy_4A2120(&field_984);
-    Destroy_4A2120(&field_988);
-    Destroy_4A2120(&field_98c);
-    Destroy_4A2120(&field_a1c);
-    Destroy_4A2120(&field_a20);
-    Destroy_4A2120(&field_994);
+    Destroy_4A2120(&panel_964);
+    Destroy_4A2120(&drop_down_panel_968);
+    Destroy_4A2120(&panel_96c);
+    Destroy_4A2120(&drop_down_panel_970);
+    Destroy_4A2120(&drop_down_panel_978);
+    Destroy_4A2120(&panel_974);
+    Destroy_4A2120(&panel_990);
+    Destroy_4A2120(&panel_97c);
+    Destroy_4A2120(&panel_980);
+    Destroy_4A2120(&panel_984);
+    Destroy_4A2120(&panel_988);
+    Destroy_4A2120(&button_98c);
+    Destroy_4A2120(&panel_a1c);
+    Destroy_4A2120(&drop_down_panel_a20);
+    Destroy_4A2120(&panel_994);
     for (i = 0; i < 5; i++)
     {
         Destroy_4A2120(&field_998[i]);
-        Destroy_4A2120(&(&field_9ac)[i]);
+        Destroy_4A2120(&(&panel_9ac)[i]);
     }
-    Destroy_4A2120(&field_9c0);
+    Destroy_4A2120(&panel_9c0);
     for (i = 0; i < 5; i++)
     {
         Destroy_4A2120(&field_9c4[i]);
-        Destroy_4A2120(&(&field_9d8)[i]);
+        Destroy_4A2120(&(&panel_9d8)[i]);
     }
-    Destroy_4A2120(&field_9ec);
-    Destroy_4A2120(&field_9f0);
-    Destroy_4A2120(&field_9f4);
-    Destroy_4A2120(&field_9f8);
-    Destroy_4A2120(&field_9fc);
-    Destroy_4A2120(&field_a00);
-    Destroy_4A2120(&field_a04);
-    Destroy_4A2120(&field_a08);
-    Destroy_4A2120(&field_a0c);
-    Destroy_4A2120(&field_a10);
-    Destroy_4A2120(&field_a14);
-    Destroy_4A2120(&field_a18);
-    Destroy_4A2120(&field_a30);
-    Destroy_4A2120(&field_a24);
-    Destroy_4A2120(&field_a80);
-    Destroy_4A2120(&field_a90);
-    Destroy_4A2120(&field_a9c);
-    Destroy_4A2120(&field_aa0);
-    Destroy_4A2120(&field_a28);
-    Destroy_4A2120(&field_a2c);
+    Destroy_4A2120(&panel_9ec);
+    Destroy_4A2120(&list_9f0);
+    Destroy_4A2120(&list_scroll_9f4);
+    Destroy_4A2120(&button_9f8);
+    Destroy_4A2120(&button_9fc);
+    Destroy_4A2120(&button_a00);
+    Destroy_4A2120(&button_a04);
+    Destroy_4A2120(&button_a08);
+    Destroy_4A2120(&text_a0c);
+    Destroy_4A2120(&button_a10);
+    Destroy_4A2120(&drop_down_panel_a14);
+    Destroy_4A2120(&panel_a18);
+    Destroy_4A2120(&drop_down_panel_a30);
+    Destroy_4A2120(&panel_a24);
+    Destroy_4A2120(&panel_a80);
+    Destroy_4A2120(&panel_a90);
+    Destroy_4A2120(&drop_down_panel_a9c);
+    Destroy_4A2120(&panel_aa0);
+    Destroy_4A2120(&drop_down_panel_a28);
+    Destroy_4A2120(&drop_down_panel_a2c);
     for (i = 0; i < 4; i++)
     {
-        Destroy_4A2120(&field_a38[i]);
-        Destroy_4A2120(&field_a54[i]);
+        Destroy_4A2120(&label_a38[i]);
+        Destroy_4A2120(&edit_a54[i]);
     }
-    Destroy_4A2120(&field_a74);
-    Destroy_4A2120(&field_a70);
+    Destroy_4A2120(&panel_a74);
+    Destroy_4A2120(&panel_a70);
     for (i = 0; i < 2; i++)
     {
-        Destroy_4A2120(&field_a78[i]);
-        Destroy_4A2120(&field_a84[i]);
+        Destroy_4A2120(&label_a78[i]);
+        Destroy_4A2120(&drop_down_panel_a84[i]);
     }
-    Destroy_4A2120(&field_a8c);
-    Destroy_4A2120(&field_a98);
-    Destroy_4A2120(&field_a94);
-    Destroy_4A2120(&field_aa4);
+    Destroy_4A2120(&drop_down_panel_a8c);
+    Destroy_4A2120(&panel_a98);
+    Destroy_4A2120(&panel_a94);
+    Destroy_4A2120(&drop_down_panel_aa4);
     for (i = 0; i < 5; i++)
     {
         Destroy_4A2120(&field_aa8[i]);
-        Destroy_4A2120(&(&field_abc)[i]);
+        Destroy_4A2120(&(&panel_abc)[i]);
     }
-    Destroy_4A2120(&field_ad0);
-    Destroy_4A2120(&field_ad4);
-    Destroy_4A2120(&field_ae0);
-    Destroy_4A2120(&field_aec);
-    Destroy_4A2120(&field_adc);
-    Destroy_4A2120(&field_ae4);
-    Destroy_4A2120(&field_ae8);
+    Destroy_4A2120(&list_ad0);
+    Destroy_4A2120(&panel_ad4);
+    Destroy_4A2120(&list_ae0);
+    Destroy_4A2120(&panel_aec);
+    Destroy_4A2120(&panel_adc);
+    Destroy_4A2120(&panel_ae4);
+    Destroy_4A2120(&panel_ae8);
     for (i = 0; i < 9; i++)
-        Destroy_4A2120(&field_af0[i]);
+        Destroy_4A2120(&button_af0[i]);
     for (i = 0; i < 4; i++)
         Destroy_4A2120(&field_b14[i]);
-    if (field_ad8)
+    if (rec_table_ad8)
     {
-        free_5F90B0(field_ad8);
-        field_ad8 = 0;
+        free_5F90B0(rec_table_ad8);
+        rec_table_ad8 = 0;
     }
-    if (field_b40)
+    if (unit_panel_b40)
     {
-        delete field_b40;
-        field_b40 = 0;
+        delete unit_panel_b40;
+        unit_panel_b40 = 0;
     }
-    if (field_b28)
+    if (unit_btn_shape_b28)
     {
-        delete field_b28;
-        field_b28 = 0;
+        delete unit_btn_shape_b28;
+        unit_btn_shape_b28 = 0;
     }
     for (i = 1; i < 5; i++)
     {
-        if (field_b2c[i])
+        if (bld_icons_b2c[i])
         {
-            delete field_b2c[i];
-            field_b2c[i] = 0;
+            delete bld_icons_b2c[i];
+            bld_icons_b2c[i] = 0;
         }
     }
     for (i = 0; i < 3; i++)
-        Destroy_4A2120(&(&field_b48)[i]);
+        Destroy_4A2120(&(&button_b48)[i]);
     for (i = 0; i < 2; i++)
     {
         Destroy_4A2120(&field_b54[i]);
-        Destroy_4A2120(&(&field_b68)[i]);
+        Destroy_4A2120(&(&panel_b68)[i]);
     }
-    Destroy_4A2120(&field_b60);
-    Destroy_4A2120(&field_b64);
-    Destroy_4A2120(&field_b5c);
-    Destroy_4A2120(&field_b70);
-    Destroy_4A2120(&field_b74);
-    Destroy_4A2120(&field_b78);
-    Destroy_4A2120(&field_b7c);
-    Destroy_4A2120(&field_b80);
-    Destroy_4A2120(&field_b84);
+    Destroy_4A2120(&panel_b60);
+    Destroy_4A2120(&panel_b64);
+    Destroy_4A2120(&panel_b5c);
+    Destroy_4A2120(&panel_b70);
+    Destroy_4A2120(&panel_b74);
+    Destroy_4A2120(&panel_b78);
+    Destroy_4A2120(&panel_b7c);
+    Destroy_4A2120(&panel_b80);
+    Destroy_4A2120(&panel_b84);
     for (i = 0; i < 5; i++)
     {
-        Destroy_4A2120(&(&field_b88)[i]);
+        Destroy_4A2120(&(&panel_b88)[i]);
         Destroy_4A2120(&field_b9c[i]);
     }
-    Destroy_4A2120(&field_bb0);
-    Destroy_4A2120(&field_bb4);
-    Destroy_4A2120(&field_bb8);
-    Destroy_4A2120(&field_bbc);
+    Destroy_4A2120(&panel_bb0);
+    Destroy_4A2120(&drop_down_panel_bb4);
+    Destroy_4A2120(&panel_bb8);
+    Destroy_4A2120(&drop_down_panel_bbc);
     for (i = 0; i < 5; i++)
     {
         Destroy_4A2120(&field_bc4[i]);
-        Destroy_4A2120(&field_bd8[i]);
+        Destroy_4A2120(&labels_bd8[i]);
     }
-    Destroy_4A2120(&field_bc0);
-    Destroy_4A2120(&field_bf0);
-    Destroy_4A2120(&field_bec);
+    Destroy_4A2120(&panel_bc0);
+    Destroy_4A2120(&panel_bf0);
+    Destroy_4A2120(&panel_bec);
     for (i = 0; i < 4; i++)
     {
-        Destroy_4A2120(&field_bf8[i]);
-        Destroy_4A2120(&field_c08[i]);
+        Destroy_4A2120(&labels_bf8[i]);
+        Destroy_4A2120(&drop_downs_c08[i]);
     }
-    Destroy_4A2120(&field_c18);
-    Destroy_4A2120(&field_c1c);
-    Destroy_4A2120(&field_c20);
-    Destroy_4A2120(&field_c44);
+    Destroy_4A2120(&panel_c18);
+    Destroy_4A2120(&button_c1c);
+    Destroy_4A2120(&drop_down_panel_c20);
+    Destroy_4A2120(&panel_c44);
     for (i = 0; i < 3; i++)
     {
         Destroy_4A2120(&field_c2c[i]);
-        Destroy_4A2120(&field_c38[i]);
+        Destroy_4A2120(&labels_c38[i]);
     }
-    Destroy_4A2120(&field_c24);
-    Destroy_4A2120(&field_c28);
-    Destroy_4A2120(&field_c48);
-    Destroy_4A2120(&field_c4c);
-    Destroy_4A2120(&field_c50);
-    Destroy_4A2120(&field_c54);
-    Destroy_4A2120(&field_c58);
-    Destroy_4A2120(&field_c5c);
-    Destroy_4A2120(&field_c60);
-    Destroy_4A2120(&field_c64);
-    Destroy_4A2120(&field_c68);
-    Destroy_4A2120(&field_c6c);
-    Destroy_4A2120(&field_c70);
-    Destroy_4A2120(&field_c74);
+    Destroy_4A2120(&panel_c24);
+    Destroy_4A2120(&drop_down_panel_c28);
+    Destroy_4A2120(&panel_c48);
+    Destroy_4A2120(&panel_c4c);
+    Destroy_4A2120(&panel_c50);
+    Destroy_4A2120(&panel_c54);
+    Destroy_4A2120(&list_c58);
+    Destroy_4A2120(&panel_c5c);
+    Destroy_4A2120(&button_c60);
+    Destroy_4A2120(&button_c64);
+    Destroy_4A2120(&button_c68);
+    Destroy_4A2120(&button_c6c);
+    Destroy_4A2120(&button_c70);
+    Destroy_4A2120(&button_c74);
     for (i = 0; i < 8; i++)
     {
-        Destroy_4A2120(&field_c98[i]);
-        Destroy_4A2120(&field_ccc[i][0]);
-        Destroy_4A2120(&field_ccc[i][1]);
-        Destroy_4A2120(&field_ccc[i][2]);
-        Destroy_4A2120(&field_d2c[i]);
+        Destroy_4A2120(&texts_c98[i]);
+        Destroy_4A2120(&toggle_rows_ccc[i][0]);
+        Destroy_4A2120(&toggle_rows_ccc[i][1]);
+        Destroy_4A2120(&toggle_rows_ccc[i][2]);
+        Destroy_4A2120(&check_buttons_d2c[i]);
     }
-    Destroy_4A2120(&field_cb8);
-    Destroy_4A2120(&field_cbc);
-    Destroy_4A2120(&field_cc0);
-    Destroy_4A2120(&field_cc4);
-    Destroy_4A2120(&field_cc8);
-    Destroy_4A2120(&field_d4c);
-    Destroy_4A2120(&field_d50);
-    Destroy_4A2120(&field_d54);
-    Destroy_4A2120(&field_d58);
-    Destroy_4A2120(&field_d5c);
-    Destroy_4A2120(&field_d60);
-    Destroy_4A2120(&field_d64);
-    Destroy_4A2120(&field_d68);
-    Destroy_4A2120(&field_d6c);
-    Destroy_4A2120(&field_d70);
-    Destroy_4A2120(&field_d74);
-    Destroy_4A2120(&field_d78);
-    Destroy_4A2120(&field_d7c);
-    Destroy_4A2120(&field_d80);
-    Destroy_4A2120(&field_d84);
-    Destroy_4A2120(&field_d88);
-    Destroy_4A2120(&field_d8c);
-    Destroy_4A2120(&field_d90);
-    Destroy_4A2120(&field_d94);
-    Destroy_4A2120(&field_d98);
-    Destroy_4A2120(&field_d9c);
-    Destroy_4A2120(&field_da0);
-    Destroy_4A2120(&field_da4);
-    Destroy_4A2120(&field_da8);
-    Destroy_4A2120(&field_dac);
+    Destroy_4A2120(&drop_down_panel_cb8);
+    Destroy_4A2120(&panel_cbc);
+    Destroy_4A2120(&panel_cc0);
+    Destroy_4A2120(&panel_cc4);
+    Destroy_4A2120(&panel_cc8);
+    Destroy_4A2120(&list_d4c);
+    Destroy_4A2120(&panel_d50);
+    Destroy_4A2120(&panel_d54);
+    Destroy_4A2120(&button_d58);
+    Destroy_4A2120(&button_d5c);
+    Destroy_4A2120(&button_d60);
+    Destroy_4A2120(&button_d64);
+    Destroy_4A2120(&button_d68);
+    Destroy_4A2120(&list_d6c);
+    Destroy_4A2120(&panel_d70);
+    Destroy_4A2120(&panel_d74);
+    Destroy_4A2120(&button_d78);
+    Destroy_4A2120(&button_d7c);
+    Destroy_4A2120(&button_d80);
+    Destroy_4A2120(&button_d84);
+    Destroy_4A2120(&button_d88);
+    Destroy_4A2120(&panel_d8c);
+    Destroy_4A2120(&drop_down_panel_d90);
+    Destroy_4A2120(&panel_d94);
+    Destroy_4A2120(&panel_d98);
+    Destroy_4A2120(&panel_d9c);
+    Destroy_4A2120(&panel_da0);
+    Destroy_4A2120(&panel_da4);
+    Destroy_4A2120(&panel_da8);
+    Destroy_4A2120(&panel_dac);
     Destroy_4A2120(&field_db0[0]);
     Destroy_4A2120(&field_db0[1]);
-    Destroy_4A2120(&field_db8);
+    Destroy_4A2120(&panel_db8);
     Destroy_4A2120(&field_dbc[0]);
     Destroy_4A2120(&field_dbc[1]);
-    Destroy_4A2120(&field_dc8);
-    Destroy_4A2120(&field_dc4);
-    Destroy_4A2120(&field_dcc);
+    Destroy_4A2120(&panel_dc8);
+    Destroy_4A2120(&panel_dc4);
+    Destroy_4A2120(&panel_dcc);
     Destroy_4A2120(&field_dd0[0]);
     Destroy_4A2120(&field_dd0[1]);
-    Destroy_4A2120(&field_dd8);
-    Destroy_4A2120(&field_ddc);
-    Destroy_4A2120(&field_de0);
-    Destroy_4A2120(&field_de4);
-    Destroy_4A2120(&field_de8);
-    Destroy_4A2120(&field_dec);
-    Destroy_4A2120(&field_df0);
-    Destroy_4A2120(&field_df4);
-    Destroy_4A2120(&field_df8);
-    Destroy_4A2120(&field_dfc);
-    Destroy_4A2120(&field_e00);
-    Destroy_4A2120(&field_e04);
-    Destroy_4A2120(&field_e08);
-    Destroy_4A2120(&field_e0c);
-    Destroy_4A2120(&field_e10);
-    Destroy_4A2120(&field_e14);
-    Destroy_4A2120(&field_e18);
-    Destroy_4A2120(&field_e1c);
-    Destroy_4A2120(&field_e20);
-    Destroy_4A2120(&field_e24);
-    Destroy_4A2120(&field_e48);
-    Destroy_4A2120(&field_e4c);
-    Destroy_4A2120(&field_e50);
-    Destroy_4A2120(&field_e54);
-    Destroy_4A2120(&field_e28);
-    Destroy_4A2120(&field_e2c);
-    Destroy_4A2120(&field_e30);
-    Destroy_4A2120(&field_e34);
-    Destroy_4A2120(&field_e38);
-    Destroy_4A2120(&field_e3c);
-    Destroy_4A2120(&field_e40);
-    Destroy_4A2120(&field_e44);
-    Destroy_4A2120(&field_e58);
-    Destroy_4A2120(&field_e5c);
-    Destroy_4A2120(&field_e60);
-    Destroy_4A2120(&field_e64);
-    Destroy_4A2120(&field_e68);
-    Destroy_4A2120(&field_e6c);
-    Destroy_4A2120(&field_e70);
-    Destroy_4A2120(&field_e74);
-    Destroy_4A2120(&field_e78);
-    Destroy_4A2120(&field_e7c);
-    Destroy_4A2120(&field_e80);
-    Destroy_4A2120(&field_e84);
-    Destroy_4A2120(&field_e88);
-    Destroy_4A2120(&field_e8c);
-    Destroy_4A2120(&field_e90);
-    Destroy_4A2120(&field_e94);
-    Destroy_4A2120(&field_e98);
-    Destroy_4A2120(&field_ea0);
-    Destroy_4A2120(&field_ea8);
-    Destroy_4A2120(&field_ea4);
-    Destroy_4A2120(&field_e9c);
-    Destroy_4A2120(&field_eac);
-    Destroy_4A2120(&field_eb0);
-    Destroy_4A2120(&field_940);
-    Destroy_4A2120(&field_944);
+    Destroy_4A2120(&panel_dd8);
+    Destroy_4A2120(&drop_down_panel_ddc);
+    Destroy_4A2120(&panel_de0);
+    Destroy_4A2120(&drop_down_panel_de4);
+    Destroy_4A2120(&panel_de8);
+    Destroy_4A2120(&panel_dec);
+    Destroy_4A2120(&button_df0);
+    Destroy_4A2120(&button_df4);
+    Destroy_4A2120(&button_df8);
+    Destroy_4A2120(&button_dfc);
+    Destroy_4A2120(&button_e00);
+    Destroy_4A2120(&button_e04);
+    Destroy_4A2120(&button_e08);
+    Destroy_4A2120(&button_e0c);
+    Destroy_4A2120(&button_e10);
+    Destroy_4A2120(&button_e14);
+    Destroy_4A2120(&panel_e18);
+    Destroy_4A2120(&drop_down_panel_e1c);
+    Destroy_4A2120(&panel_e20);
+    Destroy_4A2120(&drop_down_panel_e24);
+    Destroy_4A2120(&panel_e48);
+    Destroy_4A2120(&drop_down_panel_e4c);
+    Destroy_4A2120(&panel_e50);
+    Destroy_4A2120(&drop_down_panel_e54);
+    Destroy_4A2120(&panel_e28);
+    Destroy_4A2120(&panel_e2c);
+    Destroy_4A2120(&panel_e30);
+    Destroy_4A2120(&panel_e34);
+    Destroy_4A2120(&panel_e38);
+    Destroy_4A2120(&drop_down_panel_e3c);
+    Destroy_4A2120(&panel_e40);
+    Destroy_4A2120(&drop_down_panel_e44);
+    Destroy_4A2120(&panel_e58);
+    Destroy_4A2120(&drop_down_panel_e5c);
+    Destroy_4A2120(&panel_e60);
+    Destroy_4A2120(&drop_down_panel_e64);
+    Destroy_4A2120(&drop_down_panel_e68);
+    Destroy_4A2120(&panel_e6c);
+    Destroy_4A2120(&panel_e70);
+    Destroy_4A2120(&panel_e74);
+    Destroy_4A2120(&panel_e78);
+    Destroy_4A2120(&panel_e7c);
+    Destroy_4A2120(&panel_e80);
+    Destroy_4A2120(&panel_e84);
+    Destroy_4A2120(&drop_down_panel_e88);
+    Destroy_4A2120(&panel_e8c);
+    Destroy_4A2120(&drop_down_panel_e90);
+    Destroy_4A2120(&panel_e94);
+    Destroy_4A2120(&drop_down_panel_e98);
+    Destroy_4A2120(&drop_down_panel_ea0);
+    Destroy_4A2120(&drop_down_panel_ea8);
+    Destroy_4A2120(&panel_ea4);
+    Destroy_4A2120(&panel_e9c);
+    Destroy_4A2120(&panel_eac);
+    Destroy_4A2120(&drop_down_panel_eb0);
+    Destroy_4A2120(&button_940);
+    Destroy_4A2120(&button_944);
     for (i = 0; i < 10; i++)
-        Destroy_4A2120(&field_918[i]);
-    Destroy_4A2120(&field_914);
-    Destroy_4A2120(&field_910);
-    Destroy_4A2120(&field_908);
-    Destroy_4A2120(&field_90c);
+        Destroy_4A2120(&buttons_918[i]);
+    Destroy_4A2120(&ctl_parent_914);
+    Destroy_4A2120(&help_text_910);
+    Destroy_4A2120(&panel_908);
+    Destroy_4A2120(&panel_90c);
     if (field_904)
     {
         delete field_904;
         field_904 = 0;
     }
-    if (field_eb4)
-        field_eb4->Shutdown_0cc();
+    if (world_eb4)
+        world_eb4->Shutdown_0cc();
 }
 #endif
 

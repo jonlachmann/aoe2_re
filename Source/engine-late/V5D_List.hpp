@@ -6,7 +6,7 @@ class V5D_List {
 public:
     char pad_00[0x58];
     V5D_Node** f58;               // +0x58
-    V5D_Node** f5c;               // +0x5c
+    V5D_Node** layers;               // +0x5c
     V5D_Node** f60;               // +0x60
     char pad_64[4];
     int f68;                      // +0x68

@@ -101,14 +101,14 @@ public:
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
     struct Spot { int a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
-    int field_150;                // +0x150
-    int field_154;                // +0x154
-    int field_158;                // +0x158
-    int field_15c;                // +0x15C
-    int field_160[6];             // +0x160
+    int pic_150;                // +0x150
+    int pic_154;                // +0x154
+    int pic_158;                // +0x158
+    int node_15c;                // +0x15C
+    int h_160[6];             // +0x160
     int field_178;                // +0x178
-    int field_17c;                // +0x17C
-    int field_180;                // +0x180
+    int lineh_17c;                // +0x17C
+    int font_180;                // +0x180
     int width_184;                // +0x184 text width
     class TTextPanel* txt_188;     // +0x188 text panel
     int style_18c;                // +0x18C border style 1..7

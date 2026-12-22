@@ -41,63 +41,63 @@ public:
     char pad_04[0x80 - 4];
     int field_80;                 // +0x80
     char pad_84[0xdc - 0x84];
-    int field_dc;                 // +0xDC setup failed
+    int error_dc;                 // +0xDC setup failed
     char pad_e0[0xf8 - 0xe0];
 };
 class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
 public:
     C_tpnl_tim_5AC2E0(int a1, int a2);
     virtual void vslot_00();
-    int field_f8;                 // +0xF8 font
-    int field_fc;                 // +0xFC color
-    int field_100;                // +0x100
-    int field_104;                // +0x104
-    int field_108;                // +0x108
-    int field_10c;                // +0x10C
-    int field_110;                // +0x110
+    int font_f8;                 // +0xF8 font
+    int color_fc;                 // +0xFC color
+    int shade_100;                // +0x100
+    int display_mode_104;                // +0x104
+    int shown_mode_108;                // +0x108
+    int icon_state_10c;                // +0x10C
+    int shown_icon_110;                // +0x110
     int field_114;                // +0x114
-    int field_118;                // +0x118
-    int field_11c;                // +0x11C
-    int field_120;                // +0x120
-    int field_124;                // +0x124
-    int field_128;                // +0x128
+    int clock_118;                // +0x118
+    int player_11c;                // +0x11C
+    int start_time_120;                // +0x120
+    int cur_value_124;                // +0x124
+    int shown_value_128;                // +0x128
     char pad_12c[4];
-    int field_130;                // +0x130
-    int field_134;                // +0x134
-    int field_138;                // +0x138
+    int shown_draw_130;                // +0x130
+    int old_draw_134;                // +0x134
+    int draw_area_138;                // +0x138
     char pad_13c[0x15c - 0x13c];
     TRect rect_15c;         // +0x15C
-    int field_16c;                // +0x16C
-    int field_170;                // +0x170
-    int field_174;                // +0x174
+    int cached_16c;                // +0x16C
+    int edge_x_170;                // +0x170
+    int edge_y_174;                // +0x174
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5AC2E0)
 C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(int a1, int a2)
 {
     field_80 = 0;
-    field_f8 = *(int*)g_game_6645c4->Font_41F6A0(0xb);
-    field_fc = 0xffffff;
-    field_100 = 0;
-    field_104 = 0;
-    field_10c = 0;
-    field_108 = 0;
-    field_110 = 0;
+    font_f8 = *(int*)g_game_6645c4->Font_41F6A0(0xb);
+    color_fc = 0xffffff;
+    shade_100 = 0;
+    display_mode_104 = 0;
+    icon_state_10c = 0;
+    shown_mode_108 = 0;
+    shown_icon_110 = 0;
     memset(&rect_15c, 0, sizeof(rect_15c));
-    field_130 = -1;
-    field_170 = -1;
-    field_174 = -1;
+    shown_draw_130 = -1;
+    edge_x_170 = -1;
+    edge_y_174 = -1;
     field_114 = 0;
-    field_118 = 0;
-    field_11c = 0;
-    field_120 = 0;
-    field_124 = 0;
-    field_128 = 0;
-    field_138 = 0;
-    field_16c = 0;
-    field_134 = 0;
+    clock_118 = 0;
+    player_11c = 0;
+    start_time_120 = 0;
+    cur_value_124 = 0;
+    shown_value_128 = 0;
+    draw_area_138 = 0;
+    cached_16c = 0;
+    old_draw_134 = 0;
     if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0))
-        field_dc = 1;
+        error_dc = 1;
 }
 #pragma function(memset)
 #endif
@@ -123,21 +123,21 @@ public:
     ~C_tpnl_tim_5AC410();
     virtual void vslot_00();
     char pad_f8[0x134 - 0xf8];
-    int field_134;                // +0x134
-    TDrawArea* field_138;         // +0x138
+    int old_draw_134;                // +0x134
+    TDrawArea* draw_area_138;         // +0x138
 };
 MATCH_FUNC(0x5AC410)
 C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
 {
-    if (field_134) {
-        g_iat_DeleteObject_61C098((void*)field_134);
-        field_134 = 0;
+    if (old_draw_134) {
+        g_iat_DeleteObject_61C098((void*)old_draw_134);
+        old_draw_134 = 0;
     }
-    TDrawArea* d = field_138;
+    TDrawArea* d = draw_area_138;
     if (d) {
         d->Destroy_45FA20();
         free_5F90B0(d);
-        field_138 = 0;
+        draw_area_138 = 0;
     }
 }
 #endif

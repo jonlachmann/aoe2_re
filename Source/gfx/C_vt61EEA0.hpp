@@ -31,8 +31,8 @@ public:
     TButtonPanel* hotkey_8a0[2];     // +0x8A0
     void* text_8a8;               // +0x8A8
     TButtonPanel* check_8ac;         // +0x8AC
-    void* field_8b0[4];           // +0x8B0
-    void* field_8c0[3];           // +0x8C0
+    void* a_8b0[4];           // +0x8B0
+    void* a_8c0[3];           // +0x8C0
     TButtonPanel* ok_8cc;            // +0x8CC
     TButtonPanel* cancel_8d0;        // +0x8D0
     TButtonPanel* help_8d4;          // +0x8D4

@@ -15,7 +15,7 @@
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
 class T4B81C0Bitmap {
 public:
-    int field_00;
+    int buffer_00;
     char pad_04[0x24 - 0x04];
     T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
     ~T4B81C0Bitmap();
@@ -480,7 +480,7 @@ int TPicturePanel::LoadPicture_4B81C0()
     picture_210 = (C_cluster_4A9AE0*)bmp;
     if (bmp == 0)
         return 0;
-    if (bmp->field_00 != 0)
+    if (bmp->buffer_00 != 0)
     {
         field_20c = 0;
         ownsPicture_208 = 1;

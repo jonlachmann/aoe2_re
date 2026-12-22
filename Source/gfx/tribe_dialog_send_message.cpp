@@ -45,23 +45,23 @@ public:
     TButtonPanel* to_884[4];         // +0x884 recipient radio buttons
     void* field_894;              // +0x894
     TButtonPanel* toggle_898;        // +0x898
-    int field_89c;                // +0x89C
+    int no_icons_89c;                // +0x89C
     int field_8a0;
     TPanel* edit_8a4;         // +0x8A4
     void* label_8a8;              // +0x8A8
     TListPanel* chat_8ac;          // +0x8AC
     TButtonPanel* send_8b0;          // +0x8B0
     TButtonPanel* cancel_8b4;        // +0x8B4
-    void* field_8b8;              // +0x8B8
+    void* busy_8b8;              // +0x8B8
     void* label_8bc;              // +0x8BC
     TListPanel* taunts_8c0;        // +0x8C0
     void* field_8c4;              // +0x8C4
     TShape* shape_8c8;      // +0x8C8
     TShape* shape_8cc;      // +0x8CC
     int players_8d0[8];           // +0x8D0
-    int field_8f0;                // +0x8F0
-    int field_8f4;                // +0x8F4
-    int field_8f8;                // +0x8F8
+    int row_y_8f0;                // +0x8F0
+    int chat_top_8f4;                // +0x8F4
+    int chat_h_8f8;                // +0x8F8
     C_vt61FD48_44D7E0(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
@@ -106,12 +106,12 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     label_8a8 = 0;
     send_8b0 = 0;
     cancel_8b4 = 0;
-    field_8b8 = 0;
+    busy_8b8 = 0;
     shape_8c8 = 0;
     label_8bc = 0;
     taunts_8c0 = 0;
     field_8c4 = 0;
-    field_89c = g_66bda4 & 0xff;
+    no_icons_89c = g_66bda4 & 0xff;
     shape_8cc = 0;
     RGE_Game_World* w = g_game_6645c4->world_41C;
     shape_8c8 = new TShape("dlg_plbn.shp", 0xc63a);
@@ -160,7 +160,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     to_884[2]->SetHelp_4A21B0(0x7853, -1);
     to_884[3]->SetHelp_4A21B0(0x7854, -1);
     y += 0x28;
-    field_8f0 = y;
+    row_y_8f0 = y;
     int row = 0;
     for (i = 0; i < count; i++) {
         int p = g_game_6645c4->Get_422210(i);
@@ -217,16 +217,16 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
         rows = 4 - n;
     else
         rows = 8 - n;
-    field_8f4 = y;
+    chat_top_8f4 = y;
     if (count <= 5)
-        field_8f8 = rows * 30 + 0x60;
+        chat_h_8f8 = rows * 30 + 0x60;
     else
-        field_8f8 = rows * 30 + 0x50;
-    if (!Text_4A4830(this, (void**)&chat_8ac, g_str_empty_662BE0, 0x26, y, 0x1f4, field_8f8, 10, 0, 0, 0))
+        chat_h_8f8 = rows * 30 + 0x50;
+    if (!Text_4A4830(this, (void**)&chat_8ac, g_str_empty_662BE0, 0x26, y, 0x1f4, chat_h_8f8, 10, 0, 0, 0))
         return;
     if (!Scroll_4A55F0(&field_894, chat_8ac, 0x14))
         return;
-    y += field_8f8 + 4;
+    y += chat_h_8f8 + 4;
     chat_8ac->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
                       colors_328[4], colors_328[5]);
     chat_8ac->Clear_4BD5E0();
@@ -337,14 +337,14 @@ public:
     char pad_894[0x89c - 0x894];
     unsigned char flag_89c;
     char pad_89d[0x8a4 - 0x89d];
-    void* f_8a4;
-    void* f_8a8;
-    void* f_8ac;
-    void* f_8b0;
-    void* f_8b4;
-    void* f_8b8;
-    void* f_8bc;
-    void* f_8c0;
+    void* edit_8a4;
+    void* label_8a8;
+    void* chat_8ac;
+    void* send_8b0;
+    void* cancel_8b4;
+    void* busy_8b8;
+    void* label_8bc;
+    void* taunts_8c0;
     void* f_8c4;
     S44E2F0Shape* shape_8c8;
     S44E2F0Shape* shape_8cc;
@@ -355,8 +355,8 @@ MATCH_FUNC(0x44E2F0)
 C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 {
     int i;
-    Destroy_4A2120(&f_8bc);
-    Destroy_4A2120(&f_8c0);
+    Destroy_4A2120(&label_8bc);
+    Destroy_4A2120(&taunts_8c0);
     Destroy_4A2120(&f_8c4);
     for (i = 0; i < 8; i++) {
         Destroy_4A2120(&col_804[i]);
@@ -368,11 +368,11 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
         if (opt_884[i])
             Destroy_4A2120(&opt_884[i]);
     }
-    Destroy_4A2120(&f_8a4);
-    Destroy_4A2120(&f_8a8);
-    Destroy_4A2120(&f_8b0);
-    Destroy_4A2120(&f_8b4);
-    Destroy_4A2120(&f_8b8);
+    Destroy_4A2120(&edit_8a4);
+    Destroy_4A2120(&label_8a8);
+    Destroy_4A2120(&send_8b0);
+    Destroy_4A2120(&cancel_8b4);
+    Destroy_4A2120(&busy_8b8);
     delete shape_8c8;
     delete shape_8cc;
     g_66BDA4 = flag_89c;

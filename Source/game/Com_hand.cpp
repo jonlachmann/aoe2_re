@@ -153,49 +153,49 @@ struct T426740Pkt { char type; int v; unsigned char a; unsigned char b; short pa
 class S426740 {
 public:
     char pad_00[0x1c];
-    int field_1c;
+    int isHost_1c;
     char pad_20[0x10c8 - 0x20];
-    unsigned int field_10c8;      // turn
+    unsigned int turn_10c8;      // turn
     char pad_10cc[0x10e0 - 0x10cc];
-    unsigned int field_10e0;
-    int field_10e4;
+    unsigned int me_10e0;
+    int multiplayer_10e4;
     int field_10e8;
     unsigned int field_10ec;
     char pad_10f0[0x12d0 - 0x10f0];
     unsigned long time_12d0;
     char pad_12d4[0x12d8 - 0x12d4];
-    unsigned short field_12d8;
+    unsigned short count_12d8;
     char pad_12da[0x1344 - 0x12da];
-    unsigned long field_1344[1];
+    unsigned long time_1344[1];
     char pad_1348[0x15f8 - 0x1348];
-    T426740Q* field_15f8;
-    T426740Q2* field_15fc;
+    T426740Q* turnTiming_15f8;
+    T426740Q2* syncCheck_15fc;
     char pad_1600[0x160c - 0x1600];
-    int field_160c;
+    int log_160c;
     char pad_1610[0x1e38 - 0x1610];
-    int field_1e38;
+    int programState_1e38;
     char pad_1e3c[0x1e70 - 0x1e3c];
-    unsigned char field_1e70;
+    unsigned char cmdTurnOffset_1e70;
     char pad_1e71[0x203c - 0x1e71];
-    unsigned int field_203c[1];
+    unsigned int playerTurn_203c[1];
     char pad_2040[0x206c - 0x2040];
-    T426740Com* field_206c;
+    T426740Com* closeDlg_206c;
     unsigned long field_2070;
     char pad_2074[0x20bc - 0x2074];
     int field_20bc;
     char pad_20c0[0x20f0 - 0x20c0];
     unsigned long field_20f0;
-    unsigned int field_20f4;
-    int field_20f8;
+    unsigned int turn_20f4;
+    int saveChecksum_20f8;
     char pad_20fc[0x26c8 - 0x20fc];
-    int field_26c8;
-    char field_26cc[0x46b8 - 0x26cc];
-    int field_46b8;
+    int validSave_26c8;
+    char text_26cc[0x46b8 - 0x26cc];
+    int voteCount_46b8;
     char pad_46bc[0x4700 - 0x46bc];
-    T426740Panel* field_4700;
+    T426740Panel* gameScreen_4700;
     char pad_4704[0x4760 - 0x4704];
     int field_4760;
-    int field_4764;
+    int close_dialog_guard_4764;
     unsigned int field_4768[20];
     unsigned int field_47b8;
     unsigned long field_47bc;
@@ -2288,12 +2288,12 @@ int S426740::StartTurn_426740(unsigned int arg)
 #ifndef MATCHED_NATIVE
     unsigned long now;
     int flag = 0;
-    if (field_206c)
-        field_206c->Tick_45C100();
-    field_4700 = (T426740Panel*)Scr426740();
-    if (field_10e4 == 0)
-        return field_1e38 == 4 ? 0 : -1;
-    if (field_10e0 > field_12d8)
+    if (closeDlg_206c)
+        closeDlg_206c->Tick_45C100();
+    gameScreen_4700 = (T426740Panel*)Scr426740();
+    if (multiplayer_10e4 == 0)
+        return programState_1e38 == 4 ? 0 : -1;
+    if (me_10e0 > count_12d8)
         return 0;
     now = timeGetTime();
     if (now - g_last_turn_log_time_665354 >= 5000) {
@@ -2306,25 +2306,25 @@ int S426740::StartTurn_426740(unsigned int arg)
         g_last_turn_log_time_665354 = now;
     }
     ReceivePump_427120();
-    field_1344[field_10e0] = now;
-    if (field_10c8 < 6) {
+    time_1344[me_10e0] = now;
+    if (turn_10c8 < 6) {
         field_2070 = 0;
-        field_46b8 = 0;
+        voteCount_46b8 = 0;
         field_4760 = 0;
     }
-    if (field_10c8 == 7 && field_4760 == 0) {
+    if (turn_10c8 == 7 && field_4760 == 0) {
         field_4760 = 1;
-        ((Log4Fn_426740)sub_4378C0)(field_160c, 6, 0x64e368, ++field_20f8);
+        ((Log4Fn_426740)sub_4378C0)(log_160c, 6, 0x64e368, ++saveChecksum_20f8);
     }
     M_433350();
     TimeoutNoRoute_431CE0();
-    int v = field_1e70 + field_10c8;
-    if (field_10e4 != 0 && field_1e38 != 3 && field_203c[field_10e0] != field_10c8) {
-        field_203c[field_10e0] = field_10c8;
+    int v = cmdTurnOffset_1e70 + turn_10c8;
+    if (multiplayer_10e4 != 0 && programState_1e38 != 3 && playerTurn_203c[me_10e0] != turn_10c8) {
+        playerTurn_203c[me_10e0] = turn_10c8;
         T426740Pkt pkt;
-        if (field_10c8 > 6) {
-            pkt.a = field_15f8->M_438880();
-            pkt.b = field_15f8->M_438C00();
+        if (turn_10c8 > 6) {
+            pkt.a = turnTiming_15f8->M_438880();
+            pkt.b = turnTiming_15f8->M_438C00();
             field_47c0 = 0;
             for (int i = 0; i < 20; i++)
                 field_47c0 = field_47c0 > field_4768[i] ? field_47c0 : field_4768[i];
@@ -2332,40 +2332,40 @@ int S426740::StartTurn_426740(unsigned int arg)
             field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
             field_47c0 = (field_47c0 + 5) / 10;
             pkt.a += (unsigned char)field_47c0;
-            if (field_20f4 == 0)
-                field_15f8->SetPlayerSpeed_438550(field_10e0, pkt.b, pkt.a);
+            if (turn_20f4 == 0)
+                turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
         }
         g_last_recv_time_772a80 = timeGetTime();
         pkt.type = 0x44;
         pkt.v = v;
         TxMessage_42BAF0(0, 0x44, &pkt, 12, 0);
     }
-    field_15fc->Tick_439F40(field_10c8);
+    syncCheck_15fc->Tick_439F40(turn_10c8);
     if (field_10e8 == 1 && arg >= field_10ec)
         return 0;
-    if (field_15f8->GetBufLeft_438680() && field_10c8 > 6)
-        return field_15f8->M_438730(field_10c8);
+    if (turnTiming_15f8->GetBufLeft_438680() && turn_10c8 > 6)
+        return turnTiming_15f8->M_438730(turn_10c8);
     if (field_47bc == 0)
         field_47bc = timeGetTime();
     unsigned long last = 0;
     if (!AllReachedTurn_42AAF0()) {
-        if (field_1e38 < 5)
+        if (programState_1e38 < 5)
             return 0;
-        field_15f8->M_438690();
+        turnTiming_15f8->M_438690();
         unsigned long now2 = timeGetTime();
-        for (unsigned int i = 1; i <= field_12d8; i++) {
-            if (IsHumanPlayer_42D610(i) && i != field_10e0) {
-                if (last <= field_1344[i])
-                    last = field_1344[i];
-                unsigned long d = now2 - field_1344[i];
-                if (d > 40000 && field_10c8 > 7)
+        for (unsigned int i = 1; i <= count_12d8; i++) {
+            if (IsHumanPlayer_42D610(i) && i != me_10e0) {
+                if (last <= time_1344[i])
+                    last = time_1344[i];
+                unsigned long d = now2 - time_1344[i];
+                if (d > 40000 && turn_10c8 > 7)
                     flag = 1;
-                if (field_10c8 <= 7 && d > 120000) {
-                    ((Log4Fn_426740)sub_4378C0)(g_debug_log_669558, 0x64e3c8, field_10c8, d);
-                    if (field_1c)
+                if (turn_10c8 <= 7 && d > 120000) {
+                    ((Log4Fn_426740)sub_4378C0)(g_debug_log_669558, 0x64e3c8, turn_10c8, d);
+                    if (isHost_1c)
                         Kick_42F940(i);
                 }
-                if (field_206c && field_206c->DropRecommended_45BEE0(i) && field_206c->IsHostOrCandidate_45C790())
+                if (closeDlg_206c && closeDlg_206c->DropRecommended_45BEE0(i) && closeDlg_206c->IsHostOrCandidate_45C790())
                     Kick_42F940(i);
             }
         }
@@ -2377,56 +2377,56 @@ int S426740::StartTurn_426740(unsigned int arg)
             PingIdlePlayers_427410(1);
             time_12d0 = timeGetTime();
         }
-        field_15f8->M_438820();
-        if (field_2070 && !field_206c && field_10c8 > 7
+        turnTiming_15f8->M_438820();
+        if (field_2070 && !closeDlg_206c && turn_10c8 > 7
             && (now2 - field_2070 > 60000 || flag) && !g_comm_quiet_75ff38) {
             int me = GetMe_42D470();
             if (!g_game_6645c4->array_1095[me] && g_game_6645c4->world_41C && !g_game_6645c4->world_41C->game_state_29) {
                 T426740Panel* w = (T426740Panel*)Scr426740();
-                if (w && !field_4764) {
-                    field_4764 = 1;
+                if (w && !close_dialog_guard_4764) {
+                    close_dialog_guard_4764 = 1;
                     g_game_6645c4->UnregisterPanels_5B1560(0);
                     g_panel_system_66ea48.SetCurrentPanel_49F770((const char*)0x64e3bc, 0);
-                    field_206c = new T426740Com(w, 1, 0, 0);
-                    field_4764 = 0;
+                    closeDlg_206c = new T426740Com(w, 1, 0, 0);
+                    close_dialog_guard_4764 = 0;
                 }
             }
         }
         return 0;
     }
     field_2070 = now;
-    if (field_206c) {
-        if (field_206c->M_45C4E0()) {
-            field_206c->Close_45C880();
+    if (closeDlg_206c) {
+        if (closeDlg_206c->M_45C4E0()) {
+            closeDlg_206c->Close_45C880();
             KillAnyMissingPlayers_4262E0();
         } else {
             char buf[260];
             int n;
-            if (field_206c->CanSave_45C6E0(buf, &n)) {
+            if (closeDlg_206c->CanSave_45C6E0(buf, &n)) {
                 if (n == 0)
-                    n = field_20f8 + field_10c8;
+                    n = saveChecksum_20f8 + turn_10c8;
                 M_431F50(buf, n);
             } else
                 return 0;
         }
     }
-    if (field_1e38 != 5)
+    if (programState_1e38 != 5)
         return 0;
-    field_15f8->StartTurn_438700();
+    turnTiming_15f8->StartTurn_438700();
     int a = 0, b = 0;
-    if (field_1c)
-        field_15f8->AdjustSpeed_438C50(&a, &b, 1);
+    if (isHost_1c)
+        turnTiming_15f8->AdjustSpeed_438C50(&a, &b, 1);
     field_20bc = 0;
-    field_10c8++;
+    turn_10c8++;
     field_4768[field_47b8] = timeGetTime() - field_47bc;
     if (++field_47b8 > 19)
         field_47b8 = 0;
     field_47bc = 0;
-    if ((field_20f0 == 0 || now >= field_20f0) && field_10c8 > 7) {
-        if (field_20f0 && field_1c && !field_10e8 && g_game_6645c4->M_422180("AUTOMPSAVE")
+    if ((field_20f0 == 0 || now >= field_20f0) && turn_10c8 > 7) {
+        if (field_20f0 && isHost_1c && !field_10e8 && g_game_6645c4->M_422180("AUTOMPSAVE")
             && !g_game_6645c4->CurrentPlayer_41F840()->field_a2) {
-            if (field_26c8) {
-                IssueSave_432A60(field_26cc, 0);
+            if (validSave_26c8) {
+                IssueSave_432A60(text_26cc, 0);
             } else {
                 char name[260];
                 MakeSaveName_426F50(name, 0, 1);
@@ -2435,16 +2435,16 @@ int S426740::StartTurn_426740(unsigned int arg)
         }
         field_20f0 = now + 300000;
     }
-    if (field_10c8 >= field_20f4 + 2 && field_20f4 > 0) {
-        if (field_4700)
-            field_4700->ShowPause_4DB790(0, 0);
-        field_20f4 = 0;
-        if (field_1c)
+    if (turn_10c8 >= turn_20f4 + 2 && turn_20f4 > 0) {
+        if (gameScreen_4700)
+            gameScreen_4700->ShowPause_4DB790(0, 0);
+        turn_20f4 = 0;
+        if (isHost_1c)
             M_4256A0(1);
     }
-    ((Log6Fn_426740)sub_4378C0)(g_debug_log_669558, 0x64e384, field_10c8, arg, a, b);
-    CheckPlayerStopTurn_428AF0(field_10c8);
-    return field_15f8->M_438640();
+    ((Log6Fn_426740)sub_4378C0)(g_debug_log_669558, 0x64e384, turn_10c8, arg, a, b);
+    CheckPlayerStopTurn_428AF0(turn_10c8);
+    return turnTiming_15f8->M_438640();
 #else
     (void)arg;
     return 0;
@@ -4797,7 +4797,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         strcpy((char*)&host_slot_digit_1179, " ");
         field_c = 0;
         field_10 = 0;
-        field_12d0 = 0;
+        time_12d0 = 0;
         word_2006 = 1;
         word_2004 = count_12d8;
         field_200c = 0;
@@ -4906,7 +4906,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         strcpy((char*)&host_slot_digit_1179, " ");
         field_c = 0;
         field_10 = 0;
-        field_12d0 = 0;
+        time_12d0 = 0;
         word_2006 = 1;
         word_2004 = count_12d8;
         field_200c = 0;
@@ -5084,7 +5084,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_47c0 = 0;
         chatLog_18->ClearLines_422D00();
         ((Log2Fn_42C2A0)sub_4378C0)(g_debug_log_669558, "UNLINK GameIsRunning");
-        field_12d0 = 0;
+        time_12d0 = 0;
         cmdQueue_15e8->M_437410();
         field_200c = 0;
         shuttingDown_12a8 = 0;

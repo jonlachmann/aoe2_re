@@ -50,10 +50,10 @@ public:
     void SetCurrChild_4A1DD0(TPanel* p);
     void M_4A1FF0(TPanel** list, short n);
     char pad_04[0x14 - 4];
-    int field_14;                 // +0x14
+    int width_14;                 // +0x14
     int field_18;                 // +0x18
     char pad_1c[0xdc - 0x1c];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x330 - 0xe0];
     int field_330;                // +0x330
     int field_334;                // +0x334
@@ -69,11 +69,11 @@ public:
     char pad_7e9[3];
     TPanel* title_7ec;        // +0x7EC
     TPanel* info_7f0;         // +0x7F0
-    TPanel* field_7f4;        // +0x7F4
-    TPanel* field_7f8;        // +0x7F8
+    TPanel* panel_7f4;        // +0x7F4
+    TPanel* panel_7f8;        // +0x7F8
     TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
-    TPanel* field_810;        // +0x810
-    TPanel* field_814;        // +0x814
+    TPanel* panel_810;        // +0x810
+    TPanel* panel_814;        // +0x814
     TPanel* group_lbl_818;    // +0x818
     TPanel* group_list_81c;   // +0x81C
     TPanel* group_bar_820;    // +0x820
@@ -81,7 +81,7 @@ public:
     TPanel* key_list_828;     // +0x828
     TPanel* key_bar_82c;      // +0x82C
     TPanel* note_830;         // +0x830
-    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
+    unsigned char rebinding_834;      // +0x834 rebinding (byte: 0x504720)
     char pad_835[3];
     int group_838;                // +0x838
     void* hotkeys_83c;            // +0x83C
@@ -212,12 +212,12 @@ class T503FE0Txt {
 public:
     virtual void Delete_00(int flags);
     char pad_04[0x100 - 4];
-    short field_100;              // +0x100
+    short topLine_100;              // +0x100
     short pad_102;
-    short field_104;              // +0x104
+    short curLine_104;              // +0x104
     short pad_106;
-    int field_108;                // +0x108 font
-    int GetFont() { return field_108; }
+    int font_108;                // +0x108 font
+    int GetFont() { return font_108; }
     void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
 };
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
@@ -245,11 +245,11 @@ public:
     char pad_7e9[3];
     TPanel* title_7ec;        // +0x7EC
     TPanel* info_7f0;         // +0x7F0
-    TPanel* field_7f4;        // +0x7F4
-    TPanel* field_7f8;        // +0x7F8
+    TPanel* panel_7f4;        // +0x7F4
+    TPanel* panel_7f8;        // +0x7F8
     TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
-    TPanel* field_810;        // +0x810
-    TPanel* field_814;        // +0x814
+    TPanel* panel_810;        // +0x810
+    TPanel* panel_814;        // +0x814
     TPanel* group_lbl_818;    // +0x818
     TPanel* group_list_81c;   // +0x81C
     TPanel* group_bar_820;    // +0x820
@@ -257,7 +257,7 @@ public:
     TPanel* key_list_828;     // +0x828
     TPanel* key_bar_82c;      // +0x82C
     TPanel* note_830;         // +0x830
-    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
+    unsigned char rebinding_834;      // +0x834 rebinding (byte: 0x504720)
     char pad_835[3];
     int group_838;                // +0x838
     void* hotkeys_83c;            // +0x83C
@@ -297,19 +297,19 @@ class C_TRIBE_Screen_Options_503E00 : public B503E00 {
 public:
     virtual void vslot_00(int a1);
     ~C_TRIBE_Screen_Options_503E00();
-    T503E00Obj* field_7ec;        // +0x7EC
-    T503E00Obj* field_7f0;        // +0x7F0
-    T503E00Obj* field_7f4;        // +0x7F4
+    T503E00Obj* title_7ec;        // +0x7EC
+    T503E00Obj* info_7f0;        // +0x7F0
+    T503E00Obj* panel_7f4;        // +0x7F4
     char pad_7f8[0x7fc - 0x7f8];
-    T503E00Obj* field_7fc[5];     // +0x7FC
+    T503E00Obj* btn_7fc[5];     // +0x7FC
     char pad_810[0x814 - 0x810];
-    T503E00Obj* field_814;        // +0x814
-    T503E00Obj* field_818;        // +0x818
-    T503E00Obj* field_81c;        // +0x81C
-    T503E00Obj* field_820;        // +0x820
-    T503E00Obj* field_824;        // +0x824
-    T503E00Obj* field_828;        // +0x828
-    T503E00Obj* field_82c;        // +0x82C
+    T503E00Obj* panel_814;        // +0x814
+    T503E00Obj* group_lbl_818;        // +0x818
+    T503E00Obj* groupList_81c;        // +0x81C
+    T503E00Obj* group_bar_820;        // +0x820
+    T503E00Obj* key_lbl_824;        // +0x824
+    T503E00Obj* keyList_828;        // +0x828
+    T503E00Obj* key_bar_82c;        // +0x82C
 };
 class Td503e00 {
 public:
@@ -369,20 +369,20 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     TPanel* ring[7];
     for (int k = 0; k < 5; k++)
         btn_7fc[k] = 0;
-    field_814 = 0;
+    panel_814 = 0;
     mode_7e4 = 0;
     key_list_828 = 0;
     key_bar_82c = 0;
     hotkeys_83c = g_game_6645c4->hotkeys_10A4;
     waiting_7e8 = 0;
     title_7ec = 0;
-    field_7f4 = 0;
+    panel_7f4 = 0;
     group_lbl_818 = 0;
     group_list_81c = 0;
     group_bar_820 = 0;
     key_lbl_824 = 0;
     info_7f0 = 0;
-    field_7f8 = 0;
+    panel_7f8 = 0;
     note_830 = 0;
     group_838 = 0;
     caret_840 = 0;
@@ -390,10 +390,10 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     interval_848 = GetCaretBlinkTime();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr6", 0xc3a4, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
-    SetF8_4A3410(field_14, field_18);
+    SetF8_4A3410(width_14, field_18);
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     if (!M_4A4570(this, &title_7ec, 0x2454, 0x2d, 0xf, 0x2c6, 0x1e, 1, 1, 0, 0))
@@ -477,20 +477,20 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     TPanel* ring[7];
     for (int k = 0; k < 5; k++)
         btn_7fc[k] = 0;
-    field_814 = 0;
+    panel_814 = 0;
     mode_7e4 = mode;
     key_list_828 = 0;
     key_bar_82c = 0;
     hotkeys_83c = g_game_6645c4->hotkeys_10A4;
     waiting_7e8 = 0;
     title_7ec = 0;
-    field_7f4 = 0;
+    panel_7f4 = 0;
     group_lbl_818 = 0;
     group_list_81c = 0;
     group_bar_820 = 0;
     key_lbl_824 = 0;
     info_7f0 = 0;
-    field_7f8 = 0;
+    panel_7f8 = 0;
     group_838 = 0;
     note_830 = 0;
     caret_840 = 0;
@@ -498,12 +498,12 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     interval_848 = GetCaretBlinkTime();
     T5038A0Dd* dd = (T5038A0Dd*)g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr6", 0xc3a4, 0, dd->w_18 / 2 - 400, dd->h_1c / 2 - 300, 800, 600, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     M_4A1E50(1, 0);
     g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
-    SetF8_4A3410(field_14, field_18);
+    SetF8_4A3410(width_14, field_18);
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     if (!M_4A4570(this, &title_7ec, 0x2454, 0x2d, 0xf, 0x2c6, 0x1e, 1, 1, 0, 0))
@@ -577,37 +577,37 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
     T503E00Game* game = (T503E00Game*)g_panel_system_66ea48.FindPanel_49F630("Game Screen");
     if (game)
         game->RefreshHelp_4DA260();
-    Destroy_4A2120(&field_7ec);
-    Destroy_4A2120(&field_7f4);
+    Destroy_4A2120(&title_7ec);
+    Destroy_4A2120(&panel_7f4);
     for (int i = 0; i < 5; i++)
-        Destroy_4A2120(&field_7fc[i]);
-    Destroy_4A2120(&field_814);
-    delete field_828;
-    delete field_82c;
-    if (field_818)
+        Destroy_4A2120(&btn_7fc[i]);
+    Destroy_4A2120(&panel_814);
+    delete keyList_828;
+    delete key_bar_82c;
+    if (group_lbl_818)
     {
-        delete field_818;
-        field_818 = 0;
+        delete group_lbl_818;
+        group_lbl_818 = 0;
     }
-    if (field_81c)
+    if (groupList_81c)
     {
-        delete field_81c;
-        field_81c = 0;
+        delete groupList_81c;
+        groupList_81c = 0;
     }
-    if (field_820)
+    if (group_bar_820)
     {
-        delete field_820;
-        field_820 = 0;
+        delete group_bar_820;
+        group_bar_820 = 0;
     }
-    if (field_824)
+    if (key_lbl_824)
     {
-        delete field_824;
-        field_824 = 0;
+        delete key_lbl_824;
+        key_lbl_824 = 0;
     }
-    if (field_7f0)
+    if (info_7f0)
     {
-        delete field_7f0;
-        field_7f0 = 0;
+        delete info_7f0;
+        info_7f0 = 0;
     }
 }
 #endif

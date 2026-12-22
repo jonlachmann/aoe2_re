@@ -17,48 +17,48 @@
 class C_vt62C064_5AD270 : public C_vt621F6C_4A0270 {
 public:
     char pad_f8[0x100 - 0xf8];
-    int f100, f104, f108, f10c, f110, f114, f118, f11c, f120, f124, f128, f12c;
+    int font_100, line_h_104, c_108, font_10c, h_110, c_114, font_118, h_11c, c_120, font_124, h_128, c_12c;
     int f130;
-    int f134;
-    int f138;
-    int f13c;
+    int color_134;
+    int color_138;
+    int color_13c;
     char pad_140[0x144 - 0x140];
-    int f144;
+    int text_color_144;
     int f148;
     int f14c;
     int f150;
-    int f154;
+    int shape_154;
     short f158;
-    short f15a;
-    int f15c;
+    short h_15a;
+    int shape_15c;
     short f160;
-    short f162;
-    int f164;
+    short h_162;
+    int shape_164;
     short f168;
     short f16a;
-    int f16c;
+    int fillColor_16c;
     unsigned char f170;
     char pad_171[3];
     int f174;
-    unsigned char f178;
+    unsigned char frameColor_178;
     char pad_179[0x180 - 0x179];
-    int f180;
-    unsigned char f184, f185, f186, f187, f188, f189;
+    int frameMode_180;
+    unsigned char bevel_184, bevel_185, bevel_186, bevel_187, bevel_188, bevel_189;
     char pad_18a[0x1a8 - 0x18a];
-    int f1a8;
+    int groups_1a8;
     char pad_1ac[0x1bc - 0x1ac];
     unsigned char f1bc;
     char pad_1bd[3];
-    int f1c0;
-    int f1c4;
+    int enabled_1c0;
+    int mode_1c4;
     char pad_1c8[0x1d8 - 0x1c8];
-    int f1d8;
-    int f1dc;
-    int f1e0;
-    int f1e4;
-    int f1e8;
+    int cols_1d8;
+    int count_1dc;
+    int items_1e0;
+    int count_1e4;
+    int items_1e8;
     int a_1ec[10];
-    int b_214[10];
+    int value_214[10];
     int c_23c[8];
     int d_25c[8];
     C_vt62C064_5AD270();
@@ -96,7 +96,7 @@ public:
     int count_1e4;
     S5B08C0** items_1e8;
     void* a_1ec[10];
-    void* b_214[10];
+    void* value_214[10];
     void* c_23c[8];
     void* d_25c[8];
     ~C_vt62C064_5AD430();
@@ -346,67 +346,67 @@ int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
 MATCH_FUNC(0x5AD270)
 C_vt62C064_5AD270::C_vt62C064_5AD270()
 {
-    f100 = 0;
-    f104 = 0;
-    f108 = 0;
-    f10c = 0;
-    f110 = 0;
-    f114 = 0;
-    f118 = 0;
-    f11c = 0;
-    f120 = 0;
-    f124 = 0;
-    f128 = 0;
-    f12c = 0;
+    font_100 = 0;
+    line_h_104 = 0;
+    c_108 = 0;
+    font_10c = 0;
+    h_110 = 0;
+    c_114 = 0;
+    font_118 = 0;
+    h_11c = 0;
+    c_120 = 0;
+    font_124 = 0;
+    h_128 = 0;
+    c_12c = 0;
     f130 = 2;
-    f134 = 0xffffff;
-    f138 = 0;
-    f13c = 0;
-    f144 = 0xffffff;
+    color_134 = 0xffffff;
+    color_138 = 0;
+    color_13c = 0;
+    text_color_144 = 0xffffff;
     f148 = 0;
     f14c = 0xffffff;
-    f1c0 = 1;
-    f1c4 = 1;
+    enabled_1c0 = 1;
+    mode_1c4 = 1;
     f150 = 0;
-    f154 = 0;
+    shape_154 = 0;
     f158 = 0;
-    f15a = 0;
-    f15c = 0;
+    h_15a = 0;
+    shape_15c = 0;
     f160 = 0;
-    f162 = 0;
-    f164 = 0;
+    h_162 = 0;
+    shape_164 = 0;
     f168 = 0;
     f16a = 0;
-    f16c = 0;
+    fillColor_16c = 0;
     f170 = 0xff;
     f174 = 0;
-    f178 = 0;
-    f180 = 0;
-    f184 = 0;
-    f185 = 0;
-    f186 = 0;
-    f187 = 0;
-    f188 = 0;
-    f189 = 0;
-    f1d8 = 0;
-    f1dc = 0;
-    f1e0 = 0;
-    f1e4 = 0;
-    f1e8 = 0;
+    frameColor_178 = 0;
+    frameMode_180 = 0;
+    bevel_184 = 0;
+    bevel_185 = 0;
+    bevel_186 = 0;
+    bevel_187 = 0;
+    bevel_188 = 0;
+    bevel_189 = 0;
+    cols_1d8 = 0;
+    count_1dc = 0;
+    items_1e0 = 0;
+    count_1e4 = 0;
+    items_1e8 = 0;
     field_00 = 0x62c064;
     handle_mouse_80 = 0;
-    f1a8 = 0xc;
+    groups_1a8 = 0xc;
     f1bc = 0;
     for (int i = 0; i < 10; i++) {
         a_1ec[i] = 0;
-        b_214[i] = 0;
+        value_214[i] = 0;
     }
     for (int j = 0; j < 8; j++) {
         c_23c[j] = 0;
         d_25c[j] = 0;
     }
     f160 = 0x10;
-    f162 = 0x10;
+    h_162 = 0x10;
 }
 
 MATCH_FUNC(0x5AD410)
@@ -461,7 +461,7 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
     }
     for (i = 0; i < 10; i++) {
         Destroy_4A2120(&a_1ec[i]);
-        Destroy_4A2120(&b_214[i]);
+        Destroy_4A2120(&value_214[i]);
     }
     for (i = 0; i < 8; i++) {
         Destroy_4A2120(&c_23c[i]);

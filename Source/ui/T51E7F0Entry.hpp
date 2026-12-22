@@ -13,10 +13,10 @@ struct TShapeSrc51E9E0;   // 0x51E9E0 source image (ui/T51E7F0Entry.cpp)
 
 // One 0x20-byte shape frame row of the +0x10 table (row 0 is the file header).
 struct TShapeRow {
-    int field_00;
-    int field_04;
-    int field_08;
-    int field_0c;
+    int malloced_00;
+    int size_04;
+    int frame_buf_08;
+    int slp_0c;
     int width_10;                 // +0x10
     int height_14;                // +0x14
     int hotspot_x_18;             // +0x18

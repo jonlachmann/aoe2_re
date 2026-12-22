@@ -354,9 +354,9 @@ public:
 };
 class C_TribePopUpHelp_45A5E0 : public B45A5E0_4A03B0 {
 public:
-    int f_150, f_154, f_158, f_15c;
+    int pic_150, pic_154, pic_158, node_15c;
     char pad_160[0x178 - 0x160];
-    int f_178, f_17c, f_180, f_184;
+    int f_178, lineh_17c, font_180, width_184;
     void* txt_188;
     virtual void vslot_00();
     ~C_TribePopUpHelp_45A5E0();
@@ -4510,7 +4510,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     lines = cell->b20c > 0;
     lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
     cnt = cell->b20c;
-    ht = (((TribePopUpHelp*)popup_1c7c)->field_17c + 3) * lines + 0x19;
+    ht = (((TribePopUpHelp*)popup_1c7c)->lineh_17c + 3) * lines + 0x19;
     if (cnt > 0)
         ht = (int)((float)ht + h - 30.0f);
     if (ht > parent_height_dbc)
@@ -4711,18 +4711,18 @@ MATCH_FUNC(0x45A510)
 TribePopUpHelp* TribePopUpHelp::Init_45A510()
 {
     this->Hook_4A0270();
-    field_180 = 0xc;
+    font_180 = 0xc;
     field_f8 = 0;
     field_fc = 0;
-    field_150 = 0;
-    field_154 = 0;
-    field_158 = 0;
-    field_160[0] = 0;
-    field_160[1] = 0;
-    field_160[2] = 0;
-    field_160[3] = 0;
-    field_160[4] = 0;
-    field_160[5] = 0;
+    pic_150 = 0;
+    pic_154 = 0;
+    pic_158 = 0;
+    h_160[0] = 0;
+    h_160[1] = 0;
+    h_160[2] = 0;
+    h_160[3] = 0;
+    h_160[4] = 0;
+    h_160[5] = 0;
     width_184 = 0;
     txt_188 = 0;
     style_18c = 0;
@@ -4754,13 +4754,13 @@ MATCH_FUNC(0x45A5E0)
 C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 {
     Destroy_4A2120(&txt_188);
-    f_150 = 0;
-    f_154 = 0;
-    f_158 = 0;
-    f_15c = 0;
-    f_180 = 0xc;
+    pic_150 = 0;
+    pic_154 = 0;
+    pic_158 = 0;
+    node_15c = 0;
+    font_180 = 0xc;
     f_178 = 0;
-    f_17c = 0;
+    lineh_17c = 0;
 }
 #endif
 
@@ -4824,9 +4824,9 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
         ((int*)&tm)[i] = 0;
     int* f = (int*)g_game_6645c4->Font_41F6A0(font);
     if (f) {
-        (*o)->field_180 = font;
+        (*o)->font_180 = font;
         (*o)->field_178 = f[1];
-        (*o)->field_17c = f[2];
+        (*o)->lineh_17c = f[2];
         void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50("TribePopUpHelp::popup_text");
         if (dc) {
             SelectObject(dc, (void*)f[0]);
@@ -4835,15 +4835,15 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
                 int ext = tm.tmExternalLeading;
                 if (!ext)
                     ext = 1;
-                (*o)->field_17c = ext + h;
+                (*o)->lineh_17c = ext + h;
             }
             ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0("TribePopUpHelp::popup_text");
         }
     } else {
         f = (int*)g_game_6645c4->Font_41F6A0(10);
-        (*o)->field_180 = 10;
+        (*o)->font_180 = 10;
         (*o)->field_178 = f[1];
-        (*o)->field_17c = f[2];
+        (*o)->lineh_17c = f[2];
         void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50("TribePopUpHelp::popup_text");
         if (dc) {
             SelectObject(dc, (void*)f[0]);
@@ -4851,7 +4851,7 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
                 int ext = tm.tmExternalLeading;
                 if (!ext)
                     ext = 1;
-                (*o)->field_17c = ext + tm.tmHeight;
+                (*o)->lineh_17c = ext + tm.tmHeight;
             }
             ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
         }
@@ -4861,16 +4861,16 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
         this->error_dc = 1;
         return 0;
     }
-    (*o)->field_150 = a8;
-    (*o)->field_154 = a11;
-    (*o)->field_158 = a9;
-    (*o)->field_15c = a10;
-    (*o)->field_160[0] = 0x40;
-    (*o)->field_160[1] = 0x40;
-    (*o)->field_160[2] = 0x24;
-    (*o)->field_160[3] = 0x24;
-    (*o)->field_160[4] = 0xe;
-    (*o)->field_160[5] = 3;
+    (*o)->pic_150 = a8;
+    (*o)->pic_154 = a11;
+    (*o)->pic_158 = a9;
+    (*o)->node_15c = a10;
+    (*o)->h_160[0] = 0x40;
+    (*o)->h_160[1] = 0x40;
+    (*o)->h_160[2] = 0x24;
+    (*o)->h_160[3] = 0x24;
+    (*o)->h_160[4] = 0xe;
+    (*o)->h_160[5] = 3;
     return 1;
 }
 #endif
@@ -5021,16 +5021,16 @@ void TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned char 
 MATCH_FUNC(0x45AE80)
 void TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int unused2)
 {
-    field_150 = a;
-    field_154 = c;
-    field_158 = b;
-    field_160[0] = 0x40;
-    field_160[1] = 0x40;
-    field_15c = d;
-    field_160[2] = 0x24;
-    field_160[3] = 0x24;
-    field_160[4] = 0xe;
-    field_160[5] = 3;
+    pic_150 = a;
+    pic_154 = c;
+    pic_158 = b;
+    h_160[0] = 0x40;
+    h_160[1] = 0x40;
+    node_15c = d;
+    h_160[2] = 0x24;
+    h_160[3] = 0x24;
+    h_160[4] = 0xe;
+    h_160[5] = 3;
 }
 
 // 0x45AEF0 — forward to the text panel's slot +0x108 when there is one.

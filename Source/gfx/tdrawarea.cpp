@@ -33,14 +33,14 @@ struct DDVtbl {
 struct DDObj {
     DDVtbl* lpVtbl;           // +0x00
     char pad_04[0x14 - 0x04];
-    struct DANode* field_14;  // +0x14 head of the draw-area list (draw-system object)
-    DDObj* field_18;          // +0x18 IDirectDraw (on the draw-system object)
-    DDObj* field_1C;          // +0x1C primary surface (on the draw-system object)
+    struct DANode* areas_14;  // +0x14 head of the draw-area list (draw-system object)
+    DDObj* ddraw_18;          // +0x18 IDirectDraw (on the draw-system object)
+    DDObj* primary_1c;          // +0x1C primary surface (on the draw-system object)
     char pad_20[0x28 - 0x20];
-    unsigned char field_28;   // +0x28 flags (bit 0: system-memory surfaces)
+    unsigned char sysmem_28;   // +0x28 flags (bit 0: system-memory surfaces)
     char pad_29[0x2C - 0x29];
-    int field_2C;             // +0x2C display width
-    int field_30;             // +0x30 display height
+    int width_2c;             // +0x2C display width
+    int height_30;             // +0x30 display height
     char pad_34[0x3C - 0x34];
     unsigned char type_3C;    // +0x3C
 
@@ -252,8 +252,8 @@ MATCH_FUNC(0x45FA20)
 void TDrawArea::Destroy_45FA20()
 {
     if (ListNode_AC != 0) {
-        if (DrawSystem_0 != 0 && ListNode_AC == DrawSystem_0->field_14)
-            DrawSystem_0->field_14 = ListNode_AC->next_8;
+        if (DrawSystem_0 != 0 && ListNode_AC == DrawSystem_0->areas_14)
+            DrawSystem_0->areas_14 = ListNode_AC->next_8;
         if (ListNode_AC->prev_4 != 0)
             ListNode_AC->prev_4->next_8 = ListNode_AC->next_8;
         if (ListNode_AC->next_8 != 0)
@@ -342,8 +342,8 @@ char TDrawArea::Restore_45FC30()
     DrawSystem_0->Lost_45F0A0(r);
     memset(&sd, 0, 0x6c);
     sd.dwSize = 0x6c;
-    if (DrawSystem_0->field_18->lpVtbl->fn_30(DrawSystem_0->field_18, &sd) == 0) {
-        if (sd.dwWidth != DrawSystem_0->field_2C || sd.dwHeight != DrawSystem_0->field_30
+    if (DrawSystem_0->ddraw_18->lpVtbl->fn_30(DrawSystem_0->ddraw_18, &sd) == 0) {
+        if (sd.dwWidth != DrawSystem_0->width_2c || sd.dwHeight != DrawSystem_0->height_30
             || sd.dwRGBBitCount != 8)
             return 1;
     }
@@ -459,7 +459,7 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
 {
     // Not a GDI (type-1) area, and the draw system has an IDirectDraw. The
     // null test is repeated in the original.
-    if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) && DrawSystem_0 != 0 && DrawSystem_0->field_18 != 0) {
+    if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) && DrawSystem_0 != 0 && DrawSystem_0->ddraw_18 != 0) {
         if (w == 0 || h == 0)
             goto clip;
         if (w == Width && h == Height && Surface_3C != 0)
@@ -491,13 +491,13 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
             memset(&sd, 0, 0x6c);
             sd.dwSize = 0x6c;
             sd.dwFlags = 7;
-            if ((DrawSystem_0->field_28 & 1) || extra != 0 || SysMem_E4 != 0)
+            if ((DrawSystem_0->sysmem_28 & 1) || extra != 0 || SysMem_E4 != 0)
                 sd.dwCaps = 0x840;
             else
                 sd.dwCaps = 0x40;
             sd.dwHeight = hh;
             sd.dwWidth = Width;
-            if (DrawSystem_0->field_18->lpVtbl->fn_18(DrawSystem_0->field_18, &sd, &Surface_3C, 0) == 0) {
+            if (DrawSystem_0->ddraw_18->lpVtbl->fn_18(DrawSystem_0->ddraw_18, &sd, &Surface_3C, 0) == 0) {
                 *(int*)SurfDesc_40 = 0x6c;
                 int r = Surface_3C->lpVtbl->fn_58(Surface_3C, SurfDesc_40);
                 if (r == 0) {
@@ -511,7 +511,7 @@ void TDrawArea::SetSize_45FED0(int w, int h, int extra)
                     DrawSystem_0->Error_45F3F0(r);
             }
         } else
-            Surface_3C = DrawSystem_0->field_1C;
+            Surface_3C = DrawSystem_0->primary_1c;
         SetClipRect_460660(0);
         Fill_460180(0, 0);
     }

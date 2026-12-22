@@ -88,7 +88,7 @@ public:
     void M_5A6830(int a1);
 
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC
+    int error_dc;                 // +0xDC
     char pad_e0[0x174 - 0xe0];
     int field_174;                // +0x174
 

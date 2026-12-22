@@ -98,7 +98,7 @@ public:
 };
 class C_vt61F5B8_44BD30 : public B44BD30_4B0F30 {
 public:
-    TButtonPanel* f_800[11];
+    TButtonPanel* buttons_800[11];
     C_vt61F5B8_44BD30(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
@@ -229,7 +229,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
             quit = 0;
     }
     for (int i = 0; i < 11; i++)
-        f_800[i] = 0;
+        buttons_800[i] = 0;
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x13c, 0x146, "dlg_men.sin", 0xc35f, 1))
         return;
     M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
@@ -244,52 +244,52 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
         y -= 0x11;
     if (save)
         y -= 0x11;
-    if (!Add_4A3D40(this, &f_800[n++], 0x2439, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 4))
+    if (!Add_4A3D40(this, &buttons_800[n++], 0x2439, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 4))
         return;
     y += 0x2d;
     if (mp) {
-        if (!Add_4A3D40(this, &f_800[n++], 0x2440, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xc))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x2440, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xc))
             return;
         y += 0x23;
     }
     if (scen) {
-        if (!Add_4A3D40(this, &f_800[n++], 0x2437, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 7))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x2437, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 7))
             return;
         y += 0x23;
     }
     if (quit) {
-        if (!Add_4A3D40(this, &f_800[n++], 0x2438, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 1))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x2438, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 1))
             return;
         y += 0x23;
     }
     if (save) {
-        if (!Add_4A3D40(this, &f_800[n++], 0x2448, 0x2438, 0x26, y, 0xdc, 0x1e, 0, 0, 0xd))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x2448, 0x2438, 0x26, y, 0xdc, 0x1e, 0, 0, 0xd))
             return;
         y += 0x23;
     }
     if (g_game_6645c4->Get9A9_4217B0()) {
-        if (!Add_4A3D40(this, &f_800[n++], 0x243c, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 3))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x243c, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 3))
             return;
         y += 0x23;
-        if (!Add_4A3D40(this, &f_800[n++], 0x243f, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xb))
+        if (!Add_4A3D40(this, &buttons_800[n++], 0x243f, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xb))
             return;
         y += 0x23;
     }
-    if (!Add_4A3D40(this, &f_800[n++], 0x243a, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 5))
+    if (!Add_4A3D40(this, &buttons_800[n++], 0x243a, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 5))
         return;
     y += 0x23;
-    if (!Add_4A3D40(this, &f_800[n++], 0x23f9, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xa))
+    if (!Add_4A3D40(this, &buttons_800[n++], 0x23f9, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 0xa))
         return;
     y += 0x2d;
-    if (!Add_4A3D40(this, &f_800[n++], 0x243b, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 6))
+    if (!Add_4A3D40(this, &buttons_800[n++], 0x243b, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 6))
         return;
-    TButtonPanel* last = f_800[n - 1];
+    TButtonPanel* last = buttons_800[n - 1];
     last->hotkey_2a8 = 0x1b;
     last->hotkeyShift_2ac = 0;
     last->hotkeyCtrl_2b0 = 0;
     last->hotkeyAlt_2b4 = 0;
-    SetCurrChild_4A1DD0(f_800[0]);
-    Link_4A1FF0(f_800, n);
+    SetCurrChild_4A1DD0(buttons_800[0]);
+    Link_4A1FF0(buttons_800, n);
     SetInt_4A38F0(0);
 }
 #endif
@@ -308,7 +308,7 @@ MATCH_FUNC(0x44C170)
 C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
 {
     for (int i = 0; i < 11; i++)
-        Destroy_4A2120(&f_800[i]);
+        Destroy_4A2120(&buttons_800[i]);
 }
 #endif
 

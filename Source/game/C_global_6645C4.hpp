@@ -28,7 +28,7 @@ public:
     char pad_124[0x128 - 0x124];
     unsigned char array_128[9];   // +0x128
     char pad_131[0x134 - 0x131];
-    int field_134;                // +0x134
+    int slot_134;                // +0x134
     char pad_138[0x13c - 0x138];
     unsigned char field_13c;      // +0x13C
     char f_13d;  // +0x13D aka b_13d

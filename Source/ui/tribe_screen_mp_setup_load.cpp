@@ -30,9 +30,9 @@ public:
 };
 class C_vt6256F8_4F37C0 : public SdBase4F37C0 {
 public:
-    int f_da4;                    // +0xDA4
+    int saved_loaded_da4;                    // +0xDA4
     char pad_da8[0xdbc - 0xda8];
-    void* f_dbc[8];               // +0xDBC
+    void* pics_dbc[8];               // +0xDBC
     virtual void Vt_00();
     ~C_vt6256F8_4F37C0();
     void Destroy_4A2120(void* slot);
@@ -59,9 +59,9 @@ public:
 };
 class C_vt6256F8_4F3460 : public SdBase4F3460 {
 public:
-    int f_da4;                    // +0xDA4
+    int saved_loaded_da4;                    // +0xDA4
     char pad_da8[0xdbc - 0xda8];
-    TPic4F3460* f_dbc[8];         // +0xDBC
+    TPic4F3460* pics_dbc[8];         // +0xDBC
     virtual void Vt_00();
     C_vt6256F8_4F3460(char* game);
     void Load_4F3560(char* game);
@@ -121,13 +121,13 @@ MATCH_FUNC(0x4F3460)
 C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
 {
     int i;
-    f_da4 = 0;
+    saved_loaded_da4 = 0;
     for (i = 0; i < 8; i++) {
-        f_dbc[i] = 0;
-        f_dbc[i] = new TPic4F3460;
-        f_dbc[i]->M_4B8040(*(int*)((char*)this + 0x20), this, 0xc6, 0x54 + i * 0x18,
+        pics_dbc[i] = 0;
+        pics_dbc[i] = new TPic4F3460;
+        pics_dbc[i]->M_4B8040(*(int*)((char*)this + 0x20), this, 0xc6, 0x54 + i * 0x18,
                            0x64, 0x64, "hourglas.slp", 0xcf09, 1, 1);
-        f_dbc[i]->SetVisible_14(0);
+        pics_dbc[i]->SetVisible_14(0);
     }
     for (i = 0; i < 8; i++)
         name_840[i]->SetText_fc(g_str_empty_662BE0, 0);
@@ -191,7 +191,7 @@ MATCH_FUNC(0x4F37C0)
 C_vt6256F8_4F37C0::~C_vt6256F8_4F37C0()
 {
     for (int i = 0; i < 8; i++)
-        Destroy_4A2120(&f_dbc[i]);
+        Destroy_4A2120(&pics_dbc[i]);
 }
 
 // 0x4F3830 — show the loaded saved game's settings in the option controls

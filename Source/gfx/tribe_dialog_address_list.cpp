@@ -168,14 +168,14 @@ public:
 class C_vt61ECBC_447C10 : public B447C10_4B11A0 {
 public:
     void* f_800;
-    void* f_804;
+    void* edit_804;
     void* f_808;
     void* f_80c;
     void* f_810;
-    void* f_814;
-    void* f_818;
-    void* f_81c;
-    void* f_820;
+    void* list_814;
+    void* ok_button_818;
+    void* cancel_button_81c;
+    void* target_820;
     char pad_824[0x830 - 0x824];
     char* buf_830[10];
     char* buf_858[10];
@@ -194,12 +194,12 @@ C_vt61ECBC_447C10::~C_vt61ECBC_447C10()
     Destroy_4A2120(&f_808);
     Destroy_4A2120(&f_80c);
     Destroy_4A2120(&f_810);
-    Destroy_4A2120(&f_818);
-    Destroy_4A2120(&f_81c);
-    Destroy_4A2120(&f_814);
+    Destroy_4A2120(&ok_button_818);
+    Destroy_4A2120(&cancel_button_81c);
+    Destroy_4A2120(&list_814);
     Destroy_4A2120(&f_800);
-    Destroy_4A2120(&f_804);
-    f_820 = 0;
+    Destroy_4A2120(&edit_804);
+    target_820 = 0;
 }
 
 // 0x447D10 — input: edit box enter (0) accepts, OK/cancel/edit click (1)

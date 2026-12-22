@@ -31,10 +31,10 @@ public:
 };
 class C_vt622744_4B1310 : public SdBaseB1310 {
 public:
-    void* f8;                     // +0xF8
-    void* fc;                     // +0xFC
-    void* f100;                   // +0x100
-    void* f104;                   // +0x104
+    void* text_f8;                     // +0xF8
+    void* button_fc;                     // +0xFC
+    void* list_100;                   // +0x100
+    void* scrollbar_104;                   // +0x104
     ~C_vt622744_4B1310();
     void Destroy_4A2120_4A2120(void* p);
 };
@@ -250,7 +250,7 @@ public:
     char pad_04[0x40 - 4];
     T4B1E60Pnl* field_40;         // +0x40
     char pad_44[0x6c - 0x44];
-    int field_6c;                 // +0x6C
+    int next_6c;                 // +0x6C
     char pad_70[0x198 - 0x70];
     int field_198;                // +0x198
     int field_19c;                // +0x19C
@@ -378,10 +378,10 @@ TDropDownPanel* TDropDownPanel::D_4B12F0(int flags)
 MATCH_FUNC(0x4B1310)
 C_vt622744_4B1310::~C_vt622744_4B1310()
 {
-    Destroy_4A2120_4A2120(&fc);
-    Destroy_4A2120_4A2120(&f100);
-    Destroy_4A2120_4A2120(&f104);
-    Destroy_4A2120_4A2120(&f8);
+    Destroy_4A2120_4A2120(&button_fc);
+    Destroy_4A2120_4A2120(&list_100);
+    Destroy_4A2120_4A2120(&scrollbar_104);
+    Destroy_4A2120_4A2120(&text_f8);
 }
 
 // 0x4B1390 — set up the list box: record the geometry (+0x10C row, +0x110..

@@ -37,7 +37,7 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt6242DC_4D3F90 : public TScr4D3F90 {
@@ -46,26 +46,26 @@ public:
     void FillCampaigns_4D4600();
     void FillScenarios_4D4710();
     void Open_4D48E0();
-    unsigned char field_7e4;      // +0x7E4 campaign modified
+    unsigned char modified_7e4;      // +0x7E4 campaign modified
     char pad_7e5[0x7e8 - 0x7e5];
-    TPanel* field_7e8;        // +0x7E8 title
-    TPanel* field_7ec;        // +0x7EC caption
-    TPanel* field_7f0;        // +0x7F0 caption
-    TPanel* field_7f4;        // +0x7F4 caption
-    TListPanel* field_7f8;         // +0x7F8 available scenarios list
-    TListPanel* field_7fc;         // +0x7FC campaign scenarios list
-    TPanel* field_800;        // +0x800 scroll bar
-    TPanel* field_804;        // +0x804 scroll bar
-    TPanel* field_808;        // +0x808 campaign name edit box
-    TPanel* field_80c;        // +0x80C cancel button
-    TButtonPanel* field_810;         // +0x810 exit button
-    TPanel* field_814;        // +0x814 save button
-    TPanel* field_818;        // +0x818 add button
-    TPanel* field_81c;        // +0x81C remove button
-    TPanel* field_820;        // +0x820 move-up button
-    TPanel* field_824;        // +0x824 move-down button
-    TPanel* field_828;        // +0x828 campaign drop-down
-    void* field_82c;              // +0x82C open campaign
+    TPanel* panel_7e8;        // +0x7E8 title
+    TPanel* panel_7ec;        // +0x7EC caption
+    TPanel* panel_7f0;        // +0x7F0 caption
+    TPanel* panel_7f4;        // +0x7F4 caption
+    TListPanel* scenario_list_7f8;         // +0x7F8 available scenarios list
+    TListPanel* campaign_list_7fc;         // +0x7FC campaign scenarios list
+    TPanel* panel_800;        // +0x800 scroll bar
+    TPanel* panel_804;        // +0x804 scroll bar
+    TPanel* name_edit_808;        // +0x808 campaign name edit box
+    TPanel* cancel_btn_80c;        // +0x80C cancel button
+    TButtonPanel* exit_btn_810;         // +0x810 exit button
+    TPanel* save_btn_814;        // +0x814 save button
+    TPanel* add_btn_818;        // +0x818 add button
+    TPanel* remove_btn_81c;        // +0x81C remove button
+    TPanel* up_btn_820;        // +0x820 move-up button
+    TPanel* down_btn_824;        // +0x824 move-down button
+    TPanel* campaign_drop_828;        // +0x828 campaign drop-down
+    void* campaign_82c;              // +0x82C open campaign
 };
 #include "ui/C_pnl_btn.hpp"
 MATCH_FUNC(0x4D3F90)
@@ -74,73 +74,73 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     TPanel* list[8];
     *(void**)this = &g_vt_6242DC;
     g_game_6645c4->M_421A50();
-    field_7f0 = 0;
-    field_7f8 = 0;
-    field_7e8 = 0;
-    field_800 = 0;
-    field_7f4 = 0;
-    field_7fc = 0;
-    field_804 = 0;
-    field_7ec = 0;
-    field_808 = 0;
-    field_810 = 0;
-    field_814 = 0;
-    field_80c = 0;
-    field_82c = 0;
-    field_828 = 0;
-    field_818 = 0;
-    field_81c = 0;
-    field_820 = 0;
-    field_824 = 0;
+    panel_7f0 = 0;
+    scenario_list_7f8 = 0;
+    panel_7e8 = 0;
+    panel_800 = 0;
+    panel_7f4 = 0;
+    campaign_list_7fc = 0;
+    panel_804 = 0;
+    panel_7ec = 0;
+    name_edit_808 = 0;
+    exit_btn_810 = 0;
+    save_btn_814 = 0;
+    cancel_btn_80c = 0;
+    campaign_82c = 0;
+    campaign_drop_828 = 0;
+    add_btn_818 = 0;
+    remove_btn_81c = 0;
+    up_btn_820 = 0;
+    down_btn_824 = 0;
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr4", 0xc386, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
-    M_4A4570(this, &field_7e8, 0x2bc1, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0);
-    M_4A4570(this, &field_7ec, 0x2bc2, 0x64, 0x64, 0x104, 0x14, 4, 0, 0, 0);
-    M_4A4ED0(this, &field_828, 0x17c, 0xc8, 0x64, 0x78, 0x17c, 0x18, 0xb);
+    M_4A4570(this, &panel_7e8, 0x2bc1, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0);
+    M_4A4570(this, &panel_7ec, 0x2bc2, 0x64, 0x64, 0x104, 0x14, 4, 0, 0, 0);
+    M_4A4ED0(this, &campaign_drop_828, 0x17c, 0xc8, 0x64, 0x78, 0x17c, 0x18, 0xb);
     char* pname = g_game_6645c4->installDir_210;
     int w = 0xf6 - strlen(pname) > 0x50 ? 0x50 : 0xf6 - strlen(pname);
-    M_4A4CE0(field_828, &field_808, GetString_4A2180(0x2bca), w, 5, 0, 0, 0x168, 0x18, 0xb, 1, 1, 1);
-    M_4A3D40(this, &field_814, 0x2bc4, 0, 0x1f4, 0x78, 0xc8, 0x1e, 0, 0, 0);
-    M_4A3D40(this, &field_818, 0x2bc5, 0, 0x168, 0x140, 0xa0, 0x1e, 0, 0, 0);
-    M_4A3D40(this, &field_81c, 0x2bc6, 0, 0x21c, 0x140, 0xa0, 0x1e, 0, 0, 0);
-    M_4A4570(this, &field_7f0, 0x2bc7, 0x64, 0xa0, 0xc8, 0x14, 4, 0, 0, 0);
-    CreateList_4A5230(this, &field_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
-    ((TEasy_Panel*)this)->M_4A55F0(&field_800, field_7f8, 0x14);
-    M_4A4570(this, &field_7f4, 0x2bc8, 0x64, 0x154, 0xc8, 0x14, 4, 0, 0, 0);
-    CreateList_4A5230(this, &field_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
-    ((TEasy_Panel*)this)->M_4A55F0(&field_804, field_7fc, 0x14);
-    M_4A3D40(this, &field_820, 0x2bd5, 0, 0x262, 0x168, 0x5a, 0x1e, 0, 0, 0);
-    M_4A3D40(this, &field_824, 0x2bd6, 0, 0x262, 0x190, 0x5a, 0x1e, 0, 0, 0);
-    M_4A3D40(this, &field_80c, 0xfa1, 0, 0xd4, 0x226, 0xaf, 0x25, 0, 0, 0);
-    M_4A3D40(this, &field_810, 0xfa2, 0, 0x19c, 0x226, 0xaf, 0x25, 0, 0, 0);
-    TButtonPanel* b = field_810;
+    M_4A4CE0(campaign_drop_828, &name_edit_808, GetString_4A2180(0x2bca), w, 5, 0, 0, 0x168, 0x18, 0xb, 1, 1, 1);
+    M_4A3D40(this, &save_btn_814, 0x2bc4, 0, 0x1f4, 0x78, 0xc8, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &add_btn_818, 0x2bc5, 0, 0x168, 0x140, 0xa0, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &remove_btn_81c, 0x2bc6, 0, 0x21c, 0x140, 0xa0, 0x1e, 0, 0, 0);
+    M_4A4570(this, &panel_7f0, 0x2bc7, 0x64, 0xa0, 0xc8, 0x14, 4, 0, 0, 0);
+    CreateList_4A5230(this, &scenario_list_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
+    ((TEasy_Panel*)this)->M_4A55F0(&panel_800, scenario_list_7f8, 0x14);
+    M_4A4570(this, &panel_7f4, 0x2bc8, 0x64, 0x154, 0xc8, 0x14, 4, 0, 0, 0);
+    CreateList_4A5230(this, &campaign_list_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
+    ((TEasy_Panel*)this)->M_4A55F0(&panel_804, campaign_list_7fc, 0x14);
+    M_4A3D40(this, &up_btn_820, 0x2bd5, 0, 0x262, 0x168, 0x5a, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &down_btn_824, 0x2bd6, 0, 0x262, 0x190, 0x5a, 0x1e, 0, 0, 0);
+    M_4A3D40(this, &cancel_btn_80c, 0xfa1, 0, 0xd4, 0x226, 0xaf, 0x25, 0, 0, 0);
+    M_4A3D40(this, &exit_btn_810, 0xfa2, 0, 0x19c, 0x226, 0xaf, 0x25, 0, 0, 0);
+    TButtonPanel* b = exit_btn_810;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    list[0] = field_828;
-    list[1] = field_814;
-    list[2] = field_7f8;
-    list[3] = field_818;
-    list[4] = field_81c;
-    list[5] = field_7fc;
-    list[6] = field_80c;
-    list[7] = field_810;
+    list[0] = campaign_drop_828;
+    list[1] = save_btn_814;
+    list[2] = scenario_list_7f8;
+    list[3] = add_btn_818;
+    list[4] = remove_btn_81c;
+    list[5] = campaign_list_7fc;
+    list[6] = cancel_btn_80c;
+    list[7] = exit_btn_810;
     M_4A1FF0(list, 8);
-    field_828->SetCurrChild_4A1DD0(field_808);
-    SetCurrChild_4A1DD0(field_828);
+    campaign_drop_828->SetCurrChild_4A1DD0(name_edit_808);
+    SetCurrChild_4A1DD0(campaign_drop_828);
     FillScenarios_4D4710();
     FillCampaigns_4D4600();
-    field_7fc->Clear_4BD5E0();
+    campaign_list_7fc->Clear_4BD5E0();
     Open_4D48E0();
-    field_7e4 = 0;
+    modified_7e4 = 0;
 }
 #endif
 
@@ -194,23 +194,23 @@ class C_vt6242DC_4D4480 : public B4D4480 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt6242DC_4D4480();
-    P4D4480* field_7e8;           // +0x7E8
-    P4D4480* field_7ec;           // +0x7EC
-    P4D4480* field_7f0;           // +0x7F0
-    P4D4480* field_7f4;           // +0x7F4
-    P4D4480* field_7f8;           // +0x7F8
-    P4D4480* field_7fc;           // +0x7FC
-    P4D4480* field_800;           // +0x800
-    P4D4480* field_804;           // +0x804
-    P4D4480* field_808;           // +0x808
-    P4D4480* field_80c;           // +0x80C
-    P4D4480* field_810;           // +0x810
-    P4D4480* field_814;           // +0x814
-    P4D4480* field_818;           // +0x818
-    P4D4480* field_81c;           // +0x81C
-    P4D4480* field_820;           // +0x820
-    P4D4480* field_824;           // +0x824
-    P4D4480* field_828;           // +0x828
+    P4D4480* panel_7e8;           // +0x7E8
+    P4D4480* panel_7ec;           // +0x7EC
+    P4D4480* panel_7f0;           // +0x7F0
+    P4D4480* panel_7f4;           // +0x7F4
+    P4D4480* scenario_list_7f8;           // +0x7F8
+    P4D4480* campaign_list_7fc;           // +0x7FC
+    P4D4480* panel_800;           // +0x800
+    P4D4480* panel_804;           // +0x804
+    P4D4480* name_edit_808;           // +0x808
+    P4D4480* cancel_btn_80c;           // +0x80C
+    P4D4480* exit_btn_810;           // +0x810
+    P4D4480* save_btn_814;           // +0x814
+    P4D4480* add_btn_818;           // +0x818
+    P4D4480* remove_btn_81c;           // +0x81C
+    P4D4480* up_btn_820;           // +0x820
+    P4D4480* down_btn_824;           // +0x824
+    P4D4480* campaign_drop_828;           // +0x828
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D4480)
@@ -218,40 +218,40 @@ C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 {
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
-    if (field_7e8)
-        delete field_7e8;
-    if (field_7f0)
-        delete field_7f0;
-    if (field_7f4)
-        delete field_7f4;
-    if (field_7f8)
-        delete field_7f8;
-    if (field_800)
-        delete field_800;
-    if (field_7fc)
-        delete field_7fc;
-    if (field_804)
-        delete field_804;
-    if (field_7ec)
-        delete field_7ec;
-    if (field_808)
-        delete field_808;
-    if (field_828)
-        delete field_828;
-    if (field_810)
-        delete field_810;
-    if (field_814)
-        delete field_814;
-    if (field_80c)
-        delete field_80c;
-    if (field_818)
-        delete field_818;
-    if (field_81c)
-        delete field_81c;
-    if (field_820)
-        delete field_820;
-    if (field_824)
-        delete field_824;
+    if (panel_7e8)
+        delete panel_7e8;
+    if (panel_7f0)
+        delete panel_7f0;
+    if (panel_7f4)
+        delete panel_7f4;
+    if (scenario_list_7f8)
+        delete scenario_list_7f8;
+    if (panel_800)
+        delete panel_800;
+    if (campaign_list_7fc)
+        delete campaign_list_7fc;
+    if (panel_804)
+        delete panel_804;
+    if (panel_7ec)
+        delete panel_7ec;
+    if (name_edit_808)
+        delete name_edit_808;
+    if (campaign_drop_828)
+        delete campaign_drop_828;
+    if (exit_btn_810)
+        delete exit_btn_810;
+    if (save_btn_814)
+        delete save_btn_814;
+    if (cancel_btn_80c)
+        delete cancel_btn_80c;
+    if (add_btn_818)
+        delete add_btn_818;
+    if (remove_btn_81c)
+        delete remove_btn_81c;
+    if (up_btn_820)
+        delete up_btn_820;
+    if (down_btn_824)
+        delete down_btn_824;
 }
 #endif
 

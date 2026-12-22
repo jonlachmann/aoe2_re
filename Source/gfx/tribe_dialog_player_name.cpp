@@ -24,7 +24,7 @@ public:
 class C_vt61F900_44CBD0 : public B44CBD0_4B0F30 {
 public:
     int mode_800;                 // +0x800
-    int field_804;                // +0x804
+    int delete_index_804;                // +0x804
     TPanel* parent_808;       // +0x808
     void* text_80c;               // +0x80C
     void* label_810;              // +0x810
@@ -32,7 +32,7 @@ public:
     TButtonPanel* ok_818;            // +0x818
     TButtonPanel* cancel_81c;        // +0x81C
     TEditPanel* edit_820;         // +0x820
-    int field_824;                // +0x824
+    int return_mode_824;                // +0x824
     C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void Set_4A39C0(int a, int b);
@@ -61,8 +61,8 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
     cancel_81c = 0;
     parent_808 = parent;
     mode_800 = mode;
-    field_824 = a4;
-    field_804 = -1;
+    return_mode_824 = a4;
+    delete_index_804 = -1;
     if (!Setup_4B0FA0(parent_808->GetRenderArea_460650(), parent_808, 0x16f, 0xa4,
                       ((S4AGetBulk*)parent_808)->Get_4A3D20(),
                       ((S4AGetBulk*)parent_808)->Get_4A3D30(), 1))
@@ -141,39 +141,39 @@ public:
 };
 class C_vt61F900_44CF00 : public B44CF00_4B11A0 {
 public:
-    int field_808;
-    T44CF00Child* field_80c;
-    int field_810, field_814;
-    T44CF00Child* field_818;
-    T44CF00Child* field_81c;
-    T44CF00Child* field_820;
+    int parent_808;
+    T44CF00Child* text_80c;
+    int label_810, label_814;
+    T44CF00Child* ok_818;
+    T44CF00Child* cancel_81c;
+    T44CF00Child* edit_820;
     virtual void vslot_00();
     ~C_vt61F900_44CF00();
 };
 MATCH_FUNC(0x44CF00)
 C_vt61F900_44CF00::~C_vt61F900_44CF00()
 {
-    if (field_80c) {
-        delete field_80c;
-        field_80c = 0;
+    if (text_80c) {
+        delete text_80c;
+        text_80c = 0;
     }
-    if (field_820) {
-        delete field_820;
-        field_820 = 0;
+    if (edit_820) {
+        delete edit_820;
+        edit_820 = 0;
     }
-    if (field_80c) {
-        delete field_80c;
-        field_80c = 0;
+    if (text_80c) {
+        delete text_80c;
+        text_80c = 0;
     }
-    if (field_818) {
-        delete field_818;
-        field_818 = 0;
+    if (ok_818) {
+        delete ok_818;
+        ok_818 = 0;
     }
-    if (field_81c) {
-        delete field_81c;
-        field_81c = 0;
+    if (cancel_81c) {
+        delete cancel_81c;
+        cancel_81c = 0;
     }
-    field_808 = 0;
+    parent_808 = 0;
 }
 #endif
 

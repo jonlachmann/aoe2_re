@@ -1217,8 +1217,8 @@ struct AppE2D0 {
     ProgInfo* cfg_24;                // +0x24
     void* hwnd_28;                  // +0x28
     char pad2c[0x80 - 0x2c];
-    void* f80;                      // +0x80
-    T498700* f84;                   // +0x84
+    void* soundSystem_80;                      // +0x80
+    T498700* music_84;                   // +0x84
     char pad88[0x1d4 - 0x88];
     TRegistry* reg_1d4;               // +0x1D4
     char pad1d8[0x210 - 0x1d8];
@@ -1318,7 +1318,7 @@ public:
     TDrawSystem* draw_68;              // +0x68
     TDimFC0* dim_6c;                // +0x6C
     char pad70[0x1e8 - 0x70];
-    T48A610* f1e8;                  // +0x1E8
+    T48A610* mousePtr_1E8;                  // +0x1E8
 };
 #endif
 
@@ -2102,16 +2102,16 @@ int RGE_Base_Game::Setup_41BC80()
     {
     case 0x280:
     case 0x320:
-        APPV->cfg_24->f8f4 = 0x320;
-        APPV->cfg_24->f8fc = 0x258;
+        APPV->cfg_24->width_8f4 = 0x320;
+        APPV->cfg_24->height_8fc = 0x258;
         break;
     case 0x400:
-        APPV->cfg_24->f8f4 = 0x400;
-        APPV->cfg_24->f8fc = 0x300;
+        APPV->cfg_24->width_8f4 = 0x400;
+        APPV->cfg_24->height_8fc = 0x300;
         break;
     case 0x500:
-        APPV->cfg_24->f8f4 = 0x500;
-        APPV->cfg_24->f8fc = 0x400;
+        APPV->cfg_24->width_8f4 = 0x500;
+        APPV->cfg_24->height_8fc = 0x400;
         break;
     }
     int speed = APPV->reg_1d4->ReadInt_4BE080(1, g_str_graphics_detail_level_64D664);
@@ -2136,44 +2136,44 @@ int RGE_Base_Game::Setup_41BC80()
         APPV->reg_1d4->WriteInt_4BDF50(1, g_str_graphics_detail_level_64D664, APPV->cfg_24->w8f8);
     }
     if (APPV->reg_1d4->ReadInt_4BE080(1, g_str_rollover_text_64D644) == 2)
-        APPV->fb48 = 0;
+        APPV->helpMode_B48 = 0;
     else
-        APPV->fb48 = 1;
+        APPV->helpMode_B48 = 1;
     int v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_mouse_style_64D638);
     if (v == 2)
-        APPV->cfg_24->w8e0 = 2;
+        APPV->cfg_24->mode_8e0 = 2;
     else if (v == 1)
-        APPV->cfg_24->w8e0 = 1;
+        APPV->cfg_24->mode_8e0 = 1;
     v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_game_speed_64D62C);
     if (v > 0 && v <= 0xa0)
-        APPV->f108c = v * g_flt_0_1_61E0D4;
+        APPV->user_speed_108C = v * g_flt_0_1_61E0D4;
     v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_mp_game_speed_64D61C);
     if (v > 0 && v <= 0x14)
-        APPV->f9cc = v * g_flt_0_1_61E0D4;
+        APPV->game_speed_9CC = v * g_flt_0_1_61E0D4;
     v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_difficulty_64D610);
     if (v >= 1 && v <= 5)
-        APPV->f1090 = v - 1;
+        APPV->diff_1090 = v - 1;
     v = APPV->reg_1d4->ReadInt_4BE080(1, g_str_scroll_speed_64D600);
     if (v >= 10 && v <= 200)
     {
-        APPV->cfg_24->f8cc = v;
-        APPV->cfg_24->f8d4 = v;
+        APPV->cfg_24->scroll_8cc = v;
+        APPV->cfg_24->stepDiv_8d4 = v;
     }
     if (!APPV->v30())
     {
-        APPV->error_code_60 = 2;
+        APPV->errorCode_60 = 2;
         return 0;
     }
     g_lang_dll_664510 = LoadLibraryA(APPV->dll_315);
     if (g_lang_dll_664510 == 0)
     {
-        APPV->error_code_60 = 1;
+        APPV->errorCode_60 = 1;
         return 0;
     }
     GlobalMemoryStatus(&ms);
     if (ms.dwTotalPhys < 0x1c00000)
     {
-        APPV->error_code_60 = 0x17;
+        APPV->errorCode_60 = 0x17;
         return 0;
     }
     if (ms.dwTotalPhys < 0x3e00000)
@@ -2185,51 +2185,51 @@ int RGE_Base_Game::Setup_41BC80()
     APPV->v86();
     if (APPV->cfg_24->f87c && !CheckExpiry_41F200())
     {
-        APPV->error_code_60 = 3;
+        APPV->errorCode_60 = 3;
         return 0;
     }
     if (APPV->cfg_24->f88c && !M_41F3A0())
     {
-        APPV->error_code_60 = 4;
+        APPV->errorCode_60 = 4;
         return 0;
     }
     if (!M_422180("NODXCHECK") && !sub_465270())
     {
-        APPV->error_code_60 = 0x14;
+        APPV->errorCode_60 = 0x14;
         return 0;
     }
-    SystemParametersInfoA(0x10, 0, &APPV->spi_mouse_54, 0);
-    if (APPV->spi_mouse_54)
+    SystemParametersInfoA(0x10, 0, &APPV->spi_54, 0);
+    if (APPV->spi_54)
         SystemParametersInfoA(0x11, 0, 0, 2);
-    SystemParametersInfoA(0x53, 0, &APPV->f58, 0);
-    if (APPV->f58)
+    SystemParametersInfoA(0x53, 0, &APPV->spi_58, 0);
+    if (APPV->spi_58)
         SystemParametersInfoA(0x55, 0, 0, 2);
-    APPV->f9e0 = CheckCD_41F0C0(0);
-    if (!APPV->v31()) { APPV->error_code_60 = 5; return 0; }
-    if (!APPV->v32()) { APPV->error_code_60 = 6; return 0; }
+    APPV->profileReady_9E0 = CheckCD_41F0C0(0);
+    if (!APPV->v31()) { APPV->errorCode_60 = 5; return 0; }
+    if (!APPV->v32()) { APPV->errorCode_60 = 6; return 0; }
     if (!APPV->v33())
     {
-        if (!APPV->error_code_60)
-            APPV->error_code_60 = 7;
+        if (!APPV->errorCode_60)
+            APPV->errorCode_60 = 7;
         return 0;
     }
-    if (!APPV->v34()) { APPV->error_code_60 = 0x11; return 0; }
-    if (!APPV->v43()) { APPV->error_code_60 = 7; return 0; }
-    if (!APPV->v85()) { APPV->error_code_60 = 7; return 0; }
-    if (!APPV->v35()) { APPV->error_code_60 = 8; return 0; }
-    if (!APPV->v40()) { APPV->error_code_60 = 0xa; return 0; }
-    if (!APPV->v38()) { APPV->error_code_60 = 0x10; return 0; }
-    if (!APPV->v39()) { APPV->error_code_60 = 9; return 0; }
-    if (!APPV->v41()) { APPV->error_code_60 = 0xb; return 0; }
-    if (!APPV->v42()) { APPV->error_code_60 = 0xc; return 0; }
+    if (!APPV->v34()) { APPV->errorCode_60 = 0x11; return 0; }
+    if (!APPV->v43()) { APPV->errorCode_60 = 7; return 0; }
+    if (!APPV->v85()) { APPV->errorCode_60 = 7; return 0; }
+    if (!APPV->v35()) { APPV->errorCode_60 = 8; return 0; }
+    if (!APPV->v40()) { APPV->errorCode_60 = 0xa; return 0; }
+    if (!APPV->v38()) { APPV->errorCode_60 = 0x10; return 0; }
+    if (!APPV->v39()) { APPV->errorCode_60 = 9; return 0; }
+    if (!APPV->v41()) { APPV->errorCode_60 = 0xb; return 0; }
+    if (!APPV->v42()) { APPV->errorCode_60 = 0xc; return 0; }
     *(T462B50**)&g_664514 = new T462B50();
     if (*(T462B50**)&g_664514 == 0)
         return 0;
-    if (!APPV->v44()) { APPV->error_code_60 = 0xd; return 0; }
+    if (!APPV->v44()) { APPV->errorCode_60 = 0xd; return 0; }
     APPV->v3(0);
     APPV->v45();
     APPV->v63((int)APPV->hwnd_28, 0, 0, 0);
-    APPV->f2c = 1;
+    APPV->window_active_2C = 1;
     ShowWindow(APPV->hwnd_28, 5);
     UpdateWindow(APPV->hwnd_28);
     M_41F8B0();
@@ -2241,9 +2241,9 @@ int RGE_Base_Game::Setup_41BC80()
         strcpy(buf, g_str_player_nfo_64D5D8);
     int k160c = g_comm_handler_664520->log_160c;   // a local: eax, not edx
     sub_4378C0(k160c, 5, g_str_creating_new_rge_game_info_64D5BC);
-    APPV->f1c = new T4647C0(buf);
+    APPV->playerProfile_1C = new T4647C0(buf);
     sub_5FCE14_sprintf(buf, g_str_s_scenario_inf_64D5AC, APPV->cfg_24->path_d44);
-    APPV->f20 = new T4CFAC0(buf);
+    APPV->log_20 = new T4CFAC0(buf);
     if (g_log_fps_66457C)
     {
         g_fps_log_664580 = sub_5FCE01_fopen(g_str_c_fps_txt_64D59C, g_str_w_64D5A8);
@@ -2307,7 +2307,7 @@ int RGE_Base_Game::Setup_41BC80()
     // difficulty scale index 1..5 -> +0x1090 = value-1
     int dscale = RegGet(1, g_str_difficulty_64D610);
     if (dscale >= 1 && dscale <= 5)
-        this->field_1090 = dscale - 1;
+        this->diff_1090 = dscale - 1;
 
     // scroll speed 10..200 -> config +0x8CC/+0x8D4
     int scroll = RegGet(1, g_str_scroll_speed_64D600);
@@ -2666,12 +2666,12 @@ void RGE_Base_Game::Clear_41C7A0()
     frameCount_530 = 0;
     field_534 = 0;
     field_538 = 0;
-    field_53C = 0;
+    prev53c = 0;
     statSamples_540 = 0;
-    field_544 = 0;
-    field_548 = 0;
-    field_54C = 0;
-    field_550 = 0;
+    prev544 = 0;
+    rate548 = 0;
+    rate54c = 0;
+    rate550 = 0;
     for (int i = 0; i < 30; i++) {
         stats_554[i].total_00 = 0;
         stats_554[i].field_04 = 0;
@@ -3340,7 +3340,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
     g_panel_system_66ea48.ReleasePalette_49FE00(palette_34);
     palette_34 = g_panel_system_66ea48.GetPalette_49FB60(
         (this->progInfo_24->palette_66e), 0xc544, 1);
-    *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->draw_area_0c;
+    *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->back_area_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
     ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
     g_panel_system_66ea48.M_49FF20();
@@ -3525,8 +3525,8 @@ int RGE_Base_Game::SetupComm_41DE50()
     APPV->screen_1b0->M_4256A0(APPV->f1c4);
     APPV->screen_1b0->M_408650(APPV->f1b8);
     *(T425750**)&g_comm_handler_664520 = APPV->screen_1b0;
-    if (APPV->f41c)
-        APPV->f41c->SetGame_5E4610(APPV->screen_1b0);
+    if (APPV->world_41C)
+        APPV->world_41C->SetGame_5E4610(APPV->screen_1b0);
     if (g_6645A0)
         APPV->screen_1b0->M_42FD00(g_6645A0);
     if (g_6645A4)
@@ -3631,41 +3631,41 @@ int RGE_Base_Game::SetupSound_41E070()
     int i;
     if (APPV->cfg_24->f8a8)
     {
-        APPV->f80 = new T5200F0((int)APPV->hwnd_28, APPV->cfg_24->name_f4e);
-        if (APPV->f80 && !APPV->f80->M_520400())
+        APPV->soundSystem_80 = new T5200F0((int)APPV->hwnd_28, APPV->cfg_24->name_f4e);
+        if (APPV->soundSystem_80 && !APPV->soundSystem_80->M_520400())
         {
-            delete APPV->f80;
-            APPV->f80 = 0;
+            delete APPV->soundSystem_80;
+            APPV->soundSystem_80 = 0;
             return 1;
         }
-        *(T5200F0**)&g_664518 = APPV->f80;
+        *(T5200F0**)&g_664518 = APPV->soundSystem_80;
         int v = 0;
         int r = APPV->reg_1d4->ReadInt_4BE080(1, g_str_sound_volume_64D844);
         if (r != -1)
             v = -r;
-        APPV->f80->M_520410(v, 1);
+        APPV->soundSystem_80->M_520410(v, 1);
     }
     APPV->v24();
     if (APPV->cfg_24->f8a8)
     {
-        APPV->sound_driver_90 = new TSound_Driver(APPV->cfg_24->f410, (int)APPV->hwnd_28);
-        if (APPV->sound_driver_90)
+        APPV->soundManager_90 = new TSound_Driver(APPV->cfg_24->hInstance_410, (int)APPV->hwnd_28);
+        if (APPV->soundManager_90)
         {
-            APPV->sound_driver_90->CopyName_520DD0(APPV->cfg_24->name_f4e);
-            APPV->sound_driver_90->CopyName_520E10(APPV->cfg_24->name_1053);
-            APPV->sound_driver_90->CopyName_520E50(APPV->cfg_24->name_1158);
-            APPV->sound_driver_90->CopyName_520E90(APPV->cfg_24->name_1362);
-            APPV->sound_driver_90->SetInt_520F50(APPV->f80->fc);
-            APPV->sound_driver_90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
+            APPV->soundManager_90->CopyName_520DD0(APPV->cfg_24->name_f4e);
+            APPV->soundManager_90->CopyName_520E10(APPV->cfg_24->name_1053);
+            APPV->soundManager_90->CopyName_520E50(APPV->cfg_24->name_1158);
+            APPV->soundManager_90->CopyName_520E90(APPV->cfg_24->name_1362);
+            APPV->soundManager_90->SetInt_520F50(APPV->soundSystem_80->fc);
+            APPV->soundManager_90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
             for (i = 0; i < 5; i++)
             {
                 if (APPV->preset_b50[i][0])
                 {
-                    int id = APPV->sound_driver_90->LoadEx_521090((int)APPV->preset_b50[i], 1, 0, 6);
+                    int id = APPV->soundManager_90->LoadEx_521090((int)APPV->preset_b50[i], 1, 0, 6);
                     if (id != -1)
                     {
-                        APPV->sound_driver_90->Seek_520F70(id, APPV->f1064[i]);
-                        APPV->sound_driver_90->Play_5215F0(id);
+                        APPV->soundManager_90->Seek_520F70(id, APPV->f1064[i]);
+                        APPV->soundManager_90->Play_5215F0(id);
                     }
                 }
             }
@@ -3825,15 +3825,15 @@ int RGE_Base_Game::SetupMusic_41E2D0()
             if (vol <= -9900)
             {
                 app->cfg_24->sound_8a4 = 0;
-                if (app->f84)
+                if (app->music_84)
                 {
-                    delete app->f84;
-                    app->f84 = 0;
+                    delete app->music_84;
+                    app->music_84 = 0;
                 }
                 return 1;
             }
         }
-        if (app->f84 == 0)
+        if (app->music_84 == 0)
         {
             char mode;
             char path[260];
@@ -3847,15 +3847,15 @@ int RGE_Base_Game::SetupMusic_41E2D0()
                 mode = app->cfg_24->field_8b8 ? 4 : 1;
             ((Sprintf4E2D0)sub_5FCE14_sprintf)(path, g_str_s_s_64D854, app->dir_210,
                                                app->cfg_24->dir_f4e);
-            app->f84 = new T498700(mode, app->cfg_24->hInstance_410, app->hwnd_28, app->f80, path);
-            if (app->f84 && mode == 1 && app->cfg_24->field_8ac == 0 &&
-                (app->f84->f114 == 0 || app->f84->f248 < 2))
+            app->music_84 = new T498700(mode, app->cfg_24->hInstance_410, app->hwnd_28, app->soundSystem_80, path);
+            if (app->music_84 && mode == 1 && app->cfg_24->field_8ac == 0 &&
+                (app->music_84->f114 == 0 || app->music_84->f248 < 2))
             {
-                if (!app->f84->SetMode_498DC0(2))
-                    app->f84->SetMode_498DC0(3);
+                if (!app->music_84->SetMode_498DC0(2))
+                    app->music_84->SetMode_498DC0(3);
             }
-            if (app->f84)
-                app->f84->SetVolume_498E00(vol, 1);
+            if (app->music_84)
+                app->music_84->SetVolume_498E00(vol, 1);
         }
     }
 #endif
@@ -6282,7 +6282,7 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
     {
         SetCursor(0);
         SetClassLongA(app->hwnd_28, -12, 0);
-        app->f1e8->Detach_48A610();
+        app->mousePtr_1E8->Detach_48A610();
         app->draw_68->SetMode_45E7E0(w, h, 8);
         app->draw_68->Restore_45E930();
         app->draw_68->Clear_45EA60();
@@ -6412,10 +6412,10 @@ int RGE_Base_Game::PlaySound_4222C0(int id, int a2, int a3)
 }
 
 MATCH_FUNC(0x422320)
-int RGE_Base_Game::Get_422320() { return field_1090; }
+int RGE_Base_Game::Get_422320() { return diff_1090; }
 
 MATCH_FUNC(0x422330)
-void RGE_Base_Game::Set_422330(int v) { field_1090 = v; }
+void RGE_Base_Game::Set_422330(int v) { diff_1090 = v; }
 
 // 0x422340 (slot +0x154) — allocate the 0x208 screen/state object with the
 // 0x64DAA8 name, store it at +0x10A0, then run the 0x45FB60 five-argument mode

@@ -103,8 +103,8 @@ public:
     TButtonPanel* hotkey_8a0[2];     // +0x8A0
     void* text_8a8;               // +0x8A8
     TButtonPanel* check_8ac;         // +0x8AC
-    void* field_8b0[4];           // +0x8B0
-    void* field_8c0[3];           // +0x8C0
+    void* a_8b0[4];           // +0x8B0
+    void* a_8c0[3];           // +0x8C0
     TButtonPanel* ok_8cc;            // +0x8CC
     TButtonPanel* cancel_8d0;        // +0x8D0
     TButtonPanel* help_8d4;          // +0x8D4
@@ -273,9 +273,9 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     text_8a8 = 0;
     check_8ac = 0;
     for (i = 0; i < 4; i++)
-        field_8b0[i] = 0;
+        a_8b0[i] = 0;
     for (i = 0; i < 3; i++)
-        field_8c0[i] = 0;
+        a_8c0[i] = 0;
     ok_8cc = 0;
     cancel_8d0 = 0;
     help_8d4 = 0;
@@ -485,7 +485,7 @@ MATCH_FUNC(0x448960)
 C_vt61EEA0_448960::~C_vt61EEA0_448960()
 {
     int i;
-    Destroy_4A2120(&f_804);
+    Destroy_4A2120(&title_804);
     for (i = 0; i < 4; i++)
         Destroy_4A2120(&a_808[i]);
     for (i = 0; i < 3; i++)
@@ -496,13 +496,13 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
         Destroy_4A2120(&a_834[i]);
     for (i = 0; i < 3; i++)
         Destroy_4A2120(&a_840[i]);
-    Destroy_4A2120(&f_84c);
+    Destroy_4A2120(&sound_84c);
     for (i = 0; i < 3; i++)
         Destroy_4A2120(&a_850[i]);
-    Destroy_4A2120(&f_85c);
+    Destroy_4A2120(&music_85c);
     for (i = 0; i < 3; i++)
         Destroy_4A2120(&a_860[i]);
-    Destroy_4A2120(&f_86c);
+    Destroy_4A2120(&scroll_86c);
     for (i = 0; i < 5; i++)
         Destroy_4A2120(&a_870[i]);
     for (i = 0; i < 4; i++)
@@ -511,15 +511,15 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960()
         Destroy_4A2120(&a_894[i]);
     for (i = 0; i < 2; i++)
         Destroy_4A2120(&a_8a0[i]);
-    Destroy_4A2120(&f_8a8);
-    Destroy_4A2120(&f_8ac);
+    Destroy_4A2120(&text_8a8);
+    Destroy_4A2120(&check_8ac);
     for (i = 0; i < 4; i++)
         Destroy_4A2120(&a_8b0[i]);
     for (i = 0; i < 3; i++)
         Destroy_4A2120(&a_8c0[i]);
-    Destroy_4A2120(&f_8cc);
-    Destroy_4A2120(&f_8d0);
-    Destroy_4A2120(&f_8d4);
+    Destroy_4A2120(&ok_8cc);
+    Destroy_4A2120(&cancel_8d0);
+    Destroy_4A2120(&help_8d4);
 }
 #endif
 

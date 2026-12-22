@@ -29,21 +29,21 @@ public:
     virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
     virtual void v84(); virtual int v85(); virtual void v86();
     char pad04[0x1c - 4];
-    T4647C0* f1c;                   // +0x1C
-    T4CFAC0* f20;                   // +0x20
+    T4647C0* playerProfile_1C;                   // +0x1C
+    T4CFAC0* log_20;                   // +0x20
     CfgApp* cfg_24;                 // +0x24
     void* hwnd_28;                  // +0x28
-    int f2c;                        // +0x2C
+    int window_active_2C;                        // +0x2C
     char pad30[0x54 - 0x30];
-    int spi_mouse_54;                        // +0x54 SPI mouse 0x10
-    int f58;                        // +0x58 SPI 0x53
+    int spi_54;                        // +0x54 SPI mouse 0x10
+    int spi_58;                        // +0x58 SPI 0x53
     char pad5c[0x60 - 0x5c];
-    int error_code_60;                   // +0x60 bring-up error code
+    int errorCode_60;                   // +0x60 bring-up error code
     int timer_id_64;                        // +0x64 timer id
     char pad68[0x80 - 0x68];
-    T5200F0* f80;                   // +0x80
+    T5200F0* soundSystem_80;                   // +0x80
     char pad84[0x90 - 0x84];
-    TSound_Driver* sound_driver_90;          // +0x90 sound manager
+    TSound_Driver* soundManager_90;          // +0x90 sound manager
     char pad94[0x1b0 - 0x94];
     T425750* screen_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;
@@ -51,19 +51,19 @@ public:
     TRegistry* reg_1d4;               // +0x1D4
     char pad1d8[0x315 - 0x1d8];
     char dll_315[0x41c - 0x315];    // +0x315
-    T5E4610* f41c;                  // +0x41C
+    T5E4610* world_41C;                  // +0x41C
     char pad420[0x9cc - 0x420];
-    float f9cc;                     // +0x9CC
+    float game_speed_9CC;                     // +0x9CC
     char pad9d0[0x9e0 - 0x9d0];
-    int f9e0;                       // +0x9E0
+    int profileReady_9E0;                       // +0x9E0
     char pad9e4[0xb48 - 0x9e4];
-    int fb48;                       // +0xB48
+    int helpMode_B48;                       // +0xB48
     char padb4c[0xb50 - 0xb4c];
     char preset_b50[5][0x104];      // +0xB50
     int f1064[5];                   // +0x1064
     char blk_1078[0x108c - 0x1078]; // +0x1078
-    float f108c;                    // +0x108C
-    int f1090;                      // +0x1090
+    float user_speed_108C;                    // +0x108C
+    int diff_1090;                      // +0x1090
     // 0x409A10 is a RGE_Action_Bird method reached on this object.
     int M_409A10();
 };

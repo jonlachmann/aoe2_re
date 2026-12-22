@@ -342,7 +342,7 @@ C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int
     f82c = -1;
     f830 = 0;
     if (!M_4A0460(a1, a2, 0, 0, 0, 0, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     M_5A7870(a9);

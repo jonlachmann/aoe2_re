@@ -21,18 +21,18 @@ public:
     char pad_04[0xdc - 4];
     int field_dc;                  // +0xDC
     char pad_e0[0xf8 - 0xe0];
-    int field_f8;                  // +0xF8
-    int field_fc;                  // +0xFC
+    int pct_f8;                  // +0xF8
+    int full_width_fc;                  // +0xFC
 };
 MATCH_FUNC(0x5AC0F0)
 C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     vptr_00 = 0x62BD70;
-    field_fc = a5;
+    full_width_fc = a5;
     if (M_4A0460(a1, a2, a3, a4, a5, a6, a7) == 0)
         field_dc = 1;
     else
-        field_f8 = 0;
+        pct_f8 = 0;
 }
 
 MATCH_FUNC(0x5AC190)

@@ -650,7 +650,7 @@ public:
 class T4A3A50Shape {
 public:
     char pad_00[0x14];
-    unsigned char field_14;       // +0x14 loaded flag
+    unsigned char valid_14;       // +0x14 loaded flag
     char pad_15[0x1c - 0x15];
     T4A3A50Shape(char* name, int id);
     ~T4A3A50Shape();
@@ -1566,7 +1566,7 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
     {
         btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape(g_str_empty_662BE0, id);
     }
-    if (btn_shape_45C != 0 && btn_shape_45C->field_14 == 0)
+    if (btn_shape_45C != 0 && btn_shape_45C->valid_14 == 0)
     {
         delete btn_shape_45C;
         btn_shape_45C = 0;

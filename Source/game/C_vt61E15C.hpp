@@ -17,7 +17,7 @@ public:
     int vptr_00;                 // +0x00 vtable word
     int type_04;                 // +0x04 type
     unsigned char* map_08;        // +0x08 256-entry nearest-colour table
-    int f_0C, f_10, f_14, f_18, f_1C, f_20, f_24, f_28, f_2C, f_30;   // +0x0C..+0x30
+    int f_0C, f_10, f_14, f_18, color_1c_i, f_20, f_24, f_28, f_2C, f_30;   // +0x0C..+0x30
     unsigned char b34, b35, b36, b37;                                 // +0x34..+0x37
     RGE_Color_Table* Init_423260(int fd);
     RGE_Color_Table* D_423360(int flags);   // 0x423360 scalar deleting dtor (slot 0)

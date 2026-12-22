@@ -147,7 +147,7 @@ public:
 };
 class C_vt61EAD8_447530 : public B447530_4B11A0 {
 public:
-    void* f_800[15];              // +0x800..+0x838 child panels
+    void* panels_800[15];              // +0x800..+0x838 child panels
     virtual void vslot_00();
     ~C_vt61EAD8_447530();
 };
@@ -402,21 +402,21 @@ TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
 MATCH_FUNC(0x447530)
 C_vt61EAD8_447530::~C_vt61EAD8_447530()
 {
-    Destroy_4A2120(&f_800[0]);
-    Destroy_4A2120(&f_800[1]);
-    Destroy_4A2120(&f_800[2]);
-    Destroy_4A2120(&f_800[3]);
-    Destroy_4A2120(&f_800[4]);
-    Destroy_4A2120(&f_800[5]);
-    Destroy_4A2120(&f_800[6]);
-    Destroy_4A2120(&f_800[7]);
-    Destroy_4A2120(&f_800[8]);
-    Destroy_4A2120(&f_800[11]);
-    Destroy_4A2120(&f_800[12]);
-    Destroy_4A2120(&f_800[13]);
-    Destroy_4A2120(&f_800[14]);
-    Destroy_4A2120(&f_800[9]);
-    Destroy_4A2120(&f_800[10]);
+    Destroy_4A2120(&panels_800[0]);
+    Destroy_4A2120(&panels_800[1]);
+    Destroy_4A2120(&panels_800[2]);
+    Destroy_4A2120(&panels_800[3]);
+    Destroy_4A2120(&panels_800[4]);
+    Destroy_4A2120(&panels_800[5]);
+    Destroy_4A2120(&panels_800[6]);
+    Destroy_4A2120(&panels_800[7]);
+    Destroy_4A2120(&panels_800[8]);
+    Destroy_4A2120(&panels_800[11]);
+    Destroy_4A2120(&panels_800[12]);
+    Destroy_4A2120(&panels_800[13]);
+    Destroy_4A2120(&panels_800[14]);
+    Destroy_4A2120(&panels_800[9]);
+    Destroy_4A2120(&panels_800[10]);
 }
 #endif
 

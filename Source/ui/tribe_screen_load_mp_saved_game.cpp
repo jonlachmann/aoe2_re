@@ -36,7 +36,7 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt62551C_4F25D0 : public TScr4F25D0 {
@@ -44,9 +44,9 @@ public:
     C_vt62551C_4F25D0();
     void Fill_4F30F0();
     void Show_4F2A70(int name);
-    TPanel* f_7e4;            // +0x7E4 title
-    TPanel* f_7e8;            // +0x7E8 caption
-    TPanel* f_7ec;            // +0x7EC caption
+    TPanel* panel_7e4;            // +0x7E4 title
+    TPanel* panel_7e8;            // +0x7E8 caption
+    TPanel* panel_7ec;            // +0x7EC caption
     TListPanel* list_7f0;          // +0x7F0 saved game list
     TListPanel* list_7f4;          // +0x7F4 player list
     TPanel* f_7f8;            // +0x7F8 scroll bar
@@ -75,15 +75,15 @@ class C_vt62551C_4F29A0 : public B4F29A0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt62551C_4F29A0();
-    void* f_7e4;                  // +0x7E4
-    void* f_7e8;                  // +0x7E8
-    void* f_7ec;                  // +0x7EC
-    void* f_7f0;                  // +0x7F0
-    void* f_7f4;                  // +0x7F4
+    void* panel_7e4;                  // +0x7E4
+    void* panel_7e8;                  // +0x7E8
+    void* panel_7ec;                  // +0x7EC
+    void* list_7f0;                  // +0x7F0
+    void* player_list_7f4;                  // +0x7F4
     void* f_7f8;                  // +0x7F8
-    void* f_7fc;                  // +0x7FC
-    void* f_800;                  // +0x800
-    void* f_804;                  // +0x804
+    void* ok_btn_7fc;                  // +0x7FC
+    void* cancel_btn_800;                  // +0x800
+    void* delete_btn_804;                  // +0x804
 };
 #ifndef MATCHED_NATIVE
 
@@ -183,31 +183,31 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
 {
     TPanel* list[4];
     *(void**)this = &g_vt_62551C;
-    f_7e4 = 0;
-    f_7e8 = 0;
+    panel_7e4 = 0;
+    panel_7e8 = 0;
     list_7f0 = 0;
     f_7f8 = 0;
     list_7f4 = 0;
     btn_7fc = 0;
     btn_800 = 0;
     btn_804 = 0;
-    f_7ec = 0;
+    panel_7ec = 0;
     if (g_game_6645c4->gameMode_1D8 == 2)
         g_game_6645c4->M_421A50();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x280, 0x1e0);
-    if (!M_4A4570(this, &f_7e4, 0x24ff, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &panel_7e4, 0x24ff, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    if (!M_4A4570(this, &f_7e8, 0x2502, 0x46, 0x32, 0x12c, 0x14, 4, 0, 0, 0))
+    if (!M_4A4570(this, &panel_7e8, 0x2502, 0x46, 0x32, 0x12c, 0x14, 4, 0, 0, 0))
         return;
-    if (!M_4A4570(this, &f_7ec, 0x3336, 0x46, 0x113, 0x12c, 0x14, 4, 0, 0, 0))
+    if (!M_4A4570(this, &panel_7ec, 0x3336, 0x46, 0x113, 0x12c, 0x14, 4, 0, 0, 0))
         return;
     if (!CreateList_4A5230(this, &list_7f0, 0x46, 0x46, 0x1f4, 0xc8, 0xb))
         return;
@@ -268,15 +268,15 @@ TRIBE_Screen_Load_MP_Saved_Game* TRIBE_Screen_Load_MP_Saved_Game::D_4F2980(int f
 MATCH_FUNC(0x4F29A0)
 C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
 {
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_7e8);
-    Destroy_4A2120(&f_7f0);
-    Destroy_4A2120(&f_7f4);
+    Destroy_4A2120(&panel_7e4);
+    Destroy_4A2120(&panel_7e8);
+    Destroy_4A2120(&list_7f0);
+    Destroy_4A2120(&player_list_7f4);
     Destroy_4A2120(&f_7f8);
-    Destroy_4A2120(&f_7fc);
-    Destroy_4A2120(&f_800);
-    Destroy_4A2120(&f_804);
-    Destroy_4A2120(&f_7ec);
+    Destroy_4A2120(&ok_btn_7fc);
+    Destroy_4A2120(&cancel_btn_800);
+    Destroy_4A2120(&delete_btn_804);
+    Destroy_4A2120(&panel_7ec);
 }
 #endif
 

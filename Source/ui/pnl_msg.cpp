@@ -25,10 +25,10 @@ public:
     char pad_04[0x0c - 4];
     int field_0c;                 // +0x0C
     int field_10;                 // +0x10
-    int field_14;                 // +0x14 width
+    int width_14;                 // +0x14 width
     int field_18;                 // +0x18 height
     int field_1c;                 // +0x1C name pointer
-    TDrawArea* field_20;        // +0x20 draw area
+    TDrawArea* render_area_20;        // +0x20 draw area
     char pad_24[0x80 - 0x24];
     int field_80;                 // +0x80
     char pad_84[0xf7 - 0x84];
@@ -40,36 +40,36 @@ public:
     int field_f8;                 // +0xF8
     unsigned char field_fc;       // +0xFC
     char pad_fd[0x2fc - 0xfd];
-    int field_2fc;                // +0x2FC
+    int hasText_2fc;                // +0x2FC
     int field_300;                // +0x300
     int field_304;                // +0x304 default 10000
-    int field_308;                // +0x308 a1
-    int field_30c;                // +0x30C a2
-    int field_310;                // +0x310 a3
+    int msgId_308;                // +0x308 a1
+    int msgParam1_30c;                // +0x30C a2
+    int msgParam2_310;                // +0x310 a3
     unsigned char field_314;      // +0x314
     unsigned char field_315;      // +0x315
     char pad_316[0x324 - 0x316];
     int field_324;                // +0x324 default 2
     int field_328;                // +0x328
     int field_32c;                // +0x32C
-    int field_330;                // +0x330
-    int field_334;                // +0x334
-    int field_338;                // +0x338
+    int gdiObject_330;                // +0x330
+    int drawArea_334;                // +0x334
+    int rect_338;                // +0x338
     int field_33c;                // +0x33C
     int field_340;                // +0x340
     int field_344;                // +0x344
-    int field_348[4];             // +0x348 copied rect
+    int savedRect_348[4];             // +0x348 copied rect
     char pad_358[0x368 - 0x358];
-    int field_368;                // +0x368 default -1
-    int field_36c;                // +0x36C default -1
+    int areaWidth_368;                // +0x368 default -1
+    int areaHeight_36c;                // +0x36C default -1
     int field_370;                // +0x370
     int field_374;                // +0x374
     int field_378;                // +0x378
     int field_37c;                // +0x37C
     int field_380;                // +0x380
-    int field_384;                // +0x384 default -1
+    int soundId_384;                // +0x384 default -1
     char pad_388[4];
-    int field_38c;                // +0x38C
+    int chainHead_38c;                // +0x38C
     int field_390;                // +0x390
     int field_394;                // +0x394
 };
@@ -92,12 +92,12 @@ class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
     ~C_pnl_msg_4B69C0();
     char pad_f8[0x330 - 0xf8];
-    int field_330;                // +0x330 GDI object
-    int field_334;                // +0x334 draw area
+    int gdiObject_330;                // +0x330 GDI object
+    int drawArea_334;                // +0x334 draw area
     char pad_338[0x384 - 0x338];
-    int field_384;                // +0x384 sound id (-1 = none)
+    int soundId_384;                // +0x384 sound id (-1 = none)
     char pad_388[4];
-    int field_38c;                // +0x38C chain head
+    int chainHead_38c;                // +0x38C chain head
 };
 #endif
 
@@ -188,28 +188,28 @@ MATCH_FUNC(0x4B6890)
 C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
 {
     field_f8 = 0;
-    field_2fc = 0;
+    hasText_2fc = 0;
     field_300 = 0;
     field_304 = 10000;
-    field_308 = a1;
-    field_30c = a2;
-    field_310 = a3;
+    msgId_308 = a1;
+    msgParam1_30c = a2;
+    msgParam2_310 = a3;
     field_314 = 0;
     field_315 = 0;
     field_324 = 2;
     field_328 = 0;
     field_32c = 0;
-    field_330 = 0;
-    field_334 = 0;
-    field_368 = -1;
-    field_36c = -1;
+    gdiObject_330 = 0;
+    drawArea_334 = 0;
+    areaWidth_368 = -1;
+    areaHeight_36c = -1;
     field_370 = 0;
     field_374 = 0;
     field_378 = 0;
     field_37c = 0;
     field_380 = 0;
-    field_384 = -1;
-    field_38c = 0;
+    soundId_384 = -1;
+    chainHead_38c = 0;
     field_390 = 0;
     field_394 = 0;
     *(int*)this = 0x622c74;
@@ -232,28 +232,28 @@ TMessagePanel* TMessagePanel::D_4B69A0(int flags)
 MATCH_FUNC(0x4B69C0)
 C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
 {
-    if (field_330 != 0)
+    if (gdiObject_330 != 0)
     {
-        g_iat_DeleteObject_61C098((void*)field_330);
-        field_330 = 0;
+        g_iat_DeleteObject_61C098((void*)gdiObject_330);
+        gdiObject_330 = 0;
     }
-    TDrawArea* d = (TDrawArea*)field_334;
+    TDrawArea* d = (TDrawArea*)drawArea_334;
     if (d != 0)
     {
         d->Destroy_45FA20();
         free_5F90B0(d);
-        field_334 = 0;
+        drawArea_334 = 0;
     }
-    if (field_384 != -1)
+    if (soundId_384 != -1)
     {
         if (g_game_6645c4->soundManager_90)
-            g_game_6645c4->soundManager_90->Release_521470(field_384);
-        field_384 = -1;
+            g_game_6645c4->soundManager_90->Release_521470(soundId_384);
+        soundId_384 = -1;
     }
-    while (field_38c != 0)
+    while (chainHead_38c != 0)
     {
-        int n = field_38c;
-        field_38c = *(int*)(n + 0x240);
+        int n = chainHead_38c;
+        chainHead_38c = *(int*)(n + 0x240);
         free_5F90B0((void*)n);
     }
 }

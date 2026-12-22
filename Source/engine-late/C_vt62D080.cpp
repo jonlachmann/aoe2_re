@@ -53,7 +53,7 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
         && GetForegroundWindow() == this->area_20->hwnd_4
         && !((TPanelSystem*)0x66ea48)->GetFocusPanel_47DA00()
         && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
-        && !this->f8c8) {
+        && !this->scrolling_8c8) {
         TRect r;
         tagPOINT_ pt;
         GetWindowRect(this->area_20->hwnd_4, &r);

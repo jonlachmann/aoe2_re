@@ -36,7 +36,7 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt624CD0_4E91A0 : public TScr4E91A0 {
@@ -47,14 +47,14 @@ public:
     void ReadButtonTable_4E9F80();
     char pad_7e4[0x80c - 0x7e4];
     int f_80c;                    // +0x80C
-    TTextPanel* f_810;             // +0x810 title
-    TTextPanel* f_814;             // +0x814
+    TTextPanel* panel_810;             // +0x810 title
+    TTextPanel* text_814;             // +0x814
     char pad_818[0x824 - 0x818];
-    TButtonPanel* f_824;             // +0x824 start button
+    TButtonPanel* cancel_btn_824;             // +0x824 start button
     char pad_828[0x868 - 0x828];
-    TPanel* f_868;            // +0x868
+    TPanel* quit_btn_868;            // +0x868
     TPanel* f_86c;            // +0x86C difficulty caption
-    TDropDownPanel* f_870;            // +0x870 difficulty drop-down
+    TDropDownPanel* difficulty_870;            // +0x870 difficulty drop-down
     TTextPanel* f_874;             // +0x874
 };
 MATCH_FUNC(0x4E91A0)
@@ -70,27 +70,27 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     sprintf(name, "cam%d", camp);
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, name, camp + 0xc44a, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     f_874 = 0;
     if (g_game_6645c4->Get_5B4560() == 8) {
-        if (!M_4A4570(this, &f_810, 0x2894a, 0x19, 4, 0x2ee, 0xc8, 1, 1, 0, 0))
+        if (!M_4A4570(this, &panel_810, 0x2894a, 0x19, 4, 0x2ee, 0xc8, 1, 1, 0, 0))
             return;
-        f_810->M_4BBA40(0);
-        f_810->SetTextColors_4BBA80(0, 0);
-        if (!M_4A4570(this, &f_814, 0x2894b, 0xf5, 0x21, 0x12c, 0xc8, 0xb, 1, 0, 0))
+        panel_810->M_4BBA40(0);
+        panel_810->SetTextColors_4BBA80(0, 0);
+        if (!M_4A4570(this, &text_814, 0x2894b, 0xf5, 0x21, 0x12c, 0xc8, 0xb, 1, 0, 0))
             return;
-        f_814->M_4BBA40(0);
-        f_814->SetTextColors_4BBA80(0, 0);
+        text_814->M_4BBA40(0);
+        text_814->SetTextColors_4BBA80(0, 0);
         if (!M_4A4570(this, &f_874, 0x28d47, 4, 0x203, 0x11b, 0x50, 0xb, 0, 0, 1))
             return;
         f_874->SetTextColors_4BBA80(0, 0);
         f_874->M_4BBA40(0);
     } else {
-        if (!M_4A4570(this, &f_810, camp * 30 + 0x28859, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0))
+        if (!M_4A4570(this, &panel_810, camp * 30 + 0x28859, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0))
             return;
     }
     f_80c = a4;
@@ -99,8 +99,8 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
         text = 0x2bf4;
     else
         text = 0x2bf3;
-    M_4A3D40(this, &f_824, text, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0);
-    TButtonPanel* b = f_824;
+    M_4A3D40(this, &cancel_btn_824, text, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0);
+    TButtonPanel* b = cancel_btn_824;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -108,35 +108,35 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     if (g_game_6645c4->Get_5B4560() != 8) {
         if (!M_4A4570(this, &f_86c, 0x2bcf, 0x25a, 0x1a4, 0xbe, 0x14, 0, 0, 0, 0))
             return;
-        if (!M_4A4ED0(this, &f_870, 0x82, 0x64, 0x25f, 0x1bc, 0x82, 0x18, 0xb))
+        if (!M_4A4ED0(this, &difficulty_870, 0x82, 0x64, 0x25f, 0x1bc, 0x82, 0x18, 0xb))
             return;
-        f_870->Clear_4B2AD0();
-        f_870->AddString_4B2940(0x2bd4, 4);
-        f_870->AddString_4B2940(0x2bd3, 3);
-        f_870->AddString_4B2940(0x2bd2, 2);
-        f_870->AddString_4B2940(0x2bd1, 1);
-        f_870->AddString_4B2940(0x2bd0, 0);
+        difficulty_870->Clear_4B2AD0();
+        difficulty_870->AddString_4B2940(0x2bd4, 4);
+        difficulty_870->AddString_4B2940(0x2bd3, 3);
+        difficulty_870->AddString_4B2940(0x2bd2, 2);
+        difficulty_870->AddString_4B2940(0x2bd1, 1);
+        difficulty_870->AddString_4B2940(0x2bd0, 0);
         int d = g_game_6645c4->Get_422320();
         if (d < 0 || d > 4) {
             d = 3;
             g_game_6645c4->Set_422330(3);
         }
         g_game_6645c4->Set9BE_421C20(d);
-        f_870->SelectByValue_4B2810(f_870->M_4B2A10(d));
+        difficulty_870->SelectByValue_4B2810(difficulty_870->M_4B2A10(d));
     }
-    if (!M_4A3D40(this, &f_868, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+    if (!M_4A3D40(this, &quit_btn_868, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    f_868->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    quit_btn_868->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     BuildButtons_4E9C20();
     int n = 0;
-    if (f_870) {
-        list[0] = f_870;
+    if (difficulty_870) {
+        list[0] = difficulty_870;
         n = 1;
     }
-    list[n] = f_824;
+    list[n] = cancel_btn_824;
     n++;
     M_4A1FF0(list, n);
-    SetCurrChild_4A1DD0(f_824);
+    SetCurrChild_4A1DD0(cancel_btn_824);
     g_movie_8_1_played_75ff40 = 0;
     g_game_6645c4->SetByte_5BC9F0(3);
 }
@@ -171,31 +171,31 @@ public:
     virtual void vslot_00(int a1);
     ~C_vt624CD0_4E95D0();
     char pad_7e4[0x810 - 0x7e4];
-    void* f_810;                  // +0x810
+    void* panel_810;                  // +0x810
     char pad_814[0x820 - 0x814];
-    void* f_820;                  // +0x820
-    void* f_824;                  // +0x824
-    void* f_828[8];               // +0x828
-    void* f_848[8];               // +0x848
-    void* f_868;                  // +0x868
+    void* start_btn_820;                  // +0x820
+    void* cancel_btn_824;                  // +0x824
+    void* panel_button_828[8];               // +0x828
+    void* text_848[8];               // +0x848
+    void* quit_btn_868;                  // +0x868
     char pad_86c[0x870 - 0x86c];
-    void* f_870;                  // +0x870
+    void* difficulty_870;                  // +0x870
     void* f_874;                  // +0x874
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E95D0)
 C_vt624CD0_4E95D0::~C_vt624CD0_4E95D0()
 {
-    Destroy_4A2120(&f_810);
-    Destroy_4A2120(&f_820);
-    Destroy_4A2120(&f_824);
-    Destroy_4A2120(&f_868);
-    Destroy_4A2120(&f_870);
+    Destroy_4A2120(&panel_810);
+    Destroy_4A2120(&start_btn_820);
+    Destroy_4A2120(&cancel_btn_824);
+    Destroy_4A2120(&quit_btn_868);
+    Destroy_4A2120(&difficulty_870);
     Destroy_4A2120(&f_874);
     for (int i = 0; i < 8; i++)
     {
-        Destroy_4A2120(&f_828[i]);
-        Destroy_4A2120(&f_848[i]);
+        Destroy_4A2120(&panel_button_828[i]);
+        Destroy_4A2120(&text_848[i]);
     }
 }
 #endif

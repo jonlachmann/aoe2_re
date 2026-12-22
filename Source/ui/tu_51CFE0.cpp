@@ -26,7 +26,7 @@ public:
                  int font, int a9, int a10, int a11);
     void Destroy_4A2120(void* slot);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt62694C_51CFE0 : public B51CFE0 {
@@ -62,7 +62,7 @@ C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int
         rows_7e8[i] = 0;
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_stms", 0xc3a5, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetInt_4A39E0(0);
@@ -132,7 +132,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
     }
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, buf, id, 0)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetF8_4A3410(0x280, 0x1e0);

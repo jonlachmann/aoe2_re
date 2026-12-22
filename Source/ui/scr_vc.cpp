@@ -34,9 +34,9 @@ public:
                  int a9, int a10, int a11);
     void SetCurrChild_4A1DD0(void* child);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328[6];   // +0x328 bevel colours
+    unsigned char bevel_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
 class T51E060Scn {
@@ -49,14 +49,14 @@ class C_scr_vc_51E060 : public B51E060 {
 public:
     virtual void vslot_00(int a1);
     C_scr_vc_51E060(char* text, char fromGame, int pic);
-    TPanel* field_7e4;        // +0x7E4
-    TTextPanel* field_7e8;         // +0x7E8
-    TPanel* field_7ec;        // +0x7EC
-    TButtonPanel* field_7f0;         // +0x7F0
-    TButtonPanel* field_7f4[3];      // +0x7F4
-    unsigned char field_800;      // +0x800
+    TPanel* panel_7e4;        // +0x7E4
+    TTextPanel* text_7e8;         // +0x7E8
+    TPanel* panel_7ec;        // +0x7EC
+    TButtonPanel* ok_btn_7f0;         // +0x7F0
+    TButtonPanel* page_btns_7f4[3];      // +0x7F4
+    unsigned char in_game_800;      // +0x800
     char pad_801[3];
-    int field_804;                // +0x804
+    int picture_804;                // +0x804
 };
 static inline RGE_Game_World* W51E060() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
@@ -64,20 +64,20 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     : B51E060("Mission Dialog")
 {
     char count = 0;
-    field_7e4 = 0;
-    field_7f0 = 0;
-    field_7e8 = 0;
-    field_7ec = 0;
-    field_800 = fromGame;
-    field_804 = 0;
+    panel_7e4 = 0;
+    ok_btn_7f0 = 0;
+    text_7e8 = 0;
+    panel_7ec = 0;
+    in_game_800 = fromGame;
+    picture_804 = 0;
     char title[260];
     char bg[260];
     for (int i = 0; i < 3; i++)
-        field_7f4[i] = 0;
+        page_btns_7f4[i] = 0;
     strcpy(bg, "scr9");
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38c, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetupShadowArea_4A2D50(0);
@@ -88,52 +88,52 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     } else {
         strcpy(title, Str_4A2180(0x2655));
     }
-    M_4A4830(this, &field_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
-    M_4A4830(this, &field_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
-    ((TEasy_Panel*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
-    field_7e8->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
-                       field_328[4], field_328[5]);
-    field_7e8->SetTextColors_4BBA80(0, 0xc8c8c8);
-    M_4A3D40(this, &field_7f0, 0xfa1, 0, 0x25d, 0x230, 0xbe, 0x25, 0, 0, 0);
-    M_4A3D40(this, &field_7f4[0], 0x2a31, 0, 5, 0x230, 0xbe, 0x25, 0, -1, 0);
-    M_4A3D40(this, &field_7f4[1], 0x2a32, 0, 0xcd, 0x230, 0xbe, 0x25, 0, -1, 0);
-    M_4A3D40(this, &field_7f4[2], 0x2a37, 0, 0x195, 0x230, 0xbe, 0x25, 0, -1, 0);
+    M_4A4830(this, &panel_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
+    M_4A4830(this, &text_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
+    ((TEasy_Panel*)this)->M_4A55F0(&panel_7ec, text_7e8, 0x14);
+    text_7e8->SetBevel_10C(0, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
+                       bevel_328[4], bevel_328[5]);
+    text_7e8->SetTextColors_4BBA80(0, 0xc8c8c8);
+    M_4A3D40(this, &ok_btn_7f0, 0xfa1, 0, 0x25d, 0x230, 0xbe, 0x25, 0, 0, 0);
+    M_4A3D40(this, &page_btns_7f4[0], 0x2a31, 0, 5, 0x230, 0xbe, 0x25, 0, -1, 0);
+    M_4A3D40(this, &page_btns_7f4[1], 0x2a32, 0, 0xcd, 0x230, 0xbe, 0x25, 0, -1, 0);
+    M_4A3D40(this, &page_btns_7f4[2], 0x2a37, 0, 0x195, 0x230, 0xbe, 0x25, 0, -1, 0);
     for (int k = 0; k < 3; k++)
-        field_7f4[k]->SetRadioGroup_4AF400(field_7f4, 3);
+        page_btns_7f4[k]->SetRadioGroup_4AF400(page_btns_7f4, 3);
     if (((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(0)) {
-        field_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(0), 0);
-        field_7f4[1]->SelectRadio_4AF870();
+        text_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(0), 0);
+        page_btns_7f4[1]->SelectRadio_4AF870();
         count = 1;
     } else {
-        field_7f4[1]->SetActive_14(0);
+        page_btns_7f4[1]->SetActive_14(0);
     }
     if (((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(4)) {
         if (!count) {
-            field_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(4), 0);
-            field_7f4[0]->SelectRadio_4AF870();
+            text_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(4), 0);
+            page_btns_7f4[0]->SelectRadio_4AF870();
         }
         count++;
     } else {
-        field_7f4[0]->SetActive_14(0);
+        page_btns_7f4[0]->SetActive_14(0);
     }
     if (((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(1)) {
         if (!count) {
-            field_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(1), 0);
-            field_7f4[2]->SelectRadio_4AF870();
+            text_7e8->SetTextLines_FC(((T51E060Scn*)W51E060()->obj_6c)->Text_4CFA00(1), 0);
+            page_btns_7f4[2]->SelectRadio_4AF870();
         }
         count++;
     } else {
-        field_7f4[2]->SetActive_14(0);
+        page_btns_7f4[2]->SetActive_14(0);
         if (!count)
-            field_7e8->SetActive_14(0);
+            text_7e8->SetActive_14(0);
     }
     if (count == 1) {
-        field_7f4[0]->SetActive_14(0);
-        field_7f4[1]->SetActive_14(0);
-        field_7f4[2]->SetActive_14(0);
+        page_btns_7f4[0]->SetActive_14(0);
+        page_btns_7f4[1]->SetActive_14(0);
+        page_btns_7f4[2]->SetActive_14(0);
     }
-    SetCurrChild_4A1DD0(field_7f0);
-    field_804 = pic;
+    SetCurrChild_4A1DD0(ok_btn_7f0);
+    picture_804 = pic;
 }
 #pragma function(strcpy, strlen)
 #endif
@@ -168,22 +168,22 @@ class C_scr_vc_51E520 : public B51E520 {
 public:
     virtual void vslot_00(int a1);
     ~C_scr_vc_51E520();
-    T51E520Obj* field_7e4;        // +0x7E4
-    T51E520Obj* field_7e8;        // +0x7E8
-    T51E520Obj* field_7ec;        // +0x7EC
-    T51E520Obj* field_7f0;        // +0x7F0
-    T51E520Obj* field_7f4[3];     // +0x7F4
+    T51E520Obj* panel_7e4;        // +0x7E4
+    T51E520Obj* text_7e8;        // +0x7E8
+    T51E520Obj* panel_7ec;        // +0x7EC
+    T51E520Obj* ok_btn_7f0;        // +0x7F0
+    T51E520Obj* page_btns_7f4[3];     // +0x7F4
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51E520)
 C_scr_vc_51E520::~C_scr_vc_51E520()
 {
-    delete field_7e4;
-    delete field_7e8;
-    delete field_7ec;
-    delete field_7f0;
+    delete panel_7e4;
+    delete text_7e8;
+    delete panel_7ec;
+    delete ok_btn_7f0;
     for (int i = 0; i < 3; i++)
-        delete field_7f4[i];
+        delete page_btns_7f4[i];
 }
 #endif
 

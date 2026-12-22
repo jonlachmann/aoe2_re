@@ -141,11 +141,11 @@ public:
     char pad_00[0xc];
     int field_c;                  // +0x0C
     char pad_10[0x20 - 0x10];
-    int field_20;                 // +0x20
+    int render_area_20;                 // +0x20
     char pad_24[0xdc - 0x24];
-    int field_dc;                 // +0xDC
+    int error_dc;                 // +0xDC
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328;      // +0x328
+    unsigned char bevel_328;      // +0x328
     unsigned char field_329;
     unsigned char field_32a;
     unsigned char field_32b;
@@ -834,7 +834,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     int a6c = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(a6c, "main", 0xc3a1, 1))
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
@@ -845,7 +845,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     field_c20 = new T6251Shape("main.slp", 0xc437);
     if (!field_c20 || !field_c20->field_14)
     {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
 
@@ -862,8 +862,8 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         return;
     if (!M_4A4830(this, &field_9a4, "", 0x1b5, 0x44, 0x162, 0x18b, 0xb, 0, 0, 1))
         return;
-    field_9a0->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
-    field_9a4->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
+    field_9a0->Vt_67(3, bevel_328, field_329, field_32a, field_32b, field_32c, field_32d);
+    field_9a4->Vt_67(3, bevel_328, field_329, field_32a, field_32b, field_32c, field_32d);
     field_9a0->M_4A1E50(2, 0);
     field_9a4->M_4A1E50(2, 0);
     field_9a0->Vt_05(0);
@@ -876,10 +876,10 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     x = g_game_6645c4->Sound_41F6E0(0x1c);
     for (i = 0; i < 9; i++)
     {
-        field_80c[i] = new T6251Button(field_20, this, x, pal->f0, pal->f4, pal->f8, field_c20);
-        if (!field_80c[i] || field_80c[i]->field_dc)
+        field_80c[i] = new T6251Button(render_area_20, this, x, pal->f0, pal->f4, pal->f8, field_c20);
+        if (!field_80c[i] || field_80c[i]->error_dc)
         {
-            field_dc = 1;
+            error_dc = 1;
             return;
         }
         field_80c[i]->M_5A6780();
@@ -1066,7 +1066,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     FillServiceList_4F0D70();
 
     M_4A4830(this, &field_8a4, "", 0x1b4, 0x49, 0x152, 0x199, 0xa, 0, 0, 0);
-    field_8a4->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
+    field_8a4->Vt_67(3, bevel_328, field_329, field_32a, field_32b, field_32c, field_32d);
     M_4A4570(this, &field_8a8, 0x2419, 0x1b8, 0x34, 0x14a, 0x32, 4, 0, 0, 1);
     sprintf(line, GetString_4A2180(0x241a), g_game_6645c4->M_4218A0(g_64d4ac));
     M_4A4830(this, &field_8ac, line, 0x1b8, 0x62, 0x14a, 0x12, 0xb, 0, 0, 0);
@@ -1079,7 +1079,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
             field_8cc = new T6251Pic();
             if (field_8cc)
             {
-                field_8cc->M_4B8040(field_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
+                field_8cc->M_4B8040(render_area_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
                                     "circlep", 0xc4e0, 0, 1);
                 sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
                 M_4A4830(this, &field_8b4, line,
@@ -1114,7 +1114,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     ActivateButtons_4ED630(0);
     g_comm_handler_664520->Set1C68_4329B0(0);
     M_4A4570(this, &field_8d0, 0x2544, 0x1cc, 0x78, 0x122, 0xc8, 0xb, 0, 0, 1);
-    field_8d0->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
+    field_8d0->Vt_67(3, bevel_328, field_329, field_32a, field_32b, field_32c, field_32d);
     field_8d0->Vt_05(0);
 
     field_a08[0] = 0;
@@ -2746,7 +2746,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             ((Sprintf4F0480)sub_5FCE14_sprintf)(buf, GetString_4A2180(0x2415), g_game_6645c4->M_41CE60());
             NET480->SetSessionName_42E1E0(buf, 0);
             NET480->SetSessionName_42E1E0(buf, 1);
-            T4F0480Area* area = (T4F0480Area*)field_20;
+            T4F0480Area* area = (T4F0480Area*)render_area_20;
             SCREENS->SetCurrentPanel_49F770("Main Menu", 0);
             g_game_6645c4->M_41F8A0();
             T6251Guid cur = NET480->field_12dc;

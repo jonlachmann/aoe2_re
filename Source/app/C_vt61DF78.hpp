@@ -235,12 +235,12 @@ public:
     int frameCount_530;                // +0x530 (0x41C7A0 clears +0x530..+0x550)
     int field_534;                // +0x534 counter (0x41C840)
     int field_538;                // +0x538 counter (0x41C850)
-    int field_53C;                // +0x53C
+    int prev53c;                // +0x53C
     unsigned statSamples_540;           // +0x540 stats sample count (0x41C8E0)
-    int field_544;                // +0x544
-    int field_548;                // +0x548
-    int field_54C;                // +0x54C
-    int field_550;                // +0x550
+    int prev544;                // +0x544
+    int rate548;                // +0x548
+    int rate54c;                // +0x54C
+    int rate550;                // +0x550
     TAppStat41C800 stats_554[30]; // +0x554 per-slot timing stats (0x41C800..0x41C8C0)
     int field_914;                // +0x914 (0x4E30C0 toggle)
     char pad_918[0x924 - 0x918];
@@ -286,7 +286,7 @@ public:
     int autoSave_B4C;                // +0xB4C
     char pad_B50[0x108C - 0xB50];
     float user_speed_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
-    int field_1090;               // +0x1090
+    int diff_1090;               // +0x1090
     unsigned char field_1094;     // +0x1094
     unsigned char array_1095[0x10A0 - 0x1095]; // +0x1095 per-player bytes
     TDrawArea* mapSaveArea_10A0;  // +0x10A0 diamond-map save area (0x422340 creates it)

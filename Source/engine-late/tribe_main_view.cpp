@@ -130,7 +130,7 @@ public:
     char pad_7c[0x10c - 0x7c];
     C_cluster_4AD860* world;           // +0x10C
     char pad_110[0x8b0 - 0x110];
-    E5DF_Panel* f8b0;             // +0x8B0
+    E5DF_Panel* child_8b0;             // +0x8B0
     char pad_8b4[0x8c4 - 0x8b4];
     unsigned long last_8c4;       // +0x8C4
     int scrolling_8c8;            // +0x8C8
@@ -510,8 +510,8 @@ TRIBE_Main_View* TRIBE_Main_View::Init_5DEF00()
     scrolling_8b8 = 0;
     last_x_8bc = -1;
     last_y_8c0 = -1;
-    field_8c4 = 0;
-    f8c8 = 0;
+    last_8c4 = 0;
+    scrolling_8c8 = 0;
     f8cc = 0;
     for (int i = 0; i < 10; i++) {
         marks_8d0[i] = 0;
@@ -644,7 +644,7 @@ int E5DF_KView::KeyScroll_5DF370()
     }
     if (moved) {
         this->SetRedraw(1);
-        E5DF_Panel* p = this->f8b0;
+        E5DF_Panel* p = this->child_8b0;
         if (p)
             p->SetRedraw(1);
     }

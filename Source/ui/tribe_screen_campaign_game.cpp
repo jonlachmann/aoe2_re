@@ -36,10 +36,10 @@ public:
 class TBtn4E8620 {               // +0x974 back button
 public:
     char pad_00[0x2a8];
-    int f_2a8;
-    int f_2ac;
-    int f_2b0;
-    int f_2b4;
+    int hotkey_2a8;
+    int hotkeyShift_2ac;
+    int hotkeyCtrl_2b0;
+    int hotkeyAlt_2b4;
 };
 class TScr4E8620 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -59,9 +59,9 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328[6];   // +0x328 bevel colours
+    unsigned char bevel_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
 class C_vt624AF4_4E8620 : public TScr4E8620 {
@@ -70,12 +70,12 @@ public:
     void Init_4E8880();
     void M_4E8C40();
     void M_4E8EA0();
-    TPanel* f_7e4;            // +0x7E4
+    TPanel* title_7e4;            // +0x7E4
     char pad_7e8[0x974 - 0x7e8];
-    TBtn4E8620* f_974;            // +0x974
-    TPanel* f_978;            // +0x978
+    TBtn4E8620* main_menu_btn_974;            // +0x974
+    TPanel* x_btn_978;            // +0x978
     char pad_97c[0x984 - 0x97c];
-    TListPnl4E8620* f_984;        // +0x984
+    TListPnl4E8620* panel_984;        // +0x984
 };
 #endif
 
@@ -98,24 +98,24 @@ class C_vt624AF4_4E8940 : public B4E8940 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624AF4_4E8940();
-    void* f_7e4;                  // +0x7E4
+    void* title_7e4;                  // +0x7E4
     char pad_7e8[0x7fc - 0x7e8];
-    void* f_7fc;                  // +0x7FC
-    void* f_800;                  // +0x800
-    void* f_804;                  // +0x804
-    void* f_808;                  // +0x808
-    void* f_80c;                  // +0x80C
-    void* f_810[8];               // +0x810
+    void* panel_7fc;                  // +0x7FC
+    void* panel_800;                  // +0x800
+    void* panel_804;                  // +0x804
+    void* panel_808;                  // +0x808
+    void* panel_80c;                  // +0x80C
+    void* panel_button_810[8];               // +0x810
     char pad_830[0x8d0 - 0x830];
     void* f_8d0[8];               // +0x8D0
     char pad_8f0[0x970 - 0x8f0];
-    void* f_970;                  // +0x970
-    void* f_974;                  // +0x974
-    void* f_978;                  // +0x978
-    void* f_97c;                  // +0x97C
-    void* f_980;                  // +0x980
-    void* f_984;                  // +0x984
-    void* f_988;                  // +0x988
+    void* back_btn_970;                  // +0x970
+    void* main_menu_btn_974;                  // +0x974
+    void* x_btn_978;                  // +0x978
+    void* panel_97c;                  // +0x97C
+    void* panel_980;                  // +0x980
+    void* panel_984;                  // +0x984
+    void* panel_988;                  // +0x988
 };
 
 // 0x4E8880 — reset the child panel pointers and the eight per-scenario button
@@ -165,34 +165,34 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     M_4E8C40();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "cam", 0xc45b, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
-    if (!M_4A4570(this, &f_7e4, 0x2bea, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, 0x2bea, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0))
         return;
-    if (!M_4A4830(this, &f_984, "", 0x22, 0x162, 0x1c4, 0xbe, 0xb, 0, 0, 1))
+    if (!M_4A4830(this, &panel_984, "", 0x22, 0x162, 0x1c4, 0xbe, 0xb, 0, 0, 1))
         return;
-    f_984->SetBevel_10C(3, field_328[0], field_328[1], field_328[2], field_328[3], field_328[4],
-                        field_328[5]);
-    SetInt_4A6500(f_984);
+    panel_984->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3], bevel_328[4],
+                        bevel_328[5]);
+    SetInt_4A6500(panel_984);
     SetInt_4A6510(1);
-    if (!M_4A3D40(this, &f_974, 0x2be9, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0))
+    if (!M_4A3D40(this, &main_menu_btn_974, 0x2be9, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0))
         return;
-    TBtn4E8620* b = f_974;
-    b->f_2a8 = 0x1b;
-    b->f_2ac = 0;
-    b->f_2b0 = 0;
-    b->f_2b4 = 0;
-    if (!M_4A3D40(this, &f_978, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+    TBtn4E8620* b = main_menu_btn_974;
+    b->hotkey_2a8 = 0x1b;
+    b->hotkeyShift_2ac = 0;
+    b->hotkeyCtrl_2b0 = 0;
+    b->hotkeyAlt_2b4 = 0;
+    if (!M_4A3D40(this, &x_btn_978, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    f_978->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    x_btn_978->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     M_4E8EA0();
-    ((S4A1E50*)f_984)->M_4A1E50(1, 0);
-    list[0] = (TPanel*)f_974;
+    ((S4A1E50*)panel_984)->M_4A1E50(1, 0);
+    list[0] = (TPanel*)main_menu_btn_974;
     M_4A1FF0(list, 1);
-    SetCurrChild_4A1DD0((TPanel*)f_974);
+    SetCurrChild_4A1DD0((TPanel*)main_menu_btn_974);
 }
 #endif
 
@@ -241,22 +241,22 @@ void TRIBE_Screen_Campaign_Game::Init_4E8880()
 MATCH_FUNC(0x4E8940)
 C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
 {
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_984);
-    Destroy_4A2120(&f_988);
-    Destroy_4A2120(&f_7fc);
-    Destroy_4A2120(&f_800);
-    Destroy_4A2120(&f_804);
-    Destroy_4A2120(&f_808);
-    Destroy_4A2120(&f_80c);
-    Destroy_4A2120(&f_970);
-    Destroy_4A2120(&f_974);
-    Destroy_4A2120(&f_978);
-    Destroy_4A2120(&f_97c);
-    Destroy_4A2120(&f_980);
+    Destroy_4A2120(&title_7e4);
+    Destroy_4A2120(&panel_984);
+    Destroy_4A2120(&panel_988);
+    Destroy_4A2120(&panel_7fc);
+    Destroy_4A2120(&panel_800);
+    Destroy_4A2120(&panel_804);
+    Destroy_4A2120(&panel_808);
+    Destroy_4A2120(&panel_80c);
+    Destroy_4A2120(&back_btn_970);
+    Destroy_4A2120(&main_menu_btn_974);
+    Destroy_4A2120(&x_btn_978);
+    Destroy_4A2120(&panel_97c);
+    Destroy_4A2120(&panel_980);
     for (int i = 0; i < 8; i++)
     {
-        Destroy_4A2120(&f_810[i]);
+        Destroy_4A2120(&panel_button_810[i]);
         Destroy_4A2120(&f_8d0[i]);
     }
 }

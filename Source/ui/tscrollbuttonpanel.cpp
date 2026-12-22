@@ -22,7 +22,7 @@
 // the VC6 constructor symbol is byte-comparable.
 class C_pnl_btn_4B2C00 : public C_pnl_btn_4AF0E0 {
 public:
-    int field_2d4;                // +0x2D4
+    int owner_2d4;                // +0x2D4
     C_pnl_btn_4B2C00(int a1);
 };
 
@@ -93,7 +93,7 @@ C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
 {
     int v = a1;
     field_00 = 0x622838;
-    field_2d4 = v;
+    owner_2d4 = v;
 }
 
 MATCH_FUNC(0x4B2C20)

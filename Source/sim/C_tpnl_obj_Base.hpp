@@ -10,7 +10,7 @@ public:
     virtual void vslot_00();
     int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC setup failed
+    int error_dc;                 // +0xDC setup failed
     char pad_e0[0xf8 - 0xe0];
 };
 #endif

@@ -32,84 +32,84 @@ public:
     void M_4A1FF0(TPanel** list, short n);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class C_vt625008_4EAB30 : public TScr4EAB30 {
 public:
     C_vt625008_4EAB30();
     void Fill_4EAF20();
-    TPanel* f_7e4;            // +0x7E4 title
-    TPanel* f_7e8;            // +0x7E8 caption
-    TListPanel* f_7ec;             // +0x7EC game list
-    TPanel* f_7f0;            // +0x7F0 scroll bar
-    TButtonPanel* f_7f4;             // +0x7F4 load
-    TButtonPanel* f_7f8;             // +0x7F8 cancel
-    TButtonPanel* f_7fc;             // +0x7FC delete
+    TPanel* title_7e4;            // +0x7E4 title
+    TPanel* caption_7e8;            // +0x7E8 caption
+    TListPanel* list_7ec;             // +0x7EC game list
+    TPanel* scroll_7f0;            // +0x7F0 scroll bar
+    TButtonPanel* load_btn_7f4;             // +0x7F4 load
+    TButtonPanel* cancel_btn_7f8;             // +0x7F8 cancel
+    TButtonPanel* delete_btn_7fc;             // +0x7FC delete
 };
 MATCH_FUNC(0x4EAB30)
 C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
 {
     TPanel* list[4];
     *(void**)this = &g_vt_625008;
-    f_7e4 = 0;
-    f_7e8 = 0;
-    f_7ec = 0;
-    f_7f0 = 0;
-    f_7f4 = 0;
-    f_7f8 = 0;
-    f_7fc = 0;
+    title_7e4 = 0;
+    caption_7e8 = 0;
+    list_7ec = 0;
+    scroll_7f0 = 0;
+    load_btn_7f4 = 0;
+    cancel_btn_7f8 = 0;
+    delete_btn_7fc = 0;
     if (g_game_6645c4->gameMode_1D8 == 2)
         g_game_6645c4->M_421A50();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x280, 0x1e0);
-    if (!M_4A4570(this, &f_7e4, 0x24ff, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, 0x24ff, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    if (!M_4A4570(this, &f_7e8, 0x2502, 0x46, 0x32, 0x12c, 0x14, 4, 0, 0, 0))
+    if (!M_4A4570(this, &caption_7e8, 0x2502, 0x46, 0x32, 0x12c, 0x14, 4, 0, 0, 0))
         return;
-    if (!CreateList_4A5230(this, &f_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
+    if (!CreateList_4A5230(this, &list_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f0, f_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&scroll_7f0, list_7ec, 0x14))
         return;
-    f_7f0->SetHelp_4A21B0(0x7670, -1);
-    if (!M_4A3D40(this, &f_7f4, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    scroll_7f0->SetHelp_4A21B0(0x7670, -1);
+    if (!M_4A3D40(this, &load_btn_7f4, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &f_7fc, 0x24c9, 0, 0xfa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &delete_btn_7fc, 0x24c9, 0, 0xfa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &f_7f8, 0xfa2, 0, 0x19a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
+    if (!M_4A3D40(this, &cancel_btn_7f8, 0xfa2, 0, 0x19a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    f_7f4->SetHelp_4A21B0(0x7531, -1);
-    f_7f8->SetHelp_4A21B0(0x7532, -1);
-    TButtonPanel* b = f_7f8;
+    load_btn_7f4->SetHelp_4A21B0(0x7531, -1);
+    cancel_btn_7f8->SetHelp_4A21B0(0x7532, -1);
+    TButtonPanel* b = cancel_btn_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    b = f_7fc;
+    b = delete_btn_7fc;
     b->hotkey_2a8 = 0x2e;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
     Fill_4EAF20();
-    if (*(char*)f_7ec->GetCurLineValueThunk_4BCE80() == 0) {
-        f_7f4->SetDisabled_4AF980(1);
-        f_7fc->SetDisabled_4AF980(1);
+    if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0) {
+        load_btn_7f4->SetDisabled_4AF980(1);
+        delete_btn_7fc->SetDisabled_4AF980(1);
     }
-    int i = f_7ec->FindText_4BD430(g_game_6645c4->Get_5B42E0());
+    int i = list_7ec->FindText_4BD430(g_game_6645c4->Get_5B42E0());
     if (i != -1)
-        f_7ec->MoveSelection_4B60B0(1, i, 1);
-    SetCurrChild_4A1DD0(f_7ec);
-    list[0] = f_7ec;
-    list[1] = f_7f4;
-    list[2] = f_7fc;
-    list[3] = f_7f8;
+        list_7ec->MoveSelection_4B60B0(1, i, 1);
+    SetCurrChild_4A1DD0(list_7ec);
+    list[0] = list_7ec;
+    list[1] = load_btn_7f4;
+    list[2] = delete_btn_7fc;
+    list[3] = cancel_btn_7f8;
     M_4A1FF0(list, 4);
 }
 #endif
@@ -142,25 +142,25 @@ class C_vt625008_4EAE70 : public B4EAE70 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt625008_4EAE70();
-    void* f_7e4;                  // +0x7E4
-    void* f_7e8;                  // +0x7E8
-    void* f_7ec;                  // +0x7EC
-    void* f_7f0;                  // +0x7F0
-    void* f_7f4;                  // +0x7F4
-    void* f_7f8;                  // +0x7F8
-    void* f_7fc;                  // +0x7FC
+    void* title_7e4;                  // +0x7E4
+    void* caption_7e8;                  // +0x7E8
+    void* list_7ec;                  // +0x7EC
+    void* scroll_7f0;                  // +0x7F0
+    void* load_btn_7f4;                  // +0x7F4
+    void* cancel_btn_7f8;                  // +0x7F8
+    void* delete_btn_7fc;                  // +0x7FC
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EAE70)
 C_vt625008_4EAE70::~C_vt625008_4EAE70()
 {
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_7e8);
-    Destroy_4A2120(&f_7ec);
-    Destroy_4A2120(&f_7f0);
-    Destroy_4A2120(&f_7f4);
-    Destroy_4A2120(&f_7f8);
-    Destroy_4A2120(&f_7fc);
+    Destroy_4A2120(&title_7e4);
+    Destroy_4A2120(&caption_7e8);
+    Destroy_4A2120(&list_7ec);
+    Destroy_4A2120(&scroll_7f0);
+    Destroy_4A2120(&load_btn_7f4);
+    Destroy_4A2120(&cancel_btn_7f8);
+    Destroy_4A2120(&delete_btn_7fc);
 }
 #endif
 

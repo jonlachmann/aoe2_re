@@ -49,7 +49,7 @@ RGE_Color_Table* RGE_Color_Table::Init_423260(int fd)
     rge_read_4BE980(fd, &f_10, 4);
     rge_read_4BE980(fd, &f_14, 4);
     rge_read_4BE980(fd, &f_18, 4);
-    rge_read_4BE980(fd, &f_1C, 4);
+    rge_read_4BE980(fd, &color_1c_i, 4);
     rge_read_4BE980(fd, &f_20, 4);
     rge_read_4BE980(fd, &f_24, 4);
     rge_read_4BE980(fd, &f_28, 4);
@@ -93,7 +93,7 @@ RGE_Color_Table* RGE_Color_Table::Init_423380(void* f, int type)
     *(int*)this = 0x61e15c;
     type_04 = type;
     ((Fscanf8Fn_423380)sub_5FE1FC)(f, "%d %d %d %d %d %d %d %d", &f_0C, &f_10, &f_14, &f_18,
-                                   &f_1C, &f_20, &f_24, &f_28);
+                                   &color_1c_i, &f_20, &f_24, &f_28);
     map_08 = 0;
     f_2C = 0;
     f_30 = 0;
@@ -147,7 +147,7 @@ RGE_Color_Table* RGE_Color_Table::Init_4233E0(TDrawArea* area, int percent, Pale
     f_10 = -1;
     f_14 = -1;
     f_18 = -1;
-    f_1C = -1;
+    color_1c_i = -1;
     f_20 = -1;
     f_24 = -1;
     f_28 = -1;
@@ -206,7 +206,7 @@ void RGE_Color_Table::Save_4235F0(int fd)
     sub_4BEBD0(fd, &f_10, 4);
     sub_4BEBD0(fd, &f_14, 4);
     sub_4BEBD0(fd, &f_18, 4);
-    sub_4BEBD0(fd, &f_1C, 4);
+    sub_4BEBD0(fd, &color_1c_i, 4);
     sub_4BEBD0(fd, &f_20, 4);
     sub_4BEBD0(fd, &f_24, 4);
     sub_4BEBD0(fd, &f_28, 4);

@@ -20,8 +20,8 @@ class C_vt6225E0_4B0F30 : public C_vt622060_4A2370 {
 public:
     char pad_f8[0x7e4 - 0xf8];
     int field_7e4;                // +0x7E4
-    int field_7e8;                // +0x7E8
-    int field_7ec;                // +0x7EC
+    int prev_focus_7e8;                // +0x7E8
+    int owner_7ec;                // +0x7EC
     int field_7f0;                // +0x7F0
     int field_7f4;                // +0x7F4
     int field_7f8;                // +0x7F8
@@ -34,8 +34,8 @@ C_vt6225E0_4B0F30::C_vt6225E0_4B0F30(char* a1)
     : C_vt622060_4A2370(a1)
 {
     field_7e4 = 0;
-    field_7e8 = 0;
-    field_7ec = 0;
+    prev_focus_7e8 = 0;
+    owner_7ec = 0;
     field_7f0 = 11;
     field_7f4 = 11;
     field_7f8 = 11;
@@ -58,7 +58,7 @@ public:
 class C_vt6225E0_4B11A0 : public B4B11A0 {
 public:
     int field_7e4;                // +0x7E4
-    TPanel* field_7e8;        // +0x7E8 panel to refocus on close
+    TPanel* prev_focus_7e8;        // +0x7E8 panel to refocus on close
     virtual void vslot_00(int a1);
     ~C_vt6225E0_4B11A0();
 };
@@ -156,7 +156,7 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
     if (field_40)
     {
         field_40->SetRedraw_20(2);
-        field_40->SetCurrChild_4A1DD0(field_7e8);
+        field_40->SetCurrChild_4A1DD0(prev_focus_7e8);
     }
 }
 #endif

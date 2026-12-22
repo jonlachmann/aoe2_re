@@ -1639,7 +1639,7 @@ int S47D9F0::Get_47D9F0()
 MATCH_FUNC(0x47DA00)
 int C_cluster_47DA00::GetX_47DA00()
 {
-    return this->x_0c;
+    return this->names_0c;
 }
 
 // 0x47DA10 — one elevation smoothing pass over [x0..x1]x[y0..y1] grown by

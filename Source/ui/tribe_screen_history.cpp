@@ -43,11 +43,11 @@ public:
     char* GetString_4A2180(int id);
     void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0x20];
-    int field_20;                 // +0x20 draw area
+    int render_area_20;                 // +0x20 draw area
     char pad_24[0xdc - 0x24];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
-    unsigned char field_328[6];   // +0x328 bevel colours
+    unsigned char bevel_328[6];   // +0x328 bevel colours
     char pad_32e[0x7e4 - 0x32e];
 };
 class T4EA260Pic {               // local view kept: pnl_pic ctor 0x4B7F20 for the new-expression EH state (0x244 bytes)
@@ -62,15 +62,15 @@ public:
     C_vt624E2C_4EA260();
     void Init_4EA730();
     int Notify_4EA870(TPanel* who, int code, int id1, int id2);
-    TListPanel* f_7e4;             // +0x7E4 topic list
-    TPanel* f_7e8;            // +0x7E8 list scroll bar
-    TPanel* f_7ec;            // +0x7EC title
-    TListPanel* f_7f0;             // +0x7F0 text box
-    TPanel* f_7f4;            // +0x7F4 text scroll bar
-    T4EA260Pic* f_7f8;            // +0x7F8 picture
-    T4EA260Pic* f_7fc;            // +0x7FC picture
-    TButtonPanel* f_800;             // +0x800 back button
-    TPanel* f_804;            // +0x804
+    TListPanel* topic_list_7e4;             // +0x7E4 topic list
+    TPanel* panel_7e8;            // +0x7E8 list scroll bar
+    TPanel* text_7ec;            // +0x7EC title
+    TListPanel* text_7f0;             // +0x7F0 text box
+    TPanel* panel_7f4;            // +0x7F4 text scroll bar
+    T4EA260Pic* picture_7f8;            // +0x7F8 picture
+    T4EA260Pic* picture_7fc;            // +0x7FC picture
+    TButtonPanel* panel_800;             // +0x800 back button
+    TPanel* panel_804;            // +0x804
 };
 // 2026-12-17 prio hits: the L135 temp (42, ebx) must rise over the L125 temp (48, ebp) that holds the
 // zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
@@ -88,49 +88,49 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     Init_4EA730();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr_hist", 0xc38e, 1, 0, 0, 0, 0, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
-    if (!M_4A4830(this, &f_7ec, g_str_empty_662BE0, 0x13c, 0x26, 0x1a9, 0x18, 0x18, 1, 0, 0))
+    if (!M_4A4830(this, &text_7ec, g_str_empty_662BE0, 0x13c, 0x26, 0x1a9, 0x18, 0x18, 1, 0, 0))
         return;
-    if (!CreateList_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
+    if (!CreateList_4A5230(this, &topic_list_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7e8, topic_list_7e4, 0x14))
         return;
-    ApplyTextColors_4A66A0(f_7e4);
-    ((TTextPanel*)f_7e4)->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
-                                 field_328[4], field_328[5]);
-    ((S4BSetBulk*)f_7e4)->SetInt_4B67D0(0);
-    ((TTextPanel*)f_7e4)->M_4BBAA0(0, 0x15cad7);
-    ((S4BBA00*)f_7e4)->M_4BBA60(3);
-    f_7e4->SetSeparator_4B6860(1, 0);
-    ((S4BSetBulk*)f_7e4)->SetInt_4B6880(1);
-    f_7e4->Clear_4BD5E0();
+    ApplyTextColors_4A66A0(topic_list_7e4);
+    ((TTextPanel*)topic_list_7e4)->SetBevel_10C(0, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
+                                 bevel_328[4], bevel_328[5]);
+    ((S4BSetBulk*)topic_list_7e4)->SetInt_4B67D0(0);
+    ((TTextPanel*)topic_list_7e4)->M_4BBAA0(0, 0x15cad7);
+    ((S4BBA00*)topic_list_7e4)->M_4BBA60(3);
+    topic_list_7e4->SetSeparator_4B6860(1, 0);
+    ((S4BSetBulk*)topic_list_7e4)->SetInt_4B6880(1);
+    topic_list_7e4->Clear_4BD5E0();
     int n = atoi_5FD067(GetString_4A2180(0x4f56));
     for (i = 0; i < n; i++)
-        ((C_cluster_4BAE20*)f_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
-    f_7f8 = new T4EA260Pic();
-    if (!f_7f8)
+        ((C_cluster_4BAE20*)topic_list_7e4)->AppendLineId_4BCFE0(i + 0x4f57, i);
+    picture_7f8 = new T4EA260Pic();
+    if (!picture_7f8)
         return;
-    if (!f_7f8->M_4B8040(field_20, this, 0x151, 0x4a, 0x17f, 0xb9, "hist_pic", 0xc3f2, 0, 1))
+    if (!picture_7f8->M_4B8040(render_area_20, this, 0x151, 0x4a, 0x17f, 0xb9, "hist_pic", 0xc3f2, 0, 1))
         return;
-    f_7fc = new T4EA260Pic();
-    if (!f_7fc)
+    picture_7fc = new T4EA260Pic();
+    if (!picture_7fc)
         return;
-    if (!f_7fc->M_4B8040(field_20, this, 0xe, 0x197, 0xd8, 0xa1, "hist_pic", 0xc3f2, 0, 1))
+    if (!picture_7fc->M_4B8040(render_area_20, this, 0xe, 0x197, 0xd8, 0xa1, "hist_pic", 0xc3f2, 0, 1))
         return;
-    if (!M_4A3D40(this, &f_800, 0x4f4c, 0, 0x1b0, 0x214, 0xbe, 0x25, 0, 0, 0))
+    if (!M_4A3D40(this, &panel_800, 0x4f4c, 0, 0x1b0, 0x214, 0xbe, 0x25, 0, 0, 0))
         return;
-    TButtonPanel* b = f_800;
+    TButtonPanel* b = panel_800;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    if (!M_4A4830(this, &f_7f0, g_str_empty_662BE0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
+    if (!M_4A4830(this, &text_7f0, g_str_empty_662BE0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7f4, text_7f0, 0x14))
         return;
     int f0 = *(int*)g_game_6645c4->Font_41F6A0(0x1a);
     fonts[0] = f0;
@@ -140,19 +140,19 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     fonts[2] = f2;
     int* e = (int*)g_game_6645c4->Font_41F6A0(0x23);
     fonts[3] = e[0];
-    f_7f0->SetFont_4BB990(fonts, e[1], e[2]);
-    if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
+    text_7f0->SetFont_4BB990(fonts, e[1], e[2]);
+    if (!M_4A3D40(this, &panel_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    f_804->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    panel_804->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     TShape* shape = new TShape("btn_hist.slp", 0xc5b5);
     if (shape) {
-        ((C_cluster_4B8B20*)f_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)f_7e8)->SetFrames_4B8C30((int)shape, 0, 1, 3, 6);
-        ((C_cluster_4B8B20*)f_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
-        ((S4B8C30*)f_7f4)->SetFrames_4B8C30((int)shape, 5, 1, 3, 6);
+        ((C_cluster_4B8B20*)panel_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((S4B8C30*)panel_7e8)->SetFrames_4B8C30((int)shape, 0, 1, 3, 6);
+        ((C_cluster_4B8B20*)panel_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
+        ((S4B8C30*)panel_7f4)->SetFrames_4B8C30((int)shape, 5, 1, 3, 6);
     }
-    SetCurrChild_4A1DD0(f_7f0);
-    Notify_4EA870(f_7e4, 2, 0, 0);
+    SetCurrChild_4A1DD0(text_7f0);
+    Notify_4EA870(topic_list_7e4, 2, 0, 0);
 }
 #endif
 
@@ -201,35 +201,35 @@ class C_vt624E2C_4EA780 : public B4EA780 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt624E2C_4EA780();
-    void* f_7e4;                  // +0x7E4
-    void* f_7e8;                  // +0x7E8
-    void* f_7ec;                  // +0x7EC
-    void* f_7f0;                  // +0x7F0
-    void* f_7f4;                  // +0x7F4
-    void* f_7f8;                  // +0x7F8
-    void* f_7fc;                  // +0x7FC
-    void* f_800;                  // +0x800
-    void* f_804;                  // +0x804
+    void* topic_list_7e4;                  // +0x7E4
+    void* panel_7e8;                  // +0x7E8
+    void* text_7ec;                  // +0x7EC
+    void* text_7f0;                  // +0x7F0
+    void* panel_7f4;                  // +0x7F4
+    void* picture_7f8;                  // +0x7F8
+    void* picture_7fc;                  // +0x7FC
+    void* panel_800;                  // +0x800
+    void* panel_804;                  // +0x804
     char pad_808[0x80c - 0x808];
-    TShape* f_80c;          // +0x80C
+    TShape* shape_80c;          // +0x80C
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EA780)
 C_vt624E2C_4EA780::~C_vt624E2C_4EA780()
 {
-    Destroy_4A2120(&f_7ec);
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_7e8);
-    Destroy_4A2120(&f_7f0);
-    Destroy_4A2120(&f_7f4);
-    Destroy_4A2120(&f_7f8);
-    Destroy_4A2120(&f_7fc);
-    Destroy_4A2120(&f_800);
-    Destroy_4A2120(&f_804);
-    if (f_80c)
+    Destroy_4A2120(&text_7ec);
+    Destroy_4A2120(&topic_list_7e4);
+    Destroy_4A2120(&panel_7e8);
+    Destroy_4A2120(&text_7f0);
+    Destroy_4A2120(&panel_7f4);
+    Destroy_4A2120(&picture_7f8);
+    Destroy_4A2120(&picture_7fc);
+    Destroy_4A2120(&panel_800);
+    Destroy_4A2120(&panel_804);
+    if (shape_80c)
     {
-        delete f_80c;
-        f_80c = 0;
+        delete shape_80c;
+        shape_80c = 0;
     }
 }
 #endif

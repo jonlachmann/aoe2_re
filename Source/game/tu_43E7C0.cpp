@@ -106,9 +106,9 @@ void sub_43E7D0()
     int n = 0x200;
     S43E7D0* p = &g_formation_points_667958[0];
     do {
-        p->field_00 = 0;
-        p->field_04 = 0;
-        p->field_08 = 0;
+        p->x = 0;
+        p->y = 0;
+        p->z = 0;
         ++p;
     } while (--n);
 }

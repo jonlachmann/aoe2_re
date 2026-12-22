@@ -86,33 +86,33 @@ class C_tpnl_btn_5A5C50 : public C_pnl_btn_5A5C50base {
 public:
     unsigned char field_2d4;       // +0x2D4
     char pad_2d5[3];
-    int field_2d8;                 // +0x2D8
-    int field_2dc;                 // +0x2DC
+    int count_mode_2d8;                 // +0x2D8
+    int count_2dc;                 // +0x2DC
     char pad_2e0[4];
     unsigned char field_2e4;       // +0x2E4
     char pad_2e5[3];
-    int field_2e8;                 // +0x2E8
-    int field_2ec;                 // +0x2EC
-    int field_2f0;                 // +0x2F0
-    unsigned char field_2f4;       // +0x2F4
+    int bg_shape_2e8;                 // +0x2E8
+    int player_color_2ec;                 // +0x2EC
+    int running_total_2f0;                 // +0x2F0
+    unsigned char text_2f4;       // +0x2F4
     char pad_2f5[0x3f4 - 0x2f5];
     int field_3f4;                 // +0x3F4
     int field_3f8;                 // +0x3F8
-    unsigned char field_3fc;       // +0x3FC
+    unsigned char name_3fc;       // +0x3FC
     char pad_3fd[0x5fc - 0x3fd];
-    unsigned char field_5fc;       // +0x5FC
+    unsigned char enabled_5fc;       // +0x5FC
     unsigned char field_5fd;       // +0x5FD
-    unsigned char field_5fe;       // +0x5FE
+    unsigned char reset_5fe;       // +0x5FE
     char pad_5ff;
-    int field_600;                 // +0x600
+    int base_frame_600;                 // +0x600
     int field_604;                 // +0x604
-    int field_608;                 // +0x608
-    int field_60c;                 // +0x60C
-    int field_610;                 // +0x610
+    int tick_count_608;                 // +0x608
+    int elapsed_threshold_60c;                 // +0x60C
+    int last_time_610;                 // +0x610
     int field_614;                 // +0x614
     int field_618;                 // +0x618
     int field_61c;                 // +0x61C
-    int field_620;                 // +0x620
+    int running_total_620;                 // +0x620
     C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 };
 
@@ -133,30 +133,30 @@ MATCH_FUNC(0x5A5C50)
 C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     field_2e4 = 0;
-    field_2ec = 0;
-    field_2f0 = 0;
-    field_2f4 = 0;
-    field_3fc = 0;
+    player_color_2ec = 0;
+    running_total_2f0 = 0;
+    text_2f4 = 0;
+    name_3fc = 0;
     field_3f4 = 0;
     field_19c = 0;
     field_2d4 = 0;
-    field_2d8 = 0;
-    field_2dc = 0;
+    count_mode_2d8 = 0;
+    count_2dc = 0;
     field_3f8 = 0;
     field_614 = 0;
-    field_5fc = 0;
+    enabled_5fc = 0;
     field_604 = 0;
-    field_5fe = 0;
+    reset_5fe = 0;
     field_5fd = 0;
-    field_608 = 0;
-    field_600 = 0;
-    field_610 = 0;
+    tick_count_608 = 0;
+    base_frame_600 = 0;
+    last_time_610 = 0;
     field_618 = 0;
     field_61c = 0;
-    field_2e8 = a7;
+    bg_shape_2e8 = a7;
     field_00 = 0x62b970;
-    field_60c = 100;
-    field_620 = -1;
+    elapsed_threshold_60c = 100;
+    running_total_620 = -1;
     if (!M_4AF2E0(a1, a2, 0, 0, 0, 0, 1, a3, 1, -1))
     {
         field_dc = 1;

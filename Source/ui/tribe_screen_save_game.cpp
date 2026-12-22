@@ -39,7 +39,7 @@ public:
     void SetCurrChild_4A1DD0(void* child);
     void M_4A1FF0(void** list, short n);
     char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
 };
 class T504EB0Ctl { public: void SetE8_4A21B0(int id, int a); void Set_4B3160(char* t); };
@@ -47,13 +47,13 @@ class C_vt62615C_504EB0 : public B504EB0 {
 public:
     virtual void vslot_00(int a1);
     C_vt62615C_504EB0(int kind, char* name, int a3, int mode);
-    T504EB0Ctl* field_7e4;        // +0x7E4
-    T504EB0Ctl* field_7e8;        // +0x7E8 name edit box
+    T504EB0Ctl* title_7e4;        // +0x7E4
+    T504EB0Ctl* name_edit_7e8;        // +0x7E8 name edit box
     TListPanel* list_7ec;          // +0x7EC
-    T504EB0Ctl* field_7f0;        // +0x7F0
-    TButtonPanel* field_7f4;         // +0x7F4
-    TButtonPanel* field_7f8;         // +0x7F8
-    TButtonPanel* field_7fc;         // +0x7FC
+    T504EB0Ctl* panel_7f0;        // +0x7F0
+    TButtonPanel* ok_btn_7f4;         // +0x7F4
+    TButtonPanel* cancel_btn_7f8;         // +0x7F8
+    TButtonPanel* delete_btn_7fc;         // +0x7FC
     char name_800[0xa08 - 0x800]; // +0x800
     int field_a08;                // +0xA08
     int field_a0c;                // +0xA0C
@@ -84,13 +84,13 @@ class C_vt62615C_5052C0 : public B5052C0 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt62615C_5052C0();
-    void* f_7e4;                  // +0x7E4
-    void* f_7e8;                  // +0x7E8
-    void* f_7ec;                  // +0x7EC
-    void* f_7f0;                  // +0x7F0
-    void* f_7f4;                  // +0x7F4
-    void* f_7f8;                  // +0x7F8
-    void* f_7fc;                  // +0x7FC
+    void* title_7e4;                  // +0x7E4
+    void* name_edit_7e8;                  // +0x7E8
+    void* list_7ec;                  // +0x7EC
+    void* panel_7f0;                  // +0x7F0
+    void* ok_btn_7f4;                  // +0x7F4
+    void* cancel_btn_7f8;                  // +0x7F8
+    void* delete_btn_7fc;                  // +0x7FC
 };
 
 // 0x5053C0 — fill the list with the saved game ("<dir>*.gam") or, with
@@ -303,67 +303,67 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
 {
     void* tab[5];
     char buf[500];
-    field_7e4 = 0; field_7e8 = 0; list_7ec = 0; field_7f0 = 0;
-    field_7f4 = 0; field_7f8 = 0; field_7fc = 0;
+    title_7e4 = 0; name_edit_7e8 = 0; list_7ec = 0; panel_7f0 = 0;
+    ok_btn_7f4 = 0; cancel_btn_7f8 = 0; delete_btn_7fc = 0;
     field_a0c = a3; field_a10 = mode;
     field_a14 = mode == 2;
     if (!name && !kind)
         name = g_game_6645c4->Get_5B42E0();
     int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
-        field_dc = 1;
+        error_dc = 1;
         return;
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
-    if (!M_4A4570(this, &field_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
+    if (!M_4A4570(this, &title_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    if (!M_4A4CE0(this, &field_7e8, name,
+    if (!M_4A4CE0(this, &name_edit_7e8, name,
                   0xf6 - strlen(g_game_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_game_6645c4->installDir_210),
                   5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, field_a08 != 0, 1))
         return;
-    field_7e8->SetE8_4A21B0(0x7670, -1);
+    name_edit_7e8->SetE8_4A21B0(0x7670, -1);
     if (field_a10) {
         LogName_505380(buf);
-        field_7e8->Set_4B3160(buf);
+        name_edit_7e8->Set_4B3160(buf);
     }
     if (!CreateList_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
         return;
-    if (!((TEasy_Panel*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&panel_7f0, list_7ec, 0x14))
         return;
-    field_7f0->SetE8_4A21B0(0x7671, -1);
-    if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+    panel_7f0->SetE8_4A21B0(0x7671, -1);
+    if (!M_4A3D40(this, &ok_btn_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_7fc, 0x24c9, 0, 0x14a, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+    if (!M_4A3D40(this, &delete_btn_7fc, 0x24c9, 0, 0x14a, 0x21a, 0x8c, 0x2c, 0, 0, 0))
         return;
-    if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x231, 0x21a, 0x8c, 0x2c, 0, 0, 0))
+    if (!M_4A3D40(this, &cancel_btn_7f8, 0xfa2, 0, 0x231, 0x21a, 0x8c, 0x2c, 0, 0, 0))
         return;
-    field_7f4->SetHelp_4A21B0(0x7531, -1);
-    field_7f8->SetHelp_4A21B0(0x7532, -1);
-    TButtonPanel* b = field_7f8;
+    ok_btn_7f4->SetHelp_4A21B0(0x7531, -1);
+    cancel_btn_7f8->SetHelp_4A21B0(0x7532, -1);
+    TButtonPanel* b = cancel_btn_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    b = field_7fc;
+    b = delete_btn_7fc;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
     b->hotkey_2a8 = 0x2e;
     Fill_5053C0();
     if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
-        field_7fc->SetDisabled_4AF980(1);
-    SetCurrChild_4A1DD0(field_7e8);
-    tab[0] = field_7e8;
+        delete_btn_7fc->SetDisabled_4AF980(1);
+    SetCurrChild_4A1DD0(name_edit_7e8);
+    tab[0] = name_edit_7e8;
     tab[1] = list_7ec;
-    tab[2] = field_7f4;
-    tab[3] = field_7fc;
-    tab[4] = field_7f8;
+    tab[2] = ok_btn_7f4;
+    tab[3] = delete_btn_7fc;
+    tab[4] = cancel_btn_7f8;
     M_4A1FF0(tab, 5);
     if (field_a14)
-        Notify_5054C0(field_7f4, 1, 0, 0);
+        Notify_5054C0(ok_btn_7f4, 1, 0, 0);
 }
 #endif
 
@@ -381,13 +381,13 @@ MATCH_FUNC(0x5052C0)
 C_vt62615C_5052C0::~C_vt62615C_5052C0()
 {
     g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_7e8);
-    Destroy_4A2120(&f_7ec);
-    Destroy_4A2120(&f_7f0);
-    Destroy_4A2120(&f_7f4);
-    Destroy_4A2120(&f_7f8);
-    Destroy_4A2120(&f_7fc);
+    Destroy_4A2120(&title_7e4);
+    Destroy_4A2120(&name_edit_7e8);
+    Destroy_4A2120(&list_7ec);
+    Destroy_4A2120(&panel_7f0);
+    Destroy_4A2120(&ok_btn_7f4);
+    Destroy_4A2120(&cancel_btn_7f8);
+    Destroy_4A2120(&delete_btn_7fc);
 }
 #endif
 

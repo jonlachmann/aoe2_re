@@ -127,7 +127,7 @@ struct SGPoint { int x; int y; };
 
 class SGScore { public: int Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
 class SGObj { public: char M_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
-    int f98; char pad_9c[0xa2 - 0x9c]; char state_a2;
+    int name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
     char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0x158 - 0x155];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
     char pad_15c[0xa1c - 0x15c]; short sa1c; char pad_a1e[0x166c - 0xa1e]; float f166c; float f1670; };
