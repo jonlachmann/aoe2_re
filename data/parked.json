@@ -235,7 +235,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x41AC60": {
-  "file": "Source/app/C_vt61DE70.cpp",
+  "file": "Source/app/rge_active_sprite.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "gfx split eax->edi only in the original; all g/g2/frames forms tried",

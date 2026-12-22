@@ -1,3 +1,8 @@
+// rge_active_sprite.cpp: TU038 of the original link order (0x41AC60-0x41B020), low confidence; name: inferred: core vt:0x61DE70 RGE_Active_Sprite.
+// Classes: vt:0x61DE70
+// Assembled by Scripts/tu_move.py from Source/app/C_vt61DDB0.cpp, Source/app/C_vt61DE70.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/app/C_vt61DE70.cpp
 #include "C_vt61DE70.hpp"
 #include "C_vt61DEB8.hpp"
 
@@ -9,6 +14,40 @@ extern void __cdecl sub_5F90B0(void* p);
 // and with `shadow` the graphic's 0x525880 setup at (a2, a3).
 extern int __cdecl rand_5FCA45();
 class G41AC60 { public: void Sound_525880(int a1, int a2, int a3, int a4, int a5, int a6); };
+
+// 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
+// table (-1 = none), then the draw offset, frame and owner-only flag.
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+
+// 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
+// draw offset, frame and owner-only flag.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+struct G41ADD0 { char pad_00[0x72]; short id_72; };
+
+// ---- from Source/app/C_vt61DDB0.cpp
+#include "C_vt61DDB0.hpp"
+
+// 0x41A740 — call the thiscall helper then store the argument at +4.
+#include "app/C_vt61DDB0.hpp"
+
+// 0x41A4E0 — slot +0x30: load one sprite record by its flag byte (0 = end,
+// 1 = plain sprite 0x41AD20, 2 = animated sprite 0x41B190), prepend it and,
+// from data version 9.23 on, read its group/flags/count bytes.
+// local view kept: the sprite load ctors need real C++ ctors for the new EH states.
+class S41A4E0Plain { public: S41A4E0Plain(int fd, int a2); char pad_00[0x18]; };
+class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
+extern float g_6611fc;
+
+// 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
+// (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
+// guest pointer in an int field, so the bodies are guest-only.
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
+#include "sim/C_cluster_525610.hpp"
+
+#endif
+
+
 // WIP: original keeps `gfx` in eax and copies it to edi only inside the
 // frame branch (mov edi,eax after the flag test); ours holds it in edi from
 // entry (tried param vs local, field_04 reads, short temp).
@@ -43,9 +82,15 @@ RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsig
     return this;
 }
 
-// 0x41AD20 — load ctor: vtable, kind 1, the graphic by saved id from the
-// table (-1 = none), then the draw offset, frame and owner-only flag.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+MATCH_FUNC(0x41AD00)
+RGE_Active_Sprite* RGE_Active_Sprite::D_41AD00(int flags)
+{
+    Init_41ADA0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
 MATCH_FUNC(0x41AD20)
 RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
 {
@@ -64,15 +109,6 @@ RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
     return this;
 }
 
-MATCH_FUNC(0x41AD00)
-RGE_Active_Sprite* RGE_Active_Sprite::D_41AD00(int flags)
-{
-    Init_41ADA0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
 MATCH_FUNC(0x41ADA0)
 void RGE_Active_Sprite::Init_41ADA0()
 {
@@ -88,10 +124,6 @@ void RGE_Active_Sprite::M_41ADB0(int a, int b)
     f[0x10 / 4] = b;
 }
 
-// 0x41ADD0 — save: kind byte, the graphic's id (+0x72, -1 without one), the
-// draw offset, frame and owner-only flag.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-struct G41ADD0 { char pad_00[0x72]; short id_72; };
 MATCH_FUNC(0x41ADD0)
 void RGE_Active_Sprite::Save_41ADD0(int fd)
 {
@@ -174,3 +206,23 @@ char RGE_Active_Sprite::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
         return 0;
     return field_04->Box_526160(a1, a2, a3, a4, a5, 0);
 }
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x41B000)
+unsigned char T41AAC0::M_41B000()
+{
+    if (id_04)
+        return ((RGE_Sprite*)id_04)->MinType_526430();
+    return 20;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x41B010)
+int T41AAC0::M_41B010()
+{
+    if (id_04)
+        return ((RGE_Sprite*)id_04)->Small_5267D0();
+    return 0;
+}
+#endif

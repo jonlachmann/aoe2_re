@@ -1,7 +1,6 @@
 #include "C_vt61DDB0.hpp"
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // calloc
 
-
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
 
@@ -389,19 +388,5 @@ char RGE_Active_Sprite_List::M_41AC30(int id)
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 #include "sim/C_cluster_525610.hpp"
-MATCH_FUNC(0x41B000)
-unsigned char T41AAC0::M_41B000()
-{
-    if (id_04)
-        return ((RGE_Sprite*)id_04)->MinType_526430();
-    return 20;
-}
 
-MATCH_FUNC(0x41B010)
-int T41AAC0::M_41B010()
-{
-    if (id_04)
-        return ((RGE_Sprite*)id_04)->Small_5267D0();
-    return 0;
-}
 #endif

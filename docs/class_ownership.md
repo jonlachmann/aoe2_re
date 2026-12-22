@@ -54,8 +54,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D704` | app | 0x61D704 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/aimodule.cpp, Source/app/tacticalaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/aimodule.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61D890` | app | 0x61D890 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp | 58/58 |
-| `C_vt61DE70` | app | 0x61DE70 | Source/app/C_vt61DE70.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_animated_sprite.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt61DEB8` | app | 0x61DEB8 | Source/app/rge_active_animated_sprite.cpp | Source/app/C_vt61DE70.cpp, Source/app/rge_action_object.cpp | 17/17 |
+| `C_vt61DE70` | app | 0x61DE70 | Source/app/rge_active_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_animated_sprite.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
+| `C_vt61DEB8` | app | 0x61DEB8 | Source/app/rge_active_animated_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_sprite.cpp | 17/17 |
 | `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
 | `C_vt623E5C` | app | 0x623E5C | Source/ui/C_vt623E5C.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 5/5 |
 | `C_vt6280B4` | app | 0x6280B4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp | 24/24 |

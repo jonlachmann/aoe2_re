@@ -10,12 +10,12 @@
 class C_vt61DEB8 {
 public:
     virtual void slot_000();  // slot +0x000: sub_41B170 [matched] — Source/app/rge_active_animated_sprite.cpp
-    virtual void slot_001();  // slot +0x004: sub_41ADB0 [matched] — Source/app/C_vt61DE70.cpp
+    virtual void slot_001();  // slot +0x004: sub_41ADB0 [matched] — Source/app/rge_active_sprite.cpp
     virtual void slot_002();  // slot +0x008: sub_41B250 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_003();  // slot +0x00C: sub_41B2C0 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_004();  // slot +0x010: sub_41B4D0 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_005();  // slot +0x014: sub_41B580 [matched] — Source/app/rge_active_animated_sprite.cpp
-    virtual void slot_006();  // slot +0x018: sub_41AF10 [matched] — Source/app/C_vt61DE70.cpp
+    virtual void slot_006();  // slot +0x018: sub_41AF10 [matched] — Source/app/rge_active_sprite.cpp
     virtual void slot_007();  // slot +0x01C: sub_41B5F0 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_008();  // slot +0x020: sub_41B610 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_009();  // slot +0x024: sub_41B600 [matched] — Source/app/rge_active_animated_sprite.cpp

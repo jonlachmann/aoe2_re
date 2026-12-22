@@ -839,11 +839,11 @@
    "methods": 17,
    "owned_methods": 17,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61DE70.cpp",
+   "primary_file": "Source/app/rge_active_sprite.cpp",
    "owner_files": {
-    "Source/app/C_vt61DE70.cpp": 12,
     "Source/app/rge_action_object.cpp": 1,
     "Source/app/rge_active_animated_sprite.cpp": 1,
+    "Source/app/rge_active_sprite.cpp": 12,
     "Source/sim/tribe_action_off_map_trade.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 1
    },
@@ -867,13 +867,13 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_active_animated_sprite.cpp",
    "owner_files": {
-    "Source/app/C_vt61DE70.cpp": 2,
     "Source/app/rge_action_object.cpp": 1,
-    "Source/app/rge_active_animated_sprite.cpp": 14
+    "Source/app/rge_active_animated_sprite.cpp": 14,
+    "Source/app/rge_active_sprite.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61DE70.cpp",
-    "Source/app/rge_action_object.cpp"
+    "Source/app/rge_action_object.cpp",
+    "Source/app/rge_active_sprite.cpp"
    ],
    "staged_files": [],
    "split": true
