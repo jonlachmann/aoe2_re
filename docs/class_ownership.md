@@ -12,7 +12,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | Class | Region | Vtable | Primary TU | Other TUs | Owned/Methods |
 |---|---|---|---|---|---|
 | `C_cluster_403DC0` | app | — | Source/app/C_vt61C62C.cpp | Source/sim/C_cluster_403DC0.cpp | 2/2 |
-| `C_cluster_405790` | app | — | Source/app/C_cluster_405790.cpp | Source/sim/tu_545050.cpp | 2/2 |
+| `C_cluster_405790` | app | — | Source/app/rge_action_list.cpp | Source/sim/tu_545050.cpp | 2/2 |
 | `C_cluster_408200` | app | — | Source/app/rge_action_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_409A10` | app | — | Source/sim/tribe_action_kidnap.cpp | Source/app/C_vt61C62C.cpp | 3/3 |
 | `C_cluster_409CB0` | app | — | Source/sim/C_vt627094.cpp | Source/app/C_vt61C62C.cpp | 3/3 |
@@ -151,7 +151,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt628368` | sim | 0x628368 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_convert.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt6286E8` | sim | 0x6286E8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6286E8.cpp, Source/sim/tribe_action_build.cpp | 26/26 |
 | `C_vt628998` | sim | 0x628998 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_housing.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt6289FC` | sim | 0x6289FC | Source/app/C_vt61CAB4.cpp | Source/sim/tu_545050.cpp | 9/9 |
+| `C_vt6289FC` | sim | 0x6289FC | Source/app/rge_action_list.cpp | Source/sim/tu_545050.cpp | 9/9 |
 | `C_vt628A9C` | sim | 0x628A9C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628A9C.cpp | 25/25 |
 | `C_vt628B7C` | sim | 0x628B7C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_make_obj.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt628C60` | sim | 0x628C60 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628A9C.cpp, Source/sim/C_vt628C60.cpp | 25/25 |

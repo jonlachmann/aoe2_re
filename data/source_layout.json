@@ -304,7 +304,9 @@
    "0x4061C0",
    "0x4061F0",
    "0x406220"
-  ]
+  ],
+  "path": "Source/app/rge_action_list.cpp",
+  "path_name": "inferred: core vt:0x61CAB4 RGE_Action_List"
  },
  "TU008": {
   "kind": "game",

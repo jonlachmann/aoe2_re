@@ -11,7 +11,7 @@ TU003  402D50-4039B0  medium  Source/app/rge_action_enter.cpp  [inferred: core v
 TU004  4039B0-403CF0  medium  Source/app/rge_action_explore.cpp  [inferred: core vt:0x61C800 RGE_Action_Explore]
 TU005  403CF0-405680  medium  Source/sim/C_vt61C8E4.cpp(11), Source/app/C_vt61C62C.cpp(1)  [current]
 TU006  405680-405790  medium  Source/app/rge_action_guard.cpp  [inferred: core vt:0x61C9D4 RGE_Action_Guard]
-TU007  405790-406230  medium  Source/app/C_vt61CAB4.cpp(26), Source/app/C_cluster_405790.cpp(1)  [current]
+TU007  405790-406230  medium  Source/app/rge_action_list.cpp  [inferred: core vt:0x61CAB4 RGE_Action_List]
 TU008  406230-406460  medium  Source/app/rge_action_make.cpp  [inferred: core vt:0x61CB58 RGE_Action_Make]
 TU009  406460-407360  medium  Source/app/rge_action_missile.cpp  [inferred: core vt:0x61CC40 RGE_Action_Missile]
 TU010  407360-407AA0  medium  Source/app/rge_action_move_to.cpp  [inferred: core vt:0x61CD2C RGE_Action_Move_To]
