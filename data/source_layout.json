@@ -9114,7 +9114,9 @@
    "0x4CFAC0",
    "0x4CFB00",
    "0x4CFB70"
-  ]
+  ],
+  "path": "Source/ui/rge_scenario.cpp",
+  "path_name": "inferred: core vt:0x623E5C RGE_Scenario"
  },
  "TU159": {
   "kind": "game",

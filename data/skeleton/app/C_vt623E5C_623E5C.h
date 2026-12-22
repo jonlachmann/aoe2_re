@@ -10,8 +10,8 @@
 class C_vt623E5C {
 public:
     virtual void slot_000();  // slot +0x000: sub_407B80 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_001();  // slot +0x004: sub_4CD5A0 [matched] — Source/ui/C_vt623E5C.cpp
+    virtual void slot_001();  // slot +0x004: sub_4CD5A0 [matched] — Source/ui/rge_scenario.cpp
     virtual void slot_002();  // slot +0x008: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4CEDF0 [matched] — Source/ui/C_vt623E5C.cpp
-    void method_000();  // sub_4CE010 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt623E5C.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4CEDF0 [matched] — Source/ui/rge_scenario.cpp
+    void method_000();  // sub_4CE010 [matched]: same object, connected by this-edge call sites — Source/ui/rge_scenario.cpp
 };
