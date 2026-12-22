@@ -267,7 +267,7 @@ TU258  591BC0-595A90  low     Source/sim/C_cluster_5942E0.cpp(34), Source/sim/C_
 TU259  595A90-595C20  low     Source/sim/tribe_tech.cpp  [inferred: core vt:0x62AF98 TRIBE_Tech]
 TU260  595C20-596130  medium  Source/sim/tu_595C20.cpp  [placeholder]
 TU261  596130-5979C0  medium  Source/sim/tribe_master_building_object.cpp  [inferred: core vt:0x62B0A8 TRIBE_Master_Building_Object]
-TU262  5979C0-5983B0  low     Source/sim/C_vt62B198.cpp(8), Source/sim/S7CE0.cpp(2), Source/sim/C_vt62B214.cpp(1)  [current]
+TU262  5979C0-5983B0  low     Source/sim/tribe_master_combat_object.cpp (edge functions left in place: 598360 C_vt62B214.cpp)  [inferred: core vt:0x62B198 TRIBE_Master_Combat_Object]
 TU263  5983B0-598F10  low     Source/sim/tribe_master_combat_object_5983B0.cpp  [inferred: 9 of 9 functions are TRIBE_Master_Combat_Object; TU262 holds more of the class]
 TU264  598F10-599220  low     Source/sim/tu_598F10.cpp  [placeholder]
 TU265  599220-59B830  medium  Source/sim/tribe_map.cpp  [inferred: core vt:0x62B308 TRIBE_Map]

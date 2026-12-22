@@ -14740,6 +14740,11 @@
    "0x5981A0",
    "0x598350",
    "0x598360"
+  ],
+  "path": "Source/sim/tribe_master_combat_object.cpp",
+  "path_name": "inferred: core vt:0x62B198 TRIBE_Master_Combat_Object",
+  "path_left": [
+   "0x598360"
   ]
  },
  "TU263": {

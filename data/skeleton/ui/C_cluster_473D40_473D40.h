@@ -14,6 +14,6 @@ public:
     void method_005();  // sub_477380 [matched] — Source/ui/rge_master_moving_object.cpp
     void method_006();  // sub_477E20 [matched] — Source/ui/rge_master_static_object.cpp
     void method_007();  // sub_596220 [matched] — Source/sim/tribe_master_building_object.cpp
-    void method_008();  // sub_597AB0 [matched] — Source/sim/C_vt62B198.cpp
+    void method_008();  // sub_597AB0 [matched] — Source/sim/tribe_master_combat_object.cpp
     void method_009();  // sub_599030 [matched] — Source/sim/tu_598F10.cpp
 };
