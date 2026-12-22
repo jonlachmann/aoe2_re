@@ -8,12 +8,41 @@ class TObHelper;   // ui/C_cluster_49B030.cpp
 class TObPool;
 struct TObCell;   // ui/C_cluster_49B030.cpp
 struct TObHit;   // ui/C_cluster_49B030.cpp
-struct TObNode;   // ui/C_cluster_49B030.cpp
 struct TObPoint;   // ui/C_cluster_49B030.cpp
 struct TObPoolNode;
 class TRect;   // ui/C_cluster_49B030.cpp
-struct TObUnit;   // ui/C_cluster_49B030.cpp
+class RGE_Static_Object;   // sim/C_vt627094.hpp
 class RGE_Game_World;   // ui/C_cluster_49B030.cpp
+// A pooled obstruction node (also a unit's outline shape: RGE_Static_Object +0x50 / +0x54).
+struct TObNode {
+    int shape_0;                          // +0x00 2 = box, 3 = ...
+    unsigned char cls_4;                  // +0x04 obstruction class
+    unsigned char f5;                     // +0x05
+    unsigned char f6;                     // +0x06
+    unsigned char kind_07;                // +0x07
+    RGE_Static_Object* unit_8;            // +0x08
+    TObNode* next_C;                      // +0x0C marked-tile list
+    int cell_10;                          // +0x10 cell index
+    int idx_14;                           // +0x14 slot in the cell
+    int id_18;                            // +0x18
+    unsigned char c1C;                    // +0x1C index into v_20: min y
+    unsigned char c1D;                    // +0x1D max y
+    unsigned char c1E;                    // +0x1E max x
+    unsigned char c1F;                    // +0x1F min x
+    union {
+        struct {
+            float x0_20;                  // +0x20
+            float y0_24;                  // +0x24
+            float x1_28;                  // +0x28
+            float y1_2C;                  // +0x2C
+        };
+        float v_20[4];
+    };
+    float fx0_30;                         // +0x30 footprint
+    float fy0_34;                         // +0x34
+    float fx1_38;                         // +0x38
+    float fy1_3C;                         // +0x3C
+};
 
 static inline int ObMin(int a, int b) { return a < b ? a : b; }
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -78,8 +107,9 @@ public:
     char Init_49B1D0(RGE_Game_World* w);
     char Free_49B4D0();
     char Terrain_49B5E0();
-    char Add_49B660(TObUnit* u);
-    char Remove_49BBB0(TObUnit* u);
+    char Add_49B660(RGE_Static_Object* u);
+    char Remove_49BBB0(RGE_Static_Object* u);
+    TObNode* Mark_49BCA0(RGE_Static_Object* u, char flags);   // 0x49BCA0 flag bits into the unit's node +0x06
     void ClearMarks_49BCC0();
     void Mark_49BD80(int x, int y);
     char MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask);
@@ -106,9 +136,9 @@ public:
         return ((r.top >> levels_118[lv].shift_4) << levels_118[lv].idx_0)
              + (r.left >> levels_118[lv].shift_4) + levels_118[lv].base_C;
     }
-    char Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u);
-    char Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u);
-    char UnlinkAll_49C1D0(TObUnit* u);
+    char Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, RGE_Static_Object* u);
+    char Clear_49C140(int x0, int y0, int x1, int y1, RGE_Static_Object* u);
+    char UnlinkAll_49C1D0(RGE_Static_Object* u);
     void Unlink_49C210(TObNode* p);
     void SetSkip_49C270(unsigned char on, int* skip, int count);
     char Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids);

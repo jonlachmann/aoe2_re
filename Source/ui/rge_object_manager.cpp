@@ -87,36 +87,6 @@ struct TObTile {                          // 28-byte map tile record
 };
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 
-struct TObUnit;
-struct TObNode {                          // pooled obstruction node
-    int shape_0;                          // +0x00 2 = box, 3 = ...
-    unsigned char cls_4;                  // +0x04 obstruction class
-    unsigned char f5;                     // +0x05
-    unsigned char f6;                     // +0x06
-    unsigned char kind_07;                // +0x07
-    TObUnit* unit_8;                      // +0x08
-    TObNode* next_C;                      // +0x0C marked-tile list
-    int cell_10;                          // +0x10 cell index
-    int idx_14;                           // +0x14 slot in the cell
-    int id_18;                            // +0x18
-    unsigned char c1C;                    // +0x1C index into v_20: min y
-    unsigned char c1D;                    // +0x1D max y
-    unsigned char c1E;                    // +0x1E max x
-    unsigned char c1F;                    // +0x1F min x
-    union {
-        struct {
-            float x0_20;                  // +0x20
-            float y0_24;                  // +0x24
-            float x1_28;                  // +0x28
-            float y1_2C;                  // +0x2C
-        };
-        float v_20[4];
-    };
-    float fx0_30;                         // +0x30 footprint
-    float fy0_34;                         // +0x34
-    float fx1_38;                         // +0x38
-    float fy1_3C;                         // +0x3C
-};
 struct TObCell {                          // 12 bytes
     TObNode** items_0;
     int count_4;
@@ -139,18 +109,6 @@ struct TObHit {                           // 16 bytes
 
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct TObUnit {
-    char pad_00[4];
-    int id_4;                             // +0x04
-    RGE_Master_Static_Object* type_8;                      // +0x08
-    RGE_Player* owner_C;                    // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                           // +0x38
-    float y_3C;                           // +0x3C
-    char pad_40[0x50 - 0x40];
-    TObNode* node_50;                     // +0x50
-    TObNode* node_54;                     // +0x54 second node chain (0x49C1D0)
-};
 
 #ifndef MATCHED_NATIVE
 // 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper
@@ -784,10 +742,10 @@ char RGE_Object_Manager::Terrain_49B5E0()
 // tiles; class >= 2 (re)files its node in the quadtree cell of its footprint
 // and records the shape (2 solid square, 3 square, 5 circle).
 MATCH_FUNC(0x49B660)
-char RGE_Object_Manager::Add_49B660(TObUnit* u)
+char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
 {
-    RGE_Master_Static_Object* t = u->type_8;
-    TObNode* n = u->node_50;
+    RGE_Master_Static_Object* t = u->master_08;
+    TObNode* n = u->outline_shape_50;
     int cls = t->obstruction_type_a1;
     int kind = t->obstruction_class_a2;
     if (cls <= 0)
@@ -795,9 +753,9 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
     if (kind <= 0)
         return 0;
     if (cls <= 2) {
-        Fill_49C0B0((int)(u->x_38 - t->radius_x_34), (int)(u->y_3C - t->radius_y_38),
-                    (int)(u->x_38 + t->radius_x_34) - 1, (int)(t->radius_y_38 + u->y_3C) - 1,
-                    kind, u->owner_C->player_id, u);
+        Fill_49C0B0((int)(u->world_x_38 - t->radius_x_34), (int)(u->world_y_3c - t->radius_y_38),
+                    (int)(u->world_x_38 + t->radius_x_34) - 1, (int)(t->radius_y_38 + u->world_y_3c) - 1,
+                    kind, u->owner_0c->player_id, u);
         if (cls == 1)
             return 1;
     }
@@ -805,7 +763,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
     int oldIdx;
     if (n == 0) {
         n = (TObNode*)pool_1C4->Alloc_49F410();
-        u->node_50 = n;
+        u->outline_shape_50 = n;
         oldCell = -1;
         n->f6 = 1;
         n->unit_8 = u;
@@ -813,17 +771,17 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->kind_07 = 0;
         n->next_C = 0;
         oldIdx = -1;
-        n->id_18 = u->id_4;
+        n->id_18 = u->id_04;
         n->cls_4 = 0;
     } else {
         oldCell = n->cell_10;
         oldIdx = n->idx_14;
     }
-    t = u->type_8;
-    float fx0 = u->x_38 - t->radius_x_34;
-    float fx1 = u->x_38 + t->radius_x_34;
-    float fy0 = u->y_3C - t->radius_y_38;
-    float fy1 = t->radius_y_38 + u->y_3C;
+    t = u->master_08;
+    float fx0 = u->world_x_38 - t->radius_x_34;
+    float fx1 = u->world_x_38 + t->radius_x_34;
+    float fy0 = u->world_y_3c - t->radius_y_38;
+    float fy1 = t->radius_y_38 + u->world_y_3c;
     int x0 = (int)fx0;
     int y0 = (int)fy0;
     int x1 = (int)(fx1 - 0.000001f);
@@ -872,18 +830,18 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
     n->cell_10 = cell;
     n->idx_14 = idx;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, g_str_uo_id_d_d_t_d_n_d_p_d_world_653494, n->id_18, u->id_4, cls, cell, idx,
+        sub_5FD58E_fprintf(log_1C0, g_str_uo_id_d_d_t_d_n_d_p_d_world_653494, n->id_18, u->id_04, cls, cell, idx,
                            g_game_6645c4->world_41C->world_time_10);
     switch (cls) {
     case 5:
         n->shape_0 = 2;
-        n->x0_20 = u->x_38;
-        n->y0_24 = u->y_3C;
-        n->x1_28 = u->type_8->radius_x_34;
+        n->x0_20 = u->world_x_38;
+        n->y0_24 = u->world_y_3c;
+        n->x1_28 = u->master_08->radius_x_34;
         n->y1_2C = n->x1_28 * n->x1_28;
         if (g_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_circle_x_f_y_f_r_f_r2_f_worl_653454, (double)n->x0_20, (double)n->y0_24,
-                               (double)n->x1_28, (double)n->y1_2C, (double)u->x_38, (double)u->y_3C);
+                               (double)n->x1_28, (double)n->y1_2C, (double)u->world_x_38, (double)u->world_y_3c);
         n->fx0_30 = fx0;
         n->fy0_34 = fy0;
         n->fx1_38 = fx1;
@@ -900,7 +858,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->y1_2C = fy1;
         if (g_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_square_x1_f_y1_f_x2_f_y2_f_w_6533EC, (double)fx0, (double)fy0,
-                               (double)fx1, (double)fy1, (double)u->x_38, (double)u->y_3C);
+                               (double)fx1, (double)fy1, (double)u->world_x_38, (double)u->world_y_3c);
         return 1;
     case 2:
         n->x0_20 = fx0;
@@ -910,7 +868,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->y1_2C = fy1;
         if (g_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_solid_square_x1_f_y1_f_x2_f_6533A4, (double)fx0, (double)fy0,
-                               (double)fx1, (double)fy1, (double)u->x_38, (double)u->y_3C);
+                               (double)fx1, (double)fy1, (double)u->world_x_38, (double)u->world_y_3c);
         return 1;
     default:
         return 0;
@@ -945,31 +903,31 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
 // 0x49BBB0 — remove a unit's obstruction: class 1/2 clear its footprint tiles,
 // class >= 2 unlink its quadtree node (logging when enabled).
 MATCH_FUNC(0x49BBB0)
-char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
+char RGE_Object_Manager::Remove_49BBB0(RGE_Static_Object* u)
 {
-    int cls = u->type_8->obstruction_type_a1;
+    int cls = u->master_08->obstruction_type_a1;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_roo_6534E8);   // "ROO "
     if (cls <= 0)
         return 0;
     if (cls <= 2) {
-        RGE_Master_Static_Object* t = u->type_8;
-        int y1 = (int)(t->radius_y_38 + u->y_3C) - 1;
-        int x1 = (int)(t->radius_x_34 + u->x_38) - 1;
-        int y0 = (int)(u->y_3C - t->radius_y_38);
-        int x0 = (int)(u->x_38 - t->radius_x_34);
+        RGE_Master_Static_Object* t = u->master_08;
+        int y1 = (int)(t->radius_y_38 + u->world_y_3c) - 1;
+        int x1 = (int)(t->radius_x_34 + u->world_x_38) - 1;
+        int y0 = (int)(u->world_y_3c - t->radius_y_38);
+        int x0 = (int)(u->world_x_38 - t->radius_x_34);
         Clear_49C140(x0, y0, x1, y1, u);
         if (cls == 1)
             return 1;
     }
-    TObNode* node = u->node_50;
+    TObNode* node = u->outline_shape_50;
     if (node == 0)
         return 0;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, g_str_id_d_d_t_d_world_time_d_6534C4, node->id_18, u->id_4, cls,
+        sub_5FD58E_fprintf(log_1C0, g_str_id_d_d_t_d_world_time_d_6534C4, node->id_18, u->id_04, cls,
                            g_game_6645c4->world_41C->world_time_10);
     Unlink_49C210(node);
-    u->node_50 = 0;
+    u->outline_shape_50 = 0;
     return 1;
 }
 #undef TOBHELPER_FIELDS
@@ -998,16 +956,16 @@ char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
     int f_c8, f_cc, f_d0, f_d4;
 #endif
 #pragma intrinsic(memset)
-// 0x49BCA0 — stdcall: or the high flag bits into the +0x06 byte of the
-// object's +0x50 obstruction node (low nibble kept); returns the node.
+// 0x49BCA0 — or the high flag bits into the +0x06 byte of the unit's +0x50
+// obstruction node (low nibble kept); returns the node. (`this` unused: the same
+// bytes as the stdcall body it was matched as before.)
 MATCH_FUNC(0x49BCA0)
-int __stdcall sub_49BCA0(int a1, char a2)
+TObNode* RGE_Object_Manager::Mark_49BCA0(RGE_Static_Object* u, char flags)
 {
-    int result = *(int*)(a1 + 80);
-    if (result)
-        *(unsigned char*)(result + 6) =
-            (unsigned char)(a2 | (*(unsigned char*)(result + 6) & 0xF));
-    return result;
+    TObNode* n = u->outline_shape_50;
+    if (n)
+        n->f6 = (unsigned char)(flags | (n->f6 & 0xF));
+    return n;
 }
 #undef TOBHELPER_FIELDS
 #pragma function(memset)
@@ -1260,7 +1218,7 @@ int RGE_Object_Manager::Mask_49C070(float* w)
 // 0x49C0B0 — stamp (kind & 0x3F | owner << 8 | 0x40) << 8 (+0x8000 for kind
 // 5) over the tile rect, keeping each low byte; notify the callback.
 MATCH_FUNC(0x49C0B0)
-char RGE_Object_Manager::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u)
+char RGE_Object_Manager::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, RGE_Static_Object* u)
 {
     int v = ((kind & 0x3F) | (owner << 8) | 0x40) << 8;
     if (kind == 5)
@@ -1300,7 +1258,7 @@ char RGE_Object_Manager::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, i
 #pragma intrinsic(memset)
 // 0x49C140 — clear the high bytes of every tile word in the rect; notify.
 MATCH_FUNC(0x49C140)
-char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
+char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, RGE_Static_Object* u)
 {
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++)
@@ -1370,19 +1328,19 @@ void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, int ctx)
 #pragma intrinsic(memset)
 // 0x49C1D0 — unlink every node of the unit's +0x54 chain.
 MATCH_FUNC(0x49C1D0)
-char RGE_Object_Manager::UnlinkAll_49C1D0(TObUnit* u)
+char RGE_Object_Manager::UnlinkAll_49C1D0(RGE_Static_Object* u)
 {
-    TObNode* p = u->node_54;
+    TObNode* p = u->node2_54;
     if (p) {
         do {
             TObNode* next = p->next_C;
             Unlink_49C210(p);
             p = next;
         } while (p);
-        u->node_54 = p;
+        u->node2_54 = p;
         return 1;
     }
-    u->node_54 = 0;
+    u->node2_54 = 0;
     return 1;
 }
 #undef TOBHELPER_FIELDS

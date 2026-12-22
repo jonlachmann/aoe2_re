@@ -88,12 +88,6 @@ public:
     char pad_04[0x0c - 4];
 };
 struct T627094Hit { char pad_00[4]; int field_04; };
-struct T627094Shape {             // obstruction shape record (0x49EAE0 switches on +0x04)
-    char pad_00[4];
-    unsigned char field_04;       // +0x04 shape kind
-    char pad_05[0x28 - 5];
-    float field_28;               // +0x28 radius
-};
 #include "game/C_vt61E15C.hpp"   // folded: T627094Color
 
 class T627094Vis {
@@ -359,8 +353,8 @@ public:
         char byte_4e;
     };
     unsigned char worker_num_4f;       // +0x4F
-    struct T627094Shape* outline_shape_50; // +0x50 obstruction outline shape (0x527B60, 0x49EAE0)
-    int field_54;                 // +0x54
+    struct TObNode* outline_shape_50;     // +0x50 obstruction node chain / outline shape (0x527B60, 0x49B660, 0x49EAE0)
+    struct TObNode* node2_54;             // +0x54 second obstruction node chain (0x49C1D0)
     int owner_node_58;                 // +0x58
     int* id_list_5c;                // +0x5c owned buffer (operator delete)
     int id_list_count_60;                 // +0x60

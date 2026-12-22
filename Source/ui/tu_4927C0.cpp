@@ -145,36 +145,6 @@ public:
 
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 
-struct TObUnit;
-struct TObNode {                          // pooled obstruction node
-    int shape_0;                          // +0x00 2 = box, 3 = ...
-    unsigned char cls_4;                  // +0x04 obstruction class
-    unsigned char f5;                     // +0x05
-    unsigned char f6;                     // +0x06
-    unsigned char kind_07;                // +0x07
-    TObUnit* unit_8;                      // +0x08
-    TObNode* next_C;                      // +0x0C marked-tile list
-    int cell_10;                          // +0x10 cell index
-    int idx_14;                           // +0x14 slot in the cell
-    int id_18;                            // +0x18
-    unsigned char c1C;                    // +0x1C index into v_20: min y
-    unsigned char c1D;                    // +0x1D max y
-    unsigned char c1E;                    // +0x1E max x
-    unsigned char c1F;                    // +0x1F min x
-    union {
-        struct {
-            float x0_20;                  // +0x20
-            float y0_24;                  // +0x24
-            float x1_28;                  // +0x28
-            float y1_2C;                  // +0x2C
-        };
-        float v_20[4];
-    };
-    float fx0_30;                         // +0x30 footprint
-    float fy0_34;                         // +0x34
-    float fx1_38;                         // +0x38
-    float fy1_3C;                         // +0x3C
-};
 
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
@@ -183,18 +153,6 @@ struct TObNode {                          // pooled obstruction node
 
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct TObUnit {
-    char pad_00[4];
-    int id_4;                             // +0x04
-    RGE_Master_Static_Object* type_8;                      // +0x08
-    RGE_Player* owner_C;                    // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                           // +0x38
-    float y_3C;                           // +0x3C
-    char pad_40[0x50 - 0x40];
-    TObNode* node_50;                     // +0x50
-    TObNode* node_54;                     // +0x54 second node chain (0x49C1D0)
-};
 
 #ifndef MATCHED_NATIVE
 // 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper

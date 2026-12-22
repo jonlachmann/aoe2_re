@@ -1,4 +1,5 @@
 #include "C_vt627094.hpp"
+#include "ui/C_cluster_49B030.hpp"   // RGE_Object_Manager, TObNode
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt622368.hpp"    // authoritative owner-player header (SelectRemove_4AD860)
 #include "sim/C_cluster_525610.hpp"   // +0x10 sprite record (0x526920.., 0x52AD70..)
@@ -17,7 +18,7 @@ public:
     void Add_49B660(RGE_Static_Object* o);
     void Remove_49BBB0(RGE_Static_Object* o);
     void UnlinkAll_49C1D0(RGE_Static_Object* o);
-    void DrawShape_49EAE0(struct T627094Shape* s, int y, int color, int a4);
+    void DrawShape_49EAE0(struct TObNode* s, int y, int color, int a4);
 };
 extern T49B660* g_object_manager_66db74;
 
@@ -49,7 +50,7 @@ C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, R
     t->group_id_78 = -1;
     t->old_sprite_14 = 0;
     t->outline_shape_50 = 0;
-    t->field_54 = 0;
+    t->node2_54 = 0;
     t->id_list_5c = 0;
     t->id_list_count_60 = 0;
     t->id_list_cap_64 = 0;
@@ -105,7 +106,7 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int loa
     t->group_id_78 = -1;
     t->old_sprite_14 = 0;
     t->outline_shape_50 = 0;
-    t->field_54 = 0;
+    t->node2_54 = 0;
     t->id_list_5c = 0;
     t->id_list_count_60 = 0;
     t->id_list_cap_64 = 0;
@@ -169,7 +170,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->master_08 && t->master_08->height_3c > g_61c584 && !t->field_7c)
         g_object_manager_66db74->Remove_49BBB0(t);
-    if (t->field_54)
+    if (t->node2_54)
         g_object_manager_66db74->UnlinkAll_49C1D0(t);
     if (t->inside_obj_20) {
         t->inside_obj_20->objects_24->Remove_49AE60((int)t);
@@ -231,7 +232,7 @@ void RGE_Static_Object::Reinit_526B00(RGE_Master_Static_Object* u, RGE_Player* o
     goto_sleep_flag_4b = 0;
     owner_node_58 = 0;
     outline_shape_50 = 0;
-    field_54 = 0;
+    node2_54 = 0;
     group_id_78 = -1;
     field_7c = 0;
     InitCarried_527560();
@@ -291,7 +292,7 @@ void RGE_Static_Object::Destroy_526CA0()
         Set_52C120();
         if (master_08 && master_08->height_3c > g_61c584)
             g_object_manager_66db74->Remove_49BBB0(this);
-        if (field_54)
+        if (node2_54)
             g_object_manager_66db74->UnlinkAll_49C1D0(this);
         master_08 = 0;
     } else {
@@ -790,15 +791,15 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
     map->ToScreen_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
     map->ToScreen_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
-    if (outline_shape_50 && outline_shape_50->field_04 >= 5)
+    if (outline_shape_50 && outline_shape_50->cls_4 >= 5)
     {
         if (color == g_65e3c4 && !selected_36)
             color = g_65e3c5;
-        float r = outline_shape_50->field_28;
+        float r = outline_shape_50->x1_28;
         if (master_08->outline_x_b8 > 0.0f)
-            outline_shape_50->field_28 = master_08->outline_x_b8;
+            outline_shape_50->x1_28 = master_08->outline_x_b8;
         g_object_manager_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_7407a8);
-        outline_shape_50->field_28 = r;
+        outline_shape_50->x1_28 = r;
     }
     else
     {
@@ -1519,7 +1520,7 @@ void RGE_Static_Object::Unplace_529DB0()
         return;
     if (master_08->height_3c > g_61c584)
         g_object_manager_66db74->Remove_49BBB0(this);
-    if (field_54)
+    if (node2_54)
         g_object_manager_66db74->UnlinkAll_49C1D0(this);
     ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
     Unexplore_F4(owner_0c, 0, -1, 0);
@@ -2089,7 +2090,7 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
         tile_1c = 0;
     }
     g_object_manager_66db74->Remove_49BBB0(this);
-    if (field_54)
+    if (node2_54)
         g_object_manager_66db74->UnlinkAll_49C1D0(this);
     if (group_id_78 != -1) {
         C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
