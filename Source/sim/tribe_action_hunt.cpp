@@ -629,6 +629,10 @@ static inline int Active_543ED0(T543ED0Unit* p) { return p->owner_0c->M_48F970()
 // (jumps.sh: the pair is compared, kinds equal, no merge) and case 12's case-3 SetState(3) copy is merged
 // away (the original keeps it and sends the else arm to case 10's copy). A goto into case 7 (decls
 // hoisted) moves the block: 30.
+// 2026-12-22 wave 9 (5): case 12's `target_10 == 0` arm jumps (je) straight into case 10's `!t` SetState(3)
+// copy (edx vptr) in the original; `goto` from that arm into case 10's block (decl split, break or return 0
+// there, if/else or guard form): 7..16. cwgreedy/ifswap/armswap/sinkinc/initx/guardmerge/posret/typesw,
+// unname7/namesub2/argloc/swapadj/scopex/declmoveg/compound: nothing below 5.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {

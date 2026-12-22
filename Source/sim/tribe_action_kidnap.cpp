@@ -378,6 +378,12 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 // best blk 7 (case 11 return 0, case 4 inner fail break, case 6 fail return 0). About 850
 // return/break combinations over the fail copies and exits (scripted): nothing below 7. Inverted case 7 test, inner
 // default:, explicit if-return forms: all 1 (C1 normalises them).
+// 2026-12-22 wave 9 (1): the bytes are identical except jump targets (the long `ja 0x1dd` jcc's are the 24
+// extra bytes): only the shared `xor al,al; pop esi; ret` join sits after case 7's SetState(8) instead of
+// case 4's SetState(6). The original routes case 4's and case 7's `!target_10` fails into case 11's AI test
+// and case 11's Notify into case 7's attach-fail copy. Full 2^9 break <-> `return 0` product over the
+// nine case-level breaks (no default): 1 at best (16 combos); gotos into case 11's AI test / case 7's
+// Notify+SetState (with and without `default: return 0`): 17..59.
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {

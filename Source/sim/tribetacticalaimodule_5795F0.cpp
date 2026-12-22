@@ -1854,6 +1854,11 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
 // 0x57DAC0 (same header AddUnique gives blk 3 here); 16 Grow spellings scripted (best 3), arm/percent forms no change.
 // 2026-12-22 wave 8 (3): ralog: our cap+32 temp has own ecx-2 (two priority passes) where 0x57DAC0's has
 // only ebx-1 (nc: own eax-3 vs -1), so the extra passes come from elsewhere in this body; 6 more Grow forms 3..31.
+// 2026-12-22 wave 9 (3): ralog: the cap+32 temp (prio 16) is coloured after the `l.cap` CSE temp (web 1/2,
+// prio 24, ecx) and inherits ecx-2 (> nc's ebx-1); it needs prio >= 25 or the cap web <= 15 to take ebx
+// itself (lea). The else-arm `nc = cap+32; if (nc <= n) nc = n;` form gives the lea but nc prio 31 > p 23
+// (edi/ebx swapped, 10: p-first decl, cap/data store order, while copy loop, inline new_ helper all 10).
+// `n = max` forms 31, reversed ternaries 4..8, `int c = l.cap` 3.
 WIP_FUNC(0x57D850)
 int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
                              int c, int d, int e)

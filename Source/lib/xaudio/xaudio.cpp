@@ -2359,6 +2359,9 @@ int __cdecl XaReadFrame_5F34E0(XaBits* b, XaHeader* h)
 // CSE base + 0x1000 the same way (17).
 // 2026-12-21 wave 6 (17): unsigned-int sums, base re-read from b->buf_c in the compare or k, a named end,
 // (src + n - base) <= 0x1000: 17..38; several of them break the MATCH 0x5F6D60 later in this TU.
+// 2026-12-22 wave 9 (17): the remaining diff is register choice only (orig: base in edi, f20 in ecx, the
+// base + 0x1000 lea after the cdq and src + n in ecx); every base read as `(char*)b->buf_c` (no local), an
+// `end` local, an `int sw = b->f20` local: 17 and each breaks a later MATCH; k as base - src + 0x1000: 17.
 WIP_FUNC(0x5F3740)
 int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
 {

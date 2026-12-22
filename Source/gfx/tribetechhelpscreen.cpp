@@ -3254,6 +3254,8 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // only eax/ecx/esi are busy there (edx free); the original's busy set must hold edx there (or its cmp is no
 // split candidate). An explicit `if (count > 0) do {} while` guard (2; `!= 0` 3, wrapping for 29), `count >
 // idx`, `(unsigned)idx`, idx for-init/declaration places, `*feec`: no change.
+// 2026-12-22 wave 9 (2): cwgreedy/ifswap/armswap/sinkinc/initx/guardmerge/posret/typesw, unname7/namesub2/
+// argloc/swapadj/scopex/declmoveg/compound: no change.
 WIP_FUNC(0x456840)
 void TribeTechHelpScreen::M_456840()
 {
