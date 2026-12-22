@@ -13910,7 +13910,9 @@
    "0x591B0E",
    "0x591B47",
    "0x591B80"
-  ]
+  ],
+  "path": "Source/sim/tu_58F260.cpp",
+  "path_name": "placeholder: tech/effect records (TB5Tech, a 0x44-byte record table) with no engine name"
  },
  "TU258": {
   "kind": "game",

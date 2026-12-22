@@ -65,7 +65,21 @@ def coff(path):
             rva, si, rtype = struct.unpack_from("<IIH", b, reloc + r * 10)
             rel.append((rva, rtype, names.get(si, "?")))
         secs.append((b[raw:raw + size], rel))
-    return {n: secs[sec - 1] for n, v, sec, t in entries if t == 0x20 and sec > 0 and v == 0}
+    fn = [(n, v, sec) for n, v, sec, t in entries if t == 0x20 and sec > 0]
+    starts = {}
+    for n, v, sec in fn:
+        starts.setdefault(sec, set()).add(v)
+    out = {}
+    for n, v, sec in fn:
+        code, rel = secs[sec - 1]
+        if len(starts[sec]) == 1:                # /Gy: one function per COMDAT section
+            if v == 0:
+                out[n] = secs[sec - 1]
+            continue
+        # no /Gy (a VC6_FLAGS TU, Scripts/match.py): cut the shared .text at the next start
+        end = min([x for x in starts[sec] if x > v] + [len(code)])
+        out[n] = (code[v:end], [(o - v, t, g) for o, t, g in rel if v <= o < end])
+    return out
 
 
 _XIDX = None

@@ -49,6 +49,8 @@ PY
 # 4. check_calls: 0 MATCH mismatches
 $PY Scripts/check_calls.py > "$B/gate_cc.log" 2>&1 || fail "check_calls: $(tail -3 "$B/gate_cc.log")"
 grep -q ' 0 MATCH mismatches' "$B/gate_cc.log" || fail "check_calls: $(tail -1 "$B/gate_cc.log")"
+ncc=$(tail -1 "$B/gate_cc.log" | awk '{print $1}')
+[ ! -f "$B/n_cc" ] || [ "$ncc" -ge "$(cat "$B/n_cc")" ] || fail "check_calls checked $ncc functions, fewer than $(cat "$B/n_cc")"
 
 # 5. native compile of the given files
 for f in "$@"; do
@@ -72,4 +74,5 @@ grep -q 'probe: [1-9]' "$B/gate_bm.log" && fail "build_matched: a probe failed"
 $PY Scripts/structure_report.py > "$B/gate_sr.log" 2>&1 || fail "structure_report.py"
 
 cp build/vc6/wip_status.json "$B/wip.json"
+echo "$ncc" > "$B/n_cc"
 echo "GATE OK: $line; $(tail -1 "$B/gate_cc.log"); $(grep 'matched TUs compiled' "$B/gate_bm.log"); $(grep 'function stubs' "$B/gate_bm.log")"
