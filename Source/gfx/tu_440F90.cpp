@@ -363,6 +363,8 @@ int C_cluster_4412B0::Init_441300()
 // 2026-12-21 wave 6 (42): `& 0xff` / `& 0xffff` arguments, an inline Buf() accessor, an int/char macro temp
 // and a direct byte store are byte-identical: the miss is the original's register forward of the or-result
 // (`mov [ecx],al`, `mov [edx],ax` without reloading +0x66A484), lost once #2 takes eax.
+// wave 7 2026-12-22 (42 -> 40, G7 sinkinc.py): the 8-bit path stores the buffer before the count, as the
+// binary does (+0x66A488, +0x66A484, +0x6696F0).
 WIP_FUNC(0x441330)
 extern "C" int F_441330(int code, int n)
 {
@@ -392,8 +394,8 @@ extern "C" int F_441330(int code, int n)
             return 0;
         }
         PUTBYTE_441330(g_66A484);
-        g_6696f0 -= 8;
         g_66A484 = (unsigned int)g_66A484 >> 8;
+        g_6696f0 -= 8;
     }
     return 0;
 }
