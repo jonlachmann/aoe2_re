@@ -6,7 +6,7 @@
 
 class C_cluster_5C3140 {
 public:
-    void method_000();  // sub_5C3140 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_000();  // sub_5C3140 [matched] — Source/engine-late/tribe_victory_conditions.cpp
     void method_001();  // sub_5D1230 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
     void method_002();  // sub_5D1270 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
     void method_003();  // sub_5D12A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp

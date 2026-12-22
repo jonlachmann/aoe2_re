@@ -8,7 +8,7 @@
 class C_vt62C5A4 {
 public:
     virtual void slot_000();  // slot +0x000: sub_5D07A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    virtual void slot_001();  // slot +0x004: sub_5C30E0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    virtual void slot_001();  // slot +0x004: sub_5C30E0 [matched] — Source/engine-late/tribe_victory_conditions.cpp
     virtual void slot_002();  // slot +0x008: sub_5D15A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
     virtual void slot_003();  // slot +0x00C: sub_5D03F0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
 };

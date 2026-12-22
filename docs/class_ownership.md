@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 298 have split owner files.
+- 531 classes in the map; 301 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -70,6 +70,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_diam_map` | engine-late | 0x62C634 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/gfx/diam_map.cpp, Source/sim/C_diam_map.cpp, Source/sim/tu_5C3170.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 70/70 |
 | `C_diam_map` | engine-late | 0x62CEE8 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/gfx/diam_map.cpp, Source/sim/C_diam_map.cpp, Source/sim/tu_5C3170.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 71/71 |
 | `C_view` | engine-late | 0x62CC3C | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 73/73 |
+| `C_vt62C5A4` | engine-late | 0x62C5A4 | Source/engine-late/C_cluster_5C30C0.cpp | Source/engine-late/tribe_victory_conditions.cpp | 4/4 |
 | `C_vt62D080` | engine-late | 0x62D080 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 78/78 |
 | `C_vt62D238` | engine-late | 0x62D238 | Source/engine-late/C_vt62D238.cpp | Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp | 72/72 |
 | `C_cluster_421430` | game | — | Source/app/C_vt61DF78.cpp | Source/game/C_cluster_421430.cpp | 2/2 |
@@ -139,6 +140,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_585FF0` | sim | — | Source/sim/tribemonkunitaimodule.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
 | `C_cluster_5B4530` | sim | — | Source/sim/C_cluster_5B4530.cpp | Source/sim/C_vt62C1E0.cpp | 3/3 |
 | `C_cluster_5B4540` | sim | — | Source/sim/C_cluster_5B4540.cpp | Source/sim/C_vt62C1E0.cpp | 2/2 |
+| `C_cluster_5C30C0` | sim | — | Source/engine-late/tribe_victory_conditions.cpp | Source/engine-late/C_cluster_5C30C0.cpp | 2/2 |
+| `C_cluster_5C3140` | sim | — | Source/engine-late/C_cluster_5C30C0.cpp | Source/engine-late/tribe_victory_conditions.cpp | 14/14 |
 | `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
 | `C_global_741F58` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/tu_551480.cpp | 3/3 |
 | `C_tpnl_inv` | sim | 0x62BAEC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |

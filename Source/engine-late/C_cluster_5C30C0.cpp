@@ -11,59 +11,12 @@ class Tc5CFFB0 {
 public:
     void Load_5CFFB0(int a1, int a2, int a3, int a4);
 };
-MATCH_FUNC(0x5C3090)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(int a1, int a2, int a3, int a4)
-{
-    ((Tc5CFFB0*)this)->Load_5CFFB0(a1, a2, a3, a4);
-    *(void**)this = &g_vt_62C5A4;
-    return this;
-}
-MATCH_FUNC(0x5C30C0)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C30C0(int a1)
-{
-    ((Tc5D0370*)this)->Init_5D0370(a1);
-    *(void**)this = &g_vt_62C5A4;
-    return this;
-}
 
 // 0x5C30E0..0x5C3140 — TRIBE_Victory_Conditions (the tribe score object): node type 100
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C
 // reports state 3); other types go to the base switch 0x5D0820.
 #include "types/sim/T59C600Tech.h"
 // TRIBE_Victory_Conditions is declared in C_cluster_5C30C0.hpp.
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x5C30E0)
-void TRIBE_Victory_Conditions::Check_5C30E0(ScoreNode5C30C0* n)
-{
-    if (n->type != 100)
-        Check_5D0820(n);
-    else
-        Tech_5C3100(n);
-}
-#endif
-
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x5C3100)
-void TRIBE_Victory_Conditions::Tech_5C3100(ScoreNode5C30C0* n)
-{
-    if (owner_C && !n->kind_2e) {
-        if ((*(T59C600Tech**)((char*)owner_C + 0x102c))->M_5903AB((short)n->amount_20) == 3)
-            n->kind_2e = 2;
-    }
-}
-#endif
-
-MATCH_FUNC(0x5C3140)
-bool TRIBE_Victory_Conditions::AddTech_5C3140(unsigned char group, int tech)
-{
-    ScoreNode5C30C0* n = NewNode_5D1230(group, 0);
-    if (n) {
-        n->type = 100;
-        n->amount_20 = tech;
-        return true;
-    }
-    return false;
-}
 
 // 0x5CFFB0 — load constructor: version (when `has_ver`), node count and
 // state, then each 0x34-byte node (object / player ids resolved through the

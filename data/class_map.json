@@ -67113,7 +67113,7 @@
     "address": "0x5C30E0",
     "name": "sub_5C30E0",
     "state": "matched",
-    "file": "Source/engine-late/C_cluster_5C30C0.cpp"
+    "file": "Source/engine-late/tribe_victory_conditions.cpp"
    },
    {
     "address": "0x5D15A0",
@@ -79948,7 +79948,7 @@
     "address": "0x5C30C0",
     "name": "sub_5C30C0",
     "state": "matched",
-    "file": "Source/engine-late/C_cluster_5C30C0.cpp"
+    "file": "Source/engine-late/tribe_victory_conditions.cpp"
    },
    {
     "address": "0x5D0370",
@@ -79974,7 +79974,7 @@
     "address": "0x5C3140",
     "name": "sub_5C3140",
     "state": "matched",
-    "file": "Source/engine-late/C_cluster_5C30C0.cpp"
+    "file": "Source/engine-late/tribe_victory_conditions.cpp"
    },
    {
     "address": "0x5D1230",

@@ -5439,11 +5439,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/engine-late/C_cluster_5C30C0.cpp",
    "owner_files": {
-    "Source/engine-late/C_cluster_5C30C0.cpp": 4
+    "Source/engine-late/C_cluster_5C30C0.cpp": 3,
+    "Source/engine-late/tribe_victory_conditions.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/engine-late/tribe_victory_conditions.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_diam_map",
@@ -11045,13 +11048,16 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_cluster_5C30C0.cpp",
+   "primary_file": "Source/engine-late/tribe_victory_conditions.cpp",
    "owner_files": {
-    "Source/engine-late/C_cluster_5C30C0.cpp": 2
+    "Source/engine-late/C_cluster_5C30C0.cpp": 1,
+    "Source/engine-late/tribe_victory_conditions.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/engine-late/C_cluster_5C30C0.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_5C3140",
@@ -11064,11 +11070,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/engine-late/C_cluster_5C30C0.cpp",
    "owner_files": {
-    "Source/engine-late/C_cluster_5C30C0.cpp": 14
+    "Source/engine-late/C_cluster_5C30C0.cpp": 13,
+    "Source/engine-late/tribe_victory_conditions.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/engine-late/tribe_victory_conditions.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_5C85D0",
