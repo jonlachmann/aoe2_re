@@ -6,6 +6,6 @@
 
 class C_cluster_5BF270 {
 public:
-    void method_000();  // sub_5BF270 [matched] — Source/sim/T5BF470.cpp
-    void method_001();  // sub_5BF990 [matched] — Source/sim/T5BF470.cpp
+    void method_000();  // sub_5BF270 [matched] — Source/sim/tu_5BEF30.cpp
+    void method_001();  // sub_5BF990 [matched] — Source/sim/tu_5BEF30.cpp
 };

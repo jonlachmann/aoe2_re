@@ -6,6 +6,6 @@
 
 class C_cluster_525610 {
 public:
-    void method_000();  // sub_525610 [matched] — Source/sim/C_cluster_525610.cpp
-    void method_001();  // sub_525870 [matched] — Source/sim/C_cluster_525610.cpp
+    void method_000();  // sub_525610 [matched] — Source/sim/rge_sprite.cpp
+    void method_001();  // sub_525870 [matched] — Source/sim/rge_sprite.cpp
 };

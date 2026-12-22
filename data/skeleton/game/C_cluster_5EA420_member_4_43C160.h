@@ -6,5 +6,5 @@
 
 class C_cluster_5EA420_member_4 {
 public:
-    void method_000();  // sub_43C160 [matched] — Source/game/C_vt61E8A0.cpp
+    void method_000();  // sub_43C160 [matched] — Source/game/rge_command.cpp
 };

@@ -7,22 +7,22 @@
 
 class C_vt621518 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_487950 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_000();  // slot +0x000: sub_487950 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_001();  // slot +0x004: sub_434900 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_002();  // slot +0x008: sub_487A30 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_002();  // slot +0x008: sub_487A30 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_003();  // slot +0x00C: sub_5276E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_004();  // slot +0x010: sub_5278A0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_005();  // slot +0x014: sub_527940 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_006();  // slot +0x018: sub_527A10 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_007();  // slot +0x01C: sub_527A90 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_008();  // slot +0x020: sub_5294D0 [matched] — Source/sim/C_vt627094.cpp
-    virtual void slot_009();  // slot +0x024: sub_487C40 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_009();  // slot +0x024: sub_487C40 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_010();  // slot +0x028: sub_529870 [matched] — Source/sim/C_vt627094.cpp
-    virtual void slot_011();  // slot +0x02C: sub_487BD0 [matched] — Source/ui/C_vt621518.cpp
-    virtual void slot_012();  // slot +0x030: sub_487BE0 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_011();  // slot +0x02C: sub_487BD0 [matched] — Source/ui/rge_missile_object.cpp
+    virtual void slot_012();  // slot +0x030: sub_487BE0 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_013();  // slot +0x034: sub_529DB0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_014();  // slot +0x038: sub_436D50 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_015();  // slot +0x03C: sub_488000 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_015();  // slot +0x03C: sub_488000 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_016();  // slot +0x040: sub_48CAE0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_017();  // slot +0x044: sub_52A410 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_018();  // slot +0x048: sub_52A440 [matched] — Source/app/C_vt61CE24.cpp
@@ -146,7 +146,7 @@ public:
     virtual void slot_136();  // slot +0x220: sub_407B40 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_137();  // slot +0x224: sub_407B40 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_138();  // slot +0x228: sub_41A0A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_139();  // slot +0x22C: sub_487AA0 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_139();  // slot +0x22C: sub_487AA0 [matched] — Source/ui/rge_missile_object.cpp
     virtual void slot_140();  // slot +0x230: sub_526E10 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_141();  // slot +0x234: sub_5274A0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_142();  // slot +0x238: sub_527500 [matched] — Source/sim/C_vt627094.cpp
@@ -220,5 +220,5 @@ public:
     virtual void slot_210();  // slot +0x348: sub_4359B0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_211();  // slot +0x34C: sub_4359E0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_212();  // slot +0x350: sub_436BE0 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_213();  // slot +0x354: sub_487A50 [matched] — Source/ui/C_vt621518.cpp
+    virtual void slot_213();  // slot +0x354: sub_487A50 [matched] — Source/ui/rge_missile_object.cpp
 };

@@ -157,7 +157,9 @@
    "0x403A40",
    "0x403BD0",
    "0x403C90"
-  ]
+  ],
+  "path": "Source/app/rge_action_explore.cpp",
+  "path_name": "inferred: core vt:0x61C800 RGE_Action_Explore"
  },
  "TU005": {
   "kind": "game",
@@ -235,7 +237,9 @@
    "0x405680",
    "0x4056B0",
    "0x405710"
-  ]
+  ],
+  "path": "Source/app/rge_action_guard.cpp",
+  "path_name": "inferred: core vt:0x61C9D4 RGE_Action_Guard"
  },
  "TU007": {
   "kind": "game",
@@ -371,7 +375,9 @@
    "0x406830",
    "0x406B70",
    "0x407300"
-  ]
+  ],
+  "path": "Source/app/rge_action_missile.cpp",
+  "path_name": "inferred: core vt:0x61CC40 RGE_Action_Missile"
  },
  "TU010": {
   "kind": "game",
@@ -697,7 +703,9 @@
    "0x40A160",
    "0x40A170",
    "0x40A180"
-  ]
+  ],
+  "path": "Source/app/tu_409F50.cpp",
+  "path_name": "placeholder"
  },
  "TU016": {
   "kind": "game",
@@ -983,7 +991,9 @@
    "0x40D640",
    "0x40D660",
    "0x40D690"
-  ]
+  ],
+  "path": "Source/app/emotionalaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D4A0 EmotionalAIModule"
  },
  "TU022": {
   "kind": "game",
@@ -1077,7 +1087,9 @@
    "0x40EA20",
    "0x40EAC0",
    "0x40EB90"
-  ]
+  ],
+  "path": "Source/app/tu_40E8D0.cpp",
+  "path_name": "placeholder"
  },
  "TU024": {
   "kind": "game",
@@ -1216,7 +1228,9 @@
    "0x410870",
    "0x410890",
    "0x4108A0"
-  ]
+  ],
+  "path": "Source/app/tu_410850.cpp",
+  "path_name": "placeholder"
  },
  "TU027": {
   "kind": "game",
@@ -1480,7 +1494,9 @@
    "0x411AF0",
    "0x411B10",
    "0x411B40"
-  ]
+  ],
+  "path": "Source/app/taiscripttimers.cpp",
+  "path_name": "inferred: 6 of 6 functions are TAIScriptTimers"
  },
  "TU034": {
   "kind": "game",
@@ -1517,7 +1533,9 @@
    "0x411C00",
    "0x411C20",
    "0x411C30"
-  ]
+  ],
+  "path": "Source/app/tradeaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D7C0 TradeAIModule"
  },
  "TU035": {
   "kind": "game",
@@ -2156,7 +2174,9 @@
    "0x4228E0",
    "0x4228F0",
    "0x422960"
-  ]
+  ],
+  "path": "Source/game/tcampaignfile.cpp",
+  "path_name": "inferred: 7 of 7 functions are TCampaignFile"
  },
  "TU042": {
   "kind": "game",
@@ -2634,7 +2654,9 @@
    "0x434530",
    "0x434570",
    "0x434640"
-  ]
+  ],
+  "path": "Source/game/tlobbyhandler.cpp",
+  "path_name": "inferred: 12 of 14 functions are TLobbyHandler"
  },
  "TU048": {
   "kind": "game",
@@ -2757,7 +2779,9 @@
    "0x436F10",
    "0x436FC0",
    "0x437030"
-  ]
+  ],
+  "path": "Source/game/tu_436E30.cpp",
+  "path_name": "placeholder"
  },
  "TU050": {
   "kind": "game",
@@ -3021,7 +3045,9 @@
    "0x43A0C0",
    "0x43A1F0",
    "0x43A300"
-  ]
+  ],
+  "path": "Source/game/tsyncchecker.cpp",
+  "path_name": "inferred: 9 of 9 functions are TSyncChecker"
  },
  "TU055": {
   "kind": "game",
@@ -3128,7 +3154,9 @@
    "0x43E440",
    "0x43E480",
    "0x43E710"
-  ]
+  ],
+  "path": "Source/game/rge_command.cpp",
+  "path_name": "inferred: core vt:0x61E8A0 RGE_Command"
  },
  "TU056": {
   "kind": "game",
@@ -3162,7 +3190,9 @@
    "0x43E740",
    "0x43E790",
    "0x43E7B0"
-  ]
+  ],
+  "path": "Source/game/tu_43E740.cpp",
+  "path_name": "placeholder"
  },
  "TU057": {
   "kind": "game",
@@ -3243,7 +3273,9 @@
    "0x43EC50",
    "0x43ECC0",
    "0x43F460"
-  ]
+  ],
+  "path": "Source/game/tu_43EB30.cpp",
+  "path_name": "placeholder"
  },
  "TU059": {
   "kind": "game",
@@ -3359,7 +3391,9 @@
    "0x440D00",
    "0x440D40",
    "0x440F70"
-  ]
+  ],
+  "path": "Source/gfx/tdebuglog.cpp",
+  "path_name": "inferred: core vt:0x61E948 TDebugLog"
  },
  "TU062": {
   "kind": "game",
@@ -3617,7 +3651,9 @@
    "0x447C10",
    "0x447D10",
    "0x447DD0"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_address_list.cpp",
+  "path_name": "inferred: core vt:0x61ECBC TRIBE_Dialog_Address_List"
  },
  "TU067": {
   "kind": "game",
@@ -3768,7 +3804,9 @@
    "0x44BA10",
    "0x44BAB0",
    "0x44BC70"
-  ]
+  ],
+  "path": "Source/gfx/tu_44B980.cpp",
+  "path_name": "placeholder"
  },
  "TU071": {
   "kind": "game",
@@ -3839,7 +3877,9 @@
    "0x44C7F0",
    "0x44C870",
    "0x44CB40"
-  ]
+  ],
+  "path": "Source/gfx/tu_44C790.cpp",
+  "path_name": "placeholder"
  },
  "TU073": {
   "kind": "game",
@@ -3875,7 +3915,9 @@
    "0x44CF00",
    "0x44CFC0",
    "0x44CFD0"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_player_name.cpp",
+  "path_name": "inferred: core vt:0x61F900 TRIBE_Dialog_Player_Name"
  },
  "TU074": {
   "kind": "game",
@@ -3910,7 +3952,9 @@
    "0x44D3A0",
    "0x44D3C0",
    "0x44D460"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_scenario_menu.cpp",
+  "path_name": "inferred: core vt:0x61FB64 TRIBE_Dialog_Scenario_Menu"
  },
  "TU075": {
   "kind": "game",
@@ -3951,7 +3995,9 @@
    "0x44EC60",
    "0x44ECF0",
    "0x44ED50"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_send_message.cpp",
+  "path_name": "inferred: core vt:0x61FD48 TRIBE_Dialog_Send_Message"
  },
  "TU076": {
   "kind": "game",
@@ -3987,7 +4033,9 @@
    "0x44EF20",
    "0x44EF90",
    "0x44F170"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_send_quick_message.cpp",
+  "path_name": "inferred: core vt:0x61FEAC TRIBE_Dialog_Send_Quick_Message"
  },
  "TU077": {
   "kind": "game",
@@ -4230,7 +4278,9 @@
    "0x45DAB0",
    "0x45DB50",
    "0x45DCB0"
-  ]
+  ],
+  "path": "Source/gfx/tu_45D960.cpp",
+  "path_name": "placeholder"
  },
  "TU081": {
   "kind": "game",
@@ -4418,7 +4468,9 @@
    "0x463270",
    "0x4632D0",
    "0x463300"
-  ]
+  ],
+  "path": "Source/gfx/tcampaignprogress.cpp",
+  "path_name": "inferred: 12 of 12 functions are TCampaignProgress"
  },
  "TU084": {
   "kind": "game",
@@ -4645,7 +4697,9 @@
    "0x469AB0",
    "0x469AF0",
    "0x469B70"
-  ]
+  ],
+  "path": "Source/gfx/tu_469570.cpp",
+  "path_name": "placeholder"
  },
  "TU088": {
   "kind": "game",
@@ -4687,7 +4741,9 @@
    "0x469FE0",
    "0x46A100",
    "0x46A190"
-  ]
+  ],
+  "path": "Source/gfx/tu_469C60.cpp",
+  "path_name": "placeholder"
  },
  "TU089": {
   "kind": "game",
@@ -5600,7 +5656,9 @@
    "0x486210",
    "0x4866B0",
    "0x486BC0"
-  ]
+  ],
+  "path": "Source/ui/tu_4834F0.cpp",
+  "path_name": "placeholder"
  },
  "TU103": {
   "kind": "game",
@@ -5680,7 +5738,9 @@
    "0x487760",
    "0x487860",
    "0x487880"
-  ]
+  ],
+  "path": "Source/ui/tu_4876F0.cpp",
+  "path_name": "placeholder"
  },
  "TU105": {
   "kind": "game",
@@ -5728,7 +5788,9 @@
    "0x488000",
    "0x488030",
    "0x488120"
-  ]
+  ],
+  "path": "Source/ui/rge_missile_object.cpp",
+  "path_name": "inferred: core vt:0x621518 RGE_Missile_Object"
  },
  "TU106": {
   "kind": "game",
@@ -5850,7 +5912,9 @@
    "0x48B540",
    "0x48B5B0",
    "0x48B8D0"
-  ]
+  ],
+  "path": "Source/ui/mouseptr.cpp",
+  "path_name": "stem"
  },
  "TU108": {
   "kind": "game",
@@ -6153,7 +6217,9 @@
    "0x498320",
    "0x498350",
    "0x498630"
-  ]
+  ],
+  "path": "Source/ui/rge_master_player.cpp",
+  "path_name": "inferred: core vt:0x621E20 RGE_Master_Player"
  },
  "TU112": {
   "kind": "game",
@@ -6189,7 +6255,9 @@
    "0x498BF0",
    "0x498D80",
    "0x498DC0"
-  ]
+  ],
+  "path": "Source/ui/tmusic_system_498700.cpp",
+  "path_name": "inferred: 6 of 7 functions are TMusic_System; TU113 holds more of the class"
  },
  "TU113": {
   "kind": "game",
@@ -6281,7 +6349,9 @@
    "0x499E40",
    "0x499E70",
    "0x49A0E0"
-  ]
+  ],
+  "path": "Source/ui/tu_499CA0.cpp",
+  "path_name": "placeholder"
  },
  "TU115": {
   "kind": "game",
@@ -6477,7 +6547,9 @@
    "0x49F3A0",
    "0x49F410",
    "0x49F480"
-  ]
+  ],
+  "path": "Source/ui/tobpool.cpp",
+  "path_name": "inferred: 6 of 6 functions are TObPool"
  },
  "TU119": {
   "kind": "game",
@@ -6513,7 +6585,9 @@
    "0x49F4B0",
    "0x49F4C0",
    "0x49F4D0"
-  ]
+  ],
+  "path": "Source/ui/tu_49F4A0.cpp",
+  "path_name": "placeholder"
  },
  "TU120": {
   "kind": "game",
@@ -7242,7 +7316,9 @@
    "0x4B10C0",
    "0x4B11A0",
    "0x4B1220"
-  ]
+  ],
+  "path": "Source/ui/tdialogpanel.cpp",
+  "path_name": "inferred: core vt:0x6225E0 TDialogPanel"
  },
  "TU129": {
   "kind": "game",
@@ -7945,7 +8021,9 @@
    "0x4BDDE0",
    "0x4BDE00",
    "0x4BDE70"
-  ]
+  ],
+  "path": "Source/ui/tribe_dialog_object_list.cpp",
+  "path_name": "inferred: core vt:0x6234C8 TRIBE_Dialog_Object_List"
  },
  "TU141": {
   "kind": "game",
@@ -7980,7 +8058,9 @@
    "0x4BDFB0",
    "0x4BE010",
    "0x4BE080"
-  ]
+  ],
+  "path": "Source/ui/tu_4BDE90.cpp",
+  "path_name": "placeholder"
  },
  "TU142": {
   "kind": "game",
@@ -8025,7 +8105,9 @@
    "0x4BE980",
    "0x4BEBA0",
    "0x4BEBD0"
-  ]
+  ],
+  "path": "Source/ui/tu_4BE0F0.cpp",
+  "path_name": "placeholder"
  },
  "TU143": {
   "kind": "game",
@@ -8066,7 +8148,9 @@
    "0x4BEE60",
    "0x4BEEB0",
    "0x4BEF00"
-  ]
+  ],
+  "path": "Source/ui/tfilereader.cpp",
+  "path_name": "inferred: core nv:0x4BEC90 TFileReader"
  },
  "TU144": {
   "kind": "game",
@@ -8102,7 +8186,9 @@
    "0x4BF040",
    "0x4BF110",
    "0x4BF130"
-  ]
+  ],
+  "path": "Source/ui/tu_4BEF50.cpp",
+  "path_name": "placeholder"
  },
  "TU145": {
   "kind": "game",
@@ -8238,7 +8324,9 @@
    "0x4C2050",
    "0x4C2210",
    "0x4C2360"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_database_module.cpp",
+  "path_name": "inferred: core vt:0x6237E0 RGE_RMM_Database_Module"
  },
  "TU148": {
   "kind": "game",
@@ -8316,7 +8404,9 @@
    "0x4C3110",
    "0x4C32F0",
    "0x4C33C0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_land_generator.cpp",
+  "path_name": "inferred: core vt:0x62388C RGE_RMM_Land_Generator"
  },
  "TU150": {
   "kind": "game",
@@ -8516,7 +8606,9 @@
    "0x4CA540",
    "0x4CAC30",
    "0x4CACC0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_standard_module.cpp",
+  "path_name": "inferred: core vt:0x623AE4 RGE_RMM_Standard_Module"
  },
  "TU154": {
   "kind": "game",
@@ -8555,7 +8647,9 @@
    "0x4CB3A0",
    "0x4CB3C0",
    "0x4CB4A0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_terrain_generator.cpp",
+  "path_name": "inferred: core vt:0x623B20 RGE_RMM_Terrain_Generator"
  },
  "TU155": {
   "kind": "game",
@@ -8631,7 +8725,9 @@
    "0x4CCEF0",
    "0x4CD0F0",
    "0x4CD220"
-  ]
+  ],
+  "path": "Source/ui/tu_4CC540.cpp",
+  "path_name": "placeholder"
  },
  "TU157": {
   "kind": "game",
@@ -8668,7 +8764,9 @@
    "0x4CD3E0",
    "0x4CD410",
    "0x4CD430"
-  ]
+  ],
+  "path": "Source/ui/rge_scenario_header.cpp",
+  "path_name": "inferred: core vt:0x623E50 RGE_Scenario_Header"
  },
  "TU158": {
   "kind": "game",
@@ -8799,7 +8897,9 @@
    "0x4D3B00",
    "0x4D3C10",
    "0x4D3C30"
-  ]
+  ],
+  "path": "Source/ui/scr_ach.cpp",
+  "path_name": "stem"
  },
  "TU160": {
   "kind": "game",
@@ -8835,7 +8935,9 @@
    "0x4D3E70",
    "0x4D3F00",
    "0x4D3F30"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_aftermath.cpp",
+  "path_name": "inferred: core vt:0x624100 TRIBE_Screen_Aftermath"
  },
  "TU161": {
   "kind": "game",
@@ -8883,7 +8985,9 @@
    "0x4D4E00",
    "0x4D4EB0",
    "0x4D5340"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_campaign_editor.cpp",
+  "path_name": "inferred: core vt:0x6242DC TRIBE_Screen_Campaign_Editor"
  },
  "TU162": {
   "kind": "game",
@@ -8923,7 +9027,9 @@
    "0x4D5C20",
    "0x4D5D40",
    "0x4D5E00"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_campaign_selection.cpp",
+  "path_name": "inferred: core vt:0x6244B8 TRIBE_Screen_Campaign_Selection"
  },
  "TU163": {
   "kind": "game",
@@ -8963,7 +9069,9 @@
    "0x4D67B0",
    "0x4D67D0",
    "0x4D6810"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_credits.cpp",
+  "path_name": "inferred: core vt:0x624614 TRIBE_Screen_Credits"
  },
  "TU164": {
   "kind": "game",
@@ -9234,7 +9342,9 @@
    "0x4E8C40",
    "0x4E8EA0",
    "0x4E9110"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_campaign_game.cpp",
+  "path_name": "inferred: core vt:0x624AF4 TRIBE_Screen_Campaign_Game"
  },
  "TU167": {
   "kind": "game",
@@ -9273,7 +9383,9 @@
    "0x4E9BD0",
    "0x4E9C20",
    "0x4E9F80"
-  ]
+  ],
+  "path": "Source/ui/tribe_dialog_game_mission.cpp",
+  "path_name": "inferred: core vt:0x624CD0 TRIBE_Dialog_Game_Mission"
  },
  "TU168": {
   "kind": "game",
@@ -9309,7 +9421,9 @@
    "0x4EA730",
    "0x4EA780",
    "0x4EA870"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_history.cpp",
+  "path_name": "inferred: core vt:0x624E2C TRIBE_Screen_History"
  },
  "TU169": {
   "kind": "game",
@@ -9346,7 +9460,9 @@
    "0x4EAF20",
    "0x4EB080",
    "0x4EB0B0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_load_saved_game.cpp",
+  "path_name": "inferred: core vt:0x625008 TRIBE_Screen_Load_Saved_Game"
  },
  "TU170": {
   "kind": "game",
@@ -9456,7 +9572,9 @@
    "0x4F24F0",
    "0x4F2510",
    "0x4F2580"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_main_error.cpp",
+  "path_name": "inferred: core vt:0x625340 TRIBE_Screen_Main_Error"
  },
  "TU172": {
   "kind": "game",
@@ -9642,7 +9760,9 @@
    "0x4FFDE0",
    "0x4FFE00",
    "0x4FFE20"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_mp_wait.cpp",
+  "path_name": "inferred: core vt:0x625A6C TRIBE_Screen_MP_Wait"
  },
  "TU176": {
   "kind": "game",
@@ -9678,7 +9798,9 @@
    "0x500210",
    "0x5002D0",
    "0x500410"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_mp_save_game.cpp",
+  "path_name": "inferred: core vt:0x625C48 TRIBE_Screen_MP_Save_Game"
  },
  "TU177": {
   "kind": "game",
@@ -9731,7 +9853,9 @@
    "0x5032B0",
    "0x503310",
    "0x503320"
-  ]
+  ],
+  "path": "Source/ui/scr_multim.cpp",
+  "path_name": "stem"
  },
  "TU178": {
   "kind": "game",
@@ -9995,7 +10119,9 @@
    "0x51BE40",
    "0x51BEE0",
    "0x51BFB0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_edit_scenario.cpp",
+  "path_name": "inferred: core vt:0x626614 TRIBE_Screen_Edit_Scenario"
  },
  "TU182": {
   "kind": "game",
@@ -10039,7 +10165,9 @@
    "0x51CEC0",
    "0x51CF50",
    "0x51CFC0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_select_scenario.cpp",
+  "path_name": "inferred: core vt:0x6267F0 TRIBE_Screen_Select_Scenario"
  },
  "TU183": {
   "kind": "game",
@@ -10078,7 +10206,9 @@
    "0x51D500",
    "0x51DFC0",
    "0x51E050"
-  ]
+  ],
+  "path": "Source/ui/tu_51CFE0.cpp",
+  "path_name": "placeholder"
  },
  "TU184": {
   "kind": "game",
@@ -10115,7 +10245,9 @@
    "0x51E520",
    "0x51E5D0",
    "0x51E690"
-  ]
+  ],
+  "path": "Source/ui/scr_vc.cpp",
+  "path_name": "stem"
  },
  "TU185": {
   "kind": "game",
@@ -10229,7 +10361,9 @@
    "0x51FF10",
    "0x520030",
    "0x5200A0"
-  ]
+  ],
+  "path": "Source/ui/rge_sound.cpp",
+  "path_name": "inferred: 9 of 9 functions are RGE_Sound"
  },
  "TU188": {
   "kind": "game",
@@ -10442,7 +10576,9 @@
    "0x524AB0",
    "0x524C10",
    "0x524F30"
-  ]
+  ],
+  "path": "Source/sim/tu_524360.cpp",
+  "path_name": "placeholder"
  },
  "TU191": {
   "kind": "game",
@@ -10496,7 +10632,9 @@
    "0x526710",
    "0x5267D0",
    "0x526810"
-  ]
+  ],
+  "path": "Source/sim/rge_sprite.cpp",
+  "path_name": "inferred: core nv:0x525610 RGE_Sprite"
  },
  "TU192": {
   "kind": "game",
@@ -10677,7 +10815,9 @@
    "0x52C740",
    "0x52C7B0",
    "0x52C8C0"
-  ]
+  ],
+  "path": "Source/sim/tu_52C6B0.cpp",
+  "path_name": "placeholder"
  },
  "TU194": {
   "kind": "game",
@@ -10945,7 +11085,9 @@
    "0x5398D0",
    "0x539910",
    "0x539980"
-  ]
+  ],
+  "path": "Source/sim/tu_538660.cpp",
+  "path_name": "placeholder"
  },
  "TU197": {
   "kind": "game",
@@ -10979,7 +11121,9 @@
    "0x539A60",
    "0x539AD0",
    "0x539AF0"
-  ]
+  ],
+  "path": "Source/sim/tu_539A60.cpp",
+  "path_name": "placeholder"
  },
  "TU198": {
   "kind": "game",
@@ -11143,7 +11287,9 @@
    "0x53E700",
    "0x53E790",
    "0x53E7E0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_build.cpp",
+  "path_name": "inferred: core vt:0x62819C TRIBE_Action_Build"
  },
  "TU202": {
   "kind": "game",
@@ -11190,7 +11336,9 @@
    "0x53F0B0",
    "0x53F150",
    "0x53F200"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_kidnap.cpp",
+  "path_name": "inferred: core vt:0x628280 TRIBE_Action_Kidnap"
  },
  "TU203": {
   "kind": "game",
@@ -11234,7 +11382,9 @@
    "0x540580",
    "0x540700",
    "0x540730"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_convert.cpp",
+  "path_name": "inferred: core vt:0x628368 TRIBE_Action_Convert"
  },
  "TU204": {
   "kind": "game",
@@ -11313,7 +11463,9 @@
    "0x540DF0",
    "0x540E10",
    "0x540E70"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_discovery.cpp",
+  "path_name": "inferred: core vt:0x628528 TRIBE_Action_Discovery"
  },
  "TU206": {
   "kind": "game",
@@ -11349,7 +11501,9 @@
    "0x541080",
    "0x5410B0",
    "0x5410E0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_deselect_when_tasked.cpp",
+  "path_name": "inferred: core vt:0x628608 TRIBE_Action_Deselect_When_Tasked"
  },
  "TU207": {
   "kind": "game",
@@ -11434,7 +11588,9 @@
    "0x542B80",
    "0x542E00",
    "0x543160"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_heal.cpp",
+  "path_name": "inferred: core vt:0x6287CC TRIBE_Action_Heal"
  },
  "TU209": {
   "kind": "game",
@@ -11477,7 +11633,9 @@
    "0x5449D0",
    "0x544AB0",
    "0x544AE0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_hunt.cpp",
+  "path_name": "inferred: core vt:0x6288B8 TRIBE_Action_Hunt"
  },
  "TU210": {
   "kind": "game",
@@ -11517,7 +11675,9 @@
    "0x544EA0",
    "0x544FD0",
    "0x545000"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_housing.cpp",
+  "path_name": "inferred: core vt:0x628998 TRIBE_Action_Housing"
  },
  "TU211": {
   "kind": "game",
@@ -11554,7 +11714,9 @@
    "0x5450A0",
    "0x545850",
    "0x546180"
-  ]
+  ],
+  "path": "Source/sim/tu_545050.cpp",
+  "path_name": "placeholder"
  },
  "TU212": {
   "kind": "game",
@@ -11637,7 +11799,9 @@
    "0x546FF0",
    "0x547080",
    "0x547130"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_make_obj.cpp",
+  "path_name": "inferred: core vt:0x628B7C TRIBE_Action_Make_Obj"
  },
  "TU214": {
   "kind": "game",
@@ -11760,7 +11924,9 @@
    "0x548440",
    "0x548490",
    "0x548550"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_pack.cpp",
+  "path_name": "inferred: core vt:0x628E24 TRIBE_Action_Pack"
  },
  "TU217": {
   "kind": "game",
@@ -11805,7 +11971,9 @@
    "0x549030",
    "0x5490C0",
    "0x549260"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_repair.cpp",
+  "path_name": "inferred: core vt:0x628F04 TRIBE_Action_Repair"
  },
  "TU218": {
   "kind": "game",
@@ -11981,7 +12149,9 @@
    "0x54C1F0",
    "0x54C210",
    "0x54C3D0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_unpack_attack.cpp",
+  "path_name": "inferred: core vt:0x629294 TRIBE_Action_Unpack_Attack"
  },
  "TU222": {
   "kind": "game",
@@ -12018,7 +12188,9 @@
    "0x54C7D0",
    "0x54C850",
    "0x54CAB0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_transform.cpp",
+  "path_name": "inferred: core vt:0x629374 TRIBE_Action_Transform"
  },
  "TU223": {
   "kind": "game",
@@ -12193,7 +12365,9 @@
    "0x54FE60",
    "0x54FE70",
    "0x54FED0"
-  ]
+  ],
+  "path": "Source/sim/tribebuildaimodule.cpp",
+  "path_name": "inferred: core vt:0x6295D8 TribeBuildAIModule"
  },
  "TU226": {
   "kind": "game",
@@ -12228,7 +12402,9 @@
    "0x550600",
    "0x550870",
    "0x5508F0"
-  ]
+  ],
+  "path": "Source/sim/tu_5502B0.cpp",
+  "path_name": "placeholder"
  },
  "TU227": {
   "kind": "game",
@@ -12270,7 +12446,9 @@
    "0x551330",
    "0x5513B0",
    "0x551450"
-  ]
+  ],
+  "path": "Source/sim/tribeconstructionaimodule.cpp",
+  "path_name": "inferred: core vt:0x6296A0 TribeConstructionAIModule"
  },
  "TU228": {
   "kind": "game",
@@ -12699,7 +12877,9 @@
    "0x56C2B0",
    "0x56C3B0",
    "0x56C3E0"
-  ]
+  ],
+  "path": "Source/sim/tribemaindecisionaimodule.cpp",
+  "path_name": "inferred: core vt:0x6299CC TribeMainDecisionAIModule"
  },
  "TU232": {
   "kind": "game",
@@ -12738,7 +12918,9 @@
    "0x56C520",
    "0x56C560",
    "0x56C5F0"
-  ]
+  ],
+  "path": "Source/sim/triberesourceaimodule.cpp",
+  "path_name": "inferred: core vt:0x629AB0 TribeResourceAIModule"
  },
  "TU233": {
   "kind": "game",
@@ -12774,7 +12956,9 @@
    "0x56CB50",
    "0x56CB60",
    "0x56CBD0"
-  ]
+  ],
+  "path": "Source/sim/tu_56C630.cpp",
+  "path_name": "placeholder"
  },
  "TU234": {
   "kind": "game",
@@ -12870,7 +13054,9 @@
    "0x5716A0",
    "0x5716C0",
    "0x5716F0"
-  ]
+  ],
+  "path": "Source/sim/tacticalaigroup.cpp",
+  "path_name": "inferred: core vt:0x629C38 TacticalAIGroup"
  },
  "TU236": {
   "kind": "game",
@@ -13220,7 +13406,9 @@
    "0x584A60",
    "0x584AC0",
    "0x584B90"
-  ]
+  ],
+  "path": "Source/sim/tribepredatorunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x629FD8 TribePredatorUnitAIModule"
  },
  "TU242": {
   "kind": "game",
@@ -13338,7 +13526,9 @@
    "0x586A00",
    "0x586B30",
    "0x586EF0"
-  ]
+  ],
+  "path": "Source/sim/tribetradeunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A298 TribeTradeUnitAIModule"
  },
  "TU245": {
   "kind": "game",
@@ -13372,7 +13562,9 @@
    "0x586FC0",
    "0x5870B0",
    "0x5872E0"
-  ]
+  ],
+  "path": "Source/sim/tribetransportshipunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A37C TribeTransportShipUnitAIModule"
  },
  "TU246": {
   "kind": "game",
@@ -13407,7 +13599,9 @@
    "0x587420",
    "0x587440",
    "0x587470"
-  ]
+  ],
+  "path": "Source/sim/tribefishingshipunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A460 TribeFishingShipUnitAIModule"
  },
  "TU247": {
   "kind": "game",
@@ -13552,7 +13746,9 @@
    "0x589290",
    "0x5892D0",
    "0x589310"
-  ]
+  ],
+  "path": "Source/sim/tribesiegeweaponunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A7F0 TribeSiegeWeaponUnitAIModule"
  },
  "TU251": {
   "kind": "game",
@@ -13660,7 +13856,9 @@
    "0x58A3C0",
    "0x58A5C0",
    "0x58A5E0"
-  ]
+  ],
+  "path": "Source/sim/rge_task_list.cpp",
+  "path_name": "inferred: core vt:0x62AA3C RGE_Task_List"
  },
  "TU254": {
   "kind": "game",
@@ -13836,7 +14034,9 @@
    "0x58EF30",
    "0x58F080",
    "0x58F200"
-  ]
+  ],
+  "path": "Source/sim/tribe_dialog_objective.cpp",
+  "path_name": "inferred: core vt:0x62AC80 TRIBE_Dialog_Objective"
  },
  "TU257": {
   "kind": "game",
@@ -14036,7 +14236,9 @@
    "0x595AD0",
    "0x595AE0",
    "0x595B60"
-  ]
+  ],
+  "path": "Source/sim/tribe_tech.cpp",
+  "path_name": "inferred: core vt:0x62AF98 TRIBE_Tech"
  },
  "TU260": {
   "kind": "game",
@@ -14073,7 +14275,9 @@
    "0x595E20",
    "0x595E70",
    "0x595FC0"
-  ]
+  ],
+  "path": "Source/sim/tu_595C20.cpp",
+  "path_name": "placeholder"
  },
  "TU261": {
   "kind": "game",
@@ -14129,7 +14333,9 @@
    "0x597210",
    "0x597230",
    "0x597680"
-  ]
+  ],
+  "path": "Source/sim/tribe_master_building_object.cpp",
+  "path_name": "inferred: core vt:0x62B0A8 TRIBE_Master_Building_Object"
  },
  "TU262": {
   "kind": "game",
@@ -14253,7 +14459,9 @@
    "0x5990B0",
    "0x599130",
    "0x5991B0"
-  ]
+  ],
+  "path": "Source/sim/tu_598F10.cpp",
+  "path_name": "placeholder"
  },
  "TU265": {
   "kind": "game",
@@ -14615,7 +14823,9 @@
    "0x5A6810",
    "0x5A6830",
    "0x5A6870"
-  ]
+  ],
+  "path": "Source/sim/tpnl_btn.cpp",
+  "path_name": "stem"
  },
  "TU270": {
   "kind": "game",
@@ -14661,7 +14871,9 @@
    "0x5A72E0",
    "0x5A7340",
    "0x5A73C0"
-  ]
+  ],
+  "path": "Source/sim/tribe_panel_inven.cpp",
+  "path_name": "inferred: 11 of 13 functions are TRIBE_Panel_Inven"
  },
  "TU271": {
   "kind": "game",
@@ -14760,7 +14972,9 @@
    "0x5AC1B0",
    "0x5AC1C0",
    "0x5AC230"
-  ]
+  ],
+  "path": "Source/sim/tpnl_per.cpp",
+  "path_name": "stem"
  },
  "TU273": {
   "kind": "game",
@@ -14803,7 +15017,9 @@
    "0x5ACC00",
    "0x5ACC70",
    "0x5ACDD0"
-  ]
+  ],
+  "path": "Source/sim/tpnl_tim.cpp",
+  "path_name": "stem"
  },
  "TU274": {
   "kind": "game",
@@ -14878,7 +15094,9 @@
    "0x5B0A90",
    "0x5B0C30",
    "0x5B0DB0"
-  ]
+  ],
+  "path": "Source/sim/tpnl_tml.cpp",
+  "path_name": "stem"
  },
  "TU275": {
   "kind": "game",
@@ -15092,7 +15310,9 @@
    "0x5BDBD0",
    "0x5BDBF0",
    "0x5BDC20"
-  ]
+  ],
+  "path": "Source/sim/tu_5BD520.cpp",
+  "path_name": "placeholder"
  },
  "TU277": {
   "kind": "game",
@@ -15143,7 +15363,9 @@
    "0x5BEC10",
    "0x5BEC40",
    "0x5BEC70"
-  ]
+  ],
+  "path": "Source/sim/tu_5BDDB0.cpp",
+  "path_name": "placeholder"
  },
  "TU278": {
   "kind": "game",
@@ -15202,7 +15424,9 @@
    "0x5BFC00",
    "0x5BFC10",
    "0x5BFC40"
-  ]
+  ],
+  "path": "Source/sim/tu_5BEF30.cpp",
+  "path_name": "placeholder"
  },
  "TU279": {
   "kind": "game",
@@ -15245,7 +15469,9 @@
    "0x5C07B0",
    "0x5C0840",
    "0x5C0850"
-  ]
+  ],
+  "path": "Source/sim/tu_5BFCC0.cpp",
+  "path_name": "placeholder"
  },
  "TU280": {
   "kind": "game",
@@ -15282,7 +15508,9 @@
    "0x5C09E0",
    "0x5C0A60",
    "0x5C0A70"
-  ]
+  ],
+  "path": "Source/sim/tribe_scenario_header.cpp",
+  "path_name": "inferred: core vt:0x62C470 TRIBE_Scenario_Header"
  },
  "TU281": {
   "kind": "game",
@@ -15700,7 +15928,9 @@
    "0x5CFD50",
    "0x5CFDF0",
    "0x5CFF30"
-  ]
+  ],
+  "path": "Source/sim/tu_5CFAE0.cpp",
+  "path_name": "placeholder"
  },
  "TU288": {
   "kind": "game",
@@ -16317,7 +16547,9 @@
    "0x5EC5D0",
    "0x5EC6E0",
    "0x5EC700"
-  ]
+  ],
+  "path": "Source/engine-late/tzonemapdata.cpp",
+  "path_name": "inferred: 14 of 25 functions are TZoneMapData"
  },
  "LIB001": {
   "kind": "asm",

@@ -1,6 +1,6 @@
 {
  "0x5EC1F0": {
-  "file": "Source/engine-late/C_zonemap.cpp",
+  "file": "Source/engine-late/tzonemapdata.cpp",
   "depends_on": "1945 dead locals (ZM_PAD*) so i's symbol id wraps to 0x800 and its 16-bit operand-order hash becomes 0 (SIB order)",
   "goal": "a readable body that puts the row load first in the SIB add without padding"
  },

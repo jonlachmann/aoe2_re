@@ -20,9 +20,9 @@ public:
     void method_011();  // sub_4774C0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_012();  // sub_477DA0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_013();  // sub_477EA0 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_014();  // sub_596130 [matched] — Source/sim/C_vt62B0A8.cpp
-    void method_015();  // sub_596320 [matched] — Source/sim/C_vt62B0A8.cpp
+    void method_014();  // sub_596130 [matched] — Source/sim/tribe_master_building_object.cpp
+    void method_015();  // sub_596320 [matched] — Source/sim/tribe_master_building_object.cpp
     void method_016();  // sub_5979C0 [matched] — Source/sim/C_vt62B198.cpp
     void method_017();  // sub_597BB0 [matched] — Source/sim/S7CE0.cpp
-    void method_018();  // sub_598F10 [matched] — Source/sim/C_vt62B224.cpp
+    void method_018();  // sub_598F10 [matched] — Source/sim/tu_598F10.cpp
 };

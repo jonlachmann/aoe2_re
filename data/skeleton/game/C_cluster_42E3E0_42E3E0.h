@@ -7,8 +7,8 @@
 class C_cluster_42E3E0 {
 public:
     void method_000();  // sub_42E3E0 [matched] — Source/game/C_global_66451C.cpp
-    void method_001();  // sub_433750 [matched] — Source/game/C_lobby_433550.cpp
-    void method_002();  // sub_433780 [matched] — Source/game/C_lobby_433550.cpp
-    void method_003();  // sub_433890 [matched] — Source/game/C_lobby_433550.cpp
+    void method_001();  // sub_433750 [matched] — Source/game/tlobbyhandler.cpp
+    void method_002();  // sub_433780 [matched] — Source/game/tlobbyhandler.cpp
+    void method_003();  // sub_433890 [matched] — Source/game/tlobbyhandler.cpp
     void method_004();  // sub_5ECE44 [matched] — Source/engine-late/C_cluster_42E3E0.cpp
 };

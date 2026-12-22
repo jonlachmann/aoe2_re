@@ -10,7 +10,7 @@
 
 class C_vt625C48 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5001F0 [matched] — Source/ui/C_vt625C48.cpp
+    virtual void slot_000();  // slot +0x000: sub_5001F0 [matched] — Source/ui/tribe_screen_mp_save_game.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -59,7 +59,7 @@ public:
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_047();  // slot +0x0BC: sub_407C40 [matched] — Source/ui/C_TribePopUpHelp.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_049();  // slot +0x0C4: sub_500410 [matched] — Source/ui/C_vt625C48.cpp
+    virtual void slot_049();  // slot +0x0C4: sub_500410 [matched] — Source/ui/tribe_screen_mp_save_game.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4B9BB0 [matched] — Source/ui/C_vt622F54.cpp
@@ -97,5 +97,5 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4A5920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    void method_000();  // sub_500210 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt625C48.cpp
+    void method_000();  // sub_500210 [matched]: same object, connected by this-edge call sites — Source/ui/tribe_screen_mp_save_game.cpp
 };

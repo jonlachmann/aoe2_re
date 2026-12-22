@@ -6,8 +6,8 @@
 
 class C_cluster_43A580 {
 public:
-    void method_000();  // sub_43A580 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_001();  // sub_43D500 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_002();  // sub_43D830 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_003();  // sub_43DCF0 [matched] — Source/game/C_vt61E8A0.cpp
+    void method_000();  // sub_43A580 [matched] — Source/game/rge_command.cpp
+    void method_001();  // sub_43D500 [matched] — Source/game/rge_command.cpp
+    void method_002();  // sub_43D830 [matched] — Source/game/rge_command.cpp
+    void method_003();  // sub_43DCF0 [matched] — Source/game/rge_command.cpp
 };

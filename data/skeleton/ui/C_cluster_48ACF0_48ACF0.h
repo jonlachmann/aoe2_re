@@ -6,6 +6,6 @@
 
 class C_cluster_48ACF0 {
 public:
-    void method_000();  // sub_48ACF0 [matched] — Source/ui/C_mouseptr.cpp
-    void method_001();  // mouseptr::draw [matched] — Source/ui/C_mouseptr.cpp
+    void method_000();  // sub_48ACF0 [matched] — Source/ui/mouseptr.cpp
+    void method_001();  // mouseptr::draw [matched] — Source/ui/mouseptr.cpp
 };

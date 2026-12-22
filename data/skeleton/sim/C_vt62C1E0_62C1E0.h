@@ -160,7 +160,7 @@ public:
     void method_060();  // sub_421750 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_061();  // sub_421760 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_062();  // sub_4217A0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
-    void method_063();  // sub_4BE0F0 [matched]: same object, connected by this-edge call sites — Source/ui/C_cluster_4BE3B0.cpp
+    void method_063();  // sub_4BE0F0 [matched]: same object, connected by this-edge call sites — Source/ui/tu_4BE0F0.cpp
     void method_064();  // sub_5B1190 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_065();  // sub_5B4B10 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp
     void method_066();  // sub_5BC480 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C1E0.cpp

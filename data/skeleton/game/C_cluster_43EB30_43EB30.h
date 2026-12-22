@@ -6,6 +6,6 @@
 
 class C_cluster_43EB30 {
 public:
-    void method_000();  // sub_43EB30 [matched] — Source/game/C_cluster_43EB70.cpp
-    void method_001();  // sub_43EB40 [matched] — Source/game/C_cluster_43EB70.cpp
+    void method_000();  // sub_43EB30 [matched] — Source/game/tu_43EB30.cpp
+    void method_001();  // sub_43EB40 [matched] — Source/game/tu_43EB30.cpp
 };

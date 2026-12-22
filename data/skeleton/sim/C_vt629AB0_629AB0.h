@@ -9,7 +9,7 @@
 
 class C_vt629AB0 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_56C450 [matched] — Source/sim/C_vt629AB0.cpp
+    virtual void slot_000();  // slot +0x000: sub_56C450 [matched] — Source/sim/triberesourceaimodule.cpp
     virtual void slot_001();  // slot +0x004: sub_411590 [matched] — Source/app/C_vt61D328.cpp
     virtual void slot_002();  // slot +0x008: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_003();  // slot +0x00C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
@@ -24,6 +24,6 @@ public:
     virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_56C500 [matched] — Source/sim/C_vt629AB0.cpp
-    void method_000();  // sub_56C4F0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt629AB0.cpp
+    virtual void slot_015();  // slot +0x03C: sub_56C500 [matched] — Source/sim/triberesourceaimodule.cpp
+    void method_000();  // sub_56C4F0 [matched]: same object, connected by this-edge call sites — Source/sim/triberesourceaimodule.cpp
 };

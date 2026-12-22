@@ -9,9 +9,9 @@
 
 class C_vt6299CC {
 public:
-    virtual void slot_000();  // slot +0x000: sub_56AC10 [matched] — Source/sim/C_vt6299CC.cpp
+    virtual void slot_000();  // slot +0x000: sub_56AC10 [matched] — Source/sim/tribemaindecisionaimodule.cpp
     virtual void slot_001();  // slot +0x004: sub_411590 [matched] — Source/app/C_vt61D328.cpp
-    virtual void slot_002();  // slot +0x008: sub_56B080 [matched] — Source/sim/C_vt6299CC.cpp
+    virtual void slot_002();  // slot +0x008: sub_56B080 [matched] — Source/sim/tribemaindecisionaimodule.cpp
     virtual void slot_003();  // slot +0x00C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
     virtual void slot_004();  // slot +0x010: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_005();  // slot +0x014: sub_40A390 [matched] — Source/app/C_vt61D328.cpp
@@ -21,18 +21,18 @@ public:
     virtual void slot_009();  // slot +0x024: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_010();  // slot +0x028: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_011();  // slot +0x02C: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_012();  // slot +0x030: sub_56B130 [wip] — Source/sim/C_vt6299CC.cpp
+    virtual void slot_012();  // slot +0x030: sub_56B130 [wip] — Source/sim/tribemaindecisionaimodule.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_56B990 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_016();  // slot +0x040: sub_56BB10 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_017();  // slot +0x044: sub_56BB50 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_018();  // slot +0x048: sub_56ABB0 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_019();  // slot +0x04C: sub_56BB90 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_020();  // slot +0x050: sub_56BC00 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_021();  // slot +0x054: sub_56ABD0 [matched] — Source/sim/C_vt6299CC.cpp
-    virtual void slot_022();  // slot +0x058: sub_56ABF0 [matched] — Source/sim/C_vt6299CC.cpp
+    virtual void slot_015();  // slot +0x03C: sub_56B990 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_016();  // slot +0x040: sub_56BB10 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_017();  // slot +0x044: sub_56BB50 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_018();  // slot +0x048: sub_56ABB0 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_019();  // slot +0x04C: sub_56BB90 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_020();  // slot +0x050: sub_56BC00 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_021();  // slot +0x054: sub_56ABD0 [matched] — Source/sim/tribemaindecisionaimodule.cpp
+    virtual void slot_022();  // slot +0x058: sub_56ABF0 [matched] — Source/sim/tribemaindecisionaimodule.cpp
     void method_000();  // sub_410F20 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D5A8.cpp
-    void method_001();  // sub_56BC60 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt6299CC.cpp
-    void method_002();  // sub_56AFA0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt6299CC.cpp
+    void method_001();  // sub_56BC60 [matched]: same object, connected by this-edge call sites — Source/sim/tribemaindecisionaimodule.cpp
+    void method_002();  // sub_56AFA0 [matched]: same object, connected by this-edge call sites — Source/sim/tribemaindecisionaimodule.cpp
 };

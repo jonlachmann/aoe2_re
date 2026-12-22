@@ -6,6 +6,6 @@
 
 class C_cluster_48B300 {
 public:
-    void method_000();  // sub_48B300 [matched] — Source/ui/C_mouseptr.cpp
-    void method_001();  // sub_48B490 [matched] — Source/ui/C_mouseptr.cpp
+    void method_000();  // sub_48B300 [matched] — Source/ui/mouseptr.cpp
+    void method_001();  // sub_48B490 [matched] — Source/ui/mouseptr.cpp
 };

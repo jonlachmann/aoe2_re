@@ -9,8 +9,8 @@
 
 class C_vt62C470 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5C09B0 [matched] — Source/sim/C_vt62C470.cpp
-    virtual void slot_001();  // slot +0x004: sub_5C0A60 [matched] — Source/sim/C_vt62C470.cpp
-    virtual void slot_002();  // slot +0x008: sub_5C0A70 [matched] — Source/sim/C_vt62C470.cpp
-    void method_000();  // sub_5C09D0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62C470.cpp
+    virtual void slot_000();  // slot +0x000: sub_5C09B0 [matched] — Source/sim/tribe_scenario_header.cpp
+    virtual void slot_001();  // slot +0x004: sub_5C0A60 [matched] — Source/sim/tribe_scenario_header.cpp
+    virtual void slot_002();  // slot +0x008: sub_5C0A70 [matched] — Source/sim/tribe_scenario_header.cpp
+    void method_000();  // sub_5C09D0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_scenario_header.cpp
 };

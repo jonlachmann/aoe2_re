@@ -18,7 +18,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x5AEAA0": {
-  "file": "Source/sim/C_vt62C064.cpp",
+  "file": "Source/sim/tpnl_tml.cpp",
   "parked": "2026-12-15",
   "attempts": "~50 turns (opencode)",
   "remaining": "close wave 2 2026-12-17: left = (short)rows 20 -> 4; left: VC6 jump-threads the rows=1 else arm past the (short)rows > 0 guard (as 0x4BAFB0). rows=1 else-arm relocated past the body by /O2 value-range; draw temporaries rotate (y/x -> ecx/edx vs eax/ecx)",
@@ -90,7 +90,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x546CC0": {
-  "file": "Source/sim/C_vt628B7C.cpp",
+  "file": "Source/sim/tribe_action_make_obj.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "one extra spill store (local held in ebp written back)",
@@ -126,7 +126,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x403A40": {
-  "file": "Source/app/C_vt61C800.cpp",
+  "file": "Source/app/rge_action_explore.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "default target is the case-1 epilogue copy; 72+ forms",
@@ -135,7 +135,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4CA540": {
-  "file": "Source/ui/C_vt623AE4.cpp",
+  "file": "Source/ui/rge_rmm_standard_module.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "SP5 merges identical w/6 case bodies",
@@ -144,7 +144,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5AC770": {
-  "file": "Source/sim/C_tpnl_tim.cpp",
+  "file": "Source/sim/tpnl_tim.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "VC6 folds w-2+l into lea; original sub+add",
@@ -180,7 +180,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5BFD10": {
-  "file": "Source/sim/S5BFCC0.cpp",
+  "file": "Source/sim/tu_5BFCC0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "only cmp eax,1; jl vs the original's test eax,eax; jle; any > 0 spelling joins the init zero constant (blk 29) (w3)",
@@ -208,7 +208,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4CB0E0": {
-  "file": "Source/ui/C_vt623B20.cpp",
+  "file": "Source/ui/rge_rmm_terrain_generator.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "original doesn't reuse dead parameter homes; 4 sessions",
@@ -244,7 +244,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43E480": {
-  "file": "Source/game/C_vt61E8A0.cpp",
+  "file": "Source/game/rge_command.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "comm-first evaluation in the 2nd +0x534 check; no source form",
@@ -253,7 +253,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43C1A0": {
-  "file": "Source/game/C_vt61E8A0.cpp",
+  "file": "Source/game/rge_command.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "pt[2]=0 store scheduled too low; struct/pointer/order forms fail",
@@ -262,7 +262,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43C410": {
-  "file": "Source/game/C_vt61E8A0.cpp",
+  "file": "Source/game/rge_command.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "pt[2]=0 store scheduled too low (as 0x43C1A0)",
@@ -307,7 +307,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x54FED0": {
-  "file": "Source/sim/C_vt6295D8.cpp",
+  "file": "Source/sim/tribebuildaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "-1 constant register; constant propagation removes source fixes",
@@ -442,7 +442,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x501F70": {
-  "file": "Source/ui/C_vt625DA4.cpp",
+  "file": "Source/ui/scr_multim.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "#1 constant web, b74 tail (w3: SelectObject font handles named, 98 -> 86)",
@@ -658,7 +658,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x526550": {
-  "file": "Source/sim/C_cluster_525610.cpp",
+  "file": "Source/sim/rge_sprite.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "un-cross-jumped jg tails + frame slot; 4 sessions",
@@ -676,7 +676,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x56B130": {
-  "file": "Source/sim/C_vt6299CC.cpp",
+  "file": "Source/sim/tribemaindecisionaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "tribute loop's i held in ebp from i = 1 (w4: accessor at the code-7 player_f0->id_9c site, 26 -> 21)",
@@ -694,7 +694,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x58EA60": {
-  "file": "Source/sim/C_vt62AC80.cpp",
+  "file": "Source/sim/tribe_dialog_objective.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "one round-robin pick off between GetStr and Show; 3 sessions",
@@ -757,7 +757,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4834F0": {
-  "file": "Source/ui/C_cluster_483790.cpp",
+  "file": "Source/ui/tu_4834F0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "w8 (165) beats j (148) for ebp; only fix changes code",
@@ -793,7 +793,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5EC270": {
-  "file": "Source/engine-late/C_zonemap.cpp",
+  "file": "Source/engine-late/tzonemapdata.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame-slot layout; 3+ sessions",
@@ -802,7 +802,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5EC0F0": {
-  "file": "Source/engine-late/C_zonemap.cpp",
+  "file": "Source/engine-late/tzonemapdata.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame-slot layout; 3+ sessions",
@@ -856,7 +856,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4C3110": {
-  "file": "Source/ui/C_vt62388C.cpp",
+  "file": "Source/ui/rge_rmm_land_generator.cpp",
   "parked": "2026-12-15",
   "attempts": "21",
   "remaining": "lea vs inc for ya+1 (w5: int* pya = &ya slot pointer, 3 -> 2)",
@@ -955,7 +955,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5AF320": {
-  "file": "Source/sim/C_vt62C064.cpp",
+  "file": "Source/sim/tpnl_tml.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "ours keeps y in edx across the jle, orig reloads it per block; no clamp spelling moves it",
@@ -964,7 +964,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x595FC0": {
-  "file": "Source/sim/C_vt62B024.cpp",
+  "file": "Source/sim/tu_595C20.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "for/while+break gets the loop shape but the field_10 = t epilogue is copied to 3 exits (blk 48-50)",
@@ -991,7 +991,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x53ECA0": {
-  "file": "Source/sim/C_vt628280.cpp",
+  "file": "Source/sim/tribe_action_kidnap.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "default: return 0 fixes the layout but keeps the wrong tail-merge copy (blk 7); ~850 return/break combos scripted",

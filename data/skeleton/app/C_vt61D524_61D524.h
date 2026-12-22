@@ -9,6 +9,6 @@
 
 class C_vt61D524 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_410870 [matched] — Source/app/C_vt61D524.cpp
-    void method_000();  // sub_410890 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D524.cpp
+    virtual void slot_000();  // slot +0x000: sub_410870 [matched] — Source/app/tu_410850.cpp
+    void method_000();  // sub_410890 [matched]: same object, connected by this-edge call sites — Source/app/tu_410850.cpp
 };

@@ -9,11 +9,11 @@
 
 class C_vt621E20 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_497E70 [matched] — Source/ui/C_vt621E20.cpp
-    virtual void slot_001();  // slot +0x004: sub_497FC0 [matched] — Source/ui/C_vt621E20.cpp
-    virtual void slot_002();  // slot +0x008: sub_498060 [matched] — Source/ui/C_vt621E20.cpp
-    virtual void slot_003();  // slot +0x00C: sub_498320 [matched] — Source/ui/C_vt621E20.cpp
-    virtual void slot_004();  // slot +0x010: sub_498350 [matched] — Source/ui/C_vt621E20.cpp
-    virtual void slot_005();  // slot +0x014: sub_498630 [matched] — Source/ui/C_vt621E20.cpp
-    void method_000();  // sub_497F40 [matched]: same object, connected by this-edge call sites — Source/ui/C_vt621E20.cpp
+    virtual void slot_000();  // slot +0x000: sub_497E70 [matched] — Source/ui/rge_master_player.cpp
+    virtual void slot_001();  // slot +0x004: sub_497FC0 [matched] — Source/ui/rge_master_player.cpp
+    virtual void slot_002();  // slot +0x008: sub_498060 [matched] — Source/ui/rge_master_player.cpp
+    virtual void slot_003();  // slot +0x00C: sub_498320 [matched] — Source/ui/rge_master_player.cpp
+    virtual void slot_004();  // slot +0x010: sub_498350 [matched] — Source/ui/rge_master_player.cpp
+    virtual void slot_005();  // slot +0x014: sub_498630 [matched] — Source/ui/rge_master_player.cpp
+    void method_000();  // sub_497F40 [matched]: same object, connected by this-edge call sites — Source/ui/rge_master_player.cpp
 };

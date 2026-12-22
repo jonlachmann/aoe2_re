@@ -9,10 +9,10 @@
 
 class C_vt61E8A0 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_43BC60 [matched] — Source/game/C_vt61E8A0.cpp
-    virtual void slot_001();  // slot +0x004: sub_43BD10 [matched] — Source/game/C_vt61E8A0.cpp
-    virtual void slot_002();  // slot +0x008: sub_43A3D0 [matched] — Source/game/C_vt61E8A0.cpp
-    virtual void slot_003();  // slot +0x00C: sub_43A750 [matched] — Source/game/C_vt61E8A0.cpp
-    virtual void slot_004();  // slot +0x010: sub_43D9E0 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_000();  // sub_43A3F0 [matched]: same object, connected by this-edge call sites — Source/game/C_vt61E8A0.cpp
+    virtual void slot_000();  // slot +0x000: sub_43BC60 [matched] — Source/game/rge_command.cpp
+    virtual void slot_001();  // slot +0x004: sub_43BD10 [matched] — Source/game/rge_command.cpp
+    virtual void slot_002();  // slot +0x008: sub_43A3D0 [matched] — Source/game/rge_command.cpp
+    virtual void slot_003();  // slot +0x00C: sub_43A750 [matched] — Source/game/rge_command.cpp
+    virtual void slot_004();  // slot +0x010: sub_43D9E0 [matched] — Source/game/rge_command.cpp
+    void method_000();  // sub_43A3F0 [matched]: same object, connected by this-edge call sites — Source/game/rge_command.cpp
 };

@@ -12,15 +12,15 @@ public:
     virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_004();  // slot +0x010: sub_409880 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_005();  // slot +0x014: sub_543420 [matched] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_005();  // slot +0x014: sub_543420 [matched] — Source/sim/tribe_action_hunt.cpp
     virtual void slot_006();  // slot +0x018: sub_409A00 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_007();  // slot +0x01C: sub_543480 [matched] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_007();  // slot +0x01C: sub_543480 [matched] — Source/sim/tribe_action_hunt.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_010();  // slot +0x028: sub_543ED0 [wip] — Source/sim/C_vt6288B8.cpp
-    virtual void slot_011();  // slot +0x02C: sub_544990 [matched] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_010();  // slot +0x028: sub_543ED0 [wip] — Source/sim/tribe_action_hunt.cpp
+    virtual void slot_011();  // slot +0x02C: sub_544990 [matched] — Source/sim/tribe_action_hunt.cpp
     virtual void slot_012();  // slot +0x030: sub_405440 [matched] — Source/sim/C_vt61C8E4.cpp
-    virtual void slot_013();  // slot +0x034: sub_5449D0 [matched] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_013();  // slot +0x034: sub_5449D0 [matched] — Source/sim/tribe_action_hunt.cpp
     virtual void slot_014();  // slot +0x038: sub_409A20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_015();  // slot +0x03C: sub_409A30 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_016();  // slot +0x040: sub_409BD0 [matched] — Source/app/C_vt61C524.cpp
@@ -28,7 +28,7 @@ public:
     virtual void slot_018();  // slot +0x048: sub_409CC0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_019();  // slot +0x04C: sub_409E20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_021();  // slot +0x054: sub_544AB0 [matched] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_021();  // slot +0x054: sub_544AB0 [matched] — Source/sim/tribe_action_hunt.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_023();  // slot +0x05C: sub_543560 [wip] — Source/sim/C_vt6288B8.cpp
+    virtual void slot_023();  // slot +0x05C: sub_543560 [wip] — Source/sim/tribe_action_hunt.cpp
 };

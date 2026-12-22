@@ -9,17 +9,17 @@
 
 class C_vt628E24 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_548200 [matched] — Source/sim/C_vt628E24.cpp
+    virtual void slot_000();  // slot +0x000: sub_548200 [matched] — Source/sim/tribe_action_pack.cpp
     virtual void slot_001();  // slot +0x004: sub_4097C0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_004();  // slot +0x010: sub_409880 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_005();  // slot +0x014: sub_548400 [matched] — Source/sim/C_vt628E24.cpp
+    virtual void slot_005();  // slot +0x014: sub_548400 [matched] — Source/sim/tribe_action_pack.cpp
     virtual void slot_006();  // slot +0x018: sub_409A00 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_007();  // slot +0x01C: sub_540DD0 [matched] — Source/sim/C_vt628528.cpp
+    virtual void slot_007();  // slot +0x01C: sub_540DD0 [matched] — Source/sim/tribe_action_discovery.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_010();  // slot +0x028: sub_548490 [matched] — Source/sim/C_vt628E24.cpp
+    virtual void slot_010();  // slot +0x028: sub_548490 [matched] — Source/sim/tribe_action_pack.cpp
     virtual void slot_011();  // slot +0x02C: sub_4015E0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_012();  // slot +0x030: sub_5C6880 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_013();  // slot +0x034: sub_5C6880 [matched] — Source/ui/C_pnl_btn.cpp
@@ -32,6 +32,6 @@ public:
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/C_vt61C62C.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_023();  // slot +0x05C: sub_548440 [matched] — Source/sim/C_vt628E24.cpp
-    void method_000();  // sub_5482B0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt628E24.cpp
+    virtual void slot_023();  // slot +0x05C: sub_548440 [matched] — Source/sim/tribe_action_pack.cpp
+    void method_000();  // sub_5482B0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_action_pack.cpp
 };

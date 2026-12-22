@@ -9,6 +9,6 @@
 
 class C_vt629C38 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_56FAD0 [matched] — Source/sim/C_vt629C38.cpp
-    void method_000();  // sub_56FAF0 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt629C38.cpp
+    virtual void slot_000();  // slot +0x000: sub_56FAD0 [matched] — Source/sim/tacticalaigroup.cpp
+    void method_000();  // sub_56FAF0 [matched]: same object, connected by this-edge call sites — Source/sim/tacticalaigroup.cpp
 };

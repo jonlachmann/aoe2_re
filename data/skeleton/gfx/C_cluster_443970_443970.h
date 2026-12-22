@@ -21,14 +21,14 @@ public:
     void method_012();  // sub_4B9D20 [matched] — Source/ui/C_vt6230B0.cpp
     void method_013();  // sub_4B9E20 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_014();  // sub_4B9F70 [matched] — Source/ui/C_vt621F6C.cpp
-    void method_015();  // sub_4CC540 [matched] — Source/ui/C_vt623C5C.cpp
+    void method_015();  // sub_4CC540 [matched] — Source/ui/tu_4CC540.cpp
     void method_016();  // sub_4D6930 [matched] — Source/ui/C_scr_cred.cpp
-    void method_017();  // sub_5A5C50 [matched] — Source/sim/C_tpnl_btn.cpp
-    void method_018();  // sub_5A68A0 [matched] — Source/sim/C_tpnl_inv.cpp
+    void method_017();  // sub_5A5C50 [matched] — Source/sim/tpnl_btn.cpp
+    void method_018();  // sub_5A68A0 [matched] — Source/sim/tribe_panel_inven.cpp
     void method_019();  // sub_5A7420 [matched] — Source/sim/C_tpnl_obj.cpp
-    void method_020();  // sub_5AC0F0 [matched] — Source/sim/C_tpnl_per.cpp
-    void method_021();  // sub_5AC2E0 [matched] — Source/sim/C_tpnl_tim.cpp
-    void method_022();  // sub_5AD270 [matched] — Source/sim/C_vt62C064.cpp
+    void method_020();  // sub_5AC0F0 [matched] — Source/sim/tpnl_per.cpp
+    void method_021();  // sub_5AC2E0 [matched] — Source/sim/tpnl_tim.cpp
+    void method_022();  // sub_5AD270 [matched] — Source/sim/tpnl_tml.cpp
     void method_023();  // sub_5C3170 [matched] — Source/sim/C_diam_map.cpp
     void method_024();  // sub_5C5330 [matched] — Source/gfx/C_cluster_443970.cpp
     void method_025();  // sub_5C53B0 [matched] — Source/gfx/C_cluster_443970.cpp

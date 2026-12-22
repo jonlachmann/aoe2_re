@@ -16,7 +16,7 @@ public:
     virtual void slot_006();  // slot +0x018: sub_413540 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_007();  // slot +0x01C: sub_413510 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_008();  // slot +0x020: sub_4135D0 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_009();  // slot +0x024: sub_587420 [matched] — Source/sim/C_vt62A460.cpp
+    virtual void slot_009();  // slot +0x024: sub_587420 [matched] — Source/sim/tribefishingshipunitaimodule.cpp
     virtual void slot_010();  // slot +0x028: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_011();  // slot +0x02C: sub_4137C0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_012();  // slot +0x030: sub_414BD0 [matched] — Source/app/C_vt61D890.cpp
@@ -27,7 +27,7 @@ public:
     virtual void slot_017();  // slot +0x044: sub_4153F0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_018();  // slot +0x048: sub_4197C0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_019();  // slot +0x04C: sub_415750 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_020();  // slot +0x050: sub_411C20 [matched] — Source/app/C_vt61D7C0.cpp
+    virtual void slot_020();  // slot +0x050: sub_411C20 [matched] — Source/app/tradeaimodule.cpp
     virtual void slot_021();  // slot +0x054: sub_415760 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_022();  // slot +0x058: sub_4157E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_023();  // slot +0x05C: sub_415870 [matched] — Source/app/C_vt61D890.cpp
@@ -54,14 +54,14 @@ public:
     virtual void slot_044();  // slot +0x0B0: sub_416C40 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_045();  // slot +0x0B4: sub_416CB0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_046();  // slot +0x0B8: sub_416DE0 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_587440 [matched] — Source/sim/C_vt62A460.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_587440 [matched] — Source/sim/tribefishingshipunitaimodule.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_049();  // slot +0x0C4: sub_417560 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_587470 [matched] — Source/sim/C_vt62A460.cpp
-    virtual void slot_054();  // slot +0x0D8: sub_586EF0 [matched] — Source/sim/C_vt62A298.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_587470 [matched] — Source/sim/tribefishingshipunitaimodule.cpp
+    virtual void slot_054();  // slot +0x0D8: sub_586EF0 [matched] — Source/sim/tribetradeunitaimodule.cpp
     virtual void slot_055();  // slot +0x0DC: sub_418930 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
 };

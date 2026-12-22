@@ -6,5 +6,5 @@
 
 class C_cluster_494560_embedded_4 {
 public:
-    void method_000();  // sub_56F9C0 [matched] — Source/sim/C_vt629C38.cpp
+    void method_000();  // sub_56F9C0 [matched] — Source/sim/tacticalaigroup.cpp
 };

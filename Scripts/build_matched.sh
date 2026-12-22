@@ -281,7 +281,7 @@ fi
 
 # Stage 3: portable guest-VA access layer (ADDR) under -DMATCHED_NATIVE.
 if "$CC" -std=c++98 -w -O2 -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
-    -I"$R/Source" -c "$R/Source/ui/C_vt6234C8.cpp" -o "$B/va_C_vt6234C8.o" \
+    -I"$R/Source" -c "$R/Source/ui/tribe_dialog_object_list.cpp" -o "$B/va_C_vt6234C8.o" \
     2>"$B/va_compile.err" &&
    "$CC" -std=c++98 -w -O2 -Wl,-no_pie -DMATCHED_NATIVE -I"$R/Source" \
     "$B/va_C_vt6234C8.o" "$B/matched_guest_image.o" "$R/Scripts/matched_probe_va.cpp" -o "$B/probe_va" \

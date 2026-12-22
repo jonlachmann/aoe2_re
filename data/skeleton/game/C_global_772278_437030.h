@@ -6,5 +6,5 @@
 
 class C_global_772278 {
 public:
-    void method_000();  // sub_437030 [matched] — Source/game/C_cluster_436E30.cpp
+    void method_000();  // sub_437030 [matched] — Source/game/tu_436E30.cpp
 };
