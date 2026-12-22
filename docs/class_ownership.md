@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 301 have split owner files.
+- 531 classes in the map; 300 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -26,8 +26,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4108D0` | app | — | Source/app/tu_4108D0.cpp | Source/sim/tribemaindecisionaimodule.cpp | 2/2 |
 | `C_cluster_411980` | app | — | Source/app/strategyaimodule.cpp | Source/sim/tribestrategyaimodule.cpp | 2/2 |
 | `C_cluster_4119E0` | app | — | Source/app/tacticalaimodule.cpp | Source/sim/tribetacticalaimodule.cpp | 2/2 |
-| `C_cluster_411D20` | app | — | Source/sim/C_vt629EF4.cpp | Source/sim/C_cluster_411D20.cpp, Source/sim/tribepreyunitaimodule.cpp, Source/sim/tribesiegeweaponunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 6/6 |
-| `C_cluster_416ED0` | app | — | Source/app/C_cluster_416ED0.cpp | Source/app/C_vt61D890.cpp | 2/2 |
+| `C_cluster_411D20` | app | — | Source/sim/C_vt629EF4.cpp | Source/app/unitaimodule.cpp, Source/sim/tribepreyunitaimodule.cpp, Source/sim/tribesiegeweaponunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 6/6 |
 | `C_cluster_41A150` | app | — | Source/app/rge_animated_object.cpp | Source/gfx/rge_doppelganger_object.cpp | 2/2 |
 | `C_cluster_41A410` | app | — | Source/app/rge_animated_object.cpp | Source/game/C_vt61E328.cpp | 2/2 |
 | `C_vt61C524` | app | 0x61C524 | Source/app/rge_action.cpp | Source/app/rge_action_attack.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
@@ -53,10 +52,10 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/strategyaimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D704` | app | 0x61D704 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tacticalaimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tradeaimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
-| `C_vt61D890` | app | 0x61D890 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp | 58/58 |
+| `C_vt61D890` | app | 0x61D890 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp | 58/58 |
 | `C_vt61DE70` | app | 0x61DE70 | Source/app/rge_active_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_animated_sprite.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61DEB8` | app | 0x61DEB8 | Source/app/rge_active_animated_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_sprite.cpp | 17/17 |
-| `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
+| `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/rge_action_object.cpp, Source/app/unitaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
 | `C_vt623E5C` | app | 0x623E5C | Source/ui/C_vt623E5C.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 5/5 |
 | `C_vt6280B4` | app | 0x6280B4 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp | 24/24 |
 | `C_vt628448` | app | 0x628448 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tu_540750.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
@@ -176,19 +175,19 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt629AB0` | sim | 0x629AB0 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/triberesourceaimodule.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt629B74` | sim | 0x629B74 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribestrategyaimodule.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt629C5C` | sim | 0x629C5C | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribetacticalaimodule.cpp, Source/sim/tribetacticalaimodule_5795F0.cpp, Source/sim/tribetacticalaimodule_580B60.cpp, Source/ui/C_pnl_edit.cpp | 20/20 |
-| `C_vt629E10` | sim | 0x629E10 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepreyunitaimodule.cpp | 57/57 |
-| `C_vt629EF4` | sim | 0x629EF4 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp | 57/57 |
-| `C_vt629FD8` | sim | 0x629FD8 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepredatorunitaimodule.cpp | 58/58 |
-| `C_vt62A0C0` | sim | 0x62A0C0 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/rge_task.cpp, Source/sim/tribecivilianunitaimodule.cpp | 59/59 |
-| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribemonkunitaimodule.cpp, Source/sim/tribetowerunitaimodule.cpp | 59/59 |
-| `C_vt62A298` | sim | 0x62A298 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |
-| `C_vt62A37C` | sim | 0x62A37C | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetransportshipunitaimodule.cpp | 57/57 |
-| `C_vt62A460` | sim | 0x62A460 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribefishingshipunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |
-| `C_vt62A544` | sim | 0x62A544 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetowerunitaimodule.cpp | 57/57 |
-| `C_vt62A628` | sim | 0x62A628 | Source/app/C_vt61D890.cpp | Source/app/C_vt62A628.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/app/tu_588330.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp | 59/59 |
-| `C_vt62A70C` | sim | 0x62A70C | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetowerunitaimodule.cpp | 57/57 |
-| `C_vt62A7F0` | sim | 0x62A7F0 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribesiegeweaponunitaimodule.cpp | 58/58 |
-| `C_vt62A8D8` | sim | 0x62A8D8 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/rge_task.cpp, Source/sim/tribebuildingunitaimodule.cpp | 57/57 |
+| `C_vt629E10` | sim | 0x629E10 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepreyunitaimodule.cpp | 57/57 |
+| `C_vt629EF4` | sim | 0x629EF4 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp | 57/57 |
+| `C_vt629FD8` | sim | 0x629FD8 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribepredatorunitaimodule.cpp | 58/58 |
+| `C_vt62A0C0` | sim | 0x62A0C0 | Source/app/unitaimodule.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/rge_task.cpp, Source/sim/tribecivilianunitaimodule.cpp | 59/59 |
+| `C_vt62A1AC` | sim | 0x62A1AC | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribemonkunitaimodule.cpp, Source/sim/tribetowerunitaimodule.cpp | 59/59 |
+| `C_vt62A298` | sim | 0x62A298 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |
+| `C_vt62A37C` | sim | 0x62A37C | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetransportshipunitaimodule.cpp | 57/57 |
+| `C_vt62A460` | sim | 0x62A460 | Source/app/unitaimodule.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribefishingshipunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 57/57 |
+| `C_vt62A544` | sim | 0x62A544 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt629EF4.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetowerunitaimodule.cpp | 57/57 |
+| `C_vt62A628` | sim | 0x62A628 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/app/tu_588330.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp | 59/59 |
+| `C_vt62A70C` | sim | 0x62A70C | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribetowerunitaimodule.cpp | 57/57 |
+| `C_vt62A7F0` | sim | 0x62A7F0 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/tribesiegeweaponunitaimodule.cpp | 58/58 |
+| `C_vt62A8D8` | sim | 0x62A8D8 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A8D8.cpp, Source/sim/rge_task.cpp, Source/sim/tribebuildingunitaimodule.cpp | 57/57 |
 | `C_vt62AC80` | sim | 0x62AC80 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_dialog_objective.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp | 90/90 |
 | `C_vt62AF98` | sim | 0x62AF98 | Source/sim/tribe_tech.cpp | Source/gfx/rge_tech.cpp | 4/4 |
 | `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/tribe_master_building_object.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_moving_object.cpp | 28/28 |
@@ -200,7 +199,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/rge_player.cpp | 102/102 |
 | `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/sim/C_vt62B750.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/rge_player.cpp | 102/102 |
 | `C_vt62C064` | sim | 0x62C064 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_tml.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 63/63 |
-| `C_vt62C1E0` | sim | 0x62C1E0 | Source/sim/C_vt62C1E0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
+| `C_vt62C1E0` | sim | 0x62C1E0 | Source/sim/C_vt62C1E0.cpp | Source/app/C_vt61DF78.cpp, Source/app/unitaimodule.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/tribe_scenario.cpp | Source/ui/C_pnl_edit.cpp | 5/5 |
 | `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 79/79 |
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62D238.cpp | Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/tribe_world_5CE750.cpp | 72/72 |

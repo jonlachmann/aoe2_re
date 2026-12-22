@@ -742,14 +742,16 @@
    "methods": 58,
    "owned_methods": 58,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 54,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 53,
     "Source/engine-late/C_vt62D238.cpp": 1
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp"
@@ -873,15 +875,15 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61DF78.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 80,
     "Source/app/rge_action_object.cpp": 5,
+    "Source/app/unitaimodule.cpp": 1,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 3
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/unitaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4543,16 +4545,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribepreyunitaimodule.cpp": 2
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
@@ -4571,16 +4575,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
     "Source/sim/C_vt62A8D8.cpp": 1
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
@@ -4599,15 +4605,17 @@
    "methods": 58,
    "owned_methods": 58,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribepredatorunitaimodule.cpp": 4
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A8D8.cpp",
@@ -4625,10 +4633,10 @@
    "methods": 59,
    "owned_methods": 59,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 45,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/app/unitaimodule.cpp": 45,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/rge_task.cpp": 1,
@@ -4653,15 +4661,17 @@
    "methods": 59,
    "owned_methods": 59,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 47,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 1,
+    "Source/app/unitaimodule.cpp": 46,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribemonkunitaimodule.cpp": 9,
     "Source/sim/tribetowerunitaimodule.cpp": 1
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribemonkunitaimodule.cpp",
@@ -4679,16 +4689,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetradeunitaimodule.cpp": 2
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
@@ -4707,16 +4719,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetransportshipunitaimodule.cpp": 2
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
@@ -4735,11 +4749,11 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 48,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/unitaimodule.cpp": 48,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribefishingshipunitaimodule.cpp": 3,
@@ -4765,16 +4779,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 49,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 1,
+    "Source/app/unitaimodule.cpp": 48,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 4,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 1
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt629EF4.cpp",
@@ -4793,18 +4809,18 @@
    "methods": 59,
    "owned_methods": 59,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 49,
-    "Source/app/C_vt62A628.cpp": 2,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/tu_588330.cpp": 3,
+    "Source/app/unitaimodule.cpp": 50,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt62A628.cpp",
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/app/tu_588330.cpp",
@@ -4823,15 +4839,17 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 3
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A8D8.cpp",
@@ -4849,15 +4867,17 @@
    "methods": 58,
    "owned_methods": 58,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 50,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribesiegeweaponunitaimodule.cpp": 4
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A8D8.cpp",
@@ -4875,16 +4895,18 @@
    "methods": 57,
    "owned_methods": 57,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 49,
+    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 3,
+    "Source/app/unitaimodule.cpp": 48,
     "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/rge_task.cpp": 1,
     "Source/sim/tribebuildingunitaimodule.cpp": 1
    },
    "other_files": [
+    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A8D8.cpp",
@@ -5384,16 +5406,16 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_vt62C1E0.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 54,
+    "Source/app/unitaimodule.cpp": 1,
     "Source/sim/C_vt62C1E0.cpp": 101,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 2,
     "Source/ui/tu_4BE0F0.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/C_vt61DF78.cpp",
+    "Source/app/unitaimodule.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/tu_4BE0F0.cpp"
@@ -5670,9 +5692,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1
+    "Source/app/unitaimodule.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
@@ -6524,14 +6546,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_vt629EF4.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_411D20.cpp": 1,
+    "Source/app/unitaimodule.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
     "Source/sim/tribepreyunitaimodule.cpp": 1,
     "Source/sim/tribesiegeweaponunitaimodule.cpp": 1,
     "Source/sim/tribetradeunitaimodule.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_cluster_411D20.cpp",
+    "Source/app/unitaimodule.cpp",
     "Source/sim/tribepreyunitaimodule.cpp",
     "Source/sim/tribesiegeweaponunitaimodule.cpp",
     "Source/sim/tribetradeunitaimodule.cpp"
@@ -6548,9 +6570,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 3
+    "Source/app/unitaimodule.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -6565,16 +6587,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_cluster_416ED0.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_cluster_416ED0.cpp": 1,
-    "Source/app/C_vt61D890.cpp": 1
+    "Source/app/unitaimodule.cpp": 2
    },
-   "other_files": [
-    "Source/app/C_vt61D890.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_417250",
@@ -6585,9 +6604,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 3
+    "Source/app/unitaimodule.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -6602,9 +6621,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D890.cpp",
+   "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 2
+    "Source/app/unitaimodule.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

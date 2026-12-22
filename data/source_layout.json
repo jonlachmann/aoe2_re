@@ -1733,7 +1733,9 @@
    "0x419EE0",
    "0x419F20",
    "0x419F60"
-  ]
+  ],
+  "path": "Source/app/unitaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D890 UnitAIModule"
  },
  "TU036": {
   "kind": "game",

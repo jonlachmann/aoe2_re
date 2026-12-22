@@ -6,6 +6,6 @@
 
 class C_cluster_416ED0 {
 public:
-    void method_000();  // sub_416ED0 [matched] — Source/app/C_cluster_416ED0.cpp
-    void method_001();  // sub_419700 [matched] — Source/app/C_vt61D890.cpp
+    void method_000();  // sub_416ED0 [matched] — Source/app/unitaimodule.cpp
+    void method_001();  // sub_419700 [matched] — Source/app/unitaimodule.cpp
 };

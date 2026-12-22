@@ -6,7 +6,7 @@
 
 class C_cluster_417250 {
 public:
-    void method_000();  // sub_417250 [matched] — Source/app/C_vt61D890.cpp
-    void method_001();  // sub_418930 [matched] — Source/app/C_vt61D890.cpp
-    void method_002();  // sub_419790 [matched] — Source/app/C_vt61D890.cpp
+    void method_000();  // sub_417250 [matched] — Source/app/unitaimodule.cpp
+    void method_001();  // sub_418930 [matched] — Source/app/unitaimodule.cpp
+    void method_002();  // sub_419790 [matched] — Source/app/unitaimodule.cpp
 };

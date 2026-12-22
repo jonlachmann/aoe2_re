@@ -81,7 +81,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x419850": {
-  "file": "Source/app/C_vt61D890.cpp",
+  "file": "Source/app/unitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "VC6 CSEs n-1, original doesn't",
@@ -108,7 +108,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x412C30": {
-  "file": "Source/app/C_vt61D890.cpp",
+  "file": "Source/app/unitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "lea eax,[ebp+1] in the wrong block",
@@ -505,7 +505,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x412530": {
-  "file": "Source/app/C_vt61D890.cpp",
+  "file": "Source/app/unitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "r (802) vs fd (669) priority + frame slot; 2+ sessions",
@@ -811,7 +811,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x411D20": {
-  "file": "Source/sim/C_cluster_411D20.cpp",
+  "file": "Source/app/unitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "scheduler window over its limit (81 of 80 nodes)",

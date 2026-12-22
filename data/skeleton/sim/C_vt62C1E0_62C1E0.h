@@ -61,7 +61,7 @@ public:
     virtual void slot_048();  // slot +0x0C0: sub_41ED90 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_049();  // slot +0x0C4: sub_41EDE0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_050();  // slot +0x0C8: sub_5B2C60 [matched] — Source/sim/C_vt62C1E0.cpp
-    virtual void slot_051();  // slot +0x0CC: sub_415750 [matched] — Source/app/C_vt61D890.cpp
+    virtual void slot_051();  // slot +0x0CC: sub_415750 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_052();  // slot +0x0D0: sub_5BB2D0 [matched] — Source/sim/C_vt62C1E0.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4205E0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_054();  // slot +0x0D8: sub_420590 [matched] — Source/app/C_vt61DF78.cpp
