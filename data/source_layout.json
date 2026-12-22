@@ -3572,7 +3572,9 @@
    "0x443810",
    "0x4438E0",
    "0x443960"
-  ]
+  ],
+  "path": "Source/gfx/tu_440F90.cpp",
+  "path_name": "placeholder"
  },
  "TU063": {
   "kind": "game",

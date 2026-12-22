@@ -1,3 +1,8 @@
+// tu_440F90.cpp: TU062 of the original link order (0x440F90-0x443970), low confidence; name: placeholder.
+// Classes: nv:0x4412B0 nv:0x441B40 nv:0x441120 nv:0x442F00
+// Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_4412B0.cpp, Source/gfx/C_cluster_441B40.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_cluster_4412B0.cpp
 #include "C_cluster_4412B0.hpp"
 #include "C_cluster_441B40.hpp"
 
@@ -39,6 +44,198 @@ int sub_442960(int pos);
 void sub_441250(unsigned char* dst, unsigned char* src, int n);
 
 #ifndef MATCHED_NATIVE
+
+// 0x4412B0 — hand the pending output (+0x38164, length up to +0x38168) to
+// the +0x3816C writer; on success rewind the output cursor.
+typedef int(__cdecl* CompWriteFn)(int buf, int n);
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x441330 — append an n-bit code to the bit buffer, flushing whole bytes
+// (or a 16-bit word when there is room) to the output; while counting only
+// (g_66A47C) just add n to the +0x3811C bit total. 1 when a flush fails.
+// WIP: orig keeps the new bit buffer in eax for the byte/word stores (reloads
+// only after a flush) and the constant 2 in ecx; ours registers 2 in eax and
+// reloads the buffer; the shared `return 1` also lands mid-function in orig.
+// W8: the orig's eax is the or'ed g_66A484 kept on no-flush paths and reloaded
+// after a flush (PRE-like); an int macro temp / direct (unsigned short) store:
+// no change; a `buf` local goes to ebx.
+// W9 (123): the orig's eax stays live only if the constant 2 is not put in eax:
+// an if/else PUTBYTE (`if (--n < 0) { do {..} while (--n < 0); store } else
+// store`) gets edx/ecx for the 2 like the orig, but the do-loop entry becomes
+// `mov edx,ecx; inc edx` instead of `inc [mem]` (141); an inline Put(char)
+// helper keeps eax (word store uses ax) but puts the byte in ebx (106).
+#define PUTBYTE_441330(c) \
+    while (--g_66A480 < 0) { \
+        g_66A480++; \
+        if (sub_4412B0()) \
+            return 1; \
+    } \
+    { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_66A488 = ch_; } \
+    g_66A488++;
+#undef PUTBYTE_441330
+
+#endif
+
+// 0x4424D0 — dword copy loop.
+// 0x442260 — build the bit-length tree: trim the literal/distance length
+// counts, RLE-code both length lists into +0x37C04 (runs of 3..6 repeats via
+// 0x4424F0, zero runs up to 138 via 0x442560), then size and code the 19
+// bit-length symbols (max 7 bits).
+// The RLE pass is an up-counting `for (i < total)` loop (VC6 reverses it into
+// a spilled compiler counter); a named `do .. while (--total)` took ebp.
+
+#ifndef MATCHED_NATIVE
+
+// 0x442600 — flush a stored block (0x441330(2, 2)), else 0x442630.
+int sub_442630();
+
+// 0x442790 — stored block: 2 zero header bits, byte-align (0x441300), then
+// LEN, ~LEN (little-endian) and the +0x3671C window bytes from +0x36714.
+#define PUTBYTE_442790(c) \
+    while (--g_66A480 < 0) { \
+        g_66A480++; \
+        if (sub_4412B0()) \
+            return 1; \
+    } \
+    *(unsigned char*)g_66A488 = (unsigned char)(c); \
+    g_66A488++;
+#undef PUTBYTE_442790
+
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+
+// 0x443810 — compressor init: publish the state block, clamp the level to
+// 1..1500, store the parameters, reset the tables (0x4438E0) and stamp it.
+void sub_4438E0();
+
+#endif
+
+#undef PUTBYTE_441330
+#undef PUTBYTE_442790
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
+
+// ---- from Source/gfx/C_cluster_441B40.cpp
+#include "C_cluster_441B40.hpp"
+
+// ---- functions defined below that earlier ones call
+#ifndef MATCHED_NATIVE
+int sub_441120();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441250(unsigned char* dst, unsigned char* src, int n);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_4412B0();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_4414D0(unsigned int pos);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441520(unsigned int pos, unsigned int n);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_441600();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_441690(int flush);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_441940();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441B40();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441C40(int n, int* lens);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441CE0(int n, int* lens, int maxbits, int* codes);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441E00();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_441FD0(int n, int* freq, int* lens);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_442100(int* heap, int* freq, int n, int k);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_442190(int maxbits);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_442260();
+#endif
+void sub_4424D0(int* dest, int* src, int count);
+#ifndef MATCHED_NATIVE
+int* sub_4424F0(int* p, int val, int count);
+#endif
+#ifndef MATCHED_NATIVE
+int* sub_442560(int* p, int count);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442600();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442630();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442790();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442960(int pos);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_4429B0();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_4429E0();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_442D70(unsigned int pos);
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442F00();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_442F60();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_443290();
+#endif
+#ifndef MATCHED_NATIVE
+int __cdecl sub_4436B0();
+#endif
+#ifndef MATCHED_NATIVE
+int sub_4436D0();
+#endif
+#ifndef MATCHED_NATIVE
+void sub_4437C0(void* dst, int c, unsigned int n);
+#endif
+#ifndef MATCHED_NATIVE
+void sub_4438E0();
+#endif
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x440F90)
 int sub_440F90(CompState* s, int a, int b, int c)
 {
@@ -72,7 +269,9 @@ int sub_440F90(CompState* s, int a, int b, int c)
     g_66A478->f_38174 = g_66A480;
     return r;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x441120 — compress loop: fill the window (0x4436D0), slide the hash
 // chains, insert and emit each 0x1000-byte block (0x442960) until the input
 // is done, then flush (0x4436B0 / 0x441600 / 0x441300 / 0x4412B0) and mark
@@ -103,7 +302,9 @@ int sub_441120()
         g_66A478->magic = 0xabcd1234;
     return 1;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441250)
 void sub_441250(unsigned char* dst, unsigned char* src, int n)
 {
@@ -124,10 +325,9 @@ void sub_441250(unsigned char* dst, unsigned char* src, int n)
         n--;
     }
 }
+#endif
 
-// 0x4412B0 — hand the pending output (+0x38164, length up to +0x38168) to
-// the +0x3816C writer; on success rewind the output cursor.
-typedef int(__cdecl* CompWriteFn)(int buf, int n);
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4412B0)
 int sub_4412B0()
 {
@@ -149,20 +349,6 @@ int C_cluster_4412B0::Init_441300()
 }
 
 #ifndef MATCHED_NATIVE
-// 0x441330 — append an n-bit code to the bit buffer, flushing whole bytes
-// (or a 16-bit word when there is room) to the output; while counting only
-// (g_66A47C) just add n to the +0x3811C bit total. 1 when a flush fails.
-// WIP: orig keeps the new bit buffer in eax for the byte/word stores (reloads
-// only after a flush) and the constant 2 in ecx; ours registers 2 in eax and
-// reloads the buffer; the shared `return 1` also lands mid-function in orig.
-// W8: the orig's eax is the or'ed g_66A484 kept on no-flush paths and reloaded
-// after a flush (PRE-like); an int macro temp / direct (unsigned short) store:
-// no change; a `buf` local goes to ebx.
-// W9 (123): the orig's eax stays live only if the constant 2 is not put in eax:
-// an if/else PUTBYTE (`if (--n < 0) { do {..} while (--n < 0); store } else
-// store`) gets edx/ecx for the 2 like the orig, but the do-loop entry becomes
-// `mov edx,ecx; inc edx` instead of `inc [mem]` (141); an inline Put(char)
-// helper keeps eax (word store uses ax) but puts the byte in ebx (106).
 #define PUTBYTE_441330(c) \
     while (--g_66A480 < 0) { \
         g_66A480++; \
@@ -171,6 +357,8 @@ int C_cluster_4412B0::Init_441300()
     } \
     { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_66A488 = ch_; } \
     g_66A488++;
+#endif
+#ifndef MATCHED_NATIVE
 // guided search 2026-12-17: blk 48 -> 42 via arm 1 of the if at L186: copy 1 tail stmt(s) (L195) + goto
 // 2026-12-21 wave 6 (42): `& 0xff` / `& 0xffff` arguments, an inline Buf() accessor, an int/char macro temp
 // and a direct byte store are byte-identical: the miss is the original's register forward of the or-result
@@ -209,8 +397,10 @@ extern "C" int F_441330(int code, int n)
     }
     return 0;
 }
+#endif
 #undef PUTBYTE_441330
 
+#ifndef MATCHED_NATIVE
 // 0x4414D0 — unlink the 0x1000 positions from pos on from the hash chains.
 MATCH_FUNC(0x4414D0)
 void sub_4414D0(unsigned int pos)
@@ -225,7 +415,9 @@ void sub_4414D0(unsigned int pos)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441520)
 void sub_441520(unsigned int pos, unsigned int n)
 {
@@ -249,7 +441,9 @@ void sub_441520(unsigned int pos, unsigned int n)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441600)
 int sub_441600()
 {
@@ -264,7 +458,9 @@ int sub_441600()
     }
     return sub_441690(1);
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441690)
 int sub_441690(int flush)
 {
@@ -368,7 +564,9 @@ int sub_441690(int flush)
     }
     return 0;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441940)
 int sub_441940()
 {
@@ -419,7 +617,9 @@ int sub_441940()
     }
     return F_441330(g_66A478->lcode[256], g_66A478->llen[256]) != 0;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x441B40 — the fixed Huffman code: literal lengths 8/9/7/8, distance
 // lengths 5, sorted and coded through 0x441C40 / 0x441CE0.
 MATCH_FUNC(0x441B40)
@@ -435,7 +635,18 @@ void sub_441B40()
     sub_441C40(0x20, g_66A478->dlen);
     sub_441CE0(0x20, g_66A478->dlen, 0xf, g_66A478->dcode);
 }
+#endif
 
+MATCH_FUNC(0x441C20)
+void C_cluster_441B40::Fill_441C20(int* dest, int value, unsigned int count)
+{
+    if (count != 0) {
+        for (; count != 0; --count)
+            *dest++ = value;
+    }
+}
+
+#ifndef MATCHED_NATIVE
 // 0x441C40 — count the code lengths, turn the counts into start offsets and
 // sort the used symbols by length into g_669B74 (g_669FF4 = used count).
 MATCH_FUNC(0x441C40)
@@ -460,7 +671,9 @@ void sub_441C40(int n, int* lens)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441CE0)
 void sub_441CE0(int n, int* lens, int maxbits, int* codes)
 {
@@ -550,7 +763,9 @@ void sub_441E00()
     sub_441CE0(0x20, g_66A478->dlen, 15, g_66A478->dcode);
     sub_442260();
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x441FD0)
 void sub_441FD0(int n, int* freq, int* lens)
 {
@@ -593,7 +808,9 @@ void sub_441FD0(int n, int* freq, int* lens)
         } while (top != -1);
     } while (len != 1);
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442100)
 void sub_442100(int* heap, int* freq, int n, int k)
 {
@@ -616,7 +833,9 @@ void sub_442100(int* heap, int* freq, int n, int k)
     }
     heap[k] = v;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // WIP: one line off: the inner `for (i = top; ...)` loop indexes/tests the
 // hoisted maxbits-1 copy (edi) where the original uses i (eax). Without the
 // `top` local the hoisted lea lands after `sub esi,eax`. Tried in-place total,
@@ -655,13 +874,6 @@ void sub_442190(int maxbits)
 }
 #endif
 
-// 0x4424D0 — dword copy loop.
-// 0x442260 — build the bit-length tree: trim the literal/distance length
-// counts, RLE-code both length lists into +0x37C04 (runs of 3..6 repeats via
-// 0x4424F0, zero runs up to 138 via 0x442560), then size and code the 19
-// bit-length symbols (max 7 bits).
-// The RLE pass is an up-counting `for (i < total)` loop (VC6 reverses it into
-// a spilled compiler counter); a named `do .. while (--total)` took ebp.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442260)
 void sub_442260()
@@ -763,7 +975,9 @@ int* sub_4424F0(int* p, int val, int count)
     }
     return p;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442560)
 int* sub_442560(int* p, int count)
 {
@@ -782,9 +996,9 @@ int* sub_442560(int* p, int count)
     }
     return p;
 }
+#endif
 
-// 0x442600 — flush a stored block (0x441330(2, 2)), else 0x442630.
-int sub_442630();
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442600)
 int sub_442600()
 {
@@ -792,7 +1006,9 @@ int sub_442600()
         return 1;
     return sub_442630() != 0;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x442630 — dynamic block header: HLIT/HDIST, the used bit-length code
 // lengths in the g_65150C order (at least 4), then the RLE-coded literal and
 // distance lengths (16/17/18 carry 2/3/7 extra bits).
@@ -834,9 +1050,9 @@ int sub_442630()
     }
     return 0;
 }
+#endif
 
-// 0x442790 — stored block: 2 zero header bits, byte-align (0x441300), then
-// LEN, ~LEN (little-endian) and the +0x3671C window bytes from +0x36714.
+#ifndef MATCHED_NATIVE
 #define PUTBYTE_442790(c) \
     while (--g_66A480 < 0) { \
         g_66A480++; \
@@ -845,6 +1061,8 @@ int sub_442630()
     } \
     *(unsigned char*)g_66A488 = (unsigned char)(c); \
     g_66A488++;
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442790)
 int sub_442790()
 {
@@ -864,8 +1082,10 @@ int sub_442790()
     }
     return 0;
 }
+#endif
 #undef PUTBYTE_442790
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442960)
 int sub_442960(int pos)
 {
@@ -874,7 +1094,9 @@ int sub_442960(int pos)
     g_66A478->f_38128 = g_66A478->f_38120 + pos + 0xefd;
     return sub_4429B0();
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4429B0)
 int sub_4429B0()
 {
@@ -885,13 +1107,16 @@ int sub_4429B0()
     }
     return sub_4429E0();
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 #define LIT_BODY \
     g_66A478->outp++; \
     g_66A478->f_38120++; \
     g_66A478->f_38124--; \
     g_66A478->f_3671C++;
-
+#endif
+#ifndef MATCHED_NATIVE
 #define BIT0 \
     *g_66A478->bitp <<= 1; \
     g_66A478->bitcnt--; \
@@ -899,12 +1124,14 @@ int sub_4429B0()
         if (sub_442F00()) \
             return 1; \
     }
-
+#endif
+#ifndef MATCHED_NATIVE
 #define LIT_ALL \
     *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
     LIT_BODY \
     BIT0
-
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4429E0)
 int sub_4429E0()
 {
@@ -965,7 +1192,34 @@ int sub_4429E0()
     g_66A478->f_38120 &= 0x7fff;
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442D70)
 void sub_442D70(unsigned int pos)
 {
@@ -1035,7 +1289,34 @@ void sub_442D70(unsigned int pos)
         }
     }
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x442F00 — advance to the next 32-bit output word; flush (0x441690(0))
 // once 0x3000 bits are pending.
 MATCH_FUNC(0x442F00)
@@ -1048,7 +1329,34 @@ int sub_442F00()
         return sub_441690(0);
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x442F60)
 int sub_442F60()
 {
@@ -1102,7 +1410,34 @@ int sub_442F60()
     g_66A478->f_38120 &= 0x7fff;
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x443290 — the lazy-free variant of 0x442F60 for short chain limits
 // (g_669660 < 4): only the hash head is tried (0x442D70's word compare
 // inlined), up to 0x102 bytes.
@@ -1163,7 +1498,34 @@ int sub_443290()
     g_66A478->f_38120 &= 0x7fff;
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x4436B0 — set the +0x38128 limit to 0xFFFF and run 0x4429B0.
 MATCH_FUNC(0x4436B0)
 int __cdecl sub_4436B0()
@@ -1171,7 +1533,34 @@ int __cdecl sub_4436B0()
     g_66A478->f_38128 = 0xffff;
     return sub_4429B0();
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x4436D0 — copy the next input chunk (up to the free block space) into the
 // window; 1 when the block is still incomplete (zero-padding it at the end of
 // input), 0 when full (the free count resets to 0x1000).
@@ -1193,7 +1582,34 @@ int sub_4436D0()
     g_66A478->f_38150 = 0x1000;
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x4437C0 — fill n bytes at dst with c (inline memset).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4437C0)
@@ -1203,7 +1619,35 @@ void sub_4437C0(void* dst, int c, unsigned int n)
         memset(dst, c, n);
 }
 #pragma function(memset)
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x4437F0 — publish state block v (g_66A478) and stamp its +0x38178 magic.
 MATCH_FUNC(0x4437F0)
 void sub_4437F0(int v)
@@ -1211,10 +1655,34 @@ void sub_4437F0(int v)
     g_66A478 = (CompState*)v;
     *(int*)(v + 0x38178) = 0xABCD1234;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
-// 0x443810 — compressor init: publish the state block, clamp the level to
-// 1..1500, store the parameters, reset the tables (0x4438E0) and stamp it.
-void sub_4438E0();
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x443810)
 int sub_443810(int v, int level, int a3, int a4, int a5, int a6, int a7)
 {
@@ -1239,7 +1707,34 @@ int sub_443810(int v, int level, int a3, int a4, int a5, int a6, int a7)
     g_66A478->magic = 0x12345678;
     return 0;
 }
+#endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
+#ifndef MATCHED_NATIVE
 // 0x4438E0 — reset the hash chains (prev/link, then head) to 0xFFFF and the
 // bit/output cursors.
 MATCH_FUNC(0x4438E0)
@@ -1258,10 +1753,38 @@ void sub_4438E0()
     g_66A478->outp = g_66A478->out;
 }
 #endif
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL
 
+#ifndef MATCHED_NATIVE
+#define LIT_BODY \
+    g_66A478->outp++; \
+    g_66A478->f_38120++; \
+    g_66A478->f_38124--; \
+    g_66A478->f_3671C++;
+#endif
+#ifndef MATCHED_NATIVE
+#define BIT0 \
+    *g_66A478->bitp <<= 1; \
+    g_66A478->bitcnt--; \
+    if (g_66A478->bitcnt == 0) { \
+        if (sub_442F00()) \
+            return 1; \
+    }
+#endif
+#ifndef MATCHED_NATIVE
+#define LIT_ALL \
+    *g_66A478->outp = g_66A48C[g_66A478->f_38120]; \
+    LIT_BODY \
+    BIT0
+#endif
 // 0x443960 — size of the compressor state block (sizeof(CompState)).
 MATCH_FUNC(0x443960)
 int M_443960()
 {
     return 0x3817c;
 }
+#undef LIT_BODY
+#undef BIT0
+#undef LIT_ALL

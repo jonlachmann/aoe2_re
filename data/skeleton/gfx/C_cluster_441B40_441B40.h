@@ -6,8 +6,8 @@
 
 class C_cluster_441B40 {
 public:
-    void method_000();  // sub_441B40 [matched] — Source/gfx/C_cluster_4412B0.cpp
-    void method_001();  // sub_441C20 [matched] — Source/gfx/C_cluster_441B40.cpp
-    void method_002();  // sub_441C40 [matched] — Source/gfx/C_cluster_4412B0.cpp
-    void method_003();  // sub_442260 [matched] — Source/gfx/C_cluster_4412B0.cpp
+    void method_000();  // sub_441B40 [matched] — Source/gfx/tu_440F90.cpp
+    void method_001();  // sub_441C20 [matched] — Source/gfx/tu_440F90.cpp
+    void method_002();  // sub_441C40 [matched] — Source/gfx/tu_440F90.cpp
+    void method_003();  // sub_442260 [matched] — Source/gfx/tu_440F90.cpp
 };

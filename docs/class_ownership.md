@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 293 have split owner files.
+- 531 classes in the map; 292 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -89,7 +89,6 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/C_vt62AAE0.cpp | Source/game/rge_command.cpp | 8/8 |
 | `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp | 62/62 |
 | `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/C_TribeTechHelpScreen.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 92/92 |
-| `C_cluster_441B40` | gfx | — | Source/gfx/C_cluster_4412B0.cpp | Source/gfx/C_cluster_441B40.cpp | 4/4 |
 | `C_cluster_443970` | gfx | — | Source/ui/C_pnl_btn.cpp | Source/engine-late/C_view.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/engine-late/C_vt62D080.cpp, Source/gfx/C_cluster_443970.cpp, Source/gfx/diam_map.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_pic.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tu_4B9D20.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
 | `C_cluster_443B00` | gfx | — | Source/gfx/diam_map.cpp | Source/ui/C_pnl_pic.cpp, Source/ui/tpanel.cpp | 3/3 |
 | `C_cluster_456360` | gfx | — | Source/gfx/C_TribeTechHelpScreen.cpp | Source/sim/C_cluster_456360.cpp | 2/2 |

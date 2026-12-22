@@ -415,7 +415,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x441330": {
-  "file": "Source/gfx/C_cluster_4412B0.cpp",
+  "file": "Source/gfx/tu_440F90.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "stored global value kept in eax across a branch (PRE-style reload)",

@@ -6,7 +6,7 @@
 
 class C_cluster_441120 {
 public:
-    void method_000();  // sub_441120 [matched] — Source/gfx/C_cluster_4412B0.cpp
-    void method_001();  // sub_4414D0 [matched] — Source/gfx/C_cluster_4412B0.cpp
-    void method_002();  // sub_4436D0 [matched] — Source/gfx/C_cluster_4412B0.cpp
+    void method_000();  // sub_441120 [matched] — Source/gfx/tu_440F90.cpp
+    void method_001();  // sub_4414D0 [matched] — Source/gfx/tu_440F90.cpp
+    void method_002();  // sub_4436D0 [matched] — Source/gfx/tu_440F90.cpp
 };
