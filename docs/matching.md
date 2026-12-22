@@ -3039,3 +3039,56 @@ force over which variable each loop uses or the order of independent increments.
   stance button). Re-running unname after removing 0x445270's `fp1` slot pointer found the `left`/`right` locals
   that the pointer had hidden: written out like the middle rows' tests, 67 -> 41. Keep a per-WIP loop: accept,
   re-run the cheap sweeps (namesub2, unname, argloc, swapadj, cmpflip), then accgreedy.
+- (agent D, sim below 0x580000) **A named block-local counts in N_b: un-name it to flip a priority tie
+  (0x562620, 18 -> MATCH).** prio.sh showed n (49) tying with the offset IV temp (49, higher tie) and losing
+  ebp; both differed only in the loop-body block (N=11: the IV gains 2*N*2 there, n is live-through and
+  loses N*2). The open-byte flag `int fl = nd->open_4 == 0;` was a folded block local that still counted in
+  that block's N. Writing it as the store itself, moved to fl's place (`e->flag_0 = nd->open_4 == 0;` before
+  the f4/count stores) made N 10 and n won; inlining it at the old store (C5's unname.py) gave 2, because the
+  compare then moves. scratchpad/D6/t/unmove.py tries both (move the using line up to the declaration, or
+  inline in place) for every single-use local.
+- **Un-name several locals at once (0x563200, parked 46 -> MATCH).** `int dy = ..; int dx = ..; int d = dx*dx
+  + dy*dy;` -> `int d = (recs_2bc[i].x_8 - (int)u->x_38) * (..same..) + (recs_2bc[i].y_9 - ..) * (..);` (C1 CSEs
+  the repeated differences; the named dx coalesced with the x byte across the ftol). Either one alone gave
+  26/31; both, plus the element read through `recs_2bc[i]` instead of the `r` pointer, matched.
+  scratchpad/D6/t/unnamex.py tries subsets (size <= 3) of the unname candidates, substituting in declaration
+  order; it rediscovers this one from the old source.
+- **The wave-4 slot-pointer copy, for a local copy of a member (0x52A460, parked 5 -> MATCH).** The original
+  loads master_08 once and copies it (`mov eax,edx`) for PickGfx's `from`; with `C_vt621200* u = master_08;`
+  used for both the index and `from`, ours had one register. `C_vt621200** pu = &master_08;` with the index
+  reading master_08 and `from` = `*pu` (no u) matched. scratchpad/D6/t/copysub.py: for each `T v = E;` with E
+  a member chain, tries every assignment of v's read sites to {v, E, (*pp)} with `T* pp = &E;` (3^n).
+- **One more live range in a block a range is referenced in raises it by 2 per reference: name a value there
+  (0x5539E0/0x553A80, parked 6 -> 4).** prio.sh: t (16) lost esi/edi to i (18) and t wins a tie (redefined
+  later); t is pushed in the final Can() call block (N=4), i is dead there. `EJ_Me552* g = g_ej_741f68;
+  g->Can(...)` made N 5 there (t 18, the register roles right); left: g's load is scheduled before the pushes.
+  Read prio.sh's per-block rows of the two competing ranges and look for a block only one of them is
+  referenced in: a named local there (or one fewer, see 0x562620) moves only that one.
+- Symbol-counter TU (C_cluster_456360, 0x556D50): the two `g` locals broke 0x556D50 ([120/121]); removing two
+  SymPad_556D50 enumerators (name count unchanged) restored it. Run the TU's full match after any edit there.
+- Rejected: swap2's `*y = -5000; *x = 0;` (0x52C240, 21 -> 15) reorders stores through two pointer params
+  (aliasing changes the result; the binary stores *x first); ids_11cc[k] = o->id_4 instead of the equal
+  recs[i].id_0 (0x566500, 12 -> 6) reads another location.
+- x87 note (0x5685F0): a float local stays on the x87 stack across a conditional branch unless its live
+  range crosses a call (then it is a memory variable, `fstp tot; ... fld tot`); the original's `fst
+  [ai home]; fstp total` sum must therefore be a memory variable, which none of 13 spellings here gave
+  (sum written twice, no local, parenthesised orders, scratch-TU tests with up to 6 more float locals).
+- **Wave-5 sweeps over the whole pool, again: one more parked MATCH and four big drops.** A5's tails.py
+  matched parked 0x53F670 (47 -> MATCH: one fail block's `Notify(...)` written in both arms of its if/else,
+  written once after it like the four sibling blocks); E5's slotcombo moved 0x5350A0 (12 -> 5: the post-loop
+  `inside_obj_20->` reads through `T** pp = &inside_obj_20`); B5's accx5 `self` mode moved the load ctor
+  0x55B520 (117 -> 69: `&self->count_f14` as one sub_4BE980 read target) and the this-member mode 0x5633D0
+  (190 -> 137: one `recs_2bc[i]` through an accessor); copysub moved 0x5633D0 (234 -> 190: `x > width_2ac - 5`
+  instead of the `w` copy) and 0x55EB60 (158 -> 139: two class tests re-read `t->type_8->cls_16` instead of
+  the c2 copy). A local copy of a member is a candidate for per-site re-reads: copysub's {v, E, *pp} choice
+  covers both directions.
+- **The this-member accessor sweep at single sites is worth running on every big WIP (0x550C70, parked 66 ->
+  4).** The parked note was "this/u ebx/ebp swap, permute 6x60"; prioscan had shown a forced pair (x 58, u 57)
+  giving 4. B5's accx5 `ONLYTHIS=1` found that the second `f308` read (the inner bounds test) through `static
+  inline int W(T* p) { return p->f308; }` gives exactly that colour order; both sites, or f30c too: 19..77.
+  Left: two frame slots swapped. E5's accgreedy then moved 0x404850 61 -> 43, 0x543ED0 41 -> 39, 0x561340
+  467 -> 423, 0x568DA0 200 -> 150, 0x5787C0 96 -> 78, 0x532030 114 -> 101 (one or a few single sites each; a
+  second greedy round on the new bases found nothing more). Generated accessors on incomplete types must sit
+  inside the body's `#ifndef MATCHED_NATIVE` (the native gate caught one).
+- prioscan on 7 near sim WIPs (blk 5..16, current sources): no single or pair match; killing a running
+  prioscan needs its parent `prioscan.py 0x...` process killed first (it respawns `--one` workers).
