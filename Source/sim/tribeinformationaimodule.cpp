@@ -5228,6 +5228,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // neighbour of the i*24 temp (ralog). One function-scope id for both paths: 31.
 // 2026-12-22 wave 8 (12): prioscan: `_di$` forced 60 -> 78 (over the i*24 temp) is a MATCH. Inline wrappers
 // for Nearest_566A50, the (int)d conversion or the record address add no `$T` range (di stays 60).
+// 2026-12-22 wave 9 (12): prio.sh: the prioscan's `_di$` is the NEW-record path's di (p=60: blk37 N=9 x 3
+// refs = 54, +8 at the best store, -2 live through the -1 test); the found path's di is `_di$19766` (split
+// pieces 28/21). +18 = one more di reference in blk37 (or N 9 -> 12 there): `di + di` folds to di*2, a di
+// declaration split from its init and an f_e store from di (one ftol less) don't add one.
 WIP_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 {

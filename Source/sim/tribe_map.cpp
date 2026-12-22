@@ -1376,6 +1376,9 @@ void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
 // continue;` (the latch reload of t into eax and the x1 copy to ebx are now the original's). Left: the sw
 // `bad` test keeps n/e in edx/ecx for its last term (original compares their stack homes each time);
 // `!n && !e`, `!(e || n)`: no change.
+// 2026-12-22 wave 9 (6): ralog: n and e are split pieces with negative priority (-64, edx; ecx) in the sw
+// test, still coloured (a free register); the original reads their stack homes. ifswap/armswap/contwrap/
+// sinkinc/xshape over the body: none.
 WIP_FUNC(0x59B0E0)
 void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {

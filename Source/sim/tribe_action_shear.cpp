@@ -342,6 +342,10 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 // case 7's copy with `return 0` in both arms is best (case 0xCA's shape any of 4); the original still
 // cross-jumps case 7's copy into 0xCA's at the fcomp (`fld [eax+0x44]; jmp`), ours keeps both copies.
 // A `goto` from case 7 into 0xCA's block: 23.
+// 2026-12-22 wave 9 (9): jumps.sh -v: case 0xCA's SetState(8) exit (a `break` to the post-switch return) sits
+// at the end of the return join's candidate list and is merged at pass 3 into an earlier return-0 tail
+// (n=2) before case 7's copy becomes the head, so case 7 never finds it. Greedy break<->`return 0` flips over
+// the whole body (flip.py): 9 at best; ifswap/armswap/contwrap/sinkinc: none.
 WIP_FUNC(0x549B20)
 char TRIBE_Action_Shear::Update_549B20()
 {

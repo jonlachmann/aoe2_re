@@ -1757,6 +1757,10 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 // 2026-12-21 (wave 5): no change from `(u = obj_854)->` in the test (24), `u = *pu` (24), u shared with the
 // !a block's o (3), an accessor at the test or at u (24/3), void*/char* casts on the copy (24), the type test
 // joined to `(!a || !b) &&` (24); accx/accg/retshape sweeps: nothing.
+// 2026-12-22 wave 9 (3): ralog: without pu the test load and u are one CSE temp (copy-propagated, prio 1,
+// edi), so the original's `mov edi,eax` must be a split or an unpropagated copy; u before the test, inside
+// the arm, function-scope, shared with the !a block's o, a TRIBE_Master_Building_Object* test local, and
+// every u read through obj_854 (95): no form gives the copy. ifswap/armswap/contwrap/sinkinc/xshape: none.
 WIP_FUNC(0x5AAD10)
 int TRIBE_Panel_Object::HandleIdle_5AAD10()
 {

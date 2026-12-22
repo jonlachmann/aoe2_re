@@ -231,6 +231,10 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 9 (5): toy TU: the original's `xor eax,eax; mov [size],eax; jmp test` arm is what C2 emits
+// when the test block is not threaded (a loop-header label before `if (size > 0)` in a toy gives it exactly);
+// in the real body `goto done`/`goto test` labels at the end of `if (f)` or at the test still thread (19).
+// `size *= (fseek(..) == 0)` style forms: neg/sbb/imul (4, not the original's branches).
 WIP_FUNC(0x5CE750)
 void TRIBE_World::Save_5CE750(int fd, char* name)
 {
