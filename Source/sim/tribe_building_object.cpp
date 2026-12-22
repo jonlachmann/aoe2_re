@@ -102,7 +102,7 @@ public:
 #include "game/Res531120.hpp"   // Res531120
 #define VO531120(n) virtual void vo_##n();
 #include "game/Obs531120.hpp"   // Obs531120
-class Master627428;
+class TRIBE_Master_Building_Object;
 #include "game/Owner531120.hpp"   // Owner531120
 
 #include "sim/Act531120.hpp"   // Act531120
@@ -363,7 +363,7 @@ public:
 #include "sim/Obj406170.hpp"   // Obj406170
 #include "sim/T406170.hpp"   // T406170
 
-#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
+#include "game/rge_combat_object_shared.hpp"   // TResourceCost, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 #include "game/R534FB0.hpp"   // R534FB0
 #include "game/Master627428.hpp"   // Master627428
 
@@ -1388,13 +1388,13 @@ void TRIBE_Building_Object::Kill_52DB60()
 MATCH_FUNC(0x52DBA0)
 char TRIBE_Building_Object::Heal_52DBA0(float a1)
 {
-    Master627428* m = (Master627428*)master_08;
-    int hp = m->hp_2a;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    int hp = m->hit_points_2a;
     float fhp = (float)hp;
-    a1 = fhp * a1 / m->f17e;
+    a1 = fhp * a1 / m->train_time_17e;
     if (a1 + hp_30 > fhp)
         a1 = fhp - hp_30;
-    if (((T59F980Owner*)owner_0c)->M_59F980(m->f10, a1 / (hp + hp), 0))
+    if (((T59F980Owner*)owner_0c)->M_59F980(m->id_10, a1 / (hp + hp), 0))
         return this->Repair_536B20(a1);
     return 2;
 }
@@ -1406,11 +1406,11 @@ char TRIBE_Building_Object::Heal_52DBA0(float a1)
 MATCH_FUNC(0x52DC20)
 char TRIBE_Building_Object::Repair_52DC20(float amount, Own536B20* payer, int a3)
 {
-    Master627428* m = (Master627428*)master_08;
-    short c = m->class_16;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    short c = m->cls_16;
     if (c == 0x33 || c == 0x36)
         return Repair_536BE0(amount, payer, a3);
-    int id = m->f10;
+    int id = m->id_10;
     if (a3 && host_1c4)
         return host_1c4->Repair_370(amount, payer, 1);
     for (int i = 0; i < 4; i++)
@@ -1909,10 +1909,10 @@ int TRIBE_Building_Object::Neighbours_52F030(TRIBE_Building_Object** out)
             continue;
         M6213Unit* o = map->Nearest_4829F0((M6213List*)&map->rows[ny][nx], master_08->id_10, -1.0f, -1.0f, 0, 0, 0);
         if (!o) {
-            Master627428* m = (Master627428*)master_08;
-            if (m->f10 == 0x75)
+            TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+            if (m->id_10 == 0x75)
                 o = map->Find_482B60((M6213List*)&map->rows[ny][nx], 0x27);
-            else if (m->class_16 == 0x27)
+            else if (m->cls_16 == 0x27)
                 o = map->Nearest_4829F0((M6213List*)&map->rows[ny][nx], 0x75, -1.0f, -1.0f, 0, 0, 0);
             else
                 continue;
@@ -1989,7 +1989,7 @@ void TRIBE_Building_Object::Cancel_52F320()
     if (selected_36 & 1)
         owner_0C->SelectRemove_4AD860(this);
     if ((unsigned char)object_state_48 < 2 && hp_30 >= 1.0f) {
-        float t = (float)((Master627428*)master_08)->f17e;
+        float t = (float)((TRIBE_Master_Building_Object*)master_08)->train_time_17e;
         frac = (t - build_218) / t;
         if (frac > 1.0f)
             frac = 1.0f;
@@ -1999,9 +1999,9 @@ void TRIBE_Building_Object::Cancel_52F320()
         frac = 1.0f;
     if (frac > 0.0f) {
         for (int i = 0; i < 3; i++) {
-            short type = ((Master627428*)master_08)->cost[i].type;
-            if (type >= 0 && ((Master627428*)master_08)->cost[i].flag)
-                owner_0C->Vt_78(type, ((Master627428*)master_08)->cost[i].amount * frac, 0);
+            short type = ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].type;
+            if (type >= 0 && ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].flag)
+                owner_0C->Vt_78(type, ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].amount * frac, 0);
         }
     }
     if (field_249)
@@ -2066,18 +2066,18 @@ char TRIBE_Building_Object::AddBuildProgress_52F5D0(float amt)
         Unfound_52F510();
         M_531960();
     }
-    Master627428* m = (Master627428*)master_08;
-    float maxv = (float)m->f17e;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    float maxv = (float)m->train_time_17e;
     if (amt + build_218 > maxv)
         amt = maxv - build_218;
     if (maxv < g_61c598)
-        hp_30 = (float)m->hp_2a;
+        hp_30 = (float)m->hit_points_2a;
     else
-        hp_30 += (float)m->hp_2a * amt / maxv;
-    if ((float)m->hp_2a < hp_30)
-        hp_30 = (float)m->hp_2a;
+        hp_30 += (float)m->hit_points_2a * amt / maxv;
+    if ((float)m->hit_points_2a < hp_30)
+        hp_30 = (float)m->hit_points_2a;
     build_218 += amt;
-    if (build_218 >= (float)m->f17e) {
+    if (build_218 >= (float)m->train_time_17e) {
         this->SetState_52AC50(2);
         return 1;
     }
@@ -2114,7 +2114,7 @@ short TRIBE_Building_Object::PercentDone_52F7A0()
 {
     if (object_state_48)
         return 100;
-    short t = ((Master627428*)master_08)->f17e;
+    short t = ((TRIBE_Master_Building_Object*)master_08)->train_time_17e;
     if (!t)
         return 100;
     return (short)(build_218 / t * 100.0f);
@@ -2125,13 +2125,13 @@ short TRIBE_Building_Object::PercentDone_52F7A0()
 MATCH_FUNC(0x52F7F0)
 void TRIBE_Building_Object::Retype_52F7F0(void* src)
 {
-    Master627428* m = (Master627428*)master_08;
-    if (sprite_10 == ((void*)m->field_1bc)) {
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if (sprite_10 == ((void*)m->construction_graphic_1bc)) {
         int a = *(int*)((char*)src + 0x1bc);
         this->SetGraphic_52A380(a);
     }
     ((T533A80Call*)this)->SetType_533A80(src);
-    if (((Master627428*)master_08)->field_1c0)
+    if (((TRIBE_Master_Building_Object*)master_08)->adjacent_mode_1c0)
         Connect_52F210(1);
 }
 
@@ -2184,8 +2184,8 @@ void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120*
             if (id != 0x48 && id != 0x75 && id != 0x9b) {
                 float sum = g_61c584;
                 for (int i = 0; i < 3; i++) {
-                    if (((Master627428*)master_08)->cost[i].type >= 0 && ((Master627428*)master_08)->cost[i].flag == 1)
-                        sum += ((Master627428*)master_08)->cost[i].amount;
+                    if (((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].type >= 0 && ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].flag == 1)
+                        sum += ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].amount;
                 }
                 if (!IS_SET_52F8A0(id)) {
                     a4->Vt_78(0x2b, 1.0f, 0);
@@ -2200,7 +2200,7 @@ void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120*
                 }
                 switch (owner_0C->id_9c) {
 #define C1(k, a, b) case k: \
-                    if (!IS_SET_52F8A0(((Master627428*)master_08)->f10)) a4->Vt_78(a, 1.0f, 0); \
+                    if (!IS_SET_52F8A0(((TRIBE_Master_Building_Object*)master_08)->id_10)) a4->Vt_78(a, 1.0f, 0); \
                     else a4->Vt_78(b, 1.0f, 0); \
                     break;
                 C1(1, 0x76, 0x45) C1(2, 0x77, 0x46) C1(3, 0x78, 0x47) C1(4, 0x79, 0x48)
@@ -2209,7 +2209,7 @@ void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120*
                 }
                 switch (a4->id_9c) {
 #define C2(k, a, b) case k: \
-                    if (!IS_SET_52F8A0(((Master627428*)master_08)->f10)) owner_0C->Vt_78(a, 1.0f, 0); \
+                    if (!IS_SET_52F8A0(((TRIBE_Master_Building_Object*)master_08)->id_10)) owner_0C->Vt_78(a, 1.0f, 0); \
                     else owner_0C->Vt_78(b, 1.0f, 0); \
                     break;
                 C2(1, 0x90, 0x88) C2(2, 0x91, 0x89) C2(3, 0x92, 0x8a) C2(4, 0x93, 0x8b)
@@ -2220,7 +2220,7 @@ void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120*
                 owner_0C->Vt_78(0x99, sum, 0);
                 switch (owner_0C->id_9c) {
 #define C3(k, a, b) case k: \
-                    if (!IS_SET_52F8A0(((Master627428*)master_08)->f10)) a4->Vt_78(a, sum, 0); \
+                    if (!IS_SET_52F8A0(((TRIBE_Master_Building_Object*)master_08)->id_10)) a4->Vt_78(a, sum, 0); \
                     else a4->Vt_78(b, sum, 0); \
                     break;
                 C3(1, 0x7e, 0x6e) C3(2, 0x7f, 0x6f) C3(3, 0x80, 0x70) C3(4, 0x81, 0x71)
@@ -2375,10 +2375,10 @@ void TRIBE_Building_Object::Corpse_530770()
             if (g_object_74098c) {
                 short total = 0;
                 for (int i = 0; i < 3; i++) {
-                    if (((Master627428*)master_08)->cost[i].type != -1 && ((Master627428*)master_08)->cost[i].amount > 0) {
-                        int k = GroupId_536FF0(((Master627428*)master_08)->cost[i].type);
+                    if (((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].type != -1 && ((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].amount > 0) {
+                        int k = GroupId_536FF0(((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].type);
                         if (k != -1) {
-                            short v = (short)(((Master627428*)master_08)->cost[i].amount * 0.3f + 0.5f);
+                            short v = (short)(((TRIBE_Master_Building_Object*)master_08)->costs_16c[i].amount * 0.3f + 0.5f);
                             total += v;
                             ((TRIBE_Combat_Object*)g_object_74098c)->carried_170[k] = v;
                         }
@@ -2795,9 +2795,9 @@ MATCH_FUNC(0x531550)
 void TRIBE_Building_Object::M_531550(char terrain)
 {
     Map531550* map = ((Map531550*)((RGE_Game_World*)owner_0C->map_8c)->map_34);
-    Master627428* m = (Master627428*)master_08;
-    float rx = m->rx_64;
-    float ry = m->ry_68;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    float rx = m->alt_radius_x_64;
+    float ry = m->alt_radius_y_68;
     int x0 = (int)(world_x_38 - rx);
     int y0 = (int)(world_y_3c - ry);
     int x1 = (int)(world_x_38 + rx - g_61deb0);
@@ -2853,7 +2853,7 @@ MATCH_FUNC(0x531740)
 int TRIBE_Building_Object::M_531740()
 {
     int v = (int)total_projectiles_198;
-    int m = ((Master627428*)master_08)->f198;
+    int m = ((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198;
     if (v > m)
         v = m;
     if (v > 0)
@@ -2934,8 +2934,8 @@ void TRIBE_Building_Object::M_531960()
             Tile531960* t = &rows[y][x];
             for (int i = 0; i < t->count_d; i++) {
                 TRIBE_Building_Object* u = t->objs_14[i];
-                Master627428* um = (Master627428*)u->master_08;
-                if (um->kind_4 == 0x50 && u->field_21D) {
+                TRIBE_Master_Building_Object* um = (TRIBE_Master_Building_Object*)u->master_08;
+                if (um->type_04 == 0x50 && u->field_21D) {
                     float dx = u->world_x_38 - world_x_38;
                     float dy = u->world_y_3c - world_y_3c;
                     if (dx < g_61c584)
@@ -2943,7 +2943,7 @@ void TRIBE_Building_Object::M_531960()
                     if (dy < g_61c584)
                         dy = -dy;
                     float r = master_08->radius_x_34;
-                    r += um->f34;
+                    r += um->radius_x_34;
                     if (dx < r && dy < r)
                         u->Cancel_52F320();
                 }
@@ -3091,16 +3091,16 @@ void TRIBE_Building_Object::AddWorker_531F30(int a1, int a2, int a3)
 MATCH_FUNC(0x531F60)
 float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
 {
-    Master627428* m;
+    TRIBE_Master_Building_Object* m;
     float dx = x - world_x_38;
     float dy = y - world_y_3c;
     if (dx < 0.0f)
         dx = -dx;
     if (dy < 0.0f)
         dy = -dy;
-    m = (Master627428*)master_08;
-    dx -= m->f34 + m->f34;
-    dy -= m->f38 + m->f38;
+    m = (TRIBE_Master_Building_Object*)master_08;
+    dx -= m->radius_x_34 + m->radius_x_34;
+    dy -= m->radius_y_38 + m->radius_y_38;
     if (dx < 0.0f)
         dx = 0.0f;
     if (dy < 0.0f)
@@ -3117,9 +3117,9 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
 {
     int f0 = 0, f1 = 0, f2 = 0, f3 = 0;
     int cnt;
-    Master627428* m = (Master627428*)master_08;
-    float rx = m->f34;
-    float ry = m->f38;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    float rx = m->radius_x_34;
+    float ry = m->radius_y_38;
     float px = p->f34 + p->f34 + 0.1f;
     float py = p->f38 + p->f38 + 0.1f;
     float x0, y0, x1, y1, x2, y2, x3, y3;

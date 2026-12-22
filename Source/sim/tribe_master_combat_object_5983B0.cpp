@@ -55,7 +55,7 @@ void TRIBE_Master_Combat_Object::Copy_5983B0(TRIBE_Master_Combat_Object* src)
 {
     Update_475B10(src);
     for (int i = 0; i < 3; i++)
-        ent_16c[i] = src->ent_16c[i];
+        costs_16c[i] = src->costs_16c[i];
     train_time_17e = src->train_time_17e;
     train_location_180 = src->train_location_180;
     button_id_182 = src->button_id_182;
@@ -105,11 +105,11 @@ void TRIBE_Master_Combat_Object::Set_5984D0(float v, int id)
             break;
         }
         {
-            Ent6* p = ent_16c;
+            TResourceCost* p = costs_16c;
             for (int i = 3; i != 0; i--) {
-                if (p->on) {
+                if (p->flag) {
                     if (sel == -1 || p->type == sel) {
-                        p->val = (short)v;
+                        p->amount = (short)v;
                     }
                 }
                 p++;
@@ -269,7 +269,7 @@ void TRIBE_Master_Combat_Object::Save_5988C0(int fd)
         id = *(short*)(garrison_graphic_1b4 + 0x72);
     Save_476450(fd);
     for (int i = 0; i < 3; i++)
-        sub_4BEBD0(fd, &ent_16c[i], 6);
+        sub_4BEBD0(fd, &costs_16c[i], 6);
     sub_4BEBD0(fd, &train_time_17e, 2);
     sub_4BEBD0(fd, &train_location_180, 2);
     sub_4BEBD0(fd, &button_id_182, 1);

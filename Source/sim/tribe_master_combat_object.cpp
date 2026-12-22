@@ -161,7 +161,7 @@ int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
     Copy_474F00(src);
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
-        ent_16c[i] = src->ent_16c[i];
+        costs_16c[i] = src->costs_16c[i];
     train_time_17e = src->train_time_17e;
     train_location_180 = src->train_location_180;
     button_id_182 = src->button_id_182;
@@ -193,7 +193,7 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 0x46;
     for (int i = 0; i < 3; i++)
-        sub_4BE980(fd, &ent_16c[i], 6);
+        sub_4BE980(fd, &costs_16c[i], 6);
     sub_4BE980(fd, &train_time_17e, 2);
     sub_4BE980(fd, &train_location_180, 2);
     sub_4BE980(fd, &button_id_182, 1);
@@ -270,8 +270,8 @@ int TRIBE_Master_Combat_Object::Read_597FC0(void* f, int a2, int a3, int a4)
     type_04 = 0x46;
     int i;
     for (i = 0; i < 3; i++) {
-        fscanf_5FE1FC(f, "%hd %hd %hd", &ent_16c[i].type, &ent_16c[i].val, &a4);
-        ent_16c[i].on = (char)a4;
+        fscanf_5FE1FC(f, "%hd %hd %hd", &costs_16c[i].type, &costs_16c[i].amount, &a4);
+        costs_16c[i].flag = (char)a4;
     }
     fscanf_5FE1FC(f, "%hd %hd %hd %f %f %hd %f %hd %f %f %f %d %d %d %d %d",
                   &train_time_17e, &train_location_180, &c182, &rear_attack_mod_188, &flank_attack_mod_18c, &c190, &total_projectiles_194, &max_total_projectiles_198, &spawn_area_width_19c, &spawn_area_length_1a0,
@@ -318,7 +318,7 @@ int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, int a3, int a4)
     type_04 = 0x46;
     if (src) {
         for (int i = 0; i < 3; i++)
-            ent_16c[i] = src->ent_16c[i];
+            costs_16c[i] = src->costs_16c[i];
         train_time_17e = src->train_time_17e;
         train_location_180 = src->train_location_180;
         button_id_182 = src->button_id_182;
@@ -338,7 +338,7 @@ int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, int a3, int a4)
         garrison_graphic_1b4 = src->garrison_graphic_1b4;
     }
     for (int j = 0; j < 3; j++)
-        sub_4BE980(fd, &ent_16c[j], 6);
+        sub_4BE980(fd, &costs_16c[j], 6);
     sub_4BE980(fd, &train_time_17e, 2);
     sub_4BE980(fd, &total_projectiles_194, 4);
     if (g_6611fc >= 11.49f)

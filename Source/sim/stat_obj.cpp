@@ -645,7 +645,7 @@ public:
 #include "game/Res531120.hpp"   // Res531120
 #define VO531120(n) virtual void vo_##n();
 #include "game/Obs531120.hpp"   // Obs531120
-class Master627428;
+class TRIBE_Master_Building_Object;
 #include "game/Owner531120.hpp"   // Owner531120
 
 #define VS531120(n) virtual void vs_##n();
@@ -700,7 +700,7 @@ class T548220;
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
-#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
+#include "game/rge_combat_object_shared.hpp"   // TResourceCost, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 #include "game/R534FB0.hpp"   // R534FB0
 #include "game/Master627428.hpp"   // Master627428
 

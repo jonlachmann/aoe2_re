@@ -1,6 +1,7 @@
 // TRIBE_Master_Combat_Object — vtable class 0x62B198: the type-70 (creatable) master object
 // record of the DAT unit-type chain (see the class comment below).
 #pragma once
+#include "sim/TResourceCost.hpp"
 
 #include "Function.hpp"
 #include "guest_ptr.hpp"
@@ -58,8 +59,7 @@ public:
 // vtable 0x62B198 (was C_vt62B198)
 class TRIBE_Master_Combat_Object : public RGE_Master_Combat_Object {
 public:
-    struct Ent6 { short type; short val; char on; char pad; };
-    Ent6 ent_16c[3];        // +0x16c three 6-byte cost entries (type, amount, on)
+    TResourceCost costs_16c[3]; // +0x16c ResourceCosts[3] (type, amount, flag)
     short train_time_17e;             // +0x17e
     short train_location_180;             // +0x180
     char button_id_182;              // +0x182
@@ -71,14 +71,14 @@ public:
     char creatable_type_190;              // +0x190
     char pad191[3];
     float total_projectiles_194;             // +0x194
-    char max_total_projectiles_198;              // +0x198
+    unsigned char max_total_projectiles_198;              // +0x198
     char pad199[3];
     float spawn_area_width_19c;             // +0x19c (0x597CE0 default 2.0)
     float spawn_area_length_1a0;             // +0x1a0 (default 0.5)
     float spawn_area_randomness_1a4;             // +0x1a4 (default 1.0)
     int secondary_projectile_1a8;               // +0x1a8
     int special_graphic_1ac;               // +0x1ac
-    char special_ability_1b0;              // +0x1b0
+    unsigned char special_ability_1b0;              // +0x1b0
     char hero_mode_1b1;              // +0x1b1
     char pad1b2[2];
     GPTR(char) garrison_graphic_1b4;        // +0x1b4 (record with its id short at +0x72)

@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct R534FB0 { short kind_0; short value_2; };
+#include "ui/C_vt620E50.hpp"   // folded: R534FB0

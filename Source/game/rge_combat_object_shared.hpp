@@ -2,8 +2,7 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-// Master (unit type) view of field_08.
-struct Cost627428 { short type; short amount; char flag; char pad; };
+#include "sim/TResourceCost.hpp"
 
 // Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
 struct Tile531550 {

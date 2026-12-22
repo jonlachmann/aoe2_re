@@ -53,7 +53,7 @@ extern char g_vt_627428;
 #include "game/Res531120.hpp"   // Res531120
 #define VO531120(n) virtual void vo_##n();
 #include "game/Obs531120.hpp"   // Obs531120
-class Master627428;
+class TRIBE_Master_Building_Object;
 #include "game/Owner531120.hpp"   // Owner531120
 
 #include "sim/Act531120.hpp"   // Act531120
@@ -130,7 +130,7 @@ public:
 #include "sim/Obj406170.hpp"   // Obj406170
 #include "sim/T406170.hpp"   // T406170
 
-#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
+#include "game/rge_combat_object_shared.hpp"   // TResourceCost, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 #include "game/R534FB0.hpp"   // R534FB0
 #include "game/Master627428.hpp"   // Master627428
 
@@ -1214,11 +1214,11 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     field_184 = 0;
     id_188 = -1;
     if (master_08->type_04 != 0x50) {
-        Master627428* m = (Master627428*)master_08;
+        TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
         int sum = 0;
         for (int i = 0; i < 3; i++)
-            if (m->cost[i].type >= 0 && m->cost[i].flag == 1)
-                sum += m->cost[i].amount;
+            if (m->costs_16c[i].type >= 0 && m->costs_16c[i].flag == 1)
+                sum += m->costs_16c[i].amount;
         float f = (float)sum;
         owner_0C->Vt_78(0x62, f, 0);
         owner_0C->Vt_78(0xa4, f, 0);
@@ -1683,9 +1683,9 @@ void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
     owner_0C = p;
     sub_532F10(this, 1.0f);
     if (CopyMaster_537C50()) {
-        ((Master627428*)master_08)->f6d = p->types_74[master_08->id_10]->f6d;
+        ((TRIBE_Master_Building_Object*)master_08)->fog_visibility_6d = p->types_74[master_08->id_10]->fog_visibility_6d;
         if (master_08->id_10 == 0x252)
-            ((Master627428*)master_08)->f2c = p->types_74[0x252]->f2c;
+            ((TRIBE_Master_Building_Object*)master_08)->line_of_sight_2c = p->types_74[0x252]->line_of_sight_2c;
     }
     if (object_state_48 == 2)
         this->Explore_F0((RGE_Player*)(owner_0C), 0, -1, 0);
@@ -1706,7 +1706,7 @@ float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
         v = 1.25f;
     else if (world_z_40 < a1->world_z_40)
         v = 0.75f;
-    if (((Master627428*)master_08)->f1b0 == 3 && M_537770())
+    if (((TRIBE_Master_Building_Object*)master_08)->special_ability_1b0 == 3 && M_537770())
         return v + v;
     return v;
 }
@@ -1723,20 +1723,20 @@ MATCH_FUNC(0x534770)
 char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 {
     char first = 0;
-    Master627428* m = (Master627428*)master_08;
-    if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if (m->projectile_144 < 0 && (m->secondary_projectile_1a8 < 0 || m->secondary_projectile_1a8 >= owner_0C->f70))
         return 0;
-    if (m->f198 > 0) {
+    if (m->max_total_projectiles_198 > 0) {
         int v = (int)total_projectiles_198;
         if (!field_19C)
             first = 1;
-        if (v > m->f198)
-            v = m->f198;
+        if (v > m->max_total_projectiles_198)
+            v = m->max_total_projectiles_198;
         int n = v - (unsigned char)field_19C;
         int count;
-        if (m->class_16 == 0xd)
+        if (m->cls_16 == 0xd)
             goto ELSE;
-        if (m->f19c <= 0.0f && m->f1a0 <= 0.0f)
+        if (m->spawn_area_width_19c <= 0.0f && m->spawn_area_length_1a0 <= 0.0f)
             count = 1;
         else
             count = rand() * 2 / 0x7fff + 1;
@@ -1751,16 +1751,16 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
         if (first)
             count--;
         for (int i = 0; i < count; i++) {
-            m = (Master627428*)master_08;
-            float dx = rand() * m->f19c * 3.0518509e-05f - m->f19c * 0.5f;
-            m = (Master627428*)master_08;
-            float dy = rand() * m->f1a0 * 3.0518509e-05f - m->f1a0 * 0.5f;
+            m = (TRIBE_Master_Building_Object*)master_08;
+            float dx = rand() * m->spawn_area_width_19c * 3.0518509e-05f - m->spawn_area_width_19c * 0.5f;
+            m = (TRIBE_Master_Building_Object*)master_08;
+            float dy = rand() * m->spawn_area_length_1a0 * 3.0518509e-05f - m->spawn_area_length_1a0 * 0.5f;
             sub_534C10(x, y, z, a4, dx, dy, 0, 0);
         }
         if (!first)
             return 0;
     }
-    if (((Master627428*)master_08)->f144 >= 0)
+    if (((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0)
         return Fire_435170(x, y, z, a4);
     return 0;
 }
@@ -1810,12 +1810,12 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
                 goto fail;
             }
         }
-        if (((Master627428*)master_08)->f144 < 0) {
+        if (((TRIBE_Master_Building_Object*)master_08)->projectile_144 < 0) {
             
-            if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= owner_0C->f70)
+            if (((TRIBE_Master_Building_Object*)master_08)->secondary_projectile_1a8 < 0 || ((TRIBE_Master_Building_Object*)master_08)->secondary_projectile_1a8 >= owner_0C->f70)
                 return LaunchProjectile_434FB0(tg, a2);
         }
-        unsigned char mb = ((Master627428*)master_08)->f198;
+        unsigned char mb = ((TRIBE_Master_Building_Object*)master_08)->max_total_projectiles_198;
         if (mb <= 0) {
             changed = 1;
             goto gate;
@@ -1828,7 +1828,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             k = mb;
         d = k - tb;
         if (0xd != master_08->cls_16) {
-            if (((Master627428*)master_08)->f19c > g_61c584 || ((Master627428*)master_08)->f1a0 > g_61c584)
+            if (((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c > g_61c584 || ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 > g_61c584)
                 k = rand_5FCA45() * 2 / 32767 + 1;
             else
                 k = 1;
@@ -1850,7 +1850,7 @@ after_n:
             n = k;
         }
 gate:
-        if (((Master627428*)master_08)->f144 >= 0 || n > 0) {
+        if (((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0 || n > 0) {
             Owner531120* o = tg->owner_0C;
             if (o->id_9c > 0) {
                 S534940Obj* ob = (S534940Obj*)o->Vt_A4(0x70, tg->world_x_38, tg->world_y_3c, tg->world_z_40, 0);
@@ -1859,10 +1859,10 @@ gate:
             }
             if (n > 0) {
                 do {
-                    float fa = (float)((float)rand_5FCA45() * ((Master627428*)master_08)->f19c * 3.0518509e-05f
-                                       - ((Master627428*)master_08)->f19c * 0.5f);
-                    float fb = (float)((float)rand_5FCA45() * ((Master627428*)master_08)->f1a0 * 3.0518509e-05f
-                                       - (((Master627428*)master_08)->f1a0) * 0.5f);
+                    float fa = (float)((float)rand_5FCA45() * ((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c * 3.0518509e-05f
+                                       - ((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c * 0.5f);
+                    float fb = (float)((float)rand_5FCA45() * ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 * 3.0518509e-05f
+                                       - (((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0) * 0.5f);
                     RGE_Master_Static_Object* g = tg->master_08;
                     float f3 = (g->height_3c) * g_flt_0_5_61C588 + tg->world_z_40;
                     sub_534C10(tg->world_x_38, tg->world_y_3c, f3, a2, fa, fb, 0, tg);
@@ -1870,7 +1870,7 @@ gate:
                 } while (n != 0);
             }
         }
-        if (changed && ((Master627428*)master_08)->f144 >= 0)
+        if (changed && ((TRIBE_Master_Building_Object*)master_08)->projectile_144 >= 0)
             return LaunchProjectile_434FB0(tg, a2);
     }
 fail:
@@ -1886,25 +1886,25 @@ bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float 
     x = ns * fa + c * fb + x;
     y = c * fa + s * fb + y;
     z += dz;
-    Master627428* m = (Master627428*)master_08;
-    if (m->f1a4 <= g_61c584) {
-        fa = m->f14c;
-        fb = m->f150;
-        dz = m->f154;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if (m->spawn_area_randomness_1a4 <= g_61c584) {
+        fa = m->weapon_offset_x_14c;
+        fb = m->weapon_offset_y_150;
+        dz = m->weapon_offset_z_154;
     } else {
-        fa = fa / m->f1a4 + m->f14c;
-        fb = fb / m->f1a4 + m->f150;
-        dz = dz / m->f1a4 + m->f154;
+        fa = fa / m->spawn_area_randomness_1a4 + m->weapon_offset_x_14c;
+        fb = fb / m->spawn_area_randomness_1a4 + m->weapon_offset_y_150;
+        dz = dz / m->spawn_area_randomness_1a4 + m->weapon_offset_z_154;
     }
     float X = ns * fa + c * fb + world_x_38;
     float Y = c * fa + s * fb + world_y_3c;
     float Z = dz + world_z_40;
-    float b = m->f38;
-    float a = m->f34;
+    float b = m->radius_y_38;
+    float a = m->radius_x_34;
     float r = sqrt(a * a + b * b);
-    float d = r + m->field_134 + g_61e690;
+    float d = r + m->max_range_134 + g_61e690;
     T534C10Obj* ob;
-    int w = m->f1a8;
+    int w = m->secondary_projectile_1a8;
     if (w >= 0 && w < owner_0C->f70) {
         ob = (T534C10Obj*)((VtMFB0*)owner_0C->types_74[w])->V_1C(owner_0C, X, Y, Z);
         if (ob) {
@@ -1912,7 +1912,7 @@ bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float 
             goto tag;
         }
     }
-    ob = (T534C10Obj*)((VtMFB0*)owner_0C->types_74[((Master627428*)master_08)->f144])->V_1C(owner_0C, X, Y, Z);
+    ob = (T534C10Obj*)((VtMFB0*)owner_0C->types_74[((TRIBE_Master_Building_Object*)master_08)->projectile_144])->V_1C(owner_0C, X, Y, Z);
     if (!ob)
         goto done;
     ob->TargetPoint_487D10(a4, x, y, z, d, field_164, target);
@@ -1938,18 +1938,18 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
             return true;
         }
     }
-    if (((Master627428*)master_08)->field_138 > g_61c584 &&
-        ((Master627428*)master_08)->field_134 < g_627c00) {
+    if (((TRIBE_Master_Building_Object*)master_08)->blast_width_138 > g_61c584 &&
+        ((TRIBE_Master_Building_Object*)master_08)->max_range_134 < g_627c00) {
         ((Vt531120*)this)->V330(a3, a4, a5, a2, a1, 0);
         this->Notify_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
         int n = rand_5FCA45() * 100;
         int q = n / 32767;
-        if (q <= ((Master627428*)master_08)->field_146) {
+        if (q <= ((TRIBE_Master_Building_Object*)master_08)->accuracy_146) {
             float f = (((Vt531120*)this)->V10C(a1));
             void* own = owner_0C;
-            Master627428* g = (Master627428*)master_08;
+            TRIBE_Master_Building_Object* g = (TRIBE_Master_Building_Object*)master_08;
             float r = f * a6;
-            ((V78I534E10*)a1)->V78(g->field_128, g->field_12c, *(int*)&r, own, a2, 1);
+            ((V78I534E10*)a1)->V78(g->attack_count_128, ((int)(TMasterAttack*)g->attacks_12c), *(int*)&r, own, a2, 1);
         }
         return true;
     }
@@ -1966,15 +1966,15 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
 MATCH_FUNC(0x534FB0)
 void TRIBE_Building_Object::Attack_534FB0(short* a, short* b)
 {
-    *a = (short)((Master627428*)master_08)->b_120;
-    if (((Master627428*)master_08)->arr_124 != 0) {
-        for (int i = 0; i < ((Master627428*)master_08)->n_122; i++) {
-            R534FB0* r = &((Master627428*)master_08)->arr_124[i];
-            if (r->kind_0 == 4)
-                *a = r->value_2;
+    *a = (short)((TRIBE_Master_Building_Object*)master_08)->base_armor_120;
+    if (((TRIBE_Master_Building_Object*)master_08)->armors_124 != 0) {
+        for (int i = 0; i < ((TRIBE_Master_Building_Object*)master_08)->armor_count_122; i++) {
+            TMasterAttack* r = &((TRIBE_Master_Building_Object*)master_08)->armors_124[i];
+            if (r->cls == 4)
+                *a = r->amount;
         }
     }
-    *b = ((Master627428*)master_08)->w_15c;
+    *b = ((TRIBE_Master_Building_Object*)master_08)->displayed_armor_15c;
 }
 
 // 0x535020 — vtable +0x35C: sibling of 534FB0 for kind 3; the out a starts at
@@ -1984,16 +1984,16 @@ MATCH_FUNC(0x535020)
 void TRIBE_Building_Object::PierceArmor_535020(short* a, short* b)
 {
     *a = -1;
-    if (((Master627428*)master_08)->arr_124 != 0) {
-        for (int i = 0; i < ((Master627428*)master_08)->n_122; i++) {
-            R534FB0* r = &((Master627428*)master_08)->arr_124[i];
-            if (r->kind_0 == 3)
-                *a = r->value_2;
+    if (((TRIBE_Master_Building_Object*)master_08)->armors_124 != 0) {
+        for (int i = 0; i < ((TRIBE_Master_Building_Object*)master_08)->armor_count_122; i++) {
+            TMasterAttack* r = &((TRIBE_Master_Building_Object*)master_08)->armors_124[i];
+            if (r->cls == 3)
+                *a = r->amount;
         }
     }
     if (*a == -1)
-        *a = (short)((Master627428*)master_08)->b_120;
-    *b = ((Master627428*)master_08)->w_184;
+        *a = (short)((TRIBE_Master_Building_Object*)master_08)->base_armor_120;
+    *b = ((TRIBE_Master_Building_Object*)master_08)->displayed_pierce_armor_184;
 }
 
 // WIP: 37 diff lines, loop rotation only: the original reloads y0 in loop 1's
@@ -2092,8 +2092,8 @@ bool TRIBE_Building_Object::CanTakeMore_5353E0()
     if (!Less_52AE20())
         return 0;
     if (attribute_type_held_4c == 9) {
-        Master627428* m = (Master627428*)master_08;
-        if (m->kind_4 != 0x50) {
+        TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+        if (m->type_04 != 0x50) {
             int n = 0;
             if (objects_24)
                 n = *(int*)((char*)objects_24 + 4);
@@ -2217,8 +2217,8 @@ int TRIBE_Building_Object::OrderRepair_535980(int id, int a2)
         return 1;
     }
     void* t;
-    if (((Master627428*)master_08)->f10c == 1 && (t = owner_0C->types_74[0x9c]) != 0 ||
-        ((Master627428*)master_08)->f10c == 2 && (t = owner_0C->types_74[0xde]) != 0)
+    if (((TRIBE_Master_Building_Object*)master_08)->task_swap_group_10C == 1 && (t = owner_0C->types_74[0x9c]) != 0 ||
+        ((TRIBE_Master_Building_Object*)master_08)->task_swap_group_10C == 2 && (t = owner_0C->types_74[0xde]) != 0)
         ((Vt531120*)this)->V_5C(t);
     TKey545850* r = ((Vt531120*)this)->V_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, 0x6a);
     if (!r)
@@ -2318,11 +2318,11 @@ void TRIBE_Building_Object::MakeAI_535EE0()
         delete (Del535EE0*)unit_ai_6c;
         ai_int_6c = 0;
     }
-    Master627428* m = (Master627428*)master_08;
-    short cls = m->class_16;
-    if (cls == 0x36 || cls == 0x33 || m->f10 == 0x23 || m->f10 == 0x1a6 || m->f10 == 0x224 ||
-        m->f10 == 0x118 || m->f10 == 0x226 || m->f10 == 0x24c || m->f10 == 0x24 ||
-        m->f10 == 0x117 || m->f10 == 0x21e) {
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    short cls = m->cls_16;
+    if (cls == 0x36 || cls == 0x33 || m->id_10 == 0x23 || m->id_10 == 0x1a6 || m->id_10 == 0x224 ||
+        m->id_10 == 0x118 || m->id_10 == 0x226 || m->id_10 == 0x24c || m->id_10 == 0x24 ||
+        m->id_10 == 0x117 || m->id_10 == 0x21e) {
         ai_int_6c = (int)new C_vt62A7F0_588CF0((RGE_Action_Object*)this, 10);
     } else {
         switch (cls) {
@@ -2342,7 +2342,7 @@ void TRIBE_Building_Object::MakeAI_535EE0()
             ai_int_6c = (int)new C_vt629E10_583FA0(this, 10);
             break;
         case 0xa:
-            if (m->f10 == 0x30)
+            if (m->id_10 == 0x30)
                 ai_int_6c = (int)new C_vt629EF4_584580(this, 10);
             else
                 ai_int_6c = (int)new C_vt629FD8_584870((int)this, 10);
@@ -2363,7 +2363,7 @@ void TRIBE_Building_Object::MakeAI_535EE0()
         case 0x31:
         case 0x33:
         case 0x34:
-            if (cls == 0x34 || m->f1a8 >= 0)
+            if (cls == 0x34 || m->secondary_projectile_1a8 >= 0)
                 ai_int_6c = (int)new C_vt62A70C_5888D0((int)this, 10);
             else
                 ai_int_6c = (int)new C_vt62A8D8_589520((int)this, 10);
@@ -2605,10 +2605,10 @@ char TRIBE_Building_Object::Repair_536BE0(float amount, Own536B20* payer, int a3
 MATCH_FUNC(0x536CA0)
 int TRIBE_Building_Object::CanAffordRepair_536CA0()
 {
-    Master627428* m = (Master627428*)master_08;
-    float hp = m->hp_2a;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    float hp = m->hit_points_2a;
     hp = (hp - hp_30) / hp;
-    return ((Own536CA0*)owner_0c)->CanAfford_59F7F0(m->f10, 0, hp * 0.5f, 0, 0, 0) != 0;
+    return ((Own536CA0*)owner_0c)->CanAfford_59F7F0(m->id_10, 0, hp * 0.5f, 0, 0, 0) != 0;
 }
 
 MATCH_FUNC(0x536CE0)
@@ -2616,21 +2616,21 @@ void TRIBE_Building_Object::Repair_536CE0(TRIBE_Building_Object* t)
 {
     if (t == this || !t)
         return;
-    Master627428* m = (Master627428*)master_08;
-    if (m->f10 != 0x9c && m->f10 != 0xde) {
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if (m->id_10 != 0x9c && m->id_10 != 0xde) {
         void* type;
-        if (m->f10c == 1)
+        if (m->task_swap_group_10C == 1)
             type = owner_0C->types_74[0x9c];
         else
             type = owner_0C->types_74[0xde];
         if (!type)
             return;
         ((Vt531120*)this)->V_5C(type);
-        m = (Master627428*)master_08;
-        if (m->f10 != 0x9c && m->f10 != 0xde)
+        m = (TRIBE_Master_Building_Object*)master_08;
+        if (m->id_10 != 0x9c && m->id_10 != 0xde)
             return;
     }
-    TaskList627428* list = m->tasks_f8;
+    TaskList627428* list = ((TaskList627428*)(TMasterActList*)m->actions_F8);
     if (!list)
         return;
     Task627428* task = 0;
@@ -2673,7 +2673,7 @@ void TRIBE_Building_Object::Work_536E80(TRIBE_Building_Object* t, unsigned char 
 {
     if (t == this)
         return;
-    TaskList627428* list = ((Master627428*)master_08)->tasks_f8;
+    TaskList627428* list = ((TaskList627428*)(TMasterActList*)((TRIBE_Master_Building_Object*)master_08)->actions_F8);
     Task627428* found = 0;
     int n = list->count_8;
     int i;
@@ -2797,35 +2797,35 @@ MATCH_FUNC(0x5371A0)
 float TRIBE_Building_Object::GatherRate_5371A0()
 {
     float r = g_61c584;
-    Master627428* m = (Master627428*)master_08;
-    if ((m->f140 > g_61c584 && m->field_134 > g_61c598) || m->class_16 == 4) {
-        int id = m->f1a8;
-        if (id >= 0 && id < owner_0C->f70 && m->class_16 != 4) {
-            Master627428* k = ((Master627428**)owner_0c->masters_74)[id];
-            R534FB0* p = (R534FB0*)k->field_12c;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if ((m->reload_time_140 > g_61c584 && m->max_range_134 > g_61c598) || m->cls_16 == 4) {
+        int id = m->secondary_projectile_1a8;
+        if (id >= 0 && id < owner_0C->f70 && m->cls_16 != 4) {
+            TRIBE_Master_Building_Object* k = ((TRIBE_Master_Building_Object**)owner_0c->masters_74)[id];
+            TMasterAttack* p = k->attacks_12c;
             if (p) {
-                int n = k->field_128;
+                int n = k->attack_count_128;
                 if (n > 0) {
                     do {
-                        if (p->kind_0 == 3 || m->class_16 == 4)
-                            r += p->value_2;
+                        if (p->cls == 3 || m->cls_16 == 4)
+                            r += p->amount;
                         p++;
                     } while (--n);
                 }
             }
-            return r / m->f140;
+            return r / m->reload_time_140;
         }
-        if (m->class_16 == 4)
+        if (m->cls_16 == 4)
             return g_627c0c;
-        int n = m->field_128;
+        int n = m->attack_count_128;
         if (n > 0) {
-            R534FB0* p = (R534FB0*)m->field_12c;
+            TMasterAttack* p = m->attacks_12c;
             for (int k = 0; k < n; k++) {
-                if (p[k].kind_0 == 4 || p[k].kind_0 == 3)
-                    r += p[k].value_2;
+                if (p[k].cls == 4 || p[k].cls == 3)
+                    r += p[k].amount;
             }
         }
-        return r / m->f140;
+        return r / m->reload_time_140;
     }
     return r;
 }
@@ -2863,14 +2863,14 @@ int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
             return 0;
     }
     if (object_state_48 == (2) && master_08->cls_16 == 0x14 &&
-        p->types_74[type]->kind_4 == 0x46) {
+        p->types_74[type]->type_04 == 0x46) {
         if (owner_0C->map_8c->HasEntry_5CE6E0(p->id_9c, type, 3, 0x14) != 1)
             return 0;
         return this->CanAttach_DC() == 1;
     }
     if (object_state_48 != 2)
         return 0;
-    if (p->types_74[type]->kind_4 != 0x46)
+    if (p->types_74[type]->type_04 != 0x46)
         return 0;
     if (master_08->type_04 != 0x50)
         return 0;
@@ -2882,8 +2882,8 @@ int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
         return 0;
     if (owner_0C->map_8c->HasEntry_5CE6E0(p->id_9c, type, 3, 3) != 1)
         return 0;
-    unsigned char mask = ((Master627428*)u->master_08)->f200;
-    switch (p->types_74[type]->class_16) {
+    unsigned char mask = ((TRIBE_Master_Building_Object*)u->master_08)->garrison_type_200;
+    switch (p->types_74[type]->cls_16) {
     case 0: case 6:
         if (!(mask & 2))
             goto FAIL;
@@ -3016,15 +3016,15 @@ bool TRIBE_Building_Object::M_537770()
 MATCH_FUNC(0x537790)
 bool TRIBE_Building_Object::M_537790(unsigned char id, void* a2)
 {
-    Master627428* m = (Master627428*)master_08;
-    if (id != m->f1b0)
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    if (id != m->special_ability_1b0)
         return 0;
     if (id == 3 && a2) {
         RGE_Static_Object* o = (RGE_Static_Object*)a2;
         float dx = o->world_x_38 - world_x_38;
         float dy = o->world_y_3c - world_y_3c;
         float d = (float)sqrt((float)(dx * dx + dy * dy));
-        d -= m->f34;
+        d -= m->radius_x_34;
         d -= o->master_08->radius_x_34;
         if (d < g_61d23c)
             return 0;
@@ -3083,7 +3083,7 @@ void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4,
         return;
     }
 AFTER:
-    if (((Master627428*)master_08)->f1b0 == 3 && t != 0
+    if (((TRIBE_Master_Building_Object*)master_08)->special_ability_1b0 == 3 && t != 0
         && t->object_state_48 < 3 && t->owner_0C != owner_0C
         && owner_0C->Vt_1c(t->owner_0C->id_9c) == 0
         && t->master_08->cls_16 != 1 && M_537790(3, t)) {

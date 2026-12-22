@@ -11,7 +11,7 @@
 // uses a 0-based i*6 induction with +0x16C/+0x16E displacements and r in bx
 // (ours CSEs field_08 + i). Tried: Master cost[i], short[9] view, inline getter;
 // (w4_08) *(int*)/`*list` arg, direct types_74 lookup, re-reading g_game_6645c4,
-// (i + 0x16C) grouping, Cost627428 cast. Fixed: Done_360 was declared at +0x364.
+// (i + 0x16C) grouping, TResourceCost cast. Fixed: Done_360 was declared at +0x364.
 class T530770Type {
 public:
     VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4) VS627428(a5) VS627428(a6)

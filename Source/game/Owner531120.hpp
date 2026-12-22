@@ -24,7 +24,7 @@ public:
     void SelectRemove_4AD860(TRIBE_Building_Object* u);
     char pad_04[0x70 - 0x04];
     int f70;                   // +0x70
-    class Master627428** types_74; // +0x74 master type table
+    class TRIBE_Master_Building_Object** types_74; // +0x74 master type table
     char pad_78[0x8c - 0x78];
     class Map531550* map_8c;   // +8C
     char pad_90[0x94 - 0x90];

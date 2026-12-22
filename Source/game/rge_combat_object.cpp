@@ -378,7 +378,7 @@ extern char g_vt_627428;
 #include "game/Res531120.hpp"   // Res531120
 #define VO531120(n) virtual void vo_##n();
 #include "game/Obs531120.hpp"   // Obs531120
-class Master627428;
+class TRIBE_Master_Building_Object;
 #include "game/Owner531120.hpp"   // Owner531120
 
 #define VS531120(n) virtual void vs_##n();
@@ -432,7 +432,7 @@ class T548220;
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
-#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
+#include "game/rge_combat_object_shared.hpp"   // TResourceCost, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 #include "game/R534FB0.hpp"   // R534FB0
 #include "game/Master627428.hpp"   // Master627428
 
@@ -1170,21 +1170,21 @@ bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, i
     if (!target)
         return false;
     field_164 = field_164 + 1;
-    Master627428* m = (Master627428*)master_08;
-    short w = m->f144;
+    TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
+    short w = m->projectile_144;
     if (w >= 0) {
         float c = cos(angle_B8);
         float s = sin(angle_B8);
-        float x = (-s) * m->f14c + c * m->f150 + world_x_38;
-        float y = s * m->f150 + c * m->f14c + world_y_3c;
-        float z = m->f154 + world_z_40;
-        float b = m->f38;
-        float a = m->f34;
+        float x = (-s) * m->weapon_offset_x_14c + c * m->weapon_offset_y_150 + world_x_38;
+        float y = s * m->weapon_offset_y_150 + c * m->weapon_offset_x_14c + world_y_3c;
+        float z = m->weapon_offset_z_154 + world_z_40;
+        float b = m->radius_y_38;
+        float a = m->radius_x_34;
         float sq = a * a + b * b;
         float r = sqrt(sq);
-        float d = r + m->field_134 + g_61e690;
+        float d = r + m->max_range_134 + g_61e690;
         Owner531120* o = owner_0C;
-        Master627428* t = o->types_74[w];
+        TRIBE_Master_Building_Object* t = o->types_74[w];
         if (!t)
             return false;
         void* ob = ((VtMFB0*)t)->V_1C(o, x, y, z);
@@ -1194,7 +1194,7 @@ bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, i
         if (master_08->id_10 != 0x49
             && master_08->id_10 != 0x22f)
             this->Notify_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
-        if (((Master627428*)master_08)->field_134 > g_61c598) {
+        if (((TRIBE_Master_Building_Object*)master_08)->max_range_134 > g_61c598) {
             if (target->owner_0C->F_48F970() == 1) {
                 short maxhp = target->master_08->hit_points_2a;
                 target->Notify_407BF0(id_04, target->id_04, 0x20f, id_04,
