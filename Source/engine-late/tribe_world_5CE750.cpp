@@ -11,32 +11,10 @@
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
 #include "engine-late/TWorldEntry.hpp"   // TWorldEntry / TTribeEntry
 
-class T5C8FF0Obj29C {                                                                               // 0x591BC0
-public:
-    T5C8FF0Obj29C(int fd, int a2);
-    T5C8FF0Obj29C(T5C8FF0Obj29C* src, T5C8FF0Obj29C* a2);   // 0x591C10 copy
-    ~T5C8FF0Obj29C();             // 0x592960
-    void Save_593590(int fd);
-    int Setup_593D50(int player); // 0x593D50
-    void Clear_5945E0();
-    void Layout_594060();
-    char pad_00[0x24];
-    int player_24;                // +0x24
-    char pad_28[4];
-};
+#include "engine-late/T5C8FF0Obj29C.hpp"   // T5C8FF0Obj29C
 
-class T40E8D0 {
-public:
-    T40E8D0(int a1, int a2, int a3, int a4);
-    virtual ~T40E8D0();
-    void M_40E2B0();
-    char pad_04[0xf70];
-};
-class T55A110 {
-public:
-    T55A110(TRIBE_World* w, T40E8D0* s);
-    ~T55A110();                   // 0x55A440
-};
+#include "engine-late/T40E8D0.hpp"   // T40E8D0
+#include "engine-late/T55A110.hpp"   // T55A110
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
@@ -74,16 +52,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // only class 0xF objects at hit points <= 1 (and class 0x1B under type
 // classes 0x27 / 0x34) go.
 #include "sim/C_vt62C1E0.hpp"
-struct T5C9E10Map {
-    char pad_00[8];
-    int width;                  // +0x08
-    int height;                 // +0x0C
-    char pad_10[0x8c - 0x10];
-    T5C9E10Terrain terrains_8c[32]; // +0x8C
-    char pad_348c[0x8e8c - 0x348c];
-    T5C9E10Tile** rows;         // +0x8E8C
-    void RemoveAt_482670(T5C9E10Tile* t, int i);
-};
+#include "engine-late/T5C9E10Map.hpp"   // T5C9E10Map
 
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
@@ -119,48 +88,8 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "sim/T5BB.hpp"
 #include "engine-late/rge_game_world_shared.hpp"   // T5CA7E0Unit, T5CA7E0Item
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
-class T5CA7E0List {
-public:
-    char pad_00[4];
-    T5CA7E0Item** items_4;        // +0x04
-    int count_8;                  // +0x08
-    T5CA7E0Unit* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
-};
-class T5CA7E0Player {             // local view kept: players_4c entries with the slots this body calls
-public:
-#define V5CA(n) virtual void V5CA_##n();
-    V5CA(00) V5CA(01) V5CA(02) V5CA(03) V5CA(04) V5CA(05) V5CA(06)
-    virtual int IsAlly_1C(int player);                          // +0x1C
-    V5CA(08) V5CA(09) V5CA(0a) V5CA(0b) V5CA(0c) V5CA(0d) V5CA(0e) V5CA(0f)
-    V5CA(10) V5CA(11) V5CA(12) V5CA(13) V5CA(14) V5CA(15) V5CA(16) V5CA(17)
-    V5CA(18) V5CA(19) V5CA(1a) V5CA(1b) V5CA(1c)
-    virtual void SetAttr_74(short id, float v);                 // +0x74
-    virtual void Notify_78(short id, float amount, int flag);   // +0x78
-    V5CA(1f) V5CA(20) V5CA(21) V5CA(22) V5CA(23) V5CA(24) V5CA(25) V5CA(26) V5CA(27) V5CA(28)
-    virtual void Reveal_A4(int type, float x, float y, float z, int a5);   // +0xA4
-#undef V5CA
-    char pad_04[0x74 - 4];
-    int* masters_74;              // +0x74
-    T5CA7E0List* list_78;         // +0x78
-    char pad_7c[0x84 - 0x7c];
-    RGE_Victory_Conditions* score_84;   // +0x84
-    char pad_88[0xa2 - 0x88];
-    unsigned char type_a2;        // +0xA2 (1 = human)
-    char pad_a3[0xa8 - 0xa3];
-    float* attr_a8;               // +0xA8
-    char pad_ac[0x155 - 0xac];
-    unsigned char civ_155;        // +0x155
-    char pad_156[0x15c - 0x156];
-    short w_15c;                  // +0x15C
-    char pad_15e[0x1674 - 0x15e];
-    class S539870* sites_1674;    // +0x1674 (0x5CD6B0)
-    char pad_1678[0x16c0 - 0x1678];
-    class C_cluster_5942E0* obj_16c0; // +0x16C0 (0x5CD6B0)
-    void SetStance_5A47A0(short p, char v);
-    void Age_59FB00(int a);
-    void Res_59FCF0();
-    int Get_48F970();
-};
+#include "engine-late/T5CA7E0List.hpp"   // T5CA7E0List
+#include "engine-late/T5CA7E0Player.hpp"   // T5CA7E0Player
 #include "types/game/C_cluster_43D450.h"   // folded: T5CA7E0Sim
 #include "types/ui/C_cluster_4873F0.h"
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
@@ -179,29 +108,8 @@ void __cdecl sub_556D50(int a, int b, int c);
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 #include "sim/C_vt627428.hpp"   // folded: T5CD1C0Unit
-struct T5CD1C0List {
-    char pad_00[4];
-    TRIBE_Building_Object** items_4;        // +0x04
-    int count_8;                  // +0x08
-    TRIBE_Building_Object* Find_49A920(int type, float x, float y, int a4, int a5, int a6);
-};
-class T5CD1C0Player {
-public:
-#define V5CD(n) virtual void V5CD_##n();
-    V5CD(00) V5CD(01) V5CD(02) V5CD(03) V5CD(04) V5CD(05) V5CD(06)
-    virtual int IsAlly_1C(int player);                          // +0x1C
-    V5CD(08) V5CD(09) V5CD(0a) V5CD(0b) V5CD(0c) V5CD(0d) V5CD(0e) V5CD(0f)
-    V5CD(10) V5CD(11) V5CD(12) V5CD(13) V5CD(14) V5CD(15) V5CD(16) V5CD(17)
-    V5CD(18) V5CD(19) V5CD(1a) V5CD(1b) V5CD(1c) V5CD(1d)
-    virtual void Notify_78(short id, float amount, int flag);   // +0x78
-    V5CD(1f) V5CD(20) V5CD(21) V5CD(22) V5CD(23) V5CD(24) V5CD(25) V5CD(26) V5CD(27) V5CD(28)
-    virtual TRIBE_Building_Object* Make_A4(int type, float x, float y, float z, int a5);   // +0xA4
-#undef V5CD
-    char pad_04[0x78 - 4];
-    T5CD1C0List* list_78;         // +0x78
-    void Defeat_4ACBC0();
-    void SetTwo_4ACBA0();
-};
+#include "engine-late/T5CD1C0List.hpp"   // T5CD1C0List
+#include "engine-late/T5CD1C0Player.hpp"   // T5CD1C0Player
 #include "types/game/C_cluster_43D450.h"
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 

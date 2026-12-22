@@ -16,128 +16,26 @@ struct tagPOINT_ { long x, y; };
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
-struct T5DF7Draw { char pad_00[0x3d]; unsigned char b3d; };
-struct E5DF_Area {
-    T5DF7Draw* draw_0;            // +0x00
-    void* hwnd_4;                 // +0x04
-    void Fill_460180(TRect* r, int color);
-};
+#include "engine-late/T5DF7Draw.hpp"   // T5DF7Draw
+#include "engine-late/E5DF_Area.hpp"   // E5DF_Area
 #include "ui/C_vt621F6C.hpp"     // +0x8B0 child panel (slot 8 redraw)
 #include "ui/C_vt6213C0.hpp"   // folded: E5E2Map
-struct E5E2Type {
-    char pad_00[0x72];
-    short id_72;                  // +0x72
-};
+#include "engine-late/E5E2Type.hpp"   // E5E2Type
 struct E5E1Tasks;
-struct E5E2Kind {
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
-    short w10;                    // +0x10 (0x5E1470: 0x59E910 key)
-    char pad_12[0x16 - 0x12];
-    short id_16;                  // +0x16 (0x5E1F30: 0xF)
-    char pad_18[0x30 - 0x18];
-    unsigned char b30;            // +0x30 (0x5E1470)
-    char pad_31[0x95 - 0x31];
-    unsigned char b95;            // +0x95 (0x5DFF50)
-    char pad_96[0xf8 - 0x96];
-    E5E1Tasks* tasks_f8;          // +0xF8 (0x5E1F30)
-    char pad_fc[0x10c - 0xfc];
-    unsigned char b10c;           // +0x10C (0x5E1F30)
-    char pad_10d[0x134 - 0x10d];
-    float f134;                   // +0x134 (0x5E1470: max range)
-    char pad_138[0x158 - 0x138];
-    float f158;                   // +0x158 (0x5E1470: min range)
-    char pad_15c[0x200 - 0x15c];
-    unsigned char b200;           // +0x200 (0x5E1470)
-    int Name_40A430();            // 0x40A430
-    int Value_47ADA0();           // 0x47ADA0
-};
+#include "engine-late/E5E2Kind.hpp"   // E5E2Kind
 class E5E2Player;
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 // 0x526430
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
 #include "crt/win32_imports.hpp"
-// 0x41ABD0
-struct E5E2Obj {
-    char pad_00[4];
-    int id_4;                     // +0x04
-    E5E2Kind* kind_8;             // +0x08
-    E5E2Player* owner_c;          // +0x0C
-    RGE_Sprite* attr_10;          // +0x10
-    char pad_14[4];
-    RGE_Active_Sprite_List* attr_18;          // +0x18
-    char pad_1c[0x28 - 0x1c];
-    E5E2Type* type_28;            // +0x28
-    char pad_2c[0x36 - 0x2c];
-    unsigned char b36;            // +0x36
-    char pad_37;
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    unsigned char flags_40;       // +0x40
-    char pad_41[0x48 - 0x41];
-    unsigned char b48;            // +0x48
-    char pad_49[0x9c - 0x49];
-    short w9c;                    // +0x9C
-    char pad_9e[0x1c4 - 0x9e];
-    E5E2Obj* ref_1c4;             // +0x1C4
-    E5E2Obj* sub_1c8[4];          // +0x1C8
-};
+#include "engine-late/E5E2Obj.hpp"   // E5E2Obj
 #include "engine-late/C_vt62D238.hpp"   // folded: E5E2Table, T5E10World
-class E5E2Player {
-public:
-#define E5E2V(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); \
-    virtual void v##n##d(); virtual void v##n##e(); virtual void v##n##f();
-    E5E2V(0) E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6)
-#undef E5E2V
-    virtual char Mouse_a8(short* a, short* b, int c, int d, int e, int f, int g, int h); // +0xA8
-    virtual void v43();
-    virtual void v44();
-    virtual unsigned char Cmd_b4(E5E2Obj* o, float x, float y);  // +0xB4
-    virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
-    virtual unsigned char Cmd_bc(E5E2Obj* o, float x, float y);  // +0xBC
-    virtual void v48(); virtual void v49();
-    virtual char Place_c8(int pl, float x, float y, int a4);     // +0xC8
-    virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
-    virtual void Goto_dc(float x, float y, float z);             // +0xDC
-    char pad_04[0x70 - 4];
-    int nkinds_70;                // +0x70 (0x5E1F30)
-    E5E2Kind** kinds_74;          // +0x74
-    char pad_78[0x88 - 0x78];
-    class VisGrid* map_88;     // +0x88
-    char pad_8c[0x9c - 0x8c];
-    int id_9c;                    // +0x9C (0x5E1470)
-    char pad_a0[0x168 - 0xa0];
-    float x_168;                  // +0x168 view centre
-    float y_16c;                  // +0x16C
-    char pad_170[0x1a4 - 0x170];
-    E5E2Obj* sel_1a4;                  // +0x1A4 selection
-    E5E2Obj* sels_1a8[(0x24c - 0x1a8) / 4];   // +0x1A8 (0x5E1470)
-    int nsel_24c;                 // +0x24C
-    void Scroll_4ACA30(float x, float y, int a3);
-    void Unsel_4AD800();
-    void Sel_4AD5A0(E5E2Obj* o, int a);
-    void Add_4AD680(E5E2Obj* o, int a);
-    void Toggle_4AD860(E5E2Obj* o);
-    unsigned char Level_4ADD10();
-    void List_59E910(void** buf, short* n, short key);   // 0x59E910
-    unsigned char Cmd_59F400(E5E2Obj* o);              // 0x59F400
-};
+#include "engine-late/E5E2Player.hpp"   // E5E2Player
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 // 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
 #include "sim/C_vt627428.hpp"   // folded: E5E0Obj
-// The view's +0x40 owner panel (slot +0xC4 notify).
-class E5DFOwner40 {
-public:
-#define E5E2V(n) virtual void o##n##a(); virtual void o##n##b(); virtual void o##n##c(); \
-    virtual void o##n##d();
-    E5E2V(0) E5E2V(1) E5E2V(2) E5E2V(3) E5E2V(4) E5E2V(5) E5E2V(6) E5E2V(7) E5E2V(8)
-    E5E2V(9) E5E2V(10) E5E2V(11)
-#undef E5E2V
-    virtual void oc0();
-    virtual void Notify_c4(void* from, int code, E5E2Obj* o, int a4);  // +0xC4
-};
+#include "engine-late/E5DFOwner40.hpp"   // E5DFOwner40
 
 // The dead `(elapsed = 0, 1)` in the scrolling-flag test keeps `elapsed = now -
 // last` (loads +0x8B4, then +0x8B8) ahead of the branch as in the original;
@@ -250,13 +148,7 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
 struct T5DF7Kind { char pad_00[0x10]; short w10; char pad_12[4]; short w16; };
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
-class T5DF7Ctl {
-public:
-    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
-    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
-    virtual void c8(); virtual void c9();
-    virtual void Prep_28(float* x, float* y, void* table, int flag);  // +0x28
-};
+#include "engine-late/T5DF7Ctl.hpp"   // T5DF7Ctl
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
@@ -316,69 +208,10 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // (+0x1C4 of a 0x50-class one) and returns 9.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5E10Type
-class T5E10Attr18 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void Set_1c(void* a, short v);                       // +0x1C
-    unsigned char Min_41ABD0();
-};
-class T5E10Unit {
-public:
-#define T5E10V(n) virtual void u##n##a(); virtual void u##n##b(); virtual void u##n##c(); \
-    virtual void u##n##d();
-    T5E10V(0) T5E10V(1) T5E10V(2)
-    virtual void u3a(); virtual void u3b();
-    virtual float Move_38(float x, float y, float a3);              // +0x38
-    virtual void u3d();
-    T5E10V(4) T5E10V(5) T5E10V(6) T5E10V(7) T5E10V(8) T5E10V(9) T5E10V(10) T5E10V(11)
-    T5E10V(12) T5E10V(13)
-#undef T5E10V
-    virtual void Target_e0(T5E10Unit* t, int a2);                 // +0xE0
-    char pad_04[4];
-    E5E2Kind* kind_8;             // +0x08
-    char pad_0c[4];
-    RGE_Sprite* attr_10;          // +0x10
-    char pad_14[4];
-    T5E10Attr18* attr_18;         // +0x18
-    char pad_1c[0x38 - 0x1c];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x1c4 - 0x40];
-    T5E10Unit* ref_1c4;           // +0x1C4
-    char pad_1c8[0x21c - 0x1c8];
-    unsigned char b21c;           // +0x21C
-    void SetFacing_52C200(char v);
-};
-class T5E10Ctl {
-public:
-    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
-    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
-    virtual void c8(); 
-    virtual unsigned char Cmd_24(void* player, float x, float y, int* id, char sel, char b6c,
-                                 int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
-    virtual void Prep_28(float* x, float* y, void* table, int flag);                  // +0x28
-    char pad_04[0x18 - 4];
-    RGE_Master_Static_Object* type_18;           // +0x18
-    char pad_1c[0x6c - 0x1c];
-    char b6c;                     // +0x6C
-};
-class T5E10Game {
-public:
-#define T5E10V(n) virtual void g##n##a(); virtual void g##n##b(); virtual void g##n##c(); \
-    virtual void g##n##d();
-    T5E10V(0) T5E10V(1) T5E10V(2) T5E10V(3) T5E10V(4) T5E10V(5) T5E10V(6) T5E10V(7) T5E10V(8)
-    T5E10V(9)
-    virtual void g10x();
-    virtual T5E10Unit* Make_a4(int pl, float x, float y, int a4, int a5);        // +0xA4
-    virtual void g10b(); virtual void g10c(); virtual void g10d();
-    T5E10V(11)
-    virtual void g12x();
-    virtual char Place_c8(int pl, float x, float y, int a4);                      // +0xC8
-#undef T5E10V
-    char pad_04[0x74 - 4];
-    T5E10Ctl** ctls_74;           // +0x74
-};
+#include "engine-late/T5E10Attr18.hpp"   // T5E10Attr18
+#include "engine-late/T5E10Unit.hpp"   // T5E10Unit
+#include "engine-late/T5E10Ctl.hpp"   // T5E10Ctl
+#include "engine-late/T5E10Game.hpp"   // T5E10Game
 // Inline world getter: loads the id into edx ahead of the world (orig order).
 static inline RGE_Game_World* W_5E1070() { return g_game_6645c4->world_41C; }
 static inline unsigned char Level_5E1070(T5E10Unit* u)
@@ -392,40 +225,7 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
 #define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
 #endif
 
-// 0x5E1470 — order at (x, y) (base of the main view thunk 0x5C7E30): with
-// 0x6542C0 and a selection, the object under the point (slot +0x130, or the
-// last clicked one 0x65E578 within 20 px / 300 ms) gets the order: through
-// the selection's range checks (min +0x158 -> message 0xBFB, a ranged unit's
-// target past +0x134 with zero slot +0x118 -> the 0x59E910 / 0x5C56B0 path,
-// else 0xBFC), then 0x59F400 (slot +0x130 confirm) or player slot +0xBC, and
-// the object (or its +0x1C4 owner) flashes. Without an object and `a3`: the
-// all-0x95==3 selection path, else a move order (+0xB4, marker 0xB91).
-// WIP (1520 vs 1498 B, flow and frame match): (1) the original keeps x/y in
-// ebx/edi from the first slot +0x130 call through the 0x65E578 retry (and
-// reloads them for the move pick); ours reads the arg slots (px/py copies are
-// propagated away); (2) block layout: the original puts the 0xBFB block before
-// the 0xBFC block, which owns the shared slot +0x44 call; ours the reverse
-// (tried goto labels in both orders, if/else, break; the kept copy follows
-// the layout). Then a few branch offsets.
-// W9 (153): ralog: x/y are param ranges with prio -96 (live across the whole
-// selection loop), so they never get registers; the orig's ebx/edi pieces only
-// cover Find_130..retry and the !o tail (reload at 0x5E189F). Not attempted further.
-class E5E1Unit {
-public:
-#define E5E1V(n) virtual void z##n##a(); virtual void z##n##b(); virtual void z##n##c(); \
-    virtual void z##n##d();
-    E5E1V(0) E5E1V(1) E5E1V(2) E5E1V(3) E5E1V(4) E5E1V(5) E5E1V(6) E5E1V(7) E5E1V(8)
-    E5E1V(9) E5E1V(10) E5E1V(11) E5E1V(12)
-    virtual void z13a();
-    virtual char Ok_d4();                                       // +0xD4
-    virtual void z13c(); virtual void z13d();
-    E5E1V(14) E5E1V(15) E5E1V(16)
-    virtual void z17a(); virtual void z17b();
-    virtual float Range_118();                                  // +0x118
-#undef E5E1V
-    int M_52BDA0();                                             // 0x52BDA0
-    float Dist_52B460(E5E2Obj* t);                              // 0x52B460
-};
+#include "engine-late/E5E1Unit.hpp"   // E5E1Unit
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
 extern int g_65e578;              // last clicked object id
@@ -434,13 +234,8 @@ extern int g_772244;              // last click y
 extern unsigned long g_77223c;    // last click time
 #endif
 
-struct E5E1Task { char pad_00[6]; short act_6; };
-struct E5E1Tasks {
-    virtual void v00();
-    virtual E5E1Task* Find_04(E5E2Obj* actor, E5E2Kind* kind, E5E2Obj* target, int a4, int a5,
-                              int a6, short act, int a8);                // +0x04
-    virtual int Ok_08(E5E1Task* t);                                     // +0x08
-};
+#include "engine-late/E5E1Task.hpp"   // E5E1Task
+#include "engine-late/E5E1Tasks.hpp"   // E5E1Tasks
 
 // 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
 // unless the pick hit the 0x32 class; a successful command drops marker

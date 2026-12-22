@@ -115,57 +115,12 @@ extern int g_6539ac;
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5B5D00Player;
 #include "sim/C_vt627094.hpp"   // folded: T5B5D00Obj
-class T5B5D00List {
-public:
-    char pad_00[4];
-    RGE_Static_Object** items_4;         // +0x04
-    int count_8;                  // +0x08
-};
-class T5B5D00Player {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14();
-    virtual int M_18(int player); // +0x18
-    virtual void v1c();
-    V4_5B5D00(h) V4_5B5D00(i) V4_5B5D00(j) V4_5B5D00(k) V4_5B5D00(l) V4_5B5D00(m) V4_5B5D00(n)
-    V4_5B5D00(o) virtual void va0();
-    virtual void M_A4(int kind, float x, float y, float z, int a5);   // +0xA4
-    virtual void va8(); virtual void vac();
-    V4_5B5D00(q) V4_5B5D00(r) V4_5B5D00(s) V4_5B5D00(t) V4_5B5D00(u) V4_5B5D00(v)
-    virtual void v110(); virtual void v114(); virtual void v118();
-    virtual void Notify_11C(int a, int b, int msg, int c, int d, int e);  // +0x11C
-    char pad_04[0x78 - 4];
-    T5B5D00List* list_78;         // +0x78
-    T5B5D00List* list_7c;         // +0x7C
-    char pad_80[0x98 - 0x80];
-    char* name_98;                // +0x98
-    int id_9c;                    // +0x9C
-    char pad_a0[0xa2 - 0xa0];
-    unsigned char state_a2;       // +0xA2
-    char pad_a3[0x154 - 0xa3];
-    unsigned char b154;           // +0x154
-    char M_4AD440(int id);
-};
+#include "app/T5B5D00List.hpp"   // T5B5D00List
+#include "app/T5B5D00Player.hpp"   // T5B5D00Player
 #undef V4_5B5D00
-class T5B5D00Scr {
-public:
-    char pad_00[0x1068];
-    T5B5D00Map* map_1068;         // +0x1068
-    void Sound_4DCB10(char* text, int a2);
-    void TrackSelected_4DF6B0();
-    void SetStatusText_4DF960(int a, char* text, unsigned char c, unsigned char d);
-    void FillScores_4E0110();
-    void RefreshResource_4E1850(int res);
-    void Set_4E8290(int a, unsigned char b);
-};
-class T5B5D00Set { public: int field_0; int count_4; };
-class T5B5D00Comm {
-public:
-    char pad_00[0x1610];
-    T5B5D00Set* field_1610;       // +0x1610
-    int GetMe_42D470();
-    char* PlayerName_42DB70(int player);
-};
+#include "app/T5B5D00Scr.hpp"   // T5B5D00Scr
+#include "app/T5B5D00Set.hpp"   // T5B5D00Set
+#include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
@@ -338,11 +293,7 @@ extern int g_75ff44, g_65d3e4, g_664538;
 // vt62_trap, and the 32-bit +0x8C table would truncate host pointers.
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
-class T5B1EB0Sound {
-public:
-    char pad_00[0x20];             // 0x20 entry, initialized by 0x520720
-    T5B1EB0Sound(int a1, const char* a2, int a3);
-};
+#include "app/T5B1EB0Sound.hpp"   // T5B1EB0Sound
 
 #define SND_5B1EB0(slot, name, id) \
     { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
@@ -368,7 +319,7 @@ extern T5B4B10Obj* g_75ff3c;
 extern int g_75ff40;
 extern int g_75ff44;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1); };   // [this+0x68]
+#include "app/T5B4590View.hpp"   // T5B4590View
 #define PANELS_5B4590 (&g_panel_system_66ea48)
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 
@@ -390,7 +341,7 @@ class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1);
 // Guest-only (Win32 IAT, guest globals/screens): the native build keeps the
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 #ifndef MATCHED_NATIVE
-class T5B4B10Obj { public: virtual ~T5B4B10Obj(); };                     // *0x75FF3C
+#include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
 #define PANELS_5B4B10 (&g_panel_system_66ea48)
 
 #undef PANELS_5B4B10
@@ -504,26 +455,8 @@ typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* 
 // for a single-player scenario with a name, new the 0x58EA60 record.
 #ifndef MATCHED_NATIVE
 extern unsigned char g_66bda4;
-class T5B9430Scen { public: char* M_4CE690(); };
-class T5B9430World {
-public:
-    virtual void w00(); virtual void w04(); virtual void w08(); virtual void w0C();
-    virtual void w10(); virtual void w14(); virtual void w18(); virtual void w1C();
-    virtual void w20(); virtual void w24(); virtual void w28(); virtual void w2C();
-    virtual void w30(); virtual void w34(); virtual void w38(); virtual void w3C();
-    virtual void w40(); virtual void w44(); virtual void w48(); virtual void w4C();
-    virtual void w50(); virtual void w54(); virtual void w58(); virtual void w5C();
-    virtual void w60(); virtual void w64(); virtual void w68(); virtual void w6C();
-    virtual void w70(); virtual void w74(); virtual void w78(); virtual void w7C();
-    virtual void w80(); virtual void w84(); virtual void w88(); virtual void w8C();
-    virtual void w90(); virtual void w94(); virtual void w98(); virtual void w9C();
-    virtual void wA0(); virtual void wA4(); virtual void wA8(); virtual void wAC();
-    virtual void wB0(); virtual void wB4(); virtual void wB8(); virtual void wBC();
-    virtual void wC0(); virtual void wC4(); virtual void wC8();
-    virtual void Fail_CC();                                      // +0xCC
-    char pad_04[0x68];
-    T5B9430Scen* field_6c;
-};
+#include "app/T5B9430Scen.hpp"   // T5B9430Scen
+#include "app/T5B9430World.hpp"   // T5B9430World
 #define GAME_5B9430 ((T5B9430Game*)screen_game_149c)
 #define WORLD_5B9430 ((T5B9430World*)world_41C)
 #undef GAME_5B9430
@@ -577,25 +510,8 @@ struct T5BA220Pack;
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-class T5BB930Lobby {
-public:
-    char pad_00[0x17c];
-    int field_17c;
-    int Presets_434530(T5BB930Settings* out);
-};
-class T5BB930Comm {
-public:
-    char pad_00[0x15f0];
-    T5BB930Lobby* field_15f0;
-    char pad_15f4[0x160c - 0x15f4];
-    int field_160c;
-    void M_4328E0(int a1);
-    void SetMyName_42E2F0(char* name);
-    void M_4320E0(int a1);
-    void M_432110(char* name);
-    int M_42D490();
-    void UpdateAllPlayers_42F0E0();
-};
+#include "app/T5BB930Lobby.hpp"   // T5BB930Lobby
+#include "app/T5BB930Comm.hpp"   // T5BB930Comm
 #define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
@@ -981,12 +897,7 @@ public:
     void PlayNamed_498F80(char* a, int b, int c);
     ~T41ED90Gate();               // 0x4988D0
 };
-struct T41ED90Fields {
-    char pad_00[0x94];
-    int f94, f98, f9c, fa0;       // +0x94..+0xA0
-    char name_a4[0x1a8 - 0xa4];   // +0xA4
-    int f1a8, f1ac;               // +0x1A8, +0x1AC
-};
+#include "app/T41ED90Fields.hpp"   // T41ED90Fields
 class TReg41EE80 { public: void WriteInt_4BDF50(int a, const char* s, int v); };
 #define F41ED90 ((T41ED90Fields*)this)
 
@@ -1260,109 +1171,18 @@ extern void __cdecl Hook_422980Init(void* p, int a1);
 
 #ifndef MATCHED_NATIVE
 #include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
-struct CfgApp {
-    char pad0[0x410]; int f410;
-    char pad1[0x878 - 0x414]; char opt_878; char pad1b[3]; int f87c;
-    char pad2[0x88c - 0x880]; int f88c;
-    char pad3[0x8a8 - 0x890]; int f8a8;
-    char pad4[0x8cc - 0x8ac]; int f8cc; int f8d0; int f8d4;
-    char pad5[0x8e0 - 0x8d8]; short w8e0;
-    char pad6[0x8f4 - 0x8e2]; int f8f4; short w8f8; short w8fa; int f8fc;
-    Rect16_425750 r900;
-    char pad7[0xd44 - 0x910]; char path_d44[0xf4e - 0xd44];
-    char name_f4e[0x105]; char name_1053[0x105]; char name_1158[0x20a];
-    char name_1362[4];
-};
-class T425750 {                     // 0x47C4 main-menu screen
-public:
-    char pad[0x47c4];
-    T425750(int hwnd, char opt, int obj, Rect16_425750 r);   // 0x425750
-    void M_408650(int unused);
-    void M_425650(int a1);
-    void M_425680(int a1);
-    void M_4256A0(int a1);
-    void M_42FD00(int a1);
-};
+#include "app/CfgApp.hpp"   // CfgApp
+#include "app/T425750.hpp"   // T425750
 class T438ED0 { public: char pad[0xe5c]; T438ED0(T425750* s); };
-class T5E4610 { public: void SetGame_5E4610(T425750* s); };
-class T5200F0 {                     // 0x7B0 game/options screen
-public:
-    char pad[0xc]; int fc; char pad2[0x7b0 - 0x10];
-    T5200F0(int hwnd, char* name);  // 0x5200F0
-    ~T5200F0();                     // 0x520120
-    int M_520400();
-    void M_520410(int v, int b);
-};
+#include "app/T5E4610.hpp"   // T5E4610
+#include "app/T5200F0.hpp"   // T5200F0
 class T462B50 { public: char pad[0x274]; T462B50(); };
-class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
-class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
+#include "app/T4647C0.hpp"   // T4647C0
+#include "app/T4CFAC0.hpp"   // T4CFAC0
 struct MemStatApp { unsigned long dwLength, dwMemoryLoad, dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual; };
 extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, returns in ST0
 extern "C" void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
-class AppView {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a1);
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual int v30(); virtual int v31();
-    virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35();
-    virtual void v36(); virtual void v37(); virtual int v38(); virtual int v39();
-    virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43();
-    virtual int v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62();
-    virtual int v63(int a1, int a2, int a3, int a4);
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
-    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
-    virtual void v84(); virtual int v85(); virtual void v86();
-    char pad04[0x1c - 4];
-    T4647C0* f1c;                   // +0x1C
-    T4CFAC0* f20;                   // +0x20
-    CfgApp* cfg_24;                 // +0x24
-    void* hwnd_28;                  // +0x28
-    int f2c;                        // +0x2C
-    char pad30[0x54 - 0x30];
-    int f54;                        // +0x54 SPI mouse 0x10
-    int f58;                        // +0x58 SPI 0x53
-    char pad5c[0x60 - 0x5c];
-    int field_60;                   // +0x60 bring-up error code
-    int f64;                        // +0x64 timer id
-    char pad68[0x80 - 0x68];
-    T5200F0* f80;                   // +0x80
-    char pad84[0x90 - 0x84];
-    TSound_Driver* f90;          // +0x90 sound manager
-    char pad94[0x1b0 - 0x94];
-    T425750* screen_1b0;            // +0x1B0
-    int f1b4, f1b8, f1bc, f1c0, f1c4;
-    char pad1c8[0x1d4 - 0x1c8];
-    TRegistry* reg_1d4;               // +0x1D4
-    char pad1d8[0x315 - 0x1d8];
-    char dll_315[0x41c - 0x315];    // +0x315
-    T5E4610* f41c;                  // +0x41C
-    char pad420[0x9cc - 0x420];
-    float f9cc;                     // +0x9CC
-    char pad9d0[0x9e0 - 0x9d0];
-    int f9e0;                       // +0x9E0
-    char pad9e4[0xb48 - 0x9e4];
-    int fb48;                       // +0xB48
-    char padb4c[0xb50 - 0xb4c];
-    char preset_b50[5][0x104];      // +0xB50
-    int f1064[5];                   // +0x1064
-    char blk_1078[0x108c - 0x1078]; // +0x1078
-    float f108c;                    // +0x108C
-    int f1090;                      // +0x1090
-    // 0x409A10 is a RGE_Action_Bird method reached on this object.
-    int M_409A10();
-};
+#include "app/AppView.hpp"   // AppView
 #define APPV ((AppView*)this)
 // ---------------------------------------------------------------------------
 #endif

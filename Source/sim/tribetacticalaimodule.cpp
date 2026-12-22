@@ -604,17 +604,7 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 
 #ifndef MATCHED_NATIVE
 #include "sim/tribetacticalaimodule_tribetacticalaimodule_5795F0_shared.hpp"   // T577890Type, T577D20Obj
-class T577890Slot {
-public:
-#define S577890(n) virtual void s##n();
-#define S577890x8(n) S577890(n##0) S577890(n##1) S577890(n##2) S577890(n##3) S577890(n##4) \
-    S577890(n##5) S577890(n##6) S577890(n##7)
-    S577890x8(0) S577890x8(1) S577890x8(2) S577890x8(3) S577890x8(4) S577890x8(5) S577890x8(6)
-    S577890(70) S577890(71) S577890(72) S577890(73) S577890(74) S577890(75) S577890(76)
-#undef S577890x8
-#undef S577890
-    virtual char Stance_FC(int owner);                                              // +0xFC
-};
+#include "sim/T577890Slot.hpp"   // T577890Slot
 // The diplomacy test as an inline call (direct: eax/ecx rotation for player/info differs).
 static inline int Ally577890(C_vt629C5C_Owner* p, RGE_Action_Object* o)
 {
@@ -736,21 +726,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 // and the list AddUnique/Grow stop inlining); case 0x88 written before 0x201 in
 // source (body order puts it after) fixes its register rotation.
 #ifndef MATCHED_NATIVE
-// local view kept: unit-AI (+0x6C) vtable slots +0x4C/+0xC0 are not modelled in a header.
-class T579AF0Act {
-public:
-#define S579AF0(n) virtual void s##n();
-    S579AF0(00) S579AF0(01) S579AF0(02) S579AF0(03) S579AF0(04) S579AF0(05) S579AF0(06)
-    S579AF0(07) S579AF0(08) S579AF0(09) S579AF0(0a) S579AF0(0b) S579AF0(0c) S579AF0(0d)
-    S579AF0(0e) S579AF0(0f) S579AF0(10) S579AF0(11) S579AF0(12)
-    virtual int Can_4C(RGE_Action_Object* t);                                   // +0x4C
-    S579AF0(14) S579AF0(15) S579AF0(16) S579AF0(17) S579AF0(18) S579AF0(19) S579AF0(1a)
-    S579AF0(1b) S579AF0(1c) S579AF0(1d) S579AF0(1e) S579AF0(1f) S579AF0(20) S579AF0(21)
-    S579AF0(22) S579AF0(23) S579AF0(24) S579AF0(25) S579AF0(26) S579AF0(27) S579AF0(28)
-    S579AF0(29) S579AF0(2a) S579AF0(2b) S579AF0(2c) S579AF0(2d) S579AF0(2e) S579AF0(2f)
-#undef S579AF0
-    virtual int M_C0(int id, int a);                                     // +0xC0
-};
+#include "sim/T579AF0Act.hpp"   // T579AF0Act
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
 #define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
@@ -762,45 +738,10 @@ public:
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
 #undef S57BAC0_V4
 
-// 0x57C4D0 — place the next build-list node: take one (0x54FED0) if none is
-// given, find its spot (0x550C70), pick a builder (nearest when id = -1)
-// and, if it can path there (0x4A8010), mark the node started, make the
-// builder busy (+0xCC8) and hand the order to the retasker (vtable +0x158).
-class T57C4D0Retask {
-public:
-#define S57C4D0(n) virtual void s##n();
-    S57C4D0(00) S57C4D0(01) S57C4D0(02) S57C4D0(03) S57C4D0(04) S57C4D0(05) S57C4D0(06) S57C4D0(07)
-    S57C4D0(08) S57C4D0(09) S57C4D0(0a) S57C4D0(0b) S57C4D0(0c) S57C4D0(0d) S57C4D0(0e) S57C4D0(0f)
-    S57C4D0(10) S57C4D0(11) S57C4D0(12) S57C4D0(13) S57C4D0(14) S57C4D0(15) S57C4D0(16) S57C4D0(17)
-    S57C4D0(18) S57C4D0(19) S57C4D0(1a) S57C4D0(1b) S57C4D0(1c) S57C4D0(1d) S57C4D0(1e) S57C4D0(1f)
-    S57C4D0(20) S57C4D0(21) S57C4D0(22) S57C4D0(23) S57C4D0(24) S57C4D0(25) S57C4D0(26) S57C4D0(27)
-    S57C4D0(28) S57C4D0(29) S57C4D0(2a) S57C4D0(2b) S57C4D0(2c) S57C4D0(2d) S57C4D0(2e) S57C4D0(2f)
-    S57C4D0(30) S57C4D0(31) S57C4D0(32) S57C4D0(33) S57C4D0(34) S57C4D0(35) S57C4D0(36) S57C4D0(37)
-    S57C4D0(38) S57C4D0(39) S57C4D0(3a) S57C4D0(3b) S57C4D0(3c) S57C4D0(3d) S57C4D0(3e) S57C4D0(3f)
-    S57C4D0(40) S57C4D0(41) S57C4D0(42) S57C4D0(43) S57C4D0(44) S57C4D0(45) S57C4D0(46) S57C4D0(47)
-    S57C4D0(48) S57C4D0(49) S57C4D0(4a) S57C4D0(4b) S57C4D0(4c) S57C4D0(4d) S57C4D0(4e) S57C4D0(4f)
-    S57C4D0(50) S57C4D0(51) S57C4D0(52) S57C4D0(53) S57C4D0(54) S57C4D0(55)
-    virtual void Build_158(int id, int type, float x, float y, int node);   // +0x158
-    S57C4D0(57) S57C4D0(58) S57C4D0(59) S57C4D0(5a) S57C4D0(5b) S57C4D0(5c) S57C4D0(5d)
-    S57C4D0(5e) S57C4D0(5f) S57C4D0(60) S57C4D0(61)
-#undef S57C4D0
-    virtual void Assign_188(int id, int b, int c, float x, float y);       // +0x188
-};
+#include "sim/T57C4D0Retask.hpp"   // T57C4D0Retask
 
 #ifndef MATCHED_NATIVE
-// Local views for 0x57CCA0: the chosen resource object and the retasker's +0x188 slot.
-class T57CCA0Retask {
-public:
-#define S57CCA0(n) virtual void s##n();
-#define S57CCA0x8(n) S57CCA0(n##0) S57CCA0(n##1) S57CCA0(n##2) S57CCA0(n##3) S57CCA0(n##4) \
-    S57CCA0(n##5) S57CCA0(n##6) S57CCA0(n##7)
-    S57CCA0x8(0) S57CCA0x8(1) S57CCA0x8(2) S57CCA0x8(3) S57CCA0x8(4) S57CCA0x8(5)
-    S57CCA0x8(6) S57CCA0x8(7) S57CCA0x8(8) S57CCA0x8(9) S57CCA0x8(a) S57CCA0x8(b)
-    S57CCA0(c0) S57CCA0(c1)
-#undef S57CCA0x8
-#undef S57CCA0
-    virtual void Gather_188(int id, int target, int owner, float a, float b);          // +0x188
-};
+#include "sim/T57CCA0Retask.hpp"   // T57CCA0Retask
 #endif
 
 // 0x57DE40 — rebuild the group set: disband empty groups, make a 0x6D
@@ -935,12 +876,7 @@ extern int g_66dfcc;
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_66dfc0;
 
-class T4A83B0Finder {
-public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Action_Object* u, int a6, int a7,
-                              int a8, int a9, int a10, void* pts, int a12);
-    void CopyIds_4A9A00(void* out);
-};
+#include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
 extern T4A83B0Finder g_66FA50;
 
 extern int g_73e28c;
@@ -977,28 +913,7 @@ extern int g_73e294;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
-class T48EAE0Pts {                // point list (TPtList_4A6E60)
-public:
-    T48EAE0Pts(int id);           // 0x4A6E60
-    ~T48EAE0Pts();                // 0x4A6ED0
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    int cap_10;                   // +0x10
-    Vector3* data_14;             // +0x14
-    float length_18;              // +0x18
-    unsigned int time_1c;         // +0x1C
-    T48EAE0Flags flags_20;        // +0x20
-    char pad_24[0x2c - 0x24];
-    int f2c;                      // +0x2C
-    int f30;                      // +0x30
-    Vector3 GetAt_4A6EE0(int i);
-    int PushFront_4A6F50(const Vector3& p);
-    int Append_4A6FF0(const Vector3& p);
-    void SetIndex_4A7270(int a, int b);
-    void ComputeLength_4A70C0();
-    int M_4A7140(int a1, int a2);
-    int FindIndex_4A7240(int id);
-};
+#include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 extern unsigned int g_6219a8;
 extern unsigned int g_6219ac;
 #endif
@@ -1040,11 +955,7 @@ static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 #include "engine-late/T5E5CF0Map.hpp"
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
-class T48F990Finder {
-public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r, int target,
-                              float* len, int a9, int a10, T48EAE0Pts* path, char a12);
-};
+#include "app/T48F990Finder.hpp"   // T48F990Finder
 extern T48F990Finder g_66fa50;
 extern unsigned int g_6219b0;
 extern int g_64d4dc;

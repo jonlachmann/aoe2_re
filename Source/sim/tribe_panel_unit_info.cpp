@@ -4,7 +4,6 @@
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
-
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
 // this panel; formerly in sim/free_sim.cpp).
 // 0x523A40 / 0x523AD0 unit-info panel view (vtable 0x626E04, 0x970 bytes).
@@ -417,30 +416,9 @@ int TRIBE_Panel_Unit_Info::Lookup_524320()
 // 0x4A0460(a1, a2) (failure sets +0xDC), then select player a9 and load the
 // four panel shapes (each dropped again when it did not load).
 #include "ui/T51E7F0Entry.hpp"
-class C_tpnl_obj_Base {
-public:
-    C_tpnl_obj_Base();            // 0x4A0270
-    ~C_tpnl_obj_Base();
-    virtual void vslot_00();
-    int M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC setup failed
-    char pad_e0[0xf8 - 0xe0];
-};
+#include "sim/C_tpnl_obj_Base.hpp"   // C_tpnl_obj_Base
 
-// 0x5A77A0 — destructor: free the four panel shapes, then the panel-base
-// dtor (0x4A03B0).
-class C_tpnl_obj_5A77A0 : public C_tpnl_obj_Base {
-public:
-    ~C_tpnl_obj_5A77A0();
-    virtual void vslot_00();
-    char pad_f8[0x104 - 0xf8];
-    TShape* field_104;      // +0x104
-    TShape* field_108;      // +0x108
-    char pad_10c[0x118 - 0x10c];
-    TShape* field_118;      // +0x118
-    TShape* field_11c;      // +0x11C
-};
+#include "sim/C_tpnl_obj_5A77A0.hpp"   // C_tpnl_obj_5A77A0
 #ifndef MATCHED_NATIVE
 C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0();   // moved to Source/sim/tpnl_obj.cpp
 #endif
@@ -494,7 +472,7 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...);  
 // count*y/100) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
 #include "types/sim/T59C600Tech.h"
-class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
+#include "sim/T5A9780Wld.hpp"   // T5A9780Wld
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
 #endif

@@ -375,52 +375,11 @@ extern char g_vt_627428;
 
 #include "sim/C_vt627094.hpp"   // folded: B52AF50, T537510Call, T537590Call, Vt527A10Slots
 
-struct Res531120 {
-    float f[0x148 / 4];
-};
+#include "game/Res531120.hpp"   // Res531120
 #define VO531120(n) virtual void vo_##n();
-class Obs531120 {
-public:
-    void Add_436F10(void* unit);
-    void Remove_436FC0(void* unit);
-};
+#include "game/Obs531120.hpp"   // Obs531120
 class Master627428;
-class Owner531120 {
-public:
-    VO531120(00) VO531120(01) VO531120(02) VO531120(03) VO531120(04) VO531120(05) VO531120(06)
-    virtual int Vt_1c(int player);                                  // +0x1C
-    VO531120(08) VO531120(09) VO531120(0a) VO531120(0b) VO531120(0c) VO531120(0d) VO531120(0e) VO531120(0f)
-    VO531120(10) VO531120(11) VO531120(12) VO531120(13) VO531120(14) VO531120(15) VO531120(16) VO531120(17)
-    VO531120(18) VO531120(19) VO531120(1a) VO531120(1b) VO531120(1c) VO531120(1d)
-    virtual void Vt_78(short id, float v, int z);                   // +0x78
-    VO531120(1f) VO531120(20) VO531120(21) VO531120(22) VO531120(23) VO531120(24) VO531120(25) VO531120(26)
-    VO531120(27) VO531120(28)
-    virtual void* Vt_A4(int a1, float x, float y, float z, int a5); // +0xA4
-    VO531120(2a) VO531120(2b) VO531120(2c) VO531120(2d) VO531120(2e)
-    VO531120(2f) VO531120(30) VO531120(31) VO531120(32) VO531120(33) VO531120(34) VO531120(35) VO531120(36)
-    VO531120(37) VO531120(38) VO531120(39) VO531120(3a) VO531120(3b) VO531120(3c) VO531120(3d) VO531120(3e)
-    VO531120(3f) VO531120(40) VO531120(41) VO531120(42) VO531120(43)
-    virtual int Vt_110(void* unit, int a, int b);                   // +0x110
-    virtual void Vt_114(void* unit, int a, int b, int c);           // +0x114
-    int F_48F970();
-    float Sum_5A5AD0(int id);
-    void SelectRemove_4AD860(TRIBE_Building_Object* u);
-    char pad_04[0x70 - 0x04];
-    int f70;                   // +0x70
-    class Master627428** types_74; // +0x74 master type table
-    char pad_78[0x8c - 0x78];
-    class Map531550* map_8c;   // +8C
-    char pad_90[0x94 - 0x90];
-    class Obs531120* obs_94;   // +94
-    char pad_98[0x9c - 0x98];
-    int id_9c;             // +9C
-    char pad_a0[0xa1 - 0xa0];
-    unsigned char fA1;     // +A1 busy flag
-    char pad_a2[0xa8 - 0xa2];
-    Res531120* res_a8;     // +A8
-    char pad_ac[0x1674 - 0xac];
-    class S538660* f1674;  // +0x1674 AI site tracker (0x52F8A0)
-};
+#include "game/Owner531120.hpp"   // Owner531120
 
 #define VS531120(n) virtual void vs_##n();
 #define V16_531120(p) VS531120(p##0) VS531120(p##1) VS531120(p##2) VS531120(p##3) VS531120(p##4) VS531120(p##5) VS531120(p##6) VS531120(p##7) VS531120(p##8) VS531120(p##9) VS531120(p##a) VS531120(p##b) VS531120(p##c) VS531120(p##d) VS531120(p##e) VS531120(p##f)
@@ -466,7 +425,7 @@ class T548220;
 #include "app/C_vt61CE24.hpp"
 #endif
 
-struct Cells52D2E0 { void Remove_45DAB0(void* u); };
+#include "game/Cells52D2E0.hpp"   // Cells52D2E0
 #include "ui/C_vt622368.hpp"   // folded: Own52D2E0, T538150Own, Own5371A0, S537710Owner
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
@@ -474,74 +433,8 @@ struct Cells52D2E0 { void Remove_45DAB0(void* u); };
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
 #include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
-struct R534FB0 { short kind_0; short value_2; };
-class Master627428 {
-public:
-    char pad_00[4];
-    unsigned char kind_4;      // +4
-    char pad_05[0x10 - 5];
-    short f10;                 // +10
-    char pad_12[0x16 - 0x12];
-    short class_16;            // +16
-    char pad_18[0x2a - 0x18];
-    short hp_2a;               // +2A
-    int f2c;                   // +0x2C
-    unsigned char b_30;        // +0x30
-    char pad_31[0x34 - 0x31];
-    float f34;                 // +0x34 radius
-    float f38;                 // +0x38 radius
-    char pad_3c[0x44 - 0x3c];
-    float f44;                 // +0x44
-    char pad_48[0x64 - 0x48];
-    float rx_64;               // +64
-    float ry_68;               // +68
-    char pad_6c;
-    char f6d;                  // +0x6D
-    char pad_6e[0xf8 - 0x6e];
-    struct TaskList627428* tasks_f8; // +0xF8 task (work) list
-    char pad_fc[0x10c - 0xfc];
-    char f10c;                 // +0x10C
-    char pad_10d[0x120 - 0x10d];
-    unsigned char b_120;       // +0x120
-    char pad_121;
-    short n_122;               // +0x122
-    R534FB0* arr_124;          // +0x124
-    short field_128;           // +0x128
-    char pad_12a[0x12c - 0x12a];
-    int field_12c;             // +0x12C
-    char pad_130[0x134 - 0x130];
-    float field_134;           // +0x134
-    float field_138;           // +0x138
-    char pad_13c[0x140 - 0x13c];
-    float f140;                // +0x140 work rate (0x5371A0)
-    short f144;                // +0x144
-    short field_146;           // +0x146
-    char pad_148[0x14c - 0x148];
-    float f14c;                // +0x14C
-    float f150;                // +0x150
-    float f154;                // +0x154
-    char pad_158[0x15c - 0x158];
-    short w_15c;               // +0x15C
-    char pad_15e[0x16c - 0x15e];
-    Cost627428 cost[3];        // +16C
-    short f17e;                // +17E
-    char pad_180[0x184 - 0x180];
-    short w_184;               // +0x184
-    char pad_186[0x198 - 0x186];
-    unsigned char f198;        // +0x198 max count
-    char pad_199[0x19c - 0x199];
-    float f19c;                // +0x19C
-    float f1a0;                // +0x1A0
-    float f1a4;                // +0x1A4 launch speed divisor (0x534C10)
-    int f1a8;                  // +0x1A8
-    char pad_1ac[0x1b0 - 0x1ac];
-    unsigned char f1b0;        // +0x1B0 stance/mode
-    char pad_1b1[0x1bc - 0x1b1];
-    int field_1bc;             // +0x1BC
-    char field_1c0;            // +0x1C0
-    char pad_1c1[0x200 - 0x1c1];
-    unsigned char f200;        // +0x200 allowed target classes
-};
+#include "game/R534FB0.hpp"   // R534FB0
+#include "game/Master627428.hpp"   // Master627428
 
 #define VS627428(n) virtual void vs_##n();
 // Deeper vtable views: +0xEC..+0xF4 (garrison / visibility) and +0x37C.
@@ -558,19 +451,8 @@ extern float g_6277c0;
 extern float g_6277bc;
 
 class RGE_Action_Object;
-class Handler530460 {
-public:
-    virtual void v00();
-    virtual int Vt_04(RGE_Action_Object* u, class Master530460* m, RGE_Action_Object* t, float x, float y,
-                      int a6, int a7, int a8);                     // +0x04
-};
-class Master530460 {
-public:
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04
-    char pad_05[0xf8 - 5];
-    Handler530460* f8;            // +0xF8
-};
+#include "game/Handler530460.hpp"   // Handler530460
+#include "game/Master530460.hpp"   // Master530460
 #include "engine-late/C_vt62D238.hpp"   // folded: S537710World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, World52E420, World530460, World531470, World531550, World533B00, World533FF0
 
 // 0x5306A0 — if the unit's voice pan/volume resolves and the owner's world
@@ -604,18 +486,7 @@ extern char g_655c58;
 #include "sim/S538660.hpp"
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
-class Map531550 {
-public:
-    char pad_00[8];
-    int width_8;               // +8
-    int height_c;              // +C
-    int f10;                   // +0x10
-    char pad_14[0x8e8c - 0x14];
-    Tile531550** rows;         // +8E8C
-    void Paint_481BA0(int a, int b, int x0, int y0, int x1, int y1, char terrain, int c, int d);
-    TRIBE_Building_Object* Get_5EA420(int id);
-    int HasEntry_5CE6E0(int player, int type, int a3, int a4);
-};
+#include "game/Map531550.hpp"   // Map531550
 extern double g_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
@@ -691,7 +562,7 @@ AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
-struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
+#include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_655c70[];
 extern float g_62117c;  // 2*pi
@@ -703,85 +574,13 @@ extern unsigned char g_740960;
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
 
-// 0x52DD40 — vtable +0x64: set the build state st (also applied to the four
-// annex units). Entering st >= 2 from 0 adds the type to the owner's count
-// (0x4AEB80); leaving 0 un-founds (0x52F510); 0 -> 2 finishes construction:
-// full progress, slot +0x380, first-time visibility switch, the +0x18 master
-// graphic, the +0x1C2 icon, the +0x1C6 annex master (pathing block and map
-// placement), the +0x1C8 terrain notice, the +0x1CC tech, the "building
-// complete" sound / 0x69 notice, owner slot +0x164, the per-type attribute
-// bumps (0x52 / 0x114 / 0x68) and the resource-cost totals; 2 -> 3 is the
-// death path (slot +0x37C, map cell, attribute drops). Then the 0x533B00 base,
-// the 0x49A920 count check on death, and slot +0x70 when a finished +0x1C4
-// master is set. The pathing-block reads go through field_08 each time: a
-// cached master local flips one x87 fadd operand order in the death block.
-class Own52DD40 {
-public:
-    virtual void vo_00(); virtual void vo_01(); virtual void vo_02(); virtual void vo_03(); virtual void vo_04(); virtual void vo_05();
-    virtual void vo_06(); virtual void vo_07(); virtual void vo_08(); virtual void vo_09(); virtual void vo_0a(); virtual void vo_0b();
-    virtual void vo_0c(); virtual void vo_0d(); virtual void vo_0e(); virtual void vo_0f(); virtual void vo_10(); virtual void vo_11();
-    virtual void vo_12(); virtual void vo_13(); virtual void vo_14(); virtual void vo_15(); virtual void vo_16(); virtual void vo_17();
-    virtual void vo_18(); virtual void vo_19(); virtual void vo_1a(); virtual void vo_1b(); virtual void vo_1c();
-    virtual void Vt_74(int id, int a2);  // +0x74
-    virtual void Vt_78(short id, float v, int z);  // +0x78
-    virtual void vo_1f(); virtual void vo_20(); virtual void vo_21(); virtual void vo_22(); virtual void vo_23(); virtual void vo_24();
-    virtual void vo_25(); virtual void vo_26(); virtual void vo_27(); virtual void vo_28(); virtual void vo_29(); virtual void vo_2a();
-    virtual void vo_2b(); virtual void vo_2c(); virtual void vo_2d(); virtual void vo_2e(); virtual void vo_2f(); virtual void vo_30();
-    virtual void vo_31(); virtual void vo_32(); virtual void vo_33(); virtual void vo_34(); virtual void vo_35(); virtual void vo_36();
-    virtual void vo_37(); virtual void vo_38(); virtual void vo_39(); virtual void vo_3a(); virtual void vo_3b(); virtual void vo_3c();
-    virtual void vo_3d(); virtual void vo_3e(); virtual void vo_3f(); virtual void vo_40(); virtual void vo_41(); virtual void vo_42();
-    virtual void vo_43(); virtual void vo_44(); virtual void vo_45(); virtual void vo_46(); virtual void vo_47(); virtual void vo_48();
-    virtual void vo_49(); virtual void vo_4a(); virtual void vo_4b(); virtual void vo_4c(); virtual void vo_4d(); virtual void vo_4e();
-    virtual void vo_4f(); virtual void vo_50(); virtual void vo_51(); virtual void vo_52(); virtual void vo_53(); virtual void vo_54();
-    virtual void vo_55(); virtual void vo_56(); virtual void vo_57(); virtual void vo_58();
-    virtual void Vt_164(void* u, int a2);  // +0x164
-};
-struct Master52DD40 {
-    char pad_00[0x10];
-    short f10;                  // +0x10 type id
-    char pad_12[0x16 - 0x12];
-    short class_16;             // +0x16
-    int f18;                    // +0x18 graphic
-    char pad_1c[0x34 - 0x1c];
-    float f34;                  // +0x34 x radius
-    float f38;                  // +0x38 y radius
-    char pad_3c[0x16c - 0x3c];
-    Cost52DD40 cost_16c[3];     // +0x16C
-    short build_17e;            // +0x17E
-    char pad_180[0x1b8 - 0x180];
-    RGE_Sound* sound_1b8;    // +0x1B8 completion sound
-    char pad_1bc[0x1c0 - 0x1bc];
-    char b1c0;                  // +0x1C0
-    char pad_1c1;
-    char b1c2;                  // +0x1C2
-    char pad_1c3;
-    char b1c4;                  // +0x1C4
-    char pad_1c5;
-    short type_1c6;             // +0x1C6 annex master
-    short f1c8;                 // +0x1C8 terrain notice
-    char pad_1ca[2];
-    short tech_1cc;             // +0x1CC
-};
-struct Res52DD40 { char pad_00[0xa8]; float fa8; char pad_ac[0xd0 - 0xac]; float fd0; char pad_d4[0x218 - 0xd4]; float f218; };
-struct World52DD40 { char pad_00[0x34]; Map52DD40* map_34; char pad_38[0x94 - 0x38]; short f94; };
+#include "game/Own52DD40.hpp"   // Own52DD40
+#include "game/Master52DD40.hpp"   // Master52DD40
+#include "game/Res52DD40.hpp"   // Res52DD40
+#include "game/World52DD40.hpp"   // World52DD40
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
-struct Site52DD40 { void AddSite_5397F0(int kind, float v, int a3, int a4); };
-struct OwnF52DD40 {
-    char pad_00[0x74];
-    Type52DD40** types_74;      // +0x74
-    Count52DD40* count_78;      // +0x78
-    char pad_7c[0x8c - 0x7c];
-    World52DD40* world_8c;      // +0x8C
-    Cells52D2E0* cells_90;      // +0x90
-    char pad_94[0x9c - 0x94];
-    int id_9c;                  // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    Res52DD40* res_a8;          // +0xA8
-    char pad_ac[0x102c - 0xac];
-    T59C600Tech* tech_102c;      // +0x102C
-    char pad_1030[0x1674 - 0x1030];
-    Site52DD40* site_1674;      // +0x1674
-};
+#include "game/Site52DD40.hpp"   // Site52DD40
+#include "game/OwnF52DD40.hpp"   // OwnF52DD40
 #define M52DD40 ((Master52DD40*)master_08)
 #define O52DD40 ((OwnF52DD40*)owner_0c)
 #define VO52DD40 ((Own52DD40*)owner_0c)
@@ -797,21 +596,7 @@ struct OwnF52DD40 {
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 
-struct Master52E420 {
-    char pad_00[0x10];
-    short f10;                  // +0x10 type id
-    char pad_12[0x16 - 0x12];
-    short class_16;             // +0x16
-    char pad_18[0x2a - 0x18];
-    short hp_2a;                // +0x2A
-    char pad_2c[0x34 - 0x2c];
-    float f34;                  // +0x34 x radius
-    float f38;                  // +0x38 y radius
-    char pad_3c[0x17e - 0x3c];
-    short build_17e;            // +0x17E
-    char pad_180[0x204 - 0x180];
-    float heal_204;             // +0x204
-};
+#include "game/Master52E420.hpp"   // Master52E420
 #define M52E420 ((Master52E420*)master_08)
 #undef M52E420
 
@@ -960,21 +745,7 @@ extern RGE_Action_Object* g_object_74098c;
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-// 0x503350 — options screen default constructor ("Options", "scr6"): the
-// title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
-// and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
-// scroll bar) and key list (+0x828, with scroll bar) with their labels, the
-// "waiting for key" note (+0x830, hidden); help ids, hotkeys loaded
-// (0x5047A0), tab ring. Address-suffixed EH ctor view over the screen base
-// (0x4B9B30 / 0x4B9B50), like 0x500940.
-class T503350Ctl {
-public:
-    int SetTextId_4AF720(short state, int stringId);
-    void SetTextColors_4BBA80(int color, int shadow);
-    void M_4BBA40(int v);
-    void M_4BBA00(int v);
-    void M_4BD680(int v);
-};
+#include "game/T503350Ctl.hpp"   // T503350Ctl
 #define CTL503350(p) ((T503350Ctl*)(p))
 
 // 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
@@ -1113,32 +884,11 @@ extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
-// 0x504110 — slot +0xC4 (child notify): a click on the key list starts
-// waiting for a key, a group-list pick refills the key list, "YesNoDialog"
-// yes (0) restores all default hotkeys; the screen's buttons (type 3, code 1)
-// by id: 0 quit (0x41F5F0), 1 reset the selected key to its default (clearing
-// the line that already uses it), 2 back to the Game Screen (re-opening the
-// Config Dialog) or the Main Menu, 3 wait for a key, 4 ask to reset all.
-// Id 1 writes the default key back with the OLD ctrl/alt/shift flags (as
-// the original does). Case bodies are in original body-address order.
-class T504110Hk {                 // 0x472EF0 with byte flags (pushed as dwords)
-public:
-    void SetHotkey_472EF0(int row, int col, int key, unsigned char ctrl,
-                          unsigned char alt, unsigned char shift, int id);
-};
+#include "game/T504110Hk.hpp"   // T504110Hk
 #define Hk504110(p) ((T504110Hk*)(p))
 #endif
 
-// 0x504560 — fill the selected-line list (+0x828) with the hotkeys of a
-// group: one line per named entry, value (group << 16) + index, text the key
-// name (with the ctrl/alt/shift bits cleared) or "???" when unbound; keep the
-// selection.
-class T504560Hk {
-public:
-    int Count_4731E0(int group);
-    int Key_472E50(int row, int col, unsigned char* a, unsigned char* b,
-                   unsigned char* c);
-};
+#include "game/T504560Hk.hpp"   // T504560Hk
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 

@@ -82,45 +82,7 @@ class S412C30Obj;
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 #include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master
 #include "app/unitaimodule_tribe_player_shared.hpp"   // S412C30AIx, S413Rec, T662AI, S417A40Notify, S417A40Act, S418930Act
-class S412C30Obj {
-public:
-    virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014();
-    virtual void u_018(); virtual void u_01C(); virtual void u_020(); virtual void u_024(); virtual void u_028(); virtual void u_02C();
-    virtual void u_030(); virtual void u_034(); virtual void u_038(); virtual void u_03C(); virtual void u_040(); virtual void u_044();
-    virtual void u_048(); virtual void u_04C(); virtual void u_050(); virtual void u_054(); virtual void u_058(); virtual void u_05C();
-    virtual void u_060(); virtual void u_064(); virtual void u_068(); virtual void u_06C(); virtual void u_070(); virtual void u_074();
-    virtual void u_078(); virtual float V_7C(int a1, int a2, float f); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
-    virtual void u_090(); virtual void u_094(); virtual void u_098(); virtual void u_09C(); virtual void u_0A0(); virtual void u_0A4();
-    virtual void u_0A8(); virtual void u_0AC(); virtual void u_0B0(); virtual void u_0B4(); virtual void u_0B8(); virtual void u_0BC();
-    virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4();
-    virtual void u_0D8(); virtual void u_0DC(); virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC();
-    virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC(); virtual void u_100(); virtual char V_104();
-    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, RGE_Player* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
-    virtual void u_120(); virtual void u_124(); virtual float V_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134();
-    virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C();
-    virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164();
-    virtual void u_168(); virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178(); virtual void u_17C();
-    virtual void u_180(); virtual void u_184(); virtual void u_188(); virtual void u_18C(); virtual void u_190(); virtual void u_194();
-    virtual void u_198(); virtual void u_19C(); virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8(); virtual void u_1AC();
-    virtual void u_1B0(); virtual void u_1B4(); virtual void u_1B8(); virtual void u_1BC(); virtual void u_1C0(); virtual void u_1C4();
-    virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
-    virtual unsigned char V_1E0();
-    S412C30AIx* Act_52BDA0();
-    float Dist_52B460(S412C30Obj* o);
-    int id_04;                       // +0x04
-    RGE_Master_Combat_Object* master_08;        // +0x08
-    RGE_Player* owner_0c;         // +0x0c
-    char pad_10[0x20];
-    float r_30;                      // +0x30
-    char pad_34[4];
-    float x_38, y_3c, z_40;          // +0x38
-    char pad_44[4];
-    unsigned char state_48;          // +0x48
-    char pad_49[5];
-    unsigned char class_4e;          // +0x4e
-    char pad_4f[0x29];
-    int group_78;                    // +0x78
-};
+#include "app/S412C30Obj.hpp"   // S412C30Obj
 
 // local view kept: second layout of UnitAIModule (unit view S412C30Obj, not reconciled with S413Obj); used by WIP 0x412C30.
 class S412C30AI {
@@ -292,31 +254,7 @@ static inline RGE_Game_World* W413810() { return g_game_6645c4->world_41C; }
 // ranges, Score() turns them into weighted scores (10 / 75 / 10 + 5 bonus).
 class T662AI;
 #include "types/game/M401930.h"
-class T662Obj {
-public:
-    virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
-    virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2C(); virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3C();
-    virtual void u_40(); virtual void u_44(); virtual void u_48(); virtual void u_4C(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5C();
-    virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6C(); virtual void u_70(); virtual void u_74(); virtual void u_78(); virtual void u_7C();
-    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9C();
-    virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
-    virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
-    virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
-    virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114();
-    virtual float V_118();                 // +0x118
-    virtual float V_11C();                 // +0x11C
-    virtual float V_120(T662Obj* from);    // +0x120
-    virtual float V_124();                 // +0x124
-    virtual float V_128();                 // +0x128
-
-    T662AI* AI_52BDA0();
-    RGE_Player* Owner() { return owner_0c; }
-    int id_04;                       // +0x04
-    M401930* master_08;           // +0x08
-    RGE_Player* owner_0c;            // +0x0C
-    char pad_10[0x30 - 0x10];
-    float f_30;                      // +0x30
-};
+#include "app/T662Obj.hpp"   // T662Obj
 extern const float g_61D880;   // 5.0
 extern const float g_61D884;   // 10.0
 extern const float g_61D888;   // 75.0
@@ -391,144 +329,8 @@ class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
 
 class S417A40Obj;
 class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
-class S417A40Obj {
-public:
-    virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
-    virtual void u_20(); virtual void u_24(); virtual void u_28(); virtual void u_2C(); virtual void u_30(); virtual void u_34(); virtual void u_38(); virtual void u_3C();
-    virtual void u_40(); virtual void u_44(); virtual void u_48(); virtual void u_4C(); virtual void u_50(); virtual void u_54(); virtual void u_58(); virtual void u_5C();
-    virtual void u_60(); virtual void u_64(); virtual void u_68(); virtual void u_6C(); virtual void u_70(); virtual void u_74(); virtual void u_78(); virtual void u_7C();
-    virtual void u_80(); virtual void u_84(); virtual void u_88(); virtual void u_8C(); virtual void u_90(); virtual void u_94(); virtual void u_98(); virtual void u_9C();
-    virtual void u_A0(); virtual void u_A4(); virtual void u_A8(); virtual void u_AC(); virtual void u_B0(); virtual void u_B4(); virtual void u_B8(); virtual void u_BC();
-    virtual void u_C0(); virtual void u_C4(); virtual void u_C8(); virtual void u_CC(); virtual void u_D0(); virtual void u_D4(); virtual void u_D8(); virtual void u_DC();
-    virtual void u_E0(); virtual void u_E4(); virtual void u_E8(); virtual void u_EC(); virtual void u_F0(); virtual void u_F4(); virtual void u_F8(); virtual void u_FC();
-    virtual void u_100(); virtual void u_104();
-    virtual void V_108(int f);   // +0x108
-    virtual void u_10C(); virtual void u_110(); virtual void u_114();
-    virtual float V_118();   // +0x118
-    virtual void u_11C();
-    virtual float V_120(S417A40Obj* o);   // +0x120
-    virtual float V_124();   // +0x124
-    virtual float V_128();   // +0x128
-    virtual void u_12C(); virtual void u_130(); virtual void u_134(); virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148();
-    virtual void u_14C(); virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164(); virtual void u_168();
-    virtual void u_16C(); virtual void u_170(); virtual void u_174(); virtual void u_178(); virtual void u_17C(); virtual void u_180(); virtual void u_184(); virtual void u_188();
-    virtual void u_18C(); virtual void u_190(); virtual void u_194(); virtual void u_198(); virtual void u_19C(); virtual void u_1A0(); virtual void u_1A4(); virtual void u_1A8();
-    virtual void u_1AC(); virtual void u_1B0();
-    virtual void V_1B4();   // +0x1B4
-    virtual void u_1B8();
-    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
-    virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
-    virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void u_1EC(); virtual void u_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual void u_1FC();
-    virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
-    virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238();
-    virtual Point3i Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
-    S417A40Act* Act_52BDA0();
-    int id_04;                       // +0x04
-    RGE_Master_Static_Object* master_08;        // +0x08
-    RGE_Player* owner_0c;         // +0x0c
-    char pad_10[0x20];
-    float f_30;                      // +0x30
-    char pad_34[4];
-    float x_38, y_3c;                // +0x38
-    char pad_40[0x38];
-    int field_78;                    // +0x78
-};
-class S417A40AI {
-public:
-    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18();
-    virtual void V_1C(S417A40Notify* n);   // +0x1C
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual int V_40(int id, int a, int b, int c);   // +0x40
-    virtual int V_44(int* a, int* b, int f);   // +0x44
-    virtual void m_48(); virtual void m_4C(); virtual void m_50();
-    virtual void V_54(int f);   // +0x54
-    virtual int V_58(int id, int f);   // +0x58
-    virtual void m_5C(); virtual void m_60();
-    virtual int V_64(int id, int f);   // +0x64
-    virtual void m_68(); virtual void m_6C(); virtual void m_70(); virtual void m_74(); virtual void m_78();
-    virtual int V_7C(int a, int b, int f);   // +0x7C
-    virtual void m_80(); virtual void m_84(); virtual void m_88();
-    virtual int V_8C(float x, float y, float z, float range, int a, int b);   // +0x8C
-    virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
-    virtual int V_A0(int a, int b);   // +0xA0
-    virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8();
-    virtual int V_BC(int id);   // +0xBC
-    virtual void m_C0(); virtual void m_C4(); virtual void m_C8(); virtual void m_CC(); virtual void m_D0(); virtual void m_D4();
-    virtual int V_D8(int a);   // +0xD8
-    void F_412BF0(int v);
-    void F_413580(S417A40Notify* n);
-    int F_413810(Point3i p);
-    void F_4156B0(int a, int b);
-    void F_416D20();
-    void F_417250(int id);
-    void F_419700(unsigned long t);
-    S417A40Obj* Lookup_419790(int id);
-    void F_419820();
-
-    S417A40Obj* unit_04;             // +0x04
-    char pad_08[8];
-    int field_10;                    // +0x10
-    char pad_14[0x14];
-    int order_28;                    // +0x28
-    int field_2c;                    // +0x2c
-    int field_30;                    // +0x30
-    int target_34;                   // +0x34
-    int field_38;                    // +0x38
-    float tx_3c, ty_40, tz_44;       // +0x3c
-    float range_48;                  // +0x48
-    char pad_4c[4];
-    int field_50;                    // +0x50
-    char pad_54[8];
-    int field_5c;                    // +0x5c
-    char pad_60[0x3c];
-    int* arr_9c;                     // +0x9c
-    int num_a0;                      // +0xa0
-    char pad_a4[4];
-    int max_a8;                      // +0xa8
-    char pad_ac[0xc0];
-    float hx_16c, hy_170;            // +0x16c
-    char pad_174[0x18];
-    int field_18c;                   // +0x18c
-
-    int Contains(int v) {
-        for (int i = 0; i < num_a0; i++) {
-            if (i >= max_a8) return 0;
-            if (arr_9c[i] == v) return 1;
-        }
-        return 0;
-    }
-    void Add(int v) {
-        if (num_a0 > max_a8 - 1) {
-            int need = num_a0 + 1;
-            int size;
-            if (need < max_a8) size = need;
-            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
-            int* p = new int[size];
-            if (p != 0) {
-                for (int i = 0; i < max_a8 && i < size; i++)
-                    p[i] = arr_9c[i];
-                delete[] arr_9c;
-                arr_9c = p;
-                max_a8 = size;
-            }
-        }
-        arr_9c[num_a0] = v;
-        num_a0++;
-    }
-    void AddUnique(int v) { if (!Contains(v)) Add(v); }
-    void Remove(int v) {
-        int i;
-        for (i = 0; i < max_a8; i++)
-            if (arr_9c[i] == v) break;
-        if (i < max_a8) {
-            for (; i < max_a8 - 1; i++)
-                arr_9c[i] = arr_9c[i + 1];
-            num_a0--;
-            if (num_a0 < 0) num_a0 = 0;
-        }
-    }
-};
+#include "app/S417A40Obj.hpp"   // S417A40Obj
+#include "app/S417A40AI.hpp"   // S417A40AI
 
 // WIP: same blocks/statements as the original; remaining diff: frame 0x2c vs 0x30
 // (original has one extra unused slot at +0x24), notify ptr in ebx vs edi / -1 cached
@@ -578,49 +380,7 @@ public:
     virtual void B_220(); virtual void B_224(); virtual void B_228(); virtual void B_22C(); virtual void B_230(); virtual void B_234(); virtual void B_238();
     virtual Point3i Pos_23C();   // +0x23C
 };
-class S418930Obj {
-public:
-    virtual void O_0(); virtual void O_4(); virtual void O_8(); virtual void O_C(); virtual void O_10(); virtual void O_14(); virtual void O_18(); virtual void O_1C();
-    virtual void O_20(); virtual void O_24(); virtual void O_28(); virtual void O_2C(); virtual void O_30(); virtual void O_34(); virtual void O_38(); virtual void O_3C();
-    virtual void O_40(); virtual void O_44(); virtual void O_48(); virtual void O_4C(); virtual void O_50(); virtual void O_54(); virtual void O_58(); virtual void O_5C();
-    virtual void O_60(); virtual void O_64(); virtual void O_68(); virtual void O_6C(); virtual void O_70(); virtual void O_74(); virtual void O_78(); virtual void O_7C();
-    virtual void O_80(); virtual void O_84(); virtual void O_88(); virtual void O_8C(); virtual void O_90(); virtual void O_94(); virtual void O_98(); virtual void O_9C();
-    virtual void O_A0(); virtual void O_A4(); virtual void O_A8(); virtual void O_AC(); virtual void O_B0(); virtual void O_B4(); virtual void O_B8(); virtual void O_BC();
-    virtual void O_C0(); virtual void O_C4(); virtual void O_C8(); virtual void O_CC(); virtual void O_D0(); virtual void O_D4(); virtual void O_D8(); virtual void O_DC();
-    virtual void O_E0(); virtual void O_E4(); virtual void O_E8(); virtual void O_EC(); virtual void O_F0(); virtual void O_F4(); virtual void O_F8(); virtual void O_FC();
-    virtual void O_100(); virtual void O_104(); virtual void O_108(); virtual void O_10C(); virtual void O_110(); virtual void O_114(); virtual void O_118(); virtual void O_11C();
-    virtual void O_120(); virtual void O_124();
-    virtual float V_128();   // +0x128
-    virtual void O_12C(); virtual void O_130(); virtual void O_134();
-    virtual int V_138();   // +0x138
-    virtual void O_13C(); virtual void O_140(); virtual void O_144(); virtual void O_148(); virtual void O_14C();
-    virtual unsigned char V_150();   // +0x150
-    virtual void O_154(); virtual void O_158(); virtual void O_15C(); virtual void O_160(); virtual void O_164(); virtual void O_168(); virtual void O_16C(); virtual void O_170();
-    virtual void O_174(); virtual void O_178(); virtual void O_17C(); virtual void O_180(); virtual void O_184(); virtual void O_188(); virtual void O_18C(); virtual void O_190();
-    virtual void O_194(); virtual void O_198(); virtual void O_19C(); virtual void O_1A0(); virtual void O_1A4(); virtual void O_1A8(); virtual void O_1AC(); virtual void O_1B0();
-    virtual void O_1B4(); virtual void O_1B8();
-    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
-    virtual int V_1C0(Point3i pt, float range, int a, int b, int c, int d, int e);   // +0x1C0
-    virtual void O_1C4(); virtual void O_1C8(); virtual void O_1CC(); virtual void O_1D0(); virtual void O_1D4(); virtual void O_1D8(); virtual void O_1DC(); virtual void O_1E0();
-    virtual void O_1E4(); virtual void O_1E8(); virtual void O_1EC(); virtual void O_1F0(); virtual void O_1F4(); virtual void O_1F8(); virtual void O_1FC(); virtual void O_200();
-    virtual void O_204(); virtual void O_208(); virtual void O_20C(); virtual void O_210(); virtual void O_214(); virtual void O_218(); virtual void O_21C(); virtual void O_220();
-    virtual void O_224(); virtual void O_228(); virtual void O_22C(); virtual void O_230(); virtual void O_234(); virtual void O_238();
-    virtual Point3i Pos_23C(float r, int a, int b, int c, int d, char f1, char f2);   // +0x23C
-    virtual void O_240(); virtual void O_244();
-    virtual int V_248(int k);   // +0x248
-    float Dist_52B460(S418930Obj* o);
-    float Dist_52B510(float x, float y, float z);
-    S418930Act* Act_52BDA0();
-    int id_04;                       // +0x04
-    RGE_Master_Static_Object* master_08;        // +0x08
-    RGE_Player* owner_0c;         // +0x0c
-    char pad_10[0x28];
-    float x_38, y_38, z_40;          // +0x38
-    char pad_44[4];
-    unsigned char state_48;          // +0x48
-    char pad_49[0x2f];
-    int field_78;                    // +0x78
-};
+#include "app/S418930Obj.hpp"   // S418930Obj
 class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class S418930Map { public: float F_4A71D0(Point3i p); };

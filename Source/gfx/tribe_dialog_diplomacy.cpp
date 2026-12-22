@@ -162,22 +162,9 @@ public:
 
 #ifndef MATCHED_NATIVE
 
-// 0x44B470 — destructor body: delete the four buttons, then the screen
-// base dtor 0x4B11A0.
-class T44B470Child {
-public:
-    virtual ~T44B470Child();
-};
+#include "gfx/T44B470Child.hpp"   // T44B470Child
 #include "gfx/tribe_dialog_diplomacy_tribe_dialog_help_shared.hpp"   // B44B470_4B11A0
-class C_vt61F268_44B470 : public B44B470_4B11A0 {
-public:
-    T44B470Child* field_904;
-    T44B470Child* field_908;
-    T44B470Child* ok_90c;
-    T44B470Child* help_910;
-    virtual void vslot_00();
-    ~C_vt61F268_44B470();
-};
+#include "gfx/C_vt61F268_44B470.hpp"   // C_vt61F268_44B470
 #ifndef MATCHED_NATIVE
 C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_help.cpp
 #endif

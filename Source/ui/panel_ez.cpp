@@ -421,21 +421,7 @@ struct T4A6570Self {
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-// 0x503350 — options screen default constructor ("Options", "scr6"): the
-// title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
-// and the hotkey info text (+0x7F0), the hotkey group list (+0x81C, with
-// scroll bar) and key list (+0x828, with scroll bar) with their labels, the
-// "waiting for key" note (+0x830, hidden); help ids, hotkeys loaded
-// (0x5047A0), tab ring. Address-suffixed EH ctor view over the screen base
-// (0x4B9B30 / 0x4B9B50), like 0x500940.
-class T503350Ctl {
-public:
-    int SetTextId_4AF720(short state, int stringId);
-    void SetTextColors_4BBA80(int color, int shadow);
-    void M_4BBA40(int v);
-    void M_4BBA00(int v);
-    void M_4BD680(int v);
-};
+#include "game/T503350Ctl.hpp"   // T503350Ctl
 #define CTL503350(p) ((T503350Ctl*)(p))
 
 // 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
@@ -777,32 +763,11 @@ public:
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
-// 0x504110 — slot +0xC4 (child notify): a click on the key list starts
-// waiting for a key, a group-list pick refills the key list, "YesNoDialog"
-// yes (0) restores all default hotkeys; the screen's buttons (type 3, code 1)
-// by id: 0 quit (0x41F5F0), 1 reset the selected key to its default (clearing
-// the line that already uses it), 2 back to the Game Screen (re-opening the
-// Config Dialog) or the Main Menu, 3 wait for a key, 4 ask to reset all.
-// Id 1 writes the default key back with the OLD ctrl/alt/shift flags (as
-// the original does). Case bodies are in original body-address order.
-class T504110Hk {                 // 0x472EF0 with byte flags (pushed as dwords)
-public:
-    void SetHotkey_472EF0(int row, int col, int key, unsigned char ctrl,
-                          unsigned char alt, unsigned char shift, int id);
-};
+#include "game/T504110Hk.hpp"   // T504110Hk
 #define Hk504110(p) ((T504110Hk*)(p))
 #endif
 
-// 0x504560 — fill the selected-line list (+0x828) with the hotkeys of a
-// group: one line per named entry, value (group << 16) + index, text the key
-// name (with the ctrl/alt/shift bits cleared) or "???" when unbound; keep the
-// selection.
-class T504560Hk {
-public:
-    int Count_4731E0(int group);
-    int Key_472E50(int row, int col, unsigned char* a, unsigned char* b,
-                   unsigned char* c);
-};
+#include "game/T504560Hk.hpp"   // T504560Hk
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 

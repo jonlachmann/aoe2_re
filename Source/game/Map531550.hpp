@@ -1,0 +1,16 @@
+// Map531550.hpp: TU-local records the files game/rge_combat_object.cpp, sim/stat_obj.cpp, sim/tribe_building_object.cpp, sim/tribe_combat_object.cpp defined identically (structure pass 5:
+// one definition, included where each file had its first copy).
+#pragma once
+
+class Map531550 {
+public:
+    char pad_00[8];
+    int width_8;               // +8
+    int height_c;              // +C
+    int f10;                   // +0x10
+    char pad_14[0x8e8c - 0x14];
+    Tile531550** rows;         // +8E8C
+    void Paint_481BA0(int a, int b, int x0, int y0, int x1, int y1, char terrain, int c, int d);
+    TRIBE_Building_Object* Get_5EA420(int id);
+    int HasEntry_5CE6E0(int player, int type, int a3, int a4);
+};

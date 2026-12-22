@@ -238,12 +238,7 @@ public:
     T48DA30Zone* Get_5EC6E0(int id);
 };
 struct T48DA30Out { int f0; int f4; };
-class T4A83B0Finder {
-public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Action_Object* u, int a6, int a7,
-                              int a8, int a9, int a10, void* pts, int a12);
-    void CopyIds_4A9A00(void* out);
-};
+#include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
 extern T4A83B0Finder g_66FA50;
 
 extern int g_73e28c;
@@ -310,28 +305,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
-class T48EAE0Pts {                // point list (TPtList_4A6E60)
-public:
-    T48EAE0Pts(int id);           // 0x4A6E60
-    ~T48EAE0Pts();                // 0x4A6ED0
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    int cap_10;                   // +0x10
-    Vector3* data_14;             // +0x14
-    float length_18;              // +0x18
-    unsigned int time_1c;         // +0x1C
-    T48EAE0Flags flags_20;        // +0x20
-    char pad_24[0x2c - 0x24];
-    int f2c;                      // +0x2C
-    int f30;                      // +0x30
-    Vector3 GetAt_4A6EE0(int i);
-    int PushFront_4A6F50(const Vector3& p);
-    int Append_4A6FF0(const Vector3& p);
-    void SetIndex_4A7270(int a, int b);
-    void ComputeLength_4A70C0();
-    int M_4A7140(int a1, int a2);
-    int FindIndex_4A7240(int id);
-};
+#include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
 class T48EAE0Path {               // 0x34 bytes
 public:
     T48EAE0Path();                // 0x4A6930
@@ -415,11 +389,7 @@ public:
 };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
-class T48F990Finder {
-public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r, int target,
-                              float* len, int a9, int a10, T48EAE0Pts* path, char a12);
-};
+#include "app/T48F990Finder.hpp"   // T48F990Finder
 extern T48F990Finder g_66fa50;
 extern unsigned int g_6219b0;
 extern int g_64d4dc;

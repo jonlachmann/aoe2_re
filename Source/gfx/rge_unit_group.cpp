@@ -27,51 +27,9 @@ extern float g_6611fc;                     // data file version
 // 0x4A6930 — 0x34-byte order-list holder initialiser (body in
 // ui/C_cluster_4A6990.cpp).
 #include "ui/S4A6930.hpp"
-// +0x88 and +0x98 are sub-objects cleared by inline members: their stores go
-// through another base, so C2's scheduler chains them to the later `this`
-// stores and the FLT_MAX / `push 0x34` loads land where the original has them.
-struct Q488160_88 {
-    int a, b, c, d;
-    void Clear() { a = 0; b = 0; c = 0; d = 0; }
-};
-struct R488160_98 {
-    float radius_98, period_9c;   // +0x98/+0x9C
-    int f_a0;                     // +0xA0
-    float f_a4;                   // +0xA4
-    S4A6930* list_a8;             // +0xA8 order list
-    int flags_ac;                 // +0xAC
-    void Reset()
-    {
-        radius_98 = 3.402823466e+38F;
-        period_9c = 3.402823466e+38F;
-        f_a0 = 0;
-        f_a4 = 3.402823466e+38F;
-        list_a8 = 0;
-        flags_ac = 0;
-    }
-};
-class B46A700_488160 {
-public:
-    B46A700_488160();
-    ~B46A700_488160();
-    char pad_00[4];
-    int pos_04a, pos_04b, pos_04c;   // +0x04
-    S488310 dir_10;               // +0x10
-    S488310 f_1c;                 // +0x1C
-    S488310 f_28;                 // +0x28
-    int pos_34a, pos_34b, pos_34c; // +0x34
-    S488310 vec_40;               // +0x40
-    S488310 vec_4c;               // +0x4C
-    S488310 vec_58;               // +0x58
-    int f_64, f_68, f_6c, f_70, f_74, f_78, f_7c;   // +0x64..+0x78
-    int f_80, f_84;               // +0x80
-    Q488160_88 q_88;              // +0x88..+0x94
-    R488160_98 r_98;              // +0x98..+0xAC
-    int f_b0, f_b4, f_b8;         // +0xB0..+0xB8
-    void* self_bc;                // +0xBC
-    void* self_c0;                // +0xC0
-    void M_488380(Vector3 a, Vector3 b, int c);
-};
+#include "gfx/Q488160_88.hpp"   // Q488160_88
+#include "gfx/R488160_98.hpp"   // R488160_98
+#include "gfx/B46A700_488160.hpp"   // B46A700_488160
 class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
 class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
 class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
@@ -167,29 +125,8 @@ class TUGOrder;
 #include "engine-late/C_vt62D238.hpp"
 static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 
-struct TUGVec {
-    float x, y, z;
-    TUGVec() { x = 0.0f; y = 0.0f; z = 0.0f; }
-    void Zero() { x = 0; y = 0; z = 0; }
-};
-struct TUGRec {
-    int id_00;
-    int field_04;
-    int field_08;
-    TUGVec a_0c;
-    Vector3 b_18;
-    TUGVec c_24;
-    TUGRec() { Reset(); }
-    void Reset()
-    {
-        id_00 = 0;
-        field_04 = -1;
-        field_08 = -1;
-        a_0c.x = 0.0f; a_0c.y = 0.0f; a_0c.z = 0.0f;
-        b_18.x = 0.0f; b_18.y = 0.0f; b_18.z = 0.0f;
-        c_24.x = 0.0f; c_24.y = 0.0f; c_24.z = 0.0f;
-    }
-};
+#include "gfx/TUGVec.hpp"   // TUGVec
+#include "gfx/TUGRec.hpp"   // TUGRec
 
 #ifndef MATCHED_NATIVE
 // 0x46AB90 — destructor body: release every member still linked to the
@@ -405,28 +342,10 @@ extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, 
                               int a12, int a13);
 extern int g_66c9b8[2];
 
-// Inline point zero: its boundary sets the original's store schedule
-// (0x46E1B0, 0x46E620).
-struct TUGPoint {
-    float x, y, z;
-    void Zero() { x = 0; y = 0; z = 0; }
-    void Set(const Vector3& v) { x = v.x; y = v.y; z = v.z; }
-};
+#include "gfx/TUGPoint.hpp"   // TUGPoint
 
 #ifndef MATCHED_NATIVE
-// 0x46DEF0 — move the group to (x, z): drop the target; all movable ->
-// 0x46FE80; else (speed +0xB0 > 0) build a world path (0x5EACE0) through
-// +0x04, the +0x330 waypoints and (x, +0x10C, z), flag it direct (bit 0 of
-// +0x20 when a5, bit 1 unless within 5 of the goal), queue it on the +0xA8
-// order list (0x4A6AC0) and start order 1, picking a formation stance.
-struct TUGPath46DEF0 {
-    char pad_00[0x18];
-    float dist_18;                // +0x18
-    char pad_1c[0x20 - 0x1c];
-    unsigned int flags_20;        // +0x20
-    int Append_4A6FF0(void* p);
-    int ComputeLength_4A70C0();
-};
+#include "gfx/TUGPath46DEF0.hpp"   // TUGPath46DEF0
 struct TUGA8_46DEF0 {
     char pad_00[0xc];
     int kind_0c;                  // +0x0C
@@ -497,10 +416,7 @@ struct TUGTarget {
     }
 };
 
-struct TUG4887C0 {
-    char pad_00[0x20];
-    unsigned flags_20;            // +0x20
-};
+#include "gfx/TUG4887C0.hpp"   // TUG4887C0
 
 #include <stddef.h>
 // local view kept: the node's inline ctor (with a zeroing position member
@@ -566,16 +482,8 @@ public:
     TPtList_4A6ED0(int a) : TPtList_4A6E60(a) {}
     ~TPtList_4A6ED0();            // 0x4A6ED0
 };
-class TUGObj74_46FE80 {
-public:
-    C_cluster_483790* Find_487370(void* type);
-};
-class TUGFind_46FE80 {
-public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
-                              int target, float* len, int a9, int a10,
-                              TPtList_4A6E60* path, char a12);
-};
+#include "gfx/TUGObj74_46FE80.hpp"   // TUGObj74_46FE80
+#include "gfx/TUGFind_46FE80.hpp"   // TUGFind_46FE80
 extern TUGFind_46FE80 g_66fa50;
 class TUGUnit_46FE80 {
 public:
@@ -732,22 +640,7 @@ public:
 };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 extern unsigned int g_620970;
-// The +0x34C order record (S46A650 layout) with its inline reset.
-struct TUGOrd46FE80 {
-    int target_00;                // +0x34C
-    int kind_04;                  // +0x350
-    TUGPoint pos_08;              // +0x354
-    float range_14;               // +0x360
-    float radius_18;              // +0x364
-    void Reset()
-    {
-        kind_04 = -1;
-        target_00 = -1;
-        pos_08.Zero();
-        range_14 = 0;
-        radius_18 = 0;
-    }
-};
+#include "gfx/TUGOrd46FE80.hpp"   // TUGOrd46FE80
 static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
 static inline TUGOrd46FE80* Ord46FE80(RGE_Unit_Group* g) { return (TUGOrd46FE80*)&g->target_34C; }
 static inline RGE_Static_Object* NB46FE80(RGE_Unit_Group* g) { return (RGE_Static_Object*)g->nearest_B8; }
