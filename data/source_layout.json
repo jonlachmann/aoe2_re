@@ -16467,7 +16467,9 @@
    "0x5D1ED0",
    "0x5D1F00",
    "0x5D1F20"
-  ]
+  ],
+  "path": "Source/engine-late/rge_victory_conditions.cpp",
+  "path_name": "inferred: 54 of 55 functions are RGE_Victory_Conditions"
  },
  "TU289": {
   "kind": "game",

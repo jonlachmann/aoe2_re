@@ -7,17 +7,17 @@
 class C_cluster_5C3140 {
 public:
     void method_000();  // sub_5C3140 [matched] — Source/engine-late/tribe_victory_conditions.cpp
-    void method_001();  // sub_5D1230 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_002();  // sub_5D1270 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_003();  // sub_5D12A0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_004();  // sub_5D12D0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_005();  // sub_5D1320 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_006();  // sub_5D1350 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_007();  // sub_5D1390 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_008();  // sub_5D13C0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_009();  // sub_5D13F0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_010();  // sub_5D1430 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_011();  // sub_5D1470 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_012();  // sub_5D14C0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_013();  // sub_5D1510 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_001();  // sub_5D1230 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_002();  // sub_5D1270 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_003();  // sub_5D12A0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_004();  // sub_5D12D0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_005();  // sub_5D1320 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_006();  // sub_5D1350 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_007();  // sub_5D1390 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_008();  // sub_5D13C0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_009();  // sub_5D13F0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_010();  // sub_5D1430 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_011();  // sub_5D1470 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_012();  // sub_5D14C0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_013();  // sub_5D1510 [matched] — Source/engine-late/rge_victory_conditions.cpp
 };

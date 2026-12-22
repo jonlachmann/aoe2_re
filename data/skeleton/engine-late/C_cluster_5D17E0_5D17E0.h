@@ -6,9 +6,9 @@
 
 class C_cluster_5D17E0 {
 public:
-    void method_000();  // sub_5D17E0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_001();  // sub_5D1880 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_002();  // sub_5D18D0 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_003();  // sub_5D1930 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
-    void method_004();  // sub_5D1980 [matched] — Source/engine-late/C_cluster_5C30C0.cpp
+    void method_000();  // sub_5D17E0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_001();  // sub_5D1880 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_002();  // sub_5D18D0 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_003();  // sub_5D1930 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_004();  // sub_5D1980 [matched] — Source/engine-late/rge_victory_conditions.cpp
 };

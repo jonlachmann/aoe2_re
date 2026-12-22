@@ -712,7 +712,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D1B90": {
-  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "file": "Source/engine-late/rge_victory_conditions.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "delta pick at round-robin cursor 1, needs 2",
@@ -721,7 +721,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D1C80": {
-  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "file": "Source/engine-late/rge_victory_conditions.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "delta pick at round-robin cursor 1, needs 2",
@@ -730,7 +730,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D1D70": {
-  "file": "Source/engine-late/C_cluster_5C30C0.cpp",
+  "file": "Source/engine-late/rge_victory_conditions.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "spilled offset reloads into eax instead of edx",
