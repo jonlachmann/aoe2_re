@@ -6855,7 +6855,9 @@
    "0x4A0000",
    "0x4A0040",
    "0x4A00B0"
-  ]
+  ],
+  "path": "Source/ui/tpanelsystem.cpp",
+  "path_name": "inferred: core nv:0x49F630 TPanelSystem"
  },
  "TU121": {
   "kind": "game",

@@ -211,7 +211,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_497DA0` | ui | — | Source/ui/rge_master_player.cpp | Source/sim/tribe_master_player.cpp | 2/2 |
 | `C_cluster_498AD0` | ui | — | Source/ui/tmusic_system_498700.cpp | Source/ui/tmusic_system.cpp | 2/2 |
 | `C_cluster_499BC0` | ui | — | Source/sim/rge_sprite.cpp | Source/ui/free_ui.cpp | 4/4 |
-| `C_cluster_49F570` | ui | — | Source/ui/C_vt621F64.cpp | Source/ui/C_cluster_49F630.cpp | 2/2 |
+| `C_cluster_49FE60` | ui | — | Source/ui/tpanelsystem.cpp | Source/ui/C_cluster_49FE60.cpp | 2/2 |
 | `C_cluster_4A0630` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_pnl_btn.cpp | 2/2 |
 | `C_cluster_4A0C10` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_vt621F6C.cpp | 2/2 |
 | `C_cluster_4A1440` | ui | — | Source/ui/tpanel.cpp | Source/ui/tscreenpanel.cpp | 2/2 |

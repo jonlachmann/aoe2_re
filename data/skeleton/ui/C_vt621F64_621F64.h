@@ -7,6 +7,6 @@
 
 class C_vt621F64 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_49FFD0 [matched] — Source/ui/C_cluster_49F630.cpp
-    virtual void slot_001();  // slot +0x004: sub_4A0000 [matched] — Source/ui/C_cluster_49F630.cpp
+    virtual void slot_000();  // slot +0x000: sub_49FFD0 [matched] — Source/ui/tpanelsystem.cpp
+    virtual void slot_001();  // slot +0x004: sub_4A0000 [matched] — Source/ui/tpanelsystem.cpp
 };

@@ -6,5 +6,5 @@
 
 class C_cluster_49FE60_member_AC4 {
 public:
-    void method_000();  // sub_49FE90 [matched] — Source/ui/C_cluster_49FE60.cpp
+    void method_000();  // sub_49FE90 [matched] — Source/ui/tpanelsystem.cpp
 };
