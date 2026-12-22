@@ -49,7 +49,7 @@ TU041  422460-422980  low     Source/game/tcampaignfile.cpp  [inferred: 7 of 7 f
 TU042  422980-423260  low     Source/game/tchatlog.cpp  [inferred: core nv:0x422A40 TChatLog]
 TU043  423260-423670  low     Source/game/rge_color_table.cpp  [inferred: core vt:0x61E15C RGE_Color_Table]
 TU044  423670-423A70  low     Source/game/C_cluster_423670.cpp(9), Source/ui/C_TRIBE_Screen_Options.cpp(1)  [current]
-TU045  423A70-425490  low     Source/game/C_cluster_423AC0.cpp(20), Source/game/C_cluster_424BC0.cpp(3)  [current]
+TU045  423A70-425490  low     Source/game/tcommandlog.cpp (edge functions left in place: 424BC0 C_cluster_424BC0.cpp, 424BE0 C_cluster_424BC0.cpp, 424C20 C_cluster_424BC0.cpp)  [inferred: core nv:0x423AC0 TCommandLog]
 TU046  425490-433550  low     Source/game/C_global_66451C.cpp(195), Source/game/C_cluster_42AEE0.cpp(8), Source/game/C_cluster_42A9F0.cpp(2), Source/game/C_global_669558.cpp(2), Source/game/C_cluster_4328E0.cpp(1), Source/game/free_game.cpp(1)  [current]
 TU047  433550-434740  low     Source/game/tlobbyhandler.cpp  [inferred: 12 of 14 functions are TLobbyHandler]
 TU048  434740-436E30  low     Source/game/C_vt61E328.cpp(51), Source/ui/C_TRIBE_Screen_Options.cpp(1), Source/sim/C_vt627428.cpp(1)  [current]

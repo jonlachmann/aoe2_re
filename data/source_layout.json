@@ -2426,6 +2426,13 @@
    "0x424BC0",
    "0x424BE0",
    "0x424C20"
+  ],
+  "path": "Source/game/tcommandlog.cpp",
+  "path_name": "inferred: core nv:0x423AC0 TCommandLog",
+  "path_left": [
+   "0x424BC0",
+   "0x424BE0",
+   "0x424C20"
   ]
  },
  "TU046": {
