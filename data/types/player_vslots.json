@@ -3,7 +3,7 @@
   "RGE_Player": 83,
   "TRIBE_Player": 101
  },
- "views_with_slots": 14,
+ "views_with_slots": 19,
  "slots": [
   {
    "slot": 0,
@@ -35,9 +35,16 @@
    "header": {
     "class": "RGE_Player",
     "name": "D_4AA5E0",
-    "sig": "RGE_Player * (int)"
+    "sig": "RGE_Player *(int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a0",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
     {
      "name": "V00",
      "views": 4,
@@ -53,21 +60,7 @@
      }
     },
     {
-     "name": "vs_a0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vo_00",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "a0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -82,6 +75,20 @@
     },
     {
      "name": "p000",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -122,9 +129,16 @@
    "header": {
     "class": "RGE_Player",
     "name": "SetState_4AACE0",
-    "sig": "void (char)"
+    "sig": "void (char) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a1",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
     {
      "name": "p01",
      "views": 2,
@@ -140,21 +154,7 @@
      }
     },
     {
-     "name": "vs_a1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vo_01",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "a1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -169,6 +169,20 @@
     },
     {
      "name": "p004",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -208,9 +222,16 @@
    "header": {
     "class": "RGE_Player",
     "name": "M_4AAE60",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a2",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
     {
      "name": "V08",
      "views": 3,
@@ -226,21 +247,7 @@
      }
     },
     {
-     "name": "vs_a2",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vo_02",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "a2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -255,6 +262,20 @@
     },
     {
      "name": "p008",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -287,9 +308,16 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_00C",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a3",
+     "views": 5,
+     "sigs": {
+      "void ()": 5
+     }
+    },
     {
      "name": "V0C",
      "views": 3,
@@ -305,21 +333,7 @@
      }
     },
     {
-     "name": "vs_a3",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "vo_03",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
-     "name": "a3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -334,6 +348,20 @@
     },
     {
      "name": "p00c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -374,21 +402,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_010",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a4",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V10",
      "views": 3,
      "sigs": {
       "void ()": 3
-     }
-    },
-    {
-     "name": "vs_a4",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -400,6 +428,13 @@
     },
     {
      "name": "b0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p04",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -420,7 +455,7 @@
      }
     },
     {
-     "name": "p04",
+     "name": "vs_a4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -428,6 +463,13 @@
     },
     {
      "name": "p40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -468,21 +510,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_014",
-    "sig": "char * (int)"
+    "sig": "char *(int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a5",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V14",
      "views": 3,
      "sigs": {
       "void ()": 3
-     }
-    },
-    {
-     "name": "vs_a5",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -494,6 +536,13 @@
     },
     {
      "name": "b1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p05",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -514,7 +563,7 @@
      }
     },
     {
-     "name": "p05",
+     "name": "vs_a5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -522,6 +571,13 @@
     },
     {
      "name": "p41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -554,21 +610,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "IsEnemy_4AAEA0",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a6",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V18",
      "views": 3,
      "sigs": {
       "void ()": 3
-     }
-    },
-    {
-     "name": "vs_a6",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -580,6 +636,13 @@
     },
     {
      "name": "b2",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p06",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -600,7 +663,7 @@
      }
     },
     {
-     "name": "p06",
+     "name": "vs_a6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -608,6 +671,13 @@
     },
     {
      "name": "p42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -640,21 +710,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "IsSelf_4AAEE0",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a7",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V1C",
      "views": 3,
      "sigs": {
       "void ()": 3
-     }
-    },
-    {
-     "name": "vs_a7",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -666,6 +736,13 @@
     },
     {
      "name": "b3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "p07",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -686,7 +763,7 @@
      }
     },
     {
-     "name": "p07",
+     "name": "vs_a7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -694,6 +771,13 @@
     },
     {
      "name": "p43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -726,21 +810,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "IsAlly_4AAF30",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a8",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V20",
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "vs_a8",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -758,13 +842,6 @@
      }
     },
     {
-     "name": "p2_0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "p08",
      "views": 1,
      "sigs": {
@@ -772,7 +849,28 @@
      }
     },
     {
+     "name": "p2_0",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a8",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p80",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -812,21 +910,21 @@
    "header": {
     "class": "RGE_Player",
     "name": "AllAllied_4AAF70",
-    "sig": "int ()"
+    "sig": "int () __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "a9",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V24",
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "vs_a9",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -844,13 +942,6 @@
      }
     },
     {
-     "name": "p2_1",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "p09",
      "views": 1,
      "sigs": {
@@ -858,7 +949,28 @@
      }
     },
     {
+     "name": "p2_1",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_a9",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p81",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "s9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -898,29 +1010,29 @@
      "level": "TRIBE_Player",
      "addr": "0x5A1370",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A1370",
-     "name": "M_5A1370",
+     "sym": "TRIBE_Player::SetStance_5A1370",
+     "name": "SetStance_5A1370",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "RGE_Player",
     "name": "Slot_028",
-    "sig": "void (int, int)"
+    "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "b0",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V28",
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "vs_b0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -938,6 +1050,13 @@
      }
     },
     {
+     "name": "p0a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p2_2",
      "views": 1,
      "sigs": {
@@ -945,7 +1064,7 @@
      }
     },
     {
-     "name": "p0a",
+     "name": "vs_b0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -956,6 +1075,13 @@
      "views": 1,
      "sigs": {
       "void ()": 1
+     }
+    },
+    {
+     "name": "Set_28",
+     "views": 1,
+     "sigs": {
+      "void (int, int)": 1
      }
     },
     {
@@ -1000,14 +1126,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "InitAI_4AAFC0",
-    "sig": "void (char *, char *, char *, int, int)"
+    "sig": "void (char *, char *, char *, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b1",
-     "views": 1,
+     "name": "b1",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1025,6 +1151,13 @@
      }
     },
     {
+     "name": "p0b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p2_3",
      "views": 1,
      "sigs": {
@@ -1032,7 +1165,7 @@
      }
     },
     {
-     "name": "p0b",
+     "name": "vs_b1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1093,14 +1226,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Forward_4AAFD0",
-    "sig": "int (int, int, int, int, int, int, int, int, int, int, int, int)"
+    "sig": "int (int, int, int, int, int, int, int, int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b2",
-     "views": 1,
+     "name": "b2",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1118,6 +1251,13 @@
      }
     },
     {
+     "name": "p0c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p3_0",
      "views": 1,
      "sigs": {
@@ -1125,7 +1265,7 @@
      }
     },
     {
-     "name": "p0c",
+     "name": "vs_b2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1179,14 +1319,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Forward_4AB020",
-    "sig": "void (int, int, int, int, int, float, float, float, float, int, int, int)"
+    "sig": "void (int, int, int, int, int, float, float, float, float, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b3",
-     "views": 1,
+     "name": "b3",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1204,6 +1344,13 @@
      }
     },
     {
+     "name": "p0d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p3_1",
      "views": 1,
      "sigs": {
@@ -1211,7 +1358,7 @@
      }
     },
     {
-     "name": "p0d",
+     "name": "vs_b3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1265,14 +1412,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_038",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b4",
-     "views": 1,
+     "name": "b4",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1290,6 +1437,13 @@
      }
     },
     {
+     "name": "p0e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p3_2",
      "views": 1,
      "sigs": {
@@ -1297,7 +1451,7 @@
      }
     },
     {
-     "name": "p0e",
+     "name": "vs_b4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1359,14 +1513,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_03C",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b5",
-     "views": 1,
+     "name": "b5",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1384,6 +1538,13 @@
      }
     },
     {
+     "name": "p0f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p3_3",
      "views": 1,
      "sigs": {
@@ -1391,7 +1552,7 @@
      }
     },
     {
-     "name": "p0f",
+     "name": "vs_b5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1445,14 +1606,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdOrder_4AB0B0",
-    "sig": "void (int, int, int, int)"
+    "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b6",
-     "views": 1,
+     "name": "b6",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1470,6 +1631,13 @@
      }
     },
     {
+     "name": "p10",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p4_0",
      "views": 1,
      "sigs": {
@@ -1477,7 +1645,7 @@
      }
     },
     {
-     "name": "p10",
+     "name": "vs_b6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1531,14 +1699,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd0C_4AB0E0",
-    "sig": "void (int, int, int)"
+    "sig": "void (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b7",
-     "views": 1,
+     "name": "b7",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1556,6 +1724,13 @@
      }
     },
     {
+     "name": "p11",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p4_1",
      "views": 1,
      "sigs": {
@@ -1563,7 +1738,7 @@
      }
     },
     {
-     "name": "p11",
+     "name": "vs_b7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1609,22 +1784,22 @@
      "level": "RGE_Player",
      "addr": "0x4AB110",
      "stub": false,
-     "sym": "RGE_Player::M_4AB110",
-     "name": "M_4AB110",
+     "sym": "RGE_Player::AddWaypoints_4AB110",
+     "name": "AddWaypoints_4AB110",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AB110",
-    "sig": "void (int, unsigned char *, int)"
+    "name": "AddWaypoints_4AB110",
+    "sig": "void (int, unsigned char *, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b8",
-     "views": 1,
+     "name": "b8",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1642,6 +1817,13 @@
      }
     },
     {
+     "name": "p12",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p4_2",
      "views": 1,
      "sigs": {
@@ -1649,7 +1831,7 @@
      }
     },
     {
-     "name": "p12",
+     "name": "vs_b8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1677,7 +1859,7 @@
      }
     }
    ],
-   "canonical": "M_4AB110",
+   "canonical": "AddWaypoints_4AB110",
    "why": "base implementation",
    "status": "declared"
   },
@@ -1703,22 +1885,22 @@
      "level": "TRIBE_Player",
      "addr": "0x5A0F30",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A0F30",
-     "name": "M_5A0F30",
+     "sym": "TRIBE_Player::Notify_5A0F30",
+     "name": "Notify_5A0F30",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "RGE_Player",
     "name": "Slot_04C",
-    "sig": "int (int, int, int, int, int)"
+    "sig": "int (int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_b9",
-     "views": 1,
+     "name": "b9",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1736,6 +1918,13 @@
      }
     },
     {
+     "name": "p13",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p4_3",
      "views": 1,
      "sigs": {
@@ -1743,7 +1932,7 @@
      }
     },
     {
-     "name": "p13",
+     "name": "vs_b9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1805,14 +1994,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_050",
-    "sig": "void (int, int)"
+    "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c0",
-     "views": 1,
+     "name": "c0",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1830,6 +2019,13 @@
      }
     },
     {
+     "name": "p14",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p5_0",
      "views": 1,
      "sigs": {
@@ -1837,7 +2033,7 @@
      }
     },
     {
-     "name": "p14",
+     "name": "vs_c0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1899,14 +2095,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_054",
-    "sig": "int (short)"
+    "sig": "int (short) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c1",
-     "views": 1,
+     "name": "c1",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -1924,6 +2120,13 @@
      }
     },
     {
+     "name": "p15",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p5_1",
      "views": 1,
      "sigs": {
@@ -1931,7 +2134,7 @@
      }
     },
     {
-     "name": "p15",
+     "name": "vs_c1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -1993,14 +2196,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "AddSN_4AA5D0",
-    "sig": "void (int, int, int)"
+    "sig": "void (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c2",
-     "views": 1,
+     "name": "c2",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2018,6 +2221,13 @@
      }
     },
     {
+     "name": "p16",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p5_2",
      "views": 1,
      "sigs": {
@@ -2025,7 +2235,7 @@
      }
     },
     {
-     "name": "p16",
+     "name": "vs_c2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2087,14 +2297,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Create_4AB250",
-    "sig": "S622368ObjVT2 * (float, float, float, short, unsigned char, int)"
+    "sig": "S622368ObjVT2 *(float, float, float, short, unsigned char, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c3",
-     "views": 1,
+     "name": "c3",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2112,6 +2322,13 @@
      }
     },
     {
+     "name": "p17",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p5_3",
      "views": 1,
      "sigs": {
@@ -2119,7 +2336,7 @@
      }
     },
     {
-     "name": "p17",
+     "name": "vs_c3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2181,14 +2398,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_060",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c4",
-     "views": 1,
+     "name": "c4",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2206,6 +2423,13 @@
      }
     },
     {
+     "name": "p18",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p6_0",
      "views": 1,
      "sigs": {
@@ -2213,7 +2437,7 @@
      }
     },
     {
-     "name": "p18",
+     "name": "vs_c4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2275,14 +2499,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Load_4AB2C0",
-    "sig": "void (int, int *, float)"
+    "sig": "void (int, int *, float) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c5",
-     "views": 1,
+     "name": "c5",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2300,6 +2524,13 @@
      }
     },
     {
+     "name": "p19",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p6_1",
      "views": 1,
      "sigs": {
@@ -2307,7 +2538,7 @@
      }
     },
     {
-     "name": "p19",
+     "name": "vs_c5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2361,14 +2592,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "LoadState_4AB560",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c6",
-     "views": 1,
+     "name": "c6",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2386,6 +2617,13 @@
      }
     },
     {
+     "name": "p1a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p6_2",
      "views": 1,
      "sigs": {
@@ -2393,7 +2631,7 @@
      }
     },
     {
-     "name": "p1a",
+     "name": "vs_c6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2455,14 +2693,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "LoadGated_4AB660",
-    "sig": "void (int, short *, float)"
+    "sig": "void (int, short *, float) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c7",
-     "views": 1,
+     "name": "c7",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2480,6 +2718,13 @@
      }
     },
     {
+     "name": "p1b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "p6_3",
      "views": 1,
      "sigs": {
@@ -2487,7 +2732,7 @@
      }
     },
     {
-     "name": "p1b",
+     "name": "vs_c7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2549,14 +2794,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "LoadObjs_4AB9A0",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c8",
-     "views": 1,
+     "name": "c8",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2574,6 +2819,13 @@
      }
     },
     {
+     "name": "p1c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "px0",
      "views": 1,
      "sigs": {
@@ -2581,7 +2833,7 @@
      }
     },
     {
-     "name": "p1c",
+     "name": "vs_c8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2643,14 +2895,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "SetAttr_4AC250",
-    "sig": "void (short, float)"
+    "sig": "void (short, float) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_c9",
-     "views": 1,
+     "name": "c9",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2668,6 +2920,13 @@
      }
     },
     {
+     "name": "p1d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "px1",
      "views": 1,
      "sigs": {
@@ -2675,7 +2934,7 @@
      }
     },
     {
-     "name": "p1d",
+     "name": "vs_c9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2737,22 +2996,22 @@
    "header": {
     "class": "RGE_Player",
     "name": "AddAttr_4AC310",
-    "sig": "void (short, float, char)"
+    "sig": "void (short, float, char) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "d0",
+     "views": 4,
+     "sigs": {
+      "void ()": 4
+     }
+    },
     {
      "name": "V78",
      "views": 2,
      "sigs": {
       "void ()": 1,
       "void (short, int, int)": 1
-     }
-    },
-    {
-     "name": "vs_d0",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -2770,6 +3029,13 @@
      }
     },
     {
+     "name": "p1e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
      "name": "Drop_78",
      "views": 1,
      "sigs": {
@@ -2777,7 +3043,7 @@
      }
     },
     {
-     "name": "p1e",
+     "name": "vs_d0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2825,14 +3091,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Update_4AC440",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d1",
-     "views": 1,
+     "name": "d1",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2851,6 +3117,13 @@
     },
     {
      "name": "p1f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2896,8 +3169,8 @@
      "level": "RGE_Player",
      "addr": "0x4AC4B0",
      "stub": false,
-     "sym": "RGE_Player::M_4AC4B0",
-     "name": "M_4AC4B0",
+     "sym": "RGE_Player::Update_4AC4B0",
+     "name": "Update_4AC4B0",
      "state": "MATCH"
     },
     {
@@ -2911,15 +3184,15 @@
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AC4B0",
-    "sig": "void ()"
+    "name": "Update_4AC4B0",
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d2",
-     "views": 1,
+     "name": "d2",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -2938,6 +3211,13 @@
     },
     {
      "name": "p20",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -2965,7 +3245,7 @@
      }
     }
    ],
-   "canonical": "M_4AC4B0",
+   "canonical": "Update_4AC4B0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -2999,14 +3279,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Save_4AC4E0",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d3",
-     "views": 1,
+     "name": "d3",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3025,6 +3305,13 @@
     },
     {
      "name": "p21",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3078,14 +3365,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "LoadObjTable_4AC890",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d4",
-     "views": 1,
+     "name": "d4",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3104,6 +3391,13 @@
     },
     {
      "name": "p22",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3157,14 +3451,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Call_4AC9F0",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d5",
-     "views": 1,
+     "name": "d5",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3183,6 +3477,13 @@
     },
     {
      "name": "p23",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3244,14 +3545,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_090",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d6",
-     "views": 1,
+     "name": "d6",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3270,6 +3571,13 @@
     },
     {
      "name": "p24",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3331,14 +3639,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Notify_4ACE30",
-    "sig": "void (short, short, int, short)"
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d7",
-     "views": 1,
+     "name": "d7",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3357,6 +3665,13 @@
     },
     {
      "name": "p25",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3418,14 +3733,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Notify_4ACFC0",
-    "sig": "void (short, short, int, short)"
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d8",
-     "views": 1,
+     "name": "d8",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3444,6 +3759,13 @@
     },
     {
      "name": "p26",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3505,14 +3827,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Notify_4AD150",
-    "sig": "void (short, short, int, short)"
+    "sig": "void (short, short, int, short) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_d9",
-     "views": 1,
+     "name": "d9",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3531,6 +3853,13 @@
     },
     {
      "name": "p27",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_d9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3576,30 +3905,30 @@
      "level": "RGE_Player",
      "addr": "0x4AD2E0",
      "stub": false,
-     "sym": "RGE_Player::M_4AD2E0",
-     "name": "M_4AD2E0",
+     "sym": "RGE_Player::RetypeAll_4AD2E0",
+     "name": "RetypeAll_4AD2E0",
      "state": "MATCH"
     },
     {
      "level": "TRIBE_Player",
      "addr": "0x5A3580",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A3580",
-     "name": "M_5A3580",
+     "sym": "TRIBE_Player::RetypeAll_5A3580",
+     "name": "RetypeAll_5A3580",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "RGE_Player",
-    "name": "M_4AD2E0",
-    "sig": "void (short, short)"
+    "name": "RetypeAll_4AD2E0",
+    "sig": "void (short, short) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e0",
-     "views": 1,
+     "name": "e0",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3618,6 +3947,13 @@
     },
     {
      "name": "p28",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3645,7 +3981,7 @@
      }
     }
    ],
-   "canonical": "M_4AD2E0",
+   "canonical": "RetypeAll_4AD2E0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -3679,14 +4015,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Make_4AD4F0",
-    "sig": "RGE_Static_Object * (int, float, float, float, int)"
+    "sig": "RGE_Static_Object *(int, float, float, float, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e1",
-     "views": 1,
+     "name": "e1",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3705,6 +4041,13 @@
     },
     {
      "name": "p29",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3758,14 +4101,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "GetSelected_4ADD70",
-    "sig": "bool (int *, short *, short, short, short, short, char, char)"
+    "sig": "bool (int *, short *, short, short, short, short, char, char) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e2",
-     "views": 1,
+     "name": "e2",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3784,6 +4127,13 @@
     },
     {
      "name": "p2a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3838,14 +4188,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_0AC",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e3",
-     "views": 1,
+     "name": "e3",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3864,6 +4214,13 @@
     },
     {
      "name": "p2b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3918,14 +4275,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_0B0",
-    "sig": "int (int, int, int, int, int, int *, int *)"
+    "sig": "int (int, int, int, int, int, int *, int *) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e4",
-     "views": 1,
+     "name": "e4",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -3944,6 +4301,13 @@
     },
     {
      "name": "p2c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -3983,14 +4347,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdMove_4ADFB0",
-    "sig": "bool (int, int, int)"
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e5",
-     "views": 1,
+     "name": "e5",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4009,6 +4373,13 @@
     },
     {
      "name": "p2d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4048,14 +4419,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdWork_4AE030",
-    "sig": "bool (int, int, int)"
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e6",
-     "views": 1,
+     "name": "e6",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4074,6 +4445,13 @@
     },
     {
      "name": "p2e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4121,14 +4499,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdOrder_4AE130",
-    "sig": "bool (int, int, int)"
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e7",
-     "views": 1,
+     "name": "e7",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4147,6 +4525,13 @@
     },
     {
      "name": "p2f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4186,14 +4571,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdOrder_4AE1C0",
-    "sig": "bool (int, int, int, int)"
+    "sig": "bool (int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e8",
-     "views": 1,
+     "name": "e8",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4212,6 +4597,13 @@
     },
     {
      "name": "p30",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4251,14 +4643,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdStop_4AE200",
-    "sig": "bool ()"
+    "sig": "bool () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_e9",
-     "views": 1,
+     "name": "e9",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4277,6 +4669,13 @@
     },
     {
      "name": "p31",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_e9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4316,14 +4715,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdCreate_4AE260",
-    "sig": "bool (int, int, int, int)"
+    "sig": "bool (int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f0",
-     "views": 1,
+     "name": "f0",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4342,6 +4741,13 @@
     },
     {
      "name": "p32",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4381,14 +4787,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdAddAttr_4AE2B0",
-    "sig": "bool (int, float)"
+    "sig": "bool (int, float) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f1",
-     "views": 1,
+     "name": "f1",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4407,6 +4813,13 @@
     },
     {
      "name": "p33",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4446,14 +4859,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "M_4AE2F0",
-    "sig": "bool (int, int, float)"
+    "sig": "bool (int, int, float) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f2",
-     "views": 1,
+     "name": "f2",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4472,6 +4885,13 @@
     },
     {
      "name": "p34",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4511,14 +4931,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_0D4",
-    "sig": "bool ()"
+    "sig": "bool () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f3",
-     "views": 1,
+     "name": "f3",
+     "views": 4,
      "sigs": {
-      "void ()": 1
+      "void ()": 4
      }
     },
     {
@@ -4537,6 +4957,13 @@
     },
     {
      "name": "p35",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4576,14 +5003,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdResign_4AE350",
-    "sig": "bool (int, int)"
+    "sig": "bool (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f4",
-     "views": 1,
+     "name": "f4",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4605,6 +5032,20 @@
      "views": 1,
      "sigs": {
       "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Slot_D8",
+     "views": 1,
+     "sigs": {
+      "void (int, int)": 1
      }
     },
     {
@@ -4641,14 +5082,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd10_4AE390",
-    "sig": "bool (float, float, int)"
+    "sig": "bool (float, float, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f5",
-     "views": 1,
+     "name": "f5",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4667,6 +5108,13 @@
     },
     {
      "name": "p37",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4706,14 +5154,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdStance_4AE410",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f6",
-     "views": 1,
+     "name": "f6",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4732,6 +5180,13 @@
     },
     {
      "name": "p38",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4771,14 +5226,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdGuard_4AE480",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f7",
-     "views": 1,
+     "name": "f7",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4797,6 +5252,13 @@
     },
     {
      "name": "p39",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4836,14 +5298,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdFollow_4AE4F0",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f8",
-     "views": 1,
+     "name": "f8",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4862,6 +5324,13 @@
     },
     {
      "name": "p3a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4901,14 +5370,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdPatrol_4AE560",
-    "sig": "bool (int, int, int)"
+    "sig": "bool (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_f9",
-     "views": 1,
+     "name": "f9",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4927,6 +5396,13 @@
     },
     {
      "name": "p3b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_f9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -4966,14 +5442,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd16_4AE5E0",
-    "sig": "bool (int, int)"
+    "sig": "bool (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g0",
-     "views": 1,
+     "name": "g0",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -4992,6 +5468,13 @@
     },
     {
      "name": "p3c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5031,14 +5514,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "CmdFormation_4AE650",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g1",
-     "views": 1,
+     "name": "g1",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5057,6 +5540,13 @@
     },
     {
      "name": "p3d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5096,14 +5586,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd18_4AE6C0",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g2",
-     "views": 1,
+     "name": "g2",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5122,6 +5612,13 @@
     },
     {
      "name": "p3e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5161,14 +5658,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd19_4AE730",
-    "sig": "bool (int, int)"
+    "sig": "bool (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g3",
-     "views": 1,
+     "name": "g3",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5187,6 +5684,13 @@
     },
     {
      "name": "p3f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5226,14 +5730,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd1A_4AE790",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g4",
-     "views": 1,
+     "name": "g4",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5252,6 +5756,13 @@
     },
     {
      "name": "p40",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5291,14 +5802,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd1E_4AE760",
-    "sig": "bool (int, int)"
+    "sig": "bool (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g5",
-     "views": 1,
+     "name": "g5",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5317,6 +5828,13 @@
     },
     {
      "name": "p41",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5356,14 +5874,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd1C_4AE7B0",
-    "sig": "bool (int, int, int, int, int, int)"
+    "sig": "bool (int, int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g6",
-     "views": 1,
+     "name": "g6",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5382,6 +5900,13 @@
     },
     {
      "name": "p42",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5421,14 +5946,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Cmd1D_4AE7F0",
-    "sig": "bool (int)"
+    "sig": "bool (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g7",
-     "views": 1,
+     "name": "g7",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5447,6 +5972,13 @@
     },
     {
      "name": "p43",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5494,14 +6026,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Added_4AE810",
-    "sig": "int (void *, int, int)"
+    "sig": "int (void *, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g8",
-     "views": 1,
+     "name": "g8",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5520,6 +6052,13 @@
     },
     {
      "name": "p44",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5567,14 +6106,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Removed_4AE880",
-    "sig": "void (void *, int, int, int)"
+    "sig": "void (void *, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_g9",
-     "views": 1,
+     "name": "g9",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5593,6 +6132,13 @@
     },
     {
      "name": "p45",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_g9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5640,14 +6186,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_118",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h0",
-     "views": 1,
+     "name": "h0",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5666,6 +6212,13 @@
     },
     {
      "name": "p46",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5713,14 +6266,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Notify_4AE900",
-    "sig": "void (int, int, int, int, int, int)"
+    "sig": "void (int, int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h1",
-     "views": 1,
+     "name": "h1",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5739,6 +6292,13 @@
     },
     {
      "name": "p47",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5778,22 +6338,22 @@
      "level": "TRIBE_Player",
      "addr": "0x5A1CF0",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A1CF0",
-     "name": "M_5A1CF0",
+     "sym": "TRIBE_Player::Track_5A1CF0",
+     "name": "Track_5A1CF0",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "RGE_Player",
     "name": "Slot_120",
-    "sig": "void (int, int)"
+    "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h2",
-     "views": 1,
+     "name": "h2",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5812,6 +6372,13 @@
     },
     {
      "name": "p48",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5859,14 +6426,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_124",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h3",
-     "views": 1,
+     "name": "h3",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5885,6 +6452,13 @@
     },
     {
      "name": "p49",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h3",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -5932,14 +6506,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_128",
-    "sig": "void (void *, int)"
+    "sig": "void (void *, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h4",
-     "views": 1,
+     "name": "h4",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -5958,6 +6532,13 @@
     },
     {
      "name": "p4a",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h4",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6005,14 +6586,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "NewScore_4AE9A0",
-    "sig": "void (int, int, int)"
+    "sig": "void (int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h5",
-     "views": 1,
+     "name": "h5",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6031,6 +6612,13 @@
     },
     {
      "name": "p4b",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6078,14 +6666,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "NewScore_4AEA10",
-    "sig": "void ()"
+    "sig": "void () __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h6",
-     "views": 1,
+     "name": "h6",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6104,6 +6692,13 @@
     },
     {
      "name": "p4c",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h6",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6144,14 +6739,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_134",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h7",
-     "views": 1,
+     "name": "h7",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6170,6 +6765,13 @@
     },
     {
      "name": "p4d",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h7",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6210,14 +6812,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_138",
-    "sig": "void (int)"
+    "sig": "void (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h8",
-     "views": 1,
+     "name": "h8",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6236,6 +6838,13 @@
     },
     {
      "name": "p4e",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h8",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6268,14 +6877,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_13C",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_h9",
-     "views": 1,
+     "name": "h9",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6294,6 +6903,13 @@
     },
     {
      "name": "p4f",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_h9",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6326,14 +6942,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_140",
-    "sig": "void (int, int)"
+    "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i0",
-     "views": 1,
+     "name": "i0",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6352,6 +6968,13 @@
     },
     {
      "name": "p50",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_i0",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6392,14 +7015,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_144",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i1",
-     "views": 1,
+     "name": "i1",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6418,6 +7041,13 @@
     },
     {
      "name": "p51",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_i1",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6458,14 +7088,14 @@
    "header": {
     "class": "RGE_Player",
     "name": "Slot_148",
-    "sig": "int (int)"
+    "sig": "int (int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i2",
-     "views": 1,
+     "name": "i2",
+     "views": 3,
      "sigs": {
-      "void ()": 1
+      "void ()": 3
      }
     },
     {
@@ -6484,6 +7114,13 @@
     },
     {
      "name": "p52",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_i2",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6519,10 +7156,10 @@
    },
    "views": [
     {
-     "name": "vs_i3",
-     "views": 1,
+     "name": "i3",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -6545,6 +7182,20 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "vs_i3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "Tribute_14C",
+     "views": 1,
+     "sigs": {
+      "void (int, int, float, float)": 1
+     }
     }
    ],
    "canonical": "Cmd_59F250",
@@ -6564,22 +7215,22 @@
      "level": "TRIBE_Player",
      "addr": "0x5A10B0",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A10B0",
-     "name": "M_5A10B0",
+     "sym": "TRIBE_Player::AddAttribute_5A10B0",
+     "name": "AddAttribute_5A10B0",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A10B0",
+    "name": "AddAttribute_5A10B0",
     "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i4",
-     "views": 1,
+     "name": "i4",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -6602,9 +7253,16 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "vs_i4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
-   "canonical": "M_5A10B0",
+   "canonical": "AddAttribute_5A10B0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -6633,10 +7291,10 @@
    },
    "views": [
     {
-     "name": "vs_i5",
-     "views": 1,
+     "name": "i5",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -6655,6 +7313,13 @@
     },
     {
      "name": "p55",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    },
+    {
+     "name": "vs_i5",
      "views": 1,
      "sigs": {
       "void ()": 1
@@ -6678,22 +7343,22 @@
      "level": "TRIBE_Player",
      "addr": "0x5A10F0",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A10F0",
-     "name": "M_5A10F0",
+     "sym": "TRIBE_Player::Build_5A10F0",
+     "name": "Build_5A10F0",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A10F0",
+    "name": "Build_5A10F0",
     "sig": "void (int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i6",
-     "views": 1,
+     "name": "i6",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -6716,9 +7381,16 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "vs_i6",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
-   "canonical": "M_5A10F0",
+   "canonical": "Build_5A10F0",
    "why": "base implementation",
    "status": "declared"
   },
@@ -6735,22 +7407,22 @@
      "level": "TRIBE_Player",
      "addr": "0x5A1150",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A1150",
-     "name": "M_5A1150",
+     "sym": "TRIBE_Player::BuildWall_5A1150",
+     "name": "BuildWall_5A1150",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A1150",
+    "name": "BuildWall_5A1150",
     "sig": "void (int, int, int, int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
     {
-     "name": "vs_i7",
-     "views": 1,
+     "name": "i7",
+     "views": 2,
      "sigs": {
-      "void ()": 1
+      "void ()": 2
      }
     },
     {
@@ -6773,9 +7445,16 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "vs_i7",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
-   "canonical": "M_5A1150",
+   "canonical": "BuildWall_5A1150",
    "why": "base implementation",
    "status": "declared"
   },
@@ -6804,10 +7483,10 @@
    },
    "views": [
     {
-     "name": "Notify_160",
-     "views": 1,
+     "name": "i8",
+     "views": 2,
      "sigs": {
-      "void (int, int, int, float, float, int, int)": 1
+      "void ()": 2
      }
     },
     {
@@ -6829,6 +7508,13 @@
      "views": 1,
      "sigs": {
       "void ()": 1
+     }
+    },
+    {
+     "name": "Notify_160",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int, float, float, int, int)": 1
      }
     }
    ],
@@ -6860,6 +7546,13 @@
     "sig": "void (int, int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "i9",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
     {
      "name": "Vt_164",
      "views": 1,
@@ -6899,17 +7592,24 @@
      "level": "TRIBE_Player",
      "addr": "0x5A1240",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A1240",
-     "name": "M_5A1240",
+     "sym": "TRIBE_Player::Train_5A1240",
+     "name": "Train_5A1240",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A1240",
+    "name": "Train_5A1240",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "j0",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
     {
      "name": "l23",
      "views": 1,
@@ -6925,7 +7625,7 @@
      }
     }
    ],
-   "canonical": "M_5A1240",
+   "canonical": "Train_5A1240",
    "why": "base implementation",
    "status": "declared"
   },
@@ -6953,6 +7653,13 @@
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
    "views": [
+    {
+     "name": "j1",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
     {
      "name": "Refund_16C",
      "views": 1,
@@ -6997,6 +7704,13 @@
    },
    "views": [
     {
+     "name": "j2",
+     "views": 2,
+     "sigs": {
+      "void ()": 2
+     }
+    },
+    {
      "name": "p5c",
      "views": 1,
      "sigs": {
@@ -7021,14 +7735,14 @@
      "level": "TRIBE_Player",
      "addr": "0x5A1290",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A1290",
-     "name": "M_5A1290",
+     "sym": "TRIBE_Player::Research_5A1290",
+     "name": "Research_5A1290",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A1290",
+    "name": "Research_5A1290",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
    "views": [
@@ -7038,9 +7752,23 @@
      "sigs": {
       "void ()": 1
      }
+    },
+    {
+     "name": "Research_174",
+     "views": 1,
+     "sigs": {
+      "void (int, int, int)": 1
+     }
+    },
+    {
+     "name": "j3",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
-   "canonical": "M_5A1290",
+   "canonical": "Research_5A1290",
    "why": "base implementation",
    "status": "declared"
   },
@@ -7073,6 +7801,13 @@
      "views": 1,
      "sigs": {
       "void (int, int, int, int)": 1
+     }
+    },
+    {
+     "name": "j4",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
      }
     }
    ],
@@ -7110,6 +7845,13 @@
      "sigs": {
       "void (int, int, int)": 1
      }
+    },
+    {
+     "name": "j5",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
     }
    ],
    "canonical": "M_5A12D0",
@@ -7129,18 +7871,26 @@
      "level": "TRIBE_Player",
      "addr": "0x5A12F0",
      "stub": false,
-     "sym": "TRIBE_Player::M_5A12F0",
-     "name": "M_5A12F0",
+     "sym": "TRIBE_Player::BuySpies_5A12F0",
+     "name": "BuySpies_5A12F0",
      "state": "MATCH"
     }
    ],
    "header": {
     "class": "TRIBE_Player",
-    "name": "M_5A12F0",
+    "name": "BuySpies_5A12F0",
     "sig": "void () __attribute__((thiscall))"
    },
-   "views": [],
-   "canonical": "M_5A12F0",
+   "views": [
+    {
+     "name": "Slot_180",
+     "views": 1,
+     "sigs": {
+      "void ()": 1
+     }
+    }
+   ],
+   "canonical": "BuySpies_5A12F0",
    "why": "base implementation",
    "status": "declared"
   },

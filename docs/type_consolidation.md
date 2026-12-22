@@ -2293,3 +2293,140 @@ dedupe of crt/free_crt.cpp. SymPads re-tuned on the way: 0x51A2E0 (ui/scr_sed.cp
 - Refused folds of mapped views: give the classes the members the planner asks for (pass 4's suggestion);
   not attempted here.
 - TU129 / TU165 / TU240 / TU247 (docs/source_layout.md).
+
+
+## Structure pass 6 (N1): naming the simulation classes (2026-12-22, branch name1)
+
+Naming pass over the simulation side (unit hierarchy, actions, players, AI modules, world / map,
+commands, masters, sprites); N2 names the interface classes and the address-named globals in
+parallel. Every group gated with `Scripts/tu_gate.sh` (full match.py with no WIP worse,
+check_calls 0 MATCH mismatches, native compile of the changed TUs and their includers,
+build_matched.sh, structure_report) and committed; 14 commits. Renames are applied with the
+AST rename (`rename.py member`, batched by scratchpad N1/tools/memberbatch.py), the same name
+is given to every view collect.py maps to the class with the same field at the same offset
+(fviews.py) or that declares the same `_ADDR` method (viewops.py). Records: every rename with
+its evidence in data/types/member_renames_pass6.json (189) and method_renames_pass6.json (458).
+Scratch: scratchpad N1/ (tools: memberbatch.py, mcands.py, mauto.py, fieldev.py, fviews.py,
+viewops.py, body.py, probefix.py, combat_slots.py, gate.sh).
+
+### The 7 RGE_Action_Object slot names (pass 2's back-off): diagnosed
+
+- Mechanism: the slots are introduced by RGE_Static_Object (sim/C_vt627094.hpp declares all 186
+  base slots); RGE_Action_Object redeclares the ones it overrides. Pass 2 renamed the member on
+  RGE_Action_Object only (`rename.py member` renames overrides in subclasses, not the base), so
+  the renamed declaration stopped overriding and became a new virtual of RGE_Action_Object:
+  its vtable gained a slot and every later RGE_Action_Object / TRIBE virtual index moved by 4,
+  which is the 55+ MATCH bodies that broke. Not C2 name hashing, not a symbol-counter TU.
+- Evidence was also wrong for two: the shared stubs (0x407B40 `return 0`, 0x407B80) fill many
+  slots, and pass 2's slot lookup by address picked another slot (+0x21C "Tick", +0x2E0
+  "IsVisiblePlayer").
+- Applied on the base (the rename reaches the override and all calls; gate unchanged):
+  +0x098 CanAffordRepair_407B40 (TRIBE override 0x536CA0), +0x0E4 Ungarrison_52AF30,
+  +0x0FC GetVisibility_407B50, +0x138 TargetId_407BA0, +0x15C IsOther_407BE0,
+  +0x17C AttackPoint_407C30. +0x100 (M_407B80) has no descriptive override and stays.
+  Rule for later passes: rename a virtual on the class that introduces the slot.
+
+### Methods (step 3)
+
+- Unit-hierarchy slots: 107 slot declarations / bodies named from the override bodies (the
+  action-kind command handlers: OrderHeal 0x69, OrderHunt 0x6E, OrderConvert 0x68, OrderRepair
+  0x6A, OrderBuild 0x65, OrderTrade 0x6F, OrderGather 5, OrderExplore 4, OrderEnter 3,
+  OrderTransportTo / OrderUnloadAt 0xC, OrderAttack; range / reload / armour getters from the
+  combat master fields; TargetX/Y/Z; LaunchProjectile / HitTarget; UpdateFacet; Copy /
+  RestoreMaster; Eject; AddConverter / RemoveConverter / ConverterCount (+0x21C..+0x224,
+  TRIBE_Action_Convert Engage / Release); Delete +0x358 (command 106; 0x52F300 was misnamed
+  SaveFacing); IsLocked / SetLocked +0x2D8 / +0x2DC (gates)). A slot declaration without a body
+  of its own takes the offset suffix (OrderHeal_090); bodies keep their address.
+- RGE_Combat_Object (standalone 214-slot class, 0x61E328): its 112 slot_NNN and 10 V_ / Vat_
+  declarations take the canonical slot names with the offset suffix (Damage_078, SetAction_318).
+- TRIBE_Command: the DoNN / SendNN handlers and senders named after their command, checked
+  against each body (Create 4, Train 100, Research 101, Build 102, Game 103, Explore 104, Wall
+  105, Delete 106, AttackGround 107, Repair 110, Unload 111, ToggleGate 114, Flare 115, Work
+  116, Queue 119, GatherPoint 120, Sell 122, Buy 123, OffMapTrade 124, Transform 125, DropRelic
+  126, TownBell 127, BackToWork 128; 103/10 Spies). TRIBE_Player's wrappers follow (Train,
+  Research, Build, BuildWall, BuySpies, SetStance, BackToWork, ToggleTownBell).
+- UnitAIModule's order wrappers (Gather, Repair, Build, Trade, Hunt, Enter, UnloadAt,
+  TransportTo, Explore, Attack, Heal, UseUnit, MoveToObject / MoveToPoint) and target / ring
+  helpers; DiplomacyAIModule IsAlly / IsNeutral / IsEnemy (stance 0 / 1 / 3); RGE_Player and
+  TribeTacticalAIModule helpers; 13 scripted getters / setters / forwarders (mauto.py).
+
+### Members (step 2)
+
+- DAT read order (genieutils records, in the binary loaders' order): RGE_Sprite = Graphic
+  (slp_10, is_loaded_14, layer_29, player_color_2a, box_*, speed_mult_64, frame_duration_68,
+  id_72, mirroring_mode_74, editor_flag_75, ...), TRIBE_Master_Combat_Object = Creatable
+  (train_time_17e, button_id_182, total_projectiles_194, max_total_projectiles_198, spawn
+  area, secondary_projectile_1a8, special_ability_1b0, displayed_pierce_armor_184, ...),
+  TRIBE_Master_Building_Object = Building (construction_graphic_1bc, annexes, transform_unit_1fa,
+  garrison type / heal / repair rate, pile_unit_20c, looting_table_20e, ...).
+- Strategic numbers: TribeTacticalAIModule +0x1A8 is a copy of the 239 strategic numbers
+  (sn_1a8 base, indexed in 0x57xxxx); the named slots take the names of the AddConst_40ECA0
+  table (sn_group_form_distance_540, sn_maximum_town_size_2d0, ...).
+- Ctor parameters / master defaults (RGE_Action_Attack move / attack / idle graphic, range,
+  target position), call parameters, header notes confirmed against the bodies (missile
+  direction / gravity, active sprite frame / previous frame, tactical group target, gate lock,
+  conversion counter, deleted flag). RGE_Combat_Object's fields take the hierarchy's names
+  (world_x/y/z, object_state_48, actions_130, angle_B8, ...). RGE_Static_Object's union alias
+  byte_35 of facet_35 was dropped. Correction inside the pass: TRIBE_Combat_Object +0x198 is
+  total_projectiles (attribute 0x66), not the "work rate" a header note claimed.
+
+### Folds (step 1)
+
+- Master627428 (shared-header master view, 31 placeholders, 582 member uses in four unit TUs)
+  folded into TRIBE_Master_Building_Object after aligning the types the planner refused: one
+  TResourceCost (new sim/TResourceCost.hpp) for the view's Cost627428 and the creatable's Ent6,
+  max_total_projectiles_198 / special_ability_1b0 unsigned char (the view's compares), the view's
+  f2c / f6d copies at the class types; R534FB0 folded into TMasterAttack. Casts 89 added / 86
+  removed (+2 for TaskList627428 over actions_F8, +1 GPTR conversion in an int argument).
+- Master52E420, T62AAE0XTech -> TRIBE_Master_Building_Object; T577890Type ->
+  RGE_Master_Static_Object (casts 5 added / 7 removed).
+- foldplan on the other 40 shared-header views mapped to N1 classes: refused (slot signatures
+  that differ, ctor views, members past the class, by-value use) or net cast increase
+  (TaskList627428 +2, S57BAC0Obj +15, U403FC0 +59, T408370Master +16, Master530460 +2,
+  T5A9780Wld +3); collect.py maps several master / player / world views to the base class
+  while their fields lie past it (Master52DD40, OwnF52DD40, T5A9780Wld): retried against
+  the TRIBE class, still refused (Master52DD40: a char read of the short graphics_angle_1c2).
+
+### Backed off / re-tuned
+
+Nothing backed off. SymPads re-tuned: 0x556D50 (sim/tu_551480.cpp) 15 -> 8, 0x51A2E0
+(ui/scr_sed.cpp) 4 -> 21 (both after batch 1, where several new names already existed as
+identifiers in those TUs). Probe TUs (Scripts/matched_probe*.cpp) follow the renames.
+
+### Numbers
+
+Before = main 09bedbb6, after = name1 tip, collect.py / infer.py re-run.
+
+| | before | after |
+|---|---|---|
+| match.py | [6806/6806], 236 WIP | [6806/6806], 236 WIP, none worse |
+| check_calls | 6803 functions, 39725 relocations, 0 mismatches | same |
+| placeholders in headers (distinct): field_XX / M_ / unnamed slots / pad_ | 694 / 819 / 533 / 726 | 683 / 742 / 470 / 720 |
+| placeholder-named bodies on N1 classes (mcands.py) | 405 | 302 |
+| views (collect) / unmapped | 4780 / 2363 | 4774 / 2357 |
+| pointer casts (measure.py) / byte-offset casts | 12697 / 1099 | 12698 / 1099 |
+| class names defined in >1 file | 19 | 19 |
+
+(The distinct-name counts move little for fields: most renamed fields share their placeholder
+name with other classes, e.g. field_44.)
+
+### Left, and what needs a decision
+
+- Fields: ~420 placeholder fields of N1 classes have no evidence a script accepts (TRIBE_Player
+  per-player int blocks +0x167C / +0x1BDC / +0x1C08, TRIBE_Scenario's disabled tech / unit /
+  building tables (sizes 30 / 30 / 20 but no caller fixes which is which), TRIBE_Gaia,
+  RGE_Unit_Group's vectors). Next: read the save / load and scenario-editor code paths.
+- Methods: 302 placeholder-named bodies left on N1 classes, mostly thin forwarders whose callee
+  is a placeholder too (bottom-up naming), the sprite-list iterators and the AI modules' larger
+  bodies.
+- Folds: the refused views above; the TaskList627428 / TMasterActList and Task627428 / RGE_Task
+  pairs would remove the two casts the Master627428 fold added.
+- RGE_Combat_Object is still a standalone class duplicating the hierarchy's layout (0x61E328 is
+  between RGE_Action_Object and TRIBE_Combat_Object in the binary); making it a real base of
+  TRIBE_Combat_Object is a `rename.py base` job.
+- Files in N2's area touched by call-site follow-ups (one or two lines each): ui/C_scr_game.cpp,
+  ui/scr_sed.cpp (also its SymPad), gfx/tribe_dialog_diplomacy.cpp,
+  gfx/tribe_dialog_send_message.cpp, gfx/tribetechhelpscreen.cpp, engine-late/view.cpp,
+  sim/C_tpnl_obj.hpp and sim/C_diam_map.hpp (their unit views' slot declarations), sim/tpnl_obj.cpp,
+  sim/tpnl_tml.cpp. N2's views of renamed bodies were left with the old names (SGMgr_4E5E40,
+  SGPlayer, TSedPlayer, the panel views of Get_48F970).
