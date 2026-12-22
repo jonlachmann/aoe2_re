@@ -1863,10 +1863,15 @@ void RGE_Unit_Group::ClearStance_46C950()
 // of the original's `fcomp [farR]`). Left: `type = 2` is set after the form_F0 guards in the
 // original (`int type; ... type = 2;` before the stance test gives that, but type then loses ebx to
 // the world pointer: 26), and the type == 6 test's branch polarity (je to the shared `mov ebx,2`).
-WIP_FUNC(0x46C980)
+// 2026-12-22 (wave 8, 6 -> MATCH): three levers together: `type = 2;` after the form_F0 guards, the
+// pending arm's type == 6 case as `goto set2;` into the final `type = 2` (the original's je into the
+// shared block; path's declaration split so the goto does not skip an initialiser), and the third
+// sqrt assigned in its own else block (`l = sqrt(..); if (l > nearR && l > farR)`: fcom/fcomp on one
+// value where the condition-assignment form duplicated it with fld st(0)).
+MATCH_FUNC(0x46C980)
 void RGE_Unit_Group::M_46C980(int stance)
 {
-    int type = 2;
+    int type;
     if (count_D0 <= 0)
         return;
     if (!form_F0) {
@@ -1875,6 +1880,7 @@ void RGE_Unit_Group::M_46C980(int stance)
         if (!form_F0)
             return;
     }
+    type = 2;
     if (stance != -1) {
         type = stance;
     } else if (active_stance_F8 != -1 && active_stance_F8 != 0) {
@@ -1882,9 +1888,10 @@ void RGE_Unit_Group::M_46C980(int stance)
     } else if (pending_F4 == 1) {
         type = form_F0->type_00;
         if (type == 6)
-            type = 2;
+            goto set2;
     } else {
-        TUGPath46C980* path = (TUGPath46C980*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
+        TUGPath46C980* path;
+        path = (TUGPath46C980*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
         if (path || (path = ((TUGA8_46C980*)orders_A8)->path_10) != 0) {
             Vector3* end = path->count_0c >= 2 ? &path->pts_14[path->count_0c - 1] : &g_zero_vec_66f630;
             Vector3 d;
@@ -1901,8 +1908,11 @@ void RGE_Unit_Group::M_46C980(int stance)
                     type = 2;
                 else if (form_F0->type_00 != 1 && (l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) < nearR)
                     type = 2;
-                else if ((l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) > nearR && l > farR)
-                    type = 1;
+                else {
+                    l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x);
+                    if (l > nearR && l > farR)
+                        type = 1;
+                }
             } else {
                 type = 1;
             }
@@ -1911,8 +1921,10 @@ void RGE_Unit_Group::M_46C980(int stance)
             type = 2;
         if (AllMovable_46C130() == 1)
             type = 0;
-        else if (type == 6 && target_34C == -1)
+        else if (type == 6 && target_34C == -1) {
+        set2:
             type = 2;
+        }
     }
     if (form_F0->type_00 != type || stance != -1) {
         C_cluster_465B10* f = form_EC;
