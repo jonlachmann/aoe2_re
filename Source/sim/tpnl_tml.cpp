@@ -921,14 +921,10 @@ void TRIBE_Panel_Timeline::DrawAxis_5AE770()
 // ceil(width/w) x ceil(height/h) cells through 0x51EFF0; the +0x16C fill colour
 // paints the whole rect; otherwise the parent panel (+0x40) draws its own
 // background rect. A failed draw-area lock returns immediately.
-// WIP (4 instructions): `left = (short)rows` gives the original's `movsx eax,ax`
-// before the row counter store, which also fixed the draw temporaries' scratch
-// rotation (20 -> 4). Left: VC6 threads the rows=1 else arm past the
-// `(short)rows > 0` guard (relocated after the body, `jmp` to the movsx); the
-// original keeps it inline at 0x7b falling into `test ax,ax`. A short `sr` local,
-// `--left`, cols-style rows if/else: still threaded. Natural `for (row < rows)`
-// loops stop the threading but lose the left/n countdowns (50).
-WIP_FUNC(0x5AEAA0)
+// The cell loops are plain `short` for loops against the (short) counts: VC6 makes the
+// row/col counters and the left/n countdowns itself (int counters: 50; the hand-written
+// countdown do-whiles let VC6 thread the rows=1 arm past the guard).
+MATCH_FUNC(0x5AEAA0)
 void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
 {
     TPanel* b = this;
@@ -950,24 +946,12 @@ void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
                 rows++;
         } else
             rows = 1;
-        if ((short)rows > 0) {
-            int row = 0;
-            int left = (short)rows;
-            do {
-                if ((short)cols > 0) {
-                    int col = 0;
-                    int n = (short)cols;
-                    do {
-                        shape_154->Draw_51EFF0(b->render_area_20,
-                                               b->x_0c + col * (short)w_158,
-                                               b->y_10 + row * (short)h_15a, 0, 0);
-                        col++;
-                        n--;
-                    } while (n);
-                }
-                row++;
-                left--;
-            } while (left);
+        for (short row = 0; row < (short)rows; row++) {
+            for (short col = 0; col < (short)cols; col++) {
+                shape_154->Draw_51EFF0(b->render_area_20,
+                                       b->x_0c + col * (short)w_158,
+                                       b->y_10 + row * (short)h_15a, 0, 0);
+            }
         }
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_background_shape");
         return;
