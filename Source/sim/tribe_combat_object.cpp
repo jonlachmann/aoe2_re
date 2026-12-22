@@ -1786,6 +1786,12 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 // master, edi to target, ebp to d and spills mb/tb. The k < d "lower" arm is
 // still laid out inline (original: after the V170 block); else-first and
 // `||` spellings give the same layout.
+// 2026-12-22 wave 7 (97 -> 58): `if (k >= d) {upper} else {lower}` puts the lower arm after the V170
+// block like the original; each rand() is read inside its fa/fb expression (the original computes fa
+// between the two calls); the 1/32767 and 0.5 scales as float literals (operand order of the fmuls);
+// the spawn loop counts n down (k == n there). Left: registers: the original keeps target in ebp, the
+// master in edi and n in memory ([esp+0x14], reloaded into ebx for the loop), ours target edi, master
+// ebp, n ebx; tg removed / non-const, c/k loop copies of n: 58..62.
 WIP_FUNC(0x534940)
 bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
 {
@@ -1828,14 +1834,14 @@ bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
                 k = 1;
         } else
             k = d;
-        if (k < d) {
-            field_168 = 0.05f;
-            field_19C = (char)(field_19C + (char)k);
-        } else {
+        if (k >= d) {
             k = d;
             field_19C = 0;
             if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
                 this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
+        } else {
+            field_168 = 0.05f;
+            field_19C = (char)(field_19C + (char)k);
         }
 after_n:
         n = k;
@@ -1853,17 +1859,15 @@ gate:
             }
             if (n > 0) {
                 do {
-                    int r1 = rand_5FCA45();
-                    int r2 = rand_5FCA45();
-                    float fa = (float)((float)r1 * ((Master627428*)master_08)->f19c * g_61cca0
-                                       - ((Master627428*)master_08)->f19c * g_flt_0_5_61C588);
-                    float fb = (float)((float)r2 * ((Master627428*)master_08)->f1a0 * g_61cca0
-                                       - (((Master627428*)master_08)->f1a0) * g_flt_0_5_61C588);
+                    float fa = (float)((float)rand_5FCA45() * ((Master627428*)master_08)->f19c * 3.0518509e-05f
+                                       - ((Master627428*)master_08)->f19c * 0.5f);
+                    float fb = (float)((float)rand_5FCA45() * ((Master627428*)master_08)->f1a0 * 3.0518509e-05f
+                                       - (((Master627428*)master_08)->f1a0) * 0.5f);
                     RGE_Master_Static_Object* g = tg->master_08;
                     float f3 = (g->height_3c) * g_flt_0_5_61C588 + tg->world_z_40;
                     sub_534C10(tg->world_x_38, tg->world_y_3c, f3, a2, fa, fb, 0, tg);
-                    k--;
-                } while (k != 0);
+                    n--;
+                } while (n != 0);
             }
         }
         if (changed && ((Master627428*)master_08)->f144 >= 0)
