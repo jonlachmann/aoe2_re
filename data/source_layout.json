@@ -673,7 +673,9 @@
    "0x409E90",
    "0x409EC0",
    "0x409F40"
-  ]
+  ],
+  "path": "Source/app/tu_409E60.cpp",
+  "path_name": "placeholder"
  },
  "TU015": {
   "kind": "game",
