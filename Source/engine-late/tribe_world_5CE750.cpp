@@ -168,6 +168,10 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
 // jmp test` and puts the write block at the end. Tried && / do-while / goto /
 // ?: (gives neg/sbb) / helper / long size / separate fread local; permute: none.
+// 2026-12-22 wave 8 (19 -> 5): the reset as `size = fseek(f, 0, 0) != 0 ? 0 : size;` stops the
+// threading (the original's `xor eax,eax; mov [size],eax; jmp test` arm, the write block at the end);
+// left: VC6 turns that ternary into `neg/sbb/not/and` where the original branches (`test; je; xor`).
+// `int t = ftell(..); if (!fseek(..)) size = t;` also 5 (t in ebx); inline helpers 19..129.
 
 // 0x5CEFB0 — slot +0xAC: base load 0x5E9D50, a fresh +0x298 object
 // (0x5BFD10 from the file), then for saves newer than 1.14..1.17 the
@@ -305,8 +309,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
             if (f) {
                 if (fseek_5FFB8D(f, 0, 2) == 0) {
                     size = ftell_5FFE0B(f);
-                    if (fseek_5FFB8D(f, 0, 0) != 0)
-                        size = 0;
+                    size = fseek_5FFB8D(f, 0, 0) != 0 ? 0 : size;
                 }
             }
             if (size > 0) {
