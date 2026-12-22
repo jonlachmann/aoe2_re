@@ -11794,7 +11794,9 @@
    "0x5463D0",
    "0x5464C0",
    "0x546720"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_deposit.cpp",
+  "path_name": "inferred: core vt:0x628A9C TRIBE_Action_Deposit"
  },
  "TU213": {
   "kind": "game",

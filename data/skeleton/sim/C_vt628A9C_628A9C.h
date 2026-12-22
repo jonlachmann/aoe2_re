@@ -9,7 +9,7 @@
 
 class C_vt628A9C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_546280 [matched] — Source/sim/C_vt628A9C.cpp
+    virtual void slot_000();  // slot +0x000: sub_546280 [matched] — Source/sim/tribe_action_deposit.cpp
     virtual void slot_001();  // slot +0x004: sub_4097C0 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_002();  // slot +0x008: sub_409660 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_003();  // slot +0x00C: sub_409810 [matched] — Source/app/C_vt61C524.cpp
@@ -19,10 +19,10 @@ public:
     virtual void slot_007();  // slot +0x01C: sub_547370 [matched] — Source/sim/C_vt628A9C.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_010();  // slot +0x028: sub_5464C0 [matched] — Source/sim/C_vt628A9C.cpp
+    virtual void slot_010();  // slot +0x028: sub_5464C0 [matched] — Source/sim/tribe_action_deposit.cpp
     virtual void slot_011();  // slot +0x02C: sub_54BE10 [matched] — Source/sim/C_vt61C8E4.cpp
-    virtual void slot_012();  // slot +0x030: sub_546720 [matched] — Source/sim/C_vt628A9C.cpp
-    virtual void slot_013();  // slot +0x034: sub_546720 [matched] — Source/sim/C_vt628A9C.cpp
+    virtual void slot_012();  // slot +0x030: sub_546720 [matched] — Source/sim/tribe_action_deposit.cpp
+    virtual void slot_013();  // slot +0x034: sub_546720 [matched] — Source/sim/tribe_action_deposit.cpp
     virtual void slot_014();  // slot +0x038: sub_409A20 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_015();  // slot +0x03C: sub_409A30 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_016();  // slot +0x040: sub_409BD0 [matched] — Source/app/C_vt61C524.cpp
@@ -32,6 +32,6 @@ public:
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/C_vt61C524.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/C_vt61C62C.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/C_vt61C524.cpp
-    virtual void slot_023();  // slot +0x05C: sub_5463D0 [matched] — Source/sim/C_vt628A9C.cpp
-    void method_000();  // sub_546350 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt628A9C.cpp
+    virtual void slot_023();  // slot +0x05C: sub_5463D0 [matched] — Source/sim/tribe_action_deposit.cpp
+    void method_000();  // sub_546350 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_action_deposit.cpp
 };

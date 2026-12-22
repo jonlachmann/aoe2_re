@@ -216,7 +216,7 @@ TU208  542A50-5431C0  medium  Source/sim/tribe_action_heal.cpp  [inferred: core 
 TU209  5431C0-544CF0  medium  Source/sim/tribe_action_hunt.cpp  [inferred: core vt:0x6288B8 TRIBE_Action_Hunt]
 TU210  544CF0-545050  medium  Source/sim/tribe_action_housing.cpp  [inferred: core vt:0x628998 TRIBE_Action_Housing]
 TU211  545050-5461F0  medium  Source/sim/tu_545050.cpp  [placeholder]
-TU212  5461F0-546770  medium  Source/sim/C_vt628A9C.cpp(7)  [current]
+TU212  5461F0-546770  medium  Source/sim/tribe_action_deposit.cpp  [inferred: core vt:0x628A9C TRIBE_Action_Deposit]
 TU213  546770-547190  medium  Source/sim/tribe_action_make_obj.cpp  [inferred: core vt:0x628B7C TRIBE_Action_Make_Obj]
 TU214  547190-547830  medium  Source/sim/C_vt628C60.cpp(8), Source/sim/C_vt628A9C.cpp(1)  [current]
 TU215  547830-548120  medium  Source/sim/C_vt628D40.cpp(10), Source/app/C_vt61DA40.cpp(1)  [current]
