@@ -3119,3 +3119,39 @@ force over which variable each loop uses or the order of independent increments.
   prioscan: 0x412530 `_fd$` >= 707 gives 107 (pure colour order r vs fd; no source lever yet), 0x417A40 best
   200 (no), 0x47C270 none. Reload order before a call follows the live ranges' heap addresses (0x47E0D0: x0, y0,
   x1 consecutive, `this` later; the original has y0 after `this`); SymPad 0..39 flat there.
+
+## Lessons from wave 7 (2026-12-22)
+- (agent G: tpnl_obj, tu_5BDDB0, xaudio_kernels, unitaimodule, tribe_map, small ui/sim TUs) **Put a counter's
+  increment where the original's `inc` is (0x5AA4C0 70 -> 50, 0x5AA870 50 -> 25).** Both panel draw loops had
+  `k++;` right after the AddCell call; the originals increment k at the end of the body, after the column
+  wrap (0x5AA870 fused with the `if (k > last) break;` test: `inc eax; cmp eax,[last]; jg`). Moved there (k is
+  not read in between and no `continue` sits in between, so the value is the same) the row y took the
+  original's frame slot (in 0x5AA870 the dead `busy` parameter's home, as the old note had described) and half
+  the register diff went. scratchpad/G7/tools/sinkinc.py moves every `x++;` / `x--;` / `x += e;` line alone to
+  each legal earlier or later boundary of its block (it stops at a use of x, a jump, a label or a nested
+  block): over this pool it also found 0x5BEC70's `n++` (34 -> 22). Read where the original's `inc`/`add` of a
+  local sits before trusting the source order of side-effect-free updates.
+- **Failure blocks that the original lays out at the end of an arm: `goto` forward to a label there (0x5BEC70
+  34 -> 15, 0x5AA4C0).** 0x5BEC70's original places its "unset" block (`if (used != 2) return 0;`) after the
+  switch, at the end of the `if (used)` arm; `if (v == -1 && (i == 10 ? !f6c : (i != 11 || !f70))) goto unset;
+  ... switch {..} continue; unset: if (used != 2) return 0;` gives that layout, where the old `ok` flag
+  materialised a setne and the goto forms with an `if (0) { unset: }` block or an else-if chain gave 32..44.
+  In 0x5AA4C0 the type scan stores 0xa489 on the loop's fall-through and 0xa48a on a branch target behind it:
+  `for (..) if (diff) goto diff; str = 0xa489; if (0) { diff: str = 0xa48a; }` (break + `if (i >= cnt)` or
+  `if (i < cnt)` forms add a compare). Left in 0x5BEC70: the ternary's first arm becomes a `sete`.
+- **A local that the permuter added to one copy of repeated code belongs in every copy (0x5F7CE0 14 -> 5).**
+  The jstereo branch kept `int tmp1 = getbits(..); code = tmp1;` "for gain" and was the only copy with the
+  original's `[code*12 + group]` SIB order; the same two statements in the XK_SMP macro fixed three of the
+  four other copies. (VC5; the first copy has the plain order in the original, and a plain first instance
+  flips the second one instead: per-copy temp ids again.)
+- **The original's blocks are evidence for an if-chain over a ternary (0x5AB8B0, not applied).** kind is
+  built with branches (a4 tested first: 6/4, else 5/3, a byte in a3's dead slot) where `a4 ? 4 : 3` folds to
+  setne; `else if (a4) kind = 4; else kind = 3;` gives the block shape but moves the &rec[pressed] pointer from
+  eax to edi (24 -> 35). Noted in the WIP comment; a later lever may make it pay.
+- Sweeps that found nothing more here (A5/B6/C5/D5/D6/E5/E6 tools copied to G7/tools, marker regexes fixed):
+  tails, loopx, swap2, swapcmp, unnameg, namesub2, argg, unmove, copysub, scopehoist, hoistdecl, compound,
+  declmove over the near WIPs (0x5AAD10, 0x59B0E0, 0x4C1910, 0x49D7E0, 0x5AB8B0, 0x5A9040, 0x4C9C30,
+  0x447E00, 0x586820, 0x586330) and accx5 (this/self), accgreedy, slotcombo, swapadj over part of them; the
+  shared machine made each tpnl_obj WIP take ~1 h per tool set, so 0x5A7950 / 0x417A40 / 0x412530 were only
+  partly swept. Statement-order permutations of the found arm in 0x5BEC70 gave the `found = 1` move
+  (18) that is NOT the binary's order (noted in the WIP).
