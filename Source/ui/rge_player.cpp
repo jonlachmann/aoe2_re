@@ -1057,6 +1057,8 @@ void RGE_Player::LoadState_4AB560(int stream)
 // 2026-12-21 wave 5: took the `short k = 0;` before the stance test (23 -> 3; every register of the original).
 // Left: `xor eax,eax` (k = 0) is scheduled above `test ebx,ebx` and the n guard compares with bx; k = 0 inside
 // the if, k declared before the read, `!flag`, a do-while guard: 18..23.
+// 2026-12-22 wave 8: function-scope `short i` shared by both loops (i = 0 before the test): 3; for-init
+// `k = 0` after a dead `short k = 0;`: 23; contwrap/ifswap/typesw sweeps: no change.
 WIP_FUNC(0x4AB660)
 void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
 {

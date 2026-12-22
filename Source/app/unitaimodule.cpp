@@ -828,6 +828,8 @@ int UnitAIModule::PrevTargetType_412C20()
 // from [esp+0x10] instead (tried ~20 shapes).
 // W5-01: a separate At2 for the Remove call (n inside the if, no n, a Grow
 // helper, `n > cap` test): all reload i (`mov eax,[esp+0x10]; inc eax`).
+// 2026-12-22 wave 8: S412C30List::At with `int n = i + 1` inside the if (or i + 1 inline): 15 (i reloaded
+// from [esp+0x10] for the lea); `cap - 1 < i`, `cap > n`: 19; nc as one ternary / default-override forms: 30..64.
 WIP_FUNC(0x412C30)
 int S412C30AI::Update_412C30(unsigned long time)
 {
@@ -2899,6 +2901,16 @@ out:
     return r == 1;
 }
 
+// 2026-12-22 wave 8 (213, first notes): the whole body is ebx/edi swapped: the original has the -1 constant in
+// ebx and #0 / then n in edi; ralog: n (param, prio 18) finds edi taken by act/id/p pieces coloured earlier
+// (original: act and id in ebp), the #-1 web is prio -84. `int tmp1 = n->caller_0;` before V_1BC is permuter
+// debris: the original loads n->caller_0 as the argument after the V_128 call; without it 234 (frame 0x2c vs
+// the original's 0x30: one slot short). Layout: the original keeps the 0x1F9 arm's ClearTarget/V_54(1)/V_1C
+// copy inline and jumps the default (and 0x1FB) into it; ours keeps the default's copy before the final
+// return 2 (default position, split `||` arms, `goto` from default: register diff unchanged at 213).
+// Sweeps (unname7, swap2, sinkinc, initx, tails, unname, argloc, posret, guardmerge, copysub, scopex,
+// accgreedy 209, declmoveg 165 = load moved before AddUnique/a test, not the binary's order; contwrap,
+// ifswap, xshape): nothing faithful.
 WIP_FUNC(0x417A40)
 int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
