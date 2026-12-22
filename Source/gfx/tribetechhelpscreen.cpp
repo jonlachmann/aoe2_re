@@ -2809,6 +2809,12 @@ void TribeTechHelpScreen::M_455930()
 // max computation (24); goto none/found shapes 26. Not committed.
 // 2026-12-21 wave 5 (23 -> 20): top before bot in both t arms (`top = t; bot = b;`, `top = -1; bot = -1;`;
 // adjacent-statement swap sweep).
+// 2026-12-22 wave 8 (20 -> 17): the search's id-mismatch exit and an explicit `k = i; if (k >= count)`
+// guard `goto none`, a label inside the t < 0 arm (the original's shared -1 block); the loop's
+// fall-off keeps its own -1 block and `b = h + t` now sits before the t < 0 test (lea) as in the
+// original. Left: the guard compares an ebp copy of k (`mov ebp,ecx; cmp ebp,eax`), `lea ecx,[edx+eax]`
+// operand order (h base), h/i frame slots swapped, ch reloaded into ebp in the max loop. k0/i guards,
+// do-while (24..67), `t + h`: no gain; declmoveg/initx/swap2/sinkinc/namesub2/argloc: 17.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -2848,9 +2854,12 @@ void TribeTechHelpScreen::AlignColumns_455D00()
         int cur = cols_7fc[i].id_4;
         if (id != cur) {
             int ok = 0;
-            for (k = i; k < colCount_7f8; k++) {
+            k = i;
+            if (k >= colCount_7f8)
+                goto none;
+            for (; k < colCount_7f8; k++) {
                 if (cur != cols_7fc[k].id_4)
-                    break;
+                    goto none;
                 if (cols_7fc[k].f2a0 == 1) {
                     ok = 1;
                     break;
@@ -2863,6 +2872,7 @@ void TribeTechHelpScreen::AlignColumns_455D00()
                 t = cols_7fc[k].f294;
                 b = h + t;
                 if (t < 0) {
+none:
                     top = -1;
                     bot = -1;
                 } else {
