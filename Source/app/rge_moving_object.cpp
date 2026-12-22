@@ -3135,6 +3135,7 @@ void RGE_Action_Object::Goto_492350(int x0, int y0, int x1, int y1)
 // esi, reloading ys[0] after CanReach; ours splits x0 (`dec ebp`) and caches
 // both cursors (xs[0] ebp, ys[0] esi).
 // WIP: 128 instructions differ (was 132; permute: moved s decl before side-if and ys[1]=ys[0] after side-if kept for gain; repaired invalid pre-switch tx/ty reads and restored count-- at loop top). Left: register/scheduling differences.
+// 2026-12-22 wave 7 (100 -> 94): `int s = 0;` declared before the first CanReach test (declmove sweep).
 WIP_FUNC(0x4923D0)
 char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
@@ -3174,6 +3175,7 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
     default:
         __assume(0);
     }
+    int s = 0;
     if (CanReach_4926B0(xs[0], ys[0])) {
         *outX = xs[0];
         *outY = ys[0];
@@ -3181,7 +3183,6 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
         found = 1;
     }
     xs[1] = xs[0];
-    int s = 0;
     if (side == 2 || side == 0) {
         dirs[0] = 0;
         dirs[1] = 1;
