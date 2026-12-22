@@ -3369,3 +3369,55 @@ force over which variable each loop uses or the order of independent increments.
   before believing it; the one kept here (the field_918 scan, 293 -> 239) was written by hand.
 - 0x50A8A0 239 -> 235: C5 unname removed the permuter's `TSedObj** fp1 = &SEDPL->sel_1a4` slot pointer (both
   reads through `SEDPL->sel_1a4`); SymPad unchanged. Re-run unname after every accepted edit in big bodies.
+- (agent A: tribetechhelpscreen, mp_setup, tpnl_tml, rge_master_static_object, tu_551480, small ui/sim TUs)
+  **Edits that are worse alone can be the pair that matches: pairx.py (0x5AFE40 15 -> MATCH).** The else arm's
+  first Lerp argument as a local (`int ha = ra->rec_20->field_8;`, the original loads both arguments before the
+  pushes like the mode-1 arm) scored 24 alone, dropping that arm's `lim` local (the original loads y before
+  `bottom + top`) 29 alone; together 2. scratchpad/A7/tools/pairx.py generates singles in the WIP body (argloc:
+  each non-trivial call argument as a C2679-probed typed local; unname: a call-free single-assignment local
+  inlined; declmove: a declaration line moved within its block), compiles them, then combines the K best that
+  CHANGE the score (better or up to +SLACK worse; singles equal to the base are mostly no-ops) pairwise when
+  their line ranges are disjoint (difflib hunks). It rediscovers the 0x5AFE40 pair from the old source; on the
+  pool it also took parked 0x459310 14 -> 12 -> 10 (x before y, then x0 un-named: tools/pxg.sh applies the best
+  and reruns). pairx3.py also tries each new argument local hoisted up to 6 statement boundaries (not across a
+  call): that rediscovers 0x45ABD0's `int tw = width_184;` before the tx clamp (right before the call: no
+  change; 6 lines up: 49 -> 28), and pairx2/3 treat a bare member name as a non-trivial argument. Reject hits
+  that reorder calls: on 0x47A080 the best pairs (217) put the _ftol calls back into the wrong order. Run it
+  after the single sweeps; one function costs singles + K*(K-1)/2 compiles (~1 h for a 2 KB body here).
+- **SIB order of two named locals = their first-reference order; an initialiser counts (0x5AFE40, 2 -> MATCH).**
+  `y + hi` was `[hi + y]` in one arm and `[y + hi]` in the other in the original: one function-scope `hi`
+  whose first reference came after `int y = top_190;` (key = id * 32, larger first). `int hi = 0;` at the top
+  of the function makes hi's id smaller than y's, so y becomes the base where the original has it (the else
+  arm's add kept its order). docs/matching.md "SIB base/index order" lists `pp = 0` first references for
+  pointers; a dead init of an existing int works the same way: 0x4598F0's `int cy = 0;` gave the original's
+  `lea ebx,[ht + cy]` (26 -> 25). scratchpad/A7/tools/initx.py tries `T v = 0;` for every uninitialised
+  declaration (greedy).
+- **Check the _ftol order against the binary (0x47A080, call-order fix, 228 -> 239).** The permuter had kept
+  `tx0, ty0, tx1, ty1` "for gain"; the original converts x0, x1, y0, y1 (follow the `fld [esp+X]` before each
+  `call _ftol` to its float). Call-target checks (check_calls, wip_triage facts, scratchpad/A7/tools/callseq.py)
+  can't see it: every target is _ftol. The other callseq differences in this pool were layout (a return block
+  duplicated where the original jumps into a shared tail: 0x5C56B0 case 0x64, 0x4F6610; different cross-jump
+  merges: 0x458960, 0x451440), not logic.
+- **A byte local that C2 re-reads from memory: widen it (0x4598F0 38 -> 25, the volatile stand-in removed).**
+  `unsigned char cnt = cell->b20c;` was folded back into `cell->b20c` at each test (the copy is the memory
+  byte itself), so the original's frame slot for cnt never appeared and the WIP used a volatile read.
+  `unsigned int cnt` (zero-extension = its own web) is kept in the original's [esp+0x28] slot and gives the
+  original's `jbe` (int: `jle`, 28); only the byte-sized store is left. When the original spills a value
+  that ours re-reads, try a wider (unsigned) type before slot pointers or volatiles.
+- **A second counter as the store index moves the pointer IV's bump (0x45ABD0 49 -> 15).** `spot_100[cnt].x =
+  icons->x[i]; .. cnt++;` (cnt == i in every iteration) puts the spot pointer's `add eax,0x14` right after
+  `cnt++` like the original; `spot_100[i]` bumps it at the loop latch. With `int tw = width_184;` before the tx
+  clamp (the original loads the width into ebp there: 49 -> 28) the loop body matched. When the original bumps
+  a strength-reduced pointer in mid-body, look for the counter that is incremented there.
+- **Arm order from the jump direction (0x5C56B0 96 -> 85).** The original jumps out of line on `obj != 0` and
+  lays the hit-scan inline: `if (!obj) { scan } else if (building) obj = ..;` instead of `if (obj) {..} else {
+  scan }`. A switch case that owns a table entry but shares the default's body is `case 0xc: default:` (one
+  block like the original; here it rotated the round-robin picks from an earlier case, 99, so not applied).
+- **Frame order of local arrays (0x4F4920, open).** Declaration order (120 permutations), names, block scopes
+  and reference counts (an extra use, a dropped use) never moved `num[256]`/`spec[260]`; only the sizes did
+  (equal sizes put num on top like the original, the larger one goes on top otherwise). The original has
+  spec (260) below num (256): a tie-break we have not found.
+- Smaller: greedy declaration moves (scratchpad/A7/tools/declmoveg.py) 0x456470 40 -> 38, 0x459090 45 -> 43;
+  0x4E9C20's `int frame = 2;` at the top gives 26 (38) but the original materialises 2 in the loop preheader
+  (not applied); initx.py's only hit: 0x4E9C20 `int sel = 0;` 38 -> 37. Sweeps with no further hits here: tails, loopx, swap2, unname, argloc, namesub2, scopehoist,
+  compound, elseif, loopform, unmove, copysub, hoistdecl, swapcmp, declmove (E6/B6/C6/D6 tools) over all 31.
