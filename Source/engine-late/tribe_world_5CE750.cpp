@@ -10,30 +10,6 @@
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
 #include "engine-late/TWorldEntry.hpp"   // TWorldEntry / TTribeEntry
 
-// Sub-objects the tribe world's load slots create.
-class TTribeMap {                                                                                   // 0x599220
-public:
-    TTribeMap(int fd, RGE_Sound** sounds, int a3);
-    TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
-    void LoadTerrainObjects_480AD0(int a);
-    char pad_00[0xb980];
-};
-class TTribeSim { public: TTribeSim(TRIBE_World* w, int a2); char pad_00[0x25c4]; };              // 0x58AA50
-class TTribe6C {                                                                                    // 0x5C0AA0
-public:
-    TTribe6C(int fd);
-    TTribe6C(int a1, int a2);     // 0x5C0BB0
-    char pad_00[0x61f8];
-};
-class TTribe58 { public: TTribe58(int fd); char pad_00[0xc]; };                                     // 0x595A90
-class T5C8FF0Obj {                                                                                  // 0x58F260
-public:
-    T5C8FF0Obj(int fd, TRIBE_World* w);
-    T5C8FF0Obj(char* name);       // 0x58F65D
-    ~T5C8FF0Obj();                // 0x58FA2F
-    void Save_58FB0F(int fd);
-    char pad_00[0xc];
-};
 class T5C8FF0Obj29C {                                                                               // 0x591BC0
 public:
     T5C8FF0Obj29C(int fd, int a2);
@@ -46,22 +22,6 @@ public:
     char pad_00[0x24];
     int player_24;                // +0x24
     char pad_28[4];
-};
-class T5CA7E0Obj2A0 { public: ~T5CA7E0Obj2A0(); char pad_00[0x10]; };                              // dtor 0x499CC0
-class TGaiaPlayer {                                                                                 // 0x5A4350
-public:
-    TGaiaPlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, int a5);
-    TGaiaPlayer(int fd, TRIBE_World* w, short id);  // 0x5A40D0
-    char pad_00[0x1ed8];
-};
-class TTribePlayer {                                                                                // 0x59C600
-public:
-    TTribePlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
-    TTribePlayer(TRIBE_World* w, TWorldEntry* e, short id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
-    TTribePlayer(int fd, TRIBE_World* w, short id);  // 0x59BC60
-    char pad_00[0x1c34];
 };
 
 class T40E8D0 {
@@ -77,18 +37,12 @@ public:
     ~T55A110();                   // 0x55A440
 };
 
-struct TWorldPlayerSetup {
-    char names[9][0x41];          // +0x000
-    char types[9];                // +0x249 (0 human, 4 computer)
-    char civs[9];                 // +0x252
-};
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
-struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
 
 // 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
 // 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
@@ -96,106 +50,12 @@ struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0
 // The +0x26C..+0x284 stores in field order (3 and 6 live ranges overlap, so
 // the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
 // plain loop (folded [esi+0x28B] stores).
-#ifndef MATCHED_NATIVE
-class C_TribeWorld_5C85D0 {
-public:
-    void* vt_00;
-    int f_04;
-    int f_08;
-    char pad_0c[0x1f4 - 0xc];
-    int f_1f4, f_1f8, f_1fc, f_200, f_204, f_208;
-    unsigned char b_20c; char p_20d[3];
-    int f_210;
-    unsigned char b_214, b_215, b_216; char p_217;
-    float f_218, f_21c, f_220, f_224, f_228, f_22c, f_230, f_234;
-    int f_238[9];
-    int f_25c, f_260, f_264, f_268, f_26c, f_270, f_274, f_278, f_27c, f_280, f_284;
-    unsigned char b_288, b_289, b_28a;
-    unsigned char a_28b[9];
-    unsigned char b_294, b_295; char p_296[2];
-    int f_298, f_29c, f_2a0, f_2a4;
-    void Init_5E28B0();           // base world ctor
-    C_TribeWorld_5C85D0* Init_5C85D0();
-};
-#endif
-
-class Td5c8790 {
-public:
-    void Other_5c8790();
-};
-
-// 0x5C8790 — destructor: free the script, +0x1F4, +0x298, +0x29C and
-// +0x2A0 objects, then the base world destructor 0x5E2CF0.
-// The destructor symbol carries the address in its class name; the base
-// destructor 0x5E2CF0 comes from a local view of the base world.
-class TWorldBase5E2CF0 {
-public:
-    virtual void v00();
-    ~TWorldBase5E2CF0();          // 0x5E2CF0
-};
-class C_TribeWorld_5C8790 : public TWorldBase5E2CF0 {
-public:
-    ~C_TribeWorld_5C8790();
-};
-
-// 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
-class T5C8B30Obj { public: T5C8B30Obj(int a1); char pad[0x2c]; };
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int g_64d4c0;
 #include "game/C_global_66451C.hpp"
-struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
 
-// 0x5C92D0 — slot +0x70: save: the world scripts (flag, 0x40EB90 /
-// 0x55A460), base save 0x5E6A70, the tribe block +0x200..+0x268, two game
-// option bytes, the +0x288 flags, the +0x298 object (0x5BFF00), the nine
-// +0x28B flags, then four game settings as dwords.
-class T5C92D0Script { public: void Save_40EB90(int fd); };
-class T5C92D0Script2 { public: void Save_55A460(int fd); };
 class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
-
-// 0x5C9790 — slot +0x64: GAIA's civ (0x5C1A40 / 0x4CEDA0 on the +0x6C
-// object, index 8): copy each master object of the civ entry into player
-// 0's type table (clone when missing, else slot +0x04 copy keeping the
-// +0x56 / +0x14 fields and re-pointing the player's objects of that type
-// via their slot +0x60), then GAIA's 0x59FB00 by the civ value 1..4.
-class T5C9790Type {
-public:
-    virtual void v00();
-    virtual void Copy_004(T5C9790Type* src);
-    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1c();
-    virtual T5C9790Type* Clone_020();
-    char pad_04[0x10];
-    short s_14;                 // +0x14
-    char pad_16[0x40];
-    char b_56;                  // +0x56
-};
-struct T5C9790TypeId { char pad_00[0x10]; short id_10; };
-class T5C9790Obj {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void SetType_060(T5C9790Type* t);
-    int f04;
-    T5C9790TypeId* type_08;     // +0x08
-};
-struct T5C9790List { int f00; T5C9790Obj** items_4; int count_8; };
-struct T5C9790Entry { char pad_00[0x18]; short count_18; char pad_1a[2]; T5C9790Type** types_1c; char pad_20[8]; char b_28; };
-class T5C9790Player {
-public:
-    char pad_00[0x74];
-    T5C9790Type** types_74;     // +0x74
-    T5C9790List* list_78;       // +0x78
-    char pad_7c[0x25];
-    char b_a1;                  // +0xA1
-    void Age_59FB00(int a);
-};
-class T5C9790Civ { public: int M_5C1A40(int i); int M_4CEDA0(int i); };
 
 // 0x5C9A50 — create the world's script objects (+0x1F8: 0x40E8D0 with
 // 2500/110/100/8; +0x1FC: 0x55A110 over it), run the 0x5575D0 / 0x54F640
@@ -276,19 +136,6 @@ struct T5C9E10Map {
 struct T5CF1F0List { char pad_00[4]; T5C9E10Obj** items_04; int count_08; };
 struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; T5CF1F0List* list_78; T5CF1F0List* list_7c; };
 
-// 0x5CA230 — slot +0xE0: load a saved game: a fresh +0x2A0 object, clear the
-// nine app player slots (0x422240), the embedded world scripts (0x40EA20 /
-// 0x55A110 load ctors, then 0x5575D0 / 0x54F640 / 0x556D50), the base load
-// 0x5E48C0, the tribe block +0x200..+0x268, then by save version (0x6611FC)
-// the game options, the +0x288/+0x294 flags, a new +0x298 object (0x5BFD10),
-// the nine +0x28B flags and four game settings; finally re-init the +0x74
-// object with gaia's object types 83 and 535.
-class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          // 0x499CA0
-class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); char pad_04[0xf70]; };   // 0x40EA20
-class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
-class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
-struct T5CA230Map { char pad_00[0x8ecd]; unsigned char b8ecd; unsigned char b8ece; };
-class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
 extern "C" void sub_556D50(int a1, int a2, int a3);
@@ -323,7 +170,6 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "sim/T5BB.hpp"
 extern S422D50* g_chat_log_664524;
 extern char g_662be0[];
-class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
@@ -369,12 +215,8 @@ public:
     void Res_59FCF0();
     int Get_48F970();
 };
-struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
-class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
 struct T5CA7E0Sim { char pad_00[0x25c0]; TCommunications_Handler* comm_25c0; };
 #include "types/ui/C_cluster_4873F0.h"
-class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFCC0
-struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
@@ -386,22 +228,7 @@ extern void* __cdecl malloc_5F8F80(int n);
 #define O6C ((TRIBE_Scenario*)obj_6c)
 #endif
 
-// 0x5CC840 — slot +0xEC: base start 0x5E5A00, clear the +0x288 flags, the
-// per-player attribute defaults (200/200/100/100, +0xE0 100), the world
-// scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
-// the +0x298 object (0x5BFCC0) if missing.
-class TWorld298Obj { public: TWorld298Obj(TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFCC0
 void __cdecl sub_556D50(int a, int b, int c);
-
-// 0x5CC990 — TRIBE_World slot +0xDC (world update): score-timer victory for
-// game type 2, then per-team relic/wonder countdowns (+0x204 / +0x208), then
-// the base world update 0x5E68E0.
-struct Fg5CCScore {
-    int Get_4A2060();
-};
-
-// 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.
-class T5CD1A0Sim { public: int Send103Sub6_58E1A0(short player, int a1); };
 
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
@@ -430,9 +257,6 @@ public:
     void Defeat_4ACBC0();
     void SetTwo_4ACBA0();
 };
-class T5CD1C0Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void Refresh_20(int a); };
-class T5CD1C0Sel { public: void SelectClear_4AD800(); };
 #include "types/game/C_cluster_43D450.h"
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 
@@ -444,68 +268,6 @@ class T5CD1C0Sel { public: void SelectClear_4AD800(); };
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 #include "sim/C_cluster_5942E0.hpp"
-struct TZoneSettings {          // 0x5BAC30 settings block (sim/C_vt62C1E0.cpp T5BAB10Settings)
-    int f00, f04, f08, f0c, f10, f14, f18;
-    unsigned char b1c[9]; char pad_25[3];
-    int i28[9];
-    unsigned char b4c[9];
-    unsigned char b55[9];
-    unsigned char b5e, b5f, b60, b61;
-    int f64, f68;
-    unsigned char b6c, b6d, b6e, b6f;
-    char name_70[20];
-};
-struct TZonePlayerRec {         // 0xFC
-    char name_00[16];           // +0x00
-    short id_10;                // +0x10 own score id
-    short ids_12[8];            // +0x12 players 1..8
-    unsigned char human_22;     // +0x22
-    unsigned char b23;          // +0x23
-    unsigned char b24;          // +0x24
-    unsigned char team_25;      // +0x25
-    unsigned char mates_26;     // +0x26
-    unsigned char b27;          // +0x27
-    unsigned char leader_28;    // +0x28
-    char pad_29[3];
-    int i2c;                    // +0x2C
-    short sum_30;               // +0x30
-    short best_32[23];          // +0x32
-    short sum_60;               // +0x60
-    short pad_62;
-    int best_64[4];             // +0x64
-    unsigned short best_74[12]; // +0x74
-    short sum_8c;               // +0x8C
-    short pad_8e;
-    unsigned time_90[3];        // +0x90 age times (s), -1 = not reached
-    unsigned char b9c;          // +0x9C
-    unsigned char b9d;          // +0x9D
-    unsigned char pct_9e;       // +0x9E
-    char pad_9f;
-    short sum_a0;               // +0xA0
-    unsigned char ba2, ba3, ba4;
-    char pad_a5;
-    unsigned short ua6;         // +0xA6
-    char pad_a8[0xfc - 0xa8];
-};
-struct TZoneScore {             // 0x82C
-    char name_00[0x20];         // +0x00
-    unsigned char slots_20;     // +0x20
-    unsigned char alive_21;     // +0x21
-    char pad_22[2];
-    unsigned time_24;           // +0x24
-    unsigned char b28;          // +0x28
-    unsigned char result_29;    // +0x29
-    char pad_2a[0x34 - 0x2a];
-    float f34;                  // +0x34
-    unsigned char b38, b39;     // +0x38
-    short s3a;                  // +0x3A
-    unsigned char b3c, b3d, b3e, b3f, b40, b41, b42, b43, b44, b45, b46;
-    char pad_47;
-    TZonePlayerRec players_48[8]; // +0x48
-    unsigned char me_828;       // +0x828
-    char pad_829[3];
-};
-class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c name getter only
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
 #define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
 #undef PZ
@@ -522,11 +284,6 @@ extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
 // with +0x06 == a and +0x08 == b.
-#ifndef MATCHED_NATIVE
-class T5CE6E0Entry { public: char pad_00[6]; short a_6; short b_8; };
-class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_8; };
-class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
-#endif
 
 // 0x5CE750 — slot +0x100: base save 0x5E7330 and the +0x298 object, then
 // the AI scripts: rebuild the rule engine (0x40E8D0 / 0x55A110), parse every
@@ -619,12 +376,6 @@ class Tc5E3100;
 
 // sub_5E3120 (VA 0x5E3120, 20 bytes) - member: forwards the arg to the pointer
 // at +0x34 (the companion of sub_5E3100, a different store slot).
-
-// 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
-class T47D8B0 {
-public:
-    void LoadTiles_47D8B0(int a1, int a2);
-};
 
 #undef P5CA
 #undef S84

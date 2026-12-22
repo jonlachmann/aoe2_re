@@ -24,12 +24,6 @@ public:
 };
 extern S4654A0 g_66d7e8[0x28];
 
-// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
-// categories 0/1/2 (and an empty list) report 2.
-struct S4654F0Rec {
-    char pad_000[0x190];
-    unsigned char cat_190;        // +0x190
-};
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
 
 // 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
@@ -39,36 +33,6 @@ struct S4654F0Rec {
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 class TRIBE_Game;
 extern TRIBE_Game* g_game_6645c4;
-
-// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
-// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
-// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
-// Case groups are in this order so the bodies land like the original's.
-struct S465770Type {
-    char pad_00[4];
-    char kind_4;                  // +0x04
-    char pad_05[0x10 - 0x05];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x34 - 0x18];
-    float f_34;                   // +0x34
-    char pad_38[0x1b1 - 0x38];
-    unsigned char b_1b1;          // +0x1B1
-};
-class S465770Sub {
-public:
-    int Get_48F970();
-};
-struct S465770Unit {
-    char pad_00[8];
-    S465770Type* type_8;          // +0x08
-    S465770Sub* sub_c;            // +0x0C
-};
-struct S465770Target {
-    char pad_00[0x4e];
-    char b_4e;                    // +0x4E
-};
 
 struct TPalFix446D50 {
     int index;
@@ -80,29 +44,12 @@ extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-// Per-row opaque span of an 8-bit mask image (built by 0x446090).
-struct Span446090 {
-    int empty;                    // +0x00 no opaque pixel in the row
-    int solid;                    // +0x04 no hole between first and last
-    int first;                    // +0x08 first opaque pixel (width when empty)
-    int last;                     // +0x0C last opaque pixel
-};
-struct Mask446090 {
-    int any_clear;                // +0x00 some pixel is 0
-    char pad_04[0x14 - 4];
-    Span446090* rows;             // +0x14 one span per row
-};
 #ifndef MATCHED_NATIVE
 extern int g_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct TLogPal44 {
-    unsigned short version;
-    unsigned short count;
-    PaletteEntry entries[1];
-};
 struct TPalFix44 {
     int index;
     unsigned char r, g, b, pad;
@@ -174,11 +121,6 @@ public:
     float field_30;               // +0x30 hit points
     T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
 };
-class T440760Game {
-public:
-    char pad_000[0x41C];
-    RGE_Game_World* world_41c;      // +0x41C
-};
 
 #endif
 
@@ -189,7 +131,6 @@ public:
 // ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
 #include "gfx/S440A20.hpp"
-
 
 MATCH_FUNC(0x440720)
 int S440720::Get_440720()

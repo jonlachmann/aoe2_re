@@ -14,12 +14,3 @@ TribeBuildingUnitAIModule* TribeBuildingUnitAIModule::D_587A00(int flags)
         sub_5F90B0(this);
     return this;
 }
-
-#ifndef MATCHED_NATIVE
-class C_vt62A8D8_589520 : public C_cluster_411D20 {
-public:
-    C_vt62A8D8_589520(int a, int b);
-    virtual void vslot_00();
-};
-
-#endif

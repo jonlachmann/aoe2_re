@@ -233,15 +233,6 @@ void Sc4745D0::M_4745D0(int a1)
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
 extern void sub_4791D0();
 
-// 0x474AC0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
-// the 0xA8-byte object through its ctor 0x419FA0.
-class SNew474AC0 {
-public:
-    SNew474AC0(RGE_Master_Animated_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
-    void* vptr_00;                // +0x00
-    char pad_04[0xa8 - 4];
-};
-
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
 #include "ui/C_vt621200.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
@@ -249,118 +240,22 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
 #include "ui/C_vt621200.hpp"
 
-// 0x4759D0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
-// the 0x170-byte object through its ctor 0x434740.
-class SNew4759D0 {
-public:
-    SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
-    void* vptr_00;                // +0x00
-    char pad_04[0x170 - 4];
-};
-
 #include "ui/C_vt620F40.hpp"
 
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
 
-// 0x476B00 — thiscall forwarder to 0x474C00.
-class T474C00 {
-public:
-    void Update_474C00(int a1);
-};
-
-// 0x476F70 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
-// the 0x180-byte object through its ctor 0x4878C0.
-class SNew476F70 {
-public:
-    SNew476F70(RGE_Master_Missile_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
-    void* vptr_00;                // +0x00
-    char pad_04[0x180 - 4];
-};
-
 #include "ui/C_vt621200.hpp"
 
-struct S47A930Grid {
-    char pad_00[8];
-    int f8;                       // +0x08
-    int fc;                       // +0x0C
-};
-struct S47A930Arg {
-    char pad_00[0x34];
-    S47A930Grid* grid_34;         // +0x34
-};
 extern float g_62128c;
 extern float g_61c588;
 extern float g_61c598;
 
-// sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).
-// Returns 0 = ok, 1 = foundation/border terrain missing, 2 = impassable terrain,
-// 3 = terrain mode (shore/flat/elevation) rejects, 5 = not explored, 6 = blocked by
-// an object (id written to *out_id), 7 = footprint outside the map.
-struct S47A080Tile {              // 0x1C bytes
-    unsigned char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    unsigned char terrain_05;     // +0x05
-    unsigned char elevation_06;   // +0x06
-    unsigned char pad_07[0x0D - 0x07];
-    unsigned char obj_count_0D;   // +0x0D
-    unsigned char pad_0E[0x14 - 0x0E];
-    S47A080Obj** objs_14;         // +0x14
-    unsigned char pad_18[4];
-};
-struct S47A080Map {
-    char pad_00[8];
-    int width_08;                 // +0x08
-    int height_0C;                // +0x0C
-    char pad_10[0x8E8C - 0x10];
-    S47A080Tile** rows_8E8C;      // +0x8E8C
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
-struct S47A080Player {
-    char pad_00[0x88];
-    VisGrid* visible_88;   // +0x88
-    RGE_Game_World* world_8C;       // +0x8C
-};
-struct S47A080Obj {
-    char pad_00[4];
-    int id_04;                    // +0x04
-    RGE_Master_Moving_Object* master_08;        // +0x08
-    char pad_0C[0x38 - 0x0C];
-    float x_38;                   // +0x38
-    float y_3C;                   // +0x3C
-    char pad_40[0x48 - 0x40];
-    unsigned char state_48;       // +0x48
-};
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-// 0x47AAE0 — footprint corners: snap (x, y) to the tile fraction plus the
-// +0x34/+0x38 radii, then project the four corners (x,y), (x-2rx,y),
-// (x-2rx,y-2ry), (x,y-2ry) to screen with the map's +0x8EB4/+0x8EB2 tile
-// half-width/height. Returns 1.
-struct S47AAE0Map {
-    char pad_00[0x8eb2];
-    short h_8eb2;                 // +0x8EB2 tile half-height
-    short w_8eb4;                 // +0x8EB4 tile half-width
-};
-struct S47AAE0Tbl {
-    char pad_00[0x34];
-    S47AAE0Map* map_34;           // +0x34
-};
-
-// 0x47AC40 — vtable +0x38: draw the standing graphic (+0x18) at (sx, sy), then
-// when outline is set queue the +0xB8/+0xBC footprint diamond on the 0x7407B0
-// draw list (kind 1, colour byte).
-class T47AC40Shape {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, void* pal, void* area,
-                    unsigned char a9);
-};
-class T47AC40Map {
-public:
-    void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
-};
 class T47AC40List {
 public:
     void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
@@ -369,15 +264,6 @@ public:
 extern T47AC40List* g_7407b0;
 extern int g_7407a8;
 
-// 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
-// array (stride 4, starting +2) when the +0x128 count is positive, keeping only
-// entries above g_61c690; clamp to 1.0 when below g_61c948, return (int)total.
-struct S47ADB0Arg {
-    char pad_00[0x128];
-    short field_128;              // +0x128 count
-    char pad_12A[0x12C - 0x12A];
-    int* field_12C;               // +0x12C array
-};
 extern double g_61c690;
 extern double g_61c948;
 extern float g_61c598;

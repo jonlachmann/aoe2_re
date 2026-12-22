@@ -94,16 +94,6 @@ extern int g_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-// sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
-class S48D440 {
-public:
-    char pad_00[0xac];
-    int field_a;
-    int field_b;
-    int field_c;
-    void M_48D440(int a, int b, int c);
-};
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
 #endif
@@ -176,14 +166,6 @@ void __cdecl sub_499C40(void** a1, char* a2)
 }
 #pragma function(memcpy)
 #pragma function(strlen)
-
-// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
-// with the delete flag, then clear the slot. Used on every +0x800-series
-// child pointer in the view/screen objects.
-class T4A2120Obj {
-public:
-    virtual void Vt_00(int a1);
-};
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 

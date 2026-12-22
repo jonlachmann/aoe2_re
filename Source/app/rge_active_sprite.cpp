@@ -30,12 +30,6 @@ struct G41ADD0 { char pad_00[0x72]; short id_72; };
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
 
-// 0x41A4E0 — slot +0x30: load one sprite record by its flag byte (0 = end,
-// 1 = plain sprite 0x41AD20, 2 = animated sprite 0x41B190), prepend it and,
-// from data version 9.23 on, read its group/flags/count bytes.
-// local view kept: the sprite load ctors need real C++ ctors for the new EH states.
-class S41A4E0Plain { public: S41A4E0Plain(int fd, int a2); char pad_00[0x18]; };
-class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
 extern float g_6611fc;
 
 // 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
@@ -46,7 +40,6 @@ extern float g_6611fc;
 #include "sim/C_cluster_525610.hpp"
 
 #endif
-
 
 // WIP: original keeps `gfx` in eax and copies it to edi only inside the
 // frame branch (mov edi,eax after the flag test); ours holds it in edi from

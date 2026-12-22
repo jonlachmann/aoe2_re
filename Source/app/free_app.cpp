@@ -16,12 +16,6 @@
 // decompiler's arithmetic, operand order and control flow, with `self[N]`
 // replaced by declared fields at the same byte offsets.
 
-// 0x41A3E0 — thiscall forwarder to 0x52A7A0 with one stacked argument.
-class T52A7A0 {
-public:
-    void SetType_52A7A0(int a1);
-};
-
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

@@ -192,26 +192,6 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     field_2a4 = 2;
 }
 
-// C_pnl_btn_4B2C00 — the 0x622838-vtable button constructor at 0x4B2C00. It
-// runs the 0x4AF0E0 pnl_btn ctor, installs the derived vtable and stores its
-// argument at the extra +0x2D4 slot. The class carries the ctor address so
-// the VC6 constructor symbol is byte-comparable.
-class C_pnl_btn_4B2C00 : public C_pnl_btn_4AF0E0 {
-public:
-    int field_2d4;                // +0x2D4
-    C_pnl_btn_4B2C00(int a1);
-};
-
-// 0x4B2C50 — mouse move of the 0x622838 button (the scrollbar arrow): while
-// held (+0x68), dragging onto the +0x2D4 owner's +0x100 panel releases this
-// button and presses that panel; onto the +0x104 panel, it presses the +0x100
-// panel at its right edge. Otherwise the base mouse-move 0x4A1830.
-class C_pnl_btn_4B2C50Owner {
-public:
-    char pad_00[0x100];
-    TPanel* field_100;        // +0x100
-    TPanel* field_104;        // +0x104
-};
 #include "ui/C_vt622838.hpp"
 
 MATCH_FUNC(0x4AF9D0)

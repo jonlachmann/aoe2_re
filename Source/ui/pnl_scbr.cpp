@@ -47,21 +47,6 @@ public:
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
 
-class T4B81C0Bitmap {
-public:
-    int field_00;
-    char pad_04[0x24 - 0x04];
-    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
-    ~T4B81C0Bitmap();
-};
-
-// 0x244-byte picture/value control built by TEasy_Panel::M_4A5920/M_4A5A60
-// (ctor 0x4B7F20; the TPicturePanel layout). Named after the caller's view in
-// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
-class T4A5920Shape {
-public:
-    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
-};
 #include "ui/T4A5920Ctl.hpp"
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
@@ -72,18 +57,6 @@ public:
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
 // blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.
 #include "gfx/TDrawArea.hpp"
-
-// 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
-// (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
-// the background (+0x23C mode 0: the +0x238 shape or the parent's background;
-// mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
-// +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
-// an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
-class T4B8580Sprite {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TDrawArea* area, int a9);
-};
 
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
@@ -108,10 +81,6 @@ public:
     ~C_pnl_pic_4B7FF0();
 };
 #endif
-class Td4b7ff0 {
-public:
-    void Other_4b7ff0();
-};
 
 // ---- from Source/ui/C_vt6230B0.cpp
 #include "C_vt6230B0.hpp"
@@ -127,11 +96,6 @@ extern void sub_4B9600();
 
 // 0x4B9D70 — install the vtable at 0x6230B0 and forward to 0x4B88A0.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
-
-class Td4b9d70 {
-public:
-    void Other_4b9d70();
-};
 
 // 0x4B9E70 — setup of the 0x1D0-byte 0x6231A4 scroll panel (ctor 0x4B9E20,
 // created by TEasy_Panel::CreateScrollbar_4A57B0): record the +0x1C8/+0x1CC pair from the
@@ -154,22 +118,8 @@ public:
 #include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
-class Td4b9b50 {
-public:
-    void Other_4b9b50();
-};
-
 // 0x4B9B30 — construct via helper then install vtable 0x622F54.
 extern char g_vt_622F54;
-class Tc4A2370 {
-public:
-    void Other_4A2370(int a1);
-};
-
-class T4A2C00 {
-public:
-    void Other_4A2C00();
-};
 
 // 0x4B9B90 — tail-call forwarder to 0x4A2F40.
 extern void sub_4A2F40();
@@ -209,7 +159,6 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 class TScreenPanel;
 extern TScreenPanel* g_screen_panel_73e350;
 #endif
-
 
 MATCH_FUNC(0x4B8730)
 TScrollBarPanel* TScrollBarPanel::Init_4B8730()

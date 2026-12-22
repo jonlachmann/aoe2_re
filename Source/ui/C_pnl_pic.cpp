@@ -9,22 +9,8 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // "%s.bmp" is loaded as a 0x24 bitmap (4A9AE0) into +0x210: valid (+0x00)
 // sets +0x208 and clears +0x20C, else it is deleted. Returns 1 on success.
 extern char* __cdecl sub_5FCC80(char* s, char* sub);
-class T4B81C0Bitmap {
-public:
-    int field_00;
-    char pad_04[0x24 - 0x04];
-    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
-    ~T4B81C0Bitmap();
-};
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
-// 0x244-byte picture/value control built by TEasy_Panel::M_4A5920/M_4A5A60
-// (ctor 0x4B7F20; the TPicturePanel layout). Named after the caller's view in
-// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
-class T4A5920Shape {
-public:
-    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
-};
 #include "ui/T4A5920Ctl.hpp"
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
@@ -61,18 +47,6 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
                            int w, int h, int* sblk, unsigned char* sbits,
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
 
-// 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
-// (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
-// the background (+0x23C mode 0: the +0x238 shape or the parent's background;
-// mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
-// +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
-// an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
-class T4B8580Sprite {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TDrawArea* area, int a9);
-};
-
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
 // finish. Like 0x4A2C00 the vtable store must be compiler-emitted (before the
@@ -96,10 +70,6 @@ public:
     ~C_pnl_pic_4B7FF0();
 };
 #endif
-class Td4b7ff0 {
-public:
-    void Other_4b7ff0();
-};
 
 // 0x4AF510 — free and rebuild the a2-indexed +0x1A4/+0x1C8 string pair. Release
 // both current pointers through 0x5F90B0 and clear them, then when a non-empty

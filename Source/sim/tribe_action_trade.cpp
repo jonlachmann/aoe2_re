@@ -201,14 +201,6 @@ public:
 #include "types/game/M401930.h"
 #include "app/C_vt61CAB4.hpp"
 struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
-struct O403DE0 {                  // target object
-    char pad_00[8];
-    struct { char pad_00[0x16]; short field_16; }* master_08;   // +0x08
-    char pad_0c[0x38 - 0x0c];
-    float field_38;               // +0x38
-    float field_3c;               // +0x3C
-    float field_40;               // +0x40
-};
 #include "sim/S589AF0.hpp"   // folded: D403DE0
 struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
 // 0x61C8E4 action (type 5) fields after the action base.
@@ -231,22 +223,6 @@ struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
     int field_4c;                 /* +0x4C */ \
     unsigned char field_50;       /* +0x50 */ \
     unsigned char field_51;       /* +0x51 */
-// 0x403CF0 — type-5 action load ctor; the +0x44..+0x51 state is saved from
-// data version 9.01 on.
-class T_403CF0 : public BActApp {
-public:
-    T5_FIELDS
-    T_403CF0(int fd, int a2);
-};
-// 0x403DE0 — type-5 action ctor: data a2, target (its point and master
-// +0x16 id); master id 0x31 with data starts in state 4 with the computed
-// +0x48 rate.
-class T_403DE0 : public BActApp {
-public:
-    T5_FIELDS
-    T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target);
-    void Hook_409AD0(O403DE0* t);
-};
 #endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
@@ -404,13 +380,6 @@ extern float g_61c584;
 #include "sim/S589AF0.hpp"   // folded: T4053A0Node (native: the include above is guest-only)
 // Data at [this+0x08] used by the same guards.
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
-
-// 0x4053F0 — same id/threshold guard, default value from the nested pointers.
-class T4053F0Inner {
-public:
-    char pad_00[0x18];
-    int field_18;                 // +0x18
-};
 
 #undef T5_FIELDS
 #undef U4_403FC0

@@ -191,24 +191,11 @@ public:
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-// The child payload destroys through virtual slot +0 with argument 1.
-class TVt4BF2A0 {
-public:
-    virtual void slot_00(int a1);
-};
-
 // 0x4BF310 — run the child generators: insertion-sort the +0x08 child links
 // by each child's +0x24 priority (0x409DF0, ascending), log, then run every
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-class T4BF310Obj {
-public:
-    virtual void slot_00(int a1);
-    virtual char slot_04();
-    float Get_409DF0();
-};
-struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
 extern int g_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
@@ -378,7 +365,6 @@ public:
 };
 class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
 class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
-
 
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C3A50)

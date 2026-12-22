@@ -7,21 +7,6 @@
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
-class T4B81C0Bitmap {
-public:
-    int field_00;
-    char pad_04[0x24 - 0x04];
-    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
-    ~T4B81C0Bitmap();
-};
-
-// 0x244-byte picture/value control built by TEasy_Panel::M_4A5920/M_4A5A60
-// (ctor 0x4B7F20; the TPicturePanel layout). Named after the caller's view in
-// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
-class T4A5920Shape {
-public:
-    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
-};
 #include "ui/T4A5920Ctl.hpp"
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
@@ -55,18 +40,6 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
                            int w, int h, int* sblk, unsigned char* sbits,
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
 
-// 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
-// (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
-// the background (+0x23C mode 0: the +0x238 shape or the parent's background;
-// mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
-// +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
-// an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
-class T4B8580Sprite {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TDrawArea* area, int a9);
-};
-
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
 // finish. Like 0x4A2C00 the vtable store must be compiler-emitted (before the
@@ -90,10 +63,6 @@ public:
     ~C_pnl_pic_4B7FF0();
 };
 #endif
-class Td4b7ff0 {
-public:
-    void Other_4b7ff0();
-};
 
 // ---- from Source/ui/free_ui.cpp
 // free_ui — ui-region free functions migrated from Source/simple.
@@ -139,16 +108,6 @@ extern int g_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-// sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
-class S48D440 {
-public:
-    char pad_00[0xac];
-    int field_a;
-    int field_b;
-    int field_c;
-    void M_48D440(int a, int b, int c);
-};
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
 #endif
@@ -168,14 +127,6 @@ public:
 // tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
 
 #include "ui/S498DC0.hpp"
-
-// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
-// with the delete flag, then clear the slot. Used on every +0x800-series
-// child pointer in the view/screen objects.
-class T4A2120Obj {
-public:
-    virtual void Vt_00(int a1);
-};
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
@@ -215,7 +166,6 @@ extern float g_73fe54;                // duration squared
 extern int g_73fe50;                  // percent
 
 #endif
-
 
 // 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
 // then run the 0x4A9D80 setup with the five arguments; returns this.

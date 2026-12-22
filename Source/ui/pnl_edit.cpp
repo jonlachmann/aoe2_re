@@ -253,11 +253,6 @@ extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 #include "ui/S5C07A0.hpp"
 
-class Td4b4630 {
-public:
-    void Other_4b4630();
-};
-
 // 0x4BA580 — classify a string's first byte: 2 when the 0x61C0D0 predicate
 // accepts it, 1 in the 0xA1..0xDF range, otherwise 0.
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
@@ -265,48 +260,9 @@ extern int (__stdcall *g_pfn_61c0d0)(char a1);
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
 extern int (__stdcall *g_61C038)(void* a1, int a2);
 
-#ifndef MATCHED_NATIVE
-class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
-public:
-    unsigned char field_1a8;      // +0x1A8
-    char pad_1a9[0x1ac - 0x1a9];
-    unsigned int field_1ac;       // +0x1AC
-    int field_1b0;                // +0x1B0
-    int field_1b4;                // +0x1B4
-    int field_1b8;                // +0x1B8
-    int field_1bc;                // +0x1BC
-    int field_1c0;                // +0x1C0
-    int field_1c4;                // +0x1C4
-    int field_1c8;                // +0x1C8
-    short field_1cc;              // +0x1CC
-    short field_1ce;              // +0x1CE
-    int field_1d0;                // +0x1D0
-    short field_1d4;              // +0x1D4
-    C_pnl_inp_4B4570();
-};
-#endif
-
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
 // buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
 // mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
-#ifndef MATCHED_NATIVE
-class B4B4630 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B4630();                   // 0x4BA100
-    char pad_04[0x80 - 4];
-    int field_80;                 // +0x80 mouse enable
-    char pad_84[0x1c0 - 0x84];
-};
-class C_pnl_inp_4B4630 : public B4B4630 {
-public:
-    char* field_1c0;              // +0x1C0
-    char* field_1c4;              // +0x1C4
-    char* field_1c8;              // +0x1C8
-    virtual void vslot_00(int a1);
-    ~C_pnl_inp_4B4630();
-};
-#endif
 
 #include "sim/C_cluster_520720.hpp"
 extern char s_10_653700[];                                  // "10"
@@ -317,52 +273,7 @@ extern char s_10_653700[];                                  // "10"
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
 extern char g_73E358[];
 
-// 0x4BAFB0 — tooltip markup expander. Copies `src` into `dst`, replacing
-// <cost>, <hp>, <attack>, <range>, <armor>, <piercearmor>, <garrison> with the
-// unit/tech values (mode 1: tech costs by id; else the player's object id) and
-// turning <b>/<i> into a 12-byte style-run list {pos, style, next}. Returns the
-// list head, or 0 when no style run was added.
-struct T4BAFB0Run {
-    int pos;
-    int style;
-    T4BAFB0Run* next;
-};
-struct T4BAFB0Obj {
-    char pad_00[4];
-    char type_04;
-    char pad_05[0x2a - 5];
-    short hp_2a;
-    char pad_2c[0x30 - 0x2c];
-    unsigned char garrison_30;
-    char pad_31[0x15c - 0x31];
-    short armor_15c;
-    short attack_15e;
-    float range_160;
-    char pad_164[0x16c - 0x164];
-    struct { short type; short amount; short flag; } cost_16c[3];
-    char pad_17e[0x184 - 0x17e];
-    short piercearmor_184;
-};
 #include "types/sim/T59C600Tech.h"
-struct T4BAFB0ObjList {
-    char pad_00[0x18];
-    short count_18;
-    char pad_1a[0x1c - 0x1a];
-    T4BAFB0Obj** objs_1c;
-};
-struct T4BAFB0Master {
-    char pad_00[0x54];
-    T4BAFB0ObjList** lists_54;
-    char pad_58[0x1f4 - 0x58];
-    T59C600Tech* techs_1f4;
-};
-struct T4BAFB0Player {
-    char pad_00[0x70];
-    int count_70;
-    T4BAFB0Obj** objs_74;
-    char pad_78[0x102c - 0x78];
-    T59C600Tech* techs_102c;
-};
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_pnl_txt.hpp"
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
@@ -377,18 +288,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
-
-// 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
-// SetPosSize_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
-// the +0x14C test). When +0x14C and the +0x148 subobject are set, notify its
-// slot +0x14 with 0 and clear +0x184; compute the +0xC and +0x10 deltas
-// through the +0x40 subobject when present (else use the raw values), then
-// dispatch the +0x148 slot +0x1C with (span, delta10, +0x180, +0x18).
-// Afterwards call 0x4BBD30(1). When +0x178 is set, release +0x194 through
-// 0x61C098 and clear it; with +0x70 set, copy the +0x24 rect into a local
-// (the copy keeps the dead stack store of .r), set .r = +0x90 + +0x178 - 0xA
-// clamped to the original .r, and allocate it through 0x61C088 into +0x194.
-struct R4BA410 { int l, t, r, b; };
 
 #include "ui/C_cluster_4BAE20.hpp"
 
@@ -436,49 +335,6 @@ extern char g_64DB20;                                               // " "
 // Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
-#ifndef MATCHED_NATIVE
-
-// 0x4BC750 — slot +0x114: draw one row (a3) on DC a1. Fetch the row's text and
-// font-run list through 0x4BD4E0 (colours seeded from +0x140/+0x144/+0x134 when
-// a4 is set, else +0x138/+0x13C/+0x130) and the second-column text through
-// 0x4BD560; return when both are empty. Place the row through 0x4BCBC0 into a
-// rect (+5 when +0x124 is neither 0 nor 6), clip to +0x194 when present, then
-// draw the first column run by run: each run selects its +0x108 font, is drawn in
-// style 0..3 (plain / shadow c1 under c2 / shadow c2 under c1 / two-sided c2
-// outline) and advances x by its extent; the tail without a run is drawn whole.
-// The second column sits at +0x178 + x, or at its own 0x4BCBC0 rect (a6 = 1) when
-// +0x128 is not 7, and is drawn the same way after restoring the +0x8C clip.
-// WIP: frame, slot layout, calls and flow match; x and y swap roles (orig: y in
-// ebx, x spilled to the a1 slot; ours the reverse) and the prologue keeps this
-// in ebx (orig ebp). A single x (no inner copy) fixes the prologue but breaks the
-// slot order.
-struct T4BC750Run {
-    int end_0;                    // +0x00 last character index of the run
-    int font_4;                   // +0x04 font table index (+0x108)
-    T4BC750Run* next_8;           // +0x08
-};
-struct R4BC750 { int l, t, r, b; };
-
-// 0x4BD030 — slot +0x118: insert a row. Allocate a 0x28-byte node, copy the
-// row text (clipped to the +0x150 width when set, else whole; an empty string
-// when null) and the optional second-column text, store a4/a5 at +0x08/+0x0C
-// and link it into the +0xF8 chain: as head when empty, by CompareStringA
-// order when +0x174 (sorted) is set, else at `index` (0 = head, >= +0xFC =
-// tail). Bump the +0xFC row count, refresh through 0x4BBD30 and slot +0x20.
-// Returns 0 when an allocation fails (freeing what was taken), else 1.
-// The sorted walk restarts from field_f8 (a reload VC6 CSEs) so the loop keeps
-// its own null test; the tail/index walks are top-tested `while (1)` loops.
-struct T4BD030Node {
-    char* text_0;                 // +0x00
-    char* text_4;                 // +0x04
-    int value_8;                  // +0x08
-    int value_c;                  // +0x0C
-    unsigned char flag_10;        // +0x10
-    char pad_11[0x24 - 0x11];
-    T4BD030Node* next_24;         // +0x24
-};
-
-#endif  // MATCHED_NATIVE
 
 #undef I32
 
@@ -502,7 +358,6 @@ public:
 
 extern "C" int __stdcall ImmGetOpenStatus(void*);
 extern void (*g_pfn_61c0b0)();
-
 
 // 0x4B2D50 — panel-edit reset constructor: run the base 0x4A0270 init and
 // zero the +0xF8/+0x100/+0xFC/+0x10C/+0x114..+0x128/+0x150/+0x158..+0x15D/

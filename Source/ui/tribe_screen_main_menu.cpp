@@ -190,14 +190,6 @@ public:
 // Callees of the picture setter, matched elsewhere and called on this object.
 #include "ui/C_TRIBE_Screen_Options.hpp"
 #include "ui/C_pnl_pic.hpp"
-class T4B81C0 {
-public:
-    int M_4B81C0();
-};
-class T51EB40 {
-public:
-    char Size_51EB40(int a2, int* a3, int* a4);
-};
 
 // 0x2584-byte object at +0x9F8 (ctor 0x4378D0).
 class T6251Obj9F8 {
@@ -734,12 +726,6 @@ typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
 #include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
-struct T4EF220CtlState {
-    char pad_00[0x6c];
-    int field_6c;                 // +0x6C visible
-    char pad_70[0x2c8 - 0x70];
-    int field_2c8;                // +0x2C8 disabled
-};
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
@@ -872,20 +858,6 @@ inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &
 // drops the constructor's EH-state stores around its call (0x4EB4B0 breaks).
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-// Field view of the picture's setter state (T6251Pic keeps raw padding, see above).
-// Notes: the a5/a6 defaults are overwritten in place, and the two out values of
-// 51EB40 are function-scope locals (inner-scope or &a7 forms change the slots).
-struct T6251PicF {
-    char pad_00[0xf8];
-    char name_f8[0x104];          // +0xF8
-    int field_1fc;                // +0x1FC
-    int field_200;                // +0x200
-    int field_204;                // +0x204
-    int field_208;                // +0x208
-    int field_20c;                // +0x20C
-    char* field_210;              // +0x210
-    T51EB40* field_214;           // +0x214
-};
 
 extern double g_73fac0;
 extern char g_73fac8;

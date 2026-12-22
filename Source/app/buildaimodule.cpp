@@ -216,84 +216,14 @@ public:
 #include "matched_mem.h"
 #include <string.h>
 
-// Build-list node accessors as 0x40C530 calls them (out-of-line getters).
-class N40C530 {
-public:
-    virtual void Delete(int flags);
-    float GetX_40A0E0();
-    float GetY_40A0F0();
-    float GetZ_40A100();
-    float GetW_40A110();
-    float GetH_40A120();
-    void SetX_40A150(float v);
-    void SetY_40A160(float v);
-    void SetZ_40A170(float v);
-    char pad_04[0x6c - 4];
-    N40C530* next_6c;             // +0x6C
-    N40C530* prev_70;             // +0x70
-};
-
-// Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
-class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
-// Folded getters the save/load bodies call on build-list nodes.
-class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
-
-class Td40bce0 {
-public:
-    void Other_40bce0();
-};
-
 #ifndef MATCHED_NATIVE
 
-class N40B7D0 {
-public:
-    N40B7D0(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540
-    void SetInt_40B650(int v);
-    void SetInt_40B660(int v);
-    void SetInt_40B6A0(int v);
-    void SetInt_5BFB20(int v);
-    void SetInt_43A090(int v);
-    void SetInt_40A180(int v);
-    char pad_00[0x6c];
-    N40B7D0* next_6c;             // +0x6C
-    N40B7D0* prev_70;             // +0x70
-    char pad_74[0x80 - 0x74];
-};
-
-// 0x40BCE0 — dtor: drop both build lists, then the sentinels and the base.
-class B40BCE0 {
-public:
-    virtual void V0();
-    ~B40BCE0();                   // 0x4114F0
-    char pad_04[0xf0 - 4];
-};
-class T_40BCE0 : public B40BCE0 {
-public:
-    int field_f0;                 // +0xF0
-    N40B6B0 list_f4;              // +0xF4
-    int field_174;                // +0x174
-    N40B6B0 list_178;             // +0x178
-
-    ~T_40BCE0();
-    void Clear_40C9D0();
-    void Clear_40CA20();
-};
-
-// 0x40C240 — load a construction plan text file: reset origin/size, drop both
-// lists, then add one first-list node per "%f %f %f %f %f %f %d %s" line that
-// isn't a "//" comment and isn't at a known position; .tmp plans get deleted.
-class N40C240 {
-public:
-    N40C240(float x, float y, float z, float a4, float a5, float a6, int a7, char* name);   // 0x40B540
-    char pad_00[0x80];
-};
 typedef void (__cdecl* FnLog_40C240)(C_vt61D384* m, char* fmt, char* a);
 typedef void (__cdecl* FnLog2_40C240)(C_vt61D384* m, char* fmt);
 typedef int (__cdecl* FnScan2_40C240)(char* s, char* fmt, char* a, char* b);
 typedef int (__cdecl* FnScan8_40C240)(char* s, char* fmt, float* a, float* b, float* c,
                                       float* d, float* e, float* f, int* g, char* h);
 #endif
-
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x40A480)

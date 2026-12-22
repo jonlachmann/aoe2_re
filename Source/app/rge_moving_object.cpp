@@ -124,125 +124,20 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
 #include "app/C_vt61D704.hpp"
 
-// 0x408C20 — one-argument call on the field at +0x130, zero when null.
-class Tc4060B0 {
-public:
-    int HasActionType_4060B0(int a1);
-};
-
-// 0x408830 — conditional call on the object referenced at +0x130.
-class T405F00 {
-public:
-    void Prepend_405F00(int a1);     // unresolved callee at 0x405F00
-};
-
-// 0x408880 — conditional call on the object referenced at +0x130.
-class T405F50 {
-public:
-    void Append_405F50(int a1);     // unresolved callee at 0x405F50
-};
-
 #ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
 #endif
 
-#ifndef MATCHED_NATIVE
-// 0x407DC0 — unit destructor body: delete the +0x130 action list, then the
-// base 0x48C1F0. Real C++ dtor (EH state 0), named by class suffix.
-class L407DC0 {
-public:
-    virtual ~L407DC0();
-};
-class B407DC0 {
-public:
-    ~B407DC0();                   // 0x48C1F0
-    virtual void V0();
-};
-class T_407DC0 : public B407DC0 {
-public:
-    ~T_407DC0();
-    char pad_04[0x130 - 4];
-    L407DC0* list_130;            // +0x130
-};
-#endif
-
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
-
-// 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
-// (field_08 +0x474400); if the +0x130 list doesn't hold its class yet, add it
-// and hand the new entry to slot +0x318.
-class T408770Type {
-public:
-    char pad_00[6];
-    short field_06;               // +0x06
-};
-class T408770Types {
-public:
-    T408770Type* Find_474400(short id);
-};
-class T408770List {
-public:
-    virtual void s00(); virtual void s04();
-    virtual void* Add_08(T408770Type* t, int a, float b, float c, float d); // +0x08
-    int Find_4060B0(int a1);
-};
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
 #include "ui/C_vt621200.hpp"   // folded: T48D580Type, T48CB20Proto, T48F990Master, T4087D0Types
 
-// 0x408A00 — vtable +0x164: is the unit idle? With a resolved target (+0x78)
-// its +0x33C must be -1; else the current action's state (+0x0C) is one of
-// 0/1/2/3/13/14, or it is a targetless type 107 action at time -1.
-struct T408A00Unit {
-    char pad_00[0x33c];
-    int field_33c;
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World
-struct T408A00Owner {
-    char pad_00[0x8c];
-    RGE_Game_World* world_8c;
-};
-// 0x408A90 — vtable +0xD8: forward to slot +0x4C of the +0x130 list's current
-// entry, zero when there is none.
-class T408A90Entry {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12();
-    virtual RGE_Static_Object* V4C();    // +0x4C (the action's target: RGE_Action::Target_409E20)
-};
-class T408A90List {
-public:
-    T408A90Entry* CurrentAction_406170();
-};
-
-// 0x408B90 — vtable +0x150: the current entry's +0x0C byte when the +0x130
-// list has one, else 0.
-struct T408B90Entry {
-    char pad_00[0xc];
-    unsigned char byte_0c;        // +0x0C
-};
-
-#ifndef MATCHED_NATIVE
-// Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
-// 0x4073F0 move to a point.
-class N61CE24MoveObj {
-public:
-    N61CE24MoveObj(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4);
-    char pad_00[0x44];
-};
-class N61CE24MovePt {
-public:
-    N61CE24MovePt(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6);
-    char pad_00[0x44];
-};
-#endif
 
 // 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
 // unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
@@ -272,33 +167,6 @@ public:
     char b_10c;                   // +0x10C
 };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
-
-struct T4080A0Diplo {
-    char pad_00[0x70];
-    float f70;                    // +0x70
-};
-struct T4080A0Task {
-    char pad_00[6];
-    short type_06;                // +0x06
-    char pad_08[0x24 - 8];
-    float f24;                    // +0x24
-};
-
-#ifndef MATCHED_NATIVE
-// 0x407AA0 — unit constructor: base 0x48BF30(a1..a5, 0), vtable 0x61CE24,
-// and with a6 != 0 the 0x407E80 setup (a1..a5). Real C++ ctor (EH state 0).
-class B407AA0 {
-public:
-    B407AA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x48BF30
-    ~B407AA0();
-    virtual void V0();
-};
-class T_407AA0 : public B407AA0 {
-public:
-    T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6);
-    int M_407E80(int a1, int a2, int a3, int a4, int a5);
-};
-#endif
 
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
@@ -341,24 +209,7 @@ extern float g_621404;
 extern float g_621d4c;
 extern float g_621d48;
 
-// 0x48CC70 — vtable +0x2F0: turn toward a unit / point. True when already
-// facing it (delta within [c5a4, c588]). With no turn rate (type +0xD0) snap
-// to it; else turn one facing step per rate interval of world time.
-// Remaining diff (x87 scheduling only): snap path, the original stores +0xB8
-// after the < 0 compare (fcom; fst) with no fxch; step path, it computes the
-// step once before the d < 0 branch (fsubr/fadd [+0xB8]) and hoists the
-// fld +0xB8 shared by the wrap arms. Tried: a double step local, a float
-// temp for the snap value, field = field + c / c + field forms.
-// W6-3: `double d` fixes the snap-path fxch and the step block shape but turns
-// every d compare into `fcom qword` (original: dword), so d is a float the
-// original keeps on the x87 stack; (c / n) * d order, float-global compares
-// and a double step local before the branch did not close it either.
-// W8 (float d): (c/n)*d, a separate d2 for the second Diff, a ternary
-// `angle = d < 0 ? angle - c/n : angle + c/n` keep the fxch and the per-arm
-// step; float/double step locals spill d to memory. Park.
-struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
-struct T48CC70Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
@@ -395,21 +246,6 @@ public:
 };
 extern T48D550Map* g_object_manager_66db74;
 
-// 0x48D580 — vtable +0x134: can this unit stand at (x, y)? The tile must be
-// on the map and visible to the owner; then scan the obstruction map with
-// the unit's radius (type +0x34), ignoring the unit itself.
-// Remaining diff: the original loads the colour index (type +0x6E) before the
-// owner chain +0x0C->+0x8C->+0x60; ours loads the chain first. Tried: a local
-// int/short index, *(i + tab), an inline Get(i) on the table holder, an inline
-// index getter on the type.
-// Sweep 2: caching the player (`pl`) gives the original's registers (index in
-// edx, chain in eax; 28 -> 24 diff lines) but VC6 then interleaves the two
-// load chains; idx-first locals, inline Get on the owner, idx[tab], byte-
-// offset forms and a cached type local do not separate them.
-// W8 sched.sh: table chain prio 72 > index chain 70 (one load longer), so any
-// source shape with the same IL loads the chain first; inline TabAt(idx, owner)
-// is worse. Recommend park.
-struct T48D580Owner { char pad_00[0x8c]; RGE_Game_World* f8c; };
 extern int g_66dfd4;
 extern int g_66e3f4;
 extern void* g_66e380[];
@@ -430,7 +266,6 @@ extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vecto
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
-struct T48DC00Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 
 // Point list (TPtList_4A6E60, 0x34 bytes) used as path output.
 class T48D8D0Pts {
@@ -465,7 +300,6 @@ public:
     void Make_5EC5D0(void* p, int a2, int* out);
     T48DA30Zone* Get_5EC6E0(int id);
 };
-struct T48DA30Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct T48DA30Out { int f0; int f4; };
 class T4A83B0Finder {
 public:
@@ -484,7 +318,6 @@ extern int g_73e294;
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
-struct T48E120Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 
 // 0x48E4F0 — grow the +0xD8 12-byte record array to n entries: reject n <= 0
 // and the already-sufficient case, allocate n*0xC, zero every entry, copy the
@@ -526,7 +359,6 @@ public:
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
 };
-struct T48E9F0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 
 // 0x48EAE0 — vtable +0x304: build the movement path. Create (or reset) the
 // path object at +0x108 and take a point list from the world pool. A pending
@@ -743,9 +575,6 @@ public:
     virtual float MaxSpeed(int terrain);   // +0x44
 };
 
-// Distance from the unit to a point (0x52B510) and the map size behind the
-// owner (+0x0C -> +0x8C world -> +0x34 map).
-struct T4926B0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T4926B0Proto {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -755,116 +584,11 @@ public:
                             int a8, int a9, int a10, RGE_Action_Object* u, int a12);
 };
 
-class S57SetBulk {
-public:
-    void SetInt_573F50(int v);
-};
-
-// 0x53CC50 — thiscall forwarder to 0x52AC50.
-class T52AC50 {
-public:
-    void Other_52AC50(int a1);
-};
-
-class Td532eb0 {
-public:
-    void Other_532eb0();
-};
 #include "sim/C_vt627844.hpp"
 
-// sub_5336C0 (VA 0x5336C0) - TRIBE_Combat_Object slot +0x24 update: class-specific
-// resource gain/decay on field_44, the +0x19d sprite overlay toggle, then the
-// base update 0x435AD0 and hp regeneration for ids 0x2b4/0x2b6.
-// master (prototype) object
-class T5336C0Master {
-public:
-    char pad_00[0x10];
-    short field_10;               // +0x10 id
-    char pad_12[0x16 - 0x12];
-    short field_16;               // +0x16 class
-    char pad_18[0x2a - 0x18];
-    short field_2a;               // +0x2a max hp
-    char pad_2c[0x1ac - 0x2c];
-    int field_1ac;                // +0x1ac
-    unsigned char field_1b0;      // +0x1b0
-};
-class T5336C0World {
-public:
-    char pad_00[0x18];
-    short field_18;               // +0x18
-    char pad_1a[0x44 - 0x1a];
-    int* field_44;                // +0x44
-    char pad_48[0xa8 - 0x48];
-    float field_a8;               // +0xa8
-};
-class T5336C0Attr {
-public:
-    char pad_00[0x8c];
-    float field_8c;               // +0x8c
-    char pad_90[0xa8 - 0x90];
-    float field_a8;               // +0xa8
-    char pad_ac[0x104 - 0xac];
-    float field_104;              // +0x104
-    char pad_108[0x14c - 0x108];
-    float field_14c;              // +0x14c
-    char pad_150[0x180 - 0x150];
-    float field_180;              // +0x180
-};
-class T5336C0Player {
-public:
-    char pad_00[0x8c];
-    T5336C0World* field_8c;       // +0x8c
-    char pad_90[0xa8 - 0x90];
-    T5336C0Attr* field_a8;        // +0xa8
-};
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
-class T5336C0Check4175B0 { public: int Check_4175B0(); };
-class T5336C0Check4060A0 { public: bool Check_4060A0(); };
 
 class TRIBE_Combat_Object;
-class T5336C0Vt {
-public:
-    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
-    virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
-    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044();
-    virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
-    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074();
-    virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
-    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4();
-    virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
-    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4();
-    virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
-    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104();
-    virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
-    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134();
-    virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
-    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164();
-    virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c();
-    virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194();
-    virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac();
-    virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
-    virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc();
-    virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4();
-    virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c();
-    virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224();
-    virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c();
-    virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254();
-    virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c();
-    virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284();
-    virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c();
-    virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4();
-    virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc();
-    virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4();
-    virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc();
-    virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314();
-    virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c();
-    virtual void V330(float x, float y, float z, TRIBE_Combat_Object* o, int a, int b);  // +0x330
-};
-
-class Td55cd10 {
-public:
-    void Other_55cd10();
-};
 
 #include "sim/C_vt627094.hpp"
 
@@ -873,30 +597,6 @@ public:
 
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
-#ifndef MATCHED_NATIVE
-class B53CBC0 {
-public:
-    B53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
-    ~B53CBC0();
-    virtual void V0();
-    void Init_526E10(int a1, int a2, int a3, int a4, int a5);
-};
-class T_53CBC0 : public B53CBC0 {
-public:
-    T_53CBC0(int a1, int a2, int a3, int a4, int a5, int a6);
-};
-#endif
-
-// 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
-class T5274A0List {               // 0x14 bytes
-public:
-    T5274A0List(int n, int grow); // 0x49AD80
-    void** items_00;
-    int count_04;
-    int cap_08;
-    int grow_0c;
-    char flag_10;
-};
 
 #undef UNIT
 #undef OWNER
@@ -981,14 +681,6 @@ extern int __stdcall sub_492210();
 
 #include "ui/S498DC0.hpp"
 
-// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
-// with the delete flag, then clear the slot. Used on every +0x800-series
-// child pointer in the view/screen objects.
-class T4A2120Obj {
-public:
-    virtual void Vt_00(int a1);
-};
-
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -1027,7 +719,6 @@ extern float g_73fe54;                // duration squared
 extern int g_73fe50;                  // percent
 
 #endif
-
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x48BF30)

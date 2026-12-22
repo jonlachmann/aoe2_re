@@ -12,11 +12,6 @@ extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
 
 #include "ui/S5C07A0.hpp"
 
-class Td4b4630 {
-public:
-    void Other_4b4630();
-};
-
 // 0x4BA580 — classify a string's first byte: 2 when the 0x61C0D0 predicate
 // accepts it, 1 in the 0xA1..0xDF range, otherwise 0.
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
@@ -29,47 +24,11 @@ extern int (__stdcall *g_61C038)(void* a1, int a2);
 // empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
 // The class name carries the address for the ctor symbol.
 extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
-class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
-public:
-    unsigned char field_1a8;      // +0x1A8
-    char pad_1a9[0x1ac - 0x1a9];
-    unsigned int field_1ac;       // +0x1AC
-    int field_1b0;                // +0x1B0
-    int field_1b4;                // +0x1B4
-    int field_1b8;                // +0x1B8
-    int field_1bc;                // +0x1BC
-    int field_1c0;                // +0x1C0
-    int field_1c4;                // +0x1C4
-    int field_1c8;                // +0x1C8
-    short field_1cc;              // +0x1CC
-    short field_1ce;              // +0x1CE
-    int field_1d0;                // +0x1D0
-    short field_1d4;              // +0x1D4
-    C_pnl_inp_4B4570();
-};
 #endif
 
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
 // buffers (+0x1C4/+0x1C8), clear the current-buffer pointer, re-enable the
 // mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
-#ifndef MATCHED_NATIVE
-class B4B4630 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B4630();                   // 0x4BA100
-    char pad_04[0x80 - 4];
-    int field_80;                 // +0x80 mouse enable
-    char pad_84[0x1c0 - 0x84];
-};
-class C_pnl_inp_4B4630 : public B4B4630 {
-public:
-    char* field_1c0;              // +0x1C0
-    char* field_1c4;              // +0x1C4
-    char* field_1c8;              // +0x1C8
-    virtual void vslot_00(int a1);
-    ~C_pnl_inp_4B4630();
-};
-#endif
 
 #include "sim/C_cluster_520720.hpp"
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();

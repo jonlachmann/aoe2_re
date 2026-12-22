@@ -68,14 +68,6 @@ extern int __cdecl sub_4BE860(int fd, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
 extern int g_652acc;
 
-// ---- RGE_Game_Info (profile list at app +0x1C): 0x464980..0x465070 ----
-// Records are TPlayerProfile (0x140 bytes), campaign files are 0x20c-byte objects
-// built by 0x422460 and released by the folded 0x462F00 body.
-class T464AF0Cpn {
-public:
-    char pad_000[0x20c];
-    T464AF0Cpn(char* fname);
-};
 typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 typedef int (__cdecl *Sprintf1_464AF0)(char* buf, const char* fmt, char* a);
@@ -94,7 +86,6 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 // 0x464FD0/0x464FF0: the current record's name (0x43FAB0, the folded
 // "return this" getter: name_00 is at +0) and profile id (0x464290); both
 // bail out when the index is negative.
-
 
 MATCH_FUNC(0x463320)
 TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)

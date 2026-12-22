@@ -43,11 +43,6 @@ extern void sub_409630();
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td409630 {
-public:
-    void Dtor_409630();
-};
-
 // --- 0x406330: mode write + node/data derived value pair.
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
@@ -80,58 +75,6 @@ class U401000 { public: char pad_00[8]; RGE_Master_Combat_Object* master_08; int
     float field_5c;               /* +0x5C */ \
     float field_60;               /* +0x60 */ \
     float field_64;               /* +0x64 */
-class T_401000 : public BActApp {
-public:
-    MOVE_FIELDS
-    T_401000(int fd, int a2);
-};
-class T_4012F0 : public BActApp {
-public:
-    MOVE_FIELDS
-    T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6, int a7,
-             float a8, int a9, short a10, short a11);
-};
-#endif
-#ifndef MATCHED_NATIVE
-// 0x401170 — move-to action constructor (type 9): base 0x409600(unit, 1),
-// target (a garrison's container when the actor's speed is positive and the
-// target is a type-0x50 object with one), destination point, and the
-// defaults the actor's master object supplies for zero arguments.
-class B401170 {
-public:
-    B401170(RGE_Action_Object* unit, int a2);   // 0x409600
-    ~B401170();
-    virtual void V0();
-};
-class T_401170 : public B401170 {
-public:
-    short type_04;                // +0x04
-    char pad_06[2];
-    RGE_Action_Object* unit_08;             // +0x08
-    char pad_0c[0x20 - 0x0c];
-    float field_20;               // +0x20
-    float field_24;               // +0x24
-    float field_28;               // +0x28
-    char pad_2c[0x40 - 0x2c];
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    float field_4c;               // +0x4C
-    float field_50;               // +0x50 (x87 in 0x402230)
-    short field_54;               // +0x54
-    short field_56;               // +0x56
-    unsigned char field_58;       // +0x58
-    unsigned char field_59;       // +0x59
-    unsigned char field_5a;       // +0x5A
-    char pad_5b;
-    float field_5c;               // +0x5C
-    float field_60;               // +0x60
-    float field_64;               // +0x64
-
-    T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
-             float a7, short a8, short a9);
-    void M_402960(RGE_Action_Object* t);
-};
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -139,7 +82,6 @@ public:
 // (+0x72) of the three master-object references (-1 when unset).
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
-struct Id72_4013F0 { char pad[0x72]; short id_72; };
 #endif
 #ifndef MATCHED_NATIVE
 // 0x61C71C action (type 3): +0x30 parameter, +0x40 flag (1 by default).
@@ -349,8 +291,6 @@ extern "C" double __cdecl floor(double);
 class S409DE0P { public: float TargetX_409DE0(); float Get_409DF0(); };
 class S406170P { public: S409DE0P* CurrentAction_406170(); };
 #include "ui/C_vt6213C0.hpp"   // folded: Map403740
-struct W403740 { char pad_00[0x34]; RGE_Map* map_34; };
-struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
 #endif
@@ -487,11 +427,6 @@ public:
     float Dist_52B510(float x, float y, float z);
     void M_435830();
 };
-class L401930 {
-public:
-    virtual void l_0(); virtual void l_4(); virtual void l_8(); virtual void l_c();
-    virtual unsigned char Poll_10();   // +0x10
-};
 #include <math.h>
 #define ACT ((U401930*)actor_08)
 #define TGT ((U401930*)target_10)
@@ -506,31 +441,6 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #endif
 
-#ifndef MATCHED_NATIVE
-// 0x402230 — attack range step (state 6). Returns 2 when an obstruction
-// blocks the target and it is out of range, 0 after a state change (too
-// close: 0x1FE; out of range: 0x1FD and re-approach with state 4, or give up
-// with 0xD), else 1 with *out = 1 when the actor can start the attack
-// (slot +0x2F0 accepts the target point) and slot +0x84 reports ready.
-// A moving target is re-measured once it has moved more than 0.5 on an axis;
-// a type-0x27 target also counts its two linked objects (slot +0x2E4).
-// Matched 2026-12-17 (Scripts/guided_search.py, blk 16 -> 0): the out-of-range
-// give-up `SetState(0xD)` jumps to the final `return 0` (label `ret0`) instead of
-// returning itself; that one shared return lets the six 0xD exits cross-jump like
-// the original (96 inline/goto combinations of the 0xD tails had not found it).
-class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
-#endif
-
-// 0x402890 — master-object upgrade: remap the +0x40/+0x44/+0x48 references
-// from the old task entry to the new one, else from the actor's current
-// master defaults (+0xC8/+0x11C/+0x18) to the new master's.
-struct E_402890 {
-    char pad_00[0x34];
-    int f34, f38, f3c, f40;       // +0x34..+0x40
-};
-
-class D61C524 { public: virtual void Delete(int flags); };
-
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
@@ -538,85 +448,11 @@ extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_61c718;
 extern float g_6611fc;
-// Nested lookup behind the +0x08 unit: unit->field_08->field_f8->field_04[idx].
-class W409600C {
-public:
-    char pad_00[4];
-    RGE_Task** field_04;   // +0x04
-};
-class W409600B {
-public:
-    char pad_00[0xf8];
-    W409600C* field_f8;           // +0xf8
-};
 #include "sim/C_vt627094.hpp"   // folded: W409600
-
-#ifndef MATCHED_NATIVE
-class N409810 {
-public:
-    N409810(RGE_Action_Object* u);
-    int f0, f4, f8;
-};
-#endif
 
 // 0x409880 — slot +0x10: rebuild the +0x10 / +0x14 object pointers from the
 // ids loaded into them (unit 0x529B40), refresh their ids, and relink the
 // +0x34 list (0x405860).
-#ifndef MATCHED_NATIVE
-class R409880 { public: RGE_Action_Object* Relink_529B40(int id); };
-class L409880 { public: void Relink_405860(); };
-
-// 0x4098D0 — base action save (vtable +0x14): type, state, the ids of the
-// +0x10/+0x14 objects (-1 when unset), the stored point/parameters, the +0x30
-// record id, the sub-action list (0x405880) and the +0x38 master id.
-struct Id72_4098D0 { char pad[0x72]; short id_72; };
-
-// 0x409A80 — Check_409A40, then the +0x34 sub-action list's slot +0x10 while
-// it holds entries, else state == 1 (the ternary drops VC6's xor eax).
-class L409A80 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual bool Done_10();                     // +0x10
-    char pad_04[4];
-    int count_08;                 // +0x08
-};
-#endif
-
-#ifndef MATCHED_NATIVE
-// 0x409BD0 — re-target the +0x30 entry: find the entry with the same +0x06 id
-// in the object's +0xF8 list (searching backwards), restart the actor's 0x40
-// slot with the matching +0x34..+0x40 value, notify via slot +0x44 and the
-// +0x34 list's slot +0x1C, and store the new entry; no list clears both.
-struct E_409BD0 {
-    char pad_00[6];
-    short id_06;                  // +0x06
-    char pad_08[0x34 - 8];
-    int f34, f38, f3c, f40;       // +0x34..+0x40
-    int Match(int d)
-    {
-        if (d == f34) return f34;
-        if (d == f38) return f38;
-        if (d == f3c) return f3c;
-        if (d == f40) return f40;
-        return 0;
-    }
-};
-struct L_409BD0 {
-    char pad_00[4];
-    E_409BD0** items_04;          // +0x04
-    short count_08;               // +0x08
-};
-struct O_409BD0 {
-    char pad_00[0xf8];
-    L_409BD0* list_f8;            // +0xF8
-};
-class Q_409BD0 {
-public:
-    virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3();
-    virtual void q4(); virtual void q5(); virtual void q6();
-    virtual void V_1C(O_409BD0* o, E_409BD0* from, E_409BD0* to);
-};
-#endif
 
 // 0x409CC0 — action state name (state +0x0C) into buf.
 #include <string.h>

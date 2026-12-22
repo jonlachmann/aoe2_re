@@ -162,19 +162,6 @@ public:
 };
 
 #ifndef MATCHED_NATIVE
-// 0x44B400 — constructor: screen base 0x4B0F30("Help Dialog"), vtable
-// 0x61F268, then the setup 0x44B500(a1..a6).
-class B44B400_4B0F30 {
-public:
-    B44B400_4B0F30(char* name);   // 0x4B0F30
-    ~B44B400_4B0F30();            // 0x4B11A0
-    char pad_00[0x914];
-};
-class C_vt61F268_44B400 : public B44B400_4B0F30 {
-public:
-    C_vt61F268_44B400(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Setup_44B500(int a1, int a2, int a3, int a4, int a5, int a6);
-};
 
 // 0x44B470 — destructor body: delete the four buttons, then the screen
 // base dtor 0x4B11A0.
@@ -211,14 +198,12 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 #include "ui/S4AGetBulk.hpp"
 #include <stdlib.h>
 #include <string.h>
-struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* file,
                                                           unsigned int cmd, unsigned long data);
 
 #endif
-
 
 #ifndef MATCHED_NATIVE
 // logic-check 2026-12-17: +0x934 field flag is false positive; original

@@ -129,19 +129,8 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
 extern unsigned long (__stdcall *g_61c3c8)();
 extern void (__stdcall *g_61c404)(void* cs);
-struct R16 { int a, b, c, d; void Set(int x, int y, int w, int h) { a = x; b = y; c = w; d = h; } };
-class C43E740 { public: char pad[0x10fc]; C43E740(); };
-class C437100 { public: char pad[0x990]; C437100(int n); void M_437410(); };
-class C426070 { public: char pad[0x38]; C426070(); ~C426070(); };
-class C4260C0 { public: char pad[0x18]; C4260C0(); ~C4260C0(); };
-class C424BC0 { public: char pad[8]; C424BC0(int hwnd); };
-class C433550 { public: char pad[0x190]; C433550(int hwnd, C43E740* p); };
-class C438120 { public: char pad[0x1168]; C438120(void* owner); };
-class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
-class C423A70 { public: char pad[0x54c]; C423A70(); };
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
 extern TDebugLog* g_669558o;
-struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 #endif
 #include "game/S47C4Screen.hpp"
 

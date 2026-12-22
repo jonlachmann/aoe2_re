@@ -105,7 +105,6 @@ public:
     RGE_Action_Object* Find_49A920(int type, float x, float y, int a, int b, void* self);
     RGE_Action_Object* Find_49AAD0(int type, float x, float y, int a, int b, void* self);
 };
-struct T585C50Load { int f0; int count_4; };
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this call needs the +0x308 order slot and the transport fields.
 #include "app/C_vt61CE24.hpp"   // folded: T585C50Unit

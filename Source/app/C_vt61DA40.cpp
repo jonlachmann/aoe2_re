@@ -5,24 +5,6 @@ extern float g_61dd2c;
 extern int __cdecl rand_5FCA45();
 
 #ifndef MATCHED_NATIVE
-// 0x419FA0 — constructor: base 0x526890(a1..a5, 0), then this class's vtable
-// (0x61DA40); a6 != 0 also runs the 0x41A210 setup with a1..a5. A real C++
-// ctor (EH state 0 after the base); the base dtor is non-virtual so no
-// deleting-dtor COMDAT shares the _419FA0 suffix.
-class B419FA0 {
-public:
-    B419FA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x526890
-    ~B419FA0();
-    virtual void V0();
-};
-class T_419FA0 : public B419FA0 {
-public:
-    T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Init_41A210(int a1, int a2, int a3, int a4, int a5);
-};
-#endif
-
-#ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
@@ -42,39 +24,6 @@ public:
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
-
-// 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
-// state 3/4 transitions and the random retarget between owner ids +0x18/+0x1C.
-// Helper view of the object with its vtable (the RGE_Animated_Object shape has none).
-class C_vt61DA40_UpdTgt {
-public:
-    virtual void V_00(); virtual void V_04();
-    virtual void Set_08(float a, float b);
-    virtual void V_0C(); virtual void V_10(); virtual void V_14();
-    virtual unsigned char Test_18(int id);
-    virtual void V_1C(); virtual void V_20(); virtual void V_24();
-    virtual unsigned char Test_28(int id);
-};
-struct C_vt61DA40_UpdOwner {
-    char pad_00[0x18];
-    int id_18;
-    int id_1c;
-    int field_20;
-};
-struct C_vt61DA40_UpdInner { char pad_00[0xa8]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
-struct C_vt61DA40_UpdOuter { char pad_00[0x8c]; C_vt61DA40_UpdInner* field_8c; };
-
-class C_vt61DA40_Upd {
-public:
-    virtual void V_00(); virtual void V_04(); virtual void V_08(); virtual void V_0C();
-    virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
-    virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
-    virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
-    virtual void Target_40(int id);
-    virtual void V_44(); virtual void V_48(); virtual void V_4C(); virtual void V_50();
-    virtual void V_54(); virtual void V_58(); virtual void V_5C(); virtual void V_60();
-    virtual void SetState_64(int s);
-};
 
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 extern void __cdecl sub_5F90B0(void* p);

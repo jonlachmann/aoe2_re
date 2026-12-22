@@ -202,25 +202,6 @@ public:
     TPtListArrC0* c0; \
     TPtListArrC0* c4; \
     int f_c8, f_cc, f_d0, f_d4;
-class TObHelperData {
-public:
-    TOBHELPER_FIELDS
-    void Init_494400();
-    void SetInt_43A0A0(int v);
-};
-class TObHelper_494320 {
-public:
-    TOBHELPER_FIELDS
-    TObHelper_494320(void* owner);
-    void Init_494400();
-};
-class TObHelper_494390 {
-public:
-    TOBHELPER_FIELDS
-    ~TObHelper_494390();
-    void Init_494400();
-    void M_494570();
-};
 
 #endif
 

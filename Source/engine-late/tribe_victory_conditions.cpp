@@ -25,13 +25,6 @@ public:
 
 // 0x5D0700 — refresh every live item (+0x14 list, vslot 0) and node (+0x04
 // list, vslot 1; kinds 1 and 3 are skipped), then settle +0x10 (0x5D0620).
-#ifndef MATCHED_NATIVE
-class V5D0700 {
-public:
-    virtual void Item(ScoreItem5C30C0* it);
-    virtual void Node(ScoreNode5C30C0* n);
-};
-#endif
 
 // 0x5D08E0..0x5D1170 — victory-condition handlers dispatched by the vslot-1
 // switch 0x5D0820 on the node type; each settles node->kind_2e.
@@ -39,7 +32,6 @@ public:
 // 0x5D15A0 — debug text of a condition node (sprintf into a 200-byte
 // buffer, returned as a fresh heap copy through 0x499C40).
 #include <stdio.h>
-
 
 MATCH_FUNC(0x5C3090)
 RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(int a1, int a2, int a3, int a4)

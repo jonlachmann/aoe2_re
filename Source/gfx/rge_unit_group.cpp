@@ -5,14 +5,6 @@
 // ---- from Source/gfx/C_cluster_46A700.cpp
 #include "C_cluster_46A700.hpp"
 
-class S46A260_46A280 {
-public:
-    int field_0;                  // +0x00
-    C_cluster_469D80 sub_4;       // +0x04 sentinel (its dtor clears it)
-
-    ~S46A260_46A280();
-};
-
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -926,11 +918,6 @@ extern int g_66d4bc;
 // Views of the +0xA8 order list moved to the authoritative ui/TUGOrder.hpp.
 #include "ui/TUGOrder.hpp"
 
-// 0x488850 — per-tick motion: 0x488930, integrate the +0x6C rate by +0x78,
-// rotate by the three rates (+0x6C 0x489EF0, +0x64 0x489FB0, +0x68 0x489F50)
-// scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
-struct TUG30 { int v[12]; };
-
 #ifndef MATCHED_NATIVE
 // 0x488930 — per-tick path following of the +0xA8 order list (Tick_488850):
 // count down the order's wait timer; then (at most 20 passes) take the order's
@@ -954,14 +941,7 @@ extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
                               int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);
-class TUGPath_488930 : public TPtList_4A6E60 {
-public:
-    Vector3 At_4A6EE0(int i);
-    int PushFrontV_4A6F50(const Vector3& p);
-    int AppendV_4A6FF0(const Vector3& p);
-};
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct TUGGroup_488930 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
 static inline float Z488930(const Vector3& v) { return v.z; }
 #define ORD ((TUGOrder*)orders_A8)
 #define POS (*(Vector3*)pos_04)
@@ -980,7 +960,6 @@ static inline float Z488930(const Vector3& v) { return v.z; }
 
 extern int g_66d650;
 extern int g_66d654[];
-
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x46A700)

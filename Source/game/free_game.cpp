@@ -79,27 +79,6 @@ static inline float Spacing43FAC0(RGE_Unit_Group* g) { return g->spacing_118; }
 static inline float SpacingCopy43FAC0(RGE_Unit_Group* g) { float s = g->spacing_118; return s; }
 static inline float Z43FAC0(const Vector3& v) { return v.z; }
 
-// 0x4400F0 — plan slots for group grp joining group tgt: the box of tgt's
-// formation grid (+0xF0 columns/rows times its spacing), a start point
-// walked out of the box (as 0x43FAC0), the ring around the box rotated to
-// tgt's heading and moved to its position, one slot per grp unit from the
-// point nearest the start, bound nearest-first; leftovers get a slot at tgt.
-// Original bugs kept: the null checks test the address of the formation
-// getter 0x440730 (tgt->Form without call parentheses: always true), and the
-// static axis is flipped by testing the address of 0x440720 (always -1.0).
-// n1 + n2: C2's reshaping orders the add by symbol id (larger first); the dead
-// `n2 = 0` first reference gives n2 the smaller id, so n1 is the add's first
-// operand (`add esi,edi`) as in the original.
-class T4400F0Fn {                 // the two accessors whose addresses are tested
-public:
-    int Get_440720();
-    C_cluster_465B10* Get_440730();
-};
-struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0x440740)
-    float x, y, z;
-    V4400F0(float a, float b, float c) { x = a; y = b; z = c; }
-    ~V4400F0() {}
-};
 #endif
 
 #include "game/S438120.hpp"

@@ -121,52 +121,7 @@ static inline short Caret_4B5320(TInputPanel* p) { return p->caret_1d4; }
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
 extern char g_73E358[];
 
-// 0x4BAFB0 — tooltip markup expander. Copies `src` into `dst`, replacing
-// <cost>, <hp>, <attack>, <range>, <armor>, <piercearmor>, <garrison> with the
-// unit/tech values (mode 1: tech costs by id; else the player's object id) and
-// turning <b>/<i> into a 12-byte style-run list {pos, style, next}. Returns the
-// list head, or 0 when no style run was added.
-struct T4BAFB0Run {
-    int pos;
-    int style;
-    T4BAFB0Run* next;
-};
-struct T4BAFB0Obj {
-    char pad_00[4];
-    char type_04;
-    char pad_05[0x2a - 5];
-    short hp_2a;
-    char pad_2c[0x30 - 0x2c];
-    unsigned char garrison_30;
-    char pad_31[0x15c - 0x31];
-    short armor_15c;
-    short attack_15e;
-    float range_160;
-    char pad_164[0x16c - 0x164];
-    struct { short type; short amount; short flag; } cost_16c[3];
-    char pad_17e[0x184 - 0x17e];
-    short piercearmor_184;
-};
 #include "types/sim/T59C600Tech.h"
-struct T4BAFB0ObjList {
-    char pad_00[0x18];
-    short count_18;
-    char pad_1a[0x1c - 0x1a];
-    T4BAFB0Obj** objs_1c;
-};
-struct T4BAFB0Master {
-    char pad_00[0x54];
-    T4BAFB0ObjList** lists_54;
-    char pad_58[0x1f4 - 0x58];
-    T59C600Tech* techs_1f4;
-};
-struct T4BAFB0Player {
-    char pad_00[0x70];
-    int count_70;
-    T4BAFB0Obj** objs_74;
-    char pad_78[0x102c - 0x78];
-    T59C600Tech* techs_102c;
-};
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_pnl_txt.hpp"
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
@@ -185,18 +140,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern int (__stdcall *g_61C098)(void* a1);
-
-// 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
-// SetPosSize_4A0630, copy +0x14 into +0x17C (unconditionally: the store sits before
-// the +0x14C test). When +0x14C and the +0x148 subobject are set, notify its
-// slot +0x14 with 0 and clear +0x184; compute the +0xC and +0x10 deltas
-// through the +0x40 subobject when present (else use the raw values), then
-// dispatch the +0x148 slot +0x1C with (span, delta10, +0x180, +0x18).
-// Afterwards call 0x4BBD30(1). When +0x178 is set, release +0x194 through
-// 0x61C098 and clear it; with +0x70 set, copy the +0x24 rect into a local
-// (the copy keeps the dead stack store of .r), set .r = +0x90 + +0x178 - 0xA
-// clamped to the original .r, and allocate it through 0x61C088 into +0x194.
-struct R4BA410 { int l, t, r, b; };
 
 #include "ui/C_cluster_4BAE20.hpp"
 
@@ -246,49 +189,6 @@ extern char g_64DB20;                                               // " "
 // Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
 // and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
 // stub it was, and nothing native calls DrawRow_4BC750.
-#ifndef MATCHED_NATIVE
-
-// 0x4BC750 — slot +0x114: draw one row (a3) on DC a1. Fetch the row's text and
-// font-run list through 0x4BD4E0 (colours seeded from +0x140/+0x144/+0x134 when
-// a4 is set, else +0x138/+0x13C/+0x130) and the second-column text through
-// 0x4BD560; return when both are empty. Place the row through 0x4BCBC0 into a
-// rect (+5 when +0x124 is neither 0 nor 6), clip to +0x194 when present, then
-// draw the first column run by run: each run selects its +0x108 font, is drawn in
-// style 0..3 (plain / shadow c1 under c2 / shadow c2 under c1 / two-sided c2
-// outline) and advances x by its extent; the tail without a run is drawn whole.
-// The second column sits at +0x178 + x, or at its own 0x4BCBC0 rect (a6 = 1) when
-// +0x128 is not 7, and is drawn the same way after restoring the +0x8C clip.
-// WIP: frame, slot layout, calls and flow match; x and y swap roles (orig: y in
-// ebx, x spilled to the a1 slot; ours the reverse) and the prologue keeps this
-// in ebx (orig ebp). A single x (no inner copy) fixes the prologue but breaks the
-// slot order.
-struct T4BC750Run {
-    int end_0;                    // +0x00 last character index of the run
-    int font_4;                   // +0x04 font table index (+0x108)
-    T4BC750Run* next_8;           // +0x08
-};
-struct R4BC750 { int l, t, r, b; };
-
-// 0x4BD030 — slot +0x118: insert a row. Allocate a 0x28-byte node, copy the
-// row text (clipped to the +0x150 width when set, else whole; an empty string
-// when null) and the optional second-column text, store a4/a5 at +0x08/+0x0C
-// and link it into the +0xF8 chain: as head when empty, by CompareStringA
-// order when +0x174 (sorted) is set, else at `index` (0 = head, >= +0xFC =
-// tail). Bump the +0xFC row count, refresh through 0x4BBD30 and slot +0x20.
-// Returns 0 when an allocation fails (freeing what was taken), else 1.
-// The sorted walk restarts from field_f8 (a reload VC6 CSEs) so the loop keeps
-// its own null test; the tail/index walks are top-tested `while (1)` loops.
-struct T4BD030Node {
-    char* text_0;                 // +0x00
-    char* text_4;                 // +0x04
-    int value_8;                  // +0x08
-    int value_c;                  // +0x0C
-    unsigned char flag_10;        // +0x10
-    char pad_11[0x24 - 0x11];
-    T4BD030Node* next_24;         // +0x24
-};
-
-#endif  // MATCHED_NATIVE
 
 #undef I32
 
@@ -314,270 +214,11 @@ struct T4BD030Node {
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-// 0x4B1310 — TDropDownPanel destructor (vtable 0x622744): release the +0xFC/+0x100/
-// +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
-// address), then the automatic panel-base dtor 4A03B0. The helper name carries
-// the address suffix; the shadow base gives the automatic vptr store + EH frame.
-class SdBaseB1310 {
-public:
-    virtual void Vt_00();
-    ~SdBaseB1310();
-    char pad_04[0xf8 - 4];
-};
-class C_vt622744_4B1310 : public SdBaseB1310 {
-public:
-    void* f8;                     // +0xF8
-    void* fc;                     // +0xFC
-    void* f100;                   // +0x100
-    void* f104;                   // +0x104
-    ~C_vt622744_4B1310();
-    void Destroy_4A2120_4A2120(void* p);
-};
-
-// 0x4B1390 children: text panel (0x1A8, ctor 0x4B9F70), button (0x2D8, ctor
-// 0x4B2C00(owner)), list panel (0x1CC, ctor 0x4B5950), scroll bar (0x1C8,
-// ctor 0x4B8730).
-class T4B1390Txt {
-public:
-    T4B1390Txt();
-    int Setup_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int a16);
-    void SetAlign_4BB9E0(int a1, int a2);
-    char pad_00[0x1a8];
-};
-class T4B1390Btn {
-public:
-    T4B1390Btn(void* owner);
-    int Setup_4AF2E0(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10);
-    char pad_00[0x2d8];
-};
-class T4B1390Lst {
-public:
-    T4B1390Lst();
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    int Setup_4BA390(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int* a16, int a17);
-    void SetInt_4B5A00(int a1);
-    void M_4BCE70(int a1);
-    void SetScrollbar_4BA530(void* a1, int a2);
-    char pad_04[0x1cc - 4];
-};
-class T4B1390Scb {
-public:
-    T4B1390Scb();
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    int Setup_4B88B0(void* a1, void* a2, int a3, int a4, int a5, int a6,
-                     char* a7, char* a8, char* a9, char* a10, int a11, int a12,
-                     void* a13, int a14, int a15);
-    char pad_04[0x1c8 - 4];
-};
 extern char g_662be0[];
-
-class Td4b1310 {
-public:
-    void Other_4b1310();
-};
-
-// 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
-// colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
-// +0x104 scroll bar, +0xFC button) map the mode to the child's own scheme id
-// in +0x14C and forward it with the six colours.
-class T4B1B80Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49();
-    virtual void slot_50();
-    virtual void slot_51();
-    virtual void slot_52();
-    virtual void slot_53();
-    virtual void slot_54();
-    virtual void slot_55();
-    virtual void slot_56();
-    virtual void slot_57();
-    virtual void slot_58();
-    virtual void slot_59();
-    virtual void slot_60();
-    virtual void slot_61();
-    virtual void slot_62();
-    virtual void slot_63();
-    virtual void slot_64();
-    virtual void slot_65();
-    virtual void slot_66();
-    virtual void SetColors_67(int mode, unsigned char c0, unsigned char c1,
-                              unsigned char c2, unsigned char c3, unsigned char c4,
-                              unsigned char c5);   // +0x10C
-};
-class T4B1B80Scb {
-public:
-    void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
-class T4B1B80Btn {
-public:
-    void SetColors_4AF930(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
-
-// 0x4B1E60 helpers: the child/parent panel view (slot +0x14 show, +0x18 tab
-// links, +0x1C set rect, +0x20 redraw, +0xC4 notify; the 0x47DA00/0x49F620/
-// 0x5C07A0/0x5C05A0 x/y/w/h getters; the pnl_lst row-count getters
-// 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
-class T4B1E60Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, void* a10, void* a11, void* a12, void* a13);
-    virtual void slot_07(int x, int y, int w, int h);
-    virtual void slot_08(int a1);
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49(void* from, int a2, int a3, int a4);
-    int GetX_47DA00();
-    int GetY_49F620();
-    int GetW_5C07A0();
-    int GetH_5C05A0();
-    int M_4BCE40();
-    int GetVisibleLines_4BCE50();
-    void SetCurrChild_4A1DD0(void* child);
-    void M_4A1E50(int a1, int a2);
-    char pad_04[0x40 - 4];
-    T4B1E60Pnl* field_40;         // +0x40
-    char pad_44[0x6c - 0x44];
-    int field_6c;                 // +0x6C
-    char pad_70[0x198 - 0x70];
-    int field_198;                // +0x198
-    int field_19c;                // +0x19C
-};
-struct T4B1E60Area {
-    char pad_00[0x18];
-    int field_18;
-    int field_1c;
-};
-
-class S4B27F0Node {
-public:
-    char pad_00[0x174];
-    int field_174;
-};
 
 #include "ui/C_cluster_4BD5A0.hpp"
 
-// 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
-class Tc4BD310 {
-public:
-    int RemoveLine_4BD310(int a1);
-};
-
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-
-class Tc4BD430 {
-public:
-    int FindText_4BD430(int a1);
-};
 
 extern void (__stdcall *cv_61C074)(int a1, int a2);
 
@@ -589,12 +230,6 @@ extern void (__stdcall *cv_61C074)(int a1, int a2);
 
 #include "ui/C_pnl_lst.hpp"
 
-// 0x4B59F0 — install the vtable at 0x622B50 and forward to 0x4BA100.
-class T4BA100 {
-public:
-    void Other_4BA100();
-};
-
 // 0x51E7F0's 0x1C entry object: the ctor (0x51E7F0) takes (char*, int), the
 // accessor (matched 0x51EB90) fills four outputs from the +0x10 entry array at
 // index 0, and the destructor (matched 0x51EAE0) releases the +0x0C/+0x08
@@ -602,28 +237,6 @@ public:
 #include "ui/T51E7F0Entry.hpp"
 
 #include "ui/C_cluster_4B8B20.hpp"
-class T4BBDSlot {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual int Vt_05(int a1);   // slot +0x14
-};
-
-// 0x4BBAE0 — rebuild the +0x15C entry object. Release the current pointer
-// (0x51EAE0 then 0x5F90B0) and zero +0x15C/+0x160/+0x162 when present. Then,
-// when a2 is not -1 or a1 is a non-empty string, allocate a 0x1C entry via
-// 0x5F8F60, construct it (0x51E7F0(a1,a2)), store it at +0x15C, and fill the
-// entry's index-0 rectangle through the matched 0x51EB90 accessor into a
-// rect local; +0x160 becomes (l - t + 1) and +0x162 (r - b + 1), the
-// accessor writing (t, b, l, r). The four outputs are one 16-byte local
-// (struct/array): four separate ints shrink the frame to 0xC and park one of
-// them in the dead a2 arg slot, where the original keeps the new'd temp.
-// (A batched run once "matched" with separate ints in order c,d,b,a: VC6's cl
-// carries state across TUs in one invocation, so re-check single TUs.)
-struct R4BBAE0 { int l, t, r, b; };
 
 #undef S16
 #undef I32
@@ -657,30 +270,7 @@ public:
 #define Owner40() (((T4B60B0Owner *)this->parent_40))
 #undef Owner40
 
-class S4BD7C0 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S4BD7C0* Init_4BD7C0(int a, int b, int c);
-};
-
 #include "ui/Tc4BD7A0.hpp"
-
-// One 0x28-byte line node of the +0xF8 chain.
-struct TLstNode {
-    char* text_00;                // +0x00 owned text
-    char* text_04;                // +0x04 owned second text
-    int value_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    unsigned char colored_10;     // +0x10 own colours set
-    char pad_11[3];
-    int color_14;                 // +0x14..+0x20 colours
-    int color_18;
-    int color_1c;
-    int color_20;
-    TLstNode* next_24;            // +0x24
-};
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.

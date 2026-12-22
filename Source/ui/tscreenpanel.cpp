@@ -13,11 +13,6 @@
 #include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
-class Td4b9b50 {
-public:
-    void Other_4b9b50();
-};
-
 // 0x4B9B30 — construct via helper then install vtable 0x622F54.
 extern char g_vt_622F54;
 class Tc4A2370 {
@@ -68,7 +63,6 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 class TScreenPanel;
 extern TScreenPanel* g_screen_panel_73e350;
 #endif
-
 
 MATCH_FUNC(0x4B9B30)
 TScreenPanel* TScreenPanel::Init_4B9B30(int a1)

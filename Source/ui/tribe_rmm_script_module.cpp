@@ -54,100 +54,6 @@ extern int g_73fe44;                                       // RmsParser log hand
 // Object read by 4C82B0/4C8E20: the +0x68 category/reference dword (S4C82Arg
 // is in the authoritative header).
 
-// 0x4C5540 — vtable-0x6239A8 constructor. Shadow base carries the 0x38-byte
-// grid prefix and an out-of-line non-virtual dtor (EH frame). Base ctor runs
-// with (0,0,0); then the 0x6239A8 vptr, +0x13C = arg2, the +0x38 buffer gets
-// the arg1 string (byte 0 first when arg1 is null), and the large zero tail.
-class B6239A8 {
-public:
-    void* vtbl_00;               // +0x00
-    char pad_04[0x38 - 4];
-    B6239A8(int a1, int a2, char a3);
-    ~B6239A8();
-};
-class C_vt6239A8_4C5540 : public B6239A8 {
-public:
-    char buf_38[0x104];          // +0x38..+0x13C string buffer
-    int field_13c;               // +0x13C
-    int pad_140;
-    int field_144;               // +0x144
-    int field_148;               // +0x148
-    int field_14c;               // +0x14C
-    int field_150;               // +0x150
-    int field_154;               // +0x154
-    int field_158;               // +0x158
-    char pad_15c[0x2884c - 0x15c];
-    unsigned char b_2884c;       // +0x2884C
-    unsigned char b_2884d;       // +0x2884D
-    unsigned char b_2884e;       // +0x2884E
-    unsigned char b_2884f;       // +0x2884F
-    unsigned char b_28850;       // +0x28850
-    int field_28854;             // +0x28854
-    int field_28858;             // +0x28858
-    int field_2885c;             // +0x2885C
-    int field_28860;             // +0x28860
-    int field_28864;             // +0x28864
-    int field_28868;             // +0x28868
-    char pad_2886c[0x289f8 - 0x2886c];
-    int field_289f8;             // +0x289F8
-    char pad_289fc[0x2ef8c - 0x289fc];
-    int field_2ef8c;             // +0x2EF8C
-    unsigned char b_2ef90;       // +0x2EF90
-    C_vt6239A8_4C5540(char* s, int v);
-};
-
-// 0x4C5640 — class destructor (vtable 0x6239A8): release the RMS command tree
-// rooted at +0x28854 through the member-shaped recursive free 4C78B0 (takes
-// the field's address), then the automatic base dtor 4BF2A0. Helper name
-// carries the address suffix; the shadow base gives the vptr store + EH frame.
-class SdBase5640 {
-public:
-    virtual void Vt_00();
-    ~SdBase5640();
-    char pad_04[0x28854 - 4];
-};
-class C_vt6239A8_4C5640 : public SdBase5640 {
-public:
-    RmsCmd_4C7900* root_28854;    // +0x28854 (RGE_RMM_Script_Module::cmds_28854)
-    ~C_vt6239A8_4C5640();
-};
-
-// 0x4C56B0 — generate the random map: needs a script name and the game world
-// (+0x140); open a fresh "aoe_rmap" log (0x440A90/0x440D40), attach the
-// world's map and build the grid, run slots +0x2C/+0x0C, parse the script
-// (0x4C6DE0) and finalise its tables (0x4C5AF0), then create the enabled
-// sub-generators (elevation, areas, terrain, objects, cliffs, lands; each
-// registers itself with this grid) and run the grid (0x4BF310). Afterwards
-// forget the generators, close the log and free the command tree.
-// WIP: everything matches except that, after Run_4BF310, the original first
-// stores each of the six generator pointers (+0x144..+0x158, interleaved
-// loads) into the new-temp slot [esp+0x10] before zeroing them - non-volatile
-// dead stores VC6 normally drops (the last one sinks past the log-global
-// load). Tried a scalar / POD struct / non-POD class local, an address-taken
-// local, `delete` through inline empty operator delete (+dtor): all dropped;
-// a volatile local keeps them but in strict order (32 vs 38 diff lines).
-class T4C56B0Log {
-public:
-    virtual void Del(int flags);
-    T4C56B0Log();                                   // 0x440A90
-    void Open_440D40(char* name, int a2);
-    char pad_04[0xcec - 4];
-};
-struct T4C56B0Blk { int v[0x131]; };
-class N_4C25B0 { public: N_4C25B0(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0xfb8]; };
-class N_4C9980 { public: N_4C9980(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x22b90]; };
-class N_4CAE20 { public: N_4CAE20(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1778]; };
-class N_4C3A50 { public: N_4C3A50(void* map, RGE_RMM_Script_Module* owner, RGE_Game_World* w, void* src, int a5); char b[0x1c4c]; };
-class N_4C02F0 { public: N_4C02F0(void* map, RGE_RMM_Script_Module* owner, T4C56B0Blk data); char b[0x514]; };
-class N_4C3030 { public: N_4C3030(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1470]; };
-class T4C56B0VT {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08();
-    virtual void Slot_0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void Slot_2C();
-};
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // RMS parser bodies (moved from ui/free_ui.cpp): they keep the /Oi default
@@ -167,26 +73,6 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_73fe44;
 extern char g_662be0[];
-
-// Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
-// header class has no virtuals: its RGE_RANDOM_MAP_MODULE base keeps the vptr as
-// field_00). local view kept: calls only, no bodies.
-class RmsVt6239A8 {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void Cmd10(RmsCmd_4C7900* c);
-    virtual void Cmd14(RmsCmd_4C7900* c);
-    virtual void Cmd18(RmsCmd_4C7900* c);
-    virtual void Cmd1c(RmsCmd_4C7900* c);
-    virtual void Cmd20(RmsCmd_4C7900* c);
-    virtual void Cmd24(RmsCmd_4C7900* c);
-    virtual void Cmd28(RmsCmd_4C7900* c);
-    virtual void Cmd2c(RmsCmd_4C7900* c);
-    virtual void SetLand_30(int land, int player);   // +0x30 0x4C8A60
-};
 
 #endif // MATCHED_NATIVE
 

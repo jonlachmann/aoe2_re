@@ -16,26 +16,6 @@ struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned 
 
 extern int __cdecl sub_5FCA45();   // rand
 
-// 0x4C09F0 — clear and unlink the occupied cells inside the square around
-// (a1,a2) with radius a3, on the 3x3-band coordinate scale: lower bounds clamp
-// 0x4C0630 — one random walk: pop occupied start cells off the +0x4FC list,
-// then step up to a random length in [+0x40,+0x44) along a turning direction
-// (4C0910 tries dir, dir+1, dir-1 and, on the first step only, dir-2),
-// collecting cells in a local list; finally draw each segment through the
-// +0x0C map's slots 0x10/0x20 and clear the cells around it (4C09F0).
-class T4C0630Map {
-public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void Line_10(int x0, int y0, int x1, int y1, int a5, int a6);
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void Line_20(int x0, int y0, int x1, int y1, int a5, int a6);
-};
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -48,24 +28,11 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-// The child payload destroys through virtual slot +0 with argument 1.
-class TVt4BF2A0 {
-public:
-    virtual void slot_00(int a1);
-};
-
 // 0x4BF310 — run the child generators: insertion-sort the +0x08 child links
 // by each child's +0x24 priority (0x409DF0, ascending), log, then run every
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-class T4BF310Obj {
-public:
-    virtual void slot_00(int a1);
-    virtual char slot_04();
-    float Get_409DF0();
-};
-struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
 extern int g_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
@@ -114,87 +81,6 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 extern float g_61c584;   // 0.0f
 extern float g_61c588;   // 0.5f
-
-// 0x4C4C00 — walk the node list built by 0x4C3DB0: pop nodes, check the map
-// terrain against a1's +0x04, round the tile record's two float offsets
-// (adding 0.5 when fractional), call the tile's vtable slot 0x24, and on a
-// false result call a4's slot 0xA4 then decrement the budget.
-struct S4C4C00Target {
-    int index_00;                 // +0x00
-    int terrain_04;               // +0x04 signed desired terrain
-    char pad_08[4];
-    int count_0c;                 // +0x0C
-    int scale_10;                 // +0x10
-    char pad_14[4];
-    int size_18;                  // +0x18
-};
-
-class S4C4C00Tile {
-public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual char V24(void* a1, float fa, float fb, int a4, int a5,
-        int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-    virtual void V28(float* fx, float* fy, void* map, int a4);
-    char pad_04[0x34 - 4];
-    float f34;                    // +0x34
-    float f38;                    // +0x38
-};
-
-class S4C4C00Obj {
-public:
-    virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
-    virtual void V28();
-    virtual void V29();
-    virtual void V30();
-    virtual void V31();
-    virtual void V32();
-    virtual void V33();
-    virtual void V34();
-    virtual void V35();
-    virtual void V36();
-    virtual void V37();
-    virtual void V38();
-    virtual void V39();
-    virtual void V40();
-    virtual char VA4(int idx, float fa, float fb, int a3, int a4);
-    char pad_04[0x74 - 4];
-    S4C4C00Tile** tiles_74;       // +0x74 array indexed by a1->index_00
-};
 
 #undef BF_POOL
 #undef BF_PX

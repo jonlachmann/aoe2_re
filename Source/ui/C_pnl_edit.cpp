@@ -7,11 +7,6 @@ extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td4b2e30 {
-public:
-    void Other_4b2e30();
-};
-
 // 0x4B2E30 — pnl_edit destructor: reinstall the 0x622934 vtable, hide the
 // edit window (+0xF8) unless +0x108 already did, free the +0x100 text buffer,
 // then release the +0x164 input context (0x5ED9F4/0x4B2F30, and 0x5ED9EE when
@@ -53,10 +48,6 @@ public:
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 extern void* (__stdcall *g_61C370)(int a1, int a2);
-class T4B3120Target {
-public:
-    void* WndProc_4B3950(int a1, int a2, int a3, int a4);
-};
 
 #ifndef MATCHED_NATIVE
 // 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC

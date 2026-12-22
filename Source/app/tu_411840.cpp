@@ -24,45 +24,10 @@ typedef void (__cdecl* Op2Fn4)(int, int, int, int);
 // 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
 #ifndef MATCHED_NATIVE
 #include "app/C_cluster_40E1C0.hpp"
-class T40ED90Tab {
-public:
-    T40ED90Tab(int n);            // 0x52C6B0
-    int field_0;
-    int field_4;
-};
 #endif
 
 // 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
 // replace its name table with a fresh 0xD3-bucket one.
-#ifndef MATCHED_NATIVE
-class T40EE00Tab {
-public:
-    T40EE00Tab(int n);            // 0x52C6B0
-    ~T40EE00Tab();                // 0x52C6F0
-    int field_0;
-    int field_4;
-};
-#endif
-
-// 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for
-// codes 1 and 18), message and code (unknown codes become 0x16).
-struct E410570 {
-    char file[0x104];             // +0x000
-    int line_104;                 // +0x104
-    char msg[0x80];               // +0x108
-    int code_188;                 // +0x188
-};
-
-// 0x411940 — clear the rule at +0x44 (header + 16 parse nodes) and return
-// the end pointer (the nodes follow the 0x10-byte header).
-struct S411940Entry {
-    short tag;                   // +0
-    int field_04;                // +4
-    int field_08;                // +8
-    int field_0c;                // +0c
-    int field_10;                // +10
-};
-
 
 // Slots [0, n) start at value 0, the rest (up to 8) at -1.
 MATCH_FUNC(0x411840)

@@ -2,15 +2,6 @@
 
 // 0x5C30C0 — construct via helper then install vtable 0x62C5A4.
 extern char g_vt_62C5A4;
-class Tc5D0370 {
-public:
-    void Init_5D0370(int a1);
-};
-// 0x5C3090 — 4-arg ctor: base 0x5CFFB0 then vtable 0x62C5A4.
-class Tc5CFFB0 {
-public:
-    void Load_5CFFB0(int a1, int a2, int a3, int a4);
-};
 
 // 0x5C30E0..0x5C3140 — TRIBE_Victory_Conditions (the tribe score object): node type 100
 // = "research a tech" (+0x20 tech id, met once the owner's tech tree +0x102C

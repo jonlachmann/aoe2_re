@@ -2615,7 +2615,6 @@ void TRIBE_Player::M_5A1370(int a1, int a2)
 // stances (+0x1348) toward every player, the difficulty (+0x1498) and an
 // optional scenario AI file. The RNG state is preserved around it.
 #include "sim/C_vt6299CC.hpp"
-class T5A13A0Game { public: int Get9BE_4219E0(); };
 extern char g_662be0[];
 typedef void (__cdecl* FnLog5A13A0_2)(void* m, const char* fmt);
 typedef void (__cdecl* FnLog5A13A0_3)(void* m, const char* fmt, char* a);

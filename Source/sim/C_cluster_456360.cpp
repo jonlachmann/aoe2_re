@@ -56,7 +56,6 @@ public:
     int Can_5A4D40(int id, int a, int b);
     int Can_59FA90(int a, int b);
 };
-struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
@@ -382,18 +381,8 @@ extern int g_ej_741b58[256];
 
 extern void __cdecl sub_5F90B0(void* p);
 
-// 0x559DE0 — offer a map position to the AI players: for up to six probe
-// offsets around (x, y) (steps d1/d2), query the per-player hit lists
-// (0x485620) and hand the first entry of kind > 3 with its flag set to that
-// player's AI info (0x562620, once per player); stop when all have one.
-struct EJ_Hit559 { int kind_0; unsigned char flag_4; char pad_05[0x18 - 5]; EJ_Hit559* next_18; };
-struct EJ_HitList559 { int count; EJ_Hit559* head; };
-class EJ_Map559 { public: EJ_HitList559* Query_485620(int x, int y, int a); };
-class EJ_Info559 { public: void Init_562620(int id, EJ_HitList559* l); };
-
 #ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
-class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
 
@@ -401,12 +390,6 @@ extern int g_741b58[];
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;
-class EJ_Obj411A40 {
-public:
-    EJ_Obj411A40(EJ_World552* w);   // 0x411A40
-    EJ_Obj411A40(int fd, EJ_World552* w);   // 0x411A60 (load)
-    char pad_00[0x144];
-};
 
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
 // (gated on the save version and the stored engine version 0x741F98).
@@ -422,18 +405,6 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 extern int g_ej_740f58[512];
 
-// 0x59F980 / 0x59FA60 — the per-player combat and rule-list checks. 59F980
-// forwards to Can_59F7F0(id,0,f,b,0,0), then applies (amount * f) as a
-// subtraction to the player's +0xA8 attribute array for each of the three
-// cost records of the type object (type at +0x16C, amount +0x16E, flag +0x170)
-// when the type is >= 0 and the flag is set. 59FA60 tail-jumps the +0x102C
-// rule list.
-struct EJ_Cost559 {
-    short type;
-    short amount;
-    unsigned char flag;
-    char pad;
-};
 #include "ui/C_vt621200.hpp"   // folded: EJ_Type559
 
 MATCH_FUNC(0x59F980)

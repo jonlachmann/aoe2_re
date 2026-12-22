@@ -909,79 +909,11 @@ void* sub_4461F0(char* name, int id, int remap)
     return hpal;
 }
 
-class S44GetBulk {
-public:
-    int Get_440730();
-    int GetDesignH_4474F0();
-    int GetDesignW_447500();
-    int Get_44B9E0();
-};
-
 #include "gfx/S45SetBulk.hpp"
-
-class S440720 {
-public:
-    char pad_00[0x1c];
-    int Get_440720();
-};
 
 // Scalar deleting destructor wrappers.
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-
-#ifndef MATCHED_NATIVE
-// 0x440760 — stdcall combat estimate between two unit-id lists (called from
-// the AI at 0x581BA9): for each side, total hit points of the other side over
-// the summed damage rate (unit +0x120 attack value / target +0x11C, or 0.1*hp
-// when the attacker's AI +0xC0 check passes); FLT_MAX when nothing hits.
-// Local views: unit AI object (+0x6C via 0x52BDA0), unit, world lookup.
-class T440760AI {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
-    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
-    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
-    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
-    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
-    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
-    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
-    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
-    virtual void s2D(); virtual void s2E(); virtual void s2F();
-    virtual int Check_C0(int player, int a2);   // +0xC0
-};
-class T440760Unit {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
-    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
-    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
-    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
-    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
-    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
-    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
-    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
-    virtual void s2D(); virtual void s2E(); virtual void s2F(); virtual void s30(); virtual void
-    s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void
-    s3A(); virtual void s3B(); virtual void s3C(); virtual void s3D(); virtual void s3E();
-    virtual void s3F(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void
-    s43(); virtual void s44(); virtual void s45(); virtual void s46();
-    virtual float Get_11C();                    // +0x11C
-    virtual float Get_120(T440760Unit* other);  // +0x120
-    int field_04;                 // +0x04 owning player
-    char pad_08[0x30 - 0x08];
-    float field_30;               // +0x30 hit points
-    T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
-};
-class T440760Game {
-public:
-    char pad_000[0x41C];
-    RGE_Game_World* world_41c;      // +0x41C
-};
-
-#endif
 
 // 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
 // entries (or 32 more than now when n only just outgrows it), keeping the

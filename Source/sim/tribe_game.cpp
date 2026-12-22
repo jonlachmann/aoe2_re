@@ -137,7 +137,6 @@ public:
     char SelectCampaign_464DB0(int scenario);
     int ScenarioNames_464F00(char*** names, int* cur);
 };
-class T5B5360World : public RGE_Game_World {};
 class T5B5360Comm { public: int M_42DBB0(); void SetPlayerState_42D5B0(int slot, int type); };
 extern "C" void __cdecl sub_5F90B0(void* p);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
@@ -413,10 +412,6 @@ public:
     virtual void s_019();
     virtual void slot_020(int a1, int a2);
 };
-
-// 0x5BCA60 / 0x5BCAA0 — set / read the +0x1458 / +0x145C / +0x145D triple
-// (the set also tells the +0x1C profile object the +0x145C value).
-class T5BCA60Prof { public: void M_464FB0(int v); };
 
 // 0x5BCAD0 — hotkey text for virtual key `key` with the modifier prefixes
 // ("Ctrl-" etc. from GetKeyNameText, else strings 0x4CF4..0x4CF6) into the
@@ -1335,7 +1330,6 @@ extern char g_75FF58;
 
 // ---- from Source/sim/C_cluster_5B4540.cpp
 #include "C_cluster_5B4540.hpp"
-
 
 #define CV_I32(o) (*(int*)((char*)this + (o)))
 #define CV_U16(o) (*(unsigned short*)((char*)this + (o)))

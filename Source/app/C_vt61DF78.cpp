@@ -133,7 +133,6 @@ class T41C330G50c { public: void D_438F00(); };
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 class T41C330Any { public: void D_4CFB00(); void D_464980(); void D_45FA20(); void D_48A5D0();
     void D_438F00(); void D_426110(); void D_422A40(); void D_45DE90(); void D_4BDF10(); void D_51EAE0(); };
-struct T41C330Rec { int obj; int a; int b; };
 class V41C330 {
 public:
     void* vtbl;
@@ -3166,10 +3165,6 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
 // literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
-class T41EEE0 {
-public:
-    int CreateFont_41EEE0(int dc, int id, int flag);
-};
 struct TTextMetric41E {
     int height, ascent, descent, intLeading, extLeading, aveWidth, maxWidth,
         weight, overhang, aspX, aspY;
@@ -3361,7 +3356,6 @@ int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
 // 0x420F20 — after slot +0x13C succeeds, refresh the +0x6C draw area
 // (0x460180(0, 0)) and the +0x68 device (0x45EF10(0)).
 class T420F20Area { public: void Fill_460180(int a1, int a2); };
-class T420F20Dev { public: void Present_45EF10(int* a1); };
 MATCH_FUNC(0x420F20)
 int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
 {
@@ -3764,9 +3758,6 @@ public:
     virtual long __stdcall QueryInterface(TGuid465* iid, void** out);
     virtual unsigned long __stdcall AddRef();
     virtual unsigned long __stdcall Release();
-};
-struct TFixedFileInfo465 {
-    unsigned long sig, strucVer, fileVerMS, fileVerLS;
 };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // Called through the 0x5ECE26..0x5ECE4A import thunks, so not dllimport.
@@ -5495,19 +5486,6 @@ void* RGE_Base_Game::Add_41C800(int index, unsigned value)
     return result;
 }
 
-// Family at 0x41C860: a table of 32-byte entries starting at +0x554. The
-// three dword getters and the setter all index the same entry array:
-//   entry+0x00 -> this+0x554 (M_41C8C0)
-//   entry+0x04 -> this+0x558 (M_41C880)
-//   entry+0x14 -> this+0x568 (M_41C8A0, written by M_41C860)
-struct Entry32_554 {
-    int field_0;              // +0x00
-    int field_4;              // +0x04
-    char pad_08[0x14 - 0x08];
-    int field_14;             // +0x14
-    char pad_18[0x20 - 0x18];
-};
-
 MATCH_FUNC(0x41C8C0)
 unsigned RGE_Base_Game::M_41C8C0(int index)
 {
@@ -5716,13 +5694,6 @@ int RGE_Base_Game::M_41F8A0()
     return g_61C2CC(this->hwnd_28);
 }
 
-// 0x41F8B0 — one-shot latch: if +0x1F4 is unset, either run 0x48B4F0 on the
-// +0x1E8 object or publish +0x28/-0xC/+0x1FC through the two global calls,
-// then mark +0x1F4.
-class T41F8B0Obj48B4F0 {
-public:
-    void Enable_48B4F0();
-};
 extern void (__stdcall *g_61C284)(int a1);
 extern void (__stdcall *g_61C288)(int a1, int a2, int a3);
 

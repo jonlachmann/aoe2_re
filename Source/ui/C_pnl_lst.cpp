@@ -490,11 +490,6 @@ public:
     void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
                           unsigned char c3, unsigned char c4, unsigned char c5);
 };
-class T4B1B80Btn {
-public:
-    void SetColors_4AF930(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
 MATCH_FUNC(0x4B1B80)
 void TDropDownPanel::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
                           int a5, int a6, int a7)
@@ -628,11 +623,6 @@ public:
     char pad_70[0x198 - 0x70];
     int field_198;                // +0x198
     int field_19c;                // +0x19C
-};
-struct T4B1E60Area {
-    char pad_00[0x18];
-    int field_18;
-    int field_1c;
 };
 
 // 0x4B1E60 — set the drop-down state (+0x108): 1 = closed (text + button
@@ -996,12 +986,6 @@ void TDropDownPanel::SetTabLinks_4B27C0(TPanel* prev, TPanel* next)
         text_f8->SetTabLinks_D4(0, 0);
 }
 
-class S4B27F0Node {
-public:
-    char pad_00[0x174];
-    int field_174;
-};
-
 MATCH_FUNC(0x4B27F0)
 void TDropDownPanel::M_4B27F0(int v)
 {
@@ -1081,11 +1065,6 @@ int TDropDownPanel::M_4B2A90()
     return list_100 ? list_100->GetSelectedValue_4BD5A0() : 0;
 }
 
-// 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
-class Tc4BD310 {
-public:
-    int RemoveLine_4BD310(int a1);
-};
 MATCH_FUNC(0x4B29D0)
 int TDropDownPanel::M_4B29D0(int a1)
 {
@@ -1260,12 +1239,6 @@ void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
 }
 
 #include "ui/C_pnl_lst.hpp"
-
-// 0x4B59F0 — install the vtable at 0x622B50 and forward to 0x4BA100.
-class T4BA100 {
-public:
-    void Other_4BA100();
-};
 
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.

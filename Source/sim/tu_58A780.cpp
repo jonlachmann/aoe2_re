@@ -42,47 +42,6 @@ public:
 extern char g_vt_62AAE0;
 #include "game/C_vt61E8A0.hpp"   // base command object (ctor 0x43A380, dtor 0x43A3F0)
 
-#ifndef MATCHED_NATIVE
-
-// Declarations for the 0x58AAA0 packet-dispatch arms (all thiscall callees
-// that pop their single argument; only call shapes matter here).
-class T58AAA0Vt {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04();
-    virtual void Vt_14(void* c);                 // +0x14 arm (kind 108)
-    void Do100_58AD40(void* c);
-    void Do101_58AEC0(void* c);
-    void Do102_58B050(void* c);
-    void Do105_58B360(void* c);
-    void Do104_58BA00(void* c);
-    void Do103_58BA90(void* c);
-    void Do004_58ACE0(void* c);
-    void Do106_58BE60(void* c);
-    void Do107_58BEA0(void* c);
-    void Do109_58C2F0(void* c);
-    void Do110_58C330(void* c);
-    void Do116_58C3C0(void* c);
-    void Do117_58C420(void* c);
-    void Do118_58CB30(void* c);
-    void Do119_58CBB0(void* c);
-    void Do111_58CC30(void* c);
-    void Do114_58CF80(void* c);
-    void Do115_58D040(void* c);
-    void Do120_58D160(void* c);
-    void Do121_58D270(void* c);
-    void Do122_58D3C0(void* c);
-    void Do123_58D400(void* c);
-    void Do124_58D440(void* c);
-    void Do125_58D470(void* c);
-    void Do126_58D4E0(void* c);
-    void Do127_58D850(void* c);
-    void Do128_58D8B0(void* c);
-    void Def_43A750(void* c);
-};
-
-#endif
-
 // 0x58AD40 — execute command 0x64 (research/train at a building): charge the
 // player, clear the object's pending flag, start the order through slot
 // +0x36C unless busy; otherwise tell the player (slot +0x16C) it failed.
@@ -90,10 +49,6 @@ public:
     virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #define VD100(p) VD10(p##0) VD10(p##1) VD10(p##2) VD10(p##3) VD10(p##4) VD10(p##5) VD10(p##6) VD10(p##7) VD10(p##8) VD10(p##9)
 
-// 0x58ACE0 — execute command 4 (player-level order at x/y): a tech with
-// +0x70 == 1 forces range 9; then the player's slot +0xA4.
-struct T62AAE0Cmd04 { char kind; char pad1; short id; unsigned char player; char pad5[3]; float x, y, r; };
-struct T58ACE0Tech { char pad_00[0x70]; char b70; };
 #include "ui/C_vt622368.hpp"   // folded: T58ACE0Player
 
 class T58AD40Action { public: void SetAction_412BF0(int v); void SetTarget_416DA0(int target, int a, float x, float y, float z); };
@@ -126,43 +81,6 @@ public:
     char pad_49[0x220 - 0x49];
     int f220;                     // +0x220
     void AddCarried_530AD0(short a, int b);
-    T58AD40Action* Get_52BDA0();
-};
-class T58AD40Player { public: void SubCosts_5A3830(short a, int b); };
-
-// 0x58AEC0 — execute command 0x65 (start a queued tech at a building): as
-// 0x58AD40 but the tech must be available (+0x102C row) and match the
-// world's tech row (+0x1F4), and 0x530A20 starts it; else the player's slot
-// +0x178 reports the failure.
-struct T58AEC0Avail { char pad_00[4]; short w4; char pad_06[0x10 - 6]; };   // 0x10-byte rows
-struct T58AEC0Tech { char pad_00[0x30]; short w30; char pad_32[0x44 - 0x32]; };   // 0x44-byte rows
-struct T58AEC0Avails { T58AEC0Avail* rows_0; };
-struct T58AEC0Techs { T58AEC0Tech* rows_0; };
-struct T58AEC0World { char pad_00[0x1f4]; T58AEC0Techs* techs_1f4; };
-class T58AEC0Owner {
-public:
-    VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h) VD10(i)
-    virtual void v_168(); virtual void v_16C(); virtual void v_170(); virtual void v_174();
-    virtual void Fail_178(int a, int id, int c, int b);   // +0x178
-    char pad_04[0x8c - 4];
-    T58AEC0World* world_8c;       // +0x8C
-    char pad_90[0x102c - 0x90];
-    T58AEC0Avails* avail_102c;    // +0x102C
-};
-class T58AEC0Unit {
-public:
-    VD100(a) VD100(b) VD10(c0)
-    virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
-    virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
-    virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
-    char pad_04[8 - 4];
-    RGE_Master_Static_Object* type_8;          // +0x08
-    T58AEC0Owner* owner_c;        // +0x0C
-    char pad_10[0x48 - 0x10];
-    char state_48;                // +0x48
-    char pad_49[0x220 - 0x49];
-    int f220;                     // +0x220
-    char M_530A20(int a, int b);
     T58AD40Action* Get_52BDA0();
 };
 
@@ -381,12 +299,6 @@ public:
 #define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
 extern TChatLog* g_chat_log_664524;
 
-// Packet views (kind byte at +0).
-struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0xC
-    char kind; unsigned char count; unsigned char player; char pad3;
-    float f4; float f8; int ids[1];
-};
-
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:
 #define world_4x ((T62AAE0XWorld*)(T62AAE0World*)world_4)
@@ -398,48 +310,7 @@ struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0
 #define PI(o) (*(int*)(c + (o)))
 #define PF(o) (*(float*)(c + (o)))
 
-// 0x58B870 — helper of command 105 (0x58B360, wall/line placement): step
-// (dx, dy) from (x, y) up to twice and place building tech t for player p
-// where the tile is free (slot +0x24 check, terrain 0x481740, no object of
-// class 0x1B/0x0F); the new object goes to *out. Returns 1 if placed.
-class T62AAE0XBPlayer { public: char M_59F980(short type, float f, int a); };
-class T62AAE0XBTech {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
-    virtual char Can_24(T62AAE0XBPlayer* p, float x, float y, int a, int b, char c, int d, int e, int f, int g, int h, int i);
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
-    virtual void v64();
-    virtual T62AAE0XObj* Make_68(T62AAE0XBPlayer* p, float x, float y, int z, int w);   // +0x68
-    char pad_04[0x10 - 4];
-    short w10;                    // +0x10
-    char pad_12[0x6c - 0x12];
-    char b6c;                     // +0x6C
-};
-
-struct T58B360Cmd {               // command 105 (0x69): count, player, two tiles
-    char kind;                    // +0x00
-    unsigned char count;          // +0x01
-    unsigned char player;         // +0x02
-    unsigned char x0;             // +0x03
-    unsigned char y0;             // +0x04
-    unsigned char x1;             // +0x05
-    unsigned char y1;             // +0x06
-    char pad7;
-    short tech;                   // +0x08
-    short pada;
-    int a2;                       // +0x0C
-    int ids[1];                   // +0x10
-};
 #include "sim/C_vt627094.hpp"   // folded: T58B360Obj
-class T58B5F0Player : public T62AAE0XBPlayer {
-public:
-    int M_48F970();
-    char pad_00[0x74];
-    T62AAE0XBTech** techs_74;     // +0x74
-};
 
 // 0x58BA90 — execute command 0x67 (misc, sub-kind at +1): 0 diplomacy
 // stance (float +8 -> 4/3/2) with notify 8, 1 game speed, 2 player slot
@@ -457,11 +328,6 @@ extern int g_6645b4;
 extern int g_62aadc;
 extern char g_662be0[];
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
-class T58BA90Screen {
-public:
-    T58BA90Screen(char* name, char* a, int b, int c, int d);   // 0x51CFE0
-    char pad_00[0x840];
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 #endif
 
@@ -475,30 +341,6 @@ public:
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
 extern float g_61c584;
 extern double g_61c690;
-struct T58BF30Cmd {               // command 108 (0x6C): tribute
-    char kind;                    // +0x00
-    unsigned char from;           // +0x01
-    unsigned char to;             // +0x02
-    unsigned char res;            // +0x03
-    float amount;                 // +0x04
-    float rate;                   // +0x08 tribute fee
-};
-class T58BF30Player {
-public:
-    VD10(a) VD10(b) VD10(c)
-    virtual void Notify_78(short id, float v, int flag);   // +0x78
-    VD10(d) VD10(e) VD10(f) VD10(g)
-    virtual void Tribute_11C(int from, int to, int msg, int res, int amount, int a);   // +0x11C
-    char pad_04[0xa8 - 4];
-    float* attr_a8;               // +0xA8
-};
-struct T58BF30World { char pad_00[0x4c]; T58BF30Player** players_4c; };
-class Cv_58BF30 {
-public:
-    int vt_00;
-    T58BF30World* world_4;        // +0x04
-    void Do108_58BF30(T58BF30Cmd* c);
-};
 
 #endif
 
@@ -530,9 +372,6 @@ public:
 extern T43EB70 g_665660;          // unit grouping helper
 extern T6670AC g_6670ac;
 extern int g_669554;              // group order stamp
-class T62AAE0XAct548220 { public: T62AAE0XAct548220(T62AAE0XObj* o, int a); char pad[0x48]; };
-class T62AAE0XAct54C060 { public: T62AAE0XAct54C060(T62AAE0XObj* o, T62AAE0XObj* t, float x, float y, int a); char pad[0x4c]; };
-class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char pad[0x44]; };
 // Remaining diff: register allocation from the top: the original keeps n in
 // ebx up to the 0x43ECC0 call and starts the group loop counter there; ours
 // spills n after the kind-6 check and hoists `i = 0` into ebx as a zero
@@ -543,192 +382,6 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // loop) 297 -> 329. ralog: n splits into two webs (prio 22/14) below the
 // kind-6 loop; the original keeps n in ebx through the Build call and only
 // then zeroes ebx for i (ours: i/zero coalesced into ebx at `target = 0`).
-
-// 0x58CC30 — command 111: for each listed unit: a transport/building
-// (kind 0x50) ejects the garrisoned units chosen by mode (+0xC: all, by
-// player, by id, same type, other type, by class group) to (x, y); mode 3
-// on a plain unit unloads object +0x10 next to it; otherwise the unit's
-// owner queues an ungarrison order (slot +0x34, 0x2D1).
-struct T62AAE0XCmd6F {            // 0x6F unit list order
-    char kind; unsigned char count; char pad2[2];
-    float x;                      // +0x04
-    float y;                      // +0x08
-    char mode;                    // +0x0C
-    char padd[3];
-    int target;                   // +0x10
-    int ids[1];                   // +0x14
-};
-
-// 0x58D040 — command 115: flare at an object (+4) or a point (+0x14/+0x18)
-// for every flagged player (+8 + i).
-struct T62AAE0XCmd73 {            // 0x73 flare
-    char kind; char pad1[3];
-    int id;                       // +0x04
-    char on[0xc];                 // +0x08 per player
-    float x;                      // +0x14
-    float y;                      // +0x18
-    unsigned char player;         // +0x1C
-    unsigned char snd;            // +0x1D
-};
-
-// 0x58D4E0 — command 126: a gate (class 0x2B, state 2) is swapped for its
-// open/closed counterpart: find a free spot beside it for gaia tech 0x11D
-// (four sides, slot +0x24 check), create the mapped type there (slot +0xA4
-// of player 0) and retype the gate through slot +0x5C.
-class T62AAE0XGTech {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20();
-    virtual char Can_24(T62AAE0XPlayer* p, float x, float y, int a, int b, char c, int d, int e, int f, int g, int h, int i);
-    char pad_04[0x34 - 4];
-    float f34;                    // +0x34
-    float f38;                    // +0x38
-};
-
-// Outgoing packet views (kind byte at +0).
-struct T62AAE0XC65 {              // 0x65, 0x10 bytes
-    char kind; char pad1[3];
-    int id;                       // +0x04
-    unsigned char player;         // +0x08
-    char pad9;
-    short a;                      // +0x0A
-    int b;                        // +0x0C
-};
-struct T62AAE0XC66 {              // 0x66, 0x18 + 4*n bytes
-    char kind;
-    unsigned char count;          // +0x01
-    unsigned char player;         // +0x02
-    char pad3;
-    int b;                        // +0x04
-    int c;                        // +0x08
-    short a;                      // +0x0C
-    short pade;
-    int f10;                      // +0x10
-    char d;                       // +0x14
-    char pad15[3];
-    int ids[1];                   // +0x18
-};
-struct T62AAE0XC67 {              // 0x67, 0x10 bytes
-    char kind; char sub;
-    short a;                      // +0x02
-    short b;                      // +0x04
-    short pad6;
-    int f8;                       // +0x08
-    short c;                      // +0x0C
-    short pade;
-};
-struct T62AAE0XC67F {             // 0x67 sub 0: float at +0x08
-    char kind; char sub;
-    short a; short b; short pad6;
-    float f8;
-    short c; short pade;
-};
-struct T62AAE0XC6A {              // 0x6A, 0x0C bytes
-    char kind; char pad1[3];
-    int id;                       // +0x04
-    int player;                   // +0x08
-};
-struct T62AAE0XC6B {              // 0x6B, 0x0C + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int a;                        // +0x04
-    int b;                        // +0x08
-    int ids[1];                   // +0x0C
-};
-struct T62AAE0XC6D {              // 0x6D / 0x6E, 0x08 + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int a;                        // +0x04
-    int ids[1];                   // +0x08
-};
-struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int id;                       // +0x04
-    char c;                       // +0x08
-    char pad9[3];
-    int ids[1];                   // +0x0C
-};
-
-struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
-    char kind;
-    unsigned char count;          // +0x01
-    unsigned char player;         // +0x02
-    unsigned char b;              // +0x03
-    unsigned char c;              // +0x04
-    unsigned char d;              // +0x05
-    unsigned char e;              // +0x06
-    char pad7;
-    short a;                      // +0x08
-    short pada;
-    int f;                        // +0x0C
-    int ids[1];                   // +0x10
-};
-
-struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
-    char kind;
-    unsigned char a;              // +0x01 player
-    unsigned char b;              // +0x02
-    unsigned char c;              // +0x03
-    int d;                        // +0x04
-    int e;                        // +0x08
-};
-
-struct T62AAE0XC75 {              // 0x75, 0x18 + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int id;                       // +0x04
-    char a;                       // +0x08
-    char b;                       // +0x09
-    char pada[2];
-    int c;                        // +0x0C
-    int d;                        // +0x10
-    int e;                        // +0x14
-    int ids[1];                   // +0x18
-};
-
-struct T62AAE0XC77 {              // 0x77, 0x0C bytes
-    char kind; char pad1[3];
-    int id;                       // +0x04
-    short a;                      // +0x08
-    short b;                      // +0x0A
-};
-
-struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int a;                        // +0x04
-    int b;                        // +0x08
-    char c;                       // +0x0C
-    char padd[3];
-    int d;                        // +0x10
-    int ids[1];                   // +0x14
-};
-
-struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
-    char kind; char pad1[3];
-    int id;                       // +0x04
-};
-
-struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
-    char kind; unsigned char count; char pad2[2];
-    int id;                       // +0x04
-    short type;                   // +0x08 target's type id
-    short pada;
-    int a;                        // +0x0C
-    int b;                        // +0x10
-    int ids[1];                   // +0x14
-};
-
-struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
-    char kind;
-    unsigned char a;              // +0x01 player
-    unsigned char b;              // +0x02
-    char pad3;
-    int c;                        // +0x04
-};
-
-struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
-    char kind; char pad1[3];
-    int id;                       // +0x04
-    char c;                       // +0x08
-    char pad9[3];
-};
 
 #undef VD10
 #undef VD100

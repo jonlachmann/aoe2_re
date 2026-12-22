@@ -57,29 +57,6 @@ void sub_4A76E0()
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "sim/C_vt627094.hpp"   // folded: TPathUnit_4A83B0
 #undef V83
-struct TPathTile_4A83B0 {         // 0x1C-byte map tile
-    char pad_00[5];
-    unsigned char terrain_05;     // +0x05
-    char pad_06[0xb - 6];
-    unsigned char flags_0b;       // +0x0B
-    char pad_0c;
-    unsigned char count_0d;       // +0x0D
-    char pad_0e[0x14 - 0xe];
-    RGE_Static_Object** units_14;  // +0x14
-    char pad_18[4];
-};
-class TPathMap_4A83B0 {
-public:
-    char pad_00[0x8e8c];
-    TPathTile_4A83B0** rows_8e8c; // +0x8E8C
-    bool Link_47CC40(int x, int y, int* ox, int* oy);
-};
-struct TPathGroup_4A83B0 {
-    char pad_00[0xd0];
-    int count_d0;                 // +0xD0
-    char pad_d4[4];
-    int* ids_d8;                  // +0xD8
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: TPathWorld_4A83B0
 #include "ui/C_cluster_49B030.hpp"
 #include "app/S48F970Get.hpp"
@@ -106,24 +83,6 @@ static inline RGE_Game_World* W4A83B0(RGE_Path_Finder* p) { return p->field_10; 
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x4A9680 — tile occupancy test: walk the object list of map tile (x,y) and
-// return true at the first object whose master +0x3C value is positive and
-// whose id is not in the ids[0..n) exclusion list.
-struct PathTileObj_4A9680 {
-    int pad_00;
-    int id;                       // +0x04
-    char* master;                 // +0x08
-};
-struct PathTile_4A9680 {
-    char pad_00[0xd];
-    unsigned char count;          // +0x0D
-    char pad_0e[6];
-    PathTileObj_4A9680** list;    // +0x14
-    char pad_18[4];
-};
-#endif
-
-#ifndef MATCHED_NATIVE
 // 0x4A9710 — trace the tile search result back into a point list: start at
 // the goal tile +0x4F624 (x,y bytes), follow the 3-bit direction codes of
 // region_14 (valid while the high 5 bits equal the +0xCE634 generation) until
@@ -138,27 +97,5 @@ struct PathTile_4A9680 {
 // the test/setne return.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct Obj_9710 { char pad[0x40]; float f40; };
-struct Pos_9710 { unsigned char x, y; };
-struct P4_9710 { float x, y, z, w; };
-
-class C_vt6222D4_4A9710 {
-public:
-    int vtbl_00;
-    int field_04;
-    int field_08;
-    int field_0c;
-    RGE_Game_World* field_10;
-    unsigned char region_14[0xfe04];
-    char region_fe18[0x3f804];
-    char pad_4f61c[8];
-    Pos_9710 cur_4f624;
-    char pad_x[0xce634 - 0x4f626];
-    unsigned char field_ce634;
-    char pad_ce635[3];
-    int field_ce638;
-    int list_ce63c[0x80];
-    bool Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
-};
 
 #endif

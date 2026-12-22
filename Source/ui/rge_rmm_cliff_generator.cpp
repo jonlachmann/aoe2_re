@@ -11,7 +11,6 @@
 
 #include "ui/T4BF1C0.hpp"
 #include "ui/C_vt623804.hpp"   // the elevation generator (0x4C25B0..0x4C2B50)
-struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h); };
 #include "ui/RmMap_4C2790.hpp"
 
 extern int __cdecl sub_5FCA45();   // rand
@@ -37,7 +36,6 @@ public:
 };
 
 #include "types/ui/C_cluster_4C25F0.h"
-
 
 // 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.

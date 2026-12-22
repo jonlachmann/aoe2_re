@@ -70,11 +70,6 @@ public:
 
 extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 
-class Td4a2c00 {
-public:
-    void Other_4a2c00();
-};
-
 // 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
 // blocks) and let the base destructor at 0x4A03B0 finish. Carries the dtor
@@ -101,105 +96,13 @@ public:
     ~C_vt622060_4A2C00();
 };
 #endif
-class T4A2C00Node {
-public:
-    virtual void vslot_00(int a1);
-};
 
 #include "gfx/TDrawArea.hpp"
 
-// 0x4A2D50 — (re)build the shadow draw area (+0x480) when missing or when
-// forced: with the draw system's +0x28 flags temporarily masked to bit 0,
-// create the "<name> Shadow Panel" area, size it to the background picture
-// (clamped to the panel), fill it with +0x468, draw the picture into it and
-// remap the whole area through the +0x460 shadow table.
-struct T4A2D50Sys {
-    char pad_00[0x28];
-    int flags_28;                 // +0x28
-};
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
 #include "ui/S4A0C10.hpp"   // T4A0C10
-
-// 0x4A2F40 — two flag bytes at +0xF6/+0xF7: reset the +0x480 subobject on
-// the first flag, then drive vtable slot 0xFC from the second. S4A2F40 is a
-// call-only view for the one-argument +0xFC slot (local view kept: the
-// header's slot_63 takes no argument).
-class S4A2F40 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();
-    virtual void Vt_60();
-    virtual void Vt_61();
-    virtual void Vt_62();
-    virtual void Dispatch_fc(int a1);
-};
-
-// The parent panel: only its +0x18/+0x1C extent is read.
-struct T4A23E0Parent {
-    char pad_00[0x18];
-    int width;   // +0x18
-    int height;  // +0x1C
-};
 
 #define RGB_4A23E0(r, g, b) \
     ((int)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) | \
@@ -213,114 +116,12 @@ extern int (__stdcall *g_61C040)(int a1);
 // value from a2; a null name clears the first byte only.
 #pragma intrinsic(strcpy)
 
-// 0x4A55F0 — eight-argument virtual dispatch at slot 0x13C: reject a zero
-// result, otherwise push the +0x40 subobject's first dword and one into
-// a2's 0x4BA530 method and report success. S4A55F0: call-only view for slot
-// +0x13C (local view kept: TEasy_Panel declares slots up to +0x134 only).
-class S4A55F0 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();
-    virtual void Vt_60();
-    virtual void Vt_61();
-    virtual void Vt_62();
-    virtual void Vt_63();
-    virtual void Vt_64();
-    virtual void Vt_65();
-    virtual void Vt_66();
-    virtual void Vt_67();
-    virtual void Vt_68();
-    virtual void Vt_69();
-    virtual void Vt_70();
-    virtual void Vt_71();
-    virtual void Vt_72();
-    virtual void Vt_73();
-    virtual void Vt_74();
-    virtual void Vt_75();
-    virtual void Vt_76();
-    virtual void Vt_77();
-    virtual void Vt_78();
-    virtual int Dispatch_13c(int a1, int a2, int a3, int a4, int a5,
-                            int a6, int a7, int a8);
-};
-
-class T4BA530_4A55F0 {
-public:
-    void SetScrollbar_4BA530(int a1, int a2);
-};
-
 // T4A5C10: ui/C_vt621F6C.hpp
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 // Helpers for 0x4A5C10; the palette/mixer subobjects are reached through the
 // object at +0x20 and the g_game_6645c4 app fields at +0x1E8/+0x34.
 #include "ui/C_TribePopUpHelp.hpp"
-class T48A8C0Call {
-public:
-    int LoadCursors_48A8C0(char* a2, int a3, int a4);
-};
-class T45EF10Call {
-public:
-    void Present_45EF10(long* a2);
-};
 #include "gfx/C_cluster_45F5C0.hpp"
 // The panel system 0x66EA48 (ui/C_cluster_49F630.hpp) as 0x4A5C10 calls it:
 // 0x49FE60/0x49FE90 are void there, but 0x4A5C10 returns whatever they leave
@@ -330,78 +131,6 @@ public:
 // Callees of 0x4A6290: the 0x6645C4 app (cursor set 0x41FA40, 0x41FAA0) and
 // its +0x1E8 object (0x48A850 stores the +0x488 cursor id).
 #include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
-class T4A62901E8 {
-public:
-    void SetInt_48A850(int v);
-};
-
-// Owners of the 0x4A6360 callees: the panel name accessor 0x4A2060 and the
-// 0x66EA48 screen registry's remove-by-name 0x49F960.
-class T4A6360Panel {
-public:
-    char* Get_4A2060();
-};
-
-// Layout/vtables used by 0x4A6570: the +0x498 hot-spot panels (slot +0xCC hit
-// test), their +0x5B0 help-string ids and +0x6C8 sound ids, the +0x490 help
-// panel (+0x14 show, +0xFC set text, +0x104 set string id, +0x6C visible).
-class T4A6570Spot {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48(); virtual void s49(); virtual void s50();
-    virtual int HitTest_CC(int x, int y);   // +0xCC
-};
-class T4A6570Help {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04();
-    virtual void Show_14(int v);            // +0x14
-    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21();
-    virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
-    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
-    virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41();
-    virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45();
-    virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49();
-    virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53();
-    virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57();
-    virtual void s58(); virtual void s59(); virtual void s60(); virtual void s61();
-    virtual void s62();
-    virtual void SetText_FC(char* text, int a2);           // +0xFC
-    virtual void s64();
-    virtual void SetStringId_104(int id, int a2, int a3);  // +0x104
-    char pad_04[0x6c - 4];
-    int field_6c;                 // +0x6C
-};
-class T4A6570App {
-public:
-    void PlaySound_4222C0(int id, int a2, int a3);
-};
-struct T4A6570Self {
-    char pad_00[0x48c];
-    int field_48c;                // +0x48C keep help visible
-    T4A6570Help* field_490;       // +0x490 help panel
-    int field_494;                // +0x494 hot-spot count
-    T4A6570Spot* field_498[(0x5b0 - 0x498) / 4];  // +0x498
-    int field_5b0[(0x6c8 - 0x5b0) / 4];           // +0x5B0 help string ids
-    int field_6c8[(0x7e0 - 0x6c8) / 4];           // +0x6C8 sound ids
-    T4A6570Spot* field_7e0;       // +0x7E0 current hot spot
-};
 
 // pnl_txt setter view (bodies 0x4BBA00..0x4BBAC0 in ui/C_pnl_txt.cpp), kept
 // here for 0x4A66F0.
@@ -445,25 +174,6 @@ extern void (__stdcall *g_61C06C)(void* a1, int a2);
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
-class Td447530 {
-public:
-    void Other_447530();
-};
-
-class Td448960 {
-public:
-    void Other_448960();
-};
-
-class Td44c170 {
-public:
-    void Other_44c170();
-};
-
-class Td45c8b0 {
-public:
-    void Other_45c8b0();
-};
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
@@ -481,69 +191,6 @@ public:
     void M_4BBA40(int v);
     void M_4BBA00(int v);
     void M_4BD680(int v);
-};
-class B503350 {                   // local view kept: real screen-base ctor/dtor for the EH frame
-public:
-    virtual void vslot_00(int a1);
-    B503350(char* name);          // 0x4B9B30
-    ~B503350();                   // 0x4B9B50
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
-    void SetF8_4A3410(int a, int b);
-    void Set_4A39C0(int a, int b);
-    void SetInt_4A39E0(int v);
-    int M_4A4570(void* parent, TPanel** out, int id, int x, int y, int w, int h,
-                 int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
-                 int h, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
-                 int h, int a9, int a10, int a11);
-    int M_4A4830(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
-                 int h, int a9, int a10, int a11);
-    int CreateList_4A5230(void* parent, TPanel** out, int x, int y, int w, int h, int font);
-    int M_4A55F0(TPanel** out, TPanel* list, int w);
-    void SetInt_4A6500(TPanel* p);
-    void M_4A6520(TPanel* child, int id, int a3);
-    void SetCurrChild_4A1DD0(TPanel* p);
-    void M_4A1FF0(TPanel** list, short n);
-    char pad_04[0x14 - 4];
-    int field_14;                 // +0x14
-    int field_18;                 // +0x18
-    char pad_1c[0xdc - 0x1c];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x330 - 0xe0];
-    int field_330;                // +0x330
-    int field_334;                // +0x334
-    char pad_338[0x7e4 - 0x338];
-};
-class C_TRIBE_Screen_Options_503350 : public B503350 {
-public:
-    virtual void vslot_00(int a1);
-    C_TRIBE_Screen_Options_503350();
-    void Reload_5047A0();
-    int mode_7e4;                 // +0x7E4
-    unsigned char waiting_7e8;    // +0x7E8
-    char pad_7e9[3];
-    TPanel* title_7ec;        // +0x7EC
-    TPanel* info_7f0;         // +0x7F0
-    TPanel* field_7f4;        // +0x7F4
-    TPanel* field_7f8;        // +0x7F8
-    TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
-    TPanel* field_810;        // +0x810
-    TPanel* field_814;        // +0x814
-    TPanel* group_lbl_818;    // +0x818
-    TPanel* group_list_81c;   // +0x81C
-    TPanel* group_bar_820;    // +0x820
-    TPanel* key_lbl_824;      // +0x824
-    TPanel* key_list_828;     // +0x828
-    TPanel* key_bar_82c;      // +0x82C
-    TPanel* note_830;         // +0x830
-    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
-    char pad_835[3];
-    int group_838;                // +0x838
-    void* hotkeys_83c;            // +0x83C
-    int caret_840;                // +0x840
-    unsigned last_844;            // +0x844
-    unsigned interval_848;        // +0x848
 };
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -563,115 +210,13 @@ extern int g_64d4b4;
 extern unsigned char g_64d4ac;
 extern void* g_66451c;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-class T446EA0Panel {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
-    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
-    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
-    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
-    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
-    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
-    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
-    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
-    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
-    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
-    virtual void Vt_48(); virtual void Vt_49(); virtual void Vt_50(); virtual void Vt_51();
-    virtual void Vt_52(); virtual void Vt_53(); virtual void Vt_54(); virtual void Vt_55();
-    virtual void Vt_56(); virtual void Vt_57(); virtual void Vt_58(); virtual void Vt_59();
-    virtual void Vt_60(); virtual void Vt_61(); virtual void Vt_62(); virtual void Vt_63();
-    virtual void Vt_64(); virtual void Vt_65(); virtual void Vt_66();
-    virtual void SetBevel_10C(int a1, int c0, int c1, int c2, int c3, int c4, int c5);  // +0x10C
-    void SetBackground_4BBAC0(int a, unsigned char b);
-    int GetTextRect_4BD6A0(TRect* r);
-    char pad_04[0x2a8 - 4];
-    int hotkey_2a8;               // +0x2A8 (button hotkey: key, shift, ctrl, alt)
-    int hotkeyShift_2ac;
-    int hotkeyCtrl_2b0;
-    int hotkeyAlt_2b4;
-};
-class T446EA0Pic {
-public:
-    T446EA0Pic();                 // 0x4B7F20
-    int Setup_4B8040(void* area, void* parent, int x, int y, int w, int h, char* name,
-                     int id, int a9, int a10);
-    void M_4B81A0(int a1, int a2);
-    int GetX_47DA00();
-    int GetWidth_5C07A0();
-    char pad_00[0x244];
-};
 #include "types/game/C_cluster_421880.h"
-class T446EA0Reg { public: char* M_4BE010(int a1, char* name); };
-class B446EA0_4B0F30 {
-public:
-    B446EA0_4B0F30(char* name);   // 0x4B0F30
-    ~B446EA0_4B0F30();            // 0x4B11A0
-    char pad_00[0x0c];
-    int x_0c;                     // +0x0C
-    char pad_10[0x20 - 0x10];
-    void* area_20;                // +0x20 draw area
-    char pad_24[0x328 - 0x24];
-    unsigned char colors_328[6];  // +0x328 text colours
-    char pad_32e[0x800 - 0x32e];
-};
-class C_vt61EAD8_446EA0 : public B446EA0_4B0F30 {
-public:
-    T446EA0Panel* title_800;      // +0x800
-    T446EA0Panel* version_804;    // +0x804
-    T446EA0Panel* pidLabel_808;   // +0x808
-    T446EA0Panel* pidText_80c;    // +0x80C
-    T446EA0Panel* label_810;      // +0x810
-    T446EA0Panel* text_814;       // +0x814
-    T446EA0Panel* label_818;      // +0x818
-    T446EA0Panel* pid_81c;        // +0x81C
-    T446EA0Panel* copyright_820;  // +0x820
-    T446EA0Panel* back_824;       // +0x824
-    T446EA0Panel* back_828;       // +0x828
-    T446EA0Panel* credits_82c;    // +0x82C
-    T446EA0Panel* ok_830;         // +0x830
-    T446EA0Pic* circle_834;       // +0x834
-    T446EA0Pic* logos_838;        // +0x838
-    C_vt61EAD8_446EA0(TPanel* parent);
-    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    int Text_4A4830(void* parent, T446EA0Panel** out, char* text, int x, int y, int w, int h,
-                    int font, int a9, int a10, int a11);
-    int Label_4A4570(void* parent, T446EA0Panel** out, int id, int x, int y, int w, int h,
-                     int font, int a9, int a10, int a11);
-    int Pic_4A5920(void* parent, T446EA0Pic** out, char* name, int id, int x, int y, int w,
-                   int h, int a9, int a10, int a11, int a12, int a13);
-    int Add_4A3D40(void* parent, T446EA0Panel** out, int text, int text2, int x, int y, int w,
-                   int h, int a9, int a10, int id);
-    char* GetString_4A2180(int id);
-    void GetString_4A2140(int id, char* buf, int len);
-    void Link_4A1FF0(T446EA0Panel** list, short n);
-    void SetCurrChild_4A1DD0(T446EA0Panel* child);
-};
-#endif
-#ifndef MATCHED_NATIVE
-// 0x447530 — TRIBE_Dialog_About destructor body: drop the fifteen child panels
-// (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B447530_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B447530_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
-};
-class C_vt61EAD8_447530 : public B447530_4B11A0 {
-public:
-    void* f_800[15];              // +0x800..+0x838 child panels
-    virtual void vslot_00();
-    ~C_vt61EAD8_447530();
-};
 #endif
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
 #endif
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
@@ -679,78 +224,7 @@ class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-// 0x447E00 — TRIBE_Dialog_Config constructor ("Config Dialog", dlg_gam): the 724x506 frame,
-// title, game speed radio group (+0x818), sound / music / scroll-speed sliders
-// (+0x84C, +0x85C, +0x86C), mouse-button radio group (+0x834), screen-size radio
-// group (+0x884, modes the display lacks disabled), hotkey group (+0x8A0), the
-// +0x8AC check box and the OK / Cancel / Help buttons with a tab ring.
-// WIP: 2880/2880 B, one instruction out of order: the mouse-button loop preheader
-// sets its induction variables as i, &mouse_834[i], y (xor ebp; lea ebx; mov edi,0x73),
-// ours as i, y, ptr. Tried inline/pre-computed y, pointer locals, do/while, y-driven
-// loops, block-scoped counters and permute.py (6x60): no change. Batch 48
-// (sched.sh window 55, IL order): `0x73 + i * 0x23` / `0x23 * i` in either or
-// both calls, `&text_824[1 + i]`, `text_824 + i + 1` / `mouse_834 + i`,
-// `&(text_824 + 1)[i]`, `&mouse_834[i + 0]`: the IL order stays i, y, ptr.
-// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
-class B447E00_4B0F30 {
-public:
-    B447E00_4B0F30(char* name);   // 0x4B0F30
-    ~B447E00_4B0F30();            // 0x4B11A0
-    char pad_00[0x20];
-    TDrawArea* field_20;        // +0x20 draw area
-    char pad_24[0x800 - 0x24];
-};
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-struct S447E00Snd {
-    char pad_00[0x254];
-    int volume_254;               // +0x254
-};
-class C_vt61EEA0_447E00 : public B447E00_4B0F30 {
-public:
-    int field_800;                // +0x800
-    void* title_804;              // +0x804
-    void* text_808[4];            // +0x808 game speed label + 3 captions
-    TButtonPanel* speed_818[3];      // +0x818
-    void* text_824[4];            // +0x824 mouse label + 3 captions
-    TButtonPanel* mouse_834[3];      // +0x834
-    void* text_840[3];            // +0x840 sound label, low/high
-    TScrollBarPanel* sound_84c;        // +0x84C
-    void* text_850[3];            // +0x850 music label, low/high
-    TScrollBarPanel* music_85c;        // +0x85C
-    void* text_860[3];            // +0x860 scroll label, low/high
-    TScrollBarPanel* scroll_86c;       // +0x86C
-    void* text_870[5];            // +0x870 screen size label + 3 captions
-    TButtonPanel* size_884[4];       // +0x884
-    void* text_894[3];            // +0x894 hotkey label + 2 captions
-    TButtonPanel* hotkey_8a0[2];     // +0x8A0
-    void* text_8a8;               // +0x8A8
-    TButtonPanel* check_8ac;         // +0x8AC
-    void* field_8b0[4];           // +0x8B0
-    void* field_8c0[3];           // +0x8C0
-    TButtonPanel* ok_8cc;            // +0x8CC
-    TButtonPanel* cancel_8d0;        // +0x8D0
-    TButtonPanel* help_8d4;          // +0x8D4
-    int sound_8d8;                // +0x8D8
-    int music_8dc;                // +0x8DC
-    float speed_8e0;              // +0x8E0
-    int scroll_8e4;               // +0x8E4
-    int sound_8e8;                // +0x8E8
-    int music_8ec;                // +0x8EC
-    C_vt61EEA0_447E00(int a1, TPanel* parent);
-    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    void M_4A0890(int x, int y, int w, int h);
-    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
-                     int a9, int a10, int a11);
-    int Button_4A4270(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
-    int Check_4A4010(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
-    int Scroll_4A5640(void* parent, TScrollBarPanel** out, int a3, int a4, int a5, int x, int y,
-                      int w, int h);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
-                   int h, int a9, int a10, int id);
-    void SetCurrChild_4A1DD0(TButtonPanel* child);
-    void Link_4A1FF0(TButtonPanel** list, short n);
-    void SetInt_4A38F0(int v);
-};
 #endif
 #ifndef MATCHED_NATIVE
 // 0x448960 — TRIBE_Dialog_Config destructor body: drop every child panel group
@@ -827,24 +301,6 @@ extern unsigned char g_6645d8;
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-class B44BD30_4B0F30 {
-public:
-    B44BD30_4B0F30(char* name);   // 0x4B0F30
-    ~B44BD30_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
-};
-class C_vt61F5B8_44BD30 : public B44BD30_4B0F30 {
-public:
-    TButtonPanel* f_800[11];
-    C_vt61F5B8_44BD30(TPanel* parent);
-    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    void M_4A0890(int x, int y, int w, int h);
-    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
-                   int h, int a9, int a10, int id);
-    void SetCurrChild_4A1DD0(TButtonPanel* child);
-    void Link_4A1FF0(TButtonPanel** list, short n);
-    void SetInt_4A38F0(int v);
-};
 #endif
 #ifndef MATCHED_NATIVE
 // 0x44C170 — TRIBE_Dialog_Menu destructor body: drop the eleven child panels at
@@ -877,11 +333,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_74067C;
-class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
-class T44C1E0Opts { public: T44C1E0Opts(int a1, TPanel* parent); char pad_00[0x8f0]; };     // 0x447E00
-class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
-class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0
-class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
 #endif
 
 class T4A0C90Surface {
@@ -890,13 +341,6 @@ public:
 };
 extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rect);
 
-// Global app object at 0x6645C4 as used by 0x4A3DE0: font lookup and the
-// text colour table.
-struct T4A3DE0Color {
-    int c0;
-    int c1;
-    int c2;
-};
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x4A0460 — seven-argument init: store the +0x40 subobject pointer, conditionally
@@ -921,180 +365,9 @@ struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int*
 extern char g_64DB20[];           // "" (0x64DB20)
 extern char g_653680[];           // 0x653680
 
-// 0x1A8-byte text panel (ctor 0x4B9F70).
-class T4A4600Txt {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49();
-    virtual void slot_50();
-    virtual void slot_51();
-    virtual void slot_52();
-    virtual void slot_53();
-    virtual void slot_54();
-    virtual void slot_55();
-    virtual void slot_56();
-    virtual void slot_57();
-    virtual void slot_58();
-    virtual void slot_59();
-    virtual void slot_60();
-    virtual void SetText_61(int a1, int a2);                  // +0xF4
-    virtual void slot_62();
-    virtual void SetText_63(int a1, int a2);                  // +0xFC
-    virtual void SetText_64(int a1, int a2, int a3, int a4);  // +0x100
-    virtual void slot_65();
-    virtual void SetText_66(int a1, int a2, int a3);          // +0x108
-    virtual void SetColors_67(int a1, int a2, int a3, int a4, int a5,
-                              int a6, int a7);                // +0x10C
-    T4A4600Txt();
-    int Setup_4BA190(void* a1, int a2, int x, int y, int w, int h, int* fonts,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14, int a15, int a16);
-    void SetAlign_4BB9E0(int a1, int a2);
-    void M_4BBA20(int a1);
-    void SetTextColors_4BBA80(int a1, int a2);
-    void M_4BBA40(int a1);
-    void M_4BBAA0(int a1, int a2);
-    void Scroll_4BBF20(int a1, int a2, int a3);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1a8 - 0xe0];
-};
-
-// 0x1CC-byte list panel (ctor 0x4B5950).
-class T4A5230Lst : public T4A4600Txt {
-public:
-    T4A5230Lst();
-    int Setup_4BA390(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14, int a15, char** a16, int a17);
-    short MoveSelection_4B60B0(int a1, short a2, int a3);
-    char pad_1a8[0x1cc - 0x1a8];
-};
-
-// 0x1D8-byte text-derived panel created by 0x4A4B20 (ctor 0x4B4570).
-class T4A4B20Txt : public T4A4600Txt {
-public:
-    T4A4B20Txt();
-    int Setup_4B46C0(void* a1, int a2, int x, int y, int w, int h, int f0,
-                     int f1, int f2, int a10, int a11, int a12, int a13,
-                     int a14, int a15, int a16, int a17, int a18, int a19);
-    char pad_1a8[0x1d8 - 0x1a8];
-};
-
-// 0x1C-byte shape entry (ctor 0x51E7F0, dtor 0x51EAE0); +0x14 = loaded.
-class T4A3A50Shape {
-public:
-    char pad_00[0x14];
-    unsigned char field_14;       // +0x14 loaded flag
-    char pad_15[0x1c - 0x15];
-    T4A3A50Shape(char* name, int id);
-    ~T4A3A50Shape();
-};
-
-// 0x174-byte edit panel (ctor 0x4B2D50).
-class T4A4CE0Edit {
-public:
-    T4A4CE0Edit();
-    int Setup_4B2F60(void* a1, int a2, int x, int y, int w, int h, int font,
-                     int a8, int a9, int a10, int a11);
-    void SetDisplay_4B3760(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void M_4B3740(int a1, int a2);
-    void M_408050(int a1, int a2);
-    void M_409CB0(int a1, int a2, unsigned char a3);
-    void M_4B3830(int a1, int a2, int a3);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x174 - 0xe0];
-};
-
-// 0x170-byte drop-down list panel (vtable 0x622744, ctor 0x4B1230); its +0xF8
-// text and +0x100 list children are text panels.
-class T4A4ED0Drop {
-public:
-    T4A4ED0Drop();
-    int Setup_4B1390(void* a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int x, int y, int w, int h, int a14,
-                     int a15, int a16, int a17, int a18, int a19, int a20,
-                     char** a21, int a22, int a23, int a24, int a25, int a26,
-                     int a27, int a28, int a29);
-    void M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6);
-    void SetColorScheme_4B1B80(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void SetTextColors_4B1AB0(int a1, int a2);
-    void Clear_4B2AD0();
-    void M_4A1E50(int a1, int a2);
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0xf8 - 0xe0];
-    T4A4600Txt* field_f8;         // +0xF8 text child
-    char pad_fc[0x100 - 0xfc];
-    T4A4600Txt* field_100;        // +0x100 list child
-    char pad_104[0x170 - 0x104];
-};
-
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
 // (ctors 0x4B9D20 / 0x4B9E20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
 #include "ui/T4A57B0Scroll.hpp"   // T4A5480Scroll, T4A57B0Scroll
-class T4A5640Scroll : public T4A5480Scroll {
-public:
-    T4A5640Scroll();
-    int Setup_4B9D80(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14);
-    char pad_1c8[0x1d0 - 0x1c8];
-};
-// Panel the 0x4A5480 scrollbar is attached to (0x4BA530).
-class T4A5480Owner {
-public:
-    void SetScrollbar_4BA530(T4A5480Scroll* bar, int a2);
-};
 
 // 0x1D0-byte scroll panel created by 0x4A57B0 (ctor 0x4B9E20, setup 0x4B9E70):
 // T4A57B0Scroll, ui/T4A57B0Scroll.hpp.
@@ -1102,151 +375,18 @@ public:
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-#ifndef MATCHED_NATIVE
-// 0x4A5CE0..0x4A6160 — the message-box family: look the message up by
-// string id (0x4A2140, 0x200 bytes) or take it as text, create the named
-// dialog screen (0x814 bytes, ctor 0x44C790; default names "OKDialog",
-// "YesNoDialog", "YesNoCancelDialog") and set it up (0x44C870) with this
-// screen's button shape (+0x354/+0x458), the a3/a4 size, the button set
-// (0 = OK, 2 = yes/no, 4 = yes/no/cancel) and the message.
-class T4A5D40Dlg {
-public:
-    T4A5D40Dlg(char* name);       // 0x44C790
-    int Setup_44C870(TEasy_Panel* parent, char* shape, int shapeId, int a4, int a5,
-                     int buttons, char* text, int w, int h, int a10);
-    char pad_00[0x814];
-};
-class T4A6160Dlg {
-public:
-    T4A6160Dlg(TEasy_Panel* parent, int a1, char* name, int a3, int a4, int a5); // 0x44B400
-    char pad_00[0x914];
-};
-
-// 0x4A61E0 / 0x4A6240 — busy cursor on/off: flag +0x470, load the wait
-// (IDC_WAIT) or arrow cursor into the game, cursor set 6/0, and save/restore
-// the mouse pointer's +0x144 setting in +0x488.
-class T4A61E0Ptr {
-public:
-    int GetHotRect_48A860();
-    void SetInt_48A850(int v);
-};
-
-#endif  // MATCHED_NATIVE
-
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);
 #pragma intrinsic(abs)
 
-// Text child at +0x828 of the options screen (pnl_txt layout: +0x100/+0x104
-// shorts, +0x108 font; 0x4BCBC0 measures the text into a rect).
-class T503FE0Txt {
-public:
-    virtual void Delete_00(int flags);
-    char pad_04[0x100 - 4];
-    short field_100;              // +0x100
-    short pad_102;
-    short field_104;              // +0x104
-    short pad_106;
-    int field_108;                // +0x108 font
-    int GetFont() { return field_108; }
-    void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
-};
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
 #ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-// 0x5038A0 — options screen constructor with a mode (+0x7E4; 1 returns to
-// the "Game Screen"): as 0x503350, but the panel is set up centred on the
-// 800x600 screen (0x4A23E0) and made the focus panel (0x4A1E50, 0x49F850);
-// the cancel-side tab (+0x804) uses text 0x4D06.
-struct T5038A0Dd {                // DirectDraw object (g->+0x6C)
-    char pad_00[0x18];
-    int w_18;                     // +0x18 screen width
-    int h_1c;                     // +0x1C screen height
-};
-class C_TRIBE_Screen_Options_5038A0 : public B503350 {
-public:
-    virtual void vslot_00(int a1);
-    C_TRIBE_Screen_Options_5038A0(int mode);
-    void Reload_5047A0();
-    int mode_7e4;                 // +0x7E4
-    unsigned char waiting_7e8;    // +0x7E8
-    char pad_7e9[3];
-    TPanel* title_7ec;        // +0x7EC
-    TPanel* info_7f0;         // +0x7F0
-    TPanel* field_7f4;        // +0x7F4
-    TPanel* field_7f8;        // +0x7F8
-    TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
-    TPanel* field_810;        // +0x810
-    TPanel* field_814;        // +0x814
-    TPanel* group_lbl_818;    // +0x818
-    TPanel* group_list_81c;   // +0x81C
-    TPanel* group_bar_820;    // +0x820
-    TPanel* key_lbl_824;      // +0x824
-    TPanel* key_list_828;     // +0x828
-    TPanel* key_bar_82c;      // +0x82C
-    TPanel* note_830;         // +0x830
-    unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
-    char pad_835[3];
-    int group_838;                // +0x838
-    void* hotkeys_83c;            // +0x83C
-    int caret_840;                // +0x840
-    unsigned last_844;            // +0x844
-    unsigned interval_848;        // +0x848
-
-    int M_4A23E0(T5038A0Dd* dd, int a2, char* name, int id, int a5, int x, int y,
-                 int w, int h, int a10);
-    void M_4A1E50(int a1, short a2);
-};
 #endif
-
-// 0x503E00 — options screen destructor: drop the 0x5047D0 hook, refresh the
-// "Game Screen" panel (0x4DA260), release the child panels (0x4A2120 on
-// +0x7EC/+0x7F4/+0x7FC[5]/+0x814), delete +0x828/+0x82C and the cleared
-// +0x818..+0x824/+0x7F0 objects, then the screen base dtor 0x4B9B50.
-// Written as an address-suffixed dtor view over a local vptr-carrying screen
-// base (like 0x4ED7C0) so the vtable and EH-state stores are compiler-emitted.
-class T503E00Obj {
-public:
-    virtual ~T503E00Obj();
-};
-class T503E00Game {
-public:
-    void RefreshHelp_4DA260();
-};
-class B503E00 {
-public:
-    virtual void vslot_00(int a1);
-    ~B503E00();                   // 0x4B9B50
-    void Destroy_4A2120(void* slot);
-    void M_5047D0();
-    char pad_04[0x7ec - 4];
-};
-class C_TRIBE_Screen_Options_503E00 : public B503E00 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_TRIBE_Screen_Options_503E00();
-    T503E00Obj* field_7ec;        // +0x7EC
-    T503E00Obj* field_7f0;        // +0x7F0
-    T503E00Obj* field_7f4;        // +0x7F4
-    char pad_7f8[0x7fc - 0x7f8];
-    T503E00Obj* field_7fc[5];     // +0x7FC
-    char pad_810[0x814 - 0x810];
-    T503E00Obj* field_814;        // +0x814
-    T503E00Obj* field_818;        // +0x818
-    T503E00Obj* field_81c;        // +0x81C
-    T503E00Obj* field_820;        // +0x820
-    T503E00Obj* field_824;        // +0x824
-    T503E00Obj* field_828;        // +0x828
-    T503E00Obj* field_82c;        // +0x82C
-};
-class Td503e00 {
-public:
-    void Other_503e00();
-};
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
@@ -1280,12 +420,6 @@ public:
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-// 0x5047D0 — two-argument thiscall on the pointer field at +0x83c.
-class T472CC0 {
-public:
-    void Save_472CC0(int a1, int a2);
-};
-
 #ifdef MATCHED_NATIVE
 #define TRACE_NOP_504970
 #else
@@ -1311,11 +445,6 @@ public:
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-// 0x505380 — "commandlog - <day>.<month>.<year> - <hour>.<min>" for now.
-struct T505380Tm {
-    int sec, min, hour, mday, mon, year;
-};
-
 #undef CTL503350
 #undef Hk504110
 #undef Lst504560
@@ -1338,82 +467,6 @@ extern short (__stdcall *g_61C2C0)(int a1);
 
 #include "types/ui/C_cluster_4B2C20.h"
 
-// C_pnl_btn_4AF0E0 — the pnl_btn constructor at 0x4AF0E0. Derives from the
-// 0x621F6C base object (base ctor 0x4A0270), extends the layout from +0xF8 to
-// +0x2D4, installs the pnl_btn vtable 0x6224E4 at +0 and sets +0xF2 = 3. The
-// class carries the ctor address in its name so the ctor symbol is comparable.
-class C_pnl_btn_4AF0E0 : public C_vt621F6C_4A0270 {
-public:
-    int field_f8[9];              // +0xF8
-    int field_11c[9];             // +0x11C
-    int field_140;                // +0x140
-    int field_144;                // +0x144
-    int field_148;                // +0x148 state
-    int field_14c;                // +0x14C display mode
-    int field_150;                // +0x150
-    int field_154;                // +0x154
-    void* field_158[9];           // +0x158 per-state shapes
-    short field_17c[9];           // +0x17C per-state shape frame
-    short pad_18e;
-    int field_190;                // +0x190
-    int field_194;                // +0x194
-    int field_198;                // +0x198
-    int field_19c;                // +0x19C
-    int field_1a0;                // +0x1A0
-    char* field_1a4[9];           // +0x1A4 per-state text line 1
-    char* field_1c8[9];           // +0x1C8 per-state text line 2
-    int field_1ec;                // +0x1EC
-    int field_1f0;                // +0x1F0
-    int field_1f4;                // +0x1F4
-    int field_1f8;                // +0x1F8
-    int field_1fc;                // +0x1FC
-    short field_200;              // +0x200
-    short field_202;              // +0x202
-    int field_204;                // +0x204
-    int field_208;                // +0x208
-    short field_20c;              // +0x20C
-    short pad_20e;
-    int field_210;                // +0x210
-    int field_214[9];             // +0x214 text colour
-    int field_238[9];             // +0x238 shadow colour
-    int field_25c[9];             // +0x25C highlight text colour
-    int field_280[9];             // +0x280 highlight shadow colour
-    int field_2a4;                // +0x2A4
-    int field_2a8;                // +0x2A8
-    int field_2ac;                // +0x2AC
-    int field_2b0;                // +0x2B0
-    int field_2b4;                // +0x2B4
-    int field_2b8;                // +0x2B8 bevel style
-    unsigned char field_2bc[6];   // +0x2BC bevel colours
-    short pad_2c2;
-    int field_2c4;                // +0x2C4
-    int field_2c8;                // +0x2C8
-    int field_2cc;                // +0x2CC
-    unsigned char field_2d0;      // +0x2D0
-
-    C_pnl_btn_4AF0E0();
-};
-
-// C_pnl_btn_4B2C00 — the 0x622838-vtable button constructor at 0x4B2C00. It
-// runs the 0x4AF0E0 pnl_btn ctor, installs the derived vtable and stores its
-// argument at the extra +0x2D4 slot. The class carries the ctor address so
-// the VC6 constructor symbol is byte-comparable.
-class C_pnl_btn_4B2C00 : public C_pnl_btn_4AF0E0 {
-public:
-    int field_2d4;                // +0x2D4
-    C_pnl_btn_4B2C00(int a1);
-};
-
-// 0x4B2C50 — mouse move of the 0x622838 button (the scrollbar arrow): while
-// held (+0x68), dragging onto the +0x2D4 owner's +0x100 panel releases this
-// button and presses that panel; onto the +0x104 panel, it presses the +0x100
-// panel at its right edge. Otherwise the base mouse-move 0x4A1830.
-class C_pnl_btn_4B2C50Owner {
-public:
-    char pad_00[0x100];
-    TPanel* field_100;        // +0x100
-    TPanel* field_104;        // +0x104
-};
 #include "ui/C_vt622838.hpp"
 
 // 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
@@ -1482,35 +535,6 @@ public:
 };
 #include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
-class Td45a5e0 {
-public:
-    void Other_45a5e0();
-};
-
-#ifndef MATCHED_NATIVE
-// 0x45A510 — init: panel base 0x4A0270, clear the help state, border style 3
-// and the four (-1, 0, 0, -1, -1) hot-spot records at +0x100.
-// 0x45A5E0 — destructor body: drop the text panel (0x4A2120), clear the
-// layout fields, then the panel base dtor 0x4A03B0.
-// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
-class B45A5E0_4A03B0 {
-public:
-    virtual void vslot_00();
-    ~B45A5E0_4A03B0();            // 0x4A03B0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x150 - 4];
-};
-class C_TribePopUpHelp_45A5E0 : public B45A5E0_4A03B0 {
-public:
-    int f_150, f_154, f_158, f_15c;
-    char pad_160[0x178 - 0x160];
-    int f_178, f_17c, f_180, f_184;
-    void* txt_188;
-    virtual void vslot_00();
-    ~C_TribePopUpHelp_45A5E0();
-};
-#endif
-
 // 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
 // text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
 // the full size when too small) with fonts 10/0x11/0x12/0x13.
@@ -1527,21 +551,6 @@ public:
 // The first branch's `ext + h` add: C2 orders a commutative add by symbol id
 // (larger first); a named h defined before ext makes ext the first operand
 // (`add eax,edx` into ext), which also lines up every later scratch register.
-#ifndef MATCHED_NATIVE
-struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
-    int tmHeight;
-    int tmAscent;
-    int tmDescent;
-    int tmInternalLeading;
-    int tmExternalLeading;
-    int rest[9];
-};
-class T45A820Pop : public TribePopUpHelp {   // ctor 0x45A510
-public:
-    T45A820Pop();
-};
-struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
-#endif
 
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
 // inside the border (x = border + 25, y = border + 10, or 0 when too small).
@@ -1571,49 +580,6 @@ struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error 
 // so ty sorts before sp.y in both text-y sums).
 #ifndef MATCHED_NATIVE
 #include <string.h>
-struct TPopCell_45AFE0 {          // tree cell shown in a hot spot (TechHelp TTechCell)
-    char pad_00[0x10];
-    int frame_10;                 // +0x10 icon frame
-    char pad_14[0x104 - 0x14];
-    char line1_104[120];          // +0x104
-    char line2_17c[120];          // +0x17C
-    char pad_1f4[0x1fc - 0x1f4];
-    int state_1fc;                // +0x1FC
-    int colour_200;               // +0x200
-};
-class TPopDraw_45AFE0 {           // local view: panel base fields + the popup's hot spots
-public:
-    char pad_00[0xc];
-    int field_0c;                 // +0x0C x
-    int field_10;                 // +0x10 y
-    int field_14;                 // +0x14 width
-    int field_18;                 // +0x18 height
-    char pad_1c[4];
-    TDrawArea* field_20;        // +0x20 draw area
-    char pad_24[0x6c - 0x24];
-    int field_6c;                 // +0x6C
-    int field_70;                 // +0x70
-    char pad_74[0xf8 - 0x74];
-    int field_f8;                 // +0xF8 hot spots valid
-    int field_fc;                 // +0xFC hot spot count
-    struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
-    TShape* pic_150;        // +0x150 kind 1 picture
-    TShape* pic_154;        // +0x154 kind 3
-    TShape* pic_158;        // +0x158 kind 4
-    TShape* node_15c;       // +0x15C node frames
-    int h_160;                    // +0x160
-    int w_164;                    // +0x164
-    int f168;
-    int f16c;
-    int ox_170;                   // +0x170 icon offset
-    int oy_174;                   // +0x174
-    int f178;
-    int lineh_17c;                // +0x17C line height
-    int font_180;                 // +0x180
-    char pad_184[0x198 - 0x184];
-    int border_198;               // +0x198
-    void Draw_45AFE0();
-};
 #endif
 
 // 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
@@ -1624,21 +590,6 @@ public:
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
-class T4B81C0Bitmap {
-public:
-    int field_00;
-    char pad_04[0x24 - 0x04];
-    T4B81C0Bitmap(char* name, int a2, int a3, int a4, int a5);
-    ~T4B81C0Bitmap();
-};
-
-// 0x244-byte picture/value control built by TEasy_Panel::M_4A5920/M_4A5A60
-// (ctor 0x4B7F20; the TPicturePanel layout). Named after the caller's view in
-// ui/C_TRIBE_Screen_Options.cpp so those calls bind to these bodies.
-class T4A5920Shape {
-public:
-    char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
-};
 #include "ui/T4A5920Ctl.hpp"
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
@@ -1649,18 +600,6 @@ public:
 // 0x4A9F30 — blit the whole bitmap to dst at (x, y) through the software
 // blitters: 0x445AC0 when the +0x0C detail record exists, else 0x445850.
 #include "gfx/TDrawArea.hpp"
-
-// 0x4B8580 — pnl_pic::draw: with a draw area, visible and active, pre-draw
-// (slot +0x28), load the picture on demand (0x4B81C0), lock the area, paint
-// the background (+0x23C mode 0: the +0x238 shape or the parent's background;
-// mode 1: fill with colour +0x23D), then the picture at +0x230/+0x234 by its
-// +0x20C kind (0 bitmap, 1 SLP frame +0x218, 2 sprite +0x240); unlock, drop
-// an on-demand picture again (0x4B83D0) and post-draw (slot +0x2C).
-class T4B8580Sprite {
-public:
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TDrawArea* area, int a9);
-};
 
 // 0x4B7FF0 — pnl_pic destructor: reinstall the 0x622D6C vtable, release the
 // owned picture objects (0x4B83D0) and let the panel-base destructor 0x4A03B0
@@ -1685,10 +624,6 @@ public:
     ~C_pnl_pic_4B7FF0();
 };
 #endif
-class Td4b7ff0 {
-public:
-    void Other_4b7ff0();
-};
 
 // ---- from Source/ui/C_pnl_lst.cpp
 #include "C_pnl_lst.hpp"
@@ -1709,270 +644,11 @@ public:
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-// 0x4B1310 — TDropDownPanel destructor (vtable 0x622744): release the +0xFC/+0x100/
-// +0x104/+0xF8 child objects through the member-shaped 4A2120 (passed the field's
-// address), then the automatic panel-base dtor 4A03B0. The helper name carries
-// the address suffix; the shadow base gives the automatic vptr store + EH frame.
-class SdBaseB1310 {
-public:
-    virtual void Vt_00();
-    ~SdBaseB1310();
-    char pad_04[0xf8 - 4];
-};
-class C_vt622744_4B1310 : public SdBaseB1310 {
-public:
-    void* f8;                     // +0xF8
-    void* fc;                     // +0xFC
-    void* f100;                   // +0x100
-    void* f104;                   // +0x104
-    ~C_vt622744_4B1310();
-    void Destroy_4A2120_4A2120(void* p);
-};
-
-// 0x4B1390 children: text panel (0x1A8, ctor 0x4B9F70), button (0x2D8, ctor
-// 0x4B2C00(owner)), list panel (0x1CC, ctor 0x4B5950), scroll bar (0x1C8,
-// ctor 0x4B8730).
-class T4B1390Txt {
-public:
-    T4B1390Txt();
-    int Setup_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int a16);
-    void SetAlign_4BB9E0(int a1, int a2);
-    char pad_00[0x1a8];
-};
-class T4B1390Btn {
-public:
-    T4B1390Btn(void* owner);
-    int Setup_4AF2E0(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10);
-    char pad_00[0x2d8];
-};
-class T4B1390Lst {
-public:
-    T4B1390Lst();
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    int Setup_4BA390(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12, int a13,
-                     unsigned char a14, int a15, int* a16, int a17);
-    void SetInt_4B5A00(int a1);
-    void M_4BCE70(int a1);
-    void SetScrollbar_4BA530(void* a1, int a2);
-    char pad_04[0x1cc - 4];
-};
-class T4B1390Scb {
-public:
-    T4B1390Scb();
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    int Setup_4B88B0(void* a1, void* a2, int a3, int a4, int a5, int a6,
-                     char* a7, char* a8, char* a9, char* a10, int a11, int a12,
-                     void* a13, int a14, int a15);
-    char pad_04[0x1c8 - 4];
-};
 extern char g_662be0[];
-
-class Td4b1310 {
-public:
-    void Other_4b1310();
-};
-
-// 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
-// colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
-// +0x104 scroll bar, +0xFC button) map the mode to the child's own scheme id
-// in +0x14C and forward it with the six colours.
-class T4B1B80Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49();
-    virtual void slot_50();
-    virtual void slot_51();
-    virtual void slot_52();
-    virtual void slot_53();
-    virtual void slot_54();
-    virtual void slot_55();
-    virtual void slot_56();
-    virtual void slot_57();
-    virtual void slot_58();
-    virtual void slot_59();
-    virtual void slot_60();
-    virtual void slot_61();
-    virtual void slot_62();
-    virtual void slot_63();
-    virtual void slot_64();
-    virtual void slot_65();
-    virtual void slot_66();
-    virtual void SetColors_67(int mode, unsigned char c0, unsigned char c1,
-                              unsigned char c2, unsigned char c3, unsigned char c4,
-                              unsigned char c5);   // +0x10C
-};
-class T4B1B80Scb {
-public:
-    void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
-class T4B1B80Btn {
-public:
-    void SetColors_4AF930(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
-
-// 0x4B1E60 helpers: the child/parent panel view (slot +0x14 show, +0x18 tab
-// links, +0x1C set rect, +0x20 redraw, +0xC4 notify; the 0x47DA00/0x49F620/
-// 0x5C07A0/0x5C05A0 x/y/w/h getters; the pnl_lst row-count getters
-// 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
-class T4B1E60Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, void* a10, void* a11, void* a12, void* a13);
-    virtual void slot_07(int x, int y, int w, int h);
-    virtual void slot_08(int a1);
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49(void* from, int a2, int a3, int a4);
-    int GetX_47DA00();
-    int GetY_49F620();
-    int GetW_5C07A0();
-    int GetH_5C05A0();
-    int M_4BCE40();
-    int GetVisibleLines_4BCE50();
-    void SetCurrChild_4A1DD0(void* child);
-    void M_4A1E50(int a1, int a2);
-    char pad_04[0x40 - 4];
-    T4B1E60Pnl* field_40;         // +0x40
-    char pad_44[0x6c - 0x44];
-    int field_6c;                 // +0x6C
-    char pad_70[0x198 - 0x70];
-    int field_198;                // +0x198
-    int field_19c;                // +0x19C
-};
-struct T4B1E60Area {
-    char pad_00[0x18];
-    int field_18;
-    int field_1c;
-};
-
-class S4B27F0Node {
-public:
-    char pad_00[0x174];
-    int field_174;
-};
 
 #include "ui/C_cluster_4BD5A0.hpp"
 
-// 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
-class Tc4BD310 {
-public:
-    int RemoveLine_4BD310(int a1);
-};
-
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-
-class Tc4BD430 {
-public:
-    int FindText_4BD430(int a1);
-};
 
 // S4BSetBulk: ui/C_pnl_lst.hpp
 
@@ -1982,12 +658,6 @@ public:
 
 #include "ui/C_pnl_lst.hpp"
 
-// 0x4B59F0 — install the vtable at 0x622B50 and forward to 0x4BA100.
-class T4BA100 {
-public:
-    void Other_4BA100();
-};
-
 // 0x51E7F0's 0x1C entry object: the ctor (0x51E7F0) takes (char*, int), the
 // accessor (matched 0x51EB90) fills four outputs from the +0x10 entry array at
 // index 0, and the destructor (matched 0x51EAE0) releases the +0x0C/+0x08
@@ -1995,28 +665,6 @@ public:
 #include "ui/T51E7F0Entry.hpp"
 
 #include "ui/C_cluster_4B8B20.hpp"
-class T4BBDSlot {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual int Vt_05(int a1);   // slot +0x14
-};
-
-// 0x4BBAE0 — rebuild the +0x15C entry object. Release the current pointer
-// (0x51EAE0 then 0x5F90B0) and zero +0x15C/+0x160/+0x162 when present. Then,
-// when a2 is not -1 or a1 is a non-empty string, allocate a 0x1C entry via
-// 0x5F8F60, construct it (0x51E7F0(a1,a2)), store it at +0x15C, and fill the
-// entry's index-0 rectangle through the matched 0x51EB90 accessor into a
-// rect local; +0x160 becomes (l - t + 1) and +0x162 (r - b + 1), the
-// accessor writing (t, b, l, r). The four outputs are one 16-byte local
-// (struct/array): four separate ints shrink the frame to 0xC and park one of
-// them in the dead a2 arg slot, where the original keeps the new'd temp.
-// (A batched run once "matched" with separate ints in order c,d,b,a: VC6's cl
-// carries state across TUs in one invocation, so re-check single TUs.)
-struct R4BBAE0 { int l, t, r, b; };
 
 #undef S16
 #undef I32
@@ -2050,30 +698,7 @@ public:
 #define Owner40() (((T4B60B0Owner *)this->parent_40))
 #undef Owner40
 
-class S4BD7C0 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S4BD7C0* Init_4BD7C0(int a, int b, int c);
-};
-
 #include "ui/Tc4BD7A0.hpp"
-
-// One 0x28-byte line node of the +0xF8 chain.
-struct TLstNode {
-    char* text_00;                // +0x00 owned text
-    char* text_04;                // +0x04 owned second text
-    int value_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    unsigned char colored_10;     // +0x10 own colours set
-    char pad_11[3];
-    int color_14;                 // +0x14..+0x20 colours
-    int color_18;
-    int color_1c;
-    int color_20;
-    TLstNode* next_24;            // +0x24
-};
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.
@@ -2123,16 +748,6 @@ extern int g_66f64c[];
 
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
-
-// sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
-class S48D440 {
-public:
-    char pad_00[0xac];
-    int field_a;
-    int field_b;
-    int field_c;
-    void M_48D440(int a, int b, int c);
-};
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
@@ -2210,7 +825,6 @@ extern int g_73fe50;                  // percent
 extern "C" int __stdcall Hook_4A2140(int a1, void* a2, int a3);   // unresolved callee at 0x4A2140
 extern int g_664510;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
-
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
 // zero-init sequence and defaults as the default ctor, but also clears +0x84,

@@ -14,14 +14,6 @@ extern void __cdecl Free_5F90B0(void* p);
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
 extern int __cdecl sub_5FCFDC(char* a1);
 
-// 12-byte hotkey cell of the +0x0C row blocks.
-struct T472FB0Cell {
-    int value;                     // +0x00 key code
-    int id;                        // +0x04 string id (-1 = none)
-    unsigned char f8, f9, fa;      // +0x08 ctrl/alt/shift flags
-    char pad_0b;
-};
-
 MATCH_FUNC(0x4B0EA0)
 void THotkeyTable::M_4B0EA0(int a1)
 {

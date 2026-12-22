@@ -3905,13 +3905,6 @@ struct TWorldTile {                           // 0x1C bytes
 };
 
 #include "sim/C_vt62B308.hpp"
-// 0x599E60 — first object on the (a1,a2) cell whose type id is in the
-// 0x108..0x111 range; 0 when the cell is out of bounds or empty.
-struct S599Obj {
-    char pad_00[4];
-    int id_4;
-    RGE_Master_Static_Object* type_8;                         // +0x08
-};
 
 // 0x5EA290 — subtract a2 from the +0x118 ms counter, saturating at 0;
 // returns the old value when it saturates, else the new one.

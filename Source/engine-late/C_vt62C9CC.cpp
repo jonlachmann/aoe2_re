@@ -949,7 +949,6 @@ class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          //
 class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); char pad_04[0xf70]; };   // 0x40EA20
 class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
 class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
-struct T5CA230Map { char pad_00[0x8ecd]; unsigned char b8ecd; unsigned char b8ece; };
 class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
@@ -2561,24 +2560,6 @@ int TRIBE_World::HasEntry_5CE6E0(int player, int index, unsigned char a, unsigne
 }
 #endif
 
-// 0x5CE750 — slot +0x100: base save 0x5E7330 and the +0x298 object, then
-// the AI scripts: rebuild the rule engine (0x40E8D0 / 0x55A110), parse every
-// computer player's script (collecting the file names through 0x5CEC20),
-// tear it down again, and embed each collected .per file (name, size, data)
-// in the save. With 0x664578 == 1 also write the .exp map dump (0x5CF1F0).
-struct T5CE750Buf {
-    char name_00[0x104];
-    int f104;
-    char s108[0x80];
-    int f188;
-};
-class T5CE750Script {
-public:
-    int AddCtx_40ED90(short n);
-    int ResetCtx_40EE00(int idx);
-    int Parse_40EEA0(int ctx, char* name, char* (__cdecl* fn)(char* out, char* name), T5CE750Buf* buf);
-};
-struct T5CE750Obj6C { char pad_00[0x139c]; char* names_139c[8]; char pad_13bc[0x13dc - 0x13bc]; unsigned char types_13dc[8]; };
 extern char** g_7715e0;
 extern int g_7715e4;
 extern int g_7715e8;
@@ -2613,11 +2594,6 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);   // moved to Source/engine-
 #endif
 #endif
 
-// 0x5CEFB0 — slot +0xAC: base load 0x5E9D50, a fresh +0x298 object
-// (0x5BFD10 from the file), then for saves newer than 1.14..1.17 the
-// embedded AI scripts: each one is written out as data\load\<name>.per
-// (skipped in game mode 7), or skipped byte by byte when out of memory.
-class TWorld298Load { public: TWorld298Load(int fd, TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFD10
 extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
 extern int g_7715e4;                                 // embedded script count
 void __cdecl sub_4BE860(int fd);
@@ -2639,20 +2615,6 @@ extern int __cdecl fclose_5FCD00(void* f);
 // Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
 extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
 extern char* __cdecl strtok_5FE735(char* s, const char* delim);
-
-// 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
-// game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
-class T4DB790 { public: void ShowPause_4DB790(int a, int b); };
-
-// 0x5CF6E0 — score total of player `id`: the +0x84 score object's 0x1F and
-// 0x50 bests (the 0 and 1 queries are made and dropped); -1 without one.
-struct Fg5CFScore {
-    int Best_5D1F20(unsigned char tag);
-};
-struct Fg5CFPlayer {
-    char pad_00[0x84];
-    Fg5CFScore* score_84;         // +0x84
-};
 
 // 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
 // team byte to 1, then give each unteamed valid player and its mutually

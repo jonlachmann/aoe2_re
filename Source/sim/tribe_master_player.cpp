@@ -101,16 +101,8 @@ void TRIBE_Master_Player::Read_59BA00(int a1, unsigned char type, int a3, int a4
 // right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
 // 0x59BB70 — two-argument constructor wrapper installing vtable 0x62B4E8.
 extern char g_vt_62B4E8;
-class Tc49A160 {
-public:
-    void Ctor_49A160(int a1, int a2);
-};
 
 // 0x59BB90 — vtable 0x62B4E8 factory override (void: the ctors register the
 // new objects themselves): type 0x46 builds a 0x1AC
 // object (ctor 532DE0), 0x50 a 0x258 object (ctor 52CD90), anything else goes
 // to the base 0x49A3A0.
-#ifndef MATCHED_NATIVE
-class TMk532DE0 { public: TMk532DE0(int, int, int); char p_[0x1ac]; };
-class TMk52CD90 { public: TMk52CD90(int, int, int); char p_[0x258]; };
-#endif

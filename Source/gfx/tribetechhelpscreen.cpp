@@ -346,11 +346,6 @@ extern int (__stdcall *g_61C2A0)(int a1);
 // 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
 // append the +0x24 node, then optionally replay it with the +0xF3 byte.
 extern void (__stdcall *g_61c06c)(int a1, int a2);
-class T4A0C20 {
-public:
-    void SetClipRect_460660(void* a1);
-    void Fill_460180(void* a1, int a2);
-};
 #include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
 
 class Td45a5e0 {
@@ -413,7 +408,6 @@ class T45A820Pop : public TribePopUpHelp {   // ctor 0x45A510
 public:
     T45A820Pop();
 };
-struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
 #endif
 
 // 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
@@ -514,12 +508,6 @@ public:
 };
 extern S4654A0 g_66d7e8[0x28];
 
-// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
-// categories 0/1/2 (and an empty list) report 2.
-struct S4654F0Rec {
-    char pad_000[0x190];
-    unsigned char cat_190;        // +0x190
-};
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
 
 // 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
@@ -529,36 +517,6 @@ struct S4654F0Rec {
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 class TRIBE_Game;
 extern TRIBE_Game* g_game_6645c4;
-
-// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
-// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
-// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
-// Case groups are in this order so the bodies land like the original's.
-struct S465770Type {
-    char pad_00[4];
-    char kind_4;                  // +0x04
-    char pad_05[0x10 - 0x05];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x34 - 0x18];
-    float f_34;                   // +0x34
-    char pad_38[0x1b1 - 0x38];
-    unsigned char b_1b1;          // +0x1B1
-};
-class S465770Sub {
-public:
-    int Get_48F970();
-};
-struct S465770Unit {
-    char pad_00[8];
-    S465770Type* type_8;          // +0x08
-    S465770Sub* sub_c;            // +0x0C
-};
-struct S465770Target {
-    char pad_00[0x4e];
-    char b_4e;                    // +0x4E
-};
 
 struct TPalFix446D50 {
     int index;
@@ -570,29 +528,12 @@ extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-// Per-row opaque span of an 8-bit mask image (built by 0x446090).
-struct Span446090 {
-    int empty;                    // +0x00 no opaque pixel in the row
-    int solid;                    // +0x04 no hole between first and last
-    int first;                    // +0x08 first opaque pixel (width when empty)
-    int last;                     // +0x0C last opaque pixel
-};
-struct Mask446090 {
-    int any_clear;                // +0x00 some pixel is 0
-    char pad_04[0x14 - 4];
-    Span446090* rows;             // +0x14 one span per row
-};
 #ifndef MATCHED_NATIVE
 extern int g_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct TLogPal44 {
-    unsigned short version;
-    unsigned short count;
-    PaletteEntry entries[1];
-};
 struct TPalFix44 {
     int index;
     unsigned char r, g, b, pad;
@@ -600,77 +541,9 @@ struct TPalFix44 {
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-class S44GetBulk {
-public:
-    int Get_440730();
-    int GetDesignH_4474F0();
-    int GetDesignW_447500();
-    int Get_44B9E0();
-};
-
 #include "gfx/S45SetBulk.hpp"
 
-class S440720 {
-public:
-    char pad_00[0x1c];
-    int Get_440720();
-};
-
 // Scalar deleting destructor wrappers.
-
-#ifndef MATCHED_NATIVE
-// 0x440760 — stdcall combat estimate between two unit-id lists (called from
-// the AI at 0x581BA9): for each side, total hit points of the other side over
-// the summed damage rate (unit +0x120 attack value / target +0x11C, or 0.1*hp
-// when the attacker's AI +0xC0 check passes); FLT_MAX when nothing hits.
-// Local views: unit AI object (+0x6C via 0x52BDA0), unit, world lookup.
-class T440760AI {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
-    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
-    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
-    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
-    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
-    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
-    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
-    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
-    virtual void s2D(); virtual void s2E(); virtual void s2F();
-    virtual int Check_C0(int player, int a2);   // +0xC0
-};
-class T440760Unit {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
-    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
-    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
-    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
-    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
-    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
-    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
-    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
-    virtual void s2D(); virtual void s2E(); virtual void s2F(); virtual void s30(); virtual void
-    s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void
-    s3A(); virtual void s3B(); virtual void s3C(); virtual void s3D(); virtual void s3E();
-    virtual void s3F(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void
-    s43(); virtual void s44(); virtual void s45(); virtual void s46();
-    virtual float Get_11C();                    // +0x11C
-    virtual float Get_120(T440760Unit* other);  // +0x120
-    int field_04;                 // +0x04 owning player
-    char pad_08[0x30 - 0x08];
-    float field_30;               // +0x30 hit points
-    T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
-};
-class T440760Game {
-public:
-    char pad_000[0x41C];
-    RGE_Game_World* world_41c;      // +0x41C
-};
-
-#endif
 
 // 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
 // entries (or 32 more than now when n only just outgrows it), keeping the
@@ -679,7 +552,6 @@ public:
 // ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
 #include "gfx/S440A20.hpp"
-
 
 #ifndef MATCHED_NATIVE
 // 0x44F1D0 — tech tree screen ctor. Matched 2026-12-17 (big-WIP wave, 118 -> 0): the five

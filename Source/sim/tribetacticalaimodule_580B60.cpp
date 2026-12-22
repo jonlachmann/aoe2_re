@@ -18,13 +18,6 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
-// The influence grid (C_vt620BF8) painted by 0x580290.
-class T580290Map {
-public:
-    int FillRect_473710(int x1, int y1, int x2, int y2, unsigned char value);
-    int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
-};
-
 // A player of the world (the AI's info +0xF0 is one): slot +0x1C ally test,
 // +0x4C message.
 #include "ui/C_vt622368.hpp"   // folded: T580BF0Player
@@ -236,111 +229,7 @@ extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern char g_659c64[];
-class B_571760 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
-public:
-    B_571760(int a, int b);
-    ~B_571760();
-    virtual void v00();
-    char pad_04[0xf0 - 4];
-};
-struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
-    L_571760() { if (0) sub_5F90B0(0); data = 0; count = 0; limit = 0; cap = 0; }
-    ~L_571760();
-};
-class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
-public:
-    G_571760();
-    ~G_571760();
-    char pad_00[0x38];
-    G_571760* next_38;
-    G_571760* prev_3c;
-    char pad_40[0x258 - 0x40];
-};
-struct V3_571760 {
-    float x, z, y;
-    V3_571760() { x = 0; z = 0; y = 0; }
-};
-struct N_571760 {                    // 0x124-byte +0xF30 list node
-    int f0, f4, f8, fc, f10, f14;
-    char name_18[0x100];
-    int f118;
-    N_571760* next_11c;
-    N_571760* prev_120;
-    N_571760()
-    {
-        f0 = 0;
-        f4 = -1;
-        f8 = 0;
-        fc = 0;
-        f10 = 0;
-        f14 = -1;
-        f118 = 0;
-        next_11c = this;
-        prev_120 = this;
-        strcpy(name_18, g_659c64);
-        f118 = 0;
-    }
-};
-class T_571760 : public B_571760 {
-public:
-    T_571760(int a, int b);
-    int f0f0;                   // +F0
-    int f0f4;                   // +F4
-    L_571760 list_f8;           // +F8
-    L_571760 list_108;          // +108
-    L_571760 list_118;          // +118
-    L_571760 list_128;          // +128
-    L_571760 list_138;          // +138
-    L_571760 list_148;          // +148
-    L_571760 list_158;          // +158
-    L_571760 list_168;          // +168
-    L_571760 list_178;          // +178
-    L_571760 list_188;          // +188
-    L_571760 list_198;          // +198
-    int sn_1a8[0xef];           // +1A8
-    T629C5CRec recs_564[50];    // +564
-    int recCount_a14;           // +A14
-    int fa18;                   // +A18
-    G_571760 groups_a1c;        // +A1C
-    int next_group_id_c74;      // +C74
-    int group_count_c78;        // +C78
-    int fc7c;                   // +C7C
-    int fc80;                   // +C80
-    int fc84, fc88, fc8c, fc90, fc94; // +C84
-    L_571760 list_c98;          // +C98
-    L_571760 list_ca8;          // +CA8
-    L_571760 list_cb8;          // +CB8
-    L_571760 list_cc8;          // +CC8
-    int fcd8[4];                // +CD8
-    int fce8[4];                // +CE8
-    int fcf8[4];                // +CF8
-    int fd08;                   // +D08
-    int step_d0c;               // +D0C
-    int fd10[4];                // +D10
-    int fd20[4];                // +D20
-    int fd30;                   // +D30
-    int fd34;                   // +D34
-    int fd38[0x5a];             // +D38 (+E44 cleared)
-    int fea0, fea4, fea8;       // +EA0
-    int feac, feb0, feb4, feb8, febc, fec0, fec4, fec8, fecc; // +EAC
-    int fed0[11];               // +ED0 (+EF8 cleared)
-    int fefc[9];                // +EFC
-    struct Q_571760 { int a, b, c, d; Q_571760() { a = -1; b = -1; c = 0; d = 0; } } ff20; // +F20
-    N_571760 nodes_f30;         // +F30
-    L_571760 list_1054;         // +1054
-    L_571760 list_1064;         // +1064
-    int f1074;                  // +1074
-    V3_571760 pos_1078;         // +1078
-    int f1084, f1088, f108c;    // +1084
-    int f1090, f1094;           // +1090
-    int f1098, f109c;           // +1098
-};
 #endif
-
-class Td573360 {
-public:
-    void Other_573360();
-};
 
 // 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
@@ -362,107 +251,6 @@ public:
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_6611fc;
-class B_571B70 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
-public:
-    B_571B70(int a4, int player);
-    ~B_571B70();
-    virtual void v00();
-    char pad_04[0xf0 - 4];
-};
-struct L_571B70 : T629C5CList {      // id list, dtor 0x40B4C0
-    L_571B70() { data = 0; count = 0; limit = 0; cap = 0; }
-    ~L_571B70();
-};
-class G_571B70 {                     // unit group (TacticalAIGroup): ctor 0x56F9C0, dtor 0x56FAF0
-public:
-    G_571B70();
-    ~G_571B70();
-    void Load_56FB00(int fd);
-    char pad_00[0x38];
-    G_571B70* next_38;
-    G_571B70* prev_3c;
-    char pad_40[0x258 - 0x40];
-};
-struct V3_571B70 {
-    float x, z, y;
-    V3_571B70() { x = 0; z = 0; y = 0; }
-};
-struct N_571B70 {                    // 0x124-byte +0xF30 list node
-    int f0, f4, f8, fc, f10, f14;
-    char name_18[0x100];
-    int f118;
-    N_571B70* next_11c;
-    N_571B70* prev_120;
-    N_571B70()
-    {
-        f0 = 0;
-        f4 = -1;
-        f8 = 0;
-        fc = 0;
-        f10 = 0;
-        f14 = -1;
-        f118 = 0;
-        next_11c = this;
-        prev_120 = this;
-        strcpy(name_18, g_659c64);
-        f118 = 0;
-    }
-};
-class T_571B70 : public B_571B70 {
-public:
-    T_571B70(int player, int fd);
-    G_571B70* NewGroup_57FC20(int numbered);
-    int f0f0;                   // +F0
-    int f0f4;                   // +F4
-    L_571B70 list_f8;           // +F8
-    L_571B70 list_108;          // +108
-    L_571B70 list_118;          // +118
-    L_571B70 list_128;          // +128
-    L_571B70 list_138;          // +138
-    L_571B70 list_148;          // +148
-    L_571B70 list_158;          // +158
-    L_571B70 list_168;          // +168
-    L_571B70 list_178;          // +178
-    L_571B70 list_188;          // +188
-    L_571B70 list_198;          // +198
-    int sn_1a8[0xef];           // +1A8
-    T629C5CRec recs_564[50];    // +564
-    int recCount_a14;           // +A14
-    int fa18;                   // +A18
-    G_571B70 groups_a1c;        // +A1C
-    int next_group_id_c74;      // +C74
-    int group_count_c78;        // +C78
-    int fc7c;                   // +C7C
-    int fc80;                   // +C80
-    int fc84, fc88, fc8c, fc90, fc94; // +C84
-    L_571B70 list_c98;          // +C98
-    L_571B70 list_ca8;          // +CA8
-    L_571B70 list_cb8;          // +CB8
-    L_571B70 list_cc8;          // +CC8
-    int fcd8[4];                // +CD8
-    int fce8[4];                // +CE8
-    int fcf8[4];                // +CF8
-    int fd08;                   // +D08
-    int step_d0c;               // +D0C
-    int fd10[4];                // +D10
-    int fd20[4];                // +D20
-    int fd30;                   // +D30
-    int fd34;                   // +D34
-    int fd38[0x5a];             // +D38 (+E44 cleared again)
-    int fea0, fea4, fea8;       // +EA0
-    int feac, feb0, feb4, feb8, febc, fec0, fec4, fec8, fecc; // +EAC
-    int fed0[11];               // +ED0 (+EF8 cleared again)
-    int fefc[9];                // +EFC
-    struct Q_571B70 { int a, b, c, d; Q_571B70() { a = -1; b = -1; c = 0; d = 0; } } ff20; // +F20
-    N_571B70 nodes_f30;         // +F30
-    L_571B70 list_1054;         // +1054
-    L_571B70 list_1064;         // +1064
-    int f1074;                  // +1074
-    V3_571B70 pos_1078;         // +1078
-    int f1084, f1088, f108c;    // +1084
-    int f1090, f1094;           // +1090
-    int f1098, f109c;           // +1098
-};
 #endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
@@ -470,64 +258,6 @@ public:
 // themselves (inline dtor; past the inline budget VC6 calls the out-of-line
 // copy 0x40B4C0), the group sentinel via 0x56FAF0, the base via 0x411A30.
 // One-function dtor view (match.py needs the address in the class name).
-#ifndef MATCHED_NATIVE
-class B_573360 {                     // AI module base: dtor 0x411A30
-public:
-    ~B_573360();
-    virtual void v00();
-    char pad_04[0xf0 - 4];
-};
-struct LD573360 : T629C5CList {      // id list, inline dtor (out-of-line copy 0x40B4C0)
-    ~LD573360()
-    {
-        if (data) {
-            sub_5F90B0(data);
-            data = 0;
-        }
-        count = 0;
-        limit = 0;
-        cap = 0;
-    }
-};
-struct LO573360 : T629C5CList {      // the same list where VC6 called the out-of-line copy
-    ~LO573360();                     // 0x40B4C0
-};
-class G_573360 {                     // unit group (TacticalAIGroup), dtor 0x56FAF0
-public:
-    ~G_573360();
-    char pad_00[0x258];
-};
-class T_573360 : public B_573360 {
-public:
-    ~T_573360();
-    int DisbandType_57FD30(int type);
-    void FreeNodes_582100();
-    int f0f0;                   // +F0
-    int f0f4;                   // +F4
-    LO573360 list_f8;           // +F8
-    LO573360 list_108;          // +108
-    LO573360 list_118;          // +118
-    LO573360 list_128;          // +128
-    LD573360 list_138;          // +138
-    LD573360 list_148;          // +148
-    LD573360 list_158;          // +158
-    LD573360 list_168;          // +168
-    LD573360 list_178;          // +178
-    LD573360 list_188;          // +188
-    LD573360 list_198;          // +198
-    char pad_1a8[0xa1c - 0x1a8];
-    G_573360 groups_a1c;        // +A1C
-    char pad_c74[0xc98 - 0xc74];
-    LD573360 list_c98;          // +C98
-    LD573360 list_ca8;          // +CA8
-    LD573360 list_cb8;          // +CB8
-    LD573360 list_cc8;          // +CC8
-    char pad_cd8[0x1054 - 0xcd8];
-    LD573360 list_1054;         // +1054
-    LD573360 list_1064;         // +1064
-    char pad_1074[0x10a0 - 0x1074];
-};
-#endif
 
 // 0x573CC0 — every 10 s: drop dead entries from +0x1054 and flag +0x1074
 // when one is near a 0x6D target; then update every group.
@@ -544,131 +274,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
-struct S574CA0Obj {
-    char pad_00[4];
-    int id_4;
-    RGE_Master_Static_Object* type_8;
-    char pad_0c[0x38 - 0x0c];
-    float x_38;
-    float y_3c;
-    char pad_40[0x48 - 0x40];
-    char state_48;
-};
-struct S574CA0Sub104 { int Next_54FED0(int a1); };
-struct S574CA0Sub1030 { int M_550C70(int a1, int a2, void* a3, unsigned long a4, int a5); };
-struct S574CA0Sub1658 { void Step_562790(); };
-struct S574CA0IntVec {
-    int* data;
-    int count;
-    int pad_08;
-    int cap;
-    int At(int i)
-    {
-        if (i > cap - 1) {
-            int need = i + 1;
-            int nc;
-            if (need < cap)
-                nc = need;
-            else
-                nc = (cap + 32 > need) ? cap + 32 : need;
-            int* p = (int*)operator new(nc * 4);
-            if (p) {
-                for (int j = 0; j < cap && j < nc; j++)
-                    p[j] = data[j];
-                operator delete(data);
-                data = p;
-                cap = nc;
-            }
-        }
-        return data[i];
-    }
-};
-struct S574CA0Player {
-    char pad_00[0xf0];
-    C_vt61D5A8* game_f0;
-    char pad_f4[0x104 - 0xf4];
-    S574CA0Sub104 sub_104;
-    char pad_105[0x1030 - 0x105];
-    S574CA0Sub1030 sub_1030;
-    char pad_1031[0x1658 - 0x1031];
-    S574CA0Sub1658 sub_1658;
-    char pad_1659[0x1990 - 0x1659];
-    S574CA0IntVec ids_1990;
-    int Count_410E10(int type);
-    int Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
-    S574CA0Obj* Find_4111E0(int a1, int a2, int a3);
-};
-
-struct S574CA0Pt { int x; int y; };
-
-class S574CA0 {
-public:
-    char pad_00[0xf4];
-    S574CA0Player* player_f4;          // 0xf4
-    char pad_f8[4];
-    int fc;                         // 0xfc
-    char pad_100[0x11c - 0x100];
-    int f11c;                       // 0x11c
-    char pad_120[0x13c - 0x120];
-    int f13c;                       // 0x13c
-    char pad_140[0x19c - 0x140];
-    int f19c;                       // 0x19c
-    char pad_1a0[0x1b8 - 0x1a0];
-    int limit_1b8;                  // 0x1b8
-    char pad_1bc[0x548 - 0x1bc];
-    int f548;                       // 0x548
-    char pad_54c[0xd0c - 0x54c];
-    int step_d0c;                   // 0xd0c
-    char pad_d10[0xd30 - 0xd10];
-    int fd30;                       // 0xd30
-    int fd34;                       // 0xd34
-    char d38[0xe40 - 0xd38];        // 0xd38
-    int fe40;                       // 0xe40
-    int fe44;                       // 0xe44
-    char pad_e48[0xe5c - 0xe48];
-    int fe5c;                       // 0xe5c
-    char pad_e60[0xea0 - 0xe60];
-    int fea0;                       // 0xea0
-    int fea4;                       // 0xea4
-    int fea8;                       // 0xea8
-    char pad_eac[0xeb4 - 0xeac];
-    int time_eb4;                   // 0xeb4
-    char pad_eb8[0xf20 - 0xeb8];
-    unsigned long last_f20;         // 0xf20
-    int avg_f24;                    // 0xf24
-    int n_f28;                      // 0xf28
-    int sum_f2c;                    // 0xf2c
-
-    int Update_574CA0();
-    void Plan_575F30();
-    void Update_576120(unsigned long start, unsigned long slice);
-    void Gatherers_5767F0();
-    void Update_576B40(unsigned long start, unsigned long slice);
-    void Update_576DB0(unsigned long start, unsigned long slice);
-    void Scan_577D20();
-    void Scan_577E20();
-    void Groups_5787C0();
-    void Prune_579070();
-    int Nearest_57B7B0(S574CA0Pt* pt);
-    int Build_57C4D0(int a1, int a2, int a3, unsigned long a4);
-    int M_57C830(int idx, S574CA0Obj* obj);
-    void Order_57CB10(int idx, S574CA0Obj* obj);
-    void Regroup_57DE40();
-    void Assign_57E250();
-    void Regroup_57E780();
-    void Fill_57EDF0();
-    int M_580BA0();
-    void Rebalance_581070();
-    void Rally_581F10();
-    bool M_582250(unsigned long start, unsigned long slice);
-    void M_582D30();
-    int CountTraders_583510(int* out);
-    void Garrison_583930();
-    char pad_f30[0x1084 - 0xf30];
-    int f1084;
-    int f1088;
-    int f108c;
-};
 
 // 0x576120 — owner unknown (called only from 0x574CA0; same object as the
 // TribeTacticalAIModule getters: +0xF8/+0x108 int arrays, +0xA14/+0xA18, +0xEA0 cursor).
@@ -680,101 +285,6 @@ public:
 // keeps it in ecx (4 bytes shorter, so everything after shifts).
 void* __cdecl S576120_new_5F8F60(int);
 void __cdecl S576120_delete_5F90B0(void*);
-
-struct S576120Arr {
-    int* data;   // +0
-    int count;   // +4
-    int limit;   // +8
-    int cap;     // +C
-    int Resize_440A20(int n);
-    int Grow(int n) {
-        int nc;
-        if (n < cap)
-            nc = n;
-        else
-            nc = (cap + 32 > n) ? cap + 32 : n;
-        int* p = (int*)S576120_new_5F8F60(nc * 4);
-        if (!p) return 0;
-        for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        S576120_delete_5F90B0(data);
-        data = p;
-        cap = nc;
-        return 1;
-    }
-    int& operator[](int i) { if (i > cap - 1) Resize_440A20(i + 1); return data[i]; }
-    int& At(int i) { if (i > cap - 1) Grow(i + 1); return data[i]; }
-    int Contains(int v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-    int ContainsRef(const int& v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-    int AddUnique(int v) {
-        if (Contains(v)) return 0;
-        if (count > cap - 1) Resize_440A20(count + 1);
-        data[count] = v;
-        count++;
-        return 1;
-    }
-    void Remove(int v) {
-        int k;
-        for (k = 0; k < cap; k++)
-            if (data[k] == v) break;
-        if (k < cap) {
-            while (k < cap - 1) {
-                data[k] = data[k + 1];
-                k++;
-            }
-            count--;
-            if (count < 0)
-                count = 0;
-        }
-    }
-};
-
-struct S576120Obj {
-    char pad_00[4];
-    int f4;        // +4
-    char pad_08[0x30];
-    float f38, f3c; // +38
-    char pad_40[4];
-    float f44;     // +44
-};
-
-struct S576120Pt { int x, y; };
-
-struct S576120Find {
-    S576120Obj* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-};
-
-class S576120 {
-public:
-    char pad_00[0xf4];
-    S576120Find* f4_;      // +F4
-    S576120Arr a;          // +F8
-    S576120Arr b;          // +108
-    char pad_118[0xa14 - 0x118];
-    int a14;               // +A14
-    int a18;               // +A18
-    char pad_a1c[0xcd8 - 0xa1c];
-    int types[4];          // +CD8
-    char pad_ce8[0xea0 - 0xce8];
-    int cur;               // +EA0
-
-    int Pick_57B190(int);
-    int PickNear_57B420(int, S576120Pt*, int);
-    void Drop_57BE80(int, int);
-    void Step_57BAC0();
-    void Hit_57BF70(int, int);
-    int Try_57C0D0(int, int);
-    int Add_580950(int);
-    void Add_580A20(int);
-    int Update_576120(unsigned long t0, unsigned long limit);
-};
 
 #include "sim/C_cluster_55FA40.hpp"   // C_cluster_55FA40::Find_568DA0 (the +0x1658 object)
 
@@ -798,9 +308,6 @@ public:
 #endif
 
 #ifndef MATCHED_NATIVE
-// Local views for 0x577890: the target's unit type (+0x08) and RGE_Action_Object slot +0xFC
-// (declared void M_407B50 in the owner header; here it returns the stance byte).
-struct T577890Type { char pad_00[4]; unsigned char class_4; char pad_05[0x6d - 5]; char f6d; };
 class T577890Slot {
 public:
 #define S577890(n) virtual void s##n();
@@ -821,43 +328,8 @@ static inline RGE_Game_World* W577A90() { return g_game_6645c4->world_41C; }
 
 // Local views for the candidate scans (0x577D20/0x577E20).
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class T577D20Obj {
-public:
-    int vtbl_00;
-    int id_4;                     // +0x4
-    RGE_Master_Static_Object* type_8;          // +0x8
-    int Owner_52BDA0();
-};
-struct T577D20World { char pad_00[0x8c]; RGE_Game_World* objects_8c; };
-struct T577D20Site { int f0; short s4; };
-class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
-struct T577D20Player {
-    char pad_00[0x1658];
-    T577D20Sites sites_1658;      // +0x1658
-    char pad_1659[0x5278 - 0x1659];
-    T577D20World* world_5278;     // +0x5278
-};
 
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
-
-#ifndef MATCHED_NATIVE
-// Point list used as path output (TPtList_4A6E60, 0x34 bytes).
-class T5782D0Pts {
-public:
-    T5782D0Pts(int id);           // 0x4A6E60
-    ~T5782D0Pts();                // 0x4A6ED0
-    char pad_00[0x34];
-};
-// RGE_Action_Object slots +0x1CC/+0x1D0 (Path_48DC00/Line_48DCD0) with the tile point by value.
-class T5782D0Path : public T57C830Path {
-public:
-    virtual void s1c4();
-    virtual void s1c8();
-    virtual int Path_1CC(Point3i p, int a, int owner, int c, int d, int e, int f, int g, int h,
-                         T5782D0Pts* pts);                                          // +0x1CC
-    virtual int Line_1D0(int a, float* x, float* y, T5782D0Pts* pts);              // +0x1D0
-};
-#endif
 
 // 0x5787C0 — group task driver. Pass 1: idle (task 0/1) attack groups that
 // are full, gathered (0x571540) and flagged start their attack task (0x69 ->
@@ -877,20 +349,6 @@ public:
 // reproduces it, so something in the original defeats store forwarding);
 // (4) frame 0x68 vs 0x70 (two dword slots missing).
 extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
-
-// Local views for 0x57B7B0.
-class T57B7B0Action { public: int Id_412BD0(); };
-class T57B7B0Obj {
-public:
-    int vtbl_00;
-    int id_4;                     // +0x4
-    RGE_Master_Static_Object* type_8;          // +0x8
-    char pad_0c[0x40 - 0x0c];
-    float z_40;                   // +0x40
-    float f44;                    // +0x44
-    T57B7B0Action* Owner_52BDA0();
-    float Dist_52B510(float x, float y, float z);
-};
 
 static inline int ContainsRef(T629C5CList& l, const int& v)
 {
@@ -946,9 +404,6 @@ public:
 #undef Own579AF0
 #undef Type579AF0
 #undef Act579AF0
-
-// 0x57BA60 — is unit id's current action of the given kind?
-struct T57BA60Retask { char pad_00[0x8c]; C_vt629C5C_Clock* objects_8c; };
 
 // Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
 // Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
@@ -1081,29 +536,6 @@ public:
 };
 #endif
 
-// 0x57D850 — order the unit to (x, y) (0x57BED0) or to attack target
-// (order 0x2BC), marking the a/b waypoints (16-byte x/y records) first.
-// WIP (parked): only the inlined +0xCC8 Grow differs. Target-local GrowT with
-// `int cap32 = l.cap + 32; nc = (cap32 > n) ? cap32 : n;` gets nc=ebx/p=edi and
-// only 2 diff: the lea [ecx+0x20] is hoisted before cmp eax,ecx/jl (orig computes
-// it after the branch). Moving cap32 into the else branch (block-scoped or
-// assigned after the branch) keeps the lea after the branch but swaps roles or
-// adds ecx/mov ebx (16 diff, +16 bytes). Tried earlier: p-first decl, split/merged
-// helper, store order, cond flips, waypoint loop forms, manual inline, NewCap/Max
-// helper, goto/||, inverted test. Shared helper priority forcing (_nc$/_p$) fixes
-// target but breaks ~10 TU neighbors.
-// prio scan 2026-12-17 (docs/prio_scan.md): nc must fall below the loop piece of p
-// (31 -> 23); comparing cap + 32 itself instead of re-reading nc does it (as in
-// the matched 0x440A20): 10 -> 3. Left: the original computes cap+32 in the dying
-// ecx and copies it (`add ecx,20; cmp; mov ebx,ecx`), ours `lea ebx`; c/ternary/
-// += spellings all coalesce the same way.
-// 2026-12-21: the line above reads the diff backwards (left = original): the ORIGINAL is
-// `lea ebx,[ecx+0x20]; cmp ebx,eax; jg; mov ebx,eax` and ours (this form) the add ecx/mov ebx copy.
-// `else { nc = l.cap + 32; if (nc <= n) nc = n; }` gives the original's shape with only nc/p swapped
-// (edi/ebx, blk 10): prio nc 31 vs p 23 (prio.sh: loop body block N=3, p +12 / nc -6). The add/copy
-// form is kept for its lower number (3). 0x56E5E0 is the real add/copy case.
-struct T57D850Pt { float x; float y; int f8; int fc; };
-
 // 0x57DE40 — rebuild the group set: disband empty groups, make a 0x6D
 // group per unit in +0xCB8, then grow/shrink the 0x65 groups to
 // ceil(candidates / sn[43]) (max sn[42]) and the 0x64 groups to
@@ -1117,30 +549,12 @@ struct T57D850Pt { float x; float y; int f8; int fc; };
 // is read into a local.
 #ifndef MATCHED_NATIVE
 extern unsigned int g_629d04;
-struct T57DE40List : T629C5CList {
-    T57DE40List() { data = 0; count = 0; limit = 0; cap = 0; }
-    ~T57DE40List() { if (data) sub_5F90B0(data); }
-    int Add(int v)
-    {
-        int t = v;
-        if (Contains_567FC0(t) == 1)
-            return 0;
-        if (count > cap - 1)
-            Resize_440A20(count + 1);
-        data[count] = t;
-        count++;
-        return 1;
-    }
-};
 #endif
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"
 extern int g_6670ac;
 extern unsigned int g_629d04;
-
-// Group deletion goes through the group's virtual deleting destructor (slot 0).
-class T57FCD0Del { public: virtual void Delete(int flags); };
 
 #undef Own579AF0
 #undef Type579AF0
@@ -1158,15 +572,6 @@ class T57FCD0Del { public: virtual void Delete(int flags); };
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T584300Type, T583FA0Type
-class C_vt629E10_583FA0 : public C_cluster_411D20 {
-public:
-    C_vt629E10_583FA0(RGE_Action_Object* unit, int b);
-    virtual void vslot_00();
-    float home_y_1a4;    // +0x1A4 (f1a0 holds x)
-    float home_z_1a8;    // +0x1A8
-};
-
-struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 
 // 0x584300 — slot 54 (update). Class 0x3B units (not type 0x2C0) that are
 // idle with no target and whose owner passes 0x48F970 head for the nearest
@@ -1177,29 +582,9 @@ struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 // The step-away offset goes through named locals (sx/sy): inline -(a) + u
 // folds into fsubr, the original keeps fchs; fadd.
 #include "sim/C_vt627094.hpp"   // folded: T584300Found
-class T584300Finder {
-public:
-    RGE_Static_Object* Find_49A920(int kind, float x, float y, int a, int b, int c);
-    RGE_Static_Object* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
-class T584300Owner {
-public:
-    int F_48F970();
-    char pad_00[0x78];
-    T584300Finder* finder_78;        // +0x78
-    char pad_7c[0x8c - 0x7c];
-    RGE_Game_World* world_8c;          // +0x8C
-    char pad_90[0xa18 - 0x90];
-    short count_a18;                 // +0xA18
-    char pad_a1a[0xa4e - 0xa1a];
-    short count_a4e;                 // +0xA4E
-    char pad_a50[0xfb8 - 0xa50];
-    short count_fb8;                 // +0xFB8
-};
 extern "C" int __cdecl rand_5FCA45();
 #endif
-
 
 // 0x580B60 — 1 when the retasker (+0x5278, 0x59EF50) accepts unit id.
 MATCH_FUNC(0x580B60)

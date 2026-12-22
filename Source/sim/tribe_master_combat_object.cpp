@@ -34,13 +34,6 @@ public:
 
 // 0x598A20 — slot +0x1C factory: allocate a guest 0x1AC TRIBE_Combat_Object object and
 // run ctor 532CD0 with (this, a1, a2, a3, a4, 1).
-#ifndef MATCHED_NATIVE
-class TNew598A20 {
-public:
-    char pad_00[0x1ac];           // TRIBE_Combat_Object object size 0x1AC
-    TNew598A20(void* owner, int a1, int a2, int a3, int a4, int flag);
-};
-#endif
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -123,7 +116,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // Address order.
 #include "Function.hpp"
 #include "sim/C_vt62B198.hpp"
-
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5979C0)

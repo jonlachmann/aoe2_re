@@ -16,44 +16,6 @@ extern int g_6642EC;
 void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
 
-struct S412C30E24 { char pad[0x24]; };
-struct S412C30E18 { char pad[0x18]; };
-struct S412C30List {
-    int* data;    // +0
-    int count;    // +4
-    int limit;    // +8
-    int cap;      // +C
-    int& At(int i)
-    {
-        int n = i + 1;
-        if (i > cap - 1) {
-            int nc;
-            if (n < cap) nc = n;
-            else nc = (cap + 32 > n) ? cap + 32 : n;
-            int* p = (int*)sub_5F8F60(nc * 4);
-            if (p) {
-                for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-                sub_5F90B0(data);
-                data = p;
-                cap = nc;
-            }
-        }
-        return data[i];
-    }
-    void Remove(int v)
-    {
-        int i;
-        for (i = 0; i < cap; i++)
-            if (data[i] == v) break;
-        if (i < cap) {
-            for (; i < cap - 1; i++)
-                data[i] = data[i + 1];
-            count--;
-            if (count < 0) count = 0;
-        }
-    }
-};
-class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
 class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
@@ -99,61 +61,6 @@ public:
     int group_78;                    // +0x78
 };
 
-// local view kept: second layout of UnitAIModule (unit view S412C30Obj, not reconciled with S413Obj); used by WIP 0x412C30.
-class S412C30AI {
-public:
-    virtual void a_000(); virtual void a_004(); virtual void a_008(); virtual void a_00C(); virtual void a_010(); virtual void a_014();
-    virtual void a_018(); virtual void a_01C(); virtual void V_20(float x, float y, int f); virtual void a_024(); virtual void a_028(); virtual int V_2C(int o);
-    virtual void a_030(); virtual void a_034(); virtual void a_038(); virtual void a_03C(); virtual void a_040(); virtual void a_044();
-    virtual void a_048(); virtual void a_04C(); virtual void a_050(); virtual void V_54(int a); virtual void a_058(); virtual void a_05C();
-    virtual void a_060(); virtual void a_064(); virtual void a_068(); virtual void a_06C(); virtual void a_070(); virtual void a_074();
-    virtual void a_078(); virtual void a_07C(); virtual void a_080(); virtual void a_084(); virtual void a_088(); virtual int V_8C(float x, float y, float z, float r, int a, int b);
-    virtual void a_090(); virtual void a_094(); virtual void a_098(); virtual void a_09C(); virtual void a_0A0(); virtual void a_0A4();
-    virtual void a_0A8(); virtual void a_0AC(); virtual void a_0B0(); virtual void a_0B4(); virtual void a_0B8(); virtual void a_0BC();
-    virtual void a_0C0(); virtual void a_0C4(); virtual void a_0C8(); virtual void a_0CC(); virtual int V_D0(struct S412C30E24* e, int i); virtual int V_D4(struct S412C30E18* e, unsigned long t);
-    virtual int V_D8(int a); virtual void V_DC();
-    int Update_412C30(unsigned long time);
-    void F_416D20();
-    void F_416EE0();
-    void F_419190();
-    void F_419700(unsigned long t);
-    S412C30Obj* Lookup_419790(int id);
-
-    S412C30Obj* unit_04;             // +0x04
-    char pad_08[8];
-    int num_10;                      // +0x10
-    char pad_14[4];
-    S412C30E24* list_18;             // +0x18
-    int num_1c;                      // +0x1c
-    char pad_20[4];
-    S412C30E18* list_24;             // +0x24
-    int order_28;                    // +0x28
-    int field_2c;                    // +0x2c
-    int field_30;                    // +0x30
-    int target_34;                   // +0x34
-    char pad_38[4];
-    float tx_3c, ty_40, tz_44;       // +0x3c
-    char pad_48[8];
-    int field_50;                    // +0x50
-    char pad_54[0x48];
-    S412C30List ids_9c;              // +0x9c
-    char pad_ac[0x88];
-    unsigned long t_134;             // +0x134
-    unsigned long t_138;             // +0x138
-    unsigned long t_13c;             // +0x13c
-    unsigned long t_140;             // +0x140
-    unsigned long t_144;             // +0x144
-    unsigned long t_148;             // +0x148
-    float px_14c, py_150, pz_154;    // +0x14c
-    char pad_158[0x10];
-    char mode_168;                   // +0x168
-    char pad_169[3];
-    float hx_16c, hy_170;            // +0x16c
-    float timer_174;                 // +0x174
-    char pad_178[0x14];
-    int field_18c;                   // +0x18c
-};
-
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
@@ -168,11 +75,7 @@ extern int g_77225C;
 extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 extern OccGrid* g_occ_grid_772278;
-struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
-class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); void F_46FA60(int id, int a, int caller, int b, int c); char pad_00[0xf4]; int field_f4; };
-struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
 extern int __cdecl Classify_411C30(int id, int kind);
@@ -185,45 +88,6 @@ extern int __cdecl Classify_411C30(int id, int kind);
 // T_411F80 is a local view of the same object (vtable 0x61D890), named with the
 // dtor address so match.py finds ??1T_411F80. Excluded natively so the local
 // vtable/dummy slots don't affect the native layout or link.
-#ifndef MATCHED_NATIVE
-struct S9CArray {
-    int* data_00;                     // +0x00
-    int count_04;                     // +0x04
-    int field_08;                     // +0x08
-    int cap_0c;                       // +0x0c
-    ~S9CArray()
-    {
-        if (data_00 != 0) {
-            sub_5F90B0(data_00);
-            data_00 = 0;
-        }
-        count_04 = 0;
-        field_08 = 0;
-        cap_0c = 0;
-    }
-};
-class T_411F80 {
-public:
-    virtual void V0();                // +0x00 vptr (compiler-stored in the dtor)
-    RGE_Action_Object* unit_04;                // +0x04
-    char pad_08[0x18 - 0x08];
-    void* f_18;                       // +0x18
-    char pad_1c[0x24 - 0x1c];
-    void* f_24;                       // +0x24
-    char pad_28[0x9c - 0x28];
-    S9CArray arr_9c;                  // +0x9c
-    char pad_ac[0x160 - 0xac];
-    void* f_160;                      // +0x160
-    char pad_164[0x180 - 0x164];
-    TPtList_4A6E60* f_180;            // +0x180
-    char pad_184[0x194 - 0x184];
-    int nent_194;                     // +0x194
-    int field_198;                    // +0x198
-    void* ent_19c;                    // +0x19c
-    ~T_411F80();
-};
-
-#endif
 
 // 0x412080 — slot +0x04: save the unit AI to fd (0x4BEBD0 writes): the
 // scalar state, the order (+0x18) and notify (+0x24) lists, the +0x9C ids,
@@ -242,10 +106,6 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_6611fc;
 extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
 #include "app/S4116E0_4116E0.hpp"
-class T412530 : public UnitAIModule {
-public:
-    void Load_412530(int fd);
-};
 #endif
 
 // 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
@@ -256,16 +116,6 @@ public:
 #pragma intrinsic(memset)
 #include "app/C_global_662C70.hpp"
 class T662Obj;
-class T413810Act {
-public:
-    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38(); virtual void m_3C();
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C(); virtual void m_50(); virtual void m_54(); virtual void m_58(); virtual void m_5C();
-    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C(); virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
-    virtual void m_80(); virtual void m_84(); virtual void m_88(); virtual void m_8C(); virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
-    virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
-    virtual int V_C0(int id, int f);       // +0xC0
-};
 static inline RGE_Game_World* W413810() { return g_game_6645c4->world_41C; }
 
 // 0x414310 / 0x4145D0 — the unit AI's static target scorer (0x662C70, used
@@ -330,17 +180,6 @@ extern const float g_61D88C;   // 10.0
 // three GetObject sites (acc2.py; first site alone 8, the others alone 18).
 extern unsigned char g_662BF0[0x80];
 
-// 0x415160 — search the tile-object map around the unit (or around object
-// `id` when it shares the unit's zone) for up to 30 candidates of class a1,
-// phases 0..3 widening the search; the first the unit accepts (slot +0x1BC)
-// is returned with its distance byte in *out, else -1.
-// WIP: register roles swapped (orig edi=this/ebx=cur, ours ebx=this/edi=cur),
-// orig spills o to a slot, and keeps the inner k<30 test on loop entry (VC6
-// drops it here: tried while/do/goto forms).
-// W9-3: ours duplicates the k<30 test onto the back edge (do-form below, same 87).
-// ralog: cur (prio 58) avoids ebx because the ids SR-pointer temp (prio -8) can
-// only use ebx (+600); orig cur=ebx, SR=edi. `cur == t` flip: same 87.
-struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 
 // 0x4153F0 — pick an explore tile: scan the box (unit radius + 3, or 7
@@ -356,11 +195,6 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 // across the ty ftol instead of hoisting the dx difference before the call.
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 
-// 0x416100 — move to (x, y, z): clamp the point to the map, try up to five
-// random nudges (+-0..3 tiles) until the unit's slot +0x134 accepts it, then
-// order slot +0x17C and remember it (0x262, 0x416D50).
-struct M416100 { char pad_00[8]; int w_08; int h_0c; };
-
 #include <math.h>
 // Inline world getter (0x416610/0x419B20: keeps the original eax/ecx/edx rotation).
 static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c->world_8c; }
@@ -374,13 +208,6 @@ static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c
 extern int g_772250[5];
 #include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
-class T416610Act { public: int Get_5BF820(); };
-
-// 0x417250 — call for help against object `id`: every idle, uncommitted,
-// allied unit of the two neighbour classes within 3 tiles whose AI accepts
-// the target (slot +0x4C) and that can reach it (slot +0x1BC) is ordered to
-// attack it (AI slot +0x58).
-class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
 
 // ---- 0x417A40: unit-AI notify handler (processNotify(event, time)) ----
 // View types for this body (offsets from the asm); S417A40AI is a view of
@@ -388,7 +215,6 @@ class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
 // the real body runs to 0x418781 plus the switch tables (0x418784/0x4187B0).
 struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 class S417A40Obj;
-class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
 class S417A40Act {
 public:
     virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_C(); virtual void a_10(); virtual void a_14(); virtual void a_18(); virtual void a_1C();
@@ -568,28 +394,6 @@ class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8
   virtual void A24(); virtual void A28(); virtual void A2C(); virtual void A30(); virtual void A34();
   virtual int Find_38(int a); };
 class S418930Obj;
-class S418930ObjB {
-public:
-    virtual void B_0(); virtual void B_4(); virtual void B_8(); virtual void B_C(); virtual void B_10(); virtual void B_14(); virtual void B_18(); virtual void B_1C();
-    virtual void B_20(); virtual void B_24(); virtual void B_28(); virtual void B_2C(); virtual void B_30(); virtual void B_34(); virtual void B_38(); virtual void B_3C();
-    virtual void B_40(); virtual void B_44(); virtual void B_48(); virtual void B_4C(); virtual void B_50(); virtual void B_54(); virtual void B_58(); virtual void B_5C();
-    virtual void B_60(); virtual void B_64(); virtual void B_68(); virtual void B_6C(); virtual void B_70(); virtual void B_74(); virtual void B_78(); virtual void B_7C();
-    virtual void B_80(); virtual void B_84(); virtual void B_88(); virtual void B_8C(); virtual void B_90(); virtual void B_94(); virtual void B_98(); virtual void B_9C();
-    virtual void B_A0(); virtual void B_A4(); virtual void B_A8(); virtual void B_AC(); virtual void B_B0(); virtual void B_B4(); virtual void B_B8(); virtual void B_BC();
-    virtual void B_C0(); virtual void B_C4(); virtual void B_C8(); virtual void B_CC(); virtual void B_D0(); virtual void B_D4(); virtual void B_D8(); virtual void B_DC();
-    virtual void B_E0(); virtual void B_E4(); virtual void B_E8(); virtual void B_EC(); virtual void B_F0(); virtual void B_F4(); virtual void B_F8(); virtual void B_FC();
-    virtual void B_100(); virtual void B_104(); virtual void B_108(); virtual void B_10C(); virtual void B_110(); virtual void B_114(); virtual void B_118(); virtual void B_11C();
-    virtual void B_120(); virtual void B_124(); virtual void B_128(); virtual void B_12C(); virtual void B_130(); virtual void B_134(); virtual void B_138(); virtual void B_13C();
-    virtual void B_140(); virtual void B_144(); virtual void B_148(); virtual void B_14C(); virtual void B_150(); virtual void B_154(); virtual void B_158(); virtual void B_15C();
-    virtual void B_160(); virtual void B_164(); virtual void B_168(); virtual void B_16C(); virtual void B_170(); virtual void B_174(); virtual void B_178(); virtual void B_17C();
-    virtual void B_180(); virtual void B_184(); virtual void B_188(); virtual void B_18C(); virtual void B_190(); virtual void B_194(); virtual void B_198(); virtual void B_19C();
-    virtual void B_1A0(); virtual void B_1A4(); virtual void B_1A8(); virtual void B_1AC(); virtual void B_1B0(); virtual void B_1B4(); virtual void B_1B8(); virtual void B_1BC();
-    virtual void B_1C0(); virtual void B_1C4(); virtual void B_1C8(); virtual void B_1CC(); virtual void B_1D0(); virtual void B_1D4(); virtual void B_1D8(); virtual void B_1DC();
-    virtual void B_1E0(); virtual void B_1E4(); virtual void B_1E8(); virtual void B_1EC(); virtual void B_1F0(); virtual void B_1F4(); virtual void B_1F8(); virtual void B_1FC();
-    virtual void B_200(); virtual void B_204(); virtual void B_208(); virtual void B_20C(); virtual void B_210(); virtual void B_214(); virtual void B_218(); virtual void B_21C();
-    virtual void B_220(); virtual void B_224(); virtual void B_228(); virtual void B_22C(); virtual void B_230(); virtual void B_234(); virtual void B_238();
-    virtual Point3i Pos_23C();   // +0x23C
-};
 class S418930Obj {
 public:
     virtual void O_0(); virtual void O_4(); virtual void O_8(); virtual void O_C(); virtual void O_10(); virtual void O_14(); virtual void O_18(); virtual void O_1C();
@@ -633,60 +437,7 @@ public:
     char pad_49[0x2f];
     int field_78;                    // +0x78
 };
-class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-class S418930Map { public: float F_4A71D0(Point3i p); };
-
-// local view kept: second layout of UnitAIModule (unit view S418930Obj, not reconciled with S413Obj); used by 0x418930.
-class S418930AI {
-public:
-    virtual void M_0(); virtual void M_4(); virtual void M_8(); virtual void M_C(); virtual void M_10(); virtual void M_14(); virtual void M_18(); virtual void M_1C();
-    virtual void V_20(float x, float y, int f);   // +0x20
-    virtual void M_24(); virtual void M_28(); virtual void M_2C(); virtual void M_30(); virtual void M_34(); virtual void M_38(); virtual void M_3C(); virtual void M_40();
-    virtual void M_44(); virtual void M_48(); virtual void M_4C(); virtual void M_50();
-    virtual void V_54(int f);   // +0x54
-    virtual int V_58(int id, int f);   // +0x58
-    virtual void M_5C(); virtual void M_60(); virtual void M_64(); virtual void M_68(); virtual void M_6C(); virtual void M_70(); virtual void M_74(); virtual void M_78();
-    virtual void M_7C(); virtual void M_80(); virtual void M_84(); virtual void M_88();
-    virtual void V_8C(float x, float y, float z, float range, int a, int b);   // +0x8C
-    virtual void V_90(int id, float range, int a);   // +0x90
-    virtual void M_94(); virtual void M_98(); virtual void M_9C(); virtual void M_A0(); virtual void M_A4(); virtual void M_A8(); virtual void M_AC(); virtual void M_B0();
-    virtual void M_B4(); virtual void M_B8(); virtual void M_BC(); virtual void M_C0(); virtual void M_C4(); virtual void M_C8(); virtual void M_CC(); virtual void M_D0();
-    virtual void M_D4();
-    virtual int V_D8(int a);   // +0xD8
-    virtual void M_DC();
-    virtual int V_E0();   // +0xE0
-    void F_416D20();
-    void F_416E90(int ms);
-    void F_4174F0();
-    int F_413810(Point3i p);
-    int F_419810();
-    void F_419850();
-    void F_419850_alias();           // also 0x419850 (identical body, linker-folded)
-
-    S418930Obj* unit_04;             // +0x04
-    char pad_08[0x20];
-    int order_28;                    // +0x28
-    char pad_2c[4];
-    int field_30;                    // +0x30
-    int target_34;                   // +0x34
-    char pad_38[4];
-    float tx_3c, ty_40, tz_44;       // +0x3c
-    float range_48;                  // +0x48
-    int field_4c;                    // +0x4c
-    char pad_50[0x48];
-    unsigned int last_98;            // +0x98
-    char pad_9c[0xcd];
-    char mode_169;                   // +0x169
-    char pad_16a[2];
-    float hx_16c, hy_170;            // +0x16c
-    char pad_174[0xc];
-    S418930Map* map_180;             // +0x180
-    char pad_184[4];
-    unsigned int interval_188;       // +0x188
-
-    int CurOrder() { if (order_28 != -1) return order_28; if (field_30 != -1) return field_30 + 100; return -1; }
-};
 
 // 0x4197C0 — cdecl vtable slot +0x48 (implicit `this` arrives on the stack):
 // format (fmt,val) into a 0x400 buffer through the CRT va helper 0x5FD11E, then,

@@ -45,44 +45,6 @@ public:
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then the type-70
 // load 0x597CE0 when the flag is set.
 #include "types/sim/TMasterLoad50_474D90.h"
-class TMasterLoadBase50s {
-public:
-    TMasterLoadBase50s(int a1, int a2, int a3) { ((TMasterLoadCall50_474D90*)this)->Ctor50_474D90(a1, a2, a3, 0); }
-    ~TMasterLoadBase50s();
-};
-class TMasterLoad70_597A40 : public TMasterLoadBase50s {
-public:
-    TMasterLoad70_597A40(int a1, int a2, int a3, int load);
-};
-#endif
-
-#ifndef MATCHED_NATIVE
-// 0x597AB0 / 0x597B30 — type-70 text-read and table-load ctors (vtable
-// 0x62B198): type-50 ctor 0x474E00 / 0x474E80 with 0 as the EH base, the
-// literal vtable store, then the type-70 read 0x597FC0 / load 0x5981A0.
-class T70CtorCalls {
-public:
-    void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
-    void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
-};
-class TMasterReadBase50s {
-public:
-    TMasterReadBase50s(void* f, int a2, int a3, int a4) { ((T70CtorCalls*)this)->ReadCtor50(f, a2, a3, a4, 0); }
-    ~TMasterReadBase50s();
-};
-class TMasterRead70_597AB0 : public TMasterReadBase50s {
-public:
-    TMasterRead70_597AB0(void* f, int a2, int a3, int a4, int rd);
-};
-class TMasterTblBase50s {
-public:
-    TMasterTblBase50s(int fd, void** tbl, int a3, int a4) { ((T70CtorCalls*)this)->TblCtor50(fd, tbl, a3, a4, 0); }
-    ~TMasterTblBase50s();
-};
-class TMasterTbl70_597B30 : public TMasterTblBase50s {
-public:
-    TMasterTbl70_597B30(int fd, void** tbl, int a3, int a4, int ld);
-};
 #endif
 
 // 0x5981A0 — table-load: base load 0x475720, then copy the combat block from
@@ -102,7 +64,6 @@ extern float g_61c588;   // 0.5f
 // entries at +0x16C, the word at +0x17E, the float at +0x194 and the byte at
 // +0x198 through cdecl 0x4BEBD0(a1, dst, size).
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
-
 
 // 0x5983B0 — copy the type-70 combat block from src after the base copy 0x475B10.
 MATCH_FUNC(0x5983B0)

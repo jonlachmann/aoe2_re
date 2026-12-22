@@ -22,10 +22,6 @@ extern "C" int __cdecl sub_6000C0(const char* a, const char* b, unsigned int n);
 extern "C" int __cdecl sub_5FD067_atoi(const char* s);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" int __cdecl sub_5FEB15(const char* spec, void* fd);
-struct T58A8B0Find { unsigned int attrib, t_create, t_access, t_write, size; char name[260]; };
-
-// 0x58A9A0 — delete the four sound objects (dtor 0x520740).
-class T58A9A0Snd { public: ~T58A9A0Snd(); };
 
 class S58AObj {
 public:

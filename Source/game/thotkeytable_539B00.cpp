@@ -10,15 +10,6 @@
 
 // 0x4731E0 — bounded pointer-table lookup, 0 for invalid/missing.
 
-// 12-byte hotkey cell of the +0x0C row blocks.
-struct T472FB0Cell {
-    int value;                     // +0x00 key code
-    int id;                        // +0x04 string id (-1 = none)
-    unsigned char f8, f9, fa;      // +0x08 ctrl/alt/shift flags
-    char pad_0b;
-};
-
-
 #pragma function(memcpy)
 // 0x539B00 — size the 14-row grid (0x4732B0 / 0x473200 per-row capacity),
 // set each row's id (0x4E20.., 0x473110), then fill it (0x53A1C0, 0x539C80).

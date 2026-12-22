@@ -7,13 +7,6 @@
 
 // 0x46A280 — free every rank group of the circular list, then the sentinel.
 extern void __cdecl sub_5F90B0(void* p);
-class S46A260_46A280 {
-public:
-    int field_0;                  // +0x00
-    C_cluster_469D80 sub_4;       // +0x04 sentinel (its dtor clears it)
-
-    ~S46A260_46A280();
-};
 
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -88,78 +81,6 @@ public:
     void* self_c0;                // +0xC0
     void M_488380(Vector3 a, Vector3 b, int c);
 };
-class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
-class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
-class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
-struct V46A700 {
-    float x, y, z;
-    V46A700() { x = 0; y = 0; z = 0; }
-};
-struct R46A700_34C {
-    int target_00;                // +0x00
-    int field_04;                 // +0x04
-    V46A700 pos_08;               // +0x08
-    R46A700_34C()
-    {
-        field_04 = -1;
-        target_00 = -1;
-        pos_08.x = 0;
-        pos_08.y = 0;
-        pos_08.z = 0;
-    }
-};
-struct G46A700_10C {
-    int f_10c, f_110, f_114, f_118, f_11c, f_120, f_124, f_128, f_12c;
-    G46A700_10C()
-    {
-        f_10c = 0; f_110 = 0; f_114 = 0; f_118 = 0; f_11c = 0;
-        f_120 = 0; f_124 = 0; f_128 = 0; f_12c = 0;
-    }
-};
-struct G46A700_368 { int a0, a1; G46A700_368() { a0 = 0; a1 = 0; } };
-struct N46A700_370 {
-    int field_00;
-    int field_04;
-    int field_08;
-    V46A700 pos_0c;
-    int field_18;
-    N46A700_370* next_1c;
-    N46A700_370* prev_20;
-    N46A700_370()
-    {
-        field_04 = -1;
-        field_00 = -1;
-        field_08 = 0;
-        pos_0c.x = 0;
-        pos_0c.y = 0;
-        pos_0c.z = 0;
-        field_18 = 0;
-        next_1c = this;
-        prev_20 = this;
-    }
-};
-class C_vt620A64_46A700 : public B46A700_488160 {
-public:
-    C_vt620A64_46A700();
-    void RandTimer_472820();
-    int f_c4, f_c8, f_cc, f_d0, f_d4, f_d8, f_dc, f_e0, f_e4, f_e8, f_ec, f_f0, f_f4, f_f8;
-    unsigned int f_fc;            // +0xFC flags
-    int f_100, f_104, f_108;
-    G46A700_10C g_10c;            // +0x10C
-    M46A700_130 m_130;            // +0x130 path list
-    M46A700_174 m_174;            // +0x174 rank groups
-    int f_330, f_334, f_338, f_33c;
-    M46A700_340 m_340;            // +0x340
-    R46A700_34C r_34c;            // +0x34C
-    float f_360, f_364;           // order range, target radius (C_vt620A64.hpp)
-    G46A700_368 g_368;            // +0x368
-    N46A700_370 n_370;            // +0x370
-    int f_394, f_398;
-    float f_39c;                  // +0x39C (float in C_vt620A64.hpp)
-    int f_3a0, f_3a4;
-    char pad_3a8[0x480 - 0x3a8];
-    int f_480;                    // +0x480
-};
 
 S4A6930::S4A6930()
 {
@@ -211,16 +132,6 @@ extern int g_66f64c[];
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-// sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
-class S48D440 {
-public:
-    char pad_00[0xac];
-    int field_a;
-    int field_b;
-    int field_c;
-    void M_48D440(int a, int b, int c);
-};
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
 #endif
@@ -240,14 +151,6 @@ public:
 // tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
 
 #include "ui/S498DC0.hpp"
-
-// 0x4A2120 — destroy the object a slot pointer holds: call its vtable slot 0
-// with the delete flag, then clear the slot. Used on every +0x800-series
-// child pointer in the view/screen objects.
-class T4A2120Obj {
-public:
-    virtual void Vt_00(int a1);
-};
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
@@ -318,11 +221,6 @@ public:
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
 extern unsigned int g_620958[32];
 
-class Td46ab90 {
-public:
-    void Other_46ab90();
-};
-
 class TUGOrder;
 extern int __cdecl rand_5FCA45();
 
@@ -356,52 +254,8 @@ struct TUGRec {
 };
 
 #ifndef MATCHED_NATIVE
-// 0x46AB90 — destructor body: release every member still linked to the
-// group (+0x78), stopping the ones that may rejoin and, for a whole-world
-// group with an order, re-sending them at the order target (slot +0xA0);
-// free the id / record / formation / +0x330 arrays, clear the event list
-// (0x4727D0), then the +0x340 / +0x174 / +0x130 member dtors and the
-// 0x488350 base dtor.
-// local view: an EH dtor needs real member / base dtors.
-// W8: the member test reads +0x78 through an inline getter (fixes eax/ecx for
-// the compare), and the ids_D8 free after the loop goes through an `ids` local.
-class B46AB90_488350 {
-public:
-    virtual void vslot_00();
-    ~B46AB90_488350();            // 0x488350
-    char pad_04[0x130 - 4];
-};
-struct M46AB90_4695B0 {
-    ~M46AB90_4695B0();            // 0x4695B0 formation path list
-    char pad_00[0x44];
-};
-struct M46AB90_46A280 {
-    ~M46AB90_46A280();            // 0x46A280 per-rank groups
-    char pad_00[0x1bc];
-};
-struct M46AB90_43F8C0 {
-    ~M46AB90_43F8C0();            // 0x43F8C0 saved formation list
-    char pad_00[0xc];
-};
-struct TUGEff46AB90 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
-class C_vt620A64_46AB90 : public B46AB90_488350 {
-public:
-    M46AB90_4695B0 path_130;      // +0x130
-    M46AB90_46A280 ranks_174;     // +0x174
-    char pad_330[0x340 - 0x330];
-    M46AB90_43F8C0 saved_340;     // +0x340
-    ~C_vt620A64_46AB90();
-};
 static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 #endif
-
-// 0x46AED0 — pick the group stance (+0xCC) as the most common member AI
-// +0x169 mode (0..3, ties to the lower one), then store `stance` in every
-// member's AI +0x190 vote; with a1 == 1 also push the picked stance (0x4174A0).
-struct TUGAI169 {
-    char pad_00[0x169];
-    unsigned char mode_169;       // +0x169
-};
 
 // 0x46B270 — per-tick group update (slot +0xA8): steer and turn the group,
 // re-lay the formation when members change, run the current order, then
@@ -458,8 +312,6 @@ extern unsigned int g_62096c;
 // 0x14, 0x16, 0x35.
 #include "ui/C_vt621200.hpp"   // folded: TUGMasterIds, TUGFoot, TUGMasterCls, TUGMasterSize, TUGMasterType
 
-class T5BF820 { public: int Id_5BF820(); };
-
 // 0x46C770 — may member `id` act on `targetId` (-1 none) under the stance:
 // its formation slot point must lie within 2.5 / 5 / 15 of the target edge
 // (or of the unit) for stances 2 / 1 / 0.
@@ -486,24 +338,7 @@ static inline int Far_46C770(float d, int st)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x46C980 — pick the formation type (stance if given, else the active
-// stance, else the current type when pending, else 2/1 from the distance to
-// the end of the current path against the player's near/far ranges; 0 when
-// all members are movable) and rebuild the layout (+0xF0, previous kept in
-// +0xEC) when the type changes or a stance is forced.
-struct TUGPath46C980 {
-    char pad_00[0xc];
-    int count_0c;                 // +0x0C
-    char pad_10[4];
-    Vector3* pts_14;              // +0x14
-};
-struct TUGA8_46C980 {
-    char pad_00[0x10];
-    TUGPath46C980* path_10;       // +0x10
-    int M_4A69F0();
-};
 static inline float Z46C980(const Vector3& v) { return v.z; }
-struct TUGPlayer46C980 { char pad_00[0x2c]; int near_2c; int far_30; };
 extern Vector3 g_66f630;
 extern unsigned int g_620960;
 #endif
@@ -545,26 +380,9 @@ static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v
 extern int g_66ccd8[];
 
 extern unsigned int g_620960;
-class T416E90 { public: void M_416E90(int ms); };
 // Unit view for the float-returning slot +0x118 (RGE_Action_Object declares double).
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 
-struct TUGMaster {
-    char pad_00[0x34];
-    int field_34;
-    char pad_38[0x6e - 0x38];
-    short field_6e;
-};
-class TUGPath {
-public:
-    char pad_00[0x08];
-    int field_08;
-    int count_0c;
-    char pad_10[0x18 - 0x10];
-    float dist_18;
-    int ComputeLength_4A70C0();
-    void SetIndex_4A7270(int* ids, int n);
-};
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
                               int* ids, int nids, int a8, int a9, TWorldPath* path, int a11,
                               int a12, int a13);
@@ -592,30 +410,12 @@ struct TUGPath46DEF0 {
     int Append_4A6FF0(void* p);
     int ComputeLength_4A70C0();
 };
-struct TUGA8_46DEF0 {
-    char pad_00[0xc];
-    int kind_0c;                  // +0x0C
-    void Reset_4A6990();
-    void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
-};
 #include "ui/C_vt622368.hpp"   // folded: TUGPlayer46DEF0
 extern unsigned int g_620978;
-struct TUGGoal46DEF0 {
-    float x, y, z;
-    TUGGoal46DEF0(float a, float b, float c) { x = a; y = b; z = c; }
-};
 static inline float Dist46DEF0(TUGPath46DEF0* p) { return p->dist_18; }
 static inline float Z46DEF0(const Vector3& v) { return v.z; }
 
 #endif
-
-// 0x46E1B0 — drop the target, reset the per-unit state and append the
-// waypoint (x, +0x10C, z) to the +0x330 list (growing it 5, then x2).
-struct TUGWay {
-    float x;
-    int y;
-    float z;
-};
 
 // 0x46E2D0 — attack target (resolved through 0x472420) from (x, z): a world
 // group re-targeting the same object does nothing; otherwise drop the old
@@ -628,40 +428,11 @@ struct TUGWay {
 #include "ui/C_cluster_46E2D0.hpp"
 extern unsigned int g_620964;
 extern unsigned int g_620968;
-struct TUGRec46E2D0 {
-    int target_00;                // +0x34C
-    int kind_04;                  // +0x350
-    Vector3 pos_08;               // +0x354
-    float range_14;               // +0x360
-    void Set(const Vector3& v, float r) { pos_08 = v; range_14 = r; }
-};
 
 // 0x46E470 — drop the target and reset the members; with more than one rank
 // queue four re-lay events (0x2712, pi/4) one second apart, else turn by pi
 // (0x48A010), raise mask 0x62095C, restamp and flip the formation's +0x1C.
 static inline Vector3* ZeroP_46E470(Vector3& p) { p.x = 0; p.y = 0; p.z = 0; return &p; }
-
-// 0x46E6D0 — take a new order: drop the target, reset the per-unit state,
-// lay out via 0x46DEF0, then aim at the target (its position, range + 2
-// and its master's footprint radius) or at the point (x, z) with range.
-// +0x34C target block (S46A650 layout).
-struct TUGTarget {
-    int target_00;
-    int field_04;
-    Vector3 pos_08;
-    float range_14;
-    float field_18;
-    void Reset()
-    {
-        field_04 = -1;
-        target_00 = -1;
-        pos_08.x = 0;
-        pos_08.y = 0;
-        pos_08.z = 0;
-        range_14 = 0;
-        field_18 = 0;
-    }
-};
 
 struct TUG4887C0 {
     char pad_00[0x20];
@@ -669,32 +440,6 @@ struct TUG4887C0 {
 };
 
 #include <stddef.h>
-// local view kept: the node's inline ctor (with a zeroing position member
-// ctor) must be a real C++ ctor so VC6 keeps its duplicate stores.
-struct TUGPos_46FC10 {
-    int a, b, c;
-    TUGPos_46FC10() { a = 0; b = 0; c = 0; }
-    void Zero() { a = 0; b = 0; c = 0; }
-};
-struct TUGNodeNew_46FC10 {
-    int type_00;
-    int field_04;
-    int arg_08;
-    TUGPos_46FC10 pos_0c;
-    unsigned time_18;
-    TUGNode* next_1c;
-    TUGNode* prev_20;
-    TUGNodeNew_46FC10()
-    {
-        type_00 = field_04 = -1;
-        arg_08 = 0;
-        pos_0c.Zero();
-        time_18 = 0;
-        next_1c = (TUGNode*)this;
-        prev_20 = (TUGNode*)this;
-    }
-    static void* operator new(size_t size) { return sub_5F8F60((int)size); }
-};
 
 // 0x46ECF0 — vtable slot +0xA4: load the group from a save file. Versioned by
 // the data-file version g_6611fc; files older than 9.73 go through 0x46F530.
@@ -722,11 +467,6 @@ extern int g_66d9cc[];
 // re-send the member at the target (slot +0xA0).
 #include "ui/C_cluster_494560.hpp"
 #include "ui/C_cluster_483790.hpp"
-class TPtList_4A6ED0 : public TPtList_4A6E60 {
-public:
-    TPtList_4A6ED0(int a) : TPtList_4A6E60(a) {}
-    ~TPtList_4A6ED0();            // 0x4A6ED0
-};
 class TUGObj74_46FE80 {
 public:
     C_cluster_483790* Find_487370(void* type);
@@ -738,159 +478,6 @@ public:
                               TPtList_4A6E60* path, char a12);
 };
 extern TUGFind_46FE80 g_66fa50;
-class TUGUnit_46FE80 {
-public:
-    virtual void s000();
-    virtual void s001();
-    virtual void s002();
-    virtual void s003();
-    virtual void s004();
-    virtual void s005();
-    virtual void s006();
-    virtual void s007();
-    virtual void s008();
-    virtual void s009();
-    virtual void s010();
-    virtual void s011();
-    virtual void s012();
-    virtual void s013();
-    virtual void s014();
-    virtual void s015();
-    virtual void s016();
-    virtual void s017();
-    virtual void s018();
-    virtual void s019();
-    virtual void s020();
-    virtual void s021();
-    virtual void s022();
-    virtual void s023();
-    virtual void s024();
-    virtual void s025();
-    virtual void s026();
-    virtual void s027();
-    virtual void s028();
-    virtual void s029();
-    virtual void s030();
-    virtual void s031();
-    virtual void s032();
-    virtual void s033();
-    virtual void s034();
-    virtual void s035();
-    virtual void s036();
-    virtual void s037();
-    virtual void s038();
-    virtual void s039();
-    virtual void s040();
-    virtual void s041();
-    virtual void s042();
-    virtual void s043();
-    virtual void s044();
-    virtual void s045();
-    virtual void s046();
-    virtual void s047();
-    virtual void s048();
-    virtual void s049();
-    virtual void s050();
-    virtual void s051();
-    virtual void s052();
-    virtual void s053();
-    virtual void s054();
-    virtual void s055();
-    virtual void s056();
-    virtual void s057();
-    virtual void s058();
-    virtual void s059();
-    virtual void s060();
-    virtual void s061();
-    virtual void s062();
-    virtual void s063();
-    virtual void s064();
-    virtual void s065();
-    virtual void s066();
-    virtual void s067();
-    virtual void s068();
-    virtual void s069();
-    virtual void s070();
-    virtual void s071();
-    virtual void s072();
-    virtual void s073();
-    virtual void s074();
-    virtual void s075();
-    virtual void s076();
-    virtual void s077();
-    virtual void s078();
-    virtual void s079();
-    virtual void s080();
-    virtual void s081();
-    virtual void s082();
-    virtual void s083();
-    virtual void s084();
-    virtual void s085();
-    virtual void s086();
-    virtual void s087();
-    virtual void s088();
-    virtual void s089();
-    virtual void s090();
-    virtual void s091();
-    virtual void s092();
-    virtual void s093();
-    virtual void s094();
-    virtual void s095();
-    virtual void s096();
-    virtual void s097();
-    virtual void s098();
-    virtual void s099();
-    virtual void s100();
-    virtual void s101();
-    virtual void s102();
-    virtual void s103();
-    virtual void s104();
-    virtual void s105();
-    virtual void s106();
-    virtual void s107();
-    virtual void s108();
-    virtual void s109();
-    virtual void s110();
-    virtual void s111();
-    virtual void s112();
-    virtual void s113();
-    virtual void s114();
-    virtual void s115();
-    virtual void s116();
-    virtual void s117();
-    virtual void s118();
-    virtual void s119();
-    virtual void s120();
-    virtual void s121();
-    virtual void s122();
-    virtual void s123();
-    virtual void s124();
-    virtual void s125();
-    virtual void s126();
-    virtual void s127();
-    virtual void s128();
-    virtual void s129();
-    virtual void s130();
-    virtual void s131();
-    virtual void s132();
-    virtual void s133();
-    virtual void s134();
-    virtual void s135();
-    virtual void s136();
-    virtual void s137();
-    virtual void s138();
-    virtual void s139();
-    virtual void s140();
-    virtual void s141();
-    virtual void s142();
-    virtual void s143();
-    virtual void s144();
-    virtual void s145();
-    virtual void s146();
-    virtual void s147();
-    virtual void s148();
-    virtual int SetPending_254(TWorldPath* p, int target, float r, int mode);   // +0x254
-};
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 extern unsigned int g_620970;
 // The +0x34C order record (S46A650 layout) with its inline reset.
@@ -927,92 +514,10 @@ extern int g_66d654[];
 extern char g_66FA50;
 extern float g_6209e8;   // 3.0f (a literal divisor becomes a multiply)
 extern float g_6209ec;   // 5.0f (the literal compare schedules differently)
-class TUGFind_4701F0 {
-public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
-                              int target, float* len, int a9, int a10,
-                              TWorldPath* path, char a12);
-};
-class TUGList_4701F0 {
-public:
-    char pad_00[0x08];
-    int field_08;                 // +0x08
-    int count_0c;                 // +0x0C
-    Vector3 GetAt_4A6EE0(int i);
-};
 #endif
 
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
-struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
-class TUGMaster2 { public: char pad_00[0x6d]; char byte_6d; };
-class TUnitFC {
-public:
-    virtual void q00();
-    virtual void q01();
-    virtual void q02();
-    virtual void q03();
-    virtual void q04();
-    virtual void q05();
-    virtual void q06();
-    virtual void q07();
-    virtual void q08();
-    virtual void q09();
-    virtual void q10();
-    virtual void q11();
-    virtual void q12();
-    virtual void q13();
-    virtual void q14();
-    virtual void q15();
-    virtual void q16();
-    virtual void q17();
-    virtual void q18();
-    virtual void q19();
-    virtual void q20();
-    virtual void q21();
-    virtual void q22();
-    virtual void q23();
-    virtual void q24();
-    virtual void q25();
-    virtual void q26();
-    virtual void q27();
-    virtual void q28();
-    virtual void q29();
-    virtual void q30();
-    virtual void q31();
-    virtual void q32();
-    virtual void q33();
-    virtual void q34();
-    virtual void q35();
-    virtual void q36();
-    virtual void q37();
-    virtual void q38();
-    virtual void q39();
-    virtual void q40();
-    virtual void q41();
-    virtual void q42();
-    virtual void q43();
-    virtual void q44();
-    virtual void q45();
-    virtual void q46();
-    virtual void q47();
-    virtual void q48();
-    virtual void q49();
-    virtual void q50();
-    virtual void q51();
-    virtual void q52();
-    virtual void q53();
-    virtual void q54();
-    virtual void q55();
-    virtual void q56();
-    virtual void q57();
-    virtual void q58();
-    virtual void q59();
-    virtual void q60();
-    virtual void q61();
-    virtual void q62();
-    virtual char M_fc(int a);
-};
 extern float g_6209d8;
 extern int g_66d4c0[];
 
@@ -1195,7 +700,6 @@ public:
     T48A260Node* next_04;         // +0x04
     char pad_08[0x34 - 0x08];
 };
-
 
 #ifndef MATCHED_NATIVE
 // 0x488160 — base constructor of the vtable-0x6218FC group object: clear the

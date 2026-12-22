@@ -143,11 +143,6 @@ public:
     char pad_c8[0xd8 - 0xc8];
 };
 
-struct TObTile {                          // 28-byte map tile record
-    char pad_00[5];
-    unsigned char terrain_05;             // +0x05
-    char pad_06[0x1C - 6];
-};
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 
 struct TObUnit;
@@ -180,25 +175,11 @@ struct TObNode {                          // pooled obstruction node
     float fx1_38;                         // +0x38
     float fy1_3C;                         // +0x3C
 };
-struct TObCell {                          // 12 bytes
-    TObNode** items_0;
-    int count_4;
-    int cap_8;
-};
 
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #include "sim/C_vt627094.hpp"   // folded: TObFilterVt
 #undef OB_V4
-
-struct TObPoint {
-    float x, y;
-};
-struct TObHit {                           // 16 bytes
-    TObNode* node_0;
-    int id_4;
-    TObPoint pt_8;
-};
 
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -293,13 +274,6 @@ public:
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
 // duplicate body/marker is defined here. It is called from M_494570 below.
 
-// 2-D point passed by value to the segment helpers below.
-struct S49D460Pt {
-    float x, y;
-    S49D460Pt() {}
-    S49D460Pt(float ax, float ay) { x = ax; y = ay; }
-};
-
 // Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
 // projection. The same body exists as an inline copy (CcwInline) that VC6
 // expanded at the first two sites of Hit_49D7E0.
@@ -338,10 +312,6 @@ public:
                             int a9, int a10, int layer, int color, int id);
 };
 extern TObDrawList* g_7407b0;
-
-// 0x49F150 — append a screen line (16-byte record) and its colour to debug
-// line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
-struct TObLine { int x0, y0, x1, y1; };
 
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
@@ -492,7 +462,6 @@ static inline float NG496480(Node_496480* p) { return p->g_18; }
 #include "S497D80.hpp"
 
 extern void __cdecl sub_5F90B0v(void* p);      // operator delete / free
-
 
 // 0x492890 — cdecl segment/segment intersection: a and b are {x0,y0,x1,y1}
 // segments; on a crossing (both parameters within [-1e-7, 1+1e-7]) writes the
@@ -2628,7 +2597,6 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
 
     while (1) { if (iter >= maxIter) break; if (expansions > 1) break;
 
-
         Step_494970(0);
         if (!keepBounds && expansions == 0)
             Prep_494E40(p7, radius, p10, p11, p12);
@@ -2745,7 +2713,6 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         }
 
         while (1) { if (iter >= maxIter) break;
-
 
             iter++;
             node = head;

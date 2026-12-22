@@ -1176,13 +1176,3 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
     errorOut_3FC->code_188 = code;
 #endif
 }
-
-// 0x411940 — clear the rule at +0x44 (header + 16 parse nodes) and return
-// the end pointer (the nodes follow the 0x10-byte header).
-struct S411940Entry {
-    short tag;                   // +0
-    int field_04;                // +4
-    int field_08;                // +8
-    int field_0c;                // +0c
-    int field_10;                // +10
-};

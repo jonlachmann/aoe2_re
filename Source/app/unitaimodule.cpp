@@ -738,68 +738,6 @@ extern void __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 // pointer. (The native build omits these slot bodies like the ctor.)
 #include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
 
-class C_vt62A628_588330 : public C_cluster_411D20 {
-public:
-    C_vt62A628_588330(int a, int b);
-    virtual void vslot_00();
-    virtual void vslot_1();
-    virtual void vslot_2();
-    virtual void vslot_3();
-    virtual void vslot_4();
-    virtual void vslot_5();
-    virtual void vslot_6();
-    virtual void V_1C(S62ANote* n);      // slot +0x1C
-    virtual void vslot_8();
-    virtual void vslot_9();
-    virtual void vslot_10();
-    virtual void vslot_11();
-    virtual void vslot_12();
-    virtual void vslot_13();
-    virtual void vslot_14();
-    virtual int vslot_3C(int a, int b, int c, int d, int e, int* f);   // slot +0x3C
-    virtual void vslot_16();
-    virtual void vslot_17();
-    virtual void vslot_18();
-    virtual void vslot_19();
-    virtual void vslot_20();
-    virtual int vslot_54(int a);         // slot +0x54
-    virtual void vslot_22();
-    virtual void vslot_23();
-    virtual void vslot_24();
-    virtual void vslot_25();
-    virtual void vslot_26();
-    virtual void vslot_27();
-    virtual void vslot_28();
-    virtual void vslot_29();
-    virtual void vslot_30();
-    virtual void vslot_31();
-    virtual void vslot_32();
-    virtual void vslot_33();
-    virtual void vslot_34();
-    virtual void vslot_35();
-    virtual void vslot_36();
-    virtual void vslot_37();
-    virtual void vslot_38();
-    virtual void vslot_39();
-    virtual void vslot_40();
-    virtual void vslot_41();
-    virtual void vslot_42();
-    virtual void vslot_43();
-    virtual void vslot_44();
-    virtual void vslot_45();
-    virtual void vslot_46();
-    virtual void vslot_47();
-    virtual void vslot_48();
-    virtual void vslot_49();
-    virtual void vslot_50();
-    virtual void vslot_51();
-    virtual void vslot_52();
-    virtual void vslot_53();
-    virtual int M_588830(int a1);        // slot +0xD8 (body: C_vt62A628::M_588830)
-    virtual int M_588890();              // slot +0xDC (body: C_vt62A628::M_588890)
-    int Notify_588560(S62ANote* n, unsigned long t);   // slot 53
-};
-
 #endif
 
 // ---- from Source/app/C_cluster_416ED0.cpp
@@ -810,7 +748,6 @@ public:
 
 // 0x416ED0 — stdcall call with a constant zero argument.
 extern void __stdcall sub_419700(int a1);
-
 
 #ifndef MATCHED_NATIVE
 // 0x411D20 ctor. The stores before the 0x61D890 vptr store are member inits
