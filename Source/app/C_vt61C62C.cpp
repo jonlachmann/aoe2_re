@@ -14,14 +14,6 @@ extern int __cdecl rand_5FCA45();
 extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_cluster_403DC0.hpp"
-MATCH_FUNC(0x403DC0)
-RGE_Action_Bird* RGE_Action_Bird::D_403DC0(int flags)
-{
-    ((C_cluster_403DC0*)this)->M_540780();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x409AD0 — slot +0x54: notify the owner world's old target before switching
 // to the new one; a non-null new target stores its +4 id and gets the unit,

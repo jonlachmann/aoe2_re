@@ -11,7 +11,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 ## Split owner files
 | Class | Region | Vtable | Primary TU | Other TUs | Owned/Methods |
 |---|---|---|---|---|---|
-| `C_cluster_403DC0` | app | — | Source/app/C_vt61C62C.cpp | Source/sim/C_cluster_403DC0.cpp | 2/2 |
+| `C_cluster_403DC0` | app | — | Source/sim/rge_action_gather.cpp | Source/sim/C_cluster_403DC0.cpp | 2/2 |
 | `C_cluster_405790` | app | — | Source/app/rge_action_list.cpp | Source/sim/tu_545050.cpp | 2/2 |
 | `C_cluster_408200` | app | — | Source/app/rge_action_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_409A10` | app | — | Source/sim/tribe_action_kidnap.cpp | Source/app/C_vt61C62C.cpp | 3/3 |
@@ -31,16 +31,16 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_41A150` | app | — | Source/app/C_cluster_41A150.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
 | `C_cluster_41A410` | app | — | Source/app/C_vt61CE24.cpp | Source/game/C_vt61E328.cpp | 2/2 |
 | `C_vt61C524` | app | 0x61C524 | Source/app/C_vt61C524.cpp | Source/app/rge_action_attack.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
-| `C_vt61C62C` | app | 0x61C62C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_bird.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt61C62C` | app | 0x61C62C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_bird.cpp, Source/sim/rge_action_gather.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61C71C` | app | 0x61C71C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_enter.cpp, Source/sim/tribe_action_build.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
-| `C_vt61C800` | app | 0x61C800 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_explore.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt61C8E4` | app | 0x61C8E4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp | 24/24 |
-| `C_vt61C9D4` | app | 0x61C9D4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_guard.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt61CB58` | app | 0x61CB58 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_make.cpp, Source/sim/tribe_action_build.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt61C800` | app | 0x61C800 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_explore.cpp, Source/sim/rge_action_gather.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt61C8E4` | app | 0x61C8E4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/rge_action_gather.cpp | 24/24 |
+| `C_vt61C9D4` | app | 0x61C9D4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_guard.cpp, Source/sim/C_vt61C9D4.cpp, Source/sim/rge_action_gather.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt61CB58` | app | 0x61CB58 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_make.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_build.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61CC40` | app | 0x61CC40 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_missile.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt61CD2C` | app | 0x61CD2C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_move_to.cpp, Source/sim/tribe_action_build.cpp, Source/ui/C_pnl_btn.cpp | 25/25 |
 | `C_vt61CE24` | app | 0x61CE24 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_pnl_edit.cpp | 205/205 |
-| `C_vt61D1D8` | app | 0x61D1D8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_transport.cpp, Source/sim/C_vt61C8E4.cpp | 25/25 |
+| `C_vt61D1D8` | app | 0x61D1D8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_transport.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/rge_action_gather.cpp | 25/25 |
 | `C_vt61D2C0` | app | 0x61D2C0 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/app/rge_action_object.cpp, Source/sim/C_vt61C9D4.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt61D328` | app | 0x61D328 | Source/app/C_vt61D328.cpp | Source/app/C_vt61D604.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 20/20 |
 | `C_vt61D384` | app | 0x61D384 | Source/app/C_vt61D384.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 26/26 |
@@ -57,13 +57,13 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61DEB8` | app | 0x61DEB8 | Source/app/rge_active_animated_sprite.cpp | Source/app/C_vt61DE70.cpp, Source/app/rge_action_object.cpp | 17/17 |
 | `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
 | `C_vt623E5C` | app | 0x623E5C | Source/ui/C_vt623E5C.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 5/5 |
-| `C_vt6280B4` | app | 0x6280B4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp | 24/24 |
-| `C_vt628448` | app | 0x628448 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628448.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt628528` | app | 0x628528 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_discovery.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt628608` | app | 0x628608 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_deselect_when_tasked.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt6287CC` | app | 0x6287CC | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_heal.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt6288B8` | app | 0x6288B8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/tribe_action_hunt.cpp | 24/24 |
-| `C_vt628D40` | app | 0x628D40 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/tribe_action_off_map_trade.cpp | 24/24 |
+| `C_vt6280B4` | app | 0x6280B4 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/rge_action_gather.cpp | 24/24 |
+| `C_vt628448` | app | 0x628448 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt6280B4.cpp, Source/sim/C_vt628448.cpp, Source/sim/rge_action_gather.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt628528` | app | 0x628528 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_discovery.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt628608` | app | 0x628608 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_deselect_when_tasked.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt6287CC` | app | 0x6287CC | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_heal.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
+| `C_vt6288B8` | app | 0x6288B8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_hunt.cpp | 24/24 |
+| `C_vt628D40` | app | 0x628D40 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_off_map_trade.cpp | 24/24 |
 | `C_cluster_5D3A00` | engine-late | — | Source/engine-late/C_view.cpp | Source/engine-late/C_cluster_5D3A00.cpp | 2/2 |
 | `C_cluster_5E1A50` | engine-late | — | Source/engine-late/C_view.cpp | Source/engine-late/C_vt62D080.cpp | 2/2 |
 | `C_diam_map` | engine-late | 0x62C634 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62CEE8.cpp, Source/gfx/C_diam_map_rge.cpp, Source/sim/C_diam_map.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 70/70 |

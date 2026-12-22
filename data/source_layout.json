@@ -209,7 +209,9 @@
    "0x4053F0",
    "0x405440",
    "0x405510"
-  ]
+  ],
+  "path": "Source/sim/rge_action_gather.cpp",
+  "path_name": "inferred: core vt:0x61C8E4 RGE_Action_Gather"
  },
  "TU006": {
   "kind": "game",

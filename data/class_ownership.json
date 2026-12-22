@@ -35,13 +35,15 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_bird.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_bird.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -85,13 +87,15 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_explore.cpp": 4,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_explore.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -109,12 +113,14 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
-    "Source/sim/C_vt61C8E4.cpp": 7
+    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/sim/C_vt61C8E4.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 7
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp"
+    "Source/sim/C_vt61C8E4.cpp",
+    "Source/sim/rge_action_gather.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -131,15 +137,17 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 16,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_guard.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_guard.cpp",
     "Source/sim/C_vt61C9D4.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -174,14 +182,16 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_make.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_make.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -278,14 +288,16 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/rge_action_transport.cpp": 6,
-    "Source/sim/C_vt61C8E4.cpp": 1
+    "Source/sim/C_vt61C8E4.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_transport.cpp",
-    "Source/sim/C_vt61C8E4.cpp"
+    "Source/sim/C_vt61C8E4.cpp",
+    "Source/sim/rge_action_gather.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3734,12 +3746,14 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
-    "Source/sim/C_vt6280B4.cpp": 7
+    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/sim/C_vt6280B4.cpp": 7,
+    "Source/sim/rge_action_gather.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt6280B4.cpp"
+    "Source/sim/C_vt6280B4.cpp",
+    "Source/sim/rge_action_gather.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3828,15 +3842,17 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt6280B4.cpp": 1,
     "Source/sim/C_vt628448.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt6280B4.cpp",
     "Source/sim/C_vt628448.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
@@ -3854,12 +3870,14 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 4,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_discovery.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3878,12 +3896,14 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_deselect_when_tasked.cpp": 3,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_deselect_when_tasked.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3928,12 +3948,14 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 4,
+    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_heal.cpp": 4,
     "Source/ui/C_pnl_btn.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_heal.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],
@@ -3952,13 +3974,13 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
+    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 2,
     "Source/sim/tribe_action_hunt.cpp": 7
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_hunt.cpp"
    ],
    "staged_files": [],
@@ -4100,13 +4122,15 @@
    "primary_file": "Source/app/C_vt61C524.cpp",
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C8E4.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_off_map_trade.cpp": 6
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C8E4.cpp",
+    "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp"
    ],
    "staged_files": [],
@@ -6222,10 +6246,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C62C.cpp",
+   "primary_file": "Source/sim/rge_action_gather.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 1,
-    "Source/sim/C_cluster_403DC0.cpp": 1
+    "Source/sim/C_cluster_403DC0.cpp": 1,
+    "Source/sim/rge_action_gather.cpp": 1
    },
    "other_files": [
     "Source/sim/C_cluster_403DC0.cpp"
