@@ -691,47 +691,6 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
 #undef BF_PY
 #undef BF_COST
 
-// 0x4C26C0 — validate a radius-r box of tiles around (x,y): every tile must
-// have terrain byte == arg3, elevation byte >= arg4 (unsigned), and arg3 must
-// not be 0xFF. Returns 1 when the whole box passes, 0 on the first miss. The
-// radius arg5 is masked with 0xFF before the bounds are computed.
-//
-// Row pointer in the outer for (init `p = &tiles[y0][x0], yy = y0`, step
-// `yy++, p = &tiles[yy][x0]`) as in 0x4C2790, three separate early returns.
-MATCH_FUNC(0x4C26C0)
-char RGE_RANDOM_MAP_MODULE::CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
-{
-    MapTile4BF6B0* p;
-    int xi;
-    int yy;
-    int r = radius & 0xff;
-    int x0 = x - r;
-    int y0 = y - r;
-    int y1 = y + r;
-    int x1 = x + r;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    if (x1 >= width)
-        x1 = width - 1;
-    if (y1 >= height)
-        y1 = height - 1;
-    for (p = &tiles[y0][x0], yy = y0; yy <= y1; yy++, p = &tiles[yy][x0])
-    {
-        for (xi = x0; xi <= x1; xi++, p++)
-        {
-            if (terrain == 0xff)
-                return 0;
-            if (p->terrain != terrain)
-                return 0;
-            if (p->elevation < elevation)
-                return 0;
-        }
-    }
-    return 1;
-}
-
 // 0x4C2790 — RMS tile test at (x,y): with radius > 0 every tile within the
 // clamped square must have terrain `need` (never 0xFF) and elevation >=
 // minElev, else 0; then return the count of tiles in the clamped 5x5 whose
@@ -740,104 +699,6 @@ char RGE_RANDOM_MAP_MODULE::CheckBox_4C26C0(int x, int y, unsigned char terrain,
 // `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
 // as orig); the box bounds are shared function-scope locals.
 #include "ui/RmMap_4C2790.hpp"
-MATCH_FUNC(0x4C2790)
-unsigned char RmMap_4C2790::Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev)
-{
-    int count = 0;
-    RmTile_4C2790* p;
-    int i;
-    int j;
-    int x0;
-    int y0;
-    int x1;
-    int y1;
-    if (radius > 0) {
-        x0 = x - radius;
-        y0 = y - radius;
-        x1 = x + radius;
-        y1 = y + radius;
-        if (x0 < 0) x0 = 0;
-        if (y0 < 0) y0 = 0;
-        if (x1 >= w) x1 = w - 1;
-        if (y1 >= h) y1 = h - 1;
-        for (p = &rows[y0][x0], j = y0; j <= y1; j++, p = &rows[j][x0]) {
-            for (i = x0; i <= x1; i++, p++) {
-                if (need == 0xff || p->terrain_5 != need || p->elevation_6 < minElev)
-                    return 0;
-            }
-        }
-    }
-    x0 = x - 2;
-    y0 = y - 2;
-    x1 = x + 2;
-    y1 = y + 2;
-    if (x0 < 0) x0 = 0;
-    if (y0 < 0) y0 = 0;
-    if (x1 >= w) x1 = w - 1;
-    if (y1 >= h) y1 = h - 1;
-    for (p = &rows[y0][x0], j = y0; j <= y1; j++, p = &rows[j][x0]) {
-        for (i = x0; i <= x1; i++, p++) {
-            if (p->elevation_6 == terr)
-                count++;
-        }
-    }
-    return count;
-}
-
-// 0x4C2A00 — scale helper: float(250 - a1*15) over three __stdcall args.
-MATCH_FUNC(0x4C2A00)
-float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
-{
-    int v = a1 * 3;
-    v *= 5;
-    int r = 0xfa - v;
-    return (float)r;
-}
-
-// 0x4C2A20 — scan the whole grid for cells whose terrain and elevation bytes
-// equal the two arguments while the occupancy byte is zero, appending each
-// cell node to head; then propagate the head list through 4BF890.
-MATCH_FUNC(0x4C2A20)
-void RGE_RANDOM_MAP_MODULE::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
-{
-    for (int y = 0; y < height; y++)
-    {
-        for (int x = 0; x < width; x++)
-        {
-            if (tiles[y][x].terrain == terrain && tiles[y][x].elevation == elevation
-                && pool_2c[y][x] == 0)
-                Insert_4BF7D0(head, &rows[y][x]);
-        }
-    }
-    TestShuffle_4BF890(head);
-}
-
-// 0x4C2AD0 — unlink every node in the square around (x,y) with radius r:
-// clamp x0/y0 to 0, x1 to width-1, then walk y0..x1 rows and x0..x1 columns
-// (the original reuses x1 as the row bound) and call Unlink_4BF810.
-MATCH_FUNC(0x4C2AD0)
-void RGE_RANDOM_MAP_MODULE::UnlinkSquare_4C2AD0(int x, int y, int r)
-{
-    int x0 = x - r;
-    int y0 = y - r;
-    int x1 = x + r;
-    if (x0 < 0)
-        x0 = 0;
-    if (y0 < 0)
-        y0 = 0;
-    if (x1 >= width)
-        x1 = width - 1;
-    int yy = y0;
-    if (y0 > x1)
-        return;
-    for (; yy <= x1; yy++)
-    {
-        if (x0 > x1)
-            continue;
-        for (int xx = x0; xx <= x1; xx++)
-            Unlink_4BF810(&rows[yy][xx]);
-    }
-}
 
 extern int __cdecl rand_5FCA45();
 extern float g_61c584;   // 0.0f
@@ -1122,7 +983,6 @@ void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
     }
     Detach_4BF6E0(&node);
 }
-
 
 // 0x4C4DD0 — clump placement (mode 2): flood outward from (x,y) through the
 // node list. Each popped cell places one a1->index_00 object (the tile's

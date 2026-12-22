@@ -316,7 +316,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4C2B50": {
-  "file": "Source/ui/C_vt6236D0.cpp",
+  "file": "Source/ui/rge_rmm_elevation_generator.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "frame-slot ties; would need a different IL order",

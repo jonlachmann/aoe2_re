@@ -236,8 +236,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
 | `C_cluster_4BE550` | ui | — | Source/ui/tu_4BE0F0.cpp | Source/ui/tribe_screen_campaign_game.cpp | 2/2 |
 | `C_cluster_4BE650` | ui | — | Source/sim/C_vt62C1E0.cpp | Source/sim/C_cluster_456360.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
-| `C_cluster_4BF6B0` | ui | — | Source/ui/C_cluster_4BF6B0.cpp | Source/ui/C_vt6236D0.cpp | 6/6 |
-| `C_cluster_4C25F0` | ui | — | Source/ui/C_vt6236D0.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
+| `C_cluster_4BF6B0` | ui | — | Source/ui/C_cluster_4BF6B0.cpp | Source/ui/rge_rmm_elevation_generator.cpp | 6/6 |
+| `C_cluster_4C25F0` | ui | — | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_cluster_4CD260` | ui | — | Source/ui/rge_scenario_header.cpp | Source/sim/tribe_scenario_header.cpp | 2/2 |
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
@@ -276,11 +276,11 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6230B0` | ui | 0x6230B0 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/tu_4B9D20.cpp | 62/62 |
 | `C_vt6231A4` | ui | 0x6231A4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/tu_4B9D20.cpp | 62/62 |
 | `C_vt6234C8` | ui | 0x6234C8 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/tu_44B980.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_dialog_object_list.cpp | 94/94 |
-| `C_vt6236D0` | ui | 0x6236D0 | Source/ui/rge_rmm_cliff_generator.cpp | Source/ui/C_vt6236D0.cpp | 3/3 |
-| `C_vt62388C` | ui | 0x62388C | Source/ui/C_vt6236D0.cpp | Source/ui/rge_rmm_land_generator.cpp | 2/2 |
-| `C_vt623A5C` | ui | 0x623A5C | Source/ui/C_vt6236D0.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
+| `C_vt6236D0` | ui | 0x6236D0 | Source/ui/rge_rmm_cliff_generator.cpp | Source/ui/rge_rmm_elevation_generator.cpp | 3/3 |
+| `C_vt62388C` | ui | 0x62388C | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_land_generator.cpp | 2/2 |
+| `C_vt623A5C` | ui | 0x623A5C | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_vt623AE4` | ui | 0x623AE4 | Source/ui/rge_rmm_standard_module.cpp | Source/ui/rge_rmm_database_module.cpp | 9/9 |
-| `C_vt623B20` | ui | 0x623B20 | Source/ui/rge_rmm_terrain_generator.cpp | Source/ui/C_vt6236D0.cpp | 3/3 |
+| `C_vt623B20` | ui | 0x623B20 | Source/ui/rge_rmm_terrain_generator.cpp | Source/ui/rge_rmm_elevation_generator.cpp | 3/3 |
 | `C_vt623BA8` | ui | 0x623BA8 | Source/ui/C_vt6239A8.cpp | Source/ui/tribe_rmm_script_module.cpp | 14/14 |
 | `C_vt623C5C` | ui | 0x623C5C | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/tu_4CC540.cpp | 62/62 |
 | `C_vt624100` | ui | 0x624100 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tscreenpanel.cpp | 88/88 |

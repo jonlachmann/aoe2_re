@@ -8568,7 +8568,9 @@
    "0x4C2A20",
    "0x4C2AD0",
    "0x4C2B50"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_elevation_generator.cpp",
+  "path_name": "inferred: core vt:0x623804 RGE_RMM_Elevation_Generator"
  },
  "TU149": {
   "kind": "game",

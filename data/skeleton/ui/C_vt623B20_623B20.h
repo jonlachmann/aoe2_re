@@ -9,7 +9,7 @@
 
 class C_vt623B20 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4C25F0 [matched] — Source/ui/C_vt6236D0.cpp
+    virtual void slot_000();  // slot +0x000: sub_4C25F0 [matched] — Source/ui/rge_rmm_elevation_generator.cpp
     virtual void slot_001();  // slot +0x004: sub_4CAE60 [matched] — Source/ui/rge_rmm_terrain_generator.cpp
     void method_000();  // sub_4CB2A0 [matched]: same object, connected by this-edge call sites — Source/ui/rge_rmm_terrain_generator.cpp
 };

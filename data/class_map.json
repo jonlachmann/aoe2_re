@@ -30878,7 +30878,7 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C0330",
@@ -30980,13 +30980,13 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C2610",
     "name": "sub_4C2610",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    }
   ],
   "extra_methods": []
@@ -31005,7 +31005,7 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C3090",
@@ -31162,7 +31162,7 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C99D0",
@@ -31256,7 +31256,7 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4CAE60",
@@ -77278,7 +77278,7 @@
     "address": "0x4C2B50",
     "name": "sub_4C2B50",
     "state": "wip",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C4C00",
@@ -77342,7 +77342,7 @@
     "address": "0x4C25F0",
     "name": "sub_4C25F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
     "address": "0x4C99C0",
