@@ -3421,3 +3421,36 @@ force over which variable each loop uses or the order of independent increments.
   0x4E9C20's `int frame = 2;` at the top gives 26 (38) but the original materialises 2 in the loop preheader
   (not applied); initx.py's only hit: 0x4E9C20 `int sel = 0;` 38 -> 37. Sweeps with no further hits here: tails, loopx, swap2, unname, argloc, namesub2, scopehoist,
   compound, elseif, loopform, unmove, copysub, hoistdecl, swapcmp, declmove (E6/B6/C6/D6 tools) over all 31.
+
+- (agent F, rge_map / building object / xaudio / rmm / sim TUs) **A frame larger than ours while ours packs
+  locals into dead parameter homes: the parameters may be one by-value struct (parked 0x4CB0E0, 36 -> MATCH).**
+  The RMS placement test was declared with 13 int parameters; its three callers already called it through a
+  `Check_4CB0E0_alias(int x, int y, S4CB4A0Rec rec)` declaration (the 0x2C-byte record by value). Defined as
+  `(int x, int y, S4CB4A0Rec rec)` with the body reading `rec.data[k]`, VC6 no longer puts x1/y1/the row pointer
+  into the homes of the unused fields, and the frame grows from 0xC to the original's 0x18 with every slot right
+  (four sessions had tried locals, scopes and 127 subsets of separate radius-box locals). When a note says "the
+  original doesn't reuse the dead parameter homes", look at the callers: a `rep movsd` into the outgoing area or
+  an `_alias` declaration taking a struct means the parameters are that struct.
+- **`if (p) delete p;` for a non-virtual destructor plus free (0x47C270, 5 -> MATCH).** The original keeps the
+  pointer in a callee-saved register for both calls (`mov edi,[esi+X]; test edi,edi; je; mov ecx,edi; call
+  dtor; push edi; call free`); the explicit `p->Dtor_49B030(); free_5F90B0(p)` (cached or re-read, with or
+  without accessors, 81 combinations in wave 3) never gave that. Declaring `~T49AFB0();` on the TU-local class
+  and writing `delete` does: operator delete is the free at 0x5F90B0 (crt_ident alias `??3@YAXPAX@Z`), and
+  check_calls only counts dtors of classes without a marked body. After it the shade size went back to the plain
+  `m->width * m->height` (wave 6's `this->width * m->height` workaround was only needed for the old register
+  roles). Look for `Dtor_X(); free_5F90B0(p)` pairs in WIP bodies whose original keeps p in a register.
+- 0x47E0D0 (2: the reload order before the Smooth call): sched.sh shows the four reloads in one window at equal
+  priority (20) in IL order x0, y0, x1, this (symbol order); the original's x0, x1, this, y0 is exactly our
+  colour order (ralog rows x0, x1, this, y0), so the original's reloads look like split pieces created in colour
+  order rather than reloads of spilled whole ranges. SymPad 0..70 flat; whatif forcing of any of the four
+  ranges (even to its own priority) blows the function up (200-300).
+- **declmove found the colour lever of 0x47CDF0 but only as a store move (8 -> 5, not taken).** The old note said
+  "forcing `_x$` to 2..11 matches" (x must outrank np so np is split and borrows edi in the grow loop). Moving
+  `int nx = 0;` from the top down to the e-field block does exactly that (prio.sh: N of the entry block 7 -> 6,
+  of the e block 11 -> 12, both blocks reference x), but the original stores nx at the top. A declmove hit on a
+  zero init is a pointer to which block's N matters; look for a reference that moves N there without moving the
+  store (none found yet: combined/chained inits, a capExt local, named e-field temps).
+- Found nothing (14 near/parked WIPs): unnameg, argg, swap2, scopehoist, declmove, namesub2, copysub, unmove,
+  tails, loopx, accgreedy. xaudio is a VC5 TU: the c2 tools and prioscan do not apply there; and in it a
+  semantically neutral rewrite of 0x5F3740's tail (if/else instead of early return) broke the MATCH 0x5F6D60
+  further down the TU (TU state), so run the whole TU after every xaudio edit.
