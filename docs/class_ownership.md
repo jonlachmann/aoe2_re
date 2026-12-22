@@ -48,7 +48,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D4A0` | app | 0x61D4A0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/emotionalaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61D4E8` | app | 0x61D4E8 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D5A8` | app | 0x61D5A8 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D5A8.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 23/23 |
-| `C_vt61D608` | app | 0x61D608 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 15/15 |
+| `C_vt61D608` | app | 0x61D608 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4113A0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 15/15 |
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D704` | app | 0x61D704 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |

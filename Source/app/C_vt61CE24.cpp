@@ -63,11 +63,6 @@ extern void sub_4114F0();
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-
-
-
-
-
 #include "app/C_vt61D604.hpp"
 
 #include "app/C_vt61D6C8.hpp"
@@ -442,14 +437,6 @@ void S410840::M_410840()
 {
     *(void**)this = (void*)0x61D4E8;
     sub_4114F0();
-}
-MATCH_FUNC(0x411430)
-AIModule* AIModule::D_411430(int flags)
-{
-    (this)->Dtor_4114F0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
 }
 MATCH_FUNC(0x411980)
 StrategyAIModule* StrategyAIModule::Init_411980(int a4, int player)
@@ -3905,8 +3892,6 @@ void RGE_Action_Object::M_52A440(int v)
         sprite_list_18->Remove_41A820(v);
 }
 
-
-
 class S57SetBulk {
 public:
     void SetInt_573F50(int v);
@@ -4016,13 +4001,10 @@ public:
     virtual void V330(float x, float y, float z, TRIBE_Combat_Object* o, int a, int b);  // +0x330
 };
 
-
 class Td55cd10 {
 public:
     void Other_55cd10();
 };
-
-
 
 #include "sim/C_vt627094.hpp"
 MATCH_FUNC(0x52ADE0)
@@ -4031,7 +4013,6 @@ void RGE_Static_Object::Call_52ADE0(int v)
     if (sprite_10 != 0 && sprite_list_18 != 0)
         sprite_list_18->Set_1C((int)sprite_10, v);
 }
-
 
 // sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.

@@ -1310,7 +1310,9 @@
    "0x411400",
    "0x411420",
    "0x411430"
-  ]
+  ],
+  "path": "Source/app/tu_4113A0.cpp",
+  "path_name": "placeholder"
  },
  "TU029": {
   "kind": "game",
