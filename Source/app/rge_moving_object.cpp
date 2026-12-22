@@ -1212,6 +1212,10 @@ void RGE_Action_Object::Post_48D550()
 
 #ifndef MATCHED_NATIVE
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// 2026-12-22 wave 7 (4 -> 2): the terrain row as a named local (`float* row = ..; Mask(row)`) gives the
+// original's load order (master index first, then the owner chain). Left: row takes eax where the original
+// loads it into the index register edx (ralog: row has no edx preference; inline Row()/Mask helpers, int t
+// index, int* row, tbl local: 2..8).
 WIP_FUNC(0x48D580)
 int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
@@ -1220,7 +1224,8 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
     if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_object_manager_66db74->Mask_49C070(((float**)pl->tbl_60)[master_08->terrain_table_6E]);
+    float* row = ((float**)pl->tbl_60)[master_08->terrain_table_6E];
+    int c = g_object_manager_66db74->Mask_49C070(row);
     if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
         return 0;
     g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
@@ -1233,6 +1238,7 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (4 -> 2): `float* row` local as in 0x48D580; same eax/edx row register left.
 WIP_FUNC(0x48D680)
 int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
 {
@@ -1241,7 +1247,8 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
     if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_object_manager_66db74->Mask_49C070(((float**)pl->tbl_60)[master_08->terrain_table_6E]);
+    float* row = ((float**)pl->tbl_60)[master_08->terrain_table_6E];
+    int c = g_object_manager_66db74->Mask_49C070(row);
     if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
         return 0;
     g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
