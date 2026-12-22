@@ -6,7 +6,6 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
-
 extern int g_66d4b0;
 extern int g_66d4b4;
 extern int g_66d4b8;
@@ -248,19 +247,6 @@ float __cdecl sub_465860(S465770Unit* u)
     }
     return ty->f_34;
 }
-
-
-
-MATCH_FUNC(0x440740)
-void M_440740()
-{
-}
-
-MATCH_FUNC(0x440750)
-void M_440750()
-{
-}
-
 
 // 0x446C30 — remap n pixel bytes in place through a 256-byte table.
 MATCH_FUNC(0x446C30)
@@ -923,7 +909,6 @@ void* sub_4461F0(char* name, int id, int remap)
     return hpal;
 }
 
-
 class S44GetBulk {
 public:
     int Get_440730();
@@ -931,12 +916,6 @@ public:
     int GetDesignW_447500();
     int Get_44B9E0();
 };
-
-MATCH_FUNC(0x440730)
-int S44GetBulk::Get_440730()
-{
-    return *(int*)((char*)this + 0xf0);
-}
 
 #include "gfx/S45SetBulk.hpp"
 
@@ -951,19 +930,10 @@ public:
     char pad_00[0x1c];
     int Get_440720();
 };
-MATCH_FUNC(0x440720)
-int S440720::Get_440720()
-{
-    return *(int*)((char*)this + 0x1c);
-}
-
 
 // Scalar deleting destructor wrappers.
 
-
-
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-
 
 #ifndef MATCHED_NATIVE
 // 0x440760 — stdcall combat estimate between two unit-id lists (called from
@@ -1017,67 +987,6 @@ public:
     RGE_Game_World* world_41c;      // +0x41C
 };
 
-MATCH_FUNC(0x440760)
-void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, float* outB)
-{
-    int i;
-    int j;
-    if (idsA == 0 || nA <= 0 || idsB == 0 || nB <= 0) {
-        *outB = 3.4028235e38f;
-        *outA = 3.4028235e38f;
-        return;
-    }
-    float sumA = 0.0f;
-    float hpB = 0.0f;
-    for (i = 0; i < nB; i++) {
-        RGE_Game_World* wi = g_game_6645c4->world_41C;
-        T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsB[i]));
-        if (b == 0)
-            continue;
-        hpB += b->field_30;
-        for (j = 0; j < nA; j++) {
-            RGE_Game_World* wj = g_game_6645c4->world_41C;
-            T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsA[j]));
-            if (a == 0 || a->AI_52BDA0() == 0)
-                continue;
-            float t = b->Get_120(a);
-            if (t <= 1e-7f) {
-                if (a->AI_52BDA0()->Check_C0(b->field_04, 0) == 1)
-                    sumA += b->field_30 * 0.1f;
-            } else
-                sumA += t / a->Get_11C();
-        }
-    }
-    if (sumA < 1e-7f)
-        *outA = 3.4028235e38f;
-    else
-        *outA = hpB / sumA;
-    float sumB = 0.0f;
-    float hpA = 0.0f;
-    for (i = 0; i < nA; i++) {
-        RGE_Game_World* wi = g_game_6645c4->world_41C;
-        T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsA[i]));
-        if (b == 0)
-            continue;
-        hpA += b->field_30;
-        for (j = 0; j < nB; j++) {
-            RGE_Game_World* wj = g_game_6645c4->world_41C;
-            T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsB[j]));
-            if (a == 0 || a->AI_52BDA0() == 0)
-                continue;
-            float t = b->Get_120(a);
-            if (t <= 1e-7f) {
-                if (a->AI_52BDA0()->Check_C0(b->field_04, 0) == 1)
-                    sumB += b->field_30 * 0.1f;
-            } else
-                sumB += t / a->Get_11C();
-        }
-    }
-    if (sumB < 1e-7f)
-        *outB = 3.4028235e38f;
-    else
-        *outB = hpA / sumB;
-}
 #endif
 
 // 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
@@ -1087,35 +996,6 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
 // ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
 // declaration orders, while loop, operator new, delete[], swapped loop tests.
 #include "gfx/S440A20.hpp"
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// w3 sweep (all still c->edi, p->ebx; the store order follows the registers):
-// permute safe/--types/--loose, single-def `if (n < cap || (c = cap+32) <= n)
-// c = n;`, dead `p = 0`/`c = 0` initialisers, `p != 0` return, operator new.
-// W8 (ralog: c prio 31 w16 > p prio 23 w10): n reused as c, `c = n` init,
-// while loop, `return (int)p`: still c->edi. Recommend park.
-// prio scan 2026-12-17: c prio 31 -> 23 (tie behind p) matched; lever: no
-// read-modify of c (compare cap+32 itself, c = n written in both arms).
-MATCH_FUNC(0x440A20)
-int S440A20::Grow_440A20(int n)
-{
-    int c;
-    if (n >= cap_0c) {
-        if (cap_0c + 32 > n)
-            c = cap_0c + 32;
-        else
-            c = n;
-    } else
-        c = n;
-    void** p = new void*[c];
-    if (p == 0)
-        return 0;
-    for (int i = 0; i < cap_0c && i < c; i++)
-        p[i] = data_00[i];
-    delete data_00;
-    data_00 = p;
-    cap_0c = c;
-    return 1;
-}
 
 extern void __cdecl Hook_4378C0(void* a1, int a2, void* a3);
 void __cdecl Hook_4378C0_2Arg(void* a1, int a2)

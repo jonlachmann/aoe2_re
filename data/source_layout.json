@@ -3449,7 +3449,9 @@
    "0x440750",
    "0x440760",
    "0x440A20"
-  ]
+  ],
+  "path": "Source/gfx/tu_440720.cpp",
+  "path_name": "placeholder"
  },
  "TU061": {
   "kind": "game",
