@@ -234,97 +234,7 @@ public:
     void Link_4A1FF0(T446EA0Panel** list, short n);
     void SetCurrChild_4A1DD0(T446EA0Panel* child);
 };
-MATCH_FUNC(0x446EA0)
-C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dialog")
-{
-    T446EA0Panel* list[2];
-    TRect rect;
-    char text[0x200];
-    char line[0x1000];
-    *(int*)this = 0x61ead8;
-    title_800 = 0;
-    version_804 = 0;
-    pidLabel_808 = 0;
-    pidText_80c = 0;
-    label_810 = 0;
-    text_814 = 0;
-    label_818 = 0;
-    pid_81c = 0;
-    copyright_820 = 0;
-    credits_82c = 0;
-    ok_830 = 0;
-    circle_834 = 0;
-    logos_838 = 0;
-    back_824 = 0;
-    back_828 = 0;
-    if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x244, 0x1f6,
-                      ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
-        return;
-    Text_4A4830(this, &back_824, g_662be0, 10, 10, 0x230, 0x1ae, 4, 0, 0, 0);
-    back_824->SetBevel_10C(3, colors_328[0], colors_328[1], colors_328[2], colors_328[3],
-                           colors_328[4], colors_328[5]);
-    Text_4A4830(this, &back_828, g_662be0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
-    back_828->SetBackground_4BBAC0(1, 0);
-    Label_4A4570(this, &title_800, 0x2419, 0x14, 0x14, 0x21c, 0x32, 4, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x241a), g_game_6645c4->M_4218A0(g_64d4ac));
-    Text_4A4830(this, &version_804, line, 0x14, 0x46, 0x21c, 0x14, 0xb, 0, 0, 0);
-    Pic_4A5920(this, &logos_838, "2logos.slp", 0xcf14, 0x15f, 0xc, 0xd9, 0x57, 0, -1, 0, 2, 0);
-    GetString_4A2140(0x2424, text, 0x200);
-    if (text[0] == 0) {
-        Label_4A4570(this, &pidLabel_808, 0x241b, 0x14, 0x5f, 0x21c, 0x14, 10, 0, 0, 0);
-        if (pidLabel_808 && pidLabel_808->GetTextRect_4BD6A0(&rect)) {
-            circle_834 = new T446EA0Pic();
-            if (circle_834) {
-                circle_834->Setup_4B8040(area_20, this, rect.right - x_0c + 6, 0x61, 0xc, 0xc,
-                                         "circlep", 0xc4e0, 0, 1);
-                circle_834->M_4B81A0(2, 0);
-                sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
-                Text_4A4830(this, &pidText_80c, line,
-                            circle_834->GetX_47DA00() - x_0c + circle_834->GetWidth_5C07A0(),
-                            0x5f, 0x21c, 0x14, 10, 0, 0, 0);
-            }
-        }
-    } else {
-        strcpy(text, GetString_4A2180(0x241b));
-        strcat(text, GetString_4A2180(0x2424));
-        strcat(text, " ");
-        strcat(text, GetString_4A2180(0x241c));
-        Text_4A4830(this, &pidLabel_808, text, 0x14, 0x5f, 0x21c, 0x14, 10, 0, 0, 0);
-    }
-    Label_4A4570(this, &label_810, 0x241d, 0x14, 0x73, 0x21c, 0x14, 10, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x2423), g_64d4b4);
-    Text_4A4830(this, &text_814, line, 0x14, 0x87, 0x21c, 0x64, 10, 0, 0, 1);
-    Label_4A4570(this, &label_818, 0x241e, 0x14, 0xf0, 0x5f, 0x14, 10, 0, 0, 0);
-    if (label_818 && label_818->GetTextRect_4BD6A0(&rect)) {
-        char* pid = ((T446EA0Reg*)g_66451c)->M_4BE010(0, "PID");
-        if (!pid)
-            pid = "00000-000-0000000-00000";
-        sprintf(line, "%s", pid);
-        Text_4A4830(this, &pid_81c, line, rect.right - x_0c + 4, 0xf0, 0xc8, 0x14, 0xb, 0, 0, 0);
-    }
-    GetString_4A2140(0x241f, line, 0x1000);
-    Text_4A4830(this, &copyright_820, line, 0x14, 0x109, 0x21c, 0xdc, 10, 0, 0, 1);
-    Add_4A3D40(this, &credits_82c, 0x2420, 0, 0x5a, 0x1cc, 0xaa, 0x1e, 0, 0, 0);
-    Add_4A3D40(this, &ok_830, 0x2421, 0, 0x140, 0x1cc, 0xaa, 0x1e, 0, 0, 0);
-    T446EA0Panel* ok = ok_830;
-    ok->hotkey_2a8 = 0x1b;
-    ok->hotkeyShift_2ac = 0;
-    ok->hotkeyCtrl_2b0 = 0;
-    ok->hotkeyAlt_2b4 = 0;
-    list[0] = credits_82c;
-    list[1] = ok_830;
-    Link_4A1FF0(list, 2);
-    SetCurrChild_4A1DD0(credits_82c);
-}
 #endif
-MATCH_FUNC(0x447510)
-TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
-{
-    ((Td447530*)this)->Other_447530();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 #ifndef MATCHED_NATIVE
 // 0x447530 — TRIBE_Dialog_About destructor body: drop the fifteen child panels
 // (0x4A2120), then the screen base dtor 0x4B11A0.
@@ -342,25 +252,6 @@ public:
     virtual void vslot_00();
     ~C_vt61EAD8_447530();
 };
-MATCH_FUNC(0x447530)
-C_vt61EAD8_447530::~C_vt61EAD8_447530()
-{
-    Destroy_4A2120(&f_800[0]);
-    Destroy_4A2120(&f_800[1]);
-    Destroy_4A2120(&f_800[2]);
-    Destroy_4A2120(&f_800[3]);
-    Destroy_4A2120(&f_800[4]);
-    Destroy_4A2120(&f_800[5]);
-    Destroy_4A2120(&f_800[6]);
-    Destroy_4A2120(&f_800[7]);
-    Destroy_4A2120(&f_800[8]);
-    Destroy_4A2120(&f_800[11]);
-    Destroy_4A2120(&f_800[12]);
-    Destroy_4A2120(&f_800[13]);
-    Destroy_4A2120(&f_800[14]);
-    Destroy_4A2120(&f_800[9]);
-    Destroy_4A2120(&f_800[10]);
-}
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -368,36 +259,6 @@ C_vt61EAD8_447530::~C_vt61EAD8_447530()
 #include "ui/C_cluster_498F00.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
-// 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
-// open the credits screen; anything else goes to the panel_ez handler.
-MATCH_FUNC(0x447650)
-int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
-{
-    if (code == 1) {
-        if (who == ok_830) {
-            if (g_panel_system_66ea48.FindPanel_49F630("Game Screen")) {
-                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
-                    g_game_6645c4->Hook_41F730(0, 0);
-                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
-                SetActive_14(0);
-            }
-            g_panel_system_66ea48.DestroyPanel_49F960("About Dialog");
-            return 1;
-        }
-        if (who == credits_82c) {
-            g_game_6645c4->Hook_421E60();
-            if (g_game_6645c4->music_84)
-                ((C_cluster_498F00*)g_game_6645c4->music_84)->Pause_499510();
-            g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
-            g_game_6645c4->M_421F40();
-            new T447650Credits;
-            g_panel_system_66ea48.SetCurrentPanel_49F770("Credits Screen", 0);
-            g_panel_system_66ea48.DestroyPanel_49F960("About Dialog");
-            return 1;
-        }
-    }
-    return M_4A6360((T4A6360Panel*)who, code, a3, a4);
-}
 #endif
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
@@ -621,18 +482,6 @@ int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
 {
     (void)a; (void)b;
     return 0;
-}
-
-MATCH_FUNC(0x4474F0)
-int TRIBE_Screen_Options::GetDesignH_4474F0()
-{
-    return design_h_FC;
-}
-
-MATCH_FUNC(0x447500)
-int TRIBE_Screen_Options::GetDesignW_447500()
-{
-    return design_w_F8;
 }
 
 class T4A0C90Surface {

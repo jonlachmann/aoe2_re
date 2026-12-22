@@ -69,7 +69,7 @@ TU061  440A90-440F90  low     Source/gfx/tdebuglog.cpp  [inferred: core vt:0x61E
 TU062  440F90-443970  low     Source/gfx/tu_440F90.cpp  [placeholder]
 TU063  443970-445850  low     Source/gfx/diam_map.cpp  [stem]
 TU064  445850-446EA0  low     Source/gfx/free_gfx.cpp(13), Source/game/C_cluster_4464E0.cpp(3)  [current]
-TU065  446EA0-4477D0  low     Source/ui/C_TRIBE_Screen_Options.cpp(6)  [current]
+TU065  446EA0-4477D0  low     Source/ui/tribe_dialog_about.cpp  [inferred: core vt:0x61EAD8 TRIBE_Dialog_About]
 TU066  4477D0-447E00  medium  Source/gfx/tribe_dialog_address_list.cpp  [inferred: core vt:0x61ECBC TRIBE_Dialog_Address_List]
 TU067  447E00-449290  medium  Source/ui/tribe_dialog_config.cpp  [inferred: core vt:0x61EEA0 TRIBE_Dialog_Config]
 TU068  449290-44B400  medium  Source/gfx/tribe_dialog_diplomacy.cpp  [inferred: core vt:0x61F084 TRIBE_Dialog_Diplomacy]

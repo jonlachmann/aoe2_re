@@ -71,8 +71,8 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4474F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_447500 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_4474F0 [matched] — Source/ui/tribe_dialog_about.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_447500 [matched] — Source/ui/tribe_dialog_about.cpp
     virtual void slot_063();  // slot +0x0FC: panel_ez::draw_background [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_064();  // slot +0x100: sub_4A3410 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_065();  // slot +0x104: sub_4A3D40 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp

@@ -3721,7 +3721,9 @@
    "0x447510",
    "0x447530",
    "0x447650"
-  ]
+  ],
+  "path": "Source/ui/tribe_dialog_about.cpp",
+  "path_name": "inferred: core vt:0x61EAD8 TRIBE_Dialog_About"
  },
  "TU066": {
   "kind": "game",

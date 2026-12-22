@@ -8799,7 +8799,7 @@
     "address": "0x447510",
     "name": "sub_447510",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A0460",
@@ -9093,7 +9093,7 @@
     "address": "0x447650",
     "name": "sub_447650",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -9165,13 +9165,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -9714,13 +9714,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -10271,13 +10271,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -10820,13 +10820,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -11377,13 +11377,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -11934,13 +11934,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -12503,13 +12503,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -13052,13 +13052,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -13609,13 +13609,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -14166,13 +14166,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -14723,13 +14723,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -15272,13 +15272,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -15830,13 +15830,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -16790,13 +16790,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -23441,13 +23441,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -24939,13 +24939,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -28868,13 +28868,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -30632,13 +30632,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -32228,13 +32228,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -32780,13 +32780,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -33325,13 +33325,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -33870,13 +33870,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -34407,13 +34407,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -35421,13 +35421,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -35966,13 +35966,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -36503,13 +36503,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -37040,13 +37040,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -37577,13 +37577,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -38114,13 +38114,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -38673,13 +38673,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -39210,13 +39210,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -39747,13 +39747,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -40320,13 +40320,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -40893,13 +40893,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -41430,13 +41430,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -41975,13 +41975,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -42521,13 +42521,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -43080,13 +43080,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -43626,13 +43626,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -44178,13 +44178,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -44715,13 +44715,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -45252,13 +45252,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -45790,13 +45790,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
@@ -61323,13 +61323,13 @@
     "address": "0x4474F0",
     "name": "sub_4474F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x447500",
     "name": "sub_447500",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_about.cpp"
    },
    {
     "address": "0x4A2F90",
