@@ -185,12 +185,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 // 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
 // 32 terrain names, the tile terrain and elevation bytes, then gaia's class
 // 15 objects (count, y/x pairs) from its two object lists.
-// Only diff: after the last tile fwrite the original keeps players_4c in ecx
-// (ours edx; rotation) for the class-15 count loops. permute.py: no gain.
-// W8-5 ralog: the loop-1 cursor o and the players_4c temp tie at prio 36, o
-// colours first (tie 270 vs 252) and takes ecx. No change from: count = 0
-// first, no pl local, a list local, a separate cursor for loop 1.
-// Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
+// Matched in wave 9 (see the note at the body).
 
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
@@ -445,10 +440,10 @@ done:
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-17 prio hits: competitor o (loop-1 cursor, 36 t270) vs pl (36 t253); 8 tries (re-assign pl / players_4c
-// re-read: CSE temp, same tie; o++ in the test: both 38; index loops: code moves). Moving count = 0 after
-// the o init flips it (pl 50) but the store breaks the CSE (13). Log: build/study/prio_hits_log.txt.
-WIP_FUNC(0x5CF1F0)
+// 2026-12-22 wave 9 (parked 8 -> MATCH): the two class-15 count loops as plain `for (i = 0; i < n; i++)
+// if (o[i]->..)` with the list count read once into a local n; the hand-written countdown (`for (i =
+// count; i > 0; i--, o++)`) was C2's own output and gave pl/o the wrong colour order.
+MATCH_FUNC(0x5CF1F0)
 void TRIBE_World::SaveExplore_5CF1F0(char* name)
 {
     int ver;
@@ -506,12 +501,14 @@ void TRIBE_World::SaveExplore_5CF1F0(char* name)
     T5C9E10Player** pl = (T5C9E10Player**)players_4c;
     count = 0;
     T5C9E10Obj** o = pl[0]->list_78->items_04;
-    for (i = pl[0]->list_78->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15)
+    int n = pl[0]->list_78->count_08;
+    for (i = 0; i < n; i++)
+        if (o[i]->type_08->cls_16 == 15)
             count++;
     o = pl[0]->list_7c->items_04;
-    for (i = pl[0]->list_7c->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15)
+    n = pl[0]->list_7c->count_08;
+    for (i = 0; i < n; i++)
+        if (o[i]->type_08->cls_16 == 15)
             count++;
     fwrite_5FFC19(&count, 4, 1, f);
     o = ((T5C9E10Player**)players_4c)[0]->list_78->items_04;
