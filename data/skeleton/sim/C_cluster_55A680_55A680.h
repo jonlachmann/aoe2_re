@@ -7,5 +7,5 @@
 class C_cluster_55A680 {
 public:
     void method_000();  // sub_55A680 [matched] — Source/sim/C_cluster_55FA40.cpp
-    void method_001();  // sub_567B90 [matched] — Source/sim/C_cluster_55FA40.cpp
+    void method_001();  // sub_567B90 [matched] — Source/sim/tribeinformationaimodule.cpp
 };

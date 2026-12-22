@@ -4439,20 +4439,18 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/aimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
     "Source/engine-late/rge_game_world.cpp": 2,
-    "Source/sim/C_cluster_55FA40.cpp": 2,
+    "Source/sim/tribeinformationaimodule.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
     "Source/engine-late/rge_game_world.cpp",
-    "Source/sim/C_cluster_55FA40.cpp",
+    "Source/sim/tribeinformationaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -6546,10 +6544,10 @@
    "primary_file": "Source/app/informationaimodule.cpp",
    "owner_files": {
     "Source/app/informationaimodule.cpp": 1,
-    "Source/sim/C_cluster_55FA40.cpp": 1
+    "Source/sim/tribeinformationaimodule.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_cluster_55FA40.cpp"
+    "Source/sim/tribeinformationaimodule.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10481,11 +10479,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_cluster_55FA40.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 2
+    "Source/sim/C_cluster_55FA40.cpp": 1,
+    "Source/sim/tribeinformationaimodule.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/sim/tribeinformationaimodule.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_55F970",
@@ -10496,9 +10497,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_55FA40.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 3
+    "Source/sim/tribeinformationaimodule.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -10513,9 +10514,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_55FA40.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 1,
+    "Source/sim/tribeinformationaimodule.cpp": 1,
     "Source/sim/tu_5680B0.cpp": 1
    },
    "other_files": [
@@ -10533,16 +10534,13 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_55FA40.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 4,
-    "Source/sim/C_cluster_55FF90.cpp": 1
+    "Source/sim/tribeinformationaimodule.cpp": 5
    },
-   "other_files": [
-    "Source/sim/C_cluster_55FF90.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_560BE0",
@@ -10553,16 +10551,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_560BE0.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 1,
-    "Source/sim/C_cluster_560BE0.cpp": 1
+    "Source/sim/tribeinformationaimodule.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_55FA40.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_565470",
@@ -10573,9 +10568,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_55FA40.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 2
+    "Source/sim/tribeinformationaimodule.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -10590,16 +10585,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_55FA40.cpp",
+   "primary_file": "Source/sim/tribeinformationaimodule.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 1,
-    "Source/sim/C_cluster_566E60.cpp": 1
+    "Source/sim/tribeinformationaimodule.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_566E60.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_5754B0",

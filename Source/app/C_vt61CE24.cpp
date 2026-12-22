@@ -467,14 +467,3 @@ int RGE_Action_Object::Get_52C6A0()
         return (int)result;
     return *(int*)((char*)result + 4);
 }
-
-// 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
-// vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
-MATCH_FUNC(0x55B500)
-TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
-{
-    ((Td55cd10*)this)->Other_55cd10();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}

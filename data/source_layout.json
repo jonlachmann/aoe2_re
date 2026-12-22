@@ -13224,6 +13224,12 @@
    "0x567EB0",
    "0x567FC0",
    "0x568000"
+  ],
+  "path": "Source/sim/tribeinformationaimodule.cpp",
+  "path_name": "inferred: core vt:0x62983C TribeInformationAIModule",
+  "path_left": [
+   "0x567FC0",
+   "0x568000"
   ]
  },
  "TU230b": {

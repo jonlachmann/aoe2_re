@@ -451,7 +451,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x560E10": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "switch compare tree roots at 0xE8 vs original 0x15; several sessions",
@@ -460,7 +460,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x562F20": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "cross-jump: original merges 0x6D/0x2D exits into 0x9F's copy; no comparison logged at the 4-pred join",
@@ -469,7 +469,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x565E30": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "frame layout: ours reuses dead param homes; padding scan flat",
@@ -478,7 +478,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x55CD10": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "scheduler register choice; 3 sessions",
@@ -487,7 +487,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x566500": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
+  "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "i*24 temp outranks counter i for ebx; 2 sessions",
