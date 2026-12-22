@@ -680,6 +680,9 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
             # a dropped item keeps its #if/#else/#endif lines so the nesting stays balanced
             items = [it if it[0] != 'decl' or i in take else ('conds', it[1], it[2]) for i, it in enumerate(items)]
         out = ['', '// ---- from %s' % os.path.relpath(s.path, ROOT)]
+        movedids = set()
+        for _, a, b in mv:
+            movedids.update(IDENT.findall(' '.join(s.code[a:b + 1])))
         macros = []
         pintr = set()
         for kind, idx, key in items:
@@ -726,6 +729,12 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                 if not consumed and has_external_storage(s, idx):
                     warn.append('%s:%d: external definition stays in the source: %s'
                                 % (os.path.relpath(s.path, ROOT), idx[0] + 1, s.lines[idx[0]].strip()[:80]))
+                    # a one-line variable definition the moved code uses: declare it extern here
+                    raw = ' '.join(s.lines[k].split('//')[0].strip() for k in idx if not s.lines[k].lstrip().startswith('//'))
+                    mv_ = re.match(r'^(extern\s+"C"\s+)?([^=(;{]*?\b(\w+)(\s*\[[^\]]*\])?)\s*=[^;]*;$', raw)
+                    if mv_ and mv_.group(3) in (needed if needed is not None else movedids):
+                        out.append('extern %s%s;   // defined in %s' % ('"C" ' if mv_.group(1) else '', mv_.group(2).strip(),
+                                                                        os.path.relpath(s.path, ROOT)))
                     out.extend(s.lines[k] for k in idx if COND_OPEN.match(s.code[k]) or COND_ELSE.match(s.code[k])
                                or COND_END.match(s.code[k]))
                     continue
@@ -758,12 +767,33 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
     # a free function that address order now places after a function calling it (the source
     # had it earlier) gets a prototype with the declarations
     early = []
+    inpre = {}                                 # insert position in pre -> prototype lines
+    depth, inb, pdep = 0, False, []
+    for l in pre:
+        pdep.append(depth)
+        c, inb = code_of(l, inb)
+        if not c.lstrip().startswith('#'):
+            depth += c.count('{') - c.count('}')
     for i, (va, t) in enumerate(moved):
         if va not in heads_moved:
             continue
         (nm, proto), key = heads_moved[va]
-        if any(re.search(r'\b%s\b' % re.escape(nm), t2) for _, t2 in moved[:i]):
+        rx = re.compile(r'\b%s\b' % re.escape(nm))
+        use = next((k for k, l in enumerate(pre) if rx.search(l)), None)
+        if use is not None:
+            j = use
+            while j > 0 and (pdep[j] > 0 or (pre[j - 1].strip() and not pre[j - 1].rstrip().endswith((';', '}'))
+                                             and not pre[j - 1].lstrip().startswith('#'))):
+                j -= 1
+            inpre.setdefault(j, []).extend(wrap([proto + '   // defined below'], key))
+        elif any(rx.search(t2) for _, t2 in moved[:i]):
             early += wrap([proto], key)
+    if inpre:
+        npre = []
+        for k, l in enumerate(pre):
+            npre.extend(inpre.get(k, []))
+            npre.append(l)
+        pre = npre
     if early:
         pre += ['', '// ---- functions defined below that earlier ones call'] + early
     text = []
