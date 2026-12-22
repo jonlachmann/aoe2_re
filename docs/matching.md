@@ -3356,3 +3356,16 @@ force over which variable each loop uses or the order of independent increments.
   big WIPs beyond the hits above; jump-table shapes all equal (B6 jtcmp). Helpers: D7/t/fx.py (variant runner
   that edits only inside one function's region), accapply.py (re-applies an accgreedy FINAL state, the tool
   only writes it with $OUT set).
+- (agent E, later the same wave) **A constant assignment the binary stores after a loop's zero-trip guard
+  (0x4E03B0, 19 -> 17).** The original stores `i = 1` before the `Get9B3() >= 1` test and `k = 1` only after it
+  (k is dead after the loop); `k = 1; for (i = 1; i <= n(); i++)` puts both before the guard. Written as the
+  guard plus a do-while (`i = 1; if (i <= n()) { k = 1; do { .. i++; } while (i <= n()); }`, the same calls
+  in the same order) the loop head matches. The old note had tried the comma init, a declaration initializer
+  and a while form.
+- **Tool pitfall: loopx.py rewrites a brace-less `for (..) if (c) { a; return 1; }` wrongly.** Its statement-end
+  scan stops at the first `;`, so the new loop's closing brace lands after `a;` and `return 1;` moves out of the
+  loop: still compiles, scores far better (0x50A8A0 235 -> 204, all of the round's "hits" on such loops), and
+  is a logic change. Hand-written correctly the same loop gave 235/236. Diff every loopx (and loopxg) hit
+  before believing it; the one kept here (the field_918 scan, 293 -> 239) was written by hand.
+- 0x50A8A0 239 -> 235: C5 unname removed the permuter's `TSedObj** fp1 = &SEDPL->sel_1a4` slot pointer (both
+  reads through `SEDPL->sel_1a4`); SymPad unchanged. Re-run unname after every accepted edit in big bodies.
