@@ -411,11 +411,14 @@ static inline RGE_Game_Info* PP_4E9C20() { return g_game_6645c4->playerProfile_1
 // wave 7 2026-12-22 (38 -> 37): `int sel = 0;` (initx first-reference sweep). `int frame = 2;` at the top of
 // the function gives 26 (entry ebx save like the original) but the original sets 2 in the loop preheader:
 // not applied. Left: camp/count roles (camp ebx and count ebp in the original).
-WIP_FUNC(0x4E9C20)
+// wave 9 2026-12-22: MATCH: `sel` uninitialised (the original stores no 0 there; wave 7's `int sel = 0`
+// had registered the #0 constant), and the button loop's `frame = 2` inside an explicit `i < count` guard
+// (the original sets ebx = 2 in the preheader after the guard, so frame no longer overlaps camp's piece).
+MATCH_FUNC(0x4E9C20)
 void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
 {
     char** names;
-    int sel = 0;
+    int sel;
     int i;
     RGE_Game_Info* list = PP_4E9C20();
     int camp = g_game_6645c4->Get_5B4560();
@@ -430,21 +433,32 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
     int pal = g_game_6645c4->Sound_41F6E0(0);
     int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
     PP_4E9C20()->GetScenario_464F50();
-    int frame = 2;
-    for (i = 0; i < count; i++, frame += 4)
-    {
-        panel_button_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
-                                              font[2], shape);
-        if (camp == 8)
-        {
-            if (PP_4E9C20()->IsScenarioDone_465040(i))
+    i = 0;
+    if (i < count) {
+        int frame = 2;
+        for (; i < count; i++, frame += 4) {
+            panel_button_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
+                                                  font[2], shape);
+            if (camp == 8)
             {
-                panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-                ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame);
-                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
-                ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
-                SetHelp_4A6520(panel_button_828[i], 0, 0x23);
+                if (PP_4E9C20()->IsScenarioDone_465040(i))
+                {
+                    panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
+                    SetHelp_4A6520(panel_button_828[i], 0, 0x23);
+                }
+                else
+                {
+                    panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
+                    ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
+                    SetHelp_4A6520(panel_button_828[i], 0, 0x23);
+                }
             }
             else
             {
@@ -455,19 +469,10 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
                 SetHelp_4A6520(panel_button_828[i], 0, 0x23);
             }
+            ((S4A1E50*)panel_button_828[i])->M_4A1E50(1, 1);
+            if (camp == 3)
+                ((TRIBE_Panel_Button*)panel_button_828[i])->SetInt_5AED50(7);
         }
-        else
-        {
-            panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-            ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
-            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
-            ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67A0();
-            SetHelp_4A6520(panel_button_828[i], 0, 0x23);
-        }
-        ((S4A1E50*)panel_button_828[i])->M_4A1E50(1, 1);
-        if (camp == 3)
-            ((TRIBE_Panel_Button*)panel_button_828[i])->SetInt_5AED50(7);
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
