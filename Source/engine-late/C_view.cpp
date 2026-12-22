@@ -1,4 +1,6 @@
 #include "C_view.hpp"
+#include "globals.hpp"
+#include "ui/C_mouseptr.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_pnl_edit.hpp"
 #include "ui/T51E7F0Entry.hpp"
@@ -8,7 +10,6 @@
 
 #include "crt/win32_imports.hpp"
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
-extern struct ViewMousePtr* g_mouse_pointer_66db7c;
 
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
 // vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
@@ -1760,7 +1761,6 @@ extern int g_74079c;
 
 extern int g_77222c;
 extern int g_772228;
-extern ViewMousePtr* g_mouse_pointer_66db7c;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5D46C0 — view::draw: redraw the map view. With nothing cached (+0x108 == 0)
@@ -1874,7 +1874,7 @@ void RGE_View::Draw_5D46C0()
                 if (((ViewDrawSys*)this->render_area_20->DrawSystem_0)->f3c != 1 && this->render_area_20->InVideoMem_E8 != 0) {
                     this->Sub_5D42B0(&dst, &src, dx, dy);
                     if (g_mouse_pointer_66db7c != 0)
-                        g_mouse_pointer_66db7c->Sub_48B5B0();
+                        g_mouse_pointer_66db7c->Poll_48B5B0();
                     if (this->f2ec != 0)
                         this->Sub_5D45E0(0);
                 } else {
@@ -1994,7 +1994,7 @@ void RGE_View::Draw_5D46C0()
     }
 
     if (g_mouse_pointer_66db7c != 0)
-        g_mouse_pointer_66db7c->Sub_48B5B0();
+        g_mouse_pointer_66db7c->Poll_48B5B0();
     if (this->f2ec != 0)
         this->Sub_5D45E0(0);
     switch (g_game_6645c4->field_1DC) {

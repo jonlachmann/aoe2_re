@@ -19,7 +19,6 @@
 #include "ui/C_TRIBE_Screen_Options.hpp"
 
 
-#include "ui/S48B3C0.hpp"
 
 #include "gfx/TDrawArea.hpp"
 
@@ -91,10 +90,6 @@ public:
     void Other_4A1CD0();
 };
 
-class T48B3C0 {
-public:
-    void Other_48B3C0(int);
-};
 
 #include "ui/C_pnl_inp_views.hpp"       // T4BD6A0Registry / TPnlInpParent49F620
 
@@ -174,8 +169,6 @@ void S4AF2E0::SetNotifyIds_4AF4B0(short a1, int a2, int a3)
 void T4A1CD0::Other_4A1CD0()
 { this->Other_4A1CD0(); }
 
-void T48B3C0::Other_48B3C0(int a1)
-{ this->Other_48B3C0(a1); }
 
 void* T4BD6A0Registry::GetDC_45FE50(const char* who)
 { return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(who); }

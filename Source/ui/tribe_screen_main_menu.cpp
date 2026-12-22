@@ -3728,7 +3728,7 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
 // wave 3 2026-12-21 (blk 97 -> 90): the registry/join-list strings copied into names[]/addrs[] are named
 // call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20). Structure pass 2: 0..19 flat at 109 / 90, 20+ worse after the TU gained globals.hpp: 16.
-enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15 };
+enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7 };   // structure pass 4: 8 (0-15, 20-28, 31-40 give the best 109) after the mouse-pointer views left the headers
 WIP_FUNC(0x4F1440)
 int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 {

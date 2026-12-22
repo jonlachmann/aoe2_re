@@ -2,13 +2,11 @@
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
-// Row selectors 0x48B3C0/0x48B420 (bodies below on this S48B3C0 view of
+// Row selectors 0x48B3C0/0x48B420 (bodies below, TMousePointer::SelectRow / SelectAltRow, once the S48B3C0 view of
 // the object).
-#include "ui/S48B3C0.hpp"   // T48B3C0Source / S48B3C0
 
 // 0x48B530 reset helper (body below on this TMousePointer view).
 
-extern int g_mouse_pointer_66db7c;
 
 // 0x433320 — game-clock tick on the 0x664520 world object.
 #include "game/C_global_66451C.hpp"
@@ -149,7 +147,7 @@ MATCH_FUNC(0x48A6F0)
 int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count)
 {
     char buf[260];
-    g_mouse_pointer_66db7c = (int)this;
+    g_mouse_pointer_66db7c = this;
     initialised_0 = enable;
     sys_4 = sys;
     if (enable == 0)
@@ -172,8 +170,8 @@ int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int i
         return 0;
     if (LoadCursors_48A8C0(name, id, 0) == 0)
         return 0;
-    ((S48B3C0*)this)->M_48B3C0(0);
-    ((S48B3C0*)this)->M_48B420(0);
+    SelectRow_48B3C0(0);
+    SelectAltRow_48B420(0);
     field_140 = 1;
     return 1;
 }
@@ -256,8 +254,8 @@ int TMousePointer::LoadCursors_48A8C0(char* name, int id, int keep)
     height_70 = 0x40;
     if (surf_8 == 0 && CreateSurfaces_48AB80() == 0)
         return 0;
-    ((S48B3C0*)this)->M_48B3C0(row_94);
-    ((S48B3C0*)this)->M_48B420(altRow_98);
+    SelectRow_48B3C0(row_94);
+    SelectAltRow_48B420(altRow_98);
     if (skipPrerender_68 == 0) {
         if (count_10 > count_14)
             return 0;
@@ -535,35 +533,35 @@ void TMousePointer::Erase_48B300()
 // rows; copy four row values and the two differences into the +0x74..+0xB0
 // display fields.
 MATCH_FUNC(0x48B3C0)
-void S48B3C0::M_48B3C0(int a1)
+void TMousePointer::SelectRow_48B3C0(int a1)
 {
     if (a1 < 0 || a1 >= count_10)
         return;
-    field_94 = a1;
-    int* row = (int*)((char*)source_64->rows_10 + (a1 << 5));
-    field_74 = row[4];
-    field_78 = row[5];
-    field_a4 = row[7];
-    field_a8 = row[6];
-    field_b0 = field_74 - row[6];
-    field_ac = field_78 - row[7];
+    row_94 = a1;
+    TShapeRow* row = &entry_64->rows_10[a1];
+    field_74 = row->width_10;
+    field_78 = row->height_14;
+    field_a4 = row->hotspot_y_1c;
+    field_a8 = row->hotspot_x_18;
+    field_b0 = field_74 - row->hotspot_x_18;
+    field_ac = field_78 - row->hotspot_y_1c;
 }
 
 // 0x48B420 — same row selection as 48B3C0 but writes the alternate +0x7C/+0x80
 // and +0xB4/+0xB8 value pair plus the two differences at +0xC0/+0xBC.
 MATCH_FUNC(0x48B420)
-void S48B3C0::M_48B420(int a1)
+void TMousePointer::SelectAltRow_48B420(int a1)
 {
     if (a1 < 0 || a1 >= count_10)
         return;
-    field_98 = a1;
-    int* row = (int*)((char*)source_64->rows_10 + (a1 << 5));
-    field_7c = row[4];
-    field_80 = row[5];
-    field_b4 = row[7];
-    field_b8 = row[6];
-    field_c0 = field_7c - row[6];
-    field_bc = field_80 - row[7];
+    altRow_98 = a1;
+    TShapeRow* row = &entry_64->rows_10[a1];
+    field_7c = row->width_10;
+    field_80 = row->height_14;
+    field_b4 = row->hotspot_y_1c;
+    field_b8 = row->hotspot_x_18;
+    field_c0 = field_7c - row->hotspot_x_18;
+    field_bc = field_80 - row->hotspot_y_1c;
 }
 
 // 0x48B490 — disable the pointer (unless +0x13C holds it): erase it and

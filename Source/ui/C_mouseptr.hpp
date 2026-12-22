@@ -1,7 +1,7 @@
 // TMousePointer — the mouse-pointer object (engine name from the scoped assert
 // string "mouseptr::LoadCursors", 0x65320C). Layout evidence from
 // LoadCursors 0x48A8C0 and the matched row selectors 0x48B3C0/0x48B420
-// (ui/C_mouseptr.cpp, S48B3C0 view of the same object).
+// (ui/mouseptr.cpp, folded from the S48B3C0 view in structure pass 4).
 #pragma once
 
 #include "Function.hpp"
@@ -108,12 +108,16 @@ public:
     void Disable_48B490();
     void Enable_48B4F0();
     void Center_48B540();
+    void SelectRow_48B3C0(int row);       // 0x48B3C0 cursor frame `row` into +0x74/+0x78, +0xA4..+0xB0
+    void SelectAltRow_48B420(int row);    // 0x48B420 same into +0x7C/+0x80, +0xB4..+0xC0
     void Poll_48B5B0();
     int MapError_48B8D0(long hr);
     int GetHotRect_48A860();
     int Both_48A870();
     void SetHotRect_48A890(int a, int b, int c, int d);
     void Reset_48B530();
+    void SetHotRectOn_48A840(int v);      // 0x48A840 +0x144 (linker-folded setter; matched as S48SetBulk)
+    void SetHotRectActive_48A850(int v);  // 0x48A850 +0x148 (likewise)
 };
 
 // 0x48A840/0x48A850/0x48E330 setter views (bodies in ui/C_mouseptr.cpp).

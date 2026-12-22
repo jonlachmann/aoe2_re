@@ -213,7 +213,6 @@ public:
 #include "gfx/C_cluster_45DAB0.hpp"
 #include "types/game/C_global_772278.h"
 #include "ui/C_cluster_4ACA10.hpp"   // folded: T5E5CF0ObjAC
-class T5E5CF0Obj7DB { public: void Poll_48B5B0(); };
 
 #include "app/C_vt61CE24.hpp"   // Vector3
 
@@ -303,7 +302,6 @@ extern int g_64d4b8;
 extern int g_664570;
 extern int g_7726b4;
 extern unsigned g_7726c0;
-extern T5E5CF0Obj7DB* g_mouse_pointer_66db7c;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
@@ -2140,10 +2138,6 @@ public:
 // 0x41F880 — search a fixed nine-entry integer slot set.
 
 // 0x41FAA0 — forward an int through the object at +0x1e8.
-class T48B3C0 {
-public:
-    int Other_48B3C0(int a1);
-};
 
 #undef F41ED90
 #undef U421320

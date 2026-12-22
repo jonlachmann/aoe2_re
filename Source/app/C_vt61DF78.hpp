@@ -390,7 +390,7 @@ public:
     int M_41F470();               // app/C_cluster_41F470.cpp
     void M_41F540();
     void M_41F920();              // app/C_cluster_48B300_member_1E8.cpp
-    int M_41FAA0(int a1);
+    void SetCursor_41FAA0(int row);   // 0x41FAA0 the mouse pointer's cursor frame (0x48B3C0)
     // Base methods the matched bodies call that are still lifted only.
     void M_41F7F0(TMousePt41F780* pt);
     bool OnUserMessage_4207F0(int a1, int a2, int a3, int a4);  // slot +0xE0

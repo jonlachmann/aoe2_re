@@ -172,7 +172,6 @@ public:
     virtual void s000(); virtual void s004(); virtual void s008(); virtual void s00c();
     virtual void V10(int player, int a1, int a2, float a3);  // +0x10
 };
-class S622368View { public: void Poll_48B5B0(); };
 // Fake vtable view for the object returned by the world's Get_5EA420.
 
 // Master-object (unit type) record reached through the +0x74 table.

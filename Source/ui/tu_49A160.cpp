@@ -51,7 +51,7 @@ public:
 // released through slot +0x08 (which removes them, so the index steps back);
 // every 91 elements redraw the mouse pointer (0x48B5B0).
 #include "ui/C_mouseptr.hpp"
-extern TMousePointer* g_mouse_pointer_66db7c;
+#include "globals.hpp"
 
 // ---- from Source/ui/C_cluster_49A240.cpp
 #include "C_cluster_49A240.hpp"

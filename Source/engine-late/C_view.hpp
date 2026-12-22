@@ -265,12 +265,6 @@ struct ViewSpanSet {
     int f4;
 };
 
-struct ViewMousePtr {
-    void Sub_48B5B0();
-    void SetHotRectOn_48A840(int a);
-    void SetHotRectActive_48A850(int a);
-    void SetHotRect_48A890(int x0, int y0, int x1, int y1);
-};
 
 
 struct ViewObjVt {

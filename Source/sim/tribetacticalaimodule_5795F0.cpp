@@ -806,8 +806,6 @@ extern char g_65ca24;              // save section marker
 #undef P59CE70
 
 #include "ui/C_scr_game.hpp"   // folded: T59D370Main
-class T59D370Mouse { public: void Poll_48B5B0(); };
-extern T59D370Mouse* g_mouse_pointer_66db7c;
 
 // 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy
 // 0x59D890 — load: the base player load 0x4AB2C0, the version-dependent

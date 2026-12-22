@@ -2915,7 +2915,7 @@ void TEasy_Panel::BusyOn_4A61E0()
 {
     *((unsigned char*)this + 0x470) = 1;
     g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
-    g_game_6645c4->M_41FAA0(6);
+    g_game_6645c4->SetCursor_41FAA0(6);
     *(int*)((char*)this + 0x488) = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
     ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(0);
 }
@@ -2933,7 +2933,7 @@ void TEasy_Panel::BusyOff_4A6240()
 {
     *((unsigned char*)this + 0x470) = 0;
     g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-    g_game_6645c4->M_41FAA0(0);
+    g_game_6645c4->SetCursor_41FAA0(0);
     ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(*(int*)((char*)this + 0x488));
 }
 #endif
@@ -2959,7 +2959,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
         ((RGE_Base_Game*)g_game_6645c4)->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-        ((RGE_Base_Game*)g_game_6645c4)->M_41FAA0(0);
+        ((RGE_Base_Game*)g_game_6645c4)->SetCursor_41FAA0(0);
         (*(T4A62901E8**)((char*)g_game_6645c4 + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {

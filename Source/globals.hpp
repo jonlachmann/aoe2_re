@@ -350,3 +350,5 @@ class TCommunications_Handler;
 extern TCommunications_Handler* g_comm_handler_664520;          // 0x664520 comm handler (game/C_global_66451C.hpp; 0x41DF9A stores app+0x1B0)
 class TSavedGameList;
 extern TSavedGameList* g_saved_game_list_66450c;             // 0x66450C saved-game list (game/C_cluster_438F10.hpp)
+class TMousePointer;
+extern TMousePointer* g_mouse_pointer_66db7c;                 // 0x66DB7C mouse pointer (ui/C_mouseptr.hpp)

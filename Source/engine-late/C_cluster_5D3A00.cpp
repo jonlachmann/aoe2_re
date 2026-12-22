@@ -1,6 +1,8 @@
 // C_cluster_5D3A00 — bodies moved out of free_engine-late.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"
+#include "ui/C_mouseptr.hpp"
 
 
 // 0x5D6B70 — view::view_function_terrain (C_cluster_5D3A00 view class; vtable
@@ -51,17 +53,10 @@ extern "C" void __cdecl sub_61B1E0(int a1, int a2, int a3, int a4, int a5, int a
 #include "engine-late/V5D_Obj.hpp"
 #include "engine-late/V5D_ObjNode.hpp"
 
-class V5D_Timer {
-public:
-    void Tick_48B5B0();
-    int Enabled_48A860();
-    void Set_48B420(int a);
-};
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/V5D_Pick.hpp"
 #include "engine-late/V5D_Hit.hpp"
 
-extern V5D_Timer* g_mouse_pointer_66db7c;
 #include "globals.hpp"
 #include "crt/win32_imports.hpp"
 extern int g_77220c;
@@ -135,7 +130,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         int c = col_start;
         int r = row_start;
         if ((i & 3) == 3 && g_mouse_pointer_66db7c)
-            g_mouse_pointer_66db7c->Tick_48B5B0();
+            g_mouse_pointer_66db7c->Poll_48B5B0();
         if ((i & 1) == 1 && this->f2ec)
             Flush_5D45E0(0);
         int j;
@@ -308,7 +303,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     while (this->f2ec)
         Flush_5D45E0(1);
     if (g_mouse_pointer_66db7c)
-        g_mouse_pointer_66db7c->Tick_48B5B0();
+        g_mouse_pointer_66db7c->Poll_48B5B0();
 
     this->left += dx;
     this->top += dy;
@@ -411,11 +406,11 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     }
 
     if (g_mouse_pointer_66db7c)
-        g_mouse_pointer_66db7c->Tick_48B5B0();
+        g_mouse_pointer_66db7c->Poll_48B5B0();
     int hit_id = 0;
     int pick_a = 0;
     int pick_b = 0;
-    if (g_game_6645c4->gameMode_1D8 == 4 && this->f78 && g_mouse_pointer_66db7c->Enabled_48A860()) {
+    if (g_game_6645c4->gameMode_1D8 == 4 && this->f78 && g_mouse_pointer_66db7c->GetHotRect_48A860()) {
         unsigned long t0 = timeGetTime();
         if (Mouse_5D95E0(pt, -dx, -dy)) {
             int tile_id = Tile_5D9680(pt[0], pt[1], &tx, &ty);
@@ -449,7 +444,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             if (!found)
                 found = Find_5DA140(this->f34c, pt[0], pt[1], 10, 0x28, &hit_id);
             this->player_10c->Pick_B0(found, hit_id, tile_id, tx, ty, &pick_a, &pick_b);
-            g_mouse_pointer_66db7c->Set_48B420(pick_a);
+            g_mouse_pointer_66db7c->SelectAltRow_48B420(pick_a);
             this->f350 = found;
             this->f360 = pick_b;
             if (found)

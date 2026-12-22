@@ -1,4 +1,5 @@
 #include "C_vt62B5A0.hpp"
+#include "ui/C_mouseptr.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
@@ -844,7 +845,6 @@ void TRIBE_Player::Save_59CE70(int fd)
 // current-player check and the end-of-turn view notification.
 class T59D370View { public: void AddPing_5C3260(TB5Obj* o, int a2); };
 #include "ui/C_scr_game.hpp"   // folded: T59D370Main
-class T59D370Mouse { public: void Poll_48B5B0(); };
 class T59D370ViewVt {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -852,7 +852,6 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void EndTurn_30(int a);
 };
-extern T59D370Mouse* g_mouse_pointer_66db7c;
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 MATCH_FUNC(0x59D370)
 void TRIBE_Player::Update_59D370()

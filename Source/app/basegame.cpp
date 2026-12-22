@@ -2128,10 +2128,6 @@ public:
 // 0x41F880 — search a fixed nine-entry integer slot set.
 
 // 0x41FAA0 — forward an int through the object at +0x1e8.
-class T48B3C0 {
-public:
-    int Other_48B3C0(int a1);
-};
 
 #undef F41ED90
 #undef U421320
@@ -2504,6 +2500,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
+enum { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -5624,9 +5621,9 @@ void RGE_Base_Game::SetCursor_41FA40(int a1)
 #endif
 #pragma function(strcpy)
 MATCH_FUNC(0x41FAA0)
-int RGE_Base_Game::M_41FAA0(int a1)
+void RGE_Base_Game::SetCursor_41FAA0(int a1)
 {
-    return ((T48B3C0*)mousePtr_1E8)->Other_48B3C0(a1);
+    mousePtr_1E8->SelectRow_48B3C0(a1);
 }
 #undef CFG41D6A0
 #undef CI41D6A0
