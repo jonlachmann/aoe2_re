@@ -1607,12 +1607,17 @@ float TRIBE_Panel_Timeline::Lerp_5AFDB0(int a, int b, int step, int total)
     return r;
 }
 
-WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
-// W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
+// Older notes: regalloc only (original keeps rb in ebp and y in a stack slot, cached in ebp per region);
+// W9-5: logic re-checked against the asm (OK).
+// wave 7 2026-12-22 (15 -> MATCH): the else arm's first Lerp argument as a local (`int ha`, both args
+// loaded before the pushes like the mode-1 arm) and its clamp without the `lim` local (y loaded before
+// bottom + top: 2); `int hi = 0;` makes hi's first reference precede y's, so `y + hi` in the mode-1 arm
+// takes y as the SIB base (C2 key order, docs/matching.md "SIB base/index order").
+MATCH_FUNC(0x5AFE40)
 void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
 {
     TPanel* b = this;
-    int hi;
+    int hi = 0;
     if (!enabled_1c0)
         return;
     if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
@@ -1686,18 +1691,18 @@ void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
                     b->render_area_20->VLine_461400(x, e + y, hi - e, edge);
                     y += hi;
                 } else {
-                    float h = Lerp_5AFDB0(ra->rec_20->field_8, RecF8_5AFE40(rb), w, k);
+                    int ha = ra->rec_20->field_8;
+                    float h = Lerp_5AFDB0(ha, RecF8_5AFE40(rb), w, k);
                     hi = (int)h;
                     acc += h - hi;
                     if (acc >= 1.0) {
                         acc -= 1.0f;
                         hi++;
                     }
-                    int lim = bottom_198 + top_190;
-                    if (y + hi > lim)
-                        hi = lim - y;
-                    if (p >= lastPlayer_1c8 - 1 && y + hi < lim)
-                        hi = lim - y;
+                    if (y + hi > bottom_198 + top_190)
+                        hi = bottom_198 + top_190 - y;
+                    if (p >= lastPlayer_1c8 - 1 && y + hi < bottom_198 + top_190)
+                        hi = bottom_198 + top_190 - y;
                     b->render_area_20->VLine_461400(start + k, y, hi, fill);
                     y += hi;
                 }
