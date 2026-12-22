@@ -3461,7 +3461,7 @@ void TRIBE_Player::Remove_5A1020(TB5Obj* o, int a2, int a3, int a4)
 // 0x5A10B0 — apply float change a2 to player command a1 on the world +0x68
 // manager entry (0x43D9A0).
 MATCH_FUNC(0x5A10B0)
-void TRIBE_Player::M_5A10B0(int a1, int a2)
+void TRIBE_Player::AddAttribute_5A10B0(int a1, int a2)
 {
     ((TB5World68*)world_8c->sim_68)->SendAddAttribute_43D9A0(player_id, a1, (float)a2);
 }
@@ -3473,7 +3473,7 @@ void TRIBE_Player::M_5A10E0(int a1)
 }
 
 MATCH_FUNC(0x5A10F0)
-void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
+void TRIBE_Player::Build_5A10F0(int a1, int a2, int a3, int a4, int a5)
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
@@ -3482,7 +3482,7 @@ void TRIBE_Player::M_5A10F0(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x5A1150)
-void TRIBE_Player::M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void TRIBE_Player::BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
@@ -3508,7 +3508,7 @@ void TRIBE_Player::M_5A1210(int a1, int a2)
 }
 
 MATCH_FUNC(0x5A1240)
-void TRIBE_Player::M_5A1240(int a1, int a2, int a3)
+void TRIBE_Player::Train_5A1240(int a1, int a2, int a3)
 {
     ((TB5World68*)world_8c->sim_68)->SendTrain_58D8D0(player_id, a2, a1, a3);
 }
@@ -3525,7 +3525,7 @@ void TRIBE_Player::M_5A1270(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5A1290)
-void TRIBE_Player::M_5A1290(int a1, int a2, int a3)
+void TRIBE_Player::Research_5A1290(int a1, int a2, int a3)
 {
     ((TB5World68*)world_8c->sim_68)->SendResearch_58D9D0(player_id, a2, a1, a3);
 }
@@ -3547,7 +3547,7 @@ void TRIBE_Player::M_5A12D0(int a1, int a2, int a3)
 // 0x5A12F0 — forward the object's short id to the +0x68 world manager entry
 // (0x58DFD0).
 MATCH_FUNC(0x5A12F0)
-void TRIBE_Player::M_5A12F0()
+void TRIBE_Player::BuySpies_5A12F0()
 {
     ((TB5World68*)world_8c->sim_68)->SendSpies_58DFD0((short)player_id);
 }
@@ -3563,7 +3563,7 @@ void TRIBE_Player::M_5A1310(int a1, int a2, int a3, int a4, int a5)
 
 // 0x5A1370 — short-id variant of the same world +0x68 command entry (0x58DE90).
 MATCH_FUNC(0x5A1370)
-void TRIBE_Player::M_5A1370(int a1, int a2)
+void TRIBE_Player::SetStance_5A1370(int a1, int a2)
 {
     ((TB5World68*)world_8c->sim_68)->SendStance_58DE90((short)player_id, (short)a1, (short)a2);
 }
@@ -4706,7 +4706,7 @@ void TRIBE_Player::AllClear_5A3C10(int id)
 
 // 0x5A3E00 — every selected object of type 0x50 gets world command 0x58EA20.
 MATCH_FUNC(0x5A3E00)
-void TRIBE_Player::M_5A3E00()
+void TRIBE_Player::BackToWork_5A3E00()
 {
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;
@@ -4756,7 +4756,7 @@ void TRIBE_Player::Unload_5A3E70(TB5Obj* o)
 // 0x5A3EE0 — every selected object of type id 0x6D gets world command
 // 0x58E9D0 with !+0x184.
 MATCH_FUNC(0x5A3EE0)
-void TRIBE_Player::M_5A3EE0()
+void TRIBE_Player::ToggleTownBell_5A3EE0()
 {
 #ifndef MATCHED_NATIVE
     TB5Obj** objs;

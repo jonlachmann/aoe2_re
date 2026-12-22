@@ -399,19 +399,19 @@ public:
     // Virtual slots TRIBE_Player adds (vtable 0x62B5A0 slots 83..100; docs/player_vtable.md). The slots it
     // overrides (0..82) are the base's; its bodies for them are the plain _ADDR methods below.
     virtual char Cmd_59F250(int a1, int a2, float a3, int a4);                       // +0x14C
-    virtual void M_5A10B0(int a1, int a2);                                           // +0x150
+    virtual void AddAttribute_5A10B0(int a1, int a2);                                           // +0x150
     virtual void M_5A10E0(int a1);                                                   // +0x154
-    virtual void M_5A10F0(int a1, int a2, int a3, int a4, int a5);                   // +0x158
-    virtual void M_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x15C
+    virtual void Build_5A10F0(int a1, int a2, int a3, int a4, int a5);                   // +0x158
+    virtual void BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x15C
     virtual void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x160
     virtual void M_5A1210(int a1, int a2);                                           // +0x164
-    virtual void M_5A1240(int a1, int a2, int a3);                                   // +0x168
+    virtual void Train_5A1240(int a1, int a2, int a3);                                   // +0x168
     virtual void Slot_16C(int a, int b, int c, int d);                               // +0x16C 5A12C0 M_5A12C0 (shared stub)
     virtual void M_5A1270(int a1, int a2, int a3, int a4);                           // +0x170
-    virtual void M_5A1290(int a1, int a2, int a3);                                   // +0x174
+    virtual void Research_5A1290(int a1, int a2, int a3);                                   // +0x174
     virtual void Slot_178(int a, int b, int c, int d);                               // +0x178 5A12C0 M_5A12C0 (shared stub)
     virtual void M_5A12D0(int a1, int a2, int a3);                                   // +0x17C
-    virtual void M_5A12F0();                                                         // +0x180
+    virtual void BuySpies_5A12F0();                                                         // +0x180
     virtual void Slot_184(int a1, int a2, int a3, int a4, int a5);                   // +0x184 5A1310 M_5A1310 (shared stub)
     virtual void Slot_188(int a1, int a2, int a3, int a4, int a5);                   // +0x188 5A1310 M_5A1310 (shared stub)
     virtual void M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6);           // +0x18C
@@ -501,7 +501,7 @@ public:
     char M_5A5310(TB5Obj* o);
     int M_5A5230(int id);
     int Has_5A4D40(unsigned char res, int sub40, int sub50);
-    void M_5A3E00();
+    void BackToWork_5A3E00();
     char Tribute_5A4E90(int to, int res, float amount, int a4, float rate);
     void AllClear_5A3C10(int id);
     void TownBell_5A38C0(int id);
@@ -514,7 +514,7 @@ public:
     char Buy_5A4C50(unsigned char res);
     int GetRecord_4AC3E0(short attr, float* out);
     void Unload_5A3E70(TB5Obj* o);
-    void M_5A3EE0();
+    void ToggleTownBell_5A3EE0();
     void M_5A5840(int a, TB5Obj* o);
     int M_5A4D90(int id, int* out, int a, int b);
     int Count_5A4E00(int id, unsigned char a);
@@ -563,7 +563,7 @@ public:
     int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
-    void M_5A1370(int a1, int a2);
+    void SetStance_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
     void Track_5A1CF0(int a1, int a2);
     void M_5A12C0(int a, int b, int c, int d);

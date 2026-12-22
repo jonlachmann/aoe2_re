@@ -2506,5 +2506,59 @@
 "name": "Send120_58E7D0",
 "new": "SendGatherPoint_58E7D0",
 "why": "view of TRIBE_Command: same slot/body (Send120_58E7D0)"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A10B0",
+"new": "AddAttribute_5A10B0",
+"why": "slot +0x150: SendAddAttribute_43D9A0(player, attribute, amount)"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A10F0",
+"new": "Build_5A10F0",
+"why": "slot +0x158: SendBuild_58DB40 for one builder"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A1150",
+"new": "BuildWall_5A1150",
+"why": "slot +0x15C: SendWall_58DD40 for one builder"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A1240",
+"new": "Train_5A1240",
+"why": "slot +0x168: SendTrain_58D8D0"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A1290",
+"new": "Research_5A1290",
+"why": "slot +0x174: SendResearch_58D9D0"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A12F0",
+"new": "BuySpies_5A12F0",
+"why": "slot +0x180: SendSpies_58DFD0"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A1370",
+"new": "SetStance_5A1370",
+"why": "SendStance_58DE90(player, other, stance)"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A3E00",
+"new": "BackToWork_5A3E00",
+"why": "SendBackToWork_58EA20 for the selected buildings (type 0x50)"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A3EE0",
+"new": "ToggleTownBell_5A3EE0",
+"why": "SendTownBell_58E9D0 for the selected town centres (id 0x6D), on / off by b_184"
 }
 ]
