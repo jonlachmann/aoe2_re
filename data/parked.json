@@ -343,7 +343,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43FAC0": {
-  "file": "Source/game/free_game.cpp",
+  "file": "Source/game/tu_43F8B0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "cmp held after both fstp by the float->int compare pseudo-mov; 3 sessions",

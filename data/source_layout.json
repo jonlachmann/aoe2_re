@@ -3382,7 +3382,9 @@
    "0x43FAB0",
    "0x43FAC0",
    "0x4400F0"
-  ]
+  ],
+  "path": "Source/game/tu_43F8B0.cpp",
+  "path_name": "placeholder"
  },
  "TU060": {
   "kind": "game",
