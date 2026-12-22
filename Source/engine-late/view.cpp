@@ -1992,6 +1992,9 @@ void RGE_View::Sub_5D45E0(int force)
 // re-read in the branches as in the original. Tail from the 460D40 call on matches.
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // guided search 2026-12-17: blk 129 -> 100 via `src` (L1768) declared at the top of the block at L1799
+// 2026-12-22 (wave 7, 100): the frame slots differ: the original has r2/src/dst/r1 at frame 0x10/0x20/0x30/0x40
+// (dst before r1), ours r2/src/r1/dst (slotlog refs r2 37, src 18, r1 15, dst 14). Extra dst reads
+// (`width_14 - dst.left` for `- dx`) fold away (identical bytes).
 WIP_FUNC(0x5D46C0)
 void RGE_View::Draw_5D46C0()
 {
@@ -3769,6 +3772,9 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 348 instructions differ (was 350; permute: paren remove c+r (same precedence), split reassigned j into j_s1, comm swap r+c addition; cleaned dead j_s1 init/restore and remaining paren). Left: register/scheduling differences.
 // WIP: 261 instructions differ (was 348; permute: split m loop, heights ternary with ny-before-nx order, out equality swap, and split case 2/10 kept for gain; restored neutral found ternary, terrain parens, i increment, r paren, and m_s1 init). Left: register/scheduling differences.
+// 2026-12-22 (wave 7): the four dead stores to [ebp-0x2c] (b + r, a + c, r - b, c - a) are eliminated in
+// every non-volatile form tried: one plain local, four named locals, an inline no-op helper taking the
+// four values (all 342); undoing the permuter's m_s1 split costs 84.
 WIP_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
