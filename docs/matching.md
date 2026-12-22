@@ -3673,3 +3673,26 @@ force over which variable each loop uses or the order of independent increments.
   and goto forms of 0x5BEC70's v == -1 test (39..48: the i == 11 arm goes out of line); record-pointer locals in
   0x5AB8B0 (24..75); natural `attributes[attr]` indexing and no-n-local loops in 0x5D1B90 (5..58); tile pointer /
   `for (int i` forms in parked 0x599E60 (16).
+- (agent E: rge_map, Com_hand, rge_command, rmm modules, rge_moving_object, pnl_txt, tribe_main_view, tpanel,
+  diplomacy, game_mission, path_finder, tu_588330, explore, tpnl_tml, convert, tu_5BFCC0, trade, tribe_command)
+  **`new T[n]` is not `(T*)operator new(n * sizeof(T))`: the new-expression adds a `$T` range in its block (0x47CDF0
+  8 -> MATCH, parked 0x5BFD10 2 -> MATCH).** Both are byte-identical calls of `??2@YAPAXI@Z`, but the
+  new-expression's result goes through a front-end temp, so the allocating block gets one more live range (prio.sh:
+  0x47CDF0's pair-list block N 16 -> 17), which moves the priorities of every range referenced in or live through it.
+  0x47CDF0 needed np one step lower (prioscan `_np$=-3`): `pairs_8edc[n] = new M6213Pair[cnt + 2]` alone matched,
+  after four waves of named temps, helpers and accessors. 0x5BFD10's last diff (`cmp eax,1; jl` for the original's
+  `test eax,eax; jle`: the `> 0` compare's 0 joined the init stores' #0 web and took ebx) went with `new T*[count]`
+  plus the natural `count_18 > 0`. Grep WIP bodies for `(T*)operator new(` and `(T*)new_5F8F60(`: in the tree the
+  WIP hits are 0x492F80, 0x495AD0 (tu_4927C0), 0x4834F0, 0x4858E0 (tu_4834F0), 0x55B520, 0x566500
+  (tribeinformationaimodule), 0x427600, 0x42BAF0 (Com_hand). Scratch test with every allocation as new[]:
+  **0x4834F0 19 -> 0** (`terrainCost = new float[n]`, `levels = new C_cluster_483790_Cell**[4]`, `levels[i] = new
+  C_cluster_483790_Cell*[w8]`, `levels[i][j] = new C_cluster_483790_Cell[h8]`; agent C's file, not applied here);
+  the others unchanged (0x566500 12, 0x55B520 38, 0x495AD0 2, 0x4858E0 29, 0x492F80 113, Com_hand 6 / 7).
+- **Read the original for a store before keeping an initializer (0x4E9C20 37 -> MATCH).** Wave 7's initx had kept
+  `int sel = 0;` (38 -> 37), but the original never stores sel (only `*out = 0` for names: ScenarioNames writes sel);
+  the dead init registered #0 in ebx for the whole entry. With `int sel;` the entry was right and the remaining
+  diff was frame's `mov ebx,2`: the original sets the loop's second IV in the preheader after the `count > 0`
+  guard, ours before it. The wave-7 lesson's explicit guard did it: `i = 0; if (i < count) { int frame = 2; for (;
+  i < count; i++, frame += 4) {..} }` (the do-while form also matches; `frame = 2` at the top 26, `i * 4 + 2` 58:
+  C2 then derives frame from the button pointer IV). When the original materialises a loop variable's start after
+  the zero-trip test, put its init inside an explicit guard.
