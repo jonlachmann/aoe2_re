@@ -8,7 +8,7 @@
 
 class C_pnl_btn_ {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4B2C20 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_000();  // slot +0x000: sub_4B2C20 [matched] — Source/ui/tscrollbuttonpanel.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
     virtual void slot_003();  // slot +0x00C: sub_4AF9D0 [matched] — Source/ui/C_pnl_btn.cpp
@@ -37,7 +37,7 @@ public:
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_028();  // slot +0x070: sub_4B0390 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_029();  // slot +0x074: sub_4B2C50 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_029();  // slot +0x074: sub_4B2C50 [matched] — Source/ui/tscrollbuttonpanel.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_032();  // slot +0x080: sub_4A1660 [matched] — Source/ui/tpanel.cpp

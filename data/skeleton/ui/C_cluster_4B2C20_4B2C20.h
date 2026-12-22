@@ -6,6 +6,6 @@
 
 class C_cluster_4B2C20 {
 public:
-    void method_000();  // sub_4B2C20 [matched] — Source/ui/C_pnl_btn.cpp
-    void method_001();  // sub_4B2C40 [matched] — Source/ui/C_cluster_4B2C20.cpp
+    void method_000();  // sub_4B2C20 [matched] — Source/ui/tscrollbuttonpanel.cpp
+    void method_001();  // sub_4B2C40 [matched] — Source/ui/tscrollbuttonpanel.cpp
 };

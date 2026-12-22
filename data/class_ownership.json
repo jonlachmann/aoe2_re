@@ -2097,14 +2097,16 @@
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 19,
-    "Source/ui/tpanel.cpp": 32
+    "Source/ui/C_pnl_btn.cpp": 17,
+    "Source/ui/tpanel.cpp": 32,
+    "Source/ui/tscrollbuttonpanel.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/tscrollbuttonpanel.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5121,15 +5123,17 @@
     "Source/sim/tpnl_btn.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 16,
-    "Source/ui/tpanel.cpp": 30
+    "Source/ui/C_pnl_btn.cpp": 15,
+    "Source/ui/tpanel.cpp": 30,
+    "Source/ui/tscrollbuttonpanel.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/tscrollbuttonpanel.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7219,7 +7223,7 @@
    "methods": 29,
    "owned_methods": 29,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_pnl_btn.cpp",
+   "primary_file": "Source/ui/tu_4B9D20.cpp",
    "owner_files": {
     "Source/engine-late/C_view.cpp": 1,
     "Source/engine-late/C_vt62CEE8.cpp": 1,
@@ -7235,7 +7239,7 @@
     "Source/sim/tribe_panel_inven.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 2,
+    "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_inp.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
@@ -7245,6 +7249,7 @@
     "Source/ui/pnl_pic.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 1,
+    "Source/ui/tscrollbuttonpanel.cpp": 1,
     "Source/ui/tu_4B9D20.cpp": 2,
     "Source/ui/tu_4CC540.cpp": 1
    },
@@ -7263,6 +7268,7 @@
     "Source/sim/tribe_panel_inven.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
+    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
@@ -7272,7 +7278,7 @@
     "Source/ui/pnl_pic.cpp",
     "Source/ui/scr_cred.cpp",
     "Source/ui/tpanel.cpp",
-    "Source/ui/tu_4B9D20.cpp",
+    "Source/ui/tscrollbuttonpanel.cpp",
     "Source/ui/tu_4CC540.cpp"
    ],
    "staged_files": [],
@@ -9089,16 +9095,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_pnl_btn.cpp",
+   "primary_file": "Source/ui/tscrollbuttonpanel.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4B2C20.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/ui/tscrollbuttonpanel.cpp": 2
    },
-   "other_files": [
-    "Source/ui/C_cluster_4B2C20.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_4B3220",

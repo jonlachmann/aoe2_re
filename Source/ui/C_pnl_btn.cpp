@@ -48,14 +48,6 @@ int TButtonPanel::GetNotifyId2_4AFA10()
     int index = this->curState_202;
     return *(int*)((char*)this + 0x11c + index * 4);
 }
-MATCH_FUNC(0x4B2C20)
-TButtonPanel* TButtonPanel::D_4B2C20(int flags)
-{
-    ((C_cluster_4B2C20*)this)->Other_4b2c40();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x4AF270 — release the 9 per-state text-line 1 and 2 pointers at +0x1A4/
 // +0x1C8, then the +0x208 owned block, reinstalling the 0x6224E4 vtable and
@@ -209,13 +201,6 @@ public:
     int field_2d4;                // +0x2D4
     C_pnl_btn_4B2C00(int a1);
 };
-MATCH_FUNC(0x4B2C00)
-C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
-{
-    int v = a1;
-    field_00 = 0x622838;
-    field_2d4 = v;
-}
 
 // 0x4B2C50 — mouse move of the 0x622838 button (the scrollbar arrow): while
 // held (+0x68), dragging onto the +0x2D4 owner's +0x100 panel releases this
@@ -228,26 +213,6 @@ public:
     TPanel* field_104;        // +0x104
 };
 #include "ui/C_vt622838.hpp"
-MATCH_FUNC(0x4B2C50)
-int TScrollButtonPanel::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
-{
-    if (mouse_captured_68 != 0)
-    {
-        if (owner_2d4->field_100->Contains_CC(x, y))
-        {
-            MouseUp_78(1, x, y, ctrl, shift);
-            return owner_2d4->field_100->MouseDown_70(1, x, y, ctrl, shift);
-        }
-        if (owner_2d4->field_104->Contains_CC(x, y))
-        {
-            MouseUp_78(1, x, y, ctrl, shift);
-            x = owner_2d4->field_100->GetWidth_5C07A0();
-            x = x + owner_2d4->field_100->GetX_47DA00() - 1;
-            return owner_2d4->field_100->MouseDown_70(1, x, y, ctrl, shift);
-        }
-    }
-    return MouseMove_4A1830(x, y, ctrl, shift);
-}
 
 MATCH_FUNC(0x4AF9D0)
 void TButtonPanel::SetPosition_4AF9D0(int a, int b, int c, int d)

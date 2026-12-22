@@ -11,7 +11,7 @@ public:
     void method_002();  // sub_4A0270 [matched] — Source/ui/tpanel.cpp
     void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
     void method_004();  // sub_4B1230 [matched] — Source/ui/C_pnl_lst.cpp
-    void method_005();  // sub_4B2C00 [matched] — Source/ui/C_pnl_btn.cpp
+    void method_005();  // sub_4B2C00 [matched] — Source/ui/tscrollbuttonpanel.cpp
     void method_006();  // sub_4B2D50 [matched] — Source/ui/pnl_edit.cpp
     void method_007();  // sub_4B4570 [matched] — Source/ui/C_pnl_inp.cpp
     void method_008();  // sub_4B5950 [matched] — Source/gfx/C_cluster_443970.cpp

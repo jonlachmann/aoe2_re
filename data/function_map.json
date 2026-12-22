@@ -51594,7 +51594,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_pnl_btn.cpp"
+  "file": "Source/ui/tscrollbuttonpanel.cpp"
  },
  {
   "address": "0x4B2C20",
@@ -51611,7 +51611,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_pnl_btn.cpp"
+  "file": "Source/ui/tscrollbuttonpanel.cpp"
  },
  {
   "address": "0x4B2C40",
@@ -51625,7 +51625,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_4B2C20.cpp"
+  "file": "Source/ui/tscrollbuttonpanel.cpp"
  },
  {
   "address": "0x4B2C50",
@@ -51641,7 +51641,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_pnl_btn.cpp"
+  "file": "Source/ui/tscrollbuttonpanel.cpp"
  },
  {
   "address": "0x4B2D50",
