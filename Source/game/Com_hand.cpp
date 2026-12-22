@@ -501,7 +501,7 @@ typedef int (__cdecl *Sprintf3_429770)(char* buf, const char* fmt, int a, char* 
 // 0x429930 — send a chat line as message '{' (text at +0x11, length +0x0C,
 // at most 0xFF) to the host; in a lobby-less game (+0x1C) just print it
 // through the app's +0x1CC log.
-#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
+#define APP_LOG_429930 (((int)g_game_6645c4->log_sink_1CC))
 struct Msg429930 {
     char type;                    // +0x00 '{'
     char pad_1[0xb];
