@@ -776,3 +776,24 @@ are out of address order: 63 -> 3 (every other marked file was reassembled in ad
 Order kept because it matches: `sim/tribe_action_unpack_attack.cpp` (0x54C040 before the EH ctor 0x54BF70),
 `crt/free_crt_s.cpp` (hand-written CRT stubs whose padding depends on their order), `lib/xaudio/xaudio.cpp`
 (library code with macro-written bodies).
+
+
+## Applied (structure pass 5, 2026-12-22)
+
+**Placed: 292 of 296 TUs** (3 more than pass 4): TU192 -> `sim/stat_obj.cpp` (name: the `stat_obj::`
+assert stems; 0x52C6A0 left in its file, `path_left`), TU195 -> `sim/tribe_combat_object.cpp`
+(inferred: core vt:0x627844 TRIBE_Combat_Object), TU230 -> `sim/tribeinformationaimodule.cpp`
+(inferred: core vt:0x62983C TribeInformationAIModule; 0x567FC0 / 0x568000 left). The object-manager global
+was the block: once `g_object_manager_66db74` and the scan-hit array `g_66e380` have one declaration
+(`ui/C_cluster_49B030.hpp`), all three merge with every MATCH kept. `sim/C_vt627094.cpp`,
+`sim/C_vt627428.cpp`, `app/C_vt61DA40.cpp`, `sim/C_cluster_48F830.cpp`, `sim/C_cluster_55FF90.cpp`,
+`sim/C_cluster_560BE0.cpp`, `sim/C_cluster_566E60.cpp` are gone (wholly moved). Files spanning several
+TUs: 8 -> 6 (counted from the markers).
+
+**Not moved (4):** TU240 + TU247 (unchanged: 0x5876D0 needs an EH function compiled before it), TU129
+(re-tried: moving 0x4B28B0 out of `ui/C_scr_game.cpp` still makes WIP 0x4D70C0 the first-compiled body,
+8 -> 10) and with it TU165.
+
+**Merged files rewritten** with `tu_move.py --dedupe` (decision 3): each macro and pragma state is stated
+once where every function that uses it agrees and replayed only where it really changes (172 files,
+37 007 lines removed); the mover now does this itself after every move.

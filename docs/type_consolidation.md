@@ -2131,3 +2131,165 @@ and more were removed with the views; net pointer casts outside macros -131.
   class). The biggest pair (sim/C_vt627428.cpp <-> sim/tribe_building_object.cpp) goes with TU192 / TU195.
 - tu_move.py re-defines every active macro around each moved chunk; a dedup of identical macro bodies
   would shrink merged files (not done: no codegen gain, risk of changing the preprocessor state).
+
+
+## Structure pass 5: the game object, the object manager, the last merges, macros once, duplicates (2026-12-22, branch struct5)
+
+Decisions given by the user's delegate (pass 4's open questions): fold the views of the game object so
+`g_game_6645c4` has one declaration; then the object manager and the other conflicting globals, one
+prototype for sub_4378C0, and the blocked TU192 / TU195 / TU230; tu_move.py states each macro once; accept
+the 3 files whose order is not address order; rerun the fold for the duplicated split copies and give
+identical unmapped copies a shared header. Every group gated with `Scripts/tu_gate.sh` (full match.py with
+no WIP worse, check_calls 0 MATCH mismatches, native clang of the changed TUs and their includers,
+build_matched.sh, structure_report.py) and committed. Scratch: scratchpad S5/ (tools/: gunify.py,
+gmerge.py, gtrial.sh, mexpand.py, om_edit.py, protomerge.py, filecheck.py, ppcmp.sh, dedupe_batch.sh,
+fold_batch.py, dupident.py, dupheader.py, dupheader_batch.py, prune_fix.sh, casts.py, spans.py, gconf.py).
+
+### 1. The game object: one `TRIBE_Game* g_game_6645c4`
+
+- Typed `TRIBE_Game*`, declared once in `sim/C_vt62C1E0.hpp` (the host's `extern "C" void*` in
+  host/matched_imports.cpp stays by design). The base (RGE_Base_Game) is not the declared type: 4000+ uses
+  already read it as TRIBE_Game, and the RGE code reaches the base members through the derived pointer;
+  typing it as the base would add a downcast at every TRIBE use.
+- The per-file spellings are gone: g_app_6645c4, g_app5A2800_6645C4, g_O5AAD_6645C4, g_G7E60_6645C4,
+  g_5AB8B0_6645C4, g_tpnl_tim / g_tpnl_inv_6645C4, g_app6299_6645C4, g_6645c4_41C330 / _593D50 / _5940C0 /
+  _596FC0 and the G403490* / PGame_4A7720* typed g_game_6645c4 declarations; the macros over the object
+  (APP4D70, APP, APP6251, APP340, APP480, g_6645c4X) are expanded (`mexpand.py`) and their views folded.
+- Views folded into TRIBE_Game: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490,
+  O5AADG, T498700App, A4D70 (C_scr_game.cpp / scr_sed.cpp), T4EFD70App, T6251App, T4EE340App, T4F0480App
+  (the main-menu TUs), T5A2800App, T596FC0Game, T5940C0App, T593D50Game, T62AAE0XGame, T5E48C0Game,
+  T4A6570App, G402230, T5E5450Game, T5E7A00Game; App_4954F0 and C_tpnl_tim_App by hand; side folds
+  O5AADWs -> RGE_Game_World, O5AADPe / T5A9040Plr -> RGE_Player, T5A2800Opts -> ProgInfo, T62AAE0XMap ->
+  TRIBE_Screen_Game.
+- Members the views needed, added from their evidence: RGE_Base_Game `TDrawArea* mapSaveArea_10A0` (the
+  draw area 0x422340 creates), `seed_44` / `seed_4C` (0x5E5450), `M_41CE60` returns `char*` (the current
+  profile's name), `M_421CC0` returns the profile list's fd; TRIBE_Game +0x11C0..+0x11CC are the two
+  cursor / help tables (`TCursorHelpEntry`, 0x2C bytes: class id, (cursor, help) per diplomacy stance) and
+  their counts, with the four static tables typed in the header; ProgInfo `field_888`; T41F840Player
+  `player_id_9c`.
+- Left (19 view casts in 12 views): T513EE0Game / T514260Game / T505C60Game / the RGE_Action_Bird cast call
+  `M_409A10`, a shared one-instruction body several classes' methods fold onto (no TRIBE_Game method);
+  T5DF7Sel / T5E10Sel / TG6645L are inline accessors with no address; T4E3020App passes `char` to 0x421C70 /
+  0x421C90 (the base bodies match only with `int`, the callers only with `char`); T5CA230App (`int` vs the
+  base's `unsigned char` Set9B1_421B70 moves 0x5CA230); T5E6A70Game (`char*` vs `unsigned char*`);
+  T5BD640App (macro uses of slots the fold cannot see).
+
+### 2. The object manager and the other conflicting globals
+
+- `g_object_manager_66db74` is one `RGE_Object_Manager*` in `ui/C_cluster_49B030.hpp` (it had 11 types in
+  38 files). Folded: S483D70Vis, T49B660, PObs_4A7720; rewritten by hand onto the class (method names and
+  fields of the class): T48D550Map, C_global_66DB74, S4873F0Sink, V5D_Overlay, Obs52F480, T531D80Obs,
+  TGlobal66DB74, T5E48C0Obstr, T5E5450Obstr. RGE_Object_Manager +0x28 / +0x48 are `TRect* rects_28[8]` /
+  `int* colors_48[8]` (the overlay draw lists engine-late/view.cpp reads); the terrain-weight table passed
+  to Mask_49C070 is `float*` (fscanf "%f").
+- `g_66e380` (the scan-hit array: void* / THit_488930* / S48BHit* / T621518Hit*) is one `TObNode*
+  g_66e380[]`; the hit views H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit are TObNode.
+- Not done: the path helper's ctor views (TObHelper, TObHelper_494320 / _494390 / TObHelperData over
+  Path_496480_Sys): rename.py refuses ctor/dtor views and their EH layout is what makes 0x494320 / 0x494390
+  match. `helper_1B8` stays `TObHelper*`, so two TUs cast it to their helper view.
+- `g_player_7409ec` / `g_world_7409f4` are `RGE_Player*` / `RGE_Game_World*` in globals.hpp; sim/tu_54DE00.cpp
+  read them as `char*` + byte offsets, now fields (`player_id`, `str_98`, `b154`, `attrs`,
+  `world_8c->sim_68`, `type_count2_974[0x52 / 0x54]`, `class_count2_f50[4]`).
+- 26 globals with several spellings of one type are one name and one declaration in globals.hpp (case
+  variants, `_ej_`, `_<func>` suffixes; the descriptive pass-2 name where there was one); five with two types
+  are one (g_65e3c7, g_65e3c5, g_75ff50, g_66534c, g_664514). Kept two types: g_66bda4 (0x44D7E0 moves),
+  g_65e3c8 (0x5D6B70 moves). Address groups with more than one name or type: 59 -> 30.
+- `sub_4378C0`: one `extern "C" void __cdecl sub_4378C0(int log, ...)` in globals.hpp for its 8 spellings
+  (27 files). 0x4378C0 is a bare `ret`: every debug-log entry point, (log, fmt, ...) and (log, level, fmt,
+  ...), folded onto it.
+- TU192 -> sim/stat_obj.cpp, TU195 -> sim/tribe_combat_object.cpp, TU230 -> sim/tribeinformationaimodule.cpp
+  (docs/source_layout.md "Applied (structure pass 5)"); tu_prune.py afterwards (duplicates 516 -> 288; six
+  records a file uses only through a header-declared type are kept: the prune is retried with them kept).
+
+### 3. tu_move.py: each macro and pragma state once
+
+`dedupe()` (run after every move, and `tu_move.py --dedupe FILE...`): every #define / #undef and #pragma
+optimize / intrinsic / function at the top level of the function area is dropped and replayed only where the
+state a function (or other code) saw in the original differs from the state the new text has reached: a
+macro the code names (directly or through another macro; every macro for code that #includes) is (re)defined
+or #undef'd before it, optimize flags and each name's intrinsic / function state switch only where they
+change. A file with `#pragma optimize("x", on)` is left alone (the state model reads it as a reset;
+crt/free_crt.cpp's 0x619820 moved when replayed). Applied to 172 files, each checked: the preprocessed token
+stream (guest and -DMATCHED_NATIVE, #pragma lines aside) identical before and after, native compile, match.py
+on the file. #define lines 7466 -> 1058; pointer casts inside #define 6041 -> 827.
+
+### 4. Order kept
+
+sim/tribe_action_unpack_attack.cpp, crt/free_crt_s.cpp, lib/xaudio/xaudio.cpp say at the top why they are not
+in address order.
+
+### 5. Duplicated class names: 407 -> 19
+
+- fold of the duplicated names collect.py maps to a class (foldplan.py per class, most views first): only
+  E5E0Obj -> TRIBE_Building_Object and T5B9DF0Cfg -> TCommunications_Handler are accepted; the planner
+  refuses the rest (slot signatures, members past the class, ctor views, field types). Adding members per
+  refused view was not done (see Left).
+- Identical copies (same text and preprocessor condition) moved into one header, included where each file
+  had its first copy: per file group `<dir>/<file>_<file>_shared.hpp` (`<file>_shared.hpp` for three or
+  more files), 42 groups of unmapped records and 25 of mapped-but-refused ones (a decision of this pass: one
+  definition of a view is a real deduplication, and a later fold edits one place); where a group failed (a
+  record names a type defined later in one of the files), one header per record `<dir>/<Record>.hpp`
+  (127). Per group: match.py on every file, native compile.
+- Left 19: Alias_4F1F50, T4EE340Ctl, T4F0480Net (moving them moves WIP 0x4F1440 109 -> 113), EJ_* / Rec
+  (sim/tu_551480.cpp is the 0x556D50 symbol-counter TU), C_pnl_edit_4B2E30 (its record holds an #if pair),
+  B / C / TMasterCopy20_474790 / TMasterId72 / S45EA60 / Del535EE0 / U_532EB0 / C_pnl_pic_4B7FF0 /
+  C_vt622060_4A2C00 (copies differ), TInputPanel (the host PE-alias TU, by design).
+
+### 6. Deferred (unchanged)
+
+The 7 RGE_Action_Object slot names, C_vt628448, the 110 edge functions.
+
+### Numbers
+
+Before = main f1191b18, after = struct5 tip, same scripts (collect.py / infer.py re-run first).
+
+| | before | after |
+|---|---|---|
+| match.py | [6797/6797], 245 WIP | [6797/6797], 245 WIP, none worse |
+| check_calls | 6794 functions, 39617 relocations, 0 mismatches | 6794 functions, 39624 relocations, 0 mismatches |
+| build_matched | 349 TUs, 2344 stubs | 345 TUs, 2302 stubs |
+| TUs placed / files spanning several TUs (markers) | 289 / 8 | 292 / 6 |
+| files out of address order | 3 | 3 (kept, noted in each file) |
+| class names defined in >1 file | 407 | 19 |
+| views (collect) / unmapped | 5536 / 2845 | 4780 / 2363 |
+| byte-offset casts / `*(int*)&` | 1098 / 143 | 1099 / 143 |
+| pointer casts, measure.py token scan | 18010 | 12696 |
+| of which inside #define / outside | 6041 / 11969 | 827 / 11869 |
+| #define lines | 7466 | 1058 |
+| `g_game_6645c4` spellings / declared types | 12 / 3 (+ 9 typed aliases) | 1 / 1 |
+| `g_object_manager_66db74` declared types | 11 | 1 |
+| global address groups with >1 name or type (gconf.py) | 59 | 30 |
+| sub_4378C0 prototype spellings | 8 | 1 |
+| unit views left | 161 | 131 |
+| header disagreements info / low / medium | 1307 / 621 / 142 | 1307 / 622 / 142 |
+| MATCH bodies on header class / view / free | 5721 / 347 / 729 | 5738 / 330 / 729 |
+| placeholders field_XX / M_ / unnamed slots / pad_ (headers) | 659 / 801 / 521 / 690 | 694 / 819 / 533 / 726 |
+| void* params in header decls | 519 | 581 |
+
+The placeholder and void* rows rise because the deduplicated view records now live in headers, which is
+where structure_report.py counts them. Casts added by the unifications (counted per commit): 1 (int) of
+mapSaveArea_10A0, 1 (int) of M_41CE60, 6 world-view casts in sim/tu_591BC0.cpp (the game views carried the
+world view's type), 3 for g_player_7409ec / g_world_7409f4, about 10 for the object manager (net +3 after its
+9 view casts went); removed with the views: several hundred (the parenthesized view casts of the game object alone were
+~400, 87 of them no-op `(TRIBE_Game*)`, counting the macros' repeated definitions).
+
+### Backed off
+
+Folds / renames that moved codegen and were undone: uncast --remap in sim/C_cluster_55FA40.cpp and
+ui/tribe_screen_main_menu.cpp (WIPs 0x561340, 0x4F1440; that file's Alias_4F1440 remaps), T5CA230App,
+T4E3020App, g_66bda4, g_65e3c8, globals.hpp in sim/tu_551480.cpp (0x556D50: kept local declarations, renamed),
+dedupe of crt/free_crt.cpp. SymPads re-tuned on the way: 0x51A2E0 (ui/scr_sed.cpp; 6 times, now 14),
+0x4F1440 (ui/tribe_screen_main_menu.cpp, 29), 0x501120 (ui/scr_multim.cpp, 5).
+
+### Left, and what needs a decision
+
+- The 12 game-object views above; the path-helper ctor views (need a way to give Path_496480_Sys the EH
+  members of the ctor views); the 30 global address groups still with two types or names (g_66fa50 path
+  finder object: 5 views; g_7407b0 draw lists: 5 views; g_66f630, g_6670ac, g_665660, g_741f5c..741f9c (the
+  expert-system globals), g_642f88 / g_62e378 GUIDs, g_66ea48, g_772260 / g_772274, g_66c1b0, g_75fc5c,
+  g_661200, g_66bda4, g_65e3c8, ...).
+- Duplicates: 19 left (above). The 194 new shared headers are named after their files or records (no engine
+  evidence); a naming pass can rename them when the records fold into classes.
+- Refused folds of mapped views: give the classes the members the planner asks for (pass 4's suggestion);
+  not attempted here.
+- TU129 / TU165 / TU240 / TU247 (docs/source_layout.md).

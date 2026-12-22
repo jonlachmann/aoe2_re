@@ -64,6 +64,13 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   "Structure pass 4"). A global already in globals.hpp or a class header is used as declared, not re-viewed.
   SymPad TUs (0x51A2E0 ui/scr_sed.cpp, 0x501120 ui/scr_multim.cpp, 0x41BC80, 0x4F1440) need
   `Scripts/types/sympad.py FILE ADDR MAX` after any declaration change in them.
+- Structure pass 5 (2026-12-22): the game object is one `extern TRIBE_Game* g_game_6645c4` (sim/C_vt62C1E0.hpp),
+  the object manager one `RGE_Object_Manager* g_object_manager_66db74` and the scan hits one `TObNode* g_66e380[]`
+  (ui/C_cluster_49B030.hpp), `sub_4378C0` one variadic prototype and `g_player_7409ec` / `g_world_7409f4` typed
+  (globals.hpp): use them, don't redeclare or view them. A record two TUs need goes in a shared header
+  (`<dir>/<file>_<file>_shared.hpp` or `<dir>/<Record>.hpp`), not into both files. tu_move.py states each macro
+  and pragma once (`tu_move.py --dedupe FILE` after a hand edit that repeats them). The SymPad of 0x51A2E0
+  (ui/scr_sed.cpp) moves with almost any change to sim/C_vt62C1E0.hpp, app/C_vt61DF78.hpp or globals.hpp.
 - Background: docs/type_consolidation.md (tooling, conflicts, how the passes run).
 
 ## Proven VC6 fixes (try these before giving up)
@@ -177,7 +184,7 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
 - Vector copies: an inline `CopyV(out, *to - *from)` helper; fild/fcompp compares: a `float r=(float)x;` local;
   fld/fcomp vs member: an inline accessor (`p->Radius() > best`).
 - Probe classes (C_cluster_405790 / RGE_Action_List in app/rge_action_list.cpp, TAIRuleEngine in
-  app/tairuleengine.cpp, app/C_vt61DA40, game/C_vt61E328, ui/tribe_dialog_object_list.cpp; since structure
+  app/tairuleengine.cpp, RGE_Animated_Object (was app/C_vt61DA40), game/C_vt61E328, ui/tribe_dialog_object_list.cpp; since structure
   pass 3 build_matched.sh links the TU holding a probed class with weak stand-ins, Scripts/matched_probe_link.py)
   must link natively alone: guard any body there that calls out with `#ifndef MATCHED_NATIVE`.
 
