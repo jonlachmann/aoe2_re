@@ -16621,7 +16621,9 @@
    "0x5DBF90",
    "0x5DC0F0",
    "0x5DC270"
-  ]
+  ],
+  "path": "Source/engine-late/view.cpp",
+  "path_name": "stem"
  },
  "TU290": {
   "kind": "game",

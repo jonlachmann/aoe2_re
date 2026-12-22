@@ -5642,8 +5642,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
-    "Source/engine-late/C_view.cpp": 6,
     "Source/engine-late/C_vt62D080.cpp": 11,
+    "Source/engine-late/view.cpp": 6,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 20,
@@ -5651,8 +5651,8 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
+    "Source/engine-late/view.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -5711,8 +5711,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/engine-late/C_view.cpp": 16,
     "Source/engine-late/rge_game_world.cpp": 1,
+    "Source/engine-late/view.cpp": 16,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -5720,8 +5720,8 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_view.cpp",
     "Source/engine-late/rge_game_world.cpp",
+    "Source/engine-late/view.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -5771,9 +5771,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 8,
-    "Source/engine-late/C_view.cpp": 10,
     "Source/engine-late/C_vt62D080.cpp": 21,
     "Source/engine-late/rge_game_world.cpp": 1,
+    "Source/engine-late/view.cpp": 10,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -5781,9 +5781,9 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/engine-late/rge_game_world.cpp",
+    "Source/engine-late/view.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -6268,7 +6268,7 @@
    "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
     "Source/crt/free_crt.cpp": 1,
-    "Source/engine-late/C_view.cpp": 1,
+    "Source/engine-late/view.cpp": 1,
     "Source/gfx/rge_unit_group.cpp": 1,
     "Source/sim/tu_524360.cpp": 1,
     "Source/sim/tu_52C6B0.cpp": 1,
@@ -6277,7 +6277,7 @@
    },
    "other_files": [
     "Source/crt/free_crt.cpp",
-    "Source/engine-late/C_view.cpp",
+    "Source/engine-late/view.cpp",
     "Source/sim/tu_524360.cpp",
     "Source/sim/tu_52C6B0.cpp",
     "Source/ui/tu_4876F0.cpp",
@@ -7470,9 +7470,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/tu_4B9D20.cpp",
    "owner_files": {
-    "Source/engine-late/C_view.cpp": 1,
     "Source/engine-late/C_vt62D080.cpp": 1,
     "Source/engine-late/tribe_diamond_map.cpp": 1,
+    "Source/engine-late/view.cpp": 1,
     "Source/gfx/diam_map.cpp": 1,
     "Source/gfx/tribetechhelpscreen.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 1,
@@ -7499,9 +7499,9 @@
     "Source/ui/tu_4CC540.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/engine-late/tribe_diamond_map.cpp",
+    "Source/engine-late/view.cpp",
     "Source/gfx/diam_map.cpp",
     "Source/gfx/tribetechhelpscreen.cpp",
     "Source/sim/tpnl_btn.cpp",
@@ -11312,16 +11312,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_view.cpp",
+   "primary_file": "Source/engine-late/view.cpp",
    "owner_files": {
-    "Source/engine-late/C_cluster_5D3A00.cpp": 1,
-    "Source/engine-late/C_view.cpp": 1
+    "Source/engine-late/view.cpp": 2
    },
-   "other_files": [
-    "Source/engine-late/C_cluster_5D3A00.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_5DE730",

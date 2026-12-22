@@ -577,7 +577,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D45E0": {
-  "file": "Source/engine-late/C_view.cpp",
+  "file": "Source/engine-late/view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "&rc in ebx (original ebp); +0x2F4 load after the store (w4: volatile hr replaced by int* pf = &force, 6 -> 8, no volatile)",
@@ -613,7 +613,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D1F50": {
-  "file": "Source/engine-late/C_view.cpp",
+  "file": "Source/engine-late/view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "second zero register + ctor store scheduling; 4 sessions",
@@ -1000,7 +1000,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D6140": {
-  "file": "Source/engine-late/C_view.cpp",
+  "file": "Source/engine-late/view.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "out-of-map block placement between the inner then/else arms; goto orders with the same graph give the same bytes",

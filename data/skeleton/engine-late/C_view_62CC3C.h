@@ -10,19 +10,19 @@
 
 class C_view {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5D2210 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_000();  // slot +0x000: sub_5D2210 [matched] — Source/engine-late/view.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_003();  // slot +0x00C: sub_5D3B30 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_003();  // slot +0x00C: sub_5D3B30 [matched] — Source/engine-late/view.cpp
     virtual void slot_004();  // slot +0x010: sub_4A0780 [matched] — Source/ui/tpanel.cpp
     virtual void slot_005();  // slot +0x014: sub_4A07A0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_007();  // slot +0x01C: sub_4A0890 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_008();  // slot +0x020: sub_5D3FE0 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_008();  // slot +0x020: sub_5D3FE0 [matched] — Source/engine-late/view.cpp
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: view::draw [wip] — Source/engine-late/C_view.cpp
+    virtual void slot_012();  // slot +0x030: view::draw [wip] — Source/engine-late/view.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
@@ -62,7 +62,7 @@ public:
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_5D2590 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_052();  // slot +0x0D0: sub_5D2590 [matched] — Source/engine-late/view.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
@@ -70,17 +70,17 @@ public:
     virtual void slot_057();  // slot +0x0E4: sub_4A22A0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_060();  // slot +0x0F0: sub_5DB170 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_060();  // slot +0x0F0: sub_5DB170 [matched] — Source/engine-late/view.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_5D5F30 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_063();  // slot +0x0FC: sub_5DA620 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_064();  // slot +0x100: sub_5DA7F0 [wip] — Source/engine-late/C_view.cpp
-    virtual void slot_065();  // slot +0x104: sub_5DAE90 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_066();  // slot +0x108: sub_5DAFC0 [matched] — Source/engine-late/C_view.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_5D5F30 [matched] — Source/engine-late/view.cpp
+    virtual void slot_063();  // slot +0x0FC: sub_5DA620 [matched] — Source/engine-late/view.cpp
+    virtual void slot_064();  // slot +0x100: sub_5DA7F0 [wip] — Source/engine-late/view.cpp
+    virtual void slot_065();  // slot +0x104: sub_5DAE90 [matched] — Source/engine-late/view.cpp
+    virtual void slot_066();  // slot +0x108: sub_5DAFC0 [matched] — Source/engine-late/view.cpp
     virtual void slot_067();  // slot +0x10C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
-    virtual void slot_068();  // slot +0x110: sub_5D5210 [wip] — Source/engine-late/C_view.cpp
-    virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/C_view.cpp
-    virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/C_view.cpp
-    void method_000();  // sub_5D5BD0 [matched]: same object, connected by this-edge call sites — Source/engine-late/C_view.cpp
-    void method_001();  // sub_5D6140 [wip]: same object, connected by this-edge call sites — Source/engine-late/C_view.cpp
+    virtual void slot_068();  // slot +0x110: sub_5D5210 [wip] — Source/engine-late/view.cpp
+    virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/view.cpp
+    virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/view.cpp
+    void method_000();  // sub_5D5BD0 [matched]: same object, connected by this-edge call sites — Source/engine-late/view.cpp
+    void method_001();  // sub_5D6140 [wip]: same object, connected by this-edge call sites — Source/engine-late/view.cpp
 };
