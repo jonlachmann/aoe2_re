@@ -275,7 +275,7 @@ TU267  59BB70-59BC60  medium  Source/sim/tribe_master_player_59BB70.cpp  [inferr
 TU268  59BC60-5A5C50  low     Source/sim/C_vt62B5A0.cpp(122), Source/sim/C_vt62B750.cpp(9), Source/ui/C_vt622368.cpp(3), Source/sim/C_cluster_456360.cpp(2), Source/app/C_vt61D890.cpp(1)  [current]
 TU269  5A5C50-5A68A0  low     Source/sim/tpnl_btn.cpp  [stem]
 TU270  5A68A0-5A7420  medium  Source/sim/tribe_panel_inven.cpp  [inferred: 11 of 13 functions are TRIBE_Panel_Inven]
-TU271  5A7420-5AC0F0  medium  Source/sim/C_tpnl_obj.cpp(27)  [current]
+TU271  5A7420-5AC0F0  medium  Source/sim/tpnl_obj.cpp  [stem]
 TU272  5AC0F0-5AC2E0  medium  Source/sim/tpnl_per.cpp  [stem]
 TU273  5AC2E0-5AD270  medium  Source/sim/tpnl_tim.cpp  [stem]
 TU274  5AD270-5B0EC0  medium  Source/sim/tpnl_tml.cpp  [stem]

@@ -25,7 +25,7 @@ public:
     void method_016();  // sub_4D6930 [matched] — Source/ui/scr_cred.cpp
     void method_017();  // sub_5A5C50 [matched] — Source/sim/tpnl_btn.cpp
     void method_018();  // sub_5A68A0 [matched] — Source/sim/tribe_panel_inven.cpp
-    void method_019();  // sub_5A7420 [matched] — Source/sim/C_tpnl_obj.cpp
+    void method_019();  // sub_5A7420 [matched] — Source/sim/tpnl_obj.cpp
     void method_020();  // sub_5AC0F0 [matched] — Source/sim/tpnl_per.cpp
     void method_021();  // sub_5AC2E0 [matched] — Source/sim/tpnl_tim.cpp
     void method_022();  // sub_5AD270 [matched] — Source/sim/tpnl_tml.cpp

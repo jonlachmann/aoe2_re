@@ -6,6 +6,6 @@
 
 class C_cluster_5A7920 {
 public:
-    void method_000();  // sub_5A7920 [matched] — Source/sim/C_tpnl_obj.cpp
-    void method_001();  // sub_5AB490 [matched] — Source/sim/C_tpnl_obj.cpp
+    void method_000();  // sub_5A7920 [matched] — Source/sim/tpnl_obj.cpp
+    void method_001();  // sub_5AB490 [matched] — Source/sim/tpnl_obj.cpp
 };

@@ -14999,7 +14999,9 @@
    "0x5ABE20",
    "0x5ABEA0",
    "0x5AC070"
-  ]
+  ],
+  "path": "Source/sim/tpnl_obj.cpp",
+  "path_name": "stem"
  },
  "TU272": {
   "kind": "game",
