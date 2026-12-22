@@ -157,7 +157,7 @@ int TCommandLog::ReadHeader_423D70()
         CloseRecord_4241B0();
         return -1;
     }
-    field_540 = mode;
+    mode_540 = mode;
     seq_14 = 0;
     if (read_5FDADE(file_8, &useSeq_18, 4) <= 0)
         return -1;

@@ -216,7 +216,7 @@ int TPicturePanel::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14, int a15)
 {
-    field_1b8 = a15;
+    mode_1b8 = a15;
     field_120 = a11;
     field_124 = a12;
     fileName_f8 = a13;
@@ -235,7 +235,7 @@ MATCH_FUNC(0x4B8910)
 void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
 {
     ((TRIBE_Screen_Options*)this)->SetPosSize_4A0630(a2, a3, a4, a5);
-    if (field_1b8 == 1)
+    if (rect_mode_1b8 == 1)
     {
         int v6 = y_10;
         int v8 = v6 + 2;
@@ -283,8 +283,8 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
         field_180 = v23;
         field_17c = v21;
         field_184 = v21 + v16 - 5;
-        field_198 = v19;
-        field_1a8 = v19;
+        rect0_left_198 = v19;
+        rect1_left_1a8 = v19;
         field_190 = v23;
         field_1a0 = v23;
         field_1b0 = v23;
@@ -300,7 +300,7 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4B8A80)
 void TPicturePanel::UpdateGeometry_4B8A80()
 {
-    if (field_1b8 == 1)
+    if (mode_1b8 == 1)
     {
         field_188 = field_138;
         field_190 = height_18 + field_138 - 5;

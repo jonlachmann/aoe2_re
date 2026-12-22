@@ -100,7 +100,7 @@ public:
     int loaded_count_5a4;                // +0x5A4
     int field_5a8;                // +0x5A8
     int volume_5ac;                // +0x5AC volume passed to buffer +0x3C
-    int field_5b0;                // +0x5B0 entry cursor / validity counter
+    int entry_cursor_5b0;                // +0x5B0 entry cursor / validity counter
     int field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8
     void* list_wnd_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec

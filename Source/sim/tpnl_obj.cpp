@@ -660,7 +660,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
     if (g_game_6645c4->debugInfo_1498) {
         O5AADObj* o = obj_854;
         TRIBE_Master_Building_Object* t = o->master_08;
-        if (g_game_6645c4->field_1DC == 0x14) {
+        if (g_game_6645c4->game_state_1DC == 0x14) {
             DrawStatRow_5A9580(row, "angl", o->fb8);
             row = 1;
             O5AADFound* f = obj_854->owner_0c->f78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 2, 0);
@@ -668,7 +668,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
                 DrawStatRow_5A9580(row, "to_a", obj_854->Diff_48CBC0(f, f->f38, f->f3c));
                 row = 2;
             }
-        } else if (g_game_6645c4->field_1DC == 0x12) {
+        } else if (g_game_6645c4->game_state_1DC == 0x12) {
             DrawStatRow_5A9580(0, "x", o->world_x_38);
             DrawStatRow_5A9580(1, "y", obj_854->world_y_3c);
             DrawStatRow_5A9580(2, "radx", obj_854->master_08->radius_x_34);
@@ -1872,7 +1872,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
     if (!a) {
         O5AADObj* o = obj_854;
         TRIBE_Master_Building_Object* t = o->master_08;
-        if (t->type_04 >= 0x1e && g_game_6645c4->field_1DC == 0x14 && g_game_6645c4->debugInfo_1498) {
+        if (t->type_04 >= 0x1e && g_game_6645c4->game_state_1DC == 0x14 && g_game_6645c4->debugInfo_1498) {
             if (o->facet_35 != facet_90a || t->outline_x_b8 != f90c)
                 a = 1;
         }

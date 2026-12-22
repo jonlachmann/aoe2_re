@@ -65,16 +65,16 @@ MATCH_FUNC(0x522EB0)
 TClipSpan::TClipSpan(int w, int h)
     : C_cluster_522D20((w + 0x1f) / 32 * h, h << 4, 0x10)
 {
-    field_50 = h;
+    height_50 = h;
     if (h < 0x10)
-        field_50 = 0x10;
-    field_54 = w;
+        height_50 = 0x10;
+    width_54 = w;
     if (w < 0x10)
-        field_54 = 0x10;
-    SetRect_522FF0(0, 0, field_54 - 1, field_50 - 1);
-    field_3c = (T5230F0Span**)calloc_5F8FF0(field_50, 4);
-    field_40 = (T5230F0Span**)calloc_5F8FF0(field_50, 4);
-    field_44 = (int*)calloc_5F8FF0(field_50, 4);
-    field_48 = (int*)calloc_5F8FF0(field_50, 4);
-    field_4c = (int*)calloc_5F8FF0(field_50, 4);
+        width_54 = 0x10;
+    SetRect_522FF0(0, 0, width_54 - 1, height_50 - 1);
+    row_heads_3c = (T5230F0Span**)calloc_5F8FF0(height_50, 4);
+    row_tails_40 = (T5230F0Span**)calloc_5F8FF0(height_50, 4);
+    row_min_44 = (int*)calloc_5F8FF0(height_50, 4);
+    row_max_48 = (int*)calloc_5F8FF0(height_50, 4);
+    row_counts_4c = (int*)calloc_5F8FF0(height_50, 4);
 }

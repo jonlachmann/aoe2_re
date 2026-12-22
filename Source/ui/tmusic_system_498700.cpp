@@ -26,8 +26,8 @@ MATCH_FUNC(0x498700)
 TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int a5)
 {
     mode_104 = mode;
-    field_108 = a4;
-    field_10c = a2;
+    ctor_arg4_108 = a4;
+    ctor_arg2_10c = a2;
     hwnd_110 = a3;
     active_114 = 0;
     device_118 = 0;

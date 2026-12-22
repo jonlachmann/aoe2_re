@@ -1198,8 +1198,8 @@ void TEasy_Panel::DrawBackground_4A2F90(int alt)
     {
         if (need_redraw_38 == 2 && draw_fill_320)
             render_area_20->Fill_460180(clip_rect_24, fill_color_alt_469);
-        w = bg_shape_480->field_18;
-        h = bg_shape_480->field_1c;
+        w = bg_shape_480->width_18;
+        h = bg_shape_480->height_1c;
         switch (bg_mode_31C)
         {
         case 0:
@@ -1304,7 +1304,7 @@ void TEasy_Panel::SetBackground_4A33C0(char* a1, int a2)
     if (a1)
     {
         strncpy_5FCB40(name_100, a1, 0x103);
-        field_203 = 0;
+        terminator_203 = 0;
         bg_id_204 = a2;
     }
     else
@@ -1692,7 +1692,7 @@ int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
     int sw = w * width_14 / design_w_F8;
     int sh = h * height_18 / design_h_FC;
     *out = new T4A3DE0Button();
-    if (*out == 0 || (*out)->field_dc != 0)
+    if (*out == 0 || (*out)->error_dc != 0)
     {
         error_dc = 1;
         return 0;
@@ -1739,7 +1739,7 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
     int sw = width_14 * w / design_w_F8;
     int sh = height_18 * h / design_h_FC;
     *out = new T4A3DE0Button();
-    if (*out == 0 || (*out)->field_dc != 0)
+    if (*out == 0 || (*out)->error_dc != 0)
     {
         error_dc = 1;
         return 0;
@@ -1786,7 +1786,7 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
     int sw = width_14 * w / design_w_F8;
     int sh = height_18 * h / design_h_FC;
     *out = new T4A3DE0Button();
-    if (*out == 0 || (*out)->field_dc != 0)
+    if (*out == 0 || (*out)->error_dc != 0)
     {
         error_dc = 1;
         return 0;

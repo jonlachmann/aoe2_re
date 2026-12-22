@@ -38,7 +38,7 @@ public:
     TListPanel* keyList_828;        // +0x828 hotkey key list (a text panel with the caret)
     char pad_82c[0x830 - 0x82c];
     TPanel* reactivatePanel_830;        // +0x830 panel re-activated after a rebind
-    unsigned char field_834;      // +0x834 rebinding
+    unsigned char rebinding_834;      // +0x834 rebinding
     char pad_835[0x838 - 0x835];
     int group_838;                // +0x838 selected hotkey group
     THotkeyTable* hotkeys_83c;   // +0x83C hotkey table (0x53B9E0, 0x472EF0)

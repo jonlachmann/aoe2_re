@@ -352,7 +352,7 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
             return 1;
         }
         if (id == 8) {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
@@ -403,7 +403,7 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
             return 1;
         }
         if (id == 6) {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");

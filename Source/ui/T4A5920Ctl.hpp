@@ -31,12 +31,12 @@ public:
     int field_200;                // +0x200
     int field_204;                // +0x204
     int ownsPicture_208;                // +0x208
-    int field_20c;                // +0x20C shape valid
+    int shape_valid_20c;                // +0x20C shape valid
     void* picture_210;              // +0x210
     T4A5920Shape* shape_214;      // +0x214 shape
     int frame_218;                // +0x218 current frame
     int animate_21c;                // +0x21C animate gate
-    int field_220;                // +0x220 first frame
+    int first_frame_220;                // +0x220 first frame
     int frameCount_224;                // +0x224 last frame
     int frameDelay_228;                // +0x228 frame interval
     int lastTick_22c;                // +0x22C last tick

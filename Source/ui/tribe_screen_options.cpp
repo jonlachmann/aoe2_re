@@ -618,7 +618,7 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
 MATCH_FUNC(0x503F40)
 int TRIBE_Screen_Options::Tick_503F40()
 {
-    if (g_game_6645c4->field_200 == 0)
+    if (g_game_6645c4->active_200 == 0)
         g_game_6645c4->Hook_421EC0();
     if (waitingForKey_7e8)
     {
@@ -808,7 +808,7 @@ void TRIBE_Screen_Options::FillGroups_504720()
         hotkeys_83c->Name_473140(i, buf);
         groupList_81c->AppendLine_4BCFB0((int)buf, (int)"", i);
     }
-    field_834 = 0;
+    rebinding_834 = 0;
 }
 
 // 0x5047A0 — reload the player's hotkeys, refill the list and reselect the

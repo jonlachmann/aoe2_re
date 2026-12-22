@@ -251,8 +251,8 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
 {
     field_140 = 0;
     field_144 = 0;
-    field_148 = 1;
-    field_14c = 1;
+    state_148 = 1;
+    display_mode_14c = 1;
     field_150 = 1;
     field_154 = 0;
     field_190 = 1;
@@ -275,13 +275,13 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     field_2ac = 0;
     field_2b0 = 0;
     field_2b4 = 0;
-    field_2b8 = 1;
-    field_2bc[0] = 0;
-    field_2bc[1] = 0;
-    field_2bc[2] = 0;
-    field_2bc[3] = 0;
-    field_2bc[4] = 0;
-    field_2bc[5] = 0;
+    bevel_style_2b8 = 1;
+    bevel_colors_2bc[0] = 0;
+    bevel_colors_2bc[1] = 0;
+    bevel_colors_2bc[2] = 0;
+    bevel_colors_2bc[3] = 0;
+    bevel_colors_2bc[4] = 0;
+    bevel_colors_2bc[5] = 0;
     field_2c4 = 0;
     field_2c8 = 0;
     field_2cc = -1;
@@ -291,14 +291,14 @@ C_pnl_btn_4AF0E0::C_pnl_btn_4AF0E0()
     for (int i = 0; i < 9; i++) {
         field_f8[i] = 0;
         field_11c[i] = 0;
-        field_158[i] = 0;
-        field_17c[i] = -1;
-        field_1a4[i] = 0;
-        field_1c8[i] = 0;
-        field_214[i] = 0xffffff;
-        field_238[i] = 0;
-        field_25c[i] = 0xffff;
-        field_280[i] = 0;
+        state_shapes_158[i] = 0;
+        state_frames_17c[i] = -1;
+        state_text1_1a4[i] = 0;
+        state_text2_1c8[i] = 0;
+        text_color_214[i] = 0xffffff;
+        shadow_color_238[i] = 0;
+        highlight_text_color_25c[i] = 0xffff;
+        highlight_shadow_color_280[i] = 0;
     }
     field_2a4 = 2;
 }

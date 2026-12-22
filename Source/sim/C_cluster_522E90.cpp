@@ -77,22 +77,22 @@ void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
         a2 = 0;
     if (a4 < 0)
         return;
-    if (a2 >= field_50)
+    if (a2 >= height_50)
         return;
-    if (a4 >= field_50)
-        a4 = field_50 - 1;
+    if (a4 >= height_50)
+        a4 = height_50 - 1;
     if (a1 < 0)
         a1 = 0;
     if (a3 < 0)
         return;
-    if (a1 >= field_54)
+    if (a1 >= width_54)
         return;
-    if (a3 >= field_54)
-        a3 = field_54 - 1;
-    field_60 = a2;
-    field_64 = a4;
-    field_58 = a1;
-    field_5c = a3;
+    if (a3 >= width_54)
+        a3 = width_54 - 1;
+    clip_y0_60 = a2;
+    clip_y1_64 = a4;
+    clip_x0_58 = a1;
+    clip_x1_5c = a3;
 }
 
 // 0x523060 — clear the five +0x3C..+0x4C pools through the base reset first.
@@ -100,11 +100,11 @@ MATCH_FUNC(0x523060)
 void TClipSpan::Begin_523060()
 {
     this->M_522E90();
-    memset(field_3c, 0, field_50 * 4);
-    memset(field_40, 0, field_50 * 4);
-    memset(field_44, 0, field_50 * 4);
-    memset(field_48, 0, field_50 * 4);
-    memset(field_4c, 0, field_50 * 4);
+    memset(row_heads_3c, 0, height_50 * 4);
+    memset(row_tails_40, 0, height_50 * 4);
+    memset(row_min_44, 0, height_50 * 4);
+    memset(row_max_48, 0, height_50 * 4);
+    memset(row_counts_4c, 0, height_50 * 4);
 }
 #include "sim/S522E10Node.hpp"
 #include "sim/S522E10.hpp"
@@ -123,7 +123,7 @@ void TClipSpan::Begin_523060()
 MATCH_FUNC(0x5230F0)
 void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
 {
-    if (y < field_60 || y > field_64)
+    if (y < clip_y0_60 || y > clip_y1_64)
         return;
     if (x0 > x1)
     {
@@ -131,33 +131,33 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
         x0 = x1;
         x1 = t;
     }
-    if (x1 < field_58 || x0 > field_5c)
+    if (x1 < clip_x0_58 || x0 > clip_x1_5c)
         return;
-    if (x0 < field_58)
-        x0 = field_58;
-    if (x1 > field_5c)
-        x1 = field_5c;
+    if (x0 < clip_x0_58)
+        x0 = clip_x0_58;
+    if (x1 > clip_x1_5c)
+        x1 = clip_x1_5c;
 
-    if (field_3c[y] == 0)
+    if (row_heads_3c[y] == 0)
     {
         T5230F0Span* n = (T5230F0Span*)Pop_522D90();
         n->prev_4 = 0;
         n->next_0 = 0;
         n->x0_8 = x0;
         n->x1_c = x1;
-        field_3c[y] = n;
-        field_40[y] = n;
-        field_44[y] = x0;
-        field_48[y] = x1;
-        field_4c[y]++;
+        row_heads_3c[y] = n;
+        row_tails_40[y] = n;
+        row_min_44[y] = x0;
+        row_max_48[y] = x1;
+        row_counts_4c[y]++;
         return;
     }
-    T5230F0Span* head = field_3c[y];
-    T5230F0Span* tail = field_40[y];
+    T5230F0Span* head = row_heads_3c[y];
+    T5230F0Span* tail = row_tails_40[y];
     T5230F0Span* s;
-    if (x0 <= field_44[y])
+    if (x0 <= row_min_44[y])
     {
-        if (x1 < field_44[y] - 1)
+        if (x1 < row_min_44[y] - 1)
         {
             T5230F0Span* n = (T5230F0Span*)Pop_522D90();
             n->prev_4 = 0;
@@ -165,25 +165,25 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
             head->prev_4 = n;
             n->x0_8 = x0;
             n->x1_c = x1;
-            field_44[y] = x0;
-            field_3c[y] = n;
-            field_4c[y]++;
+            row_min_44[y] = x0;
+            row_heads_3c[y] = n;
+            row_counts_4c[y]++;
             return;
         }
-        if (x1 >= field_48[y])
+        if (x1 >= row_max_48[y])
         {
-            field_4c[y] -= FreeSpans_522E30(head->next_0, 0);
+            row_counts_4c[y] -= FreeSpans_522E30(head->next_0, 0);
             head->prev_4 = 0;
             head->next_0 = 0;
             head->x0_8 = x0;
             head->x1_c = x1;
-            field_40[y] = head;
-            field_48[y] = x1;
-            field_44[y] = x0;
+            row_tails_40[y] = head;
+            row_max_48[y] = x1;
+            row_min_44[y] = x0;
             return;
         }
         s = head;
-        field_44[y] = x0;
+        row_min_44[y] = x0;
         while (x1 + 1 >= head->x0_8)
         {
             if (x1 <= head->x1_c)
@@ -198,17 +198,17 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
                 s->x1_c = x1;
                 return;
             }
-            field_3c[y] = head;
+            row_heads_3c[y] = head;
             head->prev_4 = 0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4c[y]--;
+            row_counts_4c[y]--;
             s = head;
         }
         return;
     }
-    if (x1 >= field_48[y])
+    if (x1 >= row_max_48[y])
     {
-        if (x0 > field_48[y] + 1)
+        if (x0 > row_max_48[y] + 1)
         {
             T5230F0Span* n = (T5230F0Span*)Pop_522D90();
             n->prev_4 = tail;
@@ -216,13 +216,13 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
             tail->next_0 = n;
             n->x0_8 = x0;
             n->x1_c = x1;
-            field_48[y] = x1;
-            field_40[y] = n;
-            field_4c[y]++;
+            row_max_48[y] = x1;
+            row_tails_40[y] = n;
+            row_counts_4c[y]++;
             return;
         }
         s = tail;
-        field_48[y] = x1;
+        row_max_48[y] = x1;
         while (x0 - 1 <= tail->x1_c)
         {
             if (x0 >= tail->x0_8)
@@ -237,10 +237,10 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
                 s->x1_c = x1;
                 return;
             }
-            field_40[y] = tail;
+            row_tails_40[y] = tail;
             tail->next_0 = 0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4c[y]--;
+            row_counts_4c[y]--;
             s = tail;
         }
         return;
@@ -257,7 +257,7 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
         s->prev_4->next_0 = s;
         s->x0_8 = x0;
         s->x1_c = x1;
-        field_4c[y]++;
+        row_counts_4c[y]++;
         return;
     }
     if (x0 < cur->x0_8)
@@ -277,11 +277,11 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
             cur->x1_c = tail->x1_c;
             cur->next_0 = tail->next_0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)tail);
-            field_4c[y]--;
+            row_counts_4c[y]--;
             if (cur->next_0)
                 cur->next_0->prev_4 = cur;
             else
-                field_40[y] = cur;
+                row_tails_40[y] = cur;
             return;
         }
         if (tail->prev_4)
@@ -291,7 +291,7 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
         s = tail;
         tail = tail->next_0;
         ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-        field_4c[y]--;
+        row_counts_4c[y]--;
     }
 }
 
@@ -318,14 +318,14 @@ void TClipSpan::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mi
         for (y = dy; y < s->h_14 + dy; y++) {
             short l = *p++;
             short r = *p++;
-            if (y >= field_60 && y <= field_64 && !(l & 0x8000))
+            if (y >= clip_y0_60 && y <= clip_y1_64 && !(l & 0x8000))
                 ClipSpan_5230F0((l + dx) & ~3, (right - r) | 3, y);
         }
     } else {
         for (y = dy; y < s->h_14 + dy; y++) {
             short l = *p++;
             short r = *p++;
-            if (y >= field_60 && y <= field_64 && !(l & 0x8000))
+            if (y >= clip_y0_60 && y <= clip_y1_64 && !(l & 0x8000))
                 ClipSpan_5230F0((r + dx) & ~3, (right - l) | 3, y);
         }
     }
@@ -439,7 +439,7 @@ void TClipSpan::EraseRuns_523750(unsigned char* p, int dx, int dy)
 MATCH_FUNC(0x5237A0)
 void TClipSpan::EraseRun_5237A0(int x0, int x1, int y)
 {
-    if (y < field_60 || y > field_64)
+    if (y < clip_y0_60 || y > clip_y1_64)
         return;
     if (x0 > x1)
     {
@@ -447,29 +447,29 @@ void TClipSpan::EraseRun_5237A0(int x0, int x1, int y)
         x0 = x1;
         x1 = t;
     }
-    if (x1 < field_58 || x0 > field_5c)
+    if (x1 < clip_x0_58 || x0 > clip_x1_5c)
         return;
-    if (x0 < field_58)
-        x0 = field_58;
-    if (x1 > field_5c)
-        x1 = field_5c;
+    if (x0 < clip_x0_58)
+        x0 = clip_x0_58;
+    if (x1 > clip_x1_5c)
+        x1 = clip_x1_5c;
 
-    if (field_3c[y] == 0)
+    if (row_heads_3c[y] == 0)
         return;
-    if (x1 < field_44[y] || x0 > field_48[y])
+    if (x1 < row_min_44[y] || x0 > row_max_48[y])
         return;
-    if (x0 <= field_44[y] && x1 >= field_48[y])
+    if (x0 <= row_min_44[y] && x1 >= row_max_48[y])
     {
-        FreeSpans_522E30(field_3c[y], field_40[y]);
-        field_3c[y] = 0;
-        field_40[y] = 0;
-        field_4c[y] = 0;
-        field_44[y] = 0;
-        field_48[y] = 0;
+        FreeSpans_522E30(row_heads_3c[y], row_tails_40[y]);
+        row_heads_3c[y] = 0;
+        row_tails_40[y] = 0;
+        row_counts_4c[y] = 0;
+        row_min_44[y] = 0;
+        row_max_48[y] = 0;
         return;
     }
-    T5230F0Span* first = field_3c[y];
-    T5230F0Span* tail = field_40[y];
+    T5230F0Span* first = row_heads_3c[y];
+    T5230F0Span* tail = row_tails_40[y];
     T5230F0Span* s = first;
     while (s->x1_c < x0)
         s = s->next_0;
@@ -482,11 +482,11 @@ void TClipSpan::EraseRun_5237A0(int x0, int x1, int y)
         if (n->next_0)
             n->next_0->prev_4 = n;
         if (s == tail)
-            field_40[y] = n;
+            row_tails_40[y] = n;
         n->x0_8 = x1 + 1;
         n->x1_c = s->x1_c;
         s->x1_c = x0 - 1;
-        field_4c[y]++;
+        row_counts_4c[y]++;
         return;
     }
     if (x0 > s->x0_8)
@@ -508,17 +508,17 @@ void TClipSpan::EraseRun_5237A0(int x0, int x1, int y)
                 s->next_0->prev_4 = s->prev_4;
             T5230F0Span* nx = s->next_0;
             ((S522E10*)this)->Add_522E10((S522E10Node*)s);
-            field_4c[y]--;
+            row_counts_4c[y]--;
             s = nx;
         if (!s)
             break;
     }
     if (s && x1 >= s->x0_8)
         s->x0_8 = x1 + 1;
-    field_3c[y] = first;
-    field_40[y] = tail;
-    field_44[y] = first->x0_8;
-    field_48[y] = tail->x1_c;
+    row_heads_3c[y] = first;
+    row_tails_40[y] = tail;
+    row_min_44[y] = first->x0_8;
+    row_max_48[y] = tail->x1_c;
 }
 
 // 0x5239A0 — rebuild from the union of two same-sized span sets: reset, then
@@ -527,14 +527,14 @@ MATCH_FUNC(0x5239A0)
 void TClipSpan::Union_5239A0(TClipSpan* a, TClipSpan* b)
 {
     Begin_523060();
-    if (field_50 != a->field_50 || field_50 != b->field_50)
+    if (height_50 != a->height_50 || height_50 != b->height_50)
         return;
-    if (field_54 != a->field_54 || field_54 != b->field_54)
+    if (width_54 != a->width_54 || width_54 != b->width_54)
         return;
-    for (int i = 0; i < field_50; i++)
+    for (int i = 0; i < height_50; i++)
     {
-        T5230F0Span* s1 = a->field_3c[i];
-        T5230F0Span* s2 = b->field_3c[i];
+        T5230F0Span* s1 = a->row_heads_3c[i];
+        T5230F0Span* s2 = b->row_heads_3c[i];
         while (s1 || s2)
         {
             if (s1)

@@ -847,7 +847,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
     DiamMapTile* tile;
     void* objs;
     int n;
-    int mode = g_game_6645c4->field_1DC;
+    int mode = g_game_6645c4->game_state_1DC;
     switch (mode) {
     case 0: {
         if (left)

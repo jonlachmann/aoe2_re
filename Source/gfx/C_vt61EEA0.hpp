@@ -13,7 +13,7 @@
 class TRIBE_Dialog_Config : public TEasy_Panel {
 public:
     char pad_484[0x800 - 0x484];
-    int field_800;                // +0x800 opened from the main menu
+    int from_main_menu_800;                // +0x800 opened from the main menu
     void* title_804;              // +0x804
     void* text_808[4];            // +0x808 game speed label + 3 captions
     TButtonPanel* speed_818[3];      // +0x818 game speed 1.0 / 1.5 / 2.0

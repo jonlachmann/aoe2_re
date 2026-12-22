@@ -67,7 +67,7 @@ public:
     TPanel* panel_90c;        // +0x90C
     TPanel* help_text_910;        // +0x910 help text
     TPanel* ctl_parent_914;        // +0x914 parent panel of the editor controls
-    TButtonPanel* field_918[10];     // +0x918 buttons
+    TButtonPanel* buttons_918[10];     // +0x918 buttons
     TButtonPanel* button_940;         // +0x940 button
     TButtonPanel* button_944;         // +0x944 button
     TButtonPanel* field_948[3];      // +0x948 toggle buttons
@@ -120,13 +120,13 @@ public:
     TDropDownPanel* drop_down_panel_a2c;        // +0xA2C drop-down
     TDropDownPanel* drop_down_panel_a30;        // +0xA30 drop-down
     char pad_a34[0xa38 - 0xa34];
-    TPanel* field_a38[4];     // +0xA38 label
+    TPanel* label_a38[4];     // +0xA38 label
     char pad_a48[0xa54 - 0xa48];
-    TPanel* field_a54[4];     // +0xA54 edit box
+    TPanel* edit_a54[4];     // +0xA54 edit box
     TPanel* field_a64[3];     // +0xA64 (not used yet)
     TPanel* panel_a70;        // +0xA70 label
     TPanel* panel_a74;        // +0xA74 edit box
-    TPanel* field_a78[2];     // +0xA78 label
+    TPanel* label_a78[2];     // +0xA78 label
     TPanel* panel_a80;        // +0xA80 label
     TPanel* drop_down_panel_a84[2];     // +0xA84 drop-down
     TPanel* drop_down_panel_a8c;        // +0xA8C drop-down
@@ -150,7 +150,7 @@ public:
     TPanel* panel_ae4;        // +0xAE4 button
     TPanel* panel_ae8;        // +0xAE8 label
     TPanel* panel_aec;        // +0xAEC list scroll bar
-    TButtonPanel* field_af0[9];      // +0xAF0 button
+    TButtonPanel* button_af0[9];      // +0xAF0 button
     TButtonPanel* field_b14[4];      // +0xB14 toggle buttons
     struct TSed515120* field_b24; // +0xB24
     TShape* unit_btn_shape_b28;      // +0xB28 "btnunit.shp"
@@ -185,20 +185,20 @@ public:
     TDropDownPanel* drop_down_panel_bbc;        // +0xBBC drop-down
     TPanel* panel_bc0;        // +0xBC0 edit box
     TButtonPanel* field_bc4[5];      // +0xBC4 toggle buttons
-    TPanel* field_bd8[5];     // +0xBD8 labels (laid out in a loop by 0x511830)
+    TPanel* labels_bd8[5];     // +0xBD8 labels (laid out in a loop by 0x511830)
     TPanel* panel_bec;        // +0xBEC label
     TPanel* panel_bf0;        // +0xBF0 edit box
     int field_bf4;                // +0xBF4
-    TPanel* field_bf8[3];     // +0xBF8 labels (laid out in a loop by 0x511830)
+    TPanel* labels_bf8[3];     // +0xBF8 labels (laid out in a loop by 0x511830)
     TPanel* panel_c04;        // +0xC04 label
-    TDropDownPanel* field_c08[4];     // +0xC08 drop-downs
+    TDropDownPanel* drop_downs_c08[4];     // +0xC08 drop-downs
     TPanel* panel_c18;        // +0xC18 label
     TButtonPanel* button_c1c;         // +0xC1C check button
     TDropDownPanel* drop_down_panel_c20;        // +0xC20 drop-down
     TPanel* panel_c24;        // +0xC24 label
     TDropDownPanel* drop_down_panel_c28;        // +0xC28 drop-down
     TButtonPanel* field_c2c[3];      // +0xC2C toggle buttons
-    TPanel* field_c38[3];     // +0xC38 labels
+    TPanel* labels_c38[3];     // +0xC38 labels
     TPanel* panel_c44;        // +0xC44 text
     TPanel* panel_c48;        // +0xC48 label
     TPanel* panel_c4c;        // +0xC4C label
@@ -213,14 +213,14 @@ public:
     TButtonPanel* button_c70;         // +0xC70 button
     TButtonPanel* button_c74;         // +0xC74 button
     char pad_c78[0xc98 - 0xc78];
-    TPanel* field_c98[8];     // +0xC98 texts
+    TPanel* texts_c98[8];     // +0xC98 texts
     TDropDownPanel* drop_down_panel_cb8;        // +0xCB8 drop-down
     TPanel* panel_cbc;        // +0xCBC label
     TPanel* panel_cc0;        // +0xCC0 label
     TPanel* panel_cc4;        // +0xCC4 label
     TPanel* panel_cc8;        // +0xCC8 label
-    TButtonPanel* field_ccc[8][3];   // +0xCCC [8][3] toggle button rows
-    TButtonPanel* field_d2c[8];      // +0xD2C check buttons
+    TButtonPanel* toggle_rows_ccc[8][3];   // +0xCCC [8][3] toggle button rows
+    TButtonPanel* check_buttons_d2c[8];      // +0xD2C check buttons
     TListPanel* list_d4c;         // +0xD4C list
     TPanel* panel_d50;        // +0xD50 list scroll bar
     TPanel* panel_d54;        // +0xD54 label
@@ -309,10 +309,10 @@ public:
     TPanel* panel_eac;        // +0xEAC label
     TDropDownPanel* drop_down_panel_eb0;        // +0xEB0 drop-down
     struct T514World* world_eb4;  // +0xEB4
-    unsigned field_eb8;           // +0xEB8 +0x908 redraw interval
+    unsigned redraw_interval_908_eb8;           // +0xEB8 +0x908 redraw interval
     unsigned field_ebc;           // +0xEBC
-    unsigned field_ec0;           // +0xEC0 +0x90C redraw interval
-    unsigned field_ec4;           // +0xEC4 last +0x90C redraw
+    unsigned redraw_interval_90c_ec0;           // +0xEC0 +0x90C redraw interval
+    unsigned last_redraw_90c_ec4;           // +0xEC4 last +0x90C redraw
 
     void YesNoCancelId_4A6040(int str, const char* name, int w, int h); // panel_ez popup
     int FillFiles_5135E0(TDropDownPanel* list, const char* dir,

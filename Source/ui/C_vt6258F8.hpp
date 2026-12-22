@@ -223,7 +223,7 @@ public:
     TButtonPanel* team_btn_980[8];      // +0x980 per-player team buttons
     TDropDownPanel* player_drop_9a0[8];     // +0x9A0 per-player drop-downs
     TDropDownPanel* civ_drop_9c0[8];     // +0x9C0 per-player civ drop-downs
-    TDropDownPanel* field_9e0[8];     // +0x9E0 per-player drop-downs (second column)
+    TDropDownPanel* player_drop_downs2_9e0[8];     // +0x9E0 per-player drop-downs (second column)
     TPanel* chat_input_a00;        // +0xA00 (tab ring member, has +0x6C active)
     char pad_a04[0xa08 - 0xa04];
     TListPanel* chat_a08;          // +0xA08 chat lines
@@ -299,7 +299,7 @@ public:
     int field_bbc;                // +0xBBC
     char name_bc0[0x100];         // +0xBC0 last scenario name (0x4FB500)
     int no_scenario_cc0;                // +0xCC0 no scenario loaded
-    int field_cc4;                // +0xCC4 last sent +0xBBC
+    int last_sent_bbc_cc4;                // +0xCC4 last sent +0xBBC
     int reset_flags_cc8[8];             // +0xCC8 per-player reset flags
     char pad_ce8[0xd18 - 0xce8];
     C_cluster_4CED80* player_table_d18;  // +0xD18 scenario player table

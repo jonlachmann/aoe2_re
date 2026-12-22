@@ -114,7 +114,7 @@ public:
     char pad_74[4];                // +0x74
     int have_focus_78;                  // +0x78
     char pad_7c[0x8c - 0x7c];      // +0x7C..+0x8C
-    int field_8c;                  // +0x8C font
+    int font_8c;                  // +0x8C font
     int f_90;  // +0x90
     int f_94;  // +0x94
     int f_98;  // +0x98

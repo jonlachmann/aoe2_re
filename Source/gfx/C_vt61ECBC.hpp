@@ -23,8 +23,8 @@ public:
     void* f_80c;                  // +0x80C
     void* f_810;                  // +0x810
     TListPanel* list_814;          // +0x814 name list
-    void* f_818;                  // +0x818 OK button
-    void* f_81c;                  // +0x81C cancel button
+    void* ok_button_818;                  // +0x818 OK button
+    void* cancel_button_81c;                  // +0x81C cancel button
     void* target_820;             // +0x820 receiver of the accepted text
     unsigned char have_824[10];  // +0x824
     char pad_82E[0x2];

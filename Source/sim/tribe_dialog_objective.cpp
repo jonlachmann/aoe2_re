@@ -316,14 +316,14 @@ int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
             return 1;
         }
         g_panel_system_66ea48.DestroyPanel_49F960("CloseProgramDialog");
-        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
             g_game_6645c4->Hook_41F730(0, 0);
         f81c = 0;
         return 1;
     }
     if (a2 == 1) {
         if (p == p_80c) {
-            if (g_game_6645c4->Get9A9_4217B0() == a2 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == a2 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             g_panel_system_66ea48.DestroyPanel_49F960("Objective Dialog");

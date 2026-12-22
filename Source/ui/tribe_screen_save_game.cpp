@@ -537,7 +537,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
         }
         if ((who == cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
         {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
                 g_game_6645c4->Hook_41F730(0, 0);
             if (is_scenario_a08 == 2)
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);

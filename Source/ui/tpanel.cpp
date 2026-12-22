@@ -891,9 +891,9 @@ int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
         node_54 = n;
         if (n == 0)
             return 0;
-        n->field_0 = this;
-        node_54->field_4 = 0;
-        node_54->field_8 = 0;
+        n->panel_0 = this;
+        node_54->prev_4 = 0;
+        node_54->next_8 = 0;
         if (parent_40 != 0)
             parent_40->Insert_4A0530(node_54, 0, 0);
     }
@@ -912,38 +912,38 @@ void TPanel::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
     {
         if ((first_child_58) == 0)
         {
-            a1->field_4 = 0;
-            a1->field_8 = 0;
+            a1->prev_4 = 0;
+            a1->next_8 = 0;
         }
         else
         {
             T4A2280Node* node = (first_child_58);
-            while (node->field_8)
-                node = node->field_8;
-            node->field_8 = a1;
-            a1->field_4 = node;
-            a1->field_8 = 0;
+            while (node->next_8)
+                node = node->next_8;
+            node->next_8 = a1;
+            a1->prev_4 = node;
+            a1->next_8 = 0;
         }
     }
     else if (a3 != 0)
     {
-        a1->field_4 = a2;
-        a1->field_8 = a2->field_8;
-        a2->field_8 = a1;
-        if (a1->field_8)
-            a1->field_8->field_4 = a1;
+        a1->prev_4 = a2;
+        a1->next_8 = a2->next_8;
+        a2->next_8 = a1;
+        if (a1->next_8)
+            a1->next_8->prev_4 = a1;
     }
     else
     {
-        a1->field_4 = a2->field_4;
-        a1->field_8 = a2;
-        a2->field_4 = a1;
-        if (a1->field_4)
-            a1->field_4->field_8 = a1;
+        a1->prev_4 = a2->prev_4;
+        a1->next_8 = a2;
+        a2->prev_4 = a1;
+        if (a1->prev_4)
+            a1->prev_4->next_8 = a1;
     }
-    if (a1->field_4 == 0)
+    if (a1->prev_4 == 0)
         (first_child_58) = a1;
-    if (a1->field_8 == 0)
+    if (a1->next_8 == 0)
         (last_child_5c) = a1;
 }
 
@@ -951,16 +951,16 @@ MATCH_FUNC(0x4A05D0)
 void TPanel::M_4A05D0(T4A2280Node* node)
 {
     if (node == (first_child_58))
-        (first_child_58) = node->field_8;
+        (first_child_58) = node->next_8;
     if (node == (last_child_5c))
-        (last_child_5c) = node->field_4;
-    if (node->field_4)
-        node->field_4->field_8 = node->field_8;
-    if (node->field_8)
-        node->field_8->field_4 = node->field_4;
-    node->field_4 = 0;
-    node->field_8 = 0;
-    if (curr_child_3c == node->field_0)
+        (last_child_5c) = node->prev_4;
+    if (node->prev_4)
+        node->prev_4->next_8 = node->next_8;
+    if (node->next_8)
+        node->next_8->prev_4 = node->prev_4;
+    node->prev_4 = 0;
+    node->next_8 = 0;
+    if (curr_child_3c == node->panel_0)
         curr_child_3c = 0;
 }
 
@@ -1117,8 +1117,8 @@ MATCH_FUNC(0x4A0920)
 void TPanel::RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg)
 {
     TRect r = *(TRect*)&item->clip_rect_24;
-    for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
-        TPanel* o = n->field_0;
+    for (T4A2280Node* n = first_child_58; n; n = n->next_8) {
+        TPanel* o = n->panel_0;
         if (o == item || o == skip || o->z_order_e0 <= item->z_order_e0)
             continue;
         TRect q = *(TRect*)&o->clip_rect_24;
@@ -1322,9 +1322,9 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     default:
     {
-        for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
+        for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
         {
-            int r = n->field_0->M_4A0CD0(a2, msg, a4, a5);
+            int r = n->panel_0->M_4A0CD0(a2, msg, a4, a5);
             if (r)
                 return r;
         }
@@ -1361,9 +1361,9 @@ int TPanel::M_4A1160()
                 slot_43(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
         }
     }
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
+    for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
     {
-        int r = n->field_0->slot_19();
+        int r = n->panel_0->slot_19();
         if (r != 0)
             return r;
     }
@@ -1475,9 +1475,9 @@ int TPanel::Resize_4A11F0(int w, int h)
     slot02_4A0750(r);
     for (int i = 0; i < 2; i++)
     {
-        for (T4A2280Node* n = first_child_58; n; n = n->field_8)
+        for (T4A2280Node* n = first_child_58; n; n = n->next_8)
         {
-            int res = n->field_0->Resize_50(w, h);
+            int res = n->panel_0->Resize_50(w, h);
             if (res)
                 return res;
         }
@@ -1504,16 +1504,16 @@ int TribePopUpHelp::M_4A1440()
         return 0;
     if (need_redraw_38 != 0)
     {
-        for (T4A2280Node* n = first_child_58; n; n = n->field_8)
-            n->field_0->SetRedraw_20(need_redraw_38);
+        for (T4A2280Node* n = first_child_58; n; n = n->next_8)
+            n->panel_0->SetRedraw_20(need_redraw_38);
         if (((int)parent_40) != 0 && parent_40->overlap_children_7c != 0)
             parent_40->RedrawOverlaps_24((TPanel*)((int)this), (TPanel*)((int)this), need_redraw_38);
         this->Draw_30();
         need_redraw_38 = 0;
         just_drawn_84 = 1;
     }
-    for (T4A2280Node* n = first_child_58; n; n = n->field_8)
-        n->field_0->slot_21();
+    for (T4A2280Node* n = first_child_58; n; n = n->next_8)
+        n->panel_0->slot_21();
     just_drawn_84 = 0;
     return 0;
 }
@@ -1534,8 +1534,8 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 {
     if (!have_focus_78)
         return 0;
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
-        int r = n->field_0->Key_58(a4, a5, alt, ctrl, shift);
+    for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
+        int r = n->panel_0->Key_58(a4, a5, alt, ctrl, shift);
         if (r)
             return r;
     }
@@ -1568,8 +1568,8 @@ int TPanel::Char_4A15B0(unsigned a4, int a5)
 {
     if (!have_focus_78)
         return 0;
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
-        int r = n->field_0->Char_5C(a4, a5);
+    for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
+        int r = n->panel_0->Char_5C(a4, a5);
         if (r)
             return r;
     }
@@ -1583,8 +1583,8 @@ int TPanel::M_4A1600(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
-        int r = n->field_0->slot_34(msg, w, l);
+    for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
+        int r = n->panel_0->slot_34(msg, w, l);
         if (r)
             return r;
     }
@@ -1597,8 +1597,8 @@ int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
-        int r = n->field_0->Wheel_80(msg, w, l);
+    for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
+        int r = n->panel_0->Wheel_80(msg, w, l);
         if (r)
             return r;
     }
@@ -1620,15 +1620,15 @@ int TPanel::MouseDown_4A16C0(int button, int x, int y,
     int res = 0;
     if (!active_6c)
         return 0;
-    if (!field_88)
+    if (!active_88)
         return 0;
     if (!mouse_captured_68)
     {
         if (!Contains_CC(x, y))
             return 0;
-        for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
+        for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
         {
-            res = n->field_0->MouseDown_70(button, x, y, ctrl, shift);
+            res = n->panel_0->MouseDown_70(button, x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1662,15 +1662,15 @@ int TPanel::MouseMove_4A1830(int x, int y, int ctrl, int shift)
 {
     if (!active_6c)
         return 0;
-    if (!field_88)
+    if (!active_88)
         return 0;
     if (!mouse_captured_68)
     {
         if (!Contains_CC(x, y))
             return 0;
-        for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
+        for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
         {
-            int res = n->field_0->MouseMove_74(x, y, ctrl, shift);
+            int res = n->panel_0->MouseMove_74(x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1709,15 +1709,15 @@ int TPanel::MouseUp_4A19E0(int button, int x, int y,
 {
     if (!active_6c)
         return 0;
-    if (!field_88)
+    if (!active_88)
         return 0;
     if (!mouse_captured_68)
     {
         if (!Contains_CC(x, y))
             return 0;
-        for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
+        for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
         {
-            int res = n->field_0->MouseUp_78(button, x, y, ctrl, shift);
+            int res = n->panel_0->MouseUp_78(button, x, y, ctrl, shift);
             if (res)
                 return res;
         }
@@ -1751,13 +1751,13 @@ int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
 {
     if (active_6c == 0)
         return 0;
-    if (field_88 == 0)
+    if (active_88 == 0)
         return 0;
     if (mouse_captured_68 == 0) {
         if (Contains_CC(x, y) == 0)
             return 0;
-        for (T4A2280Node* n = last_child_5c; n != 0; n = n->field_4) {
-            int r = n->field_0->DblClick_7C(button, x, y, ctrl, shift);
+        for (T4A2280Node* n = last_child_5c; n != 0; n = n->prev_4) {
+            int r = n->panel_0->DblClick_7C(button, x, y, ctrl, shift);
             if (r != 0)
                 return r;
         }
@@ -1958,25 +1958,25 @@ void TPanel::SetChildOrder_4A1EA0(TPanel* child,
     {
     case 2:
         v = 0;
-        for (n = first_child_58; n; n = n->field_8)
-            if (n->field_0 != child && n->field_0->z_order_e0 < v)
-                v = (short)n->field_0->z_order_e0;
+        for (n = first_child_58; n; n = n->next_8)
+            if (n->panel_0 != child && n->panel_0->z_order_e0 < v)
+                v = (short)n->panel_0->z_order_e0;
         child->z_order_e0 = v - 1;
         break;
     case 1:
         v = 0;
-        for (n = first_child_58; n; n = n->field_8)
-            if (n->field_0 != child && n->field_0->z_order_e0 > v)
-                v = (short)n->field_0->z_order_e0;
+        for (n = first_child_58; n; n = n->next_8)
+            if (n->panel_0 != child && n->panel_0->z_order_e0 > v)
+                v = (short)n->panel_0->z_order_e0;
         child->z_order_e0 = v + 1;
         break;
     case 0:
-        for (n = first_child_58; n; n = n->field_8)
-            if (n->field_0->z_order_e0 == pos)
+        for (n = first_child_58; n; n = n->next_8)
+            if (n->panel_0->z_order_e0 == pos)
             {
-                for (n = first_child_58; n; n = n->field_8)
-                    if (n->field_0->z_order_e0 >= pos)
-                        n->field_0->z_order_e0++;
+                for (n = first_child_58; n; n = n->next_8)
+                    if (n->panel_0->z_order_e0 >= pos)
+                        n->panel_0->z_order_e0++;
                 break;
             }
         child->z_order_e0 = pos;
@@ -1984,15 +1984,15 @@ void TPanel::SetChildOrder_4A1EA0(TPanel* child,
     }
     TPanel* saved = curr_child_3c;
     curr_child_3c = 0;
-    for (n = first_child_58; n; n = n->field_8)
-        if (n->field_0 == child)
+    for (n = first_child_58; n; n = n->next_8)
+        if (n->panel_0 == child)
         {
             Unlink_4A05D0(n);
             if (n)
             {
                 T4A2280Node* m;
-                for (m = first_child_58; m; m = m->field_8)
-                    if (m->field_0->z_order_e0 > child->z_order_e0)
+                for (m = first_child_58; m; m = m->next_8)
+                    if (m->panel_0->z_order_e0 > child->z_order_e0)
                     {
                         Insert_4A0530(n, m, 0);
                         curr_child_3c = saved;
@@ -2110,8 +2110,8 @@ MATCH_FUNC(0x4A21D0)
 unsigned char TPanel::HelpAt_4A21D0(char** text, int* id, int x, int y)
 {
     if (active_6c && Contains_CC(x, y)) {
-        for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
-            if (n->field_0->HelpAt_DC(text, id, x, y))
+        for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
+            if (n->panel_0->HelpAt_DC(text, id, x, y))
                 return 1;
         }
         if (help_string_e8 >= 0) {
@@ -2129,8 +2129,8 @@ void TPanel::M_4A2280()
     T4A2280Node* n = first_child_58;
     while (n)
     {
-        n->field_0->slot_56();
-        n = n->field_8;
+        n->panel_0->slot_56();
+        n = n->next_8;
     }
 }
 
@@ -2139,8 +2139,8 @@ MATCH_FUNC(0x4A22A0)
 int TPanel::AllOk_4A22A0()
 {
     int ok = 1;
-    for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
-        if (!n->field_0->AllOk_E4())
+    for (T4A2280Node* n = first_child_58; n; n = n->next_8) {
+        if (!n->panel_0->AllOk_E4())
             ok = 0;
     }
     return ok;
@@ -2152,8 +2152,8 @@ void TPanel::M_4A22D0()
     T4A2280Node* n = first_child_58;
     while (n)
     {
-        n->field_0->slot_59();
-        n = n->field_8;
+        n->panel_0->slot_59();
+        n = n->next_8;
     }
 }
 

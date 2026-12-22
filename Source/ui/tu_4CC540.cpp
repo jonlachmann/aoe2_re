@@ -149,7 +149,7 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int
     obj_11c->Setup_4AF3A0("Cmd", c0, c1, c2, -1, -1);
     obj_11c->SetText_4AF510(1, "<Cmd>");
     obj_11c->SetMultiState_4AF490(2);
-    ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_game_6645c4->field_1DC, g_game_6645c4->field_1DC);
+    ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_game_6645c4->game_state_1DC, g_game_6645c4->game_state_1DC);
 }
 
 // The player object returned by g_game_6645c4->CurrentPlayer_41F840 is RGE_Command; only this
@@ -301,7 +301,7 @@ int C_vt623C5C::Notify_4CCBB0(TPanel* who, int code, int id1, int id2)
             }
             if (code == 2) {
                 g_game_6645c4->Destroy_4A2120(&dialog_120);
-                SelectTool_4CD0F0(g_game_6645c4->field_1DC, g_game_6645c4->field_1DC);
+                SelectTool_4CD0F0(g_game_6645c4->game_state_1DC, g_game_6645c4->game_state_1DC);
             }
             return 1;
         }
@@ -328,7 +328,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
         return 0;
     switch (key) {
     case 0x2e:
-        if (g_game_6645c4->field_1DC == 0x12) {
+        if (g_game_6645c4->game_state_1DC == 0x12) {
             RGE_Action_Object* u = (RGE_Action_Object*)g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
             if (u) {
                 unsigned char level;
@@ -346,7 +346,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
         }
         break;
     case 0x21:
-        if (g_game_6645c4->field_1DC == 3) {
+        if (g_game_6645c4->game_state_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
             g_game_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, 1, 1);
             g_game_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
@@ -357,7 +357,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
         }
         break;
     case 0x22:
-        if (g_game_6645c4->field_1DC == 3) {
+        if (g_game_6645c4->game_state_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
             g_game_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, -1, 1);
             g_game_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);

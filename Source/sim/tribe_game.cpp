@@ -1222,10 +1222,10 @@ CvApp_5B1190::~CvApp_5B1190()
     self->registry_1D4->WriteInt_4BDF50(1, "Advanced Buttons", self->field_1C8C ? 1 : 2);
     self->registry_1D4->WriteInt_4BDF50(1, "One Click Garrisoning", self->field_1C90 ? 1 : 2);
     self->gameMode_1D8 = 0;
-    if (self->field_204) {
-        if (IsWindow((void*)self->field_204))
-            DestroyWindow((void*)self->field_204);
-        self->field_204 = 0;
+    if (self->early_exit_204) {
+        if (IsWindow((void*)self->early_exit_204))
+            DestroyWindow((void*)self->early_exit_204);
+        self->early_exit_204 = 0;
     }
     if (g_video_hwnd_75fdd0) {
         DestroyWindow((void*)g_video_hwnd_75fdd0);
@@ -1664,10 +1664,10 @@ RGE_Game_World* TRIBE_Game::NewWorld_5B2C60()
 MATCH_FUNC(0x5B2CC0)
 void TRIBE_Game::Set_5B2CC0(int a, int b)
 {
-    int old = field_1DC;
+    int old = game_state_1DC;
     Set_41F610(a, b);
     if (screen_game_149c != 0)
-        ((T4DF8F0*)screen_game_149c)->SetMode_4DF1A0(old, field_1DC);
+        ((T4DF8F0*)screen_game_149c)->SetMode_4DF1A0(old, game_state_1DC);
 }
 
 #ifndef MATCHED_NATIVE
@@ -2796,7 +2796,7 @@ int TRIBE_Game::Save_5B5860(char* name, int a2)
     if (i > 3)
         buf[i - 4] = 0;
     SetName_5B2EA0(buf);
-    if (Get9A9_4217B0() == 1 && field_B3C == 0)
+    if (Get9A9_4217B0() == 1 && last_41F660_B3C == 0)
         Hook_41F730(0, 0);
     g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
     g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
@@ -4300,7 +4300,7 @@ int TRIBE_Game::M_5B9430()
     }
     g_66bda4 = 0;
     screen_game_149c = (TRIBE_Screen_Game*)new T5B9430Game;
-    if (screen_game_149c == 0 || GAME_5B9430->field_dc != 0) {
+    if (screen_game_149c == 0 || GAME_5B9430->construct_failed_dc != 0) {
         if (screen_game_149c != 0) {
             delete GAME_5B9430;
             screen_game_149c = 0;
@@ -5196,7 +5196,7 @@ int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5
         }
         break;
     case 7:
-        if (a1->field_200 == 0)
+        if (a1->active_200 == 0)
             a1->Hook_421E60();
         else
             a1->Hook_421EC0();

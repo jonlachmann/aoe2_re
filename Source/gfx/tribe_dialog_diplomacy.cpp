@@ -560,14 +560,14 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
                 }
                 k += 3;
             }
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             g_panel_system_66ea48.DestroyPanel_49F960("Diplomacy Dialog");
             return 1;
         }
         if (who == btn_99c) {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             g_panel_system_66ea48.DestroyPanel_49F960("Diplomacy Dialog");

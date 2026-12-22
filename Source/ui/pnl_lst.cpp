@@ -150,18 +150,18 @@ void TListPanel::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6,
     case 1:
     case 2:
     case 5:
-        field_19c = 1;
+        mode_19c = 1;
         break;
     case 3:
     case 6:
-        field_19c = 2;
+        mode_19c = 2;
         break;
     case 4:
     case 7:
-        field_19c = 3;
+        mode_19c = 3;
         break;
     default:
-        field_19c = 1;
+        mode_19c = 1;
         break;
     }
     SetBevel_4BBC20(a1, a2, a3, a4, a5, a6, a7);
@@ -333,12 +333,12 @@ int TListPanel::DblClick_4B5D60(int x, int y, int ctrl, int shift)
 MATCH_FUNC(0x4B5DD0)
 __int16 TListPanel::RowAt_4B5DD0(int a2, int a3)
 {
-    int v3 = this->field_19c;
+    int v3 = this->mode_19c;
     int v4;
     if (v3 == 0)
-        v4 = this->field_158;
+        v4 = this->row_height_158;
     else
-        v4 = this->field_158 + 2 * v3 - 1;
+        v4 = this->row_height_158 + 2 * v3 - 1;
     int v5 = this->topLine_100
         + (a3 - this->borderWidth_198 - this->y_10 - v3) / v4;
     if (*GetLineText_11C(v5) == 0)
@@ -567,11 +567,11 @@ void TListPanel::Draw_4B6330()
                     goto done;
                 locked = 1;
             }
-            int h = field_158;
-            if (field_19c > 0)
-                h += field_19c * 2 - 1;
+            int h = row_height_158;
+            if (mode_19c > 0)
+                h += mode_19c * 2 - 1;
             int x = x_0c + 4;
-            int y = n * h + borderWidth_198 + h / 2 + y_10 + field_19c - 4;
+            int y = n * h + borderWidth_198 + h / 2 + y_10 + mode_19c - 4;
             int len = width_14 - 8;
             render_area_20->HLine_461370(x, y, len, separatorColor_1c4);
             y++;
@@ -610,8 +610,8 @@ void TListPanel::DrawHighlightBar_4B6560()
             {
                 int x0 = x_0c + borderWidth_198;
                 int x1 = width_14 - borderWidth_198 + x_0c - 1;
-                int y0 = rect[1] - field_19c;
-                int y1 = field_19c + rect[3];
+                int y0 = rect[1] - mode_19c;
+                int y1 = mode_19c + rect[3];
                 switch (bevelType_188)
                 {
                 case 0:

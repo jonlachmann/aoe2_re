@@ -54,7 +54,7 @@ public:
     virtual void SetText_124(int v);  // slot +0x124 (index 73, 0x4B5190)
 
     T4BD4B0Node* lines_f8;        // +0xF8 head of the indexed node chain
-    short field_fc;               // +0xFC capacity
+    short capacity_fc;               // +0xFC capacity
     char pad_fe[0x100 - 0xfe];    // +0xFE..+0x100
     union {
         char* field_100;          // +0x100 text buffer (pnl_edit-region view)
@@ -85,7 +85,7 @@ public:
     int f_144;  // +0x144
     TPanel* scrollbar_148;        // +0x148 subobject dispatched by 0x4BBCE0
     int field_14c;                // +0x14C gate
-    int field_150;                // +0x150 text flag
+    int text_flag_150;                // +0x150 text flag
     char pad_154[0x158 - 0x154];  // +0x154..+0x158
     int array_158[9];             // +0x158..+0x17B, int table
     short array_17c[4];           // +0x17C..+0x183, short table
@@ -103,7 +103,7 @@ public:
     int field_19c;                // +0x19C
     char pad_1A0[0x4];
     int f_1a4;  // +0x1A4
-    unsigned char field_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
+    unsigned char setup_flag_1a8;      // +0x1A8 input setup flag (0x4B46C0 a15)
     char pad_1a9[0x1ac - 0x1a9];
     unsigned int blinkInterval_1ac;       // +0x1AC caret blink interval (ms)
     int editTime_1b0;                // +0x1B0 time of the last edit (timeGetTime)

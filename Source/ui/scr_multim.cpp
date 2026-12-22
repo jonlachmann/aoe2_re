@@ -607,7 +607,7 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
     }
     Timer_5032B0();
     Step_501B10();
-    if (g_game_6645c4->field_200 == 0)
+    if (g_game_6645c4->active_200 == 0)
         g_game_6645c4->Hook_421EC0();
     if (end_on_sound_b04 == 1 && sound_b24 && !sound_b24->IsPlaying_520C40())
         done_afc = 1;

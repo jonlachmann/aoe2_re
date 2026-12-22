@@ -283,7 +283,7 @@ int TRIBE_Screen_Campaign_Selection::Idle_4D5A10()
         SetCurrChild_4A1DD0(player_list_7fc);
         built_834 = 1;
     }
-    if (built_834 && !g_game_6645c4->field_200)
+    if (built_834 && !g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
     return M_4A1160();
 }

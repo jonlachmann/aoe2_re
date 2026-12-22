@@ -384,7 +384,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50("tpnl_btn::draw"))
     {
-        SelectObject_61C06C(render_area_20->DC_38, field_8c);
+        SelectObject_61C06C(render_area_20->DC_38, font_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
         if (text2_1c8[0] != 0 && *text2_1c8[0] != 0)
@@ -402,7 +402,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50("tpnl_btn::draw2"))
     {
         char buf[12];
-        SelectObject_61C06C(render_area_20->DC_38, field_8c);
+        SelectObject_61C06C(render_area_20->DC_38, font_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         sub_5FCE14(buf, "%d", count_2dc);
         SetTextColor_61C07C(render_area_20->DC_38, 0);

@@ -240,7 +240,7 @@ public:
     char pad_1f8[0x200 - 0x1f8];
     int f200;                     // +0x200 (0x4E0110)
     char pad_204[0x214 - 0x204];
-    char f214;                    // +0x214 map shown
+    char map_shown_214;                    // +0x214 map shown
     char f215;                    // +0x215 (0x4E84C0)
 };
 
@@ -305,11 +305,11 @@ public:
     char pad_04[0x38 - 4];
     int f38;                      // +0x38
     char pad_3c[0x6c - 0x3c];
-    int f6c;                      // +0x6C active
+    int active_6c;                      // +0x6C active
     char pad_70[0xf8 - 0x70];
-    void* field_f8;               // +0xF8 child panel
+    void* child_f8;               // +0xF8 child panel
     void* field_fc;               // +0xFC
-    TListPanel* field_100;              // +0x100 row owner
+    TListPanel* row_owner_100;              // +0x100 row owner
 };
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
@@ -585,9 +585,9 @@ public:
     int player_1214;              // +0x1214
     short val_1218;               // +0x1218
     char pad_121a[0x121c - 0x121a];
-    SRec1224* f121c;              // +0x121C record list (0x4E6C30)
-    SRec1224* f1220;              // +0x1220 record list (0x4DCBF0)
-    SRec1224* f1224;              // +0x1224 record list (0x4E68A0)
+    SRec1224* records_121c;              // +0x121C record list (0x4E6C30)
+    SRec1224* records_1220;              // +0x1220 record list (0x4DCBF0)
+    SRec1224* records_1224;              // +0x1224 record list (0x4E68A0)
     char pad_1228[0x122c - 0x1228];
     short count_122c;             // +0x122C
     short count_122e;             // +0x122E (+0x1220 count)
@@ -646,7 +646,7 @@ public:
     unsigned time_17b4;           // +0x17B4 last 0x4E3850 run
     char f17b8;                   // +0x17B8 (0x4DB730: run 0x4E6430)
     char pad_17b9[0x17bc - 0x17b9];
-    unsigned f17bc;               // +0x17BC last 0x4E6430 toggle
+    unsigned last_toggle_17bc;               // +0x17BC last 0x4E6430 toggle
     unsigned flash_17c0;          // +0x17C0 last button flash (0x4E6480)
     int f17c4;                    // +0x17C4
     int chat_end_17c8;            // +0x17C8 scrolled to the end (0x4E82B0)

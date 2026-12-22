@@ -20,9 +20,9 @@ class TPanel;
 // +0x08, tail at [panel+0x5C] walked back via +0x04.
 class T4A2280Node {
 public:
-    TPanel* field_0;          // +0x00 panel
-    T4A2280Node* field_4;         // +0x04 prev
-    T4A2280Node* field_8;         // +0x08 next
+    TPanel* panel_0;          // +0x00 panel
+    T4A2280Node* prev_4;         // +0x04 prev
+    T4A2280Node* next_8;         // +0x08 next
 };
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -131,7 +131,7 @@ public:
     int overlap_children_7c;                 // +0x7C
     int handle_mouse_80;                 // +0x80 mouse enable
     int just_drawn_84;                 // +0x84
-    int field_88;                 // +0x88 active
+    int active_88;                 // +0x88 active
     int clip_rgn_8c;                 // +0x8C clip region
     int rect_l_90;                 // +0x90
     int rect_t_94;                 // +0x94

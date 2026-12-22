@@ -29,15 +29,15 @@ void C_cluster_522D20::Free_522CD0()
 MATCH_FUNC(0x522F90)
 void TClipSpan::Free_522F90()
 {
-    if (field_3c)
-        free_5F90B0(field_3c);
-    if (field_40)
-        free_5F90B0(field_40);
-    if (field_44)
-        free_5F90B0(field_44);
-    if (field_48)
-        free_5F90B0(field_48);
-    if (field_4c)
-        free_5F90B0(field_4c);
+    if (row_heads_3c)
+        free_5F90B0(row_heads_3c);
+    if (row_tails_40)
+        free_5F90B0(row_tails_40);
+    if (row_min_44)
+        free_5F90B0(row_min_44);
+    if (row_max_48)
+        free_5F90B0(row_max_48);
+    if (row_counts_4c)
+        free_5F90B0(row_counts_4c);
     this->Free_522CD0();
 }

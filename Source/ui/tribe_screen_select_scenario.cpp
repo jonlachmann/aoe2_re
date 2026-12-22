@@ -332,7 +332,7 @@ int TRIBE_Screen_Select_Scenario::Tick_51C990()
         Tabs_51CF50();
         SetCurrChild_4A1DD0(scenario_list_800);
     }
-    if (g_game_6645c4->field_200 == 0)
+    if (g_game_6645c4->active_200 == 0)
         g_game_6645c4->Hook_421EC0();
     if (mp_setup_834 && relookup_850)
     {

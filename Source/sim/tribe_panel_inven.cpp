@@ -251,7 +251,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
     }
     if (render_area_20->GetDC_45FE50("tpnl_inv::draw") != 0)
     {
-        g_iat_SelectClipRgn_61C06C((int)render_area_20->DC_38, field_8c);
+        g_iat_SelectClipRgn_61C06C((int)render_area_20->DC_38, background_mode_8c);
         oldFont = g_iat_SelectObject_61C038(render_area_20->DC_38, font_124);
         oldAlign = g_iat_SetTextAlign_61C090(render_area_20->DC_38, 2);
         g_iat_SetBkMode_61C074((int)render_area_20->DC_38, 1);

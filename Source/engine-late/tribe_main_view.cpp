@@ -581,7 +581,7 @@ int E5DF_KView::KeyScroll_5DF370()
         short dx = 0;
         short dy = 0;
         ProgInfo* cfg = g_game_6645c4->progInfo_24;
-        if (g_game_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
+        if (g_game_6645c4->game_state_1DC == 0x12 && this->world && this->world->obj_1a4) {
             E5DF_KObj* o = ((E5DF_KObj*)this->world->obj_1a4);
             if (keys[0x26] > 1) {
                 ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
@@ -677,7 +677,7 @@ int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
     int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
-    int s = g_game_6645c4->field_1DC;
+    int s = g_game_6645c4->game_state_1DC;
     if (s == 1 || (s > 6 && s <= 8))
         Redraw_20(1);
     return 1;
@@ -711,7 +711,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
     int mode;
     if (!g_game_6645c4->Hook_41F660(0)
         && ((mode = g_game_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
-    int screen = g_game_6645c4->field_1DC;
+    int screen = g_game_6645c4->game_state_1DC;
     switch (screen) {
     case 18:
         if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34) {
@@ -862,7 +862,7 @@ int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
         Slot64(a, b);
         return 1;
     }
-    switch (g_game_6645c4->field_1DC) {
+    switch (g_game_6645c4->game_state_1DC) {
     case 0:
         Hook_4A1CD0();
         Slot63(2, mouse_x_c8, mouse_y_cc, c, d);
@@ -894,10 +894,10 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
-    int screen = g_game_6645c4->field_1DC;
+    int screen = g_game_6645c4->game_state_1DC;
     if (drag_16c) {
         Cancel_104();
-        if (g_game_6645c4->field_1DC == 0x15)
+        if (g_game_6645c4->game_state_1DC == 0x15)
             Box_12c(box_148[0], box_148[1], box_148[2], box_148[3],
                                      c == 0 && d == 0);
         if (screen != 0) {
@@ -1214,7 +1214,7 @@ int TRIBE_Main_View::Slot42_5E0B60(int a, int b, int c, int d)
     if (!g_game_6645c4->Hook_41F660(0)) {
         int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-            if (g_game_6645c4->field_1DC != 0x13)
+            if (g_game_6645c4->game_state_1DC != 0x13)
                 CaptureMouse_4A1C70();
             else {
                 if (player_10c->sel_1a4) {
@@ -1261,7 +1261,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
-    int screen = g_game_6645c4->field_1DC;
+    int screen = g_game_6645c4->game_state_1DC;
     if (drag_16c) {
         Cancel_104();
         return 1;
@@ -1281,7 +1281,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
         int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 5 || mode == 7)
             return 1;
-        screen = g_game_6645c4->field_1DC;
+        screen = g_game_6645c4->game_state_1DC;
         if (screen == 0) {
             if (!shift) {
                 Select_120(x, y, 1, -1, alt);
@@ -1307,7 +1307,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     if (g_game_6645c4->gameMode_1D8 == 7)
         return 1;
     ClearMarks_5E2850();
-    if (g_game_6645c4->field_1DC) {
+    if (g_game_6645c4->game_state_1DC) {
         g_game_6645c4->slot_004(0, 0);
         return 1;
     }
@@ -1391,12 +1391,12 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
     if (g_game_6645c4->field_1E0 == 3)
         flag = 0;
     ctl->Prep_28(&pick.x, &pick.y, table_108, flag);
-    if (g_game_6645c4->field_1DC == 8)
+    if (g_game_6645c4->game_state_1DC == 8)
         sel = 0;
     int r = ctl->Cmd_24(g_game_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
                                   0, 1, 1, 1, 0, 0);
     if (r == 0) {
-        int screen = g_game_6645c4->field_1DC;
+        int screen = g_game_6645c4->game_state_1DC;
         if (screen == 1) {
             if (!GAME_5E1070->Place_c8(pl, pick.x, pick.y, 0))
                 return 0;
@@ -1450,7 +1450,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
         Redraw_20(1);
         return 1;
     }
-    if (r == 9 && g_game_6645c4->field_1DC == 8) {
+    if (r == 9 && g_game_6645c4->game_state_1DC == 8) {
         T5E10Unit* t = ((T5E10Unit*)W_5E1070()->GetObject_5EA420(id));
         if (!t)
             return 0;

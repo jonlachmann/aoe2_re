@@ -429,7 +429,7 @@ MATCH_FUNC(0x4B8160)
 void T4A5920Ctl::M_4B8160(int a1, int a2)
 {
     FreePicture_4B83D0();
-    field_20c = 1;
+    shape_valid_20c = 1;
     shape_214 = (T4A5920Shape*)a1;
     resId_1fc = a2;
     ownsPicture_208 = 0;
@@ -525,7 +525,7 @@ void T4A5920Ctl::SetFrame_4B8440(int a1)
     int w;
     int h;
     frame_218 = a1;
-    if (field_200 && field_20c == 1 && shape_214)
+    if (field_200 && shape_valid_20c == 1 && shape_214)
     {
         shape_214->Size_51EB40(a1, &w, &h);
         SetPosSize_0C(x_0c, y_10, w, h);
@@ -537,7 +537,7 @@ void T4A5920Ctl::SetFrame_4B8440(int a1)
 MATCH_FUNC(0x4B84A0)
 void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 {
-    field_220 = a1;
+    first_frame_220 = a1;
     frameCount_224 = a2;
     frame_218 = a1;
     animate_21c = 1;

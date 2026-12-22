@@ -29,7 +29,7 @@ public:
     int field_534;                // +0x534
     int field_538;                // +0x538
     int field_53c;                // +0x53C
-    int field_540;                // +0x540 0..3 mode
+    int mode_540;                // +0x540 0..3 mode
     int field_544;                // +0x544
     int field_548;                // +0x548
 

@@ -423,9 +423,9 @@ void TInputPanel::SetText_4B3160(char* a2)
     {
         if (a2 != 0)
         {
-            memset(field_100, 0, field_fc);
-            strncpy_5FCB40(field_100, a2, field_fc - 1);
-            field_100[field_fc - 1] = 0;
+            memset(field_100, 0, capacity_fc);
+            strncpy_5FCB40(field_100, a2, capacity_fc - 1);
+            field_100[capacity_fc - 1] = 0;
             field_104 = strlen(field_100);
         }
         else
@@ -434,7 +434,7 @@ void TInputPanel::SetText_4B3160(char* a2)
             field_104 = 0;
         }
         g_iat_SetWindowTextA_61C318((int)lines_f8, field_100);
-        field_150 = 0;
+        text_flag_150 = 0;
     }
     SetRedraw_20(1);
 }
@@ -611,7 +611,7 @@ int TInputPanel::SetCapacity_4B36D0(int a2)
     field_100 = result;
     if (result == 0)
         return (int)result;
-    field_fc = (short)a2;
+    capacity_fc = (short)a2;
     *result = 0;
     field_104 = 0;
     return 1;

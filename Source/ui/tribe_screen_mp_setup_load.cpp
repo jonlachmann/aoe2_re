@@ -205,7 +205,7 @@ void TRIBE_Screen_MP_Setup_Load::ShowSavedSettings_4F3830()
         Base()->game_type_aec->M_4B28B0(1);
     else if (hdr_ddc.field_dfc)
         Base()->game_type_aec->M_4B28B0(2);
-    else if (hdr_ddc.field_c04) {
+    else if (hdr_ddc.scenario_game_c04) {
         Base()->game_type_aec->M_4B28B0(3);
         Base()->map_type_af4->SetActive_14(0);
         Base()->map_size_afc->SetActive_14(0);

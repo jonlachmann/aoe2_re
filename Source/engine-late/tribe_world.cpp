@@ -2720,7 +2720,7 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
     case 100:
         if (g_game_6645c4->Get9A9_4217B0()) {
             ((T5CD1C0Sel*)g_game_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
-            if (g_game_6645c4->field_1DC == 6 && g_game_6645c4->field_1E0 == 1)
+            if (g_game_6645c4->game_state_1DC == 6 && g_game_6645c4->field_1E0 == 1)
                 g_game_6645c4->slot_004(0, 0);
             g_game_6645c4->SelectPlayer_014(0);
         }

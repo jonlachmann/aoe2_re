@@ -1790,11 +1790,11 @@ void RGE_View::SetTable_5D4000(ViewObjTable* t)
         this->map = t->map;
         this->map->RefreshAll_47C850();
         this->map->InitShapes_482D90(this);
-        this->tile_w = this->map->f8eae;
-        this->tile_h = this->map->f8eb0;
-        this->half_w = this->map->f8eb4;
-        this->half_h = this->map->f8eb2;
-        this->elev_h = this->map->f8eb6;
+        this->tile_w = this->map->tile_width_8eae;
+        this->tile_h = this->map->tile_height_8eb0;
+        this->half_w = this->map->half_tile_width_8eb4;
+        this->half_h = this->map->half_tile_height_8eb2;
+        this->elev_h = this->map->elev_height_8eb6;
         this->Sub_5D3F00();
     } else {
         this->map = 0;
@@ -1822,13 +1822,13 @@ void RGE_View::SetWorld_5D40C0(ViewWorld* w)
 MATCH_FUNC(0x5D40F0)
 void RGE_View::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 {
-    if (this->map && g_game_6645c4->field_1DC != 0x15)
+    if (this->map && g_game_6645c4->game_state_1DC != 0x15)
         this->map->Fill_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
     this->map_left_148 = x0;
     this->map_top_14c = y0;
     this->map_right_150 = x1;
     this->map_bottom_154 = y1;
-    if (this->map && g_game_6645c4->field_1DC != 0x15)
+    if (this->map && g_game_6645c4->game_state_1DC != 0x15)
         this->map->Fill_47C740(x0, y0, x1, y1, 0x10);
     this->SetRedraw_20(1);
 }
@@ -1947,7 +1947,7 @@ void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
                 r.bottom = area->bottom;
         }
     }
-    f2ec = 1;
+    scroll_blits_2ec = 1;
     num_scrolls_2f4 = n;
     cur_scroll_2fc = -1;
     scroll_ox_300 = rect_l_90;
@@ -1957,7 +1957,7 @@ void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
 WIP_FUNC(0x5D45E0)
 void RGE_View::Sub_5D45E0(int force)
 {
-    if (!f2ec)
+    if (!scroll_blits_2ec)
         return;
     if (!force && ((ViewSurface*)render_area_20->Surface_3C)->vt->GetBltStatus(((ViewSurface*)render_area_20->Surface_3C), 1))
         return;
@@ -1977,7 +1977,7 @@ void RGE_View::Sub_5D45E0(int force)
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
     }
-    f2ec = 0;
+    scroll_blits_2ec = 0;
 }
 
 // 0x5D46C0 — view::draw: redraw the map view. With nothing cached (+0x108 == 0)
@@ -2095,12 +2095,12 @@ void RGE_View::Draw_5D46C0()
                     this->Sub_5D42B0(&dst, &src, dx, dy);
                     if (g_mouse_pointer_66db7c != 0)
                         g_mouse_pointer_66db7c->Poll_48B5B0();
-                    if (this->f2ec != 0)
+                    if (this->scroll_blits_2ec != 0)
                         this->Sub_5D45E0(0);
                 } else {
                     this->render_area_20->Scroll_460D40((int*)&dst, (int*)&src, dx, dy,
                                                      this->rect_l_90, this->rect_t_94);
-                    this->f2ec = 0;
+                    this->scroll_blits_2ec = 0;
                 }
                 this->overlay_348->Scroll_5DCA40(dx, dy);
 
@@ -2215,9 +2215,9 @@ void RGE_View::Draw_5D46C0()
 
     if (g_mouse_pointer_66db7c != 0)
         g_mouse_pointer_66db7c->Poll_48B5B0();
-    if (this->f2ec != 0)
+    if (this->scroll_blits_2ec != 0)
         this->Sub_5D45E0(0);
-    switch (g_game_6645c4->field_1DC) {
+    switch (g_game_6645c4->game_state_1DC) {
     case 9:
     case 10:
     case 19:
@@ -2560,7 +2560,7 @@ place:
         else
             f = 0x2a - f;
         g_shape_draw_flags_74079c = (f << 4) | 9;
-        if (res == 9 && g_game_6645c4->gameMode_1D8 == 7 && g_game_6645c4->field_1DC == 8) {
+        if (res == 9 && g_game_6645c4->gameMode_1D8 == 7 && g_game_6645c4->game_state_1DC == 8) {
             unsigned f2 = (table_108->f10 >> 8) & 3;
             if (f2 < 4)
                 f2 += 0x33;
@@ -2577,8 +2577,8 @@ place:
         char col = g_65e3c5;
         if (res)
             col = g_color_background_65e3c7;
-        if (g_game_6645c4->field_1DC == 8 && g_game_6645c4->field_1E0 == 1 && preview_178) {
-            ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
+        if (g_game_6645c4->game_state_1DC == 8 && g_game_6645c4->field_1E0 == 1 && preview_178) {
+            ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->player_color_158, preview_178->f35,
                                             0, fl, col);
         } else {
             int a6 = 0;
@@ -2590,7 +2590,7 @@ place:
                     a5 = g_game_6645c4->field_426;
             }
             ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy,
-                                            ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->f158, a5, a6,
+                                            ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->player_color_158, a5, a6,
                                             fl, col);
         }
     }
@@ -2612,7 +2612,7 @@ void RGE_View::Sub_5D5AB0()
     if (pt.x >= rect_l_90 && pt.x <= rect_r_98 && pt.y >= rect_t_94 && pt.y <= rect_b_9c &&
         Pick_5D5BD0(0x28, 0, pt.x, pt.y, &pk, 0) == 0x33) {
         short size;
-        if (g_game_6645c4->field_1DC == 0x13) {
+        if (g_game_6645c4->game_state_1DC == 0x13) {
             pk.x = (float)((int)(pk.x * 0.33333334f) * 3) + 1.0f;
             pk.y = (float)((int)(pk.y * 0.33333334f) * 3) + 1.0f;
             size = 3;
@@ -2939,8 +2939,8 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                 this->mode == 0x15 || this->mode == 0xb || this->mode == 0xe) {
                 if (!clipped && (this->mode == 0xa || this->mode == 0xb || this->mode == 0xe)) {
                     ViewMap* map = this->map;
-                    unsigned char t = tile->f5;
-                    short r = map->terrains[t].f14c;
+                    unsigned char t = tile->terrain_5;
+                    short r = map->terrains[t].replacement_14c;
                     if (r != -1)
                         t = (unsigned char)r;
                     if (this->mode == 0xa && this->f104 != 0 && t < map->num_terrains)
@@ -3287,10 +3287,10 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     if (this->b16c == 2)
         this->draw_list_34c->Add_5DC8F0(4, 0x14, this->mouse_x_c8 - dx, this->mouse_y_cc - dy, this->f170 - dx,
                                this->f174 - dy, 0, 0, 0, 0, 0x28, 0xff, 0);
-    int st = g_game_6645c4->field_1DC;
+    int st = g_game_6645c4->game_state_1DC;
     if (st == 1 || (st > 6 && st <= 8))
         Hook_110();
-    if (g_game_6645c4->field_1DC == 0x15)
+    if (g_game_6645c4->game_state_1DC == 0x15)
         Hook_10C();
 
     int redraw = 0;
@@ -3530,7 +3530,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     this->bottom -= dy;
 
     V5D_Clip* cl = this->cur_clip_spans_194;
-    sub_619820(this->f340, cl->f3c, cl->f40, cl->f58, cl->f60, cl->f5c, cl->f64);
+    sub_619820(this->rows_340, cl->f3c, cl->f40, cl->f58, cl->f60, cl->f5c, cl->f64);
     this->render_area_20->cur_clip_spans_d0 = this->cur_clip_spans_194;
     sub_619940(g_color_background_65e3c7, (unsigned char)g_color_fill_65e3c8);
     sub_619980(0, 0);
@@ -3788,8 +3788,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     int ret = 0;
     TShape* shp = 0;
     if ((tile->bb & 1) && !tile->pic) {
-        int t = tile->f5;
-        short alt = this->map->terrains[t].f14c;
+        int t = tile->terrain_5;
+        short alt = this->map->terrains[t].replacement_14c;
         if (alt != -1)
             t = alt;
         int prio = this->map->terrains[t].prio;
@@ -3806,9 +3806,9 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             int ny = g_terrain_neighbours_65e4d8[k].dy + r;
             if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
                 ViewTile* nt = &this->map->rows[ny][nx];
-                int nter = nt->f5;
+                int nter = nt->terrain_5;
                 heights[k] = nt->terrain;
-                short a = this->map->terrains[nter].f14c;
+                short a = this->map->terrains[nter].replacement_14c;
                 if (a != -1)
                     nter = a;
                 if (nter != t) {
@@ -3847,8 +3847,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
                 if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
-                    int nter = this->map->rows[ny][nx].f5;
-                    short a = this->map->terrains[nter].f14c;
+                    int nter = this->map->rows[ny][nx].terrain_5;
+                    short a = this->map->terrains[nter].replacement_14c;
                     if (a != -1)
                         nter = a;
                     if (nter == bt)
@@ -3968,7 +3968,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         DrawShape_5D9410(x, y, pic2, frame2, vis, flags, a8, a9);
         ret = 1;
     }
-    if (this->map->f9038)
+    if (this->map->drop_tile_cache_9038)
         tile->pic = 0;
     return ret;
 #else
@@ -4643,7 +4643,7 @@ ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, 
             dx = 0;
             dy = 0;
         }
-        *out_x = o->f28 + dx + sx;
+        *out_x = o->screen_x_28 + dx + sx;
         *out_y = o->f2a + dy + sy;
     }
     return found;
@@ -4936,7 +4936,7 @@ int RGE_View::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
     int ty = (int)pick.y;
     Pick_5D5BD0(0x28, 0, x0, y0, &pick, 0);
     short brush = g_game_6645c4->editorBrushSize_42E;
-    switch (g_game_6645c4->field_1DC) {
+    switch (g_game_6645c4->game_state_1DC) {
     case 9:
         if (down && g_game_6645c4->editorTerrain_42A != -1)
             ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_game_6645c4->editorTerrain_42A);

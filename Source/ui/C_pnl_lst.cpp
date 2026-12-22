@@ -812,7 +812,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
     else if (v == 2)
     {
         list_100->SetActive_14(1);
-        int gap = list_100->field_19c;
+        int gap = list_100->mode_19c;
         if (gap == 0)
         {
             int brd = list_100->borderWidth_198;
@@ -864,7 +864,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
                 {
                     list_h_124 -= room;
                     list_100->slot_07(0, 0, list_w_120, list_h_124);
-                    int gap = list_100->field_19c;
+                    int gap = list_100->mode_19c;
                     if (gap == 0)
                     {
                         int brd = list_100->borderWidth_198;
@@ -909,7 +909,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
             {
                 list_h_124 -= over;
                 list_100->slot_07(0, 0, list_w_120, list_h_124);
-                int gap = list_100->field_19c;
+                int gap = list_100->mode_19c;
                 if (gap == 0)
                 {
                     int brd = list_100->borderWidth_198;

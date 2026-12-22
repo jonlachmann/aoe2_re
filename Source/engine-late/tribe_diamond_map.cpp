@@ -149,7 +149,7 @@ int TRIBE_Diamond_Map::Slot37_5DE8A0(int x, int y, int c, int d)
     if (!g_game_6645c4->Hook_41F660(0)) {
         int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-            int st = g_game_6645c4->field_1DC;
+            int st = g_game_6645c4->game_state_1DC;
             if (st != 0x6f && st != 0x6d && st != 0x82 && st != 0x83 && st != 0x84
                 && st != 0x85 && st != 0x86 && st != 0x87 && st != 0x88
                 && Cfg62CEE8()->mode_8e0 == 2) {
@@ -173,13 +173,13 @@ int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
     int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (g_game_6645c4->Hook_41F660(0)) {
-            if (f_158)
+            if (dragging_158)
                 Release_4457F0();
             else
                 Hook_4A1CD0();
             return 0;
         }
-        if (f_158) {
+        if (dragging_158) {
             Drag_445750(x, y);
             return 1;
         }
@@ -196,7 +196,7 @@ int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
 {
     int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-        if (f_158) {
+        if (dragging_158) {
             Release_4457F0();
             return 1;
         }
@@ -205,7 +205,7 @@ int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
         V62CEE8_Tile* tile;
         if (!g_game_6645c4->Hook_41F660(0) && g_game_6645c4->gameMode_1D8 != 5
             && Pick_445560(x, y, &col, &row, &tile)) {
-            switch (g_game_6645c4->field_1DC) {
+            switch (g_game_6645c4->game_state_1DC) {
             case 5:
                 Slot69(x, y);
                 return 1;
@@ -254,7 +254,7 @@ int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
 {
     int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-        if (f_158) {
+        if (dragging_158) {
             Release_4457F0();
             return 1;
         }
@@ -263,7 +263,7 @@ int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
             return 0;
         if (b_f0 == 1 || b_f0 == 2) {
             if (Cfg62CEE8()->mode_8e0 == 2) {
-                if (!g_game_6645c4->field_1DC && g_game_6645c4->gameMode_1D8 != 5) {
+                if (!g_game_6645c4->game_state_1DC && g_game_6645c4->gameMode_1D8 != 5) {
                     if (!d) {
                         if (Slot67(x, y))
                             return 1;
@@ -276,7 +276,7 @@ int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
                     }
                 }
             } else if (g_game_6645c4->gameMode_1D8 != 7) {
-                if (g_game_6645c4->field_1DC) {
+                if (g_game_6645c4->game_state_1DC) {
                     g_game_6645c4->slot_004(0, 0);
                     return 0;
                 }

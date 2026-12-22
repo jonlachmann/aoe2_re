@@ -23,17 +23,17 @@ struct T5230F0Span {
 // was C_cluster_522EB0
 class TClipSpan : public C_cluster_522D20 {
 public:
-    T5230F0Span** field_3c;       // +0x3C per-row span list head
-    T5230F0Span** field_40;       // +0x40 per-row span list tail
-    int* field_44;                // +0x44 per-row min column
-    int* field_48;                // +0x48 per-row max column
-    int* field_4c;                // +0x4C per-row span count
-    int field_50;                 // +0x50 row count (height, >= 16)
-    int field_54;                 // +0x54 width (>= 16)
-    int field_58;                 // +0x58 clip x min
-    int field_5c;                 // +0x5C clip x max
-    int field_60;                 // +0x60 clip y min
-    int field_64;                 // +0x64 clip y max
+    T5230F0Span** row_heads_3c;       // +0x3C per-row span list head
+    T5230F0Span** row_tails_40;       // +0x40 per-row span list tail
+    int* row_min_44;                // +0x44 per-row min column
+    int* row_max_48;                // +0x48 per-row max column
+    int* row_counts_4c;                // +0x4C per-row span count
+    int height_50;                 // +0x50 row count (height, >= 16)
+    int width_54;                 // +0x54 width (>= 16)
+    int clip_x0_58;                 // +0x58 clip x min
+    int clip_x1_5c;                 // +0x5C clip x max
+    int clip_y0_60;                 // +0x60 clip y min
+    int clip_y1_64;                 // +0x64 clip y max
     // sizeof == 0x68 (`new` size in 0x460740)
 
     TClipSpan(int w, int h);                     // 0x522EB0

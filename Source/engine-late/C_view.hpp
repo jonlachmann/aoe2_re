@@ -13,7 +13,7 @@ struct ViewTile {
     short sx;                     // +0x00 screen x
     short sy;                     // +0x02 screen y
     unsigned char terrain;        // +0x04 tile-size index
-    unsigned char f5;             // +0x05 terrain type
+    unsigned char terrain_5;             // +0x05 terrain type
     unsigned char elevation;      // +0x06
     unsigned char f7;             // +0x07
     char pad_08;
@@ -60,7 +60,7 @@ struct ViewTerrain {              // 0x1A0 bytes
     unsigned char fd8;            // +0x4C (map+0xD8)
     unsigned char fd9;            // +0x4D (map+0xD9)
     ViewFrameSet frames[19];      // +0x4E by tile-size index (0x5DA280)
-    short f14c;                   // +0xC0 (map+0x14C) replacement terrain or -1
+    short replacement_14c;                   // +0xC0 (map+0x14C) replacement terrain or -1
     unsigned char rep_r;          // +0xC2 row repeat of the variant pattern
     char pad_c3;
     unsigned char rep_c;          // +0xC4 column repeat
@@ -80,16 +80,16 @@ struct ViewMap {
     char pad_8e90[0x8ea8 - 0x8e90];
     short num_terrains;           // +0x8EA8
     char pad_8eaa[0x8eae - 0x8eaa];
-    short f8eae;                  // +0x8EAE tile width
-    short f8eb0;                  // +0x8EB0 tile height
-    short f8eb2;                  // +0x8EB2 half tile height
-    short f8eb4;                  // +0x8EB4 half tile width
-    short f8eb6;                  // +0x8EB6 elevation height
+    short tile_width_8eae;                  // +0x8EAE tile width
+    short tile_height_8eb0;                  // +0x8EB0 tile height
+    short half_tile_height_8eb2;                  // +0x8EB2 half tile height
+    short half_tile_width_8eb4;                  // +0x8EB4 half tile width
+    short elev_height_8eb6;                  // +0x8EB6 elevation height
     char pad_8eb8[0x8ecd - 0x8eb8];
     char f8ecd;                   // +0x8ECD
     char f8ece;                   // +0x8ECE
     char pad_8ecf[0x9038 - 0x8ecf];
-    int f9038;                    // +0x9038 drop cached tile images after drawing
+    int drop_tile_cache_9038;                    // +0x9038 drop cached tile images after drawing
 
     void Sub_481410(short dx, short dy, ViewTile* tile, float* fx, float* fy);
     void Fill_47C740(int x0, int y0, int x1, int y1, int flags);
@@ -126,7 +126,7 @@ struct ViewWorld {
     char pad_a0[0xac - 0xa0];
     ViewRectSrc rect_ac;          // +0xAC
     char pad_ad[0x158 - 0xad];
-    int f158;                     // +0x158 player colour (0x5D5210)
+    int player_color_158;                     // +0x158 player colour (0x5D5210)
     char pad_15c[0x168 - 0x15c];
     float view_x;                 // +0x168 view centre (tiles)
     float view_y;                 // +0x16C
@@ -150,7 +150,7 @@ struct ViewObject {
     RGE_Master_Static_Object* f8;           // +0x08
     ViewWorld* owner_0c;          // +0x0C owning player
     char pad_10[0x28 - 0x10];
-    short f28;                    // +0x28 screen offset x (0x5DA460)
+    short screen_x_28;                    // +0x28 screen offset x (0x5DA460)
     short f2a;                    // +0x2A
     char pad_2c[0x35 - 0x2c];
     unsigned char f35;            // +0x35 (wall/gate state, 0x5D5210)
@@ -424,7 +424,7 @@ public:
     char pad_2dc[0x2e4 - 0x2dc];
     int buf_x;                    // +0x2E4 ring-buffer origin in `back`
     int buf_y;                    // +0x2E8
-    int f2ec;                     // +0x2EC scroll blits pending (0x5D42B0)
+    int scroll_blits_2ec;                     // +0x2EC scroll blits pending (0x5D42B0)
     struct ViewScroll* scrolls_2f0; // +0x2F0 queued scroll blits
     int num_scrolls_2f4;          // +0x2F4
     int max_scrolls_2f8;          // +0x2F8

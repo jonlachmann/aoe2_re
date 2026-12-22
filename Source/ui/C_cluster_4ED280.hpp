@@ -165,10 +165,10 @@ public:
     char pad_8d0[0x938 - 0x8d0];
     int* resTitle_938;               // +0x938 resolution panel title
     int* resLabels_93c[3];            // +0x93C resolution row labels
-    int* field_948;               // +0x948 panel title control
-    int* field_94c[3];            // +0x94C row label controls
+    int* title_948;               // +0x948 panel title control
+    int* row_labels_94c[3];            // +0x94C row label controls
     int* resRadios_958[3];            // +0x958
-    int* field_964[3];            // +0x964 row button controls (S4AF400)
+    int* row_buttons_964[3];            // +0x964 row button controls (S4AF400)
     char pad_970[0x978 - 0x970];
     int field_978[1];             // +0x978 address passed as an argument
     int* field_97c;               // +0x97C object pointer

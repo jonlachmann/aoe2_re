@@ -220,7 +220,7 @@ int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
                 M_447C00();
                 return 1;
             }
-        } else if (src == (int)f_81c) {
+        } else if (src == (int)cancel_button_81c) {
             if (code == 1) {
                 M_447C00();
                 return 1;
@@ -234,7 +234,7 @@ int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
                 Accept_447DD0();
                 return 1;
             }
-        } else if (src == (int)f_818) {
+        } else if (src == (int)ok_button_818) {
             if (code == 1) {
                 Accept_447DD0();
                 return 1;

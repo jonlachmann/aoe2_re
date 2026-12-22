@@ -1164,7 +1164,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     M_4A6520(field_80c[7], 0x791e, 0x23);
     M_4A6520(field_80c[8], 0x791a, 0x23);
     g_game_6645c4->Set9D0_421B60(0);
-    SetMode_4EFD70(g_game_6645c4->field_04);
+    SetMode_4EFD70(g_game_6645c4->menu_mode_04);
     Free_4EE210();
 }
 
@@ -1284,34 +1284,34 @@ void T4ED280Self::BuildResolutionPanel_4ED000()
 MATCH_FUNC(0x4ED180)
 void T4ED280Self::BuildPanel948_4ED180()
 {
-    if (!Vt_72((__int16**)this, (__int16**)&field_948, 0x253d, 0x2bc, 0xe6,
+    if (!Vt_72((__int16**)this, (__int16**)&title_948, 0x253d, 0x2bc, 0xe6,
                0x62, 0x28, 0xb, 0, 1, 1))
         return;
     int k;
     for (k = 0; k < 3; k++)
     {
-        if (!Vt_72((__int16**)this, (__int16**)&field_94c[k], k + 0x253a,
+        if (!Vt_72((__int16**)this, (__int16**)&row_labels_94c[k], k + 0x253a,
                    0x2da, 0x10e + k * 0x1e, 0x64, 0x1e, 0xb, 0, 1, 0))
             return;
-        if (!Vt_68((__int16**)this, (__int16**)&field_964[k], 0x2bc,
+        if (!Vt_68((__int16**)this, (__int16**)&row_buttons_964[k], 0x2bc,
                    0x10e + k * 0x1e, 0x1c, 0x1c, 0, 0))
             return;
     }
     for (k = 0; k < 3; k++)
-        ((S4AF400*)field_964[k])->SetRadioGroup_4AF400((int*)field_964, 3);
+        ((S4AF400*)row_buttons_964[k])->SetRadioGroup_4AF400((int*)row_buttons_964, 3);
     switch (g_game_6645c4->Get_421FB0())
     {
     case 1:
-        ((C_cluster_4AF870*)field_964[2])->SelectRadio_4AF870();
+        ((C_cluster_4AF870*)row_buttons_964[2])->SelectRadio_4AF870();
         break;
     case 2:
-        ((C_cluster_4AF870*)field_964[1])->SelectRadio_4AF870();
+        ((C_cluster_4AF870*)row_buttons_964[1])->SelectRadio_4AF870();
         break;
     case 3:
-        ((C_cluster_4AF870*)field_964[0])->SelectRadio_4AF870();
+        ((C_cluster_4AF870*)row_buttons_964[0])->SelectRadio_4AF870();
         break;
     default:
-        ((C_cluster_4AF870*)field_964[0])->SelectRadio_4AF870();
+        ((C_cluster_4AF870*)row_buttons_964[0])->SelectRadio_4AF870();
         break;
     }
 }
@@ -1582,7 +1582,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
     if (g_in_refresh_740694 != 0)
         return 0;
     g_in_refresh_740694 = 1;
-    if (field_78 != 0)
+    if (active_78 != 0)
     {
         TRIBE_Game* g = g_game_6645c4;
         void* obj = g->soundManager_90;
@@ -1598,7 +1598,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
     if (*(int*)((char*)field_8f8 + 0x6c) != 0)
         ((T6251Slots*)field_7fc)->Vt_05(0);
     TRIBE_Game* gt = g_game_6645c4;
-    if (gt->field_200 == 0)
+    if (gt->active_200 == 0)
         gt->Hook_421EC0();
     if (menu_mode_c24 == 1 && field_c25 != 0)
     {
@@ -1768,7 +1768,7 @@ int TRIBE_Screen_Main_Menu::Key_4EE0A0(int key, int a2, int alt, int ctrl, int s
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90;
+    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90;
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 == -1)
@@ -1782,9 +1782,9 @@ void Free_4EE210()
         int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_game_6645c4)))->field_84)->field_254;
         if (v > -0x2328)
         {
-            (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90->SetVolume_521780(
+            (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90->SetVolume_521780(
                 (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8, v);
-            (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90->Play_5215F0(
+            (((T4EE210Global*)ADDR(g_game_6645c4)))->sound_driver_90->Play_5215F0(
                 (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8);
         }
     }
@@ -2506,13 +2506,13 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         single_player_btn_80c->Switch_5A67D0(1);
         Setup_4EF220();
         menu_mode_c24 = 0;
-        g_game_6645c4->field_04 = 0;
+        g_game_6645c4->menu_mode_04 = 0;
         break;
     case 1:
         multiplayer_btn_810->Switch_5A67D0(1);
         MultiplayerPanel_4EF780();
         menu_mode_c24 = 1;
-        g_game_6645c4->field_04 = 1;
+        g_game_6645c4->menu_mode_04 = 1;
         break;
     case 2:
         if (g_game_6645c4->profileReady_9E0 == 0)
@@ -2527,11 +2527,11 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         map_editor_btn_814->Switch_5A67D0(1);
         EditorPanel_4EFB00();
         menu_mode_c24 = 2;
-        g_game_6645c4->field_04 = 2;
+        g_game_6645c4->menu_mode_04 = 2;
         break;
     case 3:
         menu_mode_c24 = 0xff;
-        g_game_6645c4->field_04 = 0xff;
+        g_game_6645c4->menu_mode_04 = 0xff;
         history_btn_818->Switch_5A67D0(1);
         g_game_6645c4->Hook_421E60();
         new T4EA260_4EA260;
@@ -2551,7 +2551,7 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
     case 7:
         options_btn_828->Switch_5A67D0(1);
         menu_mode_c24 = 7;
-        g_game_6645c4->field_04 = 7;
+        g_game_6645c4->menu_mode_04 = 7;
         OptionsPanel_4EEC90();
         SetRedraw_20(1);
         break;
@@ -2559,12 +2559,12 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         zone_btn_82c->Switch_5A67D0(1);
         ZonePanel_4EEFC0();
         menu_mode_c24 = 8;
-        g_game_6645c4->field_04 = 8;
+        g_game_6645c4->menu_mode_04 = 8;
         break;
     case 5:
     {
         menu_mode_c24 = 0xff;
-        g_game_6645c4->field_04 = 0xff;
+        g_game_6645c4->menu_mode_04 = 0xff;
         learn_btn_820->Switch_5A67D0(1);
         int found = -1;
         g_game_6645c4->M_421A50();

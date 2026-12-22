@@ -885,7 +885,7 @@ void TSound_Driver::Reset_520D20()
     field_5a0 = 0;
     loaded_count_5a4 = 0;
     field_5a8 = 0;
-    field_5b0 = 0;
+    entry_cursor_5b0 = 0;
     volume_5ac = 0;
     field_5b4 = 0;
     list_wnd_5bc = 0;
@@ -951,7 +951,7 @@ void TSound_Driver::StopAll_520F10()
     FreeSounds_521870();
     ReleaseAll_521970();
     next_id_59c = 0;
-    field_5b0 = 0;
+    entry_cursor_5b0 = 0;
     loaded_count_5a4 = 0;
     field_5a0 = 0;
     entry_count_598 = 0;
@@ -1030,7 +1030,7 @@ int TSound_Driver::LoadEx_521090(int a1, int a2, int a3, int a4)
     buf_seconds_78 = a4;
     int r = Load_5210D0((char*)a1, a2, a3);
     if (r != -1 && (a2 & 1))
-        field_5b0++;
+        entry_cursor_5b0++;
     return r;
 }
 
@@ -1235,7 +1235,7 @@ void TSound_Driver::Hook_521500()
             else if ((*(unsigned char*)(e + 4) & 1) != 0 &&
                      *(unsigned char*)(e + 0x210) != 0)
             {
-                field_5b0--;
+                entry_cursor_5b0--;
                 Release_521470(*(int*)e);
             }
         }
@@ -1258,7 +1258,7 @@ void TSound_Driver::Hook_521580()
         {
             if (IsPlaying_5217F0(*(int*)e) == 0)
             {
-                field_5b0--;
+                entry_cursor_5b0--;
                 Release_521470(*(int*)e);
             }
         }

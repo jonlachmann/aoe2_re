@@ -46,7 +46,7 @@ public:
     short field_150;              // +0x150
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154
-    int field_158;                // +0x158 (int: 0x4B5DD0/0x4B6330 read it as the row height, 0x4BBD30 stores it)
+    int row_height_158;                // +0x158 (int: 0x4B5DD0/0x4B6330 read it as the row height, 0x4BBD30 stores it)
     TShape* bgShape_15c;    // +0x15C background shape (0x4BBAE0; pnl_txt's field)
     short bgTileW_160;            // +0x160 shape tile width
     short bgTileH_162;            // +0x162 shape tile height
@@ -71,7 +71,7 @@ public:
     unsigned char bevelColor5_191;      // +0x191
     char pad_192[0x198 - 0x192];  // +0x192..+0x198
     int borderWidth_198;                // +0x198 active flag
-    int field_19c;                // +0x19C mode
+    int mode_19c;                // +0x19C mode
     char pad_1a0[0x1a8 - 0x1a0];  // +0x1A0..+0x1A8
     int timerGate_1a8;                // +0x1A8 gate
     int lastTick_1ac;                // +0x1AC last tick

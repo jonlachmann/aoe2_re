@@ -201,7 +201,7 @@ MATCH_FUNC(0x49F4E0)
 TPanelSystem* TPanelSystem::Init_49F4E0()
 {
     field_ac4 = 1;
-    field_ad4 = 1;
+    flag_ad4 = 1;
     capturePanel_04 = 0;
     field_08 = 0;
     focusPanel_0c = 0;
@@ -213,7 +213,7 @@ TPanelSystem* TPanelSystem::Init_49F4E0()
     field_ac8 = 0;
     field_acc = 0;
     field_ad0 = 0;
-    field_ad8 = 0;
+    sys_colors_saved_ad8 = 0;
     *(void**)this = &g_vt_621F64f;
     for (int i = 0; i < 10; i++) {
         palettes_20[i] = 0;
@@ -477,9 +477,9 @@ int TPanelSystem::AllocList_49F9F0()
     int (__stdcall *fn)(int) = g_iat_GetSysColor_61C378;
     head_14->prev_4 = head_14;
     head_14->next_8 = head_14;
-    field_adc = fn(5);
-    field_ae0 = fn(8);
-    field_ad8 = 1;
+    sys_color_5_adc = fn(5);
+    sys_color_8_ae0 = fn(8);
+    sys_colors_saved_ad8 = 1;
     return 1;
 }
 
@@ -659,19 +659,19 @@ void TPanelSystem::M_49FF20()
 MATCH_FUNC(0x49FFA0)
 int TPanelSystem::Get_49FFA0()
 {
-    return field_ad4;
+    return flag_ad4;
 }
 
 MATCH_FUNC(0x49FFB0)
 void TPanelSystem::Set_49FFB0()
 {
-    field_ad4 = 1;
+    flag_ad4 = 1;
 }
 
 MATCH_FUNC(0x49FFC0)
 void TPanelSystem::Clear_49FFC0()
 {
-    field_ad4 = 0;
+    flag_ad4 = 0;
 }
 
 // 0x49FFD0 — vtable slot +0x00: broadcast panel slot +0xE0 over the list.
@@ -699,14 +699,14 @@ int TPanelSystem::Slot01_4A0000()
 MATCH_FUNC(0x4A0040)
 void TPanelSystem::M_4A0040()
 {
-    if (field_ad8) {
-        if (GetSysColor(5) != (unsigned long)field_adc || GetSysColor(8) != (unsigned long)field_ae0) {
+    if (sys_colors_saved_ad8) {
+        if (GetSysColor(5) != (unsigned long)sys_color_5_adc || GetSysColor(8) != (unsigned long)sys_color_8_ae0) {
             int elems[2];
             unsigned long vals[2];
-            vals[0] = field_adc;
+            vals[0] = sys_color_5_adc;
             elems[0] = 5;
             elems[1] = 8;
-            vals[1] = field_ae0;
+            vals[1] = sys_color_8_ae0;
             SetSysColors(2, elems, vals);
         }
     }

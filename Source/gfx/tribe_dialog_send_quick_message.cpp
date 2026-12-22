@@ -115,7 +115,7 @@ int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3
 {
 #define CLOSE44EF90() \
             g_quick_msg_ime_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C) \
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C) \
                 g_game_6645c4->Hook_41F730(0, 0); \
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0); \
             g_panel_system_66ea48.DestroyPanel_49F960("Send Quick Message Dialog"); \
@@ -135,7 +135,7 @@ int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3
                 } else if (g_game_6645c4->Get9AA_4217C0()) {
                     g_comm_handler_664520->SendChat_429930(buf);
                 } else {
-                    ((Fn44EF90Log)sub_4378C0)(g_game_6645c4->field_1CC, "%s", buf);
+                    ((Fn44EF90Log)sub_4378C0)(g_game_6645c4->log_sink_1CC, "%s", buf);
                 }
                 CLOSE44EF90()
             }

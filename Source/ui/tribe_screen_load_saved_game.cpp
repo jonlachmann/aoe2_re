@@ -307,7 +307,7 @@ int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, 
     {
         if (g_panel_system_66ea48.FindPanel_49F630("Game Screen"))
         {
-            if (g_game_6645c4->Get9A9_4217B0() == code && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == code && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
         }

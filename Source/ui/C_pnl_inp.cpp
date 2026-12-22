@@ -122,7 +122,7 @@ void TInputPanel::ClearLines_4BD5F0()
         }
         lines_f8 = 0;
     }
-    field_fc = 0;
+    capacity_fc = 0;
     UpdateScroll_4BBD30(1);
     SetRedraw_20(1);
 }

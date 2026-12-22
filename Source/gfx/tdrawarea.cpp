@@ -119,7 +119,7 @@ extern int g_no_mfill_65299c;
 // The span-row read goes through an inline getter (on the right of the
 // compare): it moves the round-robin pick to the field_50 load, which lines up
 // every later argument preload.
-static inline int SpanRows_460740(TClipSpan* s) { return s->field_50; }
+static inline int SpanRows_460740(TClipSpan* s) { return s->height_50; }
 
 // 0x460880 — copy rect (inclusive; null = whole area) of this area to dst at
 // (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /

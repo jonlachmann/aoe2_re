@@ -155,7 +155,7 @@ C_vt624100_4D3E70::~C_vt624100_4D3E70()
 MATCH_FUNC(0x4D3F00)
 int TRIBE_Screen_Aftermath::Idle_4D3F00()
 {
-    if (!g_game_6645c4->field_200)
+    if (!g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
     return M_4A1160();
 }

@@ -64,7 +64,7 @@ struct R439840Hdr {
     char pad_594[0x5c4 - 0x594];
     R439840Player players_5c4[9]; // +0x5C4
     char pad_b64[0xc04 - 0xb64];
-    int field_c04;                // +0xC04 scenario game
+    int scenario_game_c04;                // +0xC04 scenario game
     char text_c08[0xdfc - 0xc08]; // +0xC08 scenario name
     int field_dfc;                // +0xDFC
     int field_e00;                // +0xE00

@@ -93,8 +93,8 @@ public:
     char pad_2f0[0x48];
     V5D_Surface* f338;            // +0x338
     int f33c;                     // +0x33c
-    int f340;                     // +0x340 row pointer table
-    int f344;                     // +0x344 its row count
+    int rows_340;                     // +0x340 row pointer table
+    int row_count_344;                     // +0x344 its row count
     V5D_List* f348;               // +0x348
     V5D_List* draw_list_34c;               // +0x34c
     int f350;                     // +0x350
@@ -106,12 +106,12 @@ public:
     char pad_36c[4];
     int f370;                     // +0x370
     char pad_374[0x4b0 - 0x374];
-    int f4b0[4];                  // +0x4b0 elevation shape tables by kind
+    int elev_shapes_4b0[4];                  // +0x4b0 elevation shape tables by kind
     char pad_4c0[0x5d4 - 0x4c0];
     unsigned char b5d4[4][164];   // +0x5d4 blend-type x blend-mask flags
     char pad_864[0x8a8 - 0x864];
     unsigned char (*f8a8)[4];     // +0x8a8 neighbour bits -> blend masks (0xff end)
-    struct V5D_Pic* f8ac;         // +0x8ac scratch tile image
+    struct V5D_Pic* scratch_tile_8ac;         // +0x8ac scratch tile image
 
     void Tick_5D3A00();
     void Flush_5D45E0(int all);

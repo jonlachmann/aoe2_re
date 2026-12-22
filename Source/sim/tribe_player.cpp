@@ -2176,7 +2176,7 @@ void TRIBE_Player::Load_59D890(int fd, int a2, float ver)
         if (f_15c >= 0 && !g_game_6645c4->Get_5BB100() && !((T59D890World*)world_8c)->scen_6c->M_5C1A30(2))
             ((T59D890World*)world_8c)->civ_58->M_595B60((short)f_15c, this);
         obj_16c0->ApplyCiv_593D30(this);
-        if (g_game_6645c4->field_1DC != 7)
+        if (g_game_6645c4->game_state_1DC != 7)
             ((T59D890World*)world_8c)->scen_6c->ApplyPlayerLists_5C21F0(this);
     }
     tech_102c->Sweep_591290();
@@ -4034,7 +4034,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
 {
 #ifndef MATCHED_NATIVE
     T5A2800Self* self = (T5A2800Self*)this;
-    int mode = g_game_6645c4->field_1DC;
+    int mode = g_game_6645c4->game_state_1DC;
     int base = 0;
     if (g_game_6645c4->progInfo_24->mode_8e0 != 1)
         base = 200;

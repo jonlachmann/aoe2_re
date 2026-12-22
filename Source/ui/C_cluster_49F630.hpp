@@ -61,10 +61,10 @@ public:
     int field_ac8;                // +0xAC8
     int field_acc;                // +0xACC set by 0x49FED0, cleared by 0x49FF20
     int field_ad0;                // +0xAD0 value published through 0x61C2F8
-    int field_ad4;                // +0xAD4 flag (0x49FFA0 get, 0x49FFB0/0x49FFC0 set/clear)
-    int field_ad8;                // +0xAD8 1 once 0x49F9F0 captured +0xADC/+0xAE0
-    int field_adc;                // +0xADC 0x61C378(5) at init
-    int field_ae0;                // +0xAE0 0x61C378(8) at init
+    int flag_ad4;                // +0xAD4 flag (0x49FFA0 get, 0x49FFB0/0x49FFC0 set/clear)
+    int sys_colors_saved_ad8;                // +0xAD8 1 once 0x49F9F0 captured +0xADC/+0xAE0
+    int sys_color_5_adc;                // +0xADC 0x61C378(5) at init
+    int sys_color_8_ae0;                // +0xAE0 0x61C378(8) at init
                                   // sizeof == 0xAE4
 
     // vtable 0x621F64 slots (non-virtual here, see above).

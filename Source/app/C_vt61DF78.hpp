@@ -165,7 +165,7 @@ public:
     virtual void slot86_4378C0();           // +0x158 (derived: 0x5BC500)
 
     // +0x00 vtable pointer
-    unsigned char field_04;       // +0x04 current menu mode
+    unsigned char menu_mode_04;       // +0x04 current menu mode
     char pad_05[0x08 - 0x05];
     int sound_08;                 // +0x08 sound id (0x4EDC70/0x4EE210)
     int sound_0C;                 // +0x0C sound id
@@ -176,7 +176,7 @@ public:
     char pad_20[0x24 - 0x20];
     GPTR(ProgInfo) progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
     void* hwnd_28;               // +0x28 window handle (HWND)
-    int field_2C;                 // +0x2C window active
+    int window_active_2C;                 // +0x2C window active
     int appActive_30;                 // +0x30
     int palette_34;                 // +0x34, result of the 0x49FB60 build
     char pad_38[0x44 - 0x38];
@@ -204,20 +204,20 @@ public:
     char pad_94[0x1B0 - 0x94];
     void* comm_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
     char pad_1B4[0x1CC - 0x1B4];
-    void* field_1CC;              // +0x1CC debug log sink (0x4378C0 self)
+    void* log_sink_1CC;              // +0x1CC debug log sink (0x4378C0 self)
     char pad_1D0[0x1D4 - 0x1D0];
     TRegistry* registry_1D4;         // +0x1D4 registry (ui/C_cluster_4BDE90.hpp)
     int gameMode_1D8;                // +0x1D8 game mode
-    int field_1DC;                // +0x1DC game screen/state
+    int game_state_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
     char pad_1E4[0x1E8 - 0x1E4];
     TMousePointer* mousePtr_1E8;        // +0x1E8 mouse pointer (cursor set)
     char pad_1EC[0x1F4 - 0x1EC];
-    int field_1f4;                // +0x1F4 cursor enable
+    int cursor_enabled_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
-    int field_1fc;                // +0x1FC current cursor
-    int field_200;                // +0x200 active flag
-    int field_204;                // +0x204 early-exit flag
+    int cursor_1fc;                // +0x1FC current cursor
+    int active_200;                // +0x200 active flag
+    int early_exit_204;                // +0x204 early-exit flag
     char pad_208[0x20C - 0x208];
     int fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
     char installDir_210[4];             // +0x210 install directory (length unknown)
@@ -268,7 +268,7 @@ public:
     unsigned char field_9C9;      // +0x9C9
     unsigned char field_9CA;      // +0x9CA
     char pad_9CB[0x9CC - 0x9CB];
-    float field_9CC;              // +0x9CC game speed (0x41BC80 fstp, 0x421D20 fld)
+    float game_speed_9CC;              // +0x9CC game speed (0x41BC80 fstp, 0x421D20 fld)
     unsigned char field_9D0;      // +0x9D0
     char pad_9D1[0x9D4 - 0x9D1];
     int field_9D4;                // +0x9D4
@@ -279,13 +279,13 @@ public:
     int array_A10[0x40];          // +0xA10 (0x422240 clears, 0x422290 reads index < 9)
     char pad_B10[0xB38 - 0xB10];
     int pausedByFocus_B38;                // +0xB38 paused-by-focus flag (0x420BE0)
-    int field_B3C;                // +0xB3C last 0x41F660 result (0x41F730)
+    int last_41F660_B3C;                // +0xB3C last 0x41F660 result (0x41F730)
     int field_B40;                // +0xB40 (0x41F730)
     int field_B44;                // +0xB44
     int helpMode_B48;                // +0xB48 help mode
     int autoSave_B4C;                // +0xB4C
     char pad_B50[0x108C - 0xB50];
-    float field_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
+    float user_speed_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
     int field_1090;               // +0x1090
     unsigned char field_1094;     // +0x1094
     unsigned char array_1095[0x10A0 - 0x1095]; // +0x1095 per-player bytes

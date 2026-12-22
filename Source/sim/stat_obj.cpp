@@ -1561,7 +1561,7 @@ void RGE_Static_Object::Draw_527940(int a1, short x, short y)
 MATCH_FUNC(0x527A10)
 void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 {
-    if (g_game_6645c4->field_1DC == 1) {
+    if (g_game_6645c4->game_state_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
         return;
     }
@@ -1585,7 +1585,7 @@ void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 MATCH_FUNC(0x527A90)
 void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
 {
-    if (g_game_6645c4->field_1DC == 1) {
+    if (g_game_6645c4->game_state_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
         return;
     }
@@ -1605,7 +1605,7 @@ void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 {
     if (!g_drawing_terrain_7407ac)
         return;
-    if (g_game_6645c4->field_1DC == 1)
+    if (g_game_6645c4->game_state_1DC == 1)
         return;
     switch ((unsigned char)g_game_6645c4->field_70) {
     case 0:

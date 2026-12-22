@@ -43,15 +43,15 @@ public:
     int field_18c;                // +0x18C
     int field_190;                // +0x190
     int field_194;                // +0x194
-    int field_198;                // +0x198 rectangle 0 left
+    int rect0_left_198;                // +0x198 rectangle 0 left
     int field_19c;                // +0x19C
     int field_1a0;                // +0x1A0
     int field_1a4;                // +0x1A4
-    int field_1a8;                // +0x1A8 rectangle 1 left
+    int rect1_left_1a8;                // +0x1A8 rectangle 1 left
     int field_1ac;                // +0x1AC
     int field_1b0;                // +0x1B0
     int field_1b4;                // +0x1B4
-    int field_1b8;                // +0x1B8 rectangle mode
+    int rect_mode_1b8;                // +0x1B8 rectangle mode
     char pad_1bc[0x1c8 - 0x1bc];
     int field_1c8;                // +0x1C8
     int field_1cc;                // +0x1CC

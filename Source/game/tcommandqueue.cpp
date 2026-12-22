@@ -69,7 +69,7 @@ TCommandQueue* TCommandQueue::Init_437100(int a1)
         a1 = 0x14;
     count = a1;
     last_0 = 0;
-    field_4 = 0;
+    last_index_4 = 0;
     seqTurn_10c = 0;
     next_8ec = 0;
     field_8f0 = 0;
@@ -130,7 +130,7 @@ int TCommandQueue::Resize_437210(unsigned n)
     T437210Row* p = new T437210Row[n + 1];
     if (p == 0)
         return 0;
-    field_4 = n;
+    last_index_4 = n;
     if (records != 0)
     {
         for (unsigned i = 0; i <= count; i++)
@@ -169,7 +169,7 @@ TCommandQueue* TCommandQueue::Init_4373F0()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
-    this->field_4 = zero;
+    this->last_index_4 = zero;
     *(unsigned char*)((char*)this + 8) = zero;
     this->f_10 = zero;
     this->f_14 = zero;
@@ -189,13 +189,13 @@ MATCH_FUNC(0x437420)
 int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
 {
     int n = 0;
-    for (unsigned int i = 0; i <= field_04; i++)
+    for (unsigned int i = 0; i <= entry_count_04; i++)
     {
-        unsigned int v = ((T437420Entry*)((char*)field_114 + i * 0x24))->field_04;
+        unsigned int v = ((T437420Entry*)((char*)entries_114 + i * 0x24))->field_04;
         if ((v >= a1 && v <= a2) || (a1 == 0 && a2 == 0))
         {
             n++;
-            if (((T437420Entry*)((char*)field_114 + i * 0x24))->field_14 > 0)
+            if (((T437420Entry*)((char*)entries_114 + i * 0x24))->field_14 > 0)
                 MarkRecord_437740(i);
         }
     }
@@ -211,7 +211,7 @@ MATCH_FUNC(0x437490)
 void TCommandQueue::FlushPlayer_437490(int key)
 {
     Hook_4378C0_V(g_debug_log_669558, 0x650EAC, key);
-    for (unsigned int i = 0; i <= field_4; i++)
+    for (unsigned int i = 0; i <= last_index_4; i++)
     {
         if (records[i].player_10 == key && records[i].size_14 > 0 && records[i].state_1c == -1)
         {
@@ -308,7 +308,7 @@ int TCommandQueue::MarkRecord_437740(unsigned index)
 MATCH_FUNC(0x437760)
 int TCommandQueue::NextPending_437760(int* a1)
 {
-    for (unsigned i = 0; i <= field_4; i++)
+    for (unsigned i = 0; i <= last_index_4; i++)
     {
         if (records[i].size_14 > 0 && records[i].state_1c == -1)
         {
@@ -330,7 +330,7 @@ int TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
 {
     unsigned int best = 0xffffffff;
     int found = -1;
-    for (unsigned i = 0; i <= field_4; i++)
+    for (unsigned i = 0; i <= last_index_4; i++)
     {
         if (records[i].order_0 && records[i].size_14 && records[i].state_1c == -1)
         {

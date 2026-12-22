@@ -10,9 +10,9 @@ class T437420Entry;   // TU-local view in game/C_cluster_437410.cpp
 class C_cluster_437410 {
 public:
     char pad_0[0x4];
-    unsigned int field_04;          // +0x04 entry count
+    unsigned int entry_count_04;          // +0x04 entry count
     char pad_8[0x10c];
-    T437420Entry* field_114;        // +0x114 table base
+    T437420Entry* entries_114;        // +0x114 table base
     void MarkRecord_437740(unsigned int a1);
     int M_437420(unsigned int a1, unsigned int a2);
 };

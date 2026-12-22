@@ -19,7 +19,7 @@ public:
     char pad_10[0x84 - 0x10];
     int field_84;                 // +0x84 gate object
     char pad_88[0x90 - 0x88];
-    TSound_Driver* field_90;                 // +0x90 subobject
+    TSound_Driver* sound_driver_90;                 // +0x90 subobject
 };
 
 // Gate object at +0x84, read at +0x254.

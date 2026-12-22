@@ -40,7 +40,7 @@ public:
     char pad_f1[0xfc - 0xf1];
     V62CEE8_Player* player_fc;    // +0xFC
     char pad_100[0x158 - 0x100];
-    int f_158;                    // +0x158 drag in progress
+    int dragging_158;                    // +0x158 drag in progress
     void Init_443970();
     TRIBE_Diamond_Map* Init_5DE810();
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);

@@ -130,8 +130,8 @@ int TMousePointer::Reattach_48A670(TMousePtrSys* sys)
             return 0;
         sys_4 = sys;
         backBuffer_12c = sys->field_3c;
-        primary_130 = sys->inner_0->field_1c;
-        primaryArea_c = sys->inner_0->field_10;
+        primary_130 = sys->inner_0->surface_1c;
+        primaryArea_c = sys->inner_0->draw_area_10;
         if (!LoadCursors_48A8C0(0, -1, 1))
             return 0;
         detached_13c = 0;
@@ -155,8 +155,8 @@ int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int i
     if (sys->inner_0->field_3c == 1)
         return 0;
     backBuffer_12c = sys->field_3c;
-    primary_130 = sys->inner_0->field_1c;
-    primaryArea_c = sys->inner_0->field_10;
+    primary_130 = sys->inner_0->surface_1c;
+    primaryArea_c = sys->inner_0->draw_area_10;
     SetCursor(0);
     sub_5FCE14(buf, g_str_s_slp_653204, name);
     entry_64 = new TShape(buf, id);
@@ -348,7 +348,7 @@ int TMousePointer::Track_48ACF0()
     if (initialised_0 == 0)
         return 0;
     GetCursorPos(&pt);
-    if (sys_4->inner_0->field_3d == 1) {
+    if (sys_4->inner_0->map_to_client_3d == 1) {
         ScreenToClient(sys_4->hwnd_4, &pt);
         if (pt.x > 0x8000)
             pt.x -= 0x10000;
@@ -612,7 +612,7 @@ void TMousePointer::Center_48B540()
     TMousePtrSysInner* in = sys_4->inner_0;
     int x;
     int y;
-    if (in->field_3d == 1) {
+    if (in->map_to_client_3d == 1) {
         TRect r;
         GetWindowRect(in->hwnd_4, &r);
         x = (r.right - r.left) / 2 + r.left;

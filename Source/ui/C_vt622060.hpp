@@ -14,8 +14,8 @@
 class T4A2F90Shape {
 public:
     char pad_00[0x18];
-    int field_18;                 // +0x18 width
-    int field_1c;                 // +0x1C height
+    int width_18;                 // +0x18 width
+    int height_1c;                 // +0x1C height
     void Blt_460880(TDrawArea* area, int x, int y, int a4, int a5);
 };
 
@@ -23,7 +23,7 @@ public:
 class T4A3DE0Button {
 public:
     char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
+    int error_dc;                 // +0xDC error flag
     char pad_e0[0x2d4 - 0xe0];
     T4A3DE0Button();              // 0x4AF0E0
     int M_4AF2E0(TDrawArea* area, int parent, int x, int y, int w, int h,
@@ -79,7 +79,7 @@ public:
     int design_w_F8;                 // +0xF8
     int design_h_FC;                 // +0xFC
     char name_100[0x103];         // +0x100 background picture name (0x4A33C0)
-    unsigned char field_203;      // +0x203 terminator
+    unsigned char terminator_203;      // +0x203 terminator
     int bg_id_204;                // +0x204 background picture id
     TShape* bg_pic_208;      // +0x208 background picture (normal)
     TShape* bg_pic_alt_20C;      // +0x20C background picture (alternate)

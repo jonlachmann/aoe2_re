@@ -1016,7 +1016,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
             g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
             return;
         }
-        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
             g_game_6645c4->Hook_41F730(0, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
         g_game_6645c4->M_421F20();
@@ -1286,7 +1286,7 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
             switch (exit_kind_7ec)
             {
             case 1:
-                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
                     g_game_6645c4->Hook_41F730(0, 0);
             case 2:
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
@@ -1325,7 +1325,7 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
 MATCH_FUNC(0x4D3070)
 int TRIBE_Screen_Achievements::Idle_4D3070()
 {
-    if (!g_game_6645c4->field_200)
+    if (!g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
     if (!music_started_c98 && have_focus_78 && end_mode_7e4)
         PlayMusic_4D3970();
@@ -1556,7 +1556,7 @@ int TRIBE_Screen_Achievements::Key_4D3870(int key, int a2, int alt, int ctrl, in
         {
             if (!end_mode_7e4)
             {
-                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
                     g_game_6645c4->Hook_41F730(0, 0);
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
                 g_game_6645c4->M_421F20();
@@ -1580,7 +1580,7 @@ int TRIBE_Screen_Achievements::Key_4D3870(int key, int a2, int alt, int ctrl, in
         }
         else
         {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             g_game_6645c4->M_421F20();

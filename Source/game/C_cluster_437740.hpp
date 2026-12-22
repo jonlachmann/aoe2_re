@@ -22,7 +22,7 @@ struct R437490Row {
 class TCommandQueue {
 public:
     int last_0;                  // +0x00
-    unsigned field_4;             // +0x04 last record index
+    unsigned last_index_4;             // +0x04 last record index
     unsigned count;               // +0x08 bound used by 0x437740
     int f_c;  // +0xC
     int f_10;  // +0x10

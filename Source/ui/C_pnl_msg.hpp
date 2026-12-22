@@ -26,7 +26,7 @@ public:
     int field_32c;                // +0x32C
     int gdiObject_330;                // +0x330 GDI object
     int drawArea_334;                // +0x334 0x208 draw area
-    int field_338;                // +0x338 rect (l, t, r, b)
+    int rect_338;                // +0x338 rect (l, t, r, b)
     int field_33c;                // +0x33C
     int field_340;                // +0x340
     int field_344;                // +0x344

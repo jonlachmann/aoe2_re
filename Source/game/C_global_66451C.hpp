@@ -55,9 +55,9 @@ struct R42AE50Row18 {
 
 // 0xA0-byte per-player record, 10 of them under +0x2C74 (= save header +0x5C4).
 struct R2C74Rec {
-    int field_0;                  // +0x00 in use
-    int field_4;                  // +0x04 kind (1..4; 3/4 = computer)
-    int field_8;                  // +0x08 player
+    int in_use_0;                  // +0x00 in use
+    int kind_4;                  // +0x04 kind (1..4; 3/4 = computer)
+    int player_8;                  // +0x08 player
     int field_c;                  // +0x0C 0x422210 value
     char name_10[0x84];           // +0x10 player name
     int field_94;                 // +0x94
@@ -70,7 +70,7 @@ struct R2C74Rec {
 struct S26B0SaveHdr {
     char pad_0[0x14];
     int field_14;                 // +0x14 (= +0x26C4)
-    int field_18;                 // +0x18 (= +0x26C8) valid save
+    int valid_18;                 // +0x18 (= +0x26C8) valid save
     char text_1c[0x508 - 0x1c];   // +0x1C save name
     char name_508[0x84];          // +0x508 own player name
     int checksum_58c;             // +0x58C
@@ -145,7 +145,7 @@ public:
     float field_10f4;              // +0x10F4
     char text_10f8[0x80];         // +0x10F8 own player name (0x432470)
     char pad_1178[1];
-    unsigned char field_1179;     // +0x1179 host slot digit (0x429A50)
+    unsigned char host_slot_digit_1179;     // +0x1179 host slot digit (0x429A50)
     char pad_117a[0x11fa - 0x117a];
     char text_11fa[0x127c - 0x11fa]; // +0x11FA (blanked by 0x42C2A0)
     int curPlayers_127c;               // +0x127C current player count (0x42F6E0)
@@ -214,7 +214,7 @@ public:
     char pad_1608[0x160c - 0x1608];
     int log_160c;               // +0x160C log handle (0x4378C0)
     GPTR(TCommandLog) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
-    unsigned int field_1614;      // +0x1614 world time of the last settings check (0x426420)
+    unsigned int last_settings_check_1614;      // +0x1614 world time of the last settings check (0x426420)
     unsigned char field_1618;     // +0x1618
     char pad_1619[0x1650 - 0x1619];
     GPTR(C_dlg_45C880) voteDlg_1650; // +0x1650 dialog (0x4254F0)
@@ -250,7 +250,7 @@ public:
     char pad_1bb0[0x1bb4 - 0x1bb0];
     int field_1bb4;               // +0x1BB4
     int field_1bb8;               // +0x1BB8
-    int field_1bbc;               // +0x1BBC receive error count (0x430060)
+    int recv_errors_1bbc;               // +0x1BBC receive error count (0x430060)
     char pad_1bc0[0x1be8 - 0x1bc0];
     int field_1be8;               // +0x1BE8 (0x431710)
     int field_1bec;               // +0x1BEC (0x431710)
@@ -264,7 +264,7 @@ public:
     unsigned char gtdEnabled_1dcc;     // +0x1DCC (0x427120)
     char pad_1dcd[0x1dd0 - 0x1dcd];
     int field_1dd0;               // +0x1DD0
-    int field_1dd4;               // +0x1DD4 pending rows (0x42B300)
+    int pending_rows_1dd4;               // +0x1DD4 pending rows (0x42B300)
     GPTR(S42AF60Row) rows_1DD8;   // +0x1DD8, 0x38-byte rows
     GPTR(R42AE50Row18) rows_1DDC; // +0x1DDC, 0x18-byte rows
     int expectedSerial_1de0[10];               // +0x1DE0
@@ -300,7 +300,7 @@ public:
     int savedPos_2014[10];           // +0x2014 per-player id; [1] read by 0x4323F0
     unsigned int playerTurn_203c[10];  // +0x203C per-player state (0x425570)
     int field_2064;               // +0x2064
-    int field_2068;               // +0x2068 COM initialised (0x426110)
+    int com_initialised_2068;               // +0x2068 COM initialised (0x426110)
     GPTR(char) closeDlg_206c;        // +0x206C 0xA50 close-game dialog (0x431DA0)
     int field_2070;               // +0x2070
     char pad_2074[0x20bc - 0x2074];
@@ -326,11 +326,11 @@ public:
     char pad_2c48[0x2c74 - 0x2c48];
     R2C74Rec recs_2c74[10];       // +0x2C74..+0x32B4 (hdr +0x5C4; 0x432070)
     char pad_32b4[0x34f8 - 0x32b4];
-    unsigned long field_34f8;     // +0x34F8 last progress broadcast (0x433350)
+    unsigned long last_progress_34f8;     // +0x34F8 last progress broadcast (0x433350)
     unsigned long time_34fc[10];  // +0x34FC per-player game-message time (0x432D70)
     int field_3524;               // +0x3524
     int field_3528;               // +0x3528
-    int field_352c;               // +0x352C name marker
+    int name_marker_352c;               // +0x352C name marker
     char text_3530[0x100];        // +0x3530 copied name buffer
     int array_3630[10];           // +0x3630 per-player flag, [1..n] set by 0x429700
     R3658Row rows_3658[8];        // +0x3658..+0x46B8 receive window (0x4309C0; 0x4308C0 clears used_208)
@@ -356,7 +356,7 @@ public:
     int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
     int field_475c;               // +0x475C (0x432BD0)
     char pad_4760[0x4764 - 0x4760];
-    int field_4764;               // +0x4764 close-game dialog re-entry guard (0x431DA0)
+    int close_dialog_guard_4764;               // +0x4764 close-game dialog re-entry guard (0x431DA0)
     unsigned int field_4768[20];  // +0x4768 (0x426740/0x427600 max scan)
     int field_47b8;               // +0x47B8
     int field_47bc;               // +0x47BC

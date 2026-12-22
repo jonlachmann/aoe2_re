@@ -707,7 +707,7 @@ int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
         return 0;
     if (g_game_6645c4->Hook_41F660(0))
         return 0;
-    if (g_game_6645c4->field_1DC == 0x7c) {
+    if (g_game_6645c4->game_state_1DC == 0x7c) {
         if (world_10c->f1a4) {
             world_10c->SelectClear_4AD800();
             SetRedraw(1);
@@ -758,7 +758,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         return 0;
     if (g_game_6645c4->Hook_41F660(0))
         return 0;
-    int scr = g_game_6645c4->field_1DC;
+    int scr = g_game_6645c4->game_state_1DC;
     G62C7CCPick pick;
     RGE_Action_Object* obj;
     switch (scr) {
@@ -1125,7 +1125,7 @@ MATCH_FUNC(0x5C66F0)
 int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 {
     G62C7CCPick pick;
-    if (g_game_6645c4->field_1DC == 0 && Pick_5E1A50(0x29, 1, x, y, &pick, 0, 1) == 0x34) {
+    if (g_game_6645c4->game_state_1DC == 0 && Pick_5E1A50(0x29, 1, x, y, &pick, 0, 1) == 0x34) {
         unsigned char k = ((G66F0Obj*)pick.obj)->type_8->interaction_mode_95;
         if ((k == 4 || k == 3) && ((G66F0Obj*)pick.obj)->owner_c == world_10c
             && ((G66F0Obj*)pick.obj)->type_8->cls_16 != 0x1b) {
@@ -1246,7 +1246,7 @@ MATCH_FUNC(0x5C6BD0)
 void C_vt62C7CC::Draw_5C6BD0()
 {
     Draw_5E0FC0();
-    if (g_game_6645c4->field_1DC == 0x7c)
+    if (g_game_6645c4->game_state_1DC == 0x7c)
         Sub_5D5AB0();
 }
 
@@ -1421,7 +1421,7 @@ MATCH_FUNC(0x5C73C0)
 char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
 {
     if (g_commands_enabled_6542c0) {
-        if (g_game_6645c4->field_1DC != 7)
+        if (g_game_6645c4->game_state_1DC != 7)
             return Click_5E1070(x, y, 1);
         G62C7CCPick pick;
         if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -1439,7 +1439,7 @@ char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
                         float px = pick.x;
                         short fr = g->field_426;
                         if (world_10c->Place_59ED30(id, px, py, fr)) {
-                            if (g_game_6645c4->field_1DC) {
+                            if (g_game_6645c4->game_state_1DC) {
                                 short frame = 0;
                                 if (o->master_18->fly_mode_70 & 4) {
                                     frame = (short)(rand() * o->master_18->border_terrain_b_5E / 32767);
@@ -1940,7 +1940,7 @@ int C_vt62C7CC::Slot66_5C84F0(int a, int b, int c, int d, int e)
     int x1 = (int)pick.x;
     int y1 = (int)pick.y;
     Pick_5D5BD0(0x28, 0, a, b, &pick, 0);
-    if (g_game_6645c4->field_1DC == 0x7c && e)
+    if (g_game_6645c4->game_state_1DC == 0x7c && e)
         map_110->Slot16(f308, f30c, x1, y1, g_game_6645c4->field_1E0);
     f308 = x1;
     f30c = y1;

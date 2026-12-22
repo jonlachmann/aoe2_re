@@ -38,7 +38,7 @@ public:
     int field_1ac;                 // +0x1AC
     int field_1b0;                 // +0x1B0
     int field_1b4;                 // +0x1B4
-    int field_1b8;                 // +0x1B8 mode
+    int mode_1b8;                 // +0x1B8 mode
     char pad_1bc[0x1c8 - 0x1bc];   // +0x1BC..+0x1C8
     int field_1c8;                 // +0x1C8 (indexed pointer table base)
     int field_1cc;                 // +0x1CC

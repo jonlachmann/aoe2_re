@@ -284,14 +284,14 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     areaWidth_368 = width_14;
     areaHeight_36c = height_18;
-    field_338 = 0;
+    rect_338 = 0;
     field_33c = 0;
     field_340 = width_14 - 1;
     field_344 = height_18 - 1;
     gdiObject_330 = g_iat_CreateRectRgn_61C088(0, 0, field_340, field_344);
 tail:
     if (drawArea_334 != 0) {
-        *(TRect*)&savedRect_348 = *(TRect*)&field_338;
+        *(TRect*)&savedRect_348 = *(TRect*)&rect_338;
     } else {
         areaWidth_368 = -1;
         areaHeight_36c = -1;

@@ -267,7 +267,7 @@ int TInputPanel::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, in
     if (!SetupColor16_4BA310(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14,
                   mode == 7 ? 0 : maxlen, 0))
         return 0;
-    field_1a8 = a15;
+    setup_flag_1a8 = a15;
     inputMode_1bc = mode;
     if (have_focus_78)
     {
@@ -434,7 +434,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
     switch (key)
     {
     case 0x25:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         if (caretColumn_106 > 0)
             caretColumn_106--;
@@ -450,7 +450,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         return 1;
     case 0x27:
     {
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         short col = caretColumn_106;
         if (col < (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
@@ -459,7 +459,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
             CaretFromLine_4B56F0();
             SetRedraw_20(1);
         }
-        else if (caretLine_104 < field_fc - 1)
+        else if (caretLine_104 < capacity_fc - 1)
         {
             caretLine_104++;
             caretColumn_106 = 0;
@@ -469,7 +469,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         return 1;
     }
     case 0x26:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         if (caretLine_104 <= 0)
             return 1;
@@ -480,9 +480,9 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         SetRedraw_20(1);
         return 1;
     case 0x28:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
-        if (caretLine_104 >= field_fc - 1)
+        if (caretLine_104 >= capacity_fc - 1)
             return 1;
         caretLine_104++;
         if (caretColumn_106 > (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
@@ -491,7 +491,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         SetRedraw_20(1);
         return 1;
     case 0x24:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         if (ctrl)
         {
@@ -510,14 +510,14 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         CaretFromLine_4B56F0();
         return 1;
     case 0x23:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         if (ctrl)
         {
-            if (caretLine_104 == field_fc - 1
+            if (caretLine_104 == capacity_fc - 1
                 && caretColumn_106 == (short)mbslen_5FF6C5(GetLineText_11C(caretLine_104)))
                 return 1;
-            caretLine_104 = field_fc - 1;
+            caretLine_104 = capacity_fc - 1;
             caretColumn_106 = mbslen_5FF6C5(GetLineText_11C(caretLine_104));
             SetRedraw_20(1);
             CaretFromLine_4B56F0();
@@ -531,7 +531,7 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         return 1;
     case 0x21:
     {
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
         short cur = caretLine_104;
         if (cur <= 0)
@@ -552,9 +552,9 @@ int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
         return 1;
     }
     case 0x22:
-        if (field_fc < 1)
+        if (capacity_fc < 1)
             return 1;
-        if (caretLine_104 < field_fc - 1)
+        if (caretLine_104 < capacity_fc - 1)
         {
             if (caretLine_104 < topLine_100 || caretLine_104 > bottomLine_102)
                 caretLine_104 = bottomLine_102;
@@ -639,8 +639,8 @@ void TInputPanel::Draw_4B5040()
                 int len = rect[3] - y + 1;
                 if (x < rect_r_98)
                 {
-                    render_area_20->VLine_461400(x, y, len, field_1a8);
-                    render_area_20->VLine_461400(x + 1, y, len, field_1a8);
+                    render_area_20->VLine_461400(x, y, len, setup_flag_1a8);
+                    render_area_20->VLine_461400(x + 1, y, len, setup_flag_1a8);
                 }
                 render_area_20->Unlock_45FE10("pnl_inp::draw");
             }
@@ -940,7 +940,7 @@ void TInputPanel::LineFromCaret_4B5810()
     caretColumn_106 = 0;
     short total = 0;
     T4BD4B0Node* n = lines_f8;
-    while (n && caretLine_104 != field_fc - 1)
+    while (n && caretLine_104 != capacity_fc - 1)
     {
         short len = mbslen_5FF6C5(n->field_0);
         if (len + total > caret_1d4)

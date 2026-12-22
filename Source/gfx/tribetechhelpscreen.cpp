@@ -267,7 +267,7 @@ static inline TTechRow* Rows4556E0(TribeTechHelpScreen* p) { return p->rows_804;
 // 2026-12-21 wave 5 (47 -> MATCH): fdd8 through an inline accessor in the cell-y loop (accx sweep,
 // 47 -> 2), then the first-used-cell search's r loop as a do-while (the original's `jge exit; jmp top`
 // back edge; for/while/top-exit/goto shapes all 2).
-static inline float Scale455930(TribeTechHelpScreen* p) { return p->fdd8; }
+static inline float Scale455930(TribeTechHelpScreen* p) { return p->res_scale_dd8; }
 
 #ifndef MATCHED_NATIVE
 // 0x457760 — TribeTechHelpScreen::draw (slot +0x30): clip to the tree view
@@ -574,40 +574,40 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->area_834 = 0;
     s->f838 = 0;
     s->f83c = 0;
-    s->fdb8 = 0;
-    s->fdbc = 0;
+    s->parent_width_db8 = 0;
+    s->parent_height_dbc = 0;
     s->fdc0 = 0;
     s->fdc4 = 0;
     s->fdc8 = 0;
     s->fdcc = 0;
     s->fdd0 = 0;
     s->fdd4 = 0;
-    s->fdd8 = 0;
+    s->res_scale_dd8 = 0;
     s->fddc = 0;
-    s->fde0 = 0;
-    s->fde4 = 0;
-    s->fde8 = 0;
+    s->close_dialog_up_de0 = 0;
+    s->scroll_key_held_de4 = 0;
+    s->last_scroll_time_de8 = 0;
     s->fdec = 0;
     s->fdf0 = 0;
     s->fdf4 = 0;
-    s->fdf8 = 0;
-    s->fdfc = 0;
+    s->scroll_speed_df8 = 0;
+    s->scroll_time_unit_dfc = 0;
     s->fe00 = 0;
     s->fe04 = 0;
-    s->fe08 = 0;
+    s->scroll_dir_e08 = 0;
     s->fe0c = 0;
     s->fe10 = -1.0f;
     s->fe14 = -1.0f;
-    s->fe18 = 0;
+    s->hovered_item_e18 = 0;
     s->fe1c = 0;
-    s->fe20 = 0;
+    s->popup_armed_e20 = 0;
     s->time_e24 = 0;
     s->fe28 = 0;
-    s->fe2c = 0x113;
-    s->fe30 = 0x28;
+    s->popup_width_e2c = 0x113;
+    s->popup_height_e30 = 0x28;
     s->fe34 = 0;
     s->fe38 = 0;
-    s->fe3c = 0;
+    s->create_time_e3c = 0;
     s->fe40 = 0;
     s->fe44 = 0;
     s->fe48 = 0;
@@ -618,11 +618,11 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->fe5c = 0;
     s->fe60 = 0;
     s->fe64 = 0;
-    s->fe68 = 0;
-    s->fe6c = 0;
-    s->fe70 = 0;
-    s->fe74 = 0;
-    s->fe78 = 0;
+    s->techback_frame_e68 = 0;
+    s->techback_width_e6c = 0;
+    s->techages_frame_e70 = 0;
+    s->techages_width_e74 = 0;
+    s->techages_label_width_e78 = 0;
     s->fe7c = 0;
     s->fe80 = 0;
     s->fe84 = 0;
@@ -654,7 +654,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->ff08 = 0;
     s->ff0c = 0;
     s->ff10 = 0;
-    s->f1c3c = -1;
+    s->player_age_1c3c = -1;
     s->font_1c48 = 0xc;
     s->shp_1c4c = 0;
     s->shp_1c50 = 0;
@@ -973,9 +973,9 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     }
     (*pc)->SelectByValue_4B2810(0);
 
-    s->fe2c = 0x154;
-    s->fe30 = 0x32;
-    ((TribePopUpHelp*)s->popup_1c7c)->Create_45A820((int)s, (int)&s->popup_1c7c, 0, 0, s->fe2c, s->fe30, 0xc, 0, 0, 0, 0, 0xa, 0xa);
+    s->popup_width_e2c = 0x154;
+    s->popup_height_e30 = 0x32;
+    ((TribePopUpHelp*)s->popup_1c7c)->Create_45A820((int)s, (int)&s->popup_1c7c, 0, 0, s->popup_width_e2c, s->popup_height_e30, 0xc, 0, 0, 0, 0, 0xa, 0xa);
     pp = (TribePopUpHelp**)&s->popup_1c7c;
     (*pp)->SetActive_14(0);
     s->fe40 = 0;
@@ -1011,8 +1011,8 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         tab[n++] = (TPanel*)s->civs_1cd4;
     s->TPanel::slot54_4A1FF0(tab, n);
     if (s->player_814) {
-        s->fe10 = s->player_814->f168;
-        s->fe14 = s->player_814->f16c;
+        s->fe10 = s->player_814->view_x_168;
+        s->fe14 = s->player_814->view_y_16c;
     }
 
     game = g_game_6645c4->screen_game_149c;
@@ -1107,26 +1107,26 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         ((TPanel*)(*pc)->scrollbar_104)->fill_bg_f4 = 0xff;
     }
 
-    s->fe6c = 0x96;
+    s->techback_width_e6c = 0x96;
     s->feb4 = 0xe6;
     s->feb8 = 0x19;
     s->fec4 = 0xe6;
     s->fec8 = 0x19;
     if (parent->GetHeight_5C05A0() <= 600) {
-        s->fe68 = 2;
-        s->fe70 = 2;
-        if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
-            s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
+        s->techback_frame_e68 = 2;
+        s->techages_frame_e70 = 2;
+        if (s->shp_1c5c->Size_51EB40(s->techback_frame_e68, &w, &h) == 1)
+            s->techback_width_e6c = w;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70, &w, &h) == 1)
+            s->techages_width_e74 = w;
         else
-            s->fe74 = 300;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
+            s->techages_width_e74 = 300;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70 * 5 + 3, &w, &h) == 1)
+            s->techages_label_width_e78 = w;
         else
-            s->fe78 = 0x85;
-        s->ff08 = s->fe78; s->ff08 += s->fe74;
-        s->ff0c = s->fe78;
+            s->techages_label_width_e78 = 0x85;
+        s->ff08 = s->techages_label_width_e78; s->ff08 += s->techages_width_e74;
+        s->ff0c = s->techages_label_width_e78;
         s->fe7c = 0xa7;
         s->fe80 = 0x1d6;
         s->fe84 = 0x16;
@@ -1149,20 +1149,20 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fed8 = 0x96;
         s->fedc = 0x21;
     } else if (parent->GetHeight_5C05A0() <= 0x300) {
-        s->fe68 = 0;
-        s->fe70 = 0;
-        if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
-            s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
+        s->techback_frame_e68 = 0;
+        s->techages_frame_e70 = 0;
+        if (s->shp_1c5c->Size_51EB40(s->techback_frame_e68, &w, &h) == 1)
+            s->techback_width_e6c = w;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70, &w, &h) == 1)
+            s->techages_width_e74 = w;
         else
-            s->fe74 = 0x1c2;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
+            s->techages_width_e74 = 0x1c2;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70 * 5 + 3, &w, &h) == 1)
+            s->techages_label_width_e78 = w;
         else
-            s->fe78 = 0x93;
-        s->ff08 = s->fe78; s->ff08 += s->fe74;
-        s->ff0c = s->fe78;
+            s->techages_label_width_e78 = 0x93;
+        s->ff08 = s->techages_label_width_e78; s->ff08 += s->techages_width_e74;
+        s->ff0c = s->techages_label_width_e78;
         s->fe94 = 0x28;
         s->feac = 0x28;
         s->fe7c = 0xbc;
@@ -1185,20 +1185,20 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fed8 = 0x98;
         s->fedc = 0x21;
     } else if (parent->GetHeight_5C05A0() <= 0x400) {
-        s->fe68 = 1;
-        s->fe70 = 1;
-        if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
-            s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
+        s->techback_frame_e68 = 1;
+        s->techages_frame_e70 = 1;
+        if (s->shp_1c5c->Size_51EB40(s->techback_frame_e68, &w, &h) == 1)
+            s->techback_width_e6c = w;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70, &w, &h) == 1)
+            s->techages_width_e74 = w;
         else
-            s->fe74 = 300;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
+            s->techages_width_e74 = 300;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70 * 5 + 3, &w, &h) == 1)
+            s->techages_label_width_e78 = w;
         else
-            s->fe78 = 0x88;
-        s->ff08 = s->fe78; s->ff08 += s->fe74;
-        s->ff0c = s->fe78;
+            s->techages_label_width_e78 = 0x88;
+        s->ff08 = s->techages_label_width_e78; s->ff08 += s->techages_width_e74;
+        s->ff0c = s->techages_label_width_e78;
         s->fe94 = 0x28;
         s->feac = 0x28;
         s->fe7c = 0xc8;
@@ -1221,20 +1221,20 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fed8 = 0x96;
         s->fedc = 0x19;
     } else if (parent->GetHeight_5C05A0() <= 0x4b0) {
-        s->fe68 = 1;
-        s->fe70 = 1;
-        if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
-            s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
+        s->techback_frame_e68 = 1;
+        s->techages_frame_e70 = 1;
+        if (s->shp_1c5c->Size_51EB40(s->techback_frame_e68, &w, &h) == 1)
+            s->techback_width_e6c = w;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70, &w, &h) == 1)
+            s->techages_width_e74 = w;
         else
-            s->fe74 = 300;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
+            s->techages_width_e74 = 300;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70 * 5 + 3, &w, &h) == 1)
+            s->techages_label_width_e78 = w;
         else
-            s->fe78 = 0x88;
-        s->ff08 = s->fe78; s->ff08 += s->fe74;
-        s->ff0c = s->fe78;
+            s->techages_label_width_e78 = 0x88;
+        s->ff08 = s->techages_label_width_e78; s->ff08 += s->techages_width_e74;
+        s->ff0c = s->techages_label_width_e78;
         s->fe94 = 0x28;
         s->feac = 0x28;
         s->fe7c = 0xc8;
@@ -1257,20 +1257,20 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fed8 = 0x96;
         s->fedc = 0x19;
     } else {
-        s->fe68 = 0;
-        s->fe70 = 0;
-        if (s->shp_1c5c->Size_51EB40(s->fe68, &w, &h) == 1)
-            s->fe6c = w;
-        if (s->shp_1c60->Size_51EB40(s->fe70, &w, &h) == 1)
-            s->fe74 = w;
+        s->techback_frame_e68 = 0;
+        s->techages_frame_e70 = 0;
+        if (s->shp_1c5c->Size_51EB40(s->techback_frame_e68, &w, &h) == 1)
+            s->techback_width_e6c = w;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70, &w, &h) == 1)
+            s->techages_width_e74 = w;
         else
-            s->fe74 = 0x1c2;
-        if (s->shp_1c60->Size_51EB40(s->fe70 * 5 + 3, &w, &h) == 1)
-            s->fe78 = w;
+            s->techages_width_e74 = 0x1c2;
+        if (s->shp_1c60->Size_51EB40(s->techages_frame_e70 * 5 + 3, &w, &h) == 1)
+            s->techages_label_width_e78 = w;
         else
-            s->fe78 = 0x93;
-        s->ff08 = s->fe78; s->ff08 += s->fe74;
-        s->ff0c = s->fe78;
+            s->techages_label_width_e78 = 0x93;
+        s->ff08 = s->techages_label_width_e78; s->ff08 += s->techages_width_e74;
+        s->ff0c = s->techages_label_width_e78;
         s->fe94 = 0x28;
         s->feac = 0x28;
         s->fe7c = 0xbc;
@@ -1302,30 +1302,30 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->fe60 = 0xe;
     s->fe64 = 3;
     (*pp)->Set_45AE80((int)s->shp_1c54, (int)s->shp_1c4c, (int)s->shp_1c50, (int)s->shp_1c58, 0x24, 0x24);
-    s->fdb8 = pw;
-    s->fdbc = ph;
+    s->parent_width_db8 = pw;
+    s->parent_height_dbc = ph;
     s->fdc0 = s->GetX_47DA00();
     s->fdc4 = s->GetY_49F620();
     if (parent->GetHeight_5C05A0() <= 600)
-        s->fdd8 = 1.0f;
+        s->res_scale_dd8 = 1.0f;
     else if (parent->GetHeight_5C05A0() <= 0x300)
-        s->fdd8 = 1.28f;
+        s->res_scale_dd8 = 1.28f;
     else if (parent->GetHeight_5C05A0() <= 0x400)
-        s->fdd8 = 1.7066667f;
+        s->res_scale_dd8 = 1.7066667f;
     else if (parent->GetHeight_5C05A0() <= 0x640)
-        s->fdd8 = 2.0f;
+        s->res_scale_dd8 = 2.0f;
     else
-        s->fdd8 = 1.0f;
+        s->res_scale_dd8 = 1.0f;
     SelectClipRgn(s->render_area_20->DC_38, (void*)s->clip_rgn_8c);
     s->fdf4 = 32.0f;
-    s->fdf8 = 32.0f;
-    s->fdfc = 27.0f;
+    s->scroll_speed_df8 = 32.0f;
+    s->scroll_time_unit_dfc = 27.0f;
     s->ff10 = s->SelectCiv_451DE0();
     if (!s->ff10) {
         s->error_dc = 1;
         return;
     }
-    s->fe3c = timeGetTime();
+    s->create_time_e3c = timeGetTime();
     s->fddc = 0;
 
     // Each failure exit has its own label: VC6 cross-jumps identical
@@ -1466,37 +1466,37 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
         if (code == 0)
             g_game_6645c4->M_41F5F0();
         else {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
-            fde0 = 0;
+            close_dialog_up_de0 = 0;
         }
         return 1;
     }
     if (code == 1) {
         if (who == btn_1c6c) {
-            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
             g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
         if (who == btn_1c70) {
-            int step = (int)(fdf8 * 16.0f);
+            int step = (int)(scroll_speed_df8 * 16.0f);
             if (step > 0x200)
                 step = 0x200;
             int r = ScrollX_456A10(step);
-            fe08 = 1;
+            scroll_dir_e08 = 1;
             if (r > 0) {
                 fe28 = 0;
-                fe18 = 0;
+                hovered_item_e18 = 0;
                 fe40 = 0;
                 fe44 = 0;
                 fe34 = 0;
                 fe38 = 0;
-                if (fe20 == 1) {
+                if (popup_armed_e20 == 1) {
                     popup_1c7c->SetActive_14(0);
                     fddc = 0;
-                    fe20 = 0;
+                    popup_armed_e20 = 0;
                 } else
                     fddc = 1;
                 fddc = 0;
@@ -1507,22 +1507,22 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
             return 1;
         }
         if (who == btn_1c74) {
-            int step = (int)(fdf8 * 16.0f);
+            int step = (int)(scroll_speed_df8 * 16.0f);
             if (step > 0x200)
                 step = 0x200;
             int r = ScrollX_456A10(-step);
-            fe08 = 2;
+            scroll_dir_e08 = 2;
             if (r > 0) {
                 fe28 = 0;
-                fe18 = 0;
+                hovered_item_e18 = 0;
                 fe40 = 0;
                 fe44 = 0;
                 fe34 = 0;
                 fe38 = 0;
-                if (fe20 == 1) {
+                if (popup_armed_e20 == 1) {
                     popup_1c7c->SetActive_14(0);
                     fddc = 0;
-                    fe20 = 0;
+                    popup_armed_e20 = 0;
                 } else
                     fddc = 1;
                 fddc = 0;
@@ -1595,9 +1595,9 @@ MATCH_FUNC(0x451860)
 int TribeTechHelpScreen::Mouse_451860(int a1, int x, int y, int a4, int a5)
 {
     if (M_4598F0(x, y) == 1) {
-        fe20 = 1;
+        popup_armed_e20 = 1;
         fe40 = 1;
-        fe44 = (TTechCell*)fe18;
+        fe44 = (TTechCell*)hovered_item_e18;
         fe28 = 0;
         popup_1c7c->SetActive_14(1);
         fddc = 0;
@@ -1612,11 +1612,11 @@ MATCH_FUNC(0x4518E0)
 int TribeTechHelpScreen::Move_4518E0(int x, int y, int a3, int a4)
 {
     fe28 = 0;
-    if (fe20 == 1 && HitTest_4596A0(x, y) != fe18) {
+    if (popup_armed_e20 == 1 && HitTest_4596A0(x, y) != hovered_item_e18) {
         fe40 = 0;
         fe44 = 0;
-        fe18 = 0;
-        fe20 = 0;
+        hovered_item_e18 = 0;
+        popup_armed_e20 = 0;
         fe28 = 0;
         fe34 = 0;
         fe38 = 0;
@@ -1632,13 +1632,13 @@ int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shif
 {
     int cmd = ((THotkeyTable*)g_game_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift);
     if (cmd == 0x2b) {
-        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
             g_game_6645c4->Hook_41F730(0, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
         g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (key == 0x1b && cmd != 0x2b) {
-        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
             g_game_6645c4->Hook_41F730(0, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
         g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
@@ -1658,7 +1658,7 @@ int TribeTechHelpScreen::Idle_451A60()
     int y = pt.y;
     if (fe28 == 0) {
         if (fe34 == x && fe38 == y) {
-            if (fe20 != 1 && HitTest_4596A0(x, y)) {
+            if (popup_armed_e20 != 1 && HitTest_4596A0(x, y)) {
                 time_e24 = timeGetTime();
                 fe28 = 1;
             }
@@ -1668,9 +1668,9 @@ int TribeTechHelpScreen::Idle_451A60()
         }
     } else if (fe28 == 1 && timeGetTime() - time_e24 >= 500) {
         M_4598F0(x, y);
-        fe20 = 1;
+        popup_armed_e20 = 1;
         fe40 = 1;
-        fe44 = (TTechCell*)fe18;
+        fe44 = (TTechCell*)hovered_item_e18;
         fe28 = 0;
         fe34 = x;
         fe38 = y;
@@ -1700,12 +1700,12 @@ int TribeTechHelpScreen::Scroll_451BA0()
     short dir;
     int moved;
     if (GetForegroundWindow() != render_area_20->Wnd_4 || !have_focus_78) {
-        fde4 = 0;
+        scroll_key_held_de4 = 0;
         return 0;
     }
     if (curr_child_3c && curr_child_3c->Get_4A2060()
         && !strcmp((char*)curr_child_3c->Get_4A2060(), "CloseProgramDialog")) {
-        fde4 = 0;
+        scroll_key_held_de4 = 0;
         return 0;
     }
     GetKeyboardState(keys);
@@ -1718,40 +1718,40 @@ int TribeTechHelpScreen::Scroll_451BA0()
         goto clear;
     {
         unsigned long now = timeGetTime();
-        unsigned long el = now - fde8;
-        if (!fde4 || el >= 0x1b) {
-            int step = (int)((float)el / fdfc * fdf8);
+        unsigned long el = now - last_scroll_time_de8;
+        if (!scroll_key_held_de4 || el >= 0x1b) {
+            int step = (int)((float)el / scroll_time_unit_dfc * scroll_speed_df8);
             if (step > 0x80)
                 step = 0x80;
-            if (!fde4)
-                fde4 = 1;
+            if (!scroll_key_held_de4)
+                scroll_key_held_de4 = 1;
             fe04 = 0;
             fe00 = 0;
             if (dir == -1) {
                 fe04 = ScrollX_456A10(step);
-                fe08 = 1;
+                scroll_dir_e08 = 1;
             } else if (dir == 1) {
                 fe04 = ScrollX_456A10(-step);
-                fe08 = 2;
+                scroll_dir_e08 = 2;
             }
-            fde8 = now;
+            last_scroll_time_de8 = now;
             moved = 1;
         }
     }
     if (!dir)
 clear:
-        fde4 = 0;
+        scroll_key_held_de4 = 0;
     if (moved && fe04 > 0) {
         fe28 = 0;
-        fe18 = 0;
+        hovered_item_e18 = 0;
         fe40 = 0;
         fe44 = 0;
         fe34 = 0;
         fe38 = 0;
-        if (fe20 == 1) {
+        if (popup_armed_e20 == 1) {
             popup_1c7c->SetActive_14(0);
             fddc = 0;
-            fe20 = 0;
+            popup_armed_e20 = 0;
         } else {
             fddc = 1;
         }
@@ -1842,9 +1842,9 @@ int TribeTechHelpScreen::SelectCiv_451DE0()
     text_1c78->SetText_108(text_143c, 0, 0);
     civs_1cd4->M_4B28B0(civ_818);
     if (player_814 != 0 && player_814->civ_155 == civ_818)
-        f1c3c = (int)player_814->attrs_a8[6];
+        player_age_1c3c = (int)player_814->attrs_a8[6];
     else
-        f1c3c = -1;
+        player_age_1c3c = -1;
     if (Rebuild_4520E0() == 0)
         return 0;
     M_459E20(1);
@@ -2079,7 +2079,7 @@ int TribeTechHelpScreen::M_452CE0()
 
     count = 0;
     for (a = headA_81c; a; a = a->next) {
-        bld = tech_80c->Find_5953D0(a->f4);
+        bld = tech_80c->Find_5953D0(a->record_id_4);
         q = NewNodeB_456650(count, bld, a, 0);
         count++;
         InsertNodeB_456410(tailB_828, q);
@@ -2310,10 +2310,10 @@ int TribeTechHelpScreen::M_453FC0()
         return 0;
     for (a = headA_81c; a && i < colCount_7f8; a = a->next, i++) {
         cols_7fc[i].f0 = i;
-        cols_7fc[i].id_4 = a->f4;
+        cols_7fc[i].id_4 = a->record_id_4;
         cols_7fc[i].f8 = a->f8;
         cols_7fc[i].fc = a->f10;
-        cols_7fc[i].f2a4 = a->f20;
+        cols_7fc[i].f2a4 = a->has_prereqs_20;
         for (k = 0; k < 5; k++)
             cols_7fc[i].f2a8[k] = a->prereq[k];
         cols_7fc[i].f2bc = 0;
@@ -2324,7 +2324,7 @@ int TribeTechHelpScreen::M_453FC0()
         cols_7fc[i].f2dc = -1;
         cols_7fc[i].f10 = i;
         cols_7fc[i].f14 = i;
-        cols_7fc[i].f18 = a->f4;
+        cols_7fc[i].f18 = a->record_id_4;
         cols_7fc[i].f204 = a->f10;
         cols_7fc[i].f208 = a->f8;
         cols_7fc[i].f210 = a->f1c;
@@ -2735,7 +2735,7 @@ void TribeTechHelpScreen::M_455930()
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1) {
             int c = ColumnOf_456B10((int*)tech_80c->Find_595380(cols_7fc[i].f8));
-            cols_7fc[i].f294 = (int)(((c < 0 ? g_flt_0_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_flt_6_61e690) * fdd8 + feec[c]);
+            cols_7fc[i].f294 = (int)(((c < 0 ? g_flt_0_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_flt_6_61e690) * res_scale_dd8 + feec[c]);
         }
     }
     for (i = 0; i < rowCount_800; i++) {
@@ -3073,13 +3073,13 @@ TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec
 {
     TTechNodeA* n = (TTechNodeA*)calloc_5F8FF0(1, 0x60);
     n->f0 = a2;
-    n->f4 = rec->field_0;
+    n->record_id_4 = rec->field_0;
     n->f18 = rec->f8;
     n->f1c = rec->fc;
     if (rec->count_10 <= 0)
-        n->f20 = 0;
+        n->has_prereqs_20 = 0;
     else
-        n->f20 = 1;
+        n->has_prereqs_20 = 1;
     int i;
     for (i = 0; i < 5; i++)
         n->prereq[i] = -1;
@@ -3243,9 +3243,9 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 WIP_FUNC(0x456840)
 void TribeTechHelpScreen::M_456840()
 {
-    float scale = (fdd8);
+    float scale = (res_scale_dd8);
     int idx = 0;
-    float step = fdd8;
+    float step = res_scale_dd8;
     step *= g_flt_6_61e690;
     double y = g_flt_0_61c584;
     for (; idx < tech_80c->count_0; idx++) {
@@ -3258,7 +3258,7 @@ void TribeTechHelpScreen::M_456840()
             if (h > max)
                 max = h;
         }
-        y = max * fdd8 + base;
+        y = max * res_scale_dd8 + base;
         feec[idx + 1] = (int)y;
     }
     feec[0] = 0;
@@ -3290,8 +3290,8 @@ int TribeTechHelpScreen::ScrollX_456A10(int d)
 {
     int old = fee4;
     fee4 += d;
-    if (fdd0 - fdb8 < -fee4)
-        fee4 = fdb8 - fdd0;
+    if (fdd0 - parent_width_db8 < -fee4)
+        fee4 = parent_width_db8 - fdd0;
     if (fee4 > 0)
         fee4 = 0;
     return abs(old - fee4);
@@ -3302,8 +3302,8 @@ MATCH_FUNC(0x456A70)
 int TribeTechHelpScreen::SetScrollX_456A70(int v)
 {
     fee4 = v;
-    if (fdd0 - fdb8 < -v)
-        fee4 = fdb8 - fdd0;
+    if (fdd0 - parent_width_db8 < -v)
+        fee4 = parent_width_db8 - fdd0;
     if (fee4 > 0)
         fee4 = 0;
     return fee4;
@@ -3314,8 +3314,8 @@ MATCH_FUNC(0x456AC0)
 int TribeTechHelpScreen::SetScrollY_456AC0(int v)
 {
     fee8 = v;
-    if (fdd4 - fdbc < -v)
-        fee8 = fdbc - fdd4;
+    if (fdd4 - parent_height_dbc < -v)
+        fee8 = parent_height_dbc - fdd4;
     if (fee8 > 0)
         fee8 = 0;
     return fee8;
@@ -3696,24 +3696,24 @@ void TribeTechHelpScreen::Draw_457760()
         r = *(TRect*)btn_1c74->clip_rect_24;
         area_834->Blt_460880(render_area_20, r.left, r.top, 0, 0);
         TRect s;
-        if (fe08 == 2) {
+        if (scroll_dir_e08 == 2) {
             s.top = fdc4;
-            s.bottom = fdbc + fdc4;
+            s.bottom = parent_height_dbc + fdc4;
             s.left = fe04 + fdc0;
             s.right = fe04 + s.left;
-            while (s.left < fdc0 + fdb8) {
+            while (s.left < fdc0 + parent_width_db8) {
                 render_area_20->Blt_460880(render_area_20, s.left - fe04, s.top, &s.left, 0);
                 s.left += fe04;
                 s.right += fe04;
             }
             w = fe04;
-            x = fdc0 + fdb8 - w;
+            x = fdc0 + parent_width_db8 - w;
             y = fdc4;
-            h = fdbc;
-        } else if (fe08 == 1) {
+            h = parent_height_dbc;
+        } else if (scroll_dir_e08 == 1) {
             s.top = fdc4;
-            s.right = fdb8 - fe04 + fdc0;
-            s.bottom = fdbc + fdc4;
+            s.right = parent_width_db8 - fe04 + fdc0;
+            s.bottom = parent_height_dbc + fdc4;
             s.left = s.right - fe04;
             while (s.right > 0) {
                 render_area_20->Blt_460880(render_area_20, s.right, s.top, &s.left, 0);
@@ -3723,15 +3723,15 @@ void TribeTechHelpScreen::Draw_457760()
             x = fdc0;
             y = fdc4;
             w = fe04;
-            h = fdbc;
+            h = parent_height_dbc;
         }
         break;
     }
     default:
         x = fdc0;
         y = fdc4;
-        w = fdb8;
-        h = fdbc;
+        w = parent_width_db8;
+        h = parent_height_dbc;
         break;
     }
     render_area_20->SetClipBounds_460740(x, y, x + w, y + h);
@@ -3791,16 +3791,16 @@ void TribeTechHelpScreen::Draw_457760()
     }
     DrawLines_458120();
     DrawHighlight_458960();
-    for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
-        int cx = n->field_0->GetX_47DA00();
-        int cy = n->field_0->GetY_49F620();
-        int ch = n->field_0->GetHeight_5C05A0();
-        int cw = n->field_0->GetWidth_5C07A0();
-        if (n->field_0->panel_type_f2 == 1 && cy + ch >= fdc4 && cy <= fdbc + fdc4 &&
-            cx + cw >= fdc0 && cx <= fdb8 + fdc0)
-            ((TTextPanel*)n->field_0)->ForceDraw_4BC170();
+    for (T4A2280Node* n = first_child_58; n; n = n->next_8) {
+        int cx = n->panel_0->GetX_47DA00();
+        int cy = n->panel_0->GetY_49F620();
+        int ch = n->panel_0->GetHeight_5C05A0();
+        int cw = n->panel_0->GetWidth_5C07A0();
+        if (n->panel_0->panel_type_f2 == 1 && cy + ch >= fdc4 && cy <= parent_height_dbc + fdc4 &&
+            cx + cw >= fdc0 && cx <= parent_width_db8 + fdc0)
+            ((TTextPanel*)n->panel_0)->ForceDraw_4BC170();
     }
-    render_area_20->SetClipBounds_460740(fdc0, fdc4, fdb8 + fdc0, fdbc + fdc4);
+    render_area_20->SetClipBounds_460740(fdc0, fdc4, parent_width_db8 + fdc0, parent_height_dbc + fdc4);
     r = *(TRect*)btn_1c6c->clip_rect_24;
     render_area_20->Blt_460880(area_82c, 0, 0, &r.left, 0);
     r = *(TRect*)btn_1c70->clip_rect_24;
@@ -3812,7 +3812,7 @@ void TribeTechHelpScreen::Draw_457760()
     btn_1c70->DrawSelf_4AFAA0();
     btn_1c74->DrawSelf_4AFAA0();
     fddc = 0;
-    fe08 = 0;
+    scroll_dir_e08 = 0;
     fe0c = 0;
 }
 #endif
@@ -3835,11 +3835,11 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
     if (shp_1c5c == 0) {
         for (i = 0; i < tech_80c->count_0; i++) {
             int right = fdc0;
-            right += fdb8;
+            right += parent_width_db8;
             int bot = feec[i + 1] + fdc4 + fee8;
             int top = feec[i] + fdc4 + fee8;
             if (i == tech_80c->count_0 - 1)
-                bot = fdbc + fdc4;
+                bot = parent_height_dbc + fdc4;
             unsigned char c;
             switch (i) {
             case 1:
@@ -3864,19 +3864,19 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
             render_area_20->FillRect_461490(fdc0, top, right, bot, c);
         }
     } else {
-        int n = fdd0 / fe6c + 1;
+        int n = fdd0 / techback_width_e6c + 1;
         int x0 = fee4 + fdc0;
         int y = fee8 + fdc4;
         for (i = 0; i < n; i++)
-            shp_1c5c->Draw_51EFF0(render_area_20, fe6c * i + x0, y, fe68, 0);
+            shp_1c5c->Draw_51EFF0(render_area_20, techback_width_e6c * i + x0, y, techback_frame_e68, 0);
     }
     if (shp_1c60) {
-        int age = f1c3c;
+        int age = player_age_1c3c;
         if (age < 0)
             age = 4;
-        shp_1c60->Draw_51EFF0(render_area_20, fdc0 + fee4, fdc4 + fee8, fe70, 0);
-        shp_1c60->Draw_51EFF0(render_area_20, fe74 + fdc0 + fee4, fdc4 + fee8, fe70 + age + fe70 * 4 + 3, 0);
-        shp_1c60->Draw_51EFF0(render_area_20, fdd0 - fe78 + fdc0 + fee4, fdc4 + fee8, fe70 + age + fe70 * 4 + 3, 0);
+        shp_1c60->Draw_51EFF0(render_area_20, fdc0 + fee4, fdc4 + fee8, techages_frame_e70, 0);
+        shp_1c60->Draw_51EFF0(render_area_20, techages_width_e74 + fdc0 + fee4, fdc4 + fee8, techages_frame_e70 + age + techages_frame_e70 * 4 + 3, 0);
+        shp_1c60->Draw_51EFF0(render_area_20, fdd0 - techages_label_width_e78 + fdc0 + fee4, fdc4 + fee8, techages_frame_e70 + age + techages_frame_e70 * 4 + 3, 0);
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_background_art");
 }
@@ -4311,7 +4311,7 @@ int TribeTechHelpScreen::EdgeScroll_459400()
     if (GetForegroundWindow() != render_area_20->Wnd_4
         || g_game_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
         || (g_panel_system_66ea48.GetCapturePanel_48F970() && g_panel_system_66ea48.GetCapturePanel_48F970() != (int)this)
-        || fde4
+        || scroll_key_held_de4
         || (curr_child_3c && curr_child_3c->Get_4A2060()
             && !strcmp((char*)curr_child_3c->Get_4A2060(), "CloseProgramDialog"))) {
         fdf0 = 0;
@@ -4332,7 +4332,7 @@ int TribeTechHelpScreen::EdgeScroll_459400()
         unsigned long now = timeGetTime();
         unsigned long el = now - fdec;
         if (!fdf0 || el >= 0x1b) {
-            int step = (int)((float)el / fdfc * fdf8);
+            int step = (int)((float)el / scroll_time_unit_dfc * scroll_speed_df8);
             if (step > 0x80)
                 step = 0x80;
             moved = 1;
@@ -4342,10 +4342,10 @@ int TribeTechHelpScreen::EdgeScroll_459400()
             fe00 = 0;
             if (dir == -1) {
                 fe04 = ScrollX_456A10(step);
-                fe08 = 1;
+                scroll_dir_e08 = 1;
             } else if (dir == 1) {
                 fe04 = ScrollX_456A10(-step);
-                fe08 = 2;
+                scroll_dir_e08 = 2;
             }
             fdec = now;
         }
@@ -4354,16 +4354,16 @@ int TribeTechHelpScreen::EdgeScroll_459400()
 done:
         fdf0 = 0;
     if (moved && fe04 > 0) {
-        fe18 = 0;
+        hovered_item_e18 = 0;
         fe40 = 0;
         fe44 = 0;
         fe28 = 0;
         fe34 = 0;
         fe38 = 0;
-        if (fe20 == 1) {
+        if (popup_armed_e20 == 1) {
             fddc = 0;
             popup_1c7c->SetActive_14(0);
-            fe20 = 0;
+            popup_armed_e20 = 0;
         } else {
             fddc = 1;
         }
@@ -4477,7 +4477,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
         hgt = fe48;
     else
         hgt = fe50;
-    if (fe1c == 1 && (int)cell == fe18)
+    if (fe1c == 1 && (int)cell == hovered_item_e18)
         return 1;
     text[0] = 0;
     a[0] = 0;
@@ -4506,24 +4506,24 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
         ((TribePopUpHelp*)popup_1c7c)->SetMarkupText_45AEF0((int)full, cell->id_8, cell->kind_204 == 4);
     if (cell->b20c > 0)
         ((TribePopUpHelp*)popup_1c7c)->Compute_45AB10(0x40, 0x40, cell->b20c, &w, &h);
-    bw = fe2c;
+    bw = popup_width_e2c;
     lines = cell->b20c > 0;
     lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
     cnt = cell->b20c;
     ht = (((TribePopUpHelp*)popup_1c7c)->field_17c + 3) * lines + 0x19;
     if (cnt > 0)
         ht = (int)((float)ht + h - 30.0f);
-    if (ht > fdbc)
-        ht = (int)(float)fdbc;
-    if (ht < fe30)
-        ht = (int)(float)fe30;
+    if (ht > parent_height_dbc)
+        ht = (int)(float)parent_height_dbc;
+    if (ht < popup_height_e30)
+        ht = (int)(float)popup_height_e30;
     cx = fee4 + cell->f280 - bw + fdc0 - 2;
     cy = fee8 + cell->f284 + fdc4 + hgt + 2;
-    if (cx + bw > fdb8 + fdc0)
-        cx = fdb8 + fdc0 - bw;
+    if (cx + bw > parent_width_db8 + fdc0)
+        cx = parent_width_db8 + fdc0 - bw;
     if (cx < fdc0)
         cx = fdc0;
-    if (cy + ht > fdbc + fdc4)
+    if (cy + ht > parent_height_dbc + fdc4)
         cy = cell->f284 - ht - 2;
     if (cy < fdc4)
         cy = fdc4 + 2;
@@ -4531,7 +4531,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
         ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, (HelpIcons_45ABD0*)&cell->b20c);
     else
         ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
-    fe18 = (int)cell;
+    hovered_item_e18 = (int)cell;
     fe1c = 1;
     return 1;
     }
@@ -4621,8 +4621,8 @@ void TribeTechHelpScreen::M_459E20(int a1)
                     for (r = 0; r < 5; r++) {
                         for (k = 0; k < 5; k++) {
                             if (rows_804[i].cell[r][k].id_8 == id && rows_804[i].cell[r][k].kind_204 == 3) {
-                                SetScrollX_456A70(fdb8 / 2 - rows_804[i].cell[r][k].f280 - fe54 / 2 - fdc0);
-                                SetScrollY_456AC0(fdbc / 2 - rows_804[i].cell[r][k].f284 - fe50 / 2 - fdc4);
+                                SetScrollX_456A70(parent_width_db8 / 2 - rows_804[i].cell[r][k].f280 - fe54 / 2 - fdc0);
+                                SetScrollY_456AC0(parent_height_dbc / 2 - rows_804[i].cell[r][k].f284 - fe50 / 2 - fdc4);
                                 x = rows_804[i].cell[r][k].f280 + fe54 / 2 + fee4 + fdc0;
                                 y = rows_804[i].cell[r][k].f284 + fee8 + fe50 + fdc4;
                                 found = 1;
@@ -4636,8 +4636,8 @@ void TribeTechHelpScreen::M_459E20(int a1)
             } else {
                 for (k = 0; k < colCount_7f8; k++) {
                     if (cols_7fc[k].f1c == id && cols_7fc[k].f2a0 == 1) {
-                        SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
-                        SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
+                        SetScrollX_456A70(parent_width_db8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
+                        SetScrollY_456AC0(parent_height_dbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
                         x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
                         y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;
                         goto done;
@@ -4648,8 +4648,8 @@ void TribeTechHelpScreen::M_459E20(int a1)
     }
     for (k = 0; k < colCount_7f8; k++) {
         if (cols_7fc[k].f1c == 0x6d && cols_7fc[k].f2a0 == 1) {
-            SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
-            SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
+            SetScrollX_456A70(parent_width_db8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
+            SetScrollY_456AC0(parent_height_dbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
             x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
             y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;
             break;
@@ -4657,7 +4657,7 @@ void TribeTechHelpScreen::M_459E20(int a1)
     }
     }
 done:
-    if (x >= 0 && y >= 0 && x >= fdc0 && x <= fdb8 + fdc0 && y >= fdc4 && y <= fdbc + fdc4)
+    if (x >= 0 && y >= 0 && x >= fdc0 && x <= parent_width_db8 + fdc0 && y >= fdc4 && y <= parent_height_dbc + fdc4)
         SetCursorPos(x, y);
     M_45A1D0();
 }
@@ -5271,8 +5271,8 @@ int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 MATCH_FUNC(0x45B5A0)
 int TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
 {
-    if (msg == 0x10 && player_814 && fde0 != 1) {
-        fde0 = 1;
+    if (msg == 0x10 && player_814 && close_dialog_up_de0 != 1) {
+        close_dialog_up_de0 = 1;
         YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
         return 1;
     }

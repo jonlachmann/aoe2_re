@@ -2161,19 +2161,19 @@ int RGE_Base_Game::Setup_41BC80()
     }
     if (!APPV->v30())
     {
-        APPV->field_60 = 2;
+        APPV->error_code_60 = 2;
         return 0;
     }
     g_lang_dll_664510 = LoadLibraryA(APPV->dll_315);
     if (g_lang_dll_664510 == 0)
     {
-        APPV->field_60 = 1;
+        APPV->error_code_60 = 1;
         return 0;
     }
     GlobalMemoryStatus(&ms);
     if (ms.dwTotalPhys < 0x1c00000)
     {
-        APPV->field_60 = 0x17;
+        APPV->error_code_60 = 0x17;
         return 0;
     }
     if (ms.dwTotalPhys < 0x3e00000)
@@ -2185,47 +2185,47 @@ int RGE_Base_Game::Setup_41BC80()
     APPV->v86();
     if (APPV->cfg_24->f87c && !CheckExpiry_41F200())
     {
-        APPV->field_60 = 3;
+        APPV->error_code_60 = 3;
         return 0;
     }
     if (APPV->cfg_24->f88c && !M_41F3A0())
     {
-        APPV->field_60 = 4;
+        APPV->error_code_60 = 4;
         return 0;
     }
     if (!M_422180("NODXCHECK") && !sub_465270())
     {
-        APPV->field_60 = 0x14;
+        APPV->error_code_60 = 0x14;
         return 0;
     }
-    SystemParametersInfoA(0x10, 0, &APPV->f54, 0);
-    if (APPV->f54)
+    SystemParametersInfoA(0x10, 0, &APPV->spi_mouse_54, 0);
+    if (APPV->spi_mouse_54)
         SystemParametersInfoA(0x11, 0, 0, 2);
     SystemParametersInfoA(0x53, 0, &APPV->f58, 0);
     if (APPV->f58)
         SystemParametersInfoA(0x55, 0, 0, 2);
     APPV->f9e0 = CheckCD_41F0C0(0);
-    if (!APPV->v31()) { APPV->field_60 = 5; return 0; }
-    if (!APPV->v32()) { APPV->field_60 = 6; return 0; }
+    if (!APPV->v31()) { APPV->error_code_60 = 5; return 0; }
+    if (!APPV->v32()) { APPV->error_code_60 = 6; return 0; }
     if (!APPV->v33())
     {
-        if (!APPV->field_60)
-            APPV->field_60 = 7;
+        if (!APPV->error_code_60)
+            APPV->error_code_60 = 7;
         return 0;
     }
-    if (!APPV->v34()) { APPV->field_60 = 0x11; return 0; }
-    if (!APPV->v43()) { APPV->field_60 = 7; return 0; }
-    if (!APPV->v85()) { APPV->field_60 = 7; return 0; }
-    if (!APPV->v35()) { APPV->field_60 = 8; return 0; }
-    if (!APPV->v40()) { APPV->field_60 = 0xa; return 0; }
-    if (!APPV->v38()) { APPV->field_60 = 0x10; return 0; }
-    if (!APPV->v39()) { APPV->field_60 = 9; return 0; }
-    if (!APPV->v41()) { APPV->field_60 = 0xb; return 0; }
-    if (!APPV->v42()) { APPV->field_60 = 0xc; return 0; }
+    if (!APPV->v34()) { APPV->error_code_60 = 0x11; return 0; }
+    if (!APPV->v43()) { APPV->error_code_60 = 7; return 0; }
+    if (!APPV->v85()) { APPV->error_code_60 = 7; return 0; }
+    if (!APPV->v35()) { APPV->error_code_60 = 8; return 0; }
+    if (!APPV->v40()) { APPV->error_code_60 = 0xa; return 0; }
+    if (!APPV->v38()) { APPV->error_code_60 = 0x10; return 0; }
+    if (!APPV->v39()) { APPV->error_code_60 = 9; return 0; }
+    if (!APPV->v41()) { APPV->error_code_60 = 0xb; return 0; }
+    if (!APPV->v42()) { APPV->error_code_60 = 0xc; return 0; }
     *(T462B50**)&g_664514 = new T462B50();
     if (*(T462B50**)&g_664514 == 0)
         return 0;
-    if (!APPV->v44()) { APPV->field_60 = 0xd; return 0; }
+    if (!APPV->v44()) { APPV->error_code_60 = 0xd; return 0; }
     APPV->v3(0);
     APPV->v45();
     APPV->v63((int)APPV->hwnd_28, 0, 0, 0);
@@ -2233,7 +2233,7 @@ int RGE_Base_Game::Setup_41BC80()
     ShowWindow(APPV->hwnd_28, 5);
     UpdateWindow(APPV->hwnd_28);
     M_41F8B0();
-    APPV->f64 = SetTimer(APPV->hwnd_28, 1, 0x32, 0);
+    APPV->timer_id_64 = SetTimer(APPV->hwnd_28, 1, 0x32, 0);
     v = APPV->M_409A10();
     if (v > 0)
         sub_5FCE14_sprintf(buf, g_str_player_d_nfo_64D5E4, v);
@@ -2296,12 +2296,12 @@ int RGE_Base_Game::Setup_41BC80()
     int us = RegGet(1, g_str_game_speed_64D62C);
     if (us > 0 && us <= 0xa0)
     {
-        this->field_108C = (float)us * g_flt_0_1_61E0D4;
+        this->user_speed_108C = (float)us * g_flt_0_1_61E0D4;
     }
     int gs = RegGet(1, g_str_mp_game_speed_64D61C);
     if (gs > 0 && gs <= 0x14)
     {
-        this->field_9CC = (float)gs * g_flt_0_1_61E0D4;
+        this->game_speed_9CC = (float)gs * g_flt_0_1_61E0D4;
     }
 
     // difficulty scale index 1..5 -> +0x1090 = value-1
@@ -3244,7 +3244,7 @@ int RGE_Base_Game::CreateMainWindow_41D6A0()
     if (hwnd == 0)
         return 0;
     *(int*)&this->hwnd_28 = hwnd;
-    this->field_2C = 1;
+    this->window_active_2C = 1;
     cv_win_handle = hwnd;
     g_main_hwnd_664528 = hwnd;
     return 1;
@@ -3340,7 +3340,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
     g_panel_system_66ea48.ReleasePalette_49FE00(palette_34);
     palette_34 = g_panel_system_66ea48.GetPalette_49FB60(
         (this->progInfo_24->palette_66e), 0xc544, 1);
-    *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->field_0c;
+    *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->draw_area_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
     ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
     g_panel_system_66ea48.M_49FF20();
@@ -3648,24 +3648,24 @@ int RGE_Base_Game::SetupSound_41E070()
     APPV->v24();
     if (APPV->cfg_24->f8a8)
     {
-        APPV->f90 = new TSound_Driver(APPV->cfg_24->f410, (int)APPV->hwnd_28);
-        if (APPV->f90)
+        APPV->sound_driver_90 = new TSound_Driver(APPV->cfg_24->f410, (int)APPV->hwnd_28);
+        if (APPV->sound_driver_90)
         {
-            APPV->f90->CopyName_520DD0(APPV->cfg_24->name_f4e);
-            APPV->f90->CopyName_520E10(APPV->cfg_24->name_1053);
-            APPV->f90->CopyName_520E50(APPV->cfg_24->name_1158);
-            APPV->f90->CopyName_520E90(APPV->cfg_24->name_1362);
-            APPV->f90->SetInt_520F50(APPV->f80->fc);
-            APPV->f90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
+            APPV->sound_driver_90->CopyName_520DD0(APPV->cfg_24->name_f4e);
+            APPV->sound_driver_90->CopyName_520E10(APPV->cfg_24->name_1053);
+            APPV->sound_driver_90->CopyName_520E50(APPV->cfg_24->name_1158);
+            APPV->sound_driver_90->CopyName_520E90(APPV->cfg_24->name_1362);
+            APPV->sound_driver_90->SetInt_520F50(APPV->f80->fc);
+            APPV->sound_driver_90->CopyName_520ED0(APPV->reg_1d4->ReadString_4BE010(0, g_str_cdpath_64D83C));
             for (i = 0; i < 5; i++)
             {
                 if (APPV->preset_b50[i][0])
                 {
-                    int id = APPV->f90->LoadEx_521090((int)APPV->preset_b50[i], 1, 0, 6);
+                    int id = APPV->sound_driver_90->LoadEx_521090((int)APPV->preset_b50[i], 1, 0, 6);
                     if (id != -1)
                     {
-                        APPV->f90->Seek_520F70(id, APPV->f1064[i]);
-                        APPV->f90->Play_5215F0(id);
+                        APPV->sound_driver_90->Seek_520F70(id, APPV->f1064[i]);
+                        APPV->sound_driver_90->Play_5215F0(id);
                     }
                 }
             }
@@ -4441,7 +4441,7 @@ int RGE_Base_Game::M_41F3A0()
 MATCH_FUNC(0x41F470)
 int RGE_Base_Game::M_41F470()
 {
-    if (field_2C == 0)
+    if (window_active_2C == 0)
     {
         M_41F540();
         g_iat_ValidateRect_61C298(hwnd_28, 0);
@@ -4508,7 +4508,7 @@ void RGE_Base_Game::M_41F5F0()
 MATCH_FUNC(0x41F610)
 void RGE_Base_Game::Set_41F610(int a, int b)
 {
-    field_1DC = a;
+    game_state_1DC = a;
     field_1E0 = b;
 }
 
@@ -4574,8 +4574,8 @@ void RGE_Base_Game::M_41F710()
 MATCH_FUNC(0x41F730)
 void RGE_Base_Game::Hook_41F730(int a1, int a2)
 {
-    field_B3C = Hook_41F660(1);
-    if (a1 != field_B3C) {
+    last_41F660_B3C = Hook_41F660(1);
+    if (a1 != last_41F660_B3C) {
         if (a1) {
             field_B40 = a2;
             M_41F710();
@@ -4658,30 +4658,30 @@ int RGE_Base_Game::M_41F8A0()
 MATCH_FUNC(0x41F8B0)
 void RGE_Base_Game::M_41F8B0()
 {
-    if (field_1f4 != 0)
+    if (cursor_enabled_1f4 != 0)
         return;
     if (customMouse_74 != 0 && field_1f8 == 0)
         mousePtr_1E8->Enable_48B4F0();
     else
     {
-        g_iat_SetCursor_61C284(field_1fc);
-        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
+        g_iat_SetCursor_61C284(cursor_1fc);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, cursor_1fc);
     }
-    field_1f4 = 1;
+    cursor_enabled_1f4 = 1;
 }
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x41F920)
 void RGE_Base_Game::M_41F920()
 {
-    if (field_1f4 != 0) {
+    if (cursor_enabled_1f4 != 0) {
         if (customMouse_74 == 0 || field_1f8 != 0) {
             g_iat_SetCursor_61C284(0);
             g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
         } else {
             mousePtr_1E8->Disable_48B490();
         }
-        field_1f4 = 0;
+        cursor_enabled_1f4 = 0;
     }
 }
 
@@ -4700,16 +4700,16 @@ void RGE_Base_Game::M_41F980(int show)
     if (customMouse_74 != 0 && field_1f8 == 0) {
         g_iat_SetCursor_61C284(0);
         g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
-        if (field_1f4 != 0)
+        if (cursor_enabled_1f4 != 0)
             mousePtr_1E8->Enable_48B4F0();
         else
             mousePtr_1E8->Disable_48B490();
         return;
     }
     mousePtr_1E8->Disable_48B490();
-    if (field_1f4 != 0) {
-        g_iat_SetCursor_61C284(field_1fc);
-        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
+    if (cursor_enabled_1f4 != 0) {
+        g_iat_SetCursor_61C284(cursor_1fc);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, cursor_1fc);
     } else {
         g_iat_SetCursor_61C284(0);
         g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
@@ -4719,13 +4719,13 @@ void RGE_Base_Game::M_41F980(int show)
 MATCH_FUNC(0x41FA40)
 void RGE_Base_Game::SetCursor_41FA40(int a1)
 {
-    field_1fc = a1;
+    cursor_1fc = a1;
     if (a1 != 0)
         g_cursor_id_66459C = a1;
-    if (field_1f4 != 0) {
+    if (cursor_enabled_1f4 != 0) {
         if (customMouse_74 == 0 || field_1f8 != 0) {
-            g_iat_SetCursor_61C284(field_1fc);
-            g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
+            g_iat_SetCursor_61C284(cursor_1fc);
+            g_iat_SetClassLongA_61C288(hwnd_28, -0xc, cursor_1fc);
         }
     }
 }
@@ -5184,7 +5184,7 @@ MATCH_FUNC(0x420450)
 int RGE_Base_Game::Idle_420450()
 {
     int (__stdcall *tick)();
-    if (this->field_2C == 0 || hwnd_28 == 0)
+    if (this->window_active_2C == 0 || hwnd_28 == 0)
         return 0;
     tick = g_iat_timeGetTime_61C3C8;
     if (appActive_30 != 0)
@@ -5240,7 +5240,7 @@ int RGE_Base_Game::Idle_420450()
 MATCH_FUNC(0x420590)
 int RGE_Base_Game::OnMouseWheel_420590(int hwnd, int msg, unsigned int wParam, int lParam)
 {
-    if (!field_2C)
+    if (!window_active_2C)
         return 1;
     short delta = (short)(wParam >> 16);
     if (delta > 0)
@@ -5266,7 +5266,7 @@ MATCH_FUNC(0x4205E0)
 int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 {
 #ifndef MATCHED_NATIVE
-    if (this->field_2C)
+    if (this->window_active_2C)
     {
         if (this->customMouse_74 && !this->field_1f8)
         {
@@ -5291,7 +5291,7 @@ int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 MATCH_FUNC(0x4206A0)
 int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
 {
-    if (!field_2C)
+    if (!window_active_2C)
         return 1;
     g_664304_4206A0 = wParam;
     g_664300_4206A0 = lParam & 0xffff;
@@ -5450,7 +5450,7 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
         if (this->mousePtr_1E8)
         {
             (((T4208F0Ptr *)this->mousePtr_1E8))->Reattach_48A670(this->drawArea_6C);
-            if (this->field_1f4)
+            if (this->cursor_enabled_1f4)
             {
                 if (this->customMouse_74 && this->field_1f8 == 0)
                 {
@@ -5459,8 +5459,8 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
                 }
                 else
                 {
-                    SetCursor(((void*)this->field_1fc));
-                    SetClassLongA(hwnd_28, -12, this->field_1fc);
+                    SetCursor(((void*)this->cursor_1fc));
+                    SetClassLongA(hwnd_28, -12, this->cursor_1fc);
                 }
             }
             InvalidateRect((void*)a1, 0, 0);
@@ -5647,7 +5647,7 @@ int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x420F60)
 int RGE_Base_Game::OnDestroy_420F60(int a1, int a2, int a3, int a4)
 {
-    field_2C = 0;
+    window_active_2C = 0;
     if (*(int*)((char*)this + 0x64))
         KillTimer(hwnd_28, 1);
     hwnd_28 = 0;
@@ -6132,10 +6132,10 @@ int RGE_Base_Game::M_421CC0()
 }
 
 MATCH_FUNC(0x421CD0)
-void RGE_Base_Game::Set9CC_421CD0(float v) { field_9CC = v; }
+void RGE_Base_Game::Set9CC_421CD0(float v) { game_speed_9CC = v; }
 
 MATCH_FUNC(0x421CE0)
-void RGE_Base_Game::Set108C_421CE0(float v) { field_108C = v; }
+void RGE_Base_Game::Set108C_421CE0(float v) { user_speed_108C = v; }
 
 MATCH_FUNC(0x421CF0)
 void RGE_Base_Game::SetC9_421CF0() { field_9C9 = 1; }
@@ -6144,10 +6144,10 @@ MATCH_FUNC(0x421D00)
 void RGE_Base_Game::SetCA_421D00() { field_9CA = 1; }
 
 MATCH_FUNC(0x421D10)
-float RGE_Base_Game::Get108C_421D10() { return field_108C; }
+float RGE_Base_Game::Get108C_421D10() { return user_speed_108C; }
 
 MATCH_FUNC(0x421D20)
-float RGE_Base_Game::Get9CC_421D20() { return field_9CC; }
+float RGE_Base_Game::Get9CC_421D20() { return game_speed_9CC; }
 
 MATCH_FUNC(0x421D30)
 void RGE_Base_Game::ClearC9_421D30() { field_9C9 = 0; }
@@ -6206,30 +6206,30 @@ unsigned char RGE_Base_Game::SumPlayers_421DB0(int* a1, int* a2, int* a3)
 MATCH_FUNC(0x421E60)
 void RGE_Base_Game::Hook_421E60()
 {
-    if (field_1f4)
+    if (cursor_enabled_1f4)
         SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f02));
     g_panel_system_66ea48.Clear_49FFC0();
-    int v = field_204;
-    field_200 = 0;
+    int v = early_exit_204;
+    active_200 = 0;
     if (v != 0)
     {
         if (g_iat_GetCapture_61C324())
             g_iat_ReleaseCapture_61C320();
-        g_iat_SetCapture_61C31C(field_204);
+        g_iat_SetCapture_61C31C(early_exit_204);
     }
 }
 
 MATCH_FUNC(0x421EC0)
 void RGE_Base_Game::Hook_421EC0()
 {
-    if (field_204)
+    if (early_exit_204)
     {
         if (g_iat_GetCapture_61C324())
             g_iat_ReleaseCapture_61C320();
     }
     g_panel_system_66ea48.Set_49FFB0();
-    field_200 = 1;
-    if (field_1f4)
+    active_200 = 1;
+    if (cursor_enabled_1f4)
         SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f00));
 }
 

@@ -529,8 +529,8 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
 {
     if (who) {
         if (who == ok_8cc && code == 1) {
-            if (field_800 == 0) {
-                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (from_main_menu_800 == 0) {
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                     g_game_6645c4->Hook_41F730(0, 0);
                 if (hotkey_8a0[0]->GetState_4AF9F0())
                     g_game_6645c4->progInfo_24->mode_8e0 = 2;
@@ -664,8 +664,8 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
             ProgInfo* cfg = g_game_6645c4->progInfo_24;
             cfg->scroll_8cc = scroll_8e4;
             cfg->stepDiv_8d4 = scroll_8e4;
-            if (field_800 == 0) {
-                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            if (from_main_menu_800 == 0) {
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->last_41F660_B3C)
                     g_game_6645c4->Hook_41F730(0, 0);
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 SetActive_14(0);

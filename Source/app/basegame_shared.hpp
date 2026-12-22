@@ -31,7 +31,7 @@ public:
     virtual ~T5B9430Game();
     T5B9430Game();
     char pad_04[0xd8];
-    int field_dc;                 // +0xDC nonzero = construction failed
+    int construct_failed_dc;                 // +0xDC nonzero = construction failed
     char pad_e0[0x181c - 0xe0];
 };
 #endif

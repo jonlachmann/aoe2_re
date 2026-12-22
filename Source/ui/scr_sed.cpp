@@ -2008,8 +2008,8 @@ int TRIBE_Screen_Sed::MakeDropDown_5064B0(TPanel* parent, void* out)
         w = 0x14a;
     else if (out == &drop_down_panel_970 || out == &drop_down_panel_978 || out == &drop_down_panel_968)
         w = 0xfa;
-    else if (out == &drop_down_panel_bbc || out == &field_c08[0] || out == &field_c08[1]
-             || out == &field_c08[2] || out == &field_c08[3] || out == &drop_down_panel_ddc
+    else if (out == &drop_down_panel_bbc || out == &drop_downs_c08[0] || out == &drop_downs_c08[1]
+             || out == &drop_downs_c08[2] || out == &drop_downs_c08[3] || out == &drop_down_panel_ddc
              || out == &drop_down_panel_de4 || out == &drop_down_panel_e24 || out == &drop_down_panel_ea0)
         w = 0xdc;
     else if (out == &drop_down_panel_a20 || out == &drop_down_panel_e64 || out == &drop_down_panel_e54
@@ -2094,10 +2094,10 @@ both_978:
         (*o)->AddString_4B2940(0x298e, 6);
         (*o)->AddString_4B2940(0x298c, 7);
         (*o)->SelectByValue_4B2810(0);
-    } else if (out == &field_c08[0] || out == &field_c08[1] || out == &field_c08[2]) {
+    } else if (out == &drop_downs_c08[0] || out == &drop_downs_c08[1] || out == &drop_downs_c08[2]) {
         FillFiles_5135E0(*o, g_game_6645c4->progInfo_24->dir_1671, ".avi", 1, 0, 0);
         (*o)->SelectByValue_4B2810(0);
-    } else if (out == &field_c08[3]) {
+    } else if (out == &drop_downs_c08[3]) {
         FillFiles_5135E0(*o, g_str_empty_662BE0, ".bmp", 1, 0, 0);
         (*o)->SelectByValue_4B2810(0);
     } else if (out == &drop_down_panel_e3c) {
@@ -2635,14 +2635,14 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             drop_down_panel_a2c->SetActive_14(show);
             for (i = 0; i < 4; i++)
             {
-                field_a38[i]->SetActive_14(show);
-                field_a54[i]->SetActive_14(show);
+                label_a38[i]->SetActive_14(show);
+                edit_a54[i]->SetActive_14(show);
             }
             panel_a74->SetActive_14(show);
             panel_a70->SetActive_14(show);
             for (i = 0; i < 2; i++)
             {
-                field_a78[i]->SetActive_14(show);
+                label_a78[i]->SetActive_14(show);
                 drop_down_panel_a84[i]->SetActive_14(show);
             }
             panel_a24->SetActive_14(show);
@@ -2659,7 +2659,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             {
                 { int res = world_eb4->scn_6c->Age_5C1A40(player_sel_8f8 - 1); drop_down_panel_a30->M_4B2730(res); }
                 PlayersTab_5099A0(player_sel_8f8, 0, 1);
-                field_a54[0]->SetActive_14(1);
+                edit_a54[0]->SetActive_14(1);
                 ctl_parent_914->SetCurrChild_4A1DD0(0);
                 panel_90c->SetActive_14(0);
             }
@@ -2691,15 +2691,15 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             panel_ac4->SetActive_14(show);
             panel_ac8->SetActive_14(show);
             panel_acc->SetActive_14(show);
-            field_af0[0]->SetActive_14(0);
-            field_af0[1]->SetActive_14(0);
-            field_af0[2]->SetActive_14(0);
-            field_af0[3]->SetActive_14(0);
-            field_af0[4]->SetActive_14(0);
-            field_af0[5]->SetActive_14(0);
-            field_af0[6]->SetActive_14(0);
-            field_af0[7]->SetActive_14(0);
-            field_af0[8]->SetActive_14(0);
+            button_af0[0]->SetActive_14(0);
+            button_af0[1]->SetActive_14(0);
+            button_af0[2]->SetActive_14(0);
+            button_af0[3]->SetActive_14(0);
+            button_af0[4]->SetActive_14(0);
+            button_af0[5]->SetActive_14(0);
+            button_af0[6]->SetActive_14(0);
+            button_af0[7]->SetActive_14(0);
+            button_af0[8]->SetActive_14(0);
             field_b14[0]->SetActive_14(show);
             field_b14[1]->SetActive_14(show);
             field_b14[2]->SetActive_14(show);
@@ -2712,7 +2712,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
                 { int res = list_ad0->GetCurLine_4BCE60(); M_50A060(res); }
                 SetCurrChild_4A1DD0(list_ad0);
                 M_509000();
-                g_game_6645c4->slot_004(g_game_6645c4->field_1DC, 4);
+                g_game_6645c4->slot_004(g_game_6645c4->game_state_1DC, 4);
                 if (g_game_6645c4->field_424 != -1 && g_game_6645c4->CurrentPlayer_41F840())
                 {
                     short id = g_game_6645c4->field_424;
@@ -2759,7 +2759,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             for (i = 0; i < 5; i++)
             {
                 field_bc4[i]->SetActive_14(show);
-                field_bd8[i]->SetActive_14(show);
+                labels_bd8[i]->SetActive_14(show);
             }
             field_bc4[field_bf4]->SelectRadio_4AF870();
             panel_bf0->SetActive_14(show);
@@ -2813,31 +2813,31 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
         case 9:
             for (i = 0; i < 4; i++)
             {
-                field_bf8[i]->SetActive_14(show);
-                field_c08[i]->SetActive_14(show);
+                labels_bf8[i]->SetActive_14(show);
+                drop_downs_c08[i]->SetActive_14(show);
             }
             if (show)
             {
                 for (i = 0; i < 4; i++)
-                    field_c08[i]->SelectByValue_4B2810(0);
-                ctl_parent_914->SetCurrChild_4A1DD0(field_c08[0]);
-                { int res = SEDCTL(field_c08[0])->M_4B2A30(world_eb4->scn_6c->M_4CE6A0()); field_c08[0]->M_4B2730(res); }
-                { int res = SEDCTL(field_c08[1])->M_4B2A30(world_eb4->scn_6c->M_4CE6B0()); field_c08[1]->M_4B2730(res); }
-                { int res = SEDCTL(field_c08[2])->M_4B2A30(world_eb4->scn_6c->M_4CE6C0()); field_c08[2]->M_4B2730(res); }
-                int v = SEDCTL(field_c08[3])->M_4B2A30(world_eb4->scn_6c->M_4CE6D0());
+                    drop_downs_c08[i]->SelectByValue_4B2810(0);
+                ctl_parent_914->SetCurrChild_4A1DD0(drop_downs_c08[0]);
+                { int res = SEDCTL(drop_downs_c08[0])->M_4B2A30(world_eb4->scn_6c->M_4CE6A0()); drop_downs_c08[0]->M_4B2730(res); }
+                { int res = SEDCTL(drop_downs_c08[1])->M_4B2A30(world_eb4->scn_6c->M_4CE6B0()); drop_downs_c08[1]->M_4B2730(res); }
+                { int res = SEDCTL(drop_downs_c08[2])->M_4B2A30(world_eb4->scn_6c->M_4CE6C0()); drop_downs_c08[2]->M_4B2730(res); }
+                int v = SEDCTL(drop_downs_c08[3])->M_4B2A30(world_eb4->scn_6c->M_4CE6D0());
                 if (v == -1)
                 {
-                    field_c08[3]->AddText_4B2910(world_eb4->scn_6c->M_4CE6D0(), 0);
-                    v = SEDCTL(field_c08[3])->M_4B2A30(world_eb4->scn_6c->M_4CE6D0());
+                    drop_downs_c08[3]->AddText_4B2910(world_eb4->scn_6c->M_4CE6D0(), 0);
+                    v = SEDCTL(drop_downs_c08[3])->M_4B2A30(world_eb4->scn_6c->M_4CE6D0());
                 }
-                field_c08[3]->M_4B2730(v);
+                drop_downs_c08[3]->M_4B2730(v);
             }
             else
             {
-                world_eb4->scn_6c->SetName156c_4CE3C0(field_c08[0]->M_4B27A0());
-                { int res = field_c08[1]->M_4B27A0(); world_eb4->scn_6c->SetName164c_4CE400(res); }
-                { int res = field_c08[2]->M_4B27A0(); world_eb4->scn_6c->SetName172c_4CE440(res); }
-                { int res = field_c08[3]->M_4B27A0(); world_eb4->scn_6c->SetName180c_4CE480(res); }
+                world_eb4->scn_6c->SetName156c_4CE3C0(drop_downs_c08[0]->M_4B27A0());
+                { int res = drop_downs_c08[1]->M_4B27A0(); world_eb4->scn_6c->SetName164c_4CE400(res); }
+                { int res = drop_downs_c08[2]->M_4B27A0(); world_eb4->scn_6c->SetName172c_4CE440(res); }
+                { int res = drop_downs_c08[3]->M_4B27A0(); world_eb4->scn_6c->SetName180c_4CE480(res); }
             }
             break;
         case 5:
@@ -2846,15 +2846,15 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             drop_down_panel_cb8->SetActive_14(show);
             for (i = 0; i <= drop_down_panel_a2c->M_4B29F0(); i++)
             {
-                field_c98[i]->SetActive_14(show);
+                texts_c98[i]->SetActive_14(show);
                 if (i == player_sel_8f8 - 1)
-                    field_d2c[i]->SetActive_14(show);
+                    check_buttons_d2c[i]->SetActive_14(show);
                 else
                 {
-                    field_d2c[i]->SetActive_14(0);
-                    field_ccc[i][0]->SetActive_14(show);
-                    field_ccc[i][1]->SetActive_14(show);
-                    field_ccc[i][2]->SetActive_14(show);
+                    check_buttons_d2c[i]->SetActive_14(0);
+                    toggle_rows_ccc[i][0]->SetActive_14(show);
+                    toggle_rows_ccc[i][1]->SetActive_14(show);
+                    toggle_rows_ccc[i][2]->SetActive_14(show);
                 }
             }
             panel_cbc->SetActive_14(show);
@@ -2904,7 +2904,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             for (i = 0; i < 3; i++)
             {
                 field_c2c[i]->SetActive_14(show);
-                field_c38[i]->SetActive_14(show);
+                labels_c38[i]->SetActive_14(show);
             }
             panel_c48->SetActive_14(show);
             panel_c4c->SetActive_14(show);
@@ -3004,7 +3004,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
     {
         tab_8d8 = tab;
         if (tab)
-            field_918[tab - 1]->SelectRadio_4AF870();
+            buttons_918[tab - 1]->SelectRadio_4AF870();
         Resize_50(width_14, height_18);
         SetRedraw_20(1);
     }
@@ -3374,16 +3374,16 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
     SEDPL->SelectClear_4AD800();
     if (save)
     {
-        v = atoi_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(edit_a54[0])->Get_4B32E0());
         SCN5099A0->SetRes0_5C1550(old, v);
         PL5099A0->attrs[0] = (float)v;
-        v = atoi_5FD067(SEDCTL(field_a54[1])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(edit_a54[1])->Get_4B32E0());
         SCN5099A0->SetRes1_5C1530(old, v);
         PL5099A0->attrs[1] = (float)v;
-        v = atoi_5FD067(SEDCTL(field_a54[2])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(edit_a54[2])->Get_4B32E0());
         SCN5099A0->SetRes2_5C1570(old, v);
         PL5099A0->attrs[2] = (float)v;
-        v = atoi_5FD067(SEDCTL(field_a54[3])->Get_4B32E0());
+        v = atoi_5FD067(SEDCTL(edit_a54[3])->Get_4B32E0());
         SCN5099A0->SetRes3_5C1510(old, v);
         PL5099A0->attrs[3] = (float)v;
         SCN5099A0->SetName_4CE5B0(old, SEDCTL(panel_a74)->Get_4B32E0());
@@ -3427,13 +3427,13 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
     {
         SetVisible_514450(1);
         ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res0_5C1990(np));
-        SEDCTL(field_a54[0])->Set_4B3160(buf);
+        SEDCTL(edit_a54[0])->Set_4B3160(buf);
         ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res1_5C1970(np));
-        SEDCTL(field_a54[1])->Set_4B3160(buf);
+        SEDCTL(edit_a54[1])->Set_4B3160(buf);
         ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res2_5C19B0(np));
-        SEDCTL(field_a54[2])->Set_4B3160(buf);
+        SEDCTL(edit_a54[2])->Set_4B3160(buf);
         ((Sprintf1_5099A0)sub_5FCE14)(buf, "%d", SCN5099A0->Res3_5C1950(np));
-        SEDCTL(field_a54[3])->Set_4B3160(buf);
+        SEDCTL(edit_a54[3])->Set_4B3160(buf);
         SEDCTL(panel_a74)->Set_4B3160(SCN5099A0->Name_4CED60(np));
         int sid = SCN5099A0->Val_4CED70(np);
         if (sid < 0)
@@ -3598,13 +3598,13 @@ int TRIBE_Screen_Sed::Tick_50A1F0()
             M_515F00();
         }
         unsigned now = g_iat_timeGetTime_61C3C8();
-        if (field_ebc - now >= field_eb8 && !g_panel_system_66ea48.GetFocusPanel_47DA00())
+        if (field_ebc - now >= redraw_interval_908_eb8 && !g_panel_system_66ea48.GetFocusPanel_47DA00())
         {
             panel_908->SetRedraw_20(1);
-            if (field_ec4 - now >= field_ec0)
+            if (last_redraw_90c_ec4 - now >= redraw_interval_90c_ec0)
             {
                 panel_90c->SetRedraw_20(1);
-                field_ec4 = now;
+                last_redraw_90c_ec4 = now;
             }
         }
     }
@@ -3619,11 +3619,11 @@ int TRIBE_Screen_Sed::Mouse_50A2A0(int x, int y, int a3, int a4)
     T4A2280Node* n = first_child_58;
     if (n)
     {
-        for (; n; n = n->field_8)
+        for (; n; n = n->next_8)
         {
-            if (n->field_0->active_6c == 1 && n->field_0->Contains_CC(x, y) == 1)
+            if (n->panel_0->active_6c == 1 && n->panel_0->Contains_CC(x, y) == 1)
             {
-                int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
+                int id = ((T50A2A0Panel*)n->panel_0)->GetId_4A21A0();
                 if (id >= 0)
                 {
                     char* text = GetString_4A2180(id);
@@ -3639,11 +3639,11 @@ int TRIBE_Screen_Sed::Mouse_50A2A0(int x, int y, int a3, int a4)
         if (found == 1)
             goto done;
     }
-    for (n = ctl_parent_914->first_child_58; n; n = n->field_8)
+    for (n = ctl_parent_914->first_child_58; n; n = n->next_8)
     {
-        if (n->field_0->active_6c == 1 && n->field_0->Contains_CC(x, y) == 1)
+        if (n->panel_0->active_6c == 1 && n->panel_0->Contains_CC(x, y) == 1)
         {
-            int id = ((T50A2A0Panel*)n->field_0)->GetId_4A21A0();
+            int id = ((T50A2A0Panel*)n->panel_0)->GetId_4A21A0();
             if (id >= 0)
             {
                 char* text = GetString_4A2180(id);
@@ -3675,43 +3675,43 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
             g_game_6645c4->field_70 = g_game_6645c4->field_70 != 3 ? 3 : 0;
             return 1;
         case 'M':
-            field_918[0]->SetState_F4(1);
+            buttons_918[0]->SetState_F4(1);
             M_507F10(1);
             return 0;
         case 'T':
-            field_918[1]->SetState_F4(1);
+            buttons_918[1]->SetState_F4(1);
             M_507F10(2);
             return 0;
         case 'P':
-            field_918[2]->SetState_F4(1);
+            buttons_918[2]->SetState_F4(1);
             M_507F10(3);
             return 0;
         case 'U':
-            field_918[3]->SetState_F4(1);
+            buttons_918[3]->SetState_F4(1);
             M_507F10(4);
             return 0;
         case 'D':
-            field_918[4]->SetState_F4(1);
+            buttons_918[4]->SetState_F4(1);
             M_507F10(5);
             return 0;
         case 'V':
-            field_918[5]->SetState_F4(1);
+            buttons_918[5]->SetState_F4(1);
             M_507F10(6);
             return 0;
         case 'O':
-            field_918[6]->SetState_F4(1);
+            buttons_918[6]->SetState_F4(1);
             M_507F10(7);
             return 0;
         case 'W':
-            field_918[7]->SetState_F4(1);
+            buttons_918[7]->SetState_F4(1);
             M_507F10(8);
             return 0;
         case 'C':
-            field_918[8]->SetState_F4(1);
+            buttons_918[8]->SetState_F4(1);
             M_507F10(9);
             return 0;
         case 'R':
-            field_918[9]->SetState_F4(1);
+            buttons_918[9]->SetState_F4(1);
             M_507F10(10);
             return 0;
         case 'B':
@@ -3799,7 +3799,7 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
     }
     case 9:
         if (tab_8d8 == 3 && !ctl_parent_914->curr_child_3c)
-            ctl_parent_914->SetCurrChild_4A1DD0(field_a54[0]);
+            ctl_parent_914->SetCurrChild_4A1DD0(edit_a54[0]);
         return 0;
     case 0x1b:
         M_50D610();
@@ -3845,8 +3845,8 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
     }
     if (code == 0)
     {
-        if (who == panel_980 || who == field_a54[0] || who == field_a54[1] ||
-            who == field_a54[2] || who == field_a54[3] || who == panel_a74 ||
+        if (who == panel_980 || who == edit_a54[0] || who == edit_a54[1] ||
+            who == edit_a54[2] || who == edit_a54[3] || who == panel_a74 ||
             who == panel_b80 || who == panel_b84 || who == panel_bc0)
             unsaved_900 = 1;
     }
@@ -3939,7 +3939,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
     if (code == 1)
     {
         for (i = 0; i < 10; i++)
-            if (who == field_918[i])
+            if (who == buttons_918[i])
             {
                 M_507F10(i + 1);
                 return 1;
@@ -3960,7 +3960,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
         for (i = 0; ; i++) {
             if (!(i < 10))
                 break;
-            if (who == field_918[i])
+            if (who == buttons_918[i])
                 return 1;
         }
         if (who == button_940)
@@ -4149,7 +4149,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 unsaved_900 = 1;
             if (who == button_9f8)
             {
-                if (g_game_6645c4->field_1DC == 0x11)
+                if (g_game_6645c4->game_state_1DC == 0x11)
                 {
                     int ax0, ay0, ax1, ay1;
                     int w, h;
@@ -4249,7 +4249,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 SEDCTL(ctl_parent_914)->SetCurrChild_4A1DD0(0);
             else
                 for (i = 0; i < 4; i++)
-                    if (who == field_a54[i])
+                    if (who == edit_a54[i])
                     {
                         SEDCTL(ctl_parent_914)->SetCurrChild_4A1DD0(0);
                         break;
@@ -4271,7 +4271,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             if (who == drop_down_panel_a28)
             {
                 PlayersTab_5099A0(SEDCTL(drop_down_panel_a28)->M_4B29F0(), 1, 1);
-                field_a54[0]->SetActive_14(1);
+                edit_a54[0]->SetActive_14(1);
             }
             if (who == drop_down_panel_a2c)
             {
@@ -4322,7 +4322,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 break;
             M_5152D0();
             M_509F70(SEDCTL(drop_down_panel_aa4)->M_4B29F0());
-            g_game_6645c4->slot_004(g_game_6645c4->field_1DC, 4);
+            g_game_6645c4->slot_004(g_game_6645c4->game_state_1DC, 4);
             if (g_game_6645c4->field_424 != -1 && g_game_6645c4->CurrentPlayer_41F840())
             {
                 short id = g_game_6645c4->field_424;
@@ -4340,7 +4340,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             {
                 int st;
                 M_50A060(SEDCTL(list_ad0)->GetCurLine_4BCE60());
-                st = g_game_6645c4->field_1DC;
+                st = g_game_6645c4->game_state_1DC;
                 if (st != 8 && st != 0x15)
                     SEDCTL(field_aa8[0])->SelectRadio_4AF870();
                 if (g_game_6645c4->field_424 != -1 && g_game_6645c4->CurrentPlayer_41F840())
@@ -4442,8 +4442,8 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 else
                 {
                     for (i = 0; i < 9; i++)
-                        if (who == field_af0[i])
-                            M_408650(SEDCTL(field_af0[i])->Type_4AFA00());
+                        if (who == button_af0[i])
+                            M_408650(SEDCTL(button_af0[i])->Type_4AFA00());
                 }
             }
         }
@@ -4475,15 +4475,15 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
         {
             if (who == drop_down_panel_cb8)
             {
-                field_ccc[player_sel_8f8 - 1][0]->SetActive_14(1);
-                field_ccc[player_sel_8f8 - 1][1]->SetActive_14(1);
-                field_ccc[player_sel_8f8 - 1][2]->SetActive_14(1);
-                field_d2c[player_sel_8f8 - 1]->SetActive_14(0);
+                toggle_rows_ccc[player_sel_8f8 - 1][0]->SetActive_14(1);
+                toggle_rows_ccc[player_sel_8f8 - 1][1]->SetActive_14(1);
+                toggle_rows_ccc[player_sel_8f8 - 1][2]->SetActive_14(1);
+                check_buttons_d2c[player_sel_8f8 - 1]->SetActive_14(0);
                 player_sel_8f8 = (short)(SEDCTL(drop_down_panel_cb8)->M_4B29F0() + 1);
-                field_ccc[player_sel_8f8 - 1][0]->SetActive_14(0);
-                field_ccc[player_sel_8f8 - 1][1]->SetActive_14(0);
-                field_ccc[player_sel_8f8 - 1][2]->SetActive_14(0);
-                field_d2c[player_sel_8f8 - 1]->SetActive_14(1);
+                toggle_rows_ccc[player_sel_8f8 - 1][0]->SetActive_14(0);
+                toggle_rows_ccc[player_sel_8f8 - 1][1]->SetActive_14(0);
+                toggle_rows_ccc[player_sel_8f8 - 1][2]->SetActive_14(0);
+                check_buttons_d2c[player_sel_8f8 - 1]->SetActive_14(1);
                 M_50DC00(SEDCTL(drop_down_panel_cb8)->M_4B29F0());
             }
             if (code == 1)
@@ -5211,14 +5211,14 @@ void TRIBE_Screen_Sed::M_50DB40(int player)
     {
         for (int i = 0; i < 8; i++)
         {
-            if (SEDCTL(field_ccc[i][0])->Get_4AF9F0() == 1)
+            if (SEDCTL(toggle_rows_ccc[i][0])->Get_4AF9F0() == 1)
                 ((T50DB40Scn*)world_eb4->scn_6c)->SetDip_5C14A0(player, i, 0);
-            else if (SEDCTL(field_ccc[i][1])->Get_4AF9F0() == 1)
+            else if (SEDCTL(toggle_rows_ccc[i][1])->Get_4AF9F0() == 1)
                 ((T50DB40Scn*)world_eb4->scn_6c)->SetDip_5C14A0(player, i, 1);
-            else if (SEDCTL(field_ccc[i][2])->Get_4AF9F0() == 1)
+            else if (SEDCTL(toggle_rows_ccc[i][2])->Get_4AF9F0() == 1)
                 ((T50DB40Scn*)world_eb4->scn_6c)->SetDip_5C14A0(player, i, 3);
         }
-        int v = SEDCTL(field_d2c[player])->Get_4AF9F0();
+        int v = SEDCTL(check_buttons_d2c[player])->Get_4AF9F0();
         ((T50DB40Scn*)world_eb4->scn_6c)->SetAllied_5C1610(player, v);
         ((RGE_Player*)world_eb4->players_4c[player + 1])->ResetStance_4AD420(v);
     }
@@ -5234,14 +5234,14 @@ void TRIBE_Screen_Sed::M_50DC00(int player)
         {
             int d = ((T50DB40Scn*)world_eb4->scn_6c)->GetDip_5C14E0(player, i);
             if (d == 0)
-                SEDCTL(field_ccc[i][0])->SelectRadio_4AF870();
+                SEDCTL(toggle_rows_ccc[i][0])->SelectRadio_4AF870();
             else if (d == 1)
-                SEDCTL(field_ccc[i][1])->SelectRadio_4AF870();
+                SEDCTL(toggle_rows_ccc[i][1])->SelectRadio_4AF870();
             else if (d == 3)
-                SEDCTL(field_ccc[i][2])->SelectRadio_4AF870();
-            SEDCTL(field_d2c[i])->SetState_F4(0);
+                SEDCTL(toggle_rows_ccc[i][2])->SelectRadio_4AF870();
+            SEDCTL(check_buttons_d2c[i])->SetState_F4(0);
         }
-        SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)world_eb4->scn_6c)->GetAllied_5C1A20(player));
+        SEDCTL(check_buttons_d2c[player])->SetState_F4(((T50DB40Scn*)world_eb4->scn_6c)->GetAllied_5C1A20(player));
     }
 }
 
@@ -5257,7 +5257,7 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     help_text_910 = 0;
     ctl_parent_914 = 0;
     field_7e8 = 0;
-    for (i = 0; i < 10; i++) field_918[i] = 0;
+    for (i = 0; i < 10; i++) buttons_918[i] = 0;
     button_940 = 0;
     button_944 = 0;
     panel_960 = 0;
@@ -5313,14 +5313,14 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     drop_down_panel_a2c = 0;
     for (i = 0; i < 4; i++)
     {
-        field_a38[i] = 0;
-        field_a54[i] = 0;
+        label_a38[i] = 0;
+        edit_a54[i] = 0;
     }
     panel_a70 = 0;
     panel_a74 = 0;
     for (i = 0; i < 2; i++)
     {
-        field_a78[i] = 0;
+        label_a78[i] = 0;
         drop_down_panel_a84[i] = 0;
     }
     drop_down_panel_a8c = 0;
@@ -5340,7 +5340,7 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     panel_adc = 0;
     panel_ae4 = 0;
     panel_ae8 = 0;
-    for (i = 0; i < 9; i++) field_af0[i] = 0;
+    for (i = 0; i < 9; i++) button_af0[i] = 0;
     for (i = 0; i < 4; i++) field_b14[i] = 0;
     rec_table_ad8 = 0;
     rec_count_b44 = 0;
@@ -5376,15 +5376,15 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     for (i = 0; i < 5; i++)
     {
         field_bc4[i] = 0;
-        field_bd8[i] = 0;
+        labels_bd8[i] = 0;
     }
     panel_bc0 = 0;
     panel_bf0 = 0;
     panel_bec = 0;
     for (i = 0; i < 4; i++)
     {
-        (&field_bf8[0])[i] = 0;    // +0xBF8..+0xC04 (field_bf8[3] + field_c04)
-        field_c08[i] = 0;
+        (&labels_bf8[0])[i] = 0;    // +0xBF8..+0xC04 (field_bf8[3] + field_c04)
+        drop_downs_c08[i] = 0;
     }
     panel_c18 = 0;
     button_c1c = 0;
@@ -5408,11 +5408,11 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     drop_down_panel_cb8 = 0;
     for (i = 0; i < 8; i++)
     {
-        field_c98[i] = 0;
-        field_ccc[i][0] = 0;
-        field_ccc[i][1] = 0;
-        field_ccc[i][2] = 0;
-        field_d2c[i] = 0;
+        texts_c98[i] = 0;
+        toggle_rows_ccc[i][0] = 0;
+        toggle_rows_ccc[i][1] = 0;
+        toggle_rows_ccc[i][2] = 0;
+        check_buttons_d2c[i] = 0;
     }
     panel_cbc = 0;
     panel_cc0 = 0;
@@ -5525,40 +5525,40 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     char num[140];
     int* color;
     int i;
-    if (!MakeButton_506290(this, field_918, 0x271a, 1))
+    if (!MakeButton_506290(this, buttons_918, 0x271a, 1))
         return;
-    field_918[0]->SetHelp_4A21B0(0x7724, -1);
-    if (!MakeButton_506290(this, &field_918[1], 0x271b, 1))
+    buttons_918[0]->SetHelp_4A21B0(0x7724, -1);
+    if (!MakeButton_506290(this, &buttons_918[1], 0x271b, 1))
         return;
-    field_918[1]->SetHelp_4A21B0(0x7725, -1);
-    if (!MakeButton_506290(this, &field_918[2], 0x271c, 1))
+    buttons_918[1]->SetHelp_4A21B0(0x7725, -1);
+    if (!MakeButton_506290(this, &buttons_918[2], 0x271c, 1))
         return;
-    field_918[2]->SetHelp_4A21B0(0x7726, -1);
-    if (!MakeButton_506290(this, &field_918[3], 0x271d, 1))
+    buttons_918[2]->SetHelp_4A21B0(0x7726, -1);
+    if (!MakeButton_506290(this, &buttons_918[3], 0x271d, 1))
         return;
-    field_918[3]->SetHelp_4A21B0(0x7727, -1);
-    if (!MakeButton_506290(this, &field_918[4], 0x2722, 1))
+    buttons_918[3]->SetHelp_4A21B0(0x7727, -1);
+    if (!MakeButton_506290(this, &buttons_918[4], 0x2722, 1))
         return;
-    field_918[4]->SetHelp_4A21B0(0x772c, -1);
-    if (!MakeButton_506290(this, &field_918[5], 0x2723, 1))
+    buttons_918[4]->SetHelp_4A21B0(0x772c, -1);
+    if (!MakeButton_506290(this, &buttons_918[5], 0x2723, 1))
         return;
-    field_918[5]->SetHelp_4A21B0(0x772d, -1);
-    if (!MakeButton_506290(this, &field_918[6], 0x2721, 1))
+    buttons_918[5]->SetHelp_4A21B0(0x772d, -1);
+    if (!MakeButton_506290(this, &buttons_918[6], 0x2721, 1))
         return;
-    field_918[6]->SetHelp_4A21B0(0x772b, -1);
-    if (!MakeButton_506290(this, &field_918[7], 0x271f, 1))
+    buttons_918[6]->SetHelp_4A21B0(0x772b, -1);
+    if (!MakeButton_506290(this, &buttons_918[7], 0x271f, 1))
         return;
-    field_918[7]->SetHelp_4A21B0(0x7729, -1);
-    if (!MakeButton_506290(this, &field_918[8], 0x2720, 1))
+    buttons_918[7]->SetHelp_4A21B0(0x7729, -1);
+    if (!MakeButton_506290(this, &buttons_918[8], 0x2720, 1))
         return;
-    field_918[8]->SetHelp_4A21B0(0x772a, -1);
-    if (!MakeButton_506290(this, &field_918[9], 0x2725, 1))
+    buttons_918[8]->SetHelp_4A21B0(0x772a, -1);
+    if (!MakeButton_506290(this, &buttons_918[9], 0x2725, 1))
         return;
-    field_918[9]->SetHelp_4A21B0(0x772e, -1);
+    buttons_918[9]->SetHelp_4A21B0(0x772e, -1);
     for (i = 0; i < 10; i++)
     {
-        ((S4AF400*)field_918[i])->SetRadioGroup_4AF400((int*)field_918, 10);
-        field_918[i]->SetActive_14(1);
+        ((S4AF400*)buttons_918[i])->SetRadioGroup_4AF400((int*)buttons_918, 10);
+        buttons_918[i]->SetActive_14(1);
     }
     if (!MakeButton_506290(this, &button_940, 0x2724, 0))
         return;
@@ -5760,7 +5760,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     for (i = 0; i < 9; i++)
     {
-        if (!MakeButton_506290(ctl_parent_914, &field_af0[i], 0, 1))
+        if (!MakeButton_506290(ctl_parent_914, &button_af0[i], 0, 1))
             return;
     }
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_aa4))
@@ -5841,23 +5841,23 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_a2c))
         return;
     drop_down_panel_a2c->SetHelp_4A21B0(0x774b, -1);
-    if (!MakeLabel_5063B0(ctl_parent_914, field_a38, 0x280b))
+    if (!MakeLabel_5063B0(ctl_parent_914, label_a38, 0x280b))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[1], 0x280c))
+    if (!MakeLabel_5063B0(ctl_parent_914, &label_a38[1], 0x280c))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[2], 0x280d))
+    if (!MakeLabel_5063B0(ctl_parent_914, &label_a38[2], 0x280d))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[3], 0x280e))
+    if (!MakeLabel_5063B0(ctl_parent_914, &label_a38[3], 0x280e))
         return;
     for (i = 0; i < 4; i++)
     {
-        if (!M_506450(ctl_parent_914, &field_a54[i], "0", 5, 3, 0, 0))
+        if (!M_506450(ctl_parent_914, &edit_a54[i], "0", 5, 3, 0, 0))
             return;
     }
-    field_a54[0]->SetHelp_4A21B0(0x774c, 1);
-    field_a54[1]->SetHelp_4A21B0(0x774d, 1);
-    field_a54[2]->SetHelp_4A21B0(0x774f, 1);
-    field_a54[3]->SetHelp_4A21B0(0x774e, 1);
+    edit_a54[0]->SetHelp_4A21B0(0x774c, 1);
+    edit_a54[1]->SetHelp_4A21B0(0x774d, 1);
+    edit_a54[2]->SetHelp_4A21B0(0x774f, 1);
+    edit_a54[3]->SetHelp_4A21B0(0x774e, 1);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_a70, 0x280a))
         return;
     if (!M_506450(ctl_parent_914, &panel_a74, "", 0x1c, 0, 1, 1))
@@ -5868,9 +5868,9 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!M_506450(ctl_parent_914, &panel_a98, "", 0xa, 3, 0, 0))
         return;
     panel_a98->SetHelp_4A21B0(0x77e6, -1);
-    if (!MakeLabel_5063B0(ctl_parent_914, field_a78, 0x2810))
+    if (!MakeLabel_5063B0(ctl_parent_914, label_a78, 0x2810))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_a78[1], 0x2811))
+    if (!MakeLabel_5063B0(ctl_parent_914, &label_a78[1], 0x2811))
         return;
     for (i = 0; i < 2; i++)
     {
@@ -5889,10 +5889,10 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_aa0, 0x2818))
         return;
-    tab[0] = field_a54[0];
-    tab[1] = field_a54[1];
-    tab[2] = field_a54[2];
-    tab[3] = field_a54[3];
+    tab[0] = edit_a54[0];
+    tab[1] = edit_a54[1];
+    tab[2] = edit_a54[2];
+    tab[3] = edit_a54[3];
     tab[4] = panel_a74;
     tab[5] = panel_a98;
     slot54_4A1FF0(tab, 6);
@@ -6018,38 +6018,38 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     if (!M_506450(ctl_parent_914, &panel_bc0, "", 0xfff, 7, 1, 1))
         return;
     panel_bc0->SetHelp_4A21B0(-1, -1);
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[0], 0x2a36))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[0], 0x2a36))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[1], 0x2a37))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[1], 0x2a37))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[2], 0x2a38))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[2], 0x2a38))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[3], 0x2a39))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[3], 0x2a39))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[4], 0x2a31))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bd8[4], 0x2a31))
         return;
     for (i = 0; i < 5; i++)
         ((S4AF400*)field_bc4[i])->SetRadioGroup_4AF400((int*)field_bc4, 5);
     tab[0] = panel_bc0;
     tab[1] = panel_bf0;
     slot54_4A1FF0(tab, 2);
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[0], 0x2af9))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[0], 0x2af9))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[1], 0x2afa))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[1], 0x2afa))
         return;
-    if (!MakeLabel_5063B0(ctl_parent_914, &field_bf8[2], 0x2afb))
+    if (!MakeLabel_5063B0(ctl_parent_914, &labels_bf8[2], 0x2afb))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_c04, 0x2afc))
         return;
     for (i = 0; i < 4; i++)
     {
-        if (!MakeDropDown_5064B0(ctl_parent_914, &field_c08[i]))
+        if (!MakeDropDown_5064B0(ctl_parent_914, &drop_downs_c08[i]))
             return;
     }
-    field_c08[0]->SetHelp_4A21B0(0x7788, -1);
-    field_c08[1]->SetHelp_4A21B0(0x7789, -1);
-    field_c08[2]->SetHelp_4A21B0(0x778a, -1);
-    field_c08[3]->SetHelp_4A21B0(0x778b, -1);
+    drop_downs_c08[0]->SetHelp_4A21B0(0x7788, -1);
+    drop_downs_c08[1]->SetHelp_4A21B0(0x7789, -1);
+    drop_downs_c08[2]->SetHelp_4A21B0(0x778a, -1);
+    drop_downs_c08[3]->SetHelp_4A21B0(0x778b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_c18, 0x2604))
         return;
     if (!MakeCheckButton_513970(ctl_parent_914, &button_c1c))
@@ -6064,7 +6064,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     {
         if (!MakeToggleButton_513A00(ctl_parent_914, &field_c2c[i]))
             return;
-        if (!MakeLabel_5063B0(ctl_parent_914, &field_c38[i], i + 0x32db))
+        if (!MakeLabel_5063B0(ctl_parent_914, &labels_c38[i], i + 0x32db))
             return;
     }
     for (i = 0; i < 3; i++)
@@ -6114,7 +6114,7 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     for (i = 0; i < 8; i++)
     {
         sub_5FCE14(num, "%d", i + 1);
-        if (!MakeText_506400(ctl_parent_914, &field_c98[i], num))
+        if (!MakeText_506400(ctl_parent_914, &texts_c98[i], num))
             return;
     }
     if (!MakeDropDown_5064B0(ctl_parent_914, &drop_down_panel_cb8))
@@ -6122,22 +6122,22 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     drop_down_panel_cb8->SetHelp_4A21B0(0x77a1, -1);
     for (i = 0; i < 8; i++)
     {
-        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][0]))
+        if (!MakeToggleButton_513A00(ctl_parent_914, &toggle_rows_ccc[i][0]))
             return;
-        field_ccc[i][0]->SetHelp_4A21B0(0x77a3, -1);
-        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][1]))
+        toggle_rows_ccc[i][0]->SetHelp_4A21B0(0x77a3, -1);
+        if (!MakeToggleButton_513A00(ctl_parent_914, &toggle_rows_ccc[i][1]))
             return;
-        field_ccc[i][1]->SetHelp_4A21B0(0x77a4, -1);
-        if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][2]))
+        toggle_rows_ccc[i][1]->SetHelp_4A21B0(0x77a4, -1);
+        if (!MakeToggleButton_513A00(ctl_parent_914, &toggle_rows_ccc[i][2]))
             return;
-        field_ccc[i][2]->SetHelp_4A21B0(0x77a5, -1);
-        ((S4AF400*)field_ccc[i][0])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
-        ((S4AF400*)field_ccc[i][1])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
-        ((S4AF400*)field_ccc[i][2])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
-        field_ccc[i][1]->SelectRadio_4AF870();
-        if (!MakeCheckButton_513970(ctl_parent_914, &field_d2c[i]))
+        toggle_rows_ccc[i][2]->SetHelp_4A21B0(0x77a5, -1);
+        ((S4AF400*)toggle_rows_ccc[i][0])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
+        ((S4AF400*)toggle_rows_ccc[i][1])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
+        ((S4AF400*)toggle_rows_ccc[i][2])->SetRadioGroup_4AF400((int*)toggle_rows_ccc[i], 3);
+        toggle_rows_ccc[i][1]->SelectRadio_4AF870();
+        if (!MakeCheckButton_513970(ctl_parent_914, &check_buttons_d2c[i]))
             return;
-        field_d2c[i]->SetHelp_4A21B0(0x77a2, -1);
+        check_buttons_d2c[i]->SetHelp_4A21B0(0x77a2, -1);
     }
     if (!MakeLabel_5063B0(ctl_parent_914, &panel_cbc, 0x29cd))
         return;
@@ -6468,9 +6468,9 @@ void TRIBE_Screen_Sed::Layout_511830()
     if (!panel_908)
         return;
     for (i = 0; i < 5; i++)
-        field_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)field_918[i - 1], 0, 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 0 ? 0 : (int)buttons_918[i - 1], 0, 0, 0);
     for (i = 5; i < 10; i++)
-        field_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)field_918[i - 1], (int)field_918[i - 5], 0, 0);
+        buttons_918[i]->SetPositioning_18(7, 2, 2, 2, 2, 50, 109, 22, 22, i == 5 ? 0 : (int)buttons_918[i - 1], (int)buttons_918[i - 5], 0, 0);
     button_940->SetPositioning_18(9, 2, 5, 3, 3, 58, 58, 20, 40, 0, 0, 0, 0);
     button_944->SetPositioning_18(10, 5, 5, 5, 5, 20, 20, 20, 20, 0, 0, 0, 0);
     panel_90c->SetPositioning_18(10, 0, 2, 0, 2, 230, 230, 135, 135, 0, 0, 0, 0);
@@ -6587,8 +6587,8 @@ void TRIBE_Screen_Sed::Layout_511830()
     i = 0;
     for (x = 200; x < 350; x += 75)
         for (y = 22; y < 110; y += 44) {
-            field_a38[i]->slot_07(x, y - 20, 70, 20);
-            field_a54[i]->slot_07(x, y, 70, 20);
+            label_a38[i]->slot_07(x, y - 20, 70, 20);
+            edit_a54[i]->slot_07(x, y, 70, 20);
             i++;
         }
     panel_a70->slot_07(400, 2, 100, 20);
@@ -6597,7 +6597,7 @@ void TRIBE_Screen_Sed::Layout_511830()
     panel_a98->slot_07(400, 68, 125, 20);
     i = 0;
     for (y = 22; y < 110; y += 44) {
-        field_a78[i]->slot_07(640, y - 20, 150, 20);
+        label_a78[i]->slot_07(640, y - 20, 150, 20);
         drop_down_panel_a84[i]->slot_07(640, y, 150, 20);
         i++;
     }
@@ -6611,15 +6611,15 @@ void TRIBE_Screen_Sed::Layout_511830()
     panel_adc->slot_07(160, 2, 230, 22);
     panel_ae4->slot_07(160, 117, 20, 20);
     panel_ae8->slot_07(180, 117, 210, 22);
-    field_af0[0]->slot_07(320, 14, 30, 30);
-    field_af0[1]->slot_07(351, 14, 30, 30);
-    field_af0[2]->slot_07(382, 14, 30, 30);
-    field_af0[3]->slot_07(320, 45, 30, 30);
-    field_af0[4]->slot_07(351, 45, 30, 30);
-    field_af0[5]->slot_07(382, 45, 30, 30);
-    field_af0[6]->slot_07(320, 76, 30, 30);
-    field_af0[7]->slot_07(351, 76, 30, 30);
-    field_af0[8]->slot_07(382, 76, 30, 30);
+    button_af0[0]->slot_07(320, 14, 30, 30);
+    button_af0[1]->slot_07(351, 14, 30, 30);
+    button_af0[2]->slot_07(382, 14, 30, 30);
+    button_af0[3]->slot_07(320, 45, 30, 30);
+    button_af0[4]->slot_07(351, 45, 30, 30);
+    button_af0[5]->slot_07(382, 45, 30, 30);
+    button_af0[6]->slot_07(320, 76, 30, 30);
+    button_af0[7]->slot_07(351, 76, 30, 30);
+    button_af0[8]->slot_07(382, 76, 30, 30);
     field_aa8[0]->slot_07(400, 4, 25, 25);
     field_aa8[1]->slot_07(400, 29, 25, 25);
     field_aa8[2]->slot_07(400, 54, 25, 25);
@@ -6661,7 +6661,7 @@ void TRIBE_Screen_Sed::Layout_511830()
     i = 0;
     for (y = 8; y < 118; y += 22) {
         field_bc4[i]->slot_07(4, y, 30, 22);
-        field_bd8[i]->slot_07(36, y, 200, 22);
+        labels_bd8[i]->slot_07(36, y, 200, 22);
         i++;
     }
     panel_bc0->SetPositioning_18(7, 240, 24, 40, 4, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -6669,12 +6669,12 @@ void TRIBE_Screen_Sed::Layout_511830()
     panel_bf0->slot_07(240, 2, 90, 20);
     i = 0;
     for (y = 22; y < 154; y += 44) {
-        field_bf8[i]->slot_07(4, y - 18, 220, 18);
-        field_c08[i]->slot_07(4, y, 220, 22);
+        labels_bf8[i]->slot_07(4, y - 18, 220, 18);
+        drop_downs_c08[i]->slot_07(4, y, 220, 22);
         i++;
     }
     panel_c04->slot_07(250, 4, 220, 18);
-    field_c08[3]->slot_07(250, 22, 220, 22);
+    drop_downs_c08[3]->slot_07(250, 22, 220, 22);
     drop_down_panel_c20->slot_07(4, 2, 150, 20);
     button_c1c->slot_07(4, 30, 20, 20);
     panel_c18->slot_07(24, 30, 150, 20);
@@ -6683,11 +6683,11 @@ void TRIBE_Screen_Sed::Layout_511830()
     button_c70->slot_07(4, 103, 150, 22);
     button_c74->slot_07(4, 125, 150, 22);
     field_c2c[0]->slot_07(260, 2, 20, 20);
-    field_c38[0]->slot_07(280, 2, 150, 20);
+    labels_c38[0]->slot_07(280, 2, 150, 20);
     field_c2c[1]->slot_07(440, 2, 20, 20);
-    field_c38[1]->slot_07(460, 2, 150, 20);
+    labels_c38[1]->slot_07(460, 2, 150, 20);
     field_c2c[2]->slot_07(610, 2, 20, 20);
-    field_c38[2]->slot_07(630, 2, 150, 20);
+    labels_c38[2]->slot_07(630, 2, 150, 20);
     panel_c48->slot_07(260, 30, 240, 20);
     panel_c4c->slot_07(550, 30, 240, 20);
     ((TPanel*)panel_c50)->slot_07(260, 50, 240, 98);
@@ -6699,11 +6699,11 @@ void TRIBE_Screen_Sed::Layout_511830()
     drop_down_panel_cb8->slot_07(4, 4, 150, 22);
     i = 0;
     for (x = 300; x < 548; x += 31) {
-        field_c98[i]->slot_07(x, 28, 30, 22);
-        field_ccc[i][0]->slot_07(x, 52, 26, 18);
-        field_ccc[i][1]->slot_07(x, 72, 26, 18);
-        field_ccc[i][2]->slot_07(x, 92, 26, 18);
-        field_d2c[i]->slot_07(x, 112, 26, 18);
+        texts_c98[i]->slot_07(x, 28, 30, 22);
+        toggle_rows_ccc[i][0]->slot_07(x, 52, 26, 18);
+        toggle_rows_ccc[i][1]->slot_07(x, 72, 26, 18);
+        toggle_rows_ccc[i][2]->slot_07(x, 92, 26, 18);
+        check_buttons_d2c[i]->slot_07(x, 112, 26, 18);
         i++;
     }
     panel_cbc->slot_07(2, 52, 175, 22);
@@ -7201,14 +7201,14 @@ void TRIBE_Screen_Sed::SetVisible_514450(int on)
     panel_a98->SetActive_14(on);
     for (i = 0; i < 4; i++)
     {
-        field_a38[i]->SetActive_14(on);
-        field_a54[i]->SetActive_14(on);
+        label_a38[i]->SetActive_14(on);
+        edit_a54[i]->SetActive_14(on);
     }
     panel_a74->SetActive_14(on);
     panel_a70->SetActive_14(on);
     for (i = 0; i < 2; i++)
     {
-        field_a78[i]->SetActive_14(on);
+        label_a78[i]->SetActive_14(on);
         drop_down_panel_a84[i]->SetActive_14(on);
     }
     if (on && (short)drop_down_panel_a28->M_4B29F0() == 0)
@@ -7219,7 +7219,7 @@ void TRIBE_Screen_Sed::SetVisible_514450(int on)
         panel_a98->SetActive_14(0);
         panel_a74->SetActive_14(0);
         panel_a70->SetActive_14(0);
-        field_a78[0]->SetActive_14(0);
+        label_a78[0]->SetActive_14(0);
         drop_down_panel_a84[0]->SetActive_14(0);
     }
 }
@@ -7561,7 +7561,7 @@ void TRIBE_Screen_Sed::Hide_515210()
 {
     int i;
     for (i = 0; i < 9; i++)
-        field_af0[i]->SetActive_14(0);
+        button_af0[i]->SetActive_14(0);
     panel_adc->SetActive_14(0);
     list_ae0->SetActive_14(0);
     panel_ae4->SetActive_14(0);
@@ -7573,7 +7573,7 @@ void TRIBE_Screen_Sed::Show_515270()
 {
     int i;
     for (i = 0; i < 9; i++)
-        field_af0[i]->SetActive_14(0);
+        button_af0[i]->SetActive_14(0);
     panel_adc->SetActive_14(1);
     list_ae0->SetActive_14(1);
     panel_ae4->SetActive_14(1);
@@ -7811,8 +7811,8 @@ void TRIBE_Screen_Sed::M_515F00()
 {
     if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4)
     {
-        field_af0[0]->SetText_4AF510(0, "wk");
-        field_af0[0]->SetNotifyIds_4AF4B0(0, 1, 0);
+        button_af0[0]->SetText_4AF510(0, "wk");
+        button_af0[0]->SetNotifyIds_4AF4B0(0, 1, 0);
     }
 }
 
@@ -7885,7 +7885,7 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
 MATCH_FUNC(0x516220)
 int TRIBE_Screen_Sed::M_516220(int player)
 {
-    if (g_game_6645c4->field_1DC == 0x16 && button_a10->GetState_4AF9F0() == 1)
+    if (g_game_6645c4->game_state_1DC == 0x16 && button_a10->GetState_4AF9F0() == 1)
     {
         int n = drop_down_panel_a2c->M_4B29F0() + 1;
         if (player >= 1 && player <= n)

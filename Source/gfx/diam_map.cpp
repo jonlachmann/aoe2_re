@@ -569,7 +569,7 @@ void RGE_Diamond_Map::Draw_444370()
         } else
             DrawExploredTiles_444740();
         BlitImage_444690();
-        if (g_game_6645c4->field_1DC != 0x15)
+        if (g_game_6645c4->game_state_1DC != 0x15)
             DrawSelectedArea_f8();
         DrawObjects_fc();
         if (render_area_20->Lock_45FD90("diam_map::draw", 1)) {

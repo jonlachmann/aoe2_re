@@ -232,7 +232,7 @@ extern int __cdecl FadeStep_4D6E50();
 MATCH_FUNC(0x4D64B0)
 int TRIBE_Screen_Credits::Idle_4D64B0()
 {
-    if (!g_game_6645c4->field_200)
+    if (!g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
     if (field_7f8 == 1) {
         if (time_7f0) {
@@ -371,7 +371,7 @@ void TRIBE_Screen_Credits::Exit_4D6810()
         g_game_6645c4->Hook_421E60();
         if (g_game_6645c4->music_84)
             ((C_cluster_498F00*)g_game_6645c4->music_84)->Resume_4995B0();
-        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->last_41F660_B3C == 0)
             g_game_6645c4->Hook_41F730(0, 0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
         g_game_6645c4->M_421F20();

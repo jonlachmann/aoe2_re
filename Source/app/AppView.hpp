@@ -35,15 +35,15 @@ public:
     void* hwnd_28;                  // +0x28
     int f2c;                        // +0x2C
     char pad30[0x54 - 0x30];
-    int f54;                        // +0x54 SPI mouse 0x10
+    int spi_mouse_54;                        // +0x54 SPI mouse 0x10
     int f58;                        // +0x58 SPI 0x53
     char pad5c[0x60 - 0x5c];
-    int field_60;                   // +0x60 bring-up error code
-    int f64;                        // +0x64 timer id
+    int error_code_60;                   // +0x60 bring-up error code
+    int timer_id_64;                        // +0x64 timer id
     char pad68[0x80 - 0x68];
     T5200F0* f80;                   // +0x80
     char pad84[0x90 - 0x84];
-    TSound_Driver* f90;          // +0x90 sound manager
+    TSound_Driver* sound_driver_90;          // +0x90 sound manager
     char pad94[0x1b0 - 0x94];
     T425750* screen_1b0;            // +0x1B0
     int f1b4, f1b8, f1bc, f1c0, f1c4;

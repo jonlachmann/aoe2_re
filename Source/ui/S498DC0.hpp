@@ -13,8 +13,8 @@ public:
     char pad_00[0x104];
     char mode_104;               // +0x104 state byte
     char pad_105[0x108 - 0x105];
-    int field_108;                // +0x108 ctor arg 4
-    int field_10c;                // +0x10C ctor arg 2
+    int ctor_arg4_108;                // +0x108 ctor arg 4
+    int ctor_arg2_10c;                // +0x10C ctor arg 2
     int hwnd_110;                // +0x110 ctor arg 3
     int active_114;                // +0x114 gate
     int device_118;                // +0x118 opened audio-device handle

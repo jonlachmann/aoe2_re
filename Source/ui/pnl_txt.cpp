@@ -2393,10 +2393,10 @@ void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int
         y = (short)a2 * h + I32(0x198) + I32(0x10) + I32(0x19c);
         break;
     case 4:
-        y = I32(0x18) - (field_fc - (short)a2) * h - I32(0x198) + I32(0x10) - I32(0x19c) - 1;
+        y = I32(0x18) - (capacity_fc - (short)a2) * h - I32(0x198) + I32(0x10) - I32(0x19c) - 1;
         break;
     default:
-        y = (short)a2 * h - field_fc * h / 2 + I32(0x18) / 2 + I32(0x10);
+        y = (short)a2 * h - capacity_fc * h / 2 + I32(0x18) / 2 + I32(0x10);
         break;
     }
     R4BC750* r = (R4BC750*)rect;
@@ -2551,8 +2551,8 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     T4BD030Node* node = (T4BD030Node*)calloc_5F8FF0(1, 0x28);
     if (node == 0)
         return 0;
-    if (*(short*)&field_150 != 0)
-        node->text_0 = (char*)calloc_5F8FF0(*(short*)&field_150 + 1, 1);
+    if (*(short*)&text_flag_150 != 0)
+        node->text_0 = (char*)calloc_5F8FF0(*(short*)&text_flag_150 + 1, 1);
     else if (text == 0)
         node->text_0 = (char*)calloc_5F8FF0(1, 1);
     else
@@ -2574,10 +2574,10 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
     }
     if (text == 0)
         *node->text_0 = 0;
-    else if (*(short*)&field_150 != 0)
+    else if (*(short*)&text_flag_150 != 0)
     {
-        strncpy_5FCB40(node->text_0, text, *(short*)&field_150);
-        node->text_0[*(short*)&field_150] = 0;
+        strncpy_5FCB40(node->text_0, text, *(short*)&text_flag_150);
+        node->text_0[*(short*)&text_flag_150] = 0;
     }
     else
         strcpy(node->text_0, text);
@@ -2613,7 +2613,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
         node->next_24 = p;
         lines_f8 = (T4BD4B0Node*)node;
     }
-    else if (index >= field_fc)
+    else if (index >= capacity_fc)
     {
         while (1)
         {
@@ -2637,7 +2637,7 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
         node->next_24 = p->next_24;
         p->next_24 = node;
     }
-    field_fc++;
+    capacity_fc++;
     UpdateScroll_4BBD30(1);
     SetRedraw_20(1);
     return 1;

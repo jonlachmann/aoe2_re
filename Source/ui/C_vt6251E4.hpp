@@ -164,7 +164,7 @@ public:
     char pad_04[0x20 - 0x04];
     void* render_area_20;               // +0x20 render area
     char pad_24[0x78 - 0x24];
-    int field_78;                 // +0x78 active
+    int active_78;                 // +0x78 active
     char pad_7c[0x7fc - 0x7c];
     void* field_7fc;              // +0x7FC vtable object (slot +0x14 hidden by 0x4EDC70)
     char pad_800[0x80c - 0x800];
