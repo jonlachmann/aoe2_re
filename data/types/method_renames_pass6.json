@@ -820,5 +820,737 @@
 "name": "M_436220",
 "new": "OrderAttack_436220",
 "why": "view of RGE_Combat_Object: same slot/body (M_436220)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_001",
+"new": "Reinit_004",
+"why": "vtable 0x61E328 slot 1 (+0x004) = RGE_Static_Object::Reinit_407E50"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_010",
+"new": "UpdateDamage_028",
+"why": "vtable 0x61E328 slot 10 (+0x028) = RGE_Static_Object::UpdateDamage_28"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_011",
+"new": "Relink_02C",
+"why": "vtable 0x61E328 slot 11 (+0x02C) = RGE_Static_Object::Relink_407FB0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_012",
+"new": "Save_030",
+"why": "vtable 0x61E328 slot 12 (+0x030) = RGE_Static_Object::Save_407FD0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_013",
+"new": "Unplace_034",
+"why": "vtable 0x61E328 slot 13 (+0x034) = RGE_Static_Object::Unplace_34"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_017",
+"new": "SpriteGraphic_044",
+"why": "vtable 0x61E328 slot 17 (+0x044) = RGE_Static_Object::SpriteGraphic_44"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_018",
+"new": "RemoveSprite_048",
+"why": "vtable 0x61E328 slot 18 (+0x048) = RGE_Static_Object::RemoveSprite_52A440"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_020",
+"new": "SetHp_050",
+"why": "vtable 0x61E328 slot 20 (+0x050) = RGE_Static_Object::SetHp_50"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_021",
+"new": "AddHp_054",
+"why": "vtable 0x61E328 slot 21 (+0x054) = RGE_Static_Object::AddHp_54"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_022",
+"new": "MulHp_058",
+"why": "vtable 0x61E328 slot 22 (+0x058) = RGE_Static_Object::MulHp_58"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_024",
+"new": "Retype_060",
+"why": "vtable 0x61E328 slot 24 (+0x060) = RGE_Static_Object::Retype_408990"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_026",
+"new": "NotifyVis_068",
+"why": "vtable 0x61E328 slot 26 (+0x068) = RGE_Static_Object::NotifyVis_68"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_027",
+"new": "TrackVis_06C",
+"why": "vtable 0x61E328 slot 27 (+0x06C) = RGE_Static_Object::TrackVis_6C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_028",
+"new": "Kill_070",
+"why": "vtable 0x61E328 slot 28 (+0x070) = RGE_Static_Object::Kill_408030"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_029",
+"new": "ZeroHp_074",
+"why": "vtable 0x61E328 slot 29 (+0x074) = RGE_Static_Object::ZeroHp_74"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_033",
+"new": "IsReloaded_084",
+"why": "vtable 0x61E328 slot 33 (+0x084) = RGE_Static_Object::IsReloaded_407B30"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_034",
+"new": "SetHeldAttribute_088",
+"why": "vtable 0x61E328 slot 34 (+0x088) = RGE_Static_Object::SetHeldAttribute_52B330"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_036",
+"new": "OrderHeal_090",
+"why": "vtable 0x61E328 slot 36 (+0x090) = RGE_Static_Object::OrderHeal_090"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_037",
+"new": "Heal_094",
+"why": "vtable 0x61E328 slot 37 (+0x094) = RGE_Static_Object::Heal_94"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_038",
+"new": "CanAffordRepair_098",
+"why": "vtable 0x61E328 slot 38 (+0x098) = RGE_Static_Object::CanAffordRepair_407B40"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_039",
+"new": "LeaveBuilding_09C",
+"why": "vtable 0x61E328 slot 39 (+0x09C) = RGE_Static_Object::LeaveBuilding_09C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_040",
+"new": "OrderTask_0A0",
+"why": "vtable 0x61E328 slot 40 (+0x0A0) = RGE_Static_Object::OrderTask_408060"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_041",
+"new": "TaskType_0A4",
+"why": "vtable 0x61E328 slot 41 (+0x0A4) = RGE_Static_Object::TaskType_4080A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_042",
+"new": "MoveTo_0A8",
+"why": "vtable 0x61E328 slot 42 (+0x0A8) = RGE_Static_Object::MoveTo_408200"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_043",
+"new": "OrderTaskMode1_0AC",
+"why": "vtable 0x61E328 slot 43 (+0x0AC) = RGE_Static_Object::OrderTaskMode1_408330"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_044",
+"new": "StopActions_0B0",
+"why": "vtable 0x61E328 slot 44 (+0x0B0) = RGE_Static_Object::StopActions_4088A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_048",
+"new": "SetAngle_0C0",
+"why": "vtable 0x61E328 slot 48 (+0x0C0) = RGE_Static_Object::SetAngle_48D470"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_050",
+"new": "TaskMaster_0C8",
+"why": "vtable 0x61E328 slot 50 (+0x0C8) = RGE_Static_Object::TaskMaster_408680"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_051",
+"new": "AddWorker_0CC",
+"why": "vtable 0x61E328 slot 51 (+0x0CC) = RGE_Static_Object::AddWorker_CC"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_052",
+"new": "Dec_0D0",
+"why": "vtable 0x61E328 slot 52 (+0x0D0) = RGE_Static_Object::Dec_41A410"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_054",
+"new": "ActionTarget_0D8",
+"why": "vtable 0x61E328 slot 54 (+0x0D8) = RGE_Static_Object::ActionTarget_408A90"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_057",
+"new": "Ungarrison_0E4",
+"why": "vtable 0x61E328 slot 57 (+0x0E4) = RGE_Static_Object::Ungarrison_52AF30"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_059",
+"new": "Detach_0EC",
+"why": "vtable 0x61E328 slot 59 (+0x0EC) = RGE_Static_Object::Detach_EC"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_060",
+"new": "Explore_0F0",
+"why": "vtable 0x61E328 slot 60 (+0x0F0) = RGE_Static_Object::Explore_F0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_061",
+"new": "Unexplore_0F4",
+"why": "vtable 0x61E328 slot 61 (+0x0F4) = RGE_Static_Object::Unexplore_F4"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_062",
+"new": "Spans_0F8",
+"why": "vtable 0x61E328 slot 62 (+0x0F8) = RGE_Static_Object::Spans_F8"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_063",
+"new": "GetVisibility_0FC",
+"why": "vtable 0x61E328 slot 63 (+0x0FC) = RGE_Static_Object::GetVisibility_407B50"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_069",
+"new": "Angle_114",
+"why": "vtable 0x61E328 slot 69 (+0x114) = RGE_Static_Object::Angle_407C80"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_070",
+"new": "GetSpeed_118",
+"why": "vtable 0x61E328 slot 70 (+0x118) = RGE_Static_Object::GetSpeed_48E2D0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_071",
+"new": "GetReloadTime_11C",
+"why": "vtable 0x61E328 slot 71 (+0x11C) = RGE_Static_Object::GetReloadTime_474800"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_073",
+"new": "Sum_124",
+"why": "vtable 0x61E328 slot 73 (+0x124) = RGE_Static_Object::Sum_436B50"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_078",
+"new": "TargetId_138",
+"why": "vtable 0x61E328 slot 78 (+0x138) = RGE_Static_Object::TargetId_407BA0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_079",
+"new": "TargetX_13C",
+"why": "vtable 0x61E328 slot 79 (+0x13C) = RGE_Static_Object::TargetX_407BB0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_080",
+"new": "TargetY_140",
+"why": "vtable 0x61E328 slot 80 (+0x140) = RGE_Static_Object::TargetY_140"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_081",
+"new": "TargetZ_144",
+"why": "vtable 0x61E328 slot 81 (+0x144) = RGE_Static_Object::TargetZ_144"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_084",
+"new": "ActionState_150",
+"why": "vtable 0x61E328 slot 84 (+0x150) = RGE_Static_Object::ActionState_408B90"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_087",
+"new": "IsOther_15C",
+"why": "vtable 0x61E328 slot 87 (+0x15C) = RGE_Static_Object::IsOther_407BE0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_088",
+"new": "GetSearchRadius_160",
+"why": "vtable 0x61E328 slot 88 (+0x160) = RGE_Static_Object::GetSearchRadius_408BC0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_089",
+"new": "IsIdle_164",
+"why": "vtable 0x61E328 slot 89 (+0x164) = RGE_Static_Object::IsIdle_408A00"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_090",
+"new": "Log_168",
+"why": "vtable 0x61E328 slot 90 (+0x168) = RGE_Static_Object::Log_168"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_093",
+"new": "MoveTo_174",
+"why": "vtable 0x61E328 slot 93 (+0x174) = RGE_Static_Object::MoveTo_4360A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_094",
+"new": "UseUnit_178",
+"why": "vtable 0x61E328 slot 94 (+0x178) = RGE_Static_Object::UseUnit_178"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_095",
+"new": "AttackPoint_17C",
+"why": "vtable 0x61E328 slot 95 (+0x17C) = RGE_Static_Object::AttackPoint_407C30"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_097",
+"new": "OrderAttack_184",
+"why": "vtable 0x61E328 slot 97 (+0x184) = RGE_Static_Object::OrderAttack_184"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_099",
+"new": "OrderHunt_18C",
+"why": "vtable 0x61E328 slot 99 (+0x18C) = RGE_Static_Object::OrderHunt_18C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_100",
+"new": "OrderGather_190",
+"why": "vtable 0x61E328 slot 100 (+0x190) = RGE_Static_Object::OrderGather_190"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_101",
+"new": "OrderConvert_194",
+"why": "vtable 0x61E328 slot 101 (+0x194) = RGE_Static_Object::OrderConvert_194"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_102",
+"new": "OrderRepair_198",
+"why": "vtable 0x61E328 slot 102 (+0x198) = RGE_Static_Object::OrderRepair_198"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_103",
+"new": "OrderBuild_19C",
+"why": "vtable 0x61E328 slot 103 (+0x19C) = RGE_Static_Object::OrderBuild_19C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_104",
+"new": "OrderTrade_1A0",
+"why": "vtable 0x61E328 slot 104 (+0x1A0) = RGE_Static_Object::OrderTrade_1A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_105",
+"new": "OrderExplore_1A4",
+"why": "vtable 0x61E328 slot 105 (+0x1A4) = RGE_Static_Object::OrderExplore_1A4"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_106",
+"new": "OrderEnter_1A8",
+"why": "vtable 0x61E328 slot 106 (+0x1A8) = RGE_Static_Object::OrderEnter_1A8"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_107",
+"new": "OrderTransportTo_1AC",
+"why": "vtable 0x61E328 slot 107 (+0x1AC) = RGE_Static_Object::OrderTransportTo_1AC"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_108",
+"new": "OrderUnloadAt_1B0",
+"why": "vtable 0x61E328 slot 108 (+0x1B0) = RGE_Static_Object::OrderUnloadAt_1B0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_109",
+"new": "ClearOrders_1B4",
+"why": "vtable 0x61E328 slot 109 (+0x1B4) = RGE_Static_Object::ClearOrders_1B4"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_110",
+"new": "SetIdleGraphic_1B8",
+"why": "vtable 0x61E328 slot 110 (+0x1B8) = RGE_Static_Object::SetIdleGraphic_1B8"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_120",
+"new": "HasAction_1E0",
+"why": "vtable 0x61E328 slot 120 (+0x1E0) = RGE_Static_Object::HasAction_4089C0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_121",
+"new": "ActionType_1E4",
+"why": "vtable 0x61E328 slot 121 (+0x1E4) = RGE_Static_Object::ActionType_4089E0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_122",
+"new": "Waypoint_1E8",
+"why": "vtable 0x61E328 slot 122 (+0x1E8) = RGE_Static_Object::Waypoint_48E340"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_123",
+"new": "AddWaypoint_1EC",
+"why": "vtable 0x61E328 slot 123 (+0x1EC) = RGE_Static_Object::AddWaypoint_48E370"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_124",
+"new": "ResetWaypoints_1F0",
+"why": "vtable 0x61E328 slot 124 (+0x1F0) = RGE_Static_Object::ResetWaypoints_407C90"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_125",
+"new": "ClearWaypoints_1F4",
+"why": "vtable 0x61E328 slot 125 (+0x1F4) = RGE_Static_Object::ClearWaypoints_48E4C0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_126",
+"new": "WaypointCount_1F8",
+"why": "vtable 0x61E328 slot 126 (+0x1F8) = RGE_Static_Object::WaypointCount_407CA0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_131",
+"new": "ActionKey_20C",
+"why": "vtable 0x61E328 slot 131 (+0x20C) = RGE_Static_Object::ActionKey_408BD0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_134",
+"new": "AttachedCount_218",
+"why": "vtable 0x61E328 slot 134 (+0x218) = RGE_Static_Object::AttachedCount_52C6A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_140",
+"new": "Init_230",
+"why": "vtable 0x61E328 slot 140 (+0x230) = RGE_Static_Object::Init_230"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_141",
+"new": "Make_234",
+"why": "vtable 0x61E328 slot 141 (+0x234) = RGE_Static_Object::Make_5274A0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_143",
+"new": "Position_23C",
+"why": "vtable 0x61E328 slot 143 (+0x23C) = RGE_Static_Object::Position_407CB0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_144",
+"new": "GetPath_240",
+"why": "vtable 0x61E328 slot 144 (+0x240) = RGE_Static_Object::GetPath_407CE0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_145",
+"new": "CurActionType_244",
+"why": "vtable 0x61E328 slot 145 (+0x244) = RGE_Static_Object::CurActionType_408C00"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_146",
+"new": "HasActionType_248",
+"why": "vtable 0x61E328 slot 146 (+0x248) = RGE_Static_Object::HasActionType_408C20"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_156",
+"new": "PathZ_270",
+"why": "vtable 0x61E328 slot 156 (+0x270) = RGE_Static_Object::PathZ_48F470"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_158",
+"new": "PathSpeed_278",
+"why": "vtable 0x61E328 slot 158 (+0x278) = RGE_Static_Object::PathSpeed_48F520"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_166",
+"new": "MoveTime_298",
+"why": "vtable 0x61E328 slot 166 (+0x298) = RGE_Static_Object::MoveTime_407CF0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_167",
+"new": "SetWait_29C",
+"why": "vtable 0x61E328 slot 167 (+0x29C) = RGE_Static_Object::SetWait_48F950"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_169",
+"new": "Follow_2A4",
+"why": "vtable 0x61E328 slot 169 (+0x2A4) = RGE_Static_Object::Follow_2A4"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_177",
+"new": "PathFlag_2C4",
+"why": "vtable 0x61E328 slot 177 (+0x2C4) = RGE_Static_Object::PathFlag_492180"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_178",
+"new": "Forward_2C8",
+"why": "vtable 0x61E328 slot 178 (+0x2C8) = RGE_Static_Object::Forward_407D00"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_179",
+"new": "UseCC_2CC",
+"why": "vtable 0x61E328 slot 179 (+0x2CC) = RGE_Static_Object::UseCC_4921B0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_180",
+"new": "UseC8_2D0",
+"why": "vtable 0x61E328 slot 180 (+0x2D0) = RGE_Static_Object::UseC8_4921D0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_184",
+"new": "IsVisiblePlayer_2E0",
+"why": "vtable 0x61E328 slot 184 (+0x2E0) = RGE_Static_Object::IsVisiblePlayer_2E0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_186",
+"new": "Init_2E8",
+"why": "vtable 0x61E328 slot 186 (+0x2E8) = RGE_Action_Object::Init_2E8"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_188",
+"new": "Turn_2F0",
+"why": "vtable 0x61E328 slot 188 (+0x2F0) = RGE_Action_Object::Turn_48CC70"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_189",
+"new": "SyncFacing_2F4",
+"why": "vtable 0x61E328 slot 189 (+0x2F4) = RGE_Action_Object::SyncFacing_48CE80"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_190",
+"new": "Clear_2F8",
+"why": "vtable 0x61E328 slot 190 (+0x2F8) = RGE_Action_Object::Clear_48DFC0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_191",
+"new": "Line_2FC",
+"why": "vtable 0x61E328 slot 191 (+0x2FC) = RGE_Action_Object::Line_48DE30"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_192",
+"new": "Init_300",
+"why": "vtable 0x61E328 slot 192 (+0x300) = RGE_Action_Object::Init_48C330"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_193",
+"new": "SetPath_304",
+"why": "vtable 0x61E328 slot 193 (+0x304) = RGE_Action_Object::SetPath_48EAE0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_194",
+"new": "Order_308",
+"why": "vtable 0x61E328 slot 194 (+0x308) = RGE_Action_Object::Order_408370"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_195",
+"new": "Attach_30C",
+"why": "vtable 0x61E328 slot 195 (+0x30C) = RGE_Action_Object::Attach_408770"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_196",
+"new": "AttachById_310",
+"why": "vtable 0x61E328 slot 196 (+0x310) = RGE_Action_Object::AttachById_4087D0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_197",
+"new": "PrependAction_314",
+"why": "vtable 0x61E328 slot 197 (+0x314) = RGE_Action_Object::PrependAction_408830"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_199",
+"new": "AppendAction_31C",
+"why": "vtable 0x61E328 slot 199 (+0x31C) = RGE_Action_Object::AppendAction_408880"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_201",
+"new": "NotifyAI_324",
+"why": "vtable 0x61E328 slot 201 (+0x324) = RGE_Action_Object::NotifyAI_408C40"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_202",
+"new": "Init_328",
+"why": "vtable 0x61E328 slot 202 (+0x328) = RGE_Action_Object::Init_407E80"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_203",
+"new": "Make_32C",
+"why": "vtable 0x61E328 slot 203 (+0x32C) = RGE_Action_Object::Make_407F50"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_000",
+"new": "Del_000",
+"why": "vtable 0x61E328 slot (+0x000) = RGE_Static_Object::Del"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_003",
+"new": "Draw_00C",
+"why": "vtable 0x61E328 slot (+0x00C) = RGE_Static_Object::Draw_0C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_004",
+"new": "DrawShadow_010",
+"why": "vtable 0x61E328 slot (+0x010) = RGE_Static_Object::DrawShadow_10"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_005",
+"new": "DrawObj_014",
+"why": "vtable 0x61E328 slot (+0x014) = RGE_Static_Object::DrawObj_14"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_008",
+"new": "DrawBox_020",
+"why": "vtable 0x61E328 slot (+0x020) = RGE_Static_Object::DrawBox_20"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "slot_138",
+"new": "Cost_228",
+"why": "vtable 0x61E328 slot (+0x228) = RGE_Static_Object::Get_41A0A0 (override Cost_531F60)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Vat_40",
+"new": "SetGraphic_040",
+"why": "vtable 0x61E328 slot +0x040 SetGraphic_52A380"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_5C",
+"new": "SetType_05C",
+"why": "vtable 0x61E328 slot +0x05C SetType"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_78",
+"new": "Damage_078",
+"why": "vtable 0x61E328 slot +0x078 Damage"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_7C",
+"new": "Sum_07C",
+"why": "vtable 0x61E328 slot +0x07C Sum (armour / attack sum)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_10C",
+"new": "TravelFactor_10C",
+"why": "vtable 0x61E328 slot +0x10C TravelFactor"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_170",
+"new": "Notify_170",
+"why": "vtable 0x61E328 slot +0x170 Notify"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Vat_180",
+"new": "Attack_180",
+"why": "vtable 0x61E328 slot +0x180 Attack_436240"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_318",
+"new": "SetAction_318",
+"why": "vtable 0x61E328 slot +0x318 RGE_Action_Object::SetAction_408850"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_320",
+"new": "MakeTask_320",
+"why": "vtable 0x61E328 slot +0x320 RGE_Action_Object::MakeTask_408AB0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "V_330",
+"new": "Area_330",
+"why": "vtable 0x61E328 slot +0x330 Area_434CB0 (area damage)"
 }
 ]

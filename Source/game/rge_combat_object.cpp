@@ -1143,7 +1143,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
                     short q = (short)(rand_5FCA45() * 100 / 32767);
                     if (q > master_08->w_146)
                         continue;
-                    float f = V_10C(o);
+                    float f = TravelFactor_10C(o);
                     float s = (float)sqrt(d2);
                     if (s > half)
                         f = (half - (s - half)) / half * f;
@@ -1259,13 +1259,13 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
                         continue;
                     if (o->owner_0c->Get_48F970() != 1)
                         continue;
-                    o->V_170(id_04, o->id_04, 0x20f, id_04, (int)o->hp_30,
+                    o->Notify_170(id_04, o->id_04, 0x20f, id_04, (int)o->hp_30,
                              o->master_08->hp_2a);
                 }
             }
         }
     }
-    V_170(id_04, id_04, 0x200, 0x258, -1, 0);
+    Notify_170(id_04, id_04, 0x200, 0x258, -1, 0);
     return true;
     }
     return false;
@@ -1279,18 +1279,18 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int 
     if (!target)
         return false;
     if (master_08->f138 > g_61c584) {
-        V_330(a3, a4, a5, a2, 0, target);
+        Area_330(a3, a4, a5, a2, 0, target);
         return true;
     }
     if (master_08->w_10 != 0x49 &&
         master_08->w_10 != 0x22f)
-        V_170(id_04, id_04, 0x200, 0x258,
+        Notify_170(id_04, id_04, 0x200, 0x258,
               target->id_04, 0);
     int q = rand_5FCA45() * 100 / 32767;
     if (q > master_08->w_146 &&
         master_08->w_144 < 0)
         return true;
-    float f = V_10C(target);
+    float f = TravelFactor_10C(target);
     f *= a6;
     T435AD0Type* g = master_08;
     ((T4354E0Tgt*)target)->V_78(g->count_128, (int)g->ents_12c, *(int*)&f, owner_0c, a2, 1);
@@ -1309,7 +1309,7 @@ void RGE_Combat_Object::Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Co
             who = a5->field_178;
         else
             who = a5->id_04;
-        V_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, master_08->hp_2a);
+        Notify_170(who, id_04, 0x1f4, a5->id_04, (int)hp_30, master_08->hp_2a);
         if (a5->owner_0c != owner_0c)
             owner_0c->Notify_4AE900(id_04, who, 0x212, a5->id_04, (int)hp_30,
                                              master_08->hp_2a);
@@ -1452,7 +1452,7 @@ void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 #ifndef MATCHED_NATIVE
     M_41A410(o);
     if (o->id_04 >= 0)
-        V_170(o->id_04, id_04, 0x2bb, o->master_08->w_16, 0, 0);
+        Notify_170(o->id_04, id_04, 0x2bb, o->master_08->w_16, 0, 0);
 #endif
 }
 
@@ -1566,7 +1566,7 @@ void RGE_Combat_Object::Retype_435DF0(RGE_Combat_Object* a1)
     if (sprite_10 == master_08->field_11c) {
         int v = a1->f_11c;
         if (v)
-            Vat_40(v);
+            SetGraphic_040(v);
     }
     Retype_408990(a1);
 #endif
@@ -1605,11 +1605,11 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
         if (master_08->b_10c == 1) {
             p = ((T435EB0Tech*)owner_0c->masters_74)->a_14c;
             if (p)
-                V_5C(p);
+                SetType_05C(p);
         } else {
             p = ((T435EB0Tech*)owner_0c->masters_74)->a_494;
             if (p)
-                V_5C(p);
+                SetType_05C(p);
         }
     }
     T401170Task* task = new T401170Task(this, target, 0, 0, 0,
@@ -1618,7 +1618,7 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1639,7 +1639,7 @@ int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1647,7 +1647,7 @@ int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
 MATCH_FUNC(0x436220)
 void RGE_Combat_Object::OrderAttack_436220(int a, int b)
 {
-    Vat_180(a, 1.0f, b);
+    Attack_180(a, 1.0f, b);
 }
 
 MATCH_FUNC(0x436240)
@@ -1667,7 +1667,7 @@ int RGE_Combat_Object::Attack_436240(int id, int a2, int a3)
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1697,7 +1697,7 @@ int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1724,14 +1724,14 @@ int RGE_Combat_Object::OrderGather_436500(int id, int a2)
         field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
         return 1;
     }
-    int r = V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    int r = MakeTask_320(target, target->x_38, target->y_3c, target->field_40, -1);
     if (!r)
         return 0;
     T403DE0Task* task = new T403DE0Task(this, r, target);
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1750,7 +1750,7 @@ int RGE_Combat_Object::OrderExplore_436690(int a1, int a2, int a3)
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1766,14 +1766,14 @@ int RGE_Combat_Object::OrderEnter_4367C0(int id, int a2)
         field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 3)
         return 1;
-    int r = V_320(target, target->x_38, target->y_3c, target->field_40, -1);
+    int r = MakeTask_320(target, target->x_38, target->y_3c, target->field_40, -1);
     if (!r)
         return 0;
     T402E10Task* task = new T402E10Task(this, r, target);
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
 #endif
     return 1;
 }
@@ -1796,7 +1796,7 @@ int RGE_Combat_Object::OrderUnloadAt_436900(float x, float y, float c, int d)
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
     ((T406170Task*)task)->Move_34((int)this, x, y, c);
     return 1;
 #else
@@ -1822,7 +1822,7 @@ int RGE_Combat_Object::OrderTransportTo_4369F0(int a1, float x, float y, float c
     if (!task)
         return 0;
     field_130->Clear_4058C0();
-    V_318(task);
+    SetAction_318(task);
     ((T406170Task*)task)->Move_34((int)this, x, y, c);
     return 1;
 #else
@@ -1836,7 +1836,7 @@ int RGE_Combat_Object::ClearOrders_436AF0()
 #ifndef MATCHED_NATIVE
     field_130->Clear_4058C0();
     if (state_48 == 2)
-        Vat_40(master_08->field_18);
+        SetGraphic_040(master_08->field_18);
 #endif
     return 1;
 }
@@ -1844,7 +1844,7 @@ int RGE_Combat_Object::ClearOrders_436AF0()
 MATCH_FUNC(0x436B20)
 int RGE_Combat_Object::SetIdleGraphic_436B20()
 {
-    Vat_40(master_08->field_18);
+    SetGraphic_040(master_08->field_18);
     return 1;
 }
 
@@ -1876,9 +1876,9 @@ float RGE_Combat_Object::Sum_436B50()
 MATCH_FUNC(0x436BA0)
 void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 {
-    float f = target->V_10C(this);
+    float f = target->TravelFactor_10C(this);
     T435AD0Type* g = target->master_08;
-    V_7C(g->count_128, (int)g->ents_12c, f, target->owner_0c, target);
+    Sum_07C(g->count_128, (int)g->ents_12c, f, target->owner_0c, target);
 }
 
 MATCH_FUNC(0x436BE0)
