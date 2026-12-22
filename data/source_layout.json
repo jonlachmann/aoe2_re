@@ -11712,7 +11712,9 @@
    "0x5409A0",
    "0x540BD0",
    "0x540BE0"
-  ]
+  ],
+  "path": "Source/sim/tu_540750.cpp",
+  "path_name": "placeholder"
  },
  "TU205": {
   "kind": "game",

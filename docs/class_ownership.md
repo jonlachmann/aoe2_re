@@ -11,7 +11,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 ## Split owner files
 | Class | Region | Vtable | Primary TU | Other TUs | Owned/Methods |
 |---|---|---|---|---|---|
-| `C_cluster_403DC0` | app | — | Source/sim/rge_action_gather.cpp | Source/sim/C_cluster_403DC0.cpp | 2/2 |
+| `C_cluster_403DC0` | app | — | Source/sim/rge_action_gather.cpp | Source/sim/tu_540750.cpp | 2/2 |
 | `C_cluster_405790` | app | — | Source/app/rge_action_list.cpp | Source/sim/tu_545050.cpp | 2/2 |
 | `C_cluster_408200` | app | — | Source/app/rge_action_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_409A10` | app | — | Source/sim/tribe_action_kidnap.cpp | Source/app/rge_action.cpp | 3/3 |
@@ -59,7 +59,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
 | `C_vt623E5C` | app | 0x623E5C | Source/ui/C_vt623E5C.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 5/5 |
 | `C_vt6280B4` | app | 0x6280B4 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp | 24/24 |
-| `C_vt628448` | app | 0x628448 | Source/app/rge_action.cpp | Source/sim/C_vt628448.cpp, Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
+| `C_vt628448` | app | 0x628448 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tu_540750.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
 | `C_vt628528` | app | 0x628528 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_discovery.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
 | `C_vt628608` | app | 0x628608 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_deselect_when_tasked.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
 | `C_vt6287CC` | app | 0x6287CC | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_heal.cpp, Source/sim/tu_5C5330.cpp | 24/24 |

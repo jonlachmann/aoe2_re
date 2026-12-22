@@ -1,3 +1,8 @@
+// tu_540750.cpp: TU204 of the original link order (0x540750-0x540C10), low confidence; name: placeholder.
+// Classes: vt:0x628448; TRIBE action code 0x85 (133)
+// Assembled by Scripts/tu_move.py from Source/sim/C_cluster_403DC0.cpp, Source/sim/C_vt628448.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt628448.cpp
 #include "C_vt628448.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 
@@ -5,14 +10,6 @@
 #include "app/C_vt61CAB4.hpp"
 // 0x540750 — three-argument constructor wrapper with type word 0x85.
 extern char g_vt_628448;
-MATCH_FUNC(0x540750)
-C_vt628448* C_vt628448::Init_540750(int a1, int a2)
-{
-    Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_628448;
-    this->actionType_04 = 0x85;
-    return this;
-}
 
 // 0x540790 — ctor (unit, target): base action 0x409600(unit, 1), vptr
 // 0x628448, code 0x85; with a target, aim at it and clear the goal point.
@@ -32,6 +29,54 @@ class C_vt628448_540790 : public T540790Action {
 public:
     C_vt628448_540790(int unit, int target);
 };
+#endif
+
+// 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
+// object action (ctor 0x407460, range 2 / 0) on the +0x34 list (state 0xD
+// when it cannot be built); 6 hands the target to the unit (slot +0x338),
+// stops (state 1) and faces it (slot +0xAC).
+#ifndef MATCHED_NATIVE
+#include "app/C_vt61CE24.hpp"   // folded: T540820Obj
+class T540820Move {
+public:
+    T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+#endif
+
+// 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
+// 4 / 100 wait out a negative +0x2C delay, else follow the queued move's
+// status (done -> 100 / 6, blocked -> retry in 0.5 s, failed -> 0xD).
+// Matched with `break` everywhere (one shared exit) and the inner cases in
+// body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
+// copies as in the original.
+#ifndef MATCHED_NATIVE
+#include "types/engine-late/C_cluster_5EA420.h"
+class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
+#include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
+#endif
+
+// ---- from Source/sim/C_cluster_403DC0.cpp
+#include "C_cluster_403DC0.hpp"
+
+
+MATCH_FUNC(0x540750)
+C_vt628448* C_vt628448::Init_540750(int a1, int a2)
+{
+    Init_4095A0(a1, a2, 1);
+    *(void**)this = &g_vt_628448;
+    this->actionType_04 = 0x85;
+    return this;
+}
+
+MATCH_FUNC(0x540780)
+void C_cluster_403DC0::M_540780()
+{
+    ((T409630*)this)->Init_409630();
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540790)
 C_vt628448_540790::C_vt628448_540790(int unit, int target)
     : T540790Action(unit, 1)
@@ -56,18 +101,7 @@ void C_vt628448::Activate_540800(unsigned char unused)
         SetState_4015F0(0xd);
 }
 
-// 0x540820 — vtable +0x5C: store the state; 4 / 100 queue a 0x44 move-to-
-// object action (ctor 0x407460, range 2 / 0) on the +0x34 list (state 0xD
-// when it cannot be built); 6 hands the target to the unit (slot +0x338),
-// stops (state 1) and faces it (slot +0xAC).
 #ifndef MATCHED_NATIVE
-#include "app/C_vt61CE24.hpp"   // folded: T540820Obj
-class T540820Move {
-public:
-    T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
-    void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
-};
 MATCH_FUNC(0x540820)
 void C_vt628448::SetState_540820(unsigned char s)
 {
@@ -103,16 +137,7 @@ void C_vt628448::SetState_540820(unsigned char s)
 }
 #endif
 
-// 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
-// 4 / 100 wait out a negative +0x2C delay, else follow the queued move's
-// status (done -> 100 / 6, blocked -> retry in 0.5 s, failed -> 0xD).
-// Matched with `break` everywhere (one shared exit) and the inner cases in
-// body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
-// copies as in the original.
 #ifndef MATCHED_NATIVE
-#include "types/engine-late/C_cluster_5EA420.h"
-class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
-#include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
 {
