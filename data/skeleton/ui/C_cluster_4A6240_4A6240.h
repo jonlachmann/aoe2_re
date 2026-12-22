@@ -6,6 +6,6 @@
 
 class C_cluster_4A6240 {
 public:
-    void method_000();  // sub_4A6240 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    void method_000();  // sub_4A6240 [matched] — Source/ui/panel_ez.cpp
     void method_001();  // sub_4E2C00 [matched] — Source/ui/C_scr_game.cpp
 };

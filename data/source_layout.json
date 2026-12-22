@@ -7085,6 +7085,12 @@
    "0x4A6730",
    "0x4A68A0",
    "0x4A68C0"
+  ],
+  "path": "Source/ui/panel_ez.cpp",
+  "path_name": "stem",
+  "path_left": [
+   "0x4A68A0",
+   "0x4A68C0"
   ]
  },
  "TU123": {

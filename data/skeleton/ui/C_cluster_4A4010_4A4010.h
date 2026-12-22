@@ -6,6 +6,6 @@
 
 class C_cluster_4A4010 {
 public:
-    void method_000();  // sub_4A4010 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    void method_000();  // sub_4A4010 [matched] — Source/ui/panel_ez.cpp
     void method_001();  // sub_513970 [matched] — Source/ui/C_scr_sed.cpp
 };

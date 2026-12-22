@@ -1022,8 +1022,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 4,
@@ -1032,7 +1032,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -1053,8 +1053,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_address_list.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -1064,7 +1064,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_address_list.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -1084,8 +1084,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -1094,7 +1094,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_dialog_config.cpp"
@@ -1115,8 +1115,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1125,7 +1125,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1146,8 +1146,8 @@
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 1,
     "Source/gfx/tribe_dialog_help.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1157,7 +1157,7 @@
     "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/gfx/tribe_dialog_help.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1178,8 +1178,8 @@
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1189,7 +1189,7 @@
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1208,8 +1208,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -1218,7 +1218,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_dialog_menu.cpp"
@@ -1240,8 +1240,8 @@
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44C790.cpp": 3,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -1252,7 +1252,7 @@
     "Source/gfx/tu_44C790.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp"
@@ -1273,8 +1273,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_player_name.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1283,7 +1283,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_player_name.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1303,8 +1303,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_scenario_menu.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1313,7 +1313,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_scenario_menu.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1333,8 +1333,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_send_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1343,7 +1343,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_send_message.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1363,8 +1363,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_send_quick_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1373,7 +1373,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_send_quick_message.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1393,8 +1393,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tribetechhelpscreen.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 3,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 25,
     "Source/ui/tpanel.cpp": 31,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tscreenpanel.cpp": 2
@@ -1403,7 +1403,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribetechhelpscreen.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
    ],
@@ -1447,8 +1447,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_vote.cpp": 5,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -1457,7 +1457,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_vote.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -1966,15 +1966,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 11,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 33,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
    "staged_files": [],
@@ -2067,8 +2067,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 29,
     "Source/ui/tdialogpanel.cpp": 4,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -2076,7 +2076,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -2311,8 +2311,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2321,7 +2321,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/pnl_scbr.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -2425,8 +2425,8 @@
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 2,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2437,7 +2437,7 @@
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_dialog_object_list.cpp"
@@ -2725,8 +2725,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 3,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 25,
     "Source/ui/scr_ach.cpp": 12,
     "Source/ui/tpanel.cpp": 29,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2735,7 +2735,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/scr_ach.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -2755,8 +2755,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 4,
@@ -2765,7 +2765,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -2785,8 +2785,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -2796,7 +2796,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_campaign_editor.cpp",
@@ -2817,8 +2817,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_campaign_selection.cpp": 3,
@@ -2827,7 +2827,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_campaign_selection.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -2847,8 +2847,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_credits.cpp": 8,
@@ -2857,7 +2857,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_credits.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -2904,19 +2904,19 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 13,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_scr_game.cpp": 19,
-    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 23,
     "Source/ui/tribe_dialog_about.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_scr_game.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -2935,8 +2935,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -2946,7 +2946,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_campaign_game.cpp",
@@ -2967,8 +2967,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_dialog_game_mission.cpp": 2,
@@ -2978,7 +2978,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_dialog_game_mission.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -2999,8 +2999,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -3010,7 +3010,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_history.cpp",
@@ -3031,8 +3031,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -3042,7 +3042,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_load_saved_game.cpp",
@@ -3063,9 +3063,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_vt6251E4.cpp": 2,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 30,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_main_menu.cpp": 10,
@@ -3074,8 +3074,8 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt6251E4.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_main_menu.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3095,8 +3095,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -3106,7 +3106,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_main_error.cpp",
@@ -3127,8 +3127,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -3139,7 +3139,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_load_mp_saved_game.cpp",
@@ -3162,8 +3162,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 25,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_load_mp_saved_game.cpp": 1,
@@ -3175,7 +3175,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_load_mp_saved_game.cpp",
     "Source/ui/tribe_screen_mp_setup.cpp",
@@ -3198,8 +3198,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 25,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_mp_setup.cpp": 11,
@@ -3209,7 +3209,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_mp_setup.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3229,8 +3229,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
@@ -3240,7 +3240,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_mp_wait.cpp",
@@ -3261,8 +3261,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_mp_save_game.cpp": 3,
@@ -3271,7 +3271,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_mp_save_game.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3291,9 +3291,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_lst.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 3,
+    "Source/ui/panel_ez.cpp": 25,
     "Source/ui/scr_multim.cpp": 8,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3303,7 +3303,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/scr_multim.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_main_menu.cpp"
@@ -3324,8 +3324,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 28,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_options.cpp": 14,
@@ -3335,7 +3335,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_options.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3355,8 +3355,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_save_game.cpp": 3,
@@ -3365,7 +3365,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_save_game.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3385,10 +3385,10 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/C_scr_sed.cpp": 9,
-    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 31,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tscreenpanel.cpp": 1
@@ -3398,7 +3398,7 @@
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_scr_game.cpp",
     "Source/ui/C_scr_sed.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
    ],
@@ -3417,8 +3417,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_edit_scenario.cpp": 2,
@@ -3427,7 +3427,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_edit_scenario.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3447,8 +3447,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tribe_screen_select_scenario.cpp": 5,
@@ -3457,7 +3457,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_select_scenario.cpp",
     "Source/ui/tscreenpanel.cpp"
@@ -3478,8 +3478,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 26,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tscreenpanel.cpp": 3,
@@ -3489,7 +3489,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp",
     "Source/ui/tu_51CFE0.cpp"
@@ -3510,8 +3510,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 27,
     "Source/ui/scr_vc.cpp": 4,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3522,7 +3522,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/scr_vc.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -4928,8 +4928,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tribe_dialog_objective.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2
@@ -4938,7 +4938,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/sim/tribe_dialog_objective.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -8692,11 +8692,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_vt621F6C.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1,
     "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/panel_ez.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8792,9 +8792,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt621F6C.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/panel_ez.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8809,10 +8809,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8829,10 +8829,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8849,10 +8849,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8869,10 +8869,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8889,10 +8889,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8909,10 +8909,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_sed.cpp"
@@ -8929,9 +8929,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1,
     "Source/ui/tribe_screen_load_saved_game.cpp": 1
    },
    "other_files": [
@@ -8951,13 +8951,13 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_scr_sed.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_cluster_4A6040.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 2
+    "Source/ui/C_scr_sed.cpp": 2,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_cluster_4A6040.cpp"
+    "Source/ui/C_cluster_4A6040.cpp",
+    "Source/ui/panel_ez.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8971,10 +8971,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_game.cpp": 1
+    "Source/ui/C_scr_game.cpp": 1,
+    "Source/ui/panel_ez.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_game.cpp"

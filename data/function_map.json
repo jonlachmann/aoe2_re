@@ -45009,7 +45009,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A23C0",
@@ -45025,7 +45025,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A23E0",
@@ -45039,7 +45039,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2AC0",
@@ -45053,7 +45053,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2C00",
@@ -45067,7 +45067,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2C70",
@@ -45081,7 +45081,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2D50",
@@ -45097,7 +45097,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2F30",
@@ -45156,7 +45156,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2F40",
@@ -45183,7 +45183,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A2F90",
@@ -45245,7 +45245,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3370",
@@ -45295,7 +45295,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A33C0",
@@ -45309,7 +45309,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3410",
@@ -45368,7 +45368,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3430",
@@ -45382,7 +45382,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A35A0",
@@ -45396,7 +45396,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3710",
@@ -45410,7 +45410,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3760",
@@ -45424,7 +45424,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A38A0",
@@ -45438,7 +45438,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A38F0",
@@ -45452,7 +45452,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3900",
@@ -45466,7 +45466,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3910",
@@ -45480,7 +45480,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3920",
@@ -45494,7 +45494,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3960",
@@ -45508,7 +45508,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3980",
@@ -45522,7 +45522,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A39A0",
@@ -45536,7 +45536,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A39C0",
@@ -45550,7 +45550,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A39E0",
@@ -45564,7 +45564,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A39F0",
@@ -45578,7 +45578,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3A50",
@@ -45592,7 +45592,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3BB0",
@@ -45606,7 +45606,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_4A3BB0.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3CB0",
@@ -45620,7 +45620,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3CC0",
@@ -45634,7 +45634,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3CD0",
@@ -45648,7 +45648,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3CE0",
@@ -45662,7 +45662,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3CF0",
@@ -45676,7 +45676,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3D10",
@@ -45690,7 +45690,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3D20",
@@ -45704,7 +45704,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3D30",
@@ -45718,7 +45718,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3D40",
@@ -45777,7 +45777,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A3DE0",
@@ -45836,7 +45836,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4010",
@@ -45895,7 +45895,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4270",
@@ -45954,7 +45954,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A44D0",
@@ -46013,7 +46013,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4570",
@@ -46072,7 +46072,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4600",
@@ -46131,7 +46131,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4830",
@@ -46190,7 +46190,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4890",
@@ -46249,7 +46249,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4AC0",
@@ -46308,7 +46308,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4B20",
@@ -46367,7 +46367,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4CE0",
@@ -46426,7 +46426,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A4ED0",
@@ -46485,7 +46485,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5230",
@@ -46544,7 +46544,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5480",
@@ -46603,7 +46603,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A55F0",
@@ -46662,7 +46662,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5640",
@@ -46721,7 +46721,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A57B0",
@@ -46780,7 +46780,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5920",
@@ -46839,7 +46839,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5A60",
@@ -46898,7 +46898,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5BB0",
@@ -46957,7 +46957,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5C10",
@@ -46973,7 +46973,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5CE0",
@@ -46987,7 +46987,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5D40",
@@ -47001,7 +47001,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5E50",
@@ -47015,7 +47015,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5EA0",
@@ -47029,7 +47029,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A5F70",
@@ -47043,7 +47043,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6040",
@@ -47057,7 +47057,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6090",
@@ -47071,7 +47071,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6160",
@@ -47085,7 +47085,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A61E0",
@@ -47099,7 +47099,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6240",
@@ -47113,7 +47113,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6290",
@@ -47127,7 +47127,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6360",
@@ -47146,7 +47146,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A64F0",
@@ -47160,7 +47160,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6500",
@@ -47174,7 +47174,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6510",
@@ -47188,7 +47188,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6520",
@@ -47202,7 +47202,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6570",
@@ -47257,7 +47257,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A66A0",
@@ -47271,7 +47271,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A66F0",
@@ -47285,7 +47285,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A6730",
@@ -47344,7 +47344,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt621F6C.cpp"
+  "file": "Source/ui/panel_ez.cpp"
  },
  {
   "address": "0x4A68A0",

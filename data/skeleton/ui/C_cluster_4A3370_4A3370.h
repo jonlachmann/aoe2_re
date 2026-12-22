@@ -6,6 +6,6 @@
 
 class C_cluster_4A3370 {
 public:
-    void method_000();  // sub_4A3370 [matched] — Source/ui/C_vt621F6C.cpp
-    void method_001();  // sub_4A6290 [matched] — Source/ui/C_vt621F6C.cpp
+    void method_000();  // sub_4A3370 [matched] — Source/ui/panel_ez.cpp
+    void method_001();  // sub_4A6290 [matched] — Source/ui/panel_ez.cpp
 };
