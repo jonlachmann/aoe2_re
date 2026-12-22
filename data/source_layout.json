@@ -14243,7 +14243,9 @@
    "0x58A970",
    "0x58A9A0",
    "0x58A9D0"
-  ]
+  ],
+  "path": "Source/sim/tu_58A780.cpp",
+  "path_name": "placeholder"
  },
  "TU255": {
   "kind": "game",

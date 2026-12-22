@@ -2,7 +2,6 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62B5A0.hpp"   // TRIBE_Player fields past the RGE_Player's 0x102C
 
-
 // ---- 0x58A780-0x58A9D0: the taunt/chat sound helper (S58A780, at the game
 // object +0x?) and the 0x58AA50 constructor (formerly in sim/free_sim.cpp).
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -13,38 +12,9 @@
 #pragma intrinsic(strcpy)
 #include "sim/S58A780.hpp"   // S58A780 / S58SetBulk
 
-MATCH_FUNC(0x58A780)
-S58A780* S58A780::Init_58A780(int a1)
-{
-    strcpy(name_113, g_game_6645c4->progInfo_24->dir_1776);
-    M_58A9D0(a1);
-    M_58A7F0(0);
-    return this;
-}
-#pragma function(strcpy)
-
 void sub_58A9A0();
 
-MATCH_FUNC(0x58A7E0)
-void sub_58A7E0()
-{
-    sub_58A9A0();
-}
-
-MATCH_FUNC(0x58A7F0)
-void S58SetBulk::SetInt_58A7F0(int v)
-{
-    *(int*)((char*)this + 0x194) = v;
-}
-
 #include "ui/C_cluster_4ED280.hpp"
-
-MATCH_FUNC(0x58A800)
-int T4ED280Bulk::M_58A800()
-{
-    return *(int*)((char*)this + 0x194);
-}
-
 
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
@@ -53,67 +23,9 @@ extern "C" int __cdecl sub_5FD067_atoi(const char* s);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" int __cdecl sub_5FEB15(const char* spec, void* fd);
 struct T58A8B0Find { unsigned int attrib, t_create, t_access, t_write, size; char name[260]; };
-#pragma intrinsic(strlen)
-MATCH_FUNC(0x58A810)
-int S58A780::Chat_58A810(char* text, char cmd)
-{
-    if (sub_6000C0(text, "!MUTE", strlen("!MUTE")) == 0 && cmd)
-        M_58A7F0(1);
-    if (sub_6000C0(text, "!NOMUTE", strlen("!NOMUTE")) == 0 && cmd)
-        M_58A7F0(0);
-    if (mute_194)
-        return 0;
-    int n = Num_58A970(text);
-    if (n)
-        Play_58A8B0(n);
-    return n;
-}
-#pragma function(strlen)
-
-// 0x58A8B0 — play taunt n: find "<name>NN*.mp3" and hand "<name><file>" to the
-// sound manager (g_game_6645c4+0x90: 0x521090 then 0x5215F0).
-MATCH_FUNC(0x58A8B0)
-int S58A780::Play_58A8B0(int n)
-{
-    char buf[0x80];
-    char spec[0x80];
-    T58A8B0Find fd;
-    if (mute_194 == 0 && name_113 && n) {
-        sub_5FCE14(spec, "%s%.2d*.mp3", name_113, n);
-        if (sub_5FEB15(spec, &fd) != -1) {
-            sub_5FCE14(buf, "%s%s", name_113, fd.name);
-            TSound_Driver* s = g_game_6645c4->soundManager_90;
-            if (s)
-                return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
-        }
-    }
-    return 0;
-}
-
-// 0x58A970 — taunt number of a chat line (optional leading '!'); 0 above 999.
-MATCH_FUNC(0x58A970)
-int S58A780::Num_58A970(char* text)
-{
-    if (*text == '!')
-        text++;
-    int n = sub_5FD067_atoi(text);
-    if (n == 0)
-        return n;
-    return n > 999 ? 0 : n;
-}
 
 // 0x58A9A0 — delete the four sound objects (dtor 0x520740).
 class T58A9A0Snd { public: ~T58A9A0Snd(); };
-MATCH_FUNC(0x58A9A0)
-void S58A780::Free_58A9A0()
-{
-    for (int i = 0; i < 4; i++) {
-        if (snd_00[i]) {
-            delete (T58A9A0Snd*)snd_00[i];
-            snd_00[i] = 0;
-        }
-    }
-}
 
 class S58AObj {
 public:
@@ -123,16 +35,6 @@ public:
 S58AObj::S58AObj(int a1, int a2, int a3)
 {
     ((C_cluster_520720*)this)->M_520720(a1, a2, a3);
-}
-MATCH_FUNC(0x58A9D0)
-int S58A780::M_58A9D0(int a1)
-{
-    for (int i = 0; i < 4; i++)
-    {
-        S58AObj* p = new S58AObj(a1, 0x659e78, -1);
-        *(int*)((char*)this + i * 4) = (int)p;
-    }
-    return 1;
 }
 
 // 0x58AA50 — two-argument constructor wrapper installing vtable 0x62AAE0.
