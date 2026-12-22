@@ -3293,3 +3293,29 @@ force over which variable each loop uses or the order of independent increments.
   0x565E30; accgreedy, accx5 (self and this modes) and slotcombo over the 18; xshape over the switch WIPs;
   jtcmp flagged only 0x560E10. pickwhatif on 0x5D1D70: no single or pair shift matches (the reload's position
   is scheduling, not the rr phase).
+- (agent H, stat_obj / pnl_txt / tu_4927C0 / rge_command / tribe_combat_object / tu_591BC0 and five more TUs)
+  **Read the original's call order against ours: hoisted call results are permuter debris (0x534940, 86 -> 64).**
+  `int r1 = rand(); int r2 = rand(); fa = r1 * ..; fb = r2 * ..;` where the original computes fa between the
+  two calls: each `rand()` written inside its own fa/fb expression. A call-sequence diff finds such spots fast:
+  scratchpad/H7/tools/callseq.py FILE ADDR (after `match.py FILE --asm`) aligns the original's call targets
+  (direct, vtable slot, IAT) with the /FAs listing's; a block of calls that moves (0x496480's Find/Add pair)
+  points at a layout or cross-jump difference, a missing/extra call at a merged copy.
+- **`if (k < d) A else B` and `if (k >= d) B else A` lay out differently (0x534940, 97 -> 86).** The swapped
+  form put the lower arm after the V170 block like the original; an older note said "else-first gives the
+  same layout" -- re-try arm order whenever the original's arm sits out of line.
+- **A dead `cmp` in the original = an if/else whose arms are identical (0x593D50, 40 -> 34 -> 31).** The
+  original's `movsx ecx,[eax+2]; cmp word [eax+4],1; push 3; push ecx; push 3` came from
+  `if (w4 == 1) Set(3, a, 3); else Set(3, a, 3);` with `int a = w2` read first (the arms cross-jump into one
+  call, the compare stays); `short v = 3; if (w4 == 1) v = 3;` folds the compare away. The sibling arm with
+  different constants also wanted `int a = w2;` before the if/else (movsx hoisted above the jcc).
+- **A goto into the arm that holds the original's surviving copy (0x496480, 359 -> 346).** The original's
+  `!Clear` arm jumps into the goalIdx block's `node = Add(goal)`; `if (!Clear) goto addGoal; ... if (goalIdx
+  < 0) { addGoal: node = Add(..); }` reproduces it where the two separate copies did not merge.
+- Literal scale constants again (0x534940: `* 3.0518509e-05f`, `* 0.5f` instead of the rdata globals fixed the
+  fmul operand order), and a loop counted on the variable the original reloads (`n--` instead of `k--`, k == n
+  there: 61 -> 58).
+- Found nothing (record so nobody repeats): a struct view of g_66e804/g_66e808 or int-punned / struct-copy
+  appends instead of 0x492F80's volatile (all 129: the global stays promoted in ebp); text/clip pointer locals in
+  0x4B7850 (all byte-identical); width spellings in 0x4BA810 (`width -= 10` gives the original's `sub` but
+  spills the pre-sub value: 141); a local dllimport SelectObject there (the original's `call esi`, but hdc and
+  the zero register swap: 134).
