@@ -3,6 +3,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "game/C_cluster_436E30.hpp"
+#include "globals.hpp"
 
 
 // 0x436E30 — init: adopt the owner pointer, clear capacity/count/storage and

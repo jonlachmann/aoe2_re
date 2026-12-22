@@ -297,7 +297,7 @@ extern char g_str_l_661200[];                                // 0x661200 string 
 extern char g_str_empty_662BE0[];                            // 0x662BE0 empty string
 extern void* g_662BE8;                                       // 0x662BE8 read as void*
 extern int g_664508;                                         // 0x664508 read as int
-extern void* g_lang_dll_664510;                              // 0x664510 LoadLibraryA(app language DLL name)
+extern int g_lang_dll_664510;                                // 0x664510 LoadLibraryA(app language DLL name)
 extern int g_664514;                                         // 0x664514 object made by the app init (T462B50)
 extern int g_664518;                                         // 0x664518 app +0x80 object (T5200F0)
 extern void* g_registry_66451C;                              // 0x66451C registry object: ReadString_4BE010("Default Age Of Empires Multiplayer Service")
@@ -339,3 +339,7 @@ extern float g_flt_0_1_61E0D4;                                // 0x61E0D4 .rdata
 extern float g_flt_0_5_61C588;                                // 0x61C588 .rdata float constant 0.5
 extern float g_flt_16_6201EC;                                 // 0x6201EC .rdata float constant 16.0
 extern float g_flt_1_4142_6222D0;                             // 0x6222D0 .rdata float constant 1.4142
+extern unsigned long (__stdcall *g_61c3c8)();                // 0x61C3C8 IAT slot: timeGetTime
+extern int g_664528;                                        // 0x664528 main window handle (HWND; 0x41D6A0 stores hwnd_28)
+extern unsigned int g_6221bc[32];                           // 0x6221BC bit-mask table indexed by category (1 << i)
+extern unsigned int* g_77227c[256];                                   // 0x77227C per-row visibility bit words (VisBits, engine-late/C_visgrid.hpp)

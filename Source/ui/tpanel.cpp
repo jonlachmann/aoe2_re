@@ -362,7 +362,6 @@ struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int*
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_64DB20[];           // "" (0x64DB20)
 extern char g_653680[];           // 0x653680
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
@@ -823,7 +822,6 @@ extern int g_73fe50;                  // percent
 #include "matched_mem.h"
 
 extern "C" int __stdcall Hook_4A2140(int a1, void* a2, int a3);   // unresolved callee at 0x4A2140
-extern int g_664510;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
@@ -2377,7 +2375,7 @@ MATCH_FUNC(0x4A2140)
 int __stdcall sub_4A2140(int a1, char* buf, int a3)
 {
     if (a1 != 0) {
-        int r = Hook_473AE0(g_664510, a1, buf, a3);
+        int r = Hook_473AE0(g_lang_dll_664510, a1, buf, a3);
         if (r != 0)
             return 1;
     }

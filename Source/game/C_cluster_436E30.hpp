@@ -24,7 +24,6 @@ struct S437030Ent {
 // Owner node offset used by the refresh call (real owner type pending).
 #include "ui/C_vt622368.hpp"   // folded: T436E30Owner
 
-extern unsigned int* g_77227c[];
 extern float g_61c598;
 class T436E30Vis {
 public:

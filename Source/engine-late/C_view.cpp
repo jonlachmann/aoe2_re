@@ -3052,7 +3052,7 @@ void RGE_View::Outline_5D8650(ViewOutline* s, TDrawArea* da)
 // row, 0x10 left, 8/4/2/1 diagonals); off-map neighbours count when `edge`.
 // Interior tiles take a straight-line fast path. Returns the shape index from
 // the byte table at +0x1B4.
-extern int* g_77227c[];
+#include "globals.hpp"
 MATCH_FUNC(0x5D8990)
 int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edge)
 {

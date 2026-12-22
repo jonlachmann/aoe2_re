@@ -94,17 +94,13 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 #include "ui/C_cluster_4BDE90.hpp"   // S4BDE90/S4BDF50/S4BE010/S4BE080 registry-key views
 
 extern int __cdecl sub_465270();
-extern char g_61c3c8[0x1000];    // timeGetTime
-extern int g_664510;
 extern int g_664514;
 extern int g_664518;
-extern int g_664528;
 extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
 extern int (__stdcall *g_61C2D8)(char* a1);
-extern unsigned char g_664544;
 extern int g_6645c8;
 
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):

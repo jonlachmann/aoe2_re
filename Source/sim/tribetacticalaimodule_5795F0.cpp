@@ -955,7 +955,6 @@ extern int g_75FC54;
 
 #endif
 
-extern unsigned char g_664544;
 
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,
 // fill the slot (sender, ticks, game time, stance changes, text), bump the

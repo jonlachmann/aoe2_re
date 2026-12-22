@@ -285,7 +285,6 @@ inline T5A2800Entry* FindEntry5A2800(T5A2800Entry* arr, int cnt, int id)
 
 #endif
 
-extern unsigned char g_664544;
 extern void* __cdecl new_5F8F60(int size);
 
 // 0x5A4840 — diplomacy message from player: when seq matches the slot,

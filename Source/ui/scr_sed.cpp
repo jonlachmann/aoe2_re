@@ -544,7 +544,7 @@ public:
 #define SEDGAME ((TRIBE_Game*)g_game_6645c4)
 #define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
-extern unsigned char g_664544;
+#include "globals.hpp"
 extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rect, int erase);
@@ -1987,7 +1987,6 @@ extern T4DCB10Snd* g_chat_log_664524;
 #ifndef MATCHED_NATIVE
 #include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
 extern int g_6542c0;
-extern unsigned char g_664544;
 // local views kept: the save-screen ctors have no class header yet; the
 // overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
 class SGKeySave {                    // 0x4FFE70 multiplayer save screen
@@ -11248,7 +11247,6 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5 };   // keeps 0x51A2E0 at its best C1 symbol numbering (wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 // wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
 // W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
 // laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
@@ -11260,6 +11258,7 @@ enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymP
 // the three exits (12 combinations): no change.
 // wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
 // exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27, kSymPad51A2E0_28, kSymPad51A2E0_29, kSymPad51A2E0_30, kSymPad51A2E0_31, kSymPad51A2E0_32, kSymPad51A2E0_33, kSymPad51A2E0_34, kSymPad51A2E0_35, kSymPad51A2E0_36, kSymPad51A2E0_37, kSymPad51A2E0_38, kSymPad51A2E0_39, kSymPad51A2E0_40, kSymPad51A2E0_41, kSymPad51A2E0_42, kSymPad51A2E0_43, kSymPad51A2E0_44, kSymPad51A2E0_45 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 46 after globals.hpp entered the TU, runs 3, 11-12, 24, 27, 45-47, 56; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

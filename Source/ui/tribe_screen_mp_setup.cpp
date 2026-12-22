@@ -22,7 +22,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 #include "game/S422D50.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 extern S422D50* g_chat_log_664524;
-extern int g_664528;
 extern unsigned char g_64d4ac;
 
 // 0x4F4920 — the "MP Setup Screen" constructor (vtable 0x6258F8). Written as

@@ -63,7 +63,7 @@ public:
 #include "engine-late/V5D_Hit.hpp"
 
 extern V5D_Timer* g_mouse_pointer_66db7c;
-extern int* g_77227c[];
+#include "globals.hpp"
 extern int g_77220c;
 extern int g_772210;
 extern V5D_List* g_7407b0;

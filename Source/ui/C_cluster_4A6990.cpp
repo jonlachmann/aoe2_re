@@ -8,7 +8,7 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 extern void __cdecl sub_4A6990();
-extern int g_6221bc[32];       // 0x6221BC bit-mask table indexed by category
+#include "globals.hpp"
 
 // 0x4A6930 — constructor of the C_cluster_4A6990 path object below (same +0x14/+0x24
 // = -1, +0x2C = 10 defaults as the 0x4A6990 reset), stamping a running id.

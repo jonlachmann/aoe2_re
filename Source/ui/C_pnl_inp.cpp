@@ -1030,7 +1030,7 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);                 // SetTextCo
 extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);  // TextOutA
 extern int g_73F360;
 extern int g_73F35C;
-extern char g_64DB20;                                               // " "
+#include "globals.hpp"
 extern int __cdecl sub_5FF6C5(char* s);                             // _mbslen
 char* Skip_5FF5E6(char* p);                                         // _mbsinc
 extern char* __cdecl sub_5FF5FD(char* s, char* p);                  // _mbsdec
@@ -1224,9 +1224,9 @@ copy:
         memset(buf, 0, sizeof(buf));
         sub_5FF645(buf, s, k);
         if (hasCR)
-            sub_5FF710(buf, &g_64DB20);
+            sub_5FF710(buf, g_str_x_64DB20);
         if (nl)
-            sub_5FF710(buf, &g_64DB20);
+            sub_5FF710(buf, g_str_x_64DB20);
         if (hasCR)
         {
             char* q = buf;

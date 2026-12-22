@@ -458,7 +458,6 @@ extern "C" int g_cvt_slot18_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot24_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
-extern void* g_664510;                 // global slot at 0x664510
 extern char g_66451c[0x1000];          // 0x66451C receives the 0x41DC10 result
 extern int g_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
@@ -494,7 +493,7 @@ static char* vt62_slot24(void* obj, int a1, char* buf, int len)
 {
     ++g_cvt_slot24_hits;
     (void)obj;
-    if (!Hook_473AE0((int)(size_t)g_664510, a1, buf, len))
+    if (!Hook_473AE0(g_lang_dll_664510, a1, buf, len))
         buf[0] = 0;
     buf[len - 1] = 0;
     return buf;
@@ -551,7 +550,7 @@ class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); }
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* field_15f0; T15F0* Get15F0() { return field_15f0; } };
 
-extern int g_664514, g_664518, g_comm_handler_664520, g_chat_log_664524, g_664528, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_comm_handler_664520, g_chat_log_664524, g_66452c, g_saved_game_list_66450c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];
@@ -561,7 +560,6 @@ extern int (__stdcall *g_61c308)(int a1, int a2);                         // Loa
 extern unsigned long (__stdcall *g_61c1b4)(unsigned long n, char* buf);  // GetCurrentDirectoryA
 extern int (__stdcall *g_61c398)(int ex, char* cls, char* name, int style, int x, int y,
                                   int w, int h, int parent, int menu, int inst, void* param); // CreateWindowExA
-extern unsigned int (__stdcall *g_61c3c8)();                              // timeGetTime
 extern "C" void __cdecl sub_4BE0F0(char* a1, char* a2, char* a3, int a4);    // registry write
 extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info); // MSVFW32 thunk
 extern char* __cdecl sub_5FCC80(char* a1, char* a2);                      // strstr
@@ -811,7 +809,6 @@ class T5B7B60Scr { public: void SetStatusText_4DF960(int a, char* text, unsigned
 // it (0x5B88C0). a1 != 0 continues into 0x5B9430; else the multimedia screen
 // 3 with the world's +0x6C name. Returns 0 on failure.
 #ifndef MATCHED_NATIVE
-extern unsigned char g_664544;
 extern unsigned char g_75ff34;
 extern int g_75ff38;
 #endif // !MATCHED_NATIVE

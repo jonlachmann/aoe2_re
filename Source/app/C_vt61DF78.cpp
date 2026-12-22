@@ -88,18 +88,14 @@ int __cdecl sub_41F8B0();        // matched display helper
 
 extern int __cdecl sub_465270();
 extern int __cdecl sub_5FCA3B(unsigned int a1);
-extern char g_61c3c8[0x1000];    // timeGetTime
-extern int g_664510;
 extern int g_664514;
 extern int g_664518;
-extern int g_664528;
 extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 extern int (__stdcall *g_61C2D8)(char* a1);
-extern unsigned char g_664544;
 extern int g_6645c8;
 extern char* __cdecl sub_5FD7C3(char* a1, char* a2);
 extern char* __cdecl sub_5FD7A5(char* a1, int a2);
@@ -111,7 +107,6 @@ extern char* __cdecl sub_5FD66E(char* a1, char* a2, int a3);
 
 extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void* hwnd, char* text);
 extern unsigned char g_6642f0;
-extern int g_664510;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x41C330 — base game destructor body: save the options to the registry,
@@ -345,9 +340,9 @@ void V41C330::Dtor_41C330()
         if (h)
             SendMessageA(h, 0x10, 0, 0);
     }
-    if (g_664510 && g_664510 != v->cfg_24->hInstance_410) {
-        FreeLibrary((void*)g_664510);
-        g_664510 = 0;
+    if (g_lang_dll_664510 && g_lang_dll_664510 != v->cfg_24->hInstance_410) {
+        FreeLibrary((void*)g_lang_dll_664510);
+        g_lang_dll_664510 = 0;
     }
     if (v->obj_1c8) {
         v->obj_1c8->Del(1);
@@ -373,7 +368,7 @@ void V41C330::Dtor_41C330()
 MATCH_FUNC(0x41C920)
 char* RGE_Base_Game::GetString_41C920(int id, char* buf, int len)
 {
-    if (!Hook_473AE0(g_664510, id, buf, len))
+    if (!Hook_473AE0(g_lang_dll_664510, id, buf, len))
         buf[0] = 0;
     buf[len - 1] = 0;
     return buf;
@@ -3877,7 +3872,7 @@ int RGE_Base_Game::Setup_41BC80()
         APPV->field_60 = 2;
         return 0;
     }
-    g_lang_dll_664510 = LoadLibraryA(APPV->dll_315);
+    g_lang_dll_664510 = (int)LoadLibraryA(APPV->dll_315);
     if (g_lang_dll_664510 == 0)
     {
         APPV->field_60 = 1;
@@ -3969,7 +3964,7 @@ int RGE_Base_Game::Setup_41BC80()
     ++g_cvt_41bc80_hits;
 #endif
     // timeGetTime -> 0x5FCA3B seed
-    sub_5FCA3B((*(unsigned int (__stdcall**)(void))g_61c3c8)());
+    sub_5FCA3B(g_61c3c8());
 
     // resolution selection from the registry "+0x???" key
     int res = RegGet(1, (int)(size_t)g_str_screen_size_64D67C);
@@ -4038,7 +4033,7 @@ int RGE_Base_Game::Setup_41BC80()
     }
 
     // LoadLibraryA(config path) — headless boot can skip the DLL load gate.
-    g_664510 = 1;
+    g_lang_dll_664510 = 1;
 
     // GlobalMemoryStatus gates 28MB/62MB; headless memory report is large.
     {
@@ -4221,10 +4216,10 @@ extern int g_664550;                  // last accepted tick stamp (0xFA gate)
 MATCH_FUNC(0x420450)
 int RGE_Base_Game::Idle_420450()
 {
-    int (__cdecl *tick)();
+    unsigned long (__stdcall *tick)();
     if (this->field_2C == 0 || hwnd_28 == 0)
         return 0;
-    tick = ((int (__cdecl**)())g_61c3c8)[0];
+    tick = g_61c3c8;
     if (appActive_30 != 0)
     {
         if (this->gameMode_1D8 != 1)

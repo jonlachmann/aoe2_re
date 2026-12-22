@@ -116,7 +116,6 @@ extern int __cdecl sub_437410();
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
 extern int __cdecl sub_5FCFDC(char* s);
-extern unsigned long (__stdcall *g_61c3c8)();
 extern void (__stdcall *g_61c404)(void* cs);
 struct R16 { int a, b, c, d; void Set(int x, int y, int w, int h) { a = x; b = y; c = w; d = h; } };
 class C43E740 { public: char pad[0x10fc]; C43E740(); };

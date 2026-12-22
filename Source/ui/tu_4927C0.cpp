@@ -337,7 +337,6 @@ extern void __stdcall sub_4A6E60(int a1);
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
 // instance is built by 0x494560. Ctor named by class suffix for match.py.
-extern unsigned int g_6221bc;
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
 extern float g_61d998;

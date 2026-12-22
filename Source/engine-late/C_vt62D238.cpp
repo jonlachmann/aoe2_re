@@ -1365,7 +1365,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
 #ifndef MATCHED_NATIVE
 extern int g_772680[13];
 extern float g_6611fc;
-extern void* g_664528;
+#include "globals.hpp"
 extern int __cdecl open_4BE760(char* name, int flags);
 extern int __cdecl close_4BE860(int fd);
 extern int __cdecl read_5FDADE(int fd, void* buf, unsigned n);
@@ -1432,7 +1432,7 @@ unsigned char RGE_Game_World::Load_5E4E80(char* name, int mode)
         int r = c->StartPlayback_424240(path);
         if (r != 1) {
             if (r == 5) {
-                PostMessageA(g_664528, 0x400, 0x17ca, 0);
+                PostMessageA((void*)g_664528, 0x400, 0x17ca, 0);
                 game_0c->comm_1610->ClosePlayback_4242F0();
                 return 0;
             }

@@ -78,7 +78,6 @@ extern unsigned char g_65DD19;
 #endif
 
 #ifndef MATCHED_NATIVE
-extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
 #endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour

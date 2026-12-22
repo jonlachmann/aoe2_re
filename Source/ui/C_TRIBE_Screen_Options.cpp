@@ -227,7 +227,6 @@ extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_64DB20[];           // "" (0x64DB20)
 extern char g_653680[];           // 0x653680
 
 extern int __cdecl sub_5FF460(char* a1, char* a2);

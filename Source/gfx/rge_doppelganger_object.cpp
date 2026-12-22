@@ -6,11 +6,11 @@
 // RGE_Doppelganger_Object — 190-slot unit class (kind byte +0x4E = 0x19) derived from the
 // sim base RGE_Animated_Object (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
-// cell in the visibility bitmask map g_77227C[y][x].
+// cell in the visibility bitmask map g_77227c[y][x].
 #include "Function.hpp"
 #include "C_vt6205D0.hpp"
 
-extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
+#include "globals.hpp"
 
 struct T6205D0LosOffsets {        // map +0x8EDC[radius - 1]
     int count_00;
@@ -493,7 +493,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
             color_c5 = tg->type_08->minimap_color_98;
         else
             color_c5 = tg->owner_0c->civ_158->color_1c;
-        vis_b8 = &g_77227C[(int)y][(int)x];
+        vis_b8 = &g_77227c[(int)y][(int)x];
         seen_bc = 0;
         mask_c0 = 0;
         if (type_b0->type_04 >= 0x32)
@@ -517,7 +517,7 @@ int RGE_Doppelganger_Object::Init_45D4B0(int a1, int a2, float x, float y, int a
 {
     Init_41A210(a1, a2, x, y, a5);
     kind_4e = 0x19;
-    vis_b8 = &g_77227C[(int)y][(int)x];
+    vis_b8 = &g_77227c[(int)y][(int)x];
     seen_bc = 0;
     mask_c0 = 0;
     return 1;
@@ -529,7 +529,7 @@ int RGE_Doppelganger_Object::Load_45D520(int a1, int a2)
 {
     Load_41A280(a1, a2);
     kind_4e = 0x19;
-    vis_b8 = &g_77227C[(int)y_3c][(int)x_38];
+    vis_b8 = &g_77227c[(int)y_3c][(int)x_38];
     seen_bc = 0;
     mask_c0 = 0;
     return 1;
@@ -596,7 +596,7 @@ char RGE_Doppelganger_Object::Update_45D630()
         int x = (int)x_38;
         int y = (int)y_3c;
         for (int i = 1; i <= ((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->count_00; i++)
-            vis |= g_77227C[((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dy + y]
+            vis |= g_77227c[((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dy + y]
                            [((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dx + x];
     }
     if (vis != seen_bc) {

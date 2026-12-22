@@ -249,7 +249,7 @@ public:
 // draw area in the +0x15C colour instead.
 // Matched with Scripts/permute (added 3 dead pad locals pad1..pad3 in the
 // direct-branch block to shift symbol-id keys; pads are dead, logic same).
-extern unsigned int* g_77227c[];  // per-row tile mask bits
+#include "globals.hpp"
 
 // ---- from Source/game/C_vt61E9CC.cpp
 #include "game/C_vt61E9CC.hpp"

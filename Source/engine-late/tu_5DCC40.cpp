@@ -13,7 +13,7 @@ extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 #include "engine-late/C_visgrid.hpp"
 extern int g_77267c;
 
-extern int* g_77227c[];
+#include "globals.hpp"
 struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
 class VisExplore {
 public:
@@ -78,7 +78,6 @@ float VisGrid::Ratio_5DDCF0()
 }
 
 // Visibility map (fog of war) helpers 0x5DDD40..0x5DE320.
-extern int* g_77227c[];           // 0x77227C per-row visibility bit words
 
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
 // visible / explored bit masks.
@@ -273,7 +272,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
         if (x1 >= w_14)
             x1 = w_14 - 1;
         unsigned char* p = rows_00[ty] + tx;
-        int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_77227c[ty][tx];
         VisTile* t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; p++, v++, tx++, t++) {
             unsigned char c = *p + 1;
@@ -336,7 +335,7 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
         if (x1 >= w_14)
             x1 = w_14 - 1;
         unsigned char* p = rows_00[ty] + tx;
-        int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_77227c[ty][tx];
         if (flag)
             t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
@@ -397,7 +396,7 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
     for (int ty = y0; ty <= y1; ty++) {
         int tx = x0;
         unsigned char* p = rows_00[ty] + tx;
-        int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_77227c[ty][tx];
         if (flag)
             t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
@@ -446,7 +445,7 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
         y1 = h_18 - 1;
     for (int ty = y0; ty <= y1; ty++) {
         unsigned char* p = rows_00[ty] + x0;
-        int* v = &g_77227c[ty][x0];
+        unsigned int* v = &g_77227c[ty][x0];
         if (flag)
             t = &map_0c->rows_8e8c[ty][x0];
         for (int tx = x0; tx <= x1; tx++) {
@@ -505,7 +504,7 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
     for (int ty = y0; ty <= y1; ty++) {
         int tx = x0;
         unsigned char* p = rows_00[ty] + tx;
-        int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_77227c[ty][tx];
         VisTile* t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
             if (*p == 0xff) {
@@ -535,7 +534,7 @@ VisBits* VisBits::Init_5DE630(int w, int h)
     h_4 = h;
     g_77267c = 0;
     if (h_4 > 0 && w_0 > 0) {
-        bits_8 = (int*)sub_5F8FF0(w_0 * h_4, 4);
+        bits_8 = (unsigned int*)sub_5F8FF0(w_0 * h_4, 4);
         Clear_5DE7B0();
         return this;
     }
@@ -560,7 +559,7 @@ void VisBits::Load_5DE690(int fd)
         if (ow != w_0 || oh != h_4) {
             if (bits_8)
                 sub_5F90B0(bits_8);
-            bits_8 = (int*)sub_5F8FF0(h_4 * w_0, 4);
+            bits_8 = (unsigned int*)sub_5F8FF0(h_4 * w_0, 4);
         }
         sub_4BE980(fd, bits_8, h_4 * w_0 * 4);
         return;

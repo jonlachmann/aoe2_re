@@ -141,7 +141,6 @@ typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 // name); everything else goes to the base handler 0x4F9AE0.
 #include "game/S422D50.hpp"
 extern S422D50* g_chat_log_664524;
-extern int g_664528;
 typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 
 #include "ui/C_cluster_49F630.hpp"

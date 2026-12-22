@@ -40,7 +40,7 @@ extern unsigned char g_65DD19;
 #endif
 
 #ifndef MATCHED_NATIVE
-extern int* g_77227C[];           // per-row visibility bitmasks [y][x]
+#include "globals.hpp"
 #endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour
@@ -585,7 +585,7 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
         return;
     DmTile** rows = map_100->rows_8e8c;
     DmTile* tile = &rows[y][x];
-    if (!map_100->all_visible_8ecd && !(player_fc->vis_mask_120 & g_77227C[y][x]))
+    if (!map_100->all_visible_8ecd && !(player_fc->vis_mask_120 & g_77227c[y][x]))
         return;
     short n = (x < y) ? x : y;
     short off;
@@ -743,7 +743,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         if (map_100->all_visible_8ecd && !map_100->explored_8ece) {
             vis = 0xf;
         } else {
-            int bits = g_77227C[py][px];
+            int bits = g_77227c[py][px];
             vis = 0;
             if (pl->vis_mask_120 & bits)
                 vis = 0x80;

@@ -133,14 +133,14 @@ int TLocalAddressList::Resolve_423930(char* out)
 
 // sub_4238D0 (VA 0x4238D0) - member: pointer to entry index (160-byte stride)
 // of the table based at +0x220; out of range/null returns global 0x64DB20.
-extern char g_64DB20;
+#include "globals.hpp"
 // The original recomputes the entry address for the return (inline getter
 // called twice); a single local folds the null test into the add's flags.
 MATCH_FUNC(0x4238D0)
 char* TLocalAddressList::HostName_4238D0(unsigned int a2)
 {
     if (Entry(a2) == 0 || a2 > count_218)
-        return &g_64DB20;
+        return g_str_x_64DB20;
     return Entry(a2);
 }
 
@@ -150,12 +150,12 @@ MATCH_FUNC(0x423900)
 char* TLocalAddressList::Address_423900(unsigned int a1)
 {
     if (a1 > (unsigned int)count_21c)
-        return &g_64DB20;
+        return g_str_x_64DB20;
     char* base = (char*)this->recs_220;
     char* p = base + (int)(a1 * 160 + 0x20);
     if (p != 0)
         return p;
-    return &g_64DB20;
+    return g_str_x_64DB20;
 }
 
 // 0x423A30 — reset: clear the +0x194 host name and both record counts.

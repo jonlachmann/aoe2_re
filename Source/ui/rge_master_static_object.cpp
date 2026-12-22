@@ -444,7 +444,6 @@ typedef int (__stdcall *TTimePeriod)(int p);
 typedef unsigned int (__stdcall *TTimeGet)(void);
 typedef int (__stdcall *TMessageBoxA)(int hwnd, char* text, char* cap, int type);
 extern TTimePeriod g_61c3d8;
-extern TTimeGet g_61c3c8;
 extern TMessageBoxA g_61c37c;
 
 extern int __cdecl sub_5FCA3B(unsigned int a1);

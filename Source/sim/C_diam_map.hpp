@@ -193,7 +193,7 @@ public:
     int team_9c;                  // +0x9C
     char pad_a0[0xfc - 0xa0];
     int diplomacy_fc[9];          // +0xFC per player id
-    int vis_mask_120;             // +0x120 bit tested against g_77227C[y][x]
+    int vis_mask_120;             // +0x120 bit tested against g_77227c[y][x]
     int explored_mask_124;        // +0x124
     char pad_128[0x158 - 0x128];
     DmColorInfo* color_158;       // +0x158

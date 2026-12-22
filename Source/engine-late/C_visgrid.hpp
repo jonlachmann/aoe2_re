@@ -46,7 +46,7 @@ class VisBits {
 public:
     int w_0;                      // +0x00
     int h_4;                      // +0x04
-    int* bits_8;                  // +0x08
+    unsigned int* bits_8;         // +0x08
     VisBits* Init_5DE630(int w, int h);
     void Load_5DE690(int fd);
     void Free_5DE730();

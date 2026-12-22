@@ -3160,11 +3160,10 @@ class C438120_42C2A0 { public: char pad[0x1168]; C438120_42C2A0(TCommunications_
 class C439CB0_42C2A0 { public: char pad[0x7f4]; C439CB0_42C2A0(TCommunications_Handler* owner); };  // 0x439CB0
 typedef void (__cdecl *Log2Fn_42C2A0)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42C2A0)(int h, const char* s, int a);
-extern char g_64DB20;
 #define INIT_PLAYERS_42C2A0() \
     ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "Initialize Player List"); \
     for (i = 1; i <= count_12d8; i++) \
-        InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20); \
+        InitPlayer_42DEC0(i, 0, (int)g_str_x_64DB20, (int)g_str_x_64DB20); \
     sharedDirty_1e30 = 0; \
     sharedSentTime_1e34 = 0; \
     for (i = 1; i < 9; i++) \
@@ -4036,14 +4035,13 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
 // 0x42DE50 — initialize the player list: reset every slot (0x42DEC0 with
 // blank names), clear the options-pending flags and set the eight +0x46C0
 // entries to 5.
-extern char g_64DB20;
 typedef void (__cdecl *Log2Fn_42DE50)(int h, const char* s);
 MATCH_FUNC(0x42DE50)
 void TCommunications_Handler::InitPlayerList_42DE50()
 {
     ((Log2Fn_42DE50)sub_4378C0)(g_669558, "Initialize Player List");
     for (int i = 1; i <= count_12d8; i++)
-        InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20);
+        InitPlayer_42DEC0(i, 0, (int)g_str_x_64DB20, (int)g_str_x_64DB20);
     int* p = (&this->array_46bc[1]);
     sharedDirty_1e30 = 0;
     this->sharedSentTime_1e34 = 0;

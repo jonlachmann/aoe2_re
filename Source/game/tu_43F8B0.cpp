@@ -127,7 +127,6 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
-extern unsigned long (__stdcall *g_61c3c8)();
 extern void (__stdcall *g_61c404)(void* cs);
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
 extern TDebugLog* g_669558o;

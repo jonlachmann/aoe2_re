@@ -633,7 +633,6 @@ extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_64DB20[];           // "" (0x64DB20)
 extern char g_653680[];           // 0x653680
 
 // 0x1A8-byte text panel (ctor 0x4B9F70).
@@ -2014,7 +2013,7 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
         (*out)->M_4B0EA0(font);
         (*out)->SetMultiState_4AF490(2);
         T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
-        (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
+        (*out)->Setup_4AF3A0((int)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
         (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
         (*out)->SetInt_5AED50(3);
         if (btn_shape_45C)
@@ -2073,7 +2072,7 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
         {
             (*out)->SetInt_5AED50(3);
             T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
-            (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
+            (*out)->Setup_4AF3A0((int)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
             (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
         }
         if (draw_fill_320)
@@ -2428,7 +2427,7 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
     *list = (char*)sub_5F8FF0(0x14, 1);
     if (*list == 0)
         return 0;
-    strcpy(*list, g_64DB20);
+    strcpy(*list, g_str_x_64DB20);
     if (error_dc == 0)
     {
         *out = new T4A4ED0Drop;
@@ -2504,7 +2503,7 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
     *list = (char*)sub_5F8FF0(0x14, 1);
     if (*list == 0)
         return 0;
-    strcpy(*list, g_64DB20);
+    strcpy(*list, g_str_x_64DB20);
     if (error_dc == 0)
     {
         *out = new T4A5230Lst;

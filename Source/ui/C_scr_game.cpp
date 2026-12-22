@@ -2341,7 +2341,7 @@ void TRIBE_Screen_Game::ClearMessage_4DCBD0(int idx)
 #ifndef MATCHED_NATIVE
 #include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
 extern int g_6542c0;
-extern unsigned char g_664544;
+#include "globals.hpp"
 // local views kept: the save-screen ctors have no class header yet; the
 // overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
 class SGKeySave {                    // 0x4FFE70 multiplayer save screen

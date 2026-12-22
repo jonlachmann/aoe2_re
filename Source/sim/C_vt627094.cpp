@@ -27,7 +27,7 @@ extern int g_7407a0;
 extern char g_772214;
 extern char g_772215;
 extern int g_772218;
-extern char g_664544;
+#include "globals.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -1954,7 +1954,6 @@ public:
 };
 struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
-extern unsigned int* g_77227c[];
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
 // `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
 MATCH_FUNC(0x52AA10)

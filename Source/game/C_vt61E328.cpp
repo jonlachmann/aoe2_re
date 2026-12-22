@@ -66,7 +66,7 @@ public:
 class T435AD0Snd { public: void Flash_5D3AA0(int a, int b, int c, int d); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern OccGrid* g_occ_grid_772278;
-extern unsigned int* g_77227c[];
+#include "globals.hpp"
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
 #include "game/C_vt61E328.hpp"   // folded: S436C70Res

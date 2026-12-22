@@ -82,7 +82,6 @@ struct T49FHelp {
     int f3c;                      // +0x3C
     void SetCurrChild_4A1DD0(T49FPanel* p);
 };
-extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the

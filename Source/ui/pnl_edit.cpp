@@ -328,7 +328,6 @@ extern void (__stdcall *cv_61c06c)(int a1, int a2);                 // SelectCli
 extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);  // TextOutA
 extern int g_73F360;
 extern int g_73F35C;
-extern char g_64DB20;                                               // " "
 
 #define I32(o) (*(int*)((char*)this + o))
 

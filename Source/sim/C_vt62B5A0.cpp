@@ -3585,7 +3585,7 @@ int TRIBE_Player::M_5A19A0()
 // game notifications; then forward to the view slot +0x18C, with the RNG
 // state preserved around it.
 class T5A19C0Act { public: int Target_412C00(); };
-extern unsigned char g_664544;
+#include "globals.hpp"
 extern void* __cdecl new_5F8F60(int size);
 MATCH_FUNC(0x5A19C0)
 void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a6)

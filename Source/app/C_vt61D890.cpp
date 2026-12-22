@@ -70,7 +70,6 @@ extern int g_77224C[5];
 extern unsigned int g_61D804;
 struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
 extern S413Rec* g_772260[5];
-extern int* g_77227c[5];
 extern int g_77225C;
 extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid

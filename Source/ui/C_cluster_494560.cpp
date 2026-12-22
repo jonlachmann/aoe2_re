@@ -11,7 +11,7 @@ extern void __stdcall sub_4A6E60(int a1);
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
 // instance is built by 0x494560. Ctor named by class suffix for match.py.
-extern unsigned int g_6221bc;
+#include "globals.hpp"
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
 extern float g_61d998;
@@ -28,7 +28,7 @@ TPtList_4A6E60::TPtList_4A6E60(int a1)
       grow_24(4), field_28(0), indexCount_2c(0), index_30(0)
 {
     flags_20.v = 0;
-    flags_20.Clr(g_6221bc);
+    flags_20.Clr(g_6221bc[0]);
     flags_20.Set(g_6221c0);
     flags_20.Set(g_6221c4);
     next_00 = this;
@@ -131,7 +131,7 @@ void TPtList_4A6E60::ComputeLength_4A70C0()
 MATCH_FUNC(0x4A7140)
 int TPtList_4A6E60::M_4A7140(int a1, int a2)
 {
-    if ((flags_20.v & g_6221bc) <= 0)
+    if ((flags_20.v & g_6221bc[0]) <= 0)
         return -1;
     if ((g_6221c0 & flags_20.v) > 0) {
         if ((g_6221c4 & flags_20.v) > 0) {

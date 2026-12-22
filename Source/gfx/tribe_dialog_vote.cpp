@@ -551,7 +551,6 @@ extern int g_74067C;
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_64DB20[];           // "" (0x64DB20)
 extern char g_653680[];           // 0x653680
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
