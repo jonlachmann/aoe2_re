@@ -5,7 +5,6 @@
 #include "C_vt61C524.hpp"
 #include "C_vt61CAB4.hpp"
 
-
 // 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
 extern void sub_409630();
 
@@ -13,8 +12,6 @@ extern void sub_409630();
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
-
-
 
 class Td409630 {
 public:
@@ -827,21 +824,6 @@ tail:
     return 0;
 }
 #endif
-MATCH_FUNC(0x406330)
-void RGE_Action_Make::M_406330(char a1)
-{
-    this->state_0c = a1;
-    if (a1 == 6)
-    {
-        // Both branches store field_2c directly; field_40 then copies it
-        // (VC6 forwards the store through edx).
-        if (this->task_30->resIn_14 == 0x10)
-            this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x90);
-        else
-            this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x160);
-        this->timer_40 = this->timer_2C;
-    }
-}
 MATCH_FUNC(0x4095E0)
 RGE_Action* RGE_Action::D_4095E0(int flags)
 {

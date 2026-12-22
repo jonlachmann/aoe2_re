@@ -1074,7 +1074,7 @@
     "address": "0x406300",
     "name": "sub_406300",
     "state": "matched",
-    "file": "Source/app/C_vt61CB58.cpp"
+    "file": "Source/app/rge_action_make.cpp"
    },
    {
     "address": "0x409A40",
@@ -1092,7 +1092,7 @@
     "address": "0x406380",
     "name": "sub_406380",
     "state": "matched",
-    "file": "Source/app/C_vt61CB58.cpp"
+    "file": "Source/app/rge_action_make.cpp"
    },
    {
     "address": "0x409A10",
@@ -1170,7 +1170,7 @@
     "address": "0x406330",
     "name": "sub_406330",
     "state": "matched",
-    "file": "Source/app/C_vt61C524.cpp"
+    "file": "Source/app/rge_action_make.cpp"
    }
   ],
   "extra_methods": []

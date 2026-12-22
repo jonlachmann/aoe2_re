@@ -337,7 +337,9 @@
    "0x406300",
    "0x406330",
    "0x406380"
-  ]
+  ],
+  "path": "Source/app/rge_action_make.cpp",
+  "path_name": "inferred: core vt:0x61CB58 RGE_Action_Make"
  },
  "TU009": {
   "kind": "game",
