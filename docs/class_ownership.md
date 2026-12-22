@@ -198,7 +198,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/C_vt62C47C.cpp | Source/ui/C_pnl_edit.cpp | 5/5 |
 | `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp | 79/79 |
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 72/72 |
-| `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp | 90/90 |
+| `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/tribe_screen_options.cpp | 90/90 |
 | `C_cluster_472E50` | ui | — | Source/game/C_global_6645C4.cpp | Source/ui/C_cluster_472E50.cpp | 4/4 |
 | `C_cluster_473C10` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/S7CE0.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp | 19/19 |
 | `C_cluster_473D40` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp | 10/10 |

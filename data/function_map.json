@@ -64058,7 +64058,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x503880",
@@ -64074,7 +64074,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5038A0",
@@ -64088,7 +64088,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x503E00",
@@ -64102,7 +64102,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x503F40",
@@ -64118,7 +64118,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x503FE0",
@@ -64136,7 +64136,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504110",
@@ -64152,7 +64152,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504560",
@@ -64166,7 +64166,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504720",
@@ -64180,7 +64180,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5047A0",
@@ -64194,7 +64194,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5047D0",
@@ -64208,7 +64208,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5047E0",
@@ -64224,7 +64224,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504810",
@@ -64240,7 +64240,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504870",
@@ -64256,7 +64256,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5048C0",
@@ -64272,7 +64272,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504920",
@@ -64288,7 +64288,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504970",
@@ -64304,7 +64304,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x5049E0",
@@ -64318,7 +64318,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504BB0",
@@ -64334,7 +64334,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_screen_options.cpp"
  },
  {
   "address": "0x504EB0",

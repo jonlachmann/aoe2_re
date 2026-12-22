@@ -3384,17 +3384,19 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 69,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 55,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 5,
-    "Source/ui/C_vt622F54.cpp": 2
+    "Source/ui/C_vt622F54.cpp": 2,
+    "Source/ui/tribe_screen_options.cpp": 14
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
-    "Source/ui/C_vt622F54.cpp"
+    "Source/ui/C_vt622F54.cpp",
+    "Source/ui/tribe_screen_options.cpp"
    ],
    "staged_files": [],
    "split": true

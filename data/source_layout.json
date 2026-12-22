@@ -9950,7 +9950,9 @@
    "0x504970",
    "0x5049E0",
    "0x504BB0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_options.cpp",
+  "path_name": "inferred: 16 of 19 functions are TRIBE_Screen_Options"
  },
  "TU179": {
   "kind": "game",
