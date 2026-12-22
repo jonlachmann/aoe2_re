@@ -287,7 +287,7 @@ int TRIBE_Action_Repair::Load_548790(int file, int unit)
         sub_4BE980(file, &b40, 1);
     else
         b40 = 0;
-    if (g_6611fc >= 10.47f)
+    if (g_save_version_6611fc >= 10.47f)
         sub_4BE980(file, &counted_user_44, 4);
     else
         counted_user_44 = 0;

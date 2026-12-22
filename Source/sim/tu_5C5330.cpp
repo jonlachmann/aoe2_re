@@ -1082,8 +1082,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 special:
                     if (g_game_6645c4->field_1E0 == 1 && obj->selected_36 & 1) {
                         ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
-                        if (g_740680)
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 0);
+                        if (g_game_sound_id_740680)
+                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 0);
                     } else {
                         ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
                         Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);

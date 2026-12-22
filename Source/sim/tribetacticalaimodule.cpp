@@ -2614,7 +2614,7 @@ void TribeTacticalAIModule::Task_577B30(T629C5CGroup* g)
 MATCH_FUNC(0x577C00)
 void TribeTacticalAIModule::Retask_577C00(T629C5CGroup* g)
 {
-    if (g && g->sub_f8 == 6 && (g->flags_1a0.bits & g_629bb8[0]) > 0u) {
+    if (g && g->sub_f8 == 6 && (g->flags_1a0.bits & g_ai_group_bit_masks_629bb8[0]) > 0u) {
         if ((player_f4->info_f0->clock_8c->time_10 - g->time_130) / 1000 > (unsigned)sn_consecutive_idle_unit_limit_2d8) {
             g->sub_f8 = 6;
             g->Task_570BF0(this, player_f4, 6, 1);

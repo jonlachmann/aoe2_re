@@ -99,7 +99,7 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
     code_04 = 0x78;
     warned_1000_44 = 0;
     warned_500_45 = 0;
-    if (g_6611fc >= 9.33f)
+    if (g_save_version_6611fc >= 9.33f)
         sub_4BE980(file, &countdown_40, 4);
     else
         countdown_40 = 2000.0f;

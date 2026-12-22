@@ -63,7 +63,7 @@ public:
     T49FHelp* help_40;            // +0x40
     char pad_44[0x74 - 0x44];
     int f74;                      // +0x74
-    T49FPanel* Get_48F970();
+    T49FPanel* GetId_48F970();
     void Set_5BE8D0(T49FPanel* p);
     T49FPanel* Get_47D9F0();
     void SetInt_5BFB20(T49FPanel* p);
@@ -358,12 +358,12 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
 {
     T49FPanel* cur = (T49FPanel*)current_10;
     if (cur) {
-        T49FPanel* p = cur->Get_48F970();
+        T49FPanel* p = cur->GetId_48F970();
         if (p && p != (cur = (T49FPanel*)current_10)) {
             if (a1 == 0) {
                 p->Set_5BE8D0(cur);
             } else {
-                if (p->Get_48F970() == cur)
+                if (p->GetId_48F970() == cur)
                     p->Set_5BE8D0(0);
                 DestroyPanel_49F960(cur->Get_4A2060());
             }

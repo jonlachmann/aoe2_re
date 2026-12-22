@@ -218,7 +218,7 @@ public:
     virtual int IsSelf_4AAEE0(int p);                                                // +0x01C
     virtual int IsAlly_4AAF30(int p);                                                // +0x020
     virtual int AllAllied_4AAF70();                                                  // +0x024
-    virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 M_5A1370
+    virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (TInputPanel::M_408050); TRIBE 5A1370 SetStance_5A1370
     virtual void InitAI_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
     virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
@@ -227,7 +227,7 @@ public:
     virtual void CmdOrder_4AB0B0(int a1, int a2, int a3, int a4);                    // +0x040
     virtual void Cmd0C_4AB0E0(int a1, int a2, int a3);                               // +0x044
     virtual void AddWaypoints_4AB110(int id, unsigned char* p, int n);                          // +0x048
-    virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 M_5A0F30
+    virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 Notify_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
     virtual void AddSN_4AA5D0(int a, int b, int c);                                      // +0x058 (TRIBE 5A2310 AddSN_5A2310)
@@ -248,7 +248,7 @@ public:
     virtual void Notify_4ACE30(short id, short cls, int a, short b);                 // +0x094 (TRIBE 5A3400 M_5A3400)
     virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
-    virtual void RetypeAll_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
+    virtual void RetypeAll_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 RetypeAll_5A3580) table/list notify
     virtual RGE_Static_Object* Make_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
@@ -280,7 +280,7 @@ public:
     virtual void Removed_4AE880(void* obj, int a, int b, int c);                     // +0x114 (TRIBE 5A1020 Remove_5A1020)
     virtual void Slot_118();                                                         // +0x118 4378C0 M_4378C0 (shared stub); TRIBE 5A0EE0 Log_5A0EE0
     virtual void Notify_4AE900(int a, int b, int c, int d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
-    virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 M_5A1CF0
+    virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 Track_5A1CF0
     virtual int Slot_124(int a);                                                     // +0x124 407B80 M_407B80 (shared stub); TRIBE 5A1CD0 M_5A1CD0
     virtual void Slot_128(void* f, int detail);                                      // +0x128 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1FC0 Dump_5A1FC0
     virtual void NewScore_4AE9A0(int a1, int a2, int a3);                            // +0x12C (TRIBE 5A2340 New84_5A2340)

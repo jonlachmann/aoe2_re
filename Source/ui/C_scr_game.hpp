@@ -25,8 +25,8 @@ struct SGPlayer {
 #else
     char vptr_00[4];              // guest layout: no native vptr
 #endif
-    void M_5A3EE0();              // 0x5A3EE0
-    void M_5A3E00();              // 0x5A3E00
+    void ToggleTownBell_5A3EE0();              // 0x5A3EE0
+    void BackToWork_5A3E00();              // 0x5A3E00
     char pad_04[0x74 - 4];
     void** objs_74;               // +0x74 object pointer array indexed by entry word
     struct SGObjList* list_78;    // +0x78 owned objects (0x4E0A40)
@@ -57,7 +57,7 @@ struct SGPlayer {
     void GetCost_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
                   short* p5, float f);  // 0x59E300
     void SetPos_4ACA30(float x, float y, int force);   // 0x4ACA30
-    void Set_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
+    void SetView_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
     int Count_5A4E00(int a, int b); // 0x5A4E00
     int Has_5A4D40(unsigned char res, int a, int b); // 0x5A4D40
     int M_5A4D90(int id, int* out, int a, int b);    // 0x5A4D90

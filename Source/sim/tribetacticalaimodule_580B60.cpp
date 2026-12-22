@@ -632,7 +632,7 @@ void TribeTacticalAIModule::Form_581340()
             n = (int)ceil((float)sn_percent_attack_boats_538 * n * 0.01f);
         }
         g_6670ac_581340 = 0;
-        g_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)sn_group_form_distance_540, 0, this);
+        g_unit_grouper_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)sn_group_form_distance_540, 0, this);
         int done = 0;
         for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++) {
             int* ids = g_unit_grouper_665660.Ids_43EC20(i);

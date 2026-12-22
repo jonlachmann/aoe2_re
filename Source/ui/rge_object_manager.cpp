@@ -1019,10 +1019,10 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
             if (k >= nids)
                 continue;
         }
-        g_66E810 = it->v_20[it->max_x_idx_1E];
-        g_66E814 = it->v_20[it->min_y_idx_1C];
-        g_66E818 = it->v_20[it->min_x_idx_1F];
-        g_66E81C = it->v_20[it->max_y_idx_1D];
+        g_box_x1_66E810 = it->v_20[it->max_x_idx_1E];
+        g_box_x0_66E814 = it->v_20[it->min_y_idx_1C];
+        g_box_y1_66E818 = it->v_20[it->min_x_idx_1F];
+        g_box_y0_66E81C = it->v_20[it->max_y_idx_1D];
         if (this->useMargin_1EA) {
             g_box_x1_66E810 += this->margin_1EC;
             g_box_x0_66E814 -= this->margin_1EC;
@@ -1082,15 +1082,15 @@ char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int
                 continue;
         }
         if (this->useMargin_1EA) {
-            g_66E810 = it->v_20[it->max_x_idx_1E] + this->margin_1EC;
-            g_66E814 = it->v_20[it->min_y_idx_1C] - this->margin_1EC;
-            g_66E818 = it->v_20[it->min_x_idx_1F] + this->margin_1EC;
-            g_66E81C = it->v_20[it->max_y_idx_1D] - this->margin_1EC;
+            g_box_x1_66E810 = it->v_20[it->max_x_idx_1E] + this->margin_1EC;
+            g_box_x0_66E814 = it->v_20[it->min_y_idx_1C] - this->margin_1EC;
+            g_box_y1_66E818 = it->v_20[it->min_x_idx_1F] + this->margin_1EC;
+            g_box_y0_66E81C = it->v_20[it->max_y_idx_1D] - this->margin_1EC;
         } else {
-            g_66E810 = it->v_20[it->max_x_idx_1E];
-            g_66E814 = it->v_20[it->min_y_idx_1C];
-            g_66E818 = it->v_20[it->min_x_idx_1F];
-            g_66E81C = it->v_20[it->max_y_idx_1D];
+            g_box_x1_66E810 = it->v_20[it->max_x_idx_1E];
+            g_box_x0_66E814 = it->v_20[it->min_y_idx_1C];
+            g_box_y1_66E818 = it->v_20[it->min_x_idx_1F];
+            g_box_y0_66E81C = it->v_20[it->max_y_idx_1D];
         }
         if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;
@@ -1378,10 +1378,10 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
             if (k >= nids)
                 continue;
         }
-        g_66E810 = it->v_20[it->max_x_idx_1E];
-        g_66E814 = it->v_20[it->min_y_idx_1C];
-        g_66E818 = it->v_20[it->min_x_idx_1F];
-        g_66E81C = it->v_20[it->max_y_idx_1D];
+        g_box_x1_66E810 = it->v_20[it->max_x_idx_1E];
+        g_box_x0_66E814 = it->v_20[it->min_y_idx_1C];
+        g_box_y1_66E818 = it->v_20[it->min_x_idx_1F];
+        g_box_y0_66E81C = it->v_20[it->max_y_idx_1D];
         if (this->useMargin_1EA) {
             g_box_x1_66E810 += this->margin_1EC;
             g_box_x0_66E814 -= this->margin_1EC;
@@ -1748,15 +1748,15 @@ char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode**
                 continue;
         }
         if (useMargin_1EA) {
-            g_66E810 = it->v_20[it->max_x_idx_1E] + margin_1EC;
-            g_66E814 = it->v_20[it->min_y_idx_1C] - margin_1EC;
-            g_66E818 = it->v_20[it->min_x_idx_1F] + margin_1EC;
-            g_66E81C = it->v_20[it->max_y_idx_1D] - margin_1EC;
+            g_box_x1_66E810 = it->v_20[it->max_x_idx_1E] + margin_1EC;
+            g_box_x0_66E814 = it->v_20[it->min_y_idx_1C] - margin_1EC;
+            g_box_y1_66E818 = it->v_20[it->min_x_idx_1F] + margin_1EC;
+            g_box_y0_66E81C = it->v_20[it->max_y_idx_1D] - margin_1EC;
         } else {
-            g_66E810 = it->v_20[it->max_x_idx_1E];
-            g_66E814 = it->v_20[it->min_y_idx_1C];
-            g_66E818 = it->v_20[it->min_x_idx_1F];
-            g_66E81C = it->v_20[it->max_y_idx_1D];
+            g_box_x1_66E810 = it->v_20[it->max_x_idx_1E];
+            g_box_x0_66E814 = it->v_20[it->min_y_idx_1C];
+            g_box_y1_66E818 = it->v_20[it->min_x_idx_1F];
+            g_box_y0_66E81C = it->v_20[it->max_y_idx_1D];
         }
         if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;

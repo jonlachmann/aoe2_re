@@ -705,11 +705,11 @@ int RGE_Action_Object::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     byte_4e = 0x1e;
     RGE_Sprite* g = sprite_10;
     if (g && (g->sequence_type_70 & 2) && g->count_60 > 1) {
-        angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
-        if (angle_B8 < g_61c584)
-            angle_B8 += g_62117c;
-        else if (angle_B8 > g_62117c)
-            angle_B8 -= g_62117c;
+        angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_dbl_two_pi_621d30 / sprite_10->count_60));
+        if (angle_B8 < g_flt_0_61c584)
+            angle_B8 += g_flt_two_pi_62117c;
+        else if (angle_B8 > g_flt_two_pi_62117c)
+            angle_B8 -= g_flt_two_pi_62117c;
     }
     SyncFacing_48CE80();
     return 1;
@@ -2813,7 +2813,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)owner_0c->world_8c->GetObject_5EA420(n->id_04));
         if (o == 0)
             continue;
-        if (o->GetSpeed_48E2D0() > g_61c584)
+        if (o->GetSpeed_48E2D0() > g_flt_0_61c584)
             continue;
         olo.x = o->world_x_38 - o->master_08->radius_x_34;
         olo.z = o->world_y_3c - o->master_08->radius_y_38;

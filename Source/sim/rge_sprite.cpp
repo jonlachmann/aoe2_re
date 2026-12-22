@@ -76,7 +76,7 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
     sub_4BE980(fd, &sequence_type_70, 1);
     sub_4BE980(fd, &id_72, 2);
     sub_4BE980(fd, &mirroring_mode_74, 1);
-    if (g_6611fc >= 10.72f)
+    if (g_save_version_6611fc >= 10.72f)
         sub_4BE980(fd, &editor_flag_75, 1);
     else
         editor_flag_75 = 0;
@@ -384,13 +384,13 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
     }
     field_24 = 0;
     int m = layer_29;
-    g_7407a4 = m;
+    g_shape_draw_arg_7407a4 = m;
     if (m < a7)
-        g_7407a4 = a7;
-    if (g_7407b0) {
-        g_7407b0->field_78 = 0;
+        g_shape_draw_arg_7407a4 = a7;
+    if (g_draw_list_7407b0) {
+        g_draw_list_7407b0->field_78 = 0;
         if (box_x0_2e)
-            g_7407b0->field_78 = &box_x0_2e;
+            g_draw_list_7407b0->field_78 = &box_x0_2e;
     }
     if (Frame_525A40(a1, a2, &frame)) {
         if (player_color_2a < 0) {

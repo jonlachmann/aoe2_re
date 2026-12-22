@@ -272,7 +272,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                 }
                 if (player->field_3c == 1) {
                     float ha = a->GetSpeed_48E2D0();
-                    if ((float)fabs(ha - b->GetSpeed_48E2D0()) > g_651144)
+                    if ((float)fabs(ha - b->GetSpeed_48E2D0()) > g_flt_0_2_651144)
                         continue;
                 }
                 Vector3 d;
@@ -308,7 +308,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             }
             if (player->field_3c == 1) {
                 float ha = a->GetSpeed_48E2D0();
-                if ((float)fabs(ha - b->GetSpeed_48E2D0()) > g_651144)
+                if ((float)fabs(ha - b->GetSpeed_48E2D0()) > g_flt_0_2_651144)
                     continue;
             }
             Vector3 d;

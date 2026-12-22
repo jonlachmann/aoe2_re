@@ -1714,7 +1714,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
         return;
     for (int n = 0; n < t->count; n++) {
         RGE_Static_Object* u = t->units[n];
-        if (u->master_08->height_3c > g_61c584) {
+        if (u->master_08->height_3c > g_flt_0_61c584) {
             if (u->IsVisiblePlayer_2E0(a9) == 0) {
                 int i;
                 for (i = 0; i < ignore_count_8c; i++)

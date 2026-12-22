@@ -279,7 +279,7 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
         sub_4BE980(fd, &annex_x_1d8[i], 4);
         sub_4BE980(fd, &annex_y_1e8[i], 4);
     }
-    if (g_6611fc >= 9.89f)
+    if (g_save_version_6611fc >= 9.89f)
         sub_4BE980(fd, &head_unit_1f8, 2);
     else
         head_unit_1f8 = -1;
@@ -289,11 +289,11 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
     sub_4BE980(fd, &garrison_type_200, 1);
     sub_4BE980(fd, &garrison_heal_rate_204, 4);
     sub_4BE980(fd, &garrison_repair_rate_208, 4);
-    if (g_6611fc >= 9.26f) {
+    if (g_save_version_6611fc >= 9.26f) {
         sub_4BE980(fd, &pile_unit_20c, 2);
         for (i = 0; i < 6; i++)
             sub_4BE980(fd, &looting_table_20e[i], 1);
-    } else if (g_6611fc >= 9.06f) {
+    } else if (g_save_version_6611fc >= 9.06f) {
         short t0;
         sub_4BE980(fd, &pile_unit_20c, 2);
         for (i = 0; i < 5; i++) {

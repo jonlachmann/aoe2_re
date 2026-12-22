@@ -327,7 +327,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         RGE_Sprite* sp = v->sprite_10;
         if (sp->count_5e > 1 && (sp->sequence_type_70 & 1) != 1)
             ((G406830*)v->sprite_list_18)->SetFrame_1C(sp, (int)((float)atan2(((M406830*)v->master_08)->speed_c4,
-                                         (dir_z_48 + vertical_speed_4c) * 0.5f) * sp->count_5e * g_61cca4));
+                                         (dir_z_48 + vertical_speed_4c) * 0.5f) * sp->count_5e * g_flt_inv_pi_61cca4));
         SetState_4015F0(4);
         break;
     }

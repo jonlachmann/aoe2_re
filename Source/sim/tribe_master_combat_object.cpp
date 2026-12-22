@@ -200,16 +200,16 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
     sub_4BE980(fd, &rear_attack_mod_188, 4);
     sub_4BE980(fd, &flank_attack_mod_18c, 4);
     sub_4BE980(fd, &creatable_type_190, 1);
-    if (g_6611fc >= 10.49f)
+    if (g_save_version_6611fc >= 10.49f)
         sub_4BE980(fd, &hero_mode_1b1, 1);
     else
         hero_mode_1b1 = 0;
-    if (g_6611fc >= 10.73f)
+    if (g_save_version_6611fc >= 10.73f)
         sub_4BE980(fd, &idx, 4);
     else
         idx = -1;
     garrison_graphic_1b4 = idx >= 0 ? (char*)tbl2[idx] : 0;
-    if (g_6611fc >= 9.07f) {
+    if (g_save_version_6611fc >= 9.07f) {
         sub_4BE980(fd, &total_projectiles_194, 4);
         sub_4BE980(fd, &max_total_projectiles_198, 1);
         sub_4BE980(fd, &spawn_area_width_19c, 4);
@@ -222,18 +222,18 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
         spawn_area_length_1a0 = 0.5f;
         spawn_area_randomness_1a4 = 1.0f;
     }
-    if (g_6611fc >= 9.08f)
+    if (g_save_version_6611fc >= 9.08f)
         sub_4BE980(fd, &secondary_projectile_1a8, 4);
     else
         secondary_projectile_1a8 = -1;
-    if (g_6611fc >= 9.2f) {
+    if (g_save_version_6611fc >= 9.2f) {
         sub_4BE980(fd, &special_graphic_1ac, 4);
         sub_4BE980(fd, &special_ability_1b0, 1);
     } else {
         special_graphic_1ac = -1;
         special_ability_1b0 = 0;
     }
-    if (g_6611fc >= 7.01f) {
+    if (g_save_version_6611fc >= 7.01f) {
         sub_4BE980(fd, &displayed_pierce_armor_184, 2);
         return 1;
     }
@@ -341,7 +341,7 @@ int TRIBE_Master_Combat_Object::Load_5981A0(int fd, void** tbl, int a3, int a4)
         sub_4BE980(fd, &costs_16c[j], 6);
     sub_4BE980(fd, &train_time_17e, 2);
     sub_4BE980(fd, &total_projectiles_194, 4);
-    if (g_6611fc >= 11.49f)
+    if (g_save_version_6611fc >= 11.49f)
         sub_4BE980(fd, &max_total_projectiles_198, 1);
     return 1;
 }

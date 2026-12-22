@@ -810,7 +810,7 @@ int TribeStrategyAIModule::Load_56F3B0()
     this->failed_73c = 0;
     if (this->file_1f9[0] == 0)
         return 1;
-    g_75fad4 = strcmp(this->file_1f9, "RandomGame") == 0;
+    g_loading_random_game_75fad4 = strcmp(this->file_1f9, "RandomGame") == 0;
     if (this->rules_72c->Parse_40EEA0(this->ctx_730, this->file_1f9, Resolve_56F2E0, this->error_file_740) == 0) {
         this->rules_72c->Free_40EE00(this->ctx_730);
         this->failed_73c = 1;

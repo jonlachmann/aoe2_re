@@ -3369,7 +3369,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
             float sp;
             if (dist < 3.0f) {
                 float t = (float)u->GetSpeed_48E2D0() * 1.2f - (float)u->GetSpeed_48E2D0();
-                sp = (float)u->GetSpeed_48E2D0() + t * dist / g_6209e8;
+                sp = (float)u->GetSpeed_48E2D0() + t * dist / g_flt_3_6209e8;
             } else
                 sp = (float)u->GetSpeed_48E2D0() * 1.2f;
             u->SetPathZ_48F490(sp);

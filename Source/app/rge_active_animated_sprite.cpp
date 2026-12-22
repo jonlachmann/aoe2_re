@@ -619,7 +619,7 @@ void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int a4,
         d->Draw_525D20(facing, frame_14, x_0c + x, y_10 + y, a4, a5, a6,
                        a7, 0);
     if (frame_changed_22) {
-        if (!g_74079c)
+        if (!g_shape_draw_flags_74079c)
             ((C_vt61DEB8_Drawer*)sprite_04)->Shadow_525880(prev_frame_20, frame_14,
                                                          facing, view, 0, 0);
         frame_changed_22 = 0;

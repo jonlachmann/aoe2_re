@@ -30,7 +30,7 @@ C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
     : T53D850Action(file, unit, 1)
 {
     code_04 = 0x65;
-    if (g_6611fc >= 10.47f)
+    if (g_save_version_6611fc >= 10.47f)
         sub_4BE980(file, &counted_worker_40, 4);
     else
         counted_worker_40 = 0;

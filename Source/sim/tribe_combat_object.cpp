@@ -1235,7 +1235,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
     total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
-    if (g_6611fc >= 9.07f)
+    if (g_save_version_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
         field_19C = 0;
@@ -1273,7 +1273,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         sub_4BE980(fd, &field_180, 4);
     else
         field_180 = 0;
-    if (g_6611fc >= 9.65f)
+    if (g_save_version_6611fc >= 9.65f)
         sub_4BE980(fd, &converters_1A0, 4);
     else
         converters_1A0 = 0;
@@ -1828,7 +1828,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             k = mb;
         d = k - tb;
         if (0xd != master_08->cls_16) {
-            if (((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c > g_61c584 || ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 > g_61c584)
+            if (((TRIBE_Master_Building_Object*)master_08)->spawn_area_width_19c > g_flt_0_61c584 || ((TRIBE_Master_Building_Object*)master_08)->spawn_area_length_1a0 > g_flt_0_61c584)
                 k = rand_5FCA45() * 2 / 32767 + 1;
             else
                 k = 1;
@@ -1887,7 +1887,7 @@ bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float 
     y = c * fa + s * fb + y;
     z += dz;
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
-    if (m->spawn_area_randomness_1a4 <= g_61c584) {
+    if (m->spawn_area_randomness_1a4 <= g_flt_0_61c584) {
         fa = m->weapon_offset_x_14c;
         fb = m->weapon_offset_y_150;
         dz = m->weapon_offset_z_154;
@@ -1902,7 +1902,7 @@ bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float 
     float b = m->radius_y_38;
     float a = m->radius_x_34;
     float r = sqrt(a * a + b * b);
-    float d = r + m->max_range_134 + g_61e690;
+    float d = r + m->max_range_134 + g_flt_6_61e690;
     T534C10Obj* ob;
     int w = m->secondary_projectile_1a8;
     if (w >= 0 && w < owner_0C->f70) {
@@ -1938,8 +1938,8 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
             return true;
         }
     }
-    if (((TRIBE_Master_Building_Object*)master_08)->blast_width_138 > g_61c584 &&
-        ((TRIBE_Master_Building_Object*)master_08)->max_range_134 < g_627c00) {
+    if (((TRIBE_Master_Building_Object*)master_08)->blast_width_138 > g_flt_0_61c584 &&
+        ((TRIBE_Master_Building_Object*)master_08)->max_range_134 < g_flt_0_99_627c00) {
         ((Vt531120*)this)->V330(a3, a4, a5, a2, a1, 0);
         this->Notify_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
         int n = rand_5FCA45() * 100;
@@ -1954,7 +1954,7 @@ char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, 
         return true;
     }
     char res = ((T4354E0*)this)->HitTarget_4354E0(a1, a2, a3, a4, a5, a6);
-    if (a1->hp_30 < g_61c598 && master_08->id_10 == 0x2a)
+    if (a1->hp_30 < g_flt_1_61c598 && master_08->id_10 == 0x2a)
         a1->SetAttr_52B350(0.0f, 0, 1);
     return res;
 }
@@ -2796,9 +2796,9 @@ void TRIBE_Building_Object::UpdatePileFacet_537150()
 MATCH_FUNC(0x5371A0)
 float TRIBE_Building_Object::GatherRate_5371A0()
 {
-    float r = g_61c584;
+    float r = g_flt_0_61c584;
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
-    if ((m->reload_time_140 > g_61c584 && m->max_range_134 > g_61c598) || m->cls_16 == 4) {
+    if ((m->reload_time_140 > g_flt_0_61c584 && m->max_range_134 > g_flt_1_61c598) || m->cls_16 == 4) {
         int id = m->secondary_projectile_1a8;
         if (id >= 0 && id < owner_0C->f70 && m->cls_16 != 4) {
             TRIBE_Master_Building_Object* k = ((TRIBE_Master_Building_Object**)owner_0c->masters_74)[id];
@@ -2816,7 +2816,7 @@ float TRIBE_Building_Object::GatherRate_5371A0()
             return r / m->reload_time_140;
         }
         if (m->cls_16 == 4)
-            return g_627c0c;
+            return g_flt_2_5_627c0c;
         int n = m->attack_count_128;
         if (n > 0) {
             TMasterAttack* p = m->attacks_12c;
@@ -3207,7 +3207,7 @@ MATCH_FUNC(0x537D90)
 float TRIBE_Building_Object::GetSpeed_537D90()
 {
     if (converters_1A0 > 0)
-        return g_61c584;
+        return g_flt_0_61c584;
     return Sub_48E2D0();
 }
 

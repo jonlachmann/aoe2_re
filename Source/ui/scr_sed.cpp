@@ -74,7 +74,7 @@ struct TSedAttrs { char pad_00[0x18]; float age_18; };
 class TSedPlayer {
 public:
     void Research_59FB00(int tech);
-    void Set_4ACA10(unsigned short x, unsigned short y);
+    void SetView_4ACA10(unsigned short x, unsigned short y);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
     void ResetSelection_4AD530();
@@ -82,7 +82,7 @@ public:
     void Show_4AD680(TSedObj* o, int a);   // = SelectAdd_4AD680 (second name keeps 0x517440's arms apart)
     void SelectClear_4AD800();
     void SelectRemove_4AD860(TSedObj* o);
-    void M_4AE910();
+    void ExploreAll_4AE910();
     char pad_00[0x70]; int count_70; T516Unit** units_74; TSedObjList* objs_78;
     char pad_7c[0x9c - 0x7c]; int id_9c; char pad_a0;
     unsigned char style_a1; char pad_a2[0xa8 - 0xa2]; TSedAttrs* attrs_a8;
@@ -387,7 +387,7 @@ public:
     void Reset_5BE880();
     void SetType_5BE8D0(int v);
     int Get_47D9F0();
-    int Get_48F970();
+    int GetId_48F970();
     int Count_460650();
     void Name_5BFBB0(char** out);  // 0x5BFBB0 trigger name
     char Used_5BEB10(int i, int* f); // 0x5BEB10 field i used by this type
@@ -899,7 +899,7 @@ public:
     short a_170;                  // +0x170
     short b_172;                  // +0x172
     void SetPos_4ACA30(float x, float y, int force);
-    void Set_4ACA10(short a, short b);
+    void SetView_4ACA10(short a, short b);
 };
 
 // 0x50A060 — pick unit record `sel` of the +0xAD8 table as the brush unit
@@ -955,7 +955,7 @@ extern int g_sed_cycle_772208;
 // size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
 #pragma intrinsic(strcpy)
 // WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (Set_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
+// logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (SetView_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
 static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C; }
 // wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
 // later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
@@ -1239,7 +1239,7 @@ class T5181C0Item {
 public:
     char Valid_5BDC20(void* w, int a, int b, int c);
     char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
-    int Get_48F970();
+    int GetId_48F970();
 };
 class T5181C0Trig {
 public:
@@ -1351,7 +1351,7 @@ static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
 extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
 class T519B40Eff {
 public:
-    int Get_48F970();
+    int GetId_48F970();
     char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
     char Used_5BEB10(int i, int* f);
     char Text_5BEBB0(char** text, int* num);
@@ -3487,7 +3487,7 @@ void TRIBE_Screen_Sed::M_509F70(int player)
     player_sel_8f8 = player;
     T509F70Player* np = (T509F70Player*)g_game_6645c4->CurrentPlayer_41F840();
     np->SetPos_4ACA30(x, y, 0);
-    np->Set_4ACA10(a, b);
+    np->SetView_4ACA10(a, b);
     ((T506210Map*)panel_908)->SetPlayer_5D40C0((T41F840Player*)np);
     ((T506210Mini*)panel_90c)->SetPlayer_4441C0((T41F840Player*)np);
     drop_down_panel_aa4->M_4B2730((short)player);
@@ -4097,13 +4097,13 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 fhalf = (float)half;
                 for (i = 0; i < 8; i++)
                 {
-                    world_eb4->players_4c[i]->Set_4ACA10(half, half);
+                    world_eb4->players_4c[i]->SetView_4ACA10(half, half);
                     world_eb4->players_4c[i]->SetPos_4ACA30(fhalf, fhalf, 0);
                 }
                 for (i = 0; i < 8; i++)
                 {
                     world_eb4->players_4c[i]->sub_ac.Reset_4AF020();
-                    world_eb4->players_4c[i]->M_4AE910();
+                    world_eb4->players_4c[i]->ExploreAll_4AE910();
                 }
                 M_506210();
                 panel_990->SetActive_14(0);
@@ -4511,7 +4511,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             {
                 SEDPL->SetPos_4ACA30((float)world_eb4->scn_6c->view_x_61f0,
                                      (float)AcVY_50A8A0(world_eb4), 0);
-                SEDPL->Set_4ACA10(world_eb4->scn_6c->view_x_61f0, world_eb4->scn_6c->view_y_61f4);
+                SEDPL->SetView_4ACA10(world_eb4->scn_6c->view_x_61f0, world_eb4->scn_6c->view_y_61f4);
             }
             else if (who == field_c2c[0])
             {
@@ -4737,7 +4737,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 cy = pick_area_828 - (pick_area_828 - pick_area_820) / 2;
                 SEDCTL(panel_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
                 SEDPL->SetPos_4ACA30((float)cx, (float)cy, 0);
-                SEDPL->Set_4ACA10(cx, cy);
+                SEDPL->SetView_4ACA10(cx, cy);
                 return 1;
             }
             else if (who == button_df8)
@@ -4752,7 +4752,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                 {
                     SEDCTL(panel_908)->SetRect_5D40F0(pick_x_82c, pick_y_830, pick_x_82c, pick_y_830);
                     SEDPL->SetPos_4ACA30((float)pick_x_82c, (float)pick_y_830, 0);
-                    SEDPL->Set_4ACA10(pick_x_82c, pick_y_830);
+                    SEDPL->SetView_4ACA10(pick_x_82c, pick_y_830);
                     return 1;
                 }
                 if (trig_target_814)
@@ -4760,7 +4760,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                     x0 = (int)trig_target_814->x_38;
                     y0 = (int)trig_target_814->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
-                    SEDPL->Set_4ACA10(x0, y0);
+                    SEDPL->SetView_4ACA10(x0, y0);
                 }
                 return 1;
             }
@@ -4782,7 +4782,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                     x0 = (int)trig_source_80c->x_38;
                     y0 = (int)trig_source_80c->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
-                    SEDPL->Set_4ACA10(x0, y0);
+                    SEDPL->SetView_4ACA10(x0, y0);
                 }
                 return 1;
             }
@@ -4801,7 +4801,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                     x0 = (int)trig_source_80c->x_38;
                     y0 = (int)trig_source_80c->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
-                    SEDPL->Set_4ACA10(x0, y0);
+                    SEDPL->SetView_4ACA10(x0, y0);
                 }
                 return 1;
             }
@@ -4821,7 +4821,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                     x0 = (int)trig_target_814->x_38;
                     y0 = (int)trig_target_814->y_3c;
                     SEDPL->SetPos_4ACA30((float)x0, (float)y0, 0);
-                    SEDPL->Set_4ACA10(x0, y0);
+                    SEDPL->SetView_4ACA10(x0, y0);
                 }
                 return 1;
             }
@@ -4917,7 +4917,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                         pick_area_828 = -1;
                         pick_x_82c = -1;
                         pick_y_830 = -1;
-                        M_516DB0(e->Get_48F970(), e->Get_47D9F0(),
+                        M_516DB0(e->GetId_48F970(), e->Get_47D9F0(),
                                  SEDCTL(list_d4c)->M_4BD5B0(SEDCTL(list_d4c)->M_4BD3E0()));
                     }
                 }
@@ -4946,7 +4946,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
                         pick_area_828 = -1;
                         pick_x_82c = -1;
                         pick_y_830 = -1;
-                        M_516E20(e->Get_48F970(), e->Get_47D9F0(),
+                        M_516E20(e->GetId_48F970(), e->Get_47D9F0(),
                                  SEDCTL(list_d4c)->M_4BD5B0(SEDCTL(list_d4c)->M_4BD3E0()));
                     }
                 }
@@ -8271,7 +8271,7 @@ void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
     button_e04->SetTextId_4AF720(0, 0x29e7);
     if (!c)
         return;
-    type = c->Get_48F970();
+    type = c->GetId_48F970();
     for (i = 0; i < 16; i++) {
         if (!c->Used_5BEB10(i, &val))
             continue;
@@ -8447,7 +8447,7 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
     button_e0c->SetTextId_4AF720(0, 0x2a07);
     if (!e)
         return;
-    type = e->Get_48F970();
+    type = e->GetId_48F970();
     for (i = 0; i < 23; i++) {
         if (!e->Used_5BEB10(i, &val))
             continue;
@@ -8903,12 +8903,12 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
             {
                 T5181C0Item* c = tr->Cond_5BF6B0(id);
                 if (c)
-                    M_516DB0(c->Get_48F970(), id, t);
+                    M_516DB0(c->GetId_48F970(), id, t);
                 return 1;
             }
             T5181C0Item* e = tr->Eff_5BF970(id);
             if (e)
-                M_516E20(e->Get_48F970(), id, t);
+                M_516E20(e->GetId_48F970(), id, t);
             return 1;
         }
     }
@@ -9004,7 +9004,7 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
     char buf[128];
     if (!c)
         return 0;
-    type = c->Get_48F970();
+    type = c->GetId_48F970();
     for (i = 0; i < 16; i++)
     {
         if (!c->Used_5BEB10(i, &used))
@@ -9102,7 +9102,7 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
     char text[512];
     if (!e)
         return 0;
-    type = e->Get_48F970();
+    type = e->GetId_48F970();
     for (i = 0; i < 23; i++)
     {
         if (!e->Used_5BEB10(i, &used))
@@ -9543,11 +9543,11 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
             T519B40Eff* e = t->Eff_5BF970(j);
             if (!e)
                 continue;
-            if (e->Get_48F970() != 3 && e->Get_48F970() != 0x14)
+            if (e->GetId_48F970() != 3 && e->GetId_48F970() != 0x14)
                 continue;
             text[0] = 0;
             buf2[0] = 0;
-            if (e->Get_48F970() == 3)
+            if (e->GetId_48F970() == 3)
                 ((Sprintf0_519B40)sub_5FCE14)(buf2, "is chat type");
             else
                 ((Sprintf0_519B40)sub_5FCE14)(buf2, "is instructional type");
@@ -9556,7 +9556,7 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
             else
                 ((SprintfIS_519B40)sub_5FCE14)(text, "\n  effect #%d %s is not valid \n", j, buf2);
             ((Fprintf_519B40)sub_5FD58E)(f, text);
-            if (e->Get_48F970() == 3 && e->Used_5BEB10(7, &num) == 1)
+            if (e->GetId_48F970() == 3 && e->Used_5BEB10(7, &num) == 1)
             {
                 text[0] = 0;
                 if (num == 0)
@@ -9932,7 +9932,7 @@ int TRIBE_Screen_Sed::ExportStrings_51A2E0()
                     eff = trig->Eff_5BF970(e);
                     if (eff)
                     {
-                        if (eff->Get_48F970() == 3 || eff->Get_48F970() == 0x14)
+                        if (eff->GetId_48F970() == 3 || eff->GetId_48F970() == 0x14)
                         {
                             if (!printed)
                             {

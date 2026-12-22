@@ -148,11 +148,11 @@ int TacticalAIGroup::Load_56FB00(int fd)
         sub_4BE980(fd, g_group_load_buf_75faf0, 0xf0);
         sub_4BE980(fd, &tmp10, 4);
     }
-    if (g_6611fc >= 6.94f)
+    if (g_save_version_6611fc >= 6.94f)
         sub_4BE980(fd, &task_repeat_134, 1);
     else
         task_repeat_134 = 0;
-    if (g_6611fc >= 7.13f) {
+    if (g_save_version_6611fc >= 7.13f) {
         sub_4BE980(fd, &f138, 4);
         sub_4BE980(fd, f13c, 0x50);
         sub_4BE980(fd, &f18c, 4);

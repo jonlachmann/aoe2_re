@@ -857,14 +857,14 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             return 0;
         int r = 0;
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 3, -1, -1, 0, 0)) {
-            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_game_sound_id_740680, 0);
             ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
         }
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
-            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_game_sound_id_740680, 0);
             ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
@@ -877,7 +877,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         if (!((RGE_Diamond_Map*)this)->Pick_445560(a1, a2, &col, &row, &tile))
             return 0;
         if (((C_vt622368_VT*)g_game_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
-            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_game_sound_id_740680, 0);
             ((TRIBE_Command*)world_f8->sim_68)->SendGatherPoint_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);

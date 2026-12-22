@@ -1330,7 +1330,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
         sub_4BE980(fd, &field_244, 4);
     else
         field_244 = 0;
-    if (g_6611fc >= 10.67f)
+    if (g_save_version_6611fc >= 10.67f)
         sub_4BE980(fd, &pending_terrain_248, 1);
     else
         pending_terrain_248 = (char)0xff;
@@ -1595,8 +1595,8 @@ char TRIBE_Building_Object::Update_52E420()
                 short f = (unsigned char)(int)(frames * build_218 / build);
                 if (f < frames && f != ((Spr52E420*)sprite_list_18)->Frame_04(sprite_10)) {
                     ((Spr52E420*)sprite_list_18)->SetFrame_1C(sprite_10, f);
-                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
-                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_flt_1_61c598);
+                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_flt_1_61c598);
                     int x1 = (int)(M52E420->radius_x_34 + world_x_38);
                     int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                     owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
@@ -1624,8 +1624,8 @@ char TRIBE_Building_Object::Update_52E420()
                     short f = (unsigned char)(int)(frames * build_218 / build);
                     if (f < frames && f != ((Spr52E420*)sprite_list_18)->Frame_04(sprite_10)) {
                         ((Spr52E420*)sprite_list_18)->SetFrame_1C(sprite_10, f);
-                        int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
-                        int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                        int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_flt_1_61c598);
+                        int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_flt_1_61c598);
                         int x1 = (int)(M52E420->radius_x_34 + world_x_38);
                         int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                         owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
@@ -1641,8 +1641,8 @@ char TRIBE_Building_Object::Update_52E420()
                 unsigned char n = (unsigned char)(int)(icons * build_218 / build);
                 if ((short)n < icons && n != facet_35) {
                     facet_35 = n;
-                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
-                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_flt_1_61c598);
+                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_flt_1_61c598);
                     int x1 = (int)(M52E420->radius_x_34 + world_x_38);
                     int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                     owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
@@ -2060,7 +2060,7 @@ char TRIBE_Building_Object::AddBuildProgress_52F5D0(float amt)
     for (int i = 0; i < 4; i++)
         if (table[i])
             ((TRIBE_Building_Object*)table[i])->AddBuildProgress_52F5D0(amt);
-    if (object_state_48 || hp_30 < g_61c598)
+    if (object_state_48 || hp_30 < g_flt_1_61c598)
         return 1;
     if (field_21D) {
         Unfound_52F510();
@@ -2070,7 +2070,7 @@ char TRIBE_Building_Object::AddBuildProgress_52F5D0(float amt)
     float maxv = (float)m->train_time_17e;
     if (amt + build_218 > maxv)
         amt = maxv - build_218;
-    if (maxv < g_61c598)
+    if (maxv < g_flt_1_61c598)
         hp_30 = (float)m->hit_points_2a;
     else
         hp_30 += (float)m->hit_points_2a * amt / maxv;
@@ -3005,11 +3005,11 @@ void TRIBE_Building_Object::UpdateGate_531BF0()
         *(Vector3*)&field_224[3] = ((RGE_Static_Object*)table[1])->Position_407CB0();
         field_240 = 0;
     }
-    if (locked_23C == 1 && master_08->height_3c > g_61d998)
+    if (locked_23C == 1 && master_08->height_3c > g_flt_1em7_61d998)
         return;
     int allied, count;
-    Scan_531D80(g_7408fc, &count, 0x19, &allied);
-    if (master_08->height_3c > g_61d998 && allied > 0 && locked_23C == 0) {
+    Scan_531D80(g_scan_ids_7408fc, &count, 0x19, &allied);
+    if (master_08->height_3c > g_flt_1em7_61d998 && allied > 0 && locked_23C == 0) {
         owner_0c->Slot_148(id_04);
         field_244 = 0;
         return;
@@ -3051,7 +3051,7 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
             if (hits[i]->unit_8) {
                 short c = hits[i]->unit_8->master_08->cls_16;
                 if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
-                    if (hits[i]->unit_8->GetSpeed_48E2D0() >= g_61d998
+                    if (hits[i]->unit_8->GetSpeed_48E2D0() >= g_flt_1em7_61d998
                         || hits[i]->unit_8->owner_0c->player_id != 0) {
                         ids[*count] = hits[i]->unit_8->id_04;
                         (*count)++;

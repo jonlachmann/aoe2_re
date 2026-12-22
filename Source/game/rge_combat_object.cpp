@@ -1012,7 +1012,7 @@ int RGE_Combat_Object::Load_4349F0(int fd, int a2)
     field_161 = 0;
     Load_407ED0(fd, a2);
     type_4e = 0x32;
-    if (g_6611fc >= 9.05f) {
+    if (g_save_version_6611fc >= 9.05f) {
         sub_4BE980(fd, &field_16d, 1);
         sub_4BE980(fd, &field_16e, 1);
         sub_4BE980(fd, &field_16f, 1);
@@ -1022,7 +1022,7 @@ int RGE_Combat_Object::Load_4349F0(int fd, int a2)
         field_16f = 0;
     }
     sub_4BE980(fd, &reload_timer_168, 4);
-    if (g_6611fc >= 2.01f)
+    if (g_save_version_6611fc >= 2.01f)
         sub_4BE980(fd, &field_16c, 1);
     if (g_save_version_6611fc >= 9.09f) {
         sub_4BE980(fd, &radius_160, 1);
@@ -1182,7 +1182,7 @@ bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, i
         float a = m->radius_x_34;
         float sq = a * a + b * b;
         float r = sqrt(sq);
-        float d = r + m->max_range_134 + g_61e690;
+        float d = r + m->max_range_134 + g_flt_6_61e690;
         Owner531120* o = owner_0C;
         TRIBE_Master_Building_Object* t = o->types_74[w];
         if (!t)
@@ -1194,7 +1194,7 @@ bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, i
         if (master_08->id_10 != 0x49
             && master_08->id_10 != 0x22f)
             this->Notify_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
-        if (((TRIBE_Master_Building_Object*)master_08)->max_range_134 > g_61c598) {
+        if (((TRIBE_Master_Building_Object*)master_08)->max_range_134 > g_flt_1_61c598) {
             if (target->owner_0C->F_48F970() == 1) {
                 short maxhp = target->master_08->hit_points_2a;
                 target->Notify_407BF0(id_04, target->id_04, 0x20f, id_04,
@@ -1278,7 +1278,7 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int 
 {
     if (!target)
         return false;
-    if (master_08->f138 > g_61c584) {
+    if (master_08->f138 > g_flt_0_61c584) {
         Area_330(a3, a4, a5, a2, 0, target);
         return true;
     }
@@ -1369,7 +1369,7 @@ float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4
 MATCH_FUNC(0x435810)
 unsigned char RGE_Combat_Object::IsReloaded_435810()
 {
-    if (reload_timer_168 > g_61c584)
+    if (reload_timer_168 > g_flt_0_61c584)
         return 0;
     else
         return 1;
@@ -1475,9 +1475,9 @@ MATCH_FUNC(0x435AD0)
 unsigned char RGE_Combat_Object::Update_435AD0()
 {
 #ifndef MATCHED_NATIVE
-    if (reload_timer_168 > g_61c584) {
+    if (reload_timer_168 > g_flt_0_61c584) {
         reload_timer_168 -= owner_0c->world_8c->delta_sec_a8;
-        if (reload_timer_168 < g_61c584)
+        if (reload_timer_168 < g_flt_0_61c584)
             reload_timer_168 = 0;
     }
     unsigned char r = M_4088C0();
@@ -1929,7 +1929,7 @@ float RGE_Combat_Object::TargetX_436CC0()
 #ifndef MATCHED_NATIVE
     if (actions_130->M_4060A0() == 1)
         return actions_130->M_406170()->TargetX_409DE0();
-    return g_61c5a8;
+    return g_flt_neg1_61c5a8;
 #else
     return 0;
 #endif
@@ -1942,7 +1942,7 @@ float RGE_Combat_Object::TargetY_436CF0()
 #ifndef MATCHED_NATIVE
     if (actions_130->M_4060A0() == 1)
         return actions_130->M_406170()->Get_409DF0();
-    return g_61c5a8;
+    return g_flt_neg1_61c5a8;
 #else
     return 0;
 #endif
@@ -1955,7 +1955,7 @@ float RGE_Combat_Object::TargetZ_436D20()
 #ifndef MATCHED_NATIVE
     if (actions_130->M_4060A0() == 1)
         return actions_130->M_406170()->TargetZ_409E00();
-    return g_61c5a8;
+    return g_flt_neg1_61c5a8;
 #else
     return 0;
 #endif
