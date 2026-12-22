@@ -15234,7 +15234,9 @@
    "0x5A5B50",
    "0x5A5B90",
    "0x5A5C20"
-  ]
+  ],
+  "path": "Source/sim/tribe_player.cpp",
+  "path_name": "inferred: core vt:0x62B5A0 TRIBE_Player"
  },
  "TU269": {
   "kind": "game",

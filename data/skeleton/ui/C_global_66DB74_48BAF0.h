@@ -9,6 +9,6 @@ public:
     void method_000();  // sub_48BAF0 [matched] — Source/ui/tu_48BAC0.cpp
     void method_001();  // sub_48D550 [matched] — Source/app/rge_moving_object.cpp
     void method_002();  // sub_531D80 [matched] — Source/sim/tribe_building_object.cpp
-    void method_003();  // sub_5A5190 [matched] — Source/sim/C_vt62B5A0.cpp
-    void method_004();  // sub_5A51E0 [matched] — Source/sim/C_vt62B5A0.cpp
+    void method_003();  // sub_5A5190 [matched] — Source/sim/tribe_player.cpp
+    void method_004();  // sub_5A51E0 [matched] — Source/sim/tribe_player.cpp
 };

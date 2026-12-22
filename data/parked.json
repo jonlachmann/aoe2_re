@@ -217,7 +217,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x59F7F0": {
-  "file": "Source/sim/C_vt62B5A0.cpp",
+  "file": "Source/sim/tribe_player.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "type_04 CSE'd in every spelling; 3 sessions",
@@ -667,7 +667,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5A4E90": {
-  "file": "Source/sim/C_vt62B5A0.cpp",
+  "file": "Source/sim/tribe_player.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "fcomp address operand folded vs CSE'd lea; 3 sessions",

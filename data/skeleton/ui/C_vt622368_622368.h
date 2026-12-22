@@ -93,5 +93,5 @@ public:
     virtual void slot_081();  // slot +0x144: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_082();  // slot +0x148: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     void method_000();  // sub_4AAB20 [matched]: same object, connected by this-edge call sites — Source/ui/rge_player.cpp
-    void method_001();  // sub_5A5890 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt62B5A0.cpp
+    void method_001();  // sub_5A5890 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_player.cpp
 };

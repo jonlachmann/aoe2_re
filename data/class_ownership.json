@@ -744,17 +744,17 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 53,
-    "Source/engine-late/rge_game_world.cpp": 1
+    "Source/engine-late/rge_game_world.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/rge_game_world.cpp"
+    "Source/engine-late/rge_game_world.cpp",
+    "Source/sim/tribe_player.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2051,8 +2051,8 @@
     "Source/app/rge_action_object.cpp": 12,
     "Source/engine-late/rge_game_world.cpp": 5,
     "Source/game/tlocaladdresslist.cpp": 2,
-    "Source/sim/C_vt62B5A0.cpp": 1,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 3,
     "Source/ui/rge_player.cpp": 61
    },
@@ -2060,8 +2060,8 @@
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
-    "Source/sim/C_vt62B5A0.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4659,20 +4659,20 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribepreyunitaimodule.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribepreyunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4689,21 +4689,21 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
-    "Source/sim/C_vt62A8D8.cpp": 1
+    "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt629EF4.cpp",
-    "Source/sim/C_vt62A8D8.cpp"
+    "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4719,18 +4719,18 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribepredatorunitaimodule.cpp": 4
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribepredatorunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4775,17 +4775,17 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 1,
     "Source/app/unitaimodule.cpp": 46,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribemonkunitaimodule.cpp": 9,
     "Source/sim/tribetowerunitaimodule.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribemonkunitaimodule.cpp",
     "Source/sim/tribetowerunitaimodule.cpp"
    ],
@@ -4803,20 +4803,20 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribetradeunitaimodule.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribetradeunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4833,20 +4833,20 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribetransportshipunitaimodule.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribetransportshipunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4893,20 +4893,20 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 1,
     "Source/app/unitaimodule.cpp": 48,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 4,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt629EF4.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribetowerunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4923,21 +4923,21 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/tu_588330.cpp": 3,
     "Source/app/unitaimodule.cpp": 50,
     "Source/engine-late/rge_game_world.cpp": 1,
-    "Source/sim/C_vt62A8D8.cpp": 1
+    "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/app/tu_588330.cpp",
     "Source/engine-late/rge_game_world.cpp",
-    "Source/sim/C_vt62A8D8.cpp"
+    "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4953,18 +4953,18 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 3
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribetowerunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -4981,18 +4981,18 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribesiegeweaponunitaimodule.cpp": 4
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribesiegeweaponunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -5009,20 +5009,20 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/unitaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 3,
     "Source/app/unitaimodule.cpp": 48,
     "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/rge_task.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tribebuildingunitaimodule.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/rge_task.cpp",
+    "Source/sim/tribe_player.cpp",
     "Source/sim/tribebuildingunitaimodule.cpp"
    ],
    "staged_files": [],
@@ -5304,18 +5304,16 @@
    "methods": 102,
    "owned_methods": 102,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/sim/C_vt62B5A0.cpp": 61,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
+    "Source/sim/tribe_player.cpp": 62,
     "Source/ui/rge_player.cpp": 35
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
@@ -5334,23 +5332,19 @@
    "methods": 102,
    "owned_methods": 102,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/sim/C_vt62B5A0.cpp": 54,
-    "Source/sim/C_vt62B750.cpp": 7,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
+    "Source/sim/tribe_player.cpp": 62,
     "Source/ui/rge_player.cpp": 35
    },
    "other_files": [
-    "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
-    "Source/sim/C_vt62B750.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/rge_player.cpp"
    ],
@@ -6074,11 +6068,11 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
     "Source/app/rge_moving_object.cpp": 1,
-    "Source/sim/C_vt62B5A0.cpp": 2,
     "Source/sim/tribe_building_object.cpp": 1,
+    "Source/sim/tribe_player.cpp": 2,
     "Source/ui/tu_48BAC0.cpp": 1
    },
    "other_files": [
@@ -9197,9 +9191,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B5A0.cpp": 2,
+    "Source/sim/tribe_player.cpp": 2,
     "Source/ui/rge_player.cpp": 1
    },
    "other_files": [
@@ -9253,11 +9247,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/rge_player.cpp",
    "owner_files": {
-    "Source/ui/C_vt622368.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/ui/rge_player.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_vt622368.cpp"
+    "Source/sim/tribe_player.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10473,11 +10467,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/tu_551480.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B5A0.cpp": 1,
+    "Source/sim/tribe_player.cpp": 1,
     "Source/sim/tu_551480.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt62B5A0.cpp"
+    "Source/sim/tribe_player.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10969,9 +10963,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B5A0.cpp": 3
+    "Source/sim/tribe_player.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -10986,9 +10980,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B5A0.cpp": 2
+    "Source/sim/tribe_player.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -11003,9 +10997,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62B5A0.cpp",
+   "primary_file": "Source/sim/tribe_player.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B5A0.cpp": 2
+    "Source/sim/tribe_player.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

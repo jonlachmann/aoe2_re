@@ -6,6 +6,6 @@
 
 class C_cluster_5A4D90 {
 public:
-    void method_000();  // sub_5A4D90 [matched] — Source/sim/C_vt62B5A0.cpp
-    void method_001();  // sub_5A4E00 [matched] — Source/sim/C_vt62B5A0.cpp
+    void method_000();  // sub_5A4D90 [matched] — Source/sim/tribe_player.cpp
+    void method_001();  // sub_5A4E00 [matched] — Source/sim/tribe_player.cpp
 };
