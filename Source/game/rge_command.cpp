@@ -1489,6 +1489,7 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
 // ys defined after Build / first / after m (21..37): the dead n*4+m spill stays.
 // 2026-12-21 wave 6 (2): the listing names the dead store's slot `8+[esp+36]` (a compiler temp homed in the
 // dead cmd slot), not a local; hoist/cmpflip/argloc/accgreedy sweeps: 2.
+// 2026-12-22 wave 7 (2): ys spellings (an int off, `ys += ..`, `off + cmd + 3`, two-step off): all 2 (canonicalised).
 WIP_FUNC(0x43C410)
 void RGE_Command::Cmd_43C410(unsigned char* cmd)
 {
@@ -1813,6 +1814,9 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 // original's entry (cmd straight into edi, add 8 in place). Left: the first loop's `push [ids]` split
 // load is eax (orig ecx; pickdiff -s: first split of the block, scan reset). Function-scope id/o, nested
 // ifs, `ids[i]`, `*ids++`, for-increment ids, assignment in the if: 3..79.
+// 2026-12-22 wave 7 (3): pickdiff -s: the id push is a split load (eax, first of its block; the original's ecx needs
+// a candidate below it ending on eax). Direct `Get(*ids)` (49), `if ((o = Get(id)) != 0 ..)`, nested ifs,
+// `!= 0` tests, a void* result copy, continue form, do/while count-down (11), accx5/self/slot/argg: 3.
 WIP_FUNC(0x43CEC0)
 void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {

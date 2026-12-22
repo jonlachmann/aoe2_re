@@ -567,6 +567,8 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
 // abs through an inline helper: 129-137. The original never promotes g_66e804 in the dedup loop.
 // 2026-12-21 wave 5: `last = n - 1` before the hi updates (statement permutation): 117 -> 113. Int-punned
 // appends (`*(int*)&g_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
+// 2026-12-22 wave 7 (113): plain / int-punned / struct-copy / int* appends and a {buf, cap} struct view of the
+// globals instead of the volatile: all 129 (the global stays promoted in ebp, reloaded after each store).
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {

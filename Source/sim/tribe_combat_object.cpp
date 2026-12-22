@@ -2003,6 +2003,8 @@ void TRIBE_Building_Object::M_535020(short* a, short* b)
 // 2026-12-21 wave 6 (12 -> 5): the post-loop inside_obj_20 x/y reads through `RGE_Static_Object** pp =
 // &inside_obj_20;` (E5's slotcombo sweep: sites 3 and 4 of 4). Left: the loop rotation above; slot pointers
 // to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
+// 2026-12-22 wave 7 (5): i/j/t declared outside the loops, `int i = x0; for (; ..)`: 5; wave-7 sweeps (loopx, swapadj,
+// declmove, self, accx5, slot): no gain.
 WIP_FUNC(0x5350A0)
 void TRIBE_Building_Object::M_5350A0()
 {

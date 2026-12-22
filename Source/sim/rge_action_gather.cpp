@@ -452,6 +452,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 
 #ifndef MATCHED_NATIVE
 // 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
+// 2026-12-22 wave 7 (43): case 6's 0xF2/3 test negated (`!(..)`, De Morgan, split ifs): 43, byte-identical.
 WIP_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {

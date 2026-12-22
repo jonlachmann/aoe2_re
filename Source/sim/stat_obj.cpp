@@ -2800,6 +2800,7 @@ void RGE_Static_Object::NotifyVis_52AA10()
 // W8-7: 5 for-increment orders (18..25), l before b, `l & (char)b`: no gain;
 // ralog: b is a global range coloured eax (prio 56), nothing penalises eax.
 // W9-4: unsigned short lo (59), char b with (char)lo inline (54): no gain.
+// 2026-12-22 wave 7 (7): b inline in the test (29), char b (32), l before b, nested if: 7.
 WIP_FUNC(0x52AB60)
 void RGE_Static_Object::TrackVis_52AB60()
 {
@@ -3227,6 +3228,9 @@ char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
 // `r >= right` swap was against the binary); with it the corner order left, top, bottom, right scores best
 // (72 orders x 3 add spellings). The original computes sx+ox and sy+oy twice (lea, then add), ours once;
 // an inline Corner(c, off, o) helper did not stop that CSE (45).
+// 2026-12-22 wave 7 (45): all 144 add spellings of the left/right pair (and casts to short on any operand) give the
+// same CSE'd code (45..78); short ox/oy params 63. prioscan: oy 60 -> 88 gives 38 (the original's second
+// sy+oy add is oy's extra use), so the missing piece is still the un-CSE'd second sum.
 WIP_FUNC(0x52B670)
 char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {

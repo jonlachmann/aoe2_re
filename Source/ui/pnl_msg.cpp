@@ -689,6 +689,8 @@ void S4BSetBulk::SetInt_4B7840(int v)
 // lea sits between the text load and its test: a hoisted address, source
 // shape unknown. Recommend park.
 // WIP: 131 instructions differ (was 140; permute: swapped y/x declarations, swapped h with y/x decl order; cleaned pads). Left: register/scheduling differences.
+// 2026-12-22 wave 7 (124): text/clip pointer locals in every combination are byte-identical (124); declmove's 123
+// reads P4B7170->width_14 before the Fill call (order change): rejected.
 WIP_FUNC(0x4B7850)
 int C_cluster_4B7720::RenderToImageBuffer_4B7850()
 {

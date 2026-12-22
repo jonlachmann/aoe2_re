@@ -534,6 +534,8 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (4): every `return 0` in the outer switch (or only the outer / inner ones) as `break` with the
+// final return: 4 (retshape single flips all ties).
 WIP_FUNC(0x54B9D0)
 unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 {

@@ -864,6 +864,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 // W5-06: the orig is plain if/else layout (`jle else; test; je fail; jmp copy;
 // else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
 // W8-6: an inline SetRun(tail, q, off) helper for the loop stores: same 20.
+// 2026-12-22 wave 7 (7): `<=`/`!`/`offset <`/`>=` arm conditions 8..11, else-if spellings 7.
 WIP_FUNC(0x4BA6E0)
 int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -941,6 +942,9 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // Left: the frame slots of this/hdc and the hdc register (ebx vs ebp), `sub eax,0xa` for the width - 10
 // (ours `add eax,-0xa`), and the original caches SelectObject in esi (a dllimport call); a local
 // `__declspec(dllimport) SelectObject` for the three calls here gives that but 134.
+// 2026-12-22 wave 7 (106): `width -= 10` gives the original's `sub eax,0xa` but spills the pre-sub value (141); a local
+// dllimport SelectObject gives the original's `call esi` but hdc/zero swap ebp/ebx (134; with offset/cnt
+// declared later 119); I32 -> named fields: byte-identical. retshape's 105 flips a break (logic): rejected.
 WIP_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
@@ -1273,6 +1277,7 @@ void __cdecl Append_4BAF80(char** out, char* s)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 67/65 = codegen: two `sprintf; 0x4BAF80` tails the original keeps inline are cross-jumped in ours (0x4BAF80 25/24, 0x5FCE14 8/7)
+// 2026-12-22 wave 7 (138): retshape's 127 turns a style-switch `break` into `return 0` (logic): rejected.
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {

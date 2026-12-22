@@ -1504,6 +1504,7 @@ int C_cluster_5942E0::Root_594C00(S595420* r)
 // original = two return-1 blocks (two exits keep ebp at entry) whose tails
 // merge after `pop edi`; ours never offers the outer one as a jump candidate
 // (it falls into the exit). goto-fail tail, wrapping if, result variable: no.
+// 2026-12-22 wave 7 (5): early `!count` return, top-exit for, if/else return, `int i` hoisted: 5..6.
 WIP_FUNC(0x594C40)
 int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 {
