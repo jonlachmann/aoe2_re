@@ -238,6 +238,8 @@ public:
 // W12: as the first function of the TU (the lever that matched 0x503350): still 2.
 // 2026-12-21 wave 4: the pair is scheduler window order (xor ebp / mov edi,0x73 / lea ebx all p 4.0, IL order);
 // &text_824 / mouse_834 / y spellings, self->, an m/t pointer local, != loop test: all 2.
+// 2026-12-22 wave 9 (2): address spellings of &text_824[i + 1] / &mouse_834[i], a `j` counter, a `k = i * 0x23`
+// local: 2; a y IV (`y = 0x73; .. y += 0x23`) puts `mov edi,0x73` above `xor ebp,ebp` (3); do-while 30.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)

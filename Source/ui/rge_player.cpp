@@ -1059,6 +1059,9 @@ void RGE_Player::LoadState_4AB560(int stream)
 // the if, k declared before the read, `!flag`, a do-while guard: 18..23.
 // 2026-12-22 wave 8: function-scope `short i` shared by both loops (i = 0 before the test): 3; for-init
 // `k = 0` after a dead `short k = 0;`: 23; contwrap/ifswap/typesw sweeps: no change.
+// 2026-12-22 wave 9 (3): natural `if (flag == 0) for (short k = 0; ..)` plus a $T/range in the flag-test
+// block (inline helper around the 0x24 read returning a value, `int* ps = st`, `int f = fd`, `int fl = flag`): 23
+// each (no new range lands in that block); armswap/contwrap/ifswap: no change.
 WIP_FUNC(0x4AB660)
 void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
 {

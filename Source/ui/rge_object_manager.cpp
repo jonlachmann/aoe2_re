@@ -1480,6 +1480,8 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 // inline float-param Isect copy keeps them on the x87 stack instead (30); an S49D460Pt-param
 // inline pushes CcwInline over the inline budget (out-of-line Ccw calls, 243); all-inline
 // expression form: 23.
+// 2026-12-22 wave 9 (22): `inline` on Intersect_49CEE0 (called here) inlines its other callers too (0x49CEE0 loses
+// its symbol, 0x49CB40 breaks) and scores 30; ix/iy float locals before dx/dy: 27..33 (kept on the x87 stack).
 WIP_FUNC(0x49D7E0)
 char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {

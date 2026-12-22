@@ -638,6 +638,12 @@ static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_9
 // wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
 // (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
 // 0x1C/0x20 and the spec/num arrays swapped).
+// 2026-12-22 wave 9 (6, analysis): frame > 0x80, slots sort by refs*1000/size (K&R quicksort, ties by
+// partition): num 2/256 and spec 2/260 both key 7, this and the `new` $T both 250. A simulation of the
+// quicksort (scratchpad A9/t/qs*.py) over the slotlog table reproduces OUR order exactly; no change of ref
+// counts, slot membership or creation order of the existing slots gives the original's (spec before num
+// AND this before $T); only an extra slot created between the 4-byte slots and num does, which would
+// grow the frame (the original's is ours): the table or the sort model is incomplete for this one.
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
@@ -1229,6 +1235,8 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 // wave 4 2026-12-21: the per-arm `snd = sm` form (the original loads the manager in the -1 and same-civ
 // arms before the shared LoadEx) with every 2^8 accessor/direct choice over its eight manager reads:
 // 22..32 (the two IsPlaying heads are no longer hoisted above the je).
+// 2026-12-22 wave 9 (7): per-arm `snd = Snd()` with a goto into the -1 block, Snd/global spellings in the arms and
+// both compare orders (18 forms): 22..39.
 WIP_FUNC(0x4F6610)
 int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
 {
@@ -1967,6 +1975,8 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 // operand order in the cmp (`cmp eax,ebp` like the original). Left: the colour loop compares v
 // (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
 // `int* pc` forms: 2..6.
+// 2026-12-22 wave 9 (2): colour loop as `c = colors[c] = v`, `for (int v; ..; c = v)`, an explicit `if (c >= 8) break`,
+// a dead `continue`, `1 + c`, `8 > c`, `*(colors + c)`, inline Fill helpers: 2..7 (the compare stays on v).
 WIP_FUNC(0x4F8710)
 int TRIBE_Screen_MP_Setup::Launch_4F8710()
 {

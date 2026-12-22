@@ -1995,6 +1995,11 @@ void RGE_View::Sub_5D45E0(int force)
 // 2026-12-22 (wave 7, 100): the frame slots differ: the original has r2/src/dst/r1 at frame 0x10/0x20/0x30/0x40
 // (dst before r1), ours r2/src/r1/dst (slotlog refs r2 37, src 18, r1 15, dst 14). Extra dst reads
 // (`width_14 - dst.left` for `- dx`) fold away (identical bytes).
+// 2026-12-22 wave 9 (100, analysis): frame > 0x80, so slots sort by refs*1000/size: the original's
+// final code has dst 16 refs / r1 15 (ours dst 14: dst = 875 < r1 = 937). The 2 missing dst refs are the
+// original's reloads of dst.right (and src.right) in the overlap test, i.e. register pressure there
+// (dx/dy in cx/bx). Diagnostic only: an alias-breaking `((int*)&dst)[3] = height - 1;` makes C2 reload one
+// dst field and flips the slot order to the original's (100 -> 77; a cast workaround, not applied).
 WIP_FUNC(0x5D46C0)
 void RGE_View::Draw_5D46C0()
 {
@@ -4719,6 +4724,12 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // original reloads [esi+0x10c] per SetPos without them). Left: those copies, case 6's shared tail.
 // 2026-12-21 (wave 6, 29 -> 25): the warp's drag stores x before y like cases 7/8 (swap2.py). Case 6
 // with its own copy of the view compare (+ return 0 / + the whole tail): 44 / 88.
+// 2026-12-22 wave 9 (25, analysis): the original's compare after case 6 is the switch JOIN, laid out there
+// (case 8's warp arm `jmp`s to it, case 8's `drag = x, y` arm `jle`s into case 6's identical two stores):
+// in the original that 9-byte store tail cross-jumped (C2's cost estimate needs > 20, see
+// docs/matching.md wave 9), ours keeps two copies and the join lands after case 8. pickdiff: the rr
+// phase is right through case 8 (the default arm's `ox = drag_x` pick is one ahead). `goto redraw`
+// into case 7's warp tail from a case-6 compare copy scores 20 but is not the original's shape.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
