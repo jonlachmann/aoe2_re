@@ -102,7 +102,7 @@ TU094  473C10-474790  low     Source/ui/C_vt620C7C.cpp(12), Source/ui/C_cluster_
 TU095  474790-474D10  medium  Source/ui/C_cluster_473C10.cpp(13), Source/ui/C_vt620C7C.cpp(5), Source/app/C_vt61CE24.cpp(2), Source/app/C_vt61DA40.cpp(1)  [current]
 TU096  474D10-4766F0  medium  Source/ui/C_cluster_473C10.cpp(17), Source/ui/C_vt620C7C.cpp(2)  [current]
 TU097  4766F0-476B30  medium  Source/ui/rge_master_doppelganger_object.cpp  [inferred: core vt:0x620F40 RGE_Master_Doppelganger_Object]
-TU098  476B30-477240  medium  Source/ui/C_cluster_473C10.cpp(14), Source/ui/C_vt620C7C.cpp(4)  [current]
+TU098  476B30-477240  medium  Source/ui/rge_master_missile_object.cpp  [inferred: core vt:0x621028 RGE_Master_Missile_Object]
 TU099  477240-477DA0  medium  Source/ui/C_vt621110.cpp(12), Source/ui/C_cluster_473C10.cpp(8), Source/ui/C_vt620C7C.cpp(4)  [current]
 TU100  477DA0-47B730  medium  Source/ui/C_cluster_473C10.cpp(17), Source/ui/C_vt620C7C.cpp(8), Source/ui/free_boot.cpp(2)  [current]
 TU101  47B730-4834F0  low     Source/ui/C_vt6213C0.cpp(71), Source/ui/C_cluster_480C20.cpp(13), Source/ui/C_cluster_47DA00.cpp(1), Source/ui/S47D9F0.cpp(1), Source/ui/S47FE40.cpp(1)  [current]

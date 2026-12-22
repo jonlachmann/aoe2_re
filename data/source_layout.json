@@ -5382,7 +5382,9 @@
    "0x477170",
    "0x4771A0",
    "0x4771D0"
-  ]
+  ],
+  "path": "Source/ui/rge_master_missile_object.cpp",
+  "path_name": "inferred: core vt:0x621028 RGE_Master_Missile_Object"
  },
  "TU099": {
   "kind": "game",

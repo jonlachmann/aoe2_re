@@ -329,21 +329,6 @@ public:
     void Update_474C00(int a1);
 };
 
-MATCH_FUNC(0x476B90)
-RGE_Master_Missile_Object* RGE_Master_Missile_Object::D_476B90(int flags)
-{
-    (this)->Dtor_476F60();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x476F60)
-void RGE_Master_Missile_Object::Dtor_476F60()
-{
-    *(void**)this = &g_vt_621028;
-    Dtor_475980();
-}
-
 // 0x476F70 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0x180-byte object through its ctor 0x4878C0.
 class SNew476F70 {
@@ -353,24 +338,6 @@ public:
     char pad_04[0x180 - 4];
 };
 
-MATCH_FUNC(0x476F70)
-void* RGE_Master_Missile_Object::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
-{
-    if (recyclable_b0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
-        if (r) {
-            r->V_4(this, arg, a2, a3, a4);
-            return r;
-        }
-    }
-    return new SNew476F70(this, arg, a2, a3, a4, 1);
-}
-MATCH_FUNC(0x4771A0)
-void RGE_Master_Missile_Object::Write_4771A0(int a1)
-{
-    Write_476350(a1);
-    sub_4BEBD0(a1, (char*)this + 0x16d, 1);
-}
 MATCH_FUNC(0x4778B0)
 void RGE_Master_Moving_Object::Dtor_4778B0()
 {
