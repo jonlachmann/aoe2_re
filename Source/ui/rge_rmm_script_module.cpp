@@ -1123,6 +1123,9 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // (whatif.sh, `_cmd$` forced to -400 or -170) gives blk 51, the `?:` case 3 under
 // the same force 92: the shape is right, cmd's colour priority is the blocker
 // (the original splits cmd into eax/ecx pieces, ebp = #2 over the if switch).
+// 2026-12-22 wave 8 (97 -> 88): case 6 as `if (if_depth > 0) {dec..} else error` (the original falls
+// into the `dec eax` path and jumps to the shared error print; cases 4/5 keep the error arm first, as in
+// the original). Left: cmd's colour (ralog prio -38 still takes ebp; the #2 web has w=1, never a register).
 WIP_FUNC(0x4C7900)
 char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
@@ -1244,12 +1247,12 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             }
             break;
         case 6:
-            if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
-            } else {
+            if (if_depth_289f8 > 0) {
                 if_depth_289f8--;
                 if (if_state_28868[if_depth_289f8] == 2)
                     sub_4378C0(g_rms_log_73fe44, "%s", text);
+            } else {
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
             }
             break;
         }
