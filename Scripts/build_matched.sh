@@ -28,7 +28,7 @@ PY
 # drop objects of TUs that moved or were deleted (later stages glob *.o)
 sed 's|/|_|g;s|\.cpp$|.o|' "$LIST" > "$B/tus_obj.txt"
 for o in "$B"/Source_*.o; do
-  [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "${o%.o}.err"
+  [ -e "$o" ] && ! grep -qxF "$(basename "$o")" "$B/tus_obj.txt" && rm -f "$o" "$o.d" "${o%.o}.err"
 done
 
 ok=0; bad=0
@@ -37,7 +37,13 @@ for f in $(cat "$LIST"); do
   # a TU the original built unoptimised says so in a `// VC6_FLAGS:` line (Scripts/match.py)
   OPT=-O2
   head -40 "$R/$f" | grep -q '^// VC6_FLAGS:.*/Od' && OPT=-O0
-  if "$CC" -x c++ -std=c++98 -w $OPT -DMATCHED_NATIVE \
+  # up to date: the object is newer than the TU and every header it read (clang -MMD list)
+  if [ -f "$out" ] && [ -f "$out.d" ] && [ "$out.d" -nt "$R/$f" ] && \
+     [ -z "$(sed -e 's/^[^:]*://' -e 's/\\$//' "$out.d" | tr ' ' '\n' | grep . | \
+             while read -r d; do [ -e "$d" ] && [ ! "$d" -nt "$out" ] || echo x; done | head -1)" ]; then
+    ok=$((ok+1)); continue
+  fi
+  if "$CC" -x c++ -MMD -MF "$out.d" -std=c++98 -w $OPT -DMATCHED_NATIVE \
       -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
       -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
       -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \
