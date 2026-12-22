@@ -9,7 +9,7 @@
 
 class C_vt62363C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4BF280 [matched] — Source/ui/C_cluster_4BF6B0.cpp
-    virtual void slot_001();  // slot +0x004: sub_4BF310 [matched] — Source/ui/C_cluster_4BF6B0.cpp
-    void method_000();  // sub_4BF2A0 [matched]: same object, connected by this-edge call sites — Source/ui/C_cluster_4BF6B0.cpp
+    virtual void slot_000();  // slot +0x000: sub_4BF280 [matched] — Source/ui/rge_random_map_module.cpp
+    virtual void slot_001();  // slot +0x004: sub_4BF310 [matched] — Source/ui/rge_random_map_module.cpp
+    void method_000();  // sub_4BF2A0 [matched]: same object, connected by this-edge call sites — Source/ui/rge_random_map_module.cpp
 };

@@ -6,7 +6,7 @@
 
 class C_cluster_4BF790 {
 public:
-    void method_000();  // sub_4BF790 [matched] — Source/ui/C_cluster_4BF6B0.cpp
-    void method_001();  // sub_4BF7D0 [matched] — Source/ui/C_cluster_4BF6B0.cpp
-    void method_002();  // sub_4BF810 [matched] — Source/ui/C_cluster_4BF6B0.cpp
+    void method_000();  // sub_4BF790 [matched] — Source/ui/rge_random_map_module.cpp
+    void method_001();  // sub_4BF7D0 [matched] — Source/ui/rge_random_map_module.cpp
+    void method_002();  // sub_4BF810 [matched] — Source/ui/rge_random_map_module.cpp
 };

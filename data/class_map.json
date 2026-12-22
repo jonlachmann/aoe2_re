@@ -30845,13 +30845,13 @@
     "address": "0x4BF280",
     "name": "sub_4BF280",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4BF310",
     "name": "sub_4BF310",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    }
   ],
   "extra_methods": [
@@ -30859,7 +30859,7 @@
     "address": "0x4BF2A0",
     "name": "sub_4BF2A0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp",
+    "file": "Source/ui/rge_random_map_module.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -77260,19 +77260,19 @@
     "address": "0x4BF6B0",
     "name": "sub_4BF6B0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4BF890",
     "name": "sub_4BF890",
     "state": "wip",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4BF980",
     "name": "sub_4BF980",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4C2B50",
@@ -77310,19 +77310,19 @@
     "address": "0x4BF790",
     "name": "sub_4BF790",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4BF7D0",
     "name": "sub_4BF7D0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
     "address": "0x4BF810",
     "name": "sub_4BF810",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4BF6B0.cpp"
+    "file": "Source/ui/rge_random_map_module.cpp"
    }
   ],
   "extra_methods": []

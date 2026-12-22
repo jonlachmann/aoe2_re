@@ -8461,7 +8461,9 @@
    "0x4BF890",
    "0x4BF980",
    "0x4BF9D0"
-  ]
+  ],
+  "path": "Source/ui/rge_random_map_module.cpp",
+  "path_name": "inferred: core nv:0x4BF6B0 RGE_RANDOM_MAP_MODULE"
  },
  "TU146": {
   "kind": "game",

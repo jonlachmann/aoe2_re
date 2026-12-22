@@ -370,7 +370,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4BF890": {
-  "file": "Source/ui/C_cluster_4BF6B0.cpp",
+  "file": "Source/ui/rge_random_map_module.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "original recomputes b from a spilled byte-offset counter; 3 sessions",
