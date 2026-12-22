@@ -271,7 +271,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5C3660": {
-  "file": "Source/sim/C_diam_map.cpp",
+  "file": "Source/sim/tu_5C3170.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "edi push shrink-wrapped; 3 sessions, SymPad flat",
@@ -973,7 +973,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5C42D0": {
-  "file": "Source/sim/C_diam_map.cpp",
+  "file": "Source/sim/tu_5C3170.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "ty reload position: orig at the inner loop top (entered by jmp) + exit, ours once at the bottom",

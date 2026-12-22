@@ -15757,7 +15757,9 @@
    "0x5C4B20",
    "0x5C4B90",
    "0x5C4C00"
-  ]
+  ],
+  "path": "Source/sim/tu_5C3170.cpp",
+  "path_name": "placeholder"
  },
  "TU284": {
   "kind": "game",
