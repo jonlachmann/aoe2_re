@@ -72524,13 +72524,13 @@
     "address": "0x422A40",
     "name": "sub_422A40",
     "state": "matched",
-    "file": "Source/game/C_cluster_422A40.cpp"
+    "file": "Source/game/tchatlog.cpp"
    },
    {
     "address": "0x422D00",
     "name": "sub_422D00",
     "state": "matched",
-    "file": "Source/game/C_cluster_422A40.cpp"
+    "file": "Source/game/tchatlog.cpp"
    }
   ],
   "extra_methods": []

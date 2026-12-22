@@ -2288,7 +2288,9 @@
    "0x422E10",
    "0x422E20",
    "0x422FF0"
-  ]
+  ],
+  "path": "Source/game/tchatlog.cpp",
+  "path_name": "inferred: core nv:0x422A40 TChatLog"
  },
  "TU043": {
   "kind": "game",

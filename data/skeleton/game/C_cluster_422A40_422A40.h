@@ -6,6 +6,6 @@
 
 class C_cluster_422A40 {
 public:
-    void method_000();  // sub_422A40 [matched] — Source/game/C_cluster_422A40.cpp
-    void method_001();  // sub_422D00 [matched] — Source/game/C_cluster_422A40.cpp
+    void method_000();  // sub_422A40 [matched] — Source/game/tchatlog.cpp
+    void method_001();  // sub_422D00 [matched] — Source/game/tchatlog.cpp
 };
