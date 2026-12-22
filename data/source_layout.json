@@ -3790,7 +3790,9 @@
    "0x44B500",
    "0x44B860",
    "0x44B920"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_help.cpp",
+  "path_name": "inferred: core vt:0x61F268 TRIBE_Dialog_Help"
  },
  "TU070": {
   "kind": "game",
