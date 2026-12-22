@@ -5103,7 +5103,9 @@
    "0x4732B0",
    "0x4732E0",
    "0x473390"
-  ]
+  ],
+  "path": "Source/game/thotkeytable.cpp",
+  "path_name": "inferred: 11 of 11 functions are THotkeyTable"
  },
  "TU093": {
   "kind": "game",

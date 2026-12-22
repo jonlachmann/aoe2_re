@@ -31366,7 +31366,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x472FB0",
@@ -31380,7 +31380,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473010",
@@ -31394,7 +31394,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x4730D0",
@@ -31408,7 +31408,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473110",
@@ -31422,7 +31422,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473140",
@@ -31436,7 +31436,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x4731E0",
@@ -31450,7 +31450,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473200",
@@ -31464,7 +31464,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x4732B0",
@@ -31478,7 +31478,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x4732E0",
@@ -31492,7 +31492,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473390",
@@ -31506,7 +31506,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/game/C_global_6645C4.cpp"
+  "file": "Source/game/thotkeytable.cpp"
  },
  {
   "address": "0x473410",
