@@ -570,21 +570,9 @@ public:
 };
 
 // The game object (TRIBE_Game) as these executors use it.
-class T62AAE0XMap { public: void TrackSelected_4DF6B0(); };
+#include "ui/C_scr_game.hpp"   // folded: T62AAE0XMap
 class T62AAE0XView { public: void AddPing_5C3260(T62AAE0XObj* o, int a); };
-class T62AAE0XGame {
-public:
-    VD10(a) virtual void b0(); virtual void b1();
-    virtual T62AAE0XView* V30();                     // +0x30
-    virtual void b3(); virtual void b4(); virtual void b5();
-    virtual void Notify_40(int msg, int player, int a, int b, int c);   // +0x40
-    char pad_04[0x149c - 4];
-    T62AAE0XMap* map_149c;        // +0x149C
-    int PlaySound_4222C0(int id, int a2, int a3);
-    int M_422210(int i);
-};
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-#define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
 #include "globals.hpp"
 
 // Packet views (kind byte at +0).
@@ -857,7 +845,7 @@ void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
             RGE_Player* p = w->players_4c[c->a];
             if ((char)((TRIBE_Player*)p)->stance_16c6[c->b] != st) {
                 ((TRIBE_Player*)(p))->SetStance_5A47A0(c->b, st);
-                g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
+                g_game_6645c4->Notify_40(8, c->a, c->b, c->c, 0);
                 ((TRIBE_World*)world_4)->UpdateAllies_5EA9D0();
             }
             ((TRIBE_World*)world_4)->AutoTeams_5CF810();
@@ -900,7 +888,7 @@ void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
         for (int i = 0; i < l->count; i++) {
             S622368Item* u = l->items[i];
             if (u->type_8->type == 0x50 && u->notify_1ee != -1) {
-                g_6645c4X->Notify_40(0x7d, u->owner_c->player_id, u->notify_1ee, 0, 0);
+                g_game_6645c4->Notify_40(0x7d, u->owner_c->player_id, u->notify_1ee, 0, 0);
                 u->notify_1ee = -1;
             }
         }
@@ -1042,7 +1030,7 @@ void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
     case 7: world_4->players_4c[c->to]->Notify_78(0xa2, amt, 0); break;
     case 8: world_4->players_4c[c->to]->Notify_78(0xa3, amt, 0); break;
     }
-    g_6645c4X->Notify_40(7, c->from, c->to, c->res, (int)amt);
+    g_game_6645c4->Notify_40(7, c->from, c->to, c->res, (int)amt);
     world_4->players_4c[c->to]->Tribute_11C(c->from, c->to, 0x20a, c->res, (int)c->amount, 0);
 }
 #endif
@@ -1255,8 +1243,8 @@ go:
             T62AAE0XAct548220* act = new T62AAE0XAct548220(o, PI(0x14));
             if (act)
                 o->V318(act);
-            if ((o->b36 & 1) && g_6645c4X->map_149c)
-                g_6645c4X->map_149c->TrackSelected_4DF6B0();
+            if ((o->b36 & 1) && g_game_6645c4->screen_game_149c)
+                g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
             break;
         }
         case 2: {
@@ -1269,8 +1257,8 @@ go:
                 act = new T62AAE0XAct54C060(o, target, PF(0xc), PF(0x10), PI(0x14));
             if (act)
                 o->V318(act);
-            if ((o->b36 & 1) && g_6645c4X->map_149c)
-                g_6645c4X->map_149c->TrackSelected_4DF6B0();
+            if ((o->b36 & 1) && g_game_6645c4->screen_game_149c)
+                g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
             break;
         }
         case 3: {
@@ -1448,7 +1436,7 @@ void TRIBE_Command::Do111_58CC30(unsigned char* cc)
                 t->V38(x, y, o->z_40);
                 t->b184 = 0;
             } else {
-                g_6645c4X->Notify_40(0x85, o->owner_c->f9c, t->id_4, 0, 0);
+                g_game_6645c4->Notify_40(0x85, o->owner_c->f9c, t->id_4, 0, 0);
             }
         } else {
             o->M_52C120();
@@ -1470,12 +1458,12 @@ void TRIBE_Command::Do114_58CF80(unsigned char* c)
     o->M_52C240(&x, &y);
     if (y > -3000) {
         if (o->V2D8())
-            g_6645c4X->PlaySound_4222C0(0x2b, x, y);
+            g_game_6645c4->PlaySound_4222C0(0x2b, x, y);
         else
-            g_6645c4X->PlaySound_4222C0(0x2c, x, y);
+            g_game_6645c4->PlaySound_4222C0(0x2c, x, y);
     }
-    if ((o->b36 & 1) && o->owner_c->f9c == world_4x->player_94 && g_6645c4X->map_149c)
-        g_6645c4X->map_149c->TrackSelected_4DF6B0();
+    if ((o->b36 & 1) && o->owner_c->f9c == world_4x->player_94 && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x58D040 — command 115: flare at an object (+4) or a point (+0x14/+0x18)
@@ -1497,7 +1485,7 @@ void TRIBE_Command::Do115_58D040(unsigned char* cc)
     if (c->id != -1)
         o = world_4x->Get_5EA420(c->id);
     if ((short)c->player == world_4x->player_94)
-        g_6645c4X->PlaySound_4222C0(0x18, 0, 0);
+        g_game_6645c4->PlaySound_4222C0(0x18, 0, 0);
     for (int i = 1; i < world_4x->nplayers_48; i++) {
         if (c->on[i]) {
             T62AAE0XObj* r;
@@ -1506,8 +1494,8 @@ void TRIBE_Command::Do115_58D040(unsigned char* cc)
             else
                 r = world_4x->players_4c[i]->VA4(0x112, c->x, c->y, 0, 0);
             if (r && i == world_4x->player_94 && !g_chat_log_664524->GetHidden_422DB0(c->snd)) {
-                g_6645c4X->PlaySound_4222C0(0x11, 0, 0);
-                T62AAE0XView* v = g_6645c4X->V30();
+                g_game_6645c4->PlaySound_4222C0(0x11, 0, 0);
+                T62AAE0XView* v = ((T62AAE0XView*)g_game_6645c4->slot_012());
                 if (v)
                     v->AddPing_5C3260(r, 1);
             }
@@ -1700,8 +1688,8 @@ void TRIBE_Command::Do127_58D850(unsigned char* c)
         o->owner_c->TownBell_5A38C0(o->id_4);
     else
         o->owner_c->AllClear_5A3C10(o->id_4);
-    if ((o->b36 & 1) && g_6645c4X->map_149c)
-        g_6645c4X->map_149c->TrackSelected_4DF6B0();
+    if ((o->b36 & 1) && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x58D8B0 — command 128: the object's owner runs 0x5A3E70 on it.
@@ -2395,7 +2383,7 @@ void TRIBE_Command::Send115_58E700(unsigned char player, unsigned char snd, int 
     for (i = 1; i < 9; i++)
         p->on[i] = 0;
     for (i = 1; i < 9; i++) {
-        int k = g_6645c4X->M_422210(i);
+        int k = g_game_6645c4->Get_422210(i);
         if (k > 0 && g_chat_log_664524->GetChatTo_422D70(i))
             p->on[k] = 1;
     }

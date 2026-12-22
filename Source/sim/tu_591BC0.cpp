@@ -28,11 +28,7 @@ struct T5940C0Civ {
     int* avail_1c;                // +0x1C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
-struct T5940C0App {
-    char pad_00[0x41c];
-    RGE_Game_World* world_41c;      // +0x41C
-};
-extern T5940C0App* g_6645c4_5940C0;
+#include "sim/C_vt62C1E0.hpp"   // folded: T596FC0Game, T5940C0App, T593D50Game
 struct T5940C0Proto {
     char pad_00[0x5a];
     unsigned char b_5a;           // +0x5A
@@ -129,8 +125,6 @@ struct T593D50World {
     char pad_5c[0x1f4 - 0x5c];
     C_cluster_58F260* techs_1f4;  // +0x1F4
 };
-struct T593D50Game { char pad_00[0x41c]; T593D50World* world_41c; };
-extern T593D50Game* g_6645c4_593D50;
 
 // 0x593D50 — apply civ civ's tech-tree effects to this (the 0x16C0 tree
 // object, really a C_cluster_5942E0): effect commands 2 (enable unit/building
@@ -909,7 +903,7 @@ WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
     C_cluster_5942E0* t = (C_cluster_5942E0*)this;
-    T593D50World* w = g_6645c4_593D50->world_41c;
+    T593D50World* w = ((T593D50World*)g_game_6645c4->world_41C);
     int i;
     int k;
     int j;
@@ -952,8 +946,8 @@ found:
                 break;
             if (t->Set_593BD0(4, id, 3))
                 break;
-            C_cluster_58F260_Rec tr = g_6645c4_593D50->world_41c->techs_1f4->recs_0[id];
-            T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
+            C_cluster_58F260_Rec tr = ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->recs_0[id];
+            T593D50Effect* e2 = ((T593D50World*)g_game_6645c4->world_41C)->effects_58->M_462B20(tr.id_28);
             if (!e2)
                 break;
             for (j = 0; j < e2->count_24; j++) {
@@ -978,11 +972,11 @@ found:
         }
         }
     }
-    C_cluster_58F260_Rec* trecs = g_6645c4_593D50->world_41c->techs_1f4->recs_0;
-    for (int m = 0; m < g_6645c4_593D50->world_41c->techs_1f4->count_4; m++) {
+    C_cluster_58F260_Rec* trecs = ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->recs_0;
+    for (int m = 0; m < ((T593D50World*)g_game_6645c4->world_41C)->techs_1f4->count_4; m++) {
         C_cluster_58F260_Rec tr = trecs[m];
         if (tr.w12 > 0 && tr.w12 != ci) {
-            T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
+            T593D50Effect* e2 = ((T593D50World*)g_game_6645c4->world_41C)->effects_58->M_462B20(tr.id_28);
             if (e2) {
                 for (j = 0; j < e2->count_24; j++) {
                     switch (e2->recs_28[j].kind_0) {
@@ -1037,7 +1031,7 @@ int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
         S5953D0Rec* r = &arr_c[i];
         int id = r->field_0;
         if (id >= 0) {
-            T5940C0Civ* civ = ((T5940C0Civ**)g_6645c4_5940C0->world_41c->entries_54)[p->civ_155];
+            T5940C0Civ* civ = ((T5940C0Civ**)g_game_6645c4->world_41C->entries_54)[p->civ_155];
             if (id < civ->count_18 && civ->avail_1c[id]) {
                 if (id == 0x6d) {
                     r->f8 = 5;
@@ -1061,7 +1055,7 @@ int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
         S595420* r = &arr_14[i];
         int id = r->field_0;
         if (id >= 0) {
-            T5940C0Civ* civ = ((T5940C0Civ**)g_6645c4_5940C0->world_41c->entries_54)[p->civ_155];
+            T5940C0Civ* civ = ((T5940C0Civ**)g_game_6645c4->world_41C->entries_54)[p->civ_155];
             if (id < civ->count_18 && civ->avail_1c[id]) {
                 if (r->f14 >= 0) {
                     short s = Tech_5940C0(p)->M_5903AB((short)r->f14);

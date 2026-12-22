@@ -33,11 +33,7 @@ struct C_tpnl_tim_Player {
     float field_1670;              // +0x1670
 };
 
-class C_tpnl_tim_App {
-public:
-    int GetBounds_422290(int a, int* out);
-};
-extern C_tpnl_tim_App* g_tpnl_tim_6645C4;
+#include "sim/C_vt62C1E0.hpp"   // the game object g_game_6645c4 (was the view C_tpnl_tim_App)
 
 // engine: tpnl_tim ("tpnl_tim::draw" in 0x5AC770, "tpnl_tim::render_to_image_buffer" in 0x5ACDD0)
 // vtable 0x62BEF0 (was C_tpnl_tim)

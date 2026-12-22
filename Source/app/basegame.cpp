@@ -905,7 +905,6 @@ typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern void* g_664580;
 extern void* g_664514_41C330;
-extern void* g_6645c4_41C330;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -2972,7 +2971,7 @@ void V41C330::Dtor_41C330()
         CloseHandle(v->handle_38);
         v->handle_38 = 0;
     }
-    g_6645c4_41C330 = 0;
+    g_game_6645c4 = 0;
     if (v->hwnd_28)
         DestroyWindow(v->hwnd_28);
     Str_41C920(0x3eb, help, 0x100);

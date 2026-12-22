@@ -771,7 +771,6 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 
 extern int __cdecl sub_5FCA14_ftol();
 extern void* g_664580;
 extern void* g_664514_41C330;
-extern void* g_6645c4_41C330;
 #endif
 
 #ifndef MATCHED_NATIVE

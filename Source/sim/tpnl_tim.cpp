@@ -189,7 +189,7 @@ tail:
 MATCH_FUNC(0x5AC630)
 void TRIBE_Panel_Time::Refresh_5AC630()
 {
-    clock_118 = (C_tpnl_tim_Clock*)(*(void**)((char*)g_tpnl_tim_6645C4 + 0x41c));
+    clock_118 = (C_tpnl_tim_Clock*)g_game_6645c4->world_41C;
     start_time_120 = g_61C3C8();
 }
 
@@ -391,7 +391,7 @@ int TRIBE_Panel_Time::HandleIdle_5ACC70()
         if (player_11c)
         {
             int v;
-            g_tpnl_tim_6645C4->GetBounds_422290(player_11c->field_9c, &v);
+            g_game_6645c4->GetBounds_422290(player_11c->field_9c, &v);
             cur_value_124 = v;
         }
         else

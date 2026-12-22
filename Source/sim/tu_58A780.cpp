@@ -280,21 +280,9 @@ public:
 };
 
 // The game object (TRIBE_Game) as these executors use it.
-class T62AAE0XMap { public: void TrackSelected_4DF6B0(); };
+#include "ui/C_scr_game.hpp"   // folded: T62AAE0XMap
 class T62AAE0XView { public: void AddPing_5C3260(T62AAE0XObj* o, int a); };
-class T62AAE0XGame {
-public:
-    VD10(a) virtual void b0(); virtual void b1();
-    virtual T62AAE0XView* V30();                     // +0x30
-    virtual void b3(); virtual void b4(); virtual void b5();
-    virtual void Notify_40(int msg, int player, int a, int b, int c);   // +0x40
-    char pad_04[0x149c - 4];
-    T62AAE0XMap* map_149c;        // +0x149C
-    int PlaySound_4222C0(int id, int a2, int a3);
-    int M_422210(int i);
-};
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-#define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:

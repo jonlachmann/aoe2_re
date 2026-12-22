@@ -305,7 +305,6 @@ struct G7E60Wnd {
     void* hwnd_4;           // +0x4
 };
 #include "app/C_vt61DF78.hpp"   // folded: G7E60Game
-extern RGE_Base_Game* g_G7E60_6645C4;
 extern int g_G7E60_7715D8;   // 0x7715D8 edge-scroll active
 extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 
@@ -1737,10 +1736,10 @@ int C_vt62C7CC::KeyScroll_5C7E60()
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    if (g_G7E60_6645C4->Hook_41F660(0) == 1)
+    if (g_game_6645c4->Hook_41F660(0) == 1)
         goto fail;
     {
-        int st = g_G7E60_6645C4->gameMode_1D8;
+        int st = g_game_6645c4->gameMode_1D8;
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
@@ -1752,7 +1751,7 @@ int C_vt62C7CC::KeyScroll_5C7E60()
         short dx = 0;
         short dy = 0;
         int result = 0;
-        ProgInfo* world = g_G7E60_6645C4->progInfo_24;
+        ProgInfo* world = g_game_6645c4->progInfo_24;
         if (world_10c) {
             if (Key_5C84A0(2, 0, keys))
                 dx = -1;
@@ -1839,17 +1838,17 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    if (g_G7E60_6645C4->Hook_41F660(0))
+    if (g_game_6645c4->Hook_41F660(0))
         goto fail;
     {
-        int st = g_G7E60_6645C4->gameMode_1D8;
+        int st = g_game_6645c4->gameMode_1D8;
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
     if (GetForegroundWindow() != area_20->Wnd_4 || !active_78)
         goto fail;
     {
-        ProgInfo* world = g_G7E60_6645C4->progInfo_24;
+        ProgInfo* world = g_game_6645c4->progInfo_24;
         int result = 0;
         short dx = 0;
         short dy = 0;

@@ -149,13 +149,12 @@ public:
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T596FC0World
-struct T596FC0Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
+#include "sim/C_vt62C1E0.hpp"   // folded: T596FC0Game, T5940C0App, T593D50Game
 class T596FC0List {
 public:
     void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                      int a10, int a11, int a12, int a13);
 };
-extern T596FC0Game* g_6645c4_596FC0;
 extern T596FC0List* g_7407b0_596FC0;
 extern int g_7407a8_596FC0;
 extern int g_7407a0_596FC0;
@@ -578,7 +577,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     }
     if (outline) {
     short x0, y0, x1, y1, x2, y2, x3, y3;
-    T596FC0Map* map = ((T596FC0Map*)g_6645c4_596FC0->world_41c->map_34);
+    T596FC0Map* map = ((T596FC0Map*)g_game_6645c4->world_41C->map_34);
     float w = radius_x_34;
     float nw = -w;
     float nh = -radius_y_38;
