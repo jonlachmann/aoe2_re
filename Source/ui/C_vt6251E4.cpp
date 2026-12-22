@@ -630,14 +630,6 @@ public:
 
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 
-// 0x437C40 — log the join object's +0 word, then return it.
-MATCH_FUNC(0x437C40)
-int T4EE340Join::M_437C40()
-{
-    sub_4378C0(g_669558, (char*)0x650f04, *(int*)this);
-    return *(int*)this;
-}
-
 class T44CBD0_4EE340 {
 public:
     virtual void slot_000();

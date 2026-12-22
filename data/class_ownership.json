@@ -5586,7 +5586,7 @@
     "Source/game/C_global_669558.cpp": 2,
     "Source/game/tlobbyhandler.cpp": 1,
     "Source/game/tsyncchecker_439CB0.cpp": 1,
-    "Source/ui/C_vt6251E4.cpp": 1
+    "Source/game/tu_4378D0.cpp": 1
    },
    "other_files": [
     "Source/game/C_cluster_424BC0.cpp",
@@ -5594,7 +5594,7 @@
     "Source/game/C_global_669558.cpp",
     "Source/game/tlobbyhandler.cpp",
     "Source/game/tsyncchecker_439CB0.cpp",
-    "Source/ui/C_vt6251E4.cpp"
+    "Source/game/tu_4378D0.cpp"
    ],
    "staged_files": [],
    "split": true
