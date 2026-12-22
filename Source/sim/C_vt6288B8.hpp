@@ -36,28 +36,26 @@ struct T6288B8Gfx { char pad_00[0x35b4]; int f35b4; char pad_35b8[4]; int f35bc;
 #define T6288B8_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #include "app/C_vt61CE24.hpp"   // folded: T6288B8Unit
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
+#include "app/S40SetBulk.hpp"   // 0x409E10 SetByte, shared by the sub-actions (one call target)
 // Sub-actions 0x543560 queues on +0x34 (0x407460 move to an object,
 // 0x4073F0 move to a point: 0x44 bytes; 0x401170: 0x68 bytes).
-class T6288B8MoveObj {
+class T6288B8MoveObj : public S40SetBulk {
 public:
     T6288B8MoveObj(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
-    void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
-class T6288B8MovePt {
+class T6288B8MovePt : public S40SetBulk {
 public:
     T6288B8MovePt(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
-    void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
-class T6288B8Attack {
+class T6288B8Attack : public S40SetBulk {
 public:
     T6288B8Attack(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6, float a7, short a8, short a9);
-    void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char f3d;            // +0x3D
     char pad_3e[0x68 - 0x3e];
