@@ -482,7 +482,7 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
             ((TCommunications_Handler*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
             TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
             if (scr)
-                scr->Sound_4DCB10((int)g_game_6645c4->GetStringStatic_020(0x2331), 0);
+                scr->Sound_4DCB10(g_game_6645c4->GetStringStatic_020(0x2331), 0);
         } else
             ((TCommunications_Handler*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;

@@ -17,13 +17,8 @@ public:
     int Play_58A8B0(int n);
     int Num_58A970(char* text);
     void Free_58A9A0();
-};
-// 0x58A7E0 (tail-calls 0x58A9A0, i.e. the S58A780 teardown) as the chat-log
-// owner 0x422A40 runs it on its +0x128 S58A780 before freeing it; the matched
-// body is the free sub_58A7E0 (sim/C_vt62AAE0.cpp), forwarded natively.
-class Tr58A7E0 {
-public:
-    void Other_58A7E0();
+    void Other_58A7E0();          // 0x58A7E0 teardown (tail-calls 0x58A9A0; the matched body is the free
+                                  // sub_58A7E0 in sim/tu_58A780.cpp, forwarded natively)
 };
 class S58SetBulk {
 public:

@@ -1,4 +1,5 @@
 #include "C_vt62AAE0.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62B5A0.hpp"   // TRIBE_Player fields past the RGE_Player's 0x102C
@@ -589,7 +590,7 @@ public:
 };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
-extern TChatLog* g_chat_log_664524;
+#include "globals.hpp"
 
 // Packet views (kind byte at +0).
 struct T62AAE0XIds {              // count at +1, a player byte at +2, ids at +0xC
@@ -1510,7 +1511,7 @@ void TRIBE_Command::Do115_58D040(unsigned char* cc)
                 r = world_4x->players_4c[i]->VA4(0x112, o->x_38, o->y_3c, o->z_40, 0);
             else
                 r = world_4x->players_4c[i]->VA4(0x112, c->x, c->y, 0, 0);
-            if (r && i == world_4x->player_94 && !g_chat_log_664524->M_422DB0(c->snd)) {
+            if (r && i == world_4x->player_94 && !g_chat_log_664524->GetHidden_422DB0(c->snd)) {
                 g_6645c4X->PlaySound_4222C0(0x11, 0, 0);
                 T62AAE0XView* v = g_6645c4X->V30();
                 if (v)

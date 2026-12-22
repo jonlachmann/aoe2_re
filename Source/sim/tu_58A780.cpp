@@ -296,7 +296,6 @@ public:
 };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
-extern TChatLog* g_chat_log_664524;
 
 // T62AAE0X (the former view of this class) is folded into TRIBE_Command; the
 // executors below see the world and the objects through these views:

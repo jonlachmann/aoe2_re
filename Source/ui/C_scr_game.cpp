@@ -1,4 +1,6 @@
 #include "C_scr_game.hpp"
+#include "globals.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "C_pnl_lst.hpp"
@@ -2224,15 +2226,6 @@ void TRIBE_Screen_Game::HideChat_4DC820()
 }
 
 // 0x4DCB10 — play sound a1 (volume a2) through the comm sound service.
-class T4DCB10Snd {                // the 0x664524 comm/chat object
-public:
-    void AddLine_422A80(int a1, int a2, int a3, int a4);
-    char* GetLine_422CE0(int i);        // chat line i
-    int M_422E00();               // chat ring size
-    int Get_422E10();             // ring wrapped
-    int GetBufLeft_438680();             // chat line count
-};
-extern T4DCB10Snd* g_chat_log_664524;
 
 // 0x4DC860 — a new chat line `idx` arrived: before the window has scrolled to
 // the end, clear the eight lines and fill them from idx down; afterwards
@@ -2244,7 +2237,7 @@ void TRIBE_Screen_Game::AddChat_4DC860(int idx)
 {
     char buf[256];
     int i;
-    g_chat_log_664524->GetBufLeft_438680();
+    g_chat_log_664524->LineIndex_438680();
     chat_last_17d4 = idx;
     chat_reset_17cc = 1;
     if (!chat_end_17c8)
@@ -2295,7 +2288,7 @@ void TRIBE_Screen_Game::AddChat_4DC860(int idx)
 
 // (0x4DCB10, the sound helper declared above)
 MATCH_FUNC(0x4DCB10)
-void TRIBE_Screen_Game::Sound_4DCB10(int a1, int a2)
+void TRIBE_Screen_Game::Sound_4DCB10(char* a1, int a2)
 {
     g_chat_log_664524->AddLine_422A80(0, a1, -1, a2);
 }
@@ -4878,8 +4871,8 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
 {
     int i = 0;
     int step = 0;
-    int total = g_chat_log_664524->GetBufLeft_438680();
-    int ring = g_chat_log_664524->M_422E00();
+    int total = g_chat_log_664524->LineIndex_438680();
+    int ring = g_chat_log_664524->LineCount_422E00();
     char buf[256];
     if (dir < 0)
         step = -6;
@@ -4897,7 +4890,7 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
         chat_jump_17e4 = 0;
         chat_pos_17e0 = chat_last_17d4;
     }
-    int wrapped = g_chat_log_664524->Get_422E10();
+    int wrapped = g_chat_log_664524->Wrapped_422E10();
     int pos = chat_pos_17e0;
     if (wrapped)
     {
@@ -4935,7 +4928,7 @@ void TRIBE_Screen_Game::ScrollChat_4E82B0(int dir)
     }
     for (i = 0; i < chat_n_119c; i++)
     {
-        if (g_chat_log_664524->Get_422E10())
+        if (g_chat_log_664524->Wrapped_422E10())
         {
             if (i + pos > ring)
                 pos -= ring;

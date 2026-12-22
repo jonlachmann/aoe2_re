@@ -806,9 +806,7 @@ extern char g_65ca24;              // save section marker
 #undef P59CE70
 
 #include "ui/C_scr_game.hpp"   // folded: T59D370Main
-class T59D370Chat { public: void AddLine_422A80(int a1, char* text, int player, int a4); };
 class T59D370Mouse { public: void Poll_48B5B0(); };
-extern T59D370Chat* g_chat_log_664524;
 extern T59D370Mouse* g_mouse_pointer_66db7c;
 
 // 0x59DAC0 — base 0x4AB660, then map every other player's diplomacy

@@ -291,7 +291,7 @@ int Tc4BD400::Other_4BD400(int a1)
 void T474CE0::Other_474CE0(int a1)
 { ((Sb474CE0*)this)->M_474CE0(a1); }
 
-void Tr58A7E0::Other_58A7E0()
+void S58A780::Other_58A7E0()
 { sub_58A7E0(); }
 
 int __stdcall TInputPanel::Other_4A2140(int a1, char* a2, int a3)

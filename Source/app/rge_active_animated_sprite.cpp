@@ -154,7 +154,7 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
-#define LOG_5B5D00 ((TChatLog*)g_chat_log_664524)
+#define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
 #undef COMM_5B5D00
@@ -423,10 +423,10 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 // The catalog splits this body at 0x5B9F0F (size_overrides: 649 bytes).
 // The state test is an if/else chain (a switch gives a jump table).
 #ifndef MATCHED_NATIVE
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
 #define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
-#define CHAT_5B9DF0 ((S422D50*)g_chat_log_664524)
+#define CHAT_5B9DF0 g_chat_log_664524
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
 

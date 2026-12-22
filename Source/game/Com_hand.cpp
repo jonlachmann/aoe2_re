@@ -4,6 +4,8 @@
 
 // ---- from Source/game/C_global_66451C.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "globals.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_global_66451C.hpp"
@@ -282,7 +284,7 @@ struct Msg664F18 {
 };
 extern Msg664F18 g_664f18;
 #include <string.h>
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 // IDirectPlay4 view: Send is slot 0x68.
 struct IDP427510 {
@@ -1099,7 +1101,6 @@ public:
     void Default_439410(void* hdr);     // 0x439410
     void Delete_439A70(char* name);    // 0x439A70
 };
-extern int g_chat_log_664524;
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, ...); // _open
 typedef int (__cdecl *Open3Fn_4302F0)(const char* path, int flags, int mode);
 typedef int (__cdecl *Sprintf2Fn_4302F0)(char* buf, const char* fmt, const char* a, const char* b);
@@ -1237,7 +1238,6 @@ typedef void (__cdecl *Log4Fn_4322F0)(int h, int lvl, const char* fmt, int v);
 #ifndef MATCHED_NATIVE
 // 0x432430 — reset the 0x664524 player table and refill its nine slots from
 // the saved +0x2C4C values through the 0x4323F0 slot map.
-extern int g_chat_log_664524;
 #endif
 
 class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
@@ -1408,11 +1408,11 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 #include "ui/C_cluster_49F630.hpp"
 #include "app/C_vt61DF78.hpp"   // basegame object (base of TRIBE_Game)
 
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #include "game/C_cluster_424BC0.hpp"   // 0x424BC0 error reporter ctor, called by 0x425750
 
-#include "game/T4ED280Global.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #include "game/C_global_66451C.hpp"   // comm object (was S432Accessors)
 
@@ -9472,7 +9472,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _write of buf - tgthandle %d", out);
         saveChecksum_20f8 = 0;
         unlink_5FCC68(dst);
-        ((S422D50*)g_chat_log_664524)->AddLine_422A80(g_662be0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
+        g_chat_log_664524->AddLine_422A80(g_662be0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
         return;
     }
     g_registry_66451C->WriteString_4BDFB0(0, "ReceivingFile", "*", 2);
@@ -10921,7 +10921,7 @@ void TCommunications_Handler::M_431F50(char* name, int checksum)
     SaveMultiplayerGameHeader_4322F0(0, 1);
     TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
     if (scr)
-        scr->Sound_4DCB10((int)g_game_6645c4->GetStringStatic_020(0x2331), 0);
+        scr->Sound_4DCB10(g_game_6645c4->GetStringStatic_020(0x2331), 0);
     PostNotify_428460(0x17c8);
 }
 #endif
@@ -11243,7 +11243,7 @@ void TCommunications_Handler::M_4321B0()
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    ((TChatLog*)g_chat_log_664524)->AddLine_422A80(g_str_empty_662BE0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 #endif
 #undef DP_4262E0
@@ -11393,9 +11393,9 @@ int TCommunications_Handler::M_4323F0(char* p, int n)
 MATCH_FUNC(0x432430)
 void TCommunications_Handler::M_432430()
 {
-    ((S422D50*)g_chat_log_664524)->ClearLines_422D00();
+    g_chat_log_664524->ClearLines_422D00();
     for (int i = 0; i < 9; i++)
-        ((S422D50*)g_chat_log_664524)->SetChatTo_422D50(i,
+        g_chat_log_664524->SetChatTo_422D50(i,
             *(int*)((char*)this + 0x2c4c + M_4323F0((char*)block_26b0, i) * 4));
 }
 #endif
@@ -11485,7 +11485,7 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             rec->field_98 = w->players_4c[idx]->b155;
             rec->field_9c = g_game_6645c4->GetIndexed9C0_421A00(i - 1);
         }
-        hdr->array_59c[i] = ((TChatLog*)g_chat_log_664524)->GetChatTo_422D70(i);
+        hdr->array_59c[i] = g_chat_log_664524->GetChatTo_422D70(i);
     }
     hdr->field_c04 = g_game_6645c4->Get928_421760();
     if (hdr->field_c04)

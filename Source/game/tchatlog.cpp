@@ -9,8 +9,7 @@
 #include "crt/crt_callees.hpp"
 #include "C_cluster_422A40.hpp"
 #include "matched_mem.h"
-#include "game/S422D50.hpp"
-#include "game/T4ED280Global.hpp"
+#include "sim/S58A780.hpp"
 #include "game/C_global_66451C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include <string.h>
@@ -19,7 +18,7 @@
 
 // 0x422D00 — release the 51 pointer slots at +0x54, then clear +0x124.
 
-// 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
+// 0x422980 — initialize the TChatLog-derived grid object: zero the two 10-entry
 // arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
 // (argument is g_game_6645c4+0x80), store it at +0x128, set +0 to the caller's
 // context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
@@ -37,7 +36,7 @@ public:
 };
 
 // 0x422A40 — helper call then release the pointer field at +0x128.
-#include "sim/S58A780.hpp"   // Tr58A7E0
+#include "sim/S58A780.hpp"
 
 // 0x422A80 — chat log: append "<prefix><from>: <text>" (or "<prefix><text>")
 // to the 51-slot ring at +0x54, post 0x400/(0x17D5|0x17D6) to the window at +0,
@@ -100,10 +99,10 @@ MATCH_FUNC(0x422980)
 TChatLog* TChatLog::Init_422980(int a1)
 {
     memset(chatTo_04, 0, sizeof(chatTo_04));
-    memset(arr_2c, 0, sizeof(arr_2c));
+    memset(hidden_2c, 0, sizeof(hidden_2c));
     S422980Name* p = new S422980Name(((TG6645L*)g_game_6645c4)->Get_80());
-    *(int*)((char*)this) = a1;
-    display_128 = (Tr58A7E0*)p;
+    window_00 = a1;
+    display_128 = (S58A780*)p;
     wrapped_120 = 0;
     for (int i3 = 0; i3 < 51; i3++)
         lines_54[i3] = 0;
@@ -119,7 +118,7 @@ MATCH_FUNC(0x422A40)
 void TChatLog::Destroy_422A40()
 {
     ClearLines_422D00();
-    Tr58A7E0* p = this->display_128;
+    S58A780* p = this->display_128;
     if (p) {
         p->Other_58A7E0();
         free_5F90B0(p);
@@ -127,9 +126,9 @@ void TChatLog::Destroy_422A40()
 }
 
 MATCH_FUNC(0x422A70)
-int T4ED280Global::GetDisplay_422A70()
+S58A780* TChatLog::GetDisplay_422A70()
 {
-    return *(int*)((char*)this + 0x128);
+    return display_128;
 }
 
 MATCH_FUNC(0x422A80)
@@ -153,25 +152,25 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
         wrapped_120 = 1;
     }
     if (lines_54[lineIndex_124])
-        free_5F90B0((void*)lines_54[lineIndex_124]);
+        free_5F90B0(lines_54[lineIndex_124]);
     int len = strlen(msg) + 1;
     if (from)
         len += strlen(from) + 2;
     len += strlen(prefix);
-    lines_54[lineIndex_124] = (int)calloc_5F8FF0(len, 1);
+    lines_54[lineIndex_124] = (char*)calloc_5F8FF0(len, 1);
     if (!lines_54[lineIndex_124])
         return 0;
     if (from)
-        ((Sprintf3_422A80)sub_5FCE14)((char*)lines_54[lineIndex_124], "%s%s: %s", prefix, from, msg);
+        ((Sprintf3_422A80)sub_5FCE14)(lines_54[lineIndex_124], "%s%s: %s", prefix, from, msg);
     else
-        ((Sprintf2_422A80)sub_5FCE14)((char*)lines_54[lineIndex_124], "%s%s", prefix, msg);
+        ((Sprintf2_422A80)sub_5FCE14)(lines_54[lineIndex_124], "%s%s", prefix, msg);
     if (priv)
-        g_61C32C(*(void**)pad_00, 0x400, 0x17d6, lineIndex_124);
+        g_61C32C((void*)window_00, 0x400, 0x17d6, lineIndex_124);
     else
-        g_61C32C(*(void**)pad_00, 0x400, 0x17d5, lineIndex_124);
+        g_61C32C((void*)window_00, 0x400, 0x17d5, lineIndex_124);
     if (display_128) {
-        if (player == -1 || !arr_2c[player])
-            ((S58A780*)display_128)->Chat_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
+        if (player == -1 || !hidden_2c[player])
+            display_128->Chat_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
     }
     return 1;
 #else
@@ -180,7 +179,7 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
 }
 
 MATCH_FUNC(0x422CE0)
-int S422D50::GetLine_422CE0(int i)
+char* TChatLog::GetLine_422CE0(int i)
 {
     if (i >= 0 && i <= 0x32)
         return lines_54[i];
@@ -191,7 +190,7 @@ MATCH_FUNC(0x422D00)
 void TChatLog::ClearLines_422D00()
 {
     for (int i = 0; i < 0x33; ++i) {
-        void* p = (void*)lines_54[i];
+        void* p = lines_54[i];
         if (p)
             free_5F90B0(p);
         lines_54[i] = 0;
@@ -201,20 +200,20 @@ void TChatLog::ClearLines_422D00()
 
 // 0x422D40 — set +0x00 (the window that receives the chat notifications).
 MATCH_FUNC(0x422D40)
-void S422D50::M_422D40(int v)
+void TChatLog::SetWindow_422D40(int v)
 {
-    *(int*)((char*)this + 0x0) = v;
+    window_00 = v;
 }
 
 MATCH_FUNC(0x422D50)
-void S422D50::SetChatTo_422D50(int i, int v)
+void TChatLog::SetChatTo_422D50(int i, int v)
 {
     if (i > 0 && i <= 9)
         chatTo_04[i] = v;
 }
 
 MATCH_FUNC(0x422D70)
-int S422D50::GetChatTo_422D70(int i)
+int TChatLog::GetChatTo_422D70(int i)
 {
     if (i >= 0 && i <= 9)
         return chatTo_04[i];
@@ -222,46 +221,46 @@ int S422D50::GetChatTo_422D70(int i)
 }
 
 MATCH_FUNC(0x422D90)
-void S422D50::M_422D90(int i, int v)
+void TChatLog::SetHidden_422D90(int i, int v)
 {
     if (i > 0 && i <= 9)
-        arr_2c[i] = v;
+        hidden_2c[i] = v;
 }
 
 MATCH_FUNC(0x422DB0)
-int S422D50::M_422DB0(int i)
+int TChatLog::GetHidden_422DB0(int i)
 {
     if (i >= 0 && i <= 9)
-        return arr_2c[i];
+        return hidden_2c[i];
     return 0;
 }
 
 MATCH_FUNC(0x422DD0)
 void TChatLog::M_422DD0()
 {
-    Tr58A7E0* a = display_128;
+    S58A780* a = display_128;
     if (a != 0)
-        ((S58A780*)a)->Free_58A9A0();
+        a->Free_58A9A0();
 }
 
 MATCH_FUNC(0x422DE0)
 int TChatLog::M_422DE0(int a)
 {
     if (display_128)
-        return ((S58A780*)display_128)->M_58A9D0(a);
+        return display_128->M_58A9D0(a);
     return 1;
 }
 
 MATCH_FUNC(0x422E00)
-int M_422E00()
+int TChatLog::LineCount_422E00()
 {
     return 0x32;
 }
 
 MATCH_FUNC(0x422E10)
-int T4ED280Global::Get_422E10()
+int TChatLog::Wrapped_422E10()
 {
-    return *(int*)((char*)this + 0x120);
+    return wrapped_120;
 }
 
 // 0x422E20 — blend each palette entry toward the `target` colour (passed as a

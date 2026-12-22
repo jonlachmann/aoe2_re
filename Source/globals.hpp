@@ -344,3 +344,5 @@ extern unsigned long (__stdcall *g_61c3c8)();                // 0x61C3C8 IAT slo
 extern int g_664528;                                        // 0x664528 main window handle (HWND; 0x41D6A0 stores hwnd_28)
 extern unsigned int g_6221bc[32];                           // 0x6221BC bit-mask table indexed by category (1 << i)
 extern unsigned int* g_77227c[256];                                   // 0x77227C per-row visibility bit words (VisBits, engine-late/C_visgrid.hpp)
+class TChatLog;
+extern TChatLog* g_chat_log_664524;                         // 0x664524 chat log (game/C_cluster_422A40.hpp)

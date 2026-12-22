@@ -177,7 +177,7 @@ public:
 // 0x4F4420 — slot +0x64 override: COMM_LAUNCH_GAME (0x17AF) starts the saved
 // game (stop the +0xB9C sound, reset the chat, load the comm object's save
 // name); everything else goes to the base handler 0x4F9AE0.
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #include "ui/C_cluster_49F630.hpp"
 

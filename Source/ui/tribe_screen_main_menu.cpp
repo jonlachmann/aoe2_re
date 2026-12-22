@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt6251E4.cpp
 #include "C_vt6251E4.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
@@ -578,11 +579,6 @@ public:
 #define REG340 g_registry_66451C
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
-class T4EE340Net {
-public:
-    S58A780* GetDisplay_422A70();
-};
-extern int g_chat_log_664524;
 
 struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
 };
@@ -934,7 +930,6 @@ extern void __cdecl sub_4EE210();
 #include "sim/C_vt62C1E0.hpp"   // structure pass 2: the global
 #include "matched_mem.h"
 
-extern int g_chat_log_664524;
 
 #include "ui/C_cluster_4AF360.hpp"
 #include "ui/C_cluster_4AF870.hpp"
@@ -1612,10 +1607,10 @@ void T4ED280Self::BuildOptions_4ED280()
     if (Vt_72((__int16**)this, (__int16**)field_978, 0x2536, 0x272, 0x17E, 0x9E, 0x26, 0xB,
               0, 1, 1) == 0)
         return;
-    T4ED280Global* g = ((T4ED280Global*)ADDR(g_chat_log_664524));
+    TChatLog* g = g_chat_log_664524;
     if (g == 0)
         return;
-    int r = g->GetDisplay_422A70();
+    S58A780* r = g->GetDisplay_422A70();
     if (r == 0)
         return;
     if (((T4ED280Bulk*)r)->M_58A800() != 0)
@@ -2403,7 +2398,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         {
             if (g_chat_log_664524)
             {
-                S58A780* svc = ((T4EE340Net*)g_chat_log_664524)->GetDisplay_422A70();
+                S58A780* svc = g_chat_log_664524->GetDisplay_422A70();
                 if (svc)
                 {
                     if (CTL340(field_97c)->M_4AF9F0())

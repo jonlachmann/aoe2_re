@@ -4,6 +4,8 @@
 
 // ---- from Source/sim/C_vt6280B4.cpp
 #include "sim/C_vt628448.hpp"
+#include "globals.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "C_vt6280B4.hpp"
 
 // 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
@@ -156,7 +158,7 @@ public:
 
 #include "game/C_cluster_422A40.hpp"
 
-extern int g_chat_log_664524;
+#include "globals.hpp"
 
 #else
 
@@ -487,7 +489,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
             if (view)
                 ((T53View5C*)view)->AddPing_5C3260(a1, 1);
             if (g_game_6645c4->helpMode_B48 && g_chat_log_664524)
-                ((TChatLog*)g_chat_log_664524)->AddLine_422A80(
+                g_chat_log_664524->AddLine_422A80(
                     0, g_game_6645c4->GetStringStatic_020(0x29129), -1, 1);
         }
     }

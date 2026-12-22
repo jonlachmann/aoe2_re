@@ -5,6 +5,8 @@
 
 // ---- from Source/sim/C_vt62C1E0.cpp
 #include "C_vt62C1E0.hpp"
+#include "globals.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
@@ -251,7 +253,6 @@ public:
     char* PlayerName_42DB70(int player);
 };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-extern int g_chat_log_664524;
 extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
 extern unsigned char g_65e3c7;
@@ -259,7 +260,7 @@ extern unsigned char g_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
-#define LOG_5B5D00 ((TChatLog*)g_chat_log_664524)
+#define LOG_5B5D00 g_chat_log_664524
 #undef PL_5B5D00
 #undef SCR_5B5D00
 #undef COMM_5B5D00
@@ -535,7 +536,7 @@ class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); }
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* field_15f0; T15F0* Get15F0() { return field_15f0; } };
 
-extern int g_664514, g_664518, g_comm_handler_664520, g_chat_log_664524, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_comm_handler_664520, g_66452c, g_saved_game_list_66450c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];
@@ -1038,7 +1039,7 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 // The catalog splits this body at 0x5B9F0F (size_overrides: 649 bytes).
 // The state test is an if/else chain (a switch gives a jump table).
 #ifndef MATCHED_NATIVE
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
 class T5B9DF0Snd {
 public:
@@ -1061,7 +1062,7 @@ public:
     int Get1E31_432100();
 };
 #define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
-#define CHAT_5B9DF0 ((S422D50*)g_chat_log_664524)
+#define CHAT_5B9DF0 g_chat_log_664524
 #undef CFG_5B9DF0
 #undef CHAT_5B9DF0
 
@@ -3396,7 +3397,7 @@ char* TRIBE_Game::Name_5B5CB0(int i)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
-#define LOG_5B5D00 ((TChatLog*)g_chat_log_664524)
+#define LOG_5B5D00 g_chat_log_664524
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B5D00)
@@ -5255,7 +5256,7 @@ int TRIBE_Game::Cheat_5B9740(int player, char* text)
 #define CFG_5B9DF0 ((T5B9DF0Cfg*)g_comm_handler_664520)
 #endif
 #ifndef MATCHED_NATIVE
-#define CHAT_5B9DF0 ((S422D50*)g_chat_log_664524)
+#define CHAT_5B9DF0 g_chat_log_664524
 #endif
 #pragma function(strcpy)
 #ifndef MATCHED_NATIVE

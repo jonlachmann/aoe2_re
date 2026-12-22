@@ -1947,15 +1947,6 @@ public:
 #define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
 
 // 0x4DCB10 — play sound a1 (volume a2) through the comm sound service.
-class T4DCB10Snd {                // the 0x664524 comm/chat object
-public:
-    void AddLine_422A80(int a1, int a2, int a3, int a4);
-    char* GetLine_422CE0(int i);        // chat line i
-    int M_422E00();               // chat ring size
-    int Get_422E10();             // ring wrapped
-    int GetBufLeft_438680();             // chat line count
-};
-extern T4DCB10Snd* g_chat_log_664524;
 
 // 0x4DCBF0 — key_down_action: unless a modal panel is up, offer the key to
 // the +0x11A0 overlay first; Ctrl+Alt+Shift+letter/digit (not multiplayer
@@ -11241,7 +11232,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // the three exits (12 combinations): no change.
 // wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
 // exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

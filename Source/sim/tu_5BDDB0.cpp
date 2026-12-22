@@ -1,6 +1,8 @@
 // S5BE940 — scenario trigger effect (methods 0x5BE8D0..0x5BEC40), moved out
 // of free_sim.cpp. Layout and notes: sim/S5BE940.hpp.
 #include "Function.hpp"
+#include "globals.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/S5BE940.hpp"
@@ -129,12 +131,12 @@ void S5BE940::Save_5BDFB0(int fd)
 #include "sim/C_cluster_520CE0.hpp"
 #include "sim/C_vt62C7CC.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "game/C_vt61E8A0.hpp"
 #include "ui/C_vt622368.hpp"
 #include "ui/C_scr_game.hpp"
 #include "app/C_vt61CE24.hpp"
-extern S422D50* g_chat_log_664524;
+#include "globals.hpp"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
 // local view kept: the master's +0x24 create slot (TB5Proto has no vtable) and

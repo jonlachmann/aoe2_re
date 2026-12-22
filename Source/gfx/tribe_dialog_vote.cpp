@@ -7,6 +7,7 @@
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
 // comm object g_comm_handler_664520 and the debug sink 0x4378C0.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -21,12 +22,11 @@
 #include "ui/C_cluster_4AF870.hpp"
 #include "ui/C_scr_game.hpp"
 #include "ui/T51E7F0Entry.hpp"
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 #include "crt/win32_imports.hpp"
 extern "C" void __cdecl sub_619860(int a1);
-extern S422D50* g_chat_log_664524;
 extern char g_662be0[];
 
 // Local views of the world's per-player record and its palette entry at
@@ -237,7 +237,7 @@ inline int TRIBE_Dialog_Vote::ChatEdit_Inline_45CBA0(int a2)
         if (g_game_6645c4->gameMode_1D8 != 5)
             g_comm_handler_664520->ChatToAll_42A6A0(buf);
     } else {
-        parent->Sound_4DCB10((int)buf, 0);
+        parent->Sound_4DCB10(buf, 0);
     }
 done:
     chatEdit_884->SetText_4B3160(g_662be0);
@@ -758,14 +758,14 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     chatEdit_884->SetHelp_4A21B0(0x7850, -1);
     int n;
     int k;
-    if (g_chat_log_664524->Get_422E10()) {
-        n = g_chat_log_664524->GetBufLeft_438680();
+    if (g_chat_log_664524->Wrapped_422E10()) {
+        n = g_chat_log_664524->LineIndex_438680();
         for (k = n + 1; k < 0x32; k++)
             list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
         for (k = 0; k <= n; k++)
             list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
     } else {
-        n = g_chat_log_664524->GetBufLeft_438680();
+        n = g_chat_log_664524->LineIndex_438680();
         for (k = 0; k <= n; k++)
             list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
     }

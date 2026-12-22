@@ -178,7 +178,6 @@ public:
 #define REG340 g_registry_66451C
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
-extern int g_chat_log_664524;
 
 struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
 };

@@ -139,8 +139,7 @@ typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 // 0x4F4420 — slot +0x64 override: COMM_LAUNCH_GAME (0x17AF) starts the saved
 // game (stop the +0xB9C sound, reset the chat, load the comm object's save
 // name); everything else goes to the base handler 0x4F9AE0.
-#include "game/S422D50.hpp"
-extern S422D50* g_chat_log_664524;
+#include "game/C_cluster_422A40.hpp"
 typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 
 #include "ui/C_cluster_49F630.hpp"
@@ -517,7 +516,7 @@ int TRIBE_Screen_MP_Setup_Load::UserCommand_4F4420(unsigned msg, int arg)
         g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
         g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
     }
-    g_chat_log_664524->M_422D40(g_664528);
+    g_chat_log_664524->SetWindow_422D40(g_664528);
     g_comm_handler_664520->SetWindow_42E3D0(g_664528);
     g_game_6645c4->LoadGame_5B7D90(g_comm_handler_664520->text_26cc);
     return 1;
@@ -630,7 +629,7 @@ int TRIBE_Screen_MP_Setup_Load::Launch_4F47C0()
             g_comm_handler_664520->SetPlayerState_42D5B0(p, 3);
     }
     g_comm_handler_664520->StartGameSession_42EE70();
-    g_chat_log_664524->M_422D40(g_664528);
+    g_chat_log_664524->SetWindow_422D40(g_664528);
     g_comm_handler_664520->SetWindow_42E3D0(g_664528);
     if (!g_game_6645c4->LoadGame_5B7D90(g_comm_handler_664520->text_26cc)) {
         MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);

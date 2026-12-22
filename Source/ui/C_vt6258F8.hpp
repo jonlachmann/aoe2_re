@@ -333,7 +333,7 @@ public:
     int Cancel_4F9170(int a);          // returns nonzero when it handled the request
     void RandomColors_4F8D70();              // random colour slots for the humans
     void ShowIP_4F8EE0();              // "IPDialog": list our host addresses
-    void AddChat_4F9480(int name, int a2);
+    void AddChat_4F9480(char* text, int colour);
     void ShowCountdown_4F9520(int a);
     int UserCommand_4F9AE0(unsigned msg, int arg);   // slot 25 (+0x64) user/comm commands
     void AddChatName_4FB4D0(int a);

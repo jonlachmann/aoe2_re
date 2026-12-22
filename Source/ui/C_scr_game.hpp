@@ -398,7 +398,7 @@ public:
     void ShowChat_4DC7D0();
     void HideChat_4DC820();
     void AddChat_4DC860(int idx);
-    void Sound_4DCB10(int a1, int a2);
+    void Sound_4DCB10(char* text, int priv);   // 0x4DCB10 add a line to the chat log
     void SetMessage_4DCB30(char* text, int a2, int secs, int idx);
     void ClearMessage_4DCBD0(int idx);
     int KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift);  // key_down_action

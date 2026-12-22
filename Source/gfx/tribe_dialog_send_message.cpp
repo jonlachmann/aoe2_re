@@ -2,10 +2,10 @@
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 extern "C" void __cdecl sub_619860(int a1);
-extern S422D50* g_chat_log_664524;
+#include "globals.hpp"
 
 #ifndef MATCHED_NATIVE
 // 0x44D7E0 — constructor ("Send Message Dialog", parent screen): the two
@@ -199,7 +199,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
             checkB_864[row]->SetShape_4AF4D0(0, shape_8cc, 0);
             checkB_864[row]->SetShape_4AF4D0(1, shape_8cc, 2);
             checkB_864[row]->SetInt_5AED50(2);
-            if (g_chat_log_664524->M_422DB0(i))
+            if (g_chat_log_664524->GetHidden_422DB0(i))
                 checkB_864[row]->SetState_F4(1);
             else
                 checkB_864[row]->SetState_F4(0);
@@ -282,14 +282,14 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     cancel_8b4->SetHelp_4A21B0(0x7531, -1);
     int last;
     int j;
-    if (g_chat_log_664524->Get_422E10()) {
-        last = g_chat_log_664524->GetBufLeft_438680();
+    if (g_chat_log_664524->Wrapped_422E10()) {
+        last = g_chat_log_664524->LineIndex_438680();
         for (j = last + 1; j < 50; j++)
             chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
         for (j = 0; j <= last; j++)
             chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
     } else {
-        last = g_chat_log_664524->GetBufLeft_438680();
+        last = g_chat_log_664524->LineIndex_438680();
         for (j = 0; j <= last; j++)
             chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
     }
@@ -588,9 +588,9 @@ void TRIBE_Dialog_Send_Message::Apply_44EB40()
             else
                 g_chat_log_664524->SetChatTo_422D50(players_8d0[i], 1);
             if (!checkB_864[i]->GetState_4AF9F0())
-                g_chat_log_664524->M_422D90(players_8d0[i], 0);
+                g_chat_log_664524->SetHidden_422D90(players_8d0[i], 0);
             else
-                g_chat_log_664524->M_422D90(players_8d0[i], 1);
+                g_chat_log_664524->SetHidden_422D90(players_8d0[i], 1);
         }
     }
 }

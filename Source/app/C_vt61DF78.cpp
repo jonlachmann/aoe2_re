@@ -175,7 +175,6 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 
 extern int __cdecl sub_5FCA14_ftol();
 extern void* g_664580;
 extern T41C330G50c* g_saved_game_list_66450c;
-extern TChatLog* g_chat_log_664524;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 // The +0x20C record loop reads the table through `rp`, a named field pointer
@@ -836,7 +835,6 @@ void RGE_Base_Game::Shutdown_41EB60()
 // (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
 class TS41ECF0 { public: void Reload_51FDD0(void* screen); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-class T422DE0 { public: void M_422DE0(void* screen); };
 MATCH_FUNC(0x41ECF0)
 int RGE_Base_Game::M_41ECF0()
 {
@@ -852,9 +850,9 @@ int RGE_Base_Game::M_41ECF0()
                 ((TS41ECF0**)world_41C->sounds_3c)[i]->Reload_51FDD0(soundSystem_80);
         }
         g_panel_system_66ea48.Slot01_4A0000();
-        T422DE0* o = *(T422DE0**)&g_chat_log_664524;
+        TChatLog* o = g_chat_log_664524;
         if (o)
-            o->M_422DE0(soundSystem_80);
+            o->M_422DE0((int)soundSystem_80);
         slot_049();
     }
     return 1;
@@ -2326,7 +2324,6 @@ void __cdecl Hook_422980Init(void* p, int a1)
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
 // and the operator-new/ctor/free-unwind sequence.
 #ifdef MATCHED_NATIVE
-extern void* g_chat_log_664524;   // the guest declaration (T41C330G524*) is above, guest-only
 #endif
 MATCH_FUNC(0x41DBA0)
 int RGE_Base_Game::slot38_41DBA0()

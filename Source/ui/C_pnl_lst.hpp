@@ -137,7 +137,7 @@ public:
     int FindValueIndex_4BCF50(int a2);
     void Clear_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
     int GetLineCount_4BCE40();               // line count
-    void WordWrapAppend_4BA810(int text, int a2, int a3);   // 0x4BA810 append text
+    int WordWrapAppend_4BA810(char* text, void* a2, int a3);   // 0x4BA810 append text (pnl_txt::word_wrap_append)
     int AppendLine_4BCFB0(int text, int a2, int a3);   // append line
     int ReplaceLine_4BD2B0(int index, int text, int a3, int a4);  // replace line
     int RemoveLine_4BD310(int index);      // remove line

@@ -20,7 +20,7 @@ class TSyncChecker;
 struct TCommGuid { int a, b, c, d; };   // 16-byte GUID passed by value (0x42F0B0)
 class S434530;
 class TDPlayErrorReporter;
-class S422D50;
+class TChatLog;
 struct D429280;
 struct P429280;
 
@@ -129,7 +129,7 @@ public:
     int field_c;                  // +0x0C
     int field_10;                 // +0x10
     char pad_14[0x18 - 0x14];
-    GPTR(S422D50) chatLog_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
+    GPTR(TChatLog) chatLog_18;       // +0x18 0x664524 player table (0x42A630 -> 0x422D70)
     int isHost_1c;                 // +0x1C (0x42D5B0)
     int field_20;                 // +0x20
     char buf_24[0xfc5 - 0x24];    // +0x24 receive buffer (0xFA0 bytes + NUL, 0x427200)

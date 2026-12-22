@@ -120,7 +120,6 @@ class T41C330G50c { public: void D_438F00(); };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern void* g_664580;
 extern T41C330G50c* g_saved_game_list_66450c;
-extern TChatLog* g_chat_log_664524;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 #endif
@@ -294,7 +293,6 @@ extern void __cdecl Hook_422980Init(void* p, int a1);
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
 // and the operator-new/ctor/free-unwind sequence.
 #ifdef MATCHED_NATIVE
-extern void* g_chat_log_664524;   // the guest declaration (T41C330G524*) is above, guest-only
 #endif
 
 #ifndef MATCHED_NATIVE

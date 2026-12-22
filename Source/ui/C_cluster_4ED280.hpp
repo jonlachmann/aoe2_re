@@ -187,7 +187,7 @@ public:
     void ActivateButtons_4ED630(int a1);
     void EnableRowButton_4F22F0(int* ctl, int a2);
 };
-#include "game/T4ED280Global.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 // Result of 0x422A70, with the 0x58A800 entry.
 class T4ED280Bulk {

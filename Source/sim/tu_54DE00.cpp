@@ -6,6 +6,7 @@
 // C_global_7409EC — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
@@ -21,7 +22,7 @@ extern char* g_player_7409ec;
 extern char* g_7409E0;
 class TAIRuleEngine;
 extern TAIRuleEngine* g_ai_rule_engine_7409f0;   // the rule engine (app/C_cluster_40F0C0.hpp)
-extern char* g_chat_log_664524;
+#include "globals.hpp"
 extern char* g_7409E8;
 extern int g_740AF8;
 
@@ -80,10 +81,6 @@ public:
     int x1_20;                    // +0x20
     int y1_24;                    // +0x24
 };
-class T422A80Chat {
-public:
-    void Chat_422A80(int from, char* text, int a3, int a4);
-};
 #include "app/C_cluster_40E1C0.hpp"
 #include "types/game/C_cluster_42A6A0.h"
 #include "engine-late/C_vt62D238.hpp"   // folded: T7409F4World
@@ -101,16 +98,8 @@ public:
 
 // 0x54E370 — AI chat: when the AI is the local player's, send string a
 // (0x40E270 lookup) through the comm object as from its player +0x98.
-class T40E270 {
-public:
-    int Item_40E270(int a1, int a2, int a3);
-};
 // The chat-log add 0x422A80 (Sr422A80::Add_422A80, 4 args) as this caller
 // declares it: the original pushes only (from, text) here.
-class T422A80Call2 {
-public:
-    void AddLine_422A80(int from, int text);
-};
 
 void __cdecl sub_54E9D0(int id, int v);   // defined below
 // 0x54EB60 — AI rule action: 0x54E9D0(a, random b .. b+c-1).
@@ -514,7 +503,7 @@ MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
 {
 #ifndef MATCHED_NATIVE
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80(*(int*)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
+    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
 #endif
 }
 #undef T7409_PAD10
@@ -526,7 +515,7 @@ MATCH_FUNC(0x54E2E0)
 void __cdecl sub_54E2E0(int id)
 {
 #ifndef MATCHED_NATIVE
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80(*(int*)(g_player_7409ec + 0x98),
+    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98),
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
@@ -540,7 +529,7 @@ void __cdecl sub_54E320(int a, int b)
 {
 #ifndef MATCHED_NATIVE
     int id = rand() % b + a;
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80(*(int*)(g_player_7409ec + 0x98),
+    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98),
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
@@ -553,7 +542,7 @@ void __cdecl sub_54E370(int a)
 {
 #ifndef MATCHED_NATIVE
     if ((char*)g_game_6645c4->CurrentPlayer_41F840() == g_player_7409ec)
-        ((T422A80Call2*)g_chat_log_664524)->AddLine_422A80(*(int*)(g_player_7409ec + 0x98), ((T40E270*)g_ai_rule_engine_7409f0)->Item_40E270(a, -1, 0));
+        g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(a), -1, 0);
 #endif
 }
 #undef T7409_PAD10
@@ -851,7 +840,7 @@ void __cdecl sub_54EB80(int v)
 #ifndef MATCHED_NATIVE
     char buf[256];
     sprintf(buf, "Trace %d", v);
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80(*(int*)(g_player_7409ec + 0x98), buf, -1, 0);
+    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), buf, -1, 0);
 #endif
 }
 #undef T7409_PAD10
@@ -1308,7 +1297,7 @@ void __cdecl sub_54F3B0(int v)
 {
 #ifndef MATCHED_NATIVE
     sprintf(g_7409F8, "%d", v);
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80((int)g_662be0, g_7409F8, -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
 #endif
 }
 #undef T7409_PAD10
@@ -1320,7 +1309,7 @@ void __cdecl sub_54F3F0(int a, int b)
 {
 #ifndef MATCHED_NATIVE
     sprintf(g_7409F8, "%d", rand() % b + a);
-    ((T422A80Chat*)g_chat_log_664524)->Chat_422A80((int)g_662be0, g_7409F8, -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_662be0, g_7409F8, -1, 0);
 #endif
 }
 #undef T7409_PAD10

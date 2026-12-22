@@ -63,11 +63,11 @@ extern Vector3 g_667958_43E7F0[0x200];
 #include "ui/C_cluster_49F630.hpp"
 #include "app/C_vt61DF78.hpp"   // basegame object (base of TRIBE_Game)
 
-#include "game/S422D50.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #include "game/C_cluster_424BC0.hpp"   // 0x424BC0 error reporter ctor, called by 0x425750
 
-#include "game/T4ED280Global.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #include "game/C_global_66451C.hpp"   // comm object (was S432Accessors)
 

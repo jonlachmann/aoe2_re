@@ -126,7 +126,7 @@ public:
     void SetPosition_4BA410(int a1, int a2, int a3, int a4);
     void SetTextLines_4BA5C0(char* a1, char* a2);
     int WordWrapAppendId_4BA7C0(int a1, void* a2, int a3);        // string-id word_wrap_append
-    int WordWrapAppend_4BA810(void* a1, void* a2, int a3);   // pnl_txt::word_wrap_append
+    int WordWrapAppend_4BA810(char* text, void* a2, int a3);   // pnl_txt::word_wrap_append
     int CharClass_4BA580(char* p);        // DBCS class of *p (body: free_ui sub_4BA580; original loads ecx)
     int SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset);
     void DrawRow_4BC750(int dc, int a2, short row, unsigned char flag);   // slot +0x114 draw row

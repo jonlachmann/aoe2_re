@@ -1020,7 +1020,7 @@ extern int g_73F35C;
 // (ours `add eax,-0xa`), and the original caches SelectObject in esi (a dllimport call); a local
 // `__declspec(dllimport) SelectObject` for the three calls here gives that but 134.
 WIP_FUNC(0x4BA810)
-int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
+int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
     int t0 = (int)timeGetTime();
     int offset = 0;
@@ -1031,7 +1031,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
         g_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
-    if (*(char*)a1 == 0)
+    if (*a1 == 0)
     {
         g_73F35C = (int)timeGetTime() - t0;
         return 1;
@@ -1057,7 +1057,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
         else
             cv_61C038((void*)hdc, I32(0x108));
     }
-    char* s = (char*)a1;
+    char* s = a1;
     int size[2];
     char buf[0x100];
     short n;
