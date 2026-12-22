@@ -12320,7 +12320,9 @@
    "0x54A720",
    "0x54A7B0",
    "0x54A8F0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_shear.cpp",
+  "path_name": "inferred: core vt:0x628FE4 TRIBE_Action_Shear"
  },
  "TU219": {
   "kind": "game",

@@ -4150,13 +4150,13 @@
    "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
     "Source/app/rge_action.cpp": 16,
-    "Source/sim/C_vt628FE4.cpp": 8,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
+    "Source/sim/tribe_action_shear.cpp": 8,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt628FE4.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
+    "Source/sim/tribe_action_shear.cpp",
     "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
@@ -10194,9 +10194,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_54A3E0.cpp",
+   "primary_file": "Source/sim/tribe_action_shear.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_54A3E0.cpp": 3
+    "Source/sim/tribe_action_shear.cpp": 3
    },
    "other_files": [],
    "staged_files": [],

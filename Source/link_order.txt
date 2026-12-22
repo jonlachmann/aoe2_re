@@ -222,7 +222,7 @@ TU214  547190-547830  medium  Source/sim/tribe_action_pickup.cpp  [inferred: cor
 TU215  547830-548120  medium  Source/sim/tribe_action_off_map_trade.cpp  [inferred: core vt:0x628D40 TRIBE_Action_Off_Map_Trade]
 TU216  548120-5485A0  medium  Source/sim/tribe_action_pack.cpp  [inferred: core vt:0x628E24 TRIBE_Action_Pack]
 TU217  5485A0-5492A0  medium  Source/sim/tribe_action_repair.cpp  [inferred: core vt:0x628F04 TRIBE_Action_Repair]
-TU218  5492A0-54AB40  low     Source/sim/C_vt628FE4.cpp(12), Source/sim/C_cluster_54A3E0.cpp(3)  [current]
+TU218  5492A0-54AB40  low     Source/sim/tribe_action_shear.cpp  [inferred: core vt:0x628FE4 TRIBE_Action_Shear]
 TU219  54AB40-54AFE0  low     Source/sim/tribe_action_make_tech.cpp  [inferred: core vt:0x6290C4 TRIBE_Action_Make_Tech]
 TU220  54AFE0-54BF70  medium  Source/sim/tribe_action_trade.cpp  [inferred: core vt:0x6291AC TRIBE_Action_Trade]
 TU221  54BF70-54C6B0  medium  Source/sim/tribe_action_unpack_attack.cpp  [inferred: core vt:0x629294 TRIBE_Action_Unpack_Attack]

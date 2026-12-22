@@ -1,3 +1,8 @@
+// tribe_action_shear.cpp: TU218 of the original link order (0x5492A0-0x54AB40), low confidence; name: inferred: core vt:0x628FE4 TRIBE_Action_Shear.
+// Classes: vt:0x628FE4 nv:0x54A3E0; TRIBE action code 0x95 (149)
+// Assembled by Scripts/tu_move.py from Source/sim/C_cluster_54A3E0.cpp, Source/sim/C_vt628FE4.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt628FE4.cpp
 // TRIBE_Action_Shear — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
 #include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the RGE_Static_Object base
@@ -44,6 +49,92 @@ class C_vt628FE4_5492A0 : public T5492A0Action {
 public:
     C_vt628FE4_5492A0(int file, int unit);
 };
+
+#endif
+
+// Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
+extern void __cdecl sub_5F90B0(void* p);
+class Td549400 {
+public:
+    void Other_549400();
+};
+
+#ifndef MATCHED_NATIVE
+
+class C_vt628FE4_549350 : public T5492A0Action {
+public:
+    C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj);
+};
+
+// 0x549400 — dtor: drop the carried load (0x54A720), stop the unit's work
+// sound, then the base action dtor 0x409630.
+class C_vt628FE4_549400 : public T5492A0Action {
+public:
+    ~C_vt628FE4_549400();
+};
+#endif
+
+// 0x5495B0 — vtable +0x5C: store the state and start it. 3 waits (-10 s
+// timer), 2/1/13/14 set the idle graphic (0x54A450) and 2 also drops both
+// targets, 11/15 queue a move to the goal point (0x4073F0), 4 a move to the
+// work target (0x407460), 6 the walk graphic (0x54A430), 0xCA a 2 s timer,
+// 7 the work graphic and sound, 8 finds the nearest own drop site
+// (0x49A6F0) and moves there; failures go to state 0xD (4, 11, 15) or 2 (8).
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_54A3E0.hpp"
+#endif
+
+// 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
+// gather state machine (3 wait, 4 go to work, 6 face, 0xCA claim, 7 work,
+// 8 deliver, 0xB/0xF/0xD move/idle, 1 done, 13 stop).
+// WIP: cross-jumping only (body otherwise byte-identical, 18 B long): the
+// original keeps case 0xCA's no-target "f44 > 0 ? SetCode(8) : SetCode(3)"
+// copy and case 7 jumps into it at the fcomp; ours keeps case 7's copy. And
+// the original keeps the case-8 "!target_14 -> SetCode(8)" block (0x54A235)
+// unmerged; ours merges it into case 7's SetCode(8) (jumps.sh: L377 -> case 7,
+// n=4, as list head). Tried: swapping case 7/0xCA source order (fixes the
+// direction, breaks layout), goto into a shared 0xCA tail, break vs return
+// in either copy, case order in the case-8 sub-switch.
+// W9-5: jumps.sh: the jump list to the shared return is in descending source line
+// order and earlier entries become targets, so case 7's copies (L409/L412) beat
+// 0xCA's (L393/L396); only putting 0xCA's code later in source flips it. Park.
+#ifndef MATCHED_NATIVE
+#include <math.h>
+#include "sim/C_vt62C1E0.hpp"
+#include "sim/C_vt627094.hpp"
+#endif
+
+// ---- from Source/sim/C_cluster_54A3E0.cpp
+// C_cluster_54A3E0 — bodies moved out of free_sim.cpp by owner evidence
+// (class map or same-class address neighbours); declarations are local views.
+#include "Function.hpp"
+#include "C_cluster_54A3E0.hpp"
+#include "matched_mem.h"
+#include "C_cluster_520720.hpp"
+#include <math.h>
+#include "sim/Aa53F020.hpp"
+#include "sim/Bb53F020.hpp"
+#include "sim/Cc53F020.hpp"
+#include "sim/Bb53F040.hpp"
+#include "sim/Cb53F040.hpp"
+
+// 0x54A430 — helper test then nested field at +0xc8.
+
+// 0x54A450 — helper test then nested field at +0x18.
+extern float g_61c584;
+// 0x54A3E0 — for a class-4 unit with a positive +0x44 amount: the world's
+// +0x44 table entry +0x1904 (type 0x250) or +0x1E98; else 0.
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "engine-late/C_vt62D238.hpp"
+struct M54A3E0 { char pad_00[0x10]; short id_10; char pad_12[0x16 - 0x12]; short class_16; };
+struct U54A3E0 { char pad_00[8]; U54A3E0* master_08; char pad_0c[0x44 - 0x0c]; float f44; };
+struct T54A3E0Tbl { char pad_00[0x1904]; int f1904; char pad_1908[0x1e98 - 0x1908]; int f1e98; };
+// The table is read through an inline world getter in each return (a cached
+// table local put the master in eax and the global in ecx).
+static inline T54A3E0Tbl* W54A3E0() { return ((T54A3E0Tbl *)g_game_6645c4->world_41C->sprites_44); }
+
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5492A0)
 C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)
     : T5492A0Action(file, unit, 1)
@@ -54,15 +145,8 @@ C_vt628FE4_5492A0::C_vt628FE4_5492A0(int file, int unit)
         unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
-
 #endif
 
-// Scalar deleting destructor (vtable slot 0): the class dtor, then free when flags & 1.
-extern void __cdecl sub_5F90B0(void* p);
-class Td549400 {
-public:
-    void Other_549400();
-};
 MATCH_FUNC(0x549330)
 TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
 {
@@ -73,11 +157,6 @@ TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-
-class C_vt628FE4_549350 : public T5492A0Action {
-public:
-    C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj);
-};
 MATCH_FUNC(0x549350)
 C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj)
     : T5492A0Action(unit, 1)
@@ -95,13 +174,9 @@ C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* 
         unit_08->Get_52BDA0()->SetAction_412BF0(0x278);
     }
 }
+#endif
 
-// 0x549400 — dtor: drop the carried load (0x54A720), stop the unit's work
-// sound, then the base action dtor 0x409630.
-class C_vt628FE4_549400 : public T5492A0Action {
-public:
-    ~C_vt628FE4_549400();
-};
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x549400)
 C_vt628FE4_549400::~C_vt628FE4_549400()
 {
@@ -154,14 +229,7 @@ void TRIBE_Action_Shear::Activate_549480(char ok)
     SetState_4015F0(3);
 }
 
-// 0x5495B0 — vtable +0x5C: store the state and start it. 3 waits (-10 s
-// timer), 2/1/13/14 set the idle graphic (0x54A450) and 2 also drops both
-// targets, 11/15 queue a move to the goal point (0x4073F0), 4 a move to the
-// work target (0x407460), 6 the walk graphic (0x54A430), 0xCA a 2 s timer,
-// 7 the work graphic and sound, 8 finds the nearest own drop site
-// (0x49A6F0) and moves there; failures go to state 0xD (4, 11, 15) or 2 (8).
 #ifndef MATCHED_NATIVE
-#include "sim/C_cluster_54A3E0.hpp"
 MATCH_FUNC(0x5495B0)
 void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 {
@@ -267,24 +335,7 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 }
 #endif
 
-// 0x549B20 — slot +0x28 update: drop dead/foreign targets, then step the
-// gather state machine (3 wait, 4 go to work, 6 face, 0xCA claim, 7 work,
-// 8 deliver, 0xB/0xF/0xD move/idle, 1 done, 13 stop).
-// WIP: cross-jumping only (body otherwise byte-identical, 18 B long): the
-// original keeps case 0xCA's no-target "f44 > 0 ? SetCode(8) : SetCode(3)"
-// copy and case 7 jumps into it at the fcomp; ours keeps case 7's copy. And
-// the original keeps the case-8 "!target_14 -> SetCode(8)" block (0x54A235)
-// unmerged; ours merges it into case 7's SetCode(8) (jumps.sh: L377 -> case 7,
-// n=4, as list head). Tried: swapping case 7/0xCA source order (fixes the
-// direction, breaks layout), goto into a shared 0xCA tail, break vs return
-// in either copy, case order in the case-8 sub-switch.
-// W9-5: jumps.sh: the jump list to the shared return is in descending source line
-// order and earlier entries become targets, so case 7's copies (L409/L412) beat
-// 0xCA's (L393/L396); only putting 0xCA's code later in source flips it. Park.
 #ifndef MATCHED_NATIVE
-#include <math.h>
-#include "sim/C_vt62C1E0.hpp"
-#include "sim/C_vt627094.hpp"
 // WIP: 145 instructions differ (was 160; permute: comm swap state_0c==11, return->break case 0xca (switch ends with return 0), parens around target_10->res_4c; cleaned parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/1 = codegen: +5 is our switch table data disassembled past the body end
 // WIP: 132 instructions differ (was 145; permute: replaced two return 0 in switch cases with break; switch falls through to return 0 so equivalent). Left: register/scheduling differences.
@@ -528,6 +579,39 @@ char TRIBE_Action_Shear::Update_549B20()
     return 0;
 }
 #endif
+
+MATCH_FUNC(0x54A3E0)
+int C_cluster_54A3E0::Other_54A3E0()
+{
+    U54A3E0* u = (U54A3E0*)((char *)this->field_08);
+    if (u->f44 > g_61c584) {
+        u = u->master_08;
+        if (((M54A3E0*)u)->class_16 == 4) {
+            if (((M54A3E0*)u)->id_10 == 0x250)
+                return W54A3E0()->f1904;
+            return W54A3E0()->f1e98;
+        }
+    }
+    return 0;
+}
+
+MATCH_FUNC(0x54A430)
+int C_cluster_54A3E0::M_54A430()
+{
+    int r = Other_54A3E0();
+    if (r)
+        return r;
+    return ((Cc53F020*)this->field_08->field_08)->field_c8;
+}
+
+MATCH_FUNC(0x54A450)
+int C_cluster_54A3E0::M_54A450()
+{
+    int r = Other_54A3E0();
+    if (r)
+        return r;
+    return ((Cb53F040*)this->field_08->field_08)->field_18;
+}
 
 // 0x54A470 — new drop site: go to it (code 8) when it accepts the load,
 // else move to the point (code 0xF).

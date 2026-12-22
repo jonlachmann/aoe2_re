@@ -158,7 +158,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt628C60` | sim | 0x628C60 | Source/app/rge_action.cpp | Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_pickup.cpp, Source/sim/tribe_action_trade.cpp | 25/25 |
 | `C_vt628E24` | sim | 0x628E24 | Source/app/rge_action.cpp | Source/app/rge_action_attack.cpp, Source/sim/tribe_action_discovery.cpp, Source/sim/tribe_action_pack.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
 | `C_vt628F04` | sim | 0x628F04 | Source/app/rge_action.cpp | Source/sim/tribe_action_repair.cpp, Source/sim/tribe_action_trade.cpp | 24/24 |
-| `C_vt628FE4` | sim | 0x628FE4 | Source/app/rge_action.cpp | Source/sim/C_vt628FE4.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_trade.cpp | 26/26 |
+| `C_vt628FE4` | sim | 0x628FE4 | Source/app/rge_action.cpp | Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_shear.cpp, Source/sim/tribe_action_trade.cpp | 26/26 |
 | `C_vt6290C4` | sim | 0x6290C4 | Source/app/rge_action.cpp | Source/sim/tribe_action_make_tech.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
 | `C_vt6291AC` | sim | 0x6291AC | Source/app/rge_action.cpp | Source/sim/tribe_action_trade.cpp | 25/25 |
 | `C_vt629294` | sim | 0x629294 | Source/app/rge_action.cpp | Source/app/rge_action_attack.cpp, Source/sim/tribe_action_unpack_attack.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
