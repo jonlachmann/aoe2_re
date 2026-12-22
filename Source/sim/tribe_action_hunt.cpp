@@ -206,10 +206,18 @@ void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
 // jumps.sh shows case 4's fail copy (L272) merging into case 6's first copy.
 // WIP: 123 instructions differ (was 156; permute: if->ternary Note_170 call, return->break in case 6/10, comm swap owner !=, parens around range/size/f48, temp tmp1 o->y_3c; cleaned ternary parens and f48 paren; kept range/size parens and tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 66/70 = codegen: the original cross-jumps repeated `slot +0x5C(0xC/0xD)` fail returns and the `+0x3D = 1, 0x405F00, 0x409E10` tail into shared blocks; ours keeps copies; call targets otherwise in the same order
+// 2026-12-22 wave 8 (83 -> 39): the three sub-action classes declared SetByte_409E10 each, so the
+// `f3d = 1; Prepend; SetByte(1)` tails called three different symbols and never cross-jumped (jumps.sh: kinds
+// equal, no merge); they now share S40SetBulk's (C_vt6288B8.hpp). With that, the goto-queue hack is gone:
+// case 4 has its own `mv` and queue code (merged into case 8's like the original), `float range =
+// workRange_24;` (a mov copy; the ctor args load range, target, actor), the owner compare `t->owner !=
+// actor->owner`, the case 3 Notify as if/else, `(float)sqrt(..)` (fmulp; no dead dy copy). Left: case 6's
+// !o and d >= 30 SetState(0xc) copies are edx (rr: the original has one pick fewer before each; pickwhatif
+// @58-1 @62-1 gives eax but the merged copy then survives at case 6's last site, the original keeps case 4's
+// at 0x30A), case 7's task/actor load order, the tmp1 spill (dropping tmp1: 50).
 WIP_FUNC(0x543560)
 void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 {
-    T6288B8MoveObj* mv;
     subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
@@ -230,7 +238,10 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
             RGE_Action_Object* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                 ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                 actor_08->world_x_38, actor_08->world_y_3c, 1, 2, actor_08);
-            o ? actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, o->id_04) : actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, 0);
+            if (o)
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, o->id_04);
+            else
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, 0);
         }
         actor_08->SetGraphic_52A380(Value_547F20());
         timer_2C = -10.0f;
@@ -268,17 +279,23 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
         targetX_20 = t->world_x_38;
         targetY_24 = t->world_y_3c;
         targetZ_28 = t->world_z_40;
-        float range;
-        range = (task_30->workRange_24);
+        float range = task_30->workRange_24;
         if (t->object_state_48 <= 2) {
-            if (t->master_08->id_10 != 0x252 || actor_08->owner_0c != t->owner_0c) {
+            if (t->master_08->id_10 != 0x252 || t->owner_0c != actor_08->owner_0c) {
                 SetState_4015F0(0xc);
                 return;
             }
             range = 1.5f;
         }
-        mv = new T6288B8MoveObj(actor_08, ((RGE_Action_Object*)target_10), range, M_544960());
-        goto queue;
+        T6288B8MoveObj* mv = new T6288B8MoveObj(actor_08, ((RGE_Action_Object*)target_10), range, M_544960());
+        if (!mv) {
+            SetState_4015F0(0xd);
+            return;
+        }
+        mv->f3d = 1;
+        subActions_34->Prepend_405F00(mv);
+        mv->SetByte_409E10(1);
+        return;
     }
     case 12: {
         timer_2C = 0;
@@ -351,7 +368,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                 dx = 0.0f;
             if (dy < 0.0f)
                 dy = 0.0f;
-            if (sqrt(dy * dy + dx * dx) > task_30->workRange_24 + 0.1f) {
+            if ((float)sqrt(dy * dy + dx * dx) > task_30->workRange_24 + 0.1f) {
                 SetState_4015F0(4);
                 return;
             }
@@ -399,8 +416,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                     SetTarget2_409B50(0);
             }
             if (target2_14) {
-                mv = new T6288B8MoveObj(actor_08, target2_14, task_30->workRange_24, M_544960());
-            queue:
+                T6288B8MoveObj* mv = new T6288B8MoveObj(actor_08, target2_14, task_30->workRange_24, M_544960());
                 if (!mv) {
                     SetState_4015F0(0xd);
                     return;
