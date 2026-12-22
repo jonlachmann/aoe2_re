@@ -263,7 +263,6 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_66db5c;
 extern int g_64d4d8;
-extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c8;
 extern int g_652bb8;
 extern int g_66e3f4;

@@ -652,8 +652,6 @@ extern int g_772220;
 // shifted; the two +0x38 calls share one call in the original.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621110.hpp"
-extern char g_65E3C5;
-extern char g_65E3C7;
 // WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 15/17 = bug fixed: the permuter's `int tmp1 = pk.x` truncated the float x passed to Footprint_47AAE0 (extra _ftol + fild); pk.x goes straight in (251 -> 253). Left calls 15/16 = codegen: the original tail-merges the two Outline_38 (+0x38) calls; imm -2 = codegen (add eax,-2 vs lea ebp,[eax-2])
 // WIP: 244 instructions differ (was 253; permute: temp tmp1=pk.y kept for gain). Left: register/scheduling differences.
@@ -679,7 +677,6 @@ static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p
 // 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
 // polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
 extern unsigned char g_65e3c4;
-extern unsigned char g_65e3c7;
 extern int g_65e3c8;
 
 // 0x5D8990 — fog/explored edge shape of tile (c, r): one bit per 8-neighbour

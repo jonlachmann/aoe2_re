@@ -269,8 +269,6 @@ extern void __cdecl sub_4655B0(Vector3* p);
 #include "ui/C_cluster_494560.hpp"
 extern int g_66db5c;
 extern RGE_Object_Manager* g_object_manager_66db74;
-extern unsigned char g_65e3c5;
-extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c9;
 extern unsigned char g_772224;
 extern float g_6209f8;   // 0.15f

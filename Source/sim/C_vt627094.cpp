@@ -156,8 +156,6 @@ public:
 #include "ui/T51E7F0Entry.hpp"
 extern int g_655bc0;
 extern unsigned char g_65e3c4;
-extern unsigned char g_65e3c5;
-extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c8;
 extern unsigned char g_65e3c9;
 extern V5D_List* g_7407b0;
@@ -172,7 +170,7 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 
 // 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
 // for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
-// above it (frame g_65E3C4, background g_65E3C7, fill g_65E3C8).
+// above it (frame g_65E3C4, background g_65e3c7, fill g_65E3C8).
 #include "types/gfx/C_cluster_461130.h"
 class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
 class T5294D0Sprite {

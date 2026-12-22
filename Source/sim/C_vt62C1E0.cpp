@@ -198,7 +198,6 @@ public:
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern unsigned char g_65e3c7;
 extern unsigned char g_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
@@ -568,7 +567,6 @@ extern int g_75ff40;
 // (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
 // 0x65E3C7 / 0x772224 colours.
 #ifndef MATCHED_NATIVE
-extern unsigned char g_65e3c7;
 extern unsigned char g_772224;
 #endif
 

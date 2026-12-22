@@ -735,7 +735,6 @@ extern "C" int Native_GlobalMemoryStatus(void* mem);
 int __cdecl sub_41F8B0();        // matched display helper
 
 extern int __cdecl sub_465270();
-extern int g_664514;
 extern int g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
@@ -761,7 +760,6 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
-extern void* g_664514_41C330;
 #endif
 
 #ifndef MATCHED_NATIVE

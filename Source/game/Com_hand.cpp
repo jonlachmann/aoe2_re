@@ -631,7 +631,6 @@ struct Msg42B3F0 {
 };
 extern int g_665348;
 extern unsigned int g_665350;
-extern unsigned int g_66534c;
 typedef void (__cdecl *Log2Fn_42B3F0)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42B3F0)(int h, const char* s, int v);
 typedef void (__cdecl *Log4Fn_42B3F0)(int h, int lvl, const char* s, int v);

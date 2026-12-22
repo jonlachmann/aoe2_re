@@ -52,7 +52,6 @@ public:
 class T5BB_Ui { public: void Tick_4DB890(); };
 class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
-extern unsigned int g_75ff50;
 #define GAME_5BB g_comm_handler_664520
 #define PANELS_5BB (&g_panel_system_66ea48)
 #define MENU_5BB ((T5BB_Menu*)comm_1B0)

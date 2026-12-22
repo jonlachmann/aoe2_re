@@ -93,7 +93,6 @@ extern "C" { extern void* cv_config_ptr; }   // native config object from +0x24
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
 
 extern int __cdecl sub_465270();
-extern int g_664514;
 extern int g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
@@ -115,7 +114,6 @@ extern unsigned char g_6642f0;
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
-extern void* g_664514_41C330;
 #endif
 
 #ifndef MATCHED_NATIVE

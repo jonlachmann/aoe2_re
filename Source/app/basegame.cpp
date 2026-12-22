@@ -170,7 +170,6 @@ public:
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern unsigned char g_65e3c7;
 extern unsigned char g_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
@@ -818,7 +817,6 @@ extern "C" int Native_SetTimer(int hwnd, int id, int ms, void* proc);
 extern "C" int Native_GlobalMemoryStatus(void* mem);
 
 extern int __cdecl sub_465270();
-extern int g_664514;
 extern int g_664518;
 
 #include "gfx/C_cluster_462B50.hpp"
@@ -901,7 +899,6 @@ public:
 };
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
-extern void* g_664514_41C330;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -2896,9 +2893,9 @@ void V41C330::Dtor_41C330()
             v->mouse_1e8 = 0;
         }
     }
-    if (g_664514_41C330) {
-        free_5F90B0(g_664514_41C330);
-        g_664514_41C330 = 0;
+    if (g_664514) {
+        free_5F90B0(g_664514);
+        g_664514 = 0;
     }
     {
         T41C330Any* p = (T41C330Any*)g_saved_game_list_66450c;
@@ -3483,7 +3480,7 @@ int RGE_Base_Game::ParseCommandLine_41D070()
             mbsncat_5FD66E(num, p, 1);
             p = mbsninc_5FD7A5(p, 1);
         }
-        g_66534C = atol_5FCFDC(num);
+        g_66534c = atol_5FCFDC(num);
     }
     p = mbsstr_5FD7C3(buf, g_str_resend2_64D710);
     if (p != 0)

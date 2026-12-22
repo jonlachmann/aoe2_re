@@ -8,7 +8,6 @@ extern char g_61c2dc[0x1000];
 extern char g_61c2e0[0x1000];
 extern char g_61c2e4[0x1000];
 extern char g_61c2e8[0x1000];
-extern char g_str_empty_662BE0[];
 extern int g_66e3e8;
 extern int g_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
 extern float g_61d998;
@@ -323,7 +322,7 @@ extern int g_6645C0;                                         // 0x6645C0 read as
 extern int g_6645c8;                                         // 0x6645C8 read as int
 extern unsigned long g_fps_time_6645CC;                      // 0x6645CC timeGetTime() of the last once-a-second frame-rate update
 extern int g_fps_tick_6645D0;                                // 0x6645D0 set once a second by the frame-rate update, cleared by its consumer
-extern int g_66534C;                                         // 0x66534C read as int
+extern int g_66534c;                                         // 0x66534C read as int
 extern unsigned int g_665350;                                         // 0x665350 read as int
 extern char g_plr_speed_text_6653A0[];                       // 0x6653A0 text built by TCommSpeedControl::PlrSpeedText_438AA0 ("PlrSpeed> ...")
 extern char g_comm_turn_text_6654A0[];                       // 0x6654A0 text built from "Buf=%3d / %3d * Gran=%3dms = turn %4dms   %s"
@@ -336,7 +335,7 @@ extern int g_73fe40;                                         // 0x73FE40 read as
 extern int g_in_refresh_740694;                              // 0x740694 reentrancy guard of TRIBE_Screen_Main_Menu::M_4EDC70
 extern unsigned char g_75ff35;                               // 0x75FF35 read as unsigned char
 extern int g_75FF48;                                         // 0x75FF48 read as int
-extern int g_75FF50;                                         // 0x75FF50 read as int
+extern unsigned g_75ff50;                                         // 0x75FF50 read as int
 extern float g_flt_0_1_61E0D4;                                // 0x61E0D4 .rdata float constant 0.1
 extern float g_flt_0_5_61C588;                                // 0x61C588 .rdata float constant 0.5
 extern float g_flt_16_6201EC;                                 // 0x6201EC .rdata float constant 16.0
@@ -374,3 +373,5 @@ extern int g_740b54[];
 extern int g_740af8;
 extern int g_6642ec;
 extern float g_6289f8;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c5;
