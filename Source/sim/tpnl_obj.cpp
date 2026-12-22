@@ -1468,6 +1468,10 @@ have:
 // store on the fall-through and `if (0) { diff: str = 0xa48a; }` (the original's block order; break/else
 // forms add a compare). Left: o/t swap ebx/ebp (orig o ebp, t ebx, w ebx, hp ebp) and the shape test
 // before x with t re-read after AddCell (the original's order): that form is 88..109 here.
+// 2026-12-22 (wave 8, 50 -> 28): the shape pick before x (the original's order) together with maxhp read
+// as `o->master_08->hit_points_2a` (the original re-reads master after AddCell; alone 64, the shape move
+// alone 50). Left: the original also takes the +0xB4 test from that re-read (`mov ebx,[ebp+8]` after the
+// call, t's second web in ebx); `t = o->master_08;` there or both reads through o->master_08: 109..118.
 WIP_FUNC(0x5AA4C0)
 void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 {
@@ -1545,13 +1549,12 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
         if (!o)
             continue;
         TRIBE_Master_Building_Object* t = o->master_08;
-        int shape;
+        int shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
         int x = (int)(col * step + 8.0f);
-        shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
-            int maxhp = t->hit_points_2a;
+            int maxhp = o->master_08->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
                 render_area_20->SetClipRect_460660(clip_rect_24);
                 int w = (int)step - 2;
