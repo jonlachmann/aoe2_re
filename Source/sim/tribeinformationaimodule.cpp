@@ -1374,6 +1374,8 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 // for the six list loops (32 scope combinations). Left: the original keeps kv, the skip `d` and the
 // recs_114c inner counter in one slot above j (ours put kv/d/len with the list counts), and has one
 // dword more frame (ours 4 bytes short now).
+// 2026-12-22 wave 7 (46 -> 38): the k-loop count `kn` at function scope (first declaration; scopex.py, a
+// greedy over hoist/sink/wrap declaration edits; the other hoists, sinks and block wraps: 38..).
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -1381,6 +1383,7 @@ T_55B520::T_55B520(int player, int fd)
     : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
       f1324(0), f1328(0), f132c(0), f1330(0)
 {
+    int kn;
     T_55B520* self = this;
     int i;
     int j;
@@ -1415,7 +1418,6 @@ T_55B520::T_55B520(int player, int fd)
         ids_11cc[i] = -1;
     }
     for (k = 0; k < 4; k++) {
-        int kn;
         sub_4BE980(fd, &kn, 4);
         for (i = 0; i < kn; i++) {
             int kv;
