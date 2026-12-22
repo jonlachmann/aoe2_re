@@ -1846,6 +1846,10 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 36 (baseline), no drop.
 // Tried reorder me decl before i/j (118), split first loop index into pm (146), use existing i as first loop index (146); guided_search 36 -> 36.
 // 2026-12-21 (wave 5): an own int/char flag for the anim test instead of reusing `me`: 63/140.
+// 2026-12-22 wave 8 (36 -> 28): the any_team_mate loop body wrapped in `if (i != me) {..}` instead of
+// `if (i == me) continue;` (the original compares i with me's stack home, no reload of me into ebx).
+// Left: the constant-1 web takes ebx from the Get_5BB140 loop on (original: from the Get_5BB150 loop on;
+// the first loop compares player_count with i in ax); `player_count_48 > i`, `i = 1` before the if: worse.
 WIP_FUNC(0x5CA7E0)
 char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
 {
@@ -1919,16 +1923,16 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
     team = g_game_6645c4->GetIndexed9C0_421A00(me - 1);
     grp = g_game_6645c4->Get_422210(me);
     for (i = 1; i < 9; i++) {
-        if (i == me)
-            continue;
-        st = sim_68->path_25c0->PlayerState_42D580(i);
-        int log = g_comm_handler_664520->log_160c;
-        ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
-            g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
-        if ((st == 2 || st == 4)
-            && ((team > 1 && g_game_6645c4->GetIndexed9C0_421A00(i - 1) == team)
-                || g_game_6645c4->Get_422210(i) == grp))
-            goto mates;
+        if (i != me) {
+            st = sim_68->path_25c0->PlayerState_42D580(i);
+            int log = g_comm_handler_664520->log_160c;
+            ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
+                g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
+            if ((st == 2 || st == 4)
+                && ((team > 1 && g_game_6645c4->GetIndexed9C0_421A00(i - 1) == team)
+                    || g_game_6645c4->Get_422210(i) == grp))
+                goto mates;
+        }
     }
     for (i = 1; i < 9; i++) {
         st = sim_68->path_25c0->PlayerState_42D580(i);
