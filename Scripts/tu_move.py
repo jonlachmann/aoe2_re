@@ -565,6 +565,7 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
     # condition is dropped: two sources declaring one callee, once extern "C" and once not
     # (or with another spelling of the return type), contradict each other in one TU (C2732)
     protos = {}
+    heads_moved = {}                           # addr -> ((name, prototype), cond key) of moved free functions
     for s, ch, mv in plan:
         inside = set()
         for _, a, b in ch:
@@ -596,6 +597,9 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
                         + ['#pragma %s(%s)' % (default_intr(nm), nm) for nm in sorted(touched)]
                     body = wrap(fix_includes(s.lines[a:b + 1], os.path.dirname(s.path), os.path.dirname(destabs)), st.key())
                     moved.append((addrs[0], '\n'.join(head + body + tail)))
+                    fh = free_head(s, a, b)
+                    if fh:
+                        heads_moved[addrs[0]] = (fh, st.key())
                 for kk in range(a, b + 1):
                     st.step(s, kk, True)
                 k = b + 1
@@ -716,6 +720,17 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
     if stay:
         pre += ['', '// ---- functions of the source files the moved code calls'] + stay
     moved.sort(key=lambda t: t[0])
+    # a free function that address order now places after a function calling it (the source
+    # had it earlier) gets a prototype with the declarations
+    early = []
+    for i, (va, t) in enumerate(moved):
+        if va not in heads_moved:
+            continue
+        (nm, proto), key = heads_moved[va]
+        if any(re.search(r'\b%s\b' % re.escape(nm), t2) for _, t2 in moved[:i]):
+            early += wrap([proto], key)
+    if early:
+        pre += ['', '// ---- functions defined below that earlier ones call'] + early
     text = []
     if banner:
         text += banner
