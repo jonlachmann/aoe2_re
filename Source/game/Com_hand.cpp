@@ -7096,6 +7096,11 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
 // 2026-12-21 wave 6 (18): send tail hoisted after the if/else (55), `return 0` after the else (54), explicit
 // else (18), early `if (fh == -1)` failure (29; the original's failure path has its own `xor esi,esi; ...
 // mov eax,esi` epilogue).
+// 2026-12-22 wave 7 (18): the original's open-failure path (`xor esi,esi` before the log call, `mov eax,esi`
+// after it, own epilogue) appears exactly with an `int ok` result in the else arm (`ok = 0;` before the log,
+// `ok = 1;` after the send, `return ok;`), but the send arm then ends `mov esi,1; mov eax,esi` instead of
+// cross-jumping into arm 1's `mov eax,1` tail (32); ok for the whole function (20), `return fh + 1` (18).
+// The esi it uses is arm 2's registered zero constant (the `push esi` / `mov [..],esi` zeros).
 WIP_FUNC(0x4312B0)
 int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
