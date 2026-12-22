@@ -293,7 +293,6 @@ int TRIBE_Main_View::Update_5DF020()
     return Base_4A1160();
 }
 
-
 // 0x5DEF00 — main game view constructor body: RGE_View init 0x5D1F50, vtable
 // 0x62D080, +0xC4 = 10, clear the edge-scroll state (+0x8BC/+0x8C0 = -1, ten
 // +0x8D0 slots 0 / +0x8F8 slots -1), and reallocate the RGE_View +0x36C table
@@ -676,15 +675,6 @@ int TRIBE_Main_View::Slot75_5E25D0(int a, int b, int c, int d, int e)
 // map, the RGE_View +0x36C 0x14-byte table, and the ten +0x8D0 marker objects
 // (with their type ids at +0x8F8, next slot +0x920) made through the object
 // table's +0x70 manager.
-
-// 0x5C5500 — clear the view's live markers, then run the game object's
-// slot +0x10 (main tick callback) with (0,0).
-MATCH_FUNC(0x5C5500)
-void TRIBE_Main_View::ClearMarkers_5C5500()
-{
-    ClearMarks_5E2850();
-    g_game_6645c4->slot_004(0, 0);
-}
 
 // 0x5E2690 — clamp a map point into [0, size - 1].
 MATCH_FUNC(0x5E2690)

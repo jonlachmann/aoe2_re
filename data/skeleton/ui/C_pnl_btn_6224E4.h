@@ -54,7 +54,7 @@ public:
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_044();  // slot +0x0B0: sub_4B06D0 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_045();  // slot +0x0B4: sub_4B0790 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_046();  // slot +0x0B8: sub_5C6880 [matched] — Source/ui/C_pnl_btn.cpp
+    virtual void slot_046();  // slot +0x0B8: sub_5C6880 [matched] — Source/sim/tu_5C5330.cpp
     virtual void slot_047();  // slot +0x0BC: sub_4B0970 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_048();  // slot +0x0C0: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp

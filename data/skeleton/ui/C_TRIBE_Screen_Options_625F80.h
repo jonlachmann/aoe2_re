@@ -57,7 +57,7 @@ public:
     virtual void slot_044();  // slot +0x0B0: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_045();  // slot +0x0B4: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_5C6890 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_5C6890 [matched] — Source/sim/tu_5C5330.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_504110 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp

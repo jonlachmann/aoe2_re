@@ -1,3 +1,26 @@
+// tu_5C5330.cpp: TU284 of the original link order (0x5C5330-0x5C85D0), medium confidence; name: placeholder.
+// Classes: vt:0x62C7CC nv:0x443970
+// Assembled by Scripts/tu_move.py from Source/engine-late/C_vt62D080.cpp, Source/gfx/C_cluster_443970.cpp, Source/sim/C_vt62C7CC.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_cluster_443970.cpp
+#include "gfx/C_cluster_443970.hpp"
+
+// 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
+// base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.
+#ifndef MATCHED_NATIVE
+class C_vt62C7CC_Base {
+public:
+    C_vt62C7CC_Base();            // 0x5DEF00
+    ~C_vt62C7CC_Base();
+    virtual void vslot_00();
+};
+class C_vt62C7CC_Ctor_5C5330 : public C_vt62C7CC_Base {
+public:
+    C_vt62C7CC_Ctor_5C5330();
+};
+#endif
+
+// ---- from Source/sim/C_vt62C7CC.cpp
 // C_vt62C7CC — main game view (vtable 0x62C7CC, derives the 0x62D080 game
 // view): scalar deleting dtor, dtor and slot overrides 0x5C5380..0x5C84F0.
 #include "Function.hpp"
@@ -17,14 +40,6 @@ class Td5c53a0 {
 public:
     void Other_5c53a0();
 };
-MATCH_FUNC(0x5C5380)
-C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
-{
-    ((Td5c53a0*)this)->Other_5c53a0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // C_vt62C7CC (main view, derives the 0x62D080 game view) slot overrides: one
 // local view. Slots 8 (+0x20 set redraw), 63 (+0xFC), +0x10C world, +0x110 map.
@@ -84,65 +99,12 @@ struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; }
 
 // 0x5C53A0 — tail-call forwarder to 0x5DEFD0.
 extern void sub_5DEFD0();
-MATCH_FUNC(0x5C53A0)
-void __cdecl sub_5C53A0()
-{
-    sub_5DEFD0();
-}
 
 // 0x5C53E0 — queue a map flare at (x, y): up to nine in +0x924 / +0x94C
 // (count +0x974), then the 0x5E2760 notification 0xB92.
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x5C53E0)
-void C_vt62C7CC::Flare_5C53E0(float x, float y)
-{
-    if (count_974 < 9) {
-        x_924[count_974] = x;
-        y_94c[count_974] = y;
-        count_974++;
-        Mark_5E2760(0xb92, x, y, 0, 0, 0);
-    }
-}
-#endif
 
 // 0x5C5440 — add a waypoint (x, y) to +0x924 / +0x94C, then ask the player
 // (slot +0xEC) to accept the path: on failure play sound 3, else post 0xB91.
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x5C5440)
-void C_vt62C7CC::Waypoint_5C5440(float x, float y)
-{
-    x_924[count_974] = x;
-    y_94c[count_974] = y;
-    count_974++;
-    ClearMarks_5E2850();
-    if (!world_10c->Path_EC((unsigned char)count_974, x_924, y_94c))
-        g_game_6645c4->PlaySound_4222C0(3, 0, 0);
-    else
-        Mark_5E2760(0xb91, x, y, 0, -1, 1);
-    g_game_6645c4->slot_004(0, 0);
-}
-#endif
-
-// 0x5C5520 — slot 37: in game modes 4..7 (and 0x41F660 clear), on screen 0x7C
-// clear the world selection (redraw) and run slot 63 code 9; then the
-// 0x62D080 base 0x5DF7F0.
-MATCH_FUNC(0x5C5520)
-int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
-{
-    int mode = g_game_6645c4->gameMode_1D8;
-    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
-        return 0;
-    if (g_game_6645c4->Hook_41F660(0))
-        return 0;
-    if (g_game_6645c4->field_1DC == 0x7c) {
-        if (world_10c->f1a4) {
-            world_10c->SelectClear_4AD800();
-            SetRedraw(1);
-        }
-        Slot63(9, a, b, c, d);
-    }
-    return Slot37_5DF7F0(a, b, c, d);
-}
 
 class G7840Cmd {                  // world +0x68 command issuer
 public:
@@ -157,30 +119,6 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: G68A0Map
 struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
 extern G7A00Hit g_771f08[64];
-
-// 0x5C55D0 — slot 40: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5DFF50.
-MATCH_FUNC(0x5C55D0)
-int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
-{
-    int mode = g_game_6645c4->gameMode_1D8;
-    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
-        return 0;
-    if (int r = M_5C56B0(1, a, b, c, d))
-        return r;
-    return Slot40_5DFF50(a, b, c, d);
-}
-
-// 0x5C5640 — slot 45: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5E0C90.
-MATCH_FUNC(0x5C5640)
-int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
-{
-    int mode = g_game_6645c4->gameMode_1D8;
-    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
-        return 0;
-    if (int r = M_5C56B0(1, a, b, c, d))
-        return r;
-    return Slot45_5E0C90(a, b, c, d);
-}
 
 // 0x5C56B0 — main view command click (callers 0x5C55D0/0x5C5640 pass code 1):
 // in game modes 4..7 (and 0x41F660 clear), by the app screen +0x1DC: issue the
@@ -222,6 +160,604 @@ extern int g_740680;
 static inline float X_5C56B0(RGE_Action_Object* o) { return o->world_x_38; }
 static inline float Y_5C56B0(RGE_Action_Object* o) { return o->world_y_3c; }
 static inline G62C7CCWorld* World_5C56B0(C_vt62C7CC* t) { return t->world_10c; }
+#endif
+
+// 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
+// (class 3/4, not type class 0x1B) at (x, y); without ctrl/shift clear the
+// player selection, select it plus every selected-list object of the same type
+// id (or, for class 3, the same +0x97 class) that is visible (0x5DB240), then
+// on app mode 5 notify the parent panel and reset the app screen.
+// pick.obj is re-read (no cached local) and the list count/array are cached.
+#include "ui/C_vt621200.hpp"   // folded: G66F0Type, G73C0Master, G7AB0Type
+struct G66F0Obj { char pad0[4]; int id_4; RGE_Master_Static_Object* type_8; void* owner_c; };
+struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
+
+// 0x5C68A0 — slot 68 (overlay draw): the RGE_View 0x5D5210, then the building
+// placement preview: for the type being placed (app +0x424, a building, master
+// type 0x50) under the mouse, adjust/test the tile (slots 10/9), set the cursor
+// (g_74079c: 5 = blocked, else 9 | facing<<4), centre on its footprint
+// (0x47AAE0) and draw each annex (+0x1D0 ids, +0x1D8/+0x1E8 tile offsets) with
+// its slot 14. The `float a/b` partial sums stop VC6 factoring w*(dx+dy); the
+// second loop indexes t->annex_1d0 directly (Scripts/permute.py), which keeps
+// `ann` spilled as in the original.
+extern int g_74079c;
+extern int g_7407a0;
+class G68A0Type {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual unsigned char Slot9(void* player, float x, float y, int a3, int a4,
+                                unsigned char a5, int a6, int a7, int a8, int a9, int a10,
+                                int a11);                                   // +0x24
+    virtual void Slot10(float* x, float* y, void* map, int a4);            // +0x28
+    virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void Slot14(void* area, int x, int y, int a4, int a5, int a6, int a7,
+                        int a8);                                            // +0x38
+    unsigned char f4;             // +0x04 master type (0x50 building)
+    char pad5[0x18 - 5];
+    void* master_18;              // +0x18
+    char pad1c[0x6c - 0x1c];
+    unsigned char f6c;            // +0x6C
+    char pad6d[0x1d0 - 0x6d];
+    short annex_1d0[4];           // +0x1D0 annex type ids
+    float annex_dx_1d8[4];        // +0x1D8
+    float annex_dy_1e8[4];        // +0x1E8
+    void Bounds_47AAE0(void* map, float x, float y, short* a, short* b, short* c, short* d,
+                       int* e, short* f, short* g, int* h);
+};
+struct G68A0Player {
+    char pad0[0x74];
+    G68A0Type** types_74;         // +0x74
+    char pad78[0x158 - 0x78];
+    int f158;                     // +0x158
+};
+
+// 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the
+// type being placed (app +0x424) along the dragged line (RGE_View rect 0x5D4190,
+// else the single snapped tile under the mouse): diagonals tile by tile
+// (end frames 2, inner 3/4), otherwise an L of a long run and a short leg
+// (frames 2 at the line ends, 0 along x, 1 along y), clipped to +0x24.
+#include "types/gfx/C_cluster_460660.h"
+
+// 0x5C73C0 — C_vt62C7CC (main view): place the building being positioned
+// (app +0x424 type id, +0x426 frame). Needs 0x6542C0; off screen 7 it is the
+// base 0x5E1070(x, y, 1). Picks the tile, snaps it (0x5E2690), lets the type
+// object adjust the point (slot 10) and test it (slot 9), resets the app screen
+// for `force` or type 0x26D, places through the player (0x59ED30) and, outside
+// screen 0, rolls a random frame for multi-frame types. The app +0x424..+0x428
+// stores go through an inline setter (the +0x428 byte is read back first).
+// The 0x59ED30 arguments go through locals in the original's load order
+// (g, pick.y, pick.x, frame); that alone fixed every later register role.
+extern "C" int __cdecl rand(void);
+extern int g_6542c0;
+class G73C0Type {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
+                       int a6, int a7, int a8, int a9, int a10, int a11);  // +0x24
+    virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
+    char pad4[0x10 - 4];
+    short id_10;                  // +0x10
+    char pad12[0x18 - 0x12];
+    RGE_Master_Static_Object* master_18;       // +0x18
+    char pad1c[0x6c - 0x1c];
+    unsigned char f6c;            // +0x6C
+};
+static inline void SetPlaceSel_5C73C0(TRIBE_Game* g, short id, unsigned char c, short frame)
+{
+    g->field_424 = id;
+    g->field_428 = c;
+    g->field_426 = frame;
+}
+
+// 0x5C7570 — C_vt62C7CC (main view): finish a wall/line drag from (x0, y0) to
+// (x1, y1) for the type being placed (app +0x424). App mode 7 (editor): draw it
+// with 0x5C7740 as one diagonal or as two straight legs (longer axis first);
+// other modes: the player places it (0x59EE50), `reset` resets the app screen.
+// Then clear the drag outline (0x5D40F0) and redraw.
+extern "C" int __cdecl abs(int v);
+
+// 0x5C7A00 — C_vt62C7CC (main view) hit list: the RGE_View hits (0x5D9B00) plus,
+// when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
+struct G7AB0Obj {
+    int f0;
+    int id_4;               // +0x04
+    RGE_Master_Static_Object* type_8;      // +0x08
+    char padc[0x38 - 0xc];
+    float x_38;             // +0x38
+    float y_3c;             // +0x3c
+};
+
+// 0x5C7AB0 — C_vt62C7CC (main view, a RGE_View): object near screen (x, y).
+// Picks the tile under the cursor (Pick mode 0x28); if its terrain is one of
+// 7/8/0x1D/0x1E/0x1F, scans the 5x5 tiles around it for an object of type
+// 0x32 or 0x165 whose tile footprint covers the picked tile. Note `yy <= h`
+// (original off-by-one).
+// WIP: only diff is the tile address in the inner loop: original
+// `mov eax,[rowp]; mov eax,[eax]; add eax,edx; mov cl,[eax+0xd]`, ours copies
+// the offset first (`mov eax,edx; mov ebp,[ecx]; mov cl,[eax+ebp+0xd]; add eax,ebp`).
+struct G7AB0Tile {          // 28 bytes
+    char pad0[5];
+    unsigned char terrain_5;   // +0x05
+    char pad6[0xd - 6];
+    unsigned char count_d;     // +0x0d
+    char pade[0x14 - 0xe];
+    G7AB0Obj** objs_14;        // +0x14
+    char pad18[0x1c - 0x18];
+};
+
+// 0x5C7E60 — C_vt62C7CC (main view): keyboard/edge map scrolling. Reads the
+// keyboard, maps hotkey group 2 entries 0..7 (via 0x5C84A0) plus the edge-scroll
+// globals to dx/dy, scales the step by elapsed time / world scroll rate and moves
+// the view through 0x4ACA30; redraws itself and +0x8b0 when it scrolled.
+// WIP: matches byte-for-byte except one instruction's position: the original
+// computes elapsed = now - last_8c4 before the `scrolling_8c8` test and copies
+// `now` to edi after both field loads; VC6 sinks the subtraction into the else
+// unless last_8c4 is volatile, and with volatile it emits `mov edi,eax` before
+// the loads (orig: load 8c4, load 8c8, mov edi,eax, sub). Without volatile
+// the mov lands right (after both loads) but the sub sinks; local copies of
+// both fields, a volatile 8c8, `now -= last` forms: no exact form.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
+extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
+#endif
+#include "app/ProgInfo.hpp"   // folded: G7E60World
+struct G7E60Wnd {
+    int f0;
+    void* hwnd_4;           // +0x4
+};
+#include "app/C_vt61DF78.hpp"   // folded: G7E60Game
+extern RGE_Base_Game* g_G7E60_6645C4;
+extern int g_G7E60_7715D8;   // 0x7715D8 edge-scroll active
+extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
+
+// 0x5C84A0 — C_vt62C7CC (main view): is hotkey (group, idx) held? Looks the
+// key up in the hotkey grid (game +0x10A4, 0x472E50); edge scroll counts as
+// held. `if (..) return 1; return 0;` gives the seta (a bare `>` gives sbb/neg).
+#include "ui/C_cluster_472E50.hpp"
+
+// ---- from Source/engine-late/C_vt62D080.cpp
+// TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
+// free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
+#include "Function.hpp"
+#include "engine-late/C_vt62D080.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+// 0x5DF040 — main game view (vtable 0x62D080, called from its slot-19 update
+// 0x5DF020): mouse edge-scrolling. In game modes 4..7 with edge scroll enabled
+// (cfg+0x8C0), our window foreground and no mouse button held, scrolls the world
+// view (+0x10C, 0x4ACA30) by an elapsed-time step clamped to cfg+0x8D0 (double
+// for vertical), redraws, and returns the scrolling flag (+0x8B8).
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
+#include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
+#include "ui/C_vt621F6C.hpp"     // +0x8B0 child panel (slot 8 redraw)
+#include "ui/C_vt6213C0.hpp"   // folded: E5E2Map
+#include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
+// 0x526430
+#include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
+#include "engine-late/C_vt62D238.hpp"   // folded: E5E2Table, T5E10World
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
+
+// 0x5DEFD0 — main game view destructor: vtable 0x62D080, drop the marker
+// objects (0x5E2850), then the RGE_View base destructor 0x5D2230.
+
+// 0x5DF370 — main game view slot 77 (+0x134): arrow-key scrolling. In game
+// modes 4..7 with our window foreground and the +0x78 flag set: on screen 0x12
+// each held arrow moves the +0x10C world's +0x1A4 object (slot +0x38) by
+// cfg+0x8DC; otherwise the arrows scroll the world (0x4ACA30) by an elapsed-
+// time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
+// the mouse. Redraws this view and +0x8B0 when anything moved.
+
+// Main game view (0x62D080) input/mouse slot overrides. One local view: slots
+// 8 (+0x20 set redraw), 63 (+0xFC 0x5E0F30), 64 (+0x100 0x5E0F80), 65 (+0x104).
+
+// Main game view (0x62D080) helpers 0x5E2690..0x5E2850: point clamp to the
+// map, the RGE_View +0x36C 0x14-byte table, and the ten +0x8D0 marker objects
+// (with their type ids at +0x8F8, next slot +0x920) made through the object
+// table's +0x70 manager.
+
+// 0x5DF7F0 — slot 37 (+0x94, button up) base: in game modes 4..7 (no
+// 0x41F660 hold), by screen: 18 select the picked unit and warp the cursor to
+// its box (slot +0xFC code 4); 1 place for the selected player (its +0x74
+// controller, else gaia's); 9/10/19/22 drop the selection (screen 19 resets
+// the game screen) then slot +0xFC code 9; 2/3/17 drop it and 21: code 3;
+// 24 notify the +0x40 owner (0x19 unit / 0x1A point + 0x5D40F0 box); 15 the
+// garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
+// at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
+// capture the mouse.
+#ifndef MATCHED_NATIVE
+#include "app/C_vt61DDB0.hpp"
+#include "sim/C_cluster_525610.hpp"
+#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
+#endif
+
+// 0x5DFF50 — slot 40 (left button down) base: in game modes 4..7. With
+// +0x16C set: cancel (slot +0x104; on screen 0x15 re-run the +0x148 box), then
+// screen 0 notifies the +0x40 owner (code 0) in multiplayer state 5, screen 8
+// clicks (slot +0x11C) and in state 1 drops the five +0x178 units and the
+// +0x8CC unit. Otherwise release the capture; with a modifier on screens
+// other than 7/0x15 toggle/add the picked unit; then by screen: 4/5 click
+// slots, 7/8 click (8 also drops the units), 14/23 pick + level test, 16/17
+// owner notifications, 20 the unit's +0x80 action, 0/6 the select click
+// (double click on the same point keeps the selection), with marker 0xB92 for
+// a shift-click on the map.
+// WIP: full size, two local diffs left. (1) case 0/6 (+0x8E0 == 2) select arm:
+// the original's `nsel <= 1` jle goes straight to the Unsel call (ecx already
+// = player) and reloads pick.obj into eax before `mov ecx, player; push 1;
+// push eax`; ours re-enters at the `mov ecx, player` and pushes pick.obj from
+// ecx. (2) the foreign-unit arm (0x5E093B) reloads pick.obj into ebx before
+// the visibility test, ours reuses ebx (4 bytes short). Tried: nested ifs,
+// goto join, a player local, combined/split visibility conditions, a fresh
+// mode local; batch 44: goto into the else arm, swapped arms, second names
+// for 0x4AD800/0x4AD5A0 in either arm (no change at all). The `goto notify5/state5` pair reproduces the original's jump
+// into case 0's multiplayer tail.
+// W9 (103, all but ~6 are reloc/branch-offset noise): (1) nested `if (nsel > 1)`
+// with a duplicated Unsel+Sel else arm: not cross-jumped (172); (2) an inline
+// Vis(this, &pick) helper: no change; b95/visibility folded into one positive
+// `if`: 136.
+// logic-check 2026-12-17: callee flag was a real logic bug; original calls
+// GetKeyState (0x61c2c0) with push 0x12, ours called GetAsyncKeyState
+// (0x61c2b8); fixed declaration and both calls (also the matched 0x5E0C90 in
+// this TU, whose original also calls GetKeyState). Immediate flags +0xb and
+// +0xb080706 are junk decoded from the switch jump table after 0xbb8.
+
+// 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
+// +0x16C set cancel (slot +0x104); release the capture; on screen 0x14 run
+// the picked object's +0x80 action; otherwise (no 0x41F660 hold, mouse state
+// 1/2): with config +0x8E0 == 2 on screen 0 select (slot +0x120, Alt) or,
+// with `shift`, move the player view to the picked point and drop marker
+// 0xB92; screen 0x15 resets the box; else clear the markers / selection.
+
+// 0x5E1070 — slot 71 (+0x11C): click at (x, y) on the map. Picks the map
+// point (0x5E1A50 mode 0x28), clamps it and runs the selected player's
+// controller (+0x74[+0x424]) prepare (+0x28) and command (+0x24). Result 0:
+// screen 1 places through the player's +0xC8 (game slot 4 when `notify`);
+// screen 8 moves the +0x178 unit (and the four +0x17C units by the same
+// offset) in state 1, else creates one (+0xA4), applies the type's variant
+// and random frame, records the selection; redraws (2 when the unit's level
+// is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
+// (+0x1C4 of a 0x50-class one) and returns 9.
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt621200.hpp"   // folded: T5E10Type
+#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
+#endif
+
+// 0x5E2370 — player command +0xB4 at the picked map point (mode 0x2A),
+// unless the pick hit the 0x32 class; a successful command drops marker
+// 0xB91 there. Then game slot 4. (Only with 0x6542C0 and a mouse position.)
+
+#undef CTLS_5DF7F0
+#undef GAME_5E1070
+
+// ---- from Source/ui/C_pnl_btn.cpp
+#include "ui/C_pnl_btn.hpp"
+#include "ui/C_vt621F6C.hpp"
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_47DA00.hpp"
+
+#include "ui/T4A03B0.hpp"
+
+#include "types/ui/C_cluster_4B2C20.h"
+
+#include "ui/C_vt622838.hpp"
+
+// 0x4AF2E0 — ten-argument initialiser: dispatch the seven-argument base setup
+// 0x4A0460, store the +0x150/+0x14C pair from a9/a7, run 0x4AF860 with a8, and
+// fill nine entries through 0x4AF4B0 with a10 and zero.
+#include "ui/C_pnl_btn_views.hpp"   // S4AF4B0 / S4AF3E0 / S4AF3A0 / S4AF2E0 / S4AF7D0
+
+// sub_4AF7D0 (VA 0x4AF7D0) - member: stores three args at +0x1f4/+0x1f44/+0x1f48 then calls
+// virtual slot 0x20 with 1.
+
+// Callees of pnl_btn::draw. The draw-area methods are matched in
+// Source/gfx/draw_area.cpp (Lock/Unlock/FrameRect/HLine/VLine) and
+// Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
+// bytes, so the colour parameters here are unsigned char.
+
+#include <string.h>
+
+// 0x4AF760 — build two 0x100-byte strings through 0x4A2140 for a2/a3, then hand
+// them with a1 to 0x4AF620.
+#include "types/ui/C_cluster_4A2140.h"
+
+// 0x4AFAC0 — pnl_btn::draw (slot 12). Clear +0x38 and return when the +0x20
+// draw area, +0x70/+0x6C gates are clear or mode +0x14C is 1. Otherwise draw
+// the background (mode 5: fill +0x24 with +0xF3; else ask the parent), run
+// slot 10, blit the per-state shape (modes 2,4,6,7,8,9,10), draw the one/two
+// text lines with optional shadow (modes 3,4,5,10), then the bevel (modes
+// 3,4,5,6,9,10; sunken when exactly one of +0x1A0/+0x204 is set) and slot 11.
+// WIP (2208/2209 bytes, ~280 diff lines, all register allocation): the split
+// early-out (two `field_38 = 0` exits) is what makes VC6 keep 0 in ebp.
+// Remaining: (1) the original keeps that zero in ebp through the line-1 text
+// null checks; ours hands ebp to cx, so cx is held in a register instead of being
+// reloaded from [esp+0x1C]. (2) For line 2 the original keeps x/y in edi/ebp and
+// text in [esp+0x10]; ours puts text2 in ebp, which also changes how the colour
+// arms tail-merge. (3) The not-sunken case-1 VLine/HLine load f14/f18 before
+// f0c/f10 (operand order). Batch 12: `cx = f1ec; if (cx == -1) cx = f14/2`
+// instead of the ternaries is worse (292 vs 282 diff lines).
+// logic-check 2026-12-16: imm -1 = codegen, fixed: the original inlines strlen (`or ecx,-1; repne scasb`); the `#pragma function(strlen)` after 0x4AF620 made ours call _strlen. Local `#pragma intrinsic(strlen)`: 254 -> 103
+
+#include "sim/C_cluster_520720.hpp"   // the +0x154 sound
+
+// ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "globals.hpp"   // structure pass 2: named guest data
+#include "gfx/C_vt6203EC.hpp"
+#include "gfx/C_vt61FB64.hpp"
+#include "gfx/C_vt61F900.hpp"
+#include "gfx/C_vt61F5B8.hpp"
+#include "gfx/C_vt61EEA0.hpp"
+#include "gfx/C_vt61EAD8.hpp"
+#include "gfx/C_TribeTechHelpScreen.hpp"
+#include "gfx/C_vt61FEAC.hpp"
+#include "gfx/C_vt61FD48.hpp"
+#include "gfx/C_vt61F71C.hpp"
+#include "gfx/C_vt61F268.hpp"
+#include "gfx/C_vt61F084.hpp"
+#include "ui/C_TRIBE_Screen_Options.hpp"
+#include "matched_mem.h"
+#include "ui/C_pnl_lst.hpp"
+#include "game/C_global_6645C4.hpp"
+
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#define CTL503350(p) ((T503350Ctl*)(p))
+
+// 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
+// the parent's picture, two background text panels (+0x824/+0x828), the title,
+// the version line, the product-id block (registry "PID", circle picture
+// +0x834 when the 0x2424 string is empty), the copyright text, the logos
+// picture (+0x838) and the Credits / OK buttons (Esc on OK) in a tab ring.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+#include <stdio.h>
+#include <string.h>
+#include "ui/S4AGetBulk.hpp"
+#include "ui/T4A5920Ctl.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+#include "types/game/C_cluster_421880.h"
+#endif
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_cluster_498F00.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#endif
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_pnl_scbr.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
+#endif
+#ifndef MATCHED_NATIVE
+// 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
+// check box, game speed, mouse buttons, volumes and the screen size, then
+// returns to the game screen (or the main menu); the sliders apply volume
+// and scroll speed live; Cancel restores the values saved on open; Help
+// opens the options (hotkey) screen. The radio-button checks are six
+// separate `return 1` ifs: one || condition makes a single return block
+// with six jumps, which cross-jumping merges into Help's return instead of
+// the music slider's.
+#include "ui/S498DC0.hpp"
+#include "game/C_global_66451C.hpp"
+#include "ui/C_cluster_4BDE90.hpp"
+#include "sim/C_cluster_5200F0.hpp"
+#include "sim/C_vt62AAE0.hpp"
+#include "ui/C_vt6213C0.hpp"
+#include <stdio.h>
+#endif
+#ifndef MATCHED_NATIVE
+// 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
+// optional rows from the game state (multiplayer / scenario / host flags),
+// centre the 316x326 frame, then one 220x30 button per row from y (0x18,
+// shrunk per hidden row), Esc on the last one, focus the first, tab ring,
+// 0x4A38F0(0).
+// WIP: register choice only: the original keeps all four flags on the stack and 0 in
+// ebx (cmp byte [..], bl; push ebx); ours puts the mp flag in ebx and pushes immediate 0.
+// Tried struct/array flags, init orders, if/else for the ternary, short n.
+// local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_global_66451C.hpp"
+#include "game/C_cluster_423AC0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
+// multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
+// (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
+// (7), help (10, 0x446EA0), restart (11), resume (6), resign (12); every
+// screen built with new (EH states 0..7).
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_scr_game.hpp"
+#endif
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+#include "ui/C_cluster_49F630.hpp"
+
+// 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
+// (ctors 0x4B9D20 / 0x4B9E20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
+#include "ui/T4A57B0Scroll.hpp"   // T4A5480Scroll, T4A57B0Scroll
+
+// 0x1D0-byte scroll panel created by 0x4A57B0 (ctor 0x4B9E20, setup 0x4B9E70):
+// T4A57B0Scroll, ui/T4A57B0Scroll.hpp.
+
+// 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
+#include "ui/T4A5920Ctl.hpp"
+
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
+
+#ifndef MATCHED_NATIVE
+#include "globals.hpp"
+#include "ui/C_pnl_btn.hpp"
+
+#endif
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_cluster_472E50.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#define Hk504110(p) ((T504110Hk*)(p))
+#endif
+
+#define Lst504560(p) ((TListPanel*)(p))
+#define Hk504560(p) ((T504560Hk*)(p))
+
+#ifdef MATCHED_NATIVE
+#define TRACE_NOP_504970
+#else
+#define TRACE_NOP_504970 __asm nop
+#endif
+
+// 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
+// that already uses it (and blank its line), store it, rewrite the selected
+// line with the key name, stop waiting and redraw.
+// WIP: 45 diff lines. Original keeps `col` (sel & 0xFF) memory-only (computed
+// in eax) with spill slots line=+4, col=+8; ours computes col via edi and
+// swaps the two slots. Tried hit[3]/hit[2] arrays, sel reuse as line,
+// in-place row/col, declaration order, permute.py; w6: separate v/row/col
+// locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
+// on one line (the strcpy pragma was swallowed; strcpy is now inline).
+#ifndef MATCHED_NATIVE
+#define Lst5049E0(p) ((TListPanel*)(p))
+#endif
+
+// 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
+// waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
+// the base handler, any other key is bound to the selected hotkey line (as
+// 0x5049E0 does) and returns -1.
+
+#undef CTL503350
+#undef Hk504110
+#undef Lst504560
+#undef Hk504560
+#undef TRACE_NOP_504970
+#undef Lst5049E0
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C5330)
+C_vt62C7CC_Ctor_5C5330::C_vt62C7CC_Ctor_5C5330()
+{
+    *(int*)this = 0x62c7cc;
+    ((C_cluster_443970*)this)->Reset_5C53B0();
+}
+#endif
+
+MATCH_FUNC(0x5C5380)
+C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
+{
+    ((Td5c53a0*)this)->Other_5c53a0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x5C53A0)
+void __cdecl sub_5C53A0()
+{
+    sub_5DEFD0();
+}
+
+MATCH_FUNC(0x5C53B0)
+void C_cluster_443970::Reset_5C53B0()
+{
+    for (int i = 0; i < 10; i++) {
+        arr_924[i] = 0;
+        arr_94C[i] = 0;
+    }
+    field_974 = 0;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C53E0)
+void C_vt62C7CC::Flare_5C53E0(float x, float y)
+{
+    if (count_974 < 9) {
+        x_924[count_974] = x;
+        y_94c[count_974] = y;
+        count_974++;
+        Mark_5E2760(0xb92, x, y, 0, 0, 0);
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5C5440)
+void C_vt62C7CC::Waypoint_5C5440(float x, float y)
+{
+    x_924[count_974] = x;
+    y_94c[count_974] = y;
+    count_974++;
+    ClearMarks_5E2850();
+    if (!world_10c->Path_EC((unsigned char)count_974, x_924, y_94c))
+        g_game_6645c4->PlaySound_4222C0(3, 0, 0);
+    else
+        Mark_5E2760(0xb91, x, y, 0, -1, 1);
+    g_game_6645c4->slot_004(0, 0);
+}
+#endif
+
+// 0x5C5500 — clear the view's live markers, then run the game object's
+// slot +0x10 (main tick callback) with (0,0).
+MATCH_FUNC(0x5C5500)
+void TRIBE_Main_View::ClearMarkers_5C5500()
+{
+    ClearMarks_5E2850();
+    g_game_6645c4->slot_004(0, 0);
+}
+
+// 0x5C5520 — slot 37: in game modes 4..7 (and 0x41F660 clear), on screen 0x7C
+// clear the world selection (redraw) and run slot 63 code 9; then the
+// 0x62D080 base 0x5DF7F0.
+MATCH_FUNC(0x5C5520)
+int C_vt62C7CC::Slot37_5C5520(int a, int b, int c, int d)
+{
+    int mode = g_game_6645c4->gameMode_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    if (g_game_6645c4->Hook_41F660(0))
+        return 0;
+    if (g_game_6645c4->field_1DC == 0x7c) {
+        if (world_10c->f1a4) {
+            world_10c->SelectClear_4AD800();
+            SetRedraw(1);
+        }
+        Slot63(9, a, b, c, d);
+    }
+    return Slot37_5DF7F0(a, b, c, d);
+}
+
+// 0x5C55D0 — slot 40: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5DFF50.
+MATCH_FUNC(0x5C55D0)
+int C_vt62C7CC::Slot40_5C55D0(int a, int b, int c, int d)
+{
+    int mode = g_game_6645c4->gameMode_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    if (int r = M_5C56B0(1, a, b, c, d))
+        return r;
+    return Slot40_5DFF50(a, b, c, d);
+}
+
+// 0x5C5640 — slot 45: in game modes 4..7, 0x5C56B0 code 1, else the base 0x5E0C90.
+MATCH_FUNC(0x5C5640)
+int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
+{
+    int mode = g_game_6645c4->gameMode_1D8;
+    if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
+        return 0;
+    if (int r = M_5C56B0(1, a, b, c, d))
+        return r;
+    return Slot45_5E0C90(a, b, c, d);
+}
+
+#ifndef MATCHED_NATIVE
 // 2026-12-21 (wave 6, 122 -> 96): no `sel` local in case 0x6f: `world_10c->f1a4` read at the test, the
 // type switch and the first Find_130 (greedy unname sweep; the later Finds already read it so).
 WIP_FUNC(0x5C56B0)
@@ -597,15 +1133,6 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 }
 #endif
 
-// 0x5C66F0 — slot 41 (double click): on screen 0, pick an own unit or building
-// (class 3/4, not type class 0x1B) at (x, y); without ctrl/shift clear the
-// player selection, select it plus every selected-list object of the same type
-// id (or, for class 3, the same +0x97 class) that is visible (0x5DB240), then
-// on app mode 5 notify the parent panel and reset the app screen.
-// pick.obj is re-read (no cached local) and the list count/array are cached.
-#include "ui/C_vt621200.hpp"   // folded: G66F0Type, G73C0Master, G7AB0Type
-struct G66F0Obj { char pad0[4]; int id_4; RGE_Master_Static_Object* type_8; void* owner_c; };
-struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 MATCH_FUNC(0x5C66F0)
 int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 {
@@ -646,46 +1173,28 @@ int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
     return 0;
 }
 
-// 0x5C68A0 — slot 68 (overlay draw): the RGE_View 0x5D5210, then the building
-// placement preview: for the type being placed (app +0x424, a building, master
-// type 0x50) under the mouse, adjust/test the tile (slots 10/9), set the cursor
-// (g_74079c: 5 = blocked, else 9 | facing<<4), centre on its footprint
-// (0x47AAE0) and draw each annex (+0x1D0 ids, +0x1D8/+0x1E8 tile offsets) with
-// its slot 14. The `float a/b` partial sums stop VC6 factoring w*(dx+dy); the
-// second loop indexes t->annex_1d0 directly (Scripts/permute.py), which keeps
-// `ann` spilled as in the original.
-extern int g_74079c;
-extern int g_7407a0;
-class G68A0Type {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual unsigned char Slot9(void* player, float x, float y, int a3, int a4,
-                                unsigned char a5, int a6, int a7, int a8, int a9, int a10,
-                                int a11);                                   // +0x24
-    virtual void Slot10(float* x, float* y, void* map, int a4);            // +0x28
-    virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void Slot14(void* area, int x, int y, int a4, int a5, int a6, int a7,
-                        int a8);                                            // +0x38
-    unsigned char f4;             // +0x04 master type (0x50 building)
-    char pad5[0x18 - 5];
-    void* master_18;              // +0x18
-    char pad1c[0x6c - 0x1c];
-    unsigned char f6c;            // +0x6C
-    char pad6d[0x1d0 - 0x6d];
-    short annex_1d0[4];           // +0x1D0 annex type ids
-    float annex_dx_1d8[4];        // +0x1D8
-    float annex_dy_1e8[4];        // +0x1E8
-    void Bounds_47AAE0(void* map, float x, float y, short* a, short* b, short* c, short* d,
-                       int* e, short* f, short* g, int* h);
-};
-struct G68A0Player {
-    char pad0[0x74];
-    G68A0Type** types_74;         // +0x74
-    char pad78[0x158 - 0x78];
-    int f158;                     // +0x158
-};
+#pragma function(strcpy)
+#pragma function(strlen)
+MATCH_FUNC(0x5C6880)
+int TButtonPanel::RightDblClick_5C6880(int a, int b, int c, int d)
+{
+    (void)a; (void)b; (void)c; (void)d;
+    return 0;
+}
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
+
+#ifndef MATCHED_NATIVE
+#define CTL503350(p) ((T503350Ctl*)(p))
+#endif
+MATCH_FUNC(0x5C6890)
+int TRIBE_Screen_Options::Nop_5C6890(int a, int b, int c, int d, int e)
+{
+    (void)a; (void)b; (void)c; (void)d; (void)e;
+    return 0;
+}
+#undef CTL503350
+
 MATCH_FUNC(0x5C68A0)
 void C_vt62C7CC::Draw_5C68A0()
 {
@@ -757,12 +1266,6 @@ void C_vt62C7CC::Draw_5C6BD0()
         Sub_5D5AB0();
 }
 
-// 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the
-// type being placed (app +0x424) along the dragged line (RGE_View rect 0x5D4190,
-// else the single snapped tile under the mouse): diagonals tile by tile
-// (end frames 2, inner 3/4), otherwise an L of a long run and a short leg
-// (frames 2 at the line ends, 0 along x, 1 along y), clipped to +0x24.
-#include "types/gfx/C_cluster_460660.h"
 MATCH_FUNC(0x5C6BF0)
 void C_vt62C7CC::Wall_5C6BF0()
 {
@@ -930,38 +1433,6 @@ int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
     return 1;
 }
 
-// 0x5C73C0 — C_vt62C7CC (main view): place the building being positioned
-// (app +0x424 type id, +0x426 frame). Needs 0x6542C0; off screen 7 it is the
-// base 0x5E1070(x, y, 1). Picks the tile, snaps it (0x5E2690), lets the type
-// object adjust the point (slot 10) and test it (slot 9), resets the app screen
-// for `force` or type 0x26D, places through the player (0x59ED30) and, outside
-// screen 0, rolls a random frame for multi-frame types. The app +0x424..+0x428
-// stores go through an inline setter (the +0x428 byte is read back first).
-// The 0x59ED30 arguments go through locals in the original's load order
-// (g, pick.y, pick.x, frame); that alone fixed every later register role.
-extern "C" int __cdecl rand(void);
-extern int g_6542c0;
-class G73C0Type {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
-                       int a6, int a7, int a8, int a9, int a10, int a11);  // +0x24
-    virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
-    char pad4[0x10 - 4];
-    short id_10;                  // +0x10
-    char pad12[0x18 - 0x12];
-    RGE_Master_Static_Object* master_18;       // +0x18
-    char pad1c[0x6c - 0x1c];
-    unsigned char f6c;            // +0x6C
-};
-static inline void SetPlaceSel_5C73C0(TRIBE_Game* g, short id, unsigned char c, short frame)
-{
-    g->field_424 = id;
-    g->field_428 = c;
-    g->field_426 = frame;
-}
 MATCH_FUNC(0x5C73C0)
 char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
 {
@@ -1003,12 +1474,6 @@ char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
     return 0;
 }
 
-// 0x5C7570 — C_vt62C7CC (main view): finish a wall/line drag from (x0, y0) to
-// (x1, y1) for the type being placed (app +0x424). App mode 7 (editor): draw it
-// with 0x5C7740 as one diagonal or as two straight legs (longer axis first);
-// other modes: the player places it (0x59EE50), `reset` resets the app screen.
-// Then clear the drag outline (0x5D40F0) and redraw.
-extern "C" int __cdecl abs(int v);
 MATCH_FUNC(0x5C7570)
 int C_vt62C7CC::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
 {
@@ -1122,16 +1587,6 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
     return 0;
 }
 
-// 0x5C7A00 — C_vt62C7CC (main view) hit list: the RGE_View hits (0x5D9B00) plus,
-// when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
-struct G7AB0Obj {
-    int f0;
-    int id_4;               // +0x04
-    RGE_Master_Static_Object* type_8;      // +0x08
-    char padc[0x38 - 0xc];
-    float x_38;             // +0x38
-    float y_3c;             // +0x3c
-};
 MATCH_FUNC(0x5C7A00)
 int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_level,
                                   int need_id)
@@ -1157,24 +1612,6 @@ int C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, in
 {
     return Find_5E1F30(a, b, c, d, e, f, g, h);
 }
-
-// 0x5C7AB0 — C_vt62C7CC (main view, a RGE_View): object near screen (x, y).
-// Picks the tile under the cursor (Pick mode 0x28); if its terrain is one of
-// 7/8/0x1D/0x1E/0x1F, scans the 5x5 tiles around it for an object of type
-// 0x32 or 0x165 whose tile footprint covers the picked tile. Note `yy <= h`
-// (original off-by-one).
-// WIP: only diff is the tile address in the inner loop: original
-// `mov eax,[rowp]; mov eax,[eax]; add eax,edx; mov cl,[eax+0xd]`, ours copies
-// the offset first (`mov eax,edx; mov ebp,[ecx]; mov cl,[eax+ebp+0xd]; add eax,ebp`).
-struct G7AB0Tile {          // 28 bytes
-    char pad0[5];
-    unsigned char terrain_5;   // +0x05
-    char pad6[0xd - 6];
-    unsigned char count_d;     // +0x0d
-    char pade[0x14 - 0xe];
-    G7AB0Obj** objs_14;        // +0x14
-    char pad18[0x1c - 0x18];
-};
 
 // height/rows re-read map_110 and the type id is re-read per compare (no
 // cached `map`/`id` uses there): register weights then match (Scripts/permute.py).
@@ -1305,32 +1742,6 @@ int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 {
     return Order_5E1470(a, b, c, d, e);
 }
-
-// 0x5C7E60 — C_vt62C7CC (main view): keyboard/edge map scrolling. Reads the
-// keyboard, maps hotkey group 2 entries 0..7 (via 0x5C84A0) plus the edge-scroll
-// globals to dx/dy, scales the step by elapsed time / world scroll rate and moves
-// the view through 0x4ACA30; redraws itself and +0x8b0 when it scrolled.
-// WIP: matches byte-for-byte except one instruction's position: the original
-// computes elapsed = now - last_8c4 before the `scrolling_8c8` test and copies
-// `now` to edi after both field loads; VC6 sinks the subtraction into the else
-// unless last_8c4 is volatile, and with volatile it emits `mov edi,eax` before
-// the loads (orig: load 8c4, load 8c8, mov edi,eax, sub). Without volatile
-// the mov lands right (after both loads) but the sub sinks; local copies of
-// both fields, a volatile 8c8, `now -= last` forms: no exact form.
-#ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
-#endif
-#include "app/ProgInfo.hpp"   // folded: G7E60World
-struct G7E60Wnd {
-    int f0;
-    void* hwnd_4;           // +0x4
-};
-#include "app/C_vt61DF78.hpp"   // folded: G7E60Game
-extern RGE_Base_Game* g_G7E60_6645C4;
-extern int g_G7E60_7715D8;   // 0x7715D8 edge-scroll active
-extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
-
 
 // 0x5C7E60 — keyboard/edge scroll of the main view. `elapsed` is read twice
 // (in f and in t's quotient): with one use VC6 sinks `now - last` into the
@@ -1519,10 +1930,6 @@ fail:
 #endif
 }
 
-// 0x5C84A0 — C_vt62C7CC (main view): is hotkey (group, idx) held? Looks the
-// key up in the hotkey grid (game +0x10A4, 0x472E50); edge scroll counts as
-// held. `if (..) return 1; return 0;` gives the seta (a bare `>` gives sbb/neg).
-#include "ui/C_cluster_472E50.hpp"
 MATCH_FUNC(0x5C84A0)
 bool C_vt62C7CC::Key_5C84A0(int group, int idx, unsigned char* keys)
 {

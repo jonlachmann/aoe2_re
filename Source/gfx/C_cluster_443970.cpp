@@ -19,23 +19,7 @@ class C_vt62C7CC_Ctor_5C5330 : public C_vt62C7CC_Base {
 public:
     C_vt62C7CC_Ctor_5C5330();
 };
-MATCH_FUNC(0x5C5330)
-C_vt62C7CC_Ctor_5C5330::C_vt62C7CC_Ctor_5C5330()
-{
-    *(int*)this = 0x62c7cc;
-    ((C_cluster_443970*)this)->Reset_5C53B0();
-}
 #endif
-
-MATCH_FUNC(0x5C53B0)
-void C_cluster_443970::Reset_5C53B0()
-{
-    for (int i = 0; i < 10; i++) {
-        arr_924[i] = 0;
-        arr_94C[i] = 0;
-    }
-    field_974 = 0;
-}
 
 // 0x4B5950 — cluster reset: run the base 0x4B9F70 init, zero the +0xC4 and
 // +0x1A8..+0x1C8 fields, write the 0x622B50 vtable pointer, set the +0xF2

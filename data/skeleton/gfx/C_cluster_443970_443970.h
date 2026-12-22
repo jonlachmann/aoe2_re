@@ -30,8 +30,8 @@ public:
     void method_021();  // sub_5AC2E0 [matched] — Source/sim/tpnl_tim.cpp
     void method_022();  // sub_5AD270 [matched] — Source/sim/tpnl_tml.cpp
     void method_023();  // sub_5C3170 [matched] — Source/sim/tu_5C3170.cpp
-    void method_024();  // sub_5C5330 [matched] — Source/gfx/C_cluster_443970.cpp
-    void method_025();  // sub_5C53B0 [matched] — Source/gfx/C_cluster_443970.cpp
+    void method_024();  // sub_5C5330 [matched] — Source/sim/tu_5C5330.cpp
+    void method_025();  // sub_5C53B0 [matched] — Source/sim/tu_5C5330.cpp
     void method_026();  // sub_5D1F50 [wip] — Source/engine-late/C_view.cpp
     void method_027();  // sub_5DE810 [matched] — Source/engine-late/C_vt62CEE8.cpp
     void method_028();  // sub_5DEF00 [matched] — Source/engine-late/C_vt62D080.cpp

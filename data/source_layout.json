@@ -15832,7 +15832,9 @@
    "0x5C81F0",
    "0x5C84A0",
    "0x5C84F0"
-  ]
+  ],
+  "path": "Source/sim/tu_5C5330.cpp",
+  "path_name": "placeholder"
  },
  "TU285": {
   "kind": "game",

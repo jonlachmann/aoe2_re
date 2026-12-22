@@ -1064,13 +1064,6 @@ void TEasy_Panel::SetDesignSize_4A3410(int a, int b)
     design_h_FC = b;
 }
 
-MATCH_FUNC(0x5C6890)
-int TRIBE_Screen_Options::Nop_5C6890(int a, int b, int c, int d, int e)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e;
-    return 0;
-}
-
 MATCH_FUNC(0x4A0780)
 void TPanel::M_4A0780(unsigned char v)
 {

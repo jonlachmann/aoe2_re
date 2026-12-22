@@ -14,11 +14,11 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/rge_action_attack.cpp": 10,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_attack.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -38,13 +38,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_bird.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_bird.cpp",
     "Source/sim/rge_action_gather.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -64,13 +64,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_enter.cpp": 5,
     "Source/sim/tribe_action_build.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_enter.cpp",
     "Source/sim/tribe_action_build.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -90,13 +90,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_explore.cpp": 4,
     "Source/sim/rge_action_gather.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_explore.cpp",
     "Source/sim/rge_action_gather.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -141,14 +141,14 @@
     "Source/app/rge_action_guard.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/rge_action_gather.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_guard.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/rge_action_gather.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -186,14 +186,14 @@
     "Source/app/rge_action_make.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_build.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_make.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_build.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -212,12 +212,12 @@
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_missile.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_missile.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -237,13 +237,13 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/rge_action_move_to.cpp": 6,
     "Source/sim/tribe_action_build.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_move_to.cpp",
     "Source/sim/tribe_action_build.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -317,13 +317,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/app/rge_action_object.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_vt61C9D4.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1202,7 +1202,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 5,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 59,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_pic.cpp": 1,
@@ -1212,6 +1213,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44B980.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -1266,7 +1268,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44C790.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 59,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 8,
@@ -1276,6 +1279,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44C790.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
@@ -2076,14 +2080,16 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
+    "Source/sim/tu_5C5330.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 32,
     "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 20,
+    "Source/ui/C_pnl_btn.cpp": 19,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -2166,14 +2172,16 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
+    "Source/sim/tu_5C5330.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
     "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 21,
+    "Source/ui/C_pnl_btn.cpp": 20,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -2499,7 +2507,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 2,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 59,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_pic.cpp": 1,
@@ -2510,6 +2519,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44B980.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -3215,7 +3225,8 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 56,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 7,
     "Source/ui/C_vt622F54.cpp": 3,
@@ -3225,6 +3236,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
@@ -3247,7 +3259,8 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 56,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 7,
     "Source/ui/C_vt622F54.cpp": 3,
@@ -3256,6 +3269,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
@@ -3367,13 +3381,15 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 70,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 69,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp"
@@ -3511,7 +3527,8 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 8,
     "Source/ui/C_vt622F54.cpp": 3,
@@ -3519,6 +3536,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
@@ -3539,7 +3557,8 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 59,
+    "Source/sim/tu_5C5330.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 7,
     "Source/ui/C_vt622F54.cpp": 2,
@@ -3548,6 +3567,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
@@ -3822,12 +3842,12 @@
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/tribe_action_convert.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_convert.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3848,14 +3868,14 @@
     "Source/sim/C_vt628448.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt628448.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3875,13 +3895,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 4,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_discovery.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3901,13 +3921,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_deselect_when_tasked.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_deselect_when_tasked.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3953,13 +3973,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_heal.cpp": 4,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_heal.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4003,13 +4023,13 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tribe_action_housing.cpp": 5,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_housing.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4076,12 +4096,12 @@
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/tribe_action_make_obj.cpp": 7,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_make_obj.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4154,14 +4174,14 @@
     "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 1,
     "Source/sim/tribe_action_pack.cpp": 5,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_discovery.cpp",
     "Source/sim/tribe_action_pack.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4231,13 +4251,13 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/C_vt6290C4.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/C_vt6290C4.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4279,13 +4299,13 @@
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_unpack_attack.cpp": 6,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_unpack_attack.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4306,14 +4326,14 @@
     "Source/sim/tribe_action_build.cpp": 2,
     "Source/sim/tribe_action_trade.cpp": 1,
     "Source/sim/tribe_action_transform.cpp": 4,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_trade.cpp",
     "Source/sim/tribe_action_transform.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4333,13 +4353,13 @@
     "Source/app/C_vt61C62C.cpp": 3,
     "Source/sim/C_vt629458.cpp": 5,
     "Source/sim/tribe_action_build.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 2
+    "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt629458.cpp",
     "Source/sim/tribe_action_build.cpp",
-    "Source/ui/C_pnl_btn.cpp"
+    "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5276,14 +5296,16 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tpnl_btn.cpp": 5,
+    "Source/sim/tu_5C5330.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
     "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 18,
+    "Source/ui/C_pnl_btn.cpp": 17,
     "Source/ui/C_vt621F6C.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_btn.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp"
@@ -5569,17 +5591,17 @@
     "Source/app/rge_action_object.cpp": 5,
     "Source/engine-late/C_view.cpp": 6,
     "Source/engine-late/C_vt62D080.cpp": 11,
-    "Source/sim/C_vt62C7CC.cpp": 18,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
+    "Source/sim/tu_5C5330.cpp": 20,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 33,
     "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 2,
+    "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
-    "Source/sim/C_vt62C7CC.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp"
@@ -7426,12 +7448,12 @@
    "methods": 29,
    "owned_methods": 29,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_cluster_443970.cpp",
+   "primary_file": "Source/ui/C_vt621F6C.cpp",
    "owner_files": {
     "Source/engine-late/C_view.cpp": 1,
     "Source/engine-late/C_vt62CEE8.cpp": 1,
     "Source/engine-late/C_vt62D080.cpp": 1,
-    "Source/gfx/C_cluster_443970.cpp": 3,
+    "Source/gfx/C_cluster_443970.cpp": 1,
     "Source/gfx/C_diam_map_rge.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 1,
@@ -7440,6 +7462,7 @@
     "Source/sim/tpnl_tml.cpp": 1,
     "Source/sim/tribe_panel_inven.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
+    "Source/sim/tu_5C5330.cpp": 2,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -7457,6 +7480,7 @@
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62CEE8.cpp",
     "Source/engine-late/C_vt62D080.cpp",
+    "Source/gfx/C_cluster_443970.cpp",
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tpnl_obj.cpp",
@@ -7465,6 +7489,7 @@
     "Source/sim/tpnl_tml.cpp",
     "Source/sim/tribe_panel_inven.cpp",
     "Source/sim/tu_5C3170.cpp",
+    "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_edit.cpp",
@@ -7473,7 +7498,6 @@
     "Source/ui/C_pnl_msg.cpp",
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/scr_cred.cpp",
     "Source/ui/tu_4B9D20.cpp",
     "Source/ui/tu_4CC540.cpp"

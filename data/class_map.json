@@ -85,7 +85,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x402110",
@@ -250,13 +250,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -407,13 +407,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -572,7 +572,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x403C90",
@@ -886,13 +886,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -1104,13 +1104,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -1261,13 +1261,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -1426,13 +1426,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -2999,13 +2999,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -11850,7 +11850,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -12968,7 +12968,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -24456,7 +24456,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x4B0970",
@@ -25792,7 +25792,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x4B0970",
@@ -30548,7 +30548,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -39663,7 +39663,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -40236,7 +40236,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -42437,7 +42437,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -45168,7 +45168,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -45706,7 +45706,7 @@
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -51951,7 +51951,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x540510",
@@ -52108,13 +52108,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -52265,13 +52265,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -52422,13 +52422,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -52751,7 +52751,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x543160",
@@ -53065,13 +53065,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -53456,13 +53456,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -53943,13 +53943,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -54437,13 +54437,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -54767,13 +54767,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -54932,13 +54932,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -55097,13 +55097,13 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x409A20",
@@ -63884,7 +63884,7 @@
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x4B0970",
@@ -67579,7 +67579,7 @@
     "address": "0x5C5380",
     "name": "sub_5C5380",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x4A0460",
@@ -67651,7 +67651,7 @@
     "address": "0x5C6BD0",
     "name": "sub_5C6BD0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -67801,7 +67801,7 @@
     "address": "0x5C5520",
     "name": "sub_5C5520",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C10",
@@ -67819,13 +67819,13 @@
     "address": "0x5C55D0",
     "name": "sub_5C55D0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C66F0",
     "name": "sub_5C66F0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5E0B60",
@@ -67849,19 +67849,19 @@
     "address": "0x5C5640",
     "name": "sub_5C5640",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6880",
     "name": "sub_5C6880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_btn.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6890",
     "name": "sub_5C6890",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x407C00",
@@ -67945,13 +67945,13 @@
     "address": "0x5C7C90",
     "name": "sub_5C7C90",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C7CE0",
     "name": "sub_5C7CE0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5E0F30",
@@ -67975,25 +67975,25 @@
     "address": "0x5C84F0",
     "name": "sub_5C84F0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C6BF0",
     "name": "sub_5C6BF0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C68A0",
     "name": "sub_5C68A0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C7A00",
     "name": "sub_5C7A00",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5D9F20",
@@ -68005,13 +68005,13 @@
     "address": "0x5C73C0",
     "name": "sub_5C73C0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C7E30",
     "name": "sub_5C7E30",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5E2370",
@@ -68029,19 +68029,19 @@
     "address": "0x5C7570",
     "name": "sub_5C7570",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C7A80",
     "name": "sub_5C7A80",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C7E60",
     "name": "sub_5C7E60",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    }
   ],
   "extra_methods": [
@@ -68049,7 +68049,7 @@
     "address": "0x5C53A0",
     "name": "sub_5C53A0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C7CC.cpp",
+    "file": "Source/sim/tu_5C5330.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -73748,13 +73748,13 @@
     "address": "0x5C5330",
     "name": "sub_5C5330",
     "state": "matched",
-    "file": "Source/gfx/C_cluster_443970.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5C53B0",
     "name": "sub_5C53B0",
     "state": "matched",
-    "file": "Source/gfx/C_cluster_443970.cpp"
+    "file": "Source/sim/tu_5C5330.cpp"
    },
    {
     "address": "0x5D1F50",

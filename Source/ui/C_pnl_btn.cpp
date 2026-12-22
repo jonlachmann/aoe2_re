@@ -8,11 +8,6 @@ extern short (__stdcall *g_61C2C0)(int a1);
 extern void __cdecl sub_5F90B0(void* p);
 #include "ui/T4A03B0.hpp"
 
-
-
-
-
-
 #include "types/ui/C_cluster_4B2C20.h"
 MATCH_FUNC(0x4AF250)
 TButtonPanel* TButtonPanel::D_4AF250(int flags)
@@ -400,8 +395,6 @@ void TButtonPanel::SetDisabled_4AF980(int disabled)
 // Source/gfx/draw_area.cpp (Lock/Unlock/FrameRect/HLine/VLine) and
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
-
-
 
 extern void (__stdcall *cv_61c06c)(int a1, int a2);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);
@@ -987,13 +980,6 @@ void TButtonPanel::ReleaseSound_4B0EE0()
 {
     if (sound_154 != 0)
         sound_154 = 0;
-}
-
-MATCH_FUNC(0x5C6880)
-int TButtonPanel::RightDblClick_5C6880(int a, int b, int c, int d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-    return 0;
 }
 
 // 0x4B0AE0 — for message ids 0x101/0x105 with a live +0x2C4 object matching
