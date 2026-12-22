@@ -2108,7 +2108,8 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 // original's cross-jumped tail, written as a goto). Left: the frame slots (sx/sy copies, the target object,
 // shifted by 4/8) and the out-of-line `goto finish` blocks: the original lays the goalIdx block, then the
 // target-found block, between the Expand tail and the four Reset/return groups; ours puts them after the
-// return groups in the reverse order (target/!target arm order: 373).
+// return groups in the reverse order (target/!target arm order: 373). `int a = hitVert - 1` before the
+// first Add (declmove): 346 -> 343; `int cnt = 0` after Reset_497D40 alone 344, both 351.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -2408,6 +2409,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             if (hitObs == node->obstacle_1c && node->vertex_20 >= 0)
                 continue;
             {
+                int a = hitVert - 1;
                 Node_496480* nd = Add_495AD0(0, 0, node, &pt, &goal, hitObs, -1, -1, 0);
                 if (nd->h_14 < bestDist) {
                     best = nd;
@@ -2416,7 +2418,6 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 }
                 int cnt = obs[hitObs]->count;
                 int half = cnt / 2;
-                int a = hitVert - 1;
                 if (a < 0)
                     a = cnt - 1;
                 int b = hitVert;
