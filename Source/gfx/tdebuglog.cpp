@@ -34,7 +34,6 @@ extern void __cdecl Hook_4378C0_V(int a1, ...);
 
 // Native scaffolding for the two still-lifted 0x440A90 tail calls: the empty
 // logger 0x440D40(0,1) and the 0x440C40 finaliser.
-extern void __cdecl sub_4378C0(int a1, ...);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 #pragma intrinsic(strcpy)
 

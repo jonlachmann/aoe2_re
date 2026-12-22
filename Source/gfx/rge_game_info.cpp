@@ -33,7 +33,6 @@ extern int g_652a64;   // "1.02"
 // and close the file (0x4BE860). A bad open/tag leaves {-1, 0, 0}.
 extern int __cdecl sub_4BE760(char* name, int mode);
 extern int __cdecl sub_4BE860(int fd, ...);
-extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
 extern int g_652acc;
 

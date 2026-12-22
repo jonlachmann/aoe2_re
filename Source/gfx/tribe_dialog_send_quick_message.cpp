@@ -108,7 +108,6 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 #include "ui/C_cluster_49F630.hpp"
 #include <string.h>
 extern int g_66BDAC;
-extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
 static inline RGE_Game_World* W44EF90() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x44EF90)

@@ -321,7 +321,6 @@ extern char g_75fcc4[0x100];
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 extern int g_669558;
-extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550

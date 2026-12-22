@@ -25,7 +25,6 @@ public:
 };
 struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
 extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to

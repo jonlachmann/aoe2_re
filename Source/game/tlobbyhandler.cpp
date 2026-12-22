@@ -184,7 +184,6 @@ typedef void (__cdecl *Log4Fn_433550)(int h, int lvl, const char* fmt, int a);
 typedef void (__cdecl *Log2Fn_433550)(int h, const char* fmt);
 typedef void (__cdecl *Log3iFn_433550)(int h, const char* fmt, int a);
 typedef void (__cdecl *Log4iFn_433550)(int h, const char* fmt, int a, int b);
-extern void __cdecl sub_4378C0(int a1, ...);
 extern G433550 g_642f88;                   // 0x642F88 application GUID
 
 // 0x4337C0 — log and return the lobby launch status (+0x18).

@@ -380,7 +380,6 @@ class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void 
 #include "types/ui/C_cluster_4873F0.h"
 class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFCC0
 struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
-extern "C" void __cdecl sub_4378C0(int log, int lvl, const char* fmt, ...);
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);

@@ -123,7 +123,6 @@ public:
 // 0x4B2810) follows the st==2 arm in the original. Tried: nested/switch/
 // goto shapes, per-arm select, callee alias for the type-3 call.
 // logic-check 2026-12-16: calls 67/66 = codegen: AddText_4B2910 3/2, the sunk AddText copy described above
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 typedef void (__cdecl *Log4_4F3B70)(int, int, char*, int);
 typedef void (__cdecl *Log5_4F3B70)(int, int, char*, int, int);
 typedef void (__cdecl *LogS_4F3B70)(int, int, char*, int, char*);

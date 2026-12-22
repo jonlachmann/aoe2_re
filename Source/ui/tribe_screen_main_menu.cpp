@@ -511,7 +511,6 @@ public:
     int M_437C40();
 };
 
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 
 class T44CBD0_4EE340 {
 public:

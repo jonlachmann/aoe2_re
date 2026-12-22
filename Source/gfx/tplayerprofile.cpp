@@ -17,7 +17,6 @@
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 extern int g_669558;
 extern int g_652a54;   // "1.04"
 extern int g_652a5c;   // "1.03"

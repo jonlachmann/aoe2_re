@@ -56,7 +56,6 @@ struct D433750 { ~D433750(); };
 struct D4382B0 { ~D4382B0(); };
 struct D439D40 { ~D439D40(); };
 struct D4378C0 { ~D4378C0(); };
-extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int len,
     int a, int b, int c, int d, int e, int f, int g, int h2);
@@ -598,7 +597,6 @@ struct Msg42AB80 {
 #endif
 
 extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, ...);
 #ifndef MATCHED_NATIVE
 typedef void (__cdecl *Log4Fn_42AC10)(int h, int lvl, const char* s, int v);
 static inline void ClearRow_42AC10(R42AE50Row18* e)

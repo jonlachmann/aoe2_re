@@ -379,3 +379,4 @@ class RGE_Player;
 class RGE_Game_World;
 extern RGE_Player* g_player_7409ec;          // 0x7409EC the AI player the script runs for (0x54F640 sets the world)
 extern RGE_Game_World* g_world_7409f4;       // 0x7409F4 its world
+extern "C" void __cdecl sub_4378C0(int log, ...);   // 0x4378C0 the debug-log printf: an empty function in this build (every log call shape: (log, fmt, ...), (log, level, fmt, ...))

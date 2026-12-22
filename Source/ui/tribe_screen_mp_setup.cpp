@@ -15,7 +15,6 @@ typedef int (__cdecl *Sprintf1Fn_4FD4A0)(char*, const char*, int);
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 
-extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log4Fn_4FAB10)(int, const char*, int, int);
 typedef void (__cdecl *Log5Fn_4FB500)(int, int, const char*, int, int);
 

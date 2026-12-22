@@ -307,7 +307,6 @@ extern unsigned g_7726c0;
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
-extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 
 class TWorldColor;

@@ -1423,7 +1423,6 @@ class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
 struct MemStatApp { unsigned long dwLength, dwMemoryLoad, dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual; };
 extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, returns in ST0
 extern "C" void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
-extern void __cdecl sub_4378C0(int a, int b, const char* c);       // 0x4378C0
 class AppView {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int a1);

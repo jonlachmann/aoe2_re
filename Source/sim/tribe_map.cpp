@@ -72,7 +72,7 @@ public:
     RGE_Game_World* world_8ee8;     // +0x8EE8
 };
 extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
+#include "globals.hpp"
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
 #endif

@@ -16,7 +16,7 @@ TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
 
 #ifndef MATCHED_NATIVE
 // 0x424BE0 — post WM_USER (msg, param) to the window and log it.
-extern void __cdecl sub_4378C0(int a1, ...);
+#include "globals.hpp"
 extern int g_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
 MATCH_FUNC(0x424BE0)

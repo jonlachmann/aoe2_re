@@ -442,7 +442,6 @@ extern int g_669558;
 typedef void (__cdecl* Log4C1560_2)(int, char*);
 typedef void (__cdecl* Log4C1560_3)(int, char*, int);
 typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 #pragma intrinsic(sqrt)
 // 0x4C1560 — place `count` lands from `first`: kind 2 = random points outside
 // the centre box at least sqrt(dsq) apart (retry on a close pair; a close

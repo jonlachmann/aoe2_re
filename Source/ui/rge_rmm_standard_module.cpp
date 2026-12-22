@@ -77,7 +77,7 @@ char RGE_RMM_Standard_Module::Reset_4CA060()
 // corner/edge anchors (types < 5 and 8), the teams (types 2..6 and 8) and
 // the per-land size (types 5 and 8: 70% of the inner map area split evenly).
 extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, ...);
+#include "globals.hpp"
 MATCH_FUNC(0x4CA070)
 void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
 {

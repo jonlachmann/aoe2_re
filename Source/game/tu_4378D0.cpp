@@ -182,7 +182,6 @@ public:
     int M_437C40();
 };
 
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 

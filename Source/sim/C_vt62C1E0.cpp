@@ -240,7 +240,6 @@ extern char g_75fcc4[0x100];
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 extern int g_669558;
-extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -838,7 +837,6 @@ public:
     void UpdateAllPlayers_42F0E0();
 };
 #define COMM_5BB930 ((T5BB930Comm*)g_comm_handler_664520)
-extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Log5BB930a)(int h, int lvl, char* fmt);
 typedef void (__cdecl *Log5BB930b)(int h, int lvl, char* fmt, char* a);
 typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int c);
@@ -850,7 +848,6 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 // player-drop notifications to the +0x149C game screen.
 #ifndef MATCHED_NATIVE
 extern int g_669558;
-extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"

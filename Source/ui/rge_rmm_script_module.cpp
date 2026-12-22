@@ -129,7 +129,6 @@ extern int g_73fe44;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
-extern void __cdecl sub_4378C0(int a1, ...);
 extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
 extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
 

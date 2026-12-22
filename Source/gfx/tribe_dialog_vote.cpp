@@ -24,7 +24,6 @@
 #include "ui/T51E7F0Entry.hpp"
 #include "game/C_cluster_422A40.hpp"
 
-extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 #include "crt/win32_imports.hpp"
 extern "C" void __cdecl sub_619860(int a1);
 
@@ -105,7 +104,7 @@ public:
     int saved_90c[9];             // +0x90C
     char pad_930[0x938 - 0x930];
     int humans_938;               // +0x938
-    void* log_93c;                // +0x93C
+    int log_93c;                  // +0x93C the comm handler's debug log (+0x160C)
     int player_940;               // +0x940
     char name_944[0xa48 - 0x944]; // +0x944
     int status_a48;               // +0xA48
@@ -641,7 +640,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     player_940 = player;
     status_a48 = status;
     time_a4c = 0;
-    log_93c = (void*)g_comm_handler_664520->log_160c;
+    log_93c = g_comm_handler_664520->log_160c;
     if (name)
         strcpy(name_944, name);
     else

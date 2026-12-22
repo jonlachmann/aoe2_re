@@ -42,7 +42,7 @@ void S410890::M_410890()
 // 0x4108A0 — format into the +0xCEC buffer and pass it to the (empty) debug
 // sink 0x4378C0.
 typedef void (__cdecl* Fn4378C0_3)(void* self, const char* fmt, char* s);
-extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
+#include "globals.hpp"
 MATCH_FUNC(0x4108A0)
 void __cdecl C_vt61D524::Log_4108A0(C_vt61D524* self, char* fmt, ...)
 {

@@ -208,7 +208,6 @@ static inline char Flip47F9F0(RGE_Map* self, M6213Copy* c, char horiz)
 #include "ui/C_vt6213C0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "globals.hpp"
-extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 
 #ifndef MATCHED_NATIVE
 // 0x4C5540 generator object (0x2F98C bytes) built by 0x47FC30.
