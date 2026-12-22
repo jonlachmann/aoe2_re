@@ -32,6 +32,9 @@ import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classnames as CN
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXE = os.path.abspath(os.environ.get("AOE_BIN") or os.path.join(ROOT, "reference", "AOE2.EXE"))
 CACHE = os.path.join(ROOT, "build", "types")
@@ -777,8 +780,8 @@ def resolve(fe):
 
 
 def build(funcs, ev, ctx, quiet=False):
-    cm = json.load(open(os.path.join(ROOT, "data", "class_map.json")))
-    fm = {int(f["address"], 16): f for f in json.load(open(os.path.join(ROOT, "data", "function_map.json")))}
+    cm = CN.class_map(ROOT)
+    fm = {int(f["address"], 16): f for f in CN.function_map(ROOT)}
     classes = {c["class"]: c for c in cm}
     vt2cls = {int(c["vtable"], 16): c["class"] for c in cm if c.get("vtable")}
 
@@ -1459,6 +1462,7 @@ def write_outputs(out, fm, classes, ev, errs, docs=True):
         return c, f, dh
     vrows, vok = [], 0
     for X, offs, exp, why in VALIDATION:
+        X = CN.R(X)
         for off in offs:
             c, f, dh = vcheck(X, off)
             if f is None:
@@ -1475,6 +1479,7 @@ def write_outputs(out, fm, classes, ev, errs, docs=True):
             vrows.append((X, off, exp, res, ok, why, f))
     hrrows = []
     for X, offs, why in HEADER_RIGHT:
+        X = CN.R(X)
         for off in offs:
             c, f, dh = vcheck(X, off)
             hi = [d for d in dh if d["sev"] == "high"]

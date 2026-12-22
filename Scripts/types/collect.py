@@ -41,6 +41,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clangast as C
+import classnames as CN
 
 PLACEHOLDER = re.compile(r"^(?:f|fld|field|unk|u|x|m|v|dw|w|b|by|s|i|n|d|val|var|data|off|o|word|byte|dword"
                          r"|flag|ptr|p)_?(?:0x)?[0-9a-fA-F]{1,4}$", re.I)
@@ -381,7 +382,7 @@ def main():
           f"{s['harvested']} byte-offset casts harvested -> {out}")
 
 
-FAMILY_ROOT = "C_vt627094"     # RGE static object: root of the unit hierarchy (docs/unit_vtable.md)
+FAMILY_ROOT = CN.R("C_vt627094")     # RGE static object: root of the unit hierarchy (docs/unit_vtable.md)
 
 
 def family_chain(views, classes):
@@ -470,10 +471,11 @@ def unit_family_evidence(views, classes, ev):
 
 
 def aggregate(root, results, host_deps):
-    cm = json.load(open(os.path.join(root, "data", "class_map.json")))
-    fm = json.load(open(os.path.join(root, "data", "function_map.json")))
+    cm = CN.class_map(root)          # labels -> source names (data/types/class_renames.json)
+    fm = CN.function_map(root)
     classes = {c["class"]: c for c in cm}
-    prefixes = sorted(classes, key=len)
+    # views keep the binary label as a prefix (C_vt622368_4A9FD0): match both spellings
+    prefixes = sorted(set(classes) | {c["label"] for c in cm}, key=len)
     fclass = {int(f["address"], 16): f for f in fm}
     views = {}
     for r in results:
@@ -509,9 +511,10 @@ def aggregate(root, results, host_deps):
         pre = [c for c in prefixes if v["name"].startswith(c + "_")]
         if pre:
             c0 = max(pre, key=len)
+            p0, c0 = c0, CN.renames(root).get(c0, c0)
             # C_vt621F6C_4A0270 (class + function address) is the class; C_cluster_40F0C0_Sym,
             # C_x_Player, C_x_Base are records the class uses or its bases: weak
-            if re.match(r"^[0-9A-Fa-f]{6}(?:_|$)", v["name"][len(c0) + 1:]):
+            if re.match(r"^[0-9A-Fa-f]{6}(?:_|$)", v["name"][len(p0) + 1:]):
                 ev[k].append((c0, 0.8, f"name prefix {c0}"))
             else:
                 ev[k].append((c0, 0.5, f"name prefix {c0} (word suffix)"))
@@ -548,7 +551,7 @@ def aggregate(root, results, host_deps):
                 ev[k].append((b["type"], 0.4, f"derives from {b['type']}"))
     unit_family_evidence(views, classes, ev)
     unit_fam = {c[0] for c in family_chain(views, classes)} | {
-        "C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C"}
+        CN.R(x) for x in ("C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C")}
     mapping = {}
     for k, es in ev.items():
         best = max(es, key=lambda e: e[1])

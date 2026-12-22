@@ -19,6 +19,8 @@ import sys
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from capstone.x86 import X86_OP_MEM
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classnames as CN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXE = os.path.abspath(os.environ.get("AOE_BIN") or os.path.join(ROOT, "reference", "AOE2.EXE"))
@@ -51,7 +53,7 @@ def main():
     ap.add_argument("--rebuild", action="store_true", help="rebuild the index")
     args = ap.parse_args()
     idx = build_index() if args.rebuild or not os.path.exists(IDX) else pickle.load(open(IDX, "rb"))
-    fm = json.load(open(os.path.join(ROOT, "data", "function_map.json")))
+    fm = CN.function_map(ROOT)
     keys = args.keys.split(",")
     funcs = {}
     for f in fm:

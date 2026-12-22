@@ -23,6 +23,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classnames as CN
 
 MARK = re.compile(r"^\s*(MATCH_FUNC|WIP_FUNC)\s*\(\s*(0x[0-9A-Fa-f]+)", re.M)
 PTR_CAST = re.compile(r"\(\s*(?:const\s+)?(?:struct\s+|class\s+|unsigned\s+)?[A-Za-z_]\w*(?:::\w+)*\s*\*+\s*\)")
@@ -131,8 +132,9 @@ def scan_source():
     return casts, intamp
 
 
-UNIT_CHAIN = ("C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428")
-UNIT_SIDE = ("C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C")
+UNIT_CHAIN = tuple(CN.R(x) for x in ("C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"))
+UNIT_SIDE = tuple(CN.R(x) for x in ("C_vt61DA40", "C_vt621A28", "C_vt61E328", "C_vt621518", "C_vt6205D0", "C_vt627D4C"))
+ACTION_BASE = CN.R("C_vt61D2C0")
 
 
 def unit_metrics(L, I):
@@ -146,7 +148,7 @@ def unit_metrics(L, I):
                 and any("unit family" in e for e in v.get("evidence") or []) and v.get("scope") == "top":
             left[v["class"]] += 1
             poly += bool(v.get("vslots"))
-    acts = sorted(X for X, c in I["classes"].items() if c.get("base") == "C_vt61D2C0")
+    acts = sorted(X for X, c in I["classes"].items() if c.get("base") == ACTION_BASE)
     defs = {}
     for k, v in V.items():
         if v["name"] in LC and v["name"] == v["bare"] and v.get("scope") == "top":
@@ -156,7 +158,7 @@ def unit_metrics(L, I):
         v = defs.get(X)
         if not v or depth > 8:
             return False
-        return any(b["type"] == "C_vt61D2C0" or derives(b["type"], depth + 1) for b in v["bases"])
+        return any(b["type"] == ACTION_BASE or derives(b["type"], depth + 1) for b in v["bases"])
     on = [X for X in acts if derives(X)]
     return {"unit_views_left": sum(left.values()), "unit_views_left_polymorphic": poly,
             "unit_views_left_by_class": dict(left), "action_classes": len(acts), "actions_on_base": len(on),
@@ -171,7 +173,7 @@ def main():
     a = ap.parse_args()
     L = json.load(open(os.path.join(ROOT, "data/types/layouts.json")))
     I = json.load(open(os.path.join(ROOT, "data/types/inferred.json")))
-    fm = json.load(open(os.path.join(ROOT, "data/function_map.json")))
+    fm = CN.function_map(ROOT)
     s = L["summary"]
     casts, intamp = scan_source()
     sev = collections.Counter(d["sev"] for d in I["disagreements_header"])
@@ -188,7 +190,7 @@ def main():
     res.update(um)
     print("views %d, unmapped %d, byte-offset casts %d, pointer casts %d, *(int*)& %d" %
           (s["views"], s["unmapped_views"], s["harvested"], casts, intamp))
-    print("unit views left %d (%d polymorphic; %s), action classes on C_vt61D2C0 %d/%d" % (
+    print(("unit views left %d (%d polymorphic; %s), action classes on " + ACTION_BASE + " %d/%d") % (
         um["unit_views_left"], um["unit_views_left_polymorphic"],
         ", ".join("%s %d" % kv for kv in sorted(um["unit_views_left_by_class"].items())),
         um["actions_on_base"], um["action_classes"]))

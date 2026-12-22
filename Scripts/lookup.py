@@ -125,11 +125,17 @@ def show_addr(va, cat, fmap, frags, ov, marks, ws, parked, owners):
 
 
 def show_class(name, classes, marks, ws, parked):
-    hits = [c for c in classes if c["class"] == name]
+    # class_map labels are binary-derived; data/types/class_renames.json maps them to the source names
+    try:
+        rn = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                         "data", "types", "class_renames.json")))
+    except OSError:
+        rn = {}
+    hits = [c for c in classes if c["class"] == name or rn.get(c["class"]) == name]
     if not hits:
         sys.exit(f"{name}: not in data/class_map.json (try grep -rn 'class {name}' Source)")
     for c in hits:
-        print(f"== {c['class']}  kind {c.get('kind')}  vtable {c.get('vtable')}  region {c.get('region')}")
+        print(f"== {rn.get(c['class'], c['class'])} (label {c['class']})  kind {c.get('kind')}  vtable {c.get('vtable')}  region {c.get('region')}")
         seen = set()
         for m in c.get("methods", []) + c.get("extra_methods", []):
             va = int(m["address"], 16)

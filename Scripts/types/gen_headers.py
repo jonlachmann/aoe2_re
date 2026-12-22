@@ -39,6 +39,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import collect as K   # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classnames as CN
 
 INT_TYPES = {"char", "unsigned char", "short", "unsigned short", "int", "unsigned int"}
 
@@ -124,7 +126,7 @@ def main():
     root = os.path.abspath(a.root)
     L = json.load(open(os.path.join(root, "data/types/layouts.json")))
     I = json.load(open(os.path.join(root, "data/types/inferred.json")))
-    fm = json.load(open(os.path.join(root, "data/function_map.json")))
+    fm = CN.function_map(root)
     import measure
     rank, users = measure.wip_classes(fm, L, I)
     if a.rank:

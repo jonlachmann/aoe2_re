@@ -6,116 +6,116 @@ Hierarchy (binary vtable, slot count, role):
 
 | class | slots | role | source class |
 |---|---|---|---|
-| C_vt622368 | 83 | RGE_Player (base player) | C_vt622368 |
-| C_vt62B5A0 | 101 | TRIBE_Player | C_vt62B5A0 |
+| RGE_Player | 83 | RGE_Player (base player) | RGE_Player |
+| TRIBE_Player | 101 | TRIBE_Player | TRIBE_Player |
 
-101 slots; canonical name from: base implementation 72, shared stub / other class 28, static body 1. Header status: declared 101. 13 views with a vftable are mapped to the hierarchy.
+101 slots; canonical name from: base implementation 72, shared stub / other class 28, static body 1. Header status: declared 101. 14 views with a vftable are mapped to the hierarchy.
 
 Rule: a slot whose entry in the introducing class's vtable is that class's own MATCH/WIP body is declared under the body's `_ADDR` name (the body is the virtual); shared stubs (one address in several slots or classes), other classes' bodies and the static `__stdcall` 0x4ADF90 are `Slot_<OFF>`. TRIBE_Player overrides keep their own `_ADDR` names (non-virtual bodies). `declared` = the canonical header declares the slot under that name.
 
 | slot | off | intro | canonical | why | header (class: name) | implementations (level addr name) | view names (count) |
 |---|---|---|---|---|---|---|---|
-| 0 | 0x000 | 622368 | D_4AA5E0 | base implementation | C_vt622368: D_4AA5E0 | 622368 4AA5E0 D_4AA5E0; 62B5A0 59C5E0 D_59C5E0 |  |
-| 1 | 0x004 | 622368 | SetState_4AACE0 | base implementation | C_vt622368: SetState_4AACE0 | 622368 4AACE0 SetState_4AACE0; 62B5A0 59E1F0 SetState_59E1F0 | Del_04 (1) |
-| 2 | 0x008 | 622368 | M_4AAE60 | base implementation | C_vt622368: M_4AAE60 | 622368 4AAE60 M_4AAE60 |  |
-| 3 | 0x00C | 622368 | Slot_00C | shared stub / other class | C_vt622368: Slot_00C | 622368 4237A0 Nop_4237A0 (stub) |  |
-| 4 | 0x010 | 622368 | Slot_010 | shared stub / other class | C_vt622368: Slot_010 | 622368 4237A0 Nop_4237A0 (stub); 62B5A0 5A02F0 MakeAi_5A02F0 |  |
-| 5 | 0x014 | 622368 | Slot_014 | shared stub / other class | C_vt622368: Slot_014 | 622368 5EA410 M_5EA410; 62B5A0 5A0640 Status_5A0640 |  |
-| 6 | 0x018 | 622368 | IsEnemy_4AAEA0 | base implementation | C_vt622368: IsEnemy_4AAEA0 | 622368 4AAEA0 IsEnemy_4AAEA0 |  |
-| 7 | 0x01C | 622368 | IsSelf_4AAEE0 | base implementation | C_vt622368: IsSelf_4AAEE0 | 622368 4AAEE0 IsSelf_4AAEE0 |  |
-| 8 | 0x020 | 622368 | IsAlly_4AAF30 | base implementation | C_vt622368: IsAlly_4AAF30 | 622368 4AAF30 IsAlly_4AAF30 | IsAlly_20 (1) |
-| 9 | 0x024 | 622368 | AllAllied_4AAF70 | base implementation | C_vt622368: AllAllied_4AAF70 | 622368 4AAF70 AllAllied_4AAF70 |  |
-| 10 | 0x028 | 622368 | Slot_028 | shared stub / other class | C_vt622368: Slot_028 | 622368 408050 M_408050; 62B5A0 5A1370 M_5A1370 |  |
-| 11 | 0x02C | 622368 | M_4AAFC0 | base implementation | C_vt622368: M_4AAFC0 | 622368 4AAFC0 M_4AAFC0; 62B5A0 5A13A0 InitAI_5A13A0 | Name_2C (1) |
-| 12 | 0x030 | 622368 | Forward_4AAFD0 | base implementation | C_vt622368: Forward_4AAFD0 | 622368 4AAFD0 Forward_4AAFD0 |  |
-| 13 | 0x034 | 622368 | Forward_4AB020 | base implementation | C_vt622368: Forward_4AB020 | 622368 4AB020 Forward_4AB020 |  |
-| 14 | 0x038 | 622368 | Slot_038 | shared stub / other class | C_vt622368: Slot_038 | 622368 407C50 M_407C50 (stub) |  |
-| 15 | 0x03C | 622368 | Slot_03C | shared stub / other class | C_vt622368: Slot_03C | 622368 407C60 M_407C60 (stub); 62B5A0 5A0EB0 GetSN_5A0EB0 |  |
-| 16 | 0x040 | 622368 | CmdOrder_4AB0B0 | base implementation | C_vt622368: CmdOrder_4AB0B0 | 622368 4AB0B0 CmdOrder_4AB0B0 |  |
-| 17 | 0x044 | 622368 | Cmd0C_4AB0E0 | base implementation | C_vt622368: Cmd0C_4AB0E0 | 622368 4AB0E0 Cmd0C_4AB0E0 |  |
-| 18 | 0x048 | 622368 | M_4AB110 | base implementation | C_vt622368: M_4AB110 | 622368 4AB110 M_4AB110 |  |
-| 19 | 0x04C | 622368 | Slot_04C | shared stub / other class | C_vt622368: Slot_04C | 622368 407C40 Nop_407C40; 62B5A0 5A0F30 M_5A0F30 |  |
-| 20 | 0x050 | 622368 | Slot_050 | shared stub / other class | C_vt622368: Slot_050 | 622368 5E2CC0 M_5E2CC0 (stub); 62B5A0 5A5C20 M_5A5C20 |  |
-| 21 | 0x054 | 622368 | Slot_054 | shared stub / other class | C_vt622368: Slot_054 | 622368 407C60 M_407C60 (stub); 62B5A0 5A0270 TotalCost_5A0270 |  |
-| 22 | 0x058 | 622368 | M_4AA5D0 | base implementation | C_vt622368: M_4AA5D0 | 622368 4AA5D0 M_4AA5D0; 62B5A0 5A2310 AddSN_5A2310 |  |
-| 23 | 0x05C | 622368 | M_4AB250 | base implementation | C_vt622368: M_4AB250 | 622368 4AB250 M_4AB250; 62B5A0 59CD30 Create_59CD30 | Load_05c (1) |
-| 24 | 0x060 | 622368 | Slot_060 | shared stub / other class | C_vt622368: Slot_060 | 622368 408650 M_408650; 62B5A0 59D800 Save_59D800 |  |
-| 25 | 0x064 | 622368 | Load_4AB2C0 | base implementation | C_vt622368: Load_4AB2C0 | 622368 4AB2C0 Load_4AB2C0; 62B5A0 59D890 Load_59D890 |  |
-| 26 | 0x068 | 622368 | LoadState_4AB560 | base implementation | C_vt622368: LoadState_4AB560 | 622368 4AB560 LoadState_4AB560 |  |
-| 27 | 0x06C | 622368 | LoadGated_4AB660 | base implementation | C_vt622368: LoadGated_4AB660 | 622368 4AB660 LoadGated_4AB660; 62B5A0 59DAC0 M_59DAC0 |  |
-| 28 | 0x070 | 622368 | LoadObjs_4AB9A0 | base implementation | C_vt622368: LoadObjs_4AB9A0 | 622368 4AB9A0 LoadObjs_4AB9A0; 62B5A0 59DB40 LoadObjs_59DB40 |  |
-| 29 | 0x074 | 622368 | SetAttr_4AC250 | base implementation | C_vt622368: SetAttr_4AC250 | 622368 4AC250 SetAttr_4AC250; 62B5A0 5A2410 SetAttr_5A2410 | SetAttr_74 (1) |
-| 30 | 0x078 | 622368 | AddAttr_4AC310 | base implementation | C_vt622368: AddAttr_4AC310 | 622368 4AC310 AddAttr_4AC310; 62B5A0 5A2480 AddAttr_5A2480 | AddAttr_78 (1), Drop_78 (1) |
-| 31 | 0x07C | 622368 | M_4AC440 | base implementation | C_vt622368: M_4AC440 | 622368 4AC440 M_4AC440; 62B5A0 59D370 Update_59D370 |  |
-| 32 | 0x080 | 622368 | M_4AC4B0 | base implementation | C_vt622368: M_4AC4B0 | 622368 4AC4B0 M_4AC4B0; 62B5A0 59D7F0 sub_59D7F0 |  |
-| 33 | 0x084 | 622368 | Save_4AC4E0 | base implementation | C_vt622368: Save_4AC4E0 | 622368 4AC4E0 Save_4AC4E0; 62B5A0 59CE70 Save_59CE70 |  |
-| 34 | 0x088 | 622368 | LoadObjTable_4AC890 | base implementation | C_vt622368: LoadObjTable_4AC890 | 622368 4AC890 LoadObjTable_4AC890 |  |
-| 35 | 0x08C | 622368 | Call_4AC9F0 | base implementation | C_vt622368: Call_4AC9F0 | 622368 4AC9F0 Call_4AC9F0 |  |
-| 36 | 0x090 | 622368 | Slot_090 | shared stub / other class | C_vt622368: Slot_090 | 622368 4378C0 M_4378C0 (stub); 62B5A0 59FD70 Start_59FD70 |  |
-| 37 | 0x094 | 622368 | Notify_4ACE30 | base implementation | C_vt622368: Notify_4ACE30 | 622368 4ACE30 Notify_4ACE30; 62B5A0 5A3400 M_5A3400 |  |
-| 38 | 0x098 | 622368 | Notify_4ACFC0 | base implementation | C_vt622368: Notify_4ACFC0 | 622368 4ACFC0 Notify_4ACFC0; 62B5A0 5A3480 M_5A3480 |  |
-| 39 | 0x09C | 622368 | Notify_4AD150 | base implementation | C_vt622368: Notify_4AD150 | 622368 4AD150 Notify_4AD150; 62B5A0 5A3500 M_5A3500 |  |
-| 40 | 0x0A0 | 622368 | M_4AD2E0 | base implementation | C_vt622368: M_4AD2E0 | 622368 4AD2E0 M_4AD2E0; 62B5A0 5A3580 M_5A3580 |  |
-| 41 | 0x0A4 | 622368 | M_4AD4F0 | base implementation | C_vt622368: M_4AD4F0 | 622368 4AD4F0 M_4AD4F0; 62B5A0 59E600 Make_59E600 | Build_A4 (1) |
-| 42 | 0x0A8 | 622368 | GetSelected_4ADD70 | base implementation | C_vt622368: GetSelected_4ADD70 | 622368 4ADD70 GetSelected_4ADD70 | GetSelected_A8 (1) |
-| 43 | 0x0AC | 622368 | Slot_0AC | shared stub / other class | C_vt622368: Slot_0AC | 622368 4378C0 M_4378C0 (stub); 62B5A0 5A2640 Flags_5A2640 | Vac_AC (1) |
-| 44 | 0x0B0 | 622368 | Slot_0B0 | static body | C_vt622368: Slot_0B0 | 622368 4ADF90 M_4ADF90; 62B5A0 5A2800 GetHelp_5A2800 |  |
-| 45 | 0x0B4 | 622368 | CmdMove_4ADFB0 | base implementation | C_vt622368: CmdMove_4ADFB0 | 622368 4ADFB0 CmdMove_4ADFB0 |  |
-| 46 | 0x0B8 | 622368 | CmdWork_4AE030 | base implementation | C_vt622368: CmdWork_4AE030 | 622368 4AE030 CmdWork_4AE030 |  |
-| 47 | 0x0BC | 622368 | CmdOrder_4AE130 | base implementation | C_vt622368: CmdOrder_4AE130 | 622368 4AE130 CmdOrder_4AE130; 62B5A0 59EC80 Build_59EC80 |  |
-| 48 | 0x0C0 | 622368 | CmdOrder_4AE1C0 | base implementation | C_vt622368: CmdOrder_4AE1C0 | 622368 4AE1C0 CmdOrder_4AE1C0 |  |
-| 49 | 0x0C4 | 622368 | CmdStop_4AE200 | base implementation | C_vt622368: CmdStop_4AE200 | 622368 4AE200 CmdStop_4AE200 |  |
-| 50 | 0x0C8 | 622368 | CmdCreate_4AE260 | base implementation | C_vt622368: CmdCreate_4AE260 | 622368 4AE260 CmdCreate_4AE260 |  |
-| 51 | 0x0CC | 622368 | CmdAddAttr_4AE2B0 | base implementation | C_vt622368: CmdAddAttr_4AE2B0 | 622368 4AE2B0 CmdAddAttr_4AE2B0 | f51_ (1) |
-| 52 | 0x0D0 | 622368 | M_4AE2F0 | base implementation | C_vt622368: M_4AE2F0 | 622368 4AE2F0 M_4AE2F0 | f52_ (1) |
-| 53 | 0x0D4 | 622368 | Slot_0D4 | shared stub / other class | C_vt622368: Slot_0D4 | 622368 547EE0 M_547EE0 | f53_ (1) |
-| 54 | 0x0D8 | 622368 | CmdResign_4AE350 | base implementation | C_vt622368: CmdResign_4AE350 | 622368 4AE350 CmdResign_4AE350 | Order_D8 (1) |
-| 55 | 0x0DC | 622368 | Cmd10_4AE390 | base implementation | C_vt622368: Cmd10_4AE390 | 622368 4AE390 Cmd10_4AE390 | f55_ (1) |
-| 56 | 0x0E0 | 622368 | CmdStance_4AE410 | base implementation | C_vt622368: CmdStance_4AE410 | 622368 4AE410 CmdStance_4AE410 | f56_ (1) |
-| 57 | 0x0E4 | 622368 | CmdGuard_4AE480 | base implementation | C_vt622368: CmdGuard_4AE480 | 622368 4AE480 CmdGuard_4AE480 | f57_ (1) |
-| 58 | 0x0E8 | 622368 | CmdFollow_4AE4F0 | base implementation | C_vt622368: CmdFollow_4AE4F0 | 622368 4AE4F0 CmdFollow_4AE4F0 | f58_ (1) |
-| 59 | 0x0EC | 622368 | CmdPatrol_4AE560 | base implementation | C_vt622368: CmdPatrol_4AE560 | 622368 4AE560 CmdPatrol_4AE560 | f59_ (1) |
-| 60 | 0x0F0 | 622368 | Cmd16_4AE5E0 | base implementation | C_vt622368: Cmd16_4AE5E0 | 622368 4AE5E0 Cmd16_4AE5E0 | f60_ (1) |
-| 61 | 0x0F4 | 622368 | CmdFormation_4AE650 | base implementation | C_vt622368: CmdFormation_4AE650 | 622368 4AE650 CmdFormation_4AE650 | f61_ (1) |
-| 62 | 0x0F8 | 622368 | Cmd18_4AE6C0 | base implementation | C_vt622368: Cmd18_4AE6C0 | 622368 4AE6C0 Cmd18_4AE6C0 | f62_ (1) |
-| 63 | 0x0FC | 622368 | Cmd19_4AE730 | base implementation | C_vt622368: Cmd19_4AE730 | 622368 4AE730 Cmd19_4AE730 | f63_ (1) |
-| 64 | 0x100 | 622368 | Cmd1A_4AE790 | base implementation | C_vt622368: Cmd1A_4AE790 | 622368 4AE790 Cmd1A_4AE790 | f64_ (1) |
-| 65 | 0x104 | 622368 | Cmd1E_4AE760 | base implementation | C_vt622368: Cmd1E_4AE760 | 622368 4AE760 Cmd1E_4AE760 | f65_ (1) |
-| 66 | 0x108 | 622368 | Cmd1C_4AE7B0 | base implementation | C_vt622368: Cmd1C_4AE7B0 | 622368 4AE7B0 Cmd1C_4AE7B0 | f66_ (1) |
-| 67 | 0x10C | 622368 | Cmd1D_4AE7F0 | base implementation | C_vt622368: Cmd1D_4AE7F0 | 622368 4AE7F0 Cmd1D_4AE7F0 | f67_ (1) |
-| 68 | 0x110 | 622368 | Added_4AE810 | base implementation | C_vt622368: Added_4AE810 | 622368 4AE810 Added_4AE810; 62B5A0 5A0F60 AddObject_5A0F60 | f68_ (1) |
-| 69 | 0x114 | 622368 | Removed_4AE880 | base implementation | C_vt622368: Removed_4AE880 | 622368 4AE880 Removed_4AE880; 62B5A0 5A1020 Remove_5A1020 | f69_ (1) |
-| 70 | 0x118 | 622368 | Slot_118 | shared stub / other class | C_vt622368: Slot_118 | 622368 4378C0 M_4378C0 (stub); 62B5A0 5A0EE0 Log_5A0EE0 | f70_ (1) |
-| 71 | 0x11C | 622368 | M_4AE900 | base implementation | C_vt622368: M_4AE900 | 622368 4AE900 M_4AE900; 62B5A0 5A19C0 Notify_5A19C0 | Notify_11C (1), f71_ (1) |
-| 72 | 0x120 | 622368 | Slot_120 | shared stub / other class | C_vt622368: Slot_120 | 622368 5E2CC0 M_5E2CC0 (stub); 62B5A0 5A1CF0 M_5A1CF0 | f72_ (1) |
-| 73 | 0x124 | 622368 | Slot_124 | shared stub / other class | C_vt622368: Slot_124 | 622368 407B80 M_407B80 (stub); 62B5A0 5A1CD0 M_5A1CD0 | f73_ (1) |
-| 74 | 0x128 | 622368 | Slot_128 | shared stub / other class | C_vt622368: Slot_128 | 622368 5E2CC0 M_5E2CC0 (stub); 62B5A0 5A1FC0 Dump_5A1FC0 | f74_ (1) |
-| 75 | 0x12C | 622368 | NewScore_4AE9A0 | base implementation | C_vt622368: NewScore_4AE9A0 | 622368 4AE9A0 NewScore_4AE9A0; 62B5A0 5A2340 New84_5A2340 |  |
-| 76 | 0x130 | 622368 | NewScore_4AEA10 | base implementation | C_vt622368: NewScore_4AEA10 | 622368 4AEA10 NewScore_4AEA10; 62B5A0 5A23B0 New84_5A23B0 |  |
-| 77 | 0x134 | 622368 | Slot_134 | shared stub / other class | C_vt622368: Slot_134 | 622368 407C50 M_407C50 (stub); 62B5A0 5A5190 Inc_5A5190 |  |
-| 78 | 0x138 | 622368 | Slot_138 | shared stub / other class | C_vt622368: Slot_138 | 622368 407C50 M_407C50 (stub); 62B5A0 5A51E0 Dec_5A51E0 |  |
-| 79 | 0x13C | 622368 | Slot_13C | shared stub / other class | C_vt622368: Slot_13C | 622368 407B80 M_407B80 (stub) |  |
-| 80 | 0x140 | 622368 | Slot_140 | shared stub / other class | C_vt622368: Slot_140 | 622368 5E2CC0 M_5E2CC0 (stub) |  |
-| 81 | 0x144 | 622368 | Slot_144 | shared stub / other class | C_vt622368: Slot_144 | 622368 407B80 M_407B80 (stub); 62B5A0 5A5230 M_5A5230 |  |
-| 82 | 0x148 | 622368 | Slot_148 | shared stub / other class | C_vt622368: Slot_148 | 622368 407B80 M_407B80 (stub); 62B5A0 5A5270 M_5A5270 |  |
-| 83 | 0x14C | 62B5A0 | Cmd_59F250 | base implementation | C_vt62B5A0: Cmd_59F250 | 62B5A0 59F250 Cmd_59F250 |  |
-| 84 | 0x150 | 62B5A0 | M_5A10B0 | base implementation | C_vt62B5A0: M_5A10B0 | 62B5A0 5A10B0 M_5A10B0 |  |
-| 85 | 0x154 | 62B5A0 | M_5A10E0 | base implementation | C_vt62B5A0: M_5A10E0 | 62B5A0 5A10E0 M_5A10E0 |  |
-| 86 | 0x158 | 62B5A0 | M_5A10F0 | base implementation | C_vt62B5A0: M_5A10F0 | 62B5A0 5A10F0 M_5A10F0 |  |
-| 87 | 0x15C | 62B5A0 | M_5A1150 | base implementation | C_vt62B5A0: M_5A1150 | 62B5A0 5A1150 M_5A1150 |  |
-| 88 | 0x160 | 62B5A0 | M_5A11B0 | base implementation | C_vt62B5A0: M_5A11B0 | 62B5A0 5A11B0 M_5A11B0 |  |
-| 89 | 0x164 | 62B5A0 | M_5A1210 | base implementation | C_vt62B5A0: M_5A1210 | 62B5A0 5A1210 M_5A1210 |  |
-| 90 | 0x168 | 62B5A0 | M_5A1240 | base implementation | C_vt62B5A0: M_5A1240 | 62B5A0 5A1240 M_5A1240 |  |
-| 91 | 0x16C | 62B5A0 | Slot_16C | shared stub / other class | C_vt62B5A0: Slot_16C | 62B5A0 5A12C0 M_5A12C0 (stub) | Refund_16C (1) |
-| 92 | 0x170 | 62B5A0 | M_5A1270 | base implementation | C_vt62B5A0: M_5A1270 | 62B5A0 5A1270 M_5A1270 |  |
-| 93 | 0x174 | 62B5A0 | M_5A1290 | base implementation | C_vt62B5A0: M_5A1290 | 62B5A0 5A1290 M_5A1290 |  |
-| 94 | 0x178 | 62B5A0 | Slot_178 | shared stub / other class | C_vt62B5A0: Slot_178 | 62B5A0 5A12C0 M_5A12C0 (stub) |  |
-| 95 | 0x17C | 62B5A0 | M_5A12D0 | base implementation | C_vt62B5A0: M_5A12D0 | 62B5A0 5A12D0 M_5A12D0 |  |
-| 96 | 0x180 | 62B5A0 | M_5A12F0 | base implementation | C_vt62B5A0: M_5A12F0 | 62B5A0 5A12F0 M_5A12F0 |  |
-| 97 | 0x184 | 62B5A0 | Slot_184 | shared stub / other class | C_vt62B5A0: Slot_184 | 62B5A0 5A1310 M_5A1310 (stub) |  |
-| 98 | 0x188 | 62B5A0 | Slot_188 | shared stub / other class | C_vt62B5A0: Slot_188 | 62B5A0 5A1310 M_5A1310 (stub) |  |
-| 99 | 0x18C | 62B5A0 | M_5A1D30 | base implementation | C_vt62B5A0: M_5A1D30 | 62B5A0 5A1D30 M_5A1D30 |  |
-| 100 | 0x190 | 62B5A0 | Slot_190 | shared stub / other class | C_vt62B5A0: Slot_190 | 62B5A0 5A4790 M_5A4790 |  |
+| 0 | 0x000 | Player | D_4AA5E0 | base implementation | RGE_Player: D_4AA5E0 | Player 4AA5E0 D_4AA5E0; E_Player 59C5E0 D_59C5E0 |  |
+| 1 | 0x004 | Player | SetState_4AACE0 | base implementation | RGE_Player: SetState_4AACE0 | Player 4AACE0 SetState_4AACE0; E_Player 59E1F0 SetState_59E1F0 | Del_04 (1) |
+| 2 | 0x008 | Player | M_4AAE60 | base implementation | RGE_Player: M_4AAE60 | Player 4AAE60 M_4AAE60 |  |
+| 3 | 0x00C | Player | Slot_00C | shared stub / other class | RGE_Player: Slot_00C | Player 4237A0 Nop_4237A0 (stub) |  |
+| 4 | 0x010 | Player | Slot_010 | shared stub / other class | RGE_Player: Slot_010 | Player 4237A0 Nop_4237A0 (stub); E_Player 5A02F0 MakeAi_5A02F0 |  |
+| 5 | 0x014 | Player | Slot_014 | shared stub / other class | RGE_Player: Slot_014 | Player 5EA410 M_5EA410; E_Player 5A0640 Status_5A0640 |  |
+| 6 | 0x018 | Player | IsEnemy_4AAEA0 | base implementation | RGE_Player: IsEnemy_4AAEA0 | Player 4AAEA0 IsEnemy_4AAEA0 |  |
+| 7 | 0x01C | Player | IsSelf_4AAEE0 | base implementation | RGE_Player: IsSelf_4AAEE0 | Player 4AAEE0 IsSelf_4AAEE0 |  |
+| 8 | 0x020 | Player | IsAlly_4AAF30 | base implementation | RGE_Player: IsAlly_4AAF30 | Player 4AAF30 IsAlly_4AAF30 | IsAlly_20 (1) |
+| 9 | 0x024 | Player | AllAllied_4AAF70 | base implementation | RGE_Player: AllAllied_4AAF70 | Player 4AAF70 AllAllied_4AAF70 |  |
+| 10 | 0x028 | Player | Slot_028 | shared stub / other class | RGE_Player: Slot_028 | Player 408050 M_408050; E_Player 5A1370 M_5A1370 |  |
+| 11 | 0x02C | Player | M_4AAFC0 | base implementation | RGE_Player: M_4AAFC0 | Player 4AAFC0 M_4AAFC0; E_Player 5A13A0 InitAI_5A13A0 | Name_2C (1) |
+| 12 | 0x030 | Player | Forward_4AAFD0 | base implementation | RGE_Player: Forward_4AAFD0 | Player 4AAFD0 Forward_4AAFD0 |  |
+| 13 | 0x034 | Player | Forward_4AB020 | base implementation | RGE_Player: Forward_4AB020 | Player 4AB020 Forward_4AB020 |  |
+| 14 | 0x038 | Player | Slot_038 | shared stub / other class | RGE_Player: Slot_038 | Player 407C50 M_407C50 (stub) |  |
+| 15 | 0x03C | Player | Slot_03C | shared stub / other class | RGE_Player: Slot_03C | Player 407C60 M_407C60 (stub); E_Player 5A0EB0 GetSN_5A0EB0 |  |
+| 16 | 0x040 | Player | CmdOrder_4AB0B0 | base implementation | RGE_Player: CmdOrder_4AB0B0 | Player 4AB0B0 CmdOrder_4AB0B0 |  |
+| 17 | 0x044 | Player | Cmd0C_4AB0E0 | base implementation | RGE_Player: Cmd0C_4AB0E0 | Player 4AB0E0 Cmd0C_4AB0E0 |  |
+| 18 | 0x048 | Player | M_4AB110 | base implementation | RGE_Player: M_4AB110 | Player 4AB110 M_4AB110 |  |
+| 19 | 0x04C | Player | Slot_04C | shared stub / other class | RGE_Player: Slot_04C | Player 407C40 Nop_407C40; E_Player 5A0F30 M_5A0F30 |  |
+| 20 | 0x050 | Player | Slot_050 | shared stub / other class | RGE_Player: Slot_050 | Player 5E2CC0 M_5E2CC0 (stub); E_Player 5A5C20 M_5A5C20 |  |
+| 21 | 0x054 | Player | Slot_054 | shared stub / other class | RGE_Player: Slot_054 | Player 407C60 M_407C60 (stub); E_Player 5A0270 TotalCost_5A0270 |  |
+| 22 | 0x058 | Player | M_4AA5D0 | base implementation | RGE_Player: M_4AA5D0 | Player 4AA5D0 M_4AA5D0; E_Player 5A2310 AddSN_5A2310 |  |
+| 23 | 0x05C | Player | M_4AB250 | base implementation | RGE_Player: M_4AB250 | Player 4AB250 M_4AB250; E_Player 59CD30 Create_59CD30 | Load_05c (1) |
+| 24 | 0x060 | Player | Slot_060 | shared stub / other class | RGE_Player: Slot_060 | Player 408650 M_408650; E_Player 59D800 Save_59D800 |  |
+| 25 | 0x064 | Player | Load_4AB2C0 | base implementation | RGE_Player: Load_4AB2C0 | Player 4AB2C0 Load_4AB2C0; E_Player 59D890 Load_59D890 |  |
+| 26 | 0x068 | Player | LoadState_4AB560 | base implementation | RGE_Player: LoadState_4AB560 | Player 4AB560 LoadState_4AB560 |  |
+| 27 | 0x06C | Player | LoadGated_4AB660 | base implementation | RGE_Player: LoadGated_4AB660 | Player 4AB660 LoadGated_4AB660; E_Player 59DAC0 M_59DAC0 |  |
+| 28 | 0x070 | Player | LoadObjs_4AB9A0 | base implementation | RGE_Player: LoadObjs_4AB9A0 | Player 4AB9A0 LoadObjs_4AB9A0; E_Player 59DB40 LoadObjs_59DB40 |  |
+| 29 | 0x074 | Player | SetAttr_4AC250 | base implementation | RGE_Player: SetAttr_4AC250 | Player 4AC250 SetAttr_4AC250; E_Player 5A2410 SetAttr_5A2410 | SetAttr_74 (1) |
+| 30 | 0x078 | Player | AddAttr_4AC310 | base implementation | RGE_Player: AddAttr_4AC310 | Player 4AC310 AddAttr_4AC310; E_Player 5A2480 AddAttr_5A2480 | AddAttr_78 (1), Drop_78 (1) |
+| 31 | 0x07C | Player | M_4AC440 | base implementation | RGE_Player: M_4AC440 | Player 4AC440 M_4AC440; E_Player 59D370 Update_59D370 |  |
+| 32 | 0x080 | Player | M_4AC4B0 | base implementation | RGE_Player: M_4AC4B0 | Player 4AC4B0 M_4AC4B0; E_Player 59D7F0 sub_59D7F0 |  |
+| 33 | 0x084 | Player | Save_4AC4E0 | base implementation | RGE_Player: Save_4AC4E0 | Player 4AC4E0 Save_4AC4E0; E_Player 59CE70 Save_59CE70 |  |
+| 34 | 0x088 | Player | LoadObjTable_4AC890 | base implementation | RGE_Player: LoadObjTable_4AC890 | Player 4AC890 LoadObjTable_4AC890 |  |
+| 35 | 0x08C | Player | Call_4AC9F0 | base implementation | RGE_Player: Call_4AC9F0 | Player 4AC9F0 Call_4AC9F0 |  |
+| 36 | 0x090 | Player | Slot_090 | shared stub / other class | RGE_Player: Slot_090 | Player 4378C0 M_4378C0 (stub); E_Player 59FD70 Start_59FD70 |  |
+| 37 | 0x094 | Player | Notify_4ACE30 | base implementation | RGE_Player: Notify_4ACE30 | Player 4ACE30 Notify_4ACE30; E_Player 5A3400 M_5A3400 |  |
+| 38 | 0x098 | Player | Notify_4ACFC0 | base implementation | RGE_Player: Notify_4ACFC0 | Player 4ACFC0 Notify_4ACFC0; E_Player 5A3480 M_5A3480 |  |
+| 39 | 0x09C | Player | Notify_4AD150 | base implementation | RGE_Player: Notify_4AD150 | Player 4AD150 Notify_4AD150; E_Player 5A3500 M_5A3500 |  |
+| 40 | 0x0A0 | Player | M_4AD2E0 | base implementation | RGE_Player: M_4AD2E0 | Player 4AD2E0 M_4AD2E0; E_Player 5A3580 M_5A3580 |  |
+| 41 | 0x0A4 | Player | M_4AD4F0 | base implementation | RGE_Player: M_4AD4F0 | Player 4AD4F0 M_4AD4F0; E_Player 59E600 Make_59E600 | Build_A4 (1) |
+| 42 | 0x0A8 | Player | GetSelected_4ADD70 | base implementation | RGE_Player: GetSelected_4ADD70 | Player 4ADD70 GetSelected_4ADD70 | GetSelected_A8 (1) |
+| 43 | 0x0AC | Player | Slot_0AC | shared stub / other class | RGE_Player: Slot_0AC | Player 4378C0 M_4378C0 (stub); E_Player 5A2640 Flags_5A2640 | Vac_AC (1) |
+| 44 | 0x0B0 | Player | Slot_0B0 | static body | RGE_Player: Slot_0B0 | Player 4ADF90 M_4ADF90; E_Player 5A2800 GetHelp_5A2800 |  |
+| 45 | 0x0B4 | Player | CmdMove_4ADFB0 | base implementation | RGE_Player: CmdMove_4ADFB0 | Player 4ADFB0 CmdMove_4ADFB0 |  |
+| 46 | 0x0B8 | Player | CmdWork_4AE030 | base implementation | RGE_Player: CmdWork_4AE030 | Player 4AE030 CmdWork_4AE030 |  |
+| 47 | 0x0BC | Player | CmdOrder_4AE130 | base implementation | RGE_Player: CmdOrder_4AE130 | Player 4AE130 CmdOrder_4AE130; E_Player 59EC80 Build_59EC80 |  |
+| 48 | 0x0C0 | Player | CmdOrder_4AE1C0 | base implementation | RGE_Player: CmdOrder_4AE1C0 | Player 4AE1C0 CmdOrder_4AE1C0 |  |
+| 49 | 0x0C4 | Player | CmdStop_4AE200 | base implementation | RGE_Player: CmdStop_4AE200 | Player 4AE200 CmdStop_4AE200 |  |
+| 50 | 0x0C8 | Player | CmdCreate_4AE260 | base implementation | RGE_Player: CmdCreate_4AE260 | Player 4AE260 CmdCreate_4AE260 |  |
+| 51 | 0x0CC | Player | CmdAddAttr_4AE2B0 | base implementation | RGE_Player: CmdAddAttr_4AE2B0 | Player 4AE2B0 CmdAddAttr_4AE2B0 | f51_ (1) |
+| 52 | 0x0D0 | Player | M_4AE2F0 | base implementation | RGE_Player: M_4AE2F0 | Player 4AE2F0 M_4AE2F0 | f52_ (1) |
+| 53 | 0x0D4 | Player | Slot_0D4 | shared stub / other class | RGE_Player: Slot_0D4 | Player 547EE0 M_547EE0 | f53_ (1) |
+| 54 | 0x0D8 | Player | CmdResign_4AE350 | base implementation | RGE_Player: CmdResign_4AE350 | Player 4AE350 CmdResign_4AE350 | Order_D8 (1) |
+| 55 | 0x0DC | Player | Cmd10_4AE390 | base implementation | RGE_Player: Cmd10_4AE390 | Player 4AE390 Cmd10_4AE390 | f55_ (1) |
+| 56 | 0x0E0 | Player | CmdStance_4AE410 | base implementation | RGE_Player: CmdStance_4AE410 | Player 4AE410 CmdStance_4AE410 | f56_ (1) |
+| 57 | 0x0E4 | Player | CmdGuard_4AE480 | base implementation | RGE_Player: CmdGuard_4AE480 | Player 4AE480 CmdGuard_4AE480 | f57_ (1) |
+| 58 | 0x0E8 | Player | CmdFollow_4AE4F0 | base implementation | RGE_Player: CmdFollow_4AE4F0 | Player 4AE4F0 CmdFollow_4AE4F0 | f58_ (1) |
+| 59 | 0x0EC | Player | CmdPatrol_4AE560 | base implementation | RGE_Player: CmdPatrol_4AE560 | Player 4AE560 CmdPatrol_4AE560 | f59_ (1) |
+| 60 | 0x0F0 | Player | Cmd16_4AE5E0 | base implementation | RGE_Player: Cmd16_4AE5E0 | Player 4AE5E0 Cmd16_4AE5E0 | vs_g0 (1), f60_ (1) |
+| 61 | 0x0F4 | Player | CmdFormation_4AE650 | base implementation | RGE_Player: CmdFormation_4AE650 | Player 4AE650 CmdFormation_4AE650 | vs_g1 (1), f61_ (1) |
+| 62 | 0x0F8 | Player | Cmd18_4AE6C0 | base implementation | RGE_Player: Cmd18_4AE6C0 | Player 4AE6C0 Cmd18_4AE6C0 | vs_g2 (1), f62_ (1) |
+| 63 | 0x0FC | Player | Cmd19_4AE730 | base implementation | RGE_Player: Cmd19_4AE730 | Player 4AE730 Cmd19_4AE730 | vs_g3 (1), f63_ (1) |
+| 64 | 0x100 | Player | Cmd1A_4AE790 | base implementation | RGE_Player: Cmd1A_4AE790 | Player 4AE790 Cmd1A_4AE790 | vs_g4 (1), f64_ (1) |
+| 65 | 0x104 | Player | Cmd1E_4AE760 | base implementation | RGE_Player: Cmd1E_4AE760 | Player 4AE760 Cmd1E_4AE760 | vs_g5 (1), f65_ (1) |
+| 66 | 0x108 | Player | Cmd1C_4AE7B0 | base implementation | RGE_Player: Cmd1C_4AE7B0 | Player 4AE7B0 Cmd1C_4AE7B0 | vs_g6 (1), f66_ (1) |
+| 67 | 0x10C | Player | Cmd1D_4AE7F0 | base implementation | RGE_Player: Cmd1D_4AE7F0 | Player 4AE7F0 Cmd1D_4AE7F0 | vs_g7 (1), f67_ (1) |
+| 68 | 0x110 | Player | Added_4AE810 | base implementation | RGE_Player: Added_4AE810 | Player 4AE810 Added_4AE810; E_Player 5A0F60 AddObject_5A0F60 | vs_g8 (1), f68_ (1) |
+| 69 | 0x114 | Player | Removed_4AE880 | base implementation | RGE_Player: Removed_4AE880 | Player 4AE880 Removed_4AE880; E_Player 5A1020 Remove_5A1020 | vs_g9 (1), f69_ (1) |
+| 70 | 0x118 | Player | Slot_118 | shared stub / other class | RGE_Player: Slot_118 | Player 4378C0 M_4378C0 (stub); E_Player 5A0EE0 Log_5A0EE0 | vs_h0 (1), f70_ (1) |
+| 71 | 0x11C | Player | M_4AE900 | base implementation | RGE_Player: M_4AE900 | Player 4AE900 M_4AE900; E_Player 5A19C0 Notify_5A19C0 | vs_h1 (1), f71_ (1) |
+| 72 | 0x120 | Player | Slot_120 | shared stub / other class | RGE_Player: Slot_120 | Player 5E2CC0 M_5E2CC0 (stub); E_Player 5A1CF0 M_5A1CF0 | vs_h2 (1), f72_ (1) |
+| 73 | 0x124 | Player | Slot_124 | shared stub / other class | RGE_Player: Slot_124 | Player 407B80 M_407B80 (stub); E_Player 5A1CD0 M_5A1CD0 | vs_h3 (1), f73_ (1) |
+| 74 | 0x128 | Player | Slot_128 | shared stub / other class | RGE_Player: Slot_128 | Player 5E2CC0 M_5E2CC0 (stub); E_Player 5A1FC0 Dump_5A1FC0 | vs_h4 (1), f74_ (1) |
+| 75 | 0x12C | Player | NewScore_4AE9A0 | base implementation | RGE_Player: NewScore_4AE9A0 | Player 4AE9A0 NewScore_4AE9A0; E_Player 5A2340 New84_5A2340 | vs_h5 (1) |
+| 76 | 0x130 | Player | NewScore_4AEA10 | base implementation | RGE_Player: NewScore_4AEA10 | Player 4AEA10 NewScore_4AEA10; E_Player 5A23B0 New84_5A23B0 | vs_h6 (1) |
+| 77 | 0x134 | Player | Slot_134 | shared stub / other class | RGE_Player: Slot_134 | Player 407C50 M_407C50 (stub); E_Player 5A5190 Inc_5A5190 | vs_h7 (1) |
+| 78 | 0x138 | Player | Slot_138 | shared stub / other class | RGE_Player: Slot_138 | Player 407C50 M_407C50 (stub); E_Player 5A51E0 Dec_5A51E0 | vs_h8 (1) |
+| 79 | 0x13C | Player | Slot_13C | shared stub / other class | RGE_Player: Slot_13C | Player 407B80 M_407B80 (stub) | vs_h9 (1) |
+| 80 | 0x140 | Player | Slot_140 | shared stub / other class | RGE_Player: Slot_140 | Player 5E2CC0 M_5E2CC0 (stub) | vs_i0 (1) |
+| 81 | 0x144 | Player | Slot_144 | shared stub / other class | RGE_Player: Slot_144 | Player 407B80 M_407B80 (stub); E_Player 5A5230 M_5A5230 | vs_i1 (1) |
+| 82 | 0x148 | Player | Slot_148 | shared stub / other class | RGE_Player: Slot_148 | Player 407B80 M_407B80 (stub); E_Player 5A5270 M_5A5270 | vs_i2 (1) |
+| 83 | 0x14C | E_Player | Cmd_59F250 | base implementation | TRIBE_Player: Cmd_59F250 | E_Player 59F250 Cmd_59F250 | vs_i3 (1) |
+| 84 | 0x150 | E_Player | M_5A10B0 | base implementation | TRIBE_Player: M_5A10B0 | E_Player 5A10B0 M_5A10B0 | vs_i4 (1) |
+| 85 | 0x154 | E_Player | M_5A10E0 | base implementation | TRIBE_Player: M_5A10E0 | E_Player 5A10E0 M_5A10E0 | vs_i5 (1) |
+| 86 | 0x158 | E_Player | M_5A10F0 | base implementation | TRIBE_Player: M_5A10F0 | E_Player 5A10F0 M_5A10F0 | vs_i6 (1) |
+| 87 | 0x15C | E_Player | M_5A1150 | base implementation | TRIBE_Player: M_5A1150 | E_Player 5A1150 M_5A1150 | vs_i7 (1) |
+| 88 | 0x160 | E_Player | M_5A11B0 | base implementation | TRIBE_Player: M_5A11B0 | E_Player 5A11B0 M_5A11B0 | Notify_160 (1) |
+| 89 | 0x164 | E_Player | M_5A1210 | base implementation | TRIBE_Player: M_5A1210 | E_Player 5A1210 M_5A1210 |  |
+| 90 | 0x168 | E_Player | M_5A1240 | base implementation | TRIBE_Player: M_5A1240 | E_Player 5A1240 M_5A1240 |  |
+| 91 | 0x16C | E_Player | Slot_16C | shared stub / other class | TRIBE_Player: Slot_16C | E_Player 5A12C0 M_5A12C0 (stub) | Refund_16C (1) |
+| 92 | 0x170 | E_Player | M_5A1270 | base implementation | TRIBE_Player: M_5A1270 | E_Player 5A1270 M_5A1270 |  |
+| 93 | 0x174 | E_Player | M_5A1290 | base implementation | TRIBE_Player: M_5A1290 | E_Player 5A1290 M_5A1290 |  |
+| 94 | 0x178 | E_Player | Slot_178 | shared stub / other class | TRIBE_Player: Slot_178 | E_Player 5A12C0 M_5A12C0 (stub) |  |
+| 95 | 0x17C | E_Player | M_5A12D0 | base implementation | TRIBE_Player: M_5A12D0 | E_Player 5A12D0 M_5A12D0 |  |
+| 96 | 0x180 | E_Player | M_5A12F0 | base implementation | TRIBE_Player: M_5A12F0 | E_Player 5A12F0 M_5A12F0 |  |
+| 97 | 0x184 | E_Player | Slot_184 | shared stub / other class | TRIBE_Player: Slot_184 | E_Player 5A1310 M_5A1310 (stub) |  |
+| 98 | 0x188 | E_Player | Slot_188 | shared stub / other class | TRIBE_Player: Slot_188 | E_Player 5A1310 M_5A1310 (stub) |  |
+| 99 | 0x18C | E_Player | M_5A1D30 | base implementation | TRIBE_Player: M_5A1D30 | E_Player 5A1D30 M_5A1D30 |  |
+| 100 | 0x190 | E_Player | Slot_190 | shared stub / other class | TRIBE_Player: Slot_190 | E_Player 5A4790 M_5A4790 |  |
 
 ## Signature disagreements (views vs the canonical declaration)
 
@@ -123,4 +123,4 @@ A view's slot can only be folded onto the canonical slot when the call sites pus
 
 | slot | off | canonical declaration | view declarations that disagree (views) |
 |---|---|---|---|
-| 30 | 0x078 | `C_vt622368::AddAttr_4AC310 void (short, float, char)` | `void (short, float)` (1) |
+| 30 | 0x078 | `RGE_Player::AddAttr_4AC310 void (short, float, char)` | `void (short, float)` (1) |

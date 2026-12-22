@@ -44,7 +44,11 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   (docs/matching.md, 0x556D50) and shift when a header they include gains names.
 - Field typed wrong in the header (an int the binary does float math on)? Fix the type in place, same gate.
 - A TU-local view is still fine for a class with no shared header yet, or for a record nobody has named;
-  name it after the class if you know it (`C_vt62C064`), not after your function.
+  name it after the class if you know it (`TRIBE_Panel_Timeline`), not after your function.
+- Classes carry their engine names (structure pass 1, 2026-12-22): `RGE_Player` is what was `C_vt622368`. The
+  old address label is in the comment above each definition (`// vtable 0x622368 (was C_vt622368)`) and in
+  `data/types/class_renames.json`; data/class_map.json / function_map.json keep the labels (`lookup.py` takes
+  either). Files keep their address names for now (Source/ui/C_vt622368.hpp).
 - Background: docs/type_consolidation.md (tooling, conflicts, how the passes run).
 
 ## Proven VC6 fixes (try these before giving up)

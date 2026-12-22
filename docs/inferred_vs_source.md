@@ -6,11 +6,11 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2143 disagreements in 47 classes (high/medium). By kind: beyond-sizeof (medium) 112, size-wider (medium) 42, sizeof (medium) 3, ptr-vs-int (low) 493, int-vs-ptr (low) 85, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 1, in-pad (info) 1101, undeclared (info) 268
+**Authoritative headers**: 2136 disagreements in 47 classes (high/medium). By kind: beyond-sizeof (medium) 119, size-wider (medium) 39, sizeof (medium) 3, ptr-vs-int (low) 493, int-vs-ptr (low) 86, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 7, in-pad (info) 1085, undeclared (info) 266
 
-**Merged views (layouts.json)**: 5502 disagreements in 91 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, int-vs-float (high) 2, ptr-vs-float (high) 1, beyond-sizeof (medium) 302, size-wider (medium) 29, ptr-vs-int (low) 189, int-vs-ptr (low) 33, vptr-vs-int (low) 31, size-wider (low) 24, size-narrower (low) 8, undeclared (info) 4856
+**Merged views (layouts.json)**: 5469 disagreements in 90 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, int-vs-float (high) 2, ptr-vs-float (high) 1, beyond-sizeof (medium) 309, size-wider (medium) 26, ptr-vs-int (low) 188, int-vs-ptr (low) 34, vptr-vs-int (low) 31, size-wider (low) 24, size-narrower (low) 11, undeclared (info) 4816
 
-Header fields the binary never touches (scalars <= 16 bytes, not pads): 40343 in 112 headers, 157 of them pointers (fine; the gate is the matcher).
+Header fields the binary never touches (scalars <= 16 bytes, not pads): 40375 in 113 headers, 158 of them pointers (fine; the gate is the matcher).
 
 ## Validation: the 41 fields fixed by the 2026-12-18 conflict pass
 
@@ -18,47 +18,47 @@ Expected: the inference types them like the fixed source and raises no high/medi
 
 | class | off | expected | inferred (conf) | ok | fix |
 |---|---|---|---|---|---|
-| C_tpnl_obj | 0x874 | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x87C | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x88C | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x898 | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x89C | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x90C | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x910 | float | float (0.95) | yes | 0e12799d |
-| C_tpnl_obj | 0x960 | float | float (0.95) | yes | 0e12799d |
-| C_vt61C524 | 0x4C | float | float (0.95) | yes | bb6a6545 |
-| C_vt61C524 | 0x50 | float | float (0.95) | yes | bb6a6545 |
-| C_global_66451C | 0x10F0 | float | float (0.85) | yes | 1a6b4816 |
-| C_global_66451C | 0x10F4 | float | float (0.85) | yes | 1a6b4816 |
-| C_TRIBE_Screen_Options | 0x834 | byte | u8? (0.18) | yes | 7043d6ef |
+| TRIBE_Panel_Object | 0x874 | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x87C | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x88C | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x898 | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x89C | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x90C | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x910 | float | float (0.95) | yes | 0e12799d |
+| TRIBE_Panel_Object | 0x960 | float | float (0.95) | yes | 0e12799d |
+| RGE_Action_Attack | 0x4C | float | float (0.95) | yes | bb6a6545 |
+| RGE_Action_Attack | 0x50 | float | float (0.95) | yes | bb6a6545 |
+| TCommunications_Handler | 0x10F0 | float | float (0.85) | yes | 1a6b4816 |
+| TCommunications_Handler | 0x10F4 | float | float (0.85) | yes | 1a6b4816 |
+| TRIBE_Screen_Options | 0x834 | byte | u8? (0.18) | yes | 7043d6ef |
 | C_vt61D320 | 0x5C | float | float (0.95) | yes | aa663d2d |
 | C_vt61D320 | 0x60 | float | float (0.95) | yes | aa663d2d |
 | C_vt61D320 | 0x64 | float | float (0.95) | yes | aa663d2d |
-| C_vt628368 | 0x2C | float | float (0.95) | yes | fccc2178 |
-| C_vt629C38 | 0x194 | float | float (0.95) | yes | 4e1e5934 |
-| C_vt629C38 | 0x198 | float | float (0.95) | yes | 4e1e5934 |
-| C_vt629C38 | 0x19C | float | float (0.95) | yes | 4e1e5934 |
-| C_vt62B5A0 | 0x1064 | float | float (0.95) | yes | 104e8a0b |
+| TRIBE_Action_Convert | 0x2C | float | float (0.95) | yes | fccc2178 |
+| TacticalAIGroup | 0x194 | float | float (0.95) | yes | 4e1e5934 |
+| TacticalAIGroup | 0x198 | float | float (0.95) | yes | 4e1e5934 |
+| TacticalAIGroup | 0x19C | float | float (0.95) | yes | 4e1e5934 |
+| TRIBE_Player | 0x1064 | float | float (0.95) | yes | 104e8a0b |
 | C_vt629294 | 0x48 | float | float (0.95) | yes | cbcab4a6 |
-| C_vt620A64 | 0x360 | float | float (0.95) | yes | 8ca166cb |
-| C_vt620A64 | 0x364 | float | float (0.95) | yes | 8ca166cb |
-| C_vt620A64 | 0x39C | float | float (0.95) | yes | 8ca166cb |
+| RGE_Unit_Group | 0x360 | float | float (0.95) | yes | 8ca166cb |
+| RGE_Unit_Group | 0x364 | float | float (0.95) | yes | 8ca166cb |
+| RGE_Unit_Group | 0x39C | float | float (0.95) | yes | 8ca166cb |
 | M401930 | 0x134 | float | class not inferred | n/a | ea6cc2be |
-| C_vt61DF78 | 0x9CC | float | float (0.95) | yes | 9f9e6700 |
-| C_vt61DF78 | 0x108C | float | float (0.95) | yes | 9f9e6700 |
-| C_cluster_525610 | 0x64 | float | float (0.66) | yes | 695ffe7d |
-| C_cluster_525610 | 0x68 | float | float (0.66) | yes | 695ffe7d |
-| C_cluster_525610 | 0x6C | float | float (0.66) | yes | 695ffe7d |
-| C_vt62D238 | 0x98 | float | u32? (0.26) | **no** | 2185c76f |
-| C_vt62D238 | 0x9C | float | u32? (0.26) | **no** | 2185c76f |
-| C_vt627094 | 0x30 | float | float (0.95) | yes | 8fe428ac (unit hp; C_vt627094 is the unit base) |
-| C_vt627094 | 0x38 | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
-| C_vt627094 | 0x3C | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
-| C_vt627094 | 0x40 | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
-| C_vt620A64 | 0x64 | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
-| C_vt620A64 | 0x68 | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
-| C_vt620A64 | 0x6C | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
-| C_vt621A28 | 0xB8 | float | float (0.95) | yes | a81ec911 |
+| RGE_Base_Game | 0x9CC | float | float (0.95) | yes | 9f9e6700 |
+| RGE_Base_Game | 0x108C | float | float (0.95) | yes | 9f9e6700 |
+| RGE_Sprite | 0x64 | float | float (0.66) | yes | 695ffe7d |
+| RGE_Sprite | 0x68 | float | float (0.66) | yes | 695ffe7d |
+| RGE_Sprite | 0x6C | float | float (0.66) | yes | 695ffe7d |
+| RGE_Game_World | 0x98 | float | u32? (0.26) | **no** | 2185c76f |
+| RGE_Game_World | 0x9C | float | u32? (0.26) | **no** | 2185c76f |
+| RGE_Static_Object | 0x30 | float | float (0.95) | yes | 8fe428ac (unit hp; C_vt627094 is the unit base) |
+| RGE_Static_Object | 0x38 | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
+| RGE_Static_Object | 0x3C | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
+| RGE_Static_Object | 0x40 | float | float (0.95) | yes | 7c55aefc (unit x/y/z) |
+| RGE_Unit_Group | 0x64 | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
+| RGE_Unit_Group | 0x68 | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
+| RGE_Unit_Group | 0x6C | float | float (0.95) | yes | 65195307 (Three46 vector at +0x64) |
+| RGE_Moving_Object | 0xB8 | float | float (0.95) | yes | a81ec911 |
 
 Fields judged "header already right" by the same pass (must not come out high):
 
@@ -67,54 +67,51 @@ Fields judged "header already right" by the same pass (must not come out high):
 | C_vt61C800 | 0x20 | float (bits compared with 0xBF800000 in 0x403A20) | float (0.95; st-arg 38, st 38, ld 35, fconst 30, x87 24, lea 5, st0 1) | - | yes |
 | C_cluster_469570 | 0x3C | zero stores through a shared int register | float (0.66; x87 7, st0 2, lea 2) | - | yes |
 | C_cluster_469570 | 0x40 | zero stores through a shared int register | float (0.66; x87 3, st0 1) | - | yes |
-| C_vt6213C0 | 0x8E98 | zero stores through a shared int register | float (0.95; x87 3, st0 1) | - | yes |
-| C_vt61DF78 | 0x924 | int-param setter | float (0.95; other 2, lea 1, x87 1, st-arg 1) | - | yes |
-| C_vt620A64 | 0xB0 | int-param setter | float (0.95; lea 2, st-arg 1, x87 1, ld 1, st0 1) | - | yes |
-| C_vt6288B8 | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
+| RGE_Map | 0x8E98 | zero stores through a shared int register | float (0.95; x87 3, st0 1) | - | yes |
+| RGE_Base_Game | 0x924 | int-param setter | float (0.95; other 2, lea 1, x87 1, st-arg 1) | - | yes |
+| RGE_Unit_Group | 0xB0 | int-param setter | u32? (0.3; lea 2, st-arg 1, ld 1, st0 1) | - | yes |
+| TRIBE_Action_Hunt | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
 | C_vt628E24 | 0x2C | int zero stores | float (0.95; x87 95, st0 40, fconst 28, st 6, lea 4) | - | yes |
-| C_vt61FD48 | 0x89C | byte read of an int | u32? (0.3; ld 4, st 2) | - | yes |
+| TRIBE_Dialog_Send_Message | 0x89C | byte read of an int | u32? (0.3; ld 4, st 2) | - | yes |
 
 ## Headers: type disagreements (high/medium)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| medium | C_tpnl_btn | 0x2D4 | void* /4 (0.90) | field_2d4 `unsigned char` | ld 7, deref 6, st 1, st-imm 1, st0 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
+| medium | TRIBE_Panel_Button | 0x2D4 | void* /4 (0.90) | field_2d4 `unsigned char` | ld 7, deref 6, st 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
 | medium | C_diam_map | 0x134 | int /4 (0.85) | width_134 `short` | movsx 4, alu 3, ld 2, st-arg 1 | 0x4447D0 0x4447DD |
-| medium | C_pnl_inp | 0xFC | int /4 (0.85) | field_fc `short` | movsx 12, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4BD030 0x4BD1F6 |
-| medium | C_pnl_lst | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 13, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4B5D10 0x4B5D3A |
-| medium | C_pnl_lst | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 18, st 8, movsx 5, deref 3, st0 2 | 0x4B6330 0x4B63A8 |
-| medium | C_pnl_lst | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B6330 0x4B63D7 |
-| medium | C_pnl_lst | 0x150 | int /4 (0.85) | field_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
-| medium | C_pnl_txt | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 12, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4BD030 0x4BD1F6 |
-| medium | C_pnl_txt | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 18, st 8, movsx 5, deref 3, st0 2 | 0x4BC260 0x4BC2D6 |
-| medium | C_pnl_txt | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B9F70 0x4B9FA1 |
-| medium | C_pnl_txt | 0x150 | int /4 (0.85) | field_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
-| medium | C_scr_cred | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 12, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4D6B20 0x4D6B9B |
-| medium | C_scr_cred | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 18, st 8, movsx 5, deref 3, st0 2 | 0x4BC260 0x4BC2D6 |
-| medium | C_scr_cred | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B9F70 0x4B9FA1 |
-| medium | C_scr_cred | 0x150 | int /4 (0.85) | field_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
-| medium | C_vt62B198 | 0x198 | short /2 (0.75) | f198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
-| medium | C_view | 0x134 | int /4 (0.70) | start_y `short` | alu 3, st 3, ld 2, st-arg 1 | 0x5D46C0 0x5D470F |
-| medium | C_vt61CE24 | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
-| medium | C_vt621518 | 0xC0 | int /4 (0.70) | field_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
-| medium | C_vt621A28 | 0xC0 | int /4 (0.70) | f_c0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
-| medium | C_vt622368 | 0x2D0 | int /4 (0.70) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
-| medium | C_vt622368 | 0x8AC | int /4 (0.70) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
-| medium | C_vt622368 | 0x974 | int /4 (0.70) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
-| medium | C_vt622368 | 0xF50 | int /4 (0.70) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
-| medium | C_vt627428 | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, st-imm 1, alu 1, st0 1 | 0x48D400 0x48D41A |
-| medium | C_vt627844 | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
-| medium | C_vt62C1E0 | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
-| medium | C_vt62B0A8 | 0x198 | short /2 (0.68) | f198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
-| medium | C_cluster_40F0C0 | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
-| medium | C_vt62B5A0 | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
-| medium | C_vt62B5A0 | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
-| medium | C_vt62B5A0 | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
-| medium | C_vt62B5A0 | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
-| medium | C_vt62B750 | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
-| medium | C_vt62B750 | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
-| medium | C_vt62B750 | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
-| medium | C_vt62B750 | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | TInputPanel | 0xFC | int /4 (0.85) | field_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
+| medium | TListPanel | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 10, alu 9, ld 7, st0 1, st 1 | 0x4B5D10 0x4B5D3A |
+| medium | TListPanel | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4B6330 0x4B63A8 |
+| medium | TListPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B6330 0x4B63D7 |
+| medium | TRIBE_Panel_Credits | 0xFC | int /4 (0.85) | lineCount_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4D6B20 0x4D6B9B |
+| medium | TRIBE_Panel_Credits | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4BC260 0x4BC2D6 |
+| medium | TRIBE_Panel_Credits | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B9F70 0x4B9FA1 |
+| medium | TTextPanel | 0xFC | int /4 (0.85) | lineCount_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
+| medium | TTextPanel | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4BC260 0x4BC2D6 |
+| medium | TTextPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B9F70 0x4B9FA1 |
+| medium | TRIBE_Master_Combat_Object | 0x198 | short /2 (0.75) | f198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
+| medium | RGE_Action_Object | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
+| medium | RGE_Missile_Object | 0xC0 | int /4 (0.70) | field_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
+| medium | RGE_Moving_Object | 0xC0 | int /4 (0.70) | f_c0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
+| medium | RGE_Player | 0x2D0 | int /4 (0.70) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | RGE_Player | 0x8AC | int /4 (0.70) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | RGE_Player | 0x974 | int /4 (0.70) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | RGE_Player | 0xF50 | int /4 (0.70) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | RGE_View | 0x134 | int /4 (0.70) | start_y `short` | ld 2, st 2, alu 1, st-arg 1 | 0x5D46C0 0x5D470F |
+| medium | TRIBE_Building_Object | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, st-imm 1, alu 1, st0 1 | 0x48D400 0x48D41A |
+| medium | TRIBE_Combat_Object | 0xC0 | int /4 (0.70) | onGround_C0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
+| medium | TRIBE_Game | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
+| medium | TRIBE_Master_Building_Object | 0x198 | short /2 (0.68) | f198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
+| medium | TAIRuleEngine | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
+| medium | TRIBE_Gaia | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | TRIBE_Gaia | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | TRIBE_Gaia | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | TRIBE_Gaia | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | TRIBE_Player | 0x2D0 | int /4 (0.63) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | TRIBE_Player | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | TRIBE_Player | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | TRIBE_Player | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
 | medium | C_cluster_5942E0 | 0x0 | int /4 (0.52) | count_0 `unsigned char` | ld 26, test0 3, st 3, fmt%d 1 | 0x595380 0x595383 |
 | medium | C_cluster_5942E0 | 0x8 | int /4 (0.52) | count_8 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5942E8 |
 | medium | C_cluster_5942E0 | 0x10 | int /4 (0.52) | count_10 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5943D2 |
@@ -126,37 +123,37 @@ Fields judged "header already right" by the same pass (must not come out high):
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
 | medium | C_cluster_5CFC50 | - | sizeof 0x38 (0.90) | sizeof 0xC | {"56": 1} | 0x469870 0x469948 |
-| medium | C_scr_sed | - | sizeof 0xED4 (0.90) | sizeof 0xEC8 | {"3796": 1} | 0x5BA080 0x5BA104 |
-| medium | C_vt61E328 | - | sizeof 0x170 (0.90) | sizeof 0x1C8 | {"368": 3} | 0x4759D0 0x475A6D |
+| medium | RGE_Combat_Object | - | sizeof 0x170 (0.90) | sizeof 0x1C8 | {"368": 3} | 0x4759D0 0x475A6D |
+| medium | TRIBE_Screen_Sed | - | sizeof 0xED4 (0.90) | sizeof 0xEC8 | {"3796": 1} | 0x5BA080 0x5BA104 |
 
 ## Headers: typed accesses past the header's sizeof (per class)
 
 | class | header sizeof | inferred sizeof | typed fields past it |
 |---|---|---|---|
-| C_cluster_47DA00 | 0x10 | - | 21 |
-| C_global_6645C4 | 0x2D0 | - | 16 |
+| C_cluster_47DA00 | 0x10 | - | 31 |
+| THotkeyTable | 0x2D0 | - | 16 |
 | C_cluster_522D20 | 0x3C | - | 13 |
 | C_cluster_4DF1A0 | 0x1168 | - | 8 |
 | C_cluster_4AD860 | 0x250 | - | 8 |
-| C_cluster_42A9F0 | 0x10E8 | - | 7 |
 | C_cluster_4BD5A0 | 0xFC | - | 6 |
+| C_cluster_42A9F0 | 0x10E8 | - | 5 |
 | C_cluster_4BAE20 | 0x100 | - | 4 |
 | C_global_669558 | 0x8 | - | 3 |
 | C_cluster_4AF360 | 0x204 | - | 3 |
-| C_vt6218FC | 0xAC | - | 2 |
-| C_vt622060 | 0x484 | - | 2 |
-| C_vt61DA40 | 0xA8 | 0xA8 | 2 |
-| C_vt627094 | 0xA4 | 0xA4 | 2 |
+| TEasy_Panel | 0x484 | - | 2 |
+| RGE_Animated_Object | 0xA8 | 0xA8 | 2 |
+| RGE_Static_Object | 0xA4 | 0xA4 | 2 |
 | C_cluster_4AF870 | 0x210 | - | 2 |
 | C_cluster_520170 | 0x21 | - | 2 |
-| C_pnl_btn | 0x2D4 | 0x2D4 | 1 |
-| C_tpnl_obj | 0x968 | 0x968 | 1 |
-| C_vt627844 | 0x1AC | 0x1AC | 1 |
+| C_vt6218FC | 0xAC | - | 1 |
+| TButtonPanel | 0x2D4 | 0x2D4 | 1 |
+| TRIBE_Combat_Object | 0x1AC | 0x1AC | 1 |
+| TRIBE_Panel_Object | 0x968 | 0x968 | 1 |
 | C_vt621F64 | 0x4 | - | 1 |
-| C_vt621518 | 0x180 | 0x180 | 1 |
-| C_vt622368 | 0x102C | 0x102C | 1 |
+| RGE_Missile_Object | 0x180 | 0x180 | 1 |
+| RGE_Player | 0x102C | 0x102C | 1 |
 | C_cluster_4AC3E0 | 0xAC | - | 1 |
-| C_vt62D080 | 0x924 | - | 1 |
+| TRIBE_Main_View | 0x924 | - | 1 |
 | C_cluster_498F00 | 0x274 | - | 1 |
 | C_cluster_5CFC50 | 0xC | 0x38 | 1 |
 | C_cluster_42E2F0 | 0x12EC | - | 1 |
@@ -165,123 +162,85 @@ Fields judged "header already right" by the same pass (must not come out high):
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| low | C_vt61E15C | 0x0 | vptr /4 (0.95) | vptr_00 `int` | vtbl 4 | 0x4235C0 0x4235C6 |
-| low | C_vt61E948 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 6 | 0x440B30 0x440B30 |
-| low | C_vt6222D4 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
-| low | C_vt6236D0 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C02F0 0x4C0314 |
-| low | C_vt623804 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C25B0 0x4C25D4 |
-| low | C_vt623920 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C3B60 0x4C3B7E |
-| low | C_vt6239A8 | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C56B0 0x4C5796 |
-| low | C_vt623A5C | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C9980 0x4C99A4 |
-| low | C_vt623B20 | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4CAE20 0x4CAE44 |
-| low | C_vt623BA8 | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C56B0 0x4C5796 |
-| low | C_vt6289FC | 0x0 | vptr /4 (0.95) | vt_0 `int` | vtbl 3, ld 1, vtcall 1 | 0x545050 0x54505D |
-| low | C_vt629C38 | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2, ld 2, st 1 | 0x56FAF0 0x56FAF0 |
-| low | C_vt629C5C | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x573360 0x57337E |
-| low | C_vt62AAE0 | 0x0 | vptr /4 (0.95) | vtable_00 `int` | ld 4, vtcall 4, vtbl 3 | 0x58AAA0 0x58AB1E |
+| low | C_vt6289FC | 0x0 | vptr /4 (0.95) | vt_0 `int` | vtbl 3 | 0x545050 0x54505D |
 | low | C_vt62B024 | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 3 | 0x595E20 0x595E26 |
-| low | C_vt62C5A4 | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 5 | 0x5C3090 0x5C30AE |
-| low | C_TRIBE_Screen_Options | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_TRIBE_Screen_Options | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_TRIBE_Screen_Options | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_TRIBE_Screen_Options | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_TRIBE_Screen_Options | 0x460 | polymorphic* /4 (0.90) | bg_remap_460 `int` | ld 7, st0 4, deref 2, vcall 2, st 1 | 0x4A2F90 0x4A318F |
-| low | C_TribePopUpHelp | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_TribePopUpHelp | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_TribePopUpHelp | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_TribePopUpHelp | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_TribePopUpHelp | 0x15C | void* /4 (0.90) | field_15c `int` | test0 1, ld 1, ecx 1, st0 1, st-arg 1 | 0x45AFE0 0x45B10D |
-| low | C_TribeTechHelpScreen | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_TribeTechHelpScreen | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_TribeTechHelpScreen | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_TribeTechHelpScreen | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_TribeTechHelpScreen | 0x460 | polymorphic* /4 (0.90) | bg_remap_460 `int` | ld 7, st0 4, deref 2, vcall 2, st 1 | 0x4A2F90 0x4A318F |
-| low | C_pnl_btn | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_pnl_btn | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_pnl_btn | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_pnl_btn | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_pnl_btn | 0x154 | C_cluster_5207B0* /4 (0.90) | sound_154 `int` | ld 13, ecx 12, st0 2, st 1, st-arg 1 | 0x4B0820 0x4B08CD |
-| low | C_pnl_edit | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_pnl_edit | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_pnl_edit | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_pnl_edit | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 6, ld 2, st0 2, st 1 | 0x4A07E0 0x4A0843 |
-| low | C_pnl_edit | 0x164 | void* /4 (0.90) | field_164 `int` | ld 8, st0 2, st 1, ecx 1 | 0x4B3330 0x4B3340 |
-| low | C_pnl_edit | 0x168 | C_pnl_edit* /4 (0.90) | field_168 `int` | ld 6, ecx 1, st0 1, st-arg 1 | 0x4B3330 0x4B334A |
-| low | C_pnl_edit | 0x16C | void* /4 (0.90) | field_16C `int` | st 1, ld 1, ecx 1, st0 1, st-arg 1 | 0x4B3330 0x4B3364 |
-| low | C_pnl_edit | 0x170 | C_cluster_4B4550* /4 (0.90) | field_170 `int` | ld 1, ecx 1, st0 1, st-arg 1 | 0x4B3330 0x4B3354 |
-| low | C_pnl_inp | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_pnl_inp | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_pnl_inp | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_pnl_inp | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_pnl_inp | 0x15C | void* /4 (0.90) | array_158 `int[9]` | ld 4, st0 3, ecx 3, st 1 | 0x4B9F70 0x4BA022 |
-| low | C_pnl_lst | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_pnl_lst | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_pnl_lst | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_pnl_lst | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_pnl_lst | 0xF8 | polymorphic* /4 (0.90) | lines_f8 `int` | ld 19, st-ptr 3, st 2, deref 2, vcall 1, st0 1 | 0x4B5F60 0x4B5F70 |
-| low | C_pnl_msg | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
-| low | C_pnl_msg | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
-| low | C_pnl_msg | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
-| low | C_pnl_msg | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
-| low | C_pnl_msg | 0x334 | C_cluster_460660* /4 (0.90) | drawArea_334 `int` | ld 15, ecx 8, deref 6, st0 3, st 1, test0 1 | 0x4B6AA0 0x4B6B16 |
-| low | C_pnl_msg | 0x38C | void* /4 (0.90) | chainHead_38c `int` | ld 2, deref 1, st 1, st0 1 | 0x4B69C0 0x4B6A54 |
+| low | RGE_Color_Table | 0x0 | vptr /4 (0.95) | vptr_00 `int` | vtbl 4 | 0x4235C0 0x4235C6 |
+| low | RGE_Path_Finder | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
+| low | RGE_RMM_Cliff_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C02F0 0x4C0314 |
+| low | RGE_RMM_Connection_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C9980 0x4C99A4 |
+| low | RGE_RMM_Elevation_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C25B0 0x4C25D4 |
+| low | RGE_RMM_Object_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C3B60 0x4C3B7E |
+| low | RGE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C56B0 0x4C5796 |
+| low | RGE_RMM_Terrain_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4CAE20 0x4CAE44 |
+| low | TDebugLog | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 6 | 0x440B30 0x440B30 |
+| low | TRIBE_Command | 0x0 | vptr /4 (0.95) | vtable_00 `int` | ld 3, vtcall 3, vtbl 3 | 0x58AAA0 0x58AB1E |
+| low | TRIBE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C56B0 0x4C5796 |
+| low | TRIBE_Victory_Conditions | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 5 | 0x5C3090 0x5C30AE |
+| low | TacticalAIGroup | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2, ld 2, st 1 | 0x56FAF0 0x56FAF0 |
+| low | TribeTacticalAIModule | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x573360 0x57337E |
+| low | BuildAIModule | 0x160 | void* /4 (0.90) | list_f0.field_70 `int` | st-ptr 3, ld 1, deref 1, st 1 | 0x40B440 0x40B46E |
+| low | C_vt61F3CC | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
+| low | C_vt61F3CC | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
+| low | C_vt61F3CC | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
+| low | C_vt61F3CC | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
+| low | C_vt61F3CC | 0x460 | polymorphic* /4 (0.90) | bg_remap_460 `int` | ld 7, st0 4, deref 2, vcall 2, st 1 | 0x4A2F90 0x4A318F |
+| low | C_vt61F71C | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
+| low | C_vt61F71C | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
+| low | C_vt61F71C | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
+| low | C_vt61F71C | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
+| low | C_vt61F71C | 0x460 | polymorphic* /4 (0.90) | bg_remap_460 `int` | ld 7, st0 4, deref 2, vcall 2, st 1 | 0x4A2F90 0x4A318F |
+| low | C_vt623C5C | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
+| low | C_vt623C5C | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
+| low | C_vt623C5C | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
+| low | C_vt623C5C | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
+| low | C_vt623C5C | 0xF8 | void* /4 (0.90) | field_f8 `int` | ld 3, ecx 2, st 1 | 0x4CCBB0 0x4CCC60 |
+| low | C_vt6289FC | 0x4 | void* /4 (0.90) | field_4 `int` | ld 53, deref 6, ecx 4, st0 1, st-arg 1 | 0x545850 0x5458B1 |
+| low | RGE_Action_Attack | 0x40 | void* /4 (0.90) | field_40 `int` | st 4, ld 2, st-arg 2, deref 1 | 0x4013F0 0x401455 |
+| low | RGE_Action_Attack | 0x44 | void* /4 (0.90) | field_44 `int` | st 4, ld 2, st-arg 2, deref 1 | 0x4013F0 0x40147E |
+| low | RGE_Action_Attack | 0x48 | void* /4 (0.90) | field_48 `int` | st 6, ld 2, st-arg 2, deref 1 | 0x4013F0 0x4014A7 |
+| low | RGE_Action_Object | 0x6C | C_cluster_416ED0* /4 (0.90) | ai_int_6c `int` | ld 36, ecx 27, st0 8, deref 6, vcall 6, st 1 | 0x408200 0x4082A9 |
+| low | RGE_Active_Animated_Sprite | 0x4 | C_cluster_499BC0* /4 (0.90) | field_04 `int` | deref 33, ld 20, ecx 13, st0 2, st-arg 1, st 1 | 0x41B2C0 0x41B2C5 |
+| low | RGE_Base_Game | 0x6C | void* /4 (0.90) | drawArea_6C `int` | ld 9, deref 5, ecx 3, st0 2, st 1 | 0x421FC0 0x421FCD |
+| low | RGE_Base_Game | 0x8C | void* /4 (0.90) | sounds_8C `int` | ld 64, deref 61, st-ptr 2, st0 2 | 0x41E5D0 0x41E5FE |
+| low | RGE_Base_Game | 0x20C | void* /4 (0.90) | fonts_20C `int` | ld 5, st0 2, st-ptr 1, test0 1, deref 1 | 0x41E760 0x41E77C |
+| low | RGE_Combat_Object | 0x1C | void* /4 (0.90) | tile_1c `int` | ld 29, st0 7, deref 6, test0 2, st 1 | 0x5276E0 0x527795 |
+| low | RGE_Game_World | 0x58 | polymorphic* /4 (0.90) | tech_58 `int` | st 3, ld 2, deref 2, vcall 2, st0 2 | 0x5E3AF0 0x5E3B37 |
+| low | RGE_Moving_Object | 0xD8 | void* /4 (0.90) | f_d8 `int` | ld 14, deref 7, st0 3, ecx 1, test0 1, st 1 | 0x48C860 0x48CA7B |
+| low | RGE_Path_Finder | 0xC | void* /4 (0.90) | field_0c `int` | st0 1, st-arg 1, ld 1, deref 1 | 0x4A8240 0x4A8282 |
+| low | RGE_RMM_Database_Module | 0xC | C_cluster_47DA00* /4 (0.90) | map_0c `int` | ld 29, ecx 10, deref 10, st0 2, st-arg 2, vcall 2 | 0x4C13A0 0x4C13D7 |
+| low | RGE_RMM_Object_Generator | 0x1C40 | void* /4 (0.90) | region_1c40 `int` | st0 3, st 3, ld 1, ecx 1 | 0x4C3A50 0x4C3AC5 |
+| low | RGE_RMM_Script_Module | 0x2F2B4 | TEditPanel* /4 (0.90) | land_first_2f2b4 `int` | ld 7, ecx 4, st 3 | 0x4C82E0 0x4C831E |
+| low | RGE_RMM_Script_Module | 0x2F44C | void* /4 (0.90) | terrain_cur_2f44c `int` | ld 13, deref 3, st 1, test0 1, st-imm 1 | 0x4C8B20 0x4C8B51 |
+| low | RGE_RMM_Standard_Module | 0xC | C_cluster_47DA00* /4 (0.90) | map_0c `int` | ld 29, deref 10, ecx 10, st0 2, st-arg 2, vcall 2 | 0x4C13A0 0x4C13D7 |
+| low | RGE_Scenario | 0x8 | C_cluster_5EA420* /4 (0.90) | owner_08 `int` | deref 21, ld 20, st-arg 1, ecx 1 | 0x4CD4D0 0x4CD4F7 |
+| low | RGE_Scenario_Header | 0x4 | void* /4 (0.90) | error_4 `int` | st0 2, st-imm 1, ld 1, ecx 1 | 0x4CD260 0x4CD270 |
+| low | RGE_Static_Object | 0x6C | C_cluster_416ED0* /4 (0.90) | ai_int_6c `int` | ld 36, ecx 27, st0 8, deref 6, vcall 6, st 1 | 0x526B00 0x526B11 |
+| low | RGE_View | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
+| low | RGE_View | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
+| low | RGE_View | 0x4C | void* /4 (0.90) | right_border_4c `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0853 |
+| low | RGE_View | 0x50 | void* /4 (0.90) | bottom_border_50 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0843 |
+| low | RGE_View | 0x18C | C_cluster_522CD0* /4 (0.90) | clip_18c `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B74 |
+| low | RGE_View | 0x190 | C_cluster_522CD0* /4 (0.90) | f190 `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B9F |
+| low | RGE_View | 0x194 | C_cluster_522CD0* /4 (0.90) | f194 `int` | ld 3, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3BB9 |
 
-(557 more in data/types/inferred.json `disagreements_*`)
+(564 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Headers: typed accesses with no declared field (top 60 by confidence)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_vt61D328 | 0x0 | vptr /4 (0.95) | pad_00 `char[152]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40AAA0 0x40AABE |
+| info | BuildAIModule | 0x0 | vptr /4 (0.95) | pad_00 `char[152]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40AAA0 0x40AABE |
+| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 543, vtcall 539, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
 | info | C_vt61D384 | 0x0 | vptr /4 (0.95) | pad_00 `char[240]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40BCE0 0x40BCFD |
 | info | C_vt61D4E4 | 0x0 | vptr /4 (0.95) | - | vtbl 6 | 0x40EAC0 0x40EADF |
 | info | C_vt61D524 | 0x0 | vptr /4 (0.95) | - | vtbl 6 | 0x410890 0x410890 |
-| info | C_vt61DA40 | 0x30 | float /4 (0.95) | pad_1c `char[28]` | x87 64, st0 6, ld 3, fconst 2, lea 2 | 0x5294D0 0x5295A1 |
-| info | C_vt61DA40 | 0x44 | float /4 (0.95) | pad_44 `char[4]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
-| info | C_vt61DDB0 | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | ld 22, vtbl 2, vtcall 1 | 0x41A460 0x41A463 |
-| info | C_vt61DE70 | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 6 | 0x41ADA0 0x41ADA0 |
-| info | C_vt61DEB8 | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 6 | 0x41B240 0x41B240 |
-| info | C_vt61E328 | 0x44 | float /4 (0.95) | pad_44 `char[4]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
-| info | C_vt61E328 | 0xA4 | float /4 (0.95) | pad_70_2 `char[72]` | st0 5, x87 3, ld 1 | 0x48CB90 0x48CB90 |
-| info | C_vt61E328 | 0xAC | float /4 (0.95) | pad_70_2 `char[72]` | st0 4, lea 2, st-arg 1, x87 1 | 0x48D440 0x48D448 |
-| info | C_vt61E328 | 0xB0 | float /4 (0.95) | pad_70_2 `char[72]` | st0 4, lea 2, st-arg 1, x87 1 | 0x48D440 0x48D452 |
-| info | C_vt61E328 | 0xB4 | float /4 (0.95) | pad_70_2 `char[72]` | st0 4, lea 2, st-arg 1, x87 1 | 0x48D440 0x48D458 |
-| info | C_vt61E328 | 0xBC | float /4 (0.95) | pad_BC `char[96]` | st0 4, lea 2, x87 1, st-arg 1 | 0x48CC70 0x48CDA1 |
-| info | C_vt61E328 | 0xE4 | float /4 (0.95) | pad_BC `char[96]` | lea 19, ld 12, x87 9, st0 3, st 2 | 0x48D820 0x48D896 |
-| info | C_vt61E328 | 0xE8 | float /4 (0.95) | pad_BC `char[96]` | ld 10, x87 3, st0 3, st 2 | 0x48D820 0x48D8A7 |
-| info | C_vt61E328 | 0xF0 | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 8, ld 3, fconst 3, st 2 | 0x48F190 0x48F1A9 |
-| info | C_vt61E328 | 0xF4 | float /4 (0.95) | pad_BC `char[96]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
-| info | C_vt61E328 | 0xF8 | float /4 (0.95) | pad_BC `char[96]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
-| info | C_vt61E328 | 0xFC | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 5, st0 3, st 2, ld 1 | 0x48F190 0x48F1D7 |
-| info | C_vt61E328 | 0x100 | float /4 (0.95) | pad_BC `char[96]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
-| info | C_vt61E328 | 0x104 | float /4 (0.95) | pad_BC `char[96]` | x87 9, fconst 3, st 2, ld 1 | 0x48F190 0x48F1E2 |
 | info | C_vt61E8C0 | 0x0 | vptr /4 (0.95) | pad_0 `char[4308]` | vtbl 6 | 0x43E7B0 0x43E7B0 |
-| info | C_vt61ECBC | 0x0 | vptr /4 (0.95) | pad_000 `char[2048]` | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_vt6205D0 | 0x30 | float /4 (0.95) | pad_1c `char[25]` | x87 64, st0 6, ld 3, fconst 2, lea 2 | 0x5294D0 0x5295A1 |
-| info | C_vt6205D0 | 0x40 | float /4 (0.95) | pad_40 `char[8]` | ld 40, x87 19, st-arg 7, st0 2, lea 2, fconst 1 | 0x529DB0 0x529E33 |
-| info | C_vt6205D0 | 0x44 | float /4 (0.95) | pad_40 `char[8]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
-| info | C_vt6205D0 | 0xA4 | float /4 (0.95) | pad_4f `char[89]` | st0 5, x87 3, ld 1 | 0x41A1D0 0x41A1F7 |
 | info | C_vt620B74 | 0x0 | vptr /4 (0.95) | - | vtbl 4 | 0x472AF0 0x472AF0 |
-| info | C_vt621518 | 0x30 | float /4 (0.95) | pad_10 `char[40]` | x87 64, st0 6, ld 3, fconst 2, lea 2 | 0x5294D0 0x5295A1 |
-| info | C_vt621518 | 0x44 | float /4 (0.95) | pad_44 `char[10]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
-| info | C_vt621518 | 0xA4 | float /4 (0.95) | pad_4f `char[93]` | st0 5, x87 3, ld 1 | 0x48CB90 0x48CB90 |
-| info | C_vt621518 | 0xB8 | float /4 (0.95) | pad_b8 `char[8]` | x87 28, st0 4, lea 2, st-arg 1, ld 1 | 0x48E940 0x48E96B |
-| info | C_vt621518 | 0xBC | float /4 (0.95) | pad_b8 `char[8]` | st0 4, lea 2, x87 1, st-arg 1 | 0x48CC70 0x48CDA1 |
-| info | C_vt621518 | 0xE4 | float /4 (0.95) | pad_c1 `char[111]` | lea 19, ld 12, x87 9, st0 3, st 2 | 0x48D820 0x48D896 |
-| info | C_vt621518 | 0xE8 | float /4 (0.95) | pad_c1 `char[111]` | ld 10, x87 3, st0 3, st 2 | 0x48D820 0x48D8A7 |
-| info | C_vt621518 | 0xF0 | float /4 (0.95) | pad_c1 `char[111]` | x87 9, lea 8, ld 3, fconst 3, st 2 | 0x48F190 0x48F1A9 |
-| info | C_vt621518 | 0xF4 | float /4 (0.95) | pad_c1 `char[111]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
-| info | C_vt621518 | 0xF8 | float /4 (0.95) | pad_c1 `char[111]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
-| info | C_vt621518 | 0xFC | float /4 (0.95) | pad_c1 `char[111]` | x87 9, lea 5, st0 3, st 2, ld 1 | 0x48F190 0x48F1D7 |
-| info | C_vt621518 | 0x100 | float /4 (0.95) | pad_c1 `char[111]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
-| info | C_vt621518 | 0x104 | float /4 (0.95) | pad_c1 `char[111]` | x87 9, fconst 3, st 2, ld 1 | 0x48F190 0x48F1E2 |
-| info | C_vt621518 | 0x168 | float /4 (0.95) | pad_168 `char[8]` | x87 5, st0 3, lea 2, st-imm 2 | 0x434900 0x43495A |
-| info | C_vt6218FC | 0x0 | vptr /4 (0.95) | pad_00 `char[16]` | ld 71, vtcall 58, vtbl 4 | 0x488380 0x48854E |
-| info | C_vt6218FC | 0x4 | float /4 (0.95) | pad_00 `char[16]` | lea 16, ld 13, x87 6, st-arg 1, other 1, st0 1 | 0x46A900 0x46A900 |
-| info | C_vt6218FC | 0x8 | float /4 (0.95) | pad_00 `char[16]` | ld 8, x87 4, st-arg 1, st0 1 | 0x46A910 0x46A92D |
-| info | C_vt6218FC | 0xC | float /4 (0.95) | pad_00 `char[16]` | ld 13, x87 6, st-arg 1, st0 1 | 0x46A910 0x46A934 |
+| info | C_vt6218FC | 0x0 | vptr /4 (0.95) | pad_00 `char[16]` | ld 68, vtcall 55, vtbl 4 | 0x488380 0x48854E |
+| info | C_vt6218FC | 0x4 | float /4 (0.95) | pad_00 `char[16]` | lea 14, ld 12, x87 6, st-arg 1, other 1, st0 1 | 0x46A900 0x46A900 |
+| info | C_vt6218FC | 0x8 | float /4 (0.95) | pad_00 `char[16]` | ld 7, x87 4, st-arg 1, st0 1 | 0x46A910 0x46A92D |
+| info | C_vt6218FC | 0xC | float /4 (0.95) | pad_00 `char[16]` | ld 12, x87 6, st-arg 1, st0 1 | 0x46A910 0x46A934 |
 | info | C_vt6218FC | 0x34 | float /4 (0.95) | pad_34 `char[12]` | x87 6, lea 4, st-arg 1, other 1, st0 1, ld 1 | 0x46A910 0x46A915 |
 | info | C_vt6218FC | 0x38 | float /4 (0.95) | pad_34 `char[12]` | x87 6, st-arg 1, st0 1, ld 1 | 0x46A910 0x46A92A |
 | info | C_vt6218FC | 0x3C | float /4 (0.95) | pad_34 `char[12]` | x87 6, st-arg 1, st0 1, ld 1 | 0x46A910 0x46A930 |
@@ -293,68 +252,103 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | C_vt6218FC | 0x78 | float /4 (0.95) | pad_64 `char[68]` | st 1, x87 1, st-arg 1, ld 1, st0 1 | 0x46AA20 0x46AA34 |
 | info | C_vt6218FC | 0x94 | float /4 (0.95) | pad_64 `char[68]` | lea 2, x87 1, st-arg 1, st0 1 | 0x46AAA0 0x46AAA0 |
 | info | C_vt6218FC | 0x98 | float /4 (0.95) | pad_64 `char[68]` | lea 2, x87 1, st-arg 1, st-imm 1 | 0x46AAB0 0x46AAB0 |
+| info | C_vt6218FC | 0x9C | float /4 (0.95) | pad_64 `char[68]` | x87 3, lea 2, st-imm 1 | 0x4885E0 0x48862F |
+| info | C_vt6218FC | 0xA4 | float /4 (0.95) | pad_64 `char[68]` | x87 2, st-imm 2, lea 2 | 0x407C70 0x407C70 |
+| info | C_vt627D48 | 0x0 | vptr /4 (0.95) | - | vtbl 4 | 0x539AF0 0x539AF0 |
+| info | C_vt627D4C | 0x0 | vptr /4 (0.95) | - | ld 276, vtcall 262, vtbl 27, st0 1 | 0x526B00 0x526BC7 |
+| info | C_vt627D4C | 0x30 | float /4 (0.95) | - | x87 64, st0 6, ld 3, lea 2, fconst 2 | 0x526B00 0x526B32 |
+| info | C_vt627D4C | 0x38 | float /4 (0.95) | - | x87 92, ld 42, fconst 3, st-arg 2, lea 2, st 2 | 0x526B00 0x526B64 |
+| info | C_vt627D4C | 0x3C | float /4 (0.95) | - | x87 93, ld 42, fconst 3, st-arg 2, lea 2, st 2 | 0x526B00 0x526B67 |
+| info | C_vt627D4C | 0x40 | float /4 (0.95) | - | ld 38, x87 13, st-arg 6, st0 2, lea 2, fconst 1 | 0x526B00 0x526B6A |
+| info | C_vt627D4C | 0x44 | float /4 (0.95) | - | x87 21, fconst 3, st0 2, lea 2, st-arg 2, st 1, ld 1 | 0x529640 0x52977C |
+| info | C_vt62B224 | 0x0 | vptr /4 (0.95) | - | vtbl 49, ld 6, vtcall 6 | 0x598F10 0x598F48 |
+| info | C_vt62B224 | 0x2C | float /4 (0.95) | - | lea 5, x87 4, st 2, st-arg 1, fmt%f 1 | 0x479350 0x47942F |
+| info | C_vt62B224 | 0x34 | float /4 (0.95) | - | x87 11, ld 7, lea 5, st 2, st-arg 1, fmt%f 1 | 0x479350 0x47943B |
+| info | C_vt62B224 | 0x38 | float /4 (0.95) | - | x87 10, ld 7, lea 5, st 2, st-arg 1, fmt%f 1 | 0x479350 0x479441 |
+| info | C_vt62B224 | 0x3C | float /4 (0.95) | - | x87 4, st 3, lea 3, fconst 2, ld 2, fmt%f 1 | 0x479350 0x479447 |
+| info | C_vt62B224 | 0x64 | float /4 (0.95) | - | st 3, lea 3, ld 3, fmt%f 1 | 0x479350 0x4794BB |
+| info | C_vt62B224 | 0x68 | float /4 (0.95) | - | st 3, lea 3, ld 3, fmt%f 1 | 0x479350 0x4794C1 |
+| info | C_vt62B224 | 0x78 | float /4 (0.95) | - | lea 8, x87 5 | 0x479350 0x4794F7 |
+| info | C_vt62B224 | 0xB8 | float /4 (0.95) | - | st 5, lea 3, ld 1, x87 1 | 0x479350 0x47965A |
+| info | C_vt62B224 | 0xBC | float /4 (0.95) | - | st 5, lea 3, ld 1, x87 1 | 0x479350 0x47966A |
+| info | C_vt62B224 | 0xC0 | float /4 (0.95) | - | st 5, lea 3, x87 1 | 0x479350 0x479679 |
+| info | C_vt62B4E8 | 0x0 | vptr /4 (0.95) | - | vtbl 3, ld 1, vtcall 1 | 0x59BB70 0x59BB84 |
+| info | C_vt62C7CC | 0x13C | float /4 (0.95) | pad_11c `char[492]` | st-imm 2, x87 1, st 1 | 0x5D3B30 0x5D3B81 |
+| info | C_vt62C7CC | 0x140 | float /4 (0.95) | pad_11c `char[492]` | st-imm 2, x87 1, st 1 | 0x5D3B30 0x5D3B87 |
+| info | RGE_Active_Animated_Sprite | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 6 | 0x41B240 0x41B240 |
+| info | RGE_Active_Sprite | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 6 | 0x41ADA0 0x41ADA0 |
+| info | RGE_Active_Sprite_List | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | ld 18, vtbl 2, vtcall 1 | 0x41A460 0x41A463 |
+| info | RGE_Animated_Object | 0x30 | float /4 (0.95) | pad_1c `char[28]` | x87 64, st0 6, ld 3, fconst 2, lea 2 | 0x5294D0 0x5295A1 |
+| info | RGE_Animated_Object | 0x44 | float /4 (0.95) | pad_44 `char[4]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
+| info | RGE_Combat_Object | 0x44 | float /4 (0.95) | pad_44 `char[4]` | x87 21, fconst 3, st-arg 2, st0 2, lea 2, st 1, ld 1 | 0x52B330 0x52B33D |
+| info | RGE_Combat_Object | 0xA4 | float /4 (0.95) | pad_70_2 `char[72]` | st0 5, x87 3, ld 1 | 0x48CB90 0x48CB90 |
+| info | RGE_Combat_Object | 0xBC | float /4 (0.95) | pad_BC `char[96]` | st0 4, lea 2, x87 1, st-arg 1 | 0x48CC70 0x48CDA1 |
+| info | RGE_Combat_Object | 0xE4 | float /4 (0.95) | pad_BC `char[96]` | lea 19, ld 12, x87 9, st0 3, st 2 | 0x48D820 0x48D896 |
+| info | RGE_Combat_Object | 0xE8 | float /4 (0.95) | pad_BC `char[96]` | ld 10, x87 3, st0 3, st 2 | 0x48D820 0x48D8A7 |
+| info | RGE_Combat_Object | 0xF0 | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 8, ld 3, fconst 3, st 2 | 0x48F190 0x48F1A9 |
+| info | RGE_Combat_Object | 0xF4 | float /4 (0.95) | pad_BC `char[96]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
+| info | RGE_Combat_Object | 0xF8 | float /4 (0.95) | pad_BC `char[96]` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
+| info | RGE_Combat_Object | 0xFC | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 5, st0 3, st 2, ld 1 | 0x48F190 0x48F1D7 |
+| info | RGE_Combat_Object | 0x100 | float /4 (0.95) | pad_BC `char[96]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
 
-(1309 more in data/types/inferred.json `disagreements_*`)
+(1291 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Merged views: high/medium (top 120)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| high | C_tpnl_inv | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| high | C_tpnl_inv | 0x100 | float /4 (0.95) | f_100 `int[7]` | x87 1, st0 1, st 1 | 0x5A6F90 0x5A7046 |
 | high | C_vt61C62C | 0x2C | float /4 (0.95) | f_2c `int` | x87 95, st0 40, fconst 28, st 6, lea 4 | 0x4097C0 0x4097E6 |
-| high | C_vt620A64 | 0x68 | float /4 (0.95) | f_68 `int` | x87 3, st 1, st-arg 1, st0 1 | 0x46A980 0x46A98E |
-| high | C_vt620A64 | 0x6C | float /4 (0.95) | f_6c `int` | x87 4, st 1, st-arg 1, ld 1, st0 1 | 0x46A980 0x46A994 |
-| high | C_vt620A64 | 0x74 | float /4 (0.95) | f_74 `int` | st 1, x87 1, st-arg 1, st0 1 | 0x46AA20 0x46AA2E |
-| high | C_vt620A64 | 0x78 | float /4 (0.95) | f_78 `int` | st 1, x87 1, st-arg 1, ld 1, st0 1 | 0x46AA20 0x46AA34 |
-| high | C_vt620A64 | 0x100 | float /4 (0.95) | f_100 `int` | lea 5, x87 4, st0 2, ld 1 | 0x46E8B0 0x46EAB3 |
-| high | C_vt620A64 | 0x104 | float /4 (0.95) | f_104 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A789 |
-| high | C_vt620A64 | 0x108 | float /4 (0.95) | f_108 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A78F |
-| high | C_vt621A28 | 0x0 | vptr /4 (0.95) | x `float` | ld 279, vtcall 265, vtbl 27, st0 1 | 0x48C240 0x48C2DE |
-| high | C_vt621A28 | 0xF4 | float /4 (0.95) | f_f4 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
-| high | C_vt621A28 | 0xF8 | float /4 (0.95) | f_f8 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
-| high | C_vt621A28 | 0x100 | float /4 (0.95) | f_100 `int` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
-| high | C_vt627428 | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
-| high | C_vt62B5A0 | 0x168 | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB59C |
-| high | C_vt62B5A0 | 0x16C | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB5AB |
-| high | C_vt61DA40 | 0x2C | short /2 (0.85) | f_2c `float` | st 3, ld 2, movsx 2, lea 2 | 0x5276E0 0x527817 |
-| high | C_vt62B5A0 | 0x174 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7BF |
-| high | C_vt62B5A0 | 0x178 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7CE |
-| high | C_vt62B5A0 | 0x17C | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7E0 |
-| high | C_vt62B5A0 | 0x180 | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7EF |
-| high | C_vt62B5A0 | 0x184 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC7FE |
-| high | C_vt62B5A0 | 0x188 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC80D |
-| high | C_vt62B5A0 | 0x18C | float /4 (0.85) | stance_D8 `int[92]` | x87 7, st0 3, lea 2 | 0x4AC4E0 0x4AC81C |
-| high | C_vt62B5A0 | 0x190 | float /4 (0.85) | stance_D8 `int[92]` | x87 5, lea 2, st0 1 | 0x4AC4E0 0x4AC82B |
-| high | C_vt61DA40 | 0xA8 | void* /4 (0.77) | f_a8 `float` | ld 1, deref 1 | 0x5276E0 0x527776 |
-| high | C_tpnl_inv | 0x2C | int /4 (0.70) | f_2c `float` | ld 18, st 8, alu 1 | 0x4A0630 0x4A067F |
+| high | RGE_Moving_Object | 0x0 | vptr /4 (0.95) | x `float` | ld 276, vtcall 262, vtbl 27, st0 1 | 0x48C240 0x48C2DE |
+| high | RGE_Moving_Object | 0xF4 | float /4 (0.95) | f_f4 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1BD |
+| high | RGE_Moving_Object | 0xF8 | float /4 (0.95) | f_f8 `int` | x87 9, ld 3, st0 3, st 2 | 0x48F190 0x48F1C8 |
+| high | RGE_Moving_Object | 0x100 | float /4 (0.95) | f_100 `int` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
+| high | RGE_Unit_Group | 0x68 | float /4 (0.95) | f_68 `int` | x87 3, st 1, st-arg 1, st0 1 | 0x46A980 0x46A98E |
+| high | RGE_Unit_Group | 0x6C | float /4 (0.95) | f_6c `int` | x87 4, st 1, st-arg 1, ld 1, st0 1 | 0x46A980 0x46A994 |
+| high | RGE_Unit_Group | 0x74 | float /4 (0.95) | f_74 `int` | st 1, x87 1, st-arg 1, st0 1 | 0x46AA20 0x46AA2E |
+| high | RGE_Unit_Group | 0x78 | float /4 (0.95) | f_78 `int` | st 1, x87 1, st-arg 1, ld 1, st0 1 | 0x46AA20 0x46AA34 |
+| high | RGE_Unit_Group | 0x100 | float /4 (0.95) | f_100 `int` | lea 5, x87 4, st0 2, ld 1 | 0x46E8B0 0x46EAB3 |
+| high | RGE_Unit_Group | 0x104 | float /4 (0.95) | f_104 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A789 |
+| high | RGE_Unit_Group | 0x108 | float /4 (0.95) | f_108 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A78F |
+| high | TRIBE_Building_Object | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
+| high | TRIBE_Panel_Inven | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 543, vtcall 539, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
+| high | TRIBE_Panel_Inven | 0x100 | float /4 (0.95) | f_100 `int[7]` | x87 1, st0 1, st 1 | 0x5A6F90 0x5A7046 |
+| high | TRIBE_Player | 0x168 | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB59C |
+| high | TRIBE_Player | 0x16C | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB5AB |
+| high | RGE_Animated_Object | 0x2C | short /2 (0.85) | f_2c `float` | st 3, ld 2, movsx 2, lea 2 | 0x5276E0 0x527817 |
+| high | TRIBE_Player | 0x174 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7BF |
+| high | TRIBE_Player | 0x178 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7CE |
+| high | TRIBE_Player | 0x17C | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7E0 |
+| high | TRIBE_Player | 0x180 | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7EF |
+| high | TRIBE_Player | 0x184 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC7FE |
+| high | TRIBE_Player | 0x188 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, st 1, x87 1 | 0x4AC4E0 0x4AC80D |
+| high | TRIBE_Player | 0x18C | float /4 (0.85) | stance_D8 `int[92]` | x87 7, st0 3, lea 2 | 0x4AC4E0 0x4AC81C |
+| high | TRIBE_Player | 0x190 | float /4 (0.85) | stance_D8 `int[92]` | x87 5, lea 2, st0 1 | 0x4AC4E0 0x4AC82B |
+| high | RGE_Animated_Object | 0xA8 | void* /4 (0.77) | f_a8 `float` | ld 1, deref 1 | 0x5276E0 0x527776 |
+| high | TRIBE_Panel_Inven | 0x2C | int /4 (0.70) | f_2c `float` | ld 18, st 8, alu 1 | 0x4A0630 0x4A067F |
 | high | C_cluster_4107F0 | 0x0 | vptr /4 (0.57) | id_0 `float` | vtbl 2 | 0x4107F0 0x41080E |
-| high | C_global_66451C | 0x34EC | float /4 (0.34) | f_26cc `char[8172]` | x87 1 | 0x432470 0x432872 |
-| medium | C_tpnl_btn | 0x2D4 | void* /4 (0.90) | f_2d4 `unsigned char` | ld 7, deref 6, st 1, st-imm 1, st0 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
+| high | TCommunications_Handler | 0x34EC | float /4 (0.34) | f_26cc `char[8172]` | x87 1 | 0x432470 0x432872 |
+| medium | TRIBE_Panel_Button | 0x2D4 | void* /4 (0.90) | f_2d4 `unsigned char` | ld 7, deref 6, st 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
 | medium | C_diam_map | 0x134 | int /4 (0.85) | width_134 `short` | movsx 4, alu 3, ld 2, st-arg 1 | 0x4447D0 0x4447DD |
-| medium | C_pnl_inp | 0xFC | int /4 (0.85) | f_fc `short` | movsx 12, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4BD030 0x4BD1F6 |
-| medium | C_pnl_lst | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 13, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4B5D10 0x4B5D3A |
-| medium | C_pnl_lst | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 18, st 8, movsx 5, deref 3, st0 2 | 0x4B6330 0x4B63A8 |
-| medium | C_pnl_lst | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B6330 0x4B63D7 |
-| medium | C_pnl_lst | 0x150 | int /4 (0.85) | f_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
-| medium | C_pnl_txt | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 12, alu 9, ld 7, st 2, st0 1, test0 1 | 0x4BD030 0x4BD1F6 |
-| medium | C_pnl_txt | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 18, st 8, movsx 5, deref 3, st0 2 | 0x4BC260 0x4BC2D6 |
-| medium | C_pnl_txt | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 20, alu 11, movsx 8, st0 5, test0 1 | 0x4B9F70 0x4B9FA1 |
-| medium | C_pnl_txt | 0x150 | int /4 (0.85) | f_150 `short` | st 3, alu 2, ld 2, movsx 1, st0 1 | 0x4BAE20 0x4BAE35 |
-| medium | C_vt61CE24 | 0x28 | int /4 (0.85) | f_28 `short` | ld 10, movsx 3, st 3, lea 2, alu 1 | 0x5276E0 0x527827 |
-| medium | C_vt629C5C | 0x2D0 | int /4 (0.85) | counts_2d0 `short[1]` | fild 3, ld 2 | 0x579AF0 0x57A3C0 |
-| medium | C_vt62B198 | 0x198 | short /2 (0.75) | f_198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
-| medium | C_view | 0x134 | int /4 (0.70) | start_y `short` | alu 3, st 3, ld 2, st-arg 1 | 0x5D46C0 0x5D470F |
-| medium | C_vt621518 | 0xC0 | int /4 (0.70) | f_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
-| medium | C_vt621A28 | 0xC0 | int /4 (0.70) | f_c0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
-| medium | C_vt622368 | 0x2D0 | int /4 (0.70) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
-| medium | C_vt622368 | 0x8AC | int /4 (0.70) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
-| medium | C_vt622368 | 0x974 | int /4 (0.70) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
-| medium | C_vt622368 | 0xF50 | int /4 (0.70) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
-| medium | C_vt62C1E0 | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
-| medium | C_cluster_40F0C0 | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
+| medium | TInputPanel | 0xFC | int /4 (0.85) | f_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
+| medium | TListPanel | 0xFC | int /4 (0.85) | lineCount_fc `short` | movsx 10, alu 9, ld 7, st0 1, st 1 | 0x4B5D10 0x4B5D3A |
+| medium | TListPanel | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4B6330 0x4B63A8 |
+| medium | TListPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B6330 0x4B63D7 |
+| medium | TTextPanel | 0xFC | int /4 (0.85) | lineCount_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
+| medium | TTextPanel | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4BC260 0x4BC2D6 |
+| medium | TTextPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B9F70 0x4B9FA1 |
+| medium | TribeTacticalAIModule | 0x2D0 | int /4 (0.85) | counts_2d0 `short[1]` | ld 2, fild 1 | 0x579AF0 0x57A3C0 |
+| medium | TRIBE_Master_Combat_Object | 0x198 | short /2 (0.75) | f_198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
+| medium | RGE_Missile_Object | 0xC0 | int /4 (0.70) | f_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
+| medium | RGE_Moving_Object | 0xC0 | int /4 (0.70) | f_c0 `char` | st 4, ld 3, lea 2, alu 1, st-imm 1, st0 1 | 0x5276E0 0x52776A |
+| medium | RGE_Player | 0x2D0 | int /4 (0.70) | type_count_2d0 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6BA |
+| medium | RGE_Player | 0x8AC | int /4 (0.70) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
+| medium | RGE_Player | 0x974 | int /4 (0.70) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
+| medium | RGE_Player | 0xF50 | int /4 (0.70) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | RGE_View | 0x134 | int /4 (0.70) | start_y `short` | ld 2, st 2, alu 1, st-arg 1 | 0x5D46C0 0x5D470F |
+| medium | TRIBE_Game | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
 | medium | C_cluster_483790 | 0x28 | void* /4 (0.63) | dir `unsigned char` | deref 31, ld 10, st 4, st0 1, st-arg 1 | 0x4834F0 0x483517 |
+| medium | TAIRuleEngine | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
 | medium | C_cluster_5942E0 | 0x0 | int /4 (0.52) | count_0 `unsigned char` | ld 26, test0 3, st 3, fmt%d 1 | 0x595380 0x595383 |
 | medium | C_cluster_5942E0 | 0x8 | int /4 (0.52) | count_8 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5942E8 |
 | medium | C_cluster_5942E0 | 0x10 | int /4 (0.52) | count_10 `unsigned char` | ld 21, st 3, lea 2, fmt%d 1 | 0x5942E0 0x5943D2 |

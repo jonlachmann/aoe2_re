@@ -67,6 +67,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clangast as C
 import migrate as G
+import classnames as CN
 
 HERE_ROOT = C.ROOT
 PY = os.path.join(HERE_ROOT, "venv", "bin", "python")
@@ -1680,7 +1681,7 @@ def op_fold(ws, a):
     auth = c.get("authoritative")
     if not auth and not getattr(a, "header", None):
         raise Fail("%s has no authoritative header (pass --header FILE)" % cls)
-    chainc = ["C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"]
+    chainc = [CN.R(x) for x in ("C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428")]
     downs = chainc[chainc.index(cls) + 1:] if cls in chainc else []
     if a.down is not None:
         downs = [x for x in a.down.split(",") if x]

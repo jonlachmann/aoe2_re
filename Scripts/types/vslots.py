@@ -32,6 +32,9 @@ import re
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import classnames as CN
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 EXE = os.path.abspath(os.environ.get("AOE_BIN") or os.path.join(ROOT, "reference", "AOE2.EXE"))
 
@@ -127,7 +130,7 @@ def symbols(log):
 
 
 def build(root, log):
-    cm = json.load(open(os.path.join(root, "data", "class_map.json")))
+    cm = CN.class_map(root)
     L = json.load(open(os.path.join(root, "data", "types", "layouts.json")))
     views, classes = L["views"], L["classes"]
     vt = binary_vtables(cm)
@@ -140,7 +143,7 @@ def build(root, log):
         stub |= {a for a, n in c.items() if n > 1}
     # canonical headers' declarations
     hdr = {}
-    for n in SOURCE_CHAIN + [x for x in ["C_vt61E328", "C_vt621518", "C_vt621A28", "C_vt61DA40"] if FAMILY == "unit"]:
+    for n in SOURCE_CHAIN + [x for x in [CN.R(y) for y in ("C_vt61E328", "C_vt621518", "C_vt621A28", "C_vt61DA40")] if FAMILY == "unit"]:
         a = (classes.get(n) or {}).get("authoritative")
         if a:
             v = views[a["key"]]
@@ -333,6 +336,23 @@ HDR_CLASS = [(186, "C_vt627094"), (204, "C_vt61CE24"), (223, "C_vt627844"), (226
 CHAIN_VIS = {"C_vt627094": ["C_vt627094"], "C_vt61CE24": ["C_vt627094", "C_vt61CE24"],
              "C_vt627844": ["C_vt627094", "C_vt61CE24", "C_vt627844"],
              "C_vt627428": ["C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"]}
+
+
+def _rn(o):
+    """Binary labels in the tables above -> the source names (data/types/class_renames.json)."""
+    if isinstance(o, str):
+        return CN.R(o)
+    if isinstance(o, list):
+        return [_rn(x) for x in o]
+    if isinstance(o, tuple):
+        return tuple(_rn(x) for x in o)
+    if isinstance(o, dict):
+        return {_rn(k): (v if k in ("TITLE", "FAMILY") else _rn(v)) for k, v in o.items()}
+    return o
+
+
+LEVELS, SIDE, ROLE, SOURCE_CHAIN, SRC_OF_LEVEL = _rn(LEVELS), _rn(SIDE), _rn(ROLE), _rn(SOURCE_CHAIN), _rn(SRC_OF_LEVEL)
+HDR_CLASS, CHAIN_VIS, FAMILIES = _rn(HDR_CLASS), _rn(CHAIN_VIS), _rn(FAMILIES)
 FAM_ANY = set(LEVELS + SIDE)
 
 

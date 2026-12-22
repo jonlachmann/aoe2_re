@@ -1592,3 +1592,177 @@ the folded views' implicit special members (copy assignment); `--no-gate` is a g
   master_08 (246: Master627428 is the building master past the 7 RGE master vtables; which TRIBE vtable is it),
   target_10 (166), world_41C (91), obj_6c (90: S4CGetBulk is mis-mapped to the hotkey table C_global_6645C4),
   sim_68 (88), the panel-system global `(C_cluster_49F630*)ADDR(0x66ea48)` (76, native guest address).
+
+## Structure pass 1: engine class names (2026-12-22, branch struct1)
+
+First of the sequential structure passes (real class names, one typed definition per class, named members and
+globals, then the original file layout). Decisions (made by the user's delegate for this pass):
+
+- **Classes get their real engine names**, reversing the earlier "keep address names" choice (docs/class_names.md
+  had kept `C_vt61CE24` etc. so includes and mangled names stay stable). Evidence order: binary assert/debug strings
+  (`pnl_txt::draw` -> `TTextPanel`, `TRIBE_Screen_Options`, `TribePopUpHelp`, `RGE_Game_Info`,
+  `RGE_RANDOM_MAP_MODULE`), the sibling decomp refs/aoe2-decomp (only `TribeAI`, `TribePlayer`, `RGE_App` /
+  `TRIBE_App`: none is the same class by evidence as one of ours), the PS2 names noted in the docs (obmanager.cpp,
+  com_hand.cpp), then docs/class_names.md's descriptions. Style follows the evidence: `RGE_` / `TRIBE_` for the
+  game-object, world, player, master, command and scenario classes, `T...Panel` for the panel family, `TRIBE_Screen_` /
+  `TRIBE_Dialog_` for screens and dialogs (from `TRIBE_Screen_Options` and the panel-name strings "... Screen" /
+  "... Dialog"), `Tribe...AIModule` / `...AIModule` for the AI modules (from the module-name strings), and `T...` for
+  the engine's support objects. Where only a description exists the name is descriptive in the same style and marked
+  "(inferred)" in docs/class_names.md.
+- **Classes only; files keep their names.** The file layout is researched separately (docs/source_layout.md); files move
+  once, later. No `rename.py class --files`.
+- **Traceable:** every renamed definition carries `// vtable 0x622368 (was C_vt622368)` (vtable classes) or
+  `// was C_cluster_45DF20` above it; `data/types/class_renames.json` is the {old: new} map (196 entries) for carrying
+  the rename into other trees (token rename of each key; the keys are all address labels). docs/class_names.md has an
+  "applied name" column.
+- Views (TU-local or header partial views, address-suffixed helper classes like `C_vt622368_4A9FD0`) are not renamed;
+  pass 2 folds them.
+
+### What was done
+
+`rename.py class OLD NEW` (`--no-gate`, identifier tokens in Source/ and the host alias TU) per class, the trace
+comment, then the same token rename in the hand-written probe TUs `Scripts/matched_probe*.cpp` (they name classes;
+the first gate's probe_all link failed on them), one full gate per group (`rename.py check`: full match.py, check_calls,
+native compile of changed TUs and includers, build_matched with alias TU and probe_all link). 196 classes renamed: 152 from docs/class_names.md, 44 from the call graph. Scratch scripts:
+scratchpad S1/ (apply.py, callgraph.py, probes.py, mkmap.py, doctable.py).
+
+| group | classes | gate |
+|---|---|---|
+| A: docs/class_names.md rows | 152 | [6797/6797], 246 WIP none worse, check_calls 0, native 285 TUs, build_matched 389/389, probe_all OK, stubs 2442 -> 2442 |
+| B+C: call graph (unit levels, AI modules, dialogs, scenario, sprite, panel system) | 35 + correction | same; native 215 TUs |
+| D: call graph (tech, active sprites, path finder, master player) | 7 | same; native 38 TUs |
+| E: call graph (address list dialog, screen base) | 2 | same; native 3 TUs |
+
+No MATCH moved, no WIP moved, no symbol-counter pad needed re-tuning: the class names did not change codegen in any TU
+(the symbol-counter TUs 0x556D50 / 0x51A2E0 / 0x501120 count names, and a rename keeps the count).
+
+**Correction:** class_names.md recorded 0x61C524 as the move-to action. Its ctors store type 9, it reads the master's
+attack graphic (+0x11C) and 0x401930 is its attack update: it is `RGE_Action_Attack`; type 1 (0x61CD2C) is
+`RGE_Action_Move_To`.
+
+**Backed off:** `C_cluster_591BC0` (the tech tree; `TRIBE_Tech_Tree` by its four genieutils TechTree arrays): its MATCH
+ctor 0x591BC0 is a C++ ctor, and match.py's `find_symbol` finds ctors / dtors only through the address in the class
+name (`??0C_cluster_591BC0@@`); renamed, the marker has no symbol ("missing"). The same holds for the other classes
+whose matched ctor/dtor is the anchor in the name: C_cluster_411D20, C_cluster_522EB0, C_cluster_4BEC90 (none was
+renamed). Decision needed: a ctor-aware find_symbol (marker followed by `X::X(` -> `??0X@@`), or keep the address name.
+
+### Names from the call graph
+
+`callgraph.py` lists, per address-named header class: its header base / derived classes, holders (named classes with
+an `X*` / `X` field), the source classes of the functions calling its methods (catalog call edges, owners from the
+MATCH/WIP definitions), and the string literals in its method bodies. A name was applied only where that context says
+what the class is (a ctor's panel name, a module-name string, a vtable level, a ctor that runs a named base's body);
+"used only by X" alone was not enough.
+
+| was | applied name | evidence |
+|---|---|---|
+| RGE_Action_Move_To | `RGE_Action_Attack` | correction: action type 9 (ctors store type_04 = 9), reads the master's attack graphic +0x11C; 0x401930 is its attack update (class_names.md called it move-to) |
+| C_vt61CD2C | `RGE_Action_Move_To` | action type 1 (load ctor: base 0x4095A0(fd, a2, 1)); Genie action numbering 1 = move-to |
+| C_vt61CC40 | `RGE_Action_Missile` | action type 8; projectile action: +0x08 is the projectile (RGE_Missile_Object), +0x14 the firing unit |
+| C_vt61DA40 | `RGE_Animated_Object` | unit vtable level 20 (vslots.py: 0x61DA40 between static 0x627094 and moving 0x621A28; RGE_Master_Animated_Object makes it) |
+| C_vt621A28 | `RGE_Moving_Object` | unit vtable level 30 (vslots.py); calls the animated update 0x41A2C0 directly; master +0xC8/+0xCC moving/standing sprites |
+| C_vt6205D0 | `RGE_Doppelganger_Object` | unit side branch type 25 (vslots.py ROLE), made by RGE_Master_Doppelganger_Object |
+| C_vt621200 | `RGE_Master_Static_Object` | type-10 master record; header already "engine: RGE_Master_Static_Object" (base of the chain 10..80, DAT load order 0x4781E0) |
+| C_cluster_525610 | `RGE_Sprite` | sprite (graphic) record: loads ".shp" frames, text load "%s %s %d %hd ..." = DAT graphic fields; held by RGE_Static_Object / RGE_Action / RGE_Task |
+| C_cluster_49F630 | `TPanelSystem` | the panel system (global 0x66EA48): FindPanel / SetCurrentPanel / DestroyPanel by panel name, "%s.pal"; base of every screen lookup |
+| C_vt61E15C | `RGE_Color_Table` | colour-remap table (data\shadow.col, 256-entry nearest-colour map), held by RGE_Player |
+| C_cluster_49B030 | `RGE_Object_Manager` | "LOGOBMANAGER" log name (PS2 obmanager.cpp, object & zone management); called by RGE_Static_Object / RGE_Action_Object / RGE_Map |
+| C_vt620A64 | `RGE_Unit_Group` | unit group: formation path at +0x130, group order records +0x34C; 116 methods driven by RGE_Command (48 call sites) |
+| C_vt629C38 | `TacticalAIGroup` | tactical AI unit group (ctor 0x56F9C0), list sentinel inside TribeTacticalAIModule +0xA1C; "Tasking group to attack targetID=%d" |
+| C_vt61D608 | `AIModule` | AI module base (ctor 0x411450(name, id, player)); Build/Diplomacy/Emotional/Information/Resource/Strategy/Tactical/Trade AI derive from it |
+| C_vt61D328 | `BuildAIModule` | "Build AI" module (id 0x3E9), base of TribeBuildAIModule |
+| C_vt61D460 | `DiplomacyAIModule` | "Diplomacy AI" module (id 0x3EB) |
+| C_vt61D4A0 | `EmotionalAIModule` | "Emotional AI" module (id 0x3EC), six emotion levels |
+| C_vt61D4E8 | `InformationAIModule` | AI module id 0x3ED (ctor 0x4107F0), base of TribeInformationAIModule ("InfAI") |
+| C_vt61D6C8 | `StrategyAIModule` | AI module id 0x3F0 (ctor 0x411980), base of TribeStrategyAIModule |
+| C_vt61D704 | `TacticalAIModule` | AI module id 0x3F1 (ctor 0x4119E0), base of TribeTacticalAIModule ("TacAI") |
+| C_vt61D7C0 | `TradeAIModule` | "Trade AI" module (id 0x3F2) |
+| C_vt6225E0 | `TDialogPanel` | dialog base (ctor 0x4B0F30 over panel_ez, frame 0x4B0FA0); every "... Dialog" panel and the Vote / MP dialogs derive from it |
+| C_vt61EAD8 | `TRIBE_Dialog_About` | "About Dialog" |
+| C_vt61EEA0 | `TRIBE_Dialog_Config` | "Config Dialog" (ctor 0x447E00) |
+| C_vt61F084 | `TRIBE_Dialog_Diplomacy` | "Diplomacy Dialog" (ctor 0x449290) |
+| C_vt61F268 | `TRIBE_Dialog_Help` | "Help Dialog" (ctor 0x44B400, empires.hlp) |
+| C_vt61F5B8 | `TRIBE_Dialog_Menu` | in-game "Menu Dialog" (ctor 0x44BD30) |
+| C_vt61F900 | `TRIBE_Dialog_Player_Name` | "PlayerName Dialog" (ctor 0x44CBD0) |
+| C_vt61FB64 | `TRIBE_Dialog_Scenario_Menu` | "Scenario Menu Dialog" (ctor 0x44D1B0) |
+| C_vt61FD48 | `TRIBE_Dialog_Send_Message` | "Send Message Dialog" (ctor 0x44D7E0) |
+| C_vt61FEAC | `TRIBE_Dialog_Send_Quick_Message` | "Send Quick Message Dialog" (ctor 0x44EE00) |
+| C_vt62AC80 | `TRIBE_Dialog_Objective` | "Objective Dialog" (ctor 0x58EA60) |
+| C_vt623E5C | `RGE_Scenario` | scenario object: sixteen player slots with names, version float +0x18EC, per-player "%s%s.ai" / "%s%s.per" / "%s%s.cty" files and the "%s.bmp" instructions bitmap; ctors 0x4CD4D0 / load 0x4CD5C0 |
+| C_vt62C47C | `TRIBE_Scenario` | derives the scenario (ctor 0x5C0AA0 over 0x4CD4D0): per-player limits, 16x16 diplomacy cells; 36 call sites from TRIBE_Screen_Sed |
+| C_vt623E50 | `RGE_Scenario_Header` | versioned record (+0x08 version 2, +0x10 string) built from the scenario (ctor 0x4CD260) or the file (0x4CD320); read by RGE_Base_Game before a scenario loads |
+| C_vt62C470 | `TRIBE_Scenario_Header` | derives RGE_Scenario_Header (copy ctor 0x5C0950, load 0x5C09E0) with +0x14 / +0x18 |
+| C_vt62B450 | `TRIBE_Master_Player` | ctors run the RGE_Master_Player bodies 0x497DA0 / 0x497E90, then vtable 0x62B450; factory overrides 0x59B8A0 / 0x59BA00 make the tribe types 0x46 / 0x50 / 0x0F |
+| C_vt62094C | `RGE_Tech` | tech (effect) table: ctor 0x462500 reads the tech count, each tech's name and effect list; text ctor 0x462670; effect applier 0x4629C0 |
+| C_vt62AF98 | `TRIBE_Tech` | derives RGE_Tech (0x595A90 runs 0x462500, then vtable 0x62AF98); applies tech-tree effect types 0x66 / 0x67 to a player |
+| C_vt61DDB0 | `RGE_Active_Sprite_List` | per-object sprite list (ctor 0x41A420, owner from 0x527500); load 0x41A480 reads sprite records by kind byte through slot +0x30 |
+| C_vt61DE70 | `RGE_Active_Sprite` | one drawn graphic (ctor 0x41AC60: graphic + random start frame; save 0x41ADD0 writes kind and graphic id) |
+| C_vt61DEB8 | `RGE_Active_Animated_Sprite` | derives the active sprite (ctor 0x41B020 over 0x41AC60, load 0x41B190 over 0x41AD20) and adds the animation state |
+| C_vt6222D4 | `RGE_Path_Finder` | A* tile search on the 255-wide tile grid (0x4A83B0), ~0xCE63C-byte state; 6 call sites from RGE_Action_Object |
+| C_vt61ECBC | `TRIBE_Dialog_Address_List` | "Address List Dialog" (ctor 0x4477D0 over the dialog base 0x4B0F30; registry "name - addr" lines) |
+| C_vt622F54 | `TScreenPanel` | screen base over panel_ez (ctor 0x4B9B30 runs 0x4A2370, 87 slots): the achievements, campaign editor and main error screens build on it |
+
+### Tooling: label -> source name
+
+data/class_map.json / data/function_map.json keep their binary labels (`C_vt622368`). `Scripts/types/classnames.py`
+loads them with the labels translated through data/types/class_renames.json (`CN.class_map(root)`,
+`CN.function_map(root)`, `CN.R(label)`); collect.py (classes keyed by source names, view-name prefixes matched in both
+spellings: `C_vt622368_4A9FD0` still maps to RGE_Player), infer.py, vslots.py (hierarchy tables), measure.py,
+gen_headers.py, fieldaccess.py and rename.py's fold chain use it; lookup.py accepts a source name. Without it collect.py
+lost the authoritative header of every renamed class (unmapped views 2345 -> 2465, measure.py's unit numbers 0).
+Regenerated with the new names: docs/type_layouts.md, docs/inferred_layouts.md, docs/inferred_vs_source.md,
+docs/unit_vtable.md, docs/player_vtable.md, data/types/unit_vslots.json, data/types/player_vslots.json (pure renames).
+
+### Numbers (before = main c1874774, same scripts)
+
+| | before | after |
+|---|---|---|
+| match.py | [6797/6797], 246 WIP | [6797/6797], 246 WIP |
+| address-named header classes (C_vt / C_cluster / C_global) | 333 | 172 |
+| structure_report: header-class / view / free MATCH bodies | 5722 / 344 / 731 | 5722 / 344 / 731 |
+| structure_report: names defined in >1 file, native weak stubs | 13, 2751 | 13, 2751 |
+| measure.py: views / unmapped / byte-offset casts / pointer casts | 4752 / 2345 / 1098 / 12887 | 4752 / 2345 / 1098 / 12887 |
+| measure.py: unit views left, actions on the action base | 137, 33/33 | 137, 33/33 |
+| measure.py: header disagreements info / low / medium | 1369 / 617 / 157 | 1351 / 624 / 161 |
+
+The structure numbers do not move: this pass changes names, not layouts. measure.py's header-disagreement counts move a
+little because infer.py's view-to-class resolution by name now sees the source names.
+
+### Left address-named (172 header classes), by module
+
+- app (19): the RGE action types 3 / 4 / 5 / 0xA / 0xC / 0xD / 0x15 (C_vt61C71C, C_vt61C800, C_vt61C8E4, C_vt61C62C,
+  C_vt61D1D8, C_vt61C9D4, C_vt61CB58): only the type code is known, and the Genie numbering tables (enter / explore /
+  gather / bird / transport / guard / make) were not checked against the bodies; the build-plan item classes
+  (C_vt61D320 / 61D324 / 61D380) and the AI helpers C_vt61D384 (ConAI-related, but the ConAI module base is the view
+  T_40B6B0), 61D4E0 / 61D4E4 / 61D524 / 61D5A8 / 61D604 / 61D6C4, C_vt62A628, C_global_662C70 (unit-AI target scorer),
+  C_cluster_405790 / 41A150: no name-bearing context.
+- sim (54): the TRIBE action codes without a verified name (0x6B, 0x6C, 0x79, 0x7A, 0x7B, 0x7C, 0x7D, 0x83, 0x84, 0x85,
+  0x86, 0x87, 0x88, 0x95: C_vt6280B4 .. C_vt629374); C_cluster_591BC0 (backed off, above), C_cluster_411D20 /
+  C_cluster_522EB0 (ctor found by the class-name suffix); the tech-tree / research helpers (C_cluster_58F260, 5942E0,
+  594060, 593D30, 595540 / 595560), the AI players' data (C_cluster_55FA40, 55FF90, 560BE0, C_global_751A28,
+  C_vt629B70 strategic-number table), C_vt627D48 / 627D4C ("tribe static" vtable level, no name string), C_vt62B024 /
+  62B214 / 62B224 / 62B4E8 / 62C7CC, the sound helpers C_cluster_520170 / 520720 (wave object) / 5207B0, and the
+  small math / list clusters.
+- ui (40): views of named classes (C_cluster_472AA0 / 472E50 of THotkeyTable, C_cluster_4AF360 / 4AF870 of
+  TButtonPanel, C_cluster_4B7720 of TMessagePanel, 4B8B20 of TScrollBarPanel, 4BAE20 / 4BD5A0 of TTextPanel /
+  TListPanel: pass 2 folds them); C_vt62694C (the "scr_stms" screen: no class string), C_vt623C5C (editor panel that
+  opens the object / terrain list dialogs), the scroll panels C_vt6230B0 / 6231A4, the formation / path / quadtree
+  clusters (C_cluster_483790, 4872D0, 489C60, 4A6990), C_cluster_4BEC90 (ctor suffix), generic containers
+  (C_vt621EC8 list, C_vt621ECC pointer array, C_vt620BF8 row buffer) and helpers.
+- gfx (10): C_vt61F3CC / C_vt61F71C (dialogs whose panel name is a ctor argument), the formation classes
+  (C_cluster_465B10 layout, 469570 path, 469D80), C_cluster_4412B0 / 441B40 / 443970 / 45DAB0 / 462B50.
+- game (8): the comm helpers C_cluster_42A9F0 / 4328E0 / 436E30 (player tracked-object list) / 437410 / 438ED0 / 439840,
+  C_vt61E8C0, C_vt61E9CC.
+- engine-late (2): C_cluster_42E3E0 / 42E650.
+- types (39): generated headers of small clusters (Source/types/...): no context beyond their callers.
+
+### Left, and what needs a decision
+
+- Ctor-aware symbol lookup in match.py (and the `_ADDR`-keyed tools: rename.py's gate, check_calls), so classes whose
+  matched ctor/dtor is found through the class-name address can take their engine names (C_cluster_591BC0 first).
+- The RGE action types 3 / 4 / 5 / 0xA / 0xC / 0xD / 0x15 and the 14 unnamed TRIBE action codes: name them from the
+  DAT task records (which unit classes carry which action type) or the bodies, not from numbering tables alone.
+- Comments: renamed classes are still called by their old names in comments and in the header lead lines
+  (`// C_vt61D890 — ...`); the trace line keeps them traceable. A comment pass could rewrite them.
+- Files: every renamed class still lives in its address-named file (Source/ui/C_vt622368.hpp declares RGE_Player)
+  until the file-layout pass.

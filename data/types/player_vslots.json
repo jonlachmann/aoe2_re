@@ -1,41 +1,41 @@
 {
  "levels": {
-  "C_vt622368": 83,
-  "C_vt62B5A0": 101
+  "RGE_Player": 83,
+  "TRIBE_Player": 101
  },
  "views_with_slots": 14,
  "slots": [
   {
    "slot": 0,
    "off": "0x000",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AA5E0",
-    "C_vt62B5A0": "0x59C5E0"
+    "RGE_Player": "0x4AA5E0",
+    "TRIBE_Player": "0x59C5E0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AA5E0",
      "stub": false,
-     "sym": "C_vt622368::D_4AA5E0",
+     "sym": "RGE_Player::D_4AA5E0",
      "name": "D_4AA5E0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59C5E0",
      "stub": false,
-     "sym": "C_vt62B5A0::D_59C5E0",
+     "sym": "TRIBE_Player::D_59C5E0",
      "name": "D_59C5E0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "D_4AA5E0",
-    "sig": "C_vt622368 * (int)"
+    "sig": "RGE_Player * (int)"
    },
    "views": [
     {
@@ -95,32 +95,32 @@
   {
    "slot": 1,
    "off": "0x004",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AACE0",
-    "C_vt62B5A0": "0x59E1F0"
+    "RGE_Player": "0x4AACE0",
+    "TRIBE_Player": "0x59E1F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AACE0",
      "stub": false,
-     "sym": "C_vt622368::SetState_4AACE0",
+     "sym": "RGE_Player::SetState_4AACE0",
      "name": "SetState_4AACE0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59E1F0",
      "stub": false,
-     "sym": "C_vt62B5A0::SetState_59E1F0",
+     "sym": "TRIBE_Player::SetState_59E1F0",
      "name": "SetState_59E1F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "SetState_4AACE0",
     "sig": "void (char)"
    },
@@ -189,24 +189,24 @@
   {
    "slot": 2,
    "off": "0x008",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAE60",
-    "C_vt62B5A0": "0x4AAE60"
+    "RGE_Player": "0x4AAE60",
+    "TRIBE_Player": "0x4AAE60"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAE60",
      "stub": false,
-     "sym": "C_vt622368::M_4AAE60",
+     "sym": "RGE_Player::M_4AAE60",
      "name": "M_4AAE60",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AAE60",
     "sig": "void (int)"
    },
@@ -268,24 +268,24 @@
   {
    "slot": 3,
    "off": "0x00C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4237A0",
-    "C_vt62B5A0": "0x4237A0"
+    "RGE_Player": "0x4237A0",
+    "TRIBE_Player": "0x4237A0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4237A0",
      "stub": true,
-     "sym": "C_TRIBE_Screen_Options::Nop_4237A0",
+     "sym": "TRIBE_Screen_Options::Nop_4237A0",
      "name": "Nop_4237A0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_00C",
     "sig": "void ()"
    },
@@ -347,23 +347,23 @@
   {
    "slot": 4,
    "off": "0x010",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4237A0",
-    "C_vt62B5A0": "0x5A02F0"
+    "RGE_Player": "0x4237A0",
+    "TRIBE_Player": "0x5A02F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4237A0",
      "stub": true,
-     "sym": "C_TRIBE_Screen_Options::Nop_4237A0",
+     "sym": "TRIBE_Screen_Options::Nop_4237A0",
      "name": "Nop_4237A0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A02F0",
      "stub": false,
      "sym": "Cv_5A02F0::MakeAi_5A02F0",
@@ -372,7 +372,7 @@
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_010",
     "sig": "void ()"
    },
@@ -434,32 +434,32 @@
   {
    "slot": 5,
    "off": "0x014",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x5EA410",
-    "C_vt62B5A0": "0x5A0640"
+    "RGE_Player": "0x5EA410",
+    "TRIBE_Player": "0x5A0640"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x5EA410",
      "stub": false,
-     "sym": "C_vt62D238::M_5EA410",
+     "sym": "RGE_Game_World::M_5EA410",
      "name": "M_5EA410",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0640",
      "stub": false,
-     "sym": "C_vt62B5A0::Status_5A0640",
+     "sym": "TRIBE_Player::Status_5A0640",
      "name": "Status_5A0640",
-     "state": "WIP"
+     "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_014",
     "sig": "char * (int)"
    },
@@ -521,24 +521,24 @@
   {
    "slot": 6,
    "off": "0x018",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAEA0",
-    "C_vt62B5A0": "0x4AAEA0"
+    "RGE_Player": "0x4AAEA0",
+    "TRIBE_Player": "0x4AAEA0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAEA0",
      "stub": false,
-     "sym": "C_vt622368::IsEnemy_4AAEA0",
+     "sym": "RGE_Player::IsEnemy_4AAEA0",
      "name": "IsEnemy_4AAEA0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "IsEnemy_4AAEA0",
     "sig": "int (int)"
    },
@@ -600,24 +600,24 @@
   {
    "slot": 7,
    "off": "0x01C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAEE0",
-    "C_vt62B5A0": "0x4AAEE0"
+    "RGE_Player": "0x4AAEE0",
+    "TRIBE_Player": "0x4AAEE0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAEE0",
      "stub": false,
-     "sym": "C_vt622368::IsSelf_4AAEE0",
+     "sym": "RGE_Player::IsSelf_4AAEE0",
      "name": "IsSelf_4AAEE0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "IsSelf_4AAEE0",
     "sig": "int (int)"
    },
@@ -679,24 +679,24 @@
   {
    "slot": 8,
    "off": "0x020",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAF30",
-    "C_vt62B5A0": "0x4AAF30"
+    "RGE_Player": "0x4AAF30",
+    "TRIBE_Player": "0x4AAF30"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAF30",
      "stub": false,
-     "sym": "C_vt622368::IsAlly_4AAF30",
+     "sym": "RGE_Player::IsAlly_4AAF30",
      "name": "IsAlly_4AAF30",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "IsAlly_4AAF30",
     "sig": "int (int)"
    },
@@ -765,24 +765,24 @@
   {
    "slot": 9,
    "off": "0x024",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAF70",
-    "C_vt62B5A0": "0x4AAF70"
+    "RGE_Player": "0x4AAF70",
+    "TRIBE_Player": "0x4AAF70"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAF70",
      "stub": false,
-     "sym": "C_vt622368::AllAllied_4AAF70",
+     "sym": "RGE_Player::AllAllied_4AAF70",
      "name": "AllAllied_4AAF70",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "AllAllied_4AAF70",
     "sig": "int ()"
    },
@@ -851,32 +851,32 @@
   {
    "slot": 10,
    "off": "0x028",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x408050",
-    "C_vt62B5A0": "0x5A1370"
+    "RGE_Player": "0x408050",
+    "TRIBE_Player": "0x5A1370"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x408050",
      "stub": false,
-     "sym": "C_pnl_inp::M_408050",
+     "sym": "TInputPanel::M_408050",
      "name": "M_408050",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1370",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1370",
+     "sym": "TRIBE_Player::M_5A1370",
      "name": "M_5A1370",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_028",
     "sig": "void (int, int)"
    },
@@ -945,32 +945,32 @@
   {
    "slot": 11,
    "off": "0x02C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAFC0",
-    "C_vt62B5A0": "0x5A13A0"
+    "RGE_Player": "0x4AAFC0",
+    "TRIBE_Player": "0x5A13A0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAFC0",
      "stub": false,
-     "sym": "C_vt622368::M_4AAFC0",
+     "sym": "RGE_Player::M_4AAFC0",
      "name": "M_4AAFC0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A13A0",
      "stub": false,
-     "sym": "C_vt62B5A0::InitAI_5A13A0",
+     "sym": "TRIBE_Player::InitAI_5A13A0",
      "name": "InitAI_5A13A0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AAFC0",
     "sig": "void (char *, char *, char *, int, int)"
    },
@@ -1046,24 +1046,24 @@
   {
    "slot": 12,
    "off": "0x030",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AAFD0",
-    "C_vt62B5A0": "0x4AAFD0"
+    "RGE_Player": "0x4AAFD0",
+    "TRIBE_Player": "0x4AAFD0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AAFD0",
      "stub": false,
-     "sym": "C_vt622368::Forward_4AAFD0",
+     "sym": "RGE_Player::Forward_4AAFD0",
      "name": "Forward_4AAFD0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Forward_4AAFD0",
     "sig": "int (int, int, int, int, int, int, int, int, int, int, int, int)"
    },
@@ -1132,24 +1132,24 @@
   {
    "slot": 13,
    "off": "0x034",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB020",
-    "C_vt62B5A0": "0x4AB020"
+    "RGE_Player": "0x4AB020",
+    "TRIBE_Player": "0x4AB020"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB020",
      "stub": false,
-     "sym": "C_vt622368::Forward_4AB020",
+     "sym": "RGE_Player::Forward_4AB020",
      "name": "Forward_4AB020",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Forward_4AB020",
     "sig": "void (int, int, int, int, int, float, float, float, float, int, int, int)"
    },
@@ -1218,24 +1218,24 @@
   {
    "slot": 14,
    "off": "0x038",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C50",
-    "C_vt62B5A0": "0x407C50"
+    "RGE_Player": "0x407C50",
+    "TRIBE_Player": "0x407C50"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C50",
      "stub": true,
-     "sym": "C_vt61CE24::M_407C50",
+     "sym": "RGE_Action_Object::M_407C50",
      "name": "M_407C50",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_038",
     "sig": "void (int)"
    },
@@ -1304,32 +1304,32 @@
   {
    "slot": 15,
    "off": "0x03C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C60",
-    "C_vt62B5A0": "0x5A0EB0"
+    "RGE_Player": "0x407C60",
+    "TRIBE_Player": "0x5A0EB0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C60",
      "stub": true,
-     "sym": "C_vt61CE24::M_407C60",
+     "sym": "RGE_Action_Object::M_407C60",
      "name": "M_407C60",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0EB0",
      "stub": false,
-     "sym": "C_vt62B5A0::GetSN_5A0EB0",
+     "sym": "TRIBE_Player::GetSN_5A0EB0",
      "name": "GetSN_5A0EB0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_03C",
     "sig": "int (int)"
    },
@@ -1398,24 +1398,24 @@
   {
    "slot": 16,
    "off": "0x040",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB0B0",
-    "C_vt62B5A0": "0x4AB0B0"
+    "RGE_Player": "0x4AB0B0",
+    "TRIBE_Player": "0x4AB0B0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB0B0",
      "stub": false,
-     "sym": "C_vt622368::CmdOrder_4AB0B0",
+     "sym": "RGE_Player::CmdOrder_4AB0B0",
      "name": "CmdOrder_4AB0B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdOrder_4AB0B0",
     "sig": "void (int, int, int, int)"
    },
@@ -1484,24 +1484,24 @@
   {
    "slot": 17,
    "off": "0x044",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB0E0",
-    "C_vt62B5A0": "0x4AB0E0"
+    "RGE_Player": "0x4AB0E0",
+    "TRIBE_Player": "0x4AB0E0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB0E0",
      "stub": false,
-     "sym": "C_vt622368::Cmd0C_4AB0E0",
+     "sym": "RGE_Player::Cmd0C_4AB0E0",
      "name": "Cmd0C_4AB0E0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd0C_4AB0E0",
     "sig": "void (int, int, int)"
    },
@@ -1570,24 +1570,24 @@
   {
    "slot": 18,
    "off": "0x048",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB110",
-    "C_vt62B5A0": "0x4AB110"
+    "RGE_Player": "0x4AB110",
+    "TRIBE_Player": "0x4AB110"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB110",
      "stub": false,
-     "sym": "C_vt622368::M_4AB110",
+     "sym": "RGE_Player::M_4AB110",
      "name": "M_4AB110",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AB110",
     "sig": "void (int, unsigned char *, int)"
    },
@@ -1656,32 +1656,32 @@
   {
    "slot": 19,
    "off": "0x04C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C40",
-    "C_vt62B5A0": "0x5A0F30"
+    "RGE_Player": "0x407C40",
+    "TRIBE_Player": "0x5A0F30"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C40",
      "stub": false,
-     "sym": "C_TribePopUpHelp::Nop_407C40",
+     "sym": "TribePopUpHelp::Nop_407C40",
      "name": "Nop_407C40",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0F30",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A0F30",
+     "sym": "TRIBE_Player::M_5A0F30",
      "name": "M_5A0F30",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_04C",
     "sig": "int (int, int, int, int, int)"
    },
@@ -1750,32 +1750,32 @@
   {
    "slot": 20,
    "off": "0x050",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x5E2CC0",
-    "C_vt62B5A0": "0x5A5C20"
+    "RGE_Player": "0x5E2CC0",
+    "TRIBE_Player": "0x5A5C20"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x5E2CC0",
      "stub": true,
-     "sym": "C_vt61DF78::M_5E2CC0",
+     "sym": "RGE_Base_Game::M_5E2CC0",
      "name": "M_5E2CC0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A5C20",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A5C20",
+     "sym": "TRIBE_Player::M_5A5C20",
      "name": "M_5A5C20",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_050",
     "sig": "void (int, int)"
    },
@@ -1844,32 +1844,32 @@
   {
    "slot": 21,
    "off": "0x054",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C60",
-    "C_vt62B5A0": "0x5A0270"
+    "RGE_Player": "0x407C60",
+    "TRIBE_Player": "0x5A0270"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C60",
      "stub": true,
-     "sym": "C_vt61CE24::M_407C60",
+     "sym": "RGE_Action_Object::M_407C60",
      "name": "M_407C60",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0270",
      "stub": false,
-     "sym": "C_vt62B5A0::TotalCost_5A0270",
+     "sym": "TRIBE_Player::TotalCost_5A0270",
      "name": "TotalCost_5A0270",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_054",
     "sig": "int (short)"
    },
@@ -1938,32 +1938,32 @@
   {
    "slot": 22,
    "off": "0x058",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AA5D0",
-    "C_vt62B5A0": "0x5A2310"
+    "RGE_Player": "0x4AA5D0",
+    "TRIBE_Player": "0x5A2310"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AA5D0",
      "stub": false,
-     "sym": "C_vt622368::M_4AA5D0",
+     "sym": "RGE_Player::M_4AA5D0",
      "name": "M_4AA5D0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2310",
      "stub": false,
-     "sym": "C_vt62B5A0::AddSN_5A2310",
+     "sym": "TRIBE_Player::AddSN_5A2310",
      "name": "AddSN_5A2310",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AA5D0",
     "sig": "void (int, int, int)"
    },
@@ -2032,32 +2032,32 @@
   {
    "slot": 23,
    "off": "0x05C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB250",
-    "C_vt62B5A0": "0x59CD30"
+    "RGE_Player": "0x4AB250",
+    "TRIBE_Player": "0x59CD30"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB250",
      "stub": false,
-     "sym": "C_vt622368::M_4AB250",
+     "sym": "RGE_Player::M_4AB250",
      "name": "M_4AB250",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59CD30",
      "stub": false,
-     "sym": "C_vt62B5A0::Create_59CD30",
+     "sym": "TRIBE_Player::Create_59CD30",
      "name": "Create_59CD30",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AB250",
     "sig": "S622368ObjVT2 * (float, float, float, short, unsigned char, int)"
    },
@@ -2126,32 +2126,32 @@
   {
    "slot": 24,
    "off": "0x060",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x408650",
-    "C_vt62B5A0": "0x59D800"
+    "RGE_Player": "0x408650",
+    "TRIBE_Player": "0x59D800"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x408650",
      "stub": false,
-     "sym": "C_vt61CE24::M_408650",
+     "sym": "RGE_Action_Object::M_408650",
      "name": "M_408650",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59D800",
      "stub": false,
-     "sym": "C_vt62B5A0::Save_59D800",
+     "sym": "TRIBE_Player::Save_59D800",
      "name": "Save_59D800",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_060",
     "sig": "void (int)"
    },
@@ -2213,32 +2213,32 @@
   {
    "slot": 25,
    "off": "0x064",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB2C0",
-    "C_vt62B5A0": "0x59D890"
+    "RGE_Player": "0x4AB2C0",
+    "TRIBE_Player": "0x59D890"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB2C0",
      "stub": false,
-     "sym": "C_vt622368::Load_4AB2C0",
+     "sym": "RGE_Player::Load_4AB2C0",
      "name": "Load_4AB2C0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59D890",
      "stub": false,
-     "sym": "C_vt62B5A0::Load_59D890",
+     "sym": "TRIBE_Player::Load_59D890",
      "name": "Load_59D890",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Load_4AB2C0",
     "sig": "void (int, int *, float)"
    },
@@ -2300,24 +2300,24 @@
   {
    "slot": 26,
    "off": "0x068",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB560",
-    "C_vt62B5A0": "0x4AB560"
+    "RGE_Player": "0x4AB560",
+    "TRIBE_Player": "0x4AB560"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB560",
      "stub": false,
-     "sym": "C_vt622368::LoadState_4AB560",
+     "sym": "RGE_Player::LoadState_4AB560",
      "name": "LoadState_4AB560",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "LoadState_4AB560",
     "sig": "void (int)"
    },
@@ -2379,32 +2379,32 @@
   {
    "slot": 27,
    "off": "0x06C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB660",
-    "C_vt62B5A0": "0x59DAC0"
+    "RGE_Player": "0x4AB660",
+    "TRIBE_Player": "0x59DAC0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB660",
      "stub": false,
-     "sym": "C_vt622368::LoadGated_4AB660",
+     "sym": "RGE_Player::LoadGated_4AB660",
      "name": "LoadGated_4AB660",
      "state": "WIP"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59DAC0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_59DAC0",
+     "sym": "TRIBE_Player::M_59DAC0",
      "name": "M_59DAC0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "LoadGated_4AB660",
     "sig": "void (int, short *, float)"
    },
@@ -2466,32 +2466,32 @@
   {
    "slot": 28,
    "off": "0x070",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AB9A0",
-    "C_vt62B5A0": "0x59DB40"
+    "RGE_Player": "0x4AB9A0",
+    "TRIBE_Player": "0x59DB40"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AB9A0",
      "stub": false,
-     "sym": "C_vt622368::LoadObjs_4AB9A0",
+     "sym": "RGE_Player::LoadObjs_4AB9A0",
      "name": "LoadObjs_4AB9A0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59DB40",
      "stub": false,
-     "sym": "C_vt62B5A0::LoadObjs_59DB40",
+     "sym": "TRIBE_Player::LoadObjs_59DB40",
      "name": "LoadObjs_59DB40",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "LoadObjs_4AB9A0",
     "sig": "void (int)"
    },
@@ -2553,32 +2553,32 @@
   {
    "slot": 29,
    "off": "0x074",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC250",
-    "C_vt62B5A0": "0x5A2410"
+    "RGE_Player": "0x4AC250",
+    "TRIBE_Player": "0x5A2410"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC250",
      "stub": false,
-     "sym": "C_vt622368::SetAttr_4AC250",
+     "sym": "RGE_Player::SetAttr_4AC250",
      "name": "SetAttr_4AC250",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2410",
      "stub": false,
-     "sym": "C_vt62B5A0::SetAttr_5A2410",
+     "sym": "TRIBE_Player::SetAttr_5A2410",
      "name": "SetAttr_5A2410",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "SetAttr_4AC250",
     "sig": "void (short, float)"
    },
@@ -2647,32 +2647,32 @@
   {
    "slot": 30,
    "off": "0x078",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC310",
-    "C_vt62B5A0": "0x5A2480"
+    "RGE_Player": "0x4AC310",
+    "TRIBE_Player": "0x5A2480"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC310",
      "stub": false,
-     "sym": "C_vt622368::AddAttr_4AC310",
+     "sym": "RGE_Player::AddAttr_4AC310",
      "name": "AddAttr_4AC310",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2480",
      "stub": false,
-     "sym": "C_vt62B5A0::AddAttr_5A2480",
+     "sym": "TRIBE_Player::AddAttr_5A2480",
      "name": "AddAttr_5A2480",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "AddAttr_4AC310",
     "sig": "void (short, float, char)"
    },
@@ -2728,32 +2728,32 @@
   {
    "slot": 31,
    "off": "0x07C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC440",
-    "C_vt62B5A0": "0x59D370"
+    "RGE_Player": "0x4AC440",
+    "TRIBE_Player": "0x59D370"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC440",
      "stub": false,
-     "sym": "C_vt622368::M_4AC440",
+     "sym": "RGE_Player::M_4AC440",
      "name": "M_4AC440",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59D370",
      "stub": false,
-     "sym": "C_vt62B5A0::Update_59D370",
+     "sym": "TRIBE_Player::Update_59D370",
      "name": "Update_59D370",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AC440",
     "sig": "void ()"
    },
@@ -2808,23 +2808,23 @@
   {
    "slot": 32,
    "off": "0x080",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC4B0",
-    "C_vt62B5A0": "0x59D7F0"
+    "RGE_Player": "0x4AC4B0",
+    "TRIBE_Player": "0x59D7F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC4B0",
      "stub": false,
-     "sym": "C_vt622368::M_4AC4B0",
+     "sym": "RGE_Player::M_4AC4B0",
      "name": "M_4AC4B0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59D7F0",
      "stub": false,
      "sym": "sub_59D7F0",
@@ -2833,7 +2833,7 @@
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AC4B0",
     "sig": "void ()"
    },
@@ -2888,32 +2888,32 @@
   {
    "slot": 33,
    "off": "0x084",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC4E0",
-    "C_vt62B5A0": "0x59CE70"
+    "RGE_Player": "0x4AC4E0",
+    "TRIBE_Player": "0x59CE70"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC4E0",
      "stub": false,
-     "sym": "C_vt622368::Save_4AC4E0",
+     "sym": "RGE_Player::Save_4AC4E0",
      "name": "Save_4AC4E0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59CE70",
      "stub": false,
-     "sym": "C_vt62B5A0::Save_59CE70",
+     "sym": "TRIBE_Player::Save_59CE70",
      "name": "Save_59CE70",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Save_4AC4E0",
     "sig": "void (int)"
    },
@@ -2968,24 +2968,24 @@
   {
    "slot": 34,
    "off": "0x088",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC890",
-    "C_vt62B5A0": "0x4AC890"
+    "RGE_Player": "0x4AC890",
+    "TRIBE_Player": "0x4AC890"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC890",
      "stub": false,
-     "sym": "C_vt622368::LoadObjTable_4AC890",
+     "sym": "RGE_Player::LoadObjTable_4AC890",
      "name": "LoadObjTable_4AC890",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "LoadObjTable_4AC890",
     "sig": "void (int)"
    },
@@ -3040,24 +3040,24 @@
   {
    "slot": 35,
    "off": "0x08C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AC9F0",
-    "C_vt62B5A0": "0x4AC9F0"
+    "RGE_Player": "0x4AC9F0",
+    "TRIBE_Player": "0x4AC9F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AC9F0",
      "stub": false,
-     "sym": "C_vt622368::Call_4AC9F0",
+     "sym": "RGE_Player::Call_4AC9F0",
      "name": "Call_4AC9F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Call_4AC9F0",
     "sig": "void (int)"
    },
@@ -3112,32 +3112,32 @@
   {
    "slot": 36,
    "off": "0x090",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4378C0",
-    "C_vt62B5A0": "0x59FD70"
+    "RGE_Player": "0x4378C0",
+    "TRIBE_Player": "0x59FD70"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4378C0",
      "stub": true,
-     "sym": "C_pnl_edit::M_4378C0",
+     "sym": "TEditPanel::M_4378C0",
      "name": "M_4378C0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59FD70",
      "stub": false,
-     "sym": "C_vt62B5A0::Start_59FD70",
+     "sym": "TRIBE_Player::Start_59FD70",
      "name": "Start_59FD70",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_090",
     "sig": "void ()"
    },
@@ -3192,32 +3192,32 @@
   {
    "slot": 37,
    "off": "0x094",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4ACE30",
-    "C_vt62B5A0": "0x5A3400"
+    "RGE_Player": "0x4ACE30",
+    "TRIBE_Player": "0x5A3400"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4ACE30",
      "stub": false,
-     "sym": "C_vt622368::Notify_4ACE30",
+     "sym": "RGE_Player::Notify_4ACE30",
      "name": "Notify_4ACE30",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A3400",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A3400",
+     "sym": "TRIBE_Player::M_5A3400",
      "name": "M_5A3400",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Notify_4ACE30",
     "sig": "void (short, short, int, short)"
    },
@@ -3272,32 +3272,32 @@
   {
    "slot": 38,
    "off": "0x098",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4ACFC0",
-    "C_vt62B5A0": "0x5A3480"
+    "RGE_Player": "0x4ACFC0",
+    "TRIBE_Player": "0x5A3480"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4ACFC0",
      "stub": false,
-     "sym": "C_vt622368::Notify_4ACFC0",
+     "sym": "RGE_Player::Notify_4ACFC0",
      "name": "Notify_4ACFC0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A3480",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A3480",
+     "sym": "TRIBE_Player::M_5A3480",
      "name": "M_5A3480",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Notify_4ACFC0",
     "sig": "void (short, short, int, short)"
    },
@@ -3352,32 +3352,32 @@
   {
    "slot": 39,
    "off": "0x09C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AD150",
-    "C_vt62B5A0": "0x5A3500"
+    "RGE_Player": "0x4AD150",
+    "TRIBE_Player": "0x5A3500"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AD150",
      "stub": false,
-     "sym": "C_vt622368::Notify_4AD150",
+     "sym": "RGE_Player::Notify_4AD150",
      "name": "Notify_4AD150",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A3500",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A3500",
+     "sym": "TRIBE_Player::M_5A3500",
      "name": "M_5A3500",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Notify_4AD150",
     "sig": "void (short, short, int, short)"
    },
@@ -3432,32 +3432,32 @@
   {
    "slot": 40,
    "off": "0x0A0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AD2E0",
-    "C_vt62B5A0": "0x5A3580"
+    "RGE_Player": "0x4AD2E0",
+    "TRIBE_Player": "0x5A3580"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AD2E0",
      "stub": false,
-     "sym": "C_vt622368::M_4AD2E0",
+     "sym": "RGE_Player::M_4AD2E0",
      "name": "M_4AD2E0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A3580",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A3580",
+     "sym": "TRIBE_Player::M_5A3580",
      "name": "M_5A3580",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AD2E0",
     "sig": "void (short, short)"
    },
@@ -3512,34 +3512,34 @@
   {
    "slot": 41,
    "off": "0x0A4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AD4F0",
-    "C_vt62B5A0": "0x59E600"
+    "RGE_Player": "0x4AD4F0",
+    "TRIBE_Player": "0x59E600"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AD4F0",
      "stub": false,
-     "sym": "C_vt622368::M_4AD4F0",
+     "sym": "RGE_Player::M_4AD4F0",
      "name": "M_4AD4F0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59E600",
      "stub": false,
-     "sym": "C_vt62B5A0::Make_59E600",
+     "sym": "TRIBE_Player::Make_59E600",
      "name": "Make_59E600",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AD4F0",
-    "sig": "C_vt627094 * (int, float, float, float, int)"
+    "sig": "RGE_Static_Object * (int, float, float, float, int)"
    },
    "views": [
     {
@@ -3592,24 +3592,24 @@
   {
    "slot": 42,
    "off": "0x0A8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4ADD70",
-    "C_vt62B5A0": "0x4ADD70"
+    "RGE_Player": "0x4ADD70",
+    "TRIBE_Player": "0x4ADD70"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4ADD70",
      "stub": false,
-     "sym": "C_vt622368::GetSelected_4ADD70",
+     "sym": "RGE_Player::GetSelected_4ADD70",
      "name": "GetSelected_4ADD70",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "GetSelected_4ADD70",
     "sig": "bool (int *, short *, short, short, short, short, char, char)"
    },
@@ -3657,32 +3657,32 @@
   {
    "slot": 43,
    "off": "0x0AC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4378C0",
-    "C_vt62B5A0": "0x5A2640"
+    "RGE_Player": "0x4378C0",
+    "TRIBE_Player": "0x5A2640"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4378C0",
      "stub": true,
-     "sym": "C_pnl_edit::M_4378C0",
+     "sym": "TEditPanel::M_4378C0",
      "name": "M_4378C0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2640",
      "stub": false,
-     "sym": "C_vt62B5A0::Flags_5A2640",
+     "sym": "TRIBE_Player::Flags_5A2640",
      "name": "Flags_5A2640",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_0AC",
     "sig": "void ()"
    },
@@ -3730,32 +3730,32 @@
   {
    "slot": 44,
    "off": "0x0B0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4ADF90",
-    "C_vt62B5A0": "0x5A2800"
+    "RGE_Player": "0x4ADF90",
+    "TRIBE_Player": "0x5A2800"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4ADF90",
      "stub": false,
-     "sym": "C_vt622368::M_4ADF90",
+     "sym": "RGE_Player::M_4ADF90",
      "name": "M_4ADF90",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2800",
      "stub": false,
-     "sym": "C_vt62B5A0::GetHelp_5A2800",
+     "sym": "TRIBE_Player::GetHelp_5A2800",
      "name": "GetHelp_5A2800",
      "state": "WIP"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_0B0",
     "sig": "int (int, int, int, int, int, int *, int *)"
    },
@@ -3796,24 +3796,24 @@
   {
    "slot": 45,
    "off": "0x0B4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4ADFB0",
-    "C_vt62B5A0": "0x4ADFB0"
+    "RGE_Player": "0x4ADFB0",
+    "TRIBE_Player": "0x4ADFB0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4ADFB0",
      "stub": false,
-     "sym": "C_vt622368::CmdMove_4ADFB0",
+     "sym": "RGE_Player::CmdMove_4ADFB0",
      "name": "CmdMove_4ADFB0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdMove_4ADFB0",
     "sig": "bool (int, int, int)"
    },
@@ -3854,24 +3854,24 @@
   {
    "slot": 46,
    "off": "0x0B8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE030",
-    "C_vt62B5A0": "0x4AE030"
+    "RGE_Player": "0x4AE030",
+    "TRIBE_Player": "0x4AE030"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE030",
      "stub": false,
-     "sym": "C_vt622368::CmdWork_4AE030",
+     "sym": "RGE_Player::CmdWork_4AE030",
      "name": "CmdWork_4AE030",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdWork_4AE030",
     "sig": "bool (int, int, int)"
    },
@@ -3912,32 +3912,32 @@
   {
    "slot": 47,
    "off": "0x0BC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE130",
-    "C_vt62B5A0": "0x59EC80"
+    "RGE_Player": "0x4AE130",
+    "TRIBE_Player": "0x59EC80"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE130",
      "stub": false,
-     "sym": "C_vt622368::CmdOrder_4AE130",
+     "sym": "RGE_Player::CmdOrder_4AE130",
      "name": "CmdOrder_4AE130",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59EC80",
      "stub": false,
-     "sym": "C_vt62B5A0::Build_59EC80",
+     "sym": "TRIBE_Player::Build_59EC80",
      "name": "Build_59EC80",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdOrder_4AE130",
     "sig": "bool (int, int, int)"
    },
@@ -3978,24 +3978,24 @@
   {
    "slot": 48,
    "off": "0x0C0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE1C0",
-    "C_vt62B5A0": "0x4AE1C0"
+    "RGE_Player": "0x4AE1C0",
+    "TRIBE_Player": "0x4AE1C0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE1C0",
      "stub": false,
-     "sym": "C_vt622368::CmdOrder_4AE1C0",
+     "sym": "RGE_Player::CmdOrder_4AE1C0",
      "name": "CmdOrder_4AE1C0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdOrder_4AE1C0",
     "sig": "bool (int, int, int, int)"
    },
@@ -4036,24 +4036,24 @@
   {
    "slot": 49,
    "off": "0x0C4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE200",
-    "C_vt62B5A0": "0x4AE200"
+    "RGE_Player": "0x4AE200",
+    "TRIBE_Player": "0x4AE200"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE200",
      "stub": false,
-     "sym": "C_vt622368::CmdStop_4AE200",
+     "sym": "RGE_Player::CmdStop_4AE200",
      "name": "CmdStop_4AE200",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdStop_4AE200",
     "sig": "bool ()"
    },
@@ -4094,24 +4094,24 @@
   {
    "slot": 50,
    "off": "0x0C8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE260",
-    "C_vt62B5A0": "0x4AE260"
+    "RGE_Player": "0x4AE260",
+    "TRIBE_Player": "0x4AE260"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE260",
      "stub": false,
-     "sym": "C_vt622368::CmdCreate_4AE260",
+     "sym": "RGE_Player::CmdCreate_4AE260",
      "name": "CmdCreate_4AE260",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdCreate_4AE260",
     "sig": "bool (int, int, int, int)"
    },
@@ -4152,24 +4152,24 @@
   {
    "slot": 51,
    "off": "0x0CC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE2B0",
-    "C_vt62B5A0": "0x4AE2B0"
+    "RGE_Player": "0x4AE2B0",
+    "TRIBE_Player": "0x4AE2B0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE2B0",
      "stub": false,
-     "sym": "C_vt622368::CmdAddAttr_4AE2B0",
+     "sym": "RGE_Player::CmdAddAttr_4AE2B0",
      "name": "CmdAddAttr_4AE2B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdAddAttr_4AE2B0",
     "sig": "bool (int, float)"
    },
@@ -4210,24 +4210,24 @@
   {
    "slot": 52,
    "off": "0x0D0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE2F0",
-    "C_vt62B5A0": "0x4AE2F0"
+    "RGE_Player": "0x4AE2F0",
+    "TRIBE_Player": "0x4AE2F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE2F0",
      "stub": false,
-     "sym": "C_vt622368::M_4AE2F0",
+     "sym": "RGE_Player::M_4AE2F0",
      "name": "M_4AE2F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AE2F0",
     "sig": "bool (int, int, float)"
    },
@@ -4268,24 +4268,24 @@
   {
    "slot": 53,
    "off": "0x0D4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x547EE0",
-    "C_vt62B5A0": "0x547EE0"
+    "RGE_Player": "0x547EE0",
+    "TRIBE_Player": "0x547EE0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x547EE0",
      "stub": false,
-     "sym": "C_vt61DA40::M_547EE0",
+     "sym": "RGE_Animated_Object::M_547EE0",
      "name": "M_547EE0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_0D4",
     "sig": "bool ()"
    },
@@ -4326,24 +4326,24 @@
   {
    "slot": 54,
    "off": "0x0D8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE350",
-    "C_vt62B5A0": "0x4AE350"
+    "RGE_Player": "0x4AE350",
+    "TRIBE_Player": "0x4AE350"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE350",
      "stub": false,
-     "sym": "C_vt622368::CmdResign_4AE350",
+     "sym": "RGE_Player::CmdResign_4AE350",
      "name": "CmdResign_4AE350",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdResign_4AE350",
     "sig": "bool (int, int)"
    },
@@ -4384,24 +4384,24 @@
   {
    "slot": 55,
    "off": "0x0DC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE390",
-    "C_vt62B5A0": "0x4AE390"
+    "RGE_Player": "0x4AE390",
+    "TRIBE_Player": "0x4AE390"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE390",
      "stub": false,
-     "sym": "C_vt622368::Cmd10_4AE390",
+     "sym": "RGE_Player::Cmd10_4AE390",
      "name": "Cmd10_4AE390",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd10_4AE390",
     "sig": "bool (float, float, int)"
    },
@@ -4442,24 +4442,24 @@
   {
    "slot": 56,
    "off": "0x0E0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE410",
-    "C_vt62B5A0": "0x4AE410"
+    "RGE_Player": "0x4AE410",
+    "TRIBE_Player": "0x4AE410"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE410",
      "stub": false,
-     "sym": "C_vt622368::CmdStance_4AE410",
+     "sym": "RGE_Player::CmdStance_4AE410",
      "name": "CmdStance_4AE410",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdStance_4AE410",
     "sig": "bool (int)"
    },
@@ -4500,24 +4500,24 @@
   {
    "slot": 57,
    "off": "0x0E4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE480",
-    "C_vt62B5A0": "0x4AE480"
+    "RGE_Player": "0x4AE480",
+    "TRIBE_Player": "0x4AE480"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE480",
      "stub": false,
-     "sym": "C_vt622368::CmdGuard_4AE480",
+     "sym": "RGE_Player::CmdGuard_4AE480",
      "name": "CmdGuard_4AE480",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdGuard_4AE480",
     "sig": "bool (int)"
    },
@@ -4558,24 +4558,24 @@
   {
    "slot": 58,
    "off": "0x0E8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE4F0",
-    "C_vt62B5A0": "0x4AE4F0"
+    "RGE_Player": "0x4AE4F0",
+    "TRIBE_Player": "0x4AE4F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE4F0",
      "stub": false,
-     "sym": "C_vt622368::CmdFollow_4AE4F0",
+     "sym": "RGE_Player::CmdFollow_4AE4F0",
      "name": "CmdFollow_4AE4F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdFollow_4AE4F0",
     "sig": "bool (int)"
    },
@@ -4616,24 +4616,24 @@
   {
    "slot": 59,
    "off": "0x0EC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE560",
-    "C_vt62B5A0": "0x4AE560"
+    "RGE_Player": "0x4AE560",
+    "TRIBE_Player": "0x4AE560"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE560",
      "stub": false,
-     "sym": "C_vt622368::CmdPatrol_4AE560",
+     "sym": "RGE_Player::CmdPatrol_4AE560",
      "name": "CmdPatrol_4AE560",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdPatrol_4AE560",
     "sig": "bool (int, int, int)"
    },
@@ -4674,24 +4674,24 @@
   {
    "slot": 60,
    "off": "0x0F0",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE5E0",
-    "C_vt62B5A0": "0x4AE5E0"
+    "RGE_Player": "0x4AE5E0",
+    "TRIBE_Player": "0x4AE5E0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE5E0",
      "stub": false,
-     "sym": "C_vt622368::Cmd16_4AE5E0",
+     "sym": "RGE_Player::Cmd16_4AE5E0",
      "name": "Cmd16_4AE5E0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd16_4AE5E0",
     "sig": "bool (int, int)"
    },
@@ -4732,24 +4732,24 @@
   {
    "slot": 61,
    "off": "0x0F4",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE650",
-    "C_vt62B5A0": "0x4AE650"
+    "RGE_Player": "0x4AE650",
+    "TRIBE_Player": "0x4AE650"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE650",
      "stub": false,
-     "sym": "C_vt622368::CmdFormation_4AE650",
+     "sym": "RGE_Player::CmdFormation_4AE650",
      "name": "CmdFormation_4AE650",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "CmdFormation_4AE650",
     "sig": "bool (int)"
    },
@@ -4790,24 +4790,24 @@
   {
    "slot": 62,
    "off": "0x0F8",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE6C0",
-    "C_vt62B5A0": "0x4AE6C0"
+    "RGE_Player": "0x4AE6C0",
+    "TRIBE_Player": "0x4AE6C0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE6C0",
      "stub": false,
-     "sym": "C_vt622368::Cmd18_4AE6C0",
+     "sym": "RGE_Player::Cmd18_4AE6C0",
      "name": "Cmd18_4AE6C0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd18_4AE6C0",
     "sig": "bool (int)"
    },
@@ -4848,24 +4848,24 @@
   {
    "slot": 63,
    "off": "0x0FC",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE730",
-    "C_vt62B5A0": "0x4AE730"
+    "RGE_Player": "0x4AE730",
+    "TRIBE_Player": "0x4AE730"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE730",
      "stub": false,
-     "sym": "C_vt622368::Cmd19_4AE730",
+     "sym": "RGE_Player::Cmd19_4AE730",
      "name": "Cmd19_4AE730",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd19_4AE730",
     "sig": "bool (int, int)"
    },
@@ -4906,24 +4906,24 @@
   {
    "slot": 64,
    "off": "0x100",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE790",
-    "C_vt62B5A0": "0x4AE790"
+    "RGE_Player": "0x4AE790",
+    "TRIBE_Player": "0x4AE790"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE790",
      "stub": false,
-     "sym": "C_vt622368::Cmd1A_4AE790",
+     "sym": "RGE_Player::Cmd1A_4AE790",
      "name": "Cmd1A_4AE790",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd1A_4AE790",
     "sig": "bool (int)"
    },
@@ -4964,24 +4964,24 @@
   {
    "slot": 65,
    "off": "0x104",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE760",
-    "C_vt62B5A0": "0x4AE760"
+    "RGE_Player": "0x4AE760",
+    "TRIBE_Player": "0x4AE760"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE760",
      "stub": false,
-     "sym": "C_vt622368::Cmd1E_4AE760",
+     "sym": "RGE_Player::Cmd1E_4AE760",
      "name": "Cmd1E_4AE760",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd1E_4AE760",
     "sig": "bool (int, int)"
    },
@@ -5022,24 +5022,24 @@
   {
    "slot": 66,
    "off": "0x108",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE7B0",
-    "C_vt62B5A0": "0x4AE7B0"
+    "RGE_Player": "0x4AE7B0",
+    "TRIBE_Player": "0x4AE7B0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE7B0",
      "stub": false,
-     "sym": "C_vt622368::Cmd1C_4AE7B0",
+     "sym": "RGE_Player::Cmd1C_4AE7B0",
      "name": "Cmd1C_4AE7B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd1C_4AE7B0",
     "sig": "bool (int, int, int, int, int, int)"
    },
@@ -5080,24 +5080,24 @@
   {
    "slot": 67,
    "off": "0x10C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE7F0",
-    "C_vt62B5A0": "0x4AE7F0"
+    "RGE_Player": "0x4AE7F0",
+    "TRIBE_Player": "0x4AE7F0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE7F0",
      "stub": false,
-     "sym": "C_vt622368::Cmd1D_4AE7F0",
+     "sym": "RGE_Player::Cmd1D_4AE7F0",
      "name": "Cmd1D_4AE7F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Cmd1D_4AE7F0",
     "sig": "bool (int)"
    },
@@ -5138,32 +5138,32 @@
   {
    "slot": 68,
    "off": "0x110",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE810",
-    "C_vt62B5A0": "0x5A0F60"
+    "RGE_Player": "0x4AE810",
+    "TRIBE_Player": "0x5A0F60"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE810",
      "stub": false,
-     "sym": "C_vt622368::Added_4AE810",
+     "sym": "RGE_Player::Added_4AE810",
      "name": "Added_4AE810",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0F60",
      "stub": false,
-     "sym": "C_vt62B5A0::AddObject_5A0F60",
+     "sym": "TRIBE_Player::AddObject_5A0F60",
      "name": "AddObject_5A0F60",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Added_4AE810",
     "sig": "int (void *, int, int)"
    },
@@ -5204,32 +5204,32 @@
   {
    "slot": 69,
    "off": "0x114",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE880",
-    "C_vt62B5A0": "0x5A1020"
+    "RGE_Player": "0x4AE880",
+    "TRIBE_Player": "0x5A1020"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE880",
      "stub": false,
-     "sym": "C_vt622368::Removed_4AE880",
+     "sym": "RGE_Player::Removed_4AE880",
      "name": "Removed_4AE880",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1020",
      "stub": false,
-     "sym": "C_vt62B5A0::Remove_5A1020",
+     "sym": "TRIBE_Player::Remove_5A1020",
      "name": "Remove_5A1020",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Removed_4AE880",
     "sig": "void (void *, int, int, int)"
    },
@@ -5270,23 +5270,23 @@
   {
    "slot": 70,
    "off": "0x118",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4378C0",
-    "C_vt62B5A0": "0x5A0EE0"
+    "RGE_Player": "0x4378C0",
+    "TRIBE_Player": "0x5A0EE0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4378C0",
      "stub": true,
-     "sym": "C_pnl_edit::M_4378C0",
+     "sym": "TEditPanel::M_4378C0",
      "name": "M_4378C0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A0EE0",
      "stub": false,
      "sym": "Log_5A0EE0",
@@ -5295,7 +5295,7 @@
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_118",
     "sig": "void ()"
    },
@@ -5336,32 +5336,32 @@
   {
    "slot": 71,
    "off": "0x11C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE900",
-    "C_vt62B5A0": "0x5A19C0"
+    "RGE_Player": "0x4AE900",
+    "TRIBE_Player": "0x5A19C0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE900",
      "stub": false,
-     "sym": "C_vt622368::M_4AE900",
+     "sym": "RGE_Player::M_4AE900",
      "name": "M_4AE900",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A19C0",
      "stub": false,
-     "sym": "C_vt62B5A0::Notify_5A19C0",
+     "sym": "TRIBE_Player::Notify_5A19C0",
      "name": "Notify_5A19C0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "M_4AE900",
     "sig": "void (int, int, int, int, int, int)"
    },
@@ -5402,32 +5402,32 @@
   {
    "slot": 72,
    "off": "0x120",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x5E2CC0",
-    "C_vt62B5A0": "0x5A1CF0"
+    "RGE_Player": "0x5E2CC0",
+    "TRIBE_Player": "0x5A1CF0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x5E2CC0",
      "stub": true,
-     "sym": "C_vt61DF78::M_5E2CC0",
+     "sym": "RGE_Base_Game::M_5E2CC0",
      "name": "M_5E2CC0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1CF0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1CF0",
+     "sym": "TRIBE_Player::M_5A1CF0",
      "name": "M_5A1CF0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_120",
     "sig": "void (int, int)"
    },
@@ -5468,32 +5468,32 @@
   {
    "slot": 73,
    "off": "0x124",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407B80",
-    "C_vt62B5A0": "0x5A1CD0"
+    "RGE_Player": "0x407B80",
+    "TRIBE_Player": "0x5A1CD0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407B80",
      "stub": true,
-     "sym": "C_vt61CE24::M_407B80",
+     "sym": "RGE_Action_Object::M_407B80",
      "name": "M_407B80",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1CD0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1CD0",
+     "sym": "TRIBE_Player::M_5A1CD0",
      "name": "M_5A1CD0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_124",
     "sig": "int (int)"
    },
@@ -5534,32 +5534,32 @@
   {
    "slot": 74,
    "off": "0x128",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x5E2CC0",
-    "C_vt62B5A0": "0x5A1FC0"
+    "RGE_Player": "0x5E2CC0",
+    "TRIBE_Player": "0x5A1FC0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x5E2CC0",
      "stub": true,
-     "sym": "C_vt61DF78::M_5E2CC0",
+     "sym": "RGE_Base_Game::M_5E2CC0",
      "name": "M_5E2CC0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1FC0",
      "stub": false,
-     "sym": "C_vt62B5A0::Dump_5A1FC0",
+     "sym": "TRIBE_Player::Dump_5A1FC0",
      "name": "Dump_5A1FC0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_128",
     "sig": "void (void *, int)"
    },
@@ -5600,32 +5600,32 @@
   {
    "slot": 75,
    "off": "0x12C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AE9A0",
-    "C_vt62B5A0": "0x5A2340"
+    "RGE_Player": "0x4AE9A0",
+    "TRIBE_Player": "0x5A2340"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AE9A0",
      "stub": false,
-     "sym": "C_vt622368::NewScore_4AE9A0",
+     "sym": "RGE_Player::NewScore_4AE9A0",
      "name": "NewScore_4AE9A0",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A2340",
      "stub": false,
-     "sym": "C_vt62B5A0::New84_5A2340",
+     "sym": "TRIBE_Player::New84_5A2340",
      "name": "New84_5A2340",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "NewScore_4AE9A0",
     "sig": "void (int, int, int)"
    },
@@ -5666,32 +5666,32 @@
   {
    "slot": 76,
    "off": "0x130",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x4AEA10",
-    "C_vt62B5A0": "0x5A23B0"
+    "RGE_Player": "0x4AEA10",
+    "TRIBE_Player": "0x5A23B0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x4AEA10",
      "stub": false,
-     "sym": "C_vt622368::NewScore_4AEA10",
+     "sym": "RGE_Player::NewScore_4AEA10",
      "name": "NewScore_4AEA10",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A23B0",
      "stub": false,
-     "sym": "C_vt62B5A0::New84_5A23B0",
+     "sym": "TRIBE_Player::New84_5A23B0",
      "name": "New84_5A23B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "NewScore_4AEA10",
     "sig": "void ()"
    },
@@ -5725,32 +5725,32 @@
   {
    "slot": 77,
    "off": "0x134",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C50",
-    "C_vt62B5A0": "0x5A5190"
+    "RGE_Player": "0x407C50",
+    "TRIBE_Player": "0x5A5190"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C50",
      "stub": true,
-     "sym": "C_vt61CE24::M_407C50",
+     "sym": "RGE_Action_Object::M_407C50",
      "name": "M_407C50",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A5190",
      "stub": false,
-     "sym": "C_vt62B5A0::Inc_5A5190",
+     "sym": "TRIBE_Player::Inc_5A5190",
      "name": "Inc_5A5190",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_134",
     "sig": "void (int)"
    },
@@ -5784,32 +5784,32 @@
   {
    "slot": 78,
    "off": "0x138",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407C50",
-    "C_vt62B5A0": "0x5A51E0"
+    "RGE_Player": "0x407C50",
+    "TRIBE_Player": "0x5A51E0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407C50",
      "stub": true,
-     "sym": "C_vt61CE24::M_407C50",
+     "sym": "RGE_Action_Object::M_407C50",
      "name": "M_407C50",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A51E0",
      "stub": false,
-     "sym": "C_vt62B5A0::Dec_5A51E0",
+     "sym": "TRIBE_Player::Dec_5A51E0",
      "name": "Dec_5A51E0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_138",
     "sig": "void (int)"
    },
@@ -5843,24 +5843,24 @@
   {
    "slot": 79,
    "off": "0x13C",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407B80",
-    "C_vt62B5A0": "0x407B80"
+    "RGE_Player": "0x407B80",
+    "TRIBE_Player": "0x407B80"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407B80",
      "stub": true,
-     "sym": "C_vt61CE24::M_407B80",
+     "sym": "RGE_Action_Object::M_407B80",
      "name": "M_407B80",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_13C",
     "sig": "int (int)"
    },
@@ -5894,24 +5894,24 @@
   {
    "slot": 80,
    "off": "0x140",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x5E2CC0",
-    "C_vt62B5A0": "0x5E2CC0"
+    "RGE_Player": "0x5E2CC0",
+    "TRIBE_Player": "0x5E2CC0"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x5E2CC0",
      "stub": true,
-     "sym": "C_vt61DF78::M_5E2CC0",
+     "sym": "RGE_Base_Game::M_5E2CC0",
      "name": "M_5E2CC0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_140",
     "sig": "void (int, int)"
    },
@@ -5945,32 +5945,32 @@
   {
    "slot": 81,
    "off": "0x144",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407B80",
-    "C_vt62B5A0": "0x5A5230"
+    "RGE_Player": "0x407B80",
+    "TRIBE_Player": "0x5A5230"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407B80",
      "stub": true,
-     "sym": "C_vt61CE24::M_407B80",
+     "sym": "RGE_Action_Object::M_407B80",
      "name": "M_407B80",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A5230",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A5230",
+     "sym": "TRIBE_Player::M_5A5230",
      "name": "M_5A5230",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_144",
     "sig": "int (int)"
    },
@@ -6004,32 +6004,32 @@
   {
    "slot": 82,
    "off": "0x148",
-   "intro": "C_vt622368",
-   "source_class": "C_vt622368",
+   "intro": "RGE_Player",
+   "source_class": "RGE_Player",
    "entries": {
-    "C_vt622368": "0x407B80",
-    "C_vt62B5A0": "0x5A5270"
+    "RGE_Player": "0x407B80",
+    "TRIBE_Player": "0x5A5270"
    },
    "impls": [
     {
-     "level": "C_vt622368",
+     "level": "RGE_Player",
      "addr": "0x407B80",
      "stub": true,
-     "sym": "C_vt61CE24::M_407B80",
+     "sym": "RGE_Action_Object::M_407B80",
      "name": "M_407B80",
      "state": "MATCH"
     },
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A5270",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A5270",
+     "sym": "TRIBE_Player::M_5A5270",
      "name": "M_5A5270",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt622368",
+    "class": "RGE_Player",
     "name": "Slot_148",
     "sig": "int (int)"
    },
@@ -6063,23 +6063,23 @@
   {
    "slot": 83,
    "off": "0x14C",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x59F250"
+    "TRIBE_Player": "0x59F250"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x59F250",
      "stub": false,
-     "sym": "C_vt62B5A0::Cmd_59F250",
+     "sym": "TRIBE_Player::Cmd_59F250",
      "name": "Cmd_59F250",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Cmd_59F250",
     "sig": "char (int, int, float, int) __attribute__((thiscall))"
    },
@@ -6113,23 +6113,23 @@
   {
    "slot": 84,
    "off": "0x150",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A10B0"
+    "TRIBE_Player": "0x5A10B0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A10B0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A10B0",
+     "sym": "TRIBE_Player::M_5A10B0",
      "name": "M_5A10B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A10B0",
     "sig": "void (int, int) __attribute__((thiscall))"
    },
@@ -6163,23 +6163,23 @@
   {
    "slot": 85,
    "off": "0x154",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A10E0"
+    "TRIBE_Player": "0x5A10E0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A10E0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A10E0",
+     "sym": "TRIBE_Player::M_5A10E0",
      "name": "M_5A10E0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A10E0",
     "sig": "void (int) __attribute__((thiscall))"
    },
@@ -6213,23 +6213,23 @@
   {
    "slot": 86,
    "off": "0x158",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A10F0"
+    "TRIBE_Player": "0x5A10F0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A10F0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A10F0",
+     "sym": "TRIBE_Player::M_5A10F0",
      "name": "M_5A10F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A10F0",
     "sig": "void (int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6263,23 +6263,23 @@
   {
    "slot": 87,
    "off": "0x15C",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1150"
+    "TRIBE_Player": "0x5A1150"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1150",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1150",
+     "sym": "TRIBE_Player::M_5A1150",
      "name": "M_5A1150",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1150",
     "sig": "void (int, int, int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6313,23 +6313,23 @@
   {
    "slot": 88,
    "off": "0x160",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A11B0"
+    "TRIBE_Player": "0x5A11B0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A11B0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A11B0",
+     "sym": "TRIBE_Player::M_5A11B0",
      "name": "M_5A11B0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A11B0",
     "sig": "void (int, int, int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6363,23 +6363,23 @@
   {
    "slot": 89,
    "off": "0x164",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1210"
+    "TRIBE_Player": "0x5A1210"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1210",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1210",
+     "sym": "TRIBE_Player::M_5A1210",
      "name": "M_5A1210",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1210",
     "sig": "void (int, int) __attribute__((thiscall))"
    },
@@ -6406,23 +6406,23 @@
   {
    "slot": 90,
    "off": "0x168",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1240"
+    "TRIBE_Player": "0x5A1240"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1240",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1240",
+     "sym": "TRIBE_Player::M_5A1240",
      "name": "M_5A1240",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1240",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
@@ -6442,23 +6442,23 @@
   {
    "slot": 91,
    "off": "0x16C",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A12C0"
+    "TRIBE_Player": "0x5A12C0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A12C0",
      "stub": true,
-     "sym": "C_vt62B5A0::M_5A12C0",
+     "sym": "TRIBE_Player::M_5A12C0",
      "name": "M_5A12C0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Slot_16C",
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
@@ -6478,23 +6478,23 @@
   {
    "slot": 92,
    "off": "0x170",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1270"
+    "TRIBE_Player": "0x5A1270"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1270",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1270",
+     "sym": "TRIBE_Player::M_5A1270",
      "name": "M_5A1270",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1270",
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
@@ -6506,23 +6506,23 @@
   {
    "slot": 93,
    "off": "0x174",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1290"
+    "TRIBE_Player": "0x5A1290"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1290",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1290",
+     "sym": "TRIBE_Player::M_5A1290",
      "name": "M_5A1290",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1290",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
@@ -6534,23 +6534,23 @@
   {
    "slot": 94,
    "off": "0x178",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A12C0"
+    "TRIBE_Player": "0x5A12C0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A12C0",
      "stub": true,
-     "sym": "C_vt62B5A0::M_5A12C0",
+     "sym": "TRIBE_Player::M_5A12C0",
      "name": "M_5A12C0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Slot_178",
     "sig": "void (int, int, int, int) __attribute__((thiscall))"
    },
@@ -6562,23 +6562,23 @@
   {
    "slot": 95,
    "off": "0x17C",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A12D0"
+    "TRIBE_Player": "0x5A12D0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A12D0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A12D0",
+     "sym": "TRIBE_Player::M_5A12D0",
      "name": "M_5A12D0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A12D0",
     "sig": "void (int, int, int) __attribute__((thiscall))"
    },
@@ -6590,23 +6590,23 @@
   {
    "slot": 96,
    "off": "0x180",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A12F0"
+    "TRIBE_Player": "0x5A12F0"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A12F0",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A12F0",
+     "sym": "TRIBE_Player::M_5A12F0",
      "name": "M_5A12F0",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A12F0",
     "sig": "void () __attribute__((thiscall))"
    },
@@ -6618,23 +6618,23 @@
   {
    "slot": 97,
    "off": "0x184",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1310"
+    "TRIBE_Player": "0x5A1310"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1310",
      "stub": true,
-     "sym": "C_vt62B5A0::M_5A1310",
+     "sym": "TRIBE_Player::M_5A1310",
      "name": "M_5A1310",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Slot_184",
     "sig": "void (int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6646,23 +6646,23 @@
   {
    "slot": 98,
    "off": "0x188",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1310"
+    "TRIBE_Player": "0x5A1310"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1310",
      "stub": true,
-     "sym": "C_vt62B5A0::M_5A1310",
+     "sym": "TRIBE_Player::M_5A1310",
      "name": "M_5A1310",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Slot_188",
     "sig": "void (int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6674,23 +6674,23 @@
   {
    "slot": 99,
    "off": "0x18C",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A1D30"
+    "TRIBE_Player": "0x5A1D30"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A1D30",
      "stub": false,
-     "sym": "C_vt62B5A0::M_5A1D30",
+     "sym": "TRIBE_Player::M_5A1D30",
      "name": "M_5A1D30",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "M_5A1D30",
     "sig": "void (int, int, int, int, int, int) __attribute__((thiscall))"
    },
@@ -6702,23 +6702,23 @@
   {
    "slot": 100,
    "off": "0x190",
-   "intro": "C_vt62B5A0",
-   "source_class": "C_vt62B5A0",
+   "intro": "TRIBE_Player",
+   "source_class": "TRIBE_Player",
    "entries": {
-    "C_vt62B5A0": "0x5A4790"
+    "TRIBE_Player": "0x5A4790"
    },
    "impls": [
     {
-     "level": "C_vt62B5A0",
+     "level": "TRIBE_Player",
      "addr": "0x5A4790",
      "stub": false,
-     "sym": "C_vt61D890::M_5A4790",
+     "sym": "UnitAIModule::M_5A4790",
      "name": "M_5A4790",
      "state": "MATCH"
     }
    ],
    "header": {
-    "class": "C_vt62B5A0",
+    "class": "TRIBE_Player",
     "name": "Slot_190",
     "sig": "int (int) __attribute__((thiscall))"
    },
