@@ -18,7 +18,7 @@ public:
     int& At(int i) { return data_0[i]; }
     T49AD80List* Init_49AD80(int cap, int grow);   // 0x49AD80 ctor
     void Free_49ADC0();                            // 0x49ADC0 dtor: free data_0
-    void Add_49ADD0(int v);
+    int* Add_49ADD0(int v);                       // returns the new slot (eax; callers ignore it)
     void Grow_49AE00();
     void Remove_49AE60(int v);
     int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,

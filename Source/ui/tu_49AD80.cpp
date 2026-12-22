@@ -130,14 +130,18 @@ void T49AD80List::Free_49ADC0()
 // 2026-12-22 wave 7: v as a by-value 4-byte struct stored through a struct array, a struct with
 // operator=(int) / Set(int), Put(int*, int) / Put(int*, int*) inline helpers, `*(data + count) = v`,
 // `int* p = data + count; *p = v;`: all 6 (same 11 lines).
-WIP_FUNC(0x49ADD0)
-void T49AD80List::Add_49ADD0(int v)
+// 2026-12-22 wave 8 (6 -> MATCH): it returns the new slot's address. The `lea eax,[edx+ecx*4]` is the
+// return value, kept in eax to the `ret` (so the count++ reload takes ecx); the one caller (0x52AF6E)
+// ignores it. A byte-copy loop also forms the address first (3) but leaves eax free.
+MATCH_FUNC(0x49ADD0)
+int* T49AD80List::Add_49ADD0(int v)
 {
     if (count_4 == cap_8)
         Grow_49AE00();
-    int& slot = data_0[count_4];
-    slot = v;
+    int* p = &data_0[count_4];
+    *p = v;
     count_4++;
+    return p;
 }
 
 // 0x49AE00 — grow the capacity by the growth step (copy, free the old data).
