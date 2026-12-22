@@ -3649,3 +3649,27 @@ force over which variable each loop uses or the order of independent increments.
   product: VC5 folds `a += (b * k)` into `a - b * (-k)`, a constant the original's pool lacks, and blk does not
   see it (relocations are masked). dct36 682 -> 644, dct12 441 -> 419, dct64 1474 -> 1311 (statement swaps/moves
   gave most); check the result bit-exact natively on random inputs and diff the `$T` constant sets.
+
+## Lessons from wave 9 (2026-12-22)
+- (agent D: tpnl_obj, tribe_world_5CE750, tribe_map, tribeinformationaimodule, rge_unit_group, tribe_action_shear,
+  rge_victory_conditions, unitaimodule and small sim/ui TUs) **Hand-written countdown loops again, this time with a
+  pointer walk (parked 0x5CF1F0, 8 -> MATCH, first compile).** The class-15 count loops were `T** o = l->items; for
+  (i = l->count; i > 0; i--, o++) if ((*o)->..)`, which is C2's own output (`dec eax; jne` with `add reg,4`). Written
+  as `T** o = l->items; int n = l->count; for (i = 0; i < n; i++) if (o[i]->..)` the colour order of the players
+  pointer and the cursor came out like the original (the parked note had asked for "+1 priority, odd delta"). The
+  count read once into a local matters: `i < l->count` in the test (31) or indexing through the list (36) re-read
+  it, since `count++` on the address-taken counter may alias it. Grep WIP bodies for `i > 0; i--, p++` and
+  `} while (--k)` before anything else; over this pool no other WIP had one.
+- **prioscan names the range, not the variable: read prio.sh for which one (0x566500).** The 2026-12-17 row "_di$
+  60 -> 78" is the new-record path's function-scope di; the found path's di is block-scoped (`_di$NNNNN`) and only
+  exists as split pieces. Its 60 is blk N=9 x 3 refs + 8 - 2, so the lever is one more reference in that block
+  or three more ranges there; `di + di` folds to `di * 2` in C1 (no extra reference).
+- **A label does not stop jump threading; a loop header does (toy, 0x5CE750).** The original's `xor eax,eax; mov
+  [v],eax; jmp test` arm (not threaded past the `v > 0` test) appears in a toy only when the test block is a loop
+  header; `goto` labels at the end of the arm's block or at the test itself still thread in the real body.
+- Found nothing (record so nobody repeats): ifswap, contwrap, sinkinc, xshape, armswap over the 15 nearest WIPs
+  (0x5AAD10 .. 0x55B520); greedy break<->`return 0` over all of 0x549B20 (jumps.sh: case 0xCA's `break` copy is
+  merged at pass 3 into an earlier return tail with n=2, before case 7 becomes the candidate-list head); nested-if
+  and goto forms of 0x5BEC70's v == -1 test (39..48: the i == 11 arm goes out of line); record-pointer locals in
+  0x5AB8B0 (24..75); natural `attributes[attr]` indexing and no-n-local loops in 0x5D1B90 (5..58); tile pointer /
+  `for (int i` forms in parked 0x599E60 (16).
