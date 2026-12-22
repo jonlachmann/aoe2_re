@@ -3609,3 +3609,43 @@ force over which variable each loop uses or the order of independent increments.
   are not colour order), 0x47ED40, 0x546CC0, 0x5685F0, 0x5BCAD0, 0x495880, 0x55CD10, 0x4712D0, 0x55B520,
   0x53FE60, 0x525D20, 0x46FA60, 0x5BEC70 (11), 0x59BC60; 0x46C770 `this` 29 -> 22 gives 21. Inline wrappers
   that take pointers/floats or contain no call (Dist, IsIdle, FreeIf, a[i] getters, Ftol) add no `$T`.
+- (agent A: tribetechhelpscreen, stat_obj, pnl_txt, tribe_main_view, tactical AI, rmm, tu_551480, tsound_driver,
+  xaudio_imdct and small TUs) **An add the original performs after a loop's zero-trip guard, into a dead
+  parameter's slot, is an induction variable written at the use (0x45ABD0, 15 -> MATCH).** The icon layout did
+  `y += h - rows * 0x44 - border; for (..) { spot.e = y; .. if (wrap) y += 0x44; }`; the original computes
+  `h - rows*0x44 - border` before the guard but adds y only after it and keeps the sum in y's home. Written as
+  `int ry = h - rows * 0x44 - border; .. spot.e = y + ry; .. ry += 0x44;`, C2 strength-reduces `y + ry` into its
+  own IV whose start value is formed in the preheader (after the guard) and lands in the dead y slot: 15 -> 2;
+  `for (int i = 0; ..)` (i declared after cnt) then gives the original's cnt-first zero stores. Wave 7 had tried
+  `int t` + `y += t` placements, an explicit guard, do-while. When a value is "sunk" past a guard the source
+  can't express directly, look for a per-iteration sum C2 turned into an IV.
+- **A zero-trip guard and an in-loop exit that share a later arm's block: an explicit guard and `goto` into that
+  arm (0x455D00, 20 -> 17).** The original's search loop sends its zero-trip test and the id-mismatch exit to the
+  `t < 0` arm's `top = bot = -1` block, while the loop's fall-off keeps its own -1 block. `k = i; if (k >=
+  count) goto none; for (; k < count; k++) { if (cur != id[k]) goto none; if (marked) { ok = 1; break; } }`
+  with `none:` inside the `t < 0` arm reproduces that routing, and `b = h + t` then stays ahead of the test
+  (lea) as in the original. The plain for-guard (k = i) cannot route the zero trip there.
+- **Bisect a "TU-state" diff by deleting bodies in a scratch copy (0x5DF370).** With every function above it
+  removed, 0x5DF370 drops 25 -> 10; ANY single function before it, even `int f() { return 0; }`, brings the
+  sink of `now - last` back. 0x5DF040 (which matches only as a TU's first function) placed first and 0x5DF370
+  right after: 0x5DF040 OK, 0x5DF370 25 again. So the two need first-function state that one TU cannot give
+  both (recorded in the WIP; not a lever).
+- **Shrink-wrapping follows a variable, not a register (0x4598F0).** Making one statement constant in a scratch
+  copy moved `cell` from ebx to ebp; ebp was then pushed at entry and ebx was shrink-wrapped to its first def.
+  The original pushes cell's register right before the HitTest call; ours always saves it at entry. Useful to
+  know before trying early-return spellings (none moved it).
+- **A local whose first value has one use is forwarded to that use (0x459310).** `int h = fe64; if (clip)
+  return; h -= 2;` compiles to a load after the clip test: C2 propagates the load into the `h -= 2`. An "early
+  load" in the original therefore means the first value has a second use, or the load cannot be forwarded.
+- **Riscify split registers follow the candidate ops below them (pickdiff -s, 0x520170, 0x456840).** A split
+  whose register differs while the code below it in the block is byte-identical means the original made one
+  candidate GetReg call more or fewer below it (parity of the eax/edx alternation), or (0x456840, `cmp byte
+  [eax],0` kept unsplit in the original) its busy set held the only free register: expression spellings of the
+  same code do not move it.
+- **XAudio x87 kernels (VC5): IEEE-exact greedy rewrites (scratchpad/A8/tools/x87greedy2.py).** Per statement:
+  commute `+`/`*` operands, add a no-op paren on any node, `a += b` <-> `a = a + (b)` / `(b) + a`, swap two
+  independent statements or move one up to K statements (array refs with distinct constant indices and the
+  out1/out2 alias group checked); a change is kept when the function's blk drops. Never drop parens around a
+  product: VC5 folds `a += (b * k)` into `a - b * (-k)`, a constant the original's pool lacks, and blk does not
+  see it (relocations are masked). dct36 682 -> 644, dct12 441 -> 419, dct64 1474 -> 1311 (statement swaps/moves
+  gave most); check the result bit-exact natively on random inputs and diff the `$T` constant sets.
