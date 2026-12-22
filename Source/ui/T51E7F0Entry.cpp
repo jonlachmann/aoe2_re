@@ -37,53 +37,6 @@ extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern int __cdecl sub_5FDADE(int fd, void* buf, int n);  // _read
 extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
-#pragma intrinsic(strcpy, strlen)
-MATCH_FUNC(0x51E7F0)
-TShape* TShape::Init_51E7F0(char* name, int id)
-{
-    char path[260];
-    slp_0c = 0;
-    rows_10 = 0;
-    valid_14 = 0;
-    count_18 = 0;
-    frame_buf_08 = 0;
-    if (id < 0)
-    {
-        if (*(char*)(((int)g_game_6645c4->drawSystem_68) + 0x3d) == 1)
-        {
-            strcpy(path, s_655AC8);
-            strcpy(path + strlen(path), name);
-            strcpy(path + strlen(path) - 3, s_655AC4);
-            if (sub_4BEF00(path))
-                goto open;
-        }
-        strcpy(path, name);
-        strcpy(path + strlen(path) - 3, s_655AC4);
-    open:
-        int fd = sub_5FDCD4(path, 0x8000);
-        if (fd != -1)
-        {
-            sub_5FDFB5(fd, 0, 2);
-            int len = sub_5FDFA4(fd);
-            slp_0c = (char*)sub_5F8F80(len);
-            sub_5FDFB5(fd, 0, 0);
-            sub_5FDADE(fd, slp_0c, len);
-            sub_5FDA2B(fd);
-            malloced_00 = 1;
-            size_04 = len;
-        }
-    }
-    if (slp_0c == 0 && id >= 0)
-        slp_0c = (char*)(void*)sub_4BE490(0x736c7020, id, &malloced_00, &size_04);
-    if (slp_0c)
-    {
-        rows_10 = (TShapeRow*)(slp_0c + 0x20);
-        count_18 = *(int*)(slp_0c + 4);
-        valid_14 = 1;
-    }
-    return this;
-}
-#pragma function(strcpy, strlen)
 
 // 0x51E9E0 — shape constructor from an in-memory single-frame image: one
 // malloc'd SLP (file header from 0x655AD0/0x655AD8, one frame row with the

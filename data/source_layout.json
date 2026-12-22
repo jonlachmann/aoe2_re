@@ -10470,7 +10470,9 @@
   },
   "function_addrs": [
    "0x51E7F0"
-  ]
+  ],
+  "path": "Source/ui/tshape_51E7F0.cpp",
+  "path_name": "inferred: 1 of 1 functions are TShape; TU186 holds more of the class"
  },
  "TU186": {
   "kind": "game",

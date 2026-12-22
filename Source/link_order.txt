@@ -189,7 +189,7 @@ TU181  51BB40-51C320  low     Source/ui/tribe_screen_edit_scenario.cpp  [inferre
 TU182  51C320-51CFE0  medium  Source/ui/tribe_screen_select_scenario.cpp  [inferred: core vt:0x6267F0 TRIBE_Screen_Select_Scenario]
 TU183  51CFE0-51E060  medium  Source/ui/tu_51CFE0.cpp  [placeholder]
 TU184  51E060-51E7F0  low     Source/ui/scr_vc.cpp  [stem]
-TU185  51E7F0-51E9E0  low     Source/ui/T51E7F0Entry.cpp(1)  [current]
+TU185  51E7F0-51E9E0  low     Source/ui/tshape_51E7F0.cpp  [inferred: 1 of 1 functions are TShape; TU186 holds more of the class]
 TU186  51E9E0-51FA70  low     Source/ui/T51E7F0Entry.cpp(15)  [current]
 TU187  51FA70-5200F0  low     Source/ui/rge_sound.cpp  [inferred: 9 of 9 functions are RGE_Sound]
 TU188  5200F0-523A40  low     Source/sim/C_cluster_520CE0.cpp(43), Source/sim/C_cluster_5200F0.cpp(12), Source/sim/C_cluster_520720.cpp(12), Source/sim/C_cluster_522E90.cpp(12), Source/sim/C_cluster_522C70.cpp(2), Source/sim/C_cluster_522CD0.cpp(2), Source/sim/C_cluster_522D20.cpp(2)  [current]
