@@ -103,7 +103,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
     esc->hotkeyCtrl_2b0 = 0;
     esc->hotkeyAlt_2b4 = 0;
     if (mode_800 == 2)
-        edit_820->SetText_4B3160((char*)g_game_6645c4->M_41CE60());
+        edit_820->SetText_4B3160(g_game_6645c4->M_41CE60());
     list[0] = edit_820;
     list[1] = ok_818;
     list[2] = cancel_81c;

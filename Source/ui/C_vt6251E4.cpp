@@ -21,28 +21,9 @@ public:
 };
 
 // The 0x6645C4 app object as used here.
-class T4EFD70App {
-public:
-    char pad_00[4];
-    unsigned char field_4;        // +0x04 current menu mode
-    char pad_05[0x1c - 0x05];
-    T4EFD70Game* field_1c;        // +0x1C
-    char pad_20[0x9e0 - 0x20];
-    int field_9e0;                // +0x9E0 profile ready
-
-    int M_41CE60();
-    int M_41F0C0(int a1);
-    void M_41F5F0();
-    int M_41F8A0();
-    int M_421A50();
-    void M_421AF0(int a1);
-    void Hook_421E60();
-    void SetByte_5B4550(int a1);
-};
 
 #include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
 
-#define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 
 // 0x4EB4B0 — the menu's constructor ("Main Menu"). It is written as the ctor of a
@@ -70,24 +51,11 @@ struct T6251Pal {
     int f0, f4, f8;
 };
 
-class T6251App {
-public:
-    T6251Pal* Entry_41F6A0(int index);
-    int Sound_41F6E0(int a1);
-    char* M_41CE60();
-    int M_4218A0(int a1);
-    void Set9D0_421B60(unsigned char v);
-    char pad_00[4];
-    unsigned char field_04;       // +0x04
-    char pad_05[0x6c - 5];
-    int field_6c;                 // +0x6C
-};
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
 
-#define APP6251 ((T6251App*)g_game_6645c4)
 #define REG6251 g_registry_66451C
 
 
@@ -106,59 +74,6 @@ public:
 #include "sim/C_cluster_520CE0.hpp"
 #include "types/sim/C_cluster_520120.h"
 #include "types/ui/C_cluster_498E00.h"
-class T4EE340App {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();         // +0x60 music on
-    virtual void Vt_25();         // +0x64 music off
-
-    void M_41CE70(int a1);
-    void M_5B1CD0();
-    char* M_41CE60();
-    void PlaySound_4222C0(int a1, int a2, int a3);
-    void M_421F60(int w, int h);
-    void M_421F90(int a1);
-    void M_41F5F0();
-
-    char pad_04[0x08 - 0x04];
-    int field_8;                  // +0x08 sound id
-    int field_c;                  // +0x0C sound id
-    char pad_10[0x1c - 0x10];
-    T4EFD70Game* field_1c;        // +0x1C
-    char pad_20[0x24 - 0x20];
-    ProgInfo* field_24;         // +0x24
-    char pad_28[0x80 - 0x28];
-    C_cluster_520120* field_80;       // +0x80
-    C_cluster_498E00* field_84;         // +0x84
-    char pad_88[0x90 - 0x88];
-    TSound_Driver* field_90;         // +0x90
-    char pad_94[0x1c90 - 0x94];
-    int field_1c90;               // +0x1C90
-};
-#define APP340 ((T4EE340App*)g_game_6645c4)
 
 class T4EE340Ctl : public T6251Ctl {
 public:
@@ -298,23 +213,6 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 extern T6251Guid g_62e3b8;
 extern T6251Guid g_62e3d8;
 
-class T4F0480App {
-public:
-    char* M_41CE60();
-    void M_41F5F0();
-    int M_41F8A0();
-    void Set928_421A60(unsigned char v);
-    void Set9D4_421AB0(int v);
-    void Set9D8_421AC0(int v);
-    void M_421AF0(int v);
-    void Hook_421E60();
-    void M_5B44D0(int id, char* name, int a3, int a4);
-    int M_5BA080(char* name, int a2);
-    void SetByte_5BB1E0(unsigned char v);
-    void SetByte_5BB1F0(unsigned char v);
-    void SetByte_5BB210(unsigned char v);
-};
-#define APP480 ((T4F0480App*)g_game_6645c4)
 
 class T4F0480Net {
 public:

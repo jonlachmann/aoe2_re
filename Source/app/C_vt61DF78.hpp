@@ -377,7 +377,7 @@ public:
     unsigned M_41C8C0(int index);
     unsigned Get_41C8E0();
     int M_41CE50();
-    int M_41CE60();
+    char* M_41CE60();             // 0x41CE60 the current profile's name (0x464FD0)
     void M_41CE70(int v);
     char SelectProfiles_41CF10(int a1, int a2, int a3);
     void M_41CF60();

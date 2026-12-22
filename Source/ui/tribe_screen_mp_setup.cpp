@@ -824,7 +824,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             field_9a0[i]->AddString_4B2940(0x25d5, 0);
         } else {
             if (i == 0)
-                field_9a0[0]->AddText_4B2910((char*)g_game_6645c4->M_41CE60(), 2);
+                field_9a0[0]->AddText_4B2910(g_game_6645c4->M_41CE60(), 2);
             field_9a0[i]->AddString_4B2940(0x25d3, 4);
             field_9a0[i]->SelectByValue_4B2810(0);
         }
@@ -3033,7 +3033,7 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
                 player_drop_9a0[i]->SelectByText_4B2860(g_game_6645c4->M_5BB060(i));
             name_label_840[i]->SetTextLines_FC(player_drop_9a0[i]->GetSelectedText_4B2A50(), 0);
         } else if (isLocal == 1) {
-            name_label_840[i]->SetTextLines_FC((char*)g_game_6645c4->M_41CE60(), 0);
+            name_label_840[i]->SetTextLines_FC(g_game_6645c4->M_41CE60(), 0);
         } else {
             name_label_840[i]->SetTextLines_FC(player_drop_9a0[i]->GetSelectedText_4B2A50(), 0);
         }

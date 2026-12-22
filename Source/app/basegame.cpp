@@ -3267,11 +3267,11 @@ int RGE_Base_Game::M_41CE50()
 }
 
 MATCH_FUNC(0x41CE60)
-int RGE_Base_Game::M_41CE60()
+char* RGE_Base_Game::M_41CE60()
 {
     if (playerProfile_1C == 0)
         return 0;
-    return (int)(size_t)playerProfile_1C->Other_464FD0();
+    return playerProfile_1C->Other_464FD0();
 }
 
 MATCH_FUNC(0x41CE70)

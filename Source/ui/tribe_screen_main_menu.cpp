@@ -29,28 +29,9 @@ public:
 };
 
 // The 0x6645C4 app object as used here.
-class T4EFD70App {
-public:
-    char pad_00[4];
-    unsigned char field_4;        // +0x04 current menu mode
-    char pad_05[0x1c - 0x05];
-    T4EFD70Game* field_1c;        // +0x1C
-    char pad_20[0x9e0 - 0x20];
-    int field_9e0;                // +0x9E0 profile ready
-
-    int M_41CE60();
-    int M_41F0C0(int a1);
-    void M_41F5F0();
-    int M_41F8A0();
-    int M_421A50();
-    void M_421AF0(int a1);
-    void Hook_421E60();
-    void SetByte_5B4550(int a1);
-};
 
 #include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
 
-#define APP ((T4EFD70App*)g_game_6645c4)
 #define SCREENS (&g_panel_system_66ea48)
 
 // 0x4EB4B0 — the menu's constructor ("Main Menu"). It is written as the ctor of a
@@ -225,23 +206,10 @@ struct T6251Pal {
     int f0, f4, f8;
 };
 
-class T6251App {
-public:
-    T6251Pal* Entry_41F6A0(int index);
-    int Sound_41F6E0(int a1);
-    char* M_41CE60();
-    int M_4218A0(int a1);
-    void Set9D0_421B60(unsigned char v);
-    char pad_00[4];
-    unsigned char field_04;       // +0x04
-    char pad_05[0x6c - 5];
-    int field_6c;                 // +0x6C
-};
 
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
-#define APP6251 ((T6251App*)g_game_6645c4)
 #define REG6251 g_registry_66451C
 
 // Base screen (ctor 0x4B9B30, dtor 0x4B9B50).
@@ -506,59 +474,6 @@ public:
 #include "sim/C_cluster_520CE0.hpp"
 #include "types/sim/C_cluster_520120.h"
 #include "types/ui/C_cluster_498E00.h"
-class T4EE340App {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();         // +0x60 music on
-    virtual void Vt_25();         // +0x64 music off
-
-    void M_41CE70(int a1);
-    void M_5B1CD0();
-    char* M_41CE60();
-    void PlaySound_4222C0(int a1, int a2, int a3);
-    void M_421F60(int w, int h);
-    void M_421F90(int a1);
-    void M_41F5F0();
-
-    char pad_04[0x08 - 0x04];
-    int field_8;                  // +0x08 sound id
-    int field_c;                  // +0x0C sound id
-    char pad_10[0x1c - 0x10];
-    T4EFD70Game* field_1c;        // +0x1C
-    char pad_20[0x24 - 0x20];
-    ProgInfo* field_24;         // +0x24
-    char pad_28[0x80 - 0x28];
-    C_cluster_520120* field_80;       // +0x80
-    C_cluster_498E00* field_84;         // +0x84
-    char pad_88[0x90 - 0x88];
-    TSound_Driver* field_90;         // +0x90
-    char pad_94[0x1c90 - 0x94];
-    int field_1c90;               // +0x1C90
-};
-#define APP340 ((T4EE340App*)g_game_6645c4)
 
 class T4EE340Ctl : public T6251Ctl {
 public:
@@ -733,23 +648,6 @@ typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_62e3b8;
 extern T6251Guid g_62e3d8;
 
-class T4F0480App {
-public:
-    char* M_41CE60();
-    void M_41F5F0();
-    int M_41F8A0();
-    void Set928_421A60(unsigned char v);
-    void Set9D4_421AB0(int v);
-    void Set9D8_421AC0(int v);
-    void M_421AF0(int v);
-    void Hook_421E60();
-    void M_5B44D0(int id, char* name, int a3, int a4);
-    int M_5BA080(char* name, int a2);
-    void SetByte_5BB1E0(unsigned char v);
-    void SetByte_5BB1F0(unsigned char v);
-    void SetByte_5BB210(unsigned char v);
-};
-#define APP480 ((T4F0480App*)g_game_6645c4)
 
 class T4F0480Net {
 public:
@@ -909,14 +807,10 @@ struct Alias_4F1F50
 #include "ui/T4A22A0.hpp"
 extern void __cdecl sub_4EE210();
 
-#undef APP
 #undef SCREENS
-#undef APP6251
 #undef REG6251
-#undef APP340
 #undef CTL340
 #undef REG340
-#undef APP480
 #undef NET480
 #undef AL4F1F50
 #pragma intrinsic(strcpy)
@@ -951,7 +845,6 @@ extern int g_740690;
 // ---- functions of the source files the moved code calls
 double __cdecl CpuSpeed_4BD830();   // defined in Source/ui/C_vt6251E4.cpp
 
-#define APP6251 ((T6251App*)g_game_6645c4)
 #define REG6251 g_registry_66451C
 // Matched with: the vtable written as the first body statement, field stores in
 // binary order, the 0x6645C4 +0x6C argument read into a local first and the
@@ -1066,7 +959,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     for (i = 0; i < 19; i++)
         field_854[i] = 0;
 
-    int a6c = APP6251->field_6c;
+    int a6c = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(a6c, "main", 0xc3a1, 1))
     {
         field_dc = 1;
@@ -1076,7 +969,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     SetInt_4A39E0(0);
     SetF8_4A3410(800, 600);
     field_9f8 = new T6251Obj9F8();
-    pal = APP6251->Entry_41F6A0(6);
+    pal = ((T6251Pal*)g_game_6645c4->Font_41F6A0(6));
     field_c20 = new T6251Shape("main.slp", 0xc437);
     if (!field_c20 || !field_c20->field_14)
     {
@@ -1108,7 +1001,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         return;
     field_8a0->Vt_06(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
 
-    x = APP6251->Sound_41F6E0(0x1c);
+    x = g_game_6645c4->Sound_41F6E0(0x1c);
     for (i = 0; i < 9; i++)
     {
         field_80c[i] = new T6251Button(field_20, this, x, pal->f0, pal->f4, pal->f8, field_c20);
@@ -1232,8 +1125,8 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         return;
     field_9e8->Vt_05(0);
 
-    if (APP6251->M_41CE60())
-        strcpy(line, APP6251->M_41CE60());
+    if (g_game_6645c4->M_41CE60())
+        strcpy(line, g_game_6645c4->M_41CE60());
     else
         line[0] = 0;
     if (REG6251->ReadString_4BE010(1, "Default Age Of Empires MP Gamename"))
@@ -1303,7 +1196,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     M_4A4830(this, &field_8a4, "", 0x1b4, 0x49, 0x152, 0x199, 0xa, 0, 0, 0);
     field_8a4->Vt_67(3, field_328, field_329, field_32a, field_32b, field_32c, field_32d);
     M_4A4570(this, &field_8a8, 0x2419, 0x1b8, 0x34, 0x14a, 0x32, 4, 0, 0, 1);
-    sprintf(line, GetString_4A2180(0x241a), APP6251->M_4218A0(g_64d4ac));
+    sprintf(line, GetString_4A2180(0x241a), g_game_6645c4->M_4218A0(g_64d4ac));
     M_4A4830(this, &field_8ac, line, 0x1b8, 0x62, 0x14a, 0x12, 0xb, 0, 0, 0);
     GetString_4A2140(0x2424, text, 0x200);
     if (text[0] == 0)
@@ -1398,8 +1291,8 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     M_4A6520(field_80c[5], 0x791b, 0x23);
     M_4A6520(field_80c[7], 0x791e, 0x23);
     M_4A6520(field_80c[8], 0x791a, 0x23);
-    APP6251->Set9D0_421B60(0);
-    SetMode_4EFD70(APP6251->field_04);
+    g_game_6645c4->Set9D0_421B60(0);
+    SetMode_4EFD70(g_game_6645c4->field_04);
     Free_4EE210();
 }
 
@@ -1534,7 +1427,7 @@ void T4ED280Self::BuildPanel948_4ED180()
     }
     for (k = 0; k < 3; k++)
         ((S4AF400*)field_964[k])->SetRadioGroup_4AF400((int*)field_964, 3);
-    switch (((RGE_Base_Game*)g_game_6645c4)->Get_421FB0())
+    switch (g_game_6645c4->Get_421FB0())
     {
     case 1:
         ((C_cluster_4AF870*)field_964[2])->SelectRadio_4AF870();
@@ -2051,16 +1944,13 @@ void sub_4EE2D0()
 }
 
 #ifndef MATCHED_NATIVE
-#define APP340 ((T4EE340App*)g_game_6645c4)
-#endif
-#ifndef MATCHED_NATIVE
 #define REG340 g_registry_66451C
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 {
-    TSound_Driver* sub = APP340->field_90;
+    TSound_Driver* sub = g_game_6645c4->soundManager_90;
     int musicVol = 0;
     int i;
 
@@ -2088,8 +1978,8 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
     {
         if (field_9fc != CTL340(field_9e8)->M_4BD5A0())
         {
-            if (APP340->field_90)
-                APP340->field_90->M_5214E0();
+            if (g_game_6645c4->soundManager_90)
+                g_game_6645c4->soundManager_90->M_5214E0();
             REG340->WriteString_4BDFB0(1, "Default Age Of Empires Multiplayer Service",
                 CTL340(field_9e8)->GetCurLineValue_4BD490(), strlen(CTL340(field_9e8)->GetCurLineValue_4BD490()) + 1);
             SetTabRing_4F0F70(1);
@@ -2115,10 +2005,10 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
             int sel = CTL340(field_988)->M_4BD5A0();
             if (sel != -1)
             {
-                APP340->M_41CE70(sel);
-                APP340->M_5B1CD0();
+                g_game_6645c4->M_41CE70(sel);
+                g_game_6645c4->M_5B1CD0();
             }
-            ((T6251Ctl*)field_8f4)->SetPicture_FC((int)APP340->M_41CE60(), 0);
+            ((T6251Ctl*)field_8f4)->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
             if (code == 3)
                 new T44CBD0_4EE340(this, GetString_4A2180(0x2404), 2, -1);
             return 1;
@@ -2139,7 +2029,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         if (from == field_99c && code == 1)
         {
             SetCurrChild_4A1DD0(field_988);
-            if (APP340->field_1c->Get_5BFBF0() != -1)
+            if (((T4EFD70Game*)g_game_6645c4->playerProfile_1C)->Get_5BFBF0() != -1)
             {
                 T44CBD0_4EE340* dlg = new T44CBD0_4EE340(this, GetString_4A2180(0x2410), 0, -1);
                 if (dlg)
@@ -2159,46 +2049,46 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         }
         if (from == field_900 && (code == 5 || code == 0 || code == 1 || code == 3 || code == 2))
         {
-            if (APP340->field_80)
+            if (g_game_6645c4->soundSystem_80)
             {
-                APP340->field_80->M_520410(p1 * -100, 1);
-                APP340->PlaySound_4222C0(4, 0, 0);
+                ((C_cluster_520120*)g_game_6645c4->soundSystem_80)->M_520410(p1 * -100, 1);
+                g_game_6645c4->PlaySound_4222C0(4, 0, 0);
             }
             return 1;
         }
         if (from == field_904 && code == 4)
         {
-            C_cluster_520120* music = APP340->field_80;
+            C_cluster_520120* music = ((C_cluster_520120*)g_game_6645c4->soundSystem_80);
             if (music)
                 musicVol = music->M_4A2060();
-            if (APP340->field_84)
+            if (g_game_6645c4->music_84)
             {
                 int vol = p1 * -100;
-                APP340->field_84->SetVolume_498E00(vol, 1);
+                ((C_cluster_498E00*)g_game_6645c4->music_84)->SetVolume_498E00(vol, 1);
                 if (music)
                     music->M_520410(musicVol, 1);
-                if (sub->IsPlaying_5217F0(APP340->field_8))
+                if (sub->IsPlaying_5217F0(g_game_6645c4->sound_08))
                 {
                     if (vol < -9000)
-                        sub->SetVolume_521780(APP340->field_8, -10000);
+                        sub->SetVolume_521780(g_game_6645c4->sound_08, -10000);
                     else
-                        sub->SetVolume_521780(APP340->field_8, p1 * -20);
+                        sub->SetVolume_521780(g_game_6645c4->sound_08, p1 * -20);
                 }
-                else if (sub->IsPlaying_5217F0(APP340->field_c))
+                else if (sub->IsPlaying_5217F0(g_game_6645c4->sound_0C))
                 {
                     if (vol < -9000)
-                        sub->SetVolume_521780(APP340->field_c, -10000);
+                        sub->SetVolume_521780(g_game_6645c4->sound_0C, -10000);
                     else
-                        sub->SetVolume_521780(APP340->field_c, p1 * -20);
+                        sub->SetVolume_521780(g_game_6645c4->sound_0C, p1 * -20);
                 }
             }
-            ProgInfo* cfg = APP340->field_24;
+            ProgInfo* cfg = g_game_6645c4->progInfo_24;
             if (p1 >= 99)
             {
                 if (cfg->sound_8a4)
                 {
                     cfg->sound_8a4 = 0;
-                    APP340->Vt_25();
+                    g_game_6645c4->ShutdownMusic_064();
                     return 1;
                 }
             }
@@ -2206,13 +2096,13 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
             {
                 cfg->sound_8a4 = 1;
                 REG340->WriteInt_4BDF50(1, "Music Volume", p1 * 100);
-                APP340->Vt_24();
+                g_game_6645c4->SetupMusic_41E2D0();
             }
             return 1;
         }
         if (from == field_908 && code == 4)
         {
-            ProgInfo* cfg = APP340->field_24;
+            ProgInfo* cfg = g_game_6645c4->progInfo_24;
             cfg->scroll_8cc = p1 + 10;
             cfg->stepDiv_8d4 = p1 + 10;
             return 1;
@@ -2220,17 +2110,17 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         if (from == field_934 && code == 1)
         {
             if (CTL340(field_934)->M_4AF9F0())
-                APP340->field_24->mode_8e0 = 2;
+                g_game_6645c4->progInfo_24->mode_8e0 = 2;
             else
-                APP340->field_24->mode_8e0 = 1;
+                g_game_6645c4->progInfo_24->mode_8e0 = 1;
             return 1;
         }
         if (from == field_974 && code == 1)
         {
             if (CTL340(field_974)->M_4AF9F0())
-                APP340->field_1c90 = 1;
+                g_game_6645c4->field_1C90 = 1;
             else
-                APP340->field_1c90 = 0;
+                g_game_6645c4->field_1C90 = 0;
             return 1;
         }
         if (from == field_97c && code == 1)
@@ -2269,17 +2159,17 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
                 w = 1280;
                 h = 1024;
             }
-            APP340->M_421F60(w, h);
+            g_game_6645c4->M_421F60(w, h);
             return 1;
         }
         if (code == 1 && (from == field_964[0] || from == field_964[1] || from == field_964[2]))
         {
             if (CTL340(field_964[0])->M_4AF9F0())
-                APP340->M_421F90(3);
+                g_game_6645c4->M_421F90(3);
             else if (CTL340(field_964[1])->M_4AF9F0())
-                APP340->M_421F90(2);
+                g_game_6645c4->M_421F90(2);
             else if (CTL340(field_964[2])->M_4AF9F0())
-                APP340->M_421F90(1);
+                g_game_6645c4->M_421F90(1);
             return 1;
         }
     }
@@ -2302,19 +2192,19 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
     {
         if (sub)
         {
-            if (sub->IsPlaying_5217F0(APP340->field_8))
+            if (sub->IsPlaying_5217F0(g_game_6645c4->sound_08))
             {
-                APP340->field_90->Stop_521720(APP340->field_8);
-                APP340->field_90->Release_521470(APP340->field_8);
+                g_game_6645c4->soundManager_90->Stop_521720(g_game_6645c4->sound_08);
+                g_game_6645c4->soundManager_90->Release_521470(g_game_6645c4->sound_08);
             }
-            sub = APP340->field_90;
-            if (sub->IsPlaying_5217F0(APP340->field_c))
+            sub = g_game_6645c4->soundManager_90;
+            if (sub->IsPlaying_5217F0(g_game_6645c4->sound_0C))
             {
-                APP340->field_90->Stop_521720(APP340->field_c);
-                APP340->field_90->Release_521470(APP340->field_c);
+                g_game_6645c4->soundManager_90->Stop_521720(g_game_6645c4->sound_0C);
+                g_game_6645c4->soundManager_90->Release_521470(g_game_6645c4->sound_0C);
             }
         }
-        APP340->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         return 1;
     }
 base:
@@ -2658,7 +2548,6 @@ void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
     ActivateButtons_4ED630(1);
 }
 
-#define APP ((T4EFD70App*)g_game_6645c4)
 // 0x4EFD70 — switch the main menu to mode `mode` (0..8, 0xFF = none). Without
 // a player profile (+0x1C getter == -1) modes 0/1/5/7 reset the menu and open
 // the 0x44CBD0 dialog instead. Otherwise, when the mode changes: hide every
@@ -2673,11 +2562,11 @@ void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
 MATCH_FUNC(0x4EFD70)
 void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
 {
-    if (APP->field_1c->Get_5BFBF0() == -1
+    if (((T4EFD70Game*)g_game_6645c4->playerProfile_1C)->Get_5BFBF0() == -1
         && (mode == 0 || mode == 1 || mode == 5 || mode == 7))
     {
         SetMode_4EFD70(0xff);
-        APP->M_41F8A0();
+        g_game_6645c4->M_41F8A0();
         new T44CBD0_44CBD0(this, GetString_4A2180(0x240f), 1, mode);
     }
     else if (menu_mode_c24 != mode)
@@ -2701,9 +2590,9 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
     EnableRowButton_4F22F0(submenu_854[0], 0);
     for (i = 4; i < 7; i++)
         EnableRowButton_4F22F0(submenu_854[i], 0);
-    if (mode != 0xff && APP->field_1c->Get_5BFBF0() != -1)
+    if (mode != 0xff && ((T4EFD70Game*)g_game_6645c4->playerProfile_1C)->Get_5BFBF0() != -1)
     {
-        field_8f4->SetPicture_FC(APP->M_41CE60(), 0);
+        field_8f4->SetPicture_FC((int)g_game_6645c4->M_41CE60(), 0);
         field_8f4->SetActive_14(1);
     }
     single_player_btn_80c->Switch_5A67D0(0);
@@ -2733,46 +2622,46 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
     switch (mode)
     {
     case 0:
-        if (APP->field_9e0 == 0)
+        if (g_game_6645c4->profileReady_9E0 == 0)
         {
-            if (APP->M_41F0C0(0) == 0)
+            if (g_game_6645c4->CheckCD_41F0C0(0) == 0)
             {
                 MessageBoxId_4A5CE0(0x7d8, 0, 0x1c2, 0x64, 1);
                 goto done;
             }
-            APP->field_9e0 = 1;
+            g_game_6645c4->profileReady_9E0 = 1;
         }
         single_player_btn_80c->Switch_5A67D0(1);
         Setup_4EF220();
         menu_mode_c24 = 0;
-        APP->field_4 = 0;
+        g_game_6645c4->field_04 = 0;
         break;
     case 1:
         multiplayer_btn_810->Switch_5A67D0(1);
         MultiplayerPanel_4EF780();
         menu_mode_c24 = 1;
-        APP->field_4 = 1;
+        g_game_6645c4->field_04 = 1;
         break;
     case 2:
-        if (APP->field_9e0 == 0)
+        if (g_game_6645c4->profileReady_9E0 == 0)
         {
-            if (APP->M_41F0C0(0) == 0)
+            if (g_game_6645c4->CheckCD_41F0C0(0) == 0)
             {
                 MessageBoxId_4A5CE0(0x7d8, 0, 0x1c2, 0x64, 1);
                 goto done;
             }
-            APP->field_9e0 = 1;
+            g_game_6645c4->profileReady_9E0 = 1;
         }
         map_editor_btn_814->Switch_5A67D0(1);
         EditorPanel_4EFB00();
         menu_mode_c24 = 2;
-        APP->field_4 = 2;
+        g_game_6645c4->field_04 = 2;
         break;
     case 3:
         menu_mode_c24 = 0xff;
-        APP->field_4 = 0xff;
+        g_game_6645c4->field_04 = 0xff;
         history_btn_818->Switch_5A67D0(1);
-        APP->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         new T4EA260_4EA260;
         SCREENS->SetCurrentPanel_49F770("History Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
@@ -2784,13 +2673,13 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         break;
     case 6:
         M_4EE2D0();
-        APP->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         menu_mode_c24 = 6;
         break;
     case 7:
         options_btn_828->Switch_5A67D0(1);
         menu_mode_c24 = 7;
-        APP->field_4 = 7;
+        g_game_6645c4->field_04 = 7;
         OptionsPanel_4EEC90();
         SetRedraw_20(1);
         break;
@@ -2798,18 +2687,18 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         zone_btn_82c->Switch_5A67D0(1);
         ZonePanel_4EEFC0();
         menu_mode_c24 = 8;
-        APP->field_4 = 8;
+        g_game_6645c4->field_04 = 8;
         break;
     case 5:
     {
         menu_mode_c24 = 0xff;
-        APP->field_4 = 0xff;
+        g_game_6645c4->field_04 = 0xff;
         learn_btn_820->Switch_5A67D0(1);
         int found = -1;
-        APP->M_421A50();
+        g_game_6645c4->M_421A50();
         int extra;
         char** names;
-        int n = APP->field_1c->GetNames(&names, &extra);
+        int n = ((T4EFD70Game*)g_game_6645c4->playerProfile_1C)->GetNames(&names, &extra);
         if (n <= 0)
             break;
         for (i = 0; i < n; i++)
@@ -2826,11 +2715,11 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         if (found == -1)
             break;
         M_4EE2D0();
-        APP->M_421AF0(0);
-        APP->field_1c->SelectCampaign_464DB0(found);
-        APP->field_1c->M_464FB0(8);
-        APP->SetByte_5B4550(8);
-        APP->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->playerProfile_1C->SelectCampaign_464DB0(found);
+        g_game_6645c4->playerProfile_1C->M_464FB0(8);
+        g_game_6645c4->SetByte_5B4550(8);
+        g_game_6645c4->Hook_421E60();
         new T4E91A0_4E91A0(g_str_empty_662BE0, 0, 0, 0);
         SCREENS->SetCurrentPanel_49F770("Game Mission Dialog", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
@@ -2842,9 +2731,6 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
 done:;
 }
 
-#ifndef MATCHED_NATIVE
-#define APP480 ((T4F0480App*)g_game_6645c4)
-#endif
 #ifndef MATCHED_NATIVE
 #define NET480 ((T4F0480Net*)g_comm_handler_664520)
 #endif
@@ -2859,87 +2745,87 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
     switch (a1) {
     case 0:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Set9D4_421AB0(0);
-        APP480->Set9D8_421AC0(0);
-        APP480->Set928_421A60(0);
-        APP480->SetByte_5BB1E0(0);
-        APP480->SetByte_5BB210(0);
-        APP480->SetByte_5BB1F0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480MP;
         SCREENS->SetCurrentPanel_49F770("MP Setup Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 2:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Set9D4_421AB0(0);
-        APP480->Set9D8_421AC0(0);
-        APP480->Set928_421A60(0);
-        APP480->SetByte_5BB1E0(0);
-        APP480->SetByte_5BB210(0);
-        APP480->Hook_421E60();
-        APP480->SetByte_5BB1F0(1);
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->Hook_421E60();
+        g_game_6645c4->SetByte_5BB1F0(1);
         new T4F0480MP;
         SCREENS->SetCurrentPanel_49F770("MP Setup Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 1:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Set9D4_421AB0(0);
-        APP480->Set9D8_421AC0(0);
-        APP480->Set928_421A60(0);
-        APP480->SetByte_5BB1E0(1);
-        APP480->SetByte_5BB210(0);
-        APP480->SetByte_5BB1F0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->SetByte_5BB1E0(1);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480MP;
         SCREENS->SetCurrentPanel_49F770("MP Setup Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 3:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Set9D4_421AB0(0);
-        APP480->Set9D8_421AC0(0);
-        APP480->Set928_421A60(1);
-        APP480->SetByte_5BB1E0(0);
-        APP480->SetByte_5BB210(0);
-        APP480->SetByte_5BB1F0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(1);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480Scn;
         SCREENS->SetCurrentPanel_49F770("Select Scenario Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 4:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480CGame;
         SCREENS->SetCurrentPanel_49F770("Campaign Game Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 5:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480CSel;
         SCREENS->SetCurrentPanel_49F770("Campaign Selection Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 6:
         M_4EE2D0();
-        APP480->M_421AF0(0);
-        APP480->Hook_421E60();
+        g_game_6645c4->M_421AF0(0);
+        g_game_6645c4->Hook_421E60();
         new T4F0480Load;
         SCREENS->SetCurrentPanel_49F770("Load Saved Game Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         break;
     case 11:
         M_4EE2D0();
-        APP480->M_5BA080(0, 0);
+        g_game_6645c4->M_5BA080(0, 0);
         break;
     case 12:
         M_4EE2D0();
@@ -2949,7 +2835,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         break;
     case 13:
         M_4EE2D0();
-        APP480->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         new T4F0480CEd;
         SCREENS->SetCurrentPanel_49F770("Campaign Editor Screen", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
@@ -2977,26 +2863,26 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             char buf[100];
             T6251Guid guid;
             LeaveSession_4ECE90();
-            APP480->Hook_421E60();
-            APP480->M_421AF0(1);
+            g_game_6645c4->Hook_421E60();
+            g_game_6645c4->M_421AF0(1);
             if (CTL340(field_9e8)->M_4BD5A0() == -2)
                 NET480->SetGuid_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(field_c18));
             else
                 NET480->SetGuid_42F0B0(((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()));
             NET480->M_4320E0(0);
-            NET480->SetMyName_42E2F0(APP480->M_41CE60());
-            ((Sprintf4F0480)sub_5FCE14_sprintf)(buf, GetString_4A2180(0x2415), APP480->M_41CE60());
+            NET480->SetMyName_42E2F0(g_game_6645c4->M_41CE60());
+            ((Sprintf4F0480)sub_5FCE14_sprintf)(buf, GetString_4A2180(0x2415), g_game_6645c4->M_41CE60());
             NET480->SetSessionName_42E1E0(buf, 0);
             NET480->SetSessionName_42E1E0(buf, 1);
             T4F0480Area* area = (T4F0480Area*)field_20;
             SCREENS->SetCurrentPanel_49F770("Main Menu", 0);
-            APP480->M_41F8A0();
+            g_game_6645c4->M_41F8A0();
             T6251Guid cur = NET480->field_12dc;
             if (cur == g_62e3b8)
-                APP480->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
+                g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
             else
-                APP480->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
-            APP480->M_41F8A0();
+                g_game_6645c4->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
+            g_game_6645c4->M_41F8A0();
             WinExec("data\\closedpw.exe", 0);
             T4F0480Sys* sys = area->sys;
             if (sys->field_3c == 2 && sys->field_3d == 2)
@@ -3022,9 +2908,9 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         break;
     case 16:
         M_4EE2D0();
-        APP480->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         WinExec(field_a08, 3);
-        APP480->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         break;
     case 18:
         M_4EE2D0();
@@ -3119,7 +3005,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
     g_game_6645c4->Hook_421E60();
     REG340->WriteString_4BDFB0(1, "Default Age Of Empires Multiplayer Service",
         CTL340(service_list_9e8)->GetCurLineValue_4BD490(), strlen(CTL340(service_list_9e8)->GetCurLineValue_4BD490()) + 1);
-    g_comm_handler_664520->SetMyName_42E2F0(APP340->M_41CE60());
+    g_comm_handler_664520->SetMyName_42E2F0(g_game_6645c4->M_41CE60());
     if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
     {
         field_c25 = 1;
@@ -3226,11 +3112,11 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
     {
         
         if (g_62e3b8 == NET480->field_12dc)
-            APP480->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
+            g_game_6645c4->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
-            APP480->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
+            g_game_6645c4->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
     }
-    APP480->M_41F8A0();
+    g_game_6645c4->M_41F8A0();
     buf[0] = 0;
     if (!join_list_9f4) {
         g_game_6645c4->M_5B4520();
@@ -3238,7 +3124,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
         MessageBox_4A5D40(buf, 0, 0x1c2, 0x64, 1);
         return 1;
     }
-    g_comm_handler_664520->SetMyName_42E2F0(APP480->M_41CE60());
+    g_comm_handler_664520->SetMyName_42E2F0(g_game_6645c4->M_41CE60());
     if (field_c28 > 0) {
     int h;
     if (join_list_9f4->M_437CA0(sel)) {
@@ -3385,13 +3271,13 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
     g_game_6645c4->Hook_421E60();
     T4F0480Area* area = (T4F0480Area*)render_area_20;
     SCREENS->SetCurrentPanel_49F770("Join Screen", 0);
-    APP480->M_41F8A0();
+    g_game_6645c4->M_41F8A0();
     cur = NET480->field_12dc;
     if (cur == g_62e3b8)
-        APP480->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
+        g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
     else
-        APP480->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
-    APP480->M_41F8A0();
+        g_game_6645c4->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
+    g_game_6645c4->M_41F8A0();
     WinExec("data\\closedpw.exe", 0);
     T4F0480Sys* sys = area->sys;
     if (sys->field_3c == 2 && sys->field_3d == 2)
