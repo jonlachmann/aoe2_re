@@ -7884,7 +7884,9 @@
    "0x4B9E70",
    "0x4B9EF0",
    "0x4B9F60"
-  ]
+  ],
+  "path": "Source/ui/tu_4B9D20.cpp",
+  "path_name": "placeholder"
  },
  "TU139": {
   "kind": "game",

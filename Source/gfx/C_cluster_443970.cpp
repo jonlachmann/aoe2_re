@@ -1,18 +1,10 @@
 #include "C_cluster_443970.hpp"
 
-
 // 0x4B9E20 — run the base initializer, install the vtable, and return this.
 class T4B9D20 {
 public:
     void Init_4B9D20();
 };
-MATCH_FUNC(0x4B9E20)
-int C_cluster_443970::Ctor_4B9E20()
-{
-    ((T4B9D20*)this)->Init_4B9D20();
-    *(void**)this = (void*)0x6231A4;
-    return (int)this;
-}
 
 // 0x5C5330 — constructor of the 0x62C7CC main view (a TRIBE_Main_View game view):
 // base ctor 0x5DEF00 (EH-protected), vtable 0x62C7CC, then the 0x5C53B0 reset.

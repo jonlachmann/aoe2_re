@@ -76,17 +76,6 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
     FixPictureRects_4B8A80();
 }
 
-MATCH_FUNC(0x4B9D20)
-C_vt6230B0* C_vt6230B0::Init_4B9D20()
-{
-    this->Init_4B8730();
-    field_1c8 = 1;
-    field_1cc = 0;
-    *(void**)this = (void*)0x6230b0;
-    return this;
-}
-
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -100,31 +89,6 @@ class Td4b9d70 {
 public:
     void Other_4b9d70();
 };
-MATCH_FUNC(0x4B9D50)
-C_vt6230B0* C_vt6230B0::D_4B9D50(int flags)
-{
-    ((Td4b9d70*)this)->Other_4b9d70();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x4B9D70)
-void S4B9D70::M_4B9D70()
-{
-    *(void**)this = (void*)0x6230B0;
-    ((T4B88A0*)this)->Other_4B88A0();
-}
-MATCH_FUNC(0x4B9F60)
-void __cdecl sub_4B9F60()
-{
-    sub_4B9600();
-}
-
-MATCH_FUNC(0x4B9E00)
-void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
-{
-    this->Layout_4B8910(a1, a2, a3, a4);
-}
 
 // 0x4B9E70 — setup of the 0x1D0-byte 0x6231A4 scroll panel (ctor 0x4B9E20,
 // created by TEasy_Panel::CreateScrollbar_4A57B0): record the +0x1C8/+0x1CC pair from the
@@ -132,17 +96,3 @@ void C_vt6230B0::SetPos_4B9E00(int a1, int a2, int a3, int a4)
 // zeros in the unused slots; on success store the +0x100/+0x104 pair from
 // a11/a12 and return 1. Named after the caller's view so its call binds here.
 #include "ui/T4A57B0Scroll.hpp"
-MATCH_FUNC(0x4B9E70)
-int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
-                                int a7, int a8, int a9, int a10, int a11,
-                                int a12, int a13, int a14)
-{
-    field_1c8 = a13;
-    field_1cc = a14;
-    if (((TPicturePanel*)this)->Setup_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
-                                     a9, 0, a10, 1) == 0)
-        return 0;
-    field_100 = a11;
-    field_104 = a12;
-    return 1;
-}

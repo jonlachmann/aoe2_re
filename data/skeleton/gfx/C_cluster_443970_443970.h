@@ -18,8 +18,8 @@ public:
     void method_009();  // sub_4B6890 [matched] — Source/ui/C_pnl_msg.cpp
     void method_010();  // sub_4B7F20 [matched] — Source/ui/C_pnl_pic.cpp
     void method_011();  // sub_4B8730 [matched] — Source/ui/C_pnl_scbr.cpp
-    void method_012();  // sub_4B9D20 [matched] — Source/ui/C_vt6230B0.cpp
-    void method_013();  // sub_4B9E20 [matched] — Source/gfx/C_cluster_443970.cpp
+    void method_012();  // sub_4B9D20 [matched] — Source/ui/tu_4B9D20.cpp
+    void method_013();  // sub_4B9E20 [matched] — Source/ui/tu_4B9D20.cpp
     void method_014();  // sub_4B9F70 [matched] — Source/ui/C_vt621F6C.cpp
     void method_015();  // sub_4CC540 [matched] — Source/ui/tu_4CC540.cpp
     void method_016();  // sub_4D6930 [matched] — Source/ui/scr_cred.cpp
