@@ -36,15 +36,15 @@ public:
     void Init_5995B0();
     void Vt_599820(int a1);
     void Vt_599880(int p1, int p2, int p3, int p4);
-    bool M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
+    bool Line_5999F0(int a1, int a2, int a3, int a4, int a5, int a6);
     bool M_5998F0(int a1, int a2, int a3, int a4);
-    bool M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6);
+    bool ElevLine_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6);
     bool Road_599B40(int x0, int y0, int x1, int y1);
     bool Free_59AF30(int x, int y);
     void Dry_59B020(int x0, int y0, int x1, int y1);
     void Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain);
     bool M_59B730(int x0, int y0, int x1, int y1, int a5);
-    bool M_59B780(int x0, int y0, int x1, int y1, char kind);
+    bool KillType_59B780(int x0, int y0, int x1, int y1, char kind);
     bool M_59A080(TRect r);
     int M_59A0C0(int x, int y, TRect r);
     void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,

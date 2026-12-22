@@ -67,7 +67,7 @@ class T54FED0Stats {
 public:
     int Get_579640(int i);
     void SetSn_579660(int i, int v);
-    void M_580680(int v);
+    void EndAttackDelay_580680(int v);
 };
 class T54FED0Ctx {
 public:
@@ -171,7 +171,7 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
             continue;
         }
         if (node->M_40A310() == 5 && n == 0) {
-            ((T54FED0Ai*)ai_5c0)->stats_40e4.M_580680(1);
+            ((T54FED0Ai*)ai_5c0)->stats_40e4.EndAttackDelay_580680(1);
             node->SetInt_40A3A0(0);
             node->SetInt_40A3B0(1);
             node = (T54FED0Node*)node->next_6c;

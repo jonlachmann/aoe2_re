@@ -2698,5 +2698,53 @@
 "name": "SaveFacing_52F300",
 "new": "Delete_52F300",
 "why": "slot +0x358 building body: deleted_1A4 = 1, keeps the damage facet in +0x1B4, Cancel_52F320"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "M_580BA0",
+"new": "ExplorationDone_580BA0",
+"why": "explored ratio (Ratio_5DDCF0 * 100) >= sn-initial-exploration-required (1 when the SN is <= 0)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "M_580680",
+"new": "EndAttackDelay_580680",
+"why": "sets fd08 when sn-initial-attack-delay-type is 0 or equals the event id"
+},
+{
+"cls": "TRIBE_Map",
+"name": "M_5999F0",
+"new": "Line_5999F0",
+"why": "Line_47EB50 then the rectangle grown by the width"
+},
+{
+"cls": "TRIBE_Map",
+"name": "M_599A80",
+"new": "ElevLine_599A80",
+"why": "ElevLine_47ED40 then the rectangle grown by the widths"
+},
+{
+"cls": "TRIBE_Map",
+"name": "M_59B780",
+"new": "KillType_59B780",
+"why": "every object of master type `kind` on the tiles of the rectangle gets V70 (Kill)"
+},
+{
+"cls": "C_cluster_57E250",
+"name": "M_580BA0",
+"new": "ExplorationDone_580BA0",
+"why": "view of TribeTacticalAIModule: same slot/body (M_580BA0)"
+},
+{
+"cls": "S574CA0",
+"name": "M_580BA0",
+"new": "ExplorationDone_580BA0",
+"why": "view of TribeTacticalAIModule: same slot/body (M_580BA0)"
+},
+{
+"cls": "T54FED0Stats",
+"name": "M_580680",
+"new": "EndAttackDelay_580680",
+"why": "view of TribeTacticalAIModule: same slot/body (M_580680)"
 }
 ]

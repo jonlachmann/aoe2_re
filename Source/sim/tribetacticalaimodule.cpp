@@ -453,7 +453,7 @@ public:
     void Assign_57E250();
     void Regroup_57E780();
     void Fill_57EDF0();
-    int M_580BA0();
+    int ExplorationDone_580BA0();
     void Rebalance_581070();
     void Rally_581F10();
     bool M_582250(unsigned long start, unsigned long slice);
@@ -1348,7 +1348,7 @@ int TribeTacticalAIModule::Update_573760(int unused)
     p->f174c = 0;
     list_1064.Clear();
     if (player_f4->info_f0->clock_8c->time_10 / 1000 >= (unsigned int)Sn(104))
-        M_580680(2);
+        EndAttackDelay_580680(2);
     int target = player_f4->diplo_1348.Pick_40D030(Sn(124), Sn(128), Sn(188), Sn(195));
     int ally = player_f4->diplo_1348.Pick_40D160(Sn(124), Sn(128));
     list_c98.Clear();
@@ -1551,7 +1551,7 @@ int TribeTacticalAIModule::Save_573F60(int fd)
     sub_4BEBD0(fd, &time_c8c, 4);
     sub_4BEBD0(fd, &fc90, 4);
     sub_4BEBD0(fd, &fc94, 4);
-    sub_4BEBD0(fd, &fd08, 4);
+    sub_4BEBD0(fd, &attack_allowed_d08, 4);
     sub_4BEBD0(fd, &step_d0c, 4);
     sub_4BEBD0(fd, &fd30, 4);
     sub_4BEBD0(fd, &fd34, 4);
@@ -1654,7 +1654,7 @@ int S574CA0::Update_574CA0()
             Gatherers_5767F0();
             break;
         case 11:
-            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || ExplorationDone_580BA0()) {
                 int n;
                 int have = CountTraders_583510(&n);
                 int count = player_f4->ids_1990.count;
@@ -1683,7 +1683,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 12:
-            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || ExplorationDone_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     S574CA0Obj* obj;
                     if (fd34 != 1 || (obj = player_f4->Find_4111E0(3, 0x114, 1)) == 0) {
@@ -1706,7 +1706,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 13:
-            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || ExplorationDone_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
                         int r = player_f4->sub_104.Next_54FED0(0);
@@ -2708,7 +2708,7 @@ void TribeTacticalAIModule::Task_577F10(T629C5CGroup* g, int start)
 #ifndef MATCHED_NATIVE
     if (!g || (g->type_48 != 0x64 && g->type_48 != 0x66))
         return;
-    if (!fd08 && !g->flags_1a0.Test_578230(3))
+    if (!attack_allowed_d08 && !g->flags_1a0.Test_578230(3))
         return;
     int pt[2];
     pt[0] = 1;

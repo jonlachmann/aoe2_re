@@ -413,7 +413,7 @@ int TribeTacticalAIModule::Retaskable_580B60(int id)
 }
 
 MATCH_FUNC(0x580BA0)
-int TribeTacticalAIModule::M_580BA0()
+int TribeTacticalAIModule::ExplorationDone_580BA0()
 {
     if (sn_initial_exploration_required_444 <= 0)
         return 1;
@@ -476,7 +476,7 @@ void TribeTacticalAIModule::AllyMessage_580BF0(int a, int b, int c)
 MATCH_FUNC(0x580DD0)
 int TribeTacticalAIModule::M_580DD0(int unused, int p, int b, int c)
 {
-    if (!fd08)
+    if (!attack_allowed_d08)
         return 0;
     player_f4->diplo_1348.Set_40CE70(p, 0, 100);
     T629C5CGroup* g;

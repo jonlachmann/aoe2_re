@@ -939,7 +939,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
                 else if (player_f4->info_f0->clock_8c->Difficulty_5EA3A0() == 4)
                     Sn(104)--;
                 else
-                    ((TribeTacticalAIModule*)((char*)player_f4 + 0x40e4))->M_580680(3);
+                    ((TribeTacticalAIModule*)((char*)player_f4 + 0x40e4))->EndAttackDelay_580680(3);
             }
         }
         fefc[Own579AF0(att)->id_9c]++;
@@ -2673,11 +2673,11 @@ void TribeTacticalAIModule::Mark_580640(int id, char x, char y)
 }
 
 MATCH_FUNC(0x580680)
-void TribeTacticalAIModule::M_580680(int id)
+void TribeTacticalAIModule::EndAttackDelay_580680(int id)
 {
-    if (fd08 != 1) {
+    if (attack_allowed_d08 != 1) {
         if (sn_initial_attack_delay_type_3c0 == 0 || sn_initial_attack_delay_type_3c0 == id)
-            fd08 = 1;
+            attack_allowed_d08 = 1;
     }
 }
 

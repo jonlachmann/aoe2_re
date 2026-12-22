@@ -1126,5 +1126,11 @@
 "name": "field_1c4",
 "new": "inner_1C4",
 "why": "same offset in the unit hierarchy: RGE_Action_Object inner_1C4"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "fd08",
+"new": "attack_allowed_d08",
+"why": "set by EndAttackDelay_580680 (sn-initial-attack-delay-type event); 0x580DD0 does nothing while 0"
 }
 ]

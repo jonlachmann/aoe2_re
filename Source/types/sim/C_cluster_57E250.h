@@ -62,7 +62,7 @@ public:
     void Assign_57E250();
     void Regroup_57E780();
     void Fill_57EDF0();
-    int M_580BA0();
+    int ExplorationDone_580BA0();
     int M_580DD0(int, int, int, int);
     void Rebalance_581070();
     void Form_581340();  // aka Reset_581340

@@ -382,7 +382,7 @@ public:
     T629C5CList list_cc8;         // +0xCC8
     int fcd8[4];                  // +0xCD8
     int fce8[8];                  // +0xCE8 per-kind counts (tracked record +0x04)
-    int fd08;                     // +0xD08
+    int attack_allowed_d08;                     // +0xD08
     int step_d0c;                 // +0xD0C update step (0x573680 names it)
     int fd10[4];                  // +0xD10
     int fd20[4];                  // +0xD20
@@ -495,7 +495,7 @@ public:
     int SiteCount_5801A0();
     int Gather_580240(T629C5CGroup* g);
     void Paint_580290(class C_vt620BF8* map);
-    void M_580680(int id);
+    void EndAttackDelay_580680(int id);
     T629C5CRec* FindRec_580920(int id);
     T629C5CRec* AddRec_580950(int id);
     void Assign_57E250();
@@ -509,7 +509,7 @@ public:
     int Collect_57F9E0();
     int Locate_5806B0(int id, int* xy); // xy[0], xy[1] tile position
     int RemoveRec_580A20(int id);
-    int M_580BA0();
+    int ExplorationDone_580BA0();
     bool M_581510(int id);
     int IsTracked_580AF0(int id);         // 0x580AF0 id among recs_564
     int Get_580E50(int kind);     // 0x580E50 fce8[kind] (0..3) or -1

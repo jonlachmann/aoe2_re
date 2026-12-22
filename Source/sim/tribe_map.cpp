@@ -559,7 +559,7 @@ bool TRIBE_Map::M_5998F0(int a1, int a2, int a3, int a4)
 // 0x5999F0 — clamp helper call, then normalise the two diagonal point pairs
 // around the radius a5 and forward to the 0x59B0E0 drawer (this in ecx).
 MATCH_FUNC(0x5999F0)
-bool TRIBE_Map::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
+bool TRIBE_Map::Line_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     Line_47EB50(a1, a2, a3, a4, a5, a6);
 
@@ -594,7 +594,7 @@ bool TRIBE_Map::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 MATCH_FUNC(0x599A80)
-bool TRIBE_Map::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
+bool TRIBE_Map::ElevLine_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
 {
     ((T47ED40*)this)->ElevLine_47ED40(a1, a2, a3, a4, a5, a6);
 
@@ -1496,7 +1496,7 @@ bool TRIBE_Map::M_59B730(int x0, int y0, int x1, int y1, int a5)
 }
 
 MATCH_FUNC(0x59B780)
-bool TRIBE_Map::M_59B780(int x0, int y0, int x1, int y1, char kind)
+bool TRIBE_Map::KillType_59B780(int x0, int y0, int x1, int y1, char kind)
 {
 #ifndef MATCHED_NATIVE
     int n = 0;
