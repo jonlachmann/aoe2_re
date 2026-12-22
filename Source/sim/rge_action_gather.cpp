@@ -453,6 +453,11 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
 #ifndef MATCHED_NATIVE
 // 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
 // 2026-12-22 wave 7 (43): case 6's 0xF2/3 test negated (`!(..)`, De Morgan, split ifs): 43, byte-identical.
+// 2026-12-22 wave 8 (43): the three SetState(0xF2) copies: the original keeps the case-6 !t inline copy (edx
+// vptr), the case-6 end copy (eax) and set_f2a; status 4 of 0xB/0xF/0xF2 jumps into the case-6 end copy. Ours
+// picks edx for the case-6 end copy (pickdiff: phase break at SetState(7), IL order L605/L602/L595), so it
+// merges into the !t copy and status 4 keeps its own. pickwhatif --scan: best 170 (@74-1), no match; `goto
+// set_f2b` from status 4: 96; a block-local id for the case-6 end test: 43.
 WIP_FUNC(0x404850)
 char RGE_Action_Gather::Update_404850()
 {

@@ -248,6 +248,8 @@ public:
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 // 2026-12-21 wave 3: the extra store is `v` written to [esp+0x20] (the slot `type` uses later) while v
 // also sits in ebp; reusing u for v or an if(0) arm: no change.
+// 2026-12-22 wave 8 (5): v through inline helpers taking it by reference / const& / pointer (address taken)
+// still folds to ebp only (5); wave 8 sweeps: nothing.
 WIP_FUNC(0x546CC0)
 char TRIBE_Action_Make_Obj::Finish_546CC0()
 {

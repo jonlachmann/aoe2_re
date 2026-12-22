@@ -504,6 +504,9 @@ public:
 // the target_10 check's fail copy (laid out after it). `goto fail` into the second if gives that layout
 // but then SetTarget2_58(0) pushes eax (the known-0 call result) instead of 0 and the default/fcomp
 // cross-jumps change (42); C1 normalises if/goto/if(0) spellings alike.
+// 2026-12-22 wave 8 (28): jumps.sh: the return-join list has the first copy (L513) ahead of the third if's
+// (L520), so ours keeps the first; nested/inverted/split forms of either if: 28 or 53, goto forms (also with
+// the target2 test nested or `== 0`): 42.
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {

@@ -1784,6 +1784,10 @@ int* RGE_Unit_Group::Count_46C750(int i)
 // test) and is not jump-threaded (a failed test goes to the next stance test); the Far helper with d
 // by value/reference/pointer, explicit tests with a cached or re-read stance, and the head-merge shape
 // (Dist in each arm) were all 40..59.
+// 2026-12-22 wave 8 (40): written out in the arm (`if (stance_CC == 2 && d > 2.5f) return 0;` x3, any spelling:
+// nested, !(<=), inline helpers reading g->stance_CC or *d) the no-target arm gets the original's d home
+// (fstp/fld per test) and stance in one register without threading, but the returns become `je` to one shared
+// return 0 where the original falls into dupB copies (58); only the Far(d, st) param form gives the copies.
 WIP_FUNC(0x46C770)
 int RGE_Unit_Group::InRange_46C770(int id, int targetId)
 {

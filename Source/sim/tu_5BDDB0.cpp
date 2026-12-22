@@ -585,6 +585,9 @@ void S5BE940::Adjust_5BEC40(int limit)
 // `found = 1` written before `if (units) *out = u;` (34 -> 18 alone; NOT the binary's order: the original
 // sets bl=1 after the store, the binary-order forms are 34). Left: the ternary's i == 10 arm materialises
 // `sete` (if/else-if goto forms 32..44, switch 44, inline helpers 18/19), cl vs dl for `used`.
+// 2026-12-22 wave 8 (15): the binary's v == -1 test is nested ifs (i == 10 -> f6c test + jmp; else i == 11 &&
+// f70), and nested forms give `used` the original's cl, but lay the i == 11 arm out of line (39; swapped arms
+// 43, `v != -1` else-if 32, with the found store in binary order 65); `!(i == 10 ? f6c : (i == 11 && f70))`: 15.
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int* count, RGE_Action_Object** obj,
                            RGE_Player** player1, RGE_Player** player2)

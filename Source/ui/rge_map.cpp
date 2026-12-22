@@ -2699,6 +2699,12 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 // the uncached (int)x/(int)y in the placement loop and the RemoveAt_482670 cross-jump.
 // 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97; no `c` local for the
 // placement byte (read in the switch, scripted unname.py): 96.
+// 2026-12-22 wave 8 (96): `unsigned char c = trec[t].objPlace_17e[j];` before the m test (the binary's load
+// order, stored to the dead keepMin home) and `switch (c)`: 97. The (int)x/(int)y CSE from the tile index into
+// the placement loop survives `(float)x`/`(int)x` casts in both cases, `rows[(int)y][(int)x]`, `rows[y] + x`, a
+// row local and inline Tile helpers (short or int params): all 95-97. 0x481100's `int ok = 1; if (d < 1000)`
+// form: 96. Wave 8 sweeps (loopx, tails, retshape, sinkinc, unname7, namesub2, argloc, swap2, initx, xshape,
+// posret, guardmerge, scopex, declmoveg, cmpflip, accgreedy, accself, slotcombo, pairx3): nothing.
 WIP_FUNC(0x480C20)
 void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)

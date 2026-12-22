@@ -773,6 +773,9 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 // 2026-12-21 wave 4: `c->total_30 = 0;` gives the same `mov [esi+0x20],eax` as the old int-cast store.
 // tot still stays on x87: tot = total re-read, chained `c->total_30 = tot = ...`, a float* to total,
 // tot also assigned in the 0/100/99 paths, compare spellings, inline accessors at every member read: 6.
+// 2026-12-22 wave 8 (6): the sum written twice (`tot = E; c->total_30 = E;`, the 0x468CF0 lever) with E as
+// `(((c->sz_28) + c->sx_20) + c->sflag_2c) + c->sy_24` (plain parens reorder the fadds: 11) keeps the order
+// but tot stays on x87 (6); `*&tot`, a const& compare helper, nested ifs, a goto-next form: 6.
 WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
@@ -1020,6 +1023,10 @@ int C_global_751A28::Grow_568CF0(int n)
 #pragma intrinsic(memset)
 #pragma function(strcpy)
 // 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
+// 2026-12-22 wave 8 (150): toy tests on `sub eax,900000`: VC6 emits `add r,-K` whenever the left operand is a
+// variable or a CSE temp carried from another block (the `now <= 900000` compare block), `sub r,K` only for an
+// expression temp loaded in the same block (`return g->t - 900000;`); every two-block spelling (inline Lim(),
+// re-read through another pointer type, 15 * 60000, 900000UL, -900000 + now) gave add, SP3's c2 too.
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
