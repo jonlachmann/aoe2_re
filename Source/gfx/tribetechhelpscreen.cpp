@@ -4912,25 +4912,13 @@ void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 #endif
 
 #ifndef MATCHED_NATIVE
-// Left: register roles. Original: this esi, w ebx, per ebp, cx edi, rows in
-// ecx/[esp+0x10] (not enregistered), top in the dead y slot; ours gives rows
-// ebp and cx ecx. Spot anchors (&spot.c / icons->c) and the frame match.
-// Tried n local, if(count>0) around the loop, store orders; permute.py
-// --climb 8: 178 -> 169 (cnt++/col moves only).
-// W9-9: 174 -> 77. `y +=` as the row top (lands in y's slot like the
-// original), per computed from border before cx (icons walk now ecx). Left:
-// per edi / cx ebp swapped (cx prio 88 < per 96; cx-first gives cx ecx),
-// cnt=i=0 via a zero register (orig immediates), y add not sunk past the
-// count>0 guard.
-// WIP: 49 instructions differ (was 63; permute: swapped cx/col and y +=/col/i declaration order; cleaned pad).
-// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 49 (baseline), no drop.
-// Tried swap i/cx declaration order (49), move y += before i/cx declarations (54); guided_search 49 -> 49.
-// wave 7 2026-12-22 (49 -> 15): `int tw = width_184;` before tx (the original loads the width into ebp
-// before the tx clamp: 28) and the spot records indexed by cnt (the spot pointer IV is bumped at
-// cnt++ like the original, i stays the icons index: 15). Left: the original sinks the `y +=` add (and
-// y store) below the loop's count > 0 guard and stores cnt = 0 first; `int t` + `y += t` placements,
-// for-init, an explicit `if (i < count)` guard (28), do-while (67): no move.
-WIP_FUNC(0x45ABD0)
+// 0x45ABD0 — lay the help icons out in rows at the bottom of the popup (spot
+// records, at most 4), then fit the text box above them.
+// 2026-12-22 wave 8 (15 -> MATCH): the row top is its own variable `ry` added to y at each
+// spot (`spot.e = y + ry`, `ry += 0x44` per row): C2 strength-reduces y + ry into a new IV
+// whose start value is added after the loop's count > 0 guard and lives in the dead y slot,
+// which is the original's "sunk" `y +=`; i declared in the for (after cnt) stores cnt = 0 first.
+MATCH_FUNC(0x45ABD0)
 void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
     field_f8 = 0;
@@ -4944,11 +4932,10 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
             rows = 1;
         else if (icons->count % per > 0)
             rows++;
-        int i = 0;
         int cx = border_198 + 0x1e;
-        y += h - rows * 0x44 - border_198;
+        int ry = h - rows * 0x44 - border_198;
         int cnt = 0;
-        for (; i < icons->count; i++)
+        for (int i = 0; i < icons->count; i++)
         {
             if (i >= 4)
                 break;
@@ -4956,12 +4943,12 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
             spot_100[cnt].c = icons->c[i];
             spot_100[cnt].b = icons->b[i];
             spot_100[cnt].d = x + cx;
-            spot_100[cnt].e = y;
+            spot_100[cnt].e = y + ry;
             cnt++;
             if (++col > per)
             {
                 cx = border_198 + 0x1e;
-                y += 0x44;
+                ry += 0x44;
             }
             else
                 cx += 0x5e;
