@@ -1366,7 +1366,9 @@ bool RGE_Map::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1
 // +16 (loop preheader) -N per block it is only live through (the strength-reduced copy loop at bw=2, the
 // two free tests/calls) +6 (final store, N=3); it needs -4. Named oe/op before the frees, ev/pv in the copy
 // loop and inline FreeIf/ExtAt/PairAt helpers add no range (folded copies, no call result): 8.
-WIP_FUNC(0x47CDF0)
+// 2026-12-22 wave 9: MATCH: the three allocations as `new T[n]` instead of `(T*)operator new(n * size)`
+// (the pair list's alone is enough: its cast-free IL lowers np's pass-0 priority as prioscan asked).
+MATCH_FUNC(0x47CDF0)
 int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {
     int nx = 0;
@@ -1400,8 +1402,8 @@ int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
     }
     if (nExt_8ed0 >= capExt_8ed4 || capExt_8ed4 == 0) {
         int cap = capExt_8ed4 + 8;
-        M6213Ext* ne = (M6213Ext*)operator new(cap * 4);
-        M6213Pair** np = (M6213Pair**)operator new(cap * 4);
+        M6213Ext* ne = new M6213Ext[cap];
+        M6213Pair** np = new M6213Pair*[cap];
         for (i = 0; i < cap; i++) {
             if (i < nExt_8ed0) {
                 *(int*)&ne[i] = *(int*)&ext_8ed8[i];
@@ -1438,7 +1440,7 @@ int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
         ny = (h + 1) >> 1;
         cnt = (ny + nx) * 2 - 4;
     }
-    pairs_8edc[nExt_8ed0] = (M6213Pair*)operator new((cnt + 2) * 8);
+    pairs_8edc[nExt_8ed0] = new M6213Pair[cnt + 2];
     M6213Pair* list = pairs_8edc[nExt_8ed0];
     list[0].b = cnt + 1;
     list[0].a = 0;
