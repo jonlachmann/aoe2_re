@@ -1843,6 +1843,12 @@ void RGE_Unit_Group::ClearStance_46C950()
 // each); inline Len helpers (const&, pointer, double), a Lt(d, r) helper, double l: no change or worse.
 // 2026-12-21 (wave 4, 34): the sqrt CSE also survives reading d through Vector3* locals in one or two
 // of the three tests (26 combinations, all 34).
+// 2026-12-22 (wave 7, 34 -> 6): the second test re-reads form_F0->type_00 instead of ft (copysub.py;
+// that breaks the sqrt CSE, each test computes its own), and tests 1/2 assign the sqrt to l like
+// test 3 (`(l = sqrt(..)) < farR`: the plain compare loaded farR onto the x87 stack, fcompp, instead
+// of the original's `fcomp [farR]`). Left: `type = 2` is set after the form_F0 guards in the
+// original (`int type; ... type = 2;` before the stance test gives that, but type then loses ebx to
+// the world pointer: 26), and the type == 6 test's branch polarity (je to the shared `mov ebx,2`).
 WIP_FUNC(0x46C980)
 void RGE_Unit_Group::M_46C980(int stance)
 {
@@ -1877,9 +1883,9 @@ void RGE_Unit_Group::M_46C980(int stance)
             if (PathDone_488800() == 1 && M_46E890() == 0) {
                 int ft = form_F0->type_00;
                 float l;
-                if (ft == 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < farR)
+                if (ft == 1 && (l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) < farR)
                     type = 2;
-                else if (ft != 1 && sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x) < nearR)
+                else if (form_F0->type_00 != 1 && (l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) < nearR)
                     type = 2;
                 else if ((l = sqrt(Z46C980(d) * Z46C980(d) + d.x * d.x)) > nearR && l > farR)
                     type = 1;
