@@ -6,6 +6,6 @@
 
 class C_cluster_45FD90 {
 public:
-    void method_000();  // sub_45FD90 [matched] — Source/gfx/draw_area.cpp
-    void method_001();  // sub_460D40 [wip] — Source/gfx/draw_area.cpp
+    void method_000();  // sub_45FD90 [matched] — Source/gfx/tdrawarea.cpp
+    void method_001();  // sub_460D40 [wip] — Source/gfx/tdrawarea.cpp
 };

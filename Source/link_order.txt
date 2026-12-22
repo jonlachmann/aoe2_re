@@ -85,7 +85,7 @@ TU077  44F1D0-45B600  low     Source/gfx/C_TribeTechHelpScreen.cpp(57), Source/u
 TU078  45B600-45CEA0  low     Source/gfx/tribe_dialog_vote.cpp  [inferred: core vt:0x6203EC TRIBE_Dialog_Vote]
 TU079  45CEA0-45D960  low     Source/gfx/rge_doppelganger_object.cpp  [inferred: core vt:0x6205D0 RGE_Doppelganger_Object]
 TU080  45D960-45DDB0  low     Source/gfx/tu_45D960.cpp  [placeholder]
-TU081  45DDB0-462500  low     Source/gfx/draw_area.cpp(44), Source/gfx/C_cluster_45DF20.cpp(22), Source/gfx/C_cluster_45F5C0.cpp(2)  [current]
+TU081  45DDB0-462500  low     Source/gfx/tdrawarea.cpp (edge functions left in place: 45DDB0 C_cluster_45DF20.cpp, 45DE90 C_cluster_45DF20.cpp, 45DF20 C_cluster_45DF20.cpp, 45DFE0 C_cluster_45DF20.cpp, 45E2C0 C_cluster_45DF20.cpp, 45E4C0 C_cluster_45DF20.cpp, 45E7E0 C_cluster_45DF20.cpp, 45E8F0 C_cluster_45DF20.cpp, 45E930 C_cluster_45DF20.cpp, 45EA60 C_cluster_45DF20.cpp, 45EA80 C_cluster_45DF20.cpp, 45EAE0 C_cluster_45DF20.cpp, 45EDE0 C_cluster_45DF20.cpp, 45EE50 C_cluster_45DF20.cpp, 45EE80 C_cluster_45DF20.cpp, 45EF10 C_cluster_45DF20.cpp, 45F0A0 C_cluster_45DF20.cpp, 45F0F0 C_cluster_45DF20.cpp, 45F1A0 C_cluster_45DF20.cpp, 45F3F0 C_cluster_45DF20.cpp, 45F5C0 C_cluster_45F5C0.cpp, 45F650 C_cluster_45DF20.cpp, 45F6F0 C_cluster_45F5C0.cpp, 45F8A0 C_cluster_45DF20.cpp)  [inferred: 44 of 68 functions are TDrawArea]
 TU082  462500-462C10  low     Source/gfx/rge_tech.cpp  [inferred: core vt:0x62094C RGE_Tech]
 TU083  462C10-463320  low     Source/gfx/tcampaignprogress.cpp  [inferred: 12 of 12 functions are TCampaignProgress]
 TU084  463320-464A30  high    Source/gfx/tplayerprofile.cpp  [inferred: 20 of its 22 functions are TPlayerProfile methods (no name string)]

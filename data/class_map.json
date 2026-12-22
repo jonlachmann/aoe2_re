@@ -74012,13 +74012,13 @@
     "address": "0x45FD90",
     "name": "sub_45FD90",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    },
    {
     "address": "0x460D40",
     "name": "sub_460D40",
     "state": "wip",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    }
   ],
   "extra_methods": []
@@ -74038,13 +74038,13 @@
     "address": "0x460660",
     "name": "sub_460660",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    },
    {
     "address": "0x460740",
     "name": "sub_460740",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    }
   ],
   "extra_methods": []
@@ -74064,25 +74064,25 @@
     "address": "0x461130",
     "name": "sub_461130",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    },
    {
     "address": "0x4611D0",
     "name": "sub_4611D0",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    },
    {
     "address": "0x461370",
     "name": "sub_461370",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    },
    {
     "address": "0x461400",
     "name": "sub_461400",
     "state": "matched",
-    "file": "Source/gfx/draw_area.cpp"
+    "file": "Source/gfx/tdrawarea.cpp"
    }
   ],
   "extra_methods": []

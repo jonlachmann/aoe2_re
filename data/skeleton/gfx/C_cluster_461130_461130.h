@@ -6,8 +6,8 @@
 
 class C_cluster_461130 {
 public:
-    void method_000();  // sub_461130 [matched] — Source/gfx/draw_area.cpp
-    void method_001();  // sub_4611D0 [matched] — Source/gfx/draw_area.cpp
-    void method_002();  // sub_461370 [matched] — Source/gfx/draw_area.cpp
-    void method_003();  // sub_461400 [matched] — Source/gfx/draw_area.cpp
+    void method_000();  // sub_461130 [matched] — Source/gfx/tdrawarea.cpp
+    void method_001();  // sub_4611D0 [matched] — Source/gfx/tdrawarea.cpp
+    void method_002();  // sub_461370 [matched] — Source/gfx/tdrawarea.cpp
+    void method_003();  // sub_461400 [matched] — Source/gfx/tdrawarea.cpp
 };

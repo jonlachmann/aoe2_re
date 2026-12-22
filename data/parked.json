@@ -631,7 +631,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x460D40": {
-  "file": "Source/gfx/draw_area.cpp",
+  "file": "Source/gfx/tdrawarea.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame homes: locals in different dead-param slots",

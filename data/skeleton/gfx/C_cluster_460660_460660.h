@@ -6,6 +6,6 @@
 
 class C_cluster_460660 {
 public:
-    void method_000();  // sub_460660 [matched] — Source/gfx/draw_area.cpp
-    void method_001();  // sub_460740 [matched] — Source/gfx/draw_area.cpp
+    void method_000();  // sub_460660 [matched] — Source/gfx/tdrawarea.cpp
+    void method_001();  // sub_460740 [matched] — Source/gfx/tdrawarea.cpp
 };

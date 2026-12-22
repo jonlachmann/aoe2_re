@@ -7427,9 +7427,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/draw_area.cpp",
+   "primary_file": "Source/gfx/tdrawarea.cpp",
    "owner_files": {
-    "Source/gfx/draw_area.cpp": 2
+    "Source/gfx/tdrawarea.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7444,9 +7444,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/draw_area.cpp",
+   "primary_file": "Source/gfx/tdrawarea.cpp",
    "owner_files": {
-    "Source/gfx/draw_area.cpp": 2
+    "Source/gfx/tdrawarea.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7461,9 +7461,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/draw_area.cpp",
+   "primary_file": "Source/gfx/tdrawarea.cpp",
    "owner_files": {
-    "Source/gfx/draw_area.cpp": 4
+    "Source/gfx/tdrawarea.cpp": 4
    },
    "other_files": [],
    "staged_files": [],
