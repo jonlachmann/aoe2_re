@@ -2203,7 +2203,9 @@
    "0x422340",
    "0x422420",
    "0x422440"
-  ]
+  ],
+  "path": "Source/app/basegame.cpp",
+  "path_name": "stem"
  },
  "TU041": {
   "kind": "game",

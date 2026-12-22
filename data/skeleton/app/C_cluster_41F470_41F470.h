@@ -6,6 +6,6 @@
 
 class C_cluster_41F470 {
 public:
-    void method_000();  // sub_41F470 [matched] — Source/app/C_cluster_41F470.cpp
-    void method_001();  // sub_41F540 [matched] — Source/app/C_cluster_41F470.cpp
+    void method_000();  // sub_41F470 [matched] — Source/app/basegame.cpp
+    void method_001();  // sub_41F540 [matched] — Source/app/basegame.cpp
 };

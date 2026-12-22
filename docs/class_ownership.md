@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 292 have split owner files.
+- 531 classes in the map; 291 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -55,7 +55,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D890` | app | 0x61D890 | Source/app/unitaimodule.cpp | Source/app/C_vt61D890.cpp, Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp | 58/58 |
 | `C_vt61DE70` | app | 0x61DE70 | Source/app/rge_active_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_animated_sprite.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61DEB8` | app | 0x61DEB8 | Source/app/rge_active_animated_sprite.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_sprite.cpp | 17/17 |
-| `C_vt61DF78` | app | 0x61DF78 | Source/app/C_vt61DF78.cpp | Source/app/rge_action_object.cpp, Source/app/unitaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
+| `C_vt61DF78` | app | 0x61DF78 | Source/app/basegame.cpp | Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/app/unitaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 90/90 |
 | `C_vt623E5C` | app | 0x623E5C | Source/ui/rge_scenario.cpp | Source/app/rge_action_object.cpp, Source/game/tlocaladdresslist.cpp | 5/5 |
 | `C_vt6280B4` | app | 0x6280B4 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp | 24/24 |
 | `C_vt628448` | app | 0x628448 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tu_540750.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
@@ -72,8 +72,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62C5A4` | engine-late | 0x62C5A4 | Source/engine-late/rge_victory_conditions.cpp | Source/engine-late/tribe_victory_conditions.cpp | 4/4 |
 | `C_vt62D080` | engine-late | 0x62D080 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/C_vt62D238.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp | 78/78 |
 | `C_vt62D238` | engine-late | 0x62D238 | Source/engine-late/C_vt62D238.cpp | Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp | 72/72 |
-| `C_cluster_421430` | game | — | Source/app/C_vt61DF78.cpp | Source/game/C_cluster_421430.cpp | 2/2 |
-| `C_cluster_421820` | game | — | Source/game/C_cluster_421820.cpp | Source/sim/tribe_game.cpp | 2/2 |
+| `C_cluster_421820` | game | — | Source/app/basegame.cpp | Source/sim/tribe_game.cpp | 2/2 |
 | `C_cluster_42E3E0` | game | — | Source/game/tlobbyhandler.cpp | Source/engine-late/C_cluster_42E3E0.cpp, Source/game/Com_hand.cpp | 5/5 |
 | `C_cluster_42E650` | game | — | Source/game/Com_hand.cpp | Source/engine-late/C_cluster_42E650.cpp | 2/2 |
 | `C_cluster_435A50` | game | — | Source/game/rge_combat_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
@@ -192,7 +191,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/rge_player.cpp | 102/102 |
 | `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/C_vt62B750.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/rge_player.cpp | 102/102 |
 | `C_vt62C064` | sim | 0x62C064 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_tml.cpp | 63/63 |
-| `C_vt62C1E0` | sim | 0x62C1E0 | Source/sim/tribe_game.cpp | Source/app/C_vt61DF78.cpp, Source/app/unitaimodule.cpp, Source/sim/C_vt62C1E0.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
+| `C_vt62C1E0` | sim | 0x62C1E0 | Source/app/basegame.cpp | Source/app/unitaimodule.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/sim/tribe_game.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/tribe_scenario.cpp | Source/ui/C_pnl_edit.cpp | 5/5 |
 | `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp | 79/79 |
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62D238.cpp | Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/tribe_world.cpp, Source/engine-late/tribe_world_5CE750.cpp | 72/72 |

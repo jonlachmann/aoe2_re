@@ -6394,67 +6394,67 @@
     "address": "0x41BC60",
     "name": "sub_41BC60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41CF70",
     "name": "sub_41CF70",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41FAC0",
     "name": "sub_41FAC0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC00",
     "name": "sub_41BC00",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41F610",
     "name": "sub_41F610",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41F630",
     "name": "sub_41F630",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C8F0",
     "name": "sub_41C8F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C950",
     "name": "sub_41C950",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C900",
     "name": "sub_41C900",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C920",
     "name": "sub_41C920",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C970",
     "name": "sub_41C970",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x407B40",
@@ -6472,25 +6472,25 @@
     "address": "0x41CD80",
     "name": "sub_41CD80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41CD20",
     "name": "sub_41CD20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41CDE0",
     "name": "sub_41CDE0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC10",
     "name": "sub_41BC10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5E2CC0",
@@ -6502,31 +6502,31 @@
     "address": "0x41E000",
     "name": "sub_41E000",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4213D0",
     "name": "sub_4213D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4213F0",
     "name": "sub_4213F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x421A40",
     "name": "sub_421A40",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x421FC0",
     "name": "sub_421FC0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x407C00",
@@ -6538,13 +6538,13 @@
     "address": "0x41E2D0",
     "name": "sub_41E2D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EE80",
     "name": "sub_41EE80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5EA410",
@@ -6568,133 +6568,133 @@
     "address": "0x41BC80",
     "name": "sub_41BC80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D070",
     "name": "sub_41D070",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D5D0",
     "name": "sub_41D5D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D6A0",
     "name": "sub_41D6A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D7F0",
     "name": "sub_41D7F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DA70",
     "name": "sub_41DA70",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DAA0",
     "name": "sub_41DAA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DC10",
     "name": "sub_41DC10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DC80",
     "name": "sub_41DC80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DBA0",
     "name": "sub_41DBA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DE50",
     "name": "sub_41DE50",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E070",
     "name": "sub_41E070",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E760",
     "name": "basegame::setup_fonts",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E5D0",
     "name": "sub_41E5D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E4A0",
     "name": "sub_41E4A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EA60",
     "name": "sub_41EA60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EB30",
     "name": "sub_41EB30",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EB60",
     "name": "sub_41EB60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41ECF0",
     "name": "sub_41ECF0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41ED90",
     "name": "sub_41ED90",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EDE0",
     "name": "sub_41EDE0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41F590",
     "name": "sub_41F590",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x415750",
@@ -6706,187 +6706,187 @@
     "address": "0x420450",
     "name": "sub_420450",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4205E0",
     "name": "sub_4205E0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420590",
     "name": "sub_420590",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4206A0",
     "name": "sub_4206A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4207F0",
     "name": "sub_4207F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208B0",
     "name": "sub_4208B0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208D0",
     "name": "sub_4208D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208F0",
     "name": "sub_4208F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420BE0",
     "name": "sub_420BE0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420CD0",
     "name": "sub_420CD0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420CF0",
     "name": "sub_420CF0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420D10",
     "name": "sub_420D10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420DB0",
     "name": "sub_420DB0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420E40",
     "name": "sub_420E40",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420F20",
     "name": "sub_420F20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420F60",
     "name": "sub_420F60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC30",
     "name": "sub_41BC30",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC40",
     "name": "sub_41BC40",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC50",
     "name": "sub_41BC50",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC50",
     "name": "sub_41BC50",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420FA0",
     "name": "sub_420FA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x421320",
     "name": "sub_421320",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4213B0",
     "name": "sub_4213B0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4378C0",
@@ -6904,7 +6904,7 @@
     "address": "0x422340",
     "name": "sub_422340",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4378C0",
@@ -6918,21 +6918,21 @@
     "address": "0x41C330",
     "name": "sub_41C330",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x41F660",
     "name": "sub_41F660",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x41F730",
     "name": "sub_41F730",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -65982,7 +65982,7 @@
     "address": "0x41CF70",
     "name": "sub_41CF70",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BB240",
@@ -65994,7 +65994,7 @@
     "address": "0x41BC00",
     "name": "sub_41BC00",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B2CC0",
@@ -66012,25 +66012,25 @@
     "address": "0x41C8F0",
     "name": "sub_41C8F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C950",
     "name": "sub_41C950",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C900",
     "name": "sub_41C900",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41C920",
     "name": "sub_41C920",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B2F20",
@@ -66084,7 +66084,7 @@
     "address": "0x41E000",
     "name": "sub_41E000",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BA220",
@@ -66120,13 +66120,13 @@
     "address": "0x41E2D0",
     "name": "sub_41E2D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EE80",
     "name": "sub_41EE80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BC9C0",
@@ -66162,19 +66162,19 @@
     "address": "0x41D5D0",
     "name": "sub_41D5D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D6A0",
     "name": "sub_41D6A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41D7F0",
     "name": "sub_41D7F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B1EA0",
@@ -66186,43 +66186,43 @@
     "address": "0x41DAA0",
     "name": "sub_41DAA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DC10",
     "name": "sub_41DC10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DC80",
     "name": "sub_41DC80",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DBA0",
     "name": "sub_41DBA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41DE50",
     "name": "sub_41DE50",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E070",
     "name": "sub_41E070",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41E760",
     "name": "basegame::setup_fonts",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B1EB0",
@@ -66234,43 +66234,43 @@
     "address": "0x41E4A0",
     "name": "sub_41E4A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EA60",
     "name": "sub_41EA60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EB30",
     "name": "sub_41EB30",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EB60",
     "name": "sub_41EB60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41ECF0",
     "name": "sub_41ECF0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41ED90",
     "name": "sub_41ED90",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41EDE0",
     "name": "sub_41EDE0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B2C60",
@@ -66294,43 +66294,43 @@
     "address": "0x4205E0",
     "name": "sub_4205E0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420590",
     "name": "sub_420590",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4206A0",
     "name": "sub_4206A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4207F0",
     "name": "sub_4207F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208B0",
     "name": "sub_4208B0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208D0",
     "name": "sub_4208D0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4208F0",
     "name": "sub_4208F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BB8A0",
@@ -66342,25 +66342,25 @@
     "address": "0x420CD0",
     "name": "sub_420CD0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420CF0",
     "name": "sub_420CF0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420D10",
     "name": "sub_420D10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420DB0",
     "name": "sub_420DB0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BB840",
@@ -66372,25 +66372,25 @@
     "address": "0x420F20",
     "name": "sub_420F20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x420F60",
     "name": "sub_420F60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC30",
     "name": "sub_41BC30",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BC2E0",
@@ -66408,43 +66408,43 @@
     "address": "0x41BC50",
     "name": "sub_41BC50",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41BC20",
     "name": "sub_41BC20",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BC320",
@@ -66456,7 +66456,7 @@
     "address": "0x420FA0",
     "name": "sub_420FA0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B5AB0",
@@ -66486,7 +66486,7 @@
     "address": "0x422340",
     "name": "sub_422340",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5BC500",
@@ -66500,168 +66500,168 @@
     "address": "0x41B760",
     "name": "sub_41B760",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x41FA40",
     "name": "sub_41FA40",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421780",
     "name": "sub_421780",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4217B0",
     "name": "sub_4217B0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4217C0",
     "name": "sub_4217C0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421A60",
     "name": "sub_421A60",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421A80",
     "name": "sub_421A80",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421AB0",
     "name": "sub_421AB0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421AC0",
     "name": "sub_421AC0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421AD0",
     "name": "sub_421AD0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421B10",
     "name": "sub_421B10",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421B40",
     "name": "sub_421B40",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421B70",
     "name": "sub_421B70",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421C20",
     "name": "sub_421C20",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421C70",
     "name": "sub_421C70",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421C90",
     "name": "sub_421C90",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421CF0",
     "name": "sub_421CF0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421D00",
     "name": "sub_421D00",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421D30",
     "name": "sub_421D30",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421D40",
     "name": "sub_421D40",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421D70",
     "name": "sub_421D70",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421D90",
     "name": "sub_421D90",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421E60",
     "name": "sub_421E60",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x422320",
     "name": "sub_422320",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -66913,28 +66913,28 @@
     "address": "0x4215B0",
     "name": "sub_4215B0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421750",
     "name": "sub_421750",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x421760",
     "name": "sub_421760",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4217A0",
     "name": "sub_4217A0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp",
+    "file": "Source/app/basegame.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -70400,7 +70400,7 @@
     "address": "0x41C920",
     "name": "sub_41C920",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
@@ -72394,13 +72394,13 @@
     "address": "0x41CC10",
     "name": "sub_41CC10",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4221E0",
     "name": "sub_4221E0",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
@@ -72420,13 +72420,13 @@
     "address": "0x41F470",
     "name": "sub_41F470",
     "state": "matched",
-    "file": "Source/app/C_cluster_41F470.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x41F540",
     "name": "sub_41F540",
     "state": "matched",
-    "file": "Source/app/C_cluster_41F470.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
@@ -72446,13 +72446,13 @@
     "address": "0x421430",
     "name": "sub_421430",
     "state": "matched",
-    "file": "Source/app/C_vt61DF78.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x421A70",
     "name": "sub_421A70",
     "state": "matched",
-    "file": "Source/game/C_cluster_421430.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
@@ -72472,7 +72472,7 @@
     "address": "0x421820",
     "name": "sub_421820",
     "state": "matched",
-    "file": "Source/game/C_cluster_421820.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x5B9240",
@@ -72498,13 +72498,13 @@
     "address": "0x421880",
     "name": "sub_421880",
     "state": "matched",
-    "file": "Source/game/C_cluster_421880.cpp"
+    "file": "Source/app/basegame.cpp"
    },
    {
     "address": "0x4218A0",
     "name": "sub_4218A0",
     "state": "matched",
-    "file": "Source/game/C_cluster_421880.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
@@ -80520,7 +80520,7 @@
     "address": "0x41F920",
     "name": "sub_41F920",
     "state": "matched",
-    "file": "Source/app/C_cluster_48B300_member_1E8.cpp"
+    "file": "Source/app/basegame.cpp"
    }
   ],
   "extra_methods": []
