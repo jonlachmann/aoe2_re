@@ -408,11 +408,14 @@ static inline int Missions_4E9C20(RGE_Game_Info* t, char*** out, int* sel)
 static inline RGE_Game_Info* PP_4E9C20() { return g_game_6645c4->playerProfile_1C; }
 // wave 6 2026-12-21: the `n <= 0` exit as `if (n > 0) {..}` or a goto to the end gives the same code
 // (the late ebx save stays): 38.
+// wave 7 2026-12-22 (38 -> 37): `int sel = 0;` (initx first-reference sweep). `int frame = 2;` at the top of
+// the function gives 26 (entry ebx save like the original) but the original sets 2 in the loop preheader:
+// not applied. Left: camp/count roles (camp ebx and count ebp in the original).
 WIP_FUNC(0x4E9C20)
 void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
 {
     char** names;
-    int sel;
+    int sel = 0;
     int i;
     RGE_Game_Info* list = PP_4E9C20();
     int camp = g_game_6645c4->Get_5B4560();
