@@ -3588,3 +3588,24 @@ force over which variable each loop uses or the order of independent increments.
   loopx, tails, swap2, namesub2, argloc over 8 near parked WIPs. Hand tries are in the WIP notes (0x480C20's
   (int)x/(int)y CSE, 0x404850's SetState(0xF2) copy registers, 0x53FE60's return-join order, 0x5BEC70's nested
   -1 test, 0x5685F0's E-written-twice sum, 0x46C770's dupB return copies).
+- (agent C, later) **An inline helper around a call adds a named range per call without changing the code
+  (0x4EA260, 6 -> MATCH; the target came from the 2026-12-17 prioscan row).** The ctor's font table was
+  `int f0 = *(int*)g->Font(0x1a); fonts[0] = f0;` x3: the named f0..f2 raised the font block's N_b enough
+  for the &panel_804 address temp (prioscan: 42 -> 48) to win ebp over &text_7f0, but each f took eax by
+  copy hint where the original makes rr picks (eax, ecx, edx); the plain stores had the picks right and the
+  roles wrong (36). `static inline int* Font_4EA260(int id) { return (int*)g_game_6645c4->Font_41F6A0(id); }`
+  with `fonts[k] = *Font_4EA260(K);` matched: ralog shows one `$T` front-end temp per inlined call (the
+  returned pointer, already in eax), so the block gets the same three extra ranges while the loads stay rr
+  temps. `TRIBE_Game* g = g_game_6645c4;` before each call does the same; an inline getter without a call
+  inside (`Game()->Font(..)`, `a[i]` wrappers) is folded and adds nothing. Use it when a prioscan row says a
+  range in a block with calls needs a few points more (or a range live through that block needs fewer):
+  prio = sum of N_b * 2^depth * 2 per reference, minus N_b per block a range is only live through
+  (prio.sh shows `sub N` there, not `sub 1`).
+- **Old prioscan rows stay useful as targets when the WIP has moved on.** docs/prio_scan.md (2026-12-17) had
+  0x4EA260 at its blk-36 form with "temp 42 -> 48 gives 0"; the later named-local form had reached the
+  priority by another route at the cost of the rr picks. Read the row against the current and older bodies.
+- Fresh prioscan (scratch mirror, 20 of this pool's WIPs): matches 0x47CDF0 (`np` 1 -> -3) and parked
+  0x566500 (`di` 60 -> 78); "no" for 0x5A2800, 0x47E0D0, 0x495AD0, 0x5A4E90 (the blk-2 reload-order WIPs
+  are not colour order), 0x47ED40, 0x546CC0, 0x5685F0, 0x5BCAD0, 0x495880, 0x55CD10, 0x4712D0, 0x55B520,
+  0x53FE60, 0x525D20, 0x46FA60, 0x5BEC70 (11), 0x59BC60; 0x46C770 `this` 29 -> 22 gives 21. Inline wrappers
+  that take pointers/floats or contain no call (Dist, IsIdle, FreeIf, a[i] getters, Ftol) add no `$T`.
