@@ -58,6 +58,12 @@ docs/c2_tools.md. A batch brief only adds the function list and batch-specific n
   Source/globals.hpp (or the class header) named `g_<what>_<addr>` (strings `g_str_<text>_<addr>`), keeping the
   address in the name (check_calls verifies it, build_matched seeds it natively). A ctor/dtor body is found by its
   marker, so ctor views no longer need the address in the class name (`X::X(` right after the marker).
+- Structure pass 4 (2026-12-22): Win32 imports and IAT-slot globals come from Source/crt/win32_imports.hpp, CRT /
+  library callees from Source/crt/crt_callees.hpp (one prototype each, `<crtname>_<ADDR>`); don't redeclare them
+  locally (exceptions: the variadic sprintf/sscanf/fprintf family and six GDI imports, see type_consolidation.md
+  "Structure pass 4"). A global already in globals.hpp or a class header is used as declared, not re-viewed.
+  SymPad TUs (0x51A2E0 ui/scr_sed.cpp, 0x501120 ui/scr_multim.cpp, 0x41BC80, 0x4F1440) need
+  `Scripts/types/sympad.py FILE ADDR MAX` after any declaration change in them.
 - Background: docs/type_consolidation.md (tooling, conflicts, how the passes run).
 
 ## Proven VC6 fixes (try these before giving up)
