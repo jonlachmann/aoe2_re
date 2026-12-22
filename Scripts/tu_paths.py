@@ -53,13 +53,17 @@ def main():
             continue
         lo, hi = int(v['ranges'][0][0], 16), int(v['ranges'][-1][1], 16)
         files = {}
+        left = {int(x, 16) for x in v.get('path_left', [])}
         for va, f in mf.items():
-            if lo <= va < hi:
+            if lo <= va < hi and va not in left:
                 files[f] = files.get(f, 0) + 1
         path = v.get('path')
         src = v.get('path_name', 'current')
         if path and set(files) == {path}:
             where = path
+            if left:
+                where += ' (edge functions left in place: %s)' % ', '.join(
+                    '%X %s' % (a, mf.get(a, '?').split('/')[-1]) for a in sorted(left))
         else:
             where = ', '.join('%s(%d)' % (f, n) for f, n in sorted(files.items(), key=lambda x: -x[1]))
             if path:

@@ -355,6 +355,27 @@ STORAGE_SKIP = re.compile(r'^\s*(typedef|class|struct|union|enum|extern|static|i
 IDENT = re.compile(r'[A-Za-z_]\w*')
 
 
+def free_head(src, a, b):
+    """(name, prototype) of a marked free function's chunk lines a..b, else None (members,
+    statics and inline functions need no prototype elsewhere or cannot have one)."""
+    txt = []
+    for k in range(a, b + 1):
+        c = src.code[k]
+        if MARK.search(c) or c.lstrip().startswith('#') or not c.strip():
+            continue
+        if '{' in c:
+            txt.append(c.split('{', 1)[0])
+            break
+        txt.append(c)
+    t = ' '.join(' '.join(txt).split())
+    m = re.search(r'([A-Za-z_][\w:]*)\s*\(', t)
+    if not m or '::' in m.group(1) or re.search(r'\b(static|inline|__inline|__forceinline)\b', t) \
+            or ';' in t or ')' not in t or t.startswith(('typedef', 'extern', 'class', 'struct')):
+        return None
+    t = re.sub(r'\)\s*:[^)]*$', ')', t)
+    return m.group(1), t + ';'
+
+
 def defined_name(code):
     """The name a top-level item declares (record, typedef, function, variable), or None."""
     t = ' '.join(code.split())
@@ -364,7 +385,7 @@ def defined_name(code):
     if t.startswith('typedef'):
         m = re.search(r'\(\s*(?:__\w+\s+)?\*\s*(\w+)\s*\)', t) or re.search(r'(\w+)\s*(?:\[[^\]]*\])?\s*;\s*$', t)
         return m.group(1) if m else None
-    head = t.split('{', 1)[0].split('=', 1)[0]
+    head = re.sub(r'__declspec\s*\([^)]*\)|\bextern\s+""', ' ', t.split('{', 1)[0].split('=', 1)[0])
     m = re.search(r'([A-Za-z_][\w:~]*)\s*\(', head)
     if m and not re.search(r'\(\s*(?:__\w+\s+)?\*', head):
         return m.group(1).split('::')[-1] if '::' not in m.group(1) else m.group(1).split('::')[0]
@@ -491,14 +512,16 @@ def fix_includes(lines, srcdir, destdir):
     return out
 
 
-def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
-    """Returns (moved count, warnings)."""
+def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
+    """Returns (moved count, warnings). keep: addresses in [lo,hi) that stay where they are
+    (edge functions whose side of a boundary the evidence does not settle)."""
     warn = []
+    keep = set(keep)
     srcs = [Src(os.path.join(ROOT, s)) for s in sources]
     plan = []
     for s in srcs:
         ch = s.chunks()
-        mv = [c for c in ch if lo <= c[0][0] < hi]
+        mv = [c for c in ch if lo <= c[0][0] < hi and c[0][0] not in keep]
         for a, _, _ in mv:
             if any(not lo <= x < hi for x in a):
                 warn.append('%s: stacked markers %s straddle the range' % (s.path, [hex(x) for x in a]))
@@ -563,8 +586,8 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
             k += 1
         # declarations
         consumed = len(mv) == len(ch)
-        keep = [k for k in range(n) if k not in inside]
-        items = decl_items(s, keep)
+        outside = [k for k in range(n) if k not in inside]
+        items = decl_items(s, outside)
         # a source that keeps functions gives the new TU only the declarations its moved
         # functions need (by name, closed over the declarations themselves); the rest
         # (other functions' helpers, native-only shims) stays with the functions using them
@@ -625,6 +648,20 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
         if macros:
             out.append('#undef ' + '\n#undef '.join(macros))
         pre.extend(fix_includes(out, os.path.dirname(s.path), os.path.dirname(destabs)))
+    movedcode = set(IDENT.findall(' '.join(t for _, t in moved)))
+    stay = []
+    for s, ch, mv in plan:
+        mvs = {c[1] for c in mv}
+        st = State(set())
+        for k in range(len(s.lines)):
+            for addrs, a, b in ch:
+                if a == k and a not in mvs:
+                    fh = free_head(s, a, b)
+                    if fh and fh[0] in movedcode:
+                        stay += wrap([fh[1] + '   // defined in %s' % os.path.relpath(s.path, ROOT)], st.key())
+            st.step(s, k, False)
+    if stay:
+        pre += ['', '// ---- functions of the source files the moved code calls'] + stay
     moved.sort(key=lambda t: t[0])
     text = []
     if banner:
@@ -645,7 +682,25 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
         drop = set()
         for _, a, b in mv:
             drop.update(range(a, b + 1))
-        rest = tidy([l for k, l in enumerate(s.lines) if k not in drop])
+        restcode = ' '.join(c for k, c in enumerate(s.code) if k not in drop)
+        used = set(IDENT.findall(restcode))
+        # a moved free function the source still calls gets a prototype where it was
+        proto_at = {}
+        st = State(set())
+        for k in range(len(s.lines)):
+            for addrs, a, b in mv:
+                if a == k:
+                    fh = free_head(s, a, b)
+                    if fh and fh[0] in used:
+                        proto_at[a] = wrap([fh[1] + '   // moved to %s' % dest], st.key())
+            st.step(s, k, k in drop)
+        rest = []
+        for k, l in enumerate(s.lines):
+            if k in proto_at:
+                rest.extend(proto_at[k])
+            if k not in drop:
+                rest.append(l)
+        rest = tidy(rest)
         open(s.path, 'w').write('\n'.join(rest))
     os.makedirs(os.path.dirname(destabs), exist_ok=True)
     open(destabs, 'w').write('\n'.join(text).rstrip('\n') + '\n')
@@ -679,6 +734,8 @@ def main():
     ap.add_argument('--tu')
     ap.add_argument('--dest')
     ap.add_argument('--plan', action='store_true')
+    ap.add_argument('--keep', default='',
+                    help='comma-separated addresses in the range that stay in their current file')
     ap.add_argument('--why', default='placeholder',
                     help='how the name was chosen (FILE / stem / inferred: ... / placeholder), recorded '
                          'in data/source_layout.json and Source/link_order.txt')
@@ -700,10 +757,16 @@ def main():
                   '// Classes: %s%s' % (cls or 'none', ('; ' + lay['about']) if lay.get('about') else ''),
                   '// Assembled by Scripts/tu_move.py from %s; functions in address order'
                   % ', '.join(srcs) + ' (docs/source_layout.md).']
-        n, w = move(dest, lo, hi, srcs, banner=banner, dry=a.plan)
+        keep = [int(x, 16) for x in a.keep.split(',') if x]
+        if keep:
+            banner.append('// Left in their files (boundary not settled by the evidence): %s.'
+                          % ', '.join('0x%X' % x for x in keep))
+        n, w = move(dest, lo, hi, srcs, banner=banner, dry=a.plan, keep=keep)
         if n and not a.plan:
             lay['path'] = dest
             lay['path_name'] = a.why
+            if keep:
+                lay['path_left'] = ['0x%X' % x for x in keep]
             open(lpath, 'w').write(json.dumps(layout, indent=1))
     else:
         dest, lo, hi = a.args[0], int(a.args[1], 16), int(a.args[2], 16)
