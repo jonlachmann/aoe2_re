@@ -1462,6 +1462,11 @@ have:
 // WIP: blk 74 -> 73 via reversing the str condition to i >= cnt first (69 instr differ, was 71); guided on 73 no gain.
 // W13: shape before x (109), hoisting decls (73/109), removing t alias (122), post-call master direct/local (122), single post-call use (73). Left: original keeps o in ebp, t in ebx, y/row shared slot, shape spilled; ours o ebx, t ebp, shape in register, per/k/row slots shifted.
 // 2026-12-21 (wave 6, 73 -> 70): `int k = 0` before `int y = row * 42 + 4` (declmove.py).
+// 2026-12-22 (wave 7, 70 -> 50): `k++` at the end of the loop body (the original increments after the col
+// wrap; y then lives in its frame slot like the original) and the str scan as `goto diff` with the 0xa489
+// store on the fall-through and `if (0) { diff: str = 0xa48a; }` (the original's block order; break/else
+// forms add a compare). Left: o/t swap ebx/ebp (orig o ebp, t ebx, w ebx, hp ebp) and the shape test
+// before x with t re-read after AddCell (the original's order): that form is 88..109 here.
 WIP_FUNC(0x5AA4C0)
 void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 {
@@ -1517,14 +1522,14 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
                 first = o;
                 continue;
             }
-            if (o->master_08->id_10 != first->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || first->master_08->interface_kind_97 != 3)) {
-                break;
-            }
+            if (o->master_08->id_10 != first->master_08->id_10 && (o->master_08->interface_kind_97 != 3 || first->master_08->interface_kind_97 != 3))
+                goto diff;
         }
-        if (i >= cnt)
-            str = 0xa489;
-        else
+        str = 0xa489;
+        if (0) {
+    diff:
             str = 0xa48a;
+        }
     }
     int k = 0;
     int y = row * 42 + 4;
@@ -1543,7 +1548,6 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
         int x = (int)(col * step + 8.0f);
         shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
-        k++;
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
             int maxhp = t->hit_points_2a;
@@ -1568,6 +1572,7 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
             col = per - 1;
         } else
             col--;
+        k++;
     }
     render_area_20->SetClipRect_460660(clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_group");
@@ -1582,6 +1587,10 @@ void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 // y, `row` + strength-reduced row*42+4, permute.py (decl order only).
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
 // hoisted y decl (56), moved y assignment outside if (64), hoisted t to function scope (56).
+// 2026-12-22 (wave 7, 50 -> 25): `k++` moved to the loop end before `if (k > last)` (the original's
+// `inc; cmp last; jg` there); y now sits in busy's dead slot like the original. Left: w takes ebp (orig
+// ebx; w's ebx score carries the 0x46/2 constant webs) so hp/maxhp swap register/slot; t re-read after
+// AddCell (orig `mov ebx,[ebp+8]` there) and t loaded after the owner test both cost (96/31).
 // 2026-12-21 (wave 6, 56 -> 50): `t = o->master_08` read before the owner test (a pure load moved up
 // a test, declmove.py; the binary's order there is unchanged) and `step` declared before cols. Left:
 // step and the int at [esp+0x28] swap frame slots, the y/t register story above.
@@ -1697,7 +1706,6 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
             continue;
         int x = (int)(col * step + 122.0f);
         AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -3, o->id_04, str, t->lang_name_0c);
-        k++;
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
             int maxhp = t->hit_points_2a;
@@ -1722,6 +1730,7 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
             col = per - 1;
         } else
             col--;
+        k++;
         if (k > last)
             break;
     }
@@ -2053,6 +2062,10 @@ int TRIBE_Panel_Object::Hover_5AB860(int a1, int a2, int a3, int a4)
     return 1;
 }
 
+// 2026-12-22 (wave 7, 24): the original builds kind with branches (a4 tested first: 6/4, else 5/3,
+// stored as a byte in a3's dead slot); `else if (a4) kind = 4; else kind = 3;` gives that block shape
+// (ours folds `a4 ? 4 : 3` to setne) but costs 24 -> 35: the &rec[pressed] pointer then takes edi (orig
+// eax: case -2 reads f24 through it; without the Pressed accessor 79, o loses ebp). Sweeps on both: none.
 WIP_FUNC(0x5AB8B0)
 int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
