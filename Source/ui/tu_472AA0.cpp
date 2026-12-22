@@ -1,15 +1,12 @@
+// tu_472AA0.cpp: TU091 of the original link order (0x472AA0-0x472EF0), low confidence; name: placeholder.
+// Classes: vt:0x620B74 nv:0x472AA0; hotkey table (same object as C_global_6645C4 +0x10A4)
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_472AA0.cpp, Source/ui/C_cluster_472E50.cpp, Source/ui/C_vt620B74.cpp; functions in address order (docs/source_layout.md).
+// Left in their files (boundary not settled by the evidence): 0x472E50.
+
+// ---- from Source/ui/C_cluster_472AA0.cpp
 #include "C_cluster_472AA0.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
-
-MATCH_FUNC(0x472AA0)
-C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
-{
-    *(void**)this = (void*)0x620b74;
-    Clear_472B00();
-    this->LoadPlayer_472B20(a1, a2);
-    return this;
-}
 
 // 0x472B20 — load the player object's HKI data. Ask the 0x6645C4 app
 // (409A10) for the current player index, take its +0x1C game-settings object
@@ -31,6 +28,65 @@ class T472C10 {
 public:
     char Load_472C10(int a1);
 };
+
+// 0x472C10 — read the hotkey table from an open rge file: a version dword
+// (ignored), the row count, then per row its cell count and 12-byte cells.
+// `count` lands in the dead fd home (edi holds fd).
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
+extern void __cdecl sub_5F90B0(void* p);
+
+// ---- from Source/ui/C_vt620B74.cpp
+// C_vt620B74 — bodies moved out of free_ui.cpp by owner evidence
+// (class map or same-class address neighbours); declarations are local views.
+#include "Function.hpp"
+#include "C_vt620B74.hpp"
+#include "matched_mem.h"
+
+// 0x472AF0 — install the vtable at 0x620B74 and forward to 0x472DE0.
+extern void sub_472DE0();
+
+// Scalar deleting destructor wrappers.
+
+#include "ui/C_vt620B74.hpp"
+
+
+MATCH_FUNC(0x472AA0)
+C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
+{
+    *(void**)this = (void*)0x620b74;
+    Clear_472B00();
+    this->LoadPlayer_472B20(a1, a2);
+    return this;
+}
+
+MATCH_FUNC(0x472AD0)
+C_vt620B74* C_vt620B74::D_472AD0(int flags)
+{
+    (this)->M_472AF0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x472AF0)
+void C_vt620B74::M_472AF0()
+{
+    *(void**)this = (void*)0x620B74;
+    sub_472DE0();
+}
+
+MATCH_FUNC(0x472B00)
+void C_cluster_472AA0::Clear_472B00()
+{
+    rowCount_8 = 0;
+    rows_c = 0;
+    rowCap_10 = 0;
+    playerName_14 = 0;
+    groupNames_18 = 0;
+    groupCount_4 = 0;
+}
 
 MATCH_FUNC(0x472B20)
 char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
@@ -73,24 +129,6 @@ fail:
     return 0;
 }
 
-MATCH_FUNC(0x472B00)
-void C_cluster_472AA0::Clear_472B00()
-{
-    rowCount_8 = 0;
-    rows_c = 0;
-    rowCap_10 = 0;
-    playerName_14 = 0;
-    groupNames_18 = 0;
-    groupCount_4 = 0;
-}
-
-// 0x472C10 — read the hotkey table from an open rge file: a version dword
-// (ignored), the row count, then per row its cell count and 12-byte cells.
-// `count` lands in the dead fd home (edi holds fd).
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
-extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x472C10)
 char C_cluster_472AA0::Load_472C10(int fd)
 {

@@ -18450,7 +18450,7 @@
     "address": "0x472AD0",
     "name": "sub_472AD0",
     "state": "matched",
-    "file": "Source/ui/C_vt620B74.cpp"
+    "file": "Source/ui/tu_472AA0.cpp"
    }
   ],
   "extra_methods": [
@@ -18458,7 +18458,7 @@
     "address": "0x472AF0",
     "name": "sub_472AF0",
     "state": "matched",
-    "file": "Source/ui/C_vt620B74.cpp",
+    "file": "Source/ui/tu_472AA0.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -74502,13 +74502,13 @@
     "address": "0x472AA0",
     "name": "sub_472AA0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_472AA0.cpp"
+    "file": "Source/ui/tu_472AA0.cpp"
    },
    {
     "address": "0x472B00",
     "name": "sub_472B00",
     "state": "matched",
-    "file": "Source/ui/C_cluster_472AA0.cpp"
+    "file": "Source/ui/tu_472AA0.cpp"
    }
   ],
   "extra_methods": []
