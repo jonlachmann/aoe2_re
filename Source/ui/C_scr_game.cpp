@@ -6621,6 +6621,9 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
     ShowButtons_4DFA20();
 }
 
+// wave 7 2026-12-22: sel read as `((SGSelObj*)player_1214)->` at single sites (greedy) scores 110 -> 83, but
+// the original reads those sites from sel's stack home [esp+0x1c]; its five [esi+0x1214] loads are the five
+// player_1214 reads of this source. Rejected.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {

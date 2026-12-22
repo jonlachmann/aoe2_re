@@ -535,6 +535,8 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // of dir: coalesced, no change.
 // WIP: 155 instructions differ (was 172; permute: reordered y2/d2 declarations). Left: register/scheduling differences.
 // WIP: 95 instructions differ (was 155; permute: moved p=src->parent declaration early, swapped dy/rr/dx/flag assignment order, moved ex/ey declarations before d1 kept for gain; cleaned pad1 and restored comm swap c->mask&0x10). Left: register/scheduling differences.
+// wave 7 2026-12-22: a clean rewrite from the asm (cx/cy, flag, p, dx/rr/dy in the binary's order): 156..157;
+// copysub's `(*pp)` re-reads of src->parent 87 (rejected: the original reads p from its stack home).
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
                                             Node483790* src, unsigned char dir)
@@ -965,6 +967,8 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // matches. ralog: the original keeps py in ebx for the whole body (one web); ours
 // splits py into 3 webs and x0 takes ebx. Recommend park.
 // WIP: 170 instructions differ (was 210; permute: negated/swapped level condition arms, decl reorder, comm swap x0+(1<<lvl), split reassigned best/i into best_s1/i_s1, paren remove lvl-1 shift, swaps dist/best and x/y assignments; cleaned cond/lvl parens, temps tmp1/tmp2/tmp3, dead i_s1 init/restore). Left: register/scheduling differences.
+// wave 7 2026-12-22: a clean rewrite (no best_s1/i_s1, x0..y1 zeroed by declaration or one chained
+// `x0 = x1 = y0 = y1 = 0`): 191..193 against this form's 175.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {

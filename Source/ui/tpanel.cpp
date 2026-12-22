@@ -1561,6 +1561,8 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // node, a 1..20 symbol pad: no change.
 // W12: raforce `_a4$=27` gives the original registers (edi=a4, ebx=a5) but the loads stay a5-first
 // (IL order of the right-to-left pushes); the original references a4 first.
+// wave 7 2026-12-22: prio.sh: a4 and a5 both 26 in every block; a5's live range is created first (the
+// hoisted loads follow the right-to-left pushes) and wins the tie.
 WIP_FUNC(0x4A15B0)
 int TPanel::Char_4A15B0(unsigned a4, int a5)
 {
