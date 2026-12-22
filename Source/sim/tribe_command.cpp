@@ -922,6 +922,8 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // (`int iw = w`: the original's `movsx eax,ax` before the class test, then `cmp eax,9` /
 // `cmp eax,0x11`; ours compared the short, `cmp ax,9`), 71 -> 67. Left: ours registers #0
 // in ebx at the top (`xor ebx,ebx`, `cmp eax,ebx`, `push ebx`), the original uses immediates.
+// 2026-12-22 wave 9 (67): ours registers #0 at `target = 0` like 0x4E9C20 did (an init the original lacks?):
+// no extra zero use found yet; armswap/ifswap/contwrap: no.
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {

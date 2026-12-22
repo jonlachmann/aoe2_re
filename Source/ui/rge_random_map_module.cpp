@@ -509,6 +509,7 @@ char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, 
 // a ternary, `ng + h2`, a named sum: no change) and the final n->next test loads n into ecx: pickdiff puts
 // one rr pick more in the original between the last diagonal's `*BF_PY = ny` and `if (n->next)` (a named
 // next pointer, dx/dy order, the sqrt sum order: no change).
+// 2026-12-22 wave 9 (4): prioscan no; armswap/ifswap/contwrap: no.
 WIP_FUNC(0x4BF9D0)
 char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {

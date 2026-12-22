@@ -1817,6 +1817,8 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 // 2026-12-22 wave 7 (3): pickdiff -s: the id push is a split load (eax, first of its block; the original's ecx needs
 // a candidate below it ending on eax). Direct `Get(*ids)` (49), `if ((o = Get(id)) != 0 ..)`, nested ifs,
 // `!= 0` tests, a void* result copy, continue form, do/while count-down (11), accx5/self/slot/argg: 3.
+// 2026-12-22 wave 9 (3): inline Get wrapper, void* result, ids[0], count-down loop (11), armswap/contwrap: 3;
+// prioscan: no (359 compiles).
 WIP_FUNC(0x43CEC0)
 void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {

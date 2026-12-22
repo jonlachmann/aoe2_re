@@ -1490,6 +1490,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
 // label, `break` instead of goto picked, `sk->f158 > d`, `!(d >= f158)`, nested if for f134: all 1.
 // Inverted arms (also with goto close) give big, 0xBFC, 0xBFB with the merge reversed (11); per-site
 // 0xBFC copies 75/44.
+// 2026-12-22 wave 9 (1): armswap/ifswap: the inverted d < f158 test 11 again.
 WIP_FUNC(0x5E1470)
 int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
 {

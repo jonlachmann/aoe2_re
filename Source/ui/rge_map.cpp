@@ -1792,6 +1792,8 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 }
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 9 (2): an inline Smooth wrapper (one more $T), `!= 0` tests, for(;;) exits with break/continue
+// (3 forms), armswap/ifswap: all 2; prioscan (wave 8 and 9): no colour-order fix.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

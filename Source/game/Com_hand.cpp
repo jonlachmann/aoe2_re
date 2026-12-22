@@ -2711,6 +2711,9 @@ int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4
 #endif
 #ifndef MATCHED_NATIVE
 // 2026-12-21 (wave 4, 6): need/rest/sz locals, slot pointers to h.size/h.data, size - 0x20c compare: 6..7.
+// 2026-12-22 wave 9 (6): ralog: h.size's web 2 (L-size tests, pass-0 prio 12) takes edx, h.data's web 2 has pass-0
+// prio -16 and is recoloured to ebx afterwards; the original has data edx / size ebx (data coloured first).
+// `new char[h.size]`, `0x20c <= h.size` (6), flipped second test (7), data/sz locals, &h.data[0x20c]: 6; prioscan: no.
 WIP_FUNC(0x427600)
 int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
@@ -3579,6 +3582,8 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 9 (50): a3 assigned after the first if (52), FastSend(a3) (195), comma in the condition (50),
+// inline programState / msg->id accessors (51 / 50), slot pointer for a3 (51); armswap/ifswap: no.
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
@@ -4485,6 +4490,9 @@ unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
 // gotos as an `if (!hr)` re-test, same bytes). Left: the join (strcpy/"TX") is laid out after the
 // non-GTD send (its textual predecessor) instead of after QueueGtd; A-POST-B (join label inside the
 // !hr arm), all-goto layout order (26), non-GTD first (17), join copied per arm (no cross-jump, 37-64).
+// 2026-12-22 wave 9 (7): the original's join sits after QueueGtd with the fail and non-GTD arms after it (jmp back),
+// which RPO only gives if those edges were redirected after layout. hr arms swapped (18), ternary tag (9), the join
+// written into all three arms (62/74), `new Hdr42BAF0` / `new char[]` (7), armswap/ifswap/contwrap: no.
 WIP_FUNC(0x42BAF0)
 long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
@@ -7315,6 +7323,8 @@ void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 // 2026-12-21 (wave 4, 11): the original's jb to past `mov eax,1` means the #1 constant web (in eax) feeds
 // both p's init and the loop-skip return; ours coalesces #1 into p (edi, ralog own edi-1). int p, split
 // init, `p = 0; ++p <=`, a const local, an early `count < 1` / `!count` return (9-10, adds a test): no fix.
+// 2026-12-22 wave 9 (11): `break` for the all-done return (21), p declared before announce / at the top, while form: 11;
+// prioscan: no.
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {

@@ -1218,6 +1218,8 @@ void RGE_Action_Object::Post_48D550()
 // original's load order (master index first, then the owner chain). Left: row takes eax where the original
 // loads it into the index register edx (ralog: row has no edx preference; inline Row()/Mask helpers, int t
 // index, int* row, tbl local: 2..8).
+// 2026-12-22 wave 9 (2): tbl_60 typed float** in a scratch header (no cast), reversed index operands
+// (`i[tbl]`, `*(i + tbl)`), int t index, no pl local (8): 2.
 WIP_FUNC(0x48D580)
 int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
