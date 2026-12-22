@@ -12747,20 +12747,20 @@
   "ranges": [
    [
     "0x55AE40",
-    "0x56A880"
+    "0x5680B0"
    ]
   ],
   "confidence": "low",
   "evidence": [
    "start: first function referencing vtable 0x62983C",
-   "end: .rdata non-COMDAT block 0x6298E4 starts a TU in (0x561340,0x56A880]; first function referencing vtable 0x6299CC"
+   "end: object boundary in (0x561340,0x568DA0] (see TU230b); placed at 0x5680B0"
   ],
   "name_evidence": "engine class name TribeInformationAIModule (class_names.md); file name is a guess",
   "start_kind": [
    "vtable-ctor"
   ],
-  "functions": 123,
-  "bytes": 64064,
+  "functions": 106,
+  "bytes": 53872,
   "vtables": [
    "0x62983C"
   ],
@@ -12887,7 +12887,21 @@
    "0x567C90",
    "0x567EB0",
    "0x567FC0",
-   "0x568000",
+   "0x568000"
+  ]
+ },
+ "TU230b": {
+  "kind": "game",
+  "name": "tu_5680B0.cpp",
+  "ranges": [
+   [
+    "0x5680B0",
+    "0x56A880"
+   ]
+  ],
+  "bytes": 10192,
+  "functions": 17,
+  "function_addrs": [
    "0x5680B0",
    "0x5685F0",
    "0x568840",
@@ -12905,6 +12919,21 @@
    "0x56A3B0",
    "0x56A470",
    "0x56A720"
+  ],
+  "confidence": "low",
+  "start_kind": [
+   "data-event"
+  ],
+  "vtables": [],
+  "classes": [
+   "nv:0x751A28"
+  ],
+  "about": "split off TU230 in structure pass 3 (one of the 4 missing objects)",
+  "current_files": {},
+  "name_evidence": "no name evidence",
+  "evidence": [
+   "start: .rdata non-COMDAT table 0x6298CC (bit masks 1<<n, read at 0x6298E4 by 0x568DA0 only) lies after the COMDAT floats first used by 0x561340 and before the vtable 0x6299CC: an object starts in (0x561340,0x568DA0] and holds 0x568DA0; placed at 0x5680B0, the start of the C_global_751A28 block (non-virtual, 5 functions) whose .bss object 0x751A28 sits right after 0x568DA0's function statics 0x751A18..0x751A24 (structure pass 3)",
+   "end: .rdata non-COMDAT block 0x6298E4 starts a TU in (0x561340,0x56A880]; first function referencing vtable 0x6299CC"
   ]
  },
  "TU231": {
