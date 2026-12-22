@@ -142,7 +142,7 @@ def compile_tu(tool, cpp, fa="/FAs", outname=None):
     env = dict(os.environ, WINEDEBUG="-all", INCLUDE=w(os.path.join(STOCK, "VC98", "Include")),
                WINEPATH=w(os.path.join(tree, "VC98", "Bin")) + ";" + w(os.path.join(STOCK, "Common", "MSDev98", "Bin")))
     with open(log, "wb") as fh:
-        subprocess.run(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.CFLAGS,
+        subprocess.run(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.cflags(cpp),
                         fa, "/Fa" + w(asm), "/Fo" + w(obj), w(cpp)],
                        cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     data = open(log, "rb").read().replace(b"\r", b"")

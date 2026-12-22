@@ -7,5 +7,5 @@
 class C_cluster_5A7870 {
 public:
     void method_000();  // sub_5A7870 [matched] — Source/sim/C_tpnl_obj.cpp
-    void method_001();  // sub_5A78A0 [wip] — Source/sim/C_tpnl_obj.cpp
+    void method_001();  // sub_5A78A0 [matched] — Source/sim/C_tpnl_obj.cpp
 };

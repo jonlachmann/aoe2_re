@@ -88,7 +88,7 @@ void sub_5F3220();  // size 53, calls 1, matched, module xaudio
 void sub_5F3290();  // size 39, calls 0, matched, module xaudio
 void sub_5F32C0();  // size 120, calls 0, matched, module xaudio
 void sub_5F3340();  // size 50, calls 1, matched, module xaudio
-void sub_5F3380();  // size 348, calls 5, wip, module xaudio
+void sub_5F3380();  // size 348, calls 5, matched, module xaudio
 void sub_5F34E0();  // size 364, calls 4, matched, module xaudio
 void sub_5F3650();  // size 61, calls 0, matched, module xaudio
 void sub_5F3690();  // size 168, calls 2, matched, module xaudio
@@ -117,7 +117,7 @@ void sub_5F47D0();  // size 77, calls 0, matched, module xaudio
 void sub_5F4820();  // size 38, calls 2, matched, module xaudio
 void sub_5F4850();  // size 709, calls 2, matched, module xaudio
 void sub_5F4B20();  // size 578, calls 2, matched, module xaudio
-void sub_5F4D70();  // size 784, calls 6, wip, module xaudio
+void sub_5F4D70();  // size 784, calls 6, matched, module xaudio
 void sub_5F5080();  // size 51, calls 2, matched, module xaudio
 void sub_5F50C0();  // size 2394, calls 1, matched, module xaudio
 void sub_5F5A20();  // size 563, calls 1, wip, module xaudio
@@ -140,4 +140,4 @@ void sub_5F87B0();  // size 32, calls 0, matched, module xaudio
 void sub_5F87D0();  // size 273, calls 2, matched, module xaudio
 void sub_5F8900();  // size 489, calls 2, matched, module xaudio
 void sub_5F8B00();  // size 683, calls 1, wip, module xaudio
-void sub_5F8DC0();  // size 273, calls 1, wip, module xaudio
+void sub_5F8DC0();  // size 273, calls 1, matched, module xaudio

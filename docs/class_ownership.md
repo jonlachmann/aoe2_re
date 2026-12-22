@@ -244,8 +244,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
 | `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_global_66DB74.cpp | 5/5 |
-| `C_pnl_btn` | ui | 0x6224E4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
-| `C_pnl_btn` | ui | 0x622838 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
+| `C_pnl_btn` | ui | 0x6224E4 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
+| `C_pnl_btn` | ui | 0x622838 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
 | `C_pnl_edit` | ui | 0x622934 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 66/66 |
 | `C_pnl_inp` | ui | 0x622A28 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_vt621F6C.cpp | 74/74 |
 | `C_pnl_lst` | ui | 0x622B50 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/sim/C_tpnl_inv.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/C_vt621F6C.cpp | 87/87 |

@@ -40,7 +40,7 @@ public:
     virtual void slot_028();  // slot +0x070: sub_52DB60 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_029();  // slot +0x074: sub_537DB0 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_030();  // slot +0x078: sub_52F8A0 [matched] — Source/sim/C_vt627428.cpp
-    virtual void slot_031();  // slot +0x07C: sub_4356F0 [wip] — Source/game/C_vt61E328.cpp
+    virtual void slot_031();  // slot +0x07C: sub_4356F0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_032();  // slot +0x080: sub_52F850 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_033();  // slot +0x084: sub_435810 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_034();  // slot +0x088: sub_52B330 [matched] — Source/app/C_vt61CE24.cpp
@@ -214,7 +214,7 @@ public:
     virtual void slot_202();  // slot +0x328: sub_407E80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_203();  // slot +0x32C: sub_533510 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_204();  // slot +0x330: sub_536730 [matched] — Source/sim/C_vt627428.cpp
-    virtual void slot_205();  // slot +0x334: sub_534770 [wip] — Source/sim/C_vt627428.cpp
+    virtual void slot_205();  // slot +0x334: sub_534770 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_206();  // slot +0x338: sub_534940 [wip] — Source/sim/C_vt627428.cpp
     virtual void slot_207();  // slot +0x33C: sub_534E10 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_208();  // slot +0x340: sub_534FB0 [matched] — Source/sim/C_vt627428.cpp

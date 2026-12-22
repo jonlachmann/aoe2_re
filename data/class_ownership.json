@@ -2027,15 +2027,13 @@
    "owner_files": {
     "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
     "Source/ui/C_TribePopUpHelp.cpp": 5,
-    "Source/ui/C_pnl_btn.cpp": 19,
-    "Source/ui/C_pnl_inp.cpp": 1,
+    "Source/ui/C_pnl_btn.cpp": 20,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 2
    },
    "other_files": [
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_vt621F6C.cpp"
    ],
@@ -2113,15 +2111,13 @@
    "owner_files": {
     "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
     "Source/ui/C_TribePopUpHelp.cpp": 5,
-    "Source/ui/C_pnl_btn.cpp": 20,
-    "Source/ui/C_pnl_inp.cpp": 1,
+    "Source/ui/C_pnl_btn.cpp": 21,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 2
    },
    "other_files": [
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_vt621F6C.cpp"
    ],

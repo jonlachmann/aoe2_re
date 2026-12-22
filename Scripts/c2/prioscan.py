@@ -140,7 +140,7 @@ def compile_tu(tree, cpp, rel, out, timeout, listing=False):
                WINEPATH=w(os.path.join(tree, "VC98", "Bin")) + ";" + w(os.path.join(c2.STOCK, "Common", "MSDev98", "Bin")))
     extra = ["/FAs", "/Fa" + w(asm)] if listing else []
     with open(log, "wb") as fh:
-        p = subprocess.Popen(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.CFLAGS, "/I", rel,
+        p = subprocess.Popen(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.cflags(cpp), "/I", rel,
                               *extra, "/Fo" + w(obj), w(cpp)], cwd=ROOT, env=env, stdout=fh,
                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
         try:

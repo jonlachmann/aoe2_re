@@ -11,7 +11,7 @@ public:
     void method_002();  // sub_4929C0 [matched] — Source/ui/C_cluster_493710.cpp
     void method_003();  // sub_5243D0 [matched] — Source/sim/C_cluster_524360.cpp
     void method_004();  // sub_52C6B0 [matched] — Source/sim/C_cluster_52C740.cpp
-    void method_005();  // sub_5D2DA0 [wip] — Source/engine-late/C_view.cpp
+    void method_005();  // sub_5D2DA0 [matched] — Source/engine-late/C_view.cpp
     void method_006();  // sub_5F8EE0 [lifted]
     void method_007();  // sub_5F8F60 [matched] — Source/crt/free_crt.cpp
 };

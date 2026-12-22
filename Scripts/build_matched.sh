@@ -34,7 +34,10 @@ done
 ok=0; bad=0
 for f in $(cat "$LIST"); do
   out=$B/$(echo "$f" | sed 's|/|_|g;s|\.cpp$|.o|')
-  if "$CC" -x c++ -std=c++98 -w -O2 -DMATCHED_NATIVE \
+  # a TU the original built unoptimised says so in a `// VC6_FLAGS:` line (Scripts/match.py)
+  OPT=-O2
+  head -40 "$R/$f" | grep -q '^// VC6_FLAGS:.*/Od' && OPT=-O0
+  if "$CC" -x c++ -std=c++98 -w $OPT -DMATCHED_NATIVE \
       -fms-extensions -Wno-cast-pointer-to-smaller-type -fno-stack-protector \
       -I"$R/Source" -I"$R/Source/lifted" -I"$R/Source/host" \
       -I"$R/Source/ui" -I"$R/Source/game" -I"$R/Source/gfx" \

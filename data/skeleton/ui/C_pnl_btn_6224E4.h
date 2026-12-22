@@ -70,5 +70,5 @@ public:
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_061();  // slot +0x0F4: sub_4AF8D0 [matched] — Source/ui/C_pnl_btn.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_4B0BA0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_4B0BA0 [matched] — Source/ui/C_pnl_btn.cpp
 };

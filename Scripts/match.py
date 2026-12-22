@@ -71,6 +71,25 @@ VC6 = os.environ.get("VC6_ROOT", os.path.join(ROOT, "refs", "gta2_re_compile_too
 # without it VC6 drops the frame and the new/delete dance loses its unwind
 # bookkeeping. The plain-C leaves in obj_misc.cpp are unaffected.
 CFLAGS = ["/nologo", "/c", "/O2", "/Gy", "/GX", "/W3", "/I", "Source"]
+# Per-file flags: the original built some objects with other options (the /Od object
+# 0x58F260..0x591BC0 has no optimisation and no /Gy: packed, unaligned function starts;
+# docs/source_layout.md). Such a TU says so in its first lines:
+#     // VC6_FLAGS: /nologo /c /Od /GX /W3
+# which replaces CFLAGS up to the include directories (tools add theirs to CFLAGS).
+FLAGS_LINE = re.compile(r"^//\s*VC6_FLAGS:\s*(.+?)\s*$", re.M)
+
+
+def cflags(cpp):
+    """VC6 command-line flags for one TU (CFLAGS or the file's own VC6_FLAGS line)."""
+    try:
+        with open(cpp, errors="replace") as fh:
+            head = fh.read(4096)
+    except OSError:
+        return list(CFLAGS)
+    m = FLAGS_LINE.search(head)
+    if not m:
+        return list(CFLAGS)
+    return m.group(1).split() + CFLAGS[CFLAGS.index("/I"):]
 # Per-directory toolchains (Source-relative prefix -> (root, bin, include)); everything
 # else uses VC6. XAudio is a prebuilt VC5 lib: no Rich @comp.id, and VC5 reproduces its
 # epilogues (return value before the pops, unmerged pops) that VC6 can't (docs/matching.md).
@@ -115,14 +134,12 @@ def compile_tus(cpps, listing=False, out_dir=None, tu_dir=None, quiet=False):
     out_dir (optional): compile every file in cpps into this one directory (one
     cl.exe run), with the toolchain chosen from tu_dir if given. Used by
     Scripts/permute/permute.py to keep its scratch objects out of build/vc6."""
-    by_dir = {}
-    if out_dir is not None:
-        by_dir[None] = list(cpps)
-    else:
-        for c in cpps:
-            by_dir.setdefault(os.path.dirname(os.path.relpath(c, ROOT)), []).append(c)
+    by_dir = {}                                  # (directory, flags) -> files
+    for c in cpps:
+        d = None if out_dir is not None else os.path.dirname(os.path.relpath(c, ROOT))
+        by_dir.setdefault((d, tuple(cflags(c))), []).append(c)
     ok = True
-    for d, files in by_dir.items():
+    for (d, flags), files in by_dir.items():
         cl, path, inc = toolchain(d or tu_dir or os.path.dirname(os.path.relpath(files[0], ROOT)))
         env = dict(os.environ, WINEDEBUG="-all",
                    WINEPATH=";".join(winpath(p) for p in path), INCLUDE=winpath(inc))
@@ -136,7 +153,7 @@ def compile_tus(cpps, listing=False, out_dir=None, tu_dir=None, quiet=False):
         # Temp files instead of PIPE: a persistent wineserver inherits pipe fds
         # and can keep communicate() waiting after cl.exe has exited.
         with tempfile.TemporaryFile() as out:
-            r = subprocess.run(["wine", cl, *CFLAGS, *extra,
+            r = subprocess.run(["wine", cl, *flags, *extra,
                                 "/Fo" + winpath(od) + "\\", *[winpath(f) for f in files]],
                                cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                                stdout=out, stderr=subprocess.STDOUT)
@@ -186,7 +203,7 @@ def read_coff_full(path):
                 tgt = val + struct.unpack_from("<I", data, rva)[0]
             rels.append((rva, tgt))
         secs.append((data, masked, rels))
-    funcs = {}
+    fsyms = []                                   # (section, value, name) of function symbols
     i = 0
     while i < nsym:
         name, value, secnum, typ, sclass, naux = struct.unpack_from("<8sIhHBB", b, symoff + i * 18)
@@ -194,9 +211,23 @@ def read_coff_full(path):
             o = strtab + struct.unpack_from("<I", name, 4)[0]
             name = b[o:b.index(b"\0", o)]
         name = name.rstrip(b"\0").decode()
-        if typ == 0x20 and secnum > 0 and value == 0:
-            funcs[name] = secs[secnum - 1]
+        if typ == 0x20 and secnum > 0:
+            fsyms.append((secnum, value, name))
         i += 1 + naux
+    funcs = {}
+    starts = {}
+    for sec, value, name in fsyms:
+        starts.setdefault(sec, set()).add(value)
+    for sec, value, name in fsyms:
+        data, masked, rels = secs[sec - 1]
+        if len(starts[sec]) == 1:                # /Gy: one function per COMDAT section
+            if value == 0:
+                funcs[name] = secs[sec - 1]
+            continue
+        # no /Gy (a VC6_FLAGS TU): several functions packed in one .text; cut at the next start
+        end = min([v for v in starts[sec] if v > value] + [len(data)])
+        funcs[name] = (data[value:end], {o - value for o in masked if value <= o < end},
+                       [(o - value, None if t is None else t - value) for o, t in rels if value <= o < end])
     return funcs
 
 

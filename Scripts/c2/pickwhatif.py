@@ -64,7 +64,7 @@ def compile_one(tree, cpp, out, spec=None, fa=False):
         env["RRSHIFT"] = spec
     extra = ["/FAs", "/Fa" + w(asm)] if fa else []
     with open(log, "wb") as fh:
-        subprocess.run(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.CFLAGS, *extra,
+        subprocess.run(["wine", os.path.join(tree, "VC98", "Bin", "CL.EXE"), *match.cflags(cpp), *extra,
                         "/Fo" + w(obj), w(cpp)], cwd=ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT,
                        stdin=subprocess.DEVNULL)
     return obj, log

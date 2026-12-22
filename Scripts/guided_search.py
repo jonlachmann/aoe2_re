@@ -130,7 +130,7 @@ def compile_batch(files, tu_rel_dir, listing=False):
         o = os.path.splitext(f)[0] + ".obj"
         if os.path.exists(o):
             os.remove(o)
-    flags = [x for x in M.CFLAGS] + ["/I", tu_rel_dir]
+    flags = M.cflags(files[0]) + ["/I", tu_rel_dir]
     extra = ["/FAsc", "/Fa" + M.winpath(od) + "\\"] if listing else []
     with tempfile.TemporaryFile() as out:
         pr = subprocess.Popen(["wine", cl, *flags, *extra, "/Fo" + M.winpath(od) + "\\", *[M.winpath(f) for f in files]],
