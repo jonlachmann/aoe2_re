@@ -7410,6 +7410,16 @@
    "0x4AF0A0",
    "0x4AF0B0",
    "0x4AF0D0"
+  ],
+  "path": "Source/ui/rge_player.cpp",
+  "path_name": "inferred: core vt:0x622368 RGE_Player",
+  "path_left": [
+   "0x4AEF90",
+   "0x4AF020",
+   "0x4AF060",
+   "0x4AF0A0",
+   "0x4AF0B0",
+   "0x4AF0D0"
   ]
  },
  "TU127": {
