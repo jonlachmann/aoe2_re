@@ -2200,6 +2200,8 @@ int RGE_Action_Object::Follow_48F980()
 // WIP: 552 instructions differ (was 642; permute: swapped best2/d decls, decl reorders l0/l2 hitTarget/added, temps tmp1 world_time tmp2 lp.x tmp3 Project tmp4 e-diff tmp5 id tmp6 lp.x kept for gain, if->ternary planned, paren remove Dist cond, sqrt paren kept for gain, comm swaps, ++i/tries; cleaned neutral target/pt.z/ternary parens and restored fwd.z/=m). Left: register/scheduling differences.
 // WIP: 525 instructions differ (was 552; permute: temps tmp7/tmp8 (with order), tmp9, tmp5 decl-before-lp, smooth-swap kept for gain; cleaned pad1/tparen/comm res/mask/inc). Left: register/scheduling differences.
 // WIP: 513 instructions differ (was 525; permute: kept gain-driving tmp10 and tmp11 temps; restored neutral legDist/d decl order and ++i). Left: register/scheduling differences.
+// 2026-12-22 wave 7 (517 -> 500): the permuter's Vector3 temps tmp11/tmp4/tmp3 removed (assigned straight to
+// e/e/to): the frame is now the original's 0x344 (was 0x32c). Left: slot order and registers.
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
@@ -2427,8 +2429,7 @@ int RGE_Action_Object::FollowPath_48F990()
                         Smooth_48BD90(this, nl);
                         smoothed = 1;
                         Vector3 e;
-                        Vector3 tmp11 = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
-                        e = tmp11;
+                        e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
                         if ((float)sqrt(e.z * e.z + e.x * e.x) > legDist) {
                             planned = 0;
                             nl->count_0c = 0;
@@ -2508,8 +2509,7 @@ int RGE_Action_Object::FollowPath_48F990()
                             planned = 0;
                         } else {
                             Vector3 e;
-                            Vector3 tmp4 = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
-                            e = tmp4;
+                            e = pts->GetAt_4A6EE0(P48->step_18) - nl->GetAt_4A6EE0(nl->count_0c - 1);
                             float l2 = (float)sqrt(e.z * e.z + e.x * e.x);
                             float l0 = (float)sqrt(d.z * d.z + d.x * d.x);
                             if (l2 > l0) {
@@ -2635,8 +2635,7 @@ int RGE_Action_Object::FollowPath_48F990()
         Dir_4919E0(&position_E4, &pts->GetAt_4A6EE0(P48->step_18), &dir);
         Vector3 to;
         int cls;
-        Vector3 tmp3 = Project_492040(&dir, dt);
-        to = tmp3;
+        to = Project_492040(&dir, dt);
         cls = Classify_491B50(&pts->GetAt_4A6EE0(P48->step_18), &position_E4, &to);
         if (cls == 2) {
             P48->SetCategory_4A6B90(1, 1);
