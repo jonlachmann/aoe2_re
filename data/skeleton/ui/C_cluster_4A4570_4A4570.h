@@ -7,5 +7,5 @@
 class C_cluster_4A4570 {
 public:
     void method_000();  // sub_4A4570 [matched] — Source/ui/panel_ez.cpp
-    void method_001();  // sub_5063B0 [matched] — Source/ui/C_scr_sed.cpp
+    void method_001();  // sub_5063B0 [matched] — Source/ui/scr_sed.cpp
 };

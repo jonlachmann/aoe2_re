@@ -784,7 +784,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5199A0": {
-  "file": "Source/ui/C_scr_sed.cpp",
+  "file": "Source/ui/scr_sed.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "VC6 const-propagates the separate mov ebx,3 copy; 3 sessions",

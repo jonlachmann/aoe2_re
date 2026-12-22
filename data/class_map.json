@@ -35367,7 +35367,7 @@
     "address": "0x514410",
     "name": "sub_514410",
     "state": "matched",
-    "file": "Source/ui/C_scr_game.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A2040",
@@ -43260,7 +43260,7 @@
     "address": "0x5061F0",
     "name": "sub_5061F0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A0460",
@@ -43332,7 +43332,7 @@
     "address": "0x50D4C0",
     "name": "scr_sed::draw",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -43374,13 +43374,13 @@
     "address": "0x50A1F0",
     "name": "sub_50A1F0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x50A1C0",
     "name": "sub_50A1C0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4B9BA0",
@@ -43434,7 +43434,7 @@
     "address": "0x50A2A0",
     "name": "sub_50A2A0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A19E0",
@@ -43542,7 +43542,7 @@
     "address": "0x50A3E0",
     "name": "sub_50A3E0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x407C00",
@@ -43554,7 +43554,7 @@
     "address": "0x50A8A0",
     "name": "sub_50A8A0",
     "state": "wip",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -43572,7 +43572,7 @@
     "address": "0x514410",
     "name": "sub_514410",
     "state": "matched",
-    "file": "Source/ui/C_scr_game.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x4A2040",
@@ -43784,14 +43784,14 @@
     "address": "0x511830",
     "name": "sub_511830",
     "state": "wip",
-    "file": "Source/ui/C_scr_sed.cpp",
+    "file": "Source/ui/scr_sed.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x507160",
     "name": "sub_507160",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp",
+    "file": "Source/ui/scr_sed.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -70980,7 +70980,7 @@
     "address": "0x5199A0",
     "name": "sub_5199A0",
     "state": "wip",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x539B00",
@@ -76196,7 +76196,7 @@
     "address": "0x506270",
     "name": "sub_506270",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x5A5D90",
@@ -76260,7 +76260,7 @@
     "address": "0x513970",
     "name": "sub_513970",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76286,7 +76286,7 @@
     "address": "0x513A00",
     "name": "sub_513A00",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76312,7 +76312,7 @@
     "address": "0x5063B0",
     "name": "sub_5063B0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76338,7 +76338,7 @@
     "address": "0x506400",
     "name": "sub_506400",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76364,7 +76364,7 @@
     "address": "0x506450",
     "name": "sub_506450",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76390,7 +76390,7 @@
     "address": "0x507100",
     "name": "sub_507100",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -76442,19 +76442,19 @@
     "address": "0x50D6D0",
     "name": "sub_50D6D0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x513DB0",
     "name": "sub_513DB0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x514400",
     "name": "sub_514400",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4A6040.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -77668,13 +77668,13 @@
     "address": "0x506290",
     "name": "sub_506290",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x50E2C0",
     "name": "sub_50E2C0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -77694,37 +77694,37 @@
     "address": "0x507F10",
     "name": "sub_507F10",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x513EE0",
     "name": "sub_513EE0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x514140",
     "name": "sub_514140",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x514260",
     "name": "sub_514260",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x5142D0",
     "name": "sub_5142D0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x5142F0",
     "name": "sub_5142F0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []
@@ -77744,25 +77744,25 @@
     "address": "0x516600",
     "name": "sub_516600",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x516920",
     "name": "sub_516920",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x516DB0",
     "name": "sub_516DB0",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    },
    {
     "address": "0x516E20",
     "name": "sub_516E20",
     "state": "matched",
-    "file": "Source/ui/C_scr_sed.cpp"
+    "file": "Source/ui/scr_sed.cpp"
    }
   ],
   "extra_methods": []

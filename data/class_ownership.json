@@ -2916,8 +2916,9 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 13,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_scr_game.cpp": 19,
+    "Source/ui/C_scr_game.cpp": 18,
     "Source/ui/panel_ez.cpp": 26,
+    "Source/ui/scr_sed.cpp": 1,
     "Source/ui/tpanel.cpp": 23,
     "Source/ui/tribe_dialog_about.cpp": 2
    },
@@ -2925,6 +2926,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_scr_game.cpp",
+    "Source/ui/scr_sed.cpp",
     "Source/ui/tpanel.cpp",
     "Source/ui/tribe_dialog_about.cpp"
    ],
@@ -3394,9 +3396,8 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_scr_game.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 9,
     "Source/ui/panel_ez.cpp": 26,
+    "Source/ui/scr_sed.cpp": 10,
     "Source/ui/tpanel.cpp": 31,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tscreenpanel.cpp": 1
@@ -3404,9 +3405,8 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_scr_game.cpp",
-    "Source/ui/C_scr_sed.cpp",
     "Source/ui/panel_ez.cpp",
+    "Source/ui/scr_sed.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
    ],
@@ -5877,9 +5877,9 @@
     "Source/sim/C_vt62C1E0.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_scr_game.cpp": 14,
-    "Source/ui/C_scr_sed.cpp": 1,
     "Source/ui/rge_rmm_script_module.cpp": 1,
     "Source/ui/rge_scenario.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_campaign_game.cpp": 1,
     "Source/ui/tribe_screen_campaign_selection.cpp": 1
@@ -5894,9 +5894,9 @@
     "Source/sim/C_global_7409EC.cpp",
     "Source/sim/C_vt62C1E0.cpp",
     "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_scr_sed.cpp",
     "Source/ui/rge_rmm_script_module.cpp",
     "Source/ui/rge_scenario.cpp",
+    "Source/ui/scr_sed.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_campaign_game.cpp",
     "Source/ui/tribe_screen_campaign_selection.cpp"
@@ -8809,12 +8809,12 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/sim/tpnl_btn.cpp": 2,
-    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1,
     "Source/ui/tpanel.cpp": 2
    },
    "other_files": [
     "Source/sim/tpnl_btn.cpp",
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8847,11 +8847,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8867,11 +8867,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8887,11 +8887,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8907,11 +8907,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8927,11 +8927,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8947,11 +8947,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_scr_sed.cpp"
+    "Source/ui/scr_sed.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8985,14 +8985,12 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_scr_sed.cpp",
+   "primary_file": "Source/ui/scr_sed.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4A6040.cpp": 1,
-    "Source/ui/C_scr_sed.cpp": 2,
-    "Source/ui/panel_ez.cpp": 1
+    "Source/ui/panel_ez.cpp": 1,
+    "Source/ui/scr_sed.cpp": 3
    },
    "other_files": [
-    "Source/ui/C_cluster_4A6040.cpp",
     "Source/ui/panel_ez.cpp"
    ],
    "staged_files": [],
@@ -9722,9 +9720,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_scr_sed.cpp",
+   "primary_file": "Source/ui/scr_sed.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 2
+    "Source/ui/scr_sed.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9739,9 +9737,9 @@
    "methods": 6,
    "owned_methods": 6,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_scr_sed.cpp",
+   "primary_file": "Source/ui/scr_sed.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 6
+    "Source/ui/scr_sed.cpp": 6
    },
    "other_files": [],
    "staged_files": [],
@@ -9756,9 +9754,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_scr_sed.cpp",
+   "primary_file": "Source/ui/scr_sed.cpp",
    "owner_files": {
-    "Source/ui/C_scr_sed.cpp": 4
+    "Source/ui/scr_sed.cpp": 4
    },
    "other_files": [],
    "staged_files": [],

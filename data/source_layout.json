@@ -10365,7 +10365,9 @@
    "0x519B40",
    "0x51A120",
    "0x51A2E0"
-  ]
+  ],
+  "path": "Source/ui/scr_sed.cpp",
+  "path_name": "placeholder"
  },
  "TU181": {
   "kind": "game",

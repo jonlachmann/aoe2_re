@@ -83,7 +83,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_43A0A0` | game | — | Source/ui/tu_4927C0.cpp | Source/game/tsyncchecker.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/rge_command.cpp | Source/sim/tribe_command.cpp | 5/5 |
 | `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/C_global_7409EC.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
-| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/C_vt62C1E0.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_scr_sed.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
+| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/C_vt62C1E0.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
 | `C_global_669558` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/C_global_669558.cpp, Source/game/tcommspeedcontrol.cpp, Source/game/tlobbyhandler.cpp, Source/game/tsyncchecker_439CB0.cpp, Source/game/tu_4378D0.cpp | 12/12 |
 | `C_vt61E328` | game | 0x61E328 | Source/app/rge_moving_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 214/214 |
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
@@ -224,15 +224,15 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4A1440` | ui | — | Source/ui/tpanel.cpp | Source/ui/tscreenpanel.cpp | 2/2 |
 | `C_cluster_4A1830` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_pnl_lst.cpp | 2/2 |
 | `C_cluster_4A19E0` | ui | — | Source/ui/tpanel.cpp | Source/ui/C_scr_game.cpp | 2/2 |
-| `C_cluster_4A2140` | ui | — | Source/ui/tpanel.cpp | Source/sim/tpnl_btn.cpp, Source/ui/C_scr_sed.cpp | 5/5 |
-| `C_cluster_4A4010` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
-| `C_cluster_4A4270` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
-| `C_cluster_4A4570` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
-| `C_cluster_4A4830` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
-| `C_cluster_4A4CE0` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
-| `C_cluster_4A5230` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_sed.cpp | 2/2 |
+| `C_cluster_4A2140` | ui | — | Source/ui/tpanel.cpp | Source/sim/tpnl_btn.cpp, Source/ui/scr_sed.cpp | 5/5 |
+| `C_cluster_4A4010` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
+| `C_cluster_4A4270` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
+| `C_cluster_4A4570` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
+| `C_cluster_4A4830` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
+| `C_cluster_4A4CE0` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
+| `C_cluster_4A5230` | ui | — | Source/ui/panel_ez.cpp | Source/ui/scr_sed.cpp | 2/2 |
 | `C_cluster_4A5CE0` | ui | — | Source/ui/panel_ez.cpp | Source/ui/tribe_screen_load_saved_game.cpp | 2/2 |
-| `C_cluster_4A6040` | ui | — | Source/ui/C_scr_sed.cpp | Source/ui/C_cluster_4A6040.cpp, Source/ui/panel_ez.cpp | 4/4 |
+| `C_cluster_4A6040` | ui | — | Source/ui/scr_sed.cpp | Source/ui/panel_ez.cpp | 4/4 |
 | `C_cluster_4A6240` | ui | — | Source/ui/panel_ez.cpp | Source/ui/C_scr_game.cpp | 2/2 |
 | `C_cluster_4A76D0` | ui | — | Source/ui/C_cluster_4A76D0.cpp | Source/ui/C_vt6222D4.cpp | 2/2 |
 | `C_cluster_4AC3E0` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/ui/rge_player.cpp | 3/3 |
@@ -261,8 +261,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_pnl_txt` | ui | 0x623318 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_txt.cpp, Source/ui/pnl_inp.cpp | 73/73 |
 | `C_scr_ach` | ui | 0x623F24 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_ach.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
 | `C_scr_cred` | ui | 0x624770 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/pnl_inp.cpp, Source/ui/scr_cred.cpp | 74/74 |
-| `C_scr_game` | ui | 0x624914 | Source/ui/panel_ez.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_scr_game.cpp, Source/ui/tpanel.cpp, Source/ui/tribe_dialog_about.cpp | 88/88 |
-| `C_scr_sed` | ui | 0x626338 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_scr_game.cpp, Source/ui/C_scr_sed.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
+| `C_scr_game` | ui | 0x624914 | Source/ui/panel_ez.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_scr_game.cpp, Source/ui/scr_sed.cpp, Source/ui/tpanel.cpp, Source/ui/tribe_dialog_about.cpp | 88/88 |
+| `C_scr_sed` | ui | 0x626338 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
 | `C_scr_vc` | ui | 0x626B28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_vc.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tscreenpanel.cpp | 88/88 |
 | `C_tpnl_btn` | ui | 0x62B970 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_vt620C7C` | ui | 0x620C7C | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 26/26 |

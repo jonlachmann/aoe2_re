@@ -1,3 +1,8 @@
+// scr_sed.cpp: TU180 of the original link order (0x505C60-0x51BB40), low confidence; name: placeholder.
+// Classes: vt:0x626338 nv:0x507F10 nv:0x516600 nv:0x4A6040 nv:0x506290; debug name "scr_sed" (scenario editor screen)
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4A6040.cpp, Source/ui/C_scr_game.cpp, Source/ui/C_scr_sed.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_scr_sed.cpp
 #include "C_scr_sed.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -255,155 +260,6 @@ public:
 };
 #define G505C60 ((T505C60Game*)g_game_6645c4)
 typedef int (__cdecl *Sprintf_505C60)(char* dst, const char* fmt, int v);
-MATCH_FUNC(0x505C60)
-C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Editor Screen")
-{
-    char buf[260];
-    field_7e4 = 0;
-    field_8d8 = 0;
-    field_8dc = 0;
-    field_8e0 = 2;
-    field_8e4 = 0;
-    field_ad8 = 0;
-    field_8f0 = 1;
-    field_89c = 0;
-    field_8f4 = 1;
-    field_8f8 = 1;
-    field_8e8 = 1;
-    field_8fc = 0;
-    field_7ec = 0;
-    field_7f0 = 0;
-    field_80c = 0;
-    field_814 = 0;
-    field_81c = -1;
-    field_820 = -1;
-    field_824 = -1;
-    field_828 = -1;
-    field_82c = -1;
-    field_830 = -1;
-    field_834 = 0;
-    field_8b4 = 0xff00;
-    field_8b8 = 0x2e8837;
-    field_8bc = 0xffff;
-    field_8c0 = 0xffff;
-    field_8c4 = 0xff;
-    field_8c8 = 0x17c7;
-    field_8cc = 0xffff;
-    field_8d0 = 0xffff;
-    field_808 = 0;
-    field_900 = 0;
-    field_901 = 0;
-    field_b24 = 0;
-    Zero_50DCA0();
-    field_eb8 = 200;
-    field_ebc = timeGetTime();
-    field_ec0 = 1000;
-    field_ec4 = timeGetTime();
-    field_ecc = 0;
-    field_ed0 = 0;
-    field_ec8 = 0;
-    field_804 = 0;
-    G505C60->SetMode_0c(7);
-    if (!Setup_513A90(name, mode, 0, 0x90, 0x90, 1))
-    {
-        field_dc = 1;
-        return;
-    }
-    ((Sprintf_505C60)sub_5FCE14)(buf, "default%d.scn", G505C60->M_409A10());
-    if (name && !strcmp(name, buf))
-        field_900 = 1;
-    int dd = G505C60->field_6c;
-    if (!M_4B9B60(dd, "scr5", 0xc387, 1))
-    {
-        field_dc = 1;
-        return;
-    }
-    SetupShadowArea_4A2D50(0);
-    field_908 = new T505C60Map();
-    if (!field_908 || field_908->field_dc)
-    {
-        field_dc = 1;
-        return;
-    }
-    if (!field_908->M_5D2410(field_20, this, 0, 0, 0, 0, 0xa1, 0, "bordline"))
-    {
-        field_dc = 1;
-        return;
-    }
-    field_908->M_4A1E50(1, 0);
-    field_90c = new T505C60Mini();
-    if (!field_90c || field_90c->field_dc)
-    {
-        field_dc = 1;
-        return;
-    }
-    int pal = G505C60->field_10a0;
-    if (!field_90c->M_443B00(field_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
-    {
-        field_dc = 1;
-        return;
-    }
-    field_90c->LoadMask_443B50("map640.bmp", 0xc4e1);
-    field_90c->SetMap(field_908);
-    field_908->SetMini(field_90c);
-    field_908->SetE8_4A21B0(-1, -1);
-    T505C60Fonts* f = G505C60->Font_41F6A0(0xb);
-    field_910 = new T505C60Help(f->a, f->b, f->c);
-    if (!field_910 || field_910->field_dc)
-    {
-        field_dc = 1;
-        return;
-    }
-    if (!field_910->Setup_04(field_20, field_908, 0, 0, 0, 0, 0))
-    {
-        field_dc = 1;
-        return;
-    }
-    field_910->M_4B6C30(2, 1, 1);
-    field_910->Show_14(1);
-    field_914 = new T505C60Panel();
-    if (!field_914 || field_914->field_dc)
-    {
-        field_dc = 1;
-        return;
-    }
-    if (!field_914->Setup_04(field_20, this, 0, 0, 0, 0, 0))
-    {
-        field_dc = 1;
-        return;
-    }
-    Setup_50E2C0();
-    if (name && *name)
-    {
-        ((T505C60Scn*)field_eb4->obj_6c)->M_4CE380(name);
-        int i;
-        for (i = 0; i < 8; i++)
-            if (!((T505C60Scn*)field_eb4->obj_6c)->M_4CEDC0(i))
-                break;
-        field_a2c->SelectByValue_4B2810(i - 1);
-    }
-    else
-    {
-        M_509F50(0, 1);
-        M_509F50(1, 1);
-        field_a2c->SelectByValue_4B2810(1);
-    }
-    M_513790();
-    SetCurrChild_4A1DD0(field_914);
-    Layout_511830();
-    M_506210();
-    M_509060(1, 0);
-    M_5091B0(1, 0);
-    M_509320(1);
-    M_5093F0(1, 0);
-    PlayersTab_5099A0(1, 0, 0);
-    M_509F70(1);
-    M_50A190(1, 0);
-    M_507F10(1);
-    M_50A060(-1);
-    field_eb4->map_34->SetByte_47C1F0(1);
-    field_eb4->map_34->SetByte_47C200(0);
-}
 #undef G505C60
 #endif
 
@@ -411,14 +267,6 @@ class Td507160 {
 public:
     void Other_507160();
 };
-MATCH_FUNC(0x5061F0)
-TRIBE_Screen_Sed* TRIBE_Screen_Sed::D_5061F0(int flags)
-{
-    ((Td507160*)this)->Other_507160();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x506210 — point the map view (+0x908) and the minimap (+0x90C) at the
 // editor world and the current player.
@@ -432,14 +280,6 @@ public:
     void SetWorld_443D90(struct T514World* w);
     void SetPlayer_4441C0(T41F840Player* p);
 };
-MATCH_FUNC(0x506210)
-void TRIBE_Screen_Sed::M_506210()
-{
-    ((T506210Map*)panel_908)->SetWorld_5D4000(world_eb4);
-    ((T506210Map*)panel_908)->SetPlayer_5D40C0(g_game_6645c4->CurrentPlayer_41F840());
-    ((T506210Mini*)panel_90c)->SetWorld_443D90(world_eb4);
-    ((T506210Mini*)panel_90c)->SetPlayer_4441C0(g_game_6645c4->CurrentPlayer_41F840());
-}
 
 // Scenario object at the editor world's +0x6C.
 #include "ui/S4CGetBulk.hpp"
@@ -579,13 +419,6 @@ public:
 class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i); int Count_5C05A0(); };
 struct T514World { char pad_00[0x34]; TSedMap* map_34; char pad_38[0x48 - 0x38]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[0x6c - 0x52]; T514Scn* scn_6c;
                    char pad_70[0x298 - 0x70]; TSedTrigList* trig_298; };
-// 0x506270 — fetch display string `id` into `dst` (`len` bytes); forwards to
-// the panel string lookup 0x4A2140 (thiscall, this passes through).
-MATCH_FUNC(0x506270)
-void TRIBE_Screen_Sed::M_506270(char* dst, int id, int len)
-{
-    Hook_4A2140(id, dst, len);
-}
 
 // Control helpers used by 0x50E2C0 (bodies elsewhere): radio grouping and
 // state text of buttons (0x4AF400/0x4AF720), bulk int setter (0x48A850),
@@ -636,68 +469,6 @@ public:
     void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
     void Clear_4BD5E0();
 };
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x506290)
-int TRIBE_Screen_Sed::MakeButton_506290(TPanel* parent, void* out, int text, int a4)
-{
-    char buf[0x78];
-    Hook_4A2140(text, buf, 0x78);
-    return M_5062E0(parent, out, buf, 0, 0, 0);
-}
-#endif
-
-MATCH_FUNC(0x5062E0)
-int TRIBE_Screen_Sed::M_5062E0(TPanel* parent, void* out, const char* text,
-                         int a4, int a5, int a6)
-{
-    T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->CreateButton_4A3DE0(parent, out, text, a4, 0, 0, 0, 0, 0xa, 1, 0))
-        return 0;
-    if (a5)
-        (*o)->SetText_4AF510_4AF510(2, a5);
-    if (a6)
-        (*o)->SetText_4AF510_4AF510(3, a6);
-    (*o)->M_4A1E50(1, 0);
-    (*o)->SetActive_14(0);
-    if (draw_fill_320)
-        (*o)->SetBevel_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
-                       bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
-    return 1;
-}
-
-MATCH_FUNC(0x5063B0)
-int TRIBE_Screen_Sed::MakeLabel_5063B0(TPanel* parent, void* out, int text)
-{
-    T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->M_4A4570(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
-        return 0;
-    (*o)->M_4A1E50(1, 0);
-    (*o)->SetActive_14(0);
-    return 1;
-}
-
-MATCH_FUNC(0x506400)
-int TRIBE_Screen_Sed::MakeText_506400(TPanel* parent, void* out, const char* text)
-{
-    T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->M_4A4830(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
-        return 0;
-    (*o)->M_4A1E50(1, 0);
-    (*o)->SetActive_14(0);
-    return 1;
-}
-
-MATCH_FUNC(0x506450)
-int TRIBE_Screen_Sed::M_506450(TPanel* parent, void* out, const char* text,
-                         int max, int a5, int a6, int a7)
-{
-    T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->M_4A4CE0(parent, out, text, max, a5, 0, 0, 0, 0, 0xa, a6, a7, 1))
-        return 0;
-    (*o)->M_4A1E50(1, 0);
-    (*o)->SetActive_14(0);
-    return 1;
-}
 
 // 0x5064B0 — drop-down factory: create the drop-down `out` (width by which
 // control it is), set it up (mode 1, hidden, cleared) and fill its items:
@@ -723,250 +494,7 @@ typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char*
 // into the c08[0..2] block's `mov edx,[esi]`). A path temp, an `oo = *o` local and an
 // array-index path spelling all gave 107.
 static inline TRIBE_World* W5064B0() { return (TRIBE_World*)g_game_6645c4->world_41C; }
-// wave 3 2026-12-21: MATCH: the tech table read through a world accessor W5064B0() (one rr pick less
-// before the e3c loop, as the 2026-12-17 pickwhatif predicted) and the permuter's `&field_de4 == out`
-// swap undone (`out == &field_de4`, cmp esi,ecx).
-MATCH_FUNC(0x5064B0)
-int TRIBE_Screen_Sed::MakeDropDown_5064B0(TPanel* parent, void* out)
-{
-    TDropDownPanel** o = (TDropDownPanel**)out;
-    char num[32];
-    char name[256];
-    char line[256];
-    int w;
-    int i;
-    if (out == &drop_down_panel_a8c)
-        w = 0x14a;
-    else if (out == &drop_down_panel_970 || out == &drop_down_panel_978 || out == &drop_down_panel_968)
-        w = 0xfa;
-    else if (out == &drop_down_panel_bbc || out == &field_c08[0] || out == &field_c08[1]
-             || out == &field_c08[2] || out == &field_c08[3] || out == &drop_down_panel_ddc
-             || out == &drop_down_panel_de4 || out == &drop_down_panel_e24 || out == &drop_down_panel_ea0)
-        w = 0xdc;
-    else if (out == &drop_down_panel_a20 || out == &drop_down_panel_e64 || out == &drop_down_panel_e54
-             || out == &drop_down_panel_e3c || out == &drop_down_panel_e4c || out == &drop_down_panel_e5c
-             || out == &drop_down_panel_e90 || out == &drop_down_panel_e68 || out == &drop_down_panel_e98)
-        w = 0xc8;
-    else if (out == &drop_down_panel_a30)
-        w = 0xaa;
-    else if (out == &drop_down_panel_a28 || out == &drop_down_panel_a2c || out == &drop_down_panel_aa4
-             || out == &drop_down_panel_c20 || out == &drop_down_panel_cb8 || out == &drop_down_panel_c28
-             || out == &drop_down_panel_a14 || out == &drop_down_panel_e44 || out == &drop_down_panel_d90
-             || out == &drop_down_panel_e88 || out == &drop_down_panel_e1c || out == &drop_down_panel_ea8
-             || out == &drop_down_panel_a9c || out == &drop_down_panel_a84[0] || out == &drop_down_panel_a84[1]
-             || out == &drop_down_panel_eb0)
-        w = 0x96;
-    else
-        w = 0x82;
-    if (!CreateDropDown_4A4ED0((int)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
-        return 0;
-    ((T506290Ctl*)*o)->M_4A1E50(1, 0);
-    (*o)->SetActive_14(0);
-    (*o)->Clear_4B2AD0();
-    if (out == &drop_down_panel_970) {
-        drop_down_panel_970->AddString_4B2940(0x2973, 0);
-        drop_down_panel_970->AddString_4B2940(0x2974, 0);
-        drop_down_panel_970->AddString_4B2940(0x2975, 0);
-        drop_down_panel_970->AddString_4B2940(0x2976, 0);
-        drop_down_panel_970->AddString_4B2940(0x2977, 0);
-        drop_down_panel_970->AddString_4B2940(0x2978, 0);
-        drop_down_panel_970->SelectByValue_4B2810(1);
-    } else if (out == &drop_down_panel_978) {
-        goto both_978;
-    } else if (out == &drop_down_panel_a20) {
-both_978:
-        (*o)->AddString_4B2940(0x2a7b, 9);
-        (*o)->AddString_4B2940(0x2a7c, 0xa);
-        (*o)->AddString_4B2940(0x2a7d, 0xb);
-        (*o)->AddString_4B2940(0x2a7e, 0xc);
-        (*o)->AddString_4B2940(0x2a7f, 0xd);
-        (*o)->AddString_4B2940(0x2a80, 0xe);
-        (*o)->AddString_4B2940(0x2a81, 0xf);
-        (*o)->AddString_4B2940(0x2a82, 0x10);
-        (*o)->AddString_4B2940(0x2a83, 0x11);
-        (*o)->AddString_4B2940(0x2a84, 0x12);
-        (*o)->AddString_4B2940(0x2a85, 0x13);
-        (*o)->AddString_4B2940(0x2a86, 0x14);
-        (*o)->AddString_4B2940(0x2a87, 0x15);
-        (*o)->AddString_4B2940(0x2a88, 0x16);
-        (*o)->AddString_4B2940(0x2a89, 0x17);
-        (*o)->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_a2c) {
-        for (i = 0; i < 8; i++)
-            drop_down_panel_a2c->AddString_4B2940(i + 0x2877, 0);
-        drop_down_panel_a2c->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_968) {
-        drop_down_panel_968->AddString_4B2940(0x297d, 0);
-        drop_down_panel_968->AddString_4B2940(0x297e, 6);
-        drop_down_panel_968->AddString_4B2940(0x2980, 1);
-        drop_down_panel_968->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_a84[0]) {
-        ((TDropDownPanel*)drop_down_panel_a84[0])->AddString_4B2940(0x27e3, 0);
-        ((TDropDownPanel*)drop_down_panel_a84[0])->AddString_4B2940(0x27e4, 0);
-        ((TDropDownPanel*)drop_down_panel_a84[0])->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_a84[1]) {
-        for (i = 0; i < 13; i++)
-            ((TDropDownPanel*)drop_down_panel_a84[1])->AddString_4B2940(i + 0x27f7, 2);
-        ((TDropDownPanel*)drop_down_panel_a84[1])->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_a8c) {
-        (*o)->M_4B27F0(1);
-        FillFiles_5135E0((TDropDownPanel*)drop_down_panel_a8c, "ai\\", ".ai", 0, 0, 0);
-        (*o)->M_4B27F0(0);
-        ((TDropDownPanel*)drop_down_panel_a8c)->M_4B29A0(0, 0x2896, -2);
-        ((TDropDownPanel*)drop_down_panel_a8c)->M_4B29A0(1, 0x2897, -3);
-        (*o)->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_a9c) {
-        (*o)->AddString_4B2940(0x2988, 0);
-        (*o)->AddString_4B2940(0x2989, 1);
-        (*o)->AddString_4B2940(0x298d, 2);
-        (*o)->AddString_4B2940(0x298a, 3);
-        (*o)->AddString_4B2940(0x298f, 4);
-        (*o)->AddString_4B2940(0x298b, 5);
-        (*o)->AddString_4B2940(0x298e, 6);
-        (*o)->AddString_4B2940(0x298c, 7);
-        (*o)->SelectByValue_4B2810(0);
-    } else if (out == &field_c08[0] || out == &field_c08[1] || out == &field_c08[2]) {
-        FillFiles_5135E0(*o, g_game_6645c4->progInfo_24->dir_1671, ".avi", 1, 0, 0);
-        (*o)->SelectByValue_4B2810(0);
-    } else if (out == &field_c08[3]) {
-        FillFiles_5135E0(*o, g_662be0, ".bmp", 1, 0, 0);
-        (*o)->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e3c) {
-        drop_down_panel_e3c->M_4B27F0(1);
-        for (i = 0; i < ((C_cluster_58F260*)W5064B0()->obj_1f4)->count_4; i++) {
-            char* s = GetString_4A2180(((C_cluster_58F260*)W5064B0()->obj_1f4)->recs_0[i].w32);
-            if (s && *s)
-                drop_down_panel_e3c->AddText_4B2910(s, i);
-        }
-        drop_down_panel_e3c->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e24) {
-        drop_down_panel_e24->M_4B27F0(0);
-        drop_down_panel_e24->Clear_4B2AD0();
-        field_8f4 = 1;
-        M_519890();
-        drop_down_panel_e24->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e1c) {
-        drop_down_panel_e1c->M_4B27F0(0);
-        drop_down_panel_e1c->Clear_4B2AD0();
-        drop_down_panel_e1c->AddString_4B2940(0x2a0d, 1);
-        drop_down_panel_e1c->AddString_4B2940(0x2a0e, 2);
-        drop_down_panel_e1c->AddString_4B2940(0x2a0f, 4);
-        drop_down_panel_e1c->AddString_4B2940(0x2a10, 3);
-        drop_down_panel_e1c->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e4c) {
-        drop_down_panel_e4c->M_4B27F0(1);
-        drop_down_panel_e4c->AddString_4B2940(0x285c, 0);
-        drop_down_panel_e4c->AddString_4B2940(0x285d, 1);
-        drop_down_panel_e4c->AddString_4B2940(0x285b, 3);
-        drop_down_panel_e4c->AddString_4B2940(0x285e, 2);
-        drop_down_panel_e4c->AddString_4B2940(0x285f, 0xb);
-        drop_down_panel_e4c->AddString_4B2940(0x2882, 0x2b);
-        drop_down_panel_e4c->AddString_4B2940(0x2883, 0x29);
-        drop_down_panel_e4c->AddString_4B2940(0x2884, 0x2c);
-        drop_down_panel_e4c->AddString_4B2940(0x2886, 0x28);
-        drop_down_panel_e4c->AddString_4B2940(0x2887, 0x15);
-        drop_down_panel_e4c->AddString_4B2940(0x2888, 0x14);
-        drop_down_panel_e4c->AddString_4B2940(0x2889, 0x25);
-        drop_down_panel_e4c->AddString_4B2940(0x2898, 7);
-        drop_down_panel_e4c->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e54) {
-        drop_down_panel_e54->M_4B27F0(1);
-        drop_down_panel_e54->AddString_4B2940(0x285c, 0);
-        drop_down_panel_e54->AddString_4B2940(0x285d, 1);
-        drop_down_panel_e54->AddString_4B2940(0x285b, 3);
-        drop_down_panel_e54->AddString_4B2940(0x285e, 2);
-        drop_down_panel_e54->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e88) {
-        drop_down_panel_e88->M_4B27F0(1);
-        drop_down_panel_e88->AddString_4B2940(0x29cd, 0);
-        drop_down_panel_e88->AddString_4B2940(0x29ce, 1);
-        drop_down_panel_e88->AddString_4B2940(0x29cf, 3);
-        drop_down_panel_e88->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_ddc) {
-        M_5168E0();
-    } else if (out == &drop_down_panel_de4) {
-        M_5168A0();
-    } else if (out == &drop_down_panel_e64) {
-    } else if (out == &drop_down_panel_e90) {
-        name[0] = 0;
-        g_game_6645c4->GetString_41C920(0x29d4, name, 0x100);
-        for (i = 1; i <= 0x100; i++) {
-            num[0] = 0;
-            sub_6087FE(i, num, 10);
-            ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
-            drop_down_panel_e90->AddText_4B2910(line, i);
-        }
-        drop_down_panel_e90->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_e98) {
-        name[0] = 0;
-        g_game_6645c4->GetString_41C920(0x2a15, name, 0x100);
-        for (i = 0; i <= 0xff; i++) {
-            num[0] = 0;
-            sub_6087FE(i, num, 10);
-            ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
-            drop_down_panel_e98->AddText_4B2910(line, i);
-        }
-        drop_down_panel_e98->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_ea0) {
-        drop_down_panel_ea0->AddString_4B2940(0x2775, -1);
-        drop_down_panel_ea0->AddString_4B2940(0x28a0, 0);
-        drop_down_panel_ea0->AddString_4B2940(0x28a2, 2);
-        drop_down_panel_ea0->AddString_4B2940(0x28a3, 3);
-        drop_down_panel_ea0->AddString_4B2940(0x28a4, 4);
-        drop_down_panel_ea0->AddString_4B2940(0x28a5, 6);
-        drop_down_panel_ea0->AddString_4B2940(0x28a6, 0xc);
-        drop_down_panel_ea0->AddString_4B2940(0x28a7, 0xd);
-        drop_down_panel_ea0->AddString_4B2940(0x28aa, 0x12);
-        drop_down_panel_ea0->AddString_4B2940(0x28ab, 0x14);
-        drop_down_panel_ea0->AddString_4B2940(0x28ac, 0x15);
-        drop_down_panel_ea0->AddString_4B2940(0x28ad, 0x16);
-        drop_down_panel_ea0->AddString_4B2940(0x28b2, 0x1b);
-        drop_down_panel_ea0->AddString_4B2940(0x28b5, 0x1e);
-        drop_down_panel_ea0->AddString_4B2940(0x28b7, 0x24);
-        drop_down_panel_ea0->AddString_4B2940(0x28b8, 0x27);
-        drop_down_panel_ea0->AddString_4B2940(0x28bb, 0x2c);
-        drop_down_panel_ea0->AddString_4B2940(0x28bc, 0x2d);
-        drop_down_panel_ea0->AddString_4B2940(0x28bd, 0x2e);
-        drop_down_panel_ea0->AddString_4B2940(0x28be, 0x2f);
-        drop_down_panel_ea0->AddString_4B2940(0x28bf, 0x31);
-        drop_down_panel_ea0->AddString_4B2940(0x28c0, 0x32);
-        drop_down_panel_ea0->AddString_4B2940(0x28c1, 0x33);
-        drop_down_panel_ea0->AddString_4B2940(0x28c2, 0x34);
-        drop_down_panel_ea0->AddString_4B2940(0x28c4, 0x36);
-        drop_down_panel_ea0->AddString_4B2940(0x28c8, 0x3a);
-        drop_down_panel_ea0->AddString_4B2940(0x28c9, 0x3b);
-        drop_down_panel_ea0->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_ea8) {
-        drop_down_panel_ea8->AddString_4B2940(0x2775, -1);
-        drop_down_panel_ea8->AddString_4B2940(0x2a08, 2);
-        drop_down_panel_ea8->AddString_4B2940(0x2a09, 3);
-        drop_down_panel_ea8->AddString_4B2940(0x2a0a, 4);
-        drop_down_panel_ea8->AddString_4B2940(0x2a0b, 1);
-        drop_down_panel_ea8->SelectByValue_4B2810(0);
-    } else if (out == &drop_down_panel_eb0) {
-        drop_down_panel_eb0->AddString_4B2940(0x2a1e, 4);
-        drop_down_panel_eb0->AddString_4B2940(0x2a1f, 3);
-        drop_down_panel_eb0->AddString_4B2940(0x2a20, 2);
-        drop_down_panel_eb0->AddString_4B2940(0x2a21, 1);
-        drop_down_panel_eb0->AddString_4B2940(0x2a22, 0);
-        drop_down_panel_eb0->SelectByValue_4B2810(0);
-    }
-    return error_dc == 0;
-}
 #undef SEDTECH
-
-// 0x507100 — list factory: create the list, hide and clear it, attach the
-// scroll bar (0x4A55F0, 0x14).
-MATCH_FUNC(0x507100)
-int TRIBE_Screen_Sed::MakeList_507100(TPanel* parent, void* out, void* scroll)
-{
-    T506290Ctl** o = (T506290Ctl**)out;
-    if (!((T506290Ez*)this)->CreateList_4A5230(parent, out, 0, 0, 0, 0, 0xa))
-        return 0;
-    (*o)->SetActive_14(0);
-    (*o)->Clear_4BD5E0();
-    return M_4A55F0(scroll, *o, 0x14) != 0;
-}
 
 // Control view used by slot_49: the panel_ez control methods the editor
 // calls on its buttons, labels, edit boxes, drop-downs and lists.
@@ -1018,7 +546,6 @@ public:
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 extern unsigned char g_664544;
 extern "C" int __cdecl sub_5FD067(const char* s);                // atoi
-extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rect, int erase);
 extern int __cdecl sub_5FCA45();                                  // rand
@@ -1289,6 +816,2265 @@ public:
     void* field_eb0;              // +0xEB0
     RGE_Game_World* field_eb4;      // +0xEB4
 };
+
+// 0x507F10 — switch the editor tab: pass 0 hides the controls of the current
+// tab (+0x8D8) and stores its state, pass 1 shows the controls of `tab`
+// (0xB = keep the current one) and loads them; then remember the tab,
+// highlight its button, re-lay out and redraw.
+// WIP (~14 diff lines, all cases transcribed): the original reloads `tab`
+// into eax in the loop latch (before the `jl`), ours at the loop top; in
+// case 9 the original keeps &field_c08[0] in ebx for the whole case (loop-1
+// counter spilled to [esp+0x10], c08[0] read as [ebx]), ours uses ebx as the
+// counter and [ebp+0xc08]. Tried for/do/while, arm orders, a pointer local,
+// permute.py (5 rounds).
+// close2 (2026-12-17): ralog shows our &c08 CSE as a low-priority temp (prio
+// 40, two webs, the [0] reads not part of it); `*field_c08`, `(&c08[0])[i]`,
+// `TDropDownPanel** dd = field_c08` (dd propagated back, 22), `(*dd)` reads: no
+// hit. Latch: `pass <= 1` (20), `!= 2` (15), short/char pass, a `t = tab`
+// copy for the tail, show-before-cur: 14..41.
+class T507F10Self {              // local view kept: 0x509F70 is passed the short player index here (owner decl takes int)
+public:
+    void M_509F70(short player);
+    void M_4378C0();              // folded empty body
+};
+typedef int (__cdecl *SedSprintf0)(char* dst, const char* fmt);
+typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
+
+// 0x509000 — pick the editor cursor: a gate-type (0x50, id 0x1B) object
+// selected in the current player's +0x74 table gets cursor 0x15, else the
+// game's default cursor (+0x1E0) as mode 8.
+struct T509000Obj {
+    char pad_00[4];
+    unsigned char type_4;         // +0x04
+    char pad_05[0x16 - 5];
+    short id_16;                  // +0x16
+};
+struct T509000Player {
+    char pad_00[0x74];
+    T509000Obj** objs_74;         // +0x74
+};
+
+// 0x5099A0 — switch the players tab to player `player` (1..8): with `save`,
+// store the old player's controls (resources, name, string id, civ, colour,
+// age, AI file) into the scenario first; with `load` == 1, show the new
+// player's values in the controls.
+class T5099A0Scn {
+public:
+    void SetRes0_5C1550(int p, int v);
+    void SetRes1_5C1530(int p, int v);
+    void SetRes2_5C1570(int p, int v);
+    void SetRes3_5C1510(int p, int v);
+    int Res0_5C1990(int p);
+    int Res1_5C1970(int p);
+    int Res2_5C19B0(int p);
+    int Res3_5C1950(int p);
+    void SetName_4CE5B0(int p, char* name);
+    void SetVal_4CE5F0(int p, int v);
+    void SetCiv_4CE550(int p, int v);
+    void SetColor_4CE570(int p, int v);
+    void SetAge_5C1830(int p, int age);
+    void SetAiMode_4CE4C0(int p, int mode);
+    void SetAi_4CE4E0(int p, char* name, int a);
+    char* Name_4CED60(int p);
+    int Val_4CED70(int p);
+    int Civ_4CED80(int p);
+    int Color_4CEDA0(int p);
+    int Age_5C1A40(int p);
+    char* Ai_4CEAF0(int p, int a);
+    char AiMode_4CEAE0(int p);
+};
+#include "ui/C_vt622368.hpp"   // folded: T5099A0Pl, T50A060Player, T50DB40Player
+class T5099A0Tab { public: int M_4ACB60(); };
+typedef int (__cdecl *Sprintf1_5099A0)(char* dst, const char* fmt, int v);
+typedef int (__cdecl *Sprintf0_5099A0)(char* dst, const char* fmt);
+#define SCN5099A0 ((T5099A0Scn*)world_eb4->scn_6c)
+#define PL5099A0 ((RGE_Player*)world_eb4->players_4c[player_sel_8f8])
+#undef SCN5099A0
+#undef PL5099A0
+
+// 0x509F50 — forward (player, v) to the scenario's 0x4CE590 setter.
+class T509F50Scn {
+public:
+    void M_4CE590(int player, int v);
+};
+
+// 0x509F70 — switch the edited player: keep the view position (+0x168..)
+// of the old current player, make `player` current (game slot +0x14), give
+// it that view, point the map views at it, select it in +0xAA4 and rebuild
+// the unit list.
+class T509F70Player {
+public:
+    char pad_00[0x168];
+    float x_168;                  // +0x168
+    float y_16c;                  // +0x16C
+    short a_170;                  // +0x170
+    short b_172;                  // +0x172
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(short a, short b);
+};
+
+// 0x50A060 — pick unit record `sel` of the +0xAD8 table as the brush unit
+// (game +0x424) with a random frame (+0x426) of its master's frame count;
+// -1 clears it. Selects the line in +0xAD0.
+// Wave 10 (40 -> 36): a named field pointer `pp` at symbol id 8 (four pads)
+// fixes both record SIB orders ([esi+eax]); reading the tail record into `r`
+// before g fixes the tail store order (left: r in si, original cx).
+// WIP: the master pointer
+// stays in ecx with a `mov edx,ecx` copy (ralog: our master CSE temp takes eax
+// because u dies there, prio 38, no preference); rand()*n movsx temp eax vs
+// ours edx follows from it. Wave 5: `m = u->master_18` after the test plus
+// `u->master_18->frames_60 == 1` gives the in-memory +0x60 compare (55 -> 45
+// diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
+// condition, no m at all, permute.py (6x60, no gain).
+#include "ui/C_vt621200.hpp"   // folded: T50A060Master
+struct T50A060Unit { char pad_00[0x18]; RGE_Master_Static_Object* master_18; };
+
+extern unsigned (__cdecl *g_61C3C8)();   // timeGetTime
+
+// 0x50A2A0 — mouse move: show the help string of the active child under the
+// cursor (editor screen children first, then the +0x914 panel's) in +0x910.
+class T50A2A0Panel : public TPanel {
+public:
+    int GetId_4A21A0();
+};
+class T50A2A0Txt : public TPanel {
+public:
+    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
+};
+
+// 0x50A3E0 — key handler (slot +0x58): ignored while a panel slot is open
+// or with Alt; Ctrl+letter switches tabs (M..R, A toggles the game mode
+// 0/3, B cycles g_772208, X/Y/Z run the editor-only tools); digits pick the
+// player / list row of the current tab, Tab focuses +0xA54, Esc resets the view.
+extern int g_772208;
+
+// 0x50A8A0 — child notify of the editor screen (vtable +0xC4): map-view picks
+// (codes 0x10, 0x11, 0x19, 0x1A, 0), the tab buttons, then the controls of the
+// current tab (+0x8D8 switch), then the Quit/Open/New save dialogs.
+// WIP: 1911 instructions differ (was 2688; ~464 after masking relocs, was
+// ~1355). Fixed: the code-0 map-pick test reads app +0x1E0, not +0x1DC
+// (logic bug), and strcpy is inline (local #pragma intrinsic).
+// Remaining: (1) return layout - the original puts the exit right after the
+// code-0x10 path, every `return 1` jumps to that path's `mov eax,1` and the
+// trailing `return 0`s jump up to the top `xor eax,eax`; VC6 here keeps the
+// last return-0 copy falling into the exit at the end, so dupB copies
+// `mov eax,1; jmp exit` back into every site (tried goto ret0/ret1 labels,
+// if(who){...} wrapper, the 0x10 body moved to the end behind a goto, a
+// trailing `return 0` after the NewSaveDialog block, the cjrev C2 tree);
+// (2) case 3: the a98/a54 edit-box loop and the `sel ? sel-1 : 8` arms are
+// laid out of line in the original; pick-area (e0c/e14) tails the original
+// keeps apart are cross-jumped here; (3) stack slots of the block-local
+// temps (original s18/s1c/s24/s28 shared by different temps); (4) case 1
+// size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
+#pragma intrinsic(strcpy)
+// WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
+// logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (Set_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
+static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C; }
+// wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
+// later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
+// (all seven: 386; 2^7 scan).
+// wave 5 2026-12-21 (blk 368 -> 356): view_y_61f4 in the SetPos call and the first Set_523AD0 player id
+// through inline accessors (accx sweep: singly 361 / 363; view_x too: 367).
+static inline int AcVY_50A8A0(T514World* w) { return w->scn_6c->view_y_61f4; }
+static inline int AcID_50A8A0(TSedPlayer* p) { return p->id_9c; }
+
+// 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
+class T50D610Player {
+public:
+    void SelectClear_4AD800();
+    void Reset_4ADF40();
+};
+
+// 0x50D640 — open the 0x824-byte dialog (ctor 0x44D1B0 on this screen);
+// one that failed to build (+0xDC) is deleted again: returns 0, else 1.
+class T50D640Dlg {
+public:
+    T50D640Dlg(TRIBE_Screen_Sed* parent);    // 0x44D1B0
+    virtual void Delete_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                     // +0xDC error
+    char pad_e0[0x824 - 0xe0];
+};
+
+// 0x50DB40 — store player's diplomacy row (ally / neutral / enemy toggles
+// -> 0/1/3) and the allied-victory check into the scenario and the player.
+class T50DB40Scn {
+public:
+    void SetDip_5C14A0(int player, int other, int state);
+    int GetDip_5C14E0(int player, int other);
+    void SetAllied_5C1610(int player, int v);
+    int GetAllied_5C1A20(int player);
+};
+
+// 0x513970 / 0x513A00 — check / toggle button factories (0x4A4010 /
+// 0x4A4270, font 1): mode 1, hidden, bevel colours when enabled.
+class T513970Ez {
+public:
+    int M_4A4010(TPanel* parent, void* out, int x, int y, int w, int h,
+                 int font, int id);
+    int CreateShapeButton_4A4270(TPanel* parent, void* out, int x, int y, int w, int h,
+                 int font, int id);
+};
+
+// 0x513A90 — (re)build the editor's world: create it if missing, fill the
+// 0x8D0-byte setup block (8 players, default names 0x2865.., cycling civs)
+// for world slot +0xEC, then set every player's civ/age (from the scenario
+// object when `load`, else keep the civ at Dark Age) and re-seat the
+// player-count drop-down.
+struct TSedSetup {
+    char names_0[9][0x41];
+    unsigned char flags_249[9];
+    unsigned char civs_252[9];
+    char pad_25b;
+    short ids_25c[9];
+    char pad_26e[2];
+    int index_270[9];
+    short count_294;
+    short pad_296;
+    int load_298;
+    short* ptr_29c;
+    short pad_2a0;
+    short w_2a2;
+    short h_2a4;
+    short f_2a6;
+    char pad_2a8[0x3b0 - 0x2a8];
+    short f_3b0;
+    char pad_3b2[0x8d0 - 0x3b2];
+};
+struct TSedMusic { char pad_00[5]; char busy_5; };
+
+// 0x513DB0 — "open scenario": with unsaved changes ask through the
+// "OpenSaveDialog", else build the open dialog (0x800 bytes, ctor 0x51BB40)
+// and show "Scenario Editor Open".
+class T513DB0Open {
+public:
+    T513DB0Open();                // 0x51BB40
+    char pad_00[0x800];
+};
+
+// 0x513EE0 — save the scenario under its name (a nameless one goes to
+// "Save As" 0x514140), optionally closing the scenario menu first; then by
+// `mode`: 1 reopen the editor, 2 the "Scenario Editor Open" screen, 3 load.
+#ifndef MATCHED_NATIVE
+class T513EE0Open {               // local view kept: real ctor (0x51BB40) for the new-expression EH state
+public:
+    T513EE0Open();                // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
+    char pad_00[0x800];
+};
+typedef int (__cdecl *Sprintf1_513EE0)(char* dst, const char* fmt, int a);
+class T513EE0Game { public: int M_409A10(); };
+
+// 0x514140 — "Save As": check the scenario like 0x513EE0, then open the
+// save screen (0x504EB0, scenario mode 2) and close the scenario menu.
+class T514140Save {               // local view kept: real ctor (0x504EB0) for the new-expression EH state
+public:
+    T514140Save(int kind, char* name, int mode, int a4);   // 0x504EB0 (TRIBE_Screen_Save_Game)
+    char pad_00[0xa18];
+};
+#endif
+
+// 0x514260 — the scenario file name; an empty one becomes "default%d.scn".
+class T514260Game {
+public:
+    int M_409A10();
+};
+class T514260Scn {
+public:
+    char* Name_4CE680();
+    void SetName_4CE380(char* name);
+};
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl *Sprintf1_514260)(char* dst, const char* fmt, int a);
+#endif
+
+// 0x5142F0 — save the scenario as "default%d.scn" (the game counter) and
+// return its "default%d" name in the shared 0x740698 buffer; 0 on failure.
+#ifndef MATCHED_NATIVE
+extern char g_740698[];
+#endif
+
+// 0x514980 — fill the +0xC58 (available) and +0xC50 (disabled) lists of
+// the units tab for `kind` (1: buildings, 2: units, 3: techs) from the
+// player's +0x16C0 tables and the scenario's per-player disabled ids of
+// player `player`; 0 without the player's tables.
+struct T514980Rec1 { int id; char pad_04[0x88 - 4]; };
+struct T514980Rec2 { int id; char pad_04[0x7c - 4]; };
+struct T514980Rec3 { int id; char pad_04[0x84 - 4]; };
+struct T514980Lists {
+    char pad_00[8];
+    unsigned char count_8; char pad_09[3]; T514980Rec1* recs_c;
+    unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
+    unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
+};
+struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]; unsigned char civ_155;
+                   char pad_156[0x102c - 0x156]; T59C600Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
+                   T514980Lists* lists_16c0; };
+struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
+struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
+class T514980Scn {
+public:
+    int Disabled3_5C1850(int player, int i);
+    int Disabled2_5C1890(int player, int i);
+    int Disabled1_5C18D0(int player, int i);
+    char pad_00[0x5230];
+    int count3_5230[(0x59f0 - 0x5230) / 4];
+    int count2_59f0[(0x61b0 - 0x59f0) / 4];
+    int count1_61b0[8];
+};
+#define PL514980 ((T514980Pl*)g_game_6645c4->CurrentPlayer_41F840())
+#define SCN514980 ((T514980Scn*)world_eb4->scn_6c)
+#undef PL514980
+#undef SCN514980
+
+// 0x515120 — refill the +0xAE0 list from the +0xB24 entry table: each row is
+// the entry's string-table name (falling back to its own name) with its value.
+struct TSed515Info { char pad_00[8]; char* name_8; short id_c; };
+struct TSed515Entry { int pad_0; int value_4; TSed515Info* info_8; };
+struct TSed515List { TSed515Entry** items_0; int count_4; };
+struct TSed515120 { char pad_00[0x24]; TSed515List* list_24; };
+
+// 0x5152D0 — rebuild the +0xAD8 record table for the current player
+// (0x5154F0 counts, 0x515780 fills; row 0 is the "none" entry) and load
+// its names into the +0xAD0 list, selecting the row whose id is the app's
+// +0x424.
+class TSed5152List : public TPanel {
+public:
+    virtual void SetRows_F4(char** rows, short count);   // +0xF4
+};
+
+// 0x515780 — fill recs[1..n) with the player's master object types listed
+// by the record filter `mode` (the twin of the 0x5154F0 count): each record
+// gets the type index and its display name (string table id at +0xC, else
+// the +0x8 name); then sort all n records by name. Mode 2 tests the editor's
+// own +0xAD8 table for the empty name (as the original does).
+#include "ui/C_vt6234C8.hpp"
+struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
+extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
+                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
+#define PL515780 ((TSedPlayer*)p)
+#define UNIT515780 ((T515780Master*)PL515780->units_74[i])
+#define FILL515780()                                                        \
+    r = &recs[n];                                                           \
+    r->id_64 = (short)i;                                                    \
+    r->name[0] = 0;                                                         \
+    if (UNIT515780->str_c > 0)                                              \
+        g_game_6645c4->GetMessage_01C(2, UNIT515780->str_c, r->name, 100);        \
+    if (!r->name[0])                                                        \
+        strcpy(r->name, UNIT515780->name_8);                                \
+    n++;
+#undef FILL515780
+#undef UNIT515780
+#undef PL515780
+
+// 0x5162E0 — refill the +0xD4C list with the world's +0x298 entries
+// (coloured by 0x5BFC40), keep the old scroll window when `sel` is still
+// inside it, and hand the selected row's value to 0x516600.
+// The +0x298 reload after the null check comes from an inline world getter
+// (like W518110); `vis - 1` is a named local defined after the first Set call,
+// and slot_08(2) is written in both arms (VC6 merges them; one copy after the
+// if/else leaves the round-robin one pick short).
+static inline T514World* W5162E0() { return (T514World*)g_game_6645c4->world_41C; }
+
+// 0x516600 — show trigger t in the editor: clear the line controls
+// (0x516920), activate the trigger controls and fill name, description,
+// its number, the order value and the state/objective/loop toggles.
+static inline T514World* W516600() { return (T514World*)g_game_6645c4->world_41C; }
+
+// 0x516DB0 / 0x516E20 — show trigger c's condition (effect) b in the editor
+// controls and select a in the +0xDDC (+0xDE4) drop-down; 0 without the
+// trigger list or the trigger.
+static inline T514World* W516DB0() { return (T514World*)g_game_6645c4->world_41C; }
+
+// 0x516EA0 — show condition c in the condition editor controls: for each of
+// its 16 fields that the condition type uses (0x5BEB10), show the field's
+// label and control and load the value; a complete area is then marked on
+// the map (+0x908). Twin of 0x517440.
+#ifndef MATCHED_NATIVE
+static inline RGE_Game_World* W516EA0() { return g_game_6645c4->world_41C; }
+#endif
+
+// 0x517440 — show effect e in the effect editor controls: for each of its 23
+// fields that the effect type uses (0x5BEB10), show the field's label and
+// control and load the value (drop-down selection, edit text, unit pick, map
+// point/area); a complete point or area is then marked on the map (+0x908).
+// Type 6 calls 0x4AD680 by a second name (Show_4AD680): SP5 otherwise merges
+// the identical type-6/type-7 arms, which the original keeps apart.
+// The default-type unit loop takes `units++, field_834++` in the for increment
+// (as statements in the body, field_834 lands in edi instead of edx).
+#ifndef MATCHED_NATIVE
+static inline RGE_Game_World* W517440() { return g_game_6645c4->world_41C; }
+#define SEDW517440 W517440()
+#undef SEDW517440
+#endif
+
+// 0x518110 — add a trigger named "<Trigger> <n>" (string 0x29EF); returns
+// its index, -1 without the trigger list.
+class T518110Trig {
+public:
+    void SetName_5BFAF0(char* name);
+    void SetByte_5BFB10(int v);
+    void SetInt_5BFB20(int v);
+    void SetText_5BFB30(char* text, int v);
+    void SetState_5BFB50(int v);
+    void SetByte_5BFBA0(int v);
+};
+class T518110Trigs {
+public:
+    T518110Trig* Add_5C05B0();
+    int Count_5C05A0();
+    T518110Trig* Get_5C06B0(int i);
+};
+static inline T514World* W518110() { return (T514World*)g_game_6645c4->world_41C; }
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl *Sprintf2_518110)(char* dst, const char* fmt, char* a, char* b);
+
+// 0x5181C0 — refill the +0xD6C list with trigger t's conditions (0x29F4)
+// and effects (0x29F5), coloured by whether each is complete; then select
+// the line of value v (kind 2: a condition, kind 1: an effect), keep it in
+// view and show it in the editor controls. 0 without the trigger.
+class T5181C0List : public TPanel {
+public:
+    char pad_f8[0x100 - 0xf8];
+    short bot_100;
+    short top_102;
+    void Clear_4BD5E0();
+    int AppendLineId_4BCFE0(int text, int v);
+    void SetCurLine_4BCEB0(short v);
+    void Add_4BCF90(char* t, int v, int a);
+    void SetColors_4BD710(int row, int a, int b, int c, int d);
+    int GetVisibleLines_4BCE50();
+    int M_4BCE40();
+    int FindValue_4BD400(int value);
+    int M_4BD5B0(int index);
+    void M_4BCEA0(unsigned short v);
+    void M_4BCE90(unsigned short v);
+    int M_4BD3E0();
+};
+class T5181C0Item {
+public:
+    char Valid_5BDC20(void* w, int a, int b, int c);
+    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
+    int Get_48F970();
+};
+class T5181C0Trig {
+public:
+    int Count_460650();
+    int Count_5BF820();
+    int* Conds_4A2060();
+    int* Effs_5BFA50();
+    T5181C0Item* Cond_5BF6B0(int i);
+    T5181C0Item* Eff_5BF970(int i);
+};
+class T5181C0Trigs { public: T5181C0Trig* Get_5C06B0(int i); };
+#define L5181C0 ((T5181C0List*)list_d6c)
+#undef L5181C0
+
+#endif
+
+// 0x518730 — delete line sel (condition or effect) of trigger t and refresh
+// the +0xD6C list around it; 0 on a bad trigger/line.
+// (was WIP) the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
+// : nc` index in each arm (dec ebx; push ebx | push 0) before loading +0xD6C;
+// ours computes it into eax (lea/xor). if/else with two calls is not merged;
+// that variant also swaps this/tr (esi/edi). Wave 5: `sel - 1` arms, an
+// if/else assignment before one call, permute.py (4x60): no gain.
+// W7-6 fix: one lookup call per arm assigned to `k` (`k = ctl->M_4BD5B0(--sel)`
+// / `(0)`); VC6 cross-jumps the two calls, leaving `dec ebx; push ebx | push 0`.
+class T518730Trig {
+public:
+    int Count_460650();           // condition count
+    int Count_5BF820();           // effect count
+    unsigned char DelCond_5BF6D0(int i);
+    unsigned char DelEff_5BF990(int i);
+    int MoveCond_5BF790(int from, int to);
+    int MoveEff_5BFA60(int from, int to);
+};
+class T518730Trigs {
+public:
+    int Count_5C05A0();
+    T518730Trig* Get_5C06B0(int i);
+};
+
+// 0x519720 / 0x5197D0 — move the selected trigger up (down) one place and
+// refresh the trigger controls; 0 without the trigger list or on failure.
+class T519720Trigs {
+public:
+    int Count_5C05A0();
+    int Move_5C07B0(int from, int to);
+};
+static inline T514World* W519720() { return (T514World*)g_game_6645c4->world_41C; }
+
+// 0x5199A0 — record-filter mode (1..4, see 0x5154F0) of the current player's
+// live master object type `id`; 1 when it isn't found, 0 without a player.
+// WIP: only the last 14 bytes differ. The original's last test (type 0x46, id
+// 0x11D/0x2B0) has its own `mode = 3` copy (`mov ebx,3 ... mov eax,ebx`); a
+// `return mode;` in that arm keeps it apart (every else-if/nested/goto/do-while/
+// switch spelling with `break` merges the two 3s under SP5) but VC6 then
+// constant-propagates it to `mov eax,3`. Tried goto to a second `return mode`,
+// a void inline + outer return, `mode + 0`, dead stores.
+static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
+{
+    for (int i = 0; i < p->count_70; i++)
+    {
+        TSedMaster* m = p->units_74[i];
+        if (m && m->field_56 != 1 && m->id_10 == id)
+        {
+            m = p->units_74[i];
+            if (m->type_4 == 0x46 && m->field_1b1 == 0)
+            {
+                if (m->id_10 != 0x11d && m->id_10 != 0x11f && m->id_10 != 0x120 &&
+                    m->id_10 != 0x121 && m->id_10 != 0x122 && m->id_10 != 0x124 &&
+                    m->id_10 != 0x126 && m->id_10 != 0x127 && m->id_10 != 0x128 &&
+                    m->id_10 != 0x129 && m->id_10 != 0x12a && m->id_10 != 0x2b0)
+                    mode = 1;
+            }
+            else if (m->type_4 == 0x50)
+            {
+                if (m->id_10 == 0x14b || m->id_10 == 0x2a)
+                    mode = 1;
+                else if (m->id_10 == 0x2aa || m->id_10 == 0x2da || m->id_10 == 0x2ab ||
+                         m->id_10 == 0x2d9)
+                    mode = 4;
+                else if (m->id_10 == 0x1bd || m->id_10 == 0x28f || m->id_10 == 0x2b8 ||
+                         m->id_10 == 0x2b2 || m->id_10 == 0x2ac || m->id_10 == 0x2ad ||
+                         m->id_10 == 0x270 || m->id_10 == 0x272 || m->id_10 == 0x271)
+                    mode = 3;
+                else
+                    mode = 2;
+            }
+            else if (m->type_4 == 0x46 && m->field_1b1 == 1)
+                mode = 4;
+            else if (m->type_4 != 0x46)
+                mode = 3;
+            else if (m->id_10 == 0x11d || m->id_10 == 0x2b0)
+            {
+                mode = 3;
+                return mode;
+            }
+            else
+                mode = 1;
+            break;
+        }
+    }
+    return mode;
+}
+
+// 0x519B40 — debug dump: write "<scenario>.txt" (default "trigger_text.txt")
+// listing every trigger and, for its chat / instruction effects, whether the
+// effect is valid, the player culture, the string table id / message and the
+// sound id / file. 0 without triggers or when the file can't be opened.
+extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
+extern int __cdecl sub_5FCD00(void* f);                                 // fclose
+extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
+extern "C" char* __cdecl sub_5FED10(char* d, const char* s, unsigned n);       // strncat
+extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     // strrchr
+class T519B40Eff {
+public:
+    int Get_48F970();
+    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Used_5BEB10(int i, int* f);
+    char Text_5BEBB0(char** text, int* num);
+    char Sound_5BEBE0(char** name, int* id);
+};
+class T519B40Trig {
+public:
+    void Name_5BFBB0(char** out);
+    int Count_460650();
+    int Effs_5BF820();
+    void* Cond_5BF6B0(int i);
+    T519B40Eff* Eff_5BF970(int i);
+};
+class T519B40Trigs { public: int Count_5C05A0(); T519B40Trig* Get_5C06B0(int i); };
+typedef int (__cdecl *Sprintf0_519B40)(char* dst, const char* fmt);
+typedef int (__cdecl *Sprintf1_519B40)(char* dst, const char* fmt, int a);
+typedef int (__cdecl *SprintfS_519B40)(char* dst, const char* fmt, char* a);
+typedef int (__cdecl *SprintfIS_519B40)(char* dst, const char* fmt, int a, char* b);
+typedef int (__cdecl *SprintfSS_519B40)(char* dst, const char* fmt, char* a, char* b);
+typedef int (__cdecl *Fprintf_519B40)(void* f, const char* text);
+static inline T514World* W519B40() { return (T514World*)g_game_6645c4->world_41C; }
+#define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
+#undef TRIGS519B40
+
+extern void* __cdecl Open_5FCE01(const char* name, const char* mode);  // = sub_5FCE01 (second name keeps the arms apart)
+typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* name);
+typedef int (__cdecl *Sprintf51A120b)(char* dst, const char* fmt);
+typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
+
+// 0x51A2E0 — export the open campaign scenario's strings: map the scenario
+// file name (Wallace_scn1..Mongols_scn6) to its string-id base, write
+// "StrTbl_<name>.txt" with the player names, the five scenario texts and every
+// trigger description / effect text as `id "text"` lines (quotes and newlines
+// escaped), assign each its string id, then refresh the player/text edit
+// boxes. 0 when the name is unknown or the file can't be opened.
+// WIP (full size, 114 normalised diff lines): (1) SP5 merges the two inline
+// `return 0` epilogues (empty name at +0x29, fopen failure at +0x8CF; the
+// unknown-name test jumps to the second) into one block at the end, shifting
+// everything by 9 bytes; goto/label variants, plain returns, a label inside
+// the fopen-fail `if` (batch 44) don't help; no call in the tails, so the
+// callee-alias trick doesn't apply. (2) From the trigger loop's Get_5C06B0 call (orig +0x12CE) to the end
+// the scratch-register round-robin is one step off (orig eax/eax/ecx, ours
+// ecx/edx/ecx), source order of the trigger part otherwise verified.
+extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n);   // strncmp
+extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n);       // strncpy
+typedef int (__cdecl *Sprintf51A2E0)(char* dst, const char* fmt, char* a);
+typedef int (__cdecl *Fprintf51A2E0a)(void* f, const char* fmt);
+typedef int (__cdecl *Fprintf51A2E0b)(void* f, const char* fmt, char* a);
+typedef int (__cdecl *Fprintf51A2E0d)(void* f, const char* fmt, int a);
+typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s);
+
+#define SED_ESCAPE()                                                     \
+        out[0] = 0;                                                      \
+        len = strlen(buf);                                               \
+        for (j = 0, o = 0; j < len && o < 0x401; j++)                    \
+        {                                                                \
+            char* s = &buf[j];                                           \
+            if (sub_5FF7F0(s, "\n", 1))                                  \
+            {                                                            \
+                sub_5FED10(out, s, 1);                                   \
+                o++;                                                     \
+            }                                                            \
+            if (!sub_5FF7F0(s, "\"", 1) && o < 0x400)                    \
+            {                                                            \
+                sub_5FED10(out, "\"", 1);                                \
+                o++;                                                     \
+            }                                                            \
+            if (!sub_5FF7F0(s, "\n", 1) && o < 0x3ff)                    \
+            {                                                            \
+                sub_5FED10(out, "\\", 1);                                \
+                sub_5FED10(out, "n", 1);                                 \
+                o += 2;                                                  \
+            }                                                            \
+        }
+
+#undef G505C60
+#undef SEDTECH
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#undef SCN5099A0
+#undef PL5099A0
+#undef PL514980
+#undef SCN514980
+#undef PL515780
+#undef UNIT515780
+#undef FILL515780
+#undef SEDW517440
+#undef L5181C0
+#undef TRIGS519B40
+#undef SED_ESCAPE
+#pragma intrinsic(strcpy)
+
+// ---- from Source/ui/C_cluster_4A6040.cpp
+#include "C_cluster_4A6040.hpp"
+
+// ---- from Source/ui/C_scr_game.cpp
+#include "C_scr_game.hpp"
+#include "engine-late/C_vt62C9CC.hpp"
+#include "C_pnl_lst.hpp"
+#include "sim/C_vt62AAE0.hpp"
+
+extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
+
+// 0x4DA4B0 — a panel's rect changed: when the focused panel of the 0x66EA48
+// panel system overlaps it (either rect has an edge inside or spanning the
+// other on both axes), forward to the focused panel's slot +0x20.
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+class SGOvPanel_4DA4B0 {
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual void Redraw_20(int a);
+    char pad_04[0x24 - 4];
+    TRect rect_24;      // +0x24
+};
+
+// 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
+#include "ui/C_scr_game_views.hpp"   // T4A08C0 / T4364F0
+
+// 0x4DC7B0 — thiscall forwarder to 0x4364F0 with two stacked arguments.
+
+#ifndef MATCHED_NATIVE
+#include <stdio.h>
+#include <string.h>
+extern char g_vt_624914;
+extern unsigned g_740674;
+extern int g_740678;
+extern int g_740680;
+extern unsigned char g_6645d8;
+
+class G4D70Pnl {                  // panels / buttons built by the game screen
+public:
+    virtual void s00();
+    virtual int Setup_04(int area, G4D70Pnl* parent, int a3, int a4, int a5, int a6, int a7);
+    virtual void s08(); virtual void s0c(); virtual void s10();
+    virtual void Show_14(int on);
+
+    void SetTextColors_4AF800(int a, int b, int c);
+    void M_4B0EA0(int a);
+    void Set_4AF4B0(short index, int a, int b);
+    void SetTextId_5A5D90(int id);
+    void SetE8_4A21B0(int a, int b);
+    void SetInt_5AED50(int v);
+    void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Set_4AF930(int a, int b, int c, int d, int e, int f, int g);
+    void Set_5A6790();
+    void SetShape_4AF4D0(short index, int value, short flag);
+    void SetRadioGroup_4AF400(int* group, short n);
+    void SelectRadio_4AF870();
+    void M_4B6C30(int a, int b, int c);
+    void SetTextColors_4BBA80(int color, int shadow);
+    void SetBackground_4BBAC0(int a, int b);
+    void SetBackgroundShape_4BBAE0(char* name, int id);
+    void SetFont_4BB990(int* a1, int a2, int a3);
+    void SetAlign_4BB9E0(int a1, int a2);
+    int M_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+                 int a10, int a11, int a12, int a13, int a14, int a15, int a16);
+    void M_4A1E50(int a1, short a2);
+    void SetMultiState_4AF490(short v);
+    void Refresh_5AC630();
+    void SetPlayer_5AC660(int kind, int id);
+    void M_4BBA40(int v);
+    int Setup_5D2410(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, char* a9);
+    void SetTable_5D4000(void* t);
+    void SetWorld_5D40C0(void* p);
+    int Setup_443B00(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    void SetWorld_443D90(void* w);
+    void     SetPlayer_4441C0(void* p);
+
+    char pad_04[0xdc - 4];
+    int f_dc;                     // +0xDC creation error
+};
+class G4D70Msg : public G4D70Pnl {                                             // 0x4B6890
+public:
+    G4D70Msg(int a1, int a2, int a3);
+    char pad_e0[0x390 - 0xe0];
+    G4D70Msg* f_390;              // +0x390 radio partners
+    G4D70Msg* f_394;              // +0x394
+};
+class G4D70View : public G4D70Pnl {                                            // 0x5C5330
+public:
+    G4D70View();
+    char pad_e0[0x364 - 0xe0];
+    G4D70Msg* f_364;              // +0x364
+    char pad_368[0x978 - 0x368];
+};
+class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
+public:
+    G4D70Map();
+    char pad_e0[0x154 - 0xe0];
+    G4D70View* f_154;             // +0x154
+    char pad_158[0x228 - 0x158];
+};
+class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
+public:
+    G4D70P68(int a1, void* a2, int a3, void* a4);
+    char pad_e0[0x194 - 0xe0];
+};
+class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
+public:
+    G4D70P74(int a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
+             TShape** a8, void* a9);
+    char pad_e0[0x968 - 0xe0];
+};
+class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
+public:
+    G4D70Btn(int a1, void* a2, int a3, int a4, int a5, int a6, TShape* a7);
+    char pad_e0[0x2e4 - 0xe0];
+    unsigned char f_2e4;          // +0x2E4
+    char pad_2e5[0x2e8 - 0x2e5];
+    int f_2e8;                    // +0x2E8
+    char pad_2ec[0x624 - 0x2ec];
+};
+class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
+public:
+    G4D70Tim(int a1, G4D70Pnl* a2);
+    char pad_e0[0x178 - 0xe0];
+};
+class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
+public:
+    G4D70Txt();
+    char pad_e0[0x1a8 - 0xe0];
+};
+class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
+public:
+    G4D70Unit(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+              int a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
+    char pad_e0[0x124 - 0xe0];
+};
+class G4D70Drop : public G4D70Pnl {                                            // 0x4A4ED0 result
+public:
+    char pad_e0[0x100 - 0xe0];
+    G4D70Pnl* f_100;              // +0x100 its list
+};
+class G4D70Snd { public: int AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
+#include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
+struct G4D70Player { char pad_00[0x9c]; int f_9c; };
+
+class A4D70 {                     // the game object g_game_6645c4 as seen here
+public:
+    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
+    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
+    virtual char* GetString_20(int id);
+    void* Entry_41F6A0(int index);
+    int Sound_41F6E0(int i);
+    G4D70Player* CurrentPlayer_41F840();
+    void Set9D0_421B60(unsigned char v);
+    char pad_04[0x24 - 4];
+    char* f_24;                   // +0x24
+    char pad_28[0x6c - 0x28];
+    int f_6c;                     // +0x6C
+    char pad_70[0x41c - 0x70];
+    RGE_Game_World* f_41c;            // +0x41C
+    char pad_420[0x914 - 0x420];
+    int f_914;                    // +0x914
+    char pad_918[0xb48 - 0x918];
+    int f_b48;                    // +0xB48
+    char pad_b4c[0x10a0 - 0xb4c];
+    int f_10a0;                   // +0x10A0
+    char pad_10a4[0x1c8c - 0x10a4];
+    int f_1c8c;                   // +0x1C8C
+};
+
+class TScr4D70 {
+public:
+    TScr4D70(char* name);         // 0x4B9B30
+    ~TScr4D70();                  // 0x4B9B50
+
+    int M_4B9B60(int a1, char* a2, int a3, int a4);
+    int M_4A4830(G4D70Pnl* parent, G4D70Pnl** out, char* text, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A4570(void* parent, G4D70Pnl** out, int id, int x, int y, int w, int h,
+                 int font, int a9, int a10, int a11);
+    int M_4A4ED0(void* parent, G4D70Pnl** out, int a3, int a4, int a5, int a6, int a7,
+                 int a8, int a9);
+    void SetCurrChild_4A1DD0(G4D70Pnl* p);
+
+    char pad_00[0x14];
+    int f_14;                     // +0x14 width
+    int f_18;                     // +0x18 height
+    char pad_1c[0x20 - 0x1c];
+    int f_20;                     // +0x20 draw area
+    char pad_24[0xdc - 0x24];
+    int f_dc;                     // +0xDC error flag
+    char pad_e0[0x328 - 0xe0];
+    unsigned char f_328[6];       // +0x328 button colours
+    char pad_32e[0x45c - 0x32e];
+    int f_45c;                    // +0x45C
+    char pad_460[0x470 - 0x460];
+    char f_470;                   // +0x470
+    char pad_471[0x7e4 - 0x471];
+};
+
+class C_scr_game_4D70C0 : public TScr4D70 {
+public:
+    C_scr_game_4D70C0();
+
+    void HistoryReset_4E7C60(int mode);
+    int SetButton_4DFDB0(G4D70Pnl* btn, int a2, int type, int a4, char* text, int id);
+    void Layout_4E45C0(int show, int width, int height);
+    int M_4DA600(int w, int h);
+    void SetPlayer_4DF230(int unused, int id);
+    void FillScores_4E0110();
+    void SetPanelMode_4E84C0(int a);
+    void M_4E8570();
+
+    int f_7e4;
+    int f_7e8;
+    int f_7ec;
+    int f_7f0[5];
+    int f_804[5];
+    char pad_818[0x82c - 0x818];
+    int f_82c;
+    char pad_830[0x1008 - 0x830];
+    TShape* f_1008;
+    TShape* f_100c;
+    TShape* f_1010;
+    TShape* f_1014;
+    TShape* f_1018;
+    TShape* f_101c;
+    TShape* f_1020;
+    TShape* f_1024;
+    TShape* f_1028[5];
+    char pad_103c[0x1040 - 0x103c];
+    TShape* f_1040;
+    TShape* f_1044;
+    TShape* f_1048;
+    TShape* f_104c;
+    TShape* f_1050;
+    TShape* f_1054;
+    TShape* f_1058;
+    TShape* f_105c;
+    TShape* f_1060;
+    G4D70View* f_1064;
+    G4D70Map* f_1068;
+    G4D70Pnl* f_106c;
+    G4D70Pnl* f_1070;
+    G4D70Btn* f_1074[29];
+    G4D70Btn* f_10e8;
+    G4D70Btn* f_10ec;
+    G4D70Btn* f_10f0;
+    G4D70Btn* f_10f4;
+    G4D70Btn* f_10f8;
+    G4D70Btn* f_10fc;
+    G4D70Btn* f_1100;
+    G4D70Btn* f_1104;
+    int f_1108;
+    TShape* f_110c;
+    int f_1110;
+    char pad_1114[0x1118 - 0x1114];
+    G4D70Pnl* f_1118;
+    G4D70Pnl* f_111c;
+    G4D70Pnl* f_1120;
+    G4D70Pnl* f_1124;
+    G4D70Msg* f_1128;
+    char pad_112c[0x1130 - 0x112c];
+    G4D70Pnl* f_1130;
+    G4D70Pnl* f_1134;
+    G4D70Tim* f_1138;
+    G4D70Tim* f_113c[10];
+    G4D70Msg* f_1164;
+    G4D70Msg* f_1168;
+    G4D70Msg* f_116c;
+    G4D70Msg* f_1170;
+    G4D70Msg* f_1174;
+    G4D70Msg* f_1178;
+    G4D70Msg* f_117c[8];
+    int f_119c;
+    G4D70Pnl* f_11a0;
+    G4D70Txt* f_11a4;
+    G4D70Pnl* f_11a8;
+    G4D70Txt* f_11ac;
+    G4D70Msg* f_11b0[15];
+    char pad_11ec[0x11f4 - 0x11ec];
+    G4D70Msg* f_11f4[3];
+    RGE_Game_World* f_1200;
+    int f_1204;
+    unsigned long f_1208;
+    int f_120c;
+    unsigned long f_1210;
+    int f_1214;
+    char pad_1218[0x121c - 0x1218];
+    int f_121c;
+    int f_1220;
+    int f_1224;
+    int f_1228;
+    short f_122c;
+    short f_122e;
+    short f_1230;
+    short f_1232;
+    short f_1234;
+    char pad_1236[0x12c8 - 0x1236];
+    int f_12c8;
+    unsigned long f_12cc;
+    int f_12d0;
+    int f_12d4;
+    int f_12d8;
+    int f_12dc;
+    int f_12e0;
+    int f_12e4;
+    int f_12e8;
+    int f_12ec;
+    int f_12f0;
+    int f_12f4;
+    int f_12f8;
+    int f_12fc;
+    int f_1300;
+    int f_1304;
+    char f_1308[0x400];
+    int f_1708;
+    int f_170c;
+    int f_1710;
+    int f_1714;
+    int f_1718;
+    int f_171c;
+    int f_1720;
+    unsigned long f_1724;
+    int f_1728;
+    unsigned long f_172c;
+    int f_1730;
+    int f_1734;
+    int f_1738;
+    int f_173c;
+    int f_1740;
+    int f_1744;
+    int f_1748;
+    int f_174c;
+    int f_1750;
+    int f_1754;
+    int f_1758;
+    int f_175c;
+    char f_1760;
+    char pad_1761[0x1794 - 0x1761];
+    int f_1794;
+    int f_1798;
+    unsigned long f_179c;
+    int f_17a0;
+    int f_17a4;
+    int f_17a8;
+    int f_17ac;
+    int f_17b0;
+    int f_17b4;
+    char f_17b8;
+    char pad_17b9[0x17bc - 0x17b9];
+    int f_17bc;
+    int f_17c0;
+    int f_17c4;
+    int f_17c8;
+    int f_17cc;
+    int f_17d0;
+    int f_17d4;
+    int f_17d8;
+    int f_17dc;
+    int f_17e0;
+    char f_17e4;
+    char pad_17e5[0x17e8 - 0x17e5];
+    int f_17e8;
+    int f_17ec;
+    int f_17f0;
+    int f_17f4;
+    char f_17f8;
+    char f_17f9;
+    char f_17fa;
+    char pad_17fb[0x17fc - 0x17fb];
+    int f_17fc;
+    unsigned long f_1800;
+    int f_1804;
+    int f_1808;
+    unsigned char f_180c;
+    unsigned char f_180d;
+    unsigned char f_180e;
+    char pad_180f[0x1814 - 0x180f];
+    int f_1814;
+    int f_1818;
+};
+
+#define APP4D70 ((A4D70*)g_game_6645c4)
+#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
+
+#pragma intrinsic(memset)
+#endif
+
+class Td4d9b10 {
+public:
+    void Other_4d9b10();
+};
+
+// 0x4D9B10 — game screen destructor: stop the +0x1200 world sound (0x740680),
+// destroy the config dialog, release the end sound (+0x17AC), delete the
+// interface shapes (+0x1008..+0x1060), free the record lists (+0x121C..+0x1228),
+// delete the child panels (slot 0, flag 1), release the button panels through
+// 0x4A2120, then the screen base dtor 0x4B9B50. Address-suffixed dtor view
+// like 0x4D0AF0 (local view kept: real screen-base dtor for the EH frame).
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_520720.hpp"
+class Pnl_4D9B10 {
+public:
+    virtual ~Pnl_4D9B10();
+};
+class B4D9B10 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4D9B10();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x1008 - 4];
+};
+class C_scr_game_4D9B10 : public B4D9B10 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_scr_game_4D9B10();
+    TShape* shape_1008[8];  // +0x1008..+0x1024
+    TShape* shape_1028[6];  // +0x1028 ([1..4] owned)
+    TShape* shape_1040[9];  // +0x1040..+0x1060
+    Pnl_4D9B10* view_1064;        // +0x1064
+    Pnl_4D9B10* map_1068;         // +0x1068
+    Pnl_4D9B10* pnl_106c;         // +0x106C
+    Pnl_4D9B10* pnl_1070;         // +0x1070
+    Pnl_4D9B10* btn_1074[29];     // +0x1074
+    void* pnl_10e8;               // +0x10E8
+    void* pnl_10ec;
+    void* pnl_10f0;
+    void* pnl_10f4;
+    void* pnl_10f8;
+    void* pnl_10fc;
+    void* pnl_1100;
+    void* pnl_1104;
+    void* pnl_1108;               // +0x1108
+    TShape* shape_110c;     // +0x110C
+    char pad_1110[0x1118 - 0x1110];
+    void* pnl_1118;               // +0x1118
+    void* pnl_111c;
+    void* pnl_1120;
+    void* pnl_1124;
+    Pnl_4D9B10* pnl_1128;         // +0x1128
+    char pad_112c[0x1130 - 0x112c];
+    Pnl_4D9B10* pnl_1130;         // +0x1130
+    Pnl_4D9B10* pnl_1134;
+    Pnl_4D9B10* pnl_1138;
+    Pnl_4D9B10* pnl_113c[10];     // +0x113C
+    Pnl_4D9B10* pnl_1164;
+    Pnl_4D9B10* pnl_1168;
+    Pnl_4D9B10* pnl_116c;
+    Pnl_4D9B10* pnl_1170;
+    Pnl_4D9B10* pnl_1174;
+    Pnl_4D9B10* pnl_1178;
+    Pnl_4D9B10* chat_117c[8];     // +0x117C
+    int chat_n_119c;
+    Pnl_4D9B10* ovl_11a0;         // +0x11A0
+    Pnl_4D9B10* pnl_11a4;
+    Pnl_4D9B10* pnl_11a8;
+    Pnl_4D9B10* pnl_11ac;
+    Pnl_4D9B10* rows_11b0[15];    // +0x11B0
+    char pad_11ec[0x11f4 - 0x11ec];
+    Pnl_4D9B10* pnl_11f4[3];      // +0x11F4
+    SGGame* game_1200;                // +0x1200
+    char pad_1204[0x121c - 0x1204];
+    void* rec_121c;               // +0x121C
+    void* rec_1220;
+    void* rec_1224;
+    void* rec_1228;
+    char pad_122c[0x17ac - 0x122c];
+    C_cluster_520720* sound_17ac;     // +0x17AC
+};
+#endif
+
+// 0x4DB890 - per-frame game-screen tick (called from the app idle tick
+// 0x5BB2D0 via app+0x149C). Rate-limited by +0x1204/+0x1208; runs the world
+// update once (twice when g_6542C4 is set, the 0x42D470-indexed value is in
+// 0x43..0x7D and the 0x41C880/0x41C8E0 : 0x41C8A0 ratio is <= 2), handles the game-over
+// transition (won/lost screen, won.wav/lost.wav), then redraws the view/map
+// panels on their own intervals when this screen is on top.
+// Structure and length match (2369 bytes); the remaining diff is a pure
+// register-rotation phase: from +0x1B2 on the original picks eax where we pick
+// edx (first temp after the +0xD0 virtual call), and the vptr/temp registers
+// of every later virtual call / time compare alternate the other way round.
+// The third `new` uses g_6543C4 (the same "lost.wav") so VC6 does not
+// cross-jump it into the first one; the original keeps the three apart.
+// Also tried (identical output): nested `if (won||st==4) { if (52c) }`,
+// unsigned char st, dropping the `now` block, an SGRpt* local for field_90.
+// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// W11: a named `log` local for g_comm_handler_664520->cmdLog_1610 (globally coloured, one rr
+// pick fewer) fixes the +0x1B2 phase through +0x590 (189 -> 156); a
+// copy-through inline getter for the three `new SGSound(soundSystem_80, ...)`
+// args fixes the rest: byte-exact.
+
+// 0x4DC440 — slot +0x80 WM_MOUSEWHEEL: a wheel turn bound as hotkey 2/3/0/1
+// (key 0xFF up / 0xFE down with matching ctrl/shift) runs that view command;
+// otherwise it becomes the 0xFF / 0xFE key (key handler, WM_KEYDOWN + WM_KEYUP).
+#include "ui/C_cluster_472E50.hpp"
+#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
+
+// 0x4DCB10 — play sound a1 (volume a2) through the comm sound service.
+class T4DCB10Snd {                // the 0x664524 comm/chat object
+public:
+    void AddLine_422A80(int a1, int a2, int a3, int a4);
+    char* GetLine_422CE0(int i);        // chat line i
+    int M_422E00();               // chat ring size
+    int Get_422E10();             // ring wrapped
+    int GetBufLeft_438680();             // chat line count
+};
+extern T4DCB10Snd* g_chat_log_664524;
+
+// 0x4DCBF0 — key_down_action: unless a modal panel is up, offer the key to
+// the +0x11A0 overlay first; Ctrl+Alt+Shift+letter/digit (not multiplayer
+// state 5) types into the cheat line (+0x1760, checked through the game's
+// chat-command slot +0x5C); else run the row-1 hotkey command (0x5BC9B0
+// table): view/map/speed/idle/chat/score/save commands. Unbound keys: row-0
+// command 0xC (unless multiplayer), digit groups (0x4E3650 / 0x4E3310 / Alt
+// also 0x4E40D0), Alt+T, the hotkeys of the train (+0x1224) and research
+// (+0x1220) button lists, then Ctrl+F12, Esc and F1.
+// Matching notes: the cheat letter is folded into `key` itself (a copy `c`
+// gave key ebx instead of ctrl); the Alt and Esc/F1 tests are switches.
+#ifndef MATCHED_NATIVE
+#include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
+extern int g_6542c0;
+extern unsigned char g_664544;
+// local views kept: the save-screen ctors have no class header yet; the
+// overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
+class SGKeySave {                    // 0x4FFE70 multiplayer save screen
+public:
+    SGKeySave(char* name, int a2);
+    char pad[0xa10];
+};
+class SGKeySave2 {                   // 0x504EB0 save screen
+public:
+    SGKeySave2(int a1, int a2, int a3, int a4);
+    char pad[0xa18];
+};
+class SGKeyPanel {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void sb0(); virtual void sb4(); virtual void sb8();
+    virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
+    virtual void sc0();
+    virtual int Action_C4(SGPnl* who, int code, int a, int b);   // +0xC4
+    char pad_04[0x6c - 4];
+    int active_6c;                // +0x6C
+};
+class SGKeySnd {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    VS4(s11) VS4(s12) VS4(s13)
+    virtual void se0(); virtual void se4();
+    virtual void V_E8();          // +0xE8
+};
+struct SGKeyUnit { char pad[0x38]; float x_38; float y_3c; };
+#endif
+
+// 0x4DD780 - game-screen action handler (slot +0xC4): the overlay at +0x11A0
+// first, then the game-settings checkboxes (+0x10EC..+0x1104, written into
+// g_comm_handler_664520's +0x1610 settings), the confirm dialogs (restart, quit, close,
+// resign, quit-and-load, config) and the 29 command buttons.
+// WIP (2245 of 2249 bytes, ~90 diff lines, all in the +0x10F0 lock/team
+// block and after it): the original keeps game_1200 in ecx across the two arms
+// and re-reads settings+0x540 from memory for each of the four compares (ours
+// caches it in ecx), loads +0x8ECE into cl before +0x8ECD, and keeps `who` in
+// ebx afterwards where ours registers the constant 5 in ebx. The dialog tails
+// (shared resume block after CloseProgramDialog) and the rest match.
+// Batch 46 (ralog): the +0x540 re-reads are a CSE temp that got no register in
+// the original (eax = settings ptr, ecx = game_1200, edx = constant 1 there), so
+// the root is game_1200's temp taking eax in ours; a local settings pointer and
+// a volatile read both left it in eax. The constant 5 (2 uses, prio -8) is
+// coloured before the who piece (prio -148) and takes ebx; the original
+// colours who first.
+#include "ui/C_vt622368.hpp"
+#ifndef MATCHED_NATIVE
+#include "sim/C_cluster_520CE0.hpp"
+class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
+public:
+    SGLoadScr();
+    char pad[0x800];
+};
+#endif
+// guided search 2026-12-17: blk 34 -> 29 via L2669: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*; L2674: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*
+// blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
+// Tried scoped SGGame* g local in pnl_10f0 block (109), swap lock/team decl order (29), swap old_lock/old_team decl order (35);
+// guided_search 29 -> 29 (37 -> 37).
+// wave 3 2026-12-21 (blk 29 -> 17): game mode and the field_53c settings store through inline accessors
+// (acc2 scan of every g_game_6645c4/g_comm_handler_664520 member read: gameMode all sites 19, plus cmdLog at that one site 17).
+// wave 4 2026-12-21 (blk 17 -> 8): the four field_540 mode tests through one `int* mode` to the field
+// (the this/game_1200 and settings-pointer registers of the whole lock block fall into place). Left: that
+// block only: the original re-reads +0x540 from memory for each test (first into edx, then `cmp [eax+0x540],
+// K`) with the settings pointer in eax; ours CSEs the address and the value (`add eax,0x540; mov eax,[eax]`).
+// Mixed */full-chain/`c->field_540` spellings (48 combos), value and pointer accessors: 17..46.
+static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
+static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
+
+// 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
+// arguments a, b). With g_6542C0 clear only the map, score, speed, chat and
+// menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
+// logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
+// the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
+// address in its name so triage leaves it unresolved); 0x4E34C0 4/5 is tail
+// merging of the else-switch case-24 into the first switch's call.
+// WIP (full size, 89 byte misses, all from one cross-jump): the original's
+// second-switch case 24 computes its two args and jumps into the first
+// switch's case-24 `mov ecx,esi; call 0x4E34C0` + epilogue (at +0x37A); SP5
+// keeps that tail separate (+0x11 bytes), which shifts every later jump. Tried:
+// moving case 24 within the second switch, `!f214`, shared locals + goto.
+// W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
+// with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
+// this function do happen); the operand mismatch is not visible in the log.
+#ifndef MATCHED_NATIVE
+extern int g_6542C0;
+// local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
+class SGRec820 {
+public:
+    SGRec820(TRIBE_Screen_Game* game);   // 0x58EA60
+    char pad[0x820];
+};
+#endif
+
+typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
+extern char g_654448[];
+extern char g_654438[];
+extern char g_654428[];
+extern char g_654418[];
+extern char g_654408[];
+extern char g_6543f8[];
+extern char g_6543e8[];
+
+// 0x4DF6B0 - track the current player's selected object (+0x1214, player
+// +0x1A4) and +0x1218; on a change leave the 0x15 state's view mode, drop
+// the game-object mode outside the in-game states, update the command
+// map with the selection's target when it is an own building (type 0x50)
+// with a pending target, and rebuild the command buttons (0x4E4CE0). No
+// change refreshes them via 0x4E8180.
+// WIP: one diff: the ORIGINAL loads +0x1214 into eax, tests it and copies it
+// to edi (`mov edi,eax`); ours loads edi directly. Tried: assignment in the
+// condition, testing the field, reusing `changed`, goto, function-scope local,
+// if/else vs early return, a separate `sel` copy, an inline getter
+// (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
+// in the condition, `changed` reused as the pointer (second def): no change.
+extern int g_740680;
+
+// 0x4DFA70 — button label: the object's name (string `id`) followed by its
+// cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
+// cost record (type -1 or > 3 = unused). Returns `out`.
+struct SGCost3 {                  // three resource cost slots at +0x8
+    char pad_00[8];
+    struct { short type; float amount; } c[3];
+};
+
+typedef int (__cdecl* Sprintf3_4DFDB0)(char*, const char*, const char*);
+typedef int (__cdecl* Sprintf4_4DFDB0)(char*, const char*, const char*, const char*);
+extern char g_64e428[];
+
+// 0x4E00D0 — reset the tooltip tracking: position -1/-1, timer and hovered
+// panel cleared, force the next tooltip check and invalidate the cached
+// help id/word.
+extern int g_740678;
+extern short g_6542c8;
+extern int g_6542cc;
+
+// 0x4E0330 — qsort comparator (latches both pointers in 0x74066C/0x740670):
+// orders records by +0x10, +0x8, +0xC, +0x4, larger first.
+extern void* g_74066C;
+extern void* g_740670;
+struct SGSortRec_4E0330 { int f0; int f4; int f8; int fc; int f10; };
+
+// 0x4E03B0 — the in-game score list (rows +0x11B0): one record per player
+// slot 1..0x4219F0 whose 0x422210 player is valid: slot, player, team number
+// (allied players share the first one's), own score (+0x84 0x4A2060) and the
+// team's average score; sorted by 0x4E0330. In multiplayer the human with
+// the slowest turn timing (1000/frame time) is remembered. Each row gets
+// "[ally][enemy] name: score/team" (strings 0xC22/0xC23 by 0x4E8230/0x4E8270),
+// the player colour, font 8 (or 0xB) and the ovl2 lag icons (0x11 slowest,
+// 0x13/0x14 for a 0x42D690 lag over 500/1100); the rows above are hidden.
+struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; int score_c; int team_score_10; };
+
+// 0x4E0A40 — minimap mode 2 info: count the current player's objects by
+// class/id into 13 buckets, show the three resource rows (+0x11E8/+0x11E4/
+// +0x11E0, strings 0x5014..0x5016) when the player has +0xA1C, then one row
+// per non-empty bucket (strings 0x5017..0x5022, 0x502B) and hide the rest.
+#include "ui/C_vt621200.hpp"   // folded: SGMaster_4E0A40, SGMaster_4E2CD0, SGMaster_4E3AB0, SGMaster_4E3D00, SGMaster_4E7A80, T4E4510Master
+class SGUnit_4E0A40 {
+public:
+    VS4(t0) VS4(t1) VS4(t2) VS4(t3) VS4(t4) VS4(t5) VS4(t6) VS4(t7) VS4(t8) VS4(t9) VS4(t10)
+    VS4(t11) VS4(t12) VS4(t13) VS4(t14) VS4(t15) VS4(t16) VS4(t17) VS4(t18) VS4(t19) VS4(t20)
+    VS4(t21) virtual void t22();
+    virtual char V_164();
+    int f4;
+    RGE_Master_Static_Object* master_8;
+};
+struct SGObjList { int f0; SGUnit_4E0A40** objs_4; int count_8; };
+typedef int (__cdecl* Sprintf3_4E0A40)(char* dst, char* fmt, int a);
+typedef int (__cdecl* Sprintf4_4E0A40)(char* dst, char* fmt, int a, int b);
+
+#define CNT_4E1060(id) (((RGE_Player*)game_1200->objs_4c[game_1200->cur_94])->type_count2_974[id])
+#undef CNT_4E1060
+
+// 0x4E6680 — kind-3 arm: like 0x4E68A0 for list kind 0x76: buttons for each
+// record with an id in 0..0xE5 whose type is 2 or (player +0xA8 +0x148 > 0).
+// Fixed W8: the cost label gets the record (not the object) and the final
+// 0xD button is set when +0x148 is NOT > 0 (`test ah,0x41; je skip`). The
+// dead pad moves plist's C2 symbol id so `&(*plist)[i]` adds base + offset
+// (docs/matching.md "SIB base/index order").
+struct SGAttr_4E6680 { char pad[0x148]; float f148; };
+
+// 0x4E6C30 — building command buttons for the selected own building (master
+// type 0x50): unless it is busy with command 0x66/0x67/0x7B..0x7D (or its
+// status word is 100), when built (+0x48 == 2) list its trainable units
+// (+0x1220 list, picture/name/cost buttons in the bank of f17c4 1/10) and,
+// with an empty queue, its researches (+0x121C list; a town centre below age
+// 3 gets the next-age research); then the fixed buttons: ungarrison (0x2D),
+// town bell (0x6D) / back to work (0x1BC), garrison/ungarrison, the market's
+// buy/sell rows (0x54), gate lock (class 0x27), the town-centre flare (0x6D)
+// and the trade toggle (0x52).
+// WIP: full size (3088 = 3088), blocks, calls and argument order match; the
+// diff is register/slot allocation: (1) the original keeps the player in ebx
+// and a whole-region zero in ebp from the entry (push ebp for the zero args),
+// ours keeps the player only in its [esp+0x24] home; (2) scalar stack slots:
+// original queue/button index 0x10, id 0x14, i 0x18, sel 0x1c, pic2 0x20,
+// player 0x24, flag 0x28, with the six 0x59088F cost shorts sharing the
+// id/i/pic2/flag slots; ours puts id at 0x10, sel 0x18, i 0x1c, flag 0x2c.
+// Tried: a zero local before the first test, `sel = 0` init. Siblings
+// 0x4E6680/0x4E68A0 sit on the same loop-register plateau.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62B5A0.hpp"   // the player's +0x102C tech tree
+#include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
+#endif
+
+// Idle-unit cycling (0x4E7840 / 0x4E7930): units of the player's +0x78 list,
+// +0x20 is the unit this one is attached to (garrison/transport).
+class SGUnit_4E7A80 {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
+    VS4(s10) VS4(s11) VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19)
+    VS4(s20) VS4(s21) virtual void s58();
+    virtual char V_164();
+    int id_4;                     // +0x04
+    RGE_Master_Static_Object* master_8;    // +0x08
+    char pad_0c[0x20 - 0xc];
+    SGUnit_4E7A80* owner_20;      // +0x20
+    char pad_24[0x38 - 0x24];
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x48 - 0x40];
+    char b48;                     // +0x48
+};
+struct SGList_4E7A80 { int f0; SGUnit_4E7A80** objs_4; int count_8; };
+class SGPly_4E7840 {
+public:
+    void SelectClear_4AD800();
+    void SelectGroup_4AD5A0(SGUnit_4E7A80* obj, int a);
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(unsigned short a, unsigned short b);
+    char pad[0x78];
+    SGList_4E7A80* list_78;       // +0x78
+    char pad_7c[0x1a4 - 0x7c];
+    SGUnit_4E7A80* sel_1a4;       // +0x1A4
+};
+
+// 0x4E7A80 — find the next idle villager after unit id (wrapping, the +0x830
+// history table records attached owners already visited).
+// WIP: register swap only: the original has this in ebx and idx in edi (ours
+// this edi, idx ebx). Tried: late idx init, permute (8 rounds, no gain).
+// w8 ralog: this prio 15 vs idx prio 13 (both w=20); HistoryReset(idx) in the
+// wrap (copy-propagated to 0): no change.
+#include "types/engine-late/C_cluster_5EA420.h"
+
+// 0x4E7E40 — commands 0x7F..0x82 / 0x83..0x86: player 0x59F6B0 / 0x59F750
+// with 1, 0, 2, 0x38.
+class SGPly_4E7E40 { public: void Cmd_59F6B0(int a); void Cmd_59F750(int a); };
+
+// 0x4E7EC0 — with a pending view target (+0x1BEC), centre the player's view
+// on +0x1BF0/+0x1BF4 and redraw.
+class T4E7EC0Player {
+public:
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(unsigned short a, unsigned short b);
+    char pad_00[0x1bdc];
+    int f1bdc;                    // +0x1BDC
+    float f1be0;                  // +0x1BE0
+    float f1be4;                  // +0x1BE4
+    char pad_1be8[0x1bec - 0x1be8];
+    int f1bec;                    // +0x1BEC
+    float f1bf0;                  // +0x1BF0
+    float f1bf4;                  // +0x1BF4
+};
+
+// 0x4E80B0 — open the one-button tech tree screen (0x44F1D0, 0x1D98 bytes);
+// on failure delete it again.
+class T4E80B0Tree {
+public:
+    T4E80B0Tree(TRIBE_Screen_Game* parent, void* player, int a3);   // 0x44F1D0
+    virtual void Destroy_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x1d98 - 0xe0];
+};
+
+// 0x4E8230 — two-level live-object predicate.
+
+// 0x4E82B0 — scroll the chat window by six lines (dir < 0 up, > 0 down) and
+// redraw its eight lines from the comm object's chat ring.
+
+// 0x4E8510 — the +0x1028 table entry of the current player's +0xA1 index.
+class T4E8510Player { public: char pad_00[0xa1]; unsigned char field_a1; };
+
+extern unsigned g_740674;     // last tooltip show time
+typedef int (__cdecl* Sprintf3_4E1FD0)(char*, const char*, const char*);
+typedef int (__cdecl* Sprintf3_4E1E10)(char*, const char*, char*);
+extern int g_75FF18;
+
+// 0x4E1850 — refresh the resource readout `res` (0 food .. 2 stone; 0x38
+// ignored) of the selected trade object: its stock button (count, enabled,
+// tooltip, help text) and the matching market button (price, limit, shape).
+
+// 0x4E1AC0 - game-screen draw (slot 12, +0x30). With g_6645D8 set: pre-draw,
+// fill the +0x106C panel's +0x90 rect (colour 0x74) and grow the clip top to
+// its bottom, draw the +0x1008 shape, post-draw, restore the clip. Otherwise:
+// draw the +0x1008 shape (+ the +0x1050 overlay, x 0x56, y 10 at 1280 wide
+// else 4) when it is loaded, else fill the interface frame (0x89 bars around
+// the view, 0x84 boxes behind two panels, five black slots on the top bar).
+// The slot_10 argument is a flag set in both arms of an if/else: the
+// `== 2` setcc form took one round-robin pick too many before the draw3
+// area load (ecx instead of the original's eax).
+extern unsigned char g_6645D8;
+#include "ui/C_cluster_47DA00.hpp"
+#include "sim/S5BFCC0.hpp"   // S5C05A0
+#include "ui/S5C07A0.hpp"
+#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
+#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
+#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
+#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+
+#pragma intrinsic(strcpy)
+typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);
+typedef int (__cdecl* Sprintf4_4E2370)(char*, const char*, const char*, const char*);
+
+// 0x4E2A50 — research/build request `id` for the current player: when the
+// player can afford it (0x59F7F0), latch the id (+0x424/+0x426/+0x428 of the
+// game object), post string 0xC18/0xC17 and send command 0x15/7; otherwise
+// post the 0x67 "cannot afford" text the game object formats.
+struct SGTechInfo_4E2A50 { char pad[0x5e]; short n_5e; char pad_60[0x70 - 0x60]; unsigned char flags_70; };
+struct SGTech_4E2A50 { char pad[0x16]; short type_16; SGTechInfo_4E2A50* info_18; };
+class SGPly_4E2A50 {
+public:
+    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
+    char pad_00[0x74];
+    SGTech_4E2A50** tech_74;      // +0x74
+};
+
+// Current player (0x41F840) and its selected object, as used by 0x4E3F50 /
+// 0x4E6160 / 0x4E61F0.
+class T4E6160Obj {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void x2c(); virtual void x2d();
+    virtual void V_B8();          // +0xB8
+    char pad_04[0x78 - 4];
+    int field_78;                 // +0x78 id
+};
+class T4E6160Player {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
+    virtual void xb0();
+    virtual void V_B4(int a1, float x, float y);   // +0xB4
+    virtual void xb8(); virtual void xbc();
+    VS4(s12) VS4(s13)
+    virtual void V_E0(char mode); // +0xE0
+    virtual void xe4(); virtual void xe8(); virtual void xec();
+    virtual void xf0();
+    virtual void V_F4(int mode);  // +0xF4
+    virtual void xf8();
+    virtual void V_FC(int id, int a1);   // +0xFC
+    virtual void V_100(int id);          // +0x100
+    char pad_04[0x1a4 - 4];
+    T4E6160Obj* obj_1a4;          // +0x1A4 selected object
+    char pad_1a8[0x1be0 - 0x1a8];
+    float f1be0;                  // +0x1BE0
+    float f1be4;                  // +0x1BE4
+    char pad_1be8[0x1bf0 - 0x1be8];
+    float f1bf0;                  // +0x1BF0
+    float f1bf4;                  // +0x1BF4
+};
+
+// 0x4E2CD0 — select the first of the current player's 40 tracked objects
+// that is owned by the player (or by a mutually allied type-2 player) and is
+// not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
+class SGPly_4E2CD0;
+struct SGSel_4E2CD0 { void* vptr; int f4; RGE_Master_Static_Object* master_8; SGPly_4E2CD0* owner_c; };
+class SGPly_4E2CD0 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06();
+    virtual int Ally_1C(int id);
+    char pad_04[0x9c - 4];
+    int id_9c;                    // +0x9C
+    char pad_a0[2];
+    char type_a2;                 // +0xA2
+    char pad_a3[0x1a8 - 0xa3];
+    SGSel_4E2CD0* sel_1a8[40];    // +0x1A8
+    char pad_248[4];
+    int count_24c;                // +0x24C
+};
+
+// Dialogs the game-screen buttons open (operator new + ctor(screen)).
+class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };
+class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[0x80c]; };
+class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[0xa54]; };
+
+// 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
+// redraw the view. (0x421C70/0x421C90 take a byte flag here.)
+class T4E3020App { public: void M_421C70(char v); void M_421C90(char v); };
+
+// 0x4E30C0 — toggle the game object's +0x914 flag (first toggle-off only
+// arms 0x75FF48) and swap the +0x11AC / +0x106C panels.
+extern int g_75FF48;
+
+// 0x4E3440 — unless vetoed, run the current player's 0x59F0A0.
+class T4E3440Player { public: void Cmd_59F0A0(); };
+
+// 0x4E3650 — player 0x4AD800 (when b), then 0x4ADAD0(a, default 10); refresh.
+class SGPly_4E3650 {
+public:
+    void SelectClear_4AD800();
+    void SelectGroupId_4ADAD0(int a);
+    void Reset_4ADF40();
+    void ClearSelGroup_4ADF60();
+};
+
+// 0x4E36B0 — (game mode 6: world manager 0x43A720) pause, open the 0x44BD30
+// dialog.
+class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[0x830]; };
+
+// 0x4E3760 — when the player's slot +0xA8 query succeeds: string 0xBE0,
+// command 4.
+class SGPly_4E3760 {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
+    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29();
+    virtual char V_A8(void** out0, short* out1, int a, int b, int c, int d, int e, int f);
+};
+
+// 0x4E3960 — (0x421800) player 0x4AD800, refresh, (screen 6 / +0x1E0 == 1:
+// command 0) then game-object slot +0x14(a).
+#include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
+
+// 0x4E39D0 — build request `id`: when the player can afford it (0x59FA60)
+// queue it (0x59EF10); otherwise post the 0x67 "cannot afford" text.
+class SGPly_4E39D0 {
+public:
+    char M_59FA60(int id, short* need, int a, int b);
+    void Cmd_59EF10(int id);
+};
+
+// 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
+// kinds; town centre 0x6D falls back to 0x1BC): select it, centre the view.
+struct SGObj_4E3AB0 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
+class SGPly_4E3AB0 {
+public:
+    SGObj_4E3AB0* NextOfType_59E570(int id, SGObj_4E3AB0* after);
+    void SelectClear_4AD800();
+    void SelectGroup_4AD5A0(SGObj_4E3AB0* obj, int a);
+    void SetPos_4ACA30(float x, float y, int force);
+    void Set_4ACA10(unsigned short a, unsigned short b);
+    char pad[0x1a4];
+    SGObj_4E3AB0* sel_1a4;        // +0x1A4
+};
+
+// 0x4E3CD0 — unless vetoed, the current player's slot +0xC4.
+class T4E3CD0Player {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
+    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
+    virtual void s48();
+    virtual void V_C4();          // +0xC4
+};
+
+// 0x4E3D00 — train n (capped so the queue stays <= 15) of `id` at the
+// selected building (+0x1214, master type 0x50): full queue posts 0xC10;
+// otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
+// afford" text when n was not; then latch the id and queue (0x58E590).
+struct SGObj_4E3D00 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
+class SGPly_4E3D00 {
+public:
+    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
+};
+
+// 0x4E4280 — player 0x59EF90(a).
+class SGPly_4E4280 { public: void Cmd_59EF90(int a); };
+
+// 0x4E43A0 — with a player +0x1A4 selection: view 0x5DB200 + redraw; for
+// selection kinds 10/2 flash the +0x20C target of the +0x1214 object;
+// string 0xC0C, command 0x6F.
+class SGView_4E43A0 {
+public:
+    void FreeAnims_5DB200();
+    void Flash_5D3AA0(int id, int ms, int a, int b);
+};
+#include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
+#include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
+class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
+
+// 0x4E4490 — with a player +0x1A4 selection: flash it in the view and hand
+// its id to the object manager 0x58E8B0.
+struct SGSel_4E4490 { void* vptr; int id_4; };
+class SGPly_4E4490 { public: char pad[0x1a4]; SGSel_4E4490* sel_1a4; };
+class SGMgr_4E4490 { public: void Send121_58E8B0(int id); };
+
+// 0x4E4510 — does the current player own a building (master type 0x28..0x50)
+// whose slot +0x164 test fails? Walks the 40-entry +0x1A8 object table.
+// The `cmp i,40; jge exit; jmp top` latch is an explicit `if (++i >= 40)
+// break;` inside while (1).
+class T4E4510Obj {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
+    VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19) VS4(s20) VS4(s21)
+    virtual void s160();
+    virtual char V_164();         // +0x164
+    char pad_04[8 - 4];
+    RGE_Master_Static_Object* master_8;      // +0x08
+};
+class T4E4510Player {
+public:
+    char pad_00[0x1a8];
+    T4E4510Obj* obj_1a8[40];      // +0x1A8
+    char pad_248[0x24c - 0x248];
+    int count_24c;                // +0x24C
+};
+
+// 0x4E4570 — delete the +0x17AC sound, then the panel base 0x4A2280.
+#include "ui/C_TRIBE_Screen_Options.hpp"   // folded: T4A2280, T4E4570Base
+
+// 0x4E4CE0 - rebuild the command buttons for the current selection (+0x1214)
+// of the player: foreign objects (allied market / gate), the player's own
+// object by kind (0x4ADCB0), the stance / formation / guard rows for military
+// groups (0x4ADC10 kinds 3/4/6/7/9) and the formation buttons for groups.
+// WIP (full size, structure/layout matches block for block): the remaining
+// diff is allocation. Ours has a 4-byte larger frame (0x47C) and spills the
+// first selection-loop counter `i` to the stack (original: edi = i, edx =
+// &grp[i], with the zero register edi hoisted into both arms of the
+// 0x4E4510 test); later stack slots are shifted by 4..8 and the 0x59E300
+// short locals land in different slots. `i = 0` before the 0x4E4510 test is
+// what keeps the original's early ebx=1 / no global zero register: setting it
+// at the loop, block-scoping it, or a cached btn_1074[3] pointer makes VC6
+// pick a whole-function zero register (ebp/ebx) instead.
+#ifndef MATCHED_NATIVE
+class RGE_Static_Object;
+#endif
+// Player view for the 0x4E5E40..0x4E6340 command handlers: slot +0xA8 picks
+// a target (out object, out id), +0xF8 selects, +0x1A4 is the selection and
+// +0x1A8 the 0x24C-entry group table.
+struct SGGrp_4E5F60 { char pad[0x37]; unsigned char id_37; };
+#include "sim/C_vt627094.hpp"   // folded: SGSel_4E5E40
+class SGPly_4E5E40 {
+public:
+    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
+    virtual void s28(); virtual void s29();
+    virtual char V_A8(int* out0, int* out1, int a, int b, int c, int d, char e, int f);
+    VS4(t0) VS4(t1) VS4(t2) VS4(t3)
+    virtual void u0(); virtual void u1(); virtual void u2();
+    virtual void V_F8(int id);
+    char pad_04[0x1a4 - 4];
+    RGE_Static_Object* sel_1a4;        // +0x1A4
+    SGGrp_4E5F60* grp_1a8[41];    // +0x1A8
+    int ngrp_24c;                 // +0x24C
+};
+class SGMgr_4E5E40 {
+public:
+    void Send111_58E5E0(int obj, int id, float x, float y, int a, int b);
+    void SendUnitOrder_58E4A0(int obj, int id, int a, int b, int c, float x, float y, int d);
+};
+
+// 0x4E63F0 — set the +0x17B8 flag; clearing it resets the +0x10B4 button.
+#include "sim/C_tpnl_btn.hpp"   // folded: SGBtn_4E63F0
+
+// 0x4E6480 — per-frame flash of the +0x10E0 button (btn_1074[27]): while the
+// world's +0x298 flag is set, toggle its state 8 <-> 10 once a second;
+// otherwise force it back to 8.
+#include "ui/C_cluster_4AF360.hpp"
+#include "engine-late/C_vt62D238.hpp"
+
+// 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
+// body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
+#include "ui/C_vt622F54.hpp"
+
+#undef APP4D70
+#undef PLAYER4D70
+#undef KEYS472
+#undef CNT_4E1060
+#undef PX_
+#undef PY_
+#undef PW_
+#undef PH_
+#pragma function(memset)
+#pragma intrinsic(strcpy)
+
+#ifndef MATCHED_NATIVE
+#define G505C60 ((T505C60Game*)g_game_6645c4)
+#endif
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x505C60)
+C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Editor Screen")
+{
+    char buf[260];
+    field_7e4 = 0;
+    field_8d8 = 0;
+    field_8dc = 0;
+    field_8e0 = 2;
+    field_8e4 = 0;
+    field_ad8 = 0;
+    field_8f0 = 1;
+    field_89c = 0;
+    field_8f4 = 1;
+    field_8f8 = 1;
+    field_8e8 = 1;
+    field_8fc = 0;
+    field_7ec = 0;
+    field_7f0 = 0;
+    field_80c = 0;
+    field_814 = 0;
+    field_81c = -1;
+    field_820 = -1;
+    field_824 = -1;
+    field_828 = -1;
+    field_82c = -1;
+    field_830 = -1;
+    field_834 = 0;
+    field_8b4 = 0xff00;
+    field_8b8 = 0x2e8837;
+    field_8bc = 0xffff;
+    field_8c0 = 0xffff;
+    field_8c4 = 0xff;
+    field_8c8 = 0x17c7;
+    field_8cc = 0xffff;
+    field_8d0 = 0xffff;
+    field_808 = 0;
+    field_900 = 0;
+    field_901 = 0;
+    field_b24 = 0;
+    Zero_50DCA0();
+    field_eb8 = 200;
+    field_ebc = timeGetTime();
+    field_ec0 = 1000;
+    field_ec4 = timeGetTime();
+    field_ecc = 0;
+    field_ed0 = 0;
+    field_ec8 = 0;
+    field_804 = 0;
+    G505C60->SetMode_0c(7);
+    if (!Setup_513A90(name, mode, 0, 0x90, 0x90, 1))
+    {
+        field_dc = 1;
+        return;
+    }
+    ((Sprintf_505C60)sub_5FCE14)(buf, "default%d.scn", G505C60->M_409A10());
+    if (name && !strcmp(name, buf))
+        field_900 = 1;
+    int dd = G505C60->field_6c;
+    if (!M_4B9B60(dd, "scr5", 0xc387, 1))
+    {
+        field_dc = 1;
+        return;
+    }
+    SetupShadowArea_4A2D50(0);
+    field_908 = new T505C60Map();
+    if (!field_908 || field_908->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_908->M_5D2410(field_20, this, 0, 0, 0, 0, 0xa1, 0, "bordline"))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_908->M_4A1E50(1, 0);
+    field_90c = new T505C60Mini();
+    if (!field_90c || field_90c->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    int pal = G505C60->field_10a0;
+    if (!field_90c->M_443B00(field_20, this, 0, 0, 0, 0, 0xa1, 0, pal))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_90c->LoadMask_443B50("map640.bmp", 0xc4e1);
+    field_90c->SetMap(field_908);
+    field_908->SetMini(field_90c);
+    field_908->SetE8_4A21B0(-1, -1);
+    T505C60Fonts* f = G505C60->Font_41F6A0(0xb);
+    field_910 = new T505C60Help(f->a, f->b, f->c);
+    if (!field_910 || field_910->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_910->Setup_04(field_20, field_908, 0, 0, 0, 0, 0))
+    {
+        field_dc = 1;
+        return;
+    }
+    field_910->M_4B6C30(2, 1, 1);
+    field_910->Show_14(1);
+    field_914 = new T505C60Panel();
+    if (!field_914 || field_914->field_dc)
+    {
+        field_dc = 1;
+        return;
+    }
+    if (!field_914->Setup_04(field_20, this, 0, 0, 0, 0, 0))
+    {
+        field_dc = 1;
+        return;
+    }
+    Setup_50E2C0();
+    if (name && *name)
+    {
+        ((T505C60Scn*)field_eb4->obj_6c)->M_4CE380(name);
+        int i;
+        for (i = 0; i < 8; i++)
+            if (!((T505C60Scn*)field_eb4->obj_6c)->M_4CEDC0(i))
+                break;
+        field_a2c->SelectByValue_4B2810(i - 1);
+    }
+    else
+    {
+        M_509F50(0, 1);
+        M_509F50(1, 1);
+        field_a2c->SelectByValue_4B2810(1);
+    }
+    M_513790();
+    SetCurrChild_4A1DD0(field_914);
+    Layout_511830();
+    M_506210();
+    M_509060(1, 0);
+    M_5091B0(1, 0);
+    M_509320(1);
+    M_5093F0(1, 0);
+    PlayersTab_5099A0(1, 0, 0);
+    M_509F70(1);
+    M_50A190(1, 0);
+    M_507F10(1);
+    M_50A060(-1);
+    field_eb4->map_34->SetByte_47C1F0(1);
+    field_eb4->map_34->SetByte_47C200(0);
+}
+#endif
+#undef G505C60
+
+MATCH_FUNC(0x5061F0)
+TRIBE_Screen_Sed* TRIBE_Screen_Sed::D_5061F0(int flags)
+{
+    ((Td507160*)this)->Other_507160();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x506210)
+void TRIBE_Screen_Sed::M_506210()
+{
+    ((T506210Map*)panel_908)->SetWorld_5D4000(world_eb4);
+    ((T506210Map*)panel_908)->SetPlayer_5D40C0(g_game_6645c4->CurrentPlayer_41F840());
+    ((T506210Mini*)panel_90c)->SetWorld_443D90(world_eb4);
+    ((T506210Mini*)panel_90c)->SetPlayer_4441C0(g_game_6645c4->CurrentPlayer_41F840());
+}
+
+// 0x506270 — fetch display string `id` into `dst` (`len` bytes); forwards to
+// the panel string lookup 0x4A2140 (thiscall, this passes through).
+MATCH_FUNC(0x506270)
+void TRIBE_Screen_Sed::M_506270(char* dst, int id, int len)
+{
+    Hook_4A2140(id, dst, len);
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x506290)
+int TRIBE_Screen_Sed::MakeButton_506290(TPanel* parent, void* out, int text, int a4)
+{
+    char buf[0x78];
+    Hook_4A2140(text, buf, 0x78);
+    return M_5062E0(parent, out, buf, 0, 0, 0);
+}
+#endif
+
+MATCH_FUNC(0x5062E0)
+int TRIBE_Screen_Sed::M_5062E0(TPanel* parent, void* out, const char* text,
+                         int a4, int a5, int a6)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->CreateButton_4A3DE0(parent, out, text, a4, 0, 0, 0, 0, 0xa, 1, 0))
+        return 0;
+    if (a5)
+        (*o)->SetText_4AF510_4AF510(2, a5);
+    if (a6)
+        (*o)->SetText_4AF510_4AF510(3, a6);
+    (*o)->M_4A1E50(1, 0);
+    (*o)->SetActive_14(0);
+    if (draw_fill_320)
+        (*o)->SetBevel_4AF930(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
+                       bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
+    return 1;
+}
+
+MATCH_FUNC(0x5063B0)
+int TRIBE_Screen_Sed::MakeLabel_5063B0(TPanel* parent, void* out, int text)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4570(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->SetActive_14(0);
+    return 1;
+}
+
+MATCH_FUNC(0x506400)
+int TRIBE_Screen_Sed::MakeText_506400(TPanel* parent, void* out, const char* text)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4830(parent, out, text, 0, 0, 0, 0, 0xa, 0, 0, 0))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->SetActive_14(0);
+    return 1;
+}
+
+MATCH_FUNC(0x506450)
+int TRIBE_Screen_Sed::M_506450(TPanel* parent, void* out, const char* text,
+                         int max, int a5, int a6, int a7)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->M_4A4CE0(parent, out, text, max, a5, 0, 0, 0, 0, 0xa, a6, a7, 1))
+        return 0;
+    (*o)->M_4A1E50(1, 0);
+    (*o)->SetActive_14(0);
+    return 1;
+}
+
+#define SEDTECH ((C_cluster_58F260*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_1f4)
+// wave 3 2026-12-21: MATCH: the tech table read through a world accessor W5064B0() (one rr pick less
+// before the e3c loop, as the 2026-12-17 pickwhatif predicted) and the permuter's `&field_de4 == out`
+// swap undone (`out == &field_de4`, cmp esi,ecx).
+MATCH_FUNC(0x5064B0)
+int TRIBE_Screen_Sed::MakeDropDown_5064B0(TPanel* parent, void* out)
+{
+    TDropDownPanel** o = (TDropDownPanel**)out;
+    char num[32];
+    char name[256];
+    char line[256];
+    int w;
+    int i;
+    if (out == &drop_down_panel_a8c)
+        w = 0x14a;
+    else if (out == &drop_down_panel_970 || out == &drop_down_panel_978 || out == &drop_down_panel_968)
+        w = 0xfa;
+    else if (out == &drop_down_panel_bbc || out == &field_c08[0] || out == &field_c08[1]
+             || out == &field_c08[2] || out == &field_c08[3] || out == &drop_down_panel_ddc
+             || out == &drop_down_panel_de4 || out == &drop_down_panel_e24 || out == &drop_down_panel_ea0)
+        w = 0xdc;
+    else if (out == &drop_down_panel_a20 || out == &drop_down_panel_e64 || out == &drop_down_panel_e54
+             || out == &drop_down_panel_e3c || out == &drop_down_panel_e4c || out == &drop_down_panel_e5c
+             || out == &drop_down_panel_e90 || out == &drop_down_panel_e68 || out == &drop_down_panel_e98)
+        w = 0xc8;
+    else if (out == &drop_down_panel_a30)
+        w = 0xaa;
+    else if (out == &drop_down_panel_a28 || out == &drop_down_panel_a2c || out == &drop_down_panel_aa4
+             || out == &drop_down_panel_c20 || out == &drop_down_panel_cb8 || out == &drop_down_panel_c28
+             || out == &drop_down_panel_a14 || out == &drop_down_panel_e44 || out == &drop_down_panel_d90
+             || out == &drop_down_panel_e88 || out == &drop_down_panel_e1c || out == &drop_down_panel_ea8
+             || out == &drop_down_panel_a9c || out == &drop_down_panel_a84[0] || out == &drop_down_panel_a84[1]
+             || out == &drop_down_panel_eb0)
+        w = 0x96;
+    else
+        w = 0x82;
+    if (!CreateDropDown_4A4ED0((int)parent, (T4A4ED0Drop**)out, w, 100, 0, 0, w, 0x16, 0xa))
+        return 0;
+    ((T506290Ctl*)*o)->M_4A1E50(1, 0);
+    (*o)->SetActive_14(0);
+    (*o)->Clear_4B2AD0();
+    if (out == &drop_down_panel_970) {
+        drop_down_panel_970->AddString_4B2940(0x2973, 0);
+        drop_down_panel_970->AddString_4B2940(0x2974, 0);
+        drop_down_panel_970->AddString_4B2940(0x2975, 0);
+        drop_down_panel_970->AddString_4B2940(0x2976, 0);
+        drop_down_panel_970->AddString_4B2940(0x2977, 0);
+        drop_down_panel_970->AddString_4B2940(0x2978, 0);
+        drop_down_panel_970->SelectByValue_4B2810(1);
+    } else if (out == &drop_down_panel_978) {
+        goto both_978;
+    } else if (out == &drop_down_panel_a20) {
+both_978:
+        (*o)->AddString_4B2940(0x2a7b, 9);
+        (*o)->AddString_4B2940(0x2a7c, 0xa);
+        (*o)->AddString_4B2940(0x2a7d, 0xb);
+        (*o)->AddString_4B2940(0x2a7e, 0xc);
+        (*o)->AddString_4B2940(0x2a7f, 0xd);
+        (*o)->AddString_4B2940(0x2a80, 0xe);
+        (*o)->AddString_4B2940(0x2a81, 0xf);
+        (*o)->AddString_4B2940(0x2a82, 0x10);
+        (*o)->AddString_4B2940(0x2a83, 0x11);
+        (*o)->AddString_4B2940(0x2a84, 0x12);
+        (*o)->AddString_4B2940(0x2a85, 0x13);
+        (*o)->AddString_4B2940(0x2a86, 0x14);
+        (*o)->AddString_4B2940(0x2a87, 0x15);
+        (*o)->AddString_4B2940(0x2a88, 0x16);
+        (*o)->AddString_4B2940(0x2a89, 0x17);
+        (*o)->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_a2c) {
+        for (i = 0; i < 8; i++)
+            drop_down_panel_a2c->AddString_4B2940(i + 0x2877, 0);
+        drop_down_panel_a2c->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_968) {
+        drop_down_panel_968->AddString_4B2940(0x297d, 0);
+        drop_down_panel_968->AddString_4B2940(0x297e, 6);
+        drop_down_panel_968->AddString_4B2940(0x2980, 1);
+        drop_down_panel_968->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_a84[0]) {
+        ((TDropDownPanel*)drop_down_panel_a84[0])->AddString_4B2940(0x27e3, 0);
+        ((TDropDownPanel*)drop_down_panel_a84[0])->AddString_4B2940(0x27e4, 0);
+        ((TDropDownPanel*)drop_down_panel_a84[0])->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_a84[1]) {
+        for (i = 0; i < 13; i++)
+            ((TDropDownPanel*)drop_down_panel_a84[1])->AddString_4B2940(i + 0x27f7, 2);
+        ((TDropDownPanel*)drop_down_panel_a84[1])->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_a8c) {
+        (*o)->M_4B27F0(1);
+        FillFiles_5135E0((TDropDownPanel*)drop_down_panel_a8c, "ai\\", ".ai", 0, 0, 0);
+        (*o)->M_4B27F0(0);
+        ((TDropDownPanel*)drop_down_panel_a8c)->M_4B29A0(0, 0x2896, -2);
+        ((TDropDownPanel*)drop_down_panel_a8c)->M_4B29A0(1, 0x2897, -3);
+        (*o)->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_a9c) {
+        (*o)->AddString_4B2940(0x2988, 0);
+        (*o)->AddString_4B2940(0x2989, 1);
+        (*o)->AddString_4B2940(0x298d, 2);
+        (*o)->AddString_4B2940(0x298a, 3);
+        (*o)->AddString_4B2940(0x298f, 4);
+        (*o)->AddString_4B2940(0x298b, 5);
+        (*o)->AddString_4B2940(0x298e, 6);
+        (*o)->AddString_4B2940(0x298c, 7);
+        (*o)->SelectByValue_4B2810(0);
+    } else if (out == &field_c08[0] || out == &field_c08[1] || out == &field_c08[2]) {
+        FillFiles_5135E0(*o, g_game_6645c4->progInfo_24->dir_1671, ".avi", 1, 0, 0);
+        (*o)->SelectByValue_4B2810(0);
+    } else if (out == &field_c08[3]) {
+        FillFiles_5135E0(*o, g_662be0, ".bmp", 1, 0, 0);
+        (*o)->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e3c) {
+        drop_down_panel_e3c->M_4B27F0(1);
+        for (i = 0; i < ((C_cluster_58F260*)W5064B0()->obj_1f4)->count_4; i++) {
+            char* s = GetString_4A2180(((C_cluster_58F260*)W5064B0()->obj_1f4)->recs_0[i].w32);
+            if (s && *s)
+                drop_down_panel_e3c->AddText_4B2910(s, i);
+        }
+        drop_down_panel_e3c->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e24) {
+        drop_down_panel_e24->M_4B27F0(0);
+        drop_down_panel_e24->Clear_4B2AD0();
+        field_8f4 = 1;
+        M_519890();
+        drop_down_panel_e24->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e1c) {
+        drop_down_panel_e1c->M_4B27F0(0);
+        drop_down_panel_e1c->Clear_4B2AD0();
+        drop_down_panel_e1c->AddString_4B2940(0x2a0d, 1);
+        drop_down_panel_e1c->AddString_4B2940(0x2a0e, 2);
+        drop_down_panel_e1c->AddString_4B2940(0x2a0f, 4);
+        drop_down_panel_e1c->AddString_4B2940(0x2a10, 3);
+        drop_down_panel_e1c->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e4c) {
+        drop_down_panel_e4c->M_4B27F0(1);
+        drop_down_panel_e4c->AddString_4B2940(0x285c, 0);
+        drop_down_panel_e4c->AddString_4B2940(0x285d, 1);
+        drop_down_panel_e4c->AddString_4B2940(0x285b, 3);
+        drop_down_panel_e4c->AddString_4B2940(0x285e, 2);
+        drop_down_panel_e4c->AddString_4B2940(0x285f, 0xb);
+        drop_down_panel_e4c->AddString_4B2940(0x2882, 0x2b);
+        drop_down_panel_e4c->AddString_4B2940(0x2883, 0x29);
+        drop_down_panel_e4c->AddString_4B2940(0x2884, 0x2c);
+        drop_down_panel_e4c->AddString_4B2940(0x2886, 0x28);
+        drop_down_panel_e4c->AddString_4B2940(0x2887, 0x15);
+        drop_down_panel_e4c->AddString_4B2940(0x2888, 0x14);
+        drop_down_panel_e4c->AddString_4B2940(0x2889, 0x25);
+        drop_down_panel_e4c->AddString_4B2940(0x2898, 7);
+        drop_down_panel_e4c->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e54) {
+        drop_down_panel_e54->M_4B27F0(1);
+        drop_down_panel_e54->AddString_4B2940(0x285c, 0);
+        drop_down_panel_e54->AddString_4B2940(0x285d, 1);
+        drop_down_panel_e54->AddString_4B2940(0x285b, 3);
+        drop_down_panel_e54->AddString_4B2940(0x285e, 2);
+        drop_down_panel_e54->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e88) {
+        drop_down_panel_e88->M_4B27F0(1);
+        drop_down_panel_e88->AddString_4B2940(0x29cd, 0);
+        drop_down_panel_e88->AddString_4B2940(0x29ce, 1);
+        drop_down_panel_e88->AddString_4B2940(0x29cf, 3);
+        drop_down_panel_e88->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_ddc) {
+        M_5168E0();
+    } else if (out == &drop_down_panel_de4) {
+        M_5168A0();
+    } else if (out == &drop_down_panel_e64) {
+    } else if (out == &drop_down_panel_e90) {
+        name[0] = 0;
+        g_game_6645c4->GetString_41C920(0x29d4, name, 0x100);
+        for (i = 1; i <= 0x100; i++) {
+            num[0] = 0;
+            sub_6087FE(i, num, 10);
+            ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
+            drop_down_panel_e90->AddText_4B2910(line, i);
+        }
+        drop_down_panel_e90->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_e98) {
+        name[0] = 0;
+        g_game_6645c4->GetString_41C920(0x2a15, name, 0x100);
+        for (i = 0; i <= 0xff; i++) {
+            num[0] = 0;
+            sub_6087FE(i, num, 10);
+            ((Sed5064Sprintf)sub_5FCE14)(line, "%s %s", name, num);
+            drop_down_panel_e98->AddText_4B2910(line, i);
+        }
+        drop_down_panel_e98->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_ea0) {
+        drop_down_panel_ea0->AddString_4B2940(0x2775, -1);
+        drop_down_panel_ea0->AddString_4B2940(0x28a0, 0);
+        drop_down_panel_ea0->AddString_4B2940(0x28a2, 2);
+        drop_down_panel_ea0->AddString_4B2940(0x28a3, 3);
+        drop_down_panel_ea0->AddString_4B2940(0x28a4, 4);
+        drop_down_panel_ea0->AddString_4B2940(0x28a5, 6);
+        drop_down_panel_ea0->AddString_4B2940(0x28a6, 0xc);
+        drop_down_panel_ea0->AddString_4B2940(0x28a7, 0xd);
+        drop_down_panel_ea0->AddString_4B2940(0x28aa, 0x12);
+        drop_down_panel_ea0->AddString_4B2940(0x28ab, 0x14);
+        drop_down_panel_ea0->AddString_4B2940(0x28ac, 0x15);
+        drop_down_panel_ea0->AddString_4B2940(0x28ad, 0x16);
+        drop_down_panel_ea0->AddString_4B2940(0x28b2, 0x1b);
+        drop_down_panel_ea0->AddString_4B2940(0x28b5, 0x1e);
+        drop_down_panel_ea0->AddString_4B2940(0x28b7, 0x24);
+        drop_down_panel_ea0->AddString_4B2940(0x28b8, 0x27);
+        drop_down_panel_ea0->AddString_4B2940(0x28bb, 0x2c);
+        drop_down_panel_ea0->AddString_4B2940(0x28bc, 0x2d);
+        drop_down_panel_ea0->AddString_4B2940(0x28bd, 0x2e);
+        drop_down_panel_ea0->AddString_4B2940(0x28be, 0x2f);
+        drop_down_panel_ea0->AddString_4B2940(0x28bf, 0x31);
+        drop_down_panel_ea0->AddString_4B2940(0x28c0, 0x32);
+        drop_down_panel_ea0->AddString_4B2940(0x28c1, 0x33);
+        drop_down_panel_ea0->AddString_4B2940(0x28c2, 0x34);
+        drop_down_panel_ea0->AddString_4B2940(0x28c4, 0x36);
+        drop_down_panel_ea0->AddString_4B2940(0x28c8, 0x3a);
+        drop_down_panel_ea0->AddString_4B2940(0x28c9, 0x3b);
+        drop_down_panel_ea0->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_ea8) {
+        drop_down_panel_ea8->AddString_4B2940(0x2775, -1);
+        drop_down_panel_ea8->AddString_4B2940(0x2a08, 2);
+        drop_down_panel_ea8->AddString_4B2940(0x2a09, 3);
+        drop_down_panel_ea8->AddString_4B2940(0x2a0a, 4);
+        drop_down_panel_ea8->AddString_4B2940(0x2a0b, 1);
+        drop_down_panel_ea8->SelectByValue_4B2810(0);
+    } else if (out == &drop_down_panel_eb0) {
+        drop_down_panel_eb0->AddString_4B2940(0x2a1e, 4);
+        drop_down_panel_eb0->AddString_4B2940(0x2a1f, 3);
+        drop_down_panel_eb0->AddString_4B2940(0x2a20, 2);
+        drop_down_panel_eb0->AddString_4B2940(0x2a21, 1);
+        drop_down_panel_eb0->AddString_4B2940(0x2a22, 0);
+        drop_down_panel_eb0->SelectByValue_4B2810(0);
+    }
+    return error_dc == 0;
+}
+#undef SEDTECH
+
+// 0x507100 — list factory: create the list, hide and clear it, attach the
+// scroll bar (0x4A55F0, 0x14).
+MATCH_FUNC(0x507100)
+int TRIBE_Screen_Sed::MakeList_507100(TPanel* parent, void* out, void* scroll)
+{
+    T506290Ctl** o = (T506290Ctl**)out;
+    if (!((T506290Ez*)this)->CreateList_4A5230(parent, out, 0, 0, 0, 0, 0xa))
+        return 0;
+    (*o)->SetActive_14(0);
+    (*o)->Clear_4BD5E0();
+    return M_4A55F0(scroll, *o, 0x14) != 0;
+}
+
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x507160)
 C_scr_sed_507160::~C_scr_sed_507160()
@@ -1588,29 +3374,13 @@ C_scr_sed_507160::~C_scr_sed_507160()
         field_eb4->Shutdown_0cc();
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
-// 0x507F10 — switch the editor tab: pass 0 hides the controls of the current
-// tab (+0x8D8) and stores its state, pass 1 shows the controls of `tab`
-// (0xB = keep the current one) and loads them; then remember the tab,
-// highlight its button, re-lay out and redraw.
-// WIP (~14 diff lines, all cases transcribed): the original reloads `tab`
-// into eax in the loop latch (before the `jl`), ours at the loop top; in
-// case 9 the original keeps &field_c08[0] in ebx for the whole case (loop-1
-// counter spilled to [esp+0x10], c08[0] read as [ebx]), ours uses ebx as the
-// counter and [ebp+0xc08]. Tried for/do/while, arm orders, a pointer local,
-// permute.py (5 rounds).
-// close2 (2026-12-17): ralog shows our &c08 CSE as a low-priority temp (prio
-// 40, two webs, the [0] reads not part of it); `*field_c08`, `(&c08[0])[i]`,
-// `TDropDownPanel** dd = field_c08` (dd propagated back, 22), `(*dd)` reads: no
-// hit. Latch: `pass <= 1` (20), `!= 2` (15), short/char pass, a `t = tab`
-// copy for the tail, show-before-cur: 14..41.
-class T507F10Self {              // local view kept: 0x509F70 is passed the short player index here (owner decl takes int)
-public:
-    void M_509F70(short player);
-    void M_4378C0();              // folded empty body
-};
-typedef int (__cdecl *SedSprintf0)(char* dst, const char* fmt);
-typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 14 -> 7: block-scoped `scn` pointer for the first SetName156c call.
 // blk-near 2026-12-17: 3 tries, best blk 7 (baseline after guided_search), no drop.
@@ -2084,20 +3854,13 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
     mark_unsaved_901 = 1;
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
-// 0x509000 — pick the editor cursor: a gate-type (0x50, id 0x1B) object
-// selected in the current player's +0x74 table gets cursor 0x15, else the
-// game's default cursor (+0x1E0) as mode 8.
-struct T509000Obj {
-    char pad_00[4];
-    unsigned char type_4;         // +0x04
-    char pad_05[0x16 - 5];
-    short id_16;                  // +0x16
-};
-struct T509000Player {
-    char pad_00[0x74];
-    T509000Obj** objs_74;         // +0x74
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 MATCH_FUNC(0x509000)
 void TRIBE_Screen_Sed::M_509000()
 {
@@ -2113,7 +3876,13 @@ void TRIBE_Screen_Sed::M_509000()
     }
     g_game_6645c4->slot_004(8, g_game_6645c4->field_1E0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509060 — switch the map-generation mode (1..3): hide the old mode's
 // controls, show the new one's (when `show`), mark its button, redraw.
 MATCH_FUNC(0x509060)
@@ -2169,7 +3938,13 @@ void TRIBE_Screen_Sed::M_509060(int mode, int show)
     field_948[mode - 1]->SelectRadio_4AF870();
     ctl_parent_914->SetRedraw_20(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x5091B0 — switch the "units" tab sub-mode (3..5): hide the old mode's
 // controls, show the new one's (when `show`), mark its button, redraw.
 MATCH_FUNC(0x5091B0)
@@ -2229,7 +4004,13 @@ void TRIBE_Screen_Sed::M_5091B0(int mode, int show)
     panel_908->SetRedraw_20(2);
     ctl_parent_914->SetRedraw_20(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509320 — brush size button i (1..5): mark it and set the game's brush
 // size 1/3/5/7/9 (2 otherwise).
 MATCH_FUNC(0x509320)
@@ -2263,7 +4044,13 @@ void TRIBE_Screen_Sed::M_509320(int i)
         g_game_6645c4->editorBrushSize_42E = sz;
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x5093F0 — switch the terrain/map tab sub-mode (1..5): hide the old
 // mode's controls, show the new one's (when `show`), mark its button.
 MATCH_FUNC(0x5093F0)
@@ -2422,7 +4209,13 @@ void TRIBE_Screen_Sed::M_5093F0(int mode, int show)
     field_9c4[mode - 1]->SelectRadio_4AF870();
     ctl_parent_914->SetRedraw_20(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509930 — select terrain v: store it in the game (+0x42A) and select its
 // line in the +0x9F0 list.
 MATCH_FUNC(0x509930)
@@ -2431,7 +4224,13 @@ void TRIBE_Screen_Sed::M_509930(short v)
     g_game_6645c4->editorTerrain_42A = v;
     list_9f0->MoveSelection_4B60B0(1, list_9f0->FindValue_4BD400(v), 1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // 0x509970 — select elevation line v: store it in the game (+0x42C), select
 // it in the +0x9F0 list.
 MATCH_FUNC(0x509970)
@@ -2440,40 +4239,13 @@ void TRIBE_Screen_Sed::M_509970(int v)
     g_game_6645c4->editorElevation_42C = v;
     list_9f0->MoveSelection_4B60B0(1, v, 1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 
-// 0x5099A0 — switch the players tab to player `player` (1..8): with `save`,
-// store the old player's controls (resources, name, string id, civ, colour,
-// age, AI file) into the scenario first; with `load` == 1, show the new
-// player's values in the controls.
-class T5099A0Scn {
-public:
-    void SetRes0_5C1550(int p, int v);
-    void SetRes1_5C1530(int p, int v);
-    void SetRes2_5C1570(int p, int v);
-    void SetRes3_5C1510(int p, int v);
-    int Res0_5C1990(int p);
-    int Res1_5C1970(int p);
-    int Res2_5C19B0(int p);
-    int Res3_5C1950(int p);
-    void SetName_4CE5B0(int p, char* name);
-    void SetVal_4CE5F0(int p, int v);
-    void SetCiv_4CE550(int p, int v);
-    void SetColor_4CE570(int p, int v);
-    void SetAge_5C1830(int p, int age);
-    void SetAiMode_4CE4C0(int p, int mode);
-    void SetAi_4CE4E0(int p, char* name, int a);
-    char* Name_4CED60(int p);
-    int Val_4CED70(int p);
-    int Civ_4CED80(int p);
-    int Color_4CEDA0(int p);
-    int Age_5C1A40(int p);
-    char* Ai_4CEAF0(int p, int a);
-    char AiMode_4CEAE0(int p);
-};
-#include "ui/C_vt622368.hpp"   // folded: T5099A0Pl, T50A060Player, T50DB40Player
-class T5099A0Tab { public: int M_4ACB60(); };
-typedef int (__cdecl *Sprintf1_5099A0)(char* dst, const char* fmt, int v);
-typedef int (__cdecl *Sprintf0_5099A0)(char* dst, const char* fmt);
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define SCN5099A0 ((T5099A0Scn*)world_eb4->scn_6c)
 #define PL5099A0 ((RGE_Player*)world_eb4->players_4c[player_sel_8f8])
 #ifndef MATCHED_NATIVE
@@ -2586,34 +4358,31 @@ void TRIBE_Screen_Sed::PlayersTab_5099A0(short player, char save, char load)
 }
 #pragma function(strcpy)
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 #undef SCN5099A0
 #undef PL5099A0
+#pragma intrinsic(strcpy)
 
-// 0x509F50 — forward (player, v) to the scenario's 0x4CE590 setter.
-class T509F50Scn {
-public:
-    void M_4CE590(int player, int v);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x509F50)
 void TRIBE_Screen_Sed::M_509F50(short player, int v)
 {
     ((T509F50Scn*)world_eb4->scn_6c)->M_4CE590(player, v);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x509F70 — switch the edited player: keep the view position (+0x168..)
-// of the old current player, make `player` current (game slot +0x14), give
-// it that view, point the map views at it, select it in +0xAA4 and rebuild
-// the unit list.
-class T509F70Player {
-public:
-    char pad_00[0x168];
-    float x_168;                  // +0x168
-    float y_16c;                  // +0x16C
-    short a_170;                  // +0x170
-    short b_172;                  // +0x172
-    void SetPos_4ACA30(float x, float y, int force);
-    void Set_4ACA10(short a, short b);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x509F70)
 void TRIBE_Screen_Sed::M_509F70(int player)
 {
@@ -2639,22 +4408,15 @@ void TRIBE_Screen_Sed::M_509F70(int player)
     if (np)
         M_5152D0();
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50A060 — pick unit record `sel` of the +0xAD8 table as the brush unit
-// (game +0x424) with a random frame (+0x426) of its master's frame count;
-// -1 clears it. Selects the line in +0xAD0.
-// Wave 10 (40 -> 36): a named field pointer `pp` at symbol id 8 (four pads)
-// fixes both record SIB orders ([esi+eax]); reading the tail record into `r`
-// before g fixes the tail store order (left: r in si, original cx).
-// WIP: the master pointer
-// stays in ecx with a `mov edx,ecx` copy (ralog: our master CSE temp takes eax
-// because u dies there, prio 38, no preference); rand()*n movsx temp eax vs
-// ours edx follows from it. Wave 5: `m = u->master_18` after the test plus
-// `u->master_18->frames_60 == 1` gives the in-memory +0x60 compare (55 -> 45
-// diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
-// condition, no m at all, permute.py (6x60, no gain).
-#include "ui/C_vt621200.hpp"   // folded: T50A060Master
-struct T50A060Unit { char pad_00[0x18]; RGE_Master_Static_Object* master_18; };
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -2717,8 +4479,15 @@ void TRIBE_Screen_Sed::M_50A060(short sel)
     list_ad0->MoveSelection_4B60B0(1, sel, 1);
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-extern unsigned (__cdecl *g_61C3C8)();   // timeGetTime
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50A190 — show/hide the +0xBC0 edit box, redraw the editor panel.
 MATCH_FUNC(0x50A190)
 void TRIBE_Screen_Sed::M_50A190(int a1, int on)
@@ -2726,7 +4495,15 @@ void TRIBE_Screen_Sed::M_50A190(int a1, int on)
     panel_bc0->SetActive_14(on);
     ctl_parent_914->SetRedraw_20(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50A1C0 — slot +0x50 (resize): base resize, re-layout (0x511830), base
 // resize again.
 MATCH_FUNC(0x50A1C0)
@@ -2737,7 +4514,15 @@ int TRIBE_Screen_Sed::Resize_50A1C0(int w, int h)
     Resize_4A11F0(w, h);
     return 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50A1F0 — slot +0x4C (tick): in the editor (mode 7) follow the current
 // player's +0x1A4 object, periodically redraw +0x908/+0x90C; base tick.
 MATCH_FUNC(0x50A1F0)
@@ -2765,17 +4550,15 @@ int TRIBE_Screen_Sed::Tick_50A1F0()
     }
     return M_4A1160();
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50A2A0 — mouse move: show the help string of the active child under the
-// cursor (editor screen children first, then the +0x914 panel's) in +0x910.
-class T50A2A0Panel : public TPanel {
-public:
-    int GetId_4A21A0();
-};
-class T50A2A0Txt : public TPanel {
-public:
-    void M_4B6C60(int a, char* text, int c, int d, int e, int f, int g, int h, int i, int j);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x50A2A0)
 int TRIBE_Screen_Sed::Mouse_50A2A0(int x, int y, int a3, int a4)
 {
@@ -2824,12 +4607,15 @@ done:
     help_text_910->SetRedraw_20(2);
     return M_4A6570(x, y, a3, a4);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50A3E0 — key handler (slot +0x58): ignored while a panel slot is open
-// or with Alt; Ctrl+letter switches tabs (M..R, A toggles the game mode
-// 0/3, B cycles g_772208, X/Y/Z run the editor-only tools); digits pick the
-// player / list row of the current tab, Tab focuses +0xA54, Esc resets the view.
-extern int g_772208;
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x50A3E0)
 int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 {
@@ -2977,40 +4763,18 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
     }
     return 0;
 }
-
-// 0x50A8A0 — child notify of the editor screen (vtable +0xC4): map-view picks
-// (codes 0x10, 0x11, 0x19, 0x1A, 0), the tab buttons, then the controls of the
-// current tab (+0x8D8 switch), then the Quit/Open/New save dialogs.
-// WIP: 1911 instructions differ (was 2688; ~464 after masking relocs, was
-// ~1355). Fixed: the code-0 map-pick test reads app +0x1E0, not +0x1DC
-// (logic bug), and strcpy is inline (local #pragma intrinsic).
-// Remaining: (1) return layout - the original puts the exit right after the
-// code-0x10 path, every `return 1` jumps to that path's `mov eax,1` and the
-// trailing `return 0`s jump up to the top `xor eax,eax`; VC6 here keeps the
-// last return-0 copy falling into the exit at the end, so dupB copies
-// `mov eax,1; jmp exit` back into every site (tried goto ret0/ret1 labels,
-// if(who){...} wrapper, the 0x10 body moved to the end behind a goto, a
-// trailing `return 0` after the NewSaveDialog block, the cjrev C2 tree);
-// (2) case 3: the a98/a54 edit-box loop and the `sel ? sel-1 : 8` arms are
-// laid out of line in the original; pick-area (e0c/e14) tails the original
-// keeps apart are cross-jumped here; (3) stack slots of the block-local
-// temps (original s18/s1c/s24/s28 shared by different temps); (4) case 1
-// size in ebx (ours edi), state-5 loop bound `mov ecx,[+0x24c]; test ecx,ecx`.
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 #pragma intrinsic(strcpy)
-// WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (Set_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
-static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C; }
-// wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
-// later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
-// (all seven: 386; 2^7 scan).
-// wave 5 2026-12-21 (blk 368 -> 356): view_y_61f4 in the SetPos call and the first Set_523AD0 player id
-// through inline accessors (accx sweep: singly 361 / 363; view_x too: 367).
-static inline int AcVY_50A8A0(T514World* w) { return w->scn_6c->view_y_61f4; }
-static inline int AcID_50A8A0(TSedPlayer* p) { return p->id_9c; }
+
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 // wave 6 2026-12-21 (blk 356 -> 296): the age-combo test written `field_a30 == who` (an operand swap
 // of one of the ~200 compares, scripted: scratchpad B6/tools/swapcmp.py; no other single swap moves).
 // Then (296 -> 293) the list-mode-5 selection passed to slot_004 as a named local `v5` (D5 argloc.py);
-// the symbol-counter TU's SymPad for 0x51A2E0 drops to 10 enumerators to keep its 4. (Structure pass 2: 11, after the TClipSpan typedefs left TDrawArea.hpp / sim/C_cluster_522EB0.hpp.)
+// the symbol-counter TU's SymPad for 0x51A2E0 drops to 10 enumerators to keep its 4. (Structure pass 2: 11, after the TClipSpan typedefs left TDrawArea.hpp / sim/C_cluster_522EB0.hpp; structure pass 3: 6, after TU180 merged scr_sed.cpp; a 1..63 scan gives blk 4 at 6/15/17/25/48/49/52/59-61.)
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
 {
@@ -4206,7 +5970,15 @@ done:
 #endif
 }
 #pragma function(strcpy)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50D4C0 — scr_sed::draw: panel_ez draw, then bevel the strips above and
 // below the +0x908 map view when it fills the screen's width.
 MATCH_FUNC(0x50D4C0)
@@ -4231,30 +6003,30 @@ void TRIBE_Screen_Sed::Draw_50D4C0()
         EndDraw_2C();
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
-class T50D610Player {
-public:
-    void SelectClear_4AD800();
-    void Reset_4ADF40();
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x50D610)
 void TRIBE_Screen_Sed::M_50D610()
 {
     ((T50D610Player*)g_game_6645c4->CurrentPlayer_41F840())->SelectClear_4AD800();
     ((T50D610Player*)g_game_6645c4->CurrentPlayer_41F840())->Reset_4ADF40();
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50D640 — open the 0x824-byte dialog (ctor 0x44D1B0 on this screen);
-// one that failed to build (+0xDC) is deleted again: returns 0, else 1.
-class T50D640Dlg {
-public:
-    T50D640Dlg(TRIBE_Screen_Sed* parent);    // 0x44D1B0
-    virtual void Delete_00(int flags);
-    char pad_04[0xdc - 4];
-    int field_dc;                     // +0xDC error
-    char pad_e0[0x824 - 0xe0];
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x50D640)
 int TRIBE_Screen_Sed::M_50D640()
 {
@@ -4266,7 +6038,15 @@ int TRIBE_Screen_Sed::M_50D640()
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50D6D0 — "new scenario": with unsaved changes ask through the
 // "NewSaveDialog", else start the new scenario directly.
 MATCH_FUNC(0x50D6D0)
@@ -4277,7 +6057,15 @@ void TRIBE_Screen_Sed::New_50D6D0()
     else
         g_game_6645c4->M_5BA080(0, 0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50D710 — store the victory tab into the scenario (inverse of 0x50D960):
 // mode from +0x8E0 and again from the +0xB9C toggles, score/time values, the
 // +0xB54 toggle, the check buttons and their (clamped 1..100) edit values.
@@ -4341,7 +6129,15 @@ void TRIBE_Screen_Sed::SaveVictory_50D710()
     else
         world_eb4->scn_6c->SetVal_5C15D0(0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50D960 — fill the victory tab from the scenario: victory mode (1..5),
 // score/time drop-downs (defaults 900 / 9000), the two toggles and the three
 // check buttons with their edit boxes, then refresh the scenario (0x5C1C30).
@@ -4411,16 +6207,15 @@ void TRIBE_Screen_Sed::LoadVictory_50D960()
     }
     world_eb4->scn_6c->Refresh_5C1C30(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x50DB40 — store player's diplomacy row (ally / neutral / enemy toggles
-// -> 0/1/3) and the allied-victory check into the scenario and the player.
-class T50DB40Scn {
-public:
-    void SetDip_5C14A0(int player, int other, int state);
-    int GetDip_5C14E0(int player, int other);
-    void SetAllied_5C1610(int player, int v);
-    int GetAllied_5C1A20(int player);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x50DB40)
 void TRIBE_Screen_Sed::M_50DB40(int player)
 {
@@ -4440,7 +6235,15 @@ void TRIBE_Screen_Sed::M_50DB40(int player)
         ((RGE_Player*)world_eb4->players_4c[player + 1])->ResetStance_4AD420(v);
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50DC00 — show player's diplomacy row and allied-victory check.
 MATCH_FUNC(0x50DC00)
 void TRIBE_Screen_Sed::M_50DC00(int player)
@@ -4461,7 +6264,15 @@ void TRIBE_Screen_Sed::M_50DC00(int player)
         SEDCTL(field_d2c[player])->SetState_F4(((T50DB40Scn*)world_eb4->scn_6c)->GetAllied_5C1A20(player));
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50DCA0 — zero the editor control pointers and state (+0x7E8..+0xEB4);
 // called by the ctor before the controls are created.
 MATCH_FUNC(0x50DCA0)
@@ -4727,7 +6538,15 @@ void TRIBE_Screen_Sed::Zero_50DCA0()
     drop_down_panel_eb0 = 0;
     world_eb4 = 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x50E2C0 — build every editor control (map, terrain, players, units,
 // diplomacy, victory, triggers ... tabs) on the +0x914 child panel, set their
 // help texts and radio groups, the tab rings and the unit-button shapes; any
@@ -5640,9 +7459,15 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
     panel_e34->SetTabLinks_D4(0, 0);
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-
-
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x511830 — lay out the editor's controls (called from Resize_50A1C0):
 // the ten tab buttons, the per-tab control groups (+0x18 anchored layout,
 // +0x1C absolute rects) and, for tabs 4 / 10, the unit lists with their
@@ -6005,6 +7830,15 @@ void TRIBE_Screen_Sed::Layout_511830()
     panel_e34->slot_07(510, 22, 40, 20);
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
+
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5135E0 — fill a drop-down with the files matching dir*ext (optionally
 // prefixed by the "none" rows 0x2775/0x277B); keepExt==1 keeps the extension.
 MATCH_FUNC(0x5135E0)
@@ -6046,7 +7880,15 @@ int TRIBE_Screen_Sed::FillFiles_5135E0(TDropDownPanel* list, const char* dir,
     return 0;
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x513700 — reload the +0xA30 drop-down with the five rows 0x1069..0x106D.
 MATCH_FUNC(0x513700)
 int TRIBE_Screen_Sed::M_513700(int unused)
@@ -6061,7 +7903,15 @@ int TRIBE_Screen_Sed::M_513700(int unused)
     drop_down_panel_a30->SetActive_14(0);
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x513790 — re-seat the per-player controls for the current player count
 // (+0xA2C + 1): enable the scenario's player slots, refill the player
 // drop-downs ("none" + 0x2865.. rows) and re-select the edited player.
@@ -6100,16 +7950,15 @@ void TRIBE_Screen_Sed::M_513790()
     drop_down_panel_d90->SelectByValue_4B2810(player_sel_8f8);
     drop_down_panel_e44->SelectByValue_4B2810(player_sel_8f8);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x513970 / 0x513A00 — check / toggle button factories (0x4A4010 /
-// 0x4A4270, font 1): mode 1, hidden, bevel colours when enabled.
-class T513970Ez {
-public:
-    int M_4A4010(TPanel* parent, void* out, int x, int y, int w, int h,
-                 int font, int id);
-    int CreateShapeButton_4A4270(TPanel* parent, void* out, int x, int y, int w, int h,
-                 int font, int id);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x513970)
 int TRIBE_Screen_Sed::MakeCheckButton_513970(TPanel* parent, void* out)
 {
@@ -6123,7 +7972,15 @@ int TRIBE_Screen_Sed::MakeCheckButton_513970(TPanel* parent, void* out)
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x513A00)
 int TRIBE_Screen_Sed::MakeToggleButton_513A00(TPanel* parent, void* out)
 {
@@ -6137,33 +7994,15 @@ int TRIBE_Screen_Sed::MakeToggleButton_513A00(TPanel* parent, void* out)
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x513A90 — (re)build the editor's world: create it if missing, fill the
-// 0x8D0-byte setup block (8 players, default names 0x2865.., cycling civs)
-// for world slot +0xEC, then set every player's civ/age (from the scenario
-// object when `load`, else keep the civ at Dark Age) and re-seat the
-// player-count drop-down.
-struct TSedSetup {
-    char names_0[9][0x41];
-    unsigned char flags_249[9];
-    unsigned char civs_252[9];
-    char pad_25b;
-    short ids_25c[9];
-    char pad_26e[2];
-    int index_270[9];
-    short count_294;
-    short pad_296;
-    int load_298;
-    short* ptr_29c;
-    short pad_2a0;
-    short w_2a2;
-    short h_2a4;
-    short f_2a6;
-    char pad_2a8[0x3b0 - 0x2a8];
-    short f_3b0;
-    char pad_3b2[0x8d0 - 0x3b2];
-};
-struct TSedMusic { char pad_00[5]; char busy_5; };
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x513A90)
 int TRIBE_Screen_Sed::Setup_513A90(int load, int unused, int mode, int w, int h, int progress)
 {
@@ -6260,15 +8099,15 @@ int TRIBE_Screen_Sed::Setup_513A90(int load, int unused, int mode, int w, int h,
     return 0;
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x513DB0 — "open scenario": with unsaved changes ask through the
-// "OpenSaveDialog", else build the open dialog (0x800 bytes, ctor 0x51BB40)
-// and show "Scenario Editor Open".
-class T513DB0Open {
-public:
-    T513DB0Open();                // 0x51BB40
-    char pad_00[0x800];
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x513DB0)
 void TRIBE_Screen_Sed::Open_513DB0()
 {
@@ -6280,7 +8119,15 @@ void TRIBE_Screen_Sed::Open_513DB0()
     new T513DB0Open;
     g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x513E50 — leave the editor: store the edited player, ask to save when
 // dirty, else reopen the editor screen (or fall back to the main menu).
 MATCH_FUNC(0x513E50)
@@ -6301,18 +8148,16 @@ void TRIBE_Screen_Sed::Quit_513E50()
     }
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Screen");
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x513EE0 — save the scenario under its name (a nameless one goes to
-// "Save As" 0x514140), optionally closing the scenario menu first; then by
-// `mode`: 1 reopen the editor, 2 the "Scenario Editor Open" screen, 3 load.
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
-class T513EE0Open {               // local view kept: real ctor (0x51BB40) for the new-expression EH state
-public:
-    T513EE0Open();                // 0x51BB40 (TRIBE_Screen_Edit_Scenario)
-    char pad_00[0x800];
-};
-typedef int (__cdecl *Sprintf1_513EE0)(char* dst, const char* fmt, int a);
-class T513EE0Game { public: int M_409A10(); };
 MATCH_FUNC(0x513EE0)
 void TRIBE_Screen_Sed::M_513EE0(int close, int mode)
 {
@@ -6360,14 +8205,17 @@ void TRIBE_Screen_Sed::M_513EE0(int close, int mode)
         g_game_6645c4->M_5BA080(0, 0);
     }
 }
+#endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x514140 — "Save As": check the scenario like 0x513EE0, then open the
-// save screen (0x504EB0, scenario mode 2) and close the scenario menu.
-class T514140Save {               // local view kept: real ctor (0x504EB0) for the new-expression EH state
-public:
-    T514140Save(int kind, char* name, int mode, int a4);   // 0x504EB0 (TRIBE_Screen_Save_Game)
-    char pad_00[0xa18];
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x514140)
 void TRIBE_Screen_Sed::SaveAs_514140(int mode)
 {
@@ -6388,19 +8236,16 @@ void TRIBE_Screen_Sed::SaveAs_514140(int mode)
     g_panel_system_66ea48.DestroyPanel_49F960("Scenario Menu Dialog");
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x514260 — the scenario file name; an empty one becomes "default%d.scn".
-class T514260Game {
-public:
-    int M_409A10();
-};
-class T514260Scn {
-public:
-    char* Name_4CE680();
-    void SetName_4CE380(char* name);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
-typedef int (__cdecl *Sprintf1_514260)(char* dst, const char* fmt, int a);
 MATCH_FUNC(0x514260)
 char* TRIBE_Screen_Sed::Name_514260()
 {
@@ -6415,7 +8260,15 @@ char* TRIBE_Screen_Sed::Name_514260()
     return world_eb4->scn_6c->Name_4CE680();
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5142D0 — make sure the scenario has a name, then 0x513EE0(0, 0).
 MATCH_FUNC(0x5142D0)
 void TRIBE_Screen_Sed::M_5142D0()
@@ -6423,11 +8276,16 @@ void TRIBE_Screen_Sed::M_5142D0()
     Name_514260();
     M_513EE0(0, 0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x5142F0 — save the scenario as "default%d.scn" (the game counter) and
-// return its "default%d" name in the shared 0x740698 buffer; 0 on failure.
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
-extern char g_740698[];
 MATCH_FUNC(0x5142F0)
 char* TRIBE_Screen_Sed::SaveDefault_5142F0()
 {
@@ -6452,7 +8310,51 @@ char* TRIBE_Screen_Sed::SaveDefault_5142F0()
     return g_740698;
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+MATCH_FUNC(0x514400)
+unsigned char C_cluster_4A6040::Get_514400()
+{
+    return this->field_900;
+}
+
+#ifndef MATCHED_NATIVE
+#define APP4D70 ((A4D70*)g_game_6645c4)
+#endif
+#ifndef MATCHED_NATIVE
+#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
+#endif
+#define KEYS472 ((C_cluster_472E50*)g_game_6645c4->hotkeys_10A4)
+#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
+#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
+#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
+#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+MATCH_FUNC(0x514410)
+void TRIBE_Screen_Game::SetActive_514410(int a)
+{
+#ifndef MATCHED_NATIVE
+    ((TScreenPanel*)this)->SetActive_4B9BB0(a);
+    if (have_focus_78)
+        g_game_6645c4->M_41F980(0);
+    else
+        g_game_6645c4->M_41F980(1);
+#endif
+}
+#undef APP4D70
+#undef PLAYER4D70
+#undef KEYS472
+#undef PX_
+#undef PY_
+#undef PW_
+#undef PH_
+
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x514450 — show/hide the map-setup controls; on show with the +0xA28
 // drop-down at row 0, hide its dependent controls again.
 MATCH_FUNC(0x514450)
@@ -6493,7 +8395,15 @@ void TRIBE_Screen_Sed::SetVisible_514450(int on)
         drop_down_panel_a84[0]->SetActive_14(0);
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5145C0 — give player `player` civilisation `civ`: re-seat its master
 // object table from the civ's (cloning missing types, copying over existing
 // ones but keeping their +0x14/+0x56), re-point every object at its new type,
@@ -6553,7 +8463,15 @@ int TRIBE_Screen_Sed::SetCiv_5145C0(int player, int civ)
 #endif
     return 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x514730 — set player `player`'s starting age (2..6): re-seat its master
 // table from its civ (as 0x5145C0), reset its tech state, research the age
 // tech, re-point its objects and redraw. Returns 0 if already at that age.
@@ -6644,37 +8562,17 @@ int TRIBE_Screen_Sed::SetAge_514730(int player, int age)
 #endif
     return 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x514980 — fill the +0xC58 (available) and +0xC50 (disabled) lists of
-// the units tab for `kind` (1: buildings, 2: units, 3: techs) from the
-// player's +0x16C0 tables and the scenario's per-player disabled ids of
-// player `player`; 0 without the player's tables.
-struct T514980Rec1 { int id; char pad_04[0x88 - 4]; };
-struct T514980Rec2 { int id; char pad_04[0x7c - 4]; };
-struct T514980Rec3 { int id; char pad_04[0x84 - 4]; };
-struct T514980Lists {
-    char pad_00[8];
-    unsigned char count_8; char pad_09[3]; T514980Rec1* recs_c;
-    unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
-    unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
-};
-struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]; unsigned char civ_155;
-                   char pad_156[0x102c - 0x156]; T59C600Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
-                   T514980Lists* lists_16c0; };
-struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
-struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
-class T514980Scn {
-public:
-    int Disabled3_5C1850(int player, int i);
-    int Disabled2_5C1890(int player, int i);
-    int Disabled1_5C18D0(int player, int i);
-    char pad_00[0x5230];
-    int count3_5230[(0x59f0 - 0x5230) / 4];
-    int count2_59f0[(0x61b0 - 0x59f0) / 4];
-    int count1_61b0[8];
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define PL514980 ((T514980Pl*)g_game_6645c4->CurrentPlayer_41F840())
 #define SCN514980 ((T514980Scn*)world_eb4->scn_6c)
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 // MATCH 2026-12-18: blk-near (world pointer local after standalone CurrentPlayer
@@ -6794,9 +8692,17 @@ int TRIBE_Screen_Sed::FillUnitLists_514980(int kind, int player)
 }
 #pragma function(strcpy)
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 #undef PL514980
 #undef SCN514980
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x514FE0 — rebuild one of the scenario's three per-player id sets
 // (kind 1..3, at the +0xEB4 world's +0x6C object) from the +0xC50 list rows.
 MATCH_FUNC(0x514FE0)
@@ -6823,13 +8729,15 @@ int TRIBE_Screen_Sed::Fill_514FE0(int kind, int player)
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x515120 — refill the +0xAE0 list from the +0xB24 entry table: each row is
-// the entry's string-table name (falling back to its own name) with its value.
-struct TSed515Info { char pad_00[8]; char* name_8; short id_c; };
-struct TSed515Entry { int pad_0; int value_4; TSed515Info* info_8; };
-struct TSed515List { TSed515Entry** items_0; int count_4; };
-struct TSed515120 { char pad_00[0x24]; TSed515List* list_24; };
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x515120)
 #pragma intrinsic(strcpy)
 void TRIBE_Screen_Sed::M_515120()
@@ -6859,7 +8767,15 @@ void TRIBE_Screen_Sed::M_515120()
 #endif
 }
 #pragma function(strcpy)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x515210 / 0x515270 — hide / show the nine +0xAF0 buttons and the four
 // +0xADC panels (the nine are always hidden).
 MATCH_FUNC(0x515210)
@@ -6873,7 +8789,15 @@ void TRIBE_Screen_Sed::Hide_515210()
     panel_ae4->SetActive_14(0);
     panel_ae8->SetActive_14(0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x515270)
 void TRIBE_Screen_Sed::Show_515270()
 {
@@ -6885,15 +8809,15 @@ void TRIBE_Screen_Sed::Show_515270()
     panel_ae4->SetActive_14(1);
     panel_ae8->SetActive_14(1);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x5152D0 — rebuild the +0xAD8 record table for the current player
-// (0x5154F0 counts, 0x515780 fills; row 0 is the "none" entry) and load
-// its names into the +0xAD0 list, selecting the row whose id is the app's
-// +0x424.
-class TSed5152List : public TPanel {
-public:
-    virtual void SetRows_F4(char** rows, short count);   // +0xF4
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x5152D0)
 #pragma intrinsic(strcpy)
 int TRIBE_Screen_Sed::M_5152D0()
@@ -6951,7 +8875,15 @@ done:
 #endif
 }
 #pragma function(strcpy)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5154F0 — count the player's master object types listed by the record
 // filter `mode` (1..4: unit/building groups by type, id and +0x1B1; any
 // other mode counts every live type).
@@ -7015,16 +8947,14 @@ int TRIBE_Screen_Sed::M_5154F0(TSedPlayer* p, int mode)
     }
     return count;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x515780 — fill recs[1..n) with the player's master object types listed
-// by the record filter `mode` (the twin of the 0x5154F0 count): each record
-// gets the type index and its display name (string table id at +0xC, else
-// the +0x8 name); then sort all n records by name. Mode 2 tests the editor's
-// own +0xAD8 table for the empty name (as the original does).
-#include "ui/C_vt6234C8.hpp"
-struct T515780Master { char pad_00[8]; char* name_8; short str_c; };
-extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
-                                   int (__cdecl* cmp)(const void*, const void*));   // qsort
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define PL515780 ((TSedPlayer*)p)
 #define UNIT515780 ((T515780Master*)PL515780->units_74[i])
 #define FILL515780()                                                        \
@@ -7036,6 +8966,7 @@ extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size
     if (!r->name[0])                                                        \
         strcpy(r->name, UNIT515780->name_8);                                \
     n++;
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x515780)
@@ -7127,10 +9058,18 @@ int TRIBE_Screen_Sed::M_515780(TSedRec* recs, int max, T41F840Player* p, int mod
 }
 #pragma function(strcpy)
 #endif
-#undef FILL515780
-#undef UNIT515780
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 #undef PL515780
+#undef UNIT515780
+#undef FILL515780
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x515F00 — with a current player whose +0x1A4 is set, label button 0 "wk".
 MATCH_FUNC(0x515F00)
 void TRIBE_Screen_Sed::M_515F00()
@@ -7141,7 +9080,15 @@ void TRIBE_Screen_Sed::M_515F00()
         field_af0[0]->SetNotifyIds_4AF4B0(0, 1, 0);
     }
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x515F40 — fill the +0x9F0 list for the trigger/goal editor `mode`
 // (1: resource rows, 2: "%s %d" numbered rows, 4: player rows into +0xA14,
 // 5: the two type rows).
@@ -7204,7 +9151,15 @@ void TRIBE_Screen_Sed::FillList_515F40(int mode)
     }
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x516220 — slot handler: while the editor's units tab (+0xA10 state 1) is
 // up, give every placed record whose unit (in the selected player's table) is
 // a building (0x50) or living unit (0x46) to player `player`.
@@ -7235,15 +9190,15 @@ int TRIBE_Screen_Sed::M_516220(int player)
     }
     return 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x5162E0 — refill the +0xD4C list with the world's +0x298 entries
-// (coloured by 0x5BFC40), keep the old scroll window when `sel` is still
-// inside it, and hand the selected row's value to 0x516600.
-// The +0x298 reload after the null check comes from an inline world getter
-// (like W518110); `vis - 1` is a named local defined after the first Set call,
-// and slot_08(2) is written in both arms (VC6 merges them; one copy after the
-// if/else leaves the round-robin one pick short).
-static inline T514World* W5162E0() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x5162E0)
 int TRIBE_Screen_Sed::M_5162E0(int sel)
 {
@@ -7321,7 +9276,15 @@ int TRIBE_Screen_Sed::M_5162E0(int sel)
     return 0;
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x516540 — fill the +0xE5C drop-down with the world's +0x298 entries
 // (or the "none" row 0x2775) and select `sel` (0 when negative).
 MATCH_FUNC(0x516540)
@@ -7357,11 +9320,15 @@ void TRIBE_Screen_Sed::M_516540(int sel)
     }
 #endif
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x516600 — show trigger t in the editor: clear the line controls
-// (0x516920), activate the trigger controls and fill name, description,
-// its number, the order value and the state/objective/loop toggles.
-static inline T514World* W516600() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x516600)
 int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
 {
@@ -7430,7 +9397,15 @@ int TRIBE_Screen_Sed::ShowTrigger_516600(int t)
         field_dbc[1]->SelectRadio_4AF870();
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5168A0 — fill the +0xDE4 drop-down with the 24 rows 0x2936.. (value = index).
 MATCH_FUNC(0x5168A0)
 void TRIBE_Screen_Sed::M_5168A0()
@@ -7441,7 +9416,15 @@ void TRIBE_Screen_Sed::M_5168A0()
         drop_down_panel_de4->AddString_4B2940(i + 0x2936, i);
     drop_down_panel_de4->SelectByValue_4B2810(0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x5168E0 — fill the +0xDDC drop-down with the 20 condition names
 // (0x2904..) and select the first.
 MATCH_FUNC(0x5168E0)
@@ -7453,7 +9436,15 @@ void TRIBE_Screen_Sed::M_5168E0()
         drop_down_panel_ddc->AddString_4B2940(i + 0x2904, i);
     drop_down_panel_ddc->SelectByValue_4B2810(0);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x516920 — hide every trigger / condition / effect editor control
 // (slot +0x14 off; edit boxes also lose focus through slot +0xD0).
 MATCH_FUNC(0x516920)
@@ -7548,11 +9539,15 @@ void TRIBE_Screen_Sed::M_516920()
     drop_down_panel_eb0->SetActive_14(0);
 
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x516DB0 / 0x516E20 — show trigger c's condition (effect) b in the editor
-// controls and select a in the +0xDDC (+0xDE4) drop-down; 0 without the
-// trigger list or the trigger.
-static inline T514World* W516DB0() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x516DB0)
 int TRIBE_Screen_Sed::M_516DB0(int a, int b, int c)
 {
@@ -7570,7 +9565,15 @@ int TRIBE_Screen_Sed::M_516DB0(int a, int b, int c)
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x516E20)
 int TRIBE_Screen_Sed::M_516E20(int a, int b, int c)
 {
@@ -7590,13 +9593,16 @@ int TRIBE_Screen_Sed::M_516E20(int a, int b, int c)
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x516EA0 — show condition c in the condition editor controls: for each of
-// its 16 fields that the condition type uses (0x5BEB10), show the field's
-// label and control and load the value; a complete area is then marked on
-// the map (+0x908). Twin of 0x517440.
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
-static inline RGE_Game_World* W516EA0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x516EA0)
 void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
 {
@@ -7757,18 +9763,19 @@ void TRIBE_Screen_Sed::M_516EA0(TSedTrig* c)
         SEDCTL(panel_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x517440 — show effect e in the effect editor controls: for each of its 23
-// fields that the effect type uses (0x5BEB10), show the field's label and
-// control and load the value (drop-down selection, edit text, unit pick, map
-// point/area); a complete point or area is then marked on the map (+0x908).
-// Type 6 calls 0x4AD680 by a second name (Show_4AD680): SP5 otherwise merges
-// the identical type-6/type-7 arms, which the original keeps apart.
-// The default-type unit loop takes `units++, field_834++` in the for increment
-// (as statements in the body, field_834 lands in edi instead of edx).
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #ifndef MATCHED_NATIVE
-static inline RGE_Game_World* W517440() { return g_game_6645c4->world_41C; }
 #define SEDW517440 W517440()
+#endif
+#pragma function(strcpy)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x517440)
 void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
 {
@@ -8095,29 +10102,18 @@ void TRIBE_Screen_Sed::M_517440(TSedTrig* e)
     if (a0 == 1 && a1 == 1 && a2 == 1 && a3 == 1)
         SEDCTL(panel_908)->SetRect_5D40F0(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
 }
-#undef SEDW517440
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#undef SEDW517440
+#pragma intrinsic(strcpy)
 
-// 0x518110 — add a trigger named "<Trigger> <n>" (string 0x29EF); returns
-// its index, -1 without the trigger list.
-class T518110Trig {
-public:
-    void SetName_5BFAF0(char* name);
-    void SetByte_5BFB10(int v);
-    void SetInt_5BFB20(int v);
-    void SetText_5BFB30(char* text, int v);
-    void SetState_5BFB50(int v);
-    void SetByte_5BFBA0(int v);
-};
-class T518110Trigs {
-public:
-    T518110Trig* Add_5C05B0();
-    int Count_5C05A0();
-    T518110Trig* Get_5C06B0(int i);
-};
-static inline T514World* W518110() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
-typedef int (__cdecl *Sprintf2_518110)(char* dst, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x518110)
 int TRIBE_Screen_Sed::M_518110()
 {
@@ -8134,46 +10130,20 @@ int TRIBE_Screen_Sed::M_518110()
     t->SetName_5BFAF0(name);
     return n;
 }
+#endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
-// 0x5181C0 — refill the +0xD6C list with trigger t's conditions (0x29F4)
-// and effects (0x29F5), coloured by whether each is complete; then select
-// the line of value v (kind 2: a condition, kind 1: an effect), keep it in
-// view and show it in the editor controls. 0 without the trigger.
-class T5181C0List : public TPanel {
-public:
-    char pad_f8[0x100 - 0xf8];
-    short bot_100;
-    short top_102;
-    void Clear_4BD5E0();
-    int AppendLineId_4BCFE0(int text, int v);
-    void SetCurLine_4BCEB0(short v);
-    void Add_4BCF90(char* t, int v, int a);
-    void SetColors_4BD710(int row, int a, int b, int c, int d);
-    int GetVisibleLines_4BCE50();
-    int M_4BCE40();
-    int FindValue_4BD400(int value);
-    int M_4BD5B0(int index);
-    void M_4BCEA0(unsigned short v);
-    void M_4BCE90(unsigned short v);
-    int M_4BD3E0();
-};
-class T5181C0Item {
-public:
-    char Valid_5BDC20(void* w, int a, int b, int c);
-    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
-    int Get_48F970();
-};
-class T5181C0Trig {
-public:
-    int Count_460650();
-    int Count_5BF820();
-    int* Conds_4A2060();
-    int* Effs_5BFA50();
-    T5181C0Item* Cond_5BF6B0(int i);
-    T5181C0Item* Eff_5BF970(int i);
-};
-class T5181C0Trigs { public: T5181C0Trig* Get_5C06B0(int i); };
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#ifndef MATCHED_NATIVE
 #define L5181C0 ((T5181C0List*)list_d6c)
+#endif
+#pragma function(strcpy)
+#ifndef MATCHED_NATIVE
 // Same scroll code as 0x5162E0: `first - 1` is a named local defined after
 // the first call and slot_08(2) is written in both arms (VC6 merges them).
 MATCH_FUNC(0x5181C0)
@@ -8324,60 +10294,17 @@ hide:
     M_516920();
     return 1;
 }
-#undef L5181C0
-
-// 0x518850 — store the trigger controls into trigger t (name, description
-// edit boxes, state/loop/objective toggles); 0 without the trigger.
-MATCH_FUNC(0x518850)
-int TRIBE_Screen_Sed::M_518850(int t)
-{
-    if (!W518110()->trig_298)
-        return 0;
-    T518110Trig* tr = ((T518110Trigs*)W518110()->trig_298)->Get_5C06B0(t);
-    if (!tr)
-        return 0;
-    tr->SetText_5BFB30(SEDCTL(panel_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(panel_da0)->Get_4B32E0()));
-    tr->SetName_5BFAF0(SEDCTL(panel_da8)->Get_4B32E0());
-    tr->SetInt_5BFB20(sub_5FD067(SEDCTL(panel_dc4)->Get_4B32E0()));
-    if (!SEDCTL(field_db0[0])->Get_4AF9F0())
-        tr->SetState_5BFB50(0);
-    else
-        tr->SetState_5BFB50(1);
-    if (!SEDCTL(field_dbc[0])->Get_4AF9F0())
-        tr->SetByte_5BFBA0(0);
-    else
-        tr->SetByte_5BFBA0(1);
-    if (!SEDCTL(field_dd0[0])->Get_4AF9F0())
-        tr->SetByte_5BFB10(0);
-    else
-        tr->SetByte_5BFB10(1);
-    return 1;
-}
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#undef L5181C0
+#pragma intrinsic(strcpy)
 
-// 0x518730 — delete line sel (condition or effect) of trigger t and refresh
-// the +0xD6C list around it; 0 on a bad trigger/line.
-// (was WIP) the original pushes the `sel > 0 ? sel - 1 : 0` / `sel > nc ? sel - 1
-// : nc` index in each arm (dec ebx; push ebx | push 0) before loading +0xD6C;
-// ours computes it into eax (lea/xor). if/else with two calls is not merged;
-// that variant also swaps this/tr (esi/edi). Wave 5: `sel - 1` arms, an
-// if/else assignment before one call, permute.py (4x60): no gain.
-// W7-6 fix: one lookup call per arm assigned to `k` (`k = ctl->M_4BD5B0(--sel)`
-// / `(0)`); VC6 cross-jumps the two calls, leaving `dec ebx; push ebx | push 0`.
-class T518730Trig {
-public:
-    int Count_460650();           // condition count
-    int Count_5BF820();           // effect count
-    unsigned char DelCond_5BF6D0(int i);
-    unsigned char DelEff_5BF990(int i);
-    int MoveCond_5BF790(int from, int to);
-    int MoveEff_5BFA60(int from, int to);
-};
-class T518730Trigs {
-public:
-    int Count_5C05A0();
-    T518730Trig* Get_5C06B0(int i);
-};
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 MATCH_FUNC(0x518730)
 int TRIBE_Screen_Sed::M_518730(int t, int sel)
 {
@@ -8420,7 +10347,53 @@ int TRIBE_Screen_Sed::M_518730(int t, int sel)
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
+#ifndef MATCHED_NATIVE
+// 0x518850 — store the trigger controls into trigger t (name, description
+// edit boxes, state/loop/objective toggles); 0 without the trigger.
+MATCH_FUNC(0x518850)
+int TRIBE_Screen_Sed::M_518850(int t)
+{
+    if (!W518110()->trig_298)
+        return 0;
+    T518110Trig* tr = ((T518110Trigs*)W518110()->trig_298)->Get_5C06B0(t);
+    if (!tr)
+        return 0;
+    tr->SetText_5BFB30(SEDCTL(panel_d98)->Get_4B32E0(), sub_5FD067(SEDCTL(panel_da0)->Get_4B32E0()));
+    tr->SetName_5BFAF0(SEDCTL(panel_da8)->Get_4B32E0());
+    tr->SetInt_5BFB20(sub_5FD067(SEDCTL(panel_dc4)->Get_4B32E0()));
+    if (!SEDCTL(field_db0[0])->Get_4AF9F0())
+        tr->SetState_5BFB50(0);
+    else
+        tr->SetState_5BFB50(1);
+    if (!SEDCTL(field_dbc[0])->Get_4AF9F0())
+        tr->SetByte_5BFBA0(0);
+    else
+        tr->SetByte_5BFBA0(1);
+    if (!SEDCTL(field_dd0[0])->Get_4AF9F0())
+        tr->SetByte_5BFB10(0);
+    else
+        tr->SetByte_5BFB10(1);
+    return 1;
+}
+#endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
+
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x518950 — store the condition editor controls into condition c: for each
 // of the 16 fields the condition type uses (0x5BEB10), the drop-down value,
 // edit-box number or picked unit/area into field i (0x5BDBF0).
@@ -8503,7 +10476,15 @@ int TRIBE_Screen_Sed::ReadCondition_518950(TSedTrig* c)
     return 1;
 }
 #pragma function(strcpy)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcpy)
 // 0x518C20 — store the effect editor controls into effect e: for each of
 // the 23 fields the effect type uses (0x5BEB10), the drop-down value,
 // edit-box number/text, picked units, point or area.
@@ -8658,7 +10639,17 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
     return 1;
 }
 #pragma function(strcpy, strcmp)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x519230 — show line sel (condition or effect) of trigger t in the editor
 // controls; a pending area pick (+0x8D4 == 3) is stored first.
 MATCH_FUNC(0x519230)
@@ -8694,7 +10685,17 @@ int TRIBE_Screen_Sed::M_519230(int t, int sel)
         ReadEffect_518C20(((TSedTrig*)tr)->Eff_5BF970(v));
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x519380 — clear the picked units (+0x838[25] = -1, count 0).
 MATCH_FUNC(0x519380)
 void TRIBE_Screen_Sed::M_519380()
@@ -8703,7 +10704,17 @@ void TRIBE_Screen_Sed::M_519380()
         pick_ids_838[i] = -1;
     pick_count_834 = 0;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x5193A0 / 0x519420 — fill the +0xD90 (+0xE44) player drop-down: optional
 // "none" (0x2776), one line per player of the +0xA2C count (0x2865..), then
 // select the current player.
@@ -8718,7 +10729,17 @@ void TRIBE_Screen_Sed::M_5193A0(int none)
         drop_down_panel_d90->AddString_4B2940(i + 0x2865, i + 1);
     drop_down_panel_d90->SelectByValue_4B2810(player_sel_8f8);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 MATCH_FUNC(0x519420)
 void TRIBE_Screen_Sed::M_519420(int none)
 {
@@ -8730,7 +10751,17 @@ void TRIBE_Screen_Sed::M_519420(int none)
         drop_down_panel_e44->AddString_4B2940(i + 0x2865, i + 1);
     drop_down_panel_e44->SelectByValue_4B2810(player_sel_8f8);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x5194A0 / 0x5195E0 — move the selected condition/effect line of the
 // selected trigger up (down) one place and refresh the list.
 MATCH_FUNC(0x5194A0)
@@ -8774,7 +10805,17 @@ int TRIBE_Screen_Sed::M_5194A0()
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x5195E0: the new index as its own local (`int n = sel + 1`) lowers sel's
 // weight below this's (this=esi, sel=edi).
 MATCH_FUNC(0x5195E0)
@@ -8818,15 +10859,17 @@ int TRIBE_Screen_Sed::M_5195E0()
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x519720 / 0x5197D0 — move the selected trigger up (down) one place and
-// refresh the trigger controls; 0 without the trigger list or on failure.
-class T519720Trigs {
-public:
-    int Count_5C05A0();
-    int Move_5C07B0(int from, int to);
-};
-static inline T514World* W519720() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 MATCH_FUNC(0x519720)
 int TRIBE_Screen_Sed::M_519720()
 {
@@ -8850,7 +10893,17 @@ int TRIBE_Screen_Sed::M_519720()
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 MATCH_FUNC(0x5197D0)
 int TRIBE_Screen_Sed::M_5197D0()
 {
@@ -8875,7 +10928,17 @@ int TRIBE_Screen_Sed::M_5197D0()
     }
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x519890 — fill the +0xE24 unit drop-down: rebuild the +0x89C record
 // table for the current player (line 0 = string 0x2775, id -1) and add
 // every record.
@@ -8906,61 +10969,17 @@ int TRIBE_Screen_Sed::M_519890()
         drop_down_panel_e24->AddText_4B2910(unit_recs_89c[i].name, unit_recs_89c[i].id_64);
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x5199A0 — record-filter mode (1..4, see 0x5154F0) of the current player's
-// live master object type `id`; 1 when it isn't found, 0 without a player.
-// WIP: only the last 14 bytes differ. The original's last test (type 0x46, id
-// 0x11D/0x2B0) has its own `mode = 3` copy (`mov ebx,3 ... mov eax,ebx`); a
-// `return mode;` in that arm keeps it apart (every else-if/nested/goto/do-while/
-// switch spelling with `break` merges the two 3s under SP5) but VC6 then
-// constant-propagates it to `mov eax,3`. Tried goto to a second `return mode`,
-// a void inline + outer return, `mode + 0`, dead stores.
-static inline int Mode5199A0(TSedPlayer* p, int id, int& mode)
-{
-    for (int i = 0; i < p->count_70; i++)
-    {
-        TSedMaster* m = p->units_74[i];
-        if (m && m->field_56 != 1 && m->id_10 == id)
-        {
-            m = p->units_74[i];
-            if (m->type_4 == 0x46 && m->field_1b1 == 0)
-            {
-                if (m->id_10 != 0x11d && m->id_10 != 0x11f && m->id_10 != 0x120 &&
-                    m->id_10 != 0x121 && m->id_10 != 0x122 && m->id_10 != 0x124 &&
-                    m->id_10 != 0x126 && m->id_10 != 0x127 && m->id_10 != 0x128 &&
-                    m->id_10 != 0x129 && m->id_10 != 0x12a && m->id_10 != 0x2b0)
-                    mode = 1;
-            }
-            else if (m->type_4 == 0x50)
-            {
-                if (m->id_10 == 0x14b || m->id_10 == 0x2a)
-                    mode = 1;
-                else if (m->id_10 == 0x2aa || m->id_10 == 0x2da || m->id_10 == 0x2ab ||
-                         m->id_10 == 0x2d9)
-                    mode = 4;
-                else if (m->id_10 == 0x1bd || m->id_10 == 0x28f || m->id_10 == 0x2b8 ||
-                         m->id_10 == 0x2b2 || m->id_10 == 0x2ac || m->id_10 == 0x2ad ||
-                         m->id_10 == 0x270 || m->id_10 == 0x272 || m->id_10 == 0x271)
-                    mode = 3;
-                else
-                    mode = 2;
-            }
-            else if (m->type_4 == 0x46 && m->field_1b1 == 1)
-                mode = 4;
-            else if (m->type_4 != 0x46)
-                mode = 3;
-            else if (m->id_10 == 0x11d || m->id_10 == 0x2b0)
-            {
-                mode = 3;
-                return mode;
-            }
-            else
-                mode = 1;
-            break;
-        }
-    }
-    return mode;
-}
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // W7-6: SymPad scan 0..63: no change.
 // W10: `mode += 2; return mode;` also folds to mov eax,3; an `!=`/&& last arm
 // or a ternary loses the return-in-arm layout (448 bytes). Park candidate.
@@ -8975,41 +10994,18 @@ int TRIBE_Screen_Sed::Mode_5199A0(int id)
         return 0;
     return Mode5199A0(p, id, mode);
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x519B40 — debug dump: write "<scenario>.txt" (default "trigger_text.txt")
-// listing every trigger and, for its chat / instruction effects, whether the
-// effect is valid, the player culture, the string table id / message and the
-// sound id / file. 0 without triggers or when the file can't be opened.
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern int __cdecl sub_5FCD00(void* f);                                 // fclose
-extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
-extern "C" char* __cdecl sub_5FED10(char* d, const char* s, unsigned n);       // strncat
-extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     // strrchr
-class T519B40Eff {
-public:
-    int Get_48F970();
-    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
-    char Used_5BEB10(int i, int* f);
-    char Text_5BEBB0(char** text, int* num);
-    char Sound_5BEBE0(char** name, int* id);
-};
-class T519B40Trig {
-public:
-    void Name_5BFBB0(char** out);
-    int Count_460650();
-    int Effs_5BF820();
-    void* Cond_5BF6B0(int i);
-    T519B40Eff* Eff_5BF970(int i);
-};
-class T519B40Trigs { public: int Count_5C05A0(); T519B40Trig* Get_5C06B0(int i); };
-typedef int (__cdecl *Sprintf0_519B40)(char* dst, const char* fmt);
-typedef int (__cdecl *Sprintf1_519B40)(char* dst, const char* fmt, int a);
-typedef int (__cdecl *SprintfS_519B40)(char* dst, const char* fmt, char* a);
-typedef int (__cdecl *SprintfIS_519B40)(char* dst, const char* fmt, int a, char* b);
-typedef int (__cdecl *SprintfSS_519B40)(char* dst, const char* fmt, char* a, char* b);
-typedef int (__cdecl *Fprintf_519B40)(void* f, const char* text);
-static inline T514World* W519B40() { return (T514World*)g_game_6645c4->world_41C; }
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define TRIGS519B40 ((T519B40Trigs*)W519B40()->trig_298)
+#pragma function(strcmp)
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x519B40)
@@ -9143,24 +11139,18 @@ int TRIBE_Screen_Sed::DumpTriggers_519B40()
 }
 #pragma function(strcmp)
 #endif
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
 #undef TRIGS519B40
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x51A120 — debug dump: in the editor (0x421850 == 1) with triggers, write
-// "trigger_info.txt" with a "trigger #n  trigger name" line per trigger
-// (the condition/effect walks are leftovers of stripped debug output).
-// WIP: the second fopen name (Open_5FCE01) keeps the two arms apart (batch 43
-// trick). Left: register roles. Original: zero in ebx for the whole body (so
-// `cmp cl,bl` / `mov byte,bl`), f in edi split + spilled to [frame+0], i in ebp
-// (pushed late). Ours: f in ebx, zero in ebp only up to the loop, then the loop
-// zero coalesces with j in edi; frame 0x104 vs 0x108. Tried: f=0 at top,
-// function-scope i, text declared first, braced arm, j/k split, permute.py.
-extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
-extern void* __cdecl Open_5FCE01(const char* name, const char* mode);  // = sub_5FCE01 (second name keeps the arms apart)
-extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprintf
-extern int __cdecl sub_5FCD00(void* f);                                 // fclose
-typedef int (__cdecl *Sprintf51A120)(char* dst, const char* fmt, int n, char* name);
-typedef int (__cdecl *Sprintf51A120b)(char* dst, const char* fmt);
-typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
+#pragma function(strcmp)
+#pragma function(strcpy)
 // logic-check 2026-12-16: imms 0x108 vs 0x104 = codegen: frame size (f spilled in the original); push-count flags = alignment noise, every call has the same args
 // WIP: blk 65 -> 57 via blk-near: removed fp1 local (direct field_eb4->scn_6c,
 // keeping this in esi) and dropped the initial name=0 before the loop;
@@ -9220,31 +11210,15 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
     sub_5FCD00(f);
     return 1;
 }
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x51A2E0 — export the open campaign scenario's strings: map the scenario
-// file name (Wallace_scn1..Mongols_scn6) to its string-id base, write
-// "StrTbl_<name>.txt" with the player names, the five scenario texts and every
-// trigger description / effect text as `id "text"` lines (quotes and newlines
-// escaped), assign each its string id, then refresh the player/text edit
-// boxes. 0 when the name is unknown or the file can't be opened.
-// WIP (full size, 114 normalised diff lines): (1) SP5 merges the two inline
-// `return 0` epilogues (empty name at +0x29, fopen failure at +0x8CF; the
-// unknown-name test jumps to the second) into one block at the end, shifting
-// everything by 9 bytes; goto/label variants, plain returns, a label inside
-// the fopen-fail `if` (batch 44) don't help; no call in the tails, so the
-// callee-alias trick doesn't apply. (2) From the trigger loop's Get_5C06B0 call (orig +0x12CE) to the end
-// the scratch-register round-robin is one step off (orig eax/eax/ecx, ours
-// ecx/edx/ecx), source order of the trigger part otherwise verified.
-extern "C" int __cdecl sub_5FF7F0(const char* a, const char* b, unsigned n);   // strncmp
-extern "C" char* __cdecl sub_5FED10(char* d, const char* s, unsigned n);       // strncat
-extern "C" char* __cdecl sub_5FEE50(const char* s, int c);                     // strrchr
-extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n);       // strncpy
-typedef int (__cdecl *Sprintf51A2E0)(char* dst, const char* fmt, char* a);
-typedef int (__cdecl *Fprintf51A2E0a)(void* f, const char* fmt);
-typedef int (__cdecl *Fprintf51A2E0b)(void* f, const char* fmt, char* a);
-typedef int (__cdecl *Fprintf51A2E0d)(void* f, const char* fmt, int a);
-typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s);
-
+#define SEDCTL(p) ((TSedCtl*)(p))
+#define SEDGAME ((TRIBE_Game*)g_game_6645c4)
+#define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 #define SED_ESCAPE()                                                     \
         out[0] = 0;                                                      \
         len = strlen(buf);                                               \
@@ -9268,12 +11242,13 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
                 o += 2;                                                  \
             }                                                            \
         }
-
+#pragma function(strcmp)
+#pragma function(strcpy)
 #pragma intrinsic(strcmp, strlen, strcat)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps 0x51A2E0 at its best C1 symbol numbering (wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5 };   // keeps 0x51A2E0 at its best C1 symbol numbering (wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 // wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
 // W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
 // laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
@@ -9554,3 +11529,11 @@ fail_1: fail_2: fail_3:
     return 0;
 }
 #pragma function(strcmp, strlen, strcat)
+#undef SEDCTL
+#undef SEDGAME
+#undef SEDPL
+#undef SED_ESCAPE
+#pragma intrinsic(strcat)
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)

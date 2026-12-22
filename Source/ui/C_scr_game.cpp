@@ -39,7 +39,6 @@ public:
     TRect rect_24;      // +0x24
 };
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -1475,7 +1474,6 @@ void TRIBE_Screen_Game::ShowGroup_4DA590(int v)
     btn_1074[28]->SetRedraw_20(v);
 }
 
-
 // 0x4DA600 - game-screen resize (slot +0x50): base resize 0x4A11F0, then (with
 // the view present) lay every panel out for 1280/1024/800 wide screens. The
 // hidden panels are shown for the layout pass and their active flags restored
@@ -2580,7 +2578,6 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 #endif
 }
 
-
 // 0x4DD780 - game-screen action handler (slot +0xC4): the overlay at +0x11A0
 // first, then the game-settings checkboxes (+0x10EC..+0x1104, written into
 // g_comm_handler_664520's +0x1610 settings), the confirm dialogs (restart, quit, close,
@@ -2822,7 +2819,6 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
     return 0;
 #endif
 }
-
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
 // arguments a, b). With g_6542C0 clear only the map, score, speed, chat and
@@ -3998,7 +3994,6 @@ void TRIBE_Screen_Game::M_4E0A40()
 #endif
 }
 
-
 // 0x4E1060 — minimap mode 1 info: hide the 15 unit-count rows, then one row per
 // non-empty unit group of the current player (summed per-type counts +0x974,
 // strings 0x5023..0x502A), filled from rows_11b0[14] down; hide the rest.
@@ -4073,7 +4068,6 @@ void TRIBE_Screen_Game::M_4E1060()
 #endif
 }
 #undef CNT_4E1060
-
 
 // 0x4E6680 — kind-3 arm: like 0x4E68A0 for list kind 0x76: buttons for each
 // record with an id in 0..0xE5 whose type is 2 or (player +0xA8 +0x148 > 0).
@@ -4874,7 +4868,6 @@ int TRIBE_Screen_Game::Get_4E8270(int index)
     return *(short*)((char*)p[index] + 0x4f8);
 }
 
-
 MATCH_FUNC(0x4E8290)
 void TRIBE_Screen_Game::Set_4E8290(unsigned char a, unsigned char b)
 {
@@ -4985,7 +4978,6 @@ int TRIBE_Screen_Game::M_4E8510()
 {
     return arr_1028[((T4E8510Player*)g_game_6645c4->CurrentPlayer_41F840())->field_a1];
 }
-
 
 MATCH_FUNC(0x4E8530)
 int TRIBE_Screen_Game::Get_4E8530()
@@ -6666,7 +6658,6 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 #endif
 }
 
-
 // 0x4E4CE0 - rebuild the command buttons for the current selection (+0x1214)
 // of the player: foreign objects (allied market / gate), the player's own
 // object by kind (0x4ADCB0), the stance / formation / guard rows for military
@@ -7295,7 +7286,6 @@ void TRIBE_Screen_Game::M_4E65D0()
         ((T4E6160Player*)g_game_6645c4->CurrentPlayer_41F840())->f1bf4);
 }
 
-
 MATCH_FUNC(0x4E8610)
 void TRIBE_Screen_Game::SetInt_4E8610(int v)
 {
@@ -7305,14 +7295,3 @@ void TRIBE_Screen_Game::SetInt_4E8610(int v)
 // 0x514410 - slot 52 (+0xD0) set-active, shared with scr_sed: the panel_ez
 // body 0x4B9BB0, then app 0x41F980(+0x78 ? 0 : 1).
 #include "ui/C_vt622F54.hpp"
-MATCH_FUNC(0x514410)
-void TRIBE_Screen_Game::SetActive_514410(int a)
-{
-#ifndef MATCHED_NATIVE
-    ((TScreenPanel*)this)->SetActive_4B9BB0(a);
-    if (have_focus_78)
-        g_game_6645c4->M_41F980(0);
-    else
-        g_game_6645c4->M_41F980(1);
-#endif
-}

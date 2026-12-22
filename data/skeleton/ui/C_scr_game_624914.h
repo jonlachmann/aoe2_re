@@ -62,7 +62,7 @@ public:
     virtual void slot_049();  // slot +0x0C4: sub_4DD780 [wip] — Source/ui/C_scr_game.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_514410 [matched] — Source/ui/C_scr_game.cpp
+    virtual void slot_052();  // slot +0x0D0: sub_514410 [matched] — Source/ui/scr_sed.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
