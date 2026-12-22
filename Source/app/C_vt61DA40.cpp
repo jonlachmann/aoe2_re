@@ -268,12 +268,6 @@ RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
 }
 #endif
 
-MATCH_FUNC(0x474810)
-float RGE_Animated_Object::Get_474810()
-{
-    return g_61dd2c;
-}
-
 MATCH_FUNC(0x52C430)
 S41A0D0Triple RGE_Animated_Object::Copy_52C430()
 {

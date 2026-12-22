@@ -318,19 +318,6 @@ char RGE_Action_Object::Dec_41A410(RGE_Static_Object* worker)
     return (char)result;
 }
 
-MATCH_FUNC(0x4747F0)
-float RGE_Action_Object::Get_4747F0(int unused)
-{
-    (void)unused;
-    return g_61c584;
-}
-
-MATCH_FUNC(0x474800)
-float RGE_Action_Object::Get_474800()
-{
-    return g_61c584;
-}
-
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read

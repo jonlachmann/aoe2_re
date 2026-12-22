@@ -259,19 +259,21 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 81,
+    "Source/app/C_vt61CE24.cpp": 76,
     "Source/app/C_vt61DA40.cpp": 2,
     "Source/app/rge_action_object.cpp": 92,
     "Source/sim/C_vt627094.cpp": 27,
     "Source/sim/C_vt627428.cpp": 2,
-    "Source/ui/C_pnl_edit.cpp": 1
+    "Source/ui/C_pnl_edit.cpp": 1,
+    "Source/ui/rge_master_animated_object.cpp": 5
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
-    "Source/ui/C_pnl_edit.cpp"
+    "Source/ui/C_pnl_edit.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -780,15 +782,16 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 23,
-    "Source/app/C_vt61DA40.cpp": 24,
+    "Source/app/C_vt61CE24.cpp": 12,
+    "Source/app/C_vt61DA40.cpp": 23,
     "Source/app/free_app.cpp": 2,
     "Source/app/rge_action_object.cpp": 88,
     "Source/sim/C_vt627094.cpp": 37,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
-    "Source/ui/C_pnl_edit.cpp": 1
+    "Source/ui/C_pnl_edit.cpp": 1,
+    "Source/ui/rge_master_animated_object.cpp": 12
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -799,7 +802,8 @@
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_edit.cpp"
+    "Source/ui/C_pnl_edit.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1517,8 +1521,8 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 23,
-    "Source/app/C_vt61DA40.cpp": 22,
+    "Source/app/C_vt61CE24.cpp": 12,
+    "Source/app/C_vt61DA40.cpp": 21,
     "Source/app/free_app.cpp": 1,
     "Source/app/rge_action_object.cpp": 88,
     "Source/gfx/C_vt6205D0.cpp": 7,
@@ -1526,7 +1530,8 @@
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
-    "Source/ui/C_pnl_edit.cpp": 1
+    "Source/ui/C_pnl_edit.cpp": 1,
+    "Source/ui/rge_master_animated_object.cpp": 12
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -1538,7 +1543,8 @@
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_edit.cpp"
+    "Source/ui/C_pnl_edit.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1649,19 +1655,15 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt620C7C.cpp",
+   "primary_file": "Source/ui/rge_master_animated_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 5,
-    "Source/app/C_vt61DA40.cpp": 2,
     "Source/app/rge_action_object.cpp": 5,
-    "Source/ui/C_cluster_473C10.cpp": 5,
-    "Source/ui/C_vt620C7C.cpp": 9
+    "Source/ui/C_vt620C7C.cpp": 4,
+    "Source/ui/rge_master_animated_object.cpp": 17
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_cluster_473C10.cpp"
+    "Source/ui/C_vt620C7C.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1697,21 +1699,17 @@
    "methods": 27,
    "owned_methods": 27,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/rge_master_doppelganger_object.cpp",
+   "primary_file": "Source/ui/rge_master_animated_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 5,
-    "Source/app/C_vt61DA40.cpp": 2,
     "Source/app/rge_action_object.cpp": 5,
-    "Source/ui/C_cluster_473C10.cpp": 3,
-    "Source/ui/C_vt620C7C.cpp": 5,
+    "Source/ui/C_vt620C7C.cpp": 4,
+    "Source/ui/rge_master_animated_object.cpp": 11,
     "Source/ui/rge_master_doppelganger_object.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_cluster_473C10.cpp",
-    "Source/ui/C_vt620C7C.cpp"
+    "Source/ui/C_vt620C7C.cpp",
+    "Source/ui/rge_master_doppelganger_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1773,17 +1771,15 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_cluster_473C10.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 5,
-    "Source/app/C_vt61DA40.cpp": 2,
     "Source/app/rge_action_object.cpp": 5,
     "Source/ui/C_cluster_473C10.cpp": 9,
-    "Source/ui/C_vt620C7C.cpp": 5
+    "Source/ui/C_vt620C7C.cpp": 5,
+    "Source/ui/rge_master_animated_object.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_vt620C7C.cpp"
+    "Source/ui/C_vt620C7C.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1877,14 +1873,15 @@
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 1,
-    "Source/app/C_vt61CE24.cpp": 83,
+    "Source/app/C_vt61CE24.cpp": 78,
     "Source/app/C_vt61DA40.cpp": 8,
     "Source/app/rge_action_object.cpp": 60,
     "Source/sim/C_vt627094.cpp": 31,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 1,
-    "Source/ui/C_vt621A28.cpp": 5
+    "Source/ui/C_vt621A28.cpp": 5,
+    "Source/ui/rge_master_animated_object.cpp": 5
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -1894,7 +1891,8 @@
     "Source/sim/C_vt627428.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
-    "Source/ui/C_vt621A28.cpp"
+    "Source/ui/C_vt621A28.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3629,14 +3627,15 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 23,
-    "Source/app/C_vt61DA40.cpp": 18,
+    "Source/app/C_vt61CE24.cpp": 11,
+    "Source/app/C_vt61DA40.cpp": 17,
     "Source/app/rge_action_object.cpp": 87,
     "Source/sim/C_vt627094.cpp": 45,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
-    "Source/ui/C_pnl_edit.cpp": 1
+    "Source/ui/C_pnl_edit.cpp": 1,
+    "Source/ui/rge_master_animated_object.cpp": 13
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -3646,7 +3645,8 @@
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_edit.cpp"
+    "Source/ui/C_pnl_edit.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3744,14 +3744,15 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 24,
-    "Source/app/C_vt61DA40.cpp": 19,
+    "Source/app/C_vt61CE24.cpp": 12,
+    "Source/app/C_vt61DA40.cpp": 18,
     "Source/app/rge_action_object.cpp": 87,
     "Source/sim/C_vt627094.cpp": 43,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
-    "Source/ui/C_pnl_edit.cpp": 1
+    "Source/ui/C_pnl_edit.cpp": 1,
+    "Source/ui/rge_master_animated_object.cpp": 13
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
@@ -3761,7 +3762,8 @@
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_edit.cpp"
+    "Source/ui/C_pnl_edit.cpp",
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5157,20 +5159,18 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_473C10.cpp",
+   "primary_file": "Source/ui/rge_master_animated_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 5,
-    "Source/app/C_vt61DA40.cpp": 2,
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tu_598F10.cpp": 4,
     "Source/ui/C_cluster_473C10.cpp": 6,
-    "Source/ui/C_vt620C7C.cpp": 4
+    "Source/ui/C_vt620C7C.cpp": 4,
+    "Source/ui/rge_master_animated_object.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_598F10.cpp",
+    "Source/ui/C_cluster_473C10.cpp",
     "Source/ui/C_vt620C7C.cpp"
    ],
    "staged_files": [],
@@ -7957,7 +7957,8 @@
     "Source/sim/S7CE0.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 2,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 8,
+    "Source/ui/C_cluster_473C10.cpp": 6,
+    "Source/ui/rge_master_animated_object.cpp": 2,
     "Source/ui/rge_master_combat_object.cpp": 2,
     "Source/ui/rge_master_doppelganger_object.cpp": 2,
     "Source/ui/rge_master_missile_object.cpp": 2
@@ -7967,6 +7968,7 @@
     "Source/sim/S7CE0.cpp",
     "Source/sim/tribe_master_building_object.cpp",
     "Source/sim/tu_598F10.cpp",
+    "Source/ui/rge_master_animated_object.cpp",
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp"
@@ -7988,7 +7990,8 @@
     "Source/sim/C_vt62B198.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 1,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 4,
+    "Source/ui/C_cluster_473C10.cpp": 3,
+    "Source/ui/rge_master_animated_object.cpp": 1,
     "Source/ui/rge_master_combat_object.cpp": 1,
     "Source/ui/rge_master_doppelganger_object.cpp": 1,
     "Source/ui/rge_master_missile_object.cpp": 1
@@ -7997,6 +8000,7 @@
     "Source/sim/C_vt62B198.cpp",
     "Source/sim/tribe_master_building_object.cpp",
     "Source/sim/tu_598F10.cpp",
+    "Source/ui/rge_master_animated_object.cpp",
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp"
@@ -8018,7 +8022,8 @@
     "Source/sim/C_vt62B198.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 1,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 4,
+    "Source/ui/C_cluster_473C10.cpp": 3,
+    "Source/ui/rge_master_animated_object.cpp": 1,
     "Source/ui/rge_master_combat_object.cpp": 1,
     "Source/ui/rge_master_doppelganger_object.cpp": 1,
     "Source/ui/rge_master_missile_object.cpp": 1
@@ -8027,6 +8032,7 @@
     "Source/sim/C_vt62B198.cpp",
     "Source/sim/tribe_master_building_object.cpp",
     "Source/sim/tu_598F10.cpp",
+    "Source/ui/rge_master_animated_object.cpp",
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp"

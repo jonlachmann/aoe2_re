@@ -229,23 +229,9 @@ void Sc4745D0::M_4745D0(int a1)
     sub_4BEBD0(a1, (char*)this + 0x104, 4);
 }
 #include "ui/C_vt620D6C.hpp"
-MATCH_FUNC(0x474820)
-RGE_Master_Animated_Object* RGE_Master_Animated_Object::D_474820(int flags)
-{
-    (this)->Dtor_474AB0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
 extern void sub_4791D0();
-MATCH_FUNC(0x474AB0)
-void RGE_Master_Animated_Object::Dtor_474AB0()
-{
-    *(void**)this = (void*)0x620D6C;
-    sub_4791D0();
-}
 
 // 0x474AC0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0xA8-byte object through its ctor 0x419FA0.
@@ -256,37 +242,12 @@ public:
     char pad_04[0xa8 - 4];
 };
 
-MATCH_FUNC(0x474AC0)
-void* RGE_Master_Animated_Object::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
-{
-    if (recyclable_b0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type);
-        if (r) {
-            r->V_4(this, arg, a2, a3, a4);
-            return r;
-        }
-    }
-    return new SNew474AC0(this, arg, a2, a3, a4, 1);
-}
-
 // 0x474CB0 — helper call then three-argument call on the subobject at +0xc4.
 #include "ui/C_vt621200.hpp"
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
-MATCH_FUNC(0x474CB0)
-void Sb474CB0::M_474CB0(int a1)
-{
-    ((RGE_Master_Static_Object*)this)->Save_479A30(a1);
-    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
-}
 
 // 0x474CE0 — helper call then three-argument call on the subobject at +0xc4.
 #include "ui/C_vt621200.hpp"
-MATCH_FUNC(0x474CE0)
-void Sb474CE0::M_474CE0(int a1)
-{
-    ((RGE_Master_Static_Object*)this)->SaveAll_479B10(a1);
-    sub_4BEBD0(a1, (char*)this + 0xc4, 4);
-}
 
 // 0x4759D0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0x170-byte object through its ctor 0x434740.

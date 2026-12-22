@@ -5226,7 +5226,9 @@
    "0x474C80",
    "0x474CB0",
    "0x474CE0"
-  ]
+  ],
+  "path": "Source/ui/rge_master_animated_object.cpp",
+  "path_name": "inferred: core vt:0x620D6C RGE_Master_Animated_Object"
  },
  "TU096": {
   "kind": "game",
