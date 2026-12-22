@@ -6,6 +6,6 @@
 
 class C_cluster_49B030 {
 public:
-    void method_000();  // sub_49B030 [matched] — Source/ui/C_cluster_49B030.cpp
-    void method_001();  // sub_49B4D0 [matched] — Source/ui/C_cluster_49B030.cpp
+    void method_000();  // sub_49B030 [matched] — Source/ui/rge_object_manager.cpp
+    void method_001();  // sub_49B4D0 [matched] — Source/ui/rge_object_manager.cpp
 };

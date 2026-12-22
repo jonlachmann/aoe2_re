@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 289 have split owner files.
+- 531 classes in the map; 287 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -236,8 +236,6 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4C25F0` | ui | — | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_cluster_4CD260` | ui | — | Source/ui/rge_scenario_header.cpp | Source/sim/tribe_scenario_header.cpp | 2/2 |
 | `C_cluster_4CED80` | ui | — | Source/ui/rge_scenario.cpp | Source/sim/tribe_scenario.cpp | 7/7 |
-| `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
-| `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
 | `C_global_66DB74` | ui | — | Source/sim/tribe_player.cpp | Source/app/rge_moving_object.cpp, Source/sim/tribe_building_object.cpp, Source/ui/tu_48BAC0.cpp | 5/5 |
 | `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp | 63/63 |
 | `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |

@@ -8667,9 +8667,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_49B030.cpp",
+   "primary_file": "Source/ui/rge_object_manager.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_49B030.cpp": 2
+    "Source/ui/rge_object_manager.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8684,9 +8684,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_49B030.cpp",
+   "primary_file": "Source/ui/rge_object_manager.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_49B030.cpp": 2
+    "Source/ui/rge_object_manager.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8701,9 +8701,9 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_49B030.cpp",
+   "primary_file": "Source/ui/rge_object_manager.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_49B030.cpp": 5
+    "Source/ui/rge_object_manager.cpp": 5
    },
    "other_files": [],
    "staged_files": [],
@@ -9745,14 +9745,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_scr_game.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4DF1A0.cpp": 1,
-    "Source/ui/C_scr_game.cpp": 2
+    "Source/ui/C_scr_game.cpp": 3
    },
-   "other_files": [
-    "Source/ui/C_cluster_4DF1A0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_4DF990",
@@ -9763,16 +9760,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4DF990.cpp",
+   "primary_file": "Source/ui/C_scr_game.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4DF990.cpp": 1,
-    "Source/ui/C_scr_game.cpp": 1
+    "Source/ui/C_scr_game.cpp": 2
    },
-   "other_files": [
-    "Source/ui/C_scr_game.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_4DF9A0",

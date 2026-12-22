@@ -1,3 +1,8 @@
+// rge_object_manager.cpp: TU117 of the original link order (0x49AFB0-0x49F250), low confidence; name: inferred: core nv:0x49B030 RGE_Object_Manager.
+// Classes: nv:0x49D7E0 nv:0x49B030 nv:0x49C1D0
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_49B030.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_cluster_49B030.cpp
 // RGE_Object_Manager / C_cluster_49C1D0 — the obstruction manager ("ob manager",
 // log c:\aoeobmanager.txt gated on the LOGOBMANAGER command-line switch): a
 // per-tile occupancy word grid (+0x18/+0x1C) plus a hierarchical cell quadtree
@@ -206,6 +211,213 @@ public:
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no
 // duplicate body/marker is defined here. It is called from M_494570 below.
 
+void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, float* ox, float* oy);   // defined below
+void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
+                              float x3, float y3, float x4, float y4, float* ox, float* oy);
+
+// 2-D point passed by value to the segment helpers below.
+struct S49D460Pt {
+    float x, y;
+    S49D460Pt() {}
+    S49D460Pt(float ax, float ay) { x = ax; y = ay; }
+};
+
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);   // defined below
+// Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
+// projection. The same body exists as an inline copy (CcwInline) that VC6
+// expanded at the first two sites of Hit_49D7E0.
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);
+inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+{
+    float dx1 = p1.x - p0.x;
+    float dy1 = p1.y - p0.y;
+    float dx2 = p2.x - p0.x;
+    float dy2 = p2.y - p0.y;
+    if (dx1 * dy2 > dy1 * dx2)
+        return 1;
+    if (dx1 * dy2 < dy1 * dx2)
+        return -1;
+    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f)
+        return -1;
+    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2)
+        return 1;
+    return 0;
+}
+
+// Segment a1-a2 crosses segment b1-b2 (Sedgewick intersect).
+inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt b1)
+{
+    return CcwInline_49D690(a1, a2, b1) * CcwInline_49D690(a1, a2, b2) <= 0.0f &&
+           Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
+}
+
+// 0x49EAE0 — debug-draw a node's shape: kind 2/3 = box (4 projected corners,
+// one kind-1 quad), kind 5 = circle (an 8-point kind-6 octagon below 0.125
+// radius, else two 7-point kind-7 half outlines). 0 for other kinds or when
+// the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
+// one shared d (0.7071r, then 0.5r) gives the original's frame slots.
+struct TObDrawNode {
+    char pad_00[0x2D];
+    unsigned char n_2D;                   // +0x2D last point index
+    char pad_2E[2];
+    short px_30[8];                       // +0x30
+    short py_40[8];                       // +0x40
+};
+class TObDrawList {
+public:
+    TObDrawNode* Add_5DC8F0(int kind, int key, int a3, int a4, int a5, int a6, int a7, int a8,
+                            int a9, int a10, int layer, int color, int id);
+};
+extern TObDrawList* g_7407b0;
+
+// 0x49F150 — append a screen line (16-byte record) and its colour to debug
+// line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
+struct TObLine { int x0, y0, x1, y1; };
+
+// 0x49F1C0 — project a world-space segment through the map (0x47D410) and
+// queue it on the global obstruction manager's line list.
+#include "ui/C_vt6213C0.hpp"
+extern RGE_Object_Manager* g_object_manager_66db74;
+
+#undef OB_V4
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
+
+// ---- from Source/ui/free_ui.cpp
+// free_ui — ui-region free functions migrated from Source/simple.
+// Sections keep per-file order; preambles are carried only when the file's
+// first marker lives in another module.
+#include "Function.hpp"
+#include "crt/crt_callees.hpp"
+#include "globals.hpp"
+#include "matched_mem.h"
+#include "ui/C_vt622060.hpp"   // panel base TPanel + panel_ez TEasy_Panel
+#include "ui/C_pnl_lst.hpp"
+#include "ui/S4ACB60.hpp"      // authoritative player owner-link view (4ACB60)
+#include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
+#include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class
+
+// 0x4927D0 — fill the 24-float 0x653290 view/screen scale table from the
+// three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
+// the matched 0x4927C0 forwarder. Each entry reads the source directly (no
+// locals) so VC6 interleaves the integer copies with the fchs/fst chain.
+extern float g_621ddc[3];   // view scale x, y, z
+extern float g_653290[24];  // derived scale table
+
+// 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
+// [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
+#include "ui/C_cluster_49B030.hpp"
+
+// Batch 20: verified leaf helpers written manually as class methods.
+// Direct translations of Source/autopilot/auto_*.c with `self[N]` replaced by
+// declared fields at the same byte offsets; arithmetic order preserved.
+
+// 0x4A9630 — line-length helper: sort the two coordinate pairs, derive the
+// smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
+// The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
+// with xchg); the native build keeps the C equivalent.
+extern int g_66f64c[];
+
+// 0x4A9F20 — round a byte field up to a multiple of four.
+#include "ui/S4A9F20.hpp"
+
+#include "ui/S488310.hpp"
+
+#include "ui/C_cluster_49F630.hpp"
+
+#include "ui/S4ACC84.hpp"
+#include "ui/C_pnl_btn.hpp"
+
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
+#endif
+
+// Tail-jump forwarders (address order), unclassed ui-region starts.
+
+// Growable int list (0x49AD80 ctor, 0x49ADC0 dtor), ui/T49AD80List.hpp.
+#include "ui/T49AD80List.hpp"
+
+// 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
+#include "ui/C_cluster_49A240.hpp"   // TCollectMaster
+
+// 0x48F980 (tail-call forwarder to 0x48F990) is RGE_Action_Object::Follow_48F980
+// in app/C_vt61CE24.cpp.
+
+// 0x497D90 — call the helper on the nonzero field at +0.
+// 0x4B27DF is not a function: the catalog entry is the `if (f8) f8->V53(0,0)`
+// tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
+
+#include "ui/S498DC0.hpp"
+#include "crt/win32_imports.hpp"
+
+// 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+// 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
+// to the stdcall destructor through the import slot at 0x61C168 and clear the
+// global so a second call is a no-op.
+extern int g_66db6c;
+
+// 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
+// buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
+// the destination, terminate, and DBCS-scan: truncate a dangling lead byte and
+// return the scanned length. Matched once the Win32 calls were dllimport (VC6
+// caches SetLastError in edi, then reuses edi for IsDBCSLeadByte).
+
+#include "sim/C_cluster_520CE0.hpp"
+
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_pnl_pic.hpp"
+
+// 0x4D6D40 / 0x4D6E50 — the incremental form of the timed palette fade
+// 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
+// palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
+#include "game/PalEntry422FF0.hpp"
+#ifndef MATCHED_NATIVE
+class S4D6D40Area {
+public:
+    void CopyPalette_461C70(PaletteEntry* dest);
+    void SetPalette_461CA0(PaletteEntry* pal);
+};
+extern PaletteEntry g_740260[256];  // start palette
+extern PaletteEntry g_73fe60[256];  // blended palette
+extern char g_740660;                 // fade in
+extern int g_740664;                  // target colour
+extern float g_73fe58;                // duration (s)
+extern int g_73fe4c;                  // kept entry 1
+extern int g_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_740668;         // draw area
+extern int g_73fe5c;                  // start time
+extern float g_73fe54;                // duration squared
+extern int g_73fe50;                  // percent
+
+#endif
+
+
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 MATCH_FUNC(0x49AFB0)
 RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
 {
@@ -221,7 +433,32 @@ RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
     log_1C0 = fopen_5FCE01(g_str_c_aoeobmanager_txt_653380, g_str_w_64D5A8);
     return this;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B030 — destructor: free everything, close the log.
 MATCH_FUNC(0x49B030)
 void RGE_Object_Manager::Dtor_49B030()
@@ -230,7 +467,32 @@ void RGE_Object_Manager::Dtor_49B030()
     if (g_66E840 && log_1C0)
         fclose_5FCD00(log_1C0);
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B060 — zero all state, (re)allocate the eight scratch buffer pairs and
 // clear the global pick rect.
 MATCH_FUNC(0x49B060)
@@ -284,7 +546,32 @@ void RGE_Object_Manager::Reset_49B060()
     g_66E814 = 0;
     g_66E810 = 0;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B1D0 — size the tile grid from the world map, build the node pool, the
 // quadtree levels (cell size 0x1000 halved to fit 2*max(w,h), down to 8) and
 // the xor-to-level table, the helper and four spare nodes.
@@ -357,7 +644,32 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         spare_200[i] = pool_1C4->Alloc_49F410();
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B4D0 — release spare nodes, grids, pool, helper and cells; reset; free
 // the scratch buffers.
 // The cell loop goes through `cp`, a named field pointer (symbol id 5): it puts
@@ -402,7 +714,32 @@ char RGE_Object_Manager::Free_49B4D0()
     }
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B5E0 — refresh the low byte of every tile word from the map terrain's
 // obstruction class (0x653360 table).
 MATCH_FUNC(0x49B5E0)
@@ -417,7 +754,32 @@ char RGE_Object_Manager::Terrain_49B5E0()
     }
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49B660 — add/refresh a unit's obstruction: class 1/2 stamp its footprint
 // tiles; class >= 2 (re)files its node in the quadtree cell of its footprint
 // and records the shape (2 solid square, 3 square, 5 circle).
@@ -554,7 +916,32 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         return 0;
     }
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49BBB0 — remove a unit's obstruction: class 1/2 clear its footprint tiles,
 // class >= 2 unlink its quadtree node (logging when enabled).
 MATCH_FUNC(0x49BBB0)
@@ -585,7 +972,32 @@ char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
     u->node_50 = 0;
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49BCA0 — stdcall: or the high flag bits into the +0x06 byte of the
 // object's +0x50 obstruction node (low nibble kept); returns the node.
 MATCH_FUNC(0x49BCA0)
@@ -597,7 +1009,32 @@ int __stdcall sub_49BCA0(int a1, char a2)
             (unsigned char)(a2 | (*(unsigned char*)(result + 6) & 0xF));
     return result;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49BCC0 — drop every marked tile node: toggle its tile's 0x80 bit back,
 // unlink it from its cell and free it.
 MATCH_FUNC(0x49BCC0)
@@ -620,7 +1057,32 @@ void RGE_Object_Manager::ClearMarks_49BCC0()
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_x_652D84);
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49BD80 — mark one tile: toggle its 0x80 bit and add a 1x1 box node to
 // the quadtree and the marked list.
 MATCH_FUNC(0x49BD80)
@@ -672,7 +1134,32 @@ void RGE_Object_Manager::Mark_49BD80(int x, int y)
     n->idx_14 = idx;
     marked_1F8 = n;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49BF00 — mark every tile of the (margin-grown) rect whose word has none
 // of the mask bits (mask & 0x7F | 0x80).
 MATCH_FUNC(0x49BF00)
@@ -707,7 +1194,32 @@ char RGE_Object_Manager::MarkRect_49BF00(float x0, float y0, float x1, float y1,
                 Mark_49BD80(x, y);
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C070 — OR together the obstruction classes of every terrain whose
 // weight is positive.
 MATCH_FUNC(0x49C070)
@@ -719,7 +1231,32 @@ int RGE_Object_Manager::Mask_49C070(float* w)
             mask |= g_653360[i];
     return mask;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C0B0 — stamp (kind & 0x3F | owner << 8 | 0x40) << 8 (+0x8000 for kind
 // 5) over the tile rect, keeping each low byte; notify the callback.
 MATCH_FUNC(0x49C0B0)
@@ -735,7 +1272,32 @@ char RGE_Object_Manager::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, i
         cb_1F0(cbCtx_1F4, x0, y0, x1, y1);
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C140 — clear the high bytes of every tile word in the rect; notify.
 MATCH_FUNC(0x49C140)
 char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
@@ -747,7 +1309,32 @@ char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u
         cb_1F0(cbCtx_1F4, x0, y0, x1, y1);
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C1B0 — store the obstruction callback pointer and its context.
 MATCH_FUNC(0x49C1B0)
 void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, int ctx)
@@ -755,7 +1342,32 @@ void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, int ctx)
     cb_1F0 = cb;
     cbCtx_1F4 = ctx;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C1D0 — unlink every node of the unit's +0x54 chain.
 MATCH_FUNC(0x49C1D0)
 char RGE_Object_Manager::UnlinkAll_49C1D0(TObUnit* u)
@@ -773,7 +1385,32 @@ char RGE_Object_Manager::UnlinkAll_49C1D0(TObUnit* u)
     u->node_54 = 0;
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C210 — unlink a node from its cell (swap-with-last), drop the 0xED
 // count, and return it to the pool.
 MATCH_FUNC(0x49C210)
@@ -793,7 +1430,32 @@ void RGE_Object_Manager::Unlink_49C210(TObNode* p)
         field_24--;
     pool_1C4->Insert_49F480((TObPoolNode*)p);
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C270 — set the id skip list (enabled only with a list and count > 0).
 MATCH_FUNC(0x49C270)
 void RGE_Object_Manager::SetSkip_49C270(unsigned char on, int* skip, int count)
@@ -811,7 +1473,32 @@ void RGE_Object_Manager::SetSkip_49C270(unsigned char on, int* skip, int count)
         skipCount_1D4 = 0;
     }
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C2C0 — store the hit-list pointer, its count slot and its capacity.
 MATCH_FUNC(0x49C2C0)
 void RGE_Object_Manager::SetHits_49C2C0(TObHit* hits, int* count, int max)
@@ -820,7 +1507,32 @@ void RGE_Object_Manager::SetHits_49C2C0(TObHit* hits, int* count, int max)
     hitCount_1E0 = count;
     hitMax_1E4 = max;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C2F0 — store the margin flag byte and the margin value.
 MATCH_FUNC(0x49C2F0)
 void RGE_Object_Manager::SetMargin_49C2F0(unsigned char a, float b)
@@ -828,7 +1540,32 @@ void RGE_Object_Manager::SetMargin_49C2F0(unsigned char a, float b)
     useMargin_1EA = a;
     margin_1EC = b;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C310 — any-hit query (sibling of Scan_49CF60):
 // set the global pick rect, report blocked (1) when the margin-grown rect
 // leaves the map, else walk the containing cell up the levels and then
@@ -935,7 +1672,32 @@ char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, 
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C760 — any-hit sibling of Collect_49D460: returns 1 at the first
 // selectable item of grid row `row` that overlaps the global pick rect.
 MATCH_FUNC(0x49C760)
@@ -996,7 +1758,32 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49C960 — point-query sibling of Any_49C760: 1 at the first selectable
 // item of grid row `row` whose (margin-grown) box contains the global pick
 // point; no shape test.
@@ -1050,10 +1837,32 @@ char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
-                              float x3, float y3, float x4, float y4, float* ox, float* oy);
-
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49CB40 — map-edge hits for a pick rect that leaves the map: for each
 // crossed edge (x0 < 0, y0 < 0, x1 > width, y1 > height) intersect the segment
 // with that edge line (0x49CEE0), fill the edge's spare item (+0x200..+0x20C:
@@ -1167,7 +1976,32 @@ void RGE_Object_Manager::Edge_49CB40(float x0, float y0, float x1, float y1, int
         (*n)++;
     }
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49CEE0 — intersection of the line (x1,y1)-(x2,y2) with the line
 // (x3,y3)-(x4,y4), written to *ox/*oy (no parallel check).
 // t is a double: it stays on the x87 stack through both non-destructive uses
@@ -1184,7 +2018,32 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
     *ox = (float)(dx12 * t + x1);
     *oy = (float)(dy12 * t + y1);
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49CF60 — grid pick: sets the global pick rect (0x66E820..0x66E83C) from
 // (x0,y0)-(x1,y1) (flags 0x20 = point query), walks the containing cell up
 // the levels, then every overlapping cell of the finer levels, collecting
@@ -1295,7 +2154,32 @@ char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, uns
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // Collects the selectable items of grid row `row` whose rect overlaps the
 // global pick rect at 0x66E810..0x66E82C into out[*n] (up to max).
 MATCH_FUNC(0x49D460)
@@ -1362,35 +2246,32 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-// 2-D point passed by value to the segment helpers below.
-struct S49D460Pt {
-    float x, y;
-    S49D460Pt() {}
-    S49D460Pt(float ax, float ay) { x = ax; y = ay; }
-};
-
-// Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
-// projection. The same body exists as an inline copy (CcwInline) that VC6
-// expanded at the first two sites of Hit_49D7E0.
-int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);
-inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
-{
-    float dx1 = p1.x - p0.x;
-    float dy1 = p1.y - p0.y;
-    float dx2 = p2.x - p0.x;
-    float dy2 = p2.y - p0.y;
-    if (dx1 * dy2 > dy1 * dx2)
-        return 1;
-    if (dx1 * dy2 < dy1 * dx2)
-        return -1;
-    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f)
-        return -1;
-    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2)
-        return 1;
-    return 0;
-}
-
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 MATCH_FUNC(0x49D690)
 int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
 {
@@ -1408,7 +2289,32 @@ int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
         return 1;
     return 0;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49D770 — append (node, id, point) to the hit list while there is room.
 MATCH_FUNC(0x49D770)
 char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
@@ -1422,14 +2328,32 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
     *hitCount_1E0 = n + 1;
     return 1;
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-// Segment a1-a2 crosses segment b1-b2 (Sedgewick intersect).
-inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt b1)
-{
-    return CcwInline_49D690(a1, a2, b1) * CcwInline_49D690(a1, a2, b2) <= 0.0f &&
-           Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
-}
-
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // Does segment (x1,y1)-(x2,y2) cross the pick line 0x66E830..0x66E83C? When
 // flag_1E8 is set, also records the crossing point of the item's line
 // (v_20[0..3]) with the pick line via AddHit_49D770.
@@ -1481,6 +2405,32 @@ char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObN
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
+
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49DB10 — does the pick line cross item `it`'s segment box (v_20 end
 // points, grown by margin_1EC when useMargin_1EA): the four box edges
 // through Hit_49D7E0 (all tested), else either pick end point inside the
@@ -1542,7 +2492,32 @@ char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
 // Same min/max and `(v[3]) + margin` spellings as 0x49DB10.
 MATCH_FUNC(0x49DEC0)
@@ -1592,7 +2567,32 @@ char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49E290 — does the pick line cross item `it`'s box (+0x30..+0x3C, grown
 // by margin_1EC when useMargin_1EA): its four edges through Hit_49D7E0
 // (all four tested), else either pick end point inside the box. The
@@ -1650,7 +2650,32 @@ char RGE_Object_Manager::HitBox_49E290(TObNode* it)
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
 MATCH_FUNC(0x49E5A0)
 char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
@@ -1697,7 +2722,32 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // 0x49E8D0 — point-query sibling of RGE_Object_Manager::Collect_49D460: every
 // selectable node of the cell whose (margin-grown) box holds the global pick
 // rect goes into out[*n] (up to max), no shape test.
@@ -1756,25 +2806,32 @@ char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode**
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-// 0x49EAE0 — debug-draw a node's shape: kind 2/3 = box (4 projected corners,
-// one kind-1 quad), kind 5 = circle (an 8-point kind-6 octagon below 0.125
-// radius, else two 7-point kind-7 half outlines). 0 for other kinds or when
-// the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
-// one shared d (0.7071r, then 0.5r) gives the original's frame slots.
-struct TObDrawNode {
-    char pad_00[0x2D];
-    unsigned char n_2D;                   // +0x2D last point index
-    char pad_2E[2];
-    short px_30[8];                       // +0x30
-    short py_40[8];                       // +0x40
-};
-class TObDrawList {
-public:
-    TObDrawNode* Add_5DC8F0(int kind, int key, int a3, int a4, int a5, int a6, int a7, int a8,
-                            int a9, int a10, int layer, int color, int id);
-};
-extern TObDrawList* g_7407b0;
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 MATCH_FUNC(0x49EAE0)
 char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 {
@@ -1892,10 +2949,32 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
     return 0;
 #endif
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-// 0x49F150 — append a screen line (16-byte record) and its colour to debug
-// line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
-struct TObLine { int x0, y0, x1, y1; };
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 MATCH_FUNC(0x49F150)
 void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list)
 {
@@ -1909,11 +2988,32 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
         count_68[list]++;
     }
 }
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
 
-// 0x49F1C0 — project a world-space segment through the map (0x47D410) and
-// queue it on the global obstruction manager's line list.
-#include "ui/C_vt6213C0.hpp"
-extern RGE_Object_Manager* g_object_manager_66db74;
+#ifndef MATCHED_NATIVE
+#define TOBHELPER_FIELDS \
+    void* owner_00; \
+    int f_04; \
+    int f_08; \
+    int f_0c; \
+    int f_10; \
+    int f_14, f_18; \
+    int f_1c, f_20, f_24; \
+    char pad_28[0x44 - 0x28]; \
+    int f_44, f_48, f_4c; \
+    char pad_50[0x64 - 0x50]; \
+    TObRec64 closed_64[2]; \
+    TObVecP7C pool_7c; \
+    unsigned char f_88; \
+    char pad_89[3]; \
+    int f_8c, f_90, f_94, f_98, f_9c, f_a0, f_a4, f_a8, f_ac; \
+    int f_b0, f_b4, f_b8, f_bc; \
+    TPtListArrC0* c0; \
+    TPtListArrC0* c4; \
+    int f_c8, f_cc, f_d0, f_d4;
+#endif
+#pragma intrinsic(memset)
 // WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
 // tried param-home outputs, an inline map getter, a map local, permute.py.
 // W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.
@@ -1927,4 +3027,12 @@ void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color
     g_object_manager_66db74->world_4->map_34->Project_47D410(x0, y0, &sx0, &sy0, 0);
     g_object_manager_66db74->world_4->map_34->Project_47D410(x1, y1, &sx1, &sy1, 0);
     g_object_manager_66db74->AddLine_49F150(sx0, sy0, sx1, sy1, color, list);
+}
+#undef TOBHELPER_FIELDS
+#pragma function(memset)
+
+MATCH_FUNC(0x49F240)
+void RGE_Object_Manager::Zero_49F240(int index)
+{
+    count_68[index] = 0;
 }

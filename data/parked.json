@@ -586,7 +586,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x49F1C0": {
-  "file": "Source/ui/C_cluster_49B030.cpp",
+  "file": "Source/ui/rge_object_manager.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "one load scheduled 2 cycles late; several sessions",

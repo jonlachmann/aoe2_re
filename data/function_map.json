@@ -40679,7 +40679,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B030",
@@ -40693,7 +40693,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B060",
@@ -40707,7 +40707,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B1D0",
@@ -40721,7 +40721,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B4D0",
@@ -40735,7 +40735,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B5E0",
@@ -40749,7 +40749,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49B660",
@@ -40763,7 +40763,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49BBB0",
@@ -40777,7 +40777,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49BCA0",
@@ -40791,7 +40791,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49BCC0",
@@ -40805,7 +40805,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49BD80",
@@ -40819,7 +40819,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49BF00",
@@ -40833,7 +40833,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C070",
@@ -40847,7 +40847,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C0B0",
@@ -40861,7 +40861,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C140",
@@ -40875,7 +40875,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C1B0",
@@ -40889,7 +40889,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C1D0",
@@ -40903,7 +40903,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C210",
@@ -40917,7 +40917,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C270",
@@ -40931,7 +40931,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C2C0",
@@ -40945,7 +40945,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C2F0",
@@ -40959,7 +40959,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C310",
@@ -40973,7 +40973,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C760",
@@ -40987,7 +40987,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49C960",
@@ -41001,7 +41001,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49CB40",
@@ -41015,7 +41015,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49CEE0",
@@ -41029,7 +41029,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49CF60",
@@ -41043,7 +41043,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49D460",
@@ -41057,7 +41057,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49D690",
@@ -41071,7 +41071,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49D770",
@@ -41085,7 +41085,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49D7E0",
@@ -41099,7 +41099,7 @@
   "module": "ui",
   "region": "ui",
   "state": "wip",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49DB10",
@@ -41113,7 +41113,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49DEC0",
@@ -41127,7 +41127,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49E290",
@@ -41141,7 +41141,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49E5A0",
@@ -41155,7 +41155,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49E8D0",
@@ -41169,7 +41169,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49EAE0",
@@ -41183,7 +41183,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49F150",
@@ -41197,7 +41197,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49F1C0",
@@ -41211,7 +41211,7 @@
   "module": "ui",
   "region": "ui",
   "state": "wip",
-  "file": "Source/ui/C_cluster_49B030.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49F240",
@@ -41225,7 +41225,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/free_ui.cpp"
+  "file": "Source/ui/rge_object_manager.cpp"
  },
  {
   "address": "0x49F250",
@@ -60115,7 +60115,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_4DF990.cpp"
+  "file": "Source/ui/C_scr_game.cpp"
  },
  {
   "address": "0x4DF9A0",
@@ -61694,7 +61694,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_cluster_4DF1A0.cpp"
+  "file": "Source/ui/C_scr_game.cpp"
  },
  {
   "address": "0x4E8570",

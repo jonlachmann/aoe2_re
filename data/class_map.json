@@ -75822,13 +75822,13 @@
     "address": "0x49B030",
     "name": "sub_49B030",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49B4D0",
     "name": "sub_49B4D0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    }
   ],
   "extra_methods": []
@@ -75848,13 +75848,13 @@
     "address": "0x49C1D0",
     "name": "sub_49C1D0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49C210",
     "name": "sub_49C210",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    }
   ],
   "extra_methods": []
@@ -75874,31 +75874,31 @@
     "address": "0x49D7E0",
     "name": "sub_49D7E0",
     "state": "wip",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49DB10",
     "name": "sub_49DB10",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49DEC0",
     "name": "sub_49DEC0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49E290",
     "name": "sub_49E290",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    },
    {
     "address": "0x49E5A0",
     "name": "sub_49E5A0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_49B030.cpp"
+    "file": "Source/ui/rge_object_manager.cpp"
    }
   ],
   "extra_methods": []
@@ -77540,7 +77540,7 @@
     "address": "0x4E8560",
     "name": "sub_4E8560",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4DF1A0.cpp"
+    "file": "Source/ui/C_scr_game.cpp"
    }
   ],
   "extra_methods": []
@@ -77560,7 +77560,7 @@
     "address": "0x4DF990",
     "name": "sub_4DF990",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4DF990.cpp"
+    "file": "Source/ui/C_scr_game.cpp"
    },
    {
     "address": "0x4E1850",

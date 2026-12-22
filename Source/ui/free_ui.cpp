@@ -56,11 +56,6 @@ void sub_4927C0()
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
 #include "ui/C_cluster_49B030.hpp"
-MATCH_FUNC(0x49F240)
-void RGE_Object_Manager::Zero_49F240(int index)
-{
-    count_68[index] = 0;
-}
 
 // Batch 20: verified leaf helpers written manually as class methods.
 // Direct translations of Source/autopilot/auto_*.c with `self[N]` replaced by

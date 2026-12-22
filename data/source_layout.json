@@ -6736,7 +6736,9 @@
    "0x49F150",
    "0x49F1C0",
    "0x49F240"
-  ]
+  ],
+  "path": "Source/ui/rge_object_manager.cpp",
+  "path_name": "inferred: core nv:0x49B030 RGE_Object_Manager"
  },
  "TU118": {
   "kind": "game",

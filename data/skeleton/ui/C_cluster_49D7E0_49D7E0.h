@@ -6,9 +6,9 @@
 
 class C_cluster_49D7E0 {
 public:
-    void method_000();  // sub_49D7E0 [wip] — Source/ui/C_cluster_49B030.cpp
-    void method_001();  // sub_49DB10 [matched] — Source/ui/C_cluster_49B030.cpp
-    void method_002();  // sub_49DEC0 [matched] — Source/ui/C_cluster_49B030.cpp
-    void method_003();  // sub_49E290 [matched] — Source/ui/C_cluster_49B030.cpp
-    void method_004();  // sub_49E5A0 [matched] — Source/ui/C_cluster_49B030.cpp
+    void method_000();  // sub_49D7E0 [wip] — Source/ui/rge_object_manager.cpp
+    void method_001();  // sub_49DB10 [matched] — Source/ui/rge_object_manager.cpp
+    void method_002();  // sub_49DEC0 [matched] — Source/ui/rge_object_manager.cpp
+    void method_003();  // sub_49E290 [matched] — Source/ui/rge_object_manager.cpp
+    void method_004();  // sub_49E5A0 [matched] — Source/ui/rge_object_manager.cpp
 };
