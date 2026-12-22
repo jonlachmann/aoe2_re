@@ -463,14 +463,3 @@ int TribeMonkUnitAIModule::Update_5869D0()
     return Order_418930();
 }
 #endif
-
-// 0x588C00 — slot 20: unit classes this expert keeps (all but 2-4, 0x13-0x15,
-// 0x1B, 0x27, 0x31).
-MATCH_FUNC(0x588C00)
-int TribeMonkUnitAIModule::Keeps_588C00(int cls)
-{
-    if (cls == 3 || cls == 0x1b || cls == 0x27 || cls == 0x31 || cls == 4 || cls == 0x15
-        || cls == 2 || cls == 0x13 || cls == 0x14)
-        return 0;
-    return 1;
-}

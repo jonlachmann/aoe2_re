@@ -13752,7 +13752,9 @@
    "0x588B70",
    "0x588C00",
    "0x588C40"
-  ]
+  ],
+  "path": "Source/sim/tribetowerunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A70C TribeTowerUnitAIModule"
  },
  "TU250": {
   "kind": "game",

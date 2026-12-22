@@ -26,8 +26,8 @@ public:
     virtual void slot_016();  // slot +0x040: sub_415160 [wip] — Source/app/C_vt61D890.cpp
     virtual void slot_017();  // slot +0x044: sub_4153F0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_018();  // slot +0x048: sub_4197C0 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_019();  // slot +0x04C: sub_588B70 [matched] — Source/sim/C_vt62A70C.cpp
-    virtual void slot_020();  // slot +0x050: sub_588C00 [matched] — Source/sim/C_vt62A1AC.cpp
+    virtual void slot_019();  // slot +0x04C: sub_588B70 [matched] — Source/sim/tribetowerunitaimodule.cpp
+    virtual void slot_020();  // slot +0x050: sub_588C00 [matched] — Source/sim/tribetowerunitaimodule.cpp
     virtual void slot_021();  // slot +0x054: sub_415760 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_022();  // slot +0x058: sub_4157E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_023();  // slot +0x05C: sub_415870 [matched] — Source/app/C_vt61D890.cpp
@@ -60,7 +60,7 @@ public:
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_588C40 [matched] — Source/sim/C_vt62A70C.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_588C40 [matched] — Source/sim/tribetowerunitaimodule.cpp
     virtual void slot_054();  // slot +0x0D8: sub_418880 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_055();  // slot +0x0DC: sub_418930 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
