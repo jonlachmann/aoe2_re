@@ -9694,7 +9694,9 @@
    "0x4F4420",
    "0x4F4500",
    "0x4F47C0"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_mp_setup_load.cpp",
+  "path_name": "inferred: core vt:0x6256F8 TRIBE_Screen_MP_Setup_Load"
  },
  "TU174": {
   "kind": "game",

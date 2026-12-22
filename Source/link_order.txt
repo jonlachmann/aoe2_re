@@ -177,7 +177,7 @@ TU169  4EAB30-4EB4B0  medium  Source/ui/tribe_screen_load_saved_game.cpp  [infer
 TU170  4EB4B0-4F2390  medium  Source/ui/C_vt6251E4.cpp(32), Source/ui/C_cluster_4ED280.cpp(6), Source/ui/C_cluster_4EE210.cpp(2)  [current]
 TU171  4F2390-4F25D0  medium  Source/ui/tribe_screen_main_error.cpp  [inferred: core vt:0x625340 TRIBE_Screen_Main_Error]
 TU172  4F25D0-4F3460  medium  Source/ui/tribe_screen_load_mp_saved_game.cpp  [inferred: core vt:0x62551C TRIBE_Screen_Load_MP_Saved_Game]
-TU173  4F3460-4F4920  medium  Source/ui/C_vt6256F8.cpp(9)  [current]
+TU173  4F3460-4F4920  medium  Source/ui/tribe_screen_mp_setup_load.cpp  [inferred: core vt:0x6256F8 TRIBE_Screen_MP_Setup_Load]
 TU174  4F4920-4FFC10  medium  Source/ui/C_vt6258F8.cpp(30), Source/ui/C_vt6256F8.cpp(7)  [current]
 TU175  4FFC10-4FFE70  medium  Source/ui/tribe_screen_mp_wait.cpp  [inferred: core vt:0x625A6C TRIBE_Screen_MP_Wait]
 TU176  4FFE70-500940  medium  Source/ui/tribe_screen_mp_save_game.cpp  [inferred: core vt:0x625C48 TRIBE_Screen_MP_Save_Game]

@@ -33,7 +33,7 @@ public:
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_025();  // slot +0x064: sub_4F4420 [matched] — Source/ui/C_vt6256F8.cpp
+    virtual void slot_025();  // slot +0x064: sub_4F4420 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
     virtual void slot_026();  // slot +0x068: sub_4FA920 [matched] — Source/ui/C_vt6256F8.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_028();  // slot +0x070: sub_4A3370 [matched] — Source/ui/C_vt621F6C.cpp
@@ -95,10 +95,10 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4A5920 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/C_vt621F6C.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_087();  // slot +0x15C: sub_4F3B70 [wip] — Source/ui/C_vt6256F8.cpp
-    virtual void slot_088();  // slot +0x160: sub_4F3830 [matched] — Source/ui/C_vt6256F8.cpp
+    virtual void slot_087();  // slot +0x15C: sub_4F3B70 [wip] — Source/ui/tribe_screen_mp_setup_load.cpp
+    virtual void slot_088();  // slot +0x160: sub_4F3830 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
     virtual void slot_089();  // slot +0x164: sub_4F5AB0 [matched] — Source/ui/C_vt6256F8.cpp
-    virtual void slot_090();  // slot +0x168: sub_4F4500 [matched] — Source/ui/C_vt6256F8.cpp
-    virtual void slot_091();  // slot +0x16C: sub_4F47C0 [matched] — Source/ui/C_vt6256F8.cpp
-    virtual void slot_092();  // slot +0x170: sub_4F4300 [matched] — Source/ui/C_vt6256F8.cpp
+    virtual void slot_090();  // slot +0x168: sub_4F4500 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
+    virtual void slot_091();  // slot +0x16C: sub_4F47C0 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
+    virtual void slot_092();  // slot +0x170: sub_4F4300 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
 };

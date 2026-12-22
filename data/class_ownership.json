@@ -3230,9 +3230,10 @@
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 7,
     "Source/ui/C_vt622F54.cpp": 3,
-    "Source/ui/C_vt6256F8.cpp": 9,
+    "Source/ui/C_vt6256F8.cpp": 3,
     "Source/ui/C_vt6258F8.cpp": 1,
-    "Source/ui/tribe_screen_load_mp_saved_game.cpp": 1
+    "Source/ui/tribe_screen_load_mp_saved_game.cpp": 1,
+    "Source/ui/tribe_screen_mp_setup_load.cpp": 6
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -3242,7 +3243,8 @@
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/C_vt6256F8.cpp",
     "Source/ui/C_vt6258F8.cpp",
-    "Source/ui/tribe_screen_load_mp_saved_game.cpp"
+    "Source/ui/tribe_screen_load_mp_saved_game.cpp",
+    "Source/ui/tribe_screen_mp_setup_load.cpp"
    ],
    "staged_files": [],
    "split": true

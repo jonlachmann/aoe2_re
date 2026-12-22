@@ -62904,7 +62904,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F3560",
@@ -62918,7 +62918,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F37C0",
@@ -62932,7 +62932,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F3830",
@@ -62948,7 +62948,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F3B70",
@@ -62964,7 +62964,7 @@
   "module": "ui",
   "region": "ui",
   "state": "wip",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F4300",
@@ -62980,7 +62980,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F4420",
@@ -62996,7 +62996,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F4500",
@@ -63012,7 +63012,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F47C0",
@@ -63028,7 +63028,7 @@
   "module": "ui",
   "region": "ui",
   "state": "matched",
-  "file": "Source/ui/C_vt6256F8.cpp"
+  "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
  },
  {
   "address": "0x4F4920",
