@@ -6,6 +6,6 @@
 
 class C_cluster_494560 {
 public:
-    void method_000();  // sub_494560 [matched] — Source/ui/C_cluster_494560.cpp
+    void method_000();  // sub_494560 [matched] — Source/ui/tu_4927C0.cpp
     void method_001();  // sub_4A6E60 [matched] — Source/ui/C_cluster_494560.cpp
 };

@@ -6110,16 +6110,16 @@
     "Source/gfx/rge_unit_group.cpp": 1,
     "Source/sim/tu_524360.cpp": 1,
     "Source/sim/tu_52C6B0.cpp": 1,
-    "Source/ui/C_cluster_493710.cpp": 1,
-    "Source/ui/tu_4876F0.cpp": 1
+    "Source/ui/tu_4876F0.cpp": 1,
+    "Source/ui/tu_4927C0.cpp": 1
    },
    "other_files": [
     "Source/crt/free_crt.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/sim/tu_524360.cpp",
     "Source/sim/tu_52C6B0.cpp",
-    "Source/ui/C_cluster_493710.cpp",
-    "Source/ui/tu_4876F0.cpp"
+    "Source/ui/tu_4876F0.cpp",
+    "Source/ui/tu_4927C0.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7142,10 +7142,10 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_49B030.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
     "Source/game/tsyncchecker.cpp": 1,
-    "Source/ui/C_cluster_49B030.cpp": 4
+    "Source/ui/tu_4927C0.cpp": 4
    },
    "other_files": [
     "Source/game/tsyncchecker.cpp"
@@ -8264,9 +8264,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_493710.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8281,9 +8281,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_493710.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8298,9 +8298,9 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_493710.cpp": 5
+    "Source/ui/tu_4927C0.cpp": 5
    },
    "other_files": [],
    "staged_files": [],
@@ -8315,9 +8315,9 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_493710.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_493710.cpp": 5
+    "Source/ui/tu_4927C0.cpp": 5
    },
    "other_files": [],
    "staged_files": [],
@@ -8332,13 +8332,16 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_494560.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_494560.cpp": 2
+    "Source/ui/C_cluster_494560.cpp": 1,
+    "Source/ui/tu_4927C0.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/ui/C_cluster_494560.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_494680",
@@ -8349,9 +8352,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/Path_496480.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/Path_496480.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8366,9 +8369,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/Path_496480.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/Path_496480.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8383,9 +8386,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/Path_496480.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/Path_496480.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8400,9 +8403,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/Path_496480.cpp",
+   "primary_file": "Source/ui/tu_4927C0.cpp",
    "owner_files": {
-    "Source/ui/Path_496480.cpp": 2
+    "Source/ui/tu_4927C0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

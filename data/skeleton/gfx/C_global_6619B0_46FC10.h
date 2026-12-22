@@ -8,7 +8,7 @@ class C_global_6619B0 {
 public:
     void method_000();  // sub_46FC10 [matched] — Source/gfx/rge_unit_group.cpp
     void method_001();  // sub_4876F0 [matched] — Source/ui/tu_4876F0.cpp
-    void method_002();  // sub_4929C0 [matched] — Source/ui/C_cluster_493710.cpp
+    void method_002();  // sub_4929C0 [matched] — Source/ui/tu_4927C0.cpp
     void method_003();  // sub_5243D0 [matched] — Source/sim/tu_524360.cpp
     void method_004();  // sub_52C6B0 [matched] — Source/sim/tu_52C6B0.cpp
     void method_005();  // sub_5D2DA0 [matched] — Source/engine-late/C_view.cpp

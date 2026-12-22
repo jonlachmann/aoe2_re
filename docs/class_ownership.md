@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 291 have split owner files.
+- 531 classes in the map; 292 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -80,7 +80,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4328E0` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_4328E0.cpp | 2/2 |
 | `C_cluster_435A50` | game | — | Source/game/C_vt61E328.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_436BE0` | game | — | Source/sim/C_vt627094.cpp | Source/game/C_vt61E328.cpp | 3/3 |
-| `C_cluster_43A0A0` | game | — | Source/ui/C_cluster_49B030.cpp | Source/game/tsyncchecker.cpp | 5/5 |
+| `C_cluster_43A0A0` | game | — | Source/ui/tu_4927C0.cpp | Source/game/tsyncchecker.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/rge_command.cpp | Source/sim/C_vt62AAE0.cpp | 5/5 |
 | `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/C_global_7409EC.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
 | `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/C_vt62C1E0.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_scr_sed.cpp, Source/ui/S4CGetBulk.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
@@ -95,7 +95,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_46A700` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
 | `C_cluster_46E890` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
 | `C_diam_map` | gfx | 0x61E9CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/diam_map.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 67/67 |
-| `C_global_6619B0` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/crt/free_crt.cpp, Source/engine-late/C_view.cpp, Source/sim/tu_524360.cpp, Source/sim/tu_52C6B0.cpp, Source/ui/C_cluster_493710.cpp, Source/ui/tu_4876F0.cpp | 7/8 |
+| `C_global_6619B0` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/crt/free_crt.cpp, Source/engine-late/C_view.cpp, Source/sim/tu_524360.cpp, Source/sim/tu_52C6B0.cpp, Source/ui/tu_4876F0.cpp, Source/ui/tu_4927C0.cpp | 7/8 |
 | `C_vt61DA40` | gfx | 0x61DA40 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action.cpp, Source/app/rge_animated_object.cpp, Source/gfx/rge_doppelganger_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_master_animated_object.cpp | 187/187 |
 | `C_vt61EAD8` | gfx | 0x61EAD8 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
 | `C_vt61ECBC` | gfx | 0x61ECBC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/tribe_dialog_address_list.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 90/90 |
@@ -208,6 +208,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_48F190` | ui | — | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
 | `C_cluster_48F830` | ui | — | Source/app/C_vt61CE24.cpp | Source/sim/C_cluster_48F830.cpp | 2/2 |
 | `C_cluster_48F990` | ui | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt627094.cpp | 2/2 |
+| `C_cluster_494560` | ui | — | Source/ui/tu_4927C0.cpp | Source/ui/C_cluster_494560.cpp | 2/2 |
 | `C_cluster_497DA0` | ui | — | Source/ui/rge_master_player.cpp | Source/sim/tribe_master_player.cpp | 2/2 |
 | `C_cluster_498AD0` | ui | — | Source/ui/tmusic_system_498700.cpp | Source/ui/tmusic_system.cpp | 2/2 |
 | `C_cluster_499BC0` | ui | — | Source/sim/rge_sprite.cpp | Source/ui/free_ui.cpp | 4/4 |

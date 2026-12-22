@@ -78,7 +78,6 @@ public:
 TPtListC0::~TPtListC0() { ClearThunk_4A6ED0(); }
 #endif
 
-
 struct TObTile {                          // 28-byte map tile record
     char pad_00[5];
     unsigned char terrain_05;             // +0x05
@@ -122,8 +121,6 @@ struct TObCell {                          // 12 bytes
     int cap_8;
 };
 
-
-
 // The unit's filter hook (vtable slot +0x2E0), seen through a slot-only view.
 #define OB_V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #include "sim/C_vt627094.hpp"   // folded: TObFilterVt
@@ -152,8 +149,6 @@ struct TObUnit {
     TObNode* node_50;                     // +0x50
     TObNode* node_54;                     // +0x54 second node chain (0x49C1D0)
 };
-
-
 
 #ifndef MATCHED_NATIVE
 // 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper
@@ -226,101 +221,8 @@ public:
     void Init_494400();
     void M_494570();
 };
-MATCH_FUNC(0x494320)
-TObHelper_494320::TObHelper_494320(void* owner)
-{
-    Init_494400();
-    owner_00 = owner;
-}
 
-MATCH_FUNC(0x494390)
-TObHelper_494390::~TObHelper_494390()
-{
-    M_494570();
-    Init_494400();
-}
-
-MATCH_FUNC(0x494400)
-void TObHelperData::Init_494400()
-{
-    f_04 = 0;
-    f_08 = 0;
-    f_0c = 0;
-    f_a4 = 0;
-    f_a8 = 0;
-    f_ac = 0;
-    f_9c = 0;
-    f_a0 = 0;
-    f_98 = 0;
-    f_88 = 0;
-    f_8c = 0;
-    f_90 = 0;
-    f_94 = 0;
-    f_b0 = -1;
-    f_b4 = -1;
-    f_b8 = -1;
-    f_bc = -1;
-    f_cc = 0;
-    f_c8 = 0;
-    f_d4 = 0;
-    f_d0 = 0;
-    f_1c = 0;
-    f_24 = 0;
-    f_20 = 0;
-    f_44 = 0;
-    f_4c = 0;
-    f_48 = 0;
-    SetInt_43A0A0(0x40);
-    c0 = new TPtListArrC0[4];
-    c4 = new TPtListArrC0[4];
-}
 #endif
-
-// 0x49AFB0 — constructor: filter -2, clear the scratch buffer pointers, reset,
-// and open c:\aoeobmanager.txt when LOGOBMANAGER is on the command line.
-// 0x494570 — release the obstacle polygons and scratch buffers: free every
-// +0x0C obstacle, the pointer array, +0xAC/+0x98, delete[] the two TPtList
-// arrays (zeroed inside their guards), free +0x94 and clear the ignore list
-// inside its guard, then reset through 0x494680. Matched once the zeroing
-// stores moved inside the guards and ~TPtListC0 stayed undefined in the TU.
-MATCH_FUNC(0x494570)
-void TObHelper::M_494570()
-{
-    int i = 0;
-    while (i < count_08) {
-        Obs_496480* p = array_0c[i];
-        if (p) {
-            p->Dtor_492A30();
-            sub_5F90B0(p);
-        }
-        i++;
-    }
-    field_04 = 0;
-    count_08 = 0;
-    if (array_0c)
-        sub_5F90B0(array_0c);
-    array_0c = 0;
-    if (field_ac)
-        sub_5F90B0(field_ac);
-    if (field_98)
-        sub_5F90B0(field_98);
-    if (array_c0) {
-        delete[] array_c0;
-        array_c0 = 0;
-    }
-    if (array_c4) {
-        delete[] array_c4;
-        array_c4 = 0;
-    }
-    if (field_94) {
-        sub_5F90B0(field_94);
-        field_94 = 0;
-        byte_88 = 0;
-        field_8c = 0;
-        field_90 = 0;
-    }
-    Clear_494680();
-}
 
 // NOTE: 0x494680 is already matched as Path_496480_Sys::Clear_494680 in
 // ui/Path_496480.cpp; this 0xD8 helper view is the same object layout, so no

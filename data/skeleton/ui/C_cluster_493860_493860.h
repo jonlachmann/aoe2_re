@@ -6,9 +6,9 @@
 
 class C_cluster_493860 {
 public:
-    void method_000();  // sub_493860 [matched] — Source/ui/C_cluster_493710.cpp
-    void method_001();  // sub_493910 [matched] — Source/ui/C_cluster_493710.cpp
-    void method_002();  // sub_4939E0 [matched] — Source/ui/C_cluster_493710.cpp
-    void method_003();  // sub_493AB0 [matched] — Source/ui/C_cluster_493710.cpp
-    void method_004();  // sub_493B80 [matched] — Source/ui/C_cluster_493710.cpp
+    void method_000();  // sub_493860 [matched] — Source/ui/tu_4927C0.cpp
+    void method_001();  // sub_493910 [matched] — Source/ui/tu_4927C0.cpp
+    void method_002();  // sub_4939E0 [matched] — Source/ui/tu_4927C0.cpp
+    void method_003();  // sub_493AB0 [matched] — Source/ui/tu_4927C0.cpp
+    void method_004();  // sub_493B80 [matched] — Source/ui/tu_4927C0.cpp
 };

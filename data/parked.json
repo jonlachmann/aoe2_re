@@ -280,7 +280,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x492890": {
-  "file": "Source/ui/C_cluster_493710.cpp",
+  "file": "Source/ui/tu_4927C0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "x87 memory homes; only a volatile stand-in comes close",
@@ -640,7 +640,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x495AD0": {
-  "file": "Source/ui/Path_496480.cpp",
+  "file": "Source/ui/tu_4927C0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "equal-priority spill-reload order; SymPad flat; 3+ sessions",
@@ -649,7 +649,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x495880": {
-  "file": "Source/ui/Path_496480.cpp",
+  "file": "Source/ui/tu_4927C0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "merge-loop exit tail-duplication layout",

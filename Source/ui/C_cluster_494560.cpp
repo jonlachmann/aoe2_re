@@ -5,14 +5,8 @@
 #include "app/C_vt61CE24.hpp"   // Vector3
 #include "ui/C_cluster_494560.hpp"
 
-
 // 0x494560 — call the -1 setup helper.
 extern void __stdcall sub_4A6E60(int a1);
-MATCH_FUNC(0x494560)
-void __cdecl sub_494560()
-{
-    sub_4A6E60(-1);
-}
 
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
