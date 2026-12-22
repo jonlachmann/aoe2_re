@@ -3920,6 +3920,11 @@ void TRIBE_Game::QuitGame_5B8800()
 // Ours swaps count/nextId and the two bytes and has k/colour/ptype/idx/p at
 // 0x14..0x24. Separate names per loop (k, ptype, p) change nothing (separate webs);
 // dup loop on j: 236; nextId = 0 after count: 58; nextId++ split: 78. Still 57.
+// 2026-12-22 (wave 7, 57): the original keeps the first LoadGame arm's `return 0` inline and the 928 arm
+// jumps into the first arm's call (cross-jumped), the late `setup.count == 0` test `je`s to that inline
+// epilogue. Direct returns everywhere (49) put the return inline but keep the 928 arm's copy instead
+// (cross-jump direction) and merge the Ptr9A9 return; a direct return only at count == 0 (60) loses the
+// LoadGame merge. The fail label (base) merges right but lays the fail block out after its last pred.
 WIP_FUNC(0x5B88C0)
 int TRIBE_Game::LaunchGame_5B88C0(int a1)
 {
