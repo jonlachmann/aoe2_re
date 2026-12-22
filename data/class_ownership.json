@@ -4867,13 +4867,15 @@
     "Source/app/rge_action_object.cpp": 3,
     "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/sim/C_vt62A0C0.cpp": 1,
-    "Source/sim/C_vt62A8D8.cpp": 2
+    "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribebuildingunitaimodule.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A0C0.cpp",
-    "Source/sim/C_vt62A8D8.cpp"
+    "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribebuildingunitaimodule.cpp"
    ],
    "staged_files": [],
    "split": true

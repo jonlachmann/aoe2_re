@@ -14118,7 +14118,9 @@
   "function_addrs": [
    "0x589520",
    "0x5897A0"
-  ]
+  ],
+  "path": "Source/sim/tribebuildingunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A8D8 TribeBuildingUnitAIModule"
  },
  "TU252": {
   "kind": "game",
