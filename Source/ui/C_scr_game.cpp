@@ -5918,6 +5918,9 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 // too many): `if (cur == 0 || cur == 1 || cur == 2) .. else if (cur == 3) ..` and a 4-arm else-if
 // chain. The frame is now the original's 0x478; left: the #0 constant web starts at the entry and
 // takes ebx for the whole function (original: ebx = 1, edi = 0 from the 0x4E4510 test on).
+// wave 7 2026-12-22 (164 -> 79, E5 accgreedy): the M_52C040 test reads player_1214 through an inline
+// accessor (ebx = 1 / edi = 0 webs now the original's).
+static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
@@ -5990,7 +5993,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
     if (M_4E4510())
         Button_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
     i = 0;
-    if (((SGSelObj*)player_1214)->M_52C040())
+    if (((SGSelObj*)Sel_4E4CE0(this))->M_52C040())
         Button_4DFF50(f101c, 0xe, 0x27, 0x3b, 0, 0xa02e, -1, 0, 0, 0, 0, 0);
     if (f1814 && kind != 1) {
         Button_4DFF50(f101c, 3, 0x3b, 0x31, 0, 0x134d, -1, 0, 0, 0, 0, 0);
