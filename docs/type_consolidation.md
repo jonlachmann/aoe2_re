@@ -2402,7 +2402,8 @@ Before = main 09bedbb6, after = name1 tip, collect.py / infer.py re-run.
 | match.py | [6806/6806], 236 WIP | [6806/6806], 236 WIP, none worse |
 | check_calls | 6803 functions, 39725 relocations, 0 mismatches | same |
 | placeholders in headers (distinct): field_XX / M_ / unnamed slots / pad_ | 694 / 819 / 533 / 726 | 683 / 742 / 470 / 720 |
-| placeholder-named bodies on N1 classes (mcands.py) | 405 | 302 |
+| placeholder-named bodies on N1 classes (mcands.py) | 405 | 275 |
+| placeholder fields of N1 classes (fieldev.py) | 613 | 437 |
 | views (collect) / unmapped | 4780 / 2363 | 4774 / 2357 |
 | pointer casts (measure.py) / byte-offset casts | 12697 / 1099 | 12698 / 1099 |
 | class names defined in >1 file | 19 | 19 |
@@ -2412,11 +2413,11 @@ name with other classes, e.g. field_44.)
 
 ### Left, and what needs a decision
 
-- Fields: ~420 placeholder fields of N1 classes have no evidence a script accepts (TRIBE_Player
+- Fields: 437 placeholder fields of N1 classes (views included) have no evidence a script accepts (TRIBE_Player
   per-player int blocks +0x167C / +0x1BDC / +0x1C08, TRIBE_Scenario's disabled tech / unit /
   building tables (sizes 30 / 30 / 20 but no caller fixes which is which), TRIBE_Gaia,
   RGE_Unit_Group's vectors). Next: read the save / load and scenario-editor code paths.
-- Methods: 302 placeholder-named bodies left on N1 classes, mostly thin forwarders whose callee
+- Methods: 275 placeholder-named bodies left on N1 classes, mostly thin forwarders whose callee
   is a placeholder too (bottom-up naming), the sprite-list iterators and the AI modules' larger
   bodies.
 - Folds: the refused views above; the TaskList627428 / TMasterActList and Task627428 / RGE_Task
