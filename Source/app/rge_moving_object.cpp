@@ -2200,8 +2200,13 @@ int RGE_Action_Object::Follow_48F980()
 // WIP: 552 instructions differ (was 642; permute: swapped best2/d decls, decl reorders l0/l2 hitTarget/added, temps tmp1 world_time tmp2 lp.x tmp3 Project tmp4 e-diff tmp5 id tmp6 lp.x kept for gain, if->ternary planned, paren remove Dist cond, sqrt paren kept for gain, comm swaps, ++i/tries; cleaned neutral target/pt.z/ternary parens and restored fwd.z/=m). Left: register/scheduling differences.
 // WIP: 525 instructions differ (was 552; permute: temps tmp7/tmp8 (with order), tmp9, tmp5 decl-before-lp, smooth-swap kept for gain; cleaned pad1/tparen/comm res/mask/inc). Left: register/scheduling differences.
 // WIP: 513 instructions differ (was 525; permute: kept gain-driving tmp10 and tmp11 temps; restored neutral legDist/d decl order and ++i). Left: register/scheduling differences.
+static inline int AcG48F990_7(C_cluster_4A6990* p) { return p->entryId_14; }
+static inline int AcG48F990_10(C_cluster_4A6990* p) { return p->step_18; }
+static inline int AcG48F990_11(T48EAE0Pts* p) { return p->count_0c; }
+static inline RGE_Master_Static_Object* AcG48F990_31(RGE_Action_Object* p) { return p->master_08; }
 // 2026-12-22 wave 7 (517 -> 500): the permuter's Vector3 temps tmp11/tmp4/tmp3 removed (assigned straight to
-// e/e/to): the frame is now the original's 0x344 (was 0x32c). Left: slot order and registers.
+// e/e/to): the frame is now the original's 0x344 (was 0x32c). 500 -> 488: inline accessors at five
+// single sites (E6 accgreedy: step_18 twice, entryId_14, count_0c, master_08). Left: slot order and registers.
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
@@ -2257,7 +2262,7 @@ int RGE_Action_Object::FollowPath_48F990()
             C_cluster_4A6990* last = P48->LastNode_4A6A30();
             if (last) {
                 T48EAE0Pts* lp = (T48EAE0Pts*)last->entry_10;
-                if (lp || (lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(last->entryId_14)) != 0) {
+                if (lp || (lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(AcG48F990_7(last))) != 0) {
                     int cnt = lp->count_0c;
                     float tmp2 = lp->GetAt_4A6EE0(cnt - 1).x;
                     float tmp10 = lp->GetAt_4A6EE0(cnt - 1).z;
@@ -2267,10 +2272,10 @@ int RGE_Action_Object::FollowPath_48F990()
         }
         if ((P48->categoryMask_30 & g_6219a8) > 0) {
             if ((P48->categoryMask_30 & g_6219ac) > 0) {
-                if (P48->step_18 < pts->count_0c)
+                if (P48->step_18 < AcG48F990_11(pts))
                     SetLocation_48CF00(pts->GetAt_4A6EE0(P48->step_18).x,
                                        pts->GetAt_4A6EE0(P48->step_18).z,
-                                       pts->GetAt_4A6EE0(P48->step_18).y);
+                                       pts->GetAt_4A6EE0(AcG48F990_10(P48)).y);
                 P48->SetCategory_4A6B90(1, 0);
             }
             P48->SetCategory_4A6B90(0, 0);
@@ -2438,7 +2443,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     }
                 } else {
                     nl->PushFront_4A6F50(position_E4);
-                    nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
+                    nl->Append_4A6FF0(pts->GetAt_4A6EE0(AcG48F990_10(P48)));
                     planned = 1;
                     linked = 1;
                     smoothed = 1;
@@ -2523,7 +2528,7 @@ int RGE_Action_Object::FollowPath_48F990()
             }
             if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
                 if (P48->field_0c == 2 && g_64d4e0 == 1 && legDist < g_653268) {
-                    T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
+                    T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(AcG48F990_31(this));
                     T48EAE0Pts tmp(-1);
                     if (quad) {
                         float tr = 0.0f;
