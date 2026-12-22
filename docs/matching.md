@@ -3556,3 +3556,35 @@ force over which variable each loop uses or the order of independent increments.
   a variable filled by a 4-byte read (0x412530); declmoveg's loads moved across calls/tests (0x417A40 165).
 - Unifying 0x449290's two 0x4AD440 symbols (agent D's lever) left 0x449290/0x44A440 at 160/64: the
   remaining diff there is colour order, not the merged call.
+- (agent C: rge_map, tu_5680B0, tribeinformationaimodule, tu_4927C0, rge_unit_group, tzonemapdata, tribe_player
+  and 14 smaller TUs) **A `lea` of a store address left in eax at the end of a `void` body, with the following
+  reload avoiding eax, is a return value (parked 0x49ADD0, 6 -> MATCH).** The list Add stored v through `lea
+  eax,[edx+ecx*4]; mov [eax],ecx` and then reloaded the count into ecx; eight waves had tried pointer locals,
+  references, struct copies, placement new and inline helpers (all 6). `int* Add(int v) { .. int* p =
+  &data[count]; *p = v; count++; return p; }` matched on the first compile: eax holds the return value to the
+  `ret`, so the store goes through it and the split count load takes ecx. The one caller ignores the result
+  (check the callers' code after the call before changing a return type; the mangled name changes, so grep
+  Scripts/matched_stubs.cpp too). A byte-copy loop `for (k = 0; k < 4; k++) d[k] = s[k];` is folded by C2
+  into one dword move that also forms the address first (6 -> 3), a hint when nothing else gives the lea.
+  scratchpad/C8/t/eaxret2.py lists void WIPs whose original writes eax/al before an epilogue without reading it
+  again; over the tree it found no other candidate.
+- **Three levers that only matched together (0x46C980, 6 -> MATCH).** (1) `l = sqrt(..); if (l > nearR && l >
+  farR)` in its own else block gives the original's `fcom [nearR] .. fcomp [farR]` on one value, where the
+  condition-assignment form `(l = sqrt(..)) > nearR && l > farR` duplicated it (`fld st(0); fcomp`); (2) the
+  original's `cmp ebx,6; je shared; jmp join` (the jcc goes INTO a cross-jumped `type = 2` block, the fall
+  through jumps past it) is `if (type == 6) goto set2;` with `set2:` on the surviving `type = 2` (the plain if
+  gives `jne join; jmp shared`); the goto needed the path declaration split from its initialiser; (3) the
+  late `type = 2;` after the guards, which alone had cost 26 (wave 7 note), is right once (2) is in: 2.
+  Re-try a rejected "binary order" edit after every structural fix.
+- **`sub reg,K` vs `add reg,-K` (toy tests, 0x568DA0):** VC6 (SP3 and SP5 alike) emits `add r,-K` whenever the
+  left operand is a variable or a CSE temp carried in from another block, and `sub r,K` only for an expression
+  temp loaded in the same block (`return g->t - 900000;` subs, `return now - 900000;` adds). 0x568DA0's
+  original subtracts from the value its `now <= 900000` compare block loaded; no two-block spelling (inline
+  helper, re-read through another pointer type, 15 * 60000, 900000UL, `-900000 + now`) gave sub.
+- Found nothing (record so nobody repeats): the full sweep set (loopx, tails, retshape, sinkinc, unname7,
+  namesub2, argloc, swap2, initx, xshape, posret, guardmerge, scopex, declmoveg, cmpflip, accgreedy, accself,
+  slotcombo, pairx3) on the three PRIORITY WIPs 0x480C20 / 0x47E630 / 0x568DA0; sinkinc, initx, posret,
+  guardmerge, xshape, unname7, scopex, declmoveg over the 14 near WIPs; pairx3 on 7 of them; the same plus
+  loopx, tails, swap2, namesub2, argloc over 8 near parked WIPs. Hand tries are in the WIP notes (0x480C20's
+  (int)x/(int)y CSE, 0x404850's SetState(0xF2) copy registers, 0x53FE60's return-join order, 0x5BEC70's nested
+  -1 test, 0x5685F0's E-written-twice sum, 0x46C770's dupB return copies).
