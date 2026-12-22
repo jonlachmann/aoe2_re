@@ -125,7 +125,7 @@ int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, c
     int y = height_18 - bh - 7;
     int x = gap;
     for (int i = 0; i < n; i++) {
-        if (!slot_66((int)this, (int)&buttons_808[i], (int)g_str_empty_662BE0, (int)g_str_empty_662BE0, x, y, bw, bh,
+        if (!CreateButton_108((int)this, (int)&buttons_808[i], (int)g_str_empty_662BE0, (int)g_str_empty_662BE0, x, y, bw, bh,
                      0, 0, 0))
             return 0;
         x += gap + bw;

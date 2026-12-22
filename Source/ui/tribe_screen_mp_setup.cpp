@@ -3431,7 +3431,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     int y = 0x54;
     if (!slot_72(this, &title_810, 0x25d2, 0x1fc, 0x32, 0xa8, 0x1e, 0, 1, 1, 0))
         return;
-    if (!slot_65(this, &reset_btn_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
+    if (!CreateButtonFromIds_104(this, &reset_btn_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
         return;
     M_4A6520(reset_btn_d30, 0x7647, -1);
     if (!slot_74((int)this, (int)&info_text_a14, (int)g_str_empty_662BE0, 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
@@ -3562,14 +3562,14 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     if (!slot_72(this, &team_together_lbl_b50, 0x34d1, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
         return;
     team_together_lbl_b50->SetAlign_4BB9E0(0, 2);
-    if (!slot_67(this, &team_together_b3c, 0x265, y - 2, 0x18, 0x1c, 0, 0))
+    if (!CreateShapeButton_10C(this, &team_together_b3c, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     team_together_b3c->SetFont_4AF7D0(color[0], color[1], color[2]);
     M_4A6520(team_together_b3c, 0x7633, -1);
     if (!slot_72(this, &lock_teams_lbl_b78, 0x34d3, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
     lock_teams_lbl_b78->SetAlign_4BB9E0(0, 2);
-    if (!slot_67(this, &lock_teams_b7c, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
+    if (!CreateShapeButton_10C(this, &lock_teams_b7c, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     lock_teams_b7c->SetFont_4AF7D0(color[0], color[1], color[2]);
     M_4A6520(lock_teams_b7c, 0x7644, -1);
@@ -3577,7 +3577,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     if (!slot_72(this, &all_techs_lbl_b58, 0x34d4, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
         return;
     all_techs_lbl_b58->SetAlign_4BB9E0(0, 2);
-    if (!slot_67(this, &all_techs_b44, 0x265, y - 2, 0x18, 0x1c, 0, 0))
+    if (!CreateShapeButton_10C(this, &all_techs_b44, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     all_techs_b44->SetFont_4AF7D0(color[0], color[1], color[2]);
     M_4A6520(all_techs_b44, 0x7637, -1);
@@ -3585,7 +3585,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         if (!slot_72(this, &lock_speed_lbl_b70, 0x34d5, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
             return;
         lock_speed_lbl_b70->SetAlign_4BB9E0(0, 2);
-        if (!slot_67(this, &lock_speed_b74, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
+        if (!CreateShapeButton_10C(this, &lock_speed_b74, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
             return;
         lock_speed_b74->SetFont_4AF7D0(color[0], color[1], color[2]);
         M_4A6520(lock_speed_b74, 0x7645, -1);
@@ -3593,7 +3593,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         if (!slot_72(this, &allow_cheats_lbl_b5c, 0x34d6, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
             return;
         allow_cheats_lbl_b5c->SetAlign_4BB9E0(0, 2);
-        if (!slot_67(this, &allow_cheats_b48, 0x265, y - 2, 0x18, 0x1c, 0, 0))
+        if (!CreateShapeButton_10C(this, &allow_cheats_b48, 0x265, y - 2, 0x18, 0x1c, 0, 0))
             return;
         allow_cheats_b48->SetFont_4AF7D0(color[0], color[1], color[2]);
         M_4A6520(allow_cheats_b48, 0x7638, -1);
@@ -3601,7 +3601,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     if (!slot_72(this, &record_lbl_b80, 0x34e6, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
     record_lbl_b80->SetAlign_4BB9E0(0, 2);
-    if (!slot_67(this, &record_b84, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
+    if (!CreateShapeButton_10C(this, &record_b84, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     record_b84->SetFont_4AF7D0(color[0], color[1], color[2]);
     M_4A6520(record_b84, 0x7646, -1);

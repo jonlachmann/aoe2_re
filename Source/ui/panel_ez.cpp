@@ -886,7 +886,7 @@ int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
     if (Setup_4A0460(a1, a2, a6, a7, a8, a9,
                                                   0) == 0)
         return 0;
-    slot_64(a8, a9);
+    SetDesignSize_100(a8, a9);
     if (a5 != 0)
         SetPositioning_18(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
@@ -1661,7 +1661,7 @@ int S4AGetBulk::Get_4A3D30()
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
 MATCH_FUNC(0x4A3D40)
-void TEasy_Panel::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1669,7 +1669,7 @@ void TEasy_Panel::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
     char buf2[0x78];
     Hook_4A2140(a3, buf1, 0x78);
     Hook_4A2140(a4, buf2, 0x78);
-    slot_66(a1, a2, (int)buf1, (int)buf2, a5, a6, a7, a8, a9, a10, a11);
+    CreateButton_108(a1, a2, (int)buf1, (int)buf2, a5, a6, a7, a8, a9, a10, a11);
 }
 
 // 0x4A3DE0 — panel_ez::create_button. Scale the design-space rectangle by the
@@ -1826,14 +1826,14 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
 // 0x4A44D0 — slot +0x114: create a text panel from string id `id`: load
 // it into a 0x200 buffer (0x4A2140) and forward to slot +0x11C (0x4A4600).
 MATCH_FUNC(0x4A44D0)
-int TEasy_Panel::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
+int TEasy_Panel::CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
                          int a7, int* a8, int a9, int a10, int a11, int a12,
                          int a13)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x200];
     Hook_4A2140(id, buf, 0x200);
-    return slot_71(a1, (int)out, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11,
+    return CreateText_11C(a1, (int)out, (int)buf, a4, a5, a6, a7, a8, a9, a10, a11,
                    a12, a13);
 #else
     return 0;
@@ -1931,7 +1931,7 @@ void TEasy_Panel::M_4A4830(int a1, int a2, int a3, int a4, int a5,
     int block[4];
     for (int i = 0; i < 4; i++)
         block[i] = a8;
-    slot_71(a1, a2, a3, a4, a5, a6, a7, block, a9, a10, a11, -1, 0);
+    CreateText_11C(a1, a2, a3, a4, a5, a6, a7, block, a9, a10, a11, -1, 0);
 }
 
 // 0x4A4890 — slot +0x118: like 0x4A4600 (text panel, four fonts from a9
@@ -2017,7 +2017,7 @@ int TEasy_Panel::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
 // the font (10 when negative) triple, set it up through 0x4B46C0 with
 // a3/a4/a5, then the +0x328 bevel colours and +0x330..+0x33C pairs.
 MATCH_FUNC(0x4A4B20)
-int TEasy_Panel::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
+int TEasy_Panel::CreateInput_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
                          int x, int y, int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;

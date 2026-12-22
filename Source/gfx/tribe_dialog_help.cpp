@@ -97,17 +97,17 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int t
     if (py < 0)
         py = 0;
     SetFixedPos_1C(px, py, 0x154, h);
-    slot_64(field_b4, field_bc);
+    SetDesignSize_100(field_b4, field_bc);
     text_908->SetFixedPos_1C(10, 10, 0x14a, font->height_8 * lines);
     if (g_game_6645c4->Get9A9_4217B0() && topic >= 0) {
         char* s = GetString_4A2180(topic);
         if (s && *s)
-            slot_65(this, &help_910, 0x243d, 0, 0x19, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+            CreateButtonFromIds_104(this, &help_910, 0x243d, 0, 0x19, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
     }
     if (!help_910)
-        slot_65(this, &ok_90c, 0xfa1, 0, 0x6e, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+        CreateButtonFromIds_104(this, &ok_90c, 0xfa1, 0, 0x6e, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
     else
-        slot_65(this, &ok_90c, 0xfa1, 0, 0xc3, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
+        CreateButtonFromIds_104(this, &ok_90c, 0xfa1, 0, 0xc3, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
     TButtonPanel* ok = ok_90c;
     ok->hotkey_2a8 = 0x1b;
     ok->hotkeyShift_2ac = 0;

@@ -117,9 +117,9 @@ int C_vt61F3CC::Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, i
         list_804->SetTextArray_F4(ca, cb);
     picked_814 = sel;
     list_804->MoveSelection_4B60B0(1, sel, 1);
-    if (!slot_65(this, &ok_80c, 0xfa1, 0, okx, by, bw, bh, 0, 0, 0))
+    if (!CreateButtonFromIds_104(this, &ok_80c, 0xfa1, 0, okx, by, bw, bh, 0, 0, 0))
         return 0;
-    if (!slot_65(this, &cancel_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
+    if (!CreateButtonFromIds_104(this, &cancel_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
         return 0;
     TButtonPanel* cancel = cancel_810;
     cancel->hotkey_2a8 = 0x1b;

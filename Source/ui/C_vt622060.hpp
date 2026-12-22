@@ -50,29 +50,29 @@ class T4A3A50Shape;
 // vtable 0x622060 (was C_vt622060)
 class TEasy_Panel : public TPanel {
 public:
-    virtual void slot_61();
-    virtual void slot_62();
-    virtual void slot_63();
-    virtual void slot_64(int w, int h);                       // +0x100 resize to (w, h)
-    virtual int slot_65(TPanel* parent, void* out, int text, int text2,
+    virtual void GetDesignH_F4();
+    virtual void GetDesignW_F8();
+    virtual void DrawBackground_FC();
+    virtual void SetDesignSize_100(int w, int h);                       // +0x100 resize to (w, h)
+    virtual int CreateButtonFromIds_104(TPanel* parent, void* out, int text, int text2,
                         int x, int y, int w, int h, int a9, int a10, int a11); // +0x104 (0x4A3D40)
-    virtual int slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
+    virtual int CreateButton_108(int a1, int a2, int a3, int a4, int a5, int a6,
                          int a7, int a8, int a9, int a10, int a11);
-    virtual int slot_67(TPanel* parent, void* out, int x, int y, int w,
+    virtual int CreateShapeButton_10C(TPanel* parent, void* out, int x, int y, int w,
                         int h, int font, int id);              // +0x10C (0x4A4010)
-    virtual void slot_68();
-    virtual void slot_69();
+    virtual void CreateShapeButton2_110();
+    virtual void CreateTextFromId_114();
     virtual int slot_70(int a1, void* out, int a3, int a4, int x, int y, int w,
                         int h, int* fonts, int a10, int a11, int a12, int a13); // +0x118 (0x4A4890)
-    virtual int slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    virtual int CreateText_11C(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
     virtual int slot_72(TPanel* parent, void* out, int text, int x, int y,
                         int w, int h, int a8, int a9, int a10, int a11); // +0x120 (0x4A4570)
     virtual void slot_73();
     virtual int slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11);  // +0x128 (0x4A4830)
-    virtual void slot_75();                                   // +0x12C (0x4A4B20)
-    virtual void slot_76();                                   // +0x130 (0x4A4CE0)
+    virtual void CreateInput_12C();                                   // +0x12C (0x4A4B20)
+    virtual void CreateEdit_130();                                   // +0x130 (0x4A4CE0)
     virtual int CreateDropDown_134(TPanel* parent, void* out, int a3, int a4, int x,
                         int y, int w, int h, int font);       // +0x134 (0x4A4ED0) create drop-down
 
@@ -166,7 +166,7 @@ public:
     void BusyOff_4A6240();
     void M_4A4570(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
-    void M_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11);
     void M_4A4830(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
     void SetDesignSize_4A3410(int a, int b);
@@ -180,13 +180,13 @@ public:
                  int font, int id);
     int CreateText_4A4600(int parent, T4A4600Txt** out, int text, int x, int y, int w,
                  int h, int* fonts, int a9, int a10, int a11, int a12, int a13);
-    int M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6, int a7,
+    int CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int a5, int a6, int a7,
                  int* a8, int a9, int a10, int a11, int a12, int a13); // slot +0x114
     int M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x, int y, int w,
                  int h, int* fonts, int a10, int a11, int a12, int a13); // slot +0x118
     int M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y, int w,
                  int h, int font, int a10, int a11);  // slot +0x124
-    int M_4A4B20(int a1, class T4A4B20Txt** out, int a3, int a4, int a5,
+    int CreateInput_4A4B20(int a1, class T4A4B20Txt** out, int a3, int a4, int a5,
                  int x, int y, int w, int h, int font); // slot +0x12C
     int CreateScrollbar_4A57B0(int a1, class T4A57B0Scroll** out, int a3, int a4, int a5,
                  int x, int y, int w, int h);         // slot +0x148
