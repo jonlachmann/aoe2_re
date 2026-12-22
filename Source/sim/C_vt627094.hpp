@@ -148,7 +148,7 @@ public:
     virtual void SetAttr_52B350(float v, char add, char clamp);                // +0x08C 0x52B350
     virtual int Slot_090(int, int);                                              // +0x090 627844 5357F0 (Task_5357F0: name clashes with a non-virtual body)
     virtual char Heal_94(float);                                                 // +0x094 627094 52B3A0 627844 536B20 627428 52DBA0
-    virtual int M_407B40();                                                    // +0x098 0x407B40
+    virtual int CanAffordRepair_407B40();                                                    // +0x098 0x407B40
     virtual void Slot_09C(int, int);                                             // +0x09C 627094 408050 627844 5370E0 627428 5306F0 (LeaveBuilding_5370E0: name clashes with a non-virtual body)
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4);             // +0x0A0 0x41A030 (unit 0x408060)
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5);   // +0x0A4 0x41A040 (unit 0x4080A0)
@@ -167,13 +167,13 @@ public:
     virtual RGE_Static_Object* ActionTarget_408A90();                                                    // +0x0D8 0x407B40 (unit 0x408A90)
     virtual char CanAttach_DC();                                               // +0x0DC 0x52AE20
     virtual void Attach_E0(RGE_Static_Object* o, int a);                              // +0x0E0 0x52AE50
-    virtual void M_52AF30();                                                   // +0x0E4 0x52AF30
+    virtual void Ungarrison_52AF30();                                                   // +0x0E4 0x52AF30
     virtual void Attach_E8(RGE_Static_Object* o);                                     // +0x0E8 0x52AF50
     virtual void Detach_EC(RGE_Static_Object*);                                         // +0x0EC 627094 52AF90 627844 537590 627428 5303E0
     virtual void Explore_F0(RGE_Player* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
     virtual void Unexplore_F4(RGE_Player* o, int a, int b, int c);                    // +0x0F4 0x52B110
     virtual void * Spans_F8();                                                   // +0x0F8 627094 52AFB0
-    virtual void M_407B50(void* a1);                                           // +0x0FC 0x407B50
+    virtual void GetVisibility_407B50(void* a1);                                           // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                                          // +0x100 0x407B80
     virtual char Get_52BC80();                                                 // +0x104 0x52BC80
     virtual void SetByte_52BC90(unsigned char v);                              // +0x108 0x52BC90
@@ -188,7 +188,7 @@ public:
     virtual float Slot_12C();                                                    // +0x12C 61E328 436C60
     virtual int CanStand_48D680(float x, float y, int* ids, int n);            // +0x130 0x407C10 (unit 0x48D680)
     virtual int CanStand_48D580(float x, float y);                             // +0x134 0x407C00 (unit 0x48D580)
-    virtual int M_407BA0();                                                    // +0x138 0x407BA0
+    virtual int TargetId_407BA0();                                                    // +0x138 0x407BA0
     virtual float Get_407BB0();                                                // +0x13C 0x407BB0
     virtual float Slot_140();                                                    // +0x140 61E328 436CF0
     virtual float Slot_144();                                                    // +0x144 61E328 436D20
@@ -197,7 +197,7 @@ public:
     virtual unsigned char ActionState_408B90();                                          // +0x150 0x407B30 (unit 0x408B90)
     virtual bool M_407BC0(int unused);                                         // +0x154 0x407BC0
     virtual bool M_407BD0(int unused);                                         // +0x158 0x407BD0
-    virtual bool M_407BE0();                                                   // +0x15C 0x407BE0
+    virtual bool IsOther_407BE0();                                                   // +0x15C 0x407BE0
     virtual float Get_408BC0();                                                // +0x160 0x52C610 (unit 0x408BC0)
     virtual bool IsIdle_408A00();                                                   // +0x164 0x407B30 (unit 0x408A00)
     virtual void Log_168(char *, ...);                                           // +0x168 627094 52BCA0
@@ -205,7 +205,7 @@ public:
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f);           // +0x170 0x407BF0
     virtual int MoveTo_4360A0(float, float, float, int);                         // +0x174 61E328 4360A0
     virtual int Slot_178(int, int);                                              // +0x178 61E328 435EB0 627844 5382B0 (UseUnit_5382B0: name clashes with a non-virtual body)
-    virtual int M_407C30(float a, float b, float c, float d, int e, int f);            // +0x17C 0x407C30
+    virtual int AttackPoint_407C30(float a, float b, float c, float d, int e, int f);            // +0x17C 0x407C30
     virtual int Attack_436240(int, int, int);                                    // +0x180 61E328 436240
     virtual int Slot_184(int a1, int a2);                                         // +0x184 (base 0x407C00: return 0) 61E328 436220 627844 538470
     virtual void slot_098();                                                   // +0x188 0x407C00

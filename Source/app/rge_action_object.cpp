@@ -570,13 +570,13 @@ bool RGE_Action_Object::M_407B30()
 }
 
 MATCH_FUNC(0x407B40)
-int RGE_Action_Object::M_407B40()
+int RGE_Action_Object::CanAffordRepair_407B40()
 {
     return 0;
 }
 
 MATCH_FUNC(0x407B50)
-void RGE_Action_Object::M_407B50(void* a1)
+void RGE_Action_Object::GetVisibility_407B50(void* a1)
 {
     int x = (int)this->world_y_alias_3c;
     int y = (int)this->world_x_38;
@@ -598,7 +598,7 @@ float RGE_Action_Object::Get_407B90(int unused)
 }
 
 MATCH_FUNC(0x407BA0)
-int RGE_Action_Object::M_407BA0()
+int RGE_Action_Object::TargetId_407BA0()
 {
     return -1;
 }
@@ -624,7 +624,7 @@ bool RGE_Action_Object::M_407BD0(int unused)
 }
 
 MATCH_FUNC(0x407BE0)
-bool RGE_Action_Object::M_407BE0()
+bool RGE_Action_Object::IsOther_407BE0()
 {
     return true;
 }
@@ -657,7 +657,7 @@ int TribePopUpHelp::Nop_407C20(int a, int b, int c)
 }
 
 MATCH_FUNC(0x407C30)
-int RGE_Action_Object::M_407C30(float a, float b, float c, float d, int e, int f)
+int RGE_Action_Object::AttackPoint_407C30(float a, float b, float c, float d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
     return 0;

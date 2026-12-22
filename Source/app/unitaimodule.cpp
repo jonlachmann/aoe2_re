@@ -2174,7 +2174,7 @@ MATCH_FUNC(0x416090)
 int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
 {
     if (a5 != 0 || action_30 == -1) {
-        if (unit_04->M_407C30(x, y, z, *(float*)&a4, a5, a6) == 1) {
+        if (unit_04->AttackPoint_407C30(x, y, z, *(float*)&a4, a5, a6) == 1) {
             SetAction_412BF0(0x262);
             F_416D50(-1, x, y, z);
             return 1;
@@ -2216,7 +2216,7 @@ int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
         else if (y >= ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c)
             y = ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c - 1.0f;
     }
-    if (unit_04->M_407C30(x, y, z, 0, a4, 0) == 1) {
+    if (unit_04->AttackPoint_407C30(x, y, z, 0, a4, 0) == 1) {
         SetAction_412BF0(0x262);
         F_416D50(-1, x, y, z);
         return 1;
@@ -2281,7 +2281,7 @@ int UnitAIModule::MoveNear_416360(float x, float y, float z, int a4, int a5)
                 break;
         }
     }
-    if (unit_04->M_407C30(pos.x + 0.5f, pos.y + 0.5f, z, 0, a5, 0) == 1) {
+    if (unit_04->AttackPoint_407C30(pos.x + 0.5f, pos.y + 0.5f, z, 0, a5, 0) == 1) {
         SetAction_412BF0(0x262);
         F_416D50(-1, x, y, z);
         return 1;
@@ -2728,7 +2728,7 @@ int UnitAIModule::F_4174F0_4174F0()
 {
     if (unit_04->Dist_52B510(hx_16c, hy_170, unit_04->world_z_40) > 1.0f) {
         // 4th argument is really the float 1.0f (V_17C's view types it int).
-        if (unit_04->M_407C30(hx_16c, hy_170, unit_04->world_z_40, 1.0f, 1, 0) == 1) {
+        if (unit_04->AttackPoint_407C30(hx_16c, hy_170, unit_04->world_z_40, 1.0f, 1, 0) == 1) {
             SetAction_412BF0(0x262);
             return 1;
         }
@@ -3698,7 +3698,7 @@ int UnitAIModule::ReplayPath_419850()
         unit_04->AddWaypoint_48E370(path_180->GetAt_4A6EE0(i).x, path_180->GetAt_4A6EE0(i).z,
                        path_180->GetAt_4A6EE0(i).y);
     int n = path_180->count_0c;
-    unit_04->M_407C30(path_180->GetAt_4A6EE0(n - 1).x, (path_180->GetAt_4A6EE0(n - 1).z),
+    unit_04->AttackPoint_407C30(path_180->GetAt_4A6EE0(n - 1).x, (path_180->GetAt_4A6EE0(n - 1).z),
                    path_180->GetAt_4A6EE0(n - 1).y, 0, 1, 0);
     order_28 = 0x2c7;
     action_30 = 0x263;

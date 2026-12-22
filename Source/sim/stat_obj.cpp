@@ -1108,7 +1108,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->objects_24) {
         for (int i = t->objects_24->count_4 - 1; i >= 0; i--)
-            ((RGE_Static_Object*)t->objects_24->data_0[i])->M_52AF30();
+            ((RGE_Static_Object*)t->objects_24->data_0[i])->Ungarrison_52AF30();
         { T49AD80List* l = t->objects_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
         t->objects_24 = 0;
     }
@@ -1211,7 +1211,7 @@ void RGE_Static_Object::Destroy_526CA0()
         }
         if (objects_24) {
             for (int i = objects_24->count_4 - 1; i >= 0; i--)
-                ((RGE_Static_Object*)objects_24->data_0[i])->M_52AF30();
+                ((RGE_Static_Object*)objects_24->data_0[i])->Ungarrison_52AF30();
             { T49AD80List* l = objects_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
             objects_24 = 0;
         }
@@ -2740,7 +2740,7 @@ void RGE_Static_Object::Kill_52A990()
 {
     if (object_state_48 < 7) {
         if (inside_obj_20)
-            M_52AF30();
+            Ungarrison_52AF30();
         if (selected_36 & 1)
             owner_0c->SelectRemove_4AD860((S622368Item*)this);
         hp_30 = 0;
@@ -2905,7 +2905,7 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
     if (!force && !o->CanAttach_DC())
         return;
     if (inside_obj_20)
-        inside_obj_20->M_52AF30();
+        inside_obj_20->Ungarrison_52AF30();
     if (tile_1c) {
         Unexplore_F4(owner_0c, 0, -1, 0);
         ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
@@ -2926,7 +2926,7 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
 }
 
 MATCH_FUNC(0x52AF30)
-void RGE_Action_Object::M_52AF30()
+void RGE_Action_Object::Ungarrison_52AF30()
 {
     RGE_Static_Object* sub = inside_obj_20;
     if (sub)
@@ -3298,7 +3298,7 @@ char RGE_Static_Object::Scatter_52B840(int zone)
         while (k > 0) {
             if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->master_08, t, x[k], y[k], w[k], h[k])) {
                 t->SetPos_52B820(world_x_38, world_y_3c, world_z_40);
-                t->M_52AF30();
+                t->Ungarrison_52AF30();
                 t->SetLocation_48CF00(px, py, world_z_40);
                 if (t->GetAI_52BDA0())
                     t->GetAI_52BDA0()->Set(px, py);

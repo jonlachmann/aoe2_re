@@ -2077,7 +2077,7 @@ void TRIBE_Building_Object::M_5350A0()
 place:
     SetPos_52B820(fx, fy, world_z_40);
     if (inside_obj_20)
-        this->M_52AF30();
+        this->Ungarrison_52AF30();
     this->SetLocation_48CF00(fx, fy, world_z_40);
     this->ChangeOwner_408960((RGE_Player*)(((void**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]));
     this->MoveTo_408200(0, fx, fy, world_z_40);
@@ -2769,7 +2769,7 @@ void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
         && inside_obj_20->master_08->type_04 == 0x50) {
         ((T530460Call*)inside_obj_20)->M_530460((AttachUnit627428*)this, -1.0f, -1.0f);
         if (inside_obj_20) {
-            this->M_52AF30();
+            this->Ungarrison_52AF30();
             this->Kill_408030();
         }
     }

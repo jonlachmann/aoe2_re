@@ -1,0 +1,8 @@
+[
+{"cls": "RGE_Static_Object", "name": "M_407B40", "new": "CanAffordRepair_407B40", "why": "vtable slot +0x098 (introduced by RGE_Static_Object, 0x407B40 = shared `return 0` stub); the only descriptive override is TRIBE_Combat_Object 0x536CA0 CanAffordRepair (owner CanAfford_59F7F0 of half the missing hp's cost); caller 0x4108D0 skips units where it is not 1"},
+{"cls": "RGE_Static_Object", "name": "M_52AF30", "new": "Ungarrison_52AF30", "why": "vtable slot +0x0E4; base body detaches this from inside_obj_20 (Detach_EC); override 0x535480 Ungarrison"},
+{"cls": "RGE_Static_Object", "name": "M_407B50", "new": "GetVisibility_407B50", "why": "vtable slot +0x0FC; override RGE_Combat_Object 0x436DD0 GetVisibility"},
+{"cls": "RGE_Static_Object", "name": "M_407BA0", "new": "TargetId_407BA0", "why": "vtable slot +0x138; override RGE_Combat_Object 0x436C70 TargetId (current task's target id)"},
+{"cls": "RGE_Static_Object", "name": "M_407BE0", "new": "IsOther_407BE0", "why": "vtable slot +0x15C; override TRIBE_Combat_Object 0x535EC0 IsOther"},
+{"cls": "RGE_Static_Object", "name": "M_407C30", "new": "AttackPoint_407C30", "why": "vtable slot +0x17C; overrides RGE_Combat_Object 0x436370 / TRIBE_Combat_Object 0x538560 AttackPoint"}
+]

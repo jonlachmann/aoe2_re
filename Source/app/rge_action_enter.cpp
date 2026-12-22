@@ -443,9 +443,9 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
         if (!is50 && ((RGE_Action_Object*)target_10) != 0)
         {
             if (r == 1)
-                target_10->M_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
+                target_10->AttackPoint_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
             else if (r == 2)
-                target_10->M_407C30(actor_08->world_x_38, actor_08->world_y_3c, target_10->world_z_40, 0, 1, 0);
+                target_10->AttackPoint_407C30(actor_08->world_x_38, actor_08->world_y_3c, target_10->world_z_40, 0, 1, 0);
         }
         return;
     }

@@ -279,7 +279,7 @@ public:
     virtual void Turn_48E940(int steps);                                     // +0x080 0x48E940
     virtual bool M_407B30();                                     // +0x084 0x407B30
     virtual void Set_52B330(unsigned short a, float b);            // +0x088 0x52B330
-    virtual int M_407B40();                                      // +0x098 0x407B40
+    virtual int CanAffordRepair_407B40();                                      // +0x098 0x407B40
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4); // +0x0A0 0x408060
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5); // +0x0A4 0x4080A0
     virtual char MoveTo_408200(RGE_Action_Object* target, float x, float y, float z); // +0x0A8 0x408200
@@ -293,8 +293,8 @@ public:
     virtual char Dec_41A410(RGE_Static_Object* worker);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
     virtual RGE_Static_Object* ActionTarget_408A90();                                      // +0x0D8 0x408A90
-    virtual void M_52AF30();                                     // +0x0E4 0x52AF30
-    virtual void M_407B50(void* a1);                             // +0x0FC 0x407B50
+    virtual void Ungarrison_52AF30();                                     // +0x0E4 0x52AF30
+    virtual void GetVisibility_407B50(void* a1);                             // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                            // +0x100 0x407B80
     virtual char Get_52BC80();                                   // +0x104 0x52BC80
     virtual void SetByte_52BC90(unsigned char v);                // +0x108 0x52BC90
@@ -307,18 +307,18 @@ public:
     virtual float F_474800();                               // +0x128 0x474800
     virtual int CanStand_48D680(float x, float y, int* ids, int n); // +0x130 0x48D680
     virtual int CanStand_48D580(float x, float y); // +0x134 0x48D580
-    virtual int M_407BA0();                                      // +0x138 0x407BA0
+    virtual int TargetId_407BA0();                                      // +0x138 0x407BA0
     virtual float Get_407BB0();                                  // +0x13C 0x407BB0
     virtual void SetByte_48E330(unsigned char v);                // +0x148 0x48E330
     virtual unsigned char M_48E300();                            // +0x14C 0x48E300
     virtual unsigned char ActionState_408B90();                            // +0x150 0x408B90
     virtual bool M_407BC0(int unused);                           // +0x154 0x407BC0
     virtual bool M_407BD0(int unused);                           // +0x158 0x407BD0
-    virtual bool M_407BE0();                                     // +0x15C 0x407BE0
+    virtual bool IsOther_407BE0();                                     // +0x15C 0x407BE0
     virtual float Get_408BC0();                                  // +0x160 0x408BC0
     virtual bool IsIdle_408A00();                                // +0x164 0x408A00
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
-    virtual int M_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
+    virtual int AttackPoint_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
     virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6); // +0x1BC 0x48D820
     virtual int Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
     virtual int Path_48D8D0(int id, float a2, float* out);        // +0x1C4 0x48D8D0

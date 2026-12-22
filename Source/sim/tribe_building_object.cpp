@@ -1660,7 +1660,7 @@ char TRIBE_Building_Object::Update_52E420()
                 M_530460(((RGE_Action_Object**)objects_24->data_0)[k], -1.0f, -1.0f);
             for (k = objects_24->count_4 - 1; k >= 0; k--) {
                 RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[k];
-                u->M_52AF30();
+                u->Ungarrison_52AF30();
                 u->Kill_408030();
             }
         }
@@ -2286,7 +2286,7 @@ int TRIBE_Building_Object::M_530460(RGE_Action_Object* u, float x, float y)
     if (FindSpot_532030((T532C10Proto*)u->master_08, &ox, &oy)) {
         M_5306A0();
         u->SetPos_52B820(ox, oy, world_z_40);
-        u->M_52AF30();
+        u->Ungarrison_52AF30();
         u->SetLocation_48CF00(ox, oy, world_z_40);
         if (x == -1.0f) {
             if (rallySet_1FC && field_20C != id_04) {
