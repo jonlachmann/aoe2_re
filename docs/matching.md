@@ -3726,3 +3726,24 @@ force over which variable each loop uses or the order of independent increments.
   0x568DA0; `new Node_496480` (also `[1]`) for 0x495AD0's node (2); Project_47D410 return/param types for
   0x49F1C0's late y1 load (2); `inline` on Intersect_49CEE0 for 0x49D7E0 (inlines its other callers, 30);
   `tx > -1` for 0x5C42D0 (7, as the old note says); clear loops for 0x5D9B00's two zero registers (41..107).
+- (agent C: tribetechhelpscreen, tu_4834F0, tribetacticalaimodule_5795F0, tribe_action_hunt/kidnap, xaudio, pnl_btn,
+  pnl_scbr, scr_sed, rmm and small sim TUs) Agent E's new-expression lever, applied in the real file: **parked
+  0x4834F0 19 -> MATCH** on the first compile (all four allocations as `new T[n]`). In this pool no other WIP
+  allocates through a cast `operator new(`/`new_5F8F60(` except 0x4858E0 (`new Run`: 29, unchanged) and the
+  inline Grow of 0x57D850 (`new int[nc]`: 3 / 10, unchanged).
+- **`lea dst,[src+K]` in the original where ours does `add src,K; mov dst,src` is a colour-order fact (0x57D850,
+  ralog).** The +K temp (prio 16) is coloured after its source's CSE web (the `l.cap` load, prio 24, ecx), so it
+  picks up `own ecx-2` from the dying source and beats its copy target's `ebx-1`; it would take ebx (and VC6
+  would emit the lea) only with a priority above the source web's. Writing the sum straight into the target
+  (`nc = cap + 32; if (nc <= n) nc = n;`) gives the lea but raises nc's priority above the buffer pointer's (roles
+  swap, 10). Read the temp's ralog row before trying more spellings of the sum.
+- **A blk-1 WIP whose bytes equal the original except jcc lengths and targets (0x53ECA0): one surviving copy of a
+  dupB-duplicated return block sits elsewhere** (`xor al,al; pop esi; ret` after case 7's last block instead of
+  case 4's; the 24 extra bytes are long jcc's to it). The full 2^9 product of `break` <-> `return 0` over the nine
+  case-level exits (no `default:`) stays at 1; gotos that route the `!target` fails into case 11's AI test (the
+  original's block map) 17..59.
+- Found nothing (record so nobody repeats): cwgreedy, ifswap, armswap, sinkinc, initx, guardmerge, posret, typesw
+  over the 20 WIPs up to blk 58; unname7, namesub2, argloc, swapadj, scopex, declmoveg, compound over the 11 up
+  to blk 29; dupobj over the 19 TUs (only matched bodies); goto from case 12's null-target arm into case 10's
+  SetState(3) copy in 0x543ED0 (7..16); base/f20 locals and k spellings in 0x5F3740 (17, and they break a later
+  MATCH in the VC5 TU); inline call helpers for 0x45BFD0's Latency/GetMe/timeGetTime ($T ranges: 2).
