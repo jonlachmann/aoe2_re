@@ -1552,6 +1552,12 @@ extern "C" double __cdecl sqrt(double v);
 // zero register, which forces an `xor ebx,ebx` at the end of the 9.13 arm and
 // shifts the rest. memset fixes the ebx part but adds `lea edx` (318);
 // unsigned/float stores and a POD struct assign: no change or worse.
+// 2026-12-22 (wave 7, 93 -> 26): the 9.18 clear as a 5-int loop (C2 unrolls it into fresh-xor
+// [ebp+disp] stores like the original; cf. 0x59C600), the 9.17 clear as memset. Both
+// clears as loops (98) give exactly the original's clear bytes, but the 9.13 loop's exit test
+// then reads `add eax,ebx` (orig `lea ecx,[ebx+eax]`, a split piece of the i-reconstruct temp
+// while the ebx zero web still reaches the 9.18 clear) and every later rr pick is one off.
+// Lever still needed: that split without the zero web (loop1 alone: 72; memset 9.17 + loop: 26).
 #pragma intrinsic(memset)
 WIP_FUNC(0x59BC60)
 C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
@@ -1632,21 +1638,14 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         sub_4BE980(fd, buf_1bae, 0x14);
     else
     {
-        ((int*)buf_1bae)[0] = 0;
-        ((int*)buf_1bae)[1] = 0;
-        ((int*)buf_1bae)[2] = 0;
-        ((int*)buf_1bae)[3] = 0;
-        ((int*)buf_1bae)[4] = 0;
+        memset(buf_1bae, 0, 0x14);
     }
     if (g_6611fc >= 9.18f)
         sub_4BE980(fd, buf_1bc2, 0x14);
     else
     {
-        ((int*)buf_1bc2)[0] = 0;
-        ((int*)buf_1bc2)[1] = 0;
-        ((int*)buf_1bc2)[2] = 0;
-        ((int*)buf_1bc2)[3] = 0;
-        ((int*)buf_1bc2)[4] = 0;
+        for (i = 0; i < 5; i++)
+            ((int*)buf_1bc2)[i] = 0;
     }
     if (g_6611fc >= 10.55f)
         sub_4BE980(fd, &g_75fc58, 1);
