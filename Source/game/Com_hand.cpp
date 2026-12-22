@@ -674,7 +674,7 @@ struct Hdr42BAF0 {
 typedef void (__cdecl *Log5Fn_42BAF0)(int h, const char* s, int a, int b, int c);
 typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
-#define TxBytes42BAF0 (this->f_4710)
+#define TxBytes42BAF0 (this->tx_bytes_4710)
 #undef Flags42BAF0
 #undef TxBytes42BAF0
 #endif
