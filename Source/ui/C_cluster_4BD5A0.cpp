@@ -4,12 +4,6 @@
 // value; when absent, clear the first byte of the 0x73E354 fallback and return
 // its address.
 extern char g_73e354[];
-struct T4BD560Node {
-    int field_00;
-    int field_04;                 // +0x04 returned slot
-    char pad_08[0x24 - 0x08];
-    T4BD560Node* next;            // +0x24
-};
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
 extern int __stdcall sub_4BD5B0(int a1);

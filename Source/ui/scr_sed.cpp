@@ -540,8 +540,6 @@ public:
 #define SEDPL ((TSedPlayer*)g_game_6645c4->CurrentPlayer_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 #include "globals.hpp"
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x507160 — scenario editor screen destructor: drop the save/menu dialogs
 // by name, release every child control (0x4A2120), free the record table,
@@ -920,7 +918,6 @@ public:
 // condition, no m at all, permute.py (6x60, no gain).
 #include "ui/C_vt621200.hpp"   // folded: T50A060Master
 struct T50A060Unit { char pad_00[0x18]; RGE_Master_Static_Object* master_18; };
-
 
 // 0x50A2A0 — mouse move: show the help string of the active child under the
 // cursor (editor screen children first, then the +0x914 panel's) in +0x910.
@@ -1461,14 +1458,6 @@ extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
 // panel system overlaps it (either rect has an edge inside or spanning the
 // other on both axes), forward to the focused panel's slot +0x20.
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-class SGOvPanel_4DA4B0 {
-public:
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
-    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
-    virtual void Redraw_20(int a);
-    char pad_04[0x24 - 4];
-    TRect rect_24;      // +0x24
-};
 
 // 0x4DA4A0 — thiscall forwarder to 0x4A08C0.
 #include "ui/C_scr_game_views.hpp"   // T4A08C0 / T4364F0
@@ -1484,111 +1473,6 @@ extern int g_740678;
 extern int g_740680;
 extern unsigned char g_6645d8;
 
-class G4D70Pnl {                  // panels / buttons built by the game screen
-public:
-    virtual void s00();
-    virtual int Setup_04(int area, G4D70Pnl* parent, int a3, int a4, int a5, int a6, int a7);
-    virtual void s08(); virtual void s0c(); virtual void s10();
-    virtual void Show_14(int on);
-
-    void SetTextColors_4AF800(int a, int b, int c);
-    void M_4B0EA0(int a);
-    void Set_4AF4B0(short index, int a, int b);
-    void SetTextId_5A5D90(int id);
-    void SetE8_4A21B0(int a, int b);
-    void SetInt_5AED50(int v);
-    void M_4AF360(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Set_4AF930(int a, int b, int c, int d, int e, int f, int g);
-    void Set_5A6790();
-    void SetShape_4AF4D0(short index, int value, short flag);
-    void SetRadioGroup_4AF400(int* group, short n);
-    void SelectRadio_4AF870();
-    void M_4B6C30(int a, int b, int c);
-    void SetTextColors_4BBA80(int color, int shadow);
-    void SetBackground_4BBAC0(int a, int b);
-    void SetBackgroundShape_4BBAE0(char* name, int id);
-    void SetFont_4BB990(int* a1, int a2, int a3);
-    void SetAlign_4BB9E0(int a1, int a2);
-    int M_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-                 int a10, int a11, int a12, int a13, int a14, int a15, int a16);
-    void M_4A1E50(int a1, short a2);
-    void SetMultiState_4AF490(short v);
-    void Refresh_5AC630();
-    void SetPlayer_5AC660(int kind, int id);
-    void M_4BBA40(int v);
-    int Setup_5D2410(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, char* a9);
-    void SetTable_5D4000(void* t);
-    void SetWorld_5D40C0(void* p);
-    int Setup_443B00(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-    void SetWorld_443D90(void* w);
-    void     SetPlayer_4441C0(void* p);
-
-    char pad_04[0xdc - 4];
-    int f_dc;                     // +0xDC creation error
-};
-class G4D70Msg : public G4D70Pnl {                                             // 0x4B6890
-public:
-    G4D70Msg(int a1, int a2, int a3);
-    char pad_e0[0x390 - 0xe0];
-    G4D70Msg* f_390;              // +0x390 radio partners
-    G4D70Msg* f_394;              // +0x394
-};
-class G4D70View : public G4D70Pnl {                                            // 0x5C5330
-public:
-    G4D70View();
-    char pad_e0[0x364 - 0xe0];
-    G4D70Msg* f_364;              // +0x364
-    char pad_368[0x978 - 0x368];
-};
-class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
-public:
-    G4D70Map();
-    char pad_e0[0x154 - 0xe0];
-    G4D70View* f_154;             // +0x154
-    char pad_158[0x228 - 0x158];
-};
-class G4D70P68 : public G4D70Pnl {                                             // 0x5A68A0
-public:
-    G4D70P68(int a1, void* a2, int a3, void* a4);
-    char pad_e0[0x194 - 0xe0];
-};
-class G4D70P74 : public G4D70Pnl {                                             // 0x5A7420
-public:
-    G4D70P74(int a1, void* a2, int a3, int a4, int a5, TShape* a6, TShape* a7,
-             TShape** a8, void* a9);
-    char pad_e0[0x968 - 0xe0];
-};
-class G4D70Btn : public G4D70Pnl {                                             // 0x5A5C50
-public:
-    G4D70Btn(int a1, void* a2, int a3, int a4, int a5, int a6, TShape* a7);
-    char pad_e0[0x2e4 - 0xe0];
-    unsigned char f_2e4;          // +0x2E4
-    char pad_2e5[0x2e8 - 0x2e5];
-    int f_2e8;                    // +0x2E8
-    char pad_2ec[0x624 - 0x2ec];
-};
-class G4D70Tim : public G4D70Pnl {                                             // 0x5AC2E0
-public:
-    G4D70Tim(int a1, G4D70Pnl* a2);
-    char pad_e0[0x178 - 0xe0];
-};
-class G4D70Txt : public G4D70Pnl {                                             // 0x4B9F70
-public:
-    G4D70Txt();
-    char pad_e0[0x1a8 - 0xe0];
-};
-class G4D70Unit : public G4D70Pnl {                                            // 0x4CC540
-public:
-    G4D70Unit(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
-              int a10, void* a11, G4D70Pnl* a12, G4D70Pnl* a13);
-    char pad_e0[0x124 - 0xe0];
-};
-class G4D70Drop : public G4D70Pnl {                                            // 0x4A4ED0 result
-public:
-    char pad_e0[0x100 - 0xe0];
-    G4D70Pnl* f_100;              // +0x100 its list
-};
-class G4D70Snd { public: int AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 struct G4D70Player { char pad_00[0x9c]; int f_9c; };
 
@@ -1617,229 +1501,11 @@ public:
     int f_1c8c;                   // +0x1C8C
 };
 
-class TScr4D70 {
-public:
-    TScr4D70(char* name);         // 0x4B9B30
-    ~TScr4D70();                  // 0x4B9B50
-
-    int M_4B9B60(int a1, char* a2, int a3, int a4);
-    int M_4A4830(G4D70Pnl* parent, G4D70Pnl** out, char* text, int x, int y, int w, int h,
-                 int font, int a9, int a10, int a11);
-    int M_4A4570(void* parent, G4D70Pnl** out, int id, int x, int y, int w, int h,
-                 int font, int a9, int a10, int a11);
-    int M_4A4ED0(void* parent, G4D70Pnl** out, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9);
-    void SetCurrChild_4A1DD0(G4D70Pnl* p);
-
-    char pad_00[0x14];
-    int f_14;                     // +0x14 width
-    int f_18;                     // +0x18 height
-    char pad_1c[0x20 - 0x1c];
-    int f_20;                     // +0x20 draw area
-    char pad_24[0xdc - 0x24];
-    int f_dc;                     // +0xDC error flag
-    char pad_e0[0x328 - 0xe0];
-    unsigned char f_328[6];       // +0x328 button colours
-    char pad_32e[0x45c - 0x32e];
-    int f_45c;                    // +0x45C
-    char pad_460[0x470 - 0x460];
-    char f_470;                   // +0x470
-    char pad_471[0x7e4 - 0x471];
-};
-
-class C_scr_game_4D70C0 : public TScr4D70 {
-public:
-    C_scr_game_4D70C0();
-
-    void HistoryReset_4E7C60(int mode);
-    int SetButton_4DFDB0(G4D70Pnl* btn, int a2, int type, int a4, char* text, int id);
-    void Layout_4E45C0(int show, int width, int height);
-    int M_4DA600(int w, int h);
-    void SetPlayer_4DF230(int unused, int id);
-    void FillScores_4E0110();
-    void SetPanelMode_4E84C0(int a);
-    void M_4E8570();
-
-    int f_7e4;
-    int f_7e8;
-    int f_7ec;
-    int f_7f0[5];
-    int f_804[5];
-    char pad_818[0x82c - 0x818];
-    int f_82c;
-    char pad_830[0x1008 - 0x830];
-    TShape* f_1008;
-    TShape* f_100c;
-    TShape* f_1010;
-    TShape* f_1014;
-    TShape* f_1018;
-    TShape* f_101c;
-    TShape* f_1020;
-    TShape* f_1024;
-    TShape* f_1028[5];
-    char pad_103c[0x1040 - 0x103c];
-    TShape* f_1040;
-    TShape* f_1044;
-    TShape* f_1048;
-    TShape* f_104c;
-    TShape* f_1050;
-    TShape* f_1054;
-    TShape* f_1058;
-    TShape* f_105c;
-    TShape* f_1060;
-    G4D70View* f_1064;
-    G4D70Map* f_1068;
-    G4D70Pnl* f_106c;
-    G4D70Pnl* f_1070;
-    G4D70Btn* f_1074[29];
-    G4D70Btn* f_10e8;
-    G4D70Btn* f_10ec;
-    G4D70Btn* f_10f0;
-    G4D70Btn* f_10f4;
-    G4D70Btn* f_10f8;
-    G4D70Btn* f_10fc;
-    G4D70Btn* f_1100;
-    G4D70Btn* f_1104;
-    int f_1108;
-    TShape* f_110c;
-    int f_1110;
-    char pad_1114[0x1118 - 0x1114];
-    G4D70Pnl* f_1118;
-    G4D70Pnl* f_111c;
-    G4D70Pnl* f_1120;
-    G4D70Pnl* f_1124;
-    G4D70Msg* f_1128;
-    char pad_112c[0x1130 - 0x112c];
-    G4D70Pnl* f_1130;
-    G4D70Pnl* f_1134;
-    G4D70Tim* f_1138;
-    G4D70Tim* f_113c[10];
-    G4D70Msg* f_1164;
-    G4D70Msg* f_1168;
-    G4D70Msg* f_116c;
-    G4D70Msg* f_1170;
-    G4D70Msg* f_1174;
-    G4D70Msg* f_1178;
-    G4D70Msg* f_117c[8];
-    int f_119c;
-    G4D70Pnl* f_11a0;
-    G4D70Txt* f_11a4;
-    G4D70Pnl* f_11a8;
-    G4D70Txt* f_11ac;
-    G4D70Msg* f_11b0[15];
-    char pad_11ec[0x11f4 - 0x11ec];
-    G4D70Msg* f_11f4[3];
-    RGE_Game_World* f_1200;
-    int f_1204;
-    unsigned long f_1208;
-    int f_120c;
-    unsigned long f_1210;
-    int f_1214;
-    char pad_1218[0x121c - 0x1218];
-    int f_121c;
-    int f_1220;
-    int f_1224;
-    int f_1228;
-    short f_122c;
-    short f_122e;
-    short f_1230;
-    short f_1232;
-    short f_1234;
-    char pad_1236[0x12c8 - 0x1236];
-    int f_12c8;
-    unsigned long f_12cc;
-    int f_12d0;
-    int f_12d4;
-    int f_12d8;
-    int f_12dc;
-    int f_12e0;
-    int f_12e4;
-    int f_12e8;
-    int f_12ec;
-    int f_12f0;
-    int f_12f4;
-    int f_12f8;
-    int f_12fc;
-    int f_1300;
-    int f_1304;
-    char f_1308[0x400];
-    int f_1708;
-    int f_170c;
-    int f_1710;
-    int f_1714;
-    int f_1718;
-    int f_171c;
-    int f_1720;
-    unsigned long f_1724;
-    int f_1728;
-    unsigned long f_172c;
-    int f_1730;
-    int f_1734;
-    int f_1738;
-    int f_173c;
-    int f_1740;
-    int f_1744;
-    int f_1748;
-    int f_174c;
-    int f_1750;
-    int f_1754;
-    int f_1758;
-    int f_175c;
-    char f_1760;
-    char pad_1761[0x1794 - 0x1761];
-    int f_1794;
-    int f_1798;
-    unsigned long f_179c;
-    int f_17a0;
-    int f_17a4;
-    int f_17a8;
-    int f_17ac;
-    int f_17b0;
-    int f_17b4;
-    char f_17b8;
-    char pad_17b9[0x17bc - 0x17b9];
-    int f_17bc;
-    int f_17c0;
-    int f_17c4;
-    int f_17c8;
-    int f_17cc;
-    int f_17d0;
-    int f_17d4;
-    int f_17d8;
-    int f_17dc;
-    int f_17e0;
-    char f_17e4;
-    char pad_17e5[0x17e8 - 0x17e5];
-    int f_17e8;
-    int f_17ec;
-    int f_17f0;
-    int f_17f4;
-    char f_17f8;
-    char f_17f9;
-    char f_17fa;
-    char pad_17fb[0x17fc - 0x17fb];
-    int f_17fc;
-    unsigned long f_1800;
-    int f_1804;
-    int f_1808;
-    unsigned char f_180c;
-    unsigned char f_180d;
-    unsigned char f_180e;
-    char pad_180f[0x1814 - 0x180f];
-    int f_1814;
-    int f_1818;
-};
-
 #define APP4D70 ((A4D70*)g_game_6645c4)
 #define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
 
 #pragma intrinsic(memset)
 #endif
-
-class Td4d9b10 {
-public:
-    void Other_4d9b10();
-};
 
 // 0x4D9B10 — game screen destructor: stop the +0x1200 world sound (0x740680),
 // destroy the config dialog, release the end sound (+0x17AC), delete the
@@ -1849,74 +1515,6 @@ public:
 // like 0x4D0AF0 (local view kept: real screen-base dtor for the EH frame).
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_520720.hpp"
-class Pnl_4D9B10 {
-public:
-    virtual ~Pnl_4D9B10();
-};
-class B4D9B10 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4D9B10();                   // 0x4B9B50
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x1008 - 4];
-};
-class C_scr_game_4D9B10 : public B4D9B10 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_scr_game_4D9B10();
-    TShape* shape_1008[8];  // +0x1008..+0x1024
-    TShape* shape_1028[6];  // +0x1028 ([1..4] owned)
-    TShape* shape_1040[9];  // +0x1040..+0x1060
-    Pnl_4D9B10* view_1064;        // +0x1064
-    Pnl_4D9B10* map_1068;         // +0x1068
-    Pnl_4D9B10* pnl_106c;         // +0x106C
-    Pnl_4D9B10* pnl_1070;         // +0x1070
-    Pnl_4D9B10* btn_1074[29];     // +0x1074
-    void* pnl_10e8;               // +0x10E8
-    void* pnl_10ec;
-    void* pnl_10f0;
-    void* pnl_10f4;
-    void* pnl_10f8;
-    void* pnl_10fc;
-    void* pnl_1100;
-    void* pnl_1104;
-    void* pnl_1108;               // +0x1108
-    TShape* shape_110c;     // +0x110C
-    char pad_1110[0x1118 - 0x1110];
-    void* pnl_1118;               // +0x1118
-    void* pnl_111c;
-    void* pnl_1120;
-    void* pnl_1124;
-    Pnl_4D9B10* pnl_1128;         // +0x1128
-    char pad_112c[0x1130 - 0x112c];
-    Pnl_4D9B10* pnl_1130;         // +0x1130
-    Pnl_4D9B10* pnl_1134;
-    Pnl_4D9B10* pnl_1138;
-    Pnl_4D9B10* pnl_113c[10];     // +0x113C
-    Pnl_4D9B10* pnl_1164;
-    Pnl_4D9B10* pnl_1168;
-    Pnl_4D9B10* pnl_116c;
-    Pnl_4D9B10* pnl_1170;
-    Pnl_4D9B10* pnl_1174;
-    Pnl_4D9B10* pnl_1178;
-    Pnl_4D9B10* chat_117c[8];     // +0x117C
-    int chat_n_119c;
-    Pnl_4D9B10* ovl_11a0;         // +0x11A0
-    Pnl_4D9B10* pnl_11a4;
-    Pnl_4D9B10* pnl_11a8;
-    Pnl_4D9B10* pnl_11ac;
-    Pnl_4D9B10* rows_11b0[15];    // +0x11B0
-    char pad_11ec[0x11f4 - 0x11ec];
-    Pnl_4D9B10* pnl_11f4[3];      // +0x11F4
-    SGGame* game_1200;                // +0x1200
-    char pad_1204[0x121c - 0x1204];
-    void* rec_121c;               // +0x121C
-    void* rec_1220;
-    void* rec_1224;
-    void* rec_1228;
-    char pad_122c[0x17ac - 0x122c];
-    C_cluster_520720* sound_17ac;     // +0x17AC
-};
 #endif
 
 // 0x4DB890 - per-frame game-screen tick (called from the app idle tick
@@ -1960,36 +1558,6 @@ public:
 #ifndef MATCHED_NATIVE
 #include "game/C_global_6645C4.hpp"   // hotkey table (0x5BC9B0) and its key record
 extern int g_6542c0;
-// local views kept: the save-screen ctors have no class header yet; the
-// overlay's key_down_action slot (+0xBC) and the sound object's +0xE8 slot.
-class SGKeySave {                    // 0x4FFE70 multiplayer save screen
-public:
-    SGKeySave(char* name, int a2);
-    char pad[0xa10];
-};
-class SGKeySave2 {                   // 0x504EB0 save screen
-public:
-    SGKeySave2(int a1, int a2, int a3, int a4);
-    char pad[0xa18];
-};
-class SGKeyPanel {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
-    virtual void sb0(); virtual void sb4(); virtual void sb8();
-    virtual int KeyDown_BC(int key, int count, int alt, int ctrl, int shift);   // +0xBC
-    virtual void sc0();
-    virtual int Action_C4(SGPnl* who, int code, int a, int b);   // +0xC4
-    char pad_04[0x6c - 4];
-    int active_6c;                // +0x6C
-};
-class SGKeySnd {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
-    VS4(s11) VS4(s12) VS4(s13)
-    virtual void se0(); virtual void se4();
-    virtual void V_E8();          // +0xE8
-};
-struct SGKeyUnit { char pad[0x38]; float x_38; float y_3c; };
 #endif
 
 // 0x4DD780 - game-screen action handler (slot +0xC4): the overlay at +0x11A0
@@ -2011,11 +1579,6 @@ struct SGKeyUnit { char pad[0x38]; float x_38; float y_3c; };
 #include "ui/C_vt622368.hpp"
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_520CE0.hpp"
-class SGLoadScr {                    // 0x4EAB30 "Load Saved Game Screen"
-public:
-    SGLoadScr();
-    char pad[0x800];
-};
 #endif
 // guided search 2026-12-17: blk 34 -> 29 via L2669: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*; L2674: `g_comm_handler_664520->cmdLog_1610` through a block-scoped TCommandLog*
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
@@ -2048,12 +1611,6 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // this function do happen); the operand mismatch is not visible in the log.
 #ifndef MATCHED_NATIVE
 extern int g_6542C0;
-// local view kept: 0x58EA60 has no class header yet (also T5B9430Rec in sim).
-class SGRec820 {
-public:
-    SGRec820(TRIBE_Screen_Game* game);   // 0x58EA60
-    char pad[0x820];
-};
 #endif
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
@@ -2079,14 +1636,6 @@ extern char g_6543e8[];
 // in the condition, `changed` reused as the pointer (second def): no change.
 extern int g_740680;
 
-// 0x4DFA70 — button label: the object's name (string `id`) followed by its
-// cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
-// cost record (type -1 or > 3 = unused). Returns `out`.
-struct SGCost3 {                  // three resource cost slots at +0x8
-    char pad_00[8];
-    struct { short type; float amount; } c[3];
-};
-
 typedef int (__cdecl* Sprintf3_4DFDB0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf4_4DFDB0)(char*, const char*, const char*, const char*);
 extern char g_64e428[];
@@ -2102,46 +1651,17 @@ extern int g_6542cc;
 // orders records by +0x10, +0x8, +0xC, +0x4, larger first.
 extern void* g_74066C;
 extern void* g_740670;
-struct SGSortRec_4E0330 { int f0; int f4; int f8; int fc; int f10; };
-
-// 0x4E03B0 — the in-game score list (rows +0x11B0): one record per player
-// slot 1..0x4219F0 whose 0x422210 player is valid: slot, player, team number
-// (allied players share the first one's), own score (+0x84 0x4A2060) and the
-// team's average score; sorted by 0x4E0330. In multiplayer the human with
-// the slowest turn timing (1000/frame time) is remembered. Each row gets
-// "[ally][enemy] name: score/team" (strings 0xC22/0xC23 by 0x4E8230/0x4E8270),
-// the player colour, font 8 (or 0xB) and the ovl2 lag icons (0x11 slowest,
-// 0x13/0x14 for a 0x42D690 lag over 500/1100); the rows above are hidden.
-struct SGScoreRec_4E03B0 { int slot_0; int player_4; int team_8; int score_c; int team_score_10; };
 
 // 0x4E0A40 — minimap mode 2 info: count the current player's objects by
 // class/id into 13 buckets, show the three resource rows (+0x11E8/+0x11E4/
 // +0x11E0, strings 0x5014..0x5016) when the player has +0xA1C, then one row
 // per non-empty bucket (strings 0x5017..0x5022, 0x502B) and hide the rest.
 #include "ui/C_vt621200.hpp"   // folded: SGMaster_4E0A40, SGMaster_4E2CD0, SGMaster_4E3AB0, SGMaster_4E3D00, SGMaster_4E7A80, T4E4510Master
-class SGUnit_4E0A40 {
-public:
-    VS4(t0) VS4(t1) VS4(t2) VS4(t3) VS4(t4) VS4(t5) VS4(t6) VS4(t7) VS4(t8) VS4(t9) VS4(t10)
-    VS4(t11) VS4(t12) VS4(t13) VS4(t14) VS4(t15) VS4(t16) VS4(t17) VS4(t18) VS4(t19) VS4(t20)
-    VS4(t21) virtual void t22();
-    virtual char V_164();
-    int f4;
-    RGE_Master_Static_Object* master_8;
-};
-struct SGObjList { int f0; SGUnit_4E0A40** objs_4; int count_8; };
 typedef int (__cdecl* Sprintf3_4E0A40)(char* dst, char* fmt, int a);
 typedef int (__cdecl* Sprintf4_4E0A40)(char* dst, char* fmt, int a, int b);
 
 #define CNT_4E1060(id) (((RGE_Player*)game_1200->objs_4c[game_1200->cur_94])->type_count2_974[id])
 #undef CNT_4E1060
-
-// 0x4E6680 — kind-3 arm: like 0x4E68A0 for list kind 0x76: buttons for each
-// record with an id in 0..0xE5 whose type is 2 or (player +0xA8 +0x148 > 0).
-// Fixed W8: the cost label gets the record (not the object) and the final
-// 0xD button is set when +0x148 is NOT > 0 (`test ah,0x41; je skip`). The
-// dead pad moves plist's C2 symbol id so `&(*plist)[i]` adds base + offset
-// (docs/matching.md "SIB base/index order").
-struct SGAttr_4E6680 { char pad[0x148]; float f148; };
 
 // 0x4E6C30 — building command buttons for the selected own building (master
 // type 0x50): unless it is busy with command 0x66/0x67/0x7B..0x7D (or its
@@ -2166,37 +1686,6 @@ struct SGAttr_4E6680 { char pad[0x148]; float f148; };
 #include "ui/T49AD80List.hpp"   // 0x49AEB0 unit list
 #endif
 
-// Idle-unit cycling (0x4E7840 / 0x4E7930): units of the player's +0x78 list,
-// +0x20 is the unit this one is attached to (garrison/transport).
-class SGUnit_4E7A80 {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
-    VS4(s10) VS4(s11) VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19)
-    VS4(s20) VS4(s21) virtual void s58();
-    virtual char V_164();
-    int id_4;                     // +0x04
-    RGE_Master_Static_Object* master_8;    // +0x08
-    char pad_0c[0x20 - 0xc];
-    SGUnit_4E7A80* owner_20;      // +0x20
-    char pad_24[0x38 - 0x24];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x48 - 0x40];
-    char b48;                     // +0x48
-};
-struct SGList_4E7A80 { int f0; SGUnit_4E7A80** objs_4; int count_8; };
-class SGPly_4E7840 {
-public:
-    void SelectClear_4AD800();
-    void SelectGroup_4AD5A0(SGUnit_4E7A80* obj, int a);
-    void SetPos_4ACA30(float x, float y, int force);
-    void Set_4ACA10(unsigned short a, unsigned short b);
-    char pad[0x78];
-    SGList_4E7A80* list_78;       // +0x78
-    char pad_7c[0x1a4 - 0x7c];
-    SGUnit_4E7A80* sel_1a4;       // +0x1A4
-};
-
 // 0x4E7A80 — find the next idle villager after unit id (wrapping, the +0x830
 // history table records attached owners already visited).
 // WIP: register swap only: the original has this in ebx and idx in edi (ours
@@ -2205,44 +1694,10 @@ public:
 // wrap (copy-propagated to 0): no change.
 #include "types/engine-late/C_cluster_5EA420.h"
 
-// 0x4E7E40 — commands 0x7F..0x82 / 0x83..0x86: player 0x59F6B0 / 0x59F750
-// with 1, 0, 2, 0x38.
-class SGPly_4E7E40 { public: void Cmd_59F6B0(int a); void Cmd_59F750(int a); };
-
-// 0x4E7EC0 — with a pending view target (+0x1BEC), centre the player's view
-// on +0x1BF0/+0x1BF4 and redraw.
-class T4E7EC0Player {
-public:
-    void SetPos_4ACA30(float x, float y, int force);
-    void Set_4ACA10(unsigned short a, unsigned short b);
-    char pad_00[0x1bdc];
-    int f1bdc;                    // +0x1BDC
-    float f1be0;                  // +0x1BE0
-    float f1be4;                  // +0x1BE4
-    char pad_1be8[0x1bec - 0x1be8];
-    int f1bec;                    // +0x1BEC
-    float f1bf0;                  // +0x1BF0
-    float f1bf4;                  // +0x1BF4
-};
-
-// 0x4E80B0 — open the one-button tech tree screen (0x44F1D0, 0x1D98 bytes);
-// on failure delete it again.
-class T4E80B0Tree {
-public:
-    T4E80B0Tree(TRIBE_Screen_Game* parent, void* player, int a3);   // 0x44F1D0
-    virtual void Destroy_00(int flags);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1d98 - 0xe0];
-};
-
 // 0x4E8230 — two-level live-object predicate.
 
 // 0x4E82B0 — scroll the chat window by six lines (dir < 0 up, > 0 down) and
 // redraw its eight lines from the comm object's chat ring.
-
-// 0x4E8510 — the +0x1028 table entry of the current player's +0xA1 index.
-class T4E8510Player { public: char pad_00[0xa1]; unsigned char field_a1; };
 
 extern unsigned g_740674;     // last tooltip show time
 typedef int (__cdecl* Sprintf3_4E1FD0)(char*, const char*, const char*);
@@ -2275,53 +1730,6 @@ extern unsigned char g_6645D8;
 typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf4_4E2370)(char*, const char*, const char*, const char*);
 
-// 0x4E2A50 — research/build request `id` for the current player: when the
-// player can afford it (0x59F7F0), latch the id (+0x424/+0x426/+0x428 of the
-// game object), post string 0xC18/0xC17 and send command 0x15/7; otherwise
-// post the 0x67 "cannot afford" text the game object formats.
-struct SGTechInfo_4E2A50 { char pad[0x5e]; short n_5e; char pad_60[0x70 - 0x60]; unsigned char flags_70; };
-struct SGTech_4E2A50 { char pad[0x16]; short type_16; SGTechInfo_4E2A50* info_18; };
-class SGPly_4E2A50 {
-public:
-    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
-    char pad_00[0x74];
-    SGTech_4E2A50** tech_74;      // +0x74
-};
-
-// Current player (0x41F840) and its selected object, as used by 0x4E3F50 /
-// 0x4E6160 / 0x4E61F0.
-class T4E6160Obj {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
-    virtual void x2c(); virtual void x2d();
-    virtual void V_B8();          // +0xB8
-    char pad_04[0x78 - 4];
-    int field_78;                 // +0x78 id
-};
-class T4E6160Player {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10)
-    virtual void xb0();
-    virtual void V_B4(int a1, float x, float y);   // +0xB4
-    virtual void xb8(); virtual void xbc();
-    VS4(s12) VS4(s13)
-    virtual void V_E0(char mode); // +0xE0
-    virtual void xe4(); virtual void xe8(); virtual void xec();
-    virtual void xf0();
-    virtual void V_F4(int mode);  // +0xF4
-    virtual void xf8();
-    virtual void V_FC(int id, int a1);   // +0xFC
-    virtual void V_100(int id);          // +0x100
-    char pad_04[0x1a4 - 4];
-    T4E6160Obj* obj_1a4;          // +0x1A4 selected object
-    char pad_1a8[0x1be0 - 0x1a8];
-    float f1be0;                  // +0x1BE0
-    float f1be4;                  // +0x1BE4
-    char pad_1be8[0x1bf0 - 0x1be8];
-    float f1bf0;                  // +0x1BF0
-    float f1bf4;                  // +0x1BF4
-};
-
 // 0x4E2CD0 — select the first of the current player's 40 tracked objects
 // that is owned by the player (or by a mutually allied type-2 player) and is
 // not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
@@ -2342,149 +1750,16 @@ public:
     int count_24c;                // +0x24C
 };
 
-// Dialogs the game-screen buttons open (operator new + ctor(screen)).
-class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };
-class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[0x80c]; };
-class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[0xa54]; };
-
-// 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
-// redraw the view. (0x421C70/0x421C90 take a byte flag here.)
-class T4E3020App { public: void M_421C70(char v); void M_421C90(char v); };
-
 // 0x4E30C0 — toggle the game object's +0x914 flag (first toggle-off only
 // arms 0x75FF48) and swap the +0x11AC / +0x106C panels.
 extern int g_75FF48;
-
-// 0x4E3440 — unless vetoed, run the current player's 0x59F0A0.
-class T4E3440Player { public: void Cmd_59F0A0(); };
-
-// 0x4E3650 — player 0x4AD800 (when b), then 0x4ADAD0(a, default 10); refresh.
-class SGPly_4E3650 {
-public:
-    void SelectClear_4AD800();
-    void SelectGroupId_4ADAD0(int a);
-    void Reset_4ADF40();
-    void ClearSelGroup_4ADF60();
-};
-
-// 0x4E36B0 — (game mode 6: world manager 0x43A720) pause, open the 0x44BD30
-// dialog.
-class SGDlg_44BD30 { public: SGDlg_44BD30(TRIBE_Screen_Game* scr); char pad[0x830]; };
-
-// 0x4E3760 — when the player's slot +0xA8 query succeeds: string 0xBE0,
-// command 4.
-class SGPly_4E3760 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29();
-    virtual char V_A8(void** out0, short* out1, int a, int b, int c, int d, int e, int f);
-};
 
 // 0x4E3960 — (0x421800) player 0x4AD800, refresh, (screen 6 / +0x1E0 == 1:
 // command 0) then game-object slot +0x14(a).
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 
-// 0x4E39D0 — build request `id`: when the player can afford it (0x59FA60)
-// queue it (0x59EF10); otherwise post the 0x67 "cannot afford" text.
-class SGPly_4E39D0 {
-public:
-    char M_59FA60(int id, short* need, int a, int b);
-    void Cmd_59EF10(int id);
-};
-
-// 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
-// kinds; town centre 0x6D falls back to 0x1BC): select it, centre the view.
-struct SGObj_4E3AB0 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
-class SGPly_4E3AB0 {
-public:
-    SGObj_4E3AB0* NextOfType_59E570(int id, SGObj_4E3AB0* after);
-    void SelectClear_4AD800();
-    void SelectGroup_4AD5A0(SGObj_4E3AB0* obj, int a);
-    void SetPos_4ACA30(float x, float y, int force);
-    void Set_4ACA10(unsigned short a, unsigned short b);
-    char pad[0x1a4];
-    SGObj_4E3AB0* sel_1a4;        // +0x1A4
-};
-
-// 0x4E3CD0 — unless vetoed, the current player's slot +0xC4.
-class T4E3CD0Player {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48();
-    virtual void V_C4();          // +0xC4
-};
-
-// 0x4E3D00 — train n (capped so the queue stays <= 15) of `id` at the
-// selected building (+0x1214, master type 0x50): full queue posts 0xC10;
-// otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
-// afford" text when n was not; then latch the id and queue (0x58E590).
-struct SGObj_4E3D00 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
-class SGPly_4E3D00 {
-public:
-    char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
-};
-
-// 0x4E4280 — player 0x59EF90(a).
-class SGPly_4E4280 { public: void Cmd_59EF90(int a); };
-
-// 0x4E43A0 — with a player +0x1A4 selection: view 0x5DB200 + redraw; for
-// selection kinds 10/2 flash the +0x20C target of the +0x1214 object;
-// string 0xC0C, command 0x6F.
-class SGView_4E43A0 {
-public:
-    void FreeAnims_5DB200();
-    void Flash_5D3AA0(int id, int ms, int a, int b);
-};
 #include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
-class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
-
-// 0x4E4490 — with a player +0x1A4 selection: flash it in the view and hand
-// its id to the object manager 0x58E8B0.
-struct SGSel_4E4490 { void* vptr; int id_4; };
-class SGPly_4E4490 { public: char pad[0x1a4]; SGSel_4E4490* sel_1a4; };
-class SGMgr_4E4490 { public: void Send121_58E8B0(int id); };
-
-// 0x4E4510 — does the current player own a building (master type 0x28..0x50)
-// whose slot +0x164 test fails? Walks the 40-entry +0x1A8 object table.
-// The `cmp i,40; jge exit; jmp top` latch is an explicit `if (++i >= 40)
-// break;` inside while (1).
-class T4E4510Obj {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
-    VS4(s12) VS4(s13) VS4(s14) VS4(s15) VS4(s16) VS4(s17) VS4(s18) VS4(s19) VS4(s20) VS4(s21)
-    virtual void s160();
-    virtual char V_164();         // +0x164
-    char pad_04[8 - 4];
-    RGE_Master_Static_Object* master_8;      // +0x08
-};
-class T4E4510Player {
-public:
-    char pad_00[0x1a8];
-    T4E4510Obj* obj_1a8[40];      // +0x1A8
-    char pad_248[0x24c - 0x248];
-    int count_24c;                // +0x24C
-};
 
 // 0x4E4570 — delete the +0x17AC sound, then the panel base 0x4A2280.
 #include "ui/C_TRIBE_Screen_Options.hpp"   // folded: T4A2280, T4E4570Base
@@ -2505,29 +1780,7 @@ public:
 #ifndef MATCHED_NATIVE
 class RGE_Static_Object;
 #endif
-// Player view for the 0x4E5E40..0x4E6340 command handlers: slot +0xA8 picks
-// a target (out object, out id), +0xF8 selects, +0x1A4 is the selection and
-// +0x1A8 the 0x24C-entry group table.
-struct SGGrp_4E5F60 { char pad[0x37]; unsigned char id_37; };
 #include "sim/C_vt627094.hpp"   // folded: SGSel_4E5E40
-class SGPly_4E5E40 {
-public:
-    VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
-    virtual void s28(); virtual void s29();
-    virtual char V_A8(int* out0, int* out1, int a, int b, int c, int d, char e, int f);
-    VS4(t0) VS4(t1) VS4(t2) VS4(t3)
-    virtual void u0(); virtual void u1(); virtual void u2();
-    virtual void V_F8(int id);
-    char pad_04[0x1a4 - 4];
-    RGE_Static_Object* sel_1a4;        // +0x1A4
-    SGGrp_4E5F60* grp_1a8[41];    // +0x1A8
-    int ngrp_24c;                 // +0x24C
-};
-class SGMgr_4E5E40 {
-public:
-    void Send111_58E5E0(int obj, int id, float x, float y, int a, int b);
-    void SendUnitOrder_58E4A0(int obj, int id, int a, int b, int c, float x, float y, int d);
-};
 
 // 0x4E63F0 — set the +0x17B8 flag; clearing it resets the +0x10B4 button.
 #include "sim/C_tpnl_btn.hpp"   // folded: SGBtn_4E63F0
@@ -11231,7 +10484,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // the three exits (12 combinations): no change.
 // wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
 // exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27, kSymPad51A2E0_28, kSymPad51A2E0_29, kSymPad51A2E0_30, kSymPad51A2E0_31, kSymPad51A2E0_32, kSymPad51A2E0_33, kSymPad51A2E0_34, kSymPad51A2E0_35, kSymPad51A2E0_36, kSymPad51A2E0_37, kSymPad51A2E0_38, kSymPad51A2E0_39, kSymPad51A2E0_40, kSymPad51A2E0_41, kSymPad51A2E0_42, kSymPad51A2E0_43, kSymPad51A2E0_44, kSymPad51A2E0_45, kSymPad51A2E0_46, kSymPad51A2E0_47, kSymPad51A2E0_48, kSymPad51A2E0_49, kSymPad51A2E0_50, kSymPad51A2E0_51, kSymPad51A2E0_52, kSymPad51A2E0_53, kSymPad51A2E0_54, kSymPad51A2E0_55, kSymPad51A2E0_56, kSymPad51A2E0_57, kSymPad51A2E0_58, kSymPad51A2E0_59 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 60 after the IAT-slot pointers moved to crt/win32_imports.hpp, runs 6, 15, 17, 25, 48-49, 52, 59-61; 4 after g_saved_game_list_66450c's local declaration left, runs 3-4, 11, 13, 34, 51, 53, 60; 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 12 after tu_prune.py dropped the TU's unused copies, runs 1, 4, 11-13, 22, 31, 33, 41; 60 after the IAT-slot pointers moved to crt/win32_imports.hpp, runs 6, 15, 17, 25, 48-49, 52, 59-61; 4 after g_saved_game_list_66450c's local declaration left, runs 3-4, 11, 13, 34, 51, 53, 60; 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

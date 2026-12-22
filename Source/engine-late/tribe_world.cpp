@@ -589,12 +589,6 @@ class Tc5E3100;
 // sub_5E3120 (VA 0x5E3120, 20 bytes) - member: forwards the arg to the pointer
 // at +0x34 (the companion of sub_5E3100, a different store slot).
 
-// 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
-class T47D8B0 {
-public:
-    void LoadTiles_47D8B0(int a1, int a2);
-};
-
 #undef P5CA
 #undef S84
 #undef O6C
@@ -937,23 +931,6 @@ extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // ani
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
-
-// 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
-// constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
-// 0x41B760, out-of-line non-trivial dtor) is "constructed" state 0. Member
-// stores, the literal vtable store, the 0x5BAxxx/0x5BBxxx setters, the nine
-// 0x75FExx globals, the +0x1AB8 loop (rep stosd), 0x421B90(4), 0x5BC460 and
-// 0x5B17D0 when the flag is set. The base dtor here is an empty stand-in for
-// the unwind path only (the original's ~TApp is not reconstructed).
-class CvAppBase {
-public:
-    CvAppBase(void* parent, int flag) { ((TRIBE_Game*)this)->M_41B760(parent, flag); }
-    ~CvAppBase();
-};
-class CvApp_5B0EC0 : public CvAppBase {
-public:
-    CvApp_5B0EC0(void* parent, int flag);
-};
 
 #ifdef _MSC_VER
 #pragma function(memset, strcpy)

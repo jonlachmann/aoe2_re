@@ -16,13 +16,6 @@ extern int g_66d4b0;
 extern int g_66d4b4;
 extern int g_66d4b8;
 
-
-// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
-// categories 0/1/2 (and an empty list) report 2.
-struct S4654F0Rec {
-    char pad_000[0x190];
-    unsigned char cat_190;        // +0x190
-};
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
 
 // 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
@@ -32,36 +25,6 @@ struct S4654F0Rec {
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 class TRIBE_Game;
 extern TRIBE_Game* g_game_6645c4;
-
-// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
-// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
-// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
-// Case groups are in this order so the bodies land like the original's.
-struct S465770Type {
-    char pad_00[4];
-    char kind_4;                  // +0x04
-    char pad_05[0x10 - 0x05];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x34 - 0x18];
-    float f_34;                   // +0x34
-    char pad_38[0x1b1 - 0x38];
-    unsigned char b_1b1;          // +0x1B1
-};
-class S465770Sub {
-public:
-    int Get_48F970();
-};
-struct S465770Unit {
-    char pad_00[8];
-    S465770Type* type_8;          // +0x08
-    S465770Sub* sub_c;            // +0x0C
-};
-struct S465770Target {
-    char pad_00[0x4e];
-    char b_4e;                    // +0x4E
-};
 
 #include "crt/win32_imports.hpp"
 struct TPalFix446D50 {
@@ -95,7 +58,6 @@ struct Mask446090 {
 extern int g_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
-
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct TLogPal44 {

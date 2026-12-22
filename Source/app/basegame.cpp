@@ -336,23 +336,6 @@ extern int g_75ff44, g_65d3e4, g_664538;
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 
-// 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
-// constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
-// 0x41B760, out-of-line non-trivial dtor) is "constructed" state 0. Member
-// stores, the literal vtable store, the 0x5BAxxx/0x5BBxxx setters, the nine
-// 0x75FExx globals, the +0x1AB8 loop (rep stosd), 0x421B90(4), 0x5BC460 and
-// 0x5B17D0 when the flag is set. The base dtor here is an empty stand-in for
-// the unwind path only (the original's ~TApp is not reconstructed).
-class CvAppBase {
-public:
-    CvAppBase(void* parent, int flag) { ((TRIBE_Game*)this)->M_41B760(parent, flag); }
-    ~CvAppBase();
-};
-class CvApp_5B0EC0 : public CvAppBase {
-public:
-    CvApp_5B0EC0(void* parent, int flag);
-};
-
 #ifdef _MSC_VER
 #pragma function(memset, strcpy)
 #endif
@@ -873,7 +856,6 @@ class T41C330Mouse { public: void D_48A5D0(); };
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
 class T41C330Snd { public: void D_51EAE0(); };
-class T41C330G50c { public: void D_438F00(); };
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 class T41C330Any { public: void D_4CFB00(); void D_464980(); void D_45FA20(); void D_48A5D0();
     void D_438F00(); void D_426110(); void D_422A40(); void D_45DE90(); void D_4BDF10(); void D_51EAE0(); };
@@ -1728,12 +1710,6 @@ class S42D580 { public: int M_42D580(int a1); };
 struct TGuid465 { unsigned long d1; unsigned short d2; unsigned short d3; unsigned char d4[8]; };
 extern TGuid465 g_642f88;      // GUID_NULL
 extern TGuid465 g_62e378;      // DirectPlay interface IID probed
-class TDPlay465 {
-public:
-    virtual long __stdcall QueryInterface(TGuid465* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 #endif
 int sub_465270();   // moved to Source/gfx/rge_game_info.cpp
@@ -2172,7 +2148,6 @@ extern int (__stdcall *g_61C29C)(void* a1, void* a2, int a3);
 // ---- from Source/game/C_cluster_421430.cpp
 // Basegame (RGE_Base_Game, app/C_vt61DF78.hpp) accessor(s).
 #include "app/C_vt61DF78.hpp"
-
 
 #define CV_I32(o) (*(int*)((char*)this + (o)))
 #define CV_U16(o) (*(unsigned short*)((char*)this + (o)))

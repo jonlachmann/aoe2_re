@@ -363,78 +363,17 @@ public:
 #ifndef MATCHED_NATIVE
 extern char g_vt_627428;
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-struct Map52C930 { int Add_45DA00(void* o, unsigned int* cell); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/T49AD80List.hpp"
-class B52C930 {
-public:
-    B52C930(int a1, int a2, int a3, int a4, int a5, int a6);
-    ~B52C930();
-    void* vptr_00;            // +0x00
-    char pad_04[4];
-    RGE_Master_Action_Object* field_08;     // +0x08
-    RGE_Player* field_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
-    float f38;
-    float f3c;
-    char pad_40[0x1b4 - 0x40];
-};
-// Inline-ctor sub-objects shared by the three ctors (0x52C930/0x52CB90/0x52CD90):
-// they keep the +0x240 = 1 store after +0x238 as in the original.
-struct B52CD90x { int f23c, f240, f244; B52CD90x() { f240 = 1; f23c = 0; f244 = 0; } };
 // (w5_09) +0x1E6 = 1 as a plain member init (not in the sub-object) fixes the
 // ecx=1 position; 0x52C930/0x52CB90 also want +0x1DC plain and only the three
 // shorts +0x1E0..+0x1E4 in a sub-object (S52C930v).
 #pragma pack(push, 2)
-struct C52CD90x { int f1dc; short f1e0, f1e2, f1e4; C52CD90x() { f1dc = 0; f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
 #pragma pack(pop)
-// +0x20C/+0x210 (id, index) pair reset by an inline member: the stores go
-// through the sub-object's base, which chains them behind the other field
-// stores in C2's scheduler like the original (the -1 then loads right after
-// ecx=1, before the +0x1E0 shorts).
-struct T52C930 {
-    int id_20c;
-    short index_210;
-    void Reset() { id_20c = -1; index_210 = -1; }
-};
-struct S52C930v { short f1e0, f1e2, f1e4; S52C930v() { f1e0 = 0; f1e2 = 0; f1e4 = 0; } };
-class U_52C930 : public B52C930 {
-public:
-    unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
-    int f1c8[4];
-    int f1d8;
-    int f1dc;
-    S52C930v c1e0;
-    unsigned char f1e6; char p1e7;
-    int f1e8;
-    unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
-    T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
-    unsigned char f248, f249; char p24a[2];
-    int f24c; int f250; int f254;
-    U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void Init_52D2E0(int a1, int a2, int a3, int a4, int a5);
-    void M_408770(short v);
-};
 #endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-// 0x527A10 — vtable +0x18: game-screen gate. If the game object is in state
-// 1 (or the +0x70 mode is 1) forward to 0x528BB0; mode 0 forwards through this
-// vtable's +0x20 slot; modes 2/3 forward to 0x528570; else ignore.
-class T527A10Base {
-public:
-    void DrawFrame3D_528BB0(int a1, int a2, int a3);
-    void DrawFrameFront_528570(int a1, int a2, int a3);
-    void DrawFrameBack_5283B0(int a1, int a2, int a3);
-    void DrawFrame3DBack_5287F0(int a1, int a2, int a3);
-};
 #include "sim/C_vt627094.hpp"   // folded: B52AF50, T537510Call, T537590Call, Vt527A10Slots
 
 struct Res531120 {
@@ -482,29 +421,6 @@ public:
     Res531120* res_a8;     // +A8
     char pad_ac[0x1674 - 0xac];
     class S538660* f1674;  // +0x1674 AI site tracker (0x52F8A0)
-};
-
-class Act531120 {
-public:
-    Act531120(void* unit, short id, int a, int b);
-    char pad[0x50];
-};
-
-class Acts531120 {
-public:
-    virtual void v00(); virtual void v04();
-    virtual class Act627428* Make_08(void* task, TRIBE_Building_Object* t, float x, float y, float z); // +0x08
-    virtual void v0c();
-    virtual char State_10();
-    char pad_04[4];
-    int f8;                // +8
-    void Prepend_405F00(Act531120* a);
-    char M_4060A0();
-    void PopFront_405FD0();
-    class Act627428* Top_406170();
-    void Clear_4058C0();
-    void* Task_4061B0();
-    int Retarget_406140(TRIBE_Building_Object* t, float x, float y, float z);
 };
 
 #define VS531120(n) virtual void vs_##n();
@@ -563,11 +479,6 @@ public:
 
 // 0x532CC0 — thiscall forwarder to 0x537710.
 
-class Td52cf70 {
-public:
-    void Other_52cf70();
-};
-
 // 0x52CB90 — constructor (6 args): the 0x52C930 body without the +0x24C
 // argument (+0x24C = -1) and with Init_52D2E0 gated on a6.
 // WIP: same scheduling plateau as 0x52C930: the original materialises
@@ -579,70 +490,10 @@ public:
 // lines); left: ecx=1/eax=-1 load two stores early, loop `xor ecx` after +0x244.
 // (w5_09) same layout as 0x52C930 (4 lines): `or eax,-1` late, loop `xor ecx` late.
 // (close2) T52C930 fixes `or eax,-1` (4 -> 2); the loop `xor` is left, as in 0x52C930.
-#ifndef MATCHED_NATIVE
-class U_52CB90 : public B52C930 {
-public:
-    unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
-    int f1c8[4];
-    int f1d8;
-    int f1dc;
-    S52C930v c1e0;
-    unsigned char f1e6; char p1e7;
-    int f1e8;
-    unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
-    T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
-    unsigned char f248, f249; char p24a[2];
-    int f24c; int f250; int f254;
-    U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Init_52D2E0(int a1, int a2, int a3, int a4, int a5);
-};
-#endif
 
 // 0x52CD90 — stream constructor (fd, a2, load): base 0x532DE0(fd, a2, 0),
 // the 0x52CB90 defaults (no +0x24C), Load_52D630(fd, a2) when load, then the
 // map-cell registration.
-#ifndef MATCHED_NATIVE
-class B52CD90 {
-public:
-    B52CD90(int a1, int a2, int a3);   // 0x532DE0
-    ~B52CD90();                        // 0x532EB0
-    void* vptr_00;            // +0x00
-    char pad_04[4];
-    RGE_Master_Action_Object* field_08;     // +0x08
-    RGE_Player* field_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
-    float f38;
-    float f3c;
-    char pad_40[0x1b4 - 0x40];
-};
-class U_52CD90 : public B52CD90 {
-public:
-    unsigned char f1b4, f1b5; char p1b6[2];
-    int f1b8, f1bc, f1c0, f1c4;
-    int f1c8[4];
-    int f1d8;
-    C52CD90x c1dc;
-    unsigned char f1e6; char p1e7;
-    int f1e8;
-    unsigned char f1ec, f1ed; short f1ee;
-    int f1f0, f1f4, f1f8, f1fc, f200, f204, f208;
-    T52C930 t20c;
-    int f214; int f218;
-    unsigned char f21c, f21d; char p21e[2];
-    int f220, f224, f228, f22c, f230, f234, f238;
-    B52CD90x b23c;
-    unsigned char f248, f249; char p24a[2];
-    int f24c; int f250; int f254;
-    U_52CD90(int a1, int a2, int a3);
-    int Load_52D630(int fd, int a2);
-};
-#endif
 
 // 0x52CF70 — 0x627428 destructor: unregister from the map cell (0x45DAB0)
 // and the owner's observer list, unlink the four +0x1C8 links and the
@@ -651,52 +502,7 @@ public:
 // the type-0x165 notice (0x531470), re-place the footprint, then the
 // 0x627844 destructor 0x532EB0.
 #ifndef MATCHED_NATIVE
-class T52CF70Del { public: virtual void Delete(int flags); };
-struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, int a2); };
-struct T52CF70World {
-    char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
-    char pad_38[0x2a0 - 0x38]; T52CF70Group* group_2a0;
-};
-struct T52CF70Cells { void Remove_45DAB0(void* u); };
-struct T52CF70Obs { void Remove_436FC0(void* u); };
-struct T52CF70Own { char pad_00[0x8c]; T52CF70World* world_8c; T52CF70Cells* cells_90; T52CF70Obs* obs_94; };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class B52CF70 {
-public:
-    virtual void V00();
-    ~B52CF70();               // 0x532EB0
-    int field_04;             // +0x04
-    RGE_Master_Static_Object* field_08;    // +0x08
-    T52CF70Own* field_0c;     // +0x0C
-    char pad_10[0x1c - 0x10];
-    int field_1c;             // +0x1C
-    char pad_20[0x38 - 0x20];
-    float f38;                // +0x38
-    float f3c;                // +0x3C
-    char pad_40[0x7c - 0x40];
-    char f7c;                 // +0x7C
-    char pad_7d[0x1b4 - 0x7d];
-};
-class U_52CF70 : public B52CF70 {
-public:
-    unsigned char f1b4, f1b5; char p1b6[2];
-    T52CF70Del* f1b8;         // +0x1B8
-    T52CF70Del* f1bc;         // +0x1BC
-    int f1c0;
-    U_52CF70* f1c4;           // +0x1C4
-    U_52CF70* f1c8[4];        // +0x1C8
-    int f1d8;
-    void* f1dc;               // +0x1DC
-    char p1e0[0x1e8 - 0x1e0];
-    T52CF70Del* f1e8;         // +0x1E8
-    char p1ec[0x214 - 0x1ec];
-    int f214;                 // +0x214
-    char p218[0x249 - 0x218];
-    unsigned char f249;       // +0x249
-    ~U_52CF70();
-    void DrainCarried_531050();
-    void M_531470(char a1);
-};
 #endif
 
 // 0x52D170 — reset on death/conversion: clear the three action lists and the
@@ -704,119 +510,14 @@ public:
 // type-0x32 notice (0x531470), clear +0x224..+0x248, then base 0x407E30.
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
-class T52D170List { public: void Clear_4058C0(); };
 #endif
 
-// 0x52D2E0 — vtable +0x384: init for master m, owner o at (x, y, z). Flags
-// class 0x33/0x36 (walls/gates) in +0x251, runs the 0x532FB0 base init, then
-// sets up a building: construction progress +0x218 (finished types get their
-// full +0x17E build time; others start at 0 with the foundation 0x52F480),
-// the +0x1C2 icon byte, the owner's +0xA1 flag in +0x250, the four annex
-// units of master +0x1D0 at +0x1D8/+0x1E8 offsets (linked back via +0x1C4),
-// three fresh action lists (slot +0x32C), the type-0x114 group entry, the
-// +0x224.. defaults, and for AI-visible game modes the 0x532C60 mark on
-// types 0x75/0x9B/0x46. Returns 1.
-struct Ext52D2E0 {
-    char pad_00[0x1ac];
-    char f1ac; char p1ad[3];    // +0x1AC
-    int f1b0;                   // +0x1B0
-    char p1b4[0x1d8 - 0x1b4];
-    int f1d8;                   // +0x1D8
-    char p1dc[0x250 - 0x1dc];
-    unsigned char f250;         // +0x250
-};
-struct Annex52D2E0 { char pad_00[0x1c4]; TRIBE_Building_Object* host_1c4; };
-class Type52D2E0 {
-public:
-    virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
-    virtual void t4(); virtual void t5(); virtual void t6();
-    virtual Annex52D2E0* Make_1C(Owner531120* o, float x, float y, float z);   // +0x1C
-};
-struct Master52D2E0 {
-    char pad_00[0x10];
-    short f10;                  // +0x10 type id
-    char pad_12[0x16 - 0x12];
-    short class_16;             // +0x16
-    char pad_18[0x17e - 0x18];
-    short build_17e;            // +0x17E build time
-    char pad_180[0x1bc - 0x180];
-    int f1bc;                   // +0x1BC
-    char b1c0;                  // +0x1C0
-    char pad_1c1;
-    char b1c2;                  // +0x1C2
-    char pad_1c3[0x1d0 - 0x1c3];
-    short annex_1d0[4];         // +0x1D0 annex master types
-    float ax_1d8[4];            // +0x1D8 annex x offsets
-    float ay_1e8[4];            // +0x1E8 annex y offsets
-    short f1f8;                 // +0x1F8
-};
-struct Group52D2E0 { int AddHead_499D90(TRIBE_Building_Object* u); };
-struct World52D2E0 {
-    char pad_00[0x29];
-    char f29;                   // +0x29 game type
-    char pad_2a[0x8c - 0x2a];
-    char f8c;                   // +0x8C
-    char pad_8d[0x2a0 - 0x8d];
-    Group52D2E0* group_2a0;     // +0x2A0
-    int ClearFootprint_5C9E10(short player, short type, float x, float y, int a5);
-};
 struct Cells52D2E0 { void Remove_45DAB0(void* u); };
 #include "ui/C_vt622368.hpp"   // folded: Own52D2E0, T538150Own, Own5371A0, S537710Owner
-class Base52D2E0 { public: int Setup_532FB0(Master52D2E0* m, Owner531120* o, float x, float y, float z); };
-class Found52D2E0 { public: void Found_52F480(); };
-
-struct Ext52D630 {
-    char pad_00[0x1ac];
-    char f1ac; char p1ad[3];    // +0x1AC
-    int f1b0;                   // +0x1B0
-    char p1b4;
-    char f1b5; char p1b6[2];    // +0x1B5
-    char p1b8[0x1d8 - 0x1b8];
-    int f1d8;                   // +0x1D8
-    char p1dc[0x208 - 0x1dc];
-    int f208;                   // +0x208
-    char p20c[4];
-    short f210; char p212[2];   // +0x210
-    char p214[0x220 - 0x214];
-    int f220;                   // +0x220
-    char p224[0x250 - 0x224];
-    unsigned char f250;         // +0x250
-};
-// v10.64 dropped 3-float block: a zeroing ctor gives the original's immediate stores.
-struct Vec52D630 { float v[3]; Vec52D630() { v[0] = 0; v[1] = 0; v[2] = 0; } };
-class List52D630 { public: void Load_4057F0(int fd); };
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-class T530A20Act {
-public:
-    T530A20Act(TRIBE_Building_Object* unit, int tech, int a3);
-    char pad_00[0x48];
-};
-
-// ---- batch 14 (q9) ----
-class T545050 {
-public:
-    T545050(TRIBE_Building_Object* unit);
-    char pad[0xc];
-};
-class Obj406170 {
-public:
-    char pad_00[4];
-    short id_4;                // +4
-    int Progress_54AFA0(short* b, short* c, int d, int e);
-    int Progress_547130(short* b, short* c, int d, int e);
-    void Progress_545000(short* c);
-    void Percent_548550(short* c);
-    void M_548550_alias(short* c);   // identical callee; case 0x7d keeps its own body
-};
-class T406170 {
-public:
-    Obj406170* M_406170();
-    void IsBusy_4060F0();
-    void Clear_4058C0();
-};
 
 // Master (unit type) view of field_08.
 struct Cost627428 { short type; short amount; char flag; char pad; };
@@ -890,15 +591,6 @@ public:
 };
 
 #define VS627428(n) virtual void vs_##n();
-class Vt627428 {
-public:
-    VS627428(00) VS627428(01) VS627428(02) VS627428(03) VS627428(04) VS627428(05) VS627428(06) VS627428(07)
-    VS627428(08) VS627428(09) VS627428(0a) VS627428(0b) VS627428(0c) VS627428(0d) VS627428(0e) VS627428(0f)
-    virtual void Vt_40(int a);                                      // +0x40
-    VS627428(11) VS627428(12) VS627428(13) VS627428(14)
-    VS627428(15) VS627428(16) VS627428(17) VS627428(18)
-    virtual void Vt_64(int a);                                      // +0x64
-};
 // Deeper vtable views: +0xEC..+0xF4 (garrison / visibility) and +0x37C.
 #define VS10_627428(p) VS627428(p##0) VS627428(p##1) VS627428(p##2) VS627428(p##3) VS627428(p##4) \
     VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
@@ -913,24 +605,6 @@ extern float g_621494;
 extern float g_6277c0;
 extern float g_6277bc;
 
-// 0x530460 — unload unit u from this holder at (x, y): find a free spot
-// (0x532030), play the unload sound, place u there and redraw it. With no
-// explicit target (x == -1) a rally point (+0x1FC/+0x200/+0x204) sends u on
-// to the rally object +0x20C (garrison into a kind-0x50 building via the
-// master handler, else move); an explicit (x, y) moves u there; otherwise its
-// AI is reset and its stance re-applied. Returns 0 when no spot was found.
-class AI530460 {
-public:
-    virtual void va_00(); virtual void va_01(); virtual void va_02(); virtual void va_03(); virtual void va_04(); virtual void va_05();
-    virtual void va_06(); virtual void va_07(); virtual void va_08(); virtual void va_09(); virtual void va_0a(); virtual void va_0b();
-    virtual void va_0c(); virtual void va_0d(); virtual void va_0e(); virtual void va_0f(); virtual void va_10(); virtual void va_11();
-    virtual void va_12(); virtual void va_13(); virtual void va_14();
-    virtual void Vt_54(int a1);  // +0x54
-    char pad_04[0x169 - 4];
-    unsigned char stance_169;     // +0x169
-    void M_416D20();
-    void SetStance_4174A0(unsigned char v);
-};
 class RGE_Action_Object;
 class Handler530460 {
 public:
@@ -950,31 +624,6 @@ public:
 // 0x5306A0 — if the unit's voice pan/volume resolves and the owner's world
 // has a sound player, play sound mode 1 at that pan/volume.
 #include "ui/C_cluster_51FB60.hpp"
-class T5306A0Outer {
-public:
-    char pad_00[0x65C];
-    RGE_Sound* snd_65C;      // +0x65C
-};
-
-// 0x530FA0 — remove the first carried resource entry: notify the owner's
-// Vt_78 with id 0x50 and the negated 5A5AD0 value, decrement its amount and
-// the carried total, advance the change counter, then drop the entry and
-// compact the +0x1DC pair array.
-struct P530FA0 { short type; short amount; };
-
-// 0x531050 — drain the carried list: for each {type, amount} entry call the
-// owner's 59FA00 `amount` times, notify Vt_78(0x50, -value*amount, 0), then
-// clear the stance notify, the acts list, count/total, and bump the change
-// counter.
-class T531050Owner { public: void AddCost_59FA00(int type); };
-class T531050Acts { public: void Clear_4058C0(); };
-
-// 0x530CA0 — drop up to `amt` of carried resource `type`: find its entry in
-// the +0x1DC {type, amount} pairs (from the back), call the owner's 59FA00
-// once per unit, notify Vt_78(0x50, -value*n, 0), decrement the entry and the
-// carried total, bump the change counter and compact the list when the entry
-// empties; removing entry 0 also clears the stance notify and the acts list.
-class T530CA0Owner { public: void AddCost_59FA00(short type); };
 
 // 0x52F480 / 0x52F510 — swap to / back from the foundation (construction
 // site) unit type: 0x52F480 clones the type (slot +0x20), zeroes its +0x3c /
@@ -985,78 +634,14 @@ class T530CA0Owner { public: void AddCost_59FA00(short type); };
 extern char g_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
-class Kind52F480 {
-public:
-    VF52F(00) VF52F(01) VF52F(02) VF52F(03) VF52F(04) VF52F(05) VF52F(06) VF52F(07)
-    virtual Kind52F480* Clone_20();                     // +0x20
-    char pad_04[0x10 - 4];
-    short f10;                                          // +0x10 type id
-    char pad_12[0x16 - 0x12];
-    short f16;                                          // +0x16 class
-    char pad_18[0x3c - 0x18];
-    float f3c;                                          // +0x3C
-    char pad_40[0x93 - 0x40];
-    unsigned char f93;                                  // +0x93
-};
-class KindDel52F510 { public: virtual ~KindDel52F510(); };
-struct Map52F480 { int Add_45DA00(void* o, unsigned int* cell); void Remove_45DAB0(void* o); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class Obs52F480 { public: void Add_49B660(void* o); void Remove_49BBB0(void* o); };
 extern Obs52F480* g_object_manager_66db74;
-class C_vt627428_52F480 {
-public:
-    VF52F16(0) VF52F16(1) VF52F16(2) VF52F16(3) VF52F16(4)
-    VF52F(50) VF52F(51) VF52F(52) VF52F(53) VF52F(54) VF52F(55) VF52F(56) VF52F(57) VF52F(58) VF52F(59)
-    virtual void __cdecl Log_168(void* a);              // +0x168
-    char pad_04[0x08 - 4];
-    Kind52F480* field_08;         // +0x08
-    RGE_Player* field_0c;          // +0x0C
-    char pad_10[0x38 - 0x10];
-    float field_38;                   // +0x38
-    float field_3c;                   // +0x3C
-    char pad_40[0x114 - 0x40];
-    int field_114;                // +0x114
-    char pad_118[0x195 - 0x118];
-    char field_195;               // +0x195
-    char pad_196[0x1c4 - 0x196];
-    int field_1c4;                // +0x1C4
-    char pad_1c8[0x218 - 0x1c8];
-    float field_218;              // +0x218
-    char pad_21c;
-    char field_21d;               // +0x21D
-    char pad_21e[0x254 - 0x21e];
-    int field_254;                // +0x254
-    void Found_52F480();
-    void Unfound_52F510();
-};
 // 0x52F030 — wall neighbours: for the 8 tiles around this object (N, S, W, E,
 // NW, NE, SW, SE) store an object of the same type (gates 0x75 and wall
 // class 0x27 also connect to each other) owned by the same player; returns
 // how many were found.
 #include "sim/C_vt627094.hpp"
-
-// 0x52F320 — cancel/destroy before completion: refund the cost resources
-// (the not-yet-built fraction of an unfinished object, everything for a
-// +0x21D object with hp), drop attached state, zero hp, an unfinished
-// +0x21D object removes itself (slot +0x70), then notify the owner (+0x160).
-// WIP: only block layout: the original places the `frac = 0` path out of line
-// (after the +0x21D block, jumping back); ours stores 0 up front. Tried
-// if/else, inverted condition, goto into the refund loop; (w4_08) a `zero:`
-// label placed after the +0x21D block (VC6 still hoists it behind the
-// compute block, 28 lines), `if (0) { zero: ... }`, ternary + inline helper.
-class Vt52F320Owner {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
-    VS10_627428(f) VS10_627428(g) VS10_627428(h) VS627428(i0) VS627428(i1) VS627428(i2)
-    VS627428(i3) VS627428(i4) VS627428(i5) VS627428(i6) VS627428(i7)
-    virtual void Notify_160(int code, int a2, int a3, float x, float y, int a6, int a7);  // +0x160
-};
-class Vt52F320Self {
-public:
-    VS10_627428(a) VS10_627428(b) VS627428(c0) VS627428(c1) VS627428(c2) VS627428(c3)
-    VS627428(c4) VS627428(c5) VS627428(c6) VS627428(c7)
-    virtual void Remove_70();                                       // +0x70
-};
 
 #endif
 
@@ -1067,11 +652,6 @@ public:
 // mirrored into the four attached objects.
 #include "game/C_vt61E328.hpp"
 #include "sim/S538660.hpp"
-class Vt52F8A0Fwd {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void Damage_78(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6);  // +0x78
-};
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
 // Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
@@ -1100,19 +680,6 @@ extern double g_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
 extern float g_627c00;   // 0.99f
-class T4354E0 {
-public:
-    char M_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
-};
-// The int-typed +0x78 view gives the original's store-to-a6-home + push (a
-// float param stores straight into the arg slot). The parenthesised +0x10C
-// call adds a no-op node that delays the fmul past the owner/master loads
-// (W7-6; without it the fmul is scheduled right after the call).
-class V78I534E10 {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void V78(int a1, int a2, int a3, void* a4, int a5, int a6);  // +0x78
-};
 
 // 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
 // sprites, leave the old owner's tables, rejoin the new owner's, refresh the
@@ -1121,7 +688,6 @@ public:
 
 // Helpers for 0x534940.
 #include "ui/C_vt621200.hpp"   // folded: Unit627428, GarMaster52E420, Item537510Master, S534940Gfx, S537150Master, S537C90Kind, Master537610
-struct S534940Obj { char pad_00[0x44]; float f44; };
 
 class T434FB0Obj {
 public:
@@ -1139,18 +705,6 @@ public:
 extern float g_61cca0;
 extern float g_61c584;
 
-// 0x534C10 — launch one projectile: rotate the (fa, fb) offset by the +0xB8
-// heading onto (x, y), lift z by dz; scale the master's +0x14C/+0x150/+0x154
-// launch offsets by 1/+0x1A4 when it is positive, spawn through the owner's
-// +0x74 type entry (+0x1A8 row if valid, else +0x144), hand it the point and
-// counter (0x487D10), tag it with our id and report 0x200 unless 0x49/0x22F.
-class T534C10Obj {
-public:
-    void TargetPoint_487D10(int a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
-    char pad_00[0x178];
-    int f178;
-};
-
 // 0x5350A0 — drop this unit on the nearest free tile around its container
 // (+0x20) or itself: grow a square ring tile by tile, skip tiles whose
 // terrain class (0x481740) is 1 or 2, ask the master's +0x24 placement test
@@ -1159,17 +713,6 @@ public:
 // world's first player (+0x4C), announce +0xA8 and reset +0x30 to 1.
 #define VP5350A0(n) virtual void vp_##n();
 #include "ui/C_vt6213C0.hpp"
-class Master5350A0 {
-public:
-    VP5350A0(0) VP5350A0(1) VP5350A0(2) VP5350A0(3) VP5350A0(4) VP5350A0(5) VP5350A0(6)
-    VP5350A0(7) VP5350A0(8)
-    virtual char V24(Owner531120* o, float x, float y, int a4, int a5, int a6, int a7,
-                     int a8, int a9, int a10, int a11, int a12);   // +0x24
-};
-
-// 0x531BC0 — record mode a1; on mode 1 pull the +0x41C object's +0x10 value
-// into +0x114.
-struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 
 // 0x531BF0 / 0x531D80 — two-ended (gate/wall-pair) open/close logic: the two
 // +0x1C8/+0x1CC end objects' positions are cached at +0x224/+0x230 when
@@ -1179,14 +722,6 @@ struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct H531D80 { char pad_00[8]; RGE_Static_Object* unit_08; };
-class T531D80Obs {
-public:
-    void SetSkip_49C270(unsigned char on, int* skip, int count);
-    void Set_49C2F0(unsigned char on, float v);
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     H531D80** hits, int max, int p10, int p11, int p12);
-};
 extern float g_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];
@@ -1200,41 +735,7 @@ extern int g_7408fc[];
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
 extern float g_6611fc;                                         // save version
-class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
-public:
-    T533170Master70(int fd, void* t44, void* t3c, int load);
-    char body_[0x1b8];
-};
-class T533170Master80 {           // local view kept: real load ctor (0x5961B0) for the new-expression EH state
-public:
-    T533170Master80(int fd, void* t44, void* t3c, int load);
-    char body_[0x214];
-};
-class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void Load(int fd); };
 #endif
-
-class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
-class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
-
-// 0x5354D0..0x537DE0 — "work on unit `id`" orders (vtable +0x18C.. slots): skip
-// when the current action already targets it (a2 = 0), retarget a current
-// action of the same kind, else build the action (ctor(this, r, target),
-// r from slot +0x320) and queue it through slot +0x318. 0x535980 (kind 0x6A)
-// first upgrades the master through slot +0x5C.
-// local view kept: the action base (0x409600 family) has no header yet.
-class Act627428 {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14();
-    virtual short Kind_18();                                         // +0x18
-    virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2c(); virtual void v30();
-    virtual void Retarget_34(TRIBE_Building_Object* t, float x, float y, float z); // +0x34
-    virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
-    virtual void v48();
-    virtual TRIBE_Building_Object* Target_4C();                                 // +0x4C
-    short id_4;                                                      // +0x04
-};
 
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
 // then pick the AI class by the master's class (+0x16) and id (+0x10).
@@ -1265,25 +766,6 @@ class Del535EE0 { public: virtual ~Del535EE0(); };
 struct Task627428 { char pad_00[6]; short w6; short w8; };
 struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
 
-// 0x537330 — vtable +0x260 (can unit type `type` of player p use this?):
-// own or mutually allied players (a3 = 1) only; a kind-0x46 type at a class
-// 0x14 building, or a kind-0x50 holder (or its +0x1C4 transport) that is
-// healthy and has room and whose +0x200 class mask allows the type's class;
-// then slot +0xDC must report 1.
-// WIP: layout matches; registers only: the original loads +0x1C4 into eax
-// then ebp (ours straight into ebp) and keeps the class mask in al with the
-// switch value in ecx (ours cl/eax). An `int ok = mask & N` switch fixed both
-// registers but not the per-case test/je; char/int mask, if/else u tried.
-// W4-09: ralog shows the switch temp (prio 22) coloured before mask (21);
-// `int mask` gets al but adds an xor; tried if(!u)/ternary/t-copy u forms, cls/
-// types locals, um->f200 per case, permute 6x40: all 72 lines.
-class VtDC627428 {
-public:
-    V16_531120(0) V16_531120(1) V16_531120(2)
-    VS531120(30) VS531120(31) VS531120(32) VS531120(33) VS531120(34) VS531120(35) VS531120(36)
-    virtual char V_DC();                                            // +0xDC
-};
-
 // 0x5362A0 — vtable +0x364: scan the objects on map tile (x, y) for a new
 // class-0x22 object whose direction sector (table 0x655C70 by its +0x35
 // byte) box overlaps (x0..y1); then count +1/-1 into *count depending on
@@ -1292,96 +774,12 @@ struct Dir655C70 { float a0, a1, b0, b1; float off[4]; };
 extern Dir655C70 g_655c70[];
 extern float g_62117c;  // 2*pi
 
-// 0x536730 — splash damage around (x, y): walk the tiles within the master's
-// +0x138 radius (plus a 6-tile margin), skip `skip`, this, units whose
-// master +0x93 rank is below our +0x13C and (for a +0x134 of at most 1) our
-// owner's allies; deal the +0x10C damage, scaled by distance falloff, through
-// each victim's +0x78 slot and kill those left below 1 hp (+0x8C).
-struct Master536730 {
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
-    short f10;                    // +0x10
-    char pad_12[0x34 - 0x12];
-    float f34;                    // +0x34
-    float f38;                    // +0x38
-    char pad_3c[0x93 - 0x3c];
-    unsigned char b93;            // +0x93
-    char pad_94[0x128 - 0x94];
-    short field_128;              // +0x128
-    char pad_12a[0x12c - 0x12a];
-    int field_12c;                // +0x12C
-    char pad_130[0x134 - 0x130];
-    float field_134;              // +0x134
-    float field_138;              // +0x138 splash radius
-    unsigned char b13c;           // +0x13C
-    char pad_13d[0x144 - 0x13d];
-    short f144;                   // +0x144
-    short field_146;              // +0x146
-};
-
-// 0x5339E0 / 0x533A00 / 0x533A30 — slot +0x198 setters used by the +0x50
-// dispatch: on id 0x66 replace / add / multiply the field by v, then forward
-// (v, id) to 0x52A5A0 / 0x52A680 / 0x52A710.
-class T5339Call {
-public:
-    void SetHp_52A5A0(int a1, char a2);
-    void AddHp_52A680(float a1, char a2);
-    void MulHp_52A710(float a1, char a2);
-};
-
 // ---- batch 17: further 0x627428 slots ----
 extern unsigned char g_740960;
 #include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
-struct AttachOwner627428 {
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-};
 #define V_AT(n) virtual void va_##n();
-class AttachUnit627428 {
-public:
-    V_AT(00) V_AT(01) V_AT(02) V_AT(03) V_AT(04) V_AT(05) V_AT(06) V_AT(07)
-    V_AT(08) V_AT(09) V_AT(0a) V_AT(0b) V_AT(0c) V_AT(0d) V_AT(0e) V_AT(0f)
-    V_AT(10) V_AT(11) V_AT(12) V_AT(13) V_AT(14) V_AT(15) V_AT(16) V_AT(17)
-    V_AT(18) V_AT(19) V_AT(1a) V_AT(1b)
-    virtual void V70();                                        // +0x70
-    V_AT(1d) V_AT(1e) V_AT(1f) V_AT(20) V_AT(21) V_AT(22) V_AT(23)
-    V_AT(24) V_AT(25) V_AT(26) V_AT(27) V_AT(28) V_AT(29) V_AT(2a) V_AT(2b)
-    V_AT(2c) V_AT(2d) V_AT(2e) V_AT(2f) V_AT(30) V_AT(31) V_AT(32) V_AT(33)
-    V_AT(34) V_AT(35) V_AT(36) V_AT(37) V_AT(38)
-    virtual void VE4();                                        // +0xE4
-    char pad_04[0x0c - 4];
-    AttachOwner627428* f0c;       // +0x0C
-    char pad_10[0x20 - 0x10];
-    int f20;                      // +0x20
-};
-class T530460Call { public: void M_530460(AttachUnit627428* p, float a, float b); };
-class T41A3F0Call { public: void M_41A3F0(int a1, int a2, int a3); };
-class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); };
-class T48CE80Call { public: void Sync_48CE80(); };
-class T52ExploreCall {
-public:
-    int Explore_52AFE0(void* p, char area, int r, int d);
-    void Unexplore_52B110(void* p, char area, int r, int d);
-};
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-class T52F850Sprite {
-public:
-    virtual void v00();
-    virtual short GetNext(RGE_Sprite* t);                    // +0x04
-    virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18();
-    virtual void Set(RGE_Sprite* t, short n);                // +0x1C
-};
-class T533A80Call { public: void SetType_533A80(void* src); };
 #include "types/sim/C_cluster_52F030.h"
-class T48E940Call { public: void M_48E940(int a1); };
-
-struct Vt1cItem627428 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual int Vt_1c(int a);                                  // +0x1C
-};
 
 // 0x52DD40 — vtable +0x64: set the build state st (also applied to the four
 // annex units). Entering st >= 2 from 0 adds the type to the owner's count
@@ -1443,23 +841,11 @@ struct Master52DD40 {
     char pad_1ca[2];
     short tech_1cc;             // +0x1CC
 };
-class Spr52DD40 {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Vt_1C(void* a1, short a2);                         // +0x1C
-};
 class Type52DD40 {
 public:
     virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
     virtual void t4(); virtual void t5(); virtual void t6();
     virtual void* Make_1C(void* o, float x, float y, float z);       // +0x1C
-};
-struct Ext52DD40 {
-    char pad_00[0x7c];
-    char f7c;                   // +0x7C
-    char pad_7d[0x21c - 0x7d];
-    unsigned char f21c;         // +0x21C
 };
 struct Res52DD40 { char pad_00[0xa8]; float fa8; char pad_ac[0xd0 - 0xac]; float fd0; char pad_d4[0x218 - 0xd4]; float f218; };
 struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
@@ -1498,14 +884,6 @@ struct OwnF52DD40 {
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 
-class Spr52E420 {
-public:
-    virtual void s0();
-    virtual short Frame_04(void* t);                                // +0x04
-    virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void SetFrame_1C(void* t, short f);                     // +0x1C
-};
-struct Tgt52E420 { char pad_00[0x5e]; short frames_5e; short icons_60; };
 struct Master52E420 {
     char pad_00[0x10];
     short f10;                  // +0x10 type id
@@ -1521,95 +899,12 @@ struct Master52E420 {
     char pad_180[0x204 - 0x180];
     float heal_204;             // +0x204
 };
-struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
-class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
 #define M52E420 ((Master52E420*)master_08)
 #undef M52E420
 
-// 0x52EAF0 — vtable +0x30: save. Base 0x533570, then the +0x1AC..+0x251
-// state; the +0x1C4 and four +0x1C8 object links are written as their ids
-// (+0x04, -1 when unset), the three action lists save themselves (0x405880),
-// and the carried {type, amount} pairs follow their +0x1E0 count. The +0x224
-// block is written twice (the original repeats the same address).
-class List52EAF0 { public: void Save_405880(int fd); };
 #include "sim/C_vt627428.hpp"
-struct Save52EAF0 {
-    char pad_00[0x1ac];
-    char f1ac; char p1ad[3];
-    int f1b0;                   // +0x1B0
-    char p1b4;
-    char f1b5; char p1b6[2];    // +0x1B5
-    List52EAF0* list_1b8;       // +0x1B8
-    List52EAF0* list_1bc;       // +0x1BC
-    char p1c0[4];
-    TRIBE_Building_Object* link_1c4;       // +0x1C4
-    TRIBE_Building_Object* link_1c8[4];    // +0x1C8
-    int f1d8;                   // +0x1D8
-    char p1dc[4];               // +0x1DC pairs (this->id_1DC)
-    short n_1e0;                // +0x1E0
-    short f1e2;                 // +0x1E2
-    short f1e4;                 // +0x1E4
-    char f1e6; char p1e7;       // +0x1E6
-    List52EAF0* list_1e8;       // +0x1E8
-    char p1ec[4];
-    int f1f0, f1f4;             // +0x1F0
-    char p1f8[4];
-    int f1fc, f200, f204, f208, f20c; // +0x1FC
-    short f210; char p212[2];   // +0x210
-    char p214[4];
-    int f218;                   // +0x218
-    char p21c;
-    char f21d; char p21e[2];    // +0x21D
-    int f220;                   // +0x220
-    int f224[3];                // +0x224
-    char p230[0x23c - 0x230];
-    int f23c, f240, f244;       // +0x23C
-    char f248;                  // +0x248
-    char f249;                  // +0x249
-    char p24a[2];
-    int f24c;                   // +0x24C
-    char f250;                  // +0x250
-    char f251;                  // +0x251
-};
 
-// 0x52EDA0 — vtable +0x4C: change owner to p. A completed building (+0x48
-// == 2) hands its master's stored resources (+0x72 ids, +0x78 amounts, +0x90
-// modes >= 4) and its +0x44 pop slot back from the old owner; hidden units
-// leave the old owner's view; the three action lists are cleared and the
-// carried goods dropped (0x531050); then the 0x534580 base re-homes the unit,
-// the new owner gains the storage, its +0x1C6 master type and +0x1CC tech,
-// and every garrisoned unit is unloaded (0x530460) and redrawn.
-struct Master52EDA0 {
-    char pad_00[0x72];
-    short res_72[3];           // +0x72 stored resource ids
-    float amt_78[3];           // +0x78 stored amounts
-    char pad_84[0x90 - 0x84];
-    unsigned char mode_90[3];  // +0x90 storage modes
-    char pad_93[0x1c6 - 0x93];
-    short type_1c6;            // +0x1C6 owner master type to add
-    char pad_1c8[0x1cc - 0x1c8];
-    short tech_1cc;            // +0x1CC tech to grant
-};
-class Type52EDA0 {
-public:
-    VS627428(t0) VS627428(t1) VS627428(t2) VS627428(t3) VS627428(t4) VS627428(t5) VS627428(t6)
-    virtual void Vt_1C(Owner531120* o, float x, float y, float z);   // +0x1C
-};
 #include "types/sim/T59C600Tech.h"
-struct Own52EDA0 { char pad_00[0x102c]; T59C600Tech* tech_102c; };
-class Clr52EDA0 { public: void Clear_4058C0(); };
-
-// T532C10Proto — object type view: blocked test (slot +0x24), radii +0x34/+0x38.
-class T532C10Proto {
-public:
-    VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4)
-    VS627428(a5) VS627428(a6) VS627428(a7) VS627428(a8)
-    virtual char Blocked_24(void* owner, float x, float y, int a4, int a5, int a6,
-                            int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
-    char pad_04[0x34 - 4];
-    float f34;                    // +0x34 radius x (0x532030)
-    float f38;                    // +0x38 radius y
-};
 
 // 0x532030 — find a free spot for type p next to this object: mark the four
 // corners of the ring (this footprint grown by p's) that touch a wall (class
@@ -1630,33 +925,10 @@ public:
 // same object's 0x434BF0 with a1.
 #include "game/C_vt61E328.hpp"
 
-// 0x536B20 / 0x536BE0 — repair by amount (base 0x52B3A0) for building /
-// ship classes only when the owner (0x536B20) or the payer (0x536BE0) can
-// pay for the hit points actually restored (half the cost per full hp);
-// 2 = cannot afford. 0x536B20 scales the amount by hp / build time.
-struct M536B20 {
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x2a - 0x18];
-    short hp_2a;                  // +0x2A
-    char pad_2c[0x17e - 0x2c];
-    short time_17e;               // +0x17E
-};
-class Own536B20 { public: char CanMake_59F980(short id, float n, int a3); };
-
-// 0x536CA0 — can the owner afford repairing the missing hit points (half
-// the type's cost scaled by the damaged fraction; owner 0x59F7F0)?
-class Own536CA0 { public: char CanAfford_59F7F0(short id, int a2, float n, int a4, int a5, int a6); };
-
 // 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
 // class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
 extern float g_627c0c;  // 2.5f
-
-// 0x537770 — ask the +0x130 action list for code 0x85.
-class T537770Call { public: bool HasActionType_4060B0(int a); };
 
 // 0x537880 — vtable +0x308 override: gate on master class/active action, then
 // either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node
@@ -1669,77 +941,11 @@ public:
     char pad_00[0x48];
 };
 
-// 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the
-// current type's +0x10 short, clear +0x195, and notify the old type vtable
-// slot 0 with 1 when it was non-null.
-class S537C90Vt {
-public:
-    virtual void Vt_00(int a);
-};
-
-// 0x5377F0 — kind-3 units guard a target: queue a 0x40 guard action (ctor
-// 0x540790) as the only entry of the +0x130 list.
-class T5377F0Act {
-public:
-    T5377F0Act(TRIBE_Building_Object* unit, void* target);
-    char pad_00[0x40];
-};
-struct M5377F0 { char pad_00[0x1b0]; unsigned char kind_1b0; };
-
-// 0x537CD0 — clear the acts list, allocate a 0x44 act (0x54C740) with
-// (this, a1), and register it through the acts list's 0x405F00.
-class T537CD0Acts {
-public:
-    void Clear_4058C0();
-    void Prepend_405F00(int a1);
-};
-class T54C740 {
-public:
-    T54C740(TRIBE_Building_Object* unit, int a2);
-    char pad_00[0x44];
-};
-
-// 0x538150 / 0x538200 — alert: remember the current target (slot +0xD8,
-// else the AI's 0x419F60 object) or the unit's own position at +0x188..
-// +0x190 under priority +0x184; resume: go back to it (slot +0x308).
-class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; float field_38, field_3c; };
-class T538150AI { public: int M_419F60(); };
-
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
 // 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
 // +0x60 count and changed.
 extern float g_627c08;
 extern float g_627c04;
-struct S537150Target {
-    char pad_00[0x60];
-    short count_60;               // +0x60
-};
-
-// 0x537710 — retarget the +0x10 target: when changed and +0x19D is set, pick
-// the owner's +0x8C/+0x44 entry indexed by the master's +0x1AC, notify the
-// +0x18 object (0x41A820), clear +0x19D, then refresh +0x35 around 0x48CAE0.
-struct S537710Master {
-    char pad_00[0x1ac];
-    int f1ac;                     // +0x1AC
-};
-class T41A820Call { public: void Remove_41A820(void* p); };
-class T48CAE0Call { public: void SetGraphic_48CAE0(int a1); };
-
-// 0x52DBA0 — travel-time probe: convert master speed*amount/f17e into a
-// distance, clamp around +0x30, ask the owner's 0x59F980 pick, then 0x536B20.
-class T59F980Owner {
-public:
-    char M_59F980(short idx, float value, int zero);
-};
-
-// 0x52DA70 — withdraw the three attribute contributions (negated values)
-// from the owner, plus attribute 4 (+0x44) when +0x4C is 4, then slot +0x88(-1, 0).
-class Vt52DA70 {
-public:
-    VS10_627428(a) VS10_627428(b) VS10_627428(c) VS627428(d0) VS627428(d1)
-    VS627428(d2) VS627428(d3)
-    virtual void Set_88(int a, float b);                              // +0x88
-};
 
 // 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
@@ -1767,21 +973,6 @@ public:
 };
 #endif
 
-struct Pair627428 { short type; short amount; };
-class Own530AD0 {
-public:
-    char M_59F980(short idx, float value, int one);
-};
-
-// 0x531380 — what the unit is carrying: a gather action's resource, else
-// the first carried pair.
-class Obj531380 {
-public:
-    char pad_00[4];
-    short id_4;                // +4
-    int Progress_547130(short* b, short* c, int d, int e);
-};
-
 // 0x531470 — change the terrain under the building now, or defer it to
 // +0x248 while the tile is hidden from the viewing player.
 // WIP: same size, only block order: the original places the shared
@@ -1795,206 +986,37 @@ public:
 #include "engine-late/C_visgrid.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T530770Player, Player531470
 
-// 0x531960 — call 0x52F320 on every kind-0x50 object with +0x21D set whose
-// footprint overlaps ours (tiles scanned with a 5-tile margin).
-struct Tile531960 {
-    char pad_00[0xd];
-    unsigned char count_d;     // +0x0D
-    char pad_0e[0x14 - 0xe];
-    TRIBE_Building_Object** objs_14;      // +0x14
-    char pad_18[0x1c - 0x18];
-};
-
 // 0x532CD0 — 0x627844 constructor: base 0x434740(a1..a5, 0), defaults for
 // +0x17C..+0x1A0 (mem-init list: stored before the vptr), the +0x170 triple
 // cleared in the body (intrinsic memset: `lea ecx` + fresh `xor eax,eax`
 // after the vptr store), then Init 0x532FB0(a1..a5) when a6.
-#ifndef MATCHED_NATIVE
-class B532CD0 {
-public:
-    B532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
-    ~B532CD0();
-    virtual void V00();
-    char pad_04[0x170 - 4];
-};
-class U_532CD0 : public B532CD0 {
-public:
-    Vector3 f170;            // +0x170
-    short f17c; char p17e[2];  // +0x17C
-    int f180;                  // +0x180
-    unsigned char f184; char p185[3];
-    int f188;                  // +0x188
-    float f18c, f190;          // +0x18C
-    unsigned char f194, f195; char p196[2];
-    int f198;                  // +0x198
-    unsigned char f19c, f19d; char p19e[2];
-    int f1a0;                  // +0x1A0
-    U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
-    int Init_532FB0(int a1, int a2, int a3, int a4, int a5);
-};
-#endif
 
 // 0x532DE0 — 0x627844 stream constructor (fd, a2, load): base 0x4347F0(fd,
 // a2, 0), the 0x532CD0 defaults, then Load_533170(fd, a2) when load.
-#ifndef MATCHED_NATIVE
-class B532DE0 {
-public:
-    B532DE0(int a1, int a2, int a3);   // 0x4347F0
-    ~B532DE0();                        // 0x434860
-    virtual void V00();
-    char pad_04[0x170 - 4];
-};
-class U_532DE0 : public B532DE0 {
-public:
-    Vector3 f170;            // +0x170
-    short f17c; char p17e[2];  // +0x17C
-    int f180;                  // +0x180
-    unsigned char f184; char p185[3];
-    int f188;                  // +0x188
-    float f18c, f190;          // +0x18C
-    unsigned char f194, f195; char p196[2];
-    int f198;                  // +0x198
-    unsigned char f19c, f19d; char p19e[2];
-    int f1a0;                  // +0x1A0
-    U_532DE0(int a1, int a2, int a3);
-    int Load_533170(int fd, int a2);
-};
-#endif
 
-// 0x532F10 — credit `f` to the owner's resource +0x94 or +0xA0 by the
-// object's class (+0x16 of its master).
-struct Res532F10 { char pad_00[0x94]; float f94; char pad_98[0xa0 - 0x98]; float fa0; };
-
-// 0x533A80 / 0x537510 / 0x537590 — buildings with a looping work sound
-// (type +0x1B4) and attached workers (+0x24 list): a type change swaps the
-// running sound and drops the class-0x2F AI hook (then base 0x435DF0);
-// attaching / detaching a kind-0x46 worker adds / removes its share of the
-// work rate (+0x198) and starts / stops the sound with the first / last one.
-class M533A80 {
-public:
-    char pad_00[0x16];
-    short class_16;               // +0x16
-    char pad_18[0x194 - 0x18];
-    int rate_194;                 // +0x194
-    char pad_198[0x1b4 - 0x198];
-    int sound_1b4;                // +0x1B4
-};
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
 #include "ui/T49AD80List.hpp"   // folded: List533A80
 #include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
-class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 
-// 0x533B00 — state change (TRIBE_Combat_Object slot +0x64): a dying unit of id 0x80
-// with a positive +0x44 morphs into type 0xCC; in game types without +0x29 a
-// class-1 unit is relocated (0x5350A0) instead; on death stop the +0x1B4 and
-// +0x9C sounds, zero hp, spawn the class-0x2B wonder-like death effect on
-// player 0, and on state 3 refund the +0x16C costs into resources 0x62 and
-// 0xA4/0xA5; then the base 0x52AC50.
-struct Cost533B00 { short type; short amount; unsigned char flag; char pad; };
 #include "ui/S4781E0Entry.hpp"   // folded: Snd533B00
-struct M533B00 {
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
-    short f10;                    // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x9b - 0x18];
-    unsigned char nsnd_9b;        // +0x9B
-    S4781E0Entry* snd_9c;            // +0x9C
-    char pad_a0[0x16c - 0xa0];
-    Cost533B00 cost[3];           // +0x16C
-    char pad_17e[0x1b4 - 0x17e];
-    int sound_1b4;                // +0x1B4
-};
 
 // 0x533FF0 — take damage (TRIBE_Combat_Object slot +0x78): a facing (0x48CBC0
 // within +-1.2) defender of stance 1 takes a third less and plays its +0x1AC
 // block sound; stance 2 units with a ready AI hit a weak attacker back
 // first; then the base 0x4355E0. A kill credits the attacker a4 and this
 // owner: kill/loss counters per civ slot and the resource value.
-#ifndef MATCHED_NATIVE
-struct M533FF0 {
-    char pad_00[4];
-    unsigned char kind_4;         // +0x04
-    char pad_05[0x10 - 5];
-    short f10;                    // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x128 - 0x18];
-    short field_128;              // +0x128
-    char pad_12a[0x12c - 0x12a];
-    int field_12c;                // +0x12C
-    char pad_130[0x134 - 0x130];
-    float field_134;              // +0x134
-    char pad_138[0x16c - 0x138];
-    Cost533B00 cost[3];           // +0x16C
-    char pad_17e[0x1ac - 0x17e];
-    int snd_1ac;                  // +0x1AC block sound
-    unsigned char f1b0;           // +0x1B0 stance
-};
-class Spr533FF0 {
-public:
-    char Has_41AC30(void* snd);
-    void Play_41A760(void* snd, int a2, int a3, int a4, short a5);
-    void M_41AC00(void* snd, int a2);
-};
-class AI533FF0 { public: int M_4175B0(); };
-#endif
 
 // 0x5370E0 — vtable +0x9C (0x627844): base 0x408050, then leave the
 // building we are garrisoned in when its owner is a1.
 #include "ui/C_pnl_inp.hpp"
 
-// 0x537C50 — swap in a private copy of the master (+0x195; 0x537C90 undoes it).
-class MasterCopy537C50 {
-public:
-    virtual void Delete(int flags);
-    virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual MasterCopy537C50* Copy();                          // +0x20
-    char pad_04[0x10 - 4];
-    short f10;                 // +0x10
-};
-
-// 0x530770 — leave the master's corpse object (+0x20C type of the gaia
-// player, created at the unit's position into g_object_74098c) holding 30% (+0.5)
-// of each cost resource; with nothing to hold it is removed again (slot
-// +0x70). Then the 0x538140 base step.
-// WIP: the original keeps the world in eax and reloads world->list[0] for the
-// Make_1c owner argument (ours caches the gaia player), and its cost loop
-// uses a 0-based i*6 induction with +0x16C/+0x16E displacements and r in bx
-// (ours CSEs field_08 + i). Tried: Master cost[i], short[9] view, inline getter;
-// (w4_08) *(int*)/`*list` arg, direct types_74 lookup, re-reading g_game_6645c4,
-// (i + 0x16C) grouping, Cost627428 cast. Fixed: Done_360 was declared at +0x364.
-class T530770Type {
-public:
-    VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4) VS627428(a5) VS627428(a6)
-    virtual RGE_Action_Object* Make_1c(void* owner, float x, float y, float z);  // +0x1C
-};
-struct T530770Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
 extern RGE_Action_Object* g_object_74098c;
-class T538140Call { public: void M_538140(); };
-
-// 0x5308A0 — vtable +0x38: when footprint-active (+0x1C) and not cleared
-// (+0x1C4), clear the map cells in the master's radius footprint; run the
-// three-argument 0x436D50 move and, when the footprint guard still holds,
-// stamp and intern the same footprint around the unit tile, store the extent
-// and the 0x160/0x161 nearest-tile bytes, then return the move result.
-// Master and map are re-read inside each guard (no hoist). The radius byte is
-// `* 0.5f + g_61c588`: the same constant twice lets VC6 fold x*c + c into
-// (x + 1)*c (fadd before fmul), the literal/global pair keeps fmul, fadd.
-class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 
 // 0x5382B0 — vtable +0x180 (use unit `id`): for kinds 0x36/0x33 with no
 // active 0x7C/0x7D action, kind 0x36 moves to the unit through slot +0x308;
 // otherwise (owner flag 0x48F970 set) slot +0x350 picks a 0x548220 node
 // (kind 0x36) or a 0x54C060 node (kind 0x33) for slot +0x318. Else base 0x435EB0.
 #include "game/C_vt61E328.hpp"
-
-// 0x538470 — vtable +0x184: same kind 0x36/0x33 gate as 0x538560, then relays
-// (a1, a2) to base 0x436220.
-class T436220Call { public: int M_436220(int a1, int a2); };
 
 // 0x538560 — vtable +0x17C: for unit kinds 0x36/0x33 an active action whose
 // object kind is 0x7C/0x7D cancels; kind 0x36 creates the 0x48-byte 0x628E24
@@ -2038,9 +1060,6 @@ class T436220Call { public: int M_436220(int a1, int a2); };
 #include "game/C_global_6645C4.hpp"
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
-
-
-
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -2202,7 +1221,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 extern int g_74067C;
 #endif
 
-
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x4A0460 — seven-argument init: store the +0x40 subobject pointer, conditionally
@@ -2233,11 +1251,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
-
-#ifndef MATCHED_NATIVE
-
-
-#endif  // MATCHED_NATIVE
 
 extern "C" int __cdecl abs(int v);
 #pragma intrinsic(abs)

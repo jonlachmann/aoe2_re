@@ -6,7 +6,6 @@
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
-
 extern unsigned char g_73e355;
 
 #include "ui/T51E7F0Entry.hpp"
@@ -120,35 +119,7 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-
 #include "ui/C_cluster_4BAE20.hpp"
-
-// 0x4BA810 — pnl_txt::word_wrap_append (Hook_ name kept for the existing
-// callers). Time the whole call into 0x73F35C (0x73F360 accumulates the 0x4BA6E0
-// share). Take the +0x20 surface DC (else a screen DC), select the +0x108 font,
-// read the metrics (charset 0x80 = DBCS) and, with a2, select the +0x10C/+0x108
-// font. Then split a1 into lines no wider than (+0x14C ? +0x17C - +0x180 : +0x14)
-// - 10: grow the line char by char until it would not fit or a '\n' ends it
-// ('\r' marks the line for the space fix-up); a line that does not fit scans back
-// (_mbsdec) to a break point: a space, or with DBCS a 0x4BA580 class boundary.
-// Each line is copied into a 0x100 buffer and fed to 0x4BA6E0, then appended
-// through 0x4BD000 (a3: indexed by the running counter) or 0x4BCF90. The last
-// line goes out unbuffered; restore the font and release the DC.
-// WIP: control flow, frame size, stack contents and every call match; VC6 picks
-// a rotated register set (orig: s=esi p=edi i=ebx prev=ebp, timeGetTime cached
-// in ebx; ours: s=ebp p=esi i=edi prev=ebx) and a different slot order for the
-// spilled locals. Declaration order, scoping, for/while, text copies, nested
-// early-out and brk/i splitting do not move it.
-// timeGetTime now goes through the dllimport prototype: the original caches
-// the IAT slot in ebx (mov ebx,[__imp_timeGetTime]; call ebx), ours caches it
-// in edi under the same rotation. `?: - 10` gives add -10 vs orig sub 10, but
-// the if/else form worsens the allocation (batch 12).
-struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
-    int l[11];
-    unsigned char ch[4];
-    unsigned char italic, underlined, struck, pitch, charset;   // charset +0x34
-    unsigned char pad[3];
-};
 
 extern int g_73F360;
 extern int g_73F35C;
@@ -188,7 +159,6 @@ extern char g_662be0[];
 #include "ui/C_cluster_4BD5A0.hpp"
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-
 
 // S4BSetBulk: ui/C_pnl_lst.hpp
 

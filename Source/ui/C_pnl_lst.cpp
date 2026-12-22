@@ -1134,28 +1134,6 @@ extern int __stdcall sub_4BCEB0(__int16 a1);
 #include "ui/T51E7F0Entry.hpp"
 
 #include "ui/C_cluster_4B8B20.hpp"
-class T4BBDSlot {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual int Vt_05(int a1);   // slot +0x14
-};
-
-// 0x4BBAE0 — rebuild the +0x15C entry object. Release the current pointer
-// (0x51EAE0 then 0x5F90B0) and zero +0x15C/+0x160/+0x162 when present. Then,
-// when a2 is not -1 or a1 is a non-empty string, allocate a 0x1C entry via
-// 0x5F8F60, construct it (0x51E7F0(a1,a2)), store it at +0x15C, and fill the
-// entry's index-0 rectangle through the matched 0x51EB90 accessor into a
-// rect local; +0x160 becomes (l - t + 1) and +0x162 (r - b + 1), the
-// accessor writing (t, b, l, r). The four outputs are one 16-byte local
-// (struct/array): four separate ints shrink the frame to 0xC and park one of
-// them in the dead a2 arg slot, where the original keeps the new'd temp.
-// (A batched run once "matched" with separate ints in order c,d,b,a: VC6's cl
-// carries state across TUs in one invocation, so re-check single TUs.)
-struct R4BBAE0 { int l, t, r, b; };
 
 #undef S16
 #undef I32

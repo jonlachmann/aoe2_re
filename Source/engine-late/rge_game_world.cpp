@@ -762,69 +762,10 @@ extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unr
 // settings, close the help window and free the DLL / sound tables.
 #ifndef MATCHED_NATIVE
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-class T41C330Del { public: virtual void Del(int flags); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-class T41C330Profile { public: void Save_464A30(char* name); void D_464980(); };
-class T41C330Log { public: void D_4CFB00(); };
-class T41C330Help { public: void D_45FA20(); };
-class T41C330Mouse { public: void D_48A5D0(); };
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
-class T41C330Snd { public: void D_51EAE0(); };
-class T41C330G50c { public: void D_438F00(); };
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
-class T41C330Any { public: void D_4CFB00(); void D_464980(); void D_45FA20(); void D_48A5D0();
-    void D_438F00(); void D_426110(); void D_422A40(); void D_45DE90(); void D_4BDF10(); void D_51EAE0(); };
-class V41C330 {
-public:
-    void* vtbl;
-    char pad_04[0x1c - 4];
-    T41C330Profile* profile_1c;   // +0x1C
-    T41C330Log* log_20;           // +0x20
-    ProgInfo* cfg_24;           // +0x24
-    void* hwnd_28;                // +0x28
-    char pad_2c[0x34 - 0x2c];
-    int pal_34;                   // +0x34
-    void* handle_38;              // +0x38
-    char pad_3c[0x54 - 0x3c];
-    int spi_54;                   // +0x54
-    int spi_58;                   // +0x58
-    char pad_5c[0x68 - 0x5c];
-    TDrawSystem* map_68;           // +0x68
-    int dd_6c;                    // +0x6C
-    char pad_70[0x78 - 0x70];
-    short nsnd_78;                // +0x78
-    char pad_7a[0x7c - 0x7a];
-    T41C330Snd** snd_7c;          // +0x7C
-    char pad_80[0x1b0 - 0x80];
-    TCommunications_Handler* comm_1b0;        // +0x1B0
-    char pad_1b4[0x1c8 - 0x1b4];
-    T41C330Del* obj_1c8;          // +0x1C8
-    T41C330Del* obj_1cc;          // +0x1CC
-    char pad_1d0[0x1d4 - 0x1d0];
-    TRegistry* reg_1d4;          // +0x1D4
-    int mode_1d8;                 // +0x1D8
-    char pad_1dc[0x1e8 - 0x1dc];
-    T41C330Mouse* mouse_1e8;      // +0x1E8
-    char pad_1ec[0x208 - 0x1ec];
-    short nrec_208;               // +0x208
-    char pad_20a[0x20c - 0x20a];
-    int rec_20c;                  // +0x20C 12-byte records {obj, ?, ?}
-    char pad_210[0x41c - 0x210];
-    RGE_Game_World* world_41c;      // +0x41C
-    char pad_420[0x9cc - 0x420];
-    float speed_9cc;              // +0x9CC
-    char pad_9d0[0xb48 - 0x9d0];
-    int help_b48;                 // +0xB48
-    char pad_b4c[0x108c - 0xb4c];
-    float speed_108c;             // +0x108C
-    int diff_1090;                // +0x1090
-    char pad_1094[0x10a0 - 0x1094];
-    T41C330Help* help_10a0;       // +0x10A0
-    int M_409A10();               // 0x409A10 (RGE_Action_Bird method)
-    char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
-    void Dtor_41C330();
-};
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
@@ -838,34 +779,10 @@ extern void* g_6645c4_41C330;
 // directory (config +0xD44), or (a2) from the profile list's current entry;
 // skip the version dword and let slot +0x38 read the rest.
 extern "C" int __cdecl sub_5FCE14(char* buf, char* fmt, char* a, char* b);   // sprintf
-class T41CC10List { public: int OpenScenario_465070(); };
-class V41CC10 {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13();
-    virtual void* Load_38(int fd);
-    virtual int Load_3C(int fd);
-};
 #endif
 
 #ifndef MATCHED_NATIVE
-class T41CCC0Obj {
-public:
-    virtual void Delete(int flags);
-    virtual void v1();
-    virtual void Save_08(int fd);
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-#endif
-
-#ifndef MATCHED_NATIVE
-// 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
-// 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
-class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
-class T4CD260 { public: char pad_00[0x14]; T4CD260(int a1); };
-class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
 #endif
 
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
@@ -873,70 +790,6 @@ class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
 #include "gfx/T464FD0.hpp"
 // T5BFBF0: see host/matched_pe_aliases.hpp
 // T464D90: see host/matched_pe_aliases.hpp
-
-class T49F620Result {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_0A();
-    virtual void Vt_0B();
-    virtual void Vt_0C();
-    virtual void Vt_0D();
-    virtual void Vt_0E();
-    virtual void Vt_0F();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14(int a, int b);
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_1A();
-    virtual void Vt_1B();
-    virtual void Vt_1C();
-    virtual void Vt_1D();
-    virtual void Vt_1E();
-    virtual void Vt_1F();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_2A();
-    virtual void Vt_2B();
-    virtual void Vt_2C();
-    virtual void Vt_2D();
-    virtual void Vt_2E();
-    virtual void Vt_2F();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_3A();
-    virtual void Vt_EC();
-};
 
 #ifndef MATCHED_NATIVE
 // 0x41EB60 — shut the game objects down: the 0x664524 object, the panel
@@ -947,51 +800,22 @@ public:
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
-class T41EB60Ent { public: ~T41EB60Ent(); };           // 0x520740
-class T41EB60Mgr {
-public:
-    ~T41EB60Mgr();                                      // 0x520CE0
-    int M_520FB0(int max, char (*names)[0x104], int* vals);
-};
-class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
-class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); };
 extern TChatLog* g_664524_41EB60;   // 0x664524
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x41ECF0 — build the +0x80 screen once: slots +0xA0 and +0xA8 (fail ->
-// 0), hand it to every world sound (0x51FDD0), refresh the panel system
-// (0x4A0000), give it to the 0x664524 object (0x422DE0), then slot +0xC4.
-class TS41ECF0 { public: void Reload_51FDD0(void* screen); };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
-// 0x41ED90 / 0x41EDE0 / 0x41EE80 — the +0x84 sound gate: read back its
-// settings into +0x94..+0x1AC, apply them, and shut it down (saving the
-// volume to the registry under 0x64D85C).
-class T41ED90Gate {
-public:
-    char pad_00[0x254];
-    int volume_254;               // +0x254
-    void GetState_499A60(int* a, int* b, int* c, int* d, char* e, int* f, int* g);
-    void Forget_499660();
-    void PlayTrack_498F00(int a, int b, int c);
-    void PlayRange_499020(int a, int b, int c, int d, int e);
-    void PlayNamed_498F80(char* a, int b, int c);
-    ~T41ED90Gate();               // 0x4988D0
-};
 struct T41ED90Fields {
     char pad_00[0x94];
     int f94, f98, f9c, fa0;       // +0x94..+0xA0
     char name_a4[0x1a8 - 0xa4];   // +0xA4
     int f1a8, f1ac;               // +0x1A8, +0x1AC
 };
-class TReg41EE80 { public: void WriteInt_4BDF50(int a, const char* s, int v); };
 #define F41ED90 ((T41ED90Fields*)this)
 
 #undef F41ED90
 
-// 0x41F590 — factory: `new` the 0x1F4-byte 0x5E28B0 object.
-class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -1000,10 +824,6 @@ class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
 #include "ui/C_vt6213C0.hpp"   // folded: T47C800_41F630
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
-// 0x41F710 — notify the +0x1B0 screen (0x42D2E0) and flag the world's +0x28
-// byte.
-class T42D2E0 { public: void TogglePause_42D2E0(); };
-struct W41F710 { char pad_00[0x28]; unsigned char b28; };
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -1021,55 +841,6 @@ typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
 #include "game/C_global_66451C.hpp"
 #endif
 
-// 0x4215B0 — read the game options (+0x924 block) back into a 0xB0-byte
-// record (the caller passes it as an int) through the getters.
-struct T4215B0Opts {
-    float f00;                    // +0x00
-    unsigned char b04;            // +0x04
-    char name_05[0x80];           // +0x05
-    unsigned char b85;            // +0x85
-    unsigned char b86;
-    unsigned char b87;
-    unsigned char b88;
-    unsigned char b89;
-    unsigned char b8a;
-    unsigned char b8b;
-    unsigned char b8c;
-    unsigned char b8d;
-    unsigned char b8e;
-    unsigned char b8f;
-    unsigned char b90;            // +0x90
-    unsigned char b91[9];         // +0x91
-    unsigned char b9a;            // +0x9A
-    unsigned char b9b;            // +0x9B
-    unsigned char b9c[9];         // +0x9C
-    unsigned char ba5;            // +0xA5
-    unsigned char ba6;            // +0xA6
-    char pad_a7;
-    float fa8;                    // +0xA8
-    unsigned char bac;            // +0xAC
-};
-#ifndef MATCHED_NATIVE
-// 0x421430 — apply a 0xB0 options record (inverse of 0x4215B0). The setters
-// take their byte as an int here (callers zero-extend): the five setters whose
-// RGE_Base_Game declarations take a byte are called through a call-signature view.
-class T421430Args : public RGE_Base_Game {
-public:
-    void M_421B10(int a, int b, int c);
-    void Set9B0_421B50(int v);
-    void Set9B1_421B70(int v);
-    void Set9B2_421B80(int v);
-    void Clear9B4_421BA0(int v);
-};
-#endif
-
-// 0x438EB0 takes its arg through a member-call ABI at the field-owned object.
-// 0x421A50 — tail-forward through the pointer at +0x1c.
-class T464AF0 {
-public:
-    int Scan_464AF0();
-};
-
 // Family 0x421AD0/0x421AF0: two setters over the byte pair +0x9a9/+0x9aa;
 // the first writes +0x9a9 then stores the (arg == 0) result at +0x9aa, the
 // second swaps which byte gets what.
@@ -1084,23 +855,11 @@ public:
 // Slot 0xc8/4 = 50 is the method tail-called by 0x421CB0.
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
-// sub_421CC0 (VA 0x421CC0, 0xC bytes) - member: tail-calls the object at +0x1c.
-class T465070 {
-public:
-    void OpenScenario_465070();
-};
-
 // 0x421EC0 — early-exit cleanup: run the two 0x61C3xx callbacks when the
 // +0x204 flag is set, dispatch the 0x66EA48 object's 0x49FFB0 method, mark
 // +0x200 active, then forward the 0x61C308(0,0x7F00) result to +0x1F4.
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-
-#ifndef MATCHED_NATIVE
-// 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
-// value and delete it (0 when none was built).
-class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
-#endif
 
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
 // [+0x1b0]->+0x10e0, or -1 when null.
@@ -1185,17 +944,6 @@ int T41B0::M_42D210()
 // NOTE: in a standalone one-function scratch TU this exact body cross-jumps the
 // two Translate/Dispatch tails (240 vs 243 bytes); it only matches in this TU
 // (presumably the in-TU T41B0::M_42D210 body / TU context), so keep it here.
-#ifndef MATCHED_NATIVE
-struct TMsg41CF70 {
-    void* hwnd;
-    unsigned message;
-    int wParam;
-    int lParam;
-    unsigned time;
-    int ptx;
-    int pty;
-};
-#endif
 
 // Host-side pointer helpers used by the WIP bring-up bodies. The native build
 // keeps the 32-bit guest field offsets, so scalar store/gather helpers are
@@ -1221,11 +969,6 @@ static int RegSet(int which, const char* name, int v)
     return r->WriteInt_4BDF50(which, name, v);
 }
 
-// The 0x47C4 / 0x7B0 screen shells (0x5C0 is TSound_Driver). Constructed now through the
-// reconstructed 0x425750 / 0x5200F0 entry bodies plus the byte-exact setters.
-struct TScreen47C4 { char pad[0x47c4]; };
-struct TScreen7B0  { char pad[0x7b0]; };
-
 // 0x41D5D0 — register the window class. The guest-exact VC6 branch reads the
 // +0x24 block through its guest pointer, builds the WNDCLASS-style block, and
 // invokes the 0x61C2D0/0x61C2D4 slots as absolute guest IAT memory operands
@@ -1239,32 +982,11 @@ static int __stdcall HeadlessWndProc(void* hwnd, unsigned msg, int wp, int lp)
     (void)hwnd; (void)msg; (void)wp; (void)lp;
     return 0;
 }
-struct TWndClassA {
-    unsigned style;
-    void* proc;
-    int clsExtra;
-    int wndExtra;
-    void* hInst;
-    void* icon;
-    void* cursor;
-    void* brush;
-    char* menu;
-    char* cls;
-};
 
 // 0x41D670 — the static window procedure (0x41D5D0 stores it as the
 // class's WndProc): forward (hwnd, msg, wparam, lparam) to the app object's
 // vtable slot +0x08.
 typedef int (__stdcall* T41D670Fn)(void* obj, int a1, int a2, int a3, int a4);
-class T41D670Target {
-public:
-    char pad_00[8];
-    T41D670Fn slot_08;            // +0x08 dispatch slot
-};
-class T41D670Obj {
-public:
-    T41D670Target* field_0;       // +0x00 slot table
-};
 
 // 0x41D6A0 (slot +0x080) — create the main window. It probes GetSystemMetrics
 // (0/1) into width/height, picks the extended style from the +0x24 config block
@@ -1399,7 +1121,6 @@ public:
     void M_4256A0(int a1);
     void M_42FD00(int a1);
 };
-class T438ED0 { public: char pad[0xe5c]; T438ED0(T425750* s); };
 class T5E4610 { public: void SetGame_5E4610(T425750* s); };
 class T5200F0 {                     // 0x7B0 game/options screen
 public:
@@ -1409,10 +1130,8 @@ public:
     int M_520400();
     void M_520410(int v, int b);
 };
-class T462B50 { public: char pad[0x274]; T462B50(); };
 class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
 class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
-struct MemStatApp { unsigned long dwLength, dwMemoryLoad, dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual; };
 extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, returns in ST0
 extern "C" void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // 0x5FCE01
 class AppView {
@@ -1483,14 +1202,6 @@ public:
 // ---------------------------------------------------------------------------
 #endif
 
-#ifndef MATCHED_NATIVE
-// 0x41E000 — tear down what 0x41DE50 built: delete the 0x66450C object
-// (0x438F00 dtor) and the +0x1B0 screen (0x426110 dtor, also clearing
-// 0x664520), then rebuild through slot +0x9C.
-class T438ED0_41E000 { public: ~T438ED0_41E000(); };     // 0x438F00
-class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
-#endif
-
 // 0x41E2D0 (slot +0x60) — music/sound object setup. Gated on config +0x8A4:
 // read the registry volume (0x64D85C); at or below -9900 disable +0x8A4 and
 // destroy the +0x84 object. Otherwise, if +0x84 is unset, pick the mode from
@@ -1498,28 +1209,7 @@ class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
 // +0x210 and config +0xF4E, `new` the 0x3FC 0x498700 object, try 0x498DC0(2)
 // then (3) in mode 1, and apply the volume through 0x498E00.
 #ifndef MATCHED_NATIVE
-class T498700 {
-public:
-    char pad0[0x114]; int f114; char pad1[0x248 - 0x118]; int f248; char pad2[0x3fc - 0x24c];
-    T498700(char mode, int a, void* hwnd, void* p80, char* path);   // 0x498700
-    ~T498700();                                                      // 0x4988D0
-    int SetMode_498DC0(int a);
-    void SetVolume_498E00(int vol, int a);
-};
 typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b);
-struct AppE2D0 {
-    void* vt;
-    char pad04[0x24 - 4];
-    ProgInfo* cfg_24;                // +0x24
-    void* hwnd_28;                  // +0x28
-    char pad2c[0x80 - 0x2c];
-    void* f80;                      // +0x80
-    T498700* f84;                   // +0x84
-    char pad88[0x1d4 - 0x88];
-    TRegistry* reg_1d4;               // +0x1D4
-    char pad1d8[0x210 - 0x1d8];
-    char dir_210[0x100];            // +0x210
-};
 #endif
 
 // 0x41E4A0 — dialogue/panel bootstrap. WIP success contract.
@@ -1618,7 +1308,6 @@ struct TTextMetric41E {
         weight, overhang, aspX, aspY;
     char first, last, def, brk, italic, under, strike, pitch, charset;
 };
-struct TFontEntry41E { int font; int aveWidth; int height; };
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
 #endif
@@ -1627,19 +1316,6 @@ extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetr
 // 0x45EDE0's owner object, shared with Source/gfx/free_gfx.cpp: only the two
 // pair fields and the four-argument method are needed by 0x420D10.
 #include "gfx/C_cluster_45DF20.hpp"   // S45EDE0 (display device view)
-
-#ifndef MATCHED_NATIVE
-
-// 0x420E40 — palette message: a plain device forwards to 0x45EE80 after an
-// InvalidateRect; else realize the current panel's (or the +0x34) palette on
-// the window DC, repaint when it changed, then forward to the device.
-class T420E40Panel { public: void* Pal_4A3CE0(); };
-
-// 0x420F20 — after slot +0x13C succeeds, refresh the +0x6C draw area
-// (0x460180(0, 0)) and the +0x68 device (0x45EF10(0)).
-class T420F20Area { public: void Fill_460180(int a1, int a2); };
-
-#endif
 
 // 0x422340's 0x208 screen/state object: the ctor at 0x45F8E0 and the two
 // member calls at 0x45FB60/0x45FA20 are still lifted, so this TU models the
@@ -1680,34 +1356,11 @@ void T422340Screen::M_45FA20()
 // end in the 0x66EA48 0x49F960 notification.
 #ifndef MATCHED_NATIVE
 typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
-struct TDimFC0 { char pad0[0x18]; int w; int h; };
-class T48A610 { public: void Detach_48A610(); };
-class AppFC0 {
-public:
-    void* vt;
-    char pad04[0x28 - 4];
-    void* hwnd_28;                  // +0x28
-    char pad2c[0x3c - 0x2c];
-    long style_3c;                  // +0x3C
-    char pad40[0x68 - 0x40];
-    TDrawSystem* draw_68;              // +0x68
-    TDimFC0* dim_6c;                // +0x6C
-    char pad70[0x1e8 - 0x70];
-    T48A610* f1e8;                  // +0x1E8
-};
 #endif
 
 // 0x4222C0 — play sound `id` from the +0x8C sound table: 0 without a table
 // or entry, else set its two parameters (0x520C10, 0x520BE0) and return the
 // 0x520A80(1) play result.
-#ifndef MATCHED_NATIVE
-class TSound4222C0 {
-public:
-    void SetPan_520C10(int a1);
-    void SetVolume_520BE0(int a1);
-    int Play_520A80(int a1);
-};
-#endif
 
 // 0x41F0C0 — CD check (config +0x408 enables it; else 1). With a1 > 0: count
 // the slots 1..9 where the +0x1B0 object's 0x42D580(slot) == 2 and this
@@ -1716,9 +1369,6 @@ public:
 // (+0x1D4 -> 0x4BE010 with 0x64D83C), require GetDriveTypeA == DRIVE_CDROM
 // and GetVolumeInformationA, and return whether the volume label equals
 // config +0x2FD (0x5FF460 _stricmp).
-#ifndef MATCHED_NATIVE
-class S42D580 { public: int M_42D580(int a1); };
-#endif
 
 // 0x465270 — DirectPlay version gate. DirectPlayCreate(GUID_NULL copy) and
 // QueryInterface for IID 0x62E378 (either failing returns 0), release the
@@ -1777,28 +1427,6 @@ extern int g_6642fc_4206A0;       // 0x6642FC Ctrl down
 extern int g_6642f8_4206A0;       // 0x6642F8 Alt down
 extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
 #include "types/game/C_global_669558.h"
-class V4206A0 {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
-    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
-    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();
-    virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
-    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59();
-    virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63();
-    virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67();
-    virtual void s68(); virtual void s69();
-    virtual int Key_118(int key, int count, int ctrl, int alt, int shift);   // +0x118
-};
 #endif
 
 // 0x4208F0 — WM_PAINT/frame body (returns BOOL, four ignored-ish args; a1 is
@@ -1810,30 +1438,6 @@ public:
 // (slot 2), runs the once-a-second slot 80/82 hooks, flips (slot 3), and on
 // the 0x6645AC cursor-change flag re-applies the pointer/class cursor.
 // ---- 0x4208F0 paint/frame handler ----------------------------------------
-#ifndef MATCHED_NATIVE
-class T4208F0Upd { public: void M_5204C0(); void Set_520500(); };   // +0x80 child of 0x6645C4
-class T4208F0Ptr { public: void Erase_48B300(); void Draw_48B000(int a1); void Reattach_48A670(int a1); void Enable_48B4F0(); };   // +0x1E8 mouse pointer
-class TDDSurf4208F0 {
-public:
-    virtual void __stdcall Vt_00(); virtual void __stdcall Vt_01(); virtual void __stdcall Vt_02();
-    virtual void __stdcall Vt_03(); virtual void __stdcall Vt_04(); virtual void __stdcall Vt_05();
-    virtual void __stdcall Vt_06(); virtual void __stdcall Vt_07(); virtual void __stdcall Vt_08();
-    virtual void __stdcall Vt_09(); virtual void __stdcall Vt_0A(); virtual void __stdcall Vt_0B();
-    virtual void __stdcall Vt_0C();
-    virtual long __stdcall GetBltStatus(unsigned long flags);
-};
-class TSink4208F0 {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(int a1);
-    virtual void Vt_09(); virtual void Vt_0A(); virtual void Vt_0B(); virtual void Vt_0C();
-    virtual void Vt_0D(); virtual void Vt_0E(); virtual void Vt_0F(); virtual void Vt_10();
-    virtual void Vt_11(); virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14();
-    virtual void Vt_15();
-};
-
-#endif
 
 // ---- 0x420FA0 per-second timing roll-over --------------------------------
 // Thirty 0x20-byte timing slots live at +0x554 (slot 0 = whole frame, the
@@ -1845,34 +1449,6 @@ public:
 // timing log open on game state 4 one line of per-frame averages is written.
 // Then the counters move to +0x53C..+0x544 and reset.
 #ifndef MATCHED_NATIVE
-struct TStat420FA0 {
-    unsigned long cur;            // +0x00
-    unsigned long last;           // +0x04
-    unsigned long stamp;          // +0x08
-    int sum;                      // +0x0C, counts toward the summed total
-    int frozen;                   // +0x10
-    int pad14;                    // +0x14
-    unsigned long cur2;           // +0x18
-    unsigned long last2;          // +0x1C
-};
-struct TVal420FA0 { char pad[8]; int v; };
-struct TPlayer420FA0 { char pad[0x78]; TVal420FA0* a; TVal420FA0* b; };
-struct TWorld420FA0 { char pad[0x10]; int f10; char pad14[0x48 - 0x14]; short count; char pad4a[2]; TPlayer420FA0** list; };
-struct TApp420FA0 {
-    char pad_00[0x41c];
-    TWorld420FA0* world;          // +0x41C
-    char pad_420[0x530 - 0x420];
-    unsigned long n530;           // +0x530 frame counter
-    unsigned long n534;           // +0x534
-    unsigned long n538;           // +0x538
-    unsigned long prev53c;        // +0x53C
-    unsigned long prev540;        // +0x540
-    unsigned long prev544;        // +0x544
-    unsigned long rate548;        // +0x548
-    unsigned long rate54c;        // +0x54C
-    unsigned long rate550;        // +0x550
-    TStat420FA0 st[30];           // +0x554
-};
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // 0x5FD58E
 extern int __cdecl sub_5FD481_fflush(void* f);                       // 0x5FD481
 
@@ -1898,147 +1474,6 @@ extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
 extern "C" void __stdcall sub_48A610(void);
 extern "C" void __stdcall sub_461CE0(int a1, int a2);
 
-// vtable target reached through the 0x66EA48 accessor's +0x48 slot and the
-// occasional key notification at +0xEC.
-class TMsgSink41 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual int Vt_18(int hwnd, int msg, int wp, int lp);   // +0x48
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();
-    virtual void Vt_47();
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();
-    virtual void Vt_53();
-    virtual void Vt_54();
-    virtual void Vt_55();
-    virtual void Vt_56();
-    virtual void Vt_57();
-    virtual void Vt_58();
-    virtual void Vt_59();   // +0xEC
-};
-
-// The owning 0x61DF78/0x62C1E0 message-target vtable. Only the slots this
-// handler reaches are given real signatures; the placeholders preserve the
-// +0x00..+0x10C offsets.
-class TWinProcObj {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();
-    virtual void Vt_22();
-    virtual void Vt_23();
-    virtual void Vt_24();
-    virtual void Vt_25();
-    virtual void Vt_26();
-    virtual void Vt_27();
-    virtual void Vt_28();
-    virtual void Vt_29();
-    virtual void Vt_30();
-    virtual void Vt_31();
-    virtual void Vt_32();
-    virtual void Vt_33();
-    virtual void Vt_34();
-    virtual void Vt_35();
-    virtual void Vt_36();
-    virtual void Vt_37();
-    virtual void Vt_38();
-    virtual void Vt_39();
-    virtual void Vt_40();
-    virtual void Vt_41();
-    virtual void Vt_42();
-    virtual void Vt_43();
-    virtual void Vt_44();
-    virtual void Vt_45();
-    virtual void Vt_46();   // +0xB8 recenter helper
-    virtual void Vt_47();   // +0xBC restore helper
-    virtual void Vt_48();
-    virtual void Vt_49();
-    virtual void Vt_50();
-    virtual void Vt_51();
-    virtual void Vt_52();   // +0xD0 no-arg refresh
-    virtual int Vt_53(int hwnd, int msg, int wp, int lp);  // +0xD4 mouse
-    virtual int Vt_54(int hwnd, int msg, int wp, int lp);  // +0xD8
-    virtual int Vt_55(int hwnd, int msg, int wp, int lp);  // +0xDC key/char
-    virtual int Vt_56(int hwnd, int msg, int wp, int lp);  // +0xE0
-    virtual int Vt_57(int hwnd, int msg, int wp, int lp);  // +0xE4
-    virtual int Vt_58(int hwnd, int msg, int wp, int lp);  // +0xE8
-    virtual int Vt_59(int hwnd, int msg, int wp, int lp);  // +0xEC focus
-    virtual int Vt_60(int hwnd, int msg, int wp, int lp);  // +0xF0 activate
-    virtual int Vt_61(int hwnd, int msg, int wp, int lp);  // +0xF4
-    virtual int Vt_62(int hwnd, int msg, int wp, int lp);  // +0xF8
-    virtual int Vt_63(int hwnd, int msg, int wp, int lp);  // +0xFC size
-    virtual int Vt_64(int hwnd, int msg, int wp, int lp);  // +0x100
-    virtual int Vt_65(int hwnd, int msg, int wp, int lp);  // +0x104
-    virtual int Vt_66(int hwnd, int msg, int wp, int lp);  // +0x108 close
-    virtual int Vt_67(int hwnd, int msg, int wp, int lp);  // +0x10C destroy
-};
-
 static int WinTime() { return g_61C3C8 != 0 ? (int)g_61C3C8() : 0; }
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
@@ -2057,26 +1492,6 @@ static int WinTime() { return g_61C3C8 != 0 ? (int)g_61C3C8() : 0; }
 // and the shared single epilogue only appears when compiled in this full TU
 // (a one-function scratch TU clones the EH epilogue into every return).
 // MATCHED_NATIVE keeps the earlier host body below.
-#ifndef MATCHED_NATIVE
-class T461CE0 { public: void Snapshot_461CE0(int a1, int a2); };
-class TDraw41FA {
-public:
-    void Restore_45E930();
-    void Clear_45EA60();
-    void Clear_45E8F0();
-    void M_45F6F0(int a1, int a2, char* a3);
-};
-class TKeyDlg41FA {
-public:
-    TKeyDlg41FA(void* owner, char* text, int id);   // 0x520720
-    ~TKeyDlg41FA();                                 // 0x520740
-    int M_5207B0(int a1, int a2, int a3);
-    void Play_520A80(int a1);
-    int pad[8];
-};
-class T48A610w { public: void Detach_48A610(); };
-
-#endif
 
 #include "engine-late/C_vt62D238.hpp"
 
@@ -2085,45 +1500,6 @@ class T48A610w { public: void Detach_48A610(); };
 extern int g_6645b0;
 
 // ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
-
-class Td41c330 {
-public:
-    void Other_41c330();
-};
-
-// 0x41C800 — per-slot 32-byte stats block, accumulate and update high-water.
-struct S41C800Stats {
-    char pad_00[0x554];
-    unsigned accumulated;        // 0x554
-    char pad_558[0x568 - 0x558];
-    unsigned last;               // 0x568
-    unsigned high_water;         // 0x56c
-};
-
-// 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
-// buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
-// byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
-// (height = -g_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
-// a4; italic a6; underline 0; strikeout a5; charset the converted byte;
-// out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
-// &font to g_61C03C.
-class T41EFE0Font {
-public:
-    int lfHeight;                 // +0x00
-    int lfWidth;                  // +0x04
-    int lfEscapement;             // +0x08
-    int lfOrientation;            // +0x0C
-    int lfWeight;                 // +0x10
-    unsigned char lfItalic;       // +0x14
-    unsigned char lfUnderline;    // +0x15
-    unsigned char lfStrikeOut;    // +0x16
-    unsigned char lfCharSet;      // +0x17
-    unsigned char lfOutPrecision; // +0x18
-    unsigned char lfClipPrecision;// +0x19
-    unsigned char lfQuality;      // +0x1A
-    unsigned char lfPitchAndFamily; // +0x1B
-    char lfFaceName[0x20];        // +0x1C
-};
 
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
 // pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
@@ -2155,60 +1531,6 @@ public:
 // ---- C_TribeWorld (vtable 0x62C9CC) overrides of base-world slots ----
 #include "engine-late/TWorldEntry.hpp"   // TWorldEntry / TTribeEntry
 
-// Sub-objects the tribe world's load slots create.
-class TTribeMap {                                                                                   // 0x599220
-public:
-    TTribeMap(int fd, RGE_Sound** sounds, int a3);
-    TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
-    void LoadTerrainObjects_480AD0(int a);
-    char pad_00[0xb980];
-};
-class TTribeSim { public: TTribeSim(TRIBE_World* w, int a2); char pad_00[0x25c4]; };              // 0x58AA50
-class TTribe6C {                                                                                    // 0x5C0AA0
-public:
-    TTribe6C(int fd);
-    TTribe6C(int a1, int a2);     // 0x5C0BB0
-    char pad_00[0x61f8];
-};
-class TTribe58 { public: TTribe58(int fd); char pad_00[0xc]; };                                     // 0x595A90
-class T5C8FF0Obj {                                                                                  // 0x58F260
-public:
-    T5C8FF0Obj(int fd, TRIBE_World* w);
-    T5C8FF0Obj(char* name);       // 0x58F65D
-    ~T5C8FF0Obj();                // 0x58FA2F
-    void Save_58FB0F(int fd);
-    char pad_00[0xc];
-};
-class T5C8FF0Obj29C {                                                                               // 0x591BC0
-public:
-    T5C8FF0Obj29C(int fd, int a2);
-    T5C8FF0Obj29C(T5C8FF0Obj29C* src, T5C8FF0Obj29C* a2);   // 0x591C10 copy
-    ~T5C8FF0Obj29C();             // 0x592960
-    void Save_593590(int fd);
-    int Setup_593D50(int player); // 0x593D50
-    void Clear_5945E0();
-    void Layout_594060();
-    char pad_00[0x24];
-    int player_24;                // +0x24
-    char pad_28[4];
-};
-class T5CA7E0Obj2A0 { public: ~T5CA7E0Obj2A0(); char pad_00[0x10]; };                              // dtor 0x499CC0
-class TGaiaPlayer {                                                                                 // 0x5A4350
-public:
-    TGaiaPlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, int a5);
-    TGaiaPlayer(int fd, TRIBE_World* w, short id);  // 0x5A40D0
-    char pad_00[0x1ed8];
-};
-class TTribePlayer {                                                                                // 0x59C600
-public:
-    TTribePlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
-    TTribePlayer(TRIBE_World* w, TWorldEntry* e, short id, char* name, char civ,
-                 int computer, int a7, int a8, int a9, int a10);
-    TTribePlayer(int fd, TRIBE_World* w, short id);  // 0x59BC60
-    char pad_00[0x1c34];
-};
-
 class T40E8D0 {
 public:
     T40E8D0(int a1, int a2, int a3, int a4);
@@ -2216,17 +1538,7 @@ public:
     void M_40E2B0();
     char pad_04[0xf70];
 };
-class T55A110 {
-public:
-    T55A110(TRIBE_World* w, T40E8D0* s);
-    ~T55A110();                   // 0x55A440
-};
 
-struct TWorldPlayerSetup {
-    char names[9][0x41];          // +0x000
-    char types[9];                // +0x249 (0 human, 4 computer)
-    char civs[9];                 // +0x252
-};
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
 extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
@@ -2236,7 +1548,6 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* 
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5CC840Player, TTribeLoadedPlayer, Fg5CCPlayer
-struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0x1050
 
 // 0x5C85D0 — tribe world constructor: base world ctor 0x5E28B0, vtable
 // 0x62C9CC, default rates (rdata 0x62C984..) and limits. Written as a
@@ -2244,107 +1555,9 @@ struct TTribe6CView { char pad_00[0x1050]; char* scenario_1050; };  // obj_6c +0
 // The +0x26C..+0x284 stores in field order (3 and 6 live ranges overlap, so
 // the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
 // plain loop (folded [esi+0x28B] stores).
-#ifndef MATCHED_NATIVE
-class C_TribeWorld_5C85D0 {
-public:
-    void* vt_00;
-    int f_04;
-    int f_08;
-    char pad_0c[0x1f4 - 0xc];
-    int f_1f4, f_1f8, f_1fc, f_200, f_204, f_208;
-    unsigned char b_20c; char p_20d[3];
-    int f_210;
-    unsigned char b_214, b_215, b_216; char p_217;
-    float f_218, f_21c, f_220, f_224, f_228, f_22c, f_230, f_234;
-    int f_238[9];
-    int f_25c, f_260, f_264, f_268, f_26c, f_270, f_274, f_278, f_27c, f_280, f_284;
-    unsigned char b_288, b_289, b_28a;
-    unsigned char a_28b[9];
-    unsigned char b_294, b_295; char p_296[2];
-    int f_298, f_29c, f_2a0, f_2a4;
-    void Init_5E28B0();           // base world ctor
-    C_TribeWorld_5C85D0* Init_5C85D0();
-};
-#endif
-
-// 0x5C8770 — scalar deleting destructor of the tribe world (vtable 0x62C9CC):
-// run 0x5C8790, free when flags & 1.
-class Td5c8790 {
-public:
-    void Other_5c8790();
-};
-
-// 0x5C8790 — destructor: free the script, +0x1F4, +0x298, +0x29C and
-// +0x2A0 objects, then the base world destructor 0x5E2CF0.
-// The destructor symbol carries the address in its class name; the base
-// destructor 0x5E2CF0 comes from a local view of the base world.
-class TWorldBase5E2CF0 {
-public:
-    virtual void v00();
-    ~TWorldBase5E2CF0();          // 0x5E2CF0
-};
-class C_TribeWorld_5C8790 : public TWorldBase5E2CF0 {
-public:
-    ~C_TribeWorld_5C8790();
-};
-
-// 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
-class T5C8B30Obj { public: T5C8B30Obj(int a1); char pad[0x2c]; };
 
 extern int g_64d4c0;
 #include "game/C_global_66451C.hpp"
-struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
-
-// 0x5C92D0 — slot +0x70: save: the world scripts (flag, 0x40EB90 /
-// 0x55A460), base save 0x5E6A70, the tribe block +0x200..+0x268, two game
-// option bytes, the +0x288 flags, the +0x298 object (0x5BFF00), the nine
-// +0x28B flags, then four game settings as dwords.
-class T5C92D0Script { public: void Save_40EB90(int fd); };
-class T5C92D0Script2 { public: void Save_55A460(int fd); };
-class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
-
-// 0x5C9790 — slot +0x64: GAIA's civ (0x5C1A40 / 0x4CEDA0 on the +0x6C
-// object, index 8): copy each master object of the civ entry into player
-// 0's type table (clone when missing, else slot +0x04 copy keeping the
-// +0x56 / +0x14 fields and re-pointing the player's objects of that type
-// via their slot +0x60), then GAIA's 0x59FB00 by the civ value 1..4.
-class T5C9790Type {
-public:
-    virtual void v00();
-    virtual void Copy_004(T5C9790Type* src);
-    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1c();
-    virtual T5C9790Type* Clone_020();
-    char pad_04[0x10];
-    short s_14;                 // +0x14
-    char pad_16[0x40];
-    char b_56;                  // +0x56
-};
-struct T5C9790TypeId { char pad_00[0x10]; short id_10; };
-class T5C9790Obj {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void SetType_060(T5C9790Type* t);
-    int f04;
-    T5C9790TypeId* type_08;     // +0x08
-};
-struct T5C9790List { int f00; T5C9790Obj** items_4; int count_8; };
-struct T5C9790Entry { char pad_00[0x18]; short count_18; char pad_1a[2]; T5C9790Type** types_1c; char pad_20[8]; char b_28; };
-class T5C9790Player {
-public:
-    char pad_00[0x74];
-    T5C9790Type** types_74;     // +0x74
-    T5C9790List* list_78;       // +0x78
-    char pad_7c[0x25];
-    char b_a1;                  // +0xA1
-    void Age_59FB00(int a);
-};
-class T5C9790Civ { public: int M_5C1A40(int i); int M_4CEDA0(int i); };
 
 // 0x5C9A50 — create the world's script objects (+0x1F8: 0x40E8D0 with
 // 2500/110/100/8; +0x1FC: 0x55A110 over it), run the 0x5575D0 / 0x54F640
@@ -2362,76 +1575,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // only class 0xF objects at hit points <= 1 (and class 0x1B under type
 // classes 0x27 / 0x34) go.
 #include "sim/C_vt62C1E0.hpp"
-struct T5C9E10Type {
-    char pad_00[0x10];
-    short id_10;                // +0x10
-    char pad_12[4];
-    short cls_16;               // +0x16
-    char pad_18[0x1c];
-    float rx_34;                // +0x34
-    float ry_38;                // +0x38
-    char pad_3c[0x17];
-    char flag_53;               // +0x53
-};
-class T5C9E10Obj {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void Remove_070();  // +0x70
-    int f04;
-    T5C9E10Type* type_08;       // +0x08
-    char pad_0c[0x24];
-    float hp_30;                // +0x30
-    char pad_34[4];
-    float x_38;                 // +0x38
-    float y_3c;                 // +0x3C
-};
-struct T5C9E10Tile {            // 0x1C bytes (map tile)
-    char pad_00[5];
-    unsigned char terrain_05;   // +0x05
-    unsigned char elev_06;      // +0x06
-    char pad_07[0xd - 7];
-    unsigned char count_0d;     // +0x0D
-    char pad_0e[6];
-    T5C9E10Obj** items_14;      // +0x14
-    char pad_18[4];
-};
-struct T5C9E10Terrain {         // 0x1A0 bytes, map +0x8C
-    unsigned char used_00;
-    char pad_01;
-    char name_02[13];
-    char pad_0f[0x1a0 - 0xf];
-};
-struct T5C9E10Map {
-    char pad_00[8];
-    int width;                  // +0x08
-    int height;                 // +0x0C
-    char pad_10[0x8c - 0x10];
-    T5C9E10Terrain terrains_8c[32]; // +0x8C
-    char pad_348c[0x8e8c - 0x348c];
-    T5C9E10Tile** rows;         // +0x8E8C
-    void RemoveAt_482670(T5C9E10Tile* t, int i);
-};
-struct T5CF1F0List { char pad_00[4]; T5C9E10Obj** items_04; int count_08; };
-struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; T5CF1F0List* list_78; T5CF1F0List* list_7c; };
 
-// 0x5CA230 — slot +0xE0: load a saved game: a fresh +0x2A0 object, clear the
-// nine app player slots (0x422240), the embedded world scripts (0x40EA20 /
-// 0x55A110 load ctors, then 0x5575D0 / 0x54F640 / 0x556D50), the base load
-// 0x5E48C0, the tribe block +0x200..+0x268, then by save version (0x6611FC)
-// the game options, the +0x288/+0x294 flags, a new +0x298 object (0x5BFD10),
-// the nine +0x28B flags and four game settings; finally re-init the +0x74
-// object with gaia's object types 83 and 535.
-class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          // 0x499CA0
-class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); char pad_04[0xf70]; };   // 0x40EA20
-class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
-class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
-class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern "C" void sub_556D50(int a1, int a2, int a3);
 
@@ -2466,7 +1610,6 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
 extern char g_662be0[];
-class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
@@ -2512,12 +1655,8 @@ public:
     void Res_59FCF0();
     int Get_48F970();
 };
-struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
-class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
 struct T5CA7E0Sim { char pad_00[0x25c0]; TCommunications_Handler* comm_25c0; };
 #include "types/ui/C_cluster_4873F0.h"
-class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFCC0
-struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
@@ -2526,22 +1665,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 #define O6C ((TRIBE_Scenario*)obj_6c)
 #endif
 
-// 0x5CC840 — slot +0xEC: base start 0x5E5A00, clear the +0x288 flags, the
-// per-player attribute defaults (200/200/100/100, +0xE0 100), the world
-// scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
-// the +0x298 object (0x5BFCC0) if missing.
-class TWorld298Obj { public: TWorld298Obj(TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFCC0
 void __cdecl sub_556D50(int a, int b, int c);
-
-// 0x5CC990 — TRIBE_World slot +0xDC (world update): score-timer victory for
-// game type 2, then per-team relic/wonder countdowns (+0x204 / +0x208), then
-// the base world update 0x5E68E0.
-struct Fg5CCScore {
-    int Get_4A2060();
-};
-
-// 0x5CD1A0 — ask the sim object (+0x68) 0x58E1A0 for the current player.
-class T5CD1A0Sim { public: int Send103Sub6_58E1A0(short player, int a1); };
 
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
@@ -2570,9 +1694,6 @@ public:
     void Defeat_4ACBC0();
     void SetTwo_4ACBA0();
 };
-class T5CD1C0Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void Refresh_20(int a); };
-class T5CD1C0Sel { public: void SelectClear_4AD800(); };
 #include "types/game/C_cluster_43D450.h"
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 static inline void KillAll_5CD1C0(T5CD1C0List* l)
@@ -2597,68 +1718,6 @@ static inline void KillAll_5CD1C0(T5CD1C0List* l)
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 #include "sim/C_cluster_5942E0.hpp"
-struct TZoneSettings {          // 0x5BAC30 settings block (sim/C_vt62C1E0.cpp T5BAB10Settings)
-    int f00, f04, f08, f0c, f10, f14, f18;
-    unsigned char b1c[9]; char pad_25[3];
-    int i28[9];
-    unsigned char b4c[9];
-    unsigned char b55[9];
-    unsigned char b5e, b5f, b60, b61;
-    int f64, f68;
-    unsigned char b6c, b6d, b6e, b6f;
-    char name_70[20];
-};
-struct TZonePlayerRec {         // 0xFC
-    char name_00[16];           // +0x00
-    short id_10;                // +0x10 own score id
-    short ids_12[8];            // +0x12 players 1..8
-    unsigned char human_22;     // +0x22
-    unsigned char b23;          // +0x23
-    unsigned char b24;          // +0x24
-    unsigned char team_25;      // +0x25
-    unsigned char mates_26;     // +0x26
-    unsigned char b27;          // +0x27
-    unsigned char leader_28;    // +0x28
-    char pad_29[3];
-    int i2c;                    // +0x2C
-    short sum_30;               // +0x30
-    short best_32[23];          // +0x32
-    short sum_60;               // +0x60
-    short pad_62;
-    int best_64[4];             // +0x64
-    unsigned short best_74[12]; // +0x74
-    short sum_8c;               // +0x8C
-    short pad_8e;
-    unsigned time_90[3];        // +0x90 age times (s), -1 = not reached
-    unsigned char b9c;          // +0x9C
-    unsigned char b9d;          // +0x9D
-    unsigned char pct_9e;       // +0x9E
-    char pad_9f;
-    short sum_a0;               // +0xA0
-    unsigned char ba2, ba3, ba4;
-    char pad_a5;
-    unsigned short ua6;         // +0xA6
-    char pad_a8[0xfc - 0xa8];
-};
-struct TZoneScore {             // 0x82C
-    char name_00[0x20];         // +0x00
-    unsigned char slots_20;     // +0x20
-    unsigned char alive_21;     // +0x21
-    char pad_22[2];
-    unsigned time_24;           // +0x24
-    unsigned char b28;          // +0x28
-    unsigned char result_29;    // +0x29
-    char pad_2a[0x34 - 0x2a];
-    float f34;                  // +0x34
-    unsigned char b38, b39;     // +0x38
-    short s3a;                  // +0x3A
-    unsigned char b3c, b3d, b3e, b3f, b40, b41, b42, b43, b44, b45, b46;
-    char pad_47;
-    TZonePlayerRec players_48[8]; // +0x48
-    unsigned char me_828;       // +0x828
-    char pad_829[3];
-};
-class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c name getter only
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
 #define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
 #undef PZ
@@ -2675,11 +1734,6 @@ extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
 // with +0x06 == a and +0x08 == b.
-#ifndef MATCHED_NATIVE
-class T5CE6E0Entry { public: char pad_00[6]; short a_6; short b_8; };
-class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_8; };
-class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
-#endif
 
 extern char** g_7715e0;
 extern int g_7715e4;

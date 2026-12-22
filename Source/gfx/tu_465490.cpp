@@ -91,18 +91,6 @@ int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
 
-// Per-row opaque span of an 8-bit mask image (built by 0x446090).
-struct Span446090 {
-    int empty;                    // +0x00 no opaque pixel in the row
-    int solid;                    // +0x04 no hole between first and last
-    int first;                    // +0x08 first opaque pixel (width when empty)
-    int last;                     // +0x0C last opaque pixel
-};
-struct Mask446090 {
-    int any_clear;                // +0x00 some pixel is 0
-    char pad_04[0x14 - 4];
-    Span446090* rows;             // +0x14 one span per row
-};
 #ifndef MATCHED_NATIVE
 extern int g_66a9a4[];            // per-column source x of a scaled blit
 
@@ -111,11 +99,6 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct TLogPal44 {
-    unsigned short version;
-    unsigned short count;
-    PaletteEntry entries[1];
-};
 struct TPalFix44 {
     int index;
     unsigned char r, g, b, pad;

@@ -114,7 +114,6 @@ extern unsigned char g_6642f0;
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
-class T41C330G50c { public: void D_438F00(); };
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern void* g_664580;
@@ -286,8 +285,6 @@ extern void __cdecl Hook_422980Init(void* p, int a1);
 // window handle at +0x28, store the constructed pointer at 0x664524, and report
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
 // and the operator-new/ctor/free-unwind sequence.
-#ifdef MATCHED_NATIVE
-#endif
 
 #ifndef MATCHED_NATIVE
 // ---- 0x41DE50 / 0x41E070 / 0x41BC80 support (VC6 match path only) ---------
@@ -590,7 +587,6 @@ class S45EA60 { public: void Clear_45EA60(); };
 #else
 #endif
 
-
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
 // WM_MOUSEMOVE/WM_SIZE payloads); panes at +0x80/+0x84 also receive every
@@ -616,31 +612,6 @@ extern int g_6645b0;
 
 // ---- RGE_Base_Game members moved from app/free_app.cpp (address order) ----
 
-// 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
-// buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
-// byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
-// (height = -g_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
-// a4; italic a6; underline 0; strikeout a5; charset the converted byte;
-// out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
-// &font to g_61C03C.
-class T41EFE0Font {
-public:
-    int lfHeight;                 // +0x00
-    int lfWidth;                  // +0x04
-    int lfEscapement;             // +0x08
-    int lfOrientation;            // +0x0C
-    int lfWeight;                 // +0x10
-    unsigned char lfItalic;       // +0x14
-    unsigned char lfUnderline;    // +0x15
-    unsigned char lfStrikeOut;    // +0x16
-    unsigned char lfCharSet;      // +0x17
-    unsigned char lfOutPrecision; // +0x18
-    unsigned char lfClipPrecision;// +0x19
-    unsigned char lfQuality;      // +0x1A
-    unsigned char lfPitchAndFamily; // +0x1B
-    char lfFaceName[0x20];        // +0x1C
-};
-
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
 // pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
 
@@ -654,7 +625,6 @@ public:
 // 0x41F880 — search a fixed nine-entry integer slot set.
 
 // 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
-
 
 #undef F41ED90
 #undef U421320

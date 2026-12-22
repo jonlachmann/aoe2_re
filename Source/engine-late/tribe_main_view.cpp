@@ -18,7 +18,6 @@
 // view (+0x10C, 0x4ACA30) by an elapsed-time step clamped to cfg+0x8D0 (double
 // for vertical), redraws, and returns the scrolling flag (+0x8B8).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-struct tagPOINT_ { long x, y; };
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #include "ui/C_cluster_49F630.hpp"   // the panel system 0x66EA48
@@ -282,7 +281,6 @@ public:
 // at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
 // capture the mouse.
 #ifndef MATCHED_NATIVE
-struct T5DF7Kind { char pad_00[0x10]; short w10; char pad_12[4]; short w16; };
 struct T5DF7Owner { char pad_00[0x9c]; short w9c; };
 struct T5DF7Sel {
     char pad_00[0x424];
@@ -545,158 +543,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 #ifndef MATCHED_NATIVE
 extern int g_77221c;
 extern int g_772220;
-class C_view_CtorBase {
-public:
-    C_view_CtorBase();                // 0x4A0270
-    ~C_view_CtorBase();
-    int vtbl_00;
-};
-class C_view_CtorMid : public C_view_CtorBase {
-public:
-    C_view_CtorMid()
-    {
-        vtbl_00 = 0x62cc3c;
-        f_100 = 0;
-        f_104 = 0;
-        f_108 = 0;
-        f_10c = 0;
-        f_110 = 0;
-        f_114 = 0;
-        f_116 = 0;
-        f_11a = 0;
-        f_118 = 0;
-        f_11c = 0;
-        f_122 = 0;
-        f_124 = 0;
-        f_126 = 0;
-        f_128 = 0;
-        f_12a = 0;
-        f_12c = 0;
-        f_12e = 0;
-        f_130 = 0;
-        f_132 = 0;
-        f_134 = 0;
-        f_136 = 0;
-        f_138 = 0;
-        f_f8 = 0;
-        f_fc = 0;
-        g_77221c = f_f8;
-        g_772220 = f_fc;
-        f_13c = -9999.0f;
-        f_140 = -9999.0f;
-        f_144 = 0;
-        f_146 = 0;
-        f_338 = 0;
-        f_158 = -1;
-        f_15c = 0;
-        f_160 = 0;
-        f_164 = 0;
-        f_168 = 0;
-        f_16c = 0;
-        f_170 = -1;
-        f_174 = -1;
-        f_178 = 0;
-        for (int z = 0; z < 4; z++)
-            f_17c[z] = 0;
-    }
-    char pad_4[0xf8 - 0x4];
-    int f_f8;               // +0xF8
-    int f_fc;               // +0xFC
-    int f_100;              // +0x100
-    int f_104;              // +0x104
-    int f_108;              // +0x108
-    int f_10c;              // +0x10C
-    int f_110;              // +0x110
-    short f_114;            // +0x114
-    short f_116;            // +0x116
-    short f_118;            // +0x118
-    short f_11a;            // +0x11A
-    short f_11c;            // +0x11C
-    char pad_11e[0x122 - 0x11e];
-    short f_122;            // +0x122
-    short f_124;            // +0x124
-    short f_126;            // +0x126
-    short f_128;            // +0x128
-    short f_12a;            // +0x12A
-    short f_12c;            // +0x12C
-    short f_12e;            // +0x12E
-    short f_130;            // +0x130
-    short f_132;            // +0x132
-    short f_134;            // +0x134
-    short f_136;            // +0x136
-    short f_138;            // +0x138
-    char pad_13a[0x13c - 0x13a];
-    float f_13c;            // +0x13C
-    float f_140;            // +0x140
-    unsigned char f_144;    // +0x144
-    char pad_145[0x146 - 0x145];
-    unsigned char f_146;    // +0x146
-    char pad_147[0x158 - 0x147];
-    short f_158;            // +0x158
-    char pad_15a[0x15c - 0x15a];
-    int f_15c;              // +0x15C
-    int f_160;              // +0x160
-    int f_164;              // +0x164
-    int f_168;              // +0x168
-    unsigned char f_16c;    // +0x16C
-    char pad_16d[0x170 - 0x16d];
-    int f_170;              // +0x170
-    int f_174;              // +0x174
-    int f_178;              // +0x178
-    int f_17c[4];            // +0x17C..+0x188
-    int f_18c;              // +0x18C
-    int f_190;              // +0x190
-    int f_194;              // +0x194
-    int f_198;              // +0x198
-    int f_19c;              // +0x19C
-    char pad_1a0[0x2dc - 0x1a0];
-    int f_2dc;              // +0x2DC
-    int f_2e0;              // +0x2E0
-    int f_2e4;              // +0x2E4
-    int f_2e8;              // +0x2E8
-    int f_2ec;              // +0x2EC
-    int f_2f0;              // +0x2F0
-    int f_2f4;              // +0x2F4
-    char pad_2f8[0x2fc - 0x2f8];
-    int f_2fc;              // +0x2FC
-    int f_300;              // +0x300
-    int f_304;              // +0x304
-    char pad_308[0x310 - 0x308];
-    int f_310[5];          // +0x310
-    int f_324[5];          // +0x324
-    int f_338;              // +0x338
-    int f_33c;              // +0x33C
-    int f_340;              // +0x340
-    int f_344;              // +0x344
-    int f_348;              // +0x348
-    int f_34c;              // +0x34C
-    int f_350;              // +0x350
-    int f_354;              // +0x354
-    int f_358;              // +0x358
-    int f_35c;              // +0x35C
-    int f_360;              // +0x360
-    int f_364;              // +0x364
-    int f_368;              // +0x368
-    void* f_36c;            // +0x36C
-    int f_370;              // +0x370
-    int f_374;              // +0x374
-    int f_378[9];          // +0x378
-    int f_39c[17];          // +0x39C
-    int f_3e0[17];          // +0x3E0
-    int f_424[17];          // +0x424
-    int f_468[18];          // +0x468
-    int f_4b0[40];          // +0x4B0
-    char pad_550[0x8a4 - 0x550];
-    int f_8a4;              // +0x8A4
-    int f_8a8;              // +0x8A8
-    int f_8ac;              // +0x8AC
-
-};
-class C_view_Ctor_5D1F50 : public C_view_CtorMid {
-public:
-    C_view_Ctor_5D1F50();
-    void SetRect_5D40F0(int x0, int y0, int x1, int y1);
-};
 #endif
 
 // 0x5D2230 — RGE_View destructor (vtable 0x62CC3C): release the water shape,
@@ -708,43 +554,6 @@ public:
 #ifndef MATCHED_NATIVE
 extern int g_772238;
 extern unsigned char** g_771600;
-class C_view_DtorBase {
-public:
-    virtual void Vt_00();
-    ~C_view_DtorBase();           // 0x4A03B0
-    void Other_4A03B0();          // 0x4A03B0 same body, named
-};
-class C_view_Dtor_5D2230 : public C_view_DtorBase {
-public:
-    char pad_04[0x160 - 4];
-    void* f160;                   // +0x160 pen
-    char pad_164[4];
-    TShape* f168;           // +0x168
-    char pad_16c[0x18c - 0x16c];
-    TClipSpan* f18c;       // +0x18C
-    TClipSpan* f190;       // +0x190
-    TClipSpan* f194;       // +0x194
-    void* f198;                   // +0x198
-    void* f19c;                   // +0x19C
-    char pad_1a0[0x2dc - 0x1a0];
-    void* f2dc;                   // +0x2DC
-    char pad_2e0[0x2f0 - 0x2e0];
-    void* f2f0;                   // +0x2F0
-    char pad_2f4[0x310 - 0x2f4];
-    void* hit_pool[5];            // +0x310
-    char pad_324[0x340 - 0x324];
-    void* f340;                   // +0x340
-    char pad_344[0x348 - 0x344];
-    ViewOverlay* f348;            // +0x348
-    ViewOverlay* f34c;            // +0x34C
-    char pad_350[0x36c - 0x350];
-    void* f36c;                   // +0x36C
-
-    ~C_view_Dtor_5D2230();
-    void Sub_5D2FB0();
-    void Sub_5D3CC0();
-    void Sub_5DB200();
-};
 
 #endif
 
@@ -767,19 +576,6 @@ extern int __cdecl sub_5FDCD4(char* path, int flags);
 // (Separate per-loop counters + the v/tmp row loop fixed the f=edi/i=ebp roles
 // and the 25-step down-counter.)
 #include "ui/C_cluster_4BEC90.hpp"
-struct ViewTemplate {
-    char pad_00[0x14];
-    int off_14;                   // +0x14 file offset, relocated to a pointer
-    int off_18;                   // +0x18
-};
-class ViewDatFile : public TFileReader {
-public:
-    ~ViewDatFile();               // 0x4BECB0
-};
-class ViewTileImage : public TShape {
-public:
-    ViewTileImage(ViewTemplate* src);   // 0x51E9E0
-};
 extern int g_772238;
 extern unsigned char** g_771600;
 
@@ -811,28 +607,6 @@ extern int g_66c1b0[];
 extern unsigned char g_771604[];
 extern int g_66bdb0[];
 extern unsigned char* g_772230;
-
-// 0x5D3A00 — advance the running flashes: a record whose object is gone or
-// whose period ran out ends (clearing its bit); otherwise its bit blinks
-// with bit 8 of the elapsed time. The clear is written in both arms (VC6
-// merges them); one shared clear after the if/else swapped o/d registers.
-struct ViewFlash {                // 20 bytes, +0x36C table
-    int used;                     // +0x00
-    int id;                       // +0x04
-    int time;                     // +0x08 start (timeGetTime)
-    int ms;                       // +0x0C period
-    int kind;                     // +0x10
-};
-
-// 0x5D42B0 — queue the scroll blits for moving the view by (dx, dy): when the
-// old and new rects (`area`, `old`) don't overlap one blit copies the whole
-// rect, otherwise the area is cut into strips of |dy| rows (or |dx| columns,
-// whichever needs fewer) that 0x5D45E0 blits one per call. The clip origin
-// is latched in +0x300/+0x304.
-struct ViewScroll {               // 32 bytes, +0x2F0 table
-    TRect src;                 // +0x00 source rect (clip-relative)
-    TRect dst;                 // +0x10 destination (left/top used)
-};
 
 // 0x5D45E0 — run the next queued scroll blit (0x5D42B0) on the render
 // area's DirectDraw surface (BltFast onto itself, DDBLTFAST_WAIT) unless
@@ -912,17 +686,6 @@ static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p
 // coalesced with y1 and moved y1 into edi for the whole function.
 #define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 
-// Outline view of a draw-list node (0x5D8340 / 0x5D8650).
-struct ViewOutline {              // outline view of a draw-list node
-    char pad_00[0x1c];
-    unsigned char color;          // +0x1C
-    char pad_1d[0x2c - 0x1d];
-    unsigned char kind;           // +0x2C
-    unsigned char count;          // +0x2D
-    char pad_2e[2];
-    short v[16];                  // +0x30 points
-};
-
 // 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
 // point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
 // 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
@@ -957,10 +720,6 @@ extern int g_772208;
 // region and VC6 shrink-wraps the ebp/edi pushes past the null-shape test.
 extern "C" void __cdecl sub_619780(int a, int b, int c, int d);
 
-// 0x5D95E0 — cursor position (client coords when windowed, 16-bit wrapped),
-// offset by (dx, dy); 1 when it lies inside the clip rect +0x90..+0x9C.
-struct ViewMousePt { int x; int y; };
-
 extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y, char flip,
                                    char a6);
 
@@ -980,45 +739,14 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // (2) drag_x (+0x170) read at entry stays in edx until the default edge test
 // in the original; ours spills it (frame 0x28 vs 0x24).
 #ifndef MATCHED_NATIVE
-struct ViewPOINT { int x; int y; };
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"
-struct ViewSelMove {
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
-    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
-    virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2c();
-    virtual void s30(); virtual void s34();
-    virtual double Move_38(float x, float y, int a3);
-    char pad_04[0x10 - 4];
-    RGE_Sprite* f10;            // +0x10
-    char pad_14[4];
-    RGE_Active_Sprite_List* f18;            // +0x18
-};
-struct ViewWorldScroll {
-    char pad_00[0x168];
-    float view_x;                 // +0x168
-    float view_y;                 // +0x16C
-    short s170;                   // +0x170
-    short s172;                   // +0x172
-    char pad_174[0x1a4 - 0x174];
-    ViewSelMove* sel_1a4;         // +0x1A4
-};
-class C_viewMove : public RGE_View {
-public:
-    void Clip_4A1D80(int* x, int* y);
-    int MouseMove_5DA7F0(int x, int y);
-};
 #endif
 
 // 0x5DAE90 — finish the pending mouse action (+0x16C): 2 = rubber-band
 // select of the drag rect (0x5D5C70 level 4), 1/6/7/8 = warp the cursor back
 // to the last mouse position, 9 = slot +0x108 click; then the game's
 // 0x41F8B0 for 1/2/6/7/8, release capture, clear the action.
-
-// 0x5DB200 — free the animation overlay list (+0x368).
-struct ViewAnimNode {
-    ViewAnimNode* next;           // +0x00
-};
 
 #undef VIEW_MIN
 
