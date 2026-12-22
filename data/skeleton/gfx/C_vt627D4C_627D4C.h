@@ -7,7 +7,7 @@
 
 class C_vt627D4C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_45D0F0 [matched] — Source/app/C_vt61DA40.cpp
+    virtual void slot_000();  // slot +0x000: sub_45D0F0 [matched] — Source/gfx/rge_doppelganger_object.cpp
     virtual void slot_001();  // slot +0x004: sub_526B00 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_002();  // slot +0x008: sub_526CA0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_003();  // slot +0x00C: sub_5276E0 [matched] — Source/sim/C_vt627094.cpp

@@ -26373,7 +26373,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D0F0",
@@ -26391,7 +26391,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/app/C_vt61DA40.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D110",
@@ -26405,7 +26405,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D280",
@@ -26421,7 +26421,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D4B0",
@@ -26437,7 +26437,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D520",
@@ -26453,7 +26453,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D580",
@@ -26469,7 +26469,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D630",
@@ -26485,7 +26485,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D7A0",
@@ -26501,7 +26501,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D880",
@@ -26517,7 +26517,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6205D0.cpp"
+  "file": "Source/gfx/rge_doppelganger_object.cpp"
  },
  {
   "address": "0x45D960",

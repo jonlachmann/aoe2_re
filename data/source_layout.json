@@ -4354,7 +4354,9 @@
    "0x45D630",
    "0x45D7A0",
    "0x45D880"
-  ]
+  ],
+  "path": "Source/gfx/rge_doppelganger_object.cpp",
+  "path_name": "inferred: core vt:0x6205D0 RGE_Doppelganger_Object"
  },
  "TU080": {
   "kind": "game",

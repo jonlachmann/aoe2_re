@@ -79,14 +79,6 @@ public:
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 extern void __cdecl sub_5F90B0(void* p);
 #include "app/C_cluster_41A150.hpp"
-MATCH_FUNC(0x45D0F0)
-RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
-{
-    ((C_cluster_41A150*)this)->M_41A150();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 #endif
 
 MATCH_FUNC(0x52C430)

@@ -4910,7 +4910,7 @@
     "address": "0x45D0F0",
     "name": "sub_45D0F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DA40.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x41A1D0",
@@ -16979,7 +16979,7 @@
     "address": "0x45D0F0",
     "name": "sub_45D0F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DA40.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x41A1D0",
@@ -17033,7 +17033,7 @@
     "address": "0x45D630",
     "name": "sub_45D630",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x529870",
@@ -17045,13 +17045,13 @@
     "address": "0x45D580",
     "name": "sub_45D580",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x45D7A0",
     "name": "sub_45D7A0",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x529DB0",
@@ -17813,7 +17813,7 @@
     "address": "0x45D520",
     "name": "sub_45D520",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x526E10",
@@ -18101,19 +18101,19 @@
     "address": "0x45D280",
     "name": "sub_45D280",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x45D880",
     "name": "sub_45D880",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x45D4B0",
     "name": "sub_45D4B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt6205D0.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    }
   ],
   "extra_methods": []
@@ -50271,7 +50271,7 @@
     "address": "0x45D0F0",
     "name": "sub_45D0F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DA40.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    },
    {
     "address": "0x526B00",
@@ -72348,7 +72348,7 @@
     "address": "0x45D0F0",
     "name": "sub_45D0F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DA40.cpp"
+    "file": "Source/gfx/rge_doppelganger_object.cpp"
    }
   ],
   "extra_methods": []
