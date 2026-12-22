@@ -226,7 +226,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5CE750": {
-  "file": "Source/engine-late/C_vt62C9CC.cpp",
+  "file": "Source/engine-late/tribe_world_5CE750.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "size = 0 arm jump-threaded; 3 sessions",
@@ -919,7 +919,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5CF1F0": {
-  "file": "Source/engine-late/C_vt62C9CC.cpp",
+  "file": "Source/engine-late/tribe_world_5CE750.cpp",
   "parked": "2026-12-16",
   "attempts": "14 compiles",
   "remaining": "8 diff: pl needs +1 priority over o (odd delta)",

@@ -1764,8 +1764,6 @@ struct Fg5CCScore {
     int Get_4A2060();
 };
 
-
-
 MATCH_FUNC(0x5CC990)
 char TRIBE_World::Update_5CC990()
 {
@@ -2601,108 +2599,6 @@ extern "C" int __cdecl sub_5FFE0B(void* f);                           // ftell
 // lays that block out there); the original keeps `xor eax,eax; mov [size],eax;
 // jmp test` and puts the write block at the end. Tried && / do-while / goto /
 // ?: (gives neg/sbb) / helper / long size / separate fread local; permute: none.
-#ifndef MATCHED_NATIVE
-WIP_FUNC(0x5CE750)
-void TRIBE_World::Save_5CE750(int fd, char* name)
-{
-    int size;
-    int has;
-    int failed;
-    int ctx[10];
-    T5CE750Buf buf;
-    char path[0x108];
-    int i;
-    RGE_Game_World::Save_5E7330(fd, name);
-    ((T5C92D0Obj298*)obj_298)->Save_5BFF00(fd);
-    g_7715e4 = 0;
-    failed = 0;
-    buf.name_00[0] = 0;
-    buf.f104 = 0;
-    buf.s108[0] = 0;
-    buf.f188 = 0x16;
-    script_1f8 = new T40E8D0(0x9c4, 0x6e, 0x64, 8);
-    script_1fc = new T55A110(this, script_1f8);
-    if (script_1f8 && script_1fc) {
-        sub_5575D0(this, script_1f8);
-        sub_54F640(this, script_1f8);
-        script_1f8->M_40E2B0();
-        g_7715e8 = 100;
-        g_7715e0 = (char**)sub_5F8FF0(100, 4);
-        if (g_7715e0) {
-            for (i = 1; i < player_count_48; i++) {
-                T5CE750Obj6C* o = (T5CE750Obj6C*)obj_6c;
-                if (*o->names_139c[i - 1] && o->types_13dc[i - 1] != 2 && o->types_13dc[i - 1] != 1)
-                    ctx[i] = ((T5CE750Script*)script_1f8)->AddCtx_40ED90(1000);
-                else
-                    ctx[i] = -1;
-            }
-            sub_556D50(0, 1, (int)ctx);
-            for (i = 1; i < player_count_48; i++) {
-                if (ctx[i] != -1)
-                    if (!((T5CE750Script*)script_1f8)->Parse_40EEA0(ctx[i], ((T5CE750Obj6C*)obj_6c)->names_139c[i - 1], AiPath_5CEC20, &buf))
-                        failed = 1;
-            }
-            for (i = 1; i < player_count_48; i++) {
-                if (ctx[i] != -1)
-                    ((T5CE750Script*)script_1f8)->ResetCtx_40EE00(ctx[i]);
-            }
-        }
-        if (script_1f8) {
-            delete script_1f8;
-            script_1f8 = 0;
-        }
-        if (script_1fc) {
-            delete script_1fc;
-            script_1fc = 0;
-        }
-    }
-    has = 1;
-    if (!g_7715e4)
-        has = 0;
-    sub_4BEBD0(fd, &has, 4);
-    sub_4BEBD0(fd, &failed, 4);
-    if (failed)
-        sub_4BEBD0(fd, &buf, 0x18c);
-    if (has) {
-        sub_4BEBD0(fd, &g_7715e4, 4);
-        for (i = 0; i < g_7715e4; i++) {
-            int len = strlen(g_7715e0[i]) + 1;
-            sub_4BEBD0(fd, &len, 4);
-            sub_4BEBD0(fd, g_7715e0[i], len);
-            sprintf_5FCE14(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, g_7715e0[i]);
-            void* f = fopen_5FCE01(path, "rb");
-            size = 0;
-            if (f) {
-                if (sub_5FFB8D(f, 0, 2) == 0) {
-                    size = sub_5FFE0B(f);
-                    if (sub_5FFB8D(f, 0, 0) != 0)
-                        size = 0;
-                }
-            }
-            if (size > 0) {
-                char* data = (char*)malloc_5F8F80(size);
-                if (data) {
-                    size = fread_5FFD23(data, 1, size, f);
-                    sub_4BEBD0(fd, &size, 4);
-                    if (size > 0)
-                        sub_4BEBD0(fd, data, size);
-                    free_5F90B0(data);
-                }
-            } else
-                sub_4BEBD0(fd, &size, 4);
-            if (f)
-                fclose_5FCD00(f);
-        }
-    }
-    if (g_7715e0) {
-        for (i = 0; i < g_7715e4; i++)
-            free_5F90B0(g_7715e0[i]);
-        free_5F90B0(g_7715e0);
-    }
-    if (g_664578 == 1)
-        SaveExplore_5CF1F0(name);
-}
-#endif
 
 // 0x5CEC20 — build "<ai dir><name>.per" into `out` and remember `name` in
 // the AI script name list (0x7715E0, count 0x7715E4, capacity 0x7715E8).
@@ -2712,58 +2608,10 @@ extern int g_7715e8;
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 extern void* __cdecl sub_5F8FF0(int n, int size);
 #ifndef MATCHED_NATIVE
-MATCH_FUNC(0x5CEC20)
-char* __cdecl AiPath_5CEC20(char* out, char* name)
-{
-    sprintf_5FCE14(out, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, name);
-    for (int i = 0; i < g_7715e4; i++)
-        if (strcmp(g_7715e0[i], name) == 0)
-            return out;
-    if (g_7715e4 < g_7715e8) {
-        g_7715e0[g_7715e4] = (char*)sub_5F8FF0(0x105, 1);
-        strcpy(g_7715e0[g_7715e4], name);
-        g_7715e4++;
-    }
-    return out;
-}
+#ifndef MATCHED_NATIVE
+char* __cdecl AiPath_5CEC20(char* out, char* name);   // moved to Source/engine-late/tribe_world_5CE750.cpp
 #endif
-
-// Map size index for the game object (0x5BAD80) from the map width.
-// 0x5CED00 — slot +0x80: base 0x5E7710, then the map size index.
-MATCH_FUNC(0x5CED00)
-char TRIBE_World::Load_5CED00(int a1, int a2)
-{
-    char r = RGE_Game_World::Load_5E7710(a1, a2);
-    switch (map_34->width) {
-    case 120: g_game_6645c4->M_5BAD80(0); break;
-    case 144: g_game_6645c4->M_5BAD80(1); break;
-    case 168: g_game_6645c4->M_5BAD80(2); break;
-    case 200: g_game_6645c4->M_5BAD80(3); break;
-    case 220: g_game_6645c4->M_5BAD80(4); break;
-    case 240:
-    case 255: g_game_6645c4->M_5BAD80(5); break;
-    default: g_game_6645c4->M_5BAD80(3); break;
-    }
-    return r;
-}
-
-// 0x5CEE60 — slot +0x7C: base 0x5E7A00, then the map size index.
-MATCH_FUNC(0x5CEE60)
-char TRIBE_World::Load_5CEE60(int a1)
-{
-    char r = RGE_Game_World::Load_5E7A00(a1);
-    switch (map_34->width) {
-    case 120: g_game_6645c4->M_5BAD80(0); break;
-    case 144: g_game_6645c4->M_5BAD80(1); break;
-    case 168: g_game_6645c4->M_5BAD80(2); break;
-    case 200: g_game_6645c4->M_5BAD80(3); break;
-    case 220: g_game_6645c4->M_5BAD80(4); break;
-    case 240:
-    case 255: g_game_6645c4->M_5BAD80(5); break;
-    default: g_game_6645c4->M_5BAD80(3); break;
-    }
-    return r;
-}
+#endif
 
 // 0x5CEFB0 — slot +0xAC: base load 0x5E9D50, a fresh +0x298 object
 // (0x5BFD10 from the file), then for saves newer than 1.14..1.17 the
@@ -2779,58 +2627,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
 extern int __cdecl fwrite_5FFC19(void* p, int size, int n, void* f);
 extern int __cdecl fclose_5FCD00(void* f);
-MATCH_FUNC(0x5CEFB0)
-void TRIBE_World::Load_5CEFB0(int fd, int a2, int ver)
-{
-#ifndef MATCHED_NATIVE
-    int has;
-    int x2;
-    char path[0x108];
-    char name[0x108];
-    char buf[0x18c];
-    RGE_Game_World::Load_5E9D50(fd, a2, ver);
-    if (obj_298)
-        delete obj_298;
-    obj_298 = (TWorld298*)new TWorld298Load(fd, this);
-    if (ver == g_65e2a8 || ver == g_65e2a0 || ver == g_65e298 || ver == g_65e290)
-        goto done;
-    sub_4BE980(fd, &has, 4);
-    sub_4BE980(fd, &x2, 4);
-    if (x2)
-        sub_4BE980(fd, buf, 0x18c);
-    if (has) {
-        sub_4BE980(fd, &g_7715e4, 4);
-        for (int i = 0; i < g_7715e4; i++) {
-            int size;
-            char c;
-            int len;
-            sub_4BE980(fd, &len, 4);
-            sub_4BE980(fd, name, len);
-            sub_4BE980(fd, &size, 4);
-            if (size > 0) {
-                char* data = (char*)malloc_5F8F80(size);
-                if (data) {
-                    sub_4BE980(fd, data, size);
-                    if (g_game_6645c4->gameMode_1D8 != 7) {
-                        sprintf_5FCE14(path, "data\\load\\%s.per", name);
-                        void* f = fopen_5FCE01(path, "wb");
-                        if (f) {
-                            fwrite_5FFC19(data, 1, size, f);
-                            fclose_5FCD00(f);
-                        }
-                    }
-                    free_5F90B0(data);
-                } else {
-                    for (; size; size--)
-                        sub_4BE980(fd, &c, 1);
-                }
-            }
-        }
-    }
-done:
-    sub_4BE860(fd);
-#endif
-}
 
 // 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
 // 32 terrain names, the tile terrain and elevation bytes, then gaia's class
@@ -2843,133 +2639,10 @@ done:
 // Parked 2026-12-16: 8 diff, pl needs +1 priority over o (odd delta, live-through odd N); what-if +1 only, source variants failed.
 extern char* __cdecl strncpy_5FCB40(char* d, const char* s, int n);
 extern char* __cdecl strtok_5FE735(char* s, const char* delim);
-#ifndef MATCHED_NATIVE
-// 2026-12-17 prio hits: competitor o (loop-1 cursor, 36 t270) vs pl (36 t253); 8 tries (re-assign pl / players_4c
-// re-read: CSE temp, same tie; o++ in the test: both 38; index loops: code moves). Moving count = 0 after
-// the o init flips it (pl 50) but the store breaks the CSE (13). Log: build/study/prio_hits_log.txt.
-WIP_FUNC(0x5CF1F0)
-void TRIBE_World::SaveExplore_5CF1F0(char* name)
-{
-    int ver;
-    int count;
-    char e;
-    char path[0x104];
-    char buf[0x104];
-    if (!name)
-        return;
-    T5C9E10Map* map = (T5C9E10Map*)map_34;
-    if (!map || map->height <= 0 || map->width <= 0)
-        return;
-    strncpy_5FCB40(buf, name, 0x103);
-    char* tok = strtok_5FE735(buf, ".");
-    strcpy(path, "C:\\");
-    strcat(path, tok);
-    strcat(path, ".exp");
-    void* f = fopen_5FCE01(path, "wb");
-    if (!f)
-        return;
-    fwrite_5FFC19(&map_34->height, 4, 1, f);
-    fwrite_5FFC19(&map_34->width, 4, 1, f);
-    ver = 0x20;
-    fwrite_5FFC19(&ver, 4, 1, f);
-    int i;
-    for (i = 0; i < 32; i++) {
-        char c;
-        if (!((T5C9E10Map*)map_34)->terrains_8c[i].used_00) {
-            c = 0;
-            fwrite_5FFC19(&c, 1, 1, f);
-        } else {
-            c = 1;
-            fwrite_5FFC19(&c, 1, 1, f);
-            fwrite_5FFC19(((T5C9E10Map*)map_34)->terrains_8c[i].name_02, 1, 0xd, f);
-        }
-    }
-    int y, x;
-    for (y = 0; y < map_34->height; y++)
-        for (x = 0; x < map_34->width; x++) {
-            char c = ((T5C9E10Map*)map_34)->rows[y][x].terrain_05;
-            fwrite_5FFC19(&c, 1, 1, f);
-        }
-    for (y = 0; y < map_34->height; y++) {
-        for (x = 0; x < map_34->width; x++) {
-            e = ((T5C9E10Map*)map_34)->rows[y][x].elev_06;
-            fwrite_5FFC19(&e, 1, 1, f);
-        }
-        fwrite_5FFC19(&e, 1, 1, f);
-    }
-    for (x = 0; x < map_34->width; x++) {
-        e = ((T5C9E10Map*)map_34)->rows[map_34->height - 1][x].elev_06;
-        fwrite_5FFC19(&e, 1, 1, f);
-    }
-    fwrite_5FFC19(&e, 1, 1, f);
-    T5C9E10Player** pl = (T5C9E10Player**)players_4c;
-    count = 0;
-    T5C9E10Obj** o = pl[0]->list_78->items_04;
-    for (i = pl[0]->list_78->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15)
-            count++;
-    o = pl[0]->list_7c->items_04;
-    for (i = pl[0]->list_7c->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15)
-            count++;
-    fwrite_5FFC19(&count, 4, 1, f);
-    o = ((T5C9E10Player**)players_4c)[0]->list_78->items_04;
-    for (i = ((T5C9E10Player**)players_4c)[0]->list_78->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15) {
-            fwrite_5FFC19(&(*o)->y_3c, 4, 1, f);
-            fwrite_5FFC19(&(*o)->x_38, 4, 1, f);
-        }
-    o = ((T5C9E10Player**)players_4c)[0]->list_7c->items_04;
-    for (i = ((T5C9E10Player**)players_4c)[0]->list_7c->count_08; i > 0; i--, o++)
-        if ((*o)->type_08->cls_16 == 15) {
-            fwrite_5FFC19(&(*o)->y_3c, 4, 1, f);
-            fwrite_5FFC19(&(*o)->x_38, 4, 1, f);
-        }
-    fclose_5FCD00(f);
-}
-#endif
 
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
 class T4DB790 { public: void ShowPause_4DB790(int a, int b); };
-MATCH_FUNC(0x5CF5D0)
-void TRIBE_World::Timeout_5CF5D0()
-{
-    T4DB790* p = (T4DB790*)g_game_6645c4->screen_game_149c;
-    if (p) {
-        p->ShowPause_4DB790(1, 0);
-        g_game_6645c4->M_41F8A0();
-    }
-    RGE_Game_World::Timeout_5E6850();
-    if (p) {
-        p->ShowPause_4DB790(0, 0);
-        g_game_6645c4->M_41F8A0();
-    }
-}
-
-// 0x5CF620 — copy of the +0x29C object for player `id` (1..+0x50), set up
-// for that player (0x593D50 == 1), then 0x5945E0 / 0x594060; else 0.
-MATCH_FUNC(0x5CF620)
-T5C8FF0Obj29C* TRIBE_World::Copy29C_5CF620(int id)
-{
-#ifndef MATCHED_NATIVE
-    if (obj_29c) {
-        for (int i = 1; i < entry_count_50; i++) {
-            if (i == id) {
-                T5C8FF0Obj29C* p = new T5C8FF0Obj29C(obj_29c, obj_29c);
-                p->player_24 = id;
-                if (p && p->Setup_593D50(id) == 1) {
-                    p->Clear_5945E0();
-                    p->Layout_594060();
-                    return p;
-                }
-                return 0;
-            }
-        }
-    }
-#endif
-    return 0;
-}
 
 // 0x5CF6E0 — score total of player `id`: the +0x84 score object's 0x1F and
 // 0x50 bests (the 0 and 1 queries are made and dropped); -1 without one.
@@ -2980,51 +2653,6 @@ struct Fg5CFPlayer {
     char pad_00[0x84];
     Fg5CFScore* score_84;         // +0x84
 };
-MATCH_FUNC(0x5CF6E0)
-int TRIBE_World::Score_5CF6E0(short id)
-{
-    Fg5CFPlayer* p = 0;
-    if (id > 0 && id < player_count_48)
-        p = (Fg5CFPlayer*)players_4c[id];
-    if (p == 0)
-        return -1;
-    if (p->score_84 == 0)
-        return -1;
-    p->score_84->Best_5D1F20(0);
-    int a = p->score_84->Best_5D1F20(0x1f);
-    p->score_84->Best_5D1F20(1);
-    return p->score_84->Best_5D1F20(0x50) + a;
-}
-
-// 0x5CF750 — is player `id` the sole leader of its team (team > 1): no
-// team-mate scores higher, and none with a lower id ties.
-MATCH_FUNC(0x5CF750)
-int TRIBE_World::TeamLeader_5CF750(short id)
-{
-    int unique = 1;
-    if (id <= 0 || id >= player_count_48 || !players_4c[id])
-        return 0;
-    short team = (short)Get_5CF980(id);
-    if (team <= 1)
-        return 0;
-    int score = Score_5CF6E0(id);
-    int best = score;
-    if (score <= 0)
-        return 0;
-    for (short i = 1; i < player_count_48; i++) {
-        if ((short)Get_5CF980(i) == team) {
-            int t = Score_5CF6E0(i);
-            if (t >= best) {
-                best = t;
-                if (i < id)
-                    unique = 0;
-            }
-        }
-    }
-    if (best == score && unique == 1)
-        return 1;
-    return 0;
-}
 
 // 0x5CF810 — outside scenario games (0x421D60 != 1): reset every player's
 // team byte to 1, then give each unteamed valid player and its mutually
@@ -3032,68 +2660,6 @@ int TRIBE_World::TeamLeader_5CF750(short id)
 // local view kept: the player's 0x4AD440/0x4AD430 live on separate views
 // (ui/S4ACC60, S4AGetBulk), not on a player class header.
 #include "types/ui/C_cluster_4ACB80.h"
-MATCH_FUNC(0x5CF810)
-void TRIBE_World::AutoTeams_5CF810()
-{
-    if (g_game_6645c4->GetCA_421D60() == 1)
-        return;
-    int n = player_count_48;
-    int i;
-    for (i = 1; i < n; i++)
-        Set_5CF950(i, 1);
-    int team = 2;
-    for (int p = 1; p < n; p++) {
-        RGE_Player* a = players_4c[p];
-        if (!a)
-            continue;
-        if (Get_5CF980(p) > 1)
-            continue;
-        if (team == 1)
-            continue;
-        int cnt = 0;
-        for (i = 1; i < n; i++) {
-            RGE_Player* b = players_4c[i];
-            if (!b || p == i)
-                continue;
-            if (Get_5CF980(i) > 1)
-                continue;
-            if (a->Stance_4AD440(i))
-                continue;
-            if (b->Stance_4AD440(p))
-                continue;
-            if (a->Valid_4AD430() != 1)
-                continue;
-            if (b->Valid_4AD430() != 1)
-                continue;
-            cnt++;
-            Set_5CF950(i, team);
-        }
-        if (cnt > 0) {
-            Set_5CF950(p, team);
-            team++;
-            if (team > 5)
-                team = 1;
-        }
-    }
-}
-
-// ---- 0x5CF950/0x5CF980: per-player byte table at +0x28A (formerly sim/free_sim.cpp).
-MATCH_FUNC(0x5CF950)
-int TRIBE_World::Set_5CF950(int x, int y)
-{
-    if (x < 1 || x >= 9 || y < 1 || y > 5)
-        return 0;
-    *(unsigned char*)((char*)this + 0x28a + x) = (unsigned char)y;
-    return 1;
-}
-
-MATCH_FUNC(0x5CF980)
-int TRIBE_World::Get_5CF980(int index)
-{
-    if (index < 1 || index >= 9)
-        return -1;
-    return *(unsigned char*)((char*)this + 0x28a + index);
-}
 
 // sub_5E3100 (VA 0x5E3100, 20 bytes) - member: forwards the byte arg to the
 // pointer at +0x34 (a settings store). Null does nothing.
@@ -3104,7 +2670,6 @@ class Tc5E3100;
 
 // sub_5E3120 (VA 0x5E3120, 20 bytes) - member: forwards the arg to the pointer
 // at +0x34 (the companion of sub_5E3100, a different store slot).
-
 
 // 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
 class T47D8B0 {

@@ -16323,6 +16323,12 @@
    "0x5CF980",
    "0x5CF9B0",
    "0x5CFA40"
+  ],
+  "path": "Source/engine-late/tribe_world_5CE750.cpp",
+  "path_name": "inferred: 12 of 15 functions are TRIBE_World; TU285 holds more of the class",
+  "path_left": [
+   "0x5CF9B0",
+   "0x5CFA40"
   ]
  },
  "TU287": {
