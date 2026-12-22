@@ -4535,15 +4535,15 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/sim/C_vt629E10.cpp": 2,
-    "Source/sim/C_vt62A8D8.cpp": 1
+    "Source/sim/C_vt62A8D8.cpp": 1,
+    "Source/sim/tribepreyunitaimodule.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
-    "Source/sim/C_vt629E10.cpp",
-    "Source/sim/C_vt62A8D8.cpp"
+    "Source/sim/C_vt62A8D8.cpp",
+    "Source/sim/tribepreyunitaimodule.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -6508,14 +6508,14 @@
    "primary_file": "Source/sim/C_vt629EF4.cpp",
    "owner_files": {
     "Source/sim/C_cluster_411D20.cpp": 1,
-    "Source/sim/C_vt629E10.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
+    "Source/sim/tribepreyunitaimodule.cpp": 1,
     "Source/sim/tribesiegeweaponunitaimodule.cpp": 1,
     "Source/sim/tribetradeunitaimodule.cpp": 1
    },
    "other_files": [
     "Source/sim/C_cluster_411D20.cpp",
-    "Source/sim/C_vt629E10.cpp",
+    "Source/sim/tribepreyunitaimodule.cpp",
     "Source/sim/tribesiegeweaponunitaimodule.cpp",
     "Source/sim/tribetradeunitaimodule.cpp"
    ],
