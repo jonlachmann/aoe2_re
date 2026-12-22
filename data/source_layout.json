@@ -15713,6 +15713,12 @@
    "0x5BD400",
    "0x5BD500",
    "0x5BD510"
+  ],
+  "path": "Source/sim/tribe_game.cpp",
+  "path_name": "inferred: core vt:0x62C1E0 TRIBE_Game",
+  "path_left": [
+   "0x5BD500",
+   "0x5BD510"
   ]
  },
  "TU276": {

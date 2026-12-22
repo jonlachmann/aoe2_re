@@ -5404,18 +5404,20 @@
    "methods": 160,
    "owned_methods": 160,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C1E0.cpp",
+   "primary_file": "Source/sim/tribe_game.cpp",
    "owner_files": {
     "Source/app/C_vt61DF78.cpp": 54,
     "Source/app/unitaimodule.cpp": 1,
-    "Source/sim/C_vt62C1E0.cpp": 101,
+    "Source/sim/C_vt62C1E0.cpp": 24,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
+    "Source/sim/tribe_game.cpp": 77,
     "Source/ui/C_pnl_edit.cpp": 2,
     "Source/ui/tu_4BE0F0.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61DF78.cpp",
     "Source/app/unitaimodule.cpp",
+    "Source/sim/C_vt62C1E0.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/tu_4BE0F0.cpp"
@@ -5874,7 +5876,7 @@
     "Source/game/thotkeytable_539B00.cpp": 4,
     "Source/gfx/tplayerprofile.cpp": 4,
     "Source/sim/C_global_7409EC.cpp": 1,
-    "Source/sim/C_vt62C1E0.cpp": 1,
+    "Source/sim/tribe_game.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_scr_game.cpp": 14,
     "Source/ui/rge_rmm_script_module.cpp": 1,
@@ -5892,7 +5894,7 @@
     "Source/game/thotkeytable_539B00.cpp",
     "Source/gfx/tplayerprofile.cpp",
     "Source/sim/C_global_7409EC.cpp",
-    "Source/sim/C_vt62C1E0.cpp",
+    "Source/sim/tribe_game.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/rge_rmm_script_module.cpp",
     "Source/ui/rge_scenario.cpp",
@@ -6735,10 +6737,10 @@
    "primary_file": "Source/game/C_cluster_421820.cpp",
    "owner_files": {
     "Source/game/C_cluster_421820.cpp": 1,
-    "Source/sim/C_vt62C1E0.cpp": 1
+    "Source/sim/tribe_game.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt62C1E0.cpp"
+    "Source/sim/tribe_game.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10965,9 +10967,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C1E0.cpp",
+   "primary_file": "Source/sim/tribe_game.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C1E0.cpp": 2
+    "Source/sim/tribe_game.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -10982,16 +10984,13 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_5B4530.cpp",
+   "primary_file": "Source/sim/tribe_game.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_5B4530.cpp": 2,
-    "Source/sim/C_vt62C1E0.cpp": 1
+    "Source/sim/tribe_game.cpp": 3
    },
-   "other_files": [
-    "Source/sim/C_vt62C1E0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_5B4540",
@@ -11002,16 +11001,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_5B4540.cpp",
+   "primary_file": "Source/sim/tribe_game.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_5B4540.cpp": 1,
-    "Source/sim/C_vt62C1E0.cpp": 1
+    "Source/sim/tribe_game.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_vt62C1E0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_5B50D0",
@@ -11022,9 +11018,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C1E0.cpp",
+   "primary_file": "Source/sim/tribe_game.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C1E0.cpp": 2
+    "Source/sim/tribe_game.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

@@ -433,7 +433,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5BCAD0": {
-  "file": "Source/sim/C_vt62C1E0.cpp",
+  "file": "Source/sim/tribe_game.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "final arm evaluates alt before shift; naming all three ternaries in order makes the arms merge again (12) (w4: named alt ternary stops the cross-jump, 12 -> 6)",

@@ -7,5 +7,5 @@
 class C_cluster_421820 {
 public:
     void method_000();  // sub_421820 [matched] — Source/game/C_cluster_421820.cpp
-    void method_001();  // sub_5B9240 [matched] — Source/sim/C_vt62C1E0.cpp
+    void method_001();  // sub_5B9240 [matched] — Source/sim/tribe_game.cpp
 };
