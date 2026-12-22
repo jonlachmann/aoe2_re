@@ -4140,6 +4140,9 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
 // big; } font = Font(0xb); goto fdone; big: font = Font(8); fdone:` the push layout is the original's,
 // but the sub_4D6FC0 args take one rr pick less and array_1095's SIB flips (23); plain if/else 29.
 // wave 6 2026-12-21: `self`/slot pointer/`TShape* sh` for the two shape_1054 reads: 19..65.
+// wave 7 2026-12-22 (19 -> 17): the player loop as its guard plus a do-while with `k = 1` inside the guard
+// (the binary stores i = 1 before the Get9B3 test and k = 1 after it; same calls, k is dead after the loop).
+// Left: the font pick (`push 8 / push 0xb`) and its rr picks, as above.
 WIP_FUNC(0x4E03B0)
 void TRIBE_Screen_Game::ShowScores_4E03B0()
 {
@@ -4176,42 +4179,46 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
     }
     count = 0;
     team = 0;
-    k = 1;
-    for (i = 1; i <= g_game_6645c4->Get9B3_4219F0(); i++) {
-        id = g_game_6645c4->Get_422210(k);
-        if (id > 0 && id < game_1200->count_48) {
-            count++;
-            if (recs[k - 1].team_8 == 0) {
-                team++;
-                recs[k - 1].team_8 = team;
-            }
-            recs[k - 1].slot_0 = i;
-            recs[k - 1].player_4 = id;
-            recs[k - 1].team_score_10 = recs[k - 1].score_c =
-                game_1200->objs_4c[id]->score_84->Get_4A2060();
-            n = 1;
-            if (game_1200->objs_4c[id]->b154) {
-                for (j = 1; j < game_1200->count_48; j++) {
-                    if (j != id && !game_1200->objs_4c[id]->M_4AD440(j)
-                        && !game_1200->objs_4c[j]->M_4AD440(id) && game_1200->objs_4c[j]->b154) {
-                        recs[k - 1].team_score_10 += game_1200->objs_4c[j]->score_84->Get_4A2060();
-                        n++;
+    i = 1;
+    if (i <= g_game_6645c4->Get9B3_4219F0()) {
+        k = 1;
+        do {
+            id = g_game_6645c4->Get_422210(k);
+            if (id > 0 && id < game_1200->count_48) {
+                count++;
+                if (recs[k - 1].team_8 == 0) {
+                    team++;
+                    recs[k - 1].team_8 = team;
+                }
+                recs[k - 1].slot_0 = i;
+                recs[k - 1].player_4 = id;
+                recs[k - 1].team_score_10 = recs[k - 1].score_c =
+                    game_1200->objs_4c[id]->score_84->Get_4A2060();
+                n = 1;
+                if (game_1200->objs_4c[id]->b154) {
+                    for (j = 1; j < game_1200->count_48; j++) {
+                        if (j != id && !game_1200->objs_4c[id]->M_4AD440(j)
+                            && !game_1200->objs_4c[j]->M_4AD440(id) && game_1200->objs_4c[j]->b154) {
+                            recs[k - 1].team_score_10 += game_1200->objs_4c[j]->score_84->Get_4A2060();
+                            n++;
+                        }
+                    }
+                    for (j = 1; j <= g_game_6645c4->Get9B3_4219F0(); j++) {
+                        if (j != i) {
+                            other = g_game_6645c4->Get_422210(j);
+                            if (other > 0 && other < game_1200->count_48
+                                && !game_1200->objs_4c[id]->M_4AD440(other)
+                                && !game_1200->objs_4c[other]->M_4AD440(id)
+                                && game_1200->objs_4c[other]->b154 && recs[j - 1].team_8 == 0)
+                                recs[j - 1].team_8 = recs[k - 1].team_8;
+                        }
                     }
                 }
-                for (j = 1; j <= g_game_6645c4->Get9B3_4219F0(); j++) {
-                    if (j != i) {
-                        other = g_game_6645c4->Get_422210(j);
-                        if (other > 0 && other < game_1200->count_48
-                            && !game_1200->objs_4c[id]->M_4AD440(other)
-                            && !game_1200->objs_4c[other]->M_4AD440(id)
-                            && game_1200->objs_4c[other]->b154 && recs[j - 1].team_8 == 0)
-                            recs[j - 1].team_8 = recs[k - 1].team_8;
-                    }
-                }
+                recs[k - 1].team_score_10 /= n;
+                k++;
             }
-            recs[k - 1].team_score_10 /= n;
-            k++;
-        }
+            i++;
+        } while (i <= g_game_6645c4->Get9B3_4219F0());
     }
     qsort_5FF9BF(recs, count, sizeof(SGScoreRec_4E03B0), Compare_4E0330);
     slowest = 0;
