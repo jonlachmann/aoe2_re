@@ -4914,6 +4914,11 @@ void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // WIP: 49 instructions differ (was 63; permute: swapped cx/col and y +=/col/i declaration order; cleaned pad).
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 49 (baseline), no drop.
 // Tried swap i/cx declaration order (49), move y += before i/cx declarations (54); guided_search 49 -> 49.
+// wave 7 2026-12-22 (49 -> 15): `int tw = width_184;` before tx (the original loads the width into ebp
+// before the tx clamp: 28) and the spot records indexed by cnt (the spot pointer IV is bumped at
+// cnt++ like the original, i stays the icons index: 15). Left: the original sinks the `y +=` add (and
+// y store) below the loop's count > 0 guard and stores cnt = 0 first; `int t` + `y += t` placements,
+// for-init, an explicit `if (i < count)` guard (28), do-while (67): no move.
 WIP_FUNC(0x45ABD0)
 void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
@@ -4936,11 +4941,11 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
         {
             if (i >= 4)
                 break;
-            spot_100[i].a = icons->a[i];
-            spot_100[i].c = icons->c[i];
-            spot_100[i].b = icons->b[i];
-            spot_100[i].d = x + cx;
-            spot_100[i].e = y;
+            spot_100[cnt].a = icons->a[i];
+            spot_100[cnt].c = icons->c[i];
+            spot_100[cnt].b = icons->b[i];
+            spot_100[cnt].d = x + cx;
+            spot_100[cnt].e = y;
             cnt++;
             if (++col > per)
             {
@@ -4952,6 +4957,7 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
         }
         field_fc = cnt;
         field_f8 = 1;
+        int tw = width_184;
         int tx = border_198 + 0x19;
         if (tx > w - border_198 - 0x19)
             tx = 0;
@@ -4959,7 +4965,7 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
         int th = h - rows * 40 - border_198;
         if (th < ty)
             th = h;
-        txt_188->M_4A0890(tx, ty, width_184, th);
+        txt_188->M_4A0890(tx, ty, tw, th);
         return;
     }
     field_fc = 0;
