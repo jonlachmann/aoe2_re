@@ -73,7 +73,7 @@ public:
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5ABE20 [matched] — Source/sim/tpnl_obj.cpp
     virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [matched] — Source/sim/tpnl_obj.cpp
-    void method_000();  // sub_523AC0 [matched]: same object, connected by this-edge call sites — Source/sim/C_tpnl_obj.cpp
+    void method_000();  // sub_523AC0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_panel_unit_info.cpp
     void method_001();  // tpnl_obj::draw_score [wip]: same object, connected by this-edge call sites — Source/sim/tpnl_obj.cpp
     void method_002();  // sub_5A77A0 [matched]: same object, connected by this-edge call sites — Source/sim/tpnl_obj.cpp
 };

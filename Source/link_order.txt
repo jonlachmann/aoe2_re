@@ -193,7 +193,7 @@ TU185  51E7F0-51E9E0  low     Source/ui/tshape_51E7F0.cpp  [inferred: 1 of 1 fun
 TU186  51E9E0-51FA70  low     Source/ui/tshape.cpp  [inferred: 14 of 15 functions are TShape]
 TU187  51FA70-5200F0  low     Source/ui/rge_sound.cpp  [inferred: 9 of 9 functions are RGE_Sound]
 TU188  5200F0-523A40  low     Source/sim/C_cluster_520CE0.cpp(43), Source/sim/C_cluster_5200F0.cpp(12), Source/sim/C_cluster_520720.cpp(12), Source/sim/C_cluster_522E90.cpp(12), Source/sim/C_cluster_522C70.cpp(2), Source/sim/C_cluster_522CD0.cpp(2), Source/sim/C_cluster_522D20.cpp(2)  [current]
-TU189  523A40-524360  low     Source/sim/C_tpnl_obj.cpp(8)  [current]
+TU189  523A40-524360  low     Source/sim/tribe_panel_unit_info.cpp  [inferred: core vt:0x626E04 TRIBE_Panel_Unit_Info]
 TU190  524360-525010  low     Source/sim/tu_524360.cpp  [placeholder]
 TU191  525010-526890  low     Source/sim/rge_sprite.cpp  [inferred: core nv:0x525610 RGE_Sprite]
 TU192  526890-52C6B0  low     Source/sim/C_vt627094.cpp(86), Source/app/C_vt61CE24.cpp(10), Source/app/C_vt61DA40.cpp(3), Source/sim/C_vt627428.cpp(3), Source/sim/C_cluster_48F830.cpp(1)  [current]

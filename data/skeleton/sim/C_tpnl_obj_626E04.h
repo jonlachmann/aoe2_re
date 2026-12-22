@@ -8,7 +8,7 @@
 
 class C_tpnl_obj {
 public:
-    virtual void slot_000();  // slot +0x000: sub_523AA0 [matched] — Source/sim/C_tpnl_obj.cpp
+    virtual void slot_000();  // slot +0x000: sub_523AA0 [matched] — Source/sim/tribe_panel_unit_info.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/tpanel.cpp
@@ -20,7 +20,7 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: sub_523B10 [matched] — Source/sim/C_tpnl_obj.cpp
+    virtual void slot_012();  // slot +0x030: sub_523B10 [matched] — Source/sim/tribe_panel_unit_info.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
@@ -48,7 +48,7 @@ public:
     virtual void slot_037();  // slot +0x094: sub_5AB7C0 [matched] — Source/sim/tpnl_obj.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_039();  // slot +0x09C: sub_5AB860 [matched] — Source/sim/tpnl_obj.cpp
-    virtual void slot_040();  // slot +0x0A0: sub_524300 [matched] — Source/sim/C_tpnl_obj.cpp
+    virtual void slot_040();  // slot +0x0A0: sub_524300 [matched] — Source/sim/tribe_panel_unit_info.cpp
     virtual void slot_041();  // slot +0x0A4: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_042();  // slot +0x0A8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/app/rge_action_object.cpp
@@ -71,5 +71,5 @@ public:
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5ABE20 [matched] — Source/sim/tpnl_obj.cpp
     virtual void slot_062();  // slot +0x0F8: tpnl_obj::draw_item [matched] — Source/sim/tpnl_obj.cpp
-    virtual void slot_063();  // slot +0x0FC: sub_524130 [matched] — Source/sim/C_tpnl_obj.cpp
+    virtual void slot_063();  // slot +0x0FC: sub_524130 [matched] — Source/sim/tribe_panel_unit_info.cpp
 };

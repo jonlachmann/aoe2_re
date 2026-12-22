@@ -139,8 +139,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
 | `C_global_741F58` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_456360.cpp | 3/3 |
 | `C_tpnl_inv` | sim | 0x62BAEC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
-| `C_tpnl_obj` | sim | 0x626E04 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/C_tpnl_obj.cpp, Source/sim/tpnl_obj.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 64/64 |
-| `C_tpnl_obj` | sim | 0x62BC64 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/C_tpnl_obj.cpp, Source/sim/tpnl_obj.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 66/66 |
+| `C_tpnl_obj` | sim | 0x626E04 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 64/64 |
+| `C_tpnl_obj` | sim | 0x62BC64 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 66/66 |
 | `C_tpnl_per` | sim | 0x62BD70 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_per.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
 | `C_tpnl_tim` | sim | 0x62BEF0 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_tim.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
 | `C_vt627094` | sim | 0x627094 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action.cpp, Source/app/rge_animated_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_master_animated_object.cpp | 186/186 |

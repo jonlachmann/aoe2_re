@@ -10809,7 +10809,9 @@
    "0x524130",
    "0x524300",
    "0x524320"
-  ]
+  ],
+  "path": "Source/sim/tribe_panel_unit_info.cpp",
+  "path_name": "inferred: core vt:0x626E04 TRIBE_Panel_Unit_Info"
  },
  "TU190": {
   "kind": "game",

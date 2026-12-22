@@ -3543,15 +3543,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/sim/C_tpnl_obj.cpp": 4,
     "Source/sim/tpnl_obj.cpp": 5,
+    "Source/sim/tribe_panel_unit_info.cpp": 4,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/sim/C_tpnl_obj.cpp",
     "Source/sim/tpnl_obj.cpp",
+    "Source/sim/tribe_panel_unit_info.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
@@ -5271,15 +5271,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/sim/C_tpnl_obj.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 10,
+    "Source/sim/tribe_panel_unit_info.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/sim/C_tpnl_obj.cpp",
     "Source/sim/tpnl_obj.cpp",
+    "Source/sim/tribe_panel_unit_info.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
