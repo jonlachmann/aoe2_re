@@ -6498,6 +6498,13 @@
    "0x499BA0",
    "0x499BC0",
    "0x499C40"
+  ],
+  "path": "Source/ui/tmusic_system.cpp",
+  "path_name": "inferred: 14 of 18 functions are TMusic_System",
+  "path_left": [
+   "0x499BA0",
+   "0x499BC0",
+   "0x499C40"
   ]
  },
  "TU114": {

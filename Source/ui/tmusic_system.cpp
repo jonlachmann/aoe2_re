@@ -1,3 +1,9 @@
+// tmusic_system.cpp: TU113 of the original link order (0x498E00-0x499CA0), low confidence; name: inferred: 14 of 18 functions are TMusic_System.
+// Classes: nv:0x498F00 nv:0x498E00
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_498E00.cpp, Source/ui/C_cluster_498F00.cpp, Source/ui/free_ui.cpp; functions in address order (docs/source_layout.md).
+// Left in their files (boundary not settled by the evidence): 0x499BA0, 0x499BC0, 0x499C40.
+
+// ---- from Source/ui/C_cluster_498E00.cpp
 // C_cluster_498E00 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
@@ -18,6 +24,39 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 //   3   -> gate the +0x90 object and run SetVolume_521780(+0x258, a1), resetting +0x258;
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
 extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
+
+// 0x4990E0 — open/play: stop the current track, then by the +0x104 mode play
+// CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
+// a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
+// through the +0x90 sound object (3/4). a4 overrides the current track.
+extern "C" __declspec(dllimport) unsigned int __stdcall mciGetErrorStringA(int err, char* buf, unsigned int len);
+extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+extern char* __cdecl sub_5FEE50(char* a1, int a2);                    // strchr
+extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
+extern int __cdecl sub_5FDA2B(int fd);                                // _close
+struct MciSeek_4990E0 { int callback; unsigned int to; };
+struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
+
+// ---- from Source/ui/C_cluster_498F00.cpp
+// C_cluster_498F00 — the 0x498F00 UI cluster. The 0x4998B0 entry dispatches on
+// its first argument (0x1C, 0x113, 0x3B9) and drives the +0x240/+0x24C/
+// +0x260/+0x264/+0x270 state block.
+#include "Function.hpp"
+#include "ui/S498DC0.hpp"
+#include <string.h>
+
+#include "ui/C_cluster_498F00.hpp"
+
+// 0x499A60 — report the player state: mode byte, then (when a track is
+// set up) its range fields, name, and the MCI_STATUS position.
+struct S499A60Status {
+    int callback;
+    int ret;
+    int item;
+    int track;
+};
+
+
 MATCH_FUNC(0x498E00)
 void TMusic_System::SetVolume_498E00(int a1, int a2)
 {
@@ -130,17 +169,6 @@ int TMusic_System::PlayRange_499020(int from, int to, int a3, int a4, int a5)
     return Play_4990E0(first_230, last_234, 0, a4, a5);
 }
 
-// 0x4990E0 — open/play: stop the current track, then by the +0x104 mode play
-// CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
-// a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
-// through the +0x90 sound object (3/4). a4 overrides the current track.
-extern "C" __declspec(dllimport) unsigned int __stdcall mciGetErrorStringA(int err, char* buf, unsigned int len);
-extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
-extern char* __cdecl sub_5FEE50(char* a1, int a2);                    // strchr
-extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open
-extern int __cdecl sub_5FDA2B(int fd);                                // _close
-struct MciSeek_4990E0 { int callback; unsigned int to; };
-struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
 MATCH_FUNC(0x4990E0)
 int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
 {
@@ -405,6 +433,64 @@ void TMusic_System::EndFade_499850()
         Play_4990E0(first_230, last_234, &name_129, current_238, position_23c);
 }
 
+// 0x4998B0 — four-argument entry dispatcher. For 0x1C: when a3 is nonzero and
+// +0x264/+0x260 are set, run 0x4995B0 and clear both; when a3 is zero and
+// +0x264 is clear, run 0x499510 and set both. For 0x113: run 0x499760 when
+// +0x270 is set. For 0x3B9: only when the +0x104 state byte is 1 or 2, decrement
+// the +0x24C counter, and when it reaches 0 with +0x25C clear, clear +0x128 for
+// state 1 and run 0x4999B0. Everything else returns 0.
+MATCH_FUNC(0x4998B0)
+int C_cluster_498F00::HandleMessage_4998B0(int a1, int a2, int a3, int a4)
+{
+    switch (a2)
+    {
+    case 0x1c:
+    {
+        if (a3 != 0)
+        {
+            if (field_264 == 0)
+                break;
+            if (field_260 == 0)
+                break;
+            Resume_4995B0();
+            field_260 = 0;
+            field_264 = 0;
+            return 0;
+        }
+        if (field_264 != 0)
+            break;
+        Pause_499510();
+        field_260 = 1;
+        field_264 = 1;
+        break;
+    }
+    case 0x113:
+    {
+        if (field_270 == 0)
+            break;
+        FadeTick_499760();
+        return 0;
+    }
+    case 0x3b9:
+    {
+        unsigned char state = field_104;
+        if (state != 1 && state != 2)
+            break;
+        if (playCount_24c > 0)
+            playCount_24c--;
+        if (playCount_24c != 0)
+            break;
+        if (field_25c != 0)
+            break;
+        if (state == 1)
+            field_128 = 0;
+        TrackDone_4999B0();
+        return 0;
+    }
+    }
+    return 0;
+}
+
 // 0x4999B0 — track finished: CD audio (2/3) advances to the next track of
 // the range or, when looping (+0x240), replays the name / range; MIDI (1)
 // replays the range when looping. Nothing while fading.
@@ -452,4 +538,40 @@ void TMusic_System::TrackDone_4999B0()
         Play_4990E0(first_230, last_234, 0, 0, 0);
         return;
     }
+}
+
+MATCH_FUNC(0x499A60)
+int TMusic_System::GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
+{
+    S499A60Status st;
+    *mode = mode_104;
+    *a2 = 0;
+    *a3 = 0;
+    *a4 = 0;
+    *name = 0;
+    *a6 = 0;
+    *a7 = 0;
+    if (active_114 == 0)
+        return 0;
+    if (playing_128 != 0) {
+        *a2 = first_230;
+        *a3 = last_234;
+        *a4 = field_244;
+        strcpy(name, &name_129);
+        *a6 = loop_240;
+        *a7 = 0;
+        switch ((unsigned char)mode_104) {
+        case 2:
+            st.item = 2;
+            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
+                *a7 = st.ret;
+            break;
+        case 1:
+            st.item = 2;
+            if (mciSendCommandA(device_118, 0x814, 0x102, (int)&st) == 0)
+                *a7 = st.ret;
+            break;
+        }
+    }
+    return 1;
 }

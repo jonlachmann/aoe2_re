@@ -6,6 +6,6 @@
 
 class C_cluster_498E00 {
 public:
-    void method_000();  // sub_498E00 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_001();  // sub_499850 [matched] — Source/ui/C_cluster_498E00.cpp
+    void method_000();  // sub_498E00 [matched] — Source/ui/tmusic_system.cpp
+    void method_001();  // sub_499850 [matched] — Source/ui/tmusic_system.cpp
 };

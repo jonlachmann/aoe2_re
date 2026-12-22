@@ -6,11 +6,11 @@
 
 class C_cluster_498F00 {
 public:
-    void method_000();  // sub_498F00 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_001();  // sub_499020 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_002();  // sub_4990E0 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_003();  // sub_499690 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_004();  // sub_499720 [matched] — Source/ui/C_cluster_498E00.cpp
-    void method_005();  // sub_4998B0 [matched] — Source/ui/C_cluster_498F00.cpp
-    void method_006();  // sub_4999B0 [matched] — Source/ui/C_cluster_498E00.cpp
+    void method_000();  // sub_498F00 [matched] — Source/ui/tmusic_system.cpp
+    void method_001();  // sub_499020 [matched] — Source/ui/tmusic_system.cpp
+    void method_002();  // sub_4990E0 [matched] — Source/ui/tmusic_system.cpp
+    void method_003();  // sub_499690 [matched] — Source/ui/tmusic_system.cpp
+    void method_004();  // sub_499720 [matched] — Source/ui/tmusic_system.cpp
+    void method_005();  // sub_4998B0 [matched] — Source/ui/tmusic_system.cpp
+    void method_006();  // sub_4999B0 [matched] — Source/ui/tmusic_system.cpp
 };
