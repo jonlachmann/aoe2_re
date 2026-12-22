@@ -4208,7 +4208,7 @@
     "address": "0x4119B0",
     "name": "sub_4119B0",
     "state": "matched",
-    "file": "Source/app/C_vt61CE24.cpp"
+    "file": "Source/app/strategyaimodule.cpp"
    },
    {
     "address": "0x411590",
@@ -4300,7 +4300,7 @@
     "address": "0x4119D0",
     "name": "sub_4119D0",
     "state": "matched",
-    "file": "Source/app/C_vt61CE24.cpp",
+    "file": "Source/app/strategyaimodule.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -72124,7 +72124,7 @@
     "address": "0x411980",
     "name": "sub_411980",
     "state": "matched",
-    "file": "Source/app/C_vt61CE24.cpp"
+    "file": "Source/app/strategyaimodule.cpp"
    },
    {
     "address": "0x56E030",

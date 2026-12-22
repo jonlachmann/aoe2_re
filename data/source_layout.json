@@ -1449,7 +1449,9 @@
    "0x411980",
    "0x4119B0",
    "0x4119D0"
-  ]
+  ],
+  "path": "Source/app/strategyaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D6C8 StrategyAIModule"
  },
  "TU032": {
   "kind": "game",
