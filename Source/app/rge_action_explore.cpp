@@ -4,6 +4,10 @@
 
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
 extern char g_vt_61C800f;
+
+extern float g_61c584;
+
+
 MATCH_FUNC(0x4039B0)
 RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
 {
@@ -13,8 +17,6 @@ RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
     return this;
 }
 
-// 0x4039E0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61C800f;
 MATCH_FUNC(0x4039E0)
 RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, int a2, float a3, float a4, float a5)
 {
@@ -26,23 +28,6 @@ RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, int a2, float a3, fl
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
     return this;
-}
-
-extern float g_61c584;
-MATCH_FUNC(0x403C90)
-int RGE_Action_Explore::M_403C90(float unused, float a1, float a2, float a3)
-{
-    (void)unused;
-    if (a1 >= g_61c584 && a2 >= g_61c584)
-    {
-        this->targetX_20 = a1;
-        this->targetY_24 = a2;
-        this->targetZ_28 = a3;
-        SetState_4015F0(0xb);
-    }
-    else
-        SetState_4015F0(3);
-    return 1;
 }
 
 MATCH_FUNC(0x403A20)
@@ -144,4 +129,20 @@ char RGE_Action_Explore::Update_403BD0()
     }
 #endif
     return 0;
+}
+
+MATCH_FUNC(0x403C90)
+int RGE_Action_Explore::M_403C90(float unused, float a1, float a2, float a3)
+{
+    (void)unused;
+    if (a1 >= g_61c584 && a2 >= g_61c584)
+    {
+        this->targetX_20 = a1;
+        this->targetY_24 = a2;
+        this->targetZ_28 = a3;
+        SetState_4015F0(0xb);
+    }
+    else
+        SetState_4015F0(3);
+    return 1;
 }

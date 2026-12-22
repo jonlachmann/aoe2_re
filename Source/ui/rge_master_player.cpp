@@ -1,7 +1,6 @@
 #include "C_vt621E20.hpp"
 #include "crt/crt_callees.hpp"
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
@@ -10,6 +9,50 @@ extern float g_6611fc;
 // block +0x04, +0x2A, +0x2C, the +0x20 count (calloc'd float array +0x24),
 // the "%hd %f" index/value pairs, and the +0x28 byte.
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
+
+// Object view for the slot-0 deleting destructor.
+class S497F40Obj {
+public:
+    virtual void Delete_00(int flags);
+};
+
+// 0x497E90 — stream-load construction: write the 0x621E20 vtable, read the
+// +0x04 0x14-byte block and the +0x20/+0x2A counts, read the +0x2C count only
+// when the data-version float is not below 10.38, allocate the +0x24 count*4
+// int array from +0x20 when positive and read it, then read the +0x28 byte.
+
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+
+// Object view for the +0x18 load slot.
+class S498630Obj {
+public:
+    virtual void s00();
+    virtual void s01();
+    virtual void s02();
+    virtual void s03();
+    virtual void s04();
+    virtual void s05();
+    virtual void Load_18(int fd);
+};
+
+// Objects built by Make2_498350, each with the original 5-argument ctor.
+class T498350A : public TObj498060 { public: T498350A(int, int, int, int, int); char p_[0xc4 - 4]; };
+class T498350B : public TObj498060 { public: T498350B(int, int, int, int, int); char p_[0xc8 - 4]; };
+class T498350C : public TObj498060 { public: T498350C(int, int, int, int, int); char p_[0xf8 - 4]; };
+class T498350D : public TObj498060 { public: T498350D(int, int, int, int, int); char p_[0x11c - 4]; };
+class T498350E : public TObj498060 { public: T498350E(int, int, int, int, int); char p_[0x16c - 4]; };
+class T498350F : public TObj498060 { public: T498350F(int, int, int, int, int); char p_[0xc8 - 4]; };
+class T498350G : public TObj498060 { public: T498350G(int, int, int, int, int); char p_[0x178 - 4]; };
+
+// Vtable view for the +0x08 factory dispatch.
+class S621E20VT {
+public:
+    virtual void s00();
+    virtual void s01();
+    virtual void Make_08(int fd, unsigned char type, int a3, int a4, short idx);
+};
+
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497DA0)
 RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
@@ -38,11 +81,6 @@ RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
 }
 #endif
 
-// Object view for the slot-0 deleting destructor.
-class S497F40Obj {
-public:
-    virtual void Delete_00(int flags);
-};
 MATCH_FUNC(0x497E70)
 RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
 {
@@ -52,10 +90,6 @@ RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
     return this;
 }
 
-// 0x497E90 — stream-load construction: write the 0x621E20 vtable, read the
-// +0x04 0x14-byte block and the +0x20/+0x2A counts, read the +0x2C count only
-// when the data-version float is not below 10.38, allocate the +0x24 count*4
-// int array from +0x20 when positive and read it, then read the +0x28 byte.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497E90)
 RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
@@ -108,41 +142,6 @@ void RGE_Master_Player::Clear_497F40()
 #endif
 }
 
-// 0x498060 — base object factory (vtable slot +0x08): builds the object for
-// `type` and stores it at objs_1c[idx]; unknown types store nothing.
-// Source case order sets the EH state numbers (0x0A..0x19 = states 0..6).
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-
-// Object view for the +0x18 load slot.
-class S498630Obj {
-public:
-    virtual void s00();
-    virtual void s01();
-    virtual void s02();
-    virtual void s03();
-    virtual void s04();
-    virtual void s05();
-    virtual void Load_18(int fd);
-};
-
-// Objects built by Make2_498350, each with the original 5-argument ctor.
-class T498350A : public TObj498060 { public: T498350A(int, int, int, int, int); char p_[0xc4 - 4]; };
-class T498350B : public TObj498060 { public: T498350B(int, int, int, int, int); char p_[0xc8 - 4]; };
-class T498350C : public TObj498060 { public: T498350C(int, int, int, int, int); char p_[0xf8 - 4]; };
-class T498350D : public TObj498060 { public: T498350D(int, int, int, int, int); char p_[0x11c - 4]; };
-class T498350E : public TObj498060 { public: T498350E(int, int, int, int, int); char p_[0x16c - 4]; };
-class T498350F : public TObj498060 { public: T498350F(int, int, int, int, int); char p_[0xc8 - 4]; };
-class T498350G : public TObj498060 { public: T498350G(int, int, int, int, int); char p_[0x178 - 4]; };
-
-// Vtable view for the +0x08 factory dispatch.
-class S621E20VT {
-public:
-    virtual void s00();
-    virtual void s01();
-    virtual void Make_08(int fd, unsigned char type, int a3, int a4, short idx);
-};
-
 // 0x497FC0 — vtable +0x04: load the object count, the nonzero-id array, and
 // the per-object type bytes from the file, then build each object through
 // the +0x08 factory with the file handle as the constructor's first argument.
@@ -165,6 +164,36 @@ void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
     objs_1c = 0;
 }
 
+MATCH_FUNC(0x498060)
+void RGE_Master_Player::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
+{
+#ifndef MATCHED_NATIVE
+    switch (type) {
+    case 0x0a:
+        objs_1c[idx] = new T477DF0(a1, a3, a4, 1);
+        break;
+    case 0x14:
+        objs_1c[idx] = new T474840(a1, a3, a4, 1);
+        break;
+    case 0x1e:
+        objs_1c[idx] = new T4772F0(a1, a3, a4, 1);
+        break;
+    case 0x3c:
+        objs_1c[idx] = new T476BB0(a1, a3, a4, 1);
+        break;
+    case 0x28:
+        objs_1c[idx] = new T473CD0(a1, a3, a4, 1);
+        break;
+    case 0x32:
+        objs_1c[idx] = new T474D90(a1, a3, a4, 1);
+        break;
+    case 0x19:
+        objs_1c[idx] = new T476770(a1, a3, a4, 1);
+        break;
+    }
+#endif
+}
+
 // 0x498320 — vtable +0x0C: store the new object count and, when positive,
 // allocate its pointer array.
 MATCH_FUNC(0x498320)
@@ -173,31 +202,6 @@ void RGE_Master_Player::SetCount_498320(short n)
     count_18 = n;
     if (n > 0)
         objs_1c = (TObj498060**)calloc_5F8FF0(n, 4);
-}
-
-// 0x498630 — vtable +0x14: read the fixed state, the +0x20 array with its
-// +0x24 buffer, then the object count and pointers, and load each object
-// through its own +0x18 slot.
-MATCH_FUNC(0x498630)
-void RGE_Master_Player::Load_498630(int fd)
-{
-    sub_4BEBD0(fd, &player_type_29, 1);
-    sub_4BEBD0(fd, name_04, 0x14);
-    sub_4BEBD0(fd, &attr_count_20, 2);
-    sub_4BEBD0(fd, &tech_tree_2a, 2);
-    sub_4BEBD0(fd, &team_bonus_2c, 2);
-    if (attr_count_20 > 0)
-        sub_4BEBD0(fd, attrs_24, (short)attr_count_20 << 2);
-    sub_4BEBD0(fd, &icon_set_28, 1);
-    sub_4BEBD0(fd, &count_18, 2);
-    if (count_18 > 0) {
-        sub_4BEBD0(fd, objs_1c, (short)count_18 << 2);
-        for (short i = 0; i < count_18; i++) {
-            TObj498060* o = objs_1c[i];
-            if (o != 0)
-                ((S498630Obj*)o)->Load_18(fd);
-        }
-    }
 }
 
 // 0x498350 — vtable +0x10: the second object factory; same shape as 498060
@@ -232,32 +236,27 @@ void RGE_Master_Player::Make2_498350(int a1, unsigned char type, int a3, int a4,
 #endif
 }
 
-MATCH_FUNC(0x498060)
-void RGE_Master_Player::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
+// 0x498630 — vtable +0x14: read the fixed state, the +0x20 array with its
+// +0x24 buffer, then the object count and pointers, and load each object
+// through its own +0x18 slot.
+MATCH_FUNC(0x498630)
+void RGE_Master_Player::Load_498630(int fd)
 {
-#ifndef MATCHED_NATIVE
-    switch (type) {
-    case 0x0a:
-        objs_1c[idx] = new T477DF0(a1, a3, a4, 1);
-        break;
-    case 0x14:
-        objs_1c[idx] = new T474840(a1, a3, a4, 1);
-        break;
-    case 0x1e:
-        objs_1c[idx] = new T4772F0(a1, a3, a4, 1);
-        break;
-    case 0x3c:
-        objs_1c[idx] = new T476BB0(a1, a3, a4, 1);
-        break;
-    case 0x28:
-        objs_1c[idx] = new T473CD0(a1, a3, a4, 1);
-        break;
-    case 0x32:
-        objs_1c[idx] = new T474D90(a1, a3, a4, 1);
-        break;
-    case 0x19:
-        objs_1c[idx] = new T476770(a1, a3, a4, 1);
-        break;
+    sub_4BEBD0(fd, &player_type_29, 1);
+    sub_4BEBD0(fd, name_04, 0x14);
+    sub_4BEBD0(fd, &attr_count_20, 2);
+    sub_4BEBD0(fd, &tech_tree_2a, 2);
+    sub_4BEBD0(fd, &team_bonus_2c, 2);
+    if (attr_count_20 > 0)
+        sub_4BEBD0(fd, attrs_24, (short)attr_count_20 << 2);
+    sub_4BEBD0(fd, &icon_set_28, 1);
+    sub_4BEBD0(fd, &count_18, 2);
+    if (count_18 > 0) {
+        sub_4BEBD0(fd, objs_1c, (short)count_18 << 2);
+        for (short i = 0; i < count_18; i++) {
+            TObj498060* o = objs_1c[i];
+            if (o != 0)
+                ((S498630Obj*)o)->Load_18(fd);
+        }
     }
-#endif
 }

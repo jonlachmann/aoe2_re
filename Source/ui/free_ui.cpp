@@ -17,41 +17,6 @@
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
 extern float g_621ddc[3];   // view scale x, y, z
 extern float g_653290[24];  // derived scale table
-MATCH_FUNC(0x4927D0)
-void sub_4927D0()
-{
-    g_653290[0] = g_621ddc[0];
-    g_653290[1] = g_621ddc[0];
-    g_653290[2] = g_621ddc[0];
-    g_653290[3] = -g_621ddc[0];
-    g_653290[4] = -g_621ddc[0];
-    g_653290[5] = -g_621ddc[0];
-    g_653290[6] = -g_621ddc[0];
-    g_653290[7] = g_621ddc[0];
-    g_653290[8] = g_621ddc[1];
-    g_653290[9] = g_621ddc[2];
-    g_653290[10] = g_621ddc[2];
-    g_653290[11] = g_621ddc[1];
-    g_653290[12] = g_621ddc[2];
-    g_653290[13] = -g_621ddc[1];
-    g_653290[14] = g_621ddc[2];
-    g_653290[15] = -g_621ddc[1];
-    g_653290[16] = -g_621ddc[1];
-    g_653290[17] = -g_621ddc[2];
-    g_653290[18] = -g_621ddc[2];
-    g_653290[19] = -g_621ddc[1];
-    g_653290[20] = -g_621ddc[2];
-    g_653290[21] = g_621ddc[1];
-    g_653290[22] = -g_621ddc[1];
-    g_653290[23] = g_621ddc[2];
-}
-
-// 0x4927C0 — tail-call forwarder to the global-table init.
-MATCH_FUNC(0x4927C0)
-void sub_4927C0()
-{
-    sub_4927D0();
-}
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -60,19 +25,6 @@ void sub_4927C0()
 // Batch 20: verified leaf helpers written manually as class methods.
 // Direct translations of Source/autopilot/auto_*.c with `self[N]` replaced by
 // declared fields at the same byte offsets; arithmetic order preserved.
-
-MATCH_FUNC(0x499BA0)
-char __cdecl sub_499BA0(unsigned char* a1)
-{
-    unsigned char* v1 = a1;
-    char result;
-    for (result = (char)*a1; result; ++v1) {
-        if (result == 95)
-            *v1 = 32;
-        result = (char)v1[1];
-    }
-    return result;
-}
 
 // 0x4A9630 — line-length helper: sort the two coordinate pairs, derive the
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
@@ -116,47 +68,6 @@ extern void __cdecl sub_5F90B0v(int a1);
 
 #include "ui/S498DC0.hpp"
 #include "crt/win32_imports.hpp"
-
-// 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
-// the calloc); the old *dst is freed.
-#pragma intrinsic(strlen)
-#pragma intrinsic(memcpy)
-MATCH_FUNC(0x499BC0)
-void __cdecl sub_499BC0(char** dst, char* a, char* b)
-{
-    int la = strlen(a);
-    int lb = strlen(b);
-    char* p = (char*)calloc_5F8FF0(la + lb + 1, 1);
-    memcpy(p, a, la);
-    memcpy(p + la, b, lb);
-    if (*dst)
-        free_5F90B0(*dst);
-    *dst = p;
-}
-#pragma function(memcpy)
-#pragma function(strlen)
-
-// 0x499C40 — replace a heap string: free the existing pointer, then allocate
-// strlen(source)+1 and inline-copy the source into it.
-MATCH_FUNC(0x499C40)
-#pragma intrinsic(strlen)
-#pragma intrinsic(memcpy)
-void __cdecl sub_499C40(void** a1, char* a2)
-{
-    if (*a1)
-    {
-        free_5F90B0(*a1);
-        *a1 = 0;
-    }
-    if (a2)
-    {
-        unsigned int n = (unsigned int)strlen(a2) + 1;
-        *a1 = calloc_5F8FF0(n, 1);
-        memcpy(*a1, a2, n);
-    }
-}
-#pragma function(memcpy)
-#pragma function(strlen)
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
@@ -203,3 +114,102 @@ extern float g_73fe54;                // duration squared
 extern int g_73fe50;                  // percent
 
 #endif
+
+// ---- functions defined below that earlier ones call
+void sub_4927D0();
+
+// 0x4927C0 — tail-call forwarder to the global-table init.
+MATCH_FUNC(0x4927C0)
+void sub_4927C0()
+{
+    sub_4927D0();
+}
+
+MATCH_FUNC(0x4927D0)
+void sub_4927D0()
+{
+    g_653290[0] = g_621ddc[0];
+    g_653290[1] = g_621ddc[0];
+    g_653290[2] = g_621ddc[0];
+    g_653290[3] = -g_621ddc[0];
+    g_653290[4] = -g_621ddc[0];
+    g_653290[5] = -g_621ddc[0];
+    g_653290[6] = -g_621ddc[0];
+    g_653290[7] = g_621ddc[0];
+    g_653290[8] = g_621ddc[1];
+    g_653290[9] = g_621ddc[2];
+    g_653290[10] = g_621ddc[2];
+    g_653290[11] = g_621ddc[1];
+    g_653290[12] = g_621ddc[2];
+    g_653290[13] = -g_621ddc[1];
+    g_653290[14] = g_621ddc[2];
+    g_653290[15] = -g_621ddc[1];
+    g_653290[16] = -g_621ddc[1];
+    g_653290[17] = -g_621ddc[2];
+    g_653290[18] = -g_621ddc[2];
+    g_653290[19] = -g_621ddc[1];
+    g_653290[20] = -g_621ddc[2];
+    g_653290[21] = g_621ddc[1];
+    g_653290[22] = -g_621ddc[1];
+    g_653290[23] = g_621ddc[2];
+}
+
+MATCH_FUNC(0x499BA0)
+char __cdecl sub_499BA0(unsigned char* a1)
+{
+    unsigned char* v1 = a1;
+    char result;
+    for (result = (char)*a1; result; ++v1) {
+        if (result == 95)
+            *v1 = 32;
+        result = (char)v1[1];
+    }
+    return result;
+}
+
+// 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
+// the calloc); the old *dst is freed.
+#pragma intrinsic(strlen)
+#pragma intrinsic(memcpy)
+MATCH_FUNC(0x499BC0)
+void __cdecl sub_499BC0(char** dst, char* a, char* b)
+{
+    int la = strlen(a);
+    int lb = strlen(b);
+    char* p = (char*)calloc_5F8FF0(la + lb + 1, 1);
+    memcpy(p, a, la);
+    memcpy(p + la, b, lb);
+    if (*dst)
+        free_5F90B0(*dst);
+    *dst = p;
+}
+#pragma function(memcpy)
+#pragma function(strlen)
+#pragma intrinsic(memcpy)
+#pragma intrinsic(strlen)
+
+#pragma function(memcpy)
+#pragma function(strlen)
+// 0x499C40 — replace a heap string: free the existing pointer, then allocate
+// strlen(source)+1 and inline-copy the source into it.
+MATCH_FUNC(0x499C40)
+#pragma intrinsic(strlen)
+#pragma intrinsic(memcpy)
+void __cdecl sub_499C40(void** a1, char* a2)
+{
+    if (*a1)
+    {
+        free_5F90B0(*a1);
+        *a1 = 0;
+    }
+    if (a2)
+    {
+        unsigned int n = (unsigned int)strlen(a2) + 1;
+        *a1 = calloc_5F8FF0(n, 1);
+        memcpy(*a1, a2, n);
+    }
+}
+#pragma function(memcpy)
+#pragma function(strlen)
+#pragma intrinsic(memcpy)
+#pragma intrinsic(strlen)

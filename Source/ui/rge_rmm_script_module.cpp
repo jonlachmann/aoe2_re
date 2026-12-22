@@ -70,55 +70,6 @@ public:
     ~C_vt6239A8_4C5640();
 };
 
-#pragma intrinsic(strcpy)
-MATCH_FUNC(0x4C5540)
-C_vt6239A8_4C5540::C_vt6239A8_4C5540(char* s, int v)
-    : B6239A8(0, 0, 0)
-{
-    vtbl_00 = (void*)0x6239a8;
-    field_13c = v;
-    buf_38[0] = 0;
-    if (s != 0)
-        strcpy(buf_38, s);
-    field_144 = 0;
-    field_2885c = -1;
-    field_2ef8c = -1;
-    field_148 = 0;
-    field_14c = 0;
-    field_150 = 0;
-    field_154 = 0;
-    field_158 = 0;
-    b_2884c = 0;
-    b_2884d = 0;
-    b_2884e = 0;
-    b_2884f = 0;
-    b_28850 = 0;
-    field_28854 = 0;
-    field_28858 = 0;
-    field_28860 = 0;
-    field_28864 = 0;
-    field_289f8 = 0;
-    field_28868 = 2;
-    b_2ef90 = 0;
-}
-#pragma function(strcpy)
-
-MATCH_FUNC(0x4C5620)
-RGE_RMM_Script_Module* RGE_RMM_Script_Module::D_4C5620(int flags)
-{
-    ((C_vt6239A8_4C5640*)this)->~C_vt6239A8_4C5640();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
-
-MATCH_FUNC(0x4C5640)
-C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
-{
-    if (root_28854 != 0)
-        ((RGE_RMM_Script_Module*)this)->FreeTree_4C78B0(&root_28854);
-}
-
 // 0x4C56B0 — generate the random map: needs a script name and the game world
 // (+0x140); open a fresh "aoe_rmap" log (0x440A90/0x440D40), attach the
 // world's map and build the grid, run slots +0x2C/+0x0C, parse the script
@@ -157,6 +108,132 @@ public:
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
+
+// RMS parser bodies (moved from ui/free_ui.cpp): they keep the /Oi default
+// intrinsic strcpy, which 0x4C5540 above switched off.
+#pragma intrinsic(strcpy)
+// 0x4C7900 — RMS (random-map script) command handler: parse up to four
+// arguments by type (5/1 = word, 2 = int, 3/4 = command ref) into +0x2F7EC /
+// +0x2F7DC / +0x2F97C, then track remark (+0x28860), if/elseif/else/endif
+// (+0x28868[+0x289F8]) and start_random/percent_chance/end_random
+// (+0x2EF90/+0x2EF94/+0x2F124) nesting and dispatch the command id; unknown
+// ids go to the frame handler vtable slots by +0x2885C. These parser bodies are
+// RGE_RMM_Script_Module methods: the 0x4C5540 ctor clears the +0x2884C/
+// +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
+// 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
+#ifndef MATCHED_NATIVE
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+extern int g_73fe44;
+extern char g_662be0[];
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
+extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
+extern void __cdecl sub_4378C0(int a1, ...);
+extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
+extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
+
+// Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
+// header class has no virtuals: its RGE_RANDOM_MAP_MODULE base keeps the vptr as
+// field_00). local view kept: calls only, no bodies.
+class RmsVt6239A8 {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void Cmd10(RmsCmd_4C7900* c);
+    virtual void Cmd14(RmsCmd_4C7900* c);
+    virtual void Cmd18(RmsCmd_4C7900* c);
+    virtual void Cmd1c(RmsCmd_4C7900* c);
+    virtual void Cmd20(RmsCmd_4C7900* c);
+    virtual void Cmd24(RmsCmd_4C7900* c);
+    virtual void Cmd28(RmsCmd_4C7900* c);
+    virtual void Cmd2c(RmsCmd_4C7900* c);
+    virtual void SetLand_30(int land, int player);   // +0x30 0x4C8A60
+};
+
+// 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
+// (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
+// balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
+extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
+#include "ui/tu_4BE0F0.hpp"
+
+// 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
+// store it through `out`, and log when neither a label nor a remark exists.
+
+#endif // MATCHED_NATIVE
+
+// --- interior alias fragments ---------------------------------------------
+// 0x4C8204 / 0x4C8222 are catalog `alias` fragments of sub_4C81C0 (size 143).
+// They are not independent starts; these markers are retained only to keep the
+// historical suite count after clearing the staging file.
+
+// 0x4C82E0 — slot +0x14: RMS land command. Outside a land block (+0x28864
+// zero) 0x20 create_land / 0x14 create_player_lands open a land range
+// (+0x2F2B4..+0x2F2B8) through slot +0x30 and 0x13 stores the base terrain;
+// inside one, a switch on the command id writes one field of every land in the
+// range from the +0x2F7DC/+0x2F7E0 int arguments or the +0x2F97C command.
+// `last` keeps +0x2F2B8 from the range check in a register for the loops'
+// first test, like the original. Guest-only (RmsVt6239A8 vcall view).
+
+#pragma intrinsic(strcpy)
+
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x4C5540)
+C_vt6239A8_4C5540::C_vt6239A8_4C5540(char* s, int v)
+    : B6239A8(0, 0, 0)
+{
+    vtbl_00 = (void*)0x6239a8;
+    field_13c = v;
+    buf_38[0] = 0;
+    if (s != 0)
+        strcpy(buf_38, s);
+    field_144 = 0;
+    field_2885c = -1;
+    field_2ef8c = -1;
+    field_148 = 0;
+    field_14c = 0;
+    field_150 = 0;
+    field_154 = 0;
+    field_158 = 0;
+    b_2884c = 0;
+    b_2884d = 0;
+    b_2884e = 0;
+    b_2884f = 0;
+    b_28850 = 0;
+    field_28854 = 0;
+    field_28858 = 0;
+    field_28860 = 0;
+    field_28864 = 0;
+    field_289f8 = 0;
+    field_28868 = 2;
+    b_2ef90 = 0;
+}
+#pragma function(strcpy)
+#pragma intrinsic(strcpy)
+
+#pragma function(strcpy)
+MATCH_FUNC(0x4C5620)
+RGE_RMM_Script_Module* RGE_RMM_Script_Module::D_4C5620(int flags)
+{
+    ((C_vt6239A8_4C5640*)this)->~C_vt6239A8_4C5640();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+#pragma intrinsic(strcpy)
+
+#pragma function(strcpy)
+MATCH_FUNC(0x4C5640)
+C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
+{
+    if (root_28854 != 0)
+        ((RGE_RMM_Script_Module*)this)->FreeTree_4C78B0(&root_28854);
+}
+#pragma intrinsic(strcpy)
+
+#pragma function(strcpy)
 WIP_FUNC(0x4C56B0)
 char RGE_RMM_Script_Module::Generate_4C56B0()
 {
@@ -210,7 +287,9 @@ char RGE_RMM_Script_Module::Generate_4C56B0()
         FreeTree_4C78B0(&cmds_28854);
     return 1;
 }
+#pragma intrinsic(strcpy)
 
+#pragma function(strcpy)
 // 0x4C5A50 — zero the six large parser-state blocks (0x15C/0x10DC/0x23C34/
 // 0x25370/0x26F50/0x27414) through intrinsic memset (rep stosd), then set the
 // +0x26F50 pair/list defaults {3,9,5,0x24,2,2,9}.
@@ -235,51 +314,10 @@ void RGE_RMM_Script_Module::Init_4C5A50()
     *(int*)(b + 0x26f64) = 2;
 }
 #pragma function(memset)
-
-// RMS parser bodies (moved from ui/free_ui.cpp): they keep the /Oi default
-// intrinsic strcpy, which 0x4C5540 above switched off.
+#pragma function(memset)
 #pragma intrinsic(strcpy)
-// 0x4C7900 — RMS (random-map script) command handler: parse up to four
-// arguments by type (5/1 = word, 2 = int, 3/4 = command ref) into +0x2F7EC /
-// +0x2F7DC / +0x2F97C, then track remark (+0x28860), if/elseif/else/endif
-// (+0x28868[+0x289F8]) and start_random/percent_chance/end_random
-// (+0x2EF90/+0x2EF94/+0x2F124) nesting and dispatch the command id; unknown
-// ids go to the frame handler vtable slots by +0x2885C. These parser bodies are
-// RGE_RMM_Script_Module methods: the 0x4C5540 ctor clears the +0x2884C/
-// +0x2884D frame flags these bodies set, and 0x4CC4F0 is a slot of the derived
-// 0x623BA8 class (ctor 0x4CBD40 runs 0x4C5540). Guest-only (guest globals).
+
 #ifndef MATCHED_NATIVE
-
-#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_73fe44;
-extern char g_662be0[];
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
-extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, char* a3, char* a4);
-extern void __cdecl sub_4378C0(int a1, ...);
-extern void __cdecl sub_4378C0_2(int a1, char* a2);               // fixed arity
-extern void __cdecl sub_4378C0_3(int a1, char* a2, char* a3);
-
-// Vtable-slot view of RGE_RMM_Script_Module for the frame-handler and SetLand vcalls (the
-// header class has no virtuals: its RGE_RANDOM_MAP_MODULE base keeps the vptr as
-// field_00). local view kept: calls only, no bodies.
-class RmsVt6239A8 {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void Cmd10(RmsCmd_4C7900* c);
-    virtual void Cmd14(RmsCmd_4C7900* c);
-    virtual void Cmd18(RmsCmd_4C7900* c);
-    virtual void Cmd1c(RmsCmd_4C7900* c);
-    virtual void Cmd20(RmsCmd_4C7900* c);
-    virtual void Cmd24(RmsCmd_4C7900* c);
-    virtual void Cmd28(RmsCmd_4C7900* c);
-    virtual void Cmd2c(RmsCmd_4C7900* c);
-    virtual void SetLand_30(int land, int player);   // +0x30 0x4C8A60
-};
-
 // 0x4C5AF0 — finish the RMS land/area tables before generation: number the
 // teams (player i joins the team of the first lower player it is allied with),
 // run slot +0x08, place every land without a position at random inside its
@@ -463,7 +501,9 @@ void RGE_RMM_Script_Module::PrepareLands_4C5AF0()
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x4C6240 — vtable slot +0x08: place the player lands round the map edge.
 // The usable rectangle is the map less each player land's border/clumping
 // margin; the lands of the 8 teams (in a random team order) get equally
@@ -557,13 +597,9 @@ char RGE_RMM_Script_Module::PlaceLands_4C6240()
     }
     return 1;
 }
+#endif
 
-// 0x4C7420..0x4C78B0 — RMS token -> word/command lookups and the name tree
-// (insert 0x4C7540 tree / 0x4C7660 sorted list, 0x4C7730 list->tree
-// balance, 0x4C77F0 strcmp-like compare, 0x4C7870 find, 0x4C78B0 free).
-extern int __cdecl sub_5FE1FC(char* buf, char* fmt, char* val);
-#include "ui/tu_4BE0F0.hpp"
-
+#ifndef MATCHED_NATIVE
 // 0x4C65B0 — register the built-in RMS command names (string ids 0x2134..0x2191,
 // command ids 0..0x5D with their argument types) into the sorted list at
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
@@ -667,7 +703,9 @@ void RGE_RMM_Script_Module::DefineCommands_4C65B0()
     AddCommand_4C7620(0x2191, 0x5d, 2, 0, 0, 0);
     cmds_28854 = BalanceTree_4C7730(cmds_28854, 0x5e, 1);
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x4C6DE0 — load the named 'anib' chunk for arg1 into a 0x100 buffer, convert
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
 // release it through 5FCC68. The second argument is unused.
@@ -684,7 +722,9 @@ void RGE_RMM_Script_Module::LoadScript_4C6DE0(int a, char* s)
         unlink_5FCC68(buf);
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x4C6E50 — entry guard for parsing one RMS line: bump the +0x2EF8C include
 // depth, scan the 0x104-byte slot strings at +0x289FC for the same line (log and
 // bail on hit), else format/tokenize the line, resolve labels into commands,
@@ -752,7 +792,11 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
     return --slot_depth_2ef8c;
 }
 #pragma function(strcmp)
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 // 0x4C70C0 — format a token through the "%s" helper (0x64D2B8) and report
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
@@ -763,10 +807,11 @@ char RGE_RMM_Script_Module::ReadWord_4C70C0(int tok, char* out)
         return 0;
     return 1;
 }
+#endif
+#pragma intrinsic(strcmp)
 
-// 0x4C70E0 — format the token into a 100-byte buffer, look it up as a label,
-// store it through `out`, and log when neither a label nor a remark exists.
-
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
 char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
@@ -785,7 +830,13 @@ char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
     label_28858 = 0;
     return 1;
 }
+#endif
+#pragma function(memset)
+#pragma intrinsic(strcmp)
 
+#pragma intrinsic(memset)
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 // 0x4C7190 — same token-to-buffer formatting as 4C70E0, but resolves a command
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
@@ -806,7 +857,12 @@ char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
     return 1;
 }
 #pragma function(memset)
+#endif
+#pragma function(memset)
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 // 0x4C7220 — read a possibly quoted string argument: tokens are joined with
 // spaces until the closing quote; an unquoted first token is copied as is.
 // The two return-0 blocks (call failed / label hit) sit after the final
@@ -869,7 +925,11 @@ fail_label:
 fail_call:
     return 0;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7420)
 char RGE_RMM_Script_Module::ReadName_4C7420(int tok, char* out)
 {
@@ -884,7 +944,11 @@ char RGE_RMM_Script_Module::ReadName_4C7420(int tok, char* out)
     strcpy(out, buf);
     return 1;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C74C0)
 char RGE_RMM_Script_Module::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
 {
@@ -899,7 +963,11 @@ char RGE_RMM_Script_Module::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
     }
     return 1;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7540)
 void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 {
@@ -939,13 +1007,21 @@ void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int
         }
     }
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7620)
 void RGE_RMM_Script_Module::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
 {
     InsertSorted_4C7660(g_game_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7660)
 void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 {
@@ -977,7 +1053,11 @@ void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, in
         pp = &(*pp)->right_74;
     }
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7730)
 RmsCmd_4C7900* RGE_RMM_Script_Module::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
 {
@@ -1006,7 +1086,11 @@ RmsCmd_4C7900* RGE_RMM_Script_Module::BalanceTree_4C7730(RmsCmd_4C7900* p, int n
     }
     return p;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C77F0)
 int RGE_RMM_Script_Module::CompareNames_4C77F0(char* a, char* b)
 {
@@ -1021,7 +1105,11 @@ int RGE_RMM_Script_Module::CompareNames_4C77F0(char* a, char* b)
         return 0;
     return a[i] ? 1 : -1;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C7870)
 RmsCmd_4C7900* RGE_RMM_Script_Module::FindCommand_4C7870(char* s)
 {
@@ -1037,7 +1125,11 @@ RmsCmd_4C7900* RGE_RMM_Script_Module::FindCommand_4C7870(char* s)
     }
     return 0;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C78B0)
 void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 {
@@ -1048,7 +1140,11 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
     free_5F90B0(*pp);
     *pp = 0;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 // Remaining diff: register allocation. From the 3..6 (if/elseif/else/endif)
 // switch on, VC6 keeps cmd in ebp; the original keeps the constant 2 in ebp
 // over that switch and reloads cmd (eax) per use. With <=6 of the 7 frame
@@ -1294,7 +1390,11 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
     }
     return 1;
 }
+#endif
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
+#ifndef MATCHED_NATIVE
 // 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
 // flag/reset that section's state.
 MATCH_FUNC(0x4C81C0)
@@ -1328,21 +1428,19 @@ void RGE_RMM_Script_Module::SetFrame_4C81C0(int id)
         break;
     }
 }
+#endif
+#pragma intrinsic(strcmp)
 
-#endif // MATCHED_NATIVE
-
-// --- interior alias fragments ---------------------------------------------
-// 0x4C8204 / 0x4C8222 are catalog `alias` fragments of sub_4C81C0 (size 143).
-// They are not independent starts; these markers are retained only to keep the
-// historical suite count after clearing the staging file.
-
+#pragma function(strcmp)
 MATCH_FUNC(0x4C8204)
 void RGE_RMM_Script_Module::Init_4C8204(int unused)
 {
     this->terrain_cur_2f44c = -1;
     this->use_terrain_2884e = 1;
 }
+#pragma intrinsic(strcmp)
 
+#pragma function(strcmp)
 MATCH_FUNC(0x4C8222)
 void RGE_RMM_Script_Module::Init_4C8222(int unused)
 {
@@ -1350,31 +1448,11 @@ void RGE_RMM_Script_Module::Init_4C8222(int unused)
     this->use_connect_2884d = 1;
 }
 #pragma function(strcpy)
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x4C82B0 — accept only a +0x68 value in 0xC..0x10, else report through the
-// empty 0x4378C0 logger; always returns 1.
-// 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
-// the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
-MATCH_FUNC(0x4C8E20)
-char RGE_RMM_Script_Module::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
-{
-    int v = a1->id_68 + -0x23;
-    int* b = (&this->arg_int_2f7dc[0]);
-    switch (v)
-    {
-    case 0: this->cliff_min_count_26f50 = b[0]; return 1;
-    case 1: this->cliff_max_count_26f54 = b[0]; return 1;
-    case 2: this->cliff_min_len_26f58 = b[0]; return 1;
-    case 3: this->cliff_max_len_26f5c = b[0]; return 1;
-    case 4: this->cliff_curliness_26f60 = b[0]; return 1;
-    case 5: this->cliff_spacing_26f68 = b[0]; return 1;
-    case 6: this->cliff_terrain_dist_26f64 = b[0]; return 1;
-    default:
-        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
-        return 1;
-    }
-}
-
+#pragma function(strcmp)
+#pragma function(strcpy)
 MATCH_FUNC(0x4C82B0)
 char RGE_RMM_Script_Module::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 {
@@ -1383,14 +1461,11 @@ char RGE_RMM_Script_Module::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
         sub_4378C0_2(g_73fe44, (const char*)0x653d04);
     return 1;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
-// 0x4C82E0 — slot +0x14: RMS land command. Outside a land block (+0x28864
-// zero) 0x20 create_land / 0x14 create_player_lands open a land range
-// (+0x2F2B4..+0x2F2B8) through slot +0x30 and 0x13 stores the base terrain;
-// inside one, a switch on the command id writes one field of every land in the
-// range from the +0x2F7DC/+0x2F7E0 int arguments or the +0x2F97C command.
-// `last` keeps +0x2F2B8 from the range check in a register for the loops'
-// first test, like the original. Guest-only (RmsVt6239A8 vcall view).
+#pragma function(strcmp)
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C82E0)
 char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
@@ -1546,8 +1621,12 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
         return 1;
     }
 }
-#endif // MATCHED_NATIVE
+#endif
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x4C8A60 — fill the 52-byte record +0x27414 and the +0x26924/+0x26928 pair
 // for index a1 (typed land/pos fields; the earlier char* casts let VC6 hoist
 // the byte store).
@@ -1574,7 +1653,11 @@ void RGE_RMM_Script_Module::SetLand_4C8A60(int a1, int a2)
     land_27414[a1].area_00 = height * width;
     min_dist_2f2c0[a1] = -1;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x4C8B20 — row-table record fill/update. On the first call (state +0x28864
 // zero) category 0x2b takes the next free row from +0x24D38 and seeds the
 // 0x2C-byte record fields (+0x23C34 row base) plus the +0x2F450 byte and the
@@ -1649,7 +1732,39 @@ char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
         }
     return ok;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcmp)
+#pragma function(strcpy)
+// 0x4C82B0 — accept only a +0x68 value in 0xC..0x10, else report through the
+// empty 0x4378C0 logger; always returns 1.
+// 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
+// the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
+MATCH_FUNC(0x4C8E20)
+char RGE_RMM_Script_Module::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
+{
+    int v = a1->id_68 + -0x23;
+    int* b = (&this->arg_int_2f7dc[0]);
+    switch (v)
+    {
+    case 0: this->cliff_min_count_26f50 = b[0]; return 1;
+    case 1: this->cliff_max_count_26f54 = b[0]; return 1;
+    case 2: this->cliff_min_len_26f58 = b[0]; return 1;
+    case 3: this->cliff_max_len_26f5c = b[0]; return 1;
+    case 4: this->cliff_curliness_26f60 = b[0]; return 1;
+    case 5: this->cliff_spacing_26f68 = b[0]; return 1;
+    case 6: this->cliff_terrain_dist_26f64 = b[0]; return 1;
+    default:
+        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        return 1;
+    }
+}
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
+
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x4C8EF0 — create_object block handler. Outside a block (+0x28864 zero)
 // command 0x30 takes the next free 0x38-byte record (+0x26918 count, +0x2F648
 // current) and seeds it; inside, a switch on the command id writes one field
@@ -1765,7 +1880,11 @@ char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
         }
     return ok;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x4C94B0 — register one terrain-row sample: on the first call (state
 // +0x28864 zero) take the next free row from +0x23C30, seed 40 entries of
 // four tables with 1.0f/1/0/-1 and record the category at +0x2F650[row];
@@ -1829,7 +1948,11 @@ char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
         }
     return ok;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcmp)
+#pragma function(strcpy)
 // 0x4C96D0 — map the +0xAA4..+0x2F4B8 row window onto the 0x18-byte six-int
 // row records at +0x15C (+0x15C/+0x160/+0x164/+0x168/+0x16C/+0x170) and the
 // +0x2F4BC flag array. First call (state +0x28864 zero) requires category 0x50,
@@ -1914,3 +2037,5 @@ char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         }
     return ok;
 }
+#pragma intrinsic(strcmp)
+#pragma intrinsic(strcpy)

@@ -13,39 +13,10 @@ class Tc44B980 {
 public:
     void Other_44B980(int a1);
 };
-MATCH_FUNC(0x4BD970)
-TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
-{
-    ((Tc44B980*)this)->Other_44B980(a1);
-    *(void**)this = &g_vt_6234C8;
-    return this;
-}
 
 // 0x4BD990 — deleting dtor (slot 0): dtor body 0x4BDB20, then free.
 #include "ui/C_vt6234C8.hpp"
-MATCH_FUNC(0x4BD990)
-TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::D_4BD990(int flags)
-{
-    (this)->Destroy_4BDB20();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
 #endif
-
-// 0x4BDE70 — switch on the +0x81C mode: case 1 reads the short at +0x424 of
-// the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
-// not an if: the switch form is what picks eax for the global pointer.)
-MATCH_FUNC(0x4BDE70)
-short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
-{
-    switch (mode_81c)
-    {
-    case 1:
-        return ((T6234C8G*)ADDR(g_game_6645c4))->field_424;
-    }
-    return -1;
-}
 
 // 0x4BD9B0 — set the +0x81C mode (a4), clear the +0x824/+0x828 name tables,
 // fail on the +0xDC error flag or slot +0x16C; load the records (0x4BDDE0,
@@ -59,6 +30,65 @@ public:
                  char** a15, short a16, short a17, int a18, int a19, int a20,
                  int a21, int a22);
 };
+#endif
+
+// 0x4BDB20 — dtor body: reinstall the 0x6234C8 vtable, free the copied names
+// (+0x828) and the records (+0x824), then the dialog base dtor 0x44BA10.
+// 0x4BDBB0 — slot +0x164: id (+0x64) of the selected record, -1 for none.
+// 0x4BDBE0 — slot +0x16C: mode 1 fills the records through 0x4BDC00.
+// 0x4BDC00 — record 0 is " <None> " (id -1), then one per visible (+0x56 == 0)
+// entry of the 0x41F840 list: id = list index, name from string id +0x0C
+// (game slot +0x1C) or else the entry's +0x08 name.
+// 0x4BDDB0/0x4BDDE0 — sort the records by name (CompareStringA, ignore case).
+// 0x4BDE00 — select the record whose id equals slot +0x170 (default row 0).
+#ifndef MATCHED_NATIVE   // probe TU: these call out
+class T44BA10 {
+public:
+    void Other_44BA10();
+};
+#endif
+
+#ifndef MATCHED_NATIVE   // probe TU: these call out
+
+struct T4BDC00Entry {
+    char pad_00[8];
+    char* name_08;                // +0x08
+    short str_0c;                 // +0x0C string id
+    char pad_0e[0x56 - 0x0e];
+    unsigned char hidden_56;      // +0x56
+};
+struct T4BDC00List {
+    char pad_00[0x70];
+    short count_70;               // +0x70
+    char pad_72[2];
+    T4BDC00Entry** items_74;      // +0x74
+};
+
+#endif
+
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4BD970)
+TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
+{
+    ((Tc44B980*)this)->Other_44B980(a1);
+    *(void**)this = &g_vt_6234C8;
+    return this;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4BD990)
+TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::D_4BD990(int flags)
+{
+    (this)->Destroy_4BDB20();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 #pragma intrinsic(strlen, strcpy)
 MATCH_FUNC(0x4BD9B0)
 int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5)
@@ -90,21 +120,12 @@ int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a
 }
 #pragma function(strlen, strcpy)
 #endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
-// 0x4BDB20 — dtor body: reinstall the 0x6234C8 vtable, free the copied names
-// (+0x828) and the records (+0x824), then the dialog base dtor 0x44BA10.
-// 0x4BDBB0 — slot +0x164: id (+0x64) of the selected record, -1 for none.
-// 0x4BDBE0 — slot +0x16C: mode 1 fills the records through 0x4BDC00.
-// 0x4BDC00 — record 0 is " <None> " (id -1), then one per visible (+0x56 == 0)
-// entry of the 0x41F840 list: id = list index, name from string id +0x0C
-// (game slot +0x1C) or else the entry's +0x08 name.
-// 0x4BDDB0/0x4BDDE0 — sort the records by name (CompareStringA, ignore case).
-// 0x4BDE00 — select the record whose id equals slot +0x170 (default row 0).
-#ifndef MATCHED_NATIVE   // probe TU: these call out
-class T44BA10 {
-public:
-    void Other_44BA10();
-};
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDB20)
 void TRIBE_Dialog_Object_List::Destroy_4BDB20()
 {
@@ -123,7 +144,11 @@ void TRIBE_Dialog_Object_List::Destroy_4BDB20()
     ((T44BA10*)this)->Other_44BA10();
 }
 #endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#pragma function(strcpy)
+#pragma function(strlen)
 MATCH_FUNC(0x4BDBB0)
 short TRIBE_Dialog_Object_List::Sel_4BDBB0()
 {
@@ -132,8 +157,12 @@ short TRIBE_Dialog_Object_List::Sel_4BDBB0()
         return s;
     return *(short*)(records_824 + s * 0x66 + 0x64);
 }
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
-#ifndef MATCHED_NATIVE   // probe TU: these call out
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDBE0)
 int TRIBE_Dialog_Object_List::Load_4BDBE0()
 {
@@ -144,20 +173,13 @@ int TRIBE_Dialog_Object_List::Load_4BDBE0()
     }
     return 0;
 }
+#endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
-struct T4BDC00Entry {
-    char pad_00[8];
-    char* name_08;                // +0x08
-    short str_0c;                 // +0x0C string id
-    char pad_0e[0x56 - 0x0e];
-    unsigned char hidden_56;      // +0x56
-};
-struct T4BDC00List {
-    char pad_00[0x70];
-    short count_70;               // +0x70
-    char pad_72[2];
-    T4BDC00Entry** items_74;      // +0x74
-};
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4BDC00)
 int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
@@ -194,7 +216,13 @@ int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
     return 1;
 }
 #pragma function(strcpy)
+#endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDDB0)
 int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
 {
@@ -203,13 +231,25 @@ int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
         return -1;
     return r == 3;
 }
+#endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDDE0)
 void TRIBE_Dialog_Object_List::Sort_4BDDE0()
 {
     qsort_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
 }
+#endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#pragma function(strcpy)
+#pragma function(strlen)
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BDE00)
 void TRIBE_Dialog_Object_List::FindCurrent_4BDE00()
 {
@@ -228,3 +268,19 @@ void TRIBE_Dialog_Object_List::FindCurrent_4BDE00()
         current_822 = 0;
 }
 #endif
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
+
+// 0x4BDE70 — switch on the +0x81C mode: case 1 reads the short at +0x424 of
+// the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
+// not an if: the switch form is what picks eax for the global pointer.)
+MATCH_FUNC(0x4BDE70)
+short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
+{
+    switch (mode_81c)
+    {
+    case 1:
+        return ((T6234C8G*)ADDR(g_game_6645c4))->field_424;
+    }
+    return -1;
+}

@@ -4,41 +4,67 @@ extern void (*g_pfn_61c014)();
 #include "crt/win32_imports.hpp"
 extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 
-
 // S45EDE0 (with gfx/T45EDE0Sub.hpp): gfx/C_cluster_45DF20.hpp
 
-MATCH_FUNC(0x45EA60)
-void TDrawSystem::Clear_45EA60()
+// 0x45DDB0 — initialize the draw object: zero every scalar field in the
+// binary's store order (the +0x3C/+0x3D mode bytes as bytes), set +0x34 to 8,
+// then publish the default colors through sub_619780(0xFF00FF, 0,
+// 0xFF00FF00, 0). Returns this.
+void __cdecl sub_619780(int a1, int a2, int a3, int a4);
+
+
+MATCH_FUNC(0x45DDB0)
+TDrawSystem* TDrawSystem::Init_45DDB0()
 {
-    T45DFNode* n = areas_14;
+    hinst_00 = 0;
+    hwnd_04 = 0;
+    gdi_pal_08 = 0;
+    back_area_0c = 0;
+    primary_area_10 = 0;
+    ddraw_18 = 0;
+    primary_1c = 0;
+    clipper_20 = 0;
+    palette_24 = 0;
+    mode_set_40 = 0;
+    draw_type_3c = 0;
+    screen_mode_3d = 0;
+    width_2c = 0;
+    height_30 = 0;
+    bpp_34 = 8;
+    sysmem_28 = 0;
+    field_44 = 0;
+    field_48 = 0;
+    areas_14 = 0;
     field_4c = 0;
-    while (n != 0) {
-        n->area->Restored_F4 = 0;
-        n = n->next;
-    }
-}
-
-MATCH_FUNC(0x45EDE0)
-void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
-{
-    if (back_area_0c == 0)
-        return;
-    if (draw_type_3c == 1 || screen_mode_3d == 1)
-    {
-        int data[4];
-        g_61C2C4(hwnd_04, data);
-        width_2c = data[2];
-        height_30 = data[3];
-    }
-    if (primary_area_10 != 0)
-        primary_area_10->SetSize_45FED0(width_2c, height_30, 0);
-    back_area_0c->SetSize_45FED0(width_2c, height_30, 0);
-}
-
-MATCH_FUNC(0x5ECE5C)
-void TDrawSystem::M_5ECE5C()
-{
-    g_pfn_61c014();
+    has_640x480x8_54 = 0;
+    has_800x600x8_58 = 0;
+    has_1024x768x8_5c = 0;
+    has_1280x1024x8_60 = 0;
+    has_1600x1200x8_64 = 0;
+    has_320x200x8_68 = 0;
+    has_320x240x8_6c = 0;
+    has_320x200x16_70 = 0;
+    has_320x240x16_74 = 0;
+    has_640x480x16_78 = 0;
+    has_800x600x16_7c = 0;
+    has_1024x768x16_80 = 0;
+    field_84 = 0;
+    has_320x200x24_88 = 0;
+    has_320x240x24_8c = 0;
+    has_640x480x24_90 = 0;
+    has_800x600x24_94 = 0;
+    has_1024x768x24_98 = 0;
+    field_9c = 0;
+    has_320x200x32_a0 = 0;
+    has_320x240x32_a4 = 0;
+    has_640x480x32_a8 = 0;
+    has_800x600x32_ac = 0;
+    has_1024x768x32_b0 = 0;
+    field_b4 = 0;
+    error_38 = 0;
+    field_50 = 0;
+    sub_619780(0xFF00FF, 0, 0xFF00FF00, 0);
+    return this;
 }
 
 // 0x45DE90 — shut down: clear a windowed (mode 2) primary to black, release
@@ -118,66 +144,6 @@ void TDrawSystem::EnumModes_45DF20(int a1)
         ddraw_18->lpVtbl->Release(ddraw_18);
         ddraw_18 = 0;
     }
-}
-
-// 0x45DDB0 — initialize the draw object: zero every scalar field in the
-// binary's store order (the +0x3C/+0x3D mode bytes as bytes), set +0x34 to 8,
-// then publish the default colors through sub_619780(0xFF00FF, 0,
-// 0xFF00FF00, 0). Returns this.
-void __cdecl sub_619780(int a1, int a2, int a3, int a4);
-
-MATCH_FUNC(0x45DDB0)
-TDrawSystem* TDrawSystem::Init_45DDB0()
-{
-    hinst_00 = 0;
-    hwnd_04 = 0;
-    gdi_pal_08 = 0;
-    back_area_0c = 0;
-    primary_area_10 = 0;
-    ddraw_18 = 0;
-    primary_1c = 0;
-    clipper_20 = 0;
-    palette_24 = 0;
-    mode_set_40 = 0;
-    draw_type_3c = 0;
-    screen_mode_3d = 0;
-    width_2c = 0;
-    height_30 = 0;
-    bpp_34 = 8;
-    sysmem_28 = 0;
-    field_44 = 0;
-    field_48 = 0;
-    areas_14 = 0;
-    field_4c = 0;
-    has_640x480x8_54 = 0;
-    has_800x600x8_58 = 0;
-    has_1024x768x8_5c = 0;
-    has_1280x1024x8_60 = 0;
-    has_1600x1200x8_64 = 0;
-    has_320x200x8_68 = 0;
-    has_320x240x8_6c = 0;
-    has_320x200x16_70 = 0;
-    has_320x240x16_74 = 0;
-    has_640x480x16_78 = 0;
-    has_800x600x16_7c = 0;
-    has_1024x768x16_80 = 0;
-    field_84 = 0;
-    has_320x200x24_88 = 0;
-    has_320x240x24_8c = 0;
-    has_640x480x24_90 = 0;
-    has_800x600x24_94 = 0;
-    has_1024x768x24_98 = 0;
-    field_9c = 0;
-    has_320x200x32_a0 = 0;
-    has_320x240x32_a4 = 0;
-    has_640x480x32_a8 = 0;
-    has_800x600x32_ac = 0;
-    has_1024x768x32_b0 = 0;
-    field_b4 = 0;
-    error_38 = 0;
-    field_50 = 0;
-    sub_619780(0xFF00FF, 0, 0xFF00FF00, 0);
-    return this;
 }
 
 // 0x45DFE0 — EnumDisplayModes callback (stdcall, ctx = the draw system): for
@@ -310,7 +276,6 @@ int TDrawSystem::HasMode_45E2C0(int w, int h, int bpp)
     return 0;
 }
 
-
 // 0x45E4C0 — open the DirectDraw device: store the arguments, refuse
 // fullscreen==1, create IDirectDraw (+0x18) through the 0x5ECE5C thunk, enumerate
 // modes (EnumModes_45DF20(1)), set the cooperative level (windowed: NORMAL and require
@@ -437,7 +402,6 @@ int TDrawSystem::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen,
     return 1;
 }
 
-
 // 0x45E7E0 — fullscreen mode 2 only: clear the primary, switch the display
 // mode to w x h x bpp (restoring +0x2C/+0x30 on failure), drop the primary
 // surface, rebuild the surfaces (0x45EAE0), resize the primary draw area and
@@ -543,6 +507,17 @@ char TDrawSystem::Restore_45E930()
     return r;
 }
 
+MATCH_FUNC(0x45EA60)
+void TDrawSystem::Clear_45EA60()
+{
+    T45DFNode* n = areas_14;
+    field_4c = 0;
+    while (n != 0) {
+        n->area->Restored_F4 = 0;
+        n = n->next;
+    }
+}
+
 // 0x45EA80 — delete the primary draw area (+0x0C); with a primary surface
 // also delete the secondary draw area (+0x10) and Release the surface.
 MATCH_FUNC(0x45EA80)
@@ -630,6 +605,22 @@ int TDrawSystem::CreateSurfaces_45EAE0()
     return 1;
 }
 
+MATCH_FUNC(0x45EDE0)
+void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
+{
+    if (back_area_0c == 0)
+        return;
+    if (draw_type_3c == 1 || screen_mode_3d == 1)
+    {
+        int data[4];
+        g_61C2C4(hwnd_04, data);
+        width_2c = data[2];
+        height_30 = data[3];
+    }
+    if (primary_area_10 != 0)
+        primary_area_10->SetSize_45FED0(width_2c, height_30, 0);
+    back_area_0c->SetSize_45FED0(width_2c, height_30, 0);
+}
 
 // 0x45EE50 — WM_PALETTECHANGED: realize unless the change came from our window.
 MATCH_FUNC(0x45EE50)
@@ -841,4 +832,10 @@ void TDrawSystem::SetPaletteEntries_45F8A0()
 {
     if (draw_type_3c == 2 && screen_mode_3d == 2 && primary_1c != 0 && palette_24 != 0)
         palette_24->lpVtbl->SetEntries(palette_24, 0, 0, 0x100, pal_entries_b8);
+}
+
+MATCH_FUNC(0x5ECE5C)
+void TDrawSystem::M_5ECE5C()
+{
+    g_pfn_61c014();
 }

@@ -1,10 +1,41 @@
 #include "C_cluster_43EB70.hpp"
 #include "crt/crt_callees.hpp"
 
+int __cdecl sub_43EB40();   // defined below
 // 0x43EB30..0x43EB60 — static construction of the 0x665660 instance: 0x43EB30
 // runs the ctor (0x43EB40 -> 0x43EB70) and registers the atexit thunk 0x43EB60.
 int __cdecl sub_43EB40();
+void __cdecl sub_43EB50();   // defined below
 void __cdecl sub_43EB50();
+
+// 0x43EB40 — forward through the global object at 0x665660.
+extern char g_665660;
+
+void sub_43EB60();   // defined below
+// 0x43EB50 — register the thunk at 0x43EB60 with the CRT callback helper.
+extern void sub_43EB60();
+
+// 0x43ECC0 — build the unit groups of an order: drop dead ids, take whole
+// formations (group +0xF4 == 1) or the members a group knows, add special
+// classes and units in range of the target/point singly, then repeatedly take
+// the unit with the most close neighbours (same height when the player's
+// +0x3C flag is set) together with those neighbours.
+#include "sim/C_vt62C1E0.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_vt622368.hpp"
+#include "gfx/C_vt620A64.hpp"
+extern float g_651144;
+static inline RGE_Game_World* W43ECC0() { return g_game_6645c4->world_41C; }
+
+// 0x43F460 — group a growable id list by proximity: drop dead ids (and, with
+// `usable` == 1, ids the AI's 0x5812A0 rejects), then repeatedly take the unit
+// with the most neighbours within `radius` on its own map zone together with
+// the neighbours sharing that zone, until no more than count - `keep` remain.
+#include "sim/C_vt629C5C.hpp"
+#include "gfx/S440A20.hpp"
+static inline float Z43F460(const Vector3& v) { return v.z; }
+
 
 // 0x43EB30 — call 0x43EB40 and tail-jump to 0x43EB50.
 MATCH_FUNC(0x43EB30)
@@ -14,20 +45,22 @@ void __cdecl sub_43EB30()
     sub_43EB50();
 }
 
-// 0x43EB40 — forward through the global object at 0x665660.
-extern char g_665660;
 MATCH_FUNC(0x43EB40)
 int __cdecl sub_43EB40()
 {
     return ((T43EB70*)&g_665660)->Other_43EB70();
 }
 
-// 0x43EB50 — register the thunk at 0x43EB60 with the CRT callback helper.
-extern void sub_43EB60();
 MATCH_FUNC(0x43EB50)
 void __cdecl sub_43EB50()
 {
     atexit_5FD62D((void*)&sub_43EB60);
+}
+
+MATCH_FUNC(0x43EB60)
+void sub_43EB60()
+{
+    ((T43EB70*)0x665660)->Other_43EB80();
 }
 
 // 0x43EB70 — clear the object through its init helper and return itself.
@@ -51,12 +84,6 @@ void T43EB70::Other_43EB90()
     unitCount_04 = 0;
     groupCount_A8 = 0;
     field_1A4C = 0;
-}
-
-MATCH_FUNC(0x43EB60)
-void sub_43EB60()
-{
-    ((T43EB70*)0x665660)->Other_43EB80();
 }
 
 // 0x43EBB0 — unit i of the list, -1 outside 0..count.
@@ -114,18 +141,6 @@ int T43EB70::AddGroup_43EC50(int* ids, int n)
     return 1;
 }
 
-// 0x43ECC0 — build the unit groups of an order: drop dead ids, take whole
-// formations (group +0xF4 == 1) or the members a group knows, add special
-// classes and units in range of the target/point singly, then repeatedly take
-// the unit with the most close neighbours (same height when the player's
-// +0x3C flag is set) together with those neighbours.
-#include "sim/C_vt62C1E0.hpp"
-#include "app/C_vt61CE24.hpp"
-#include "engine-late/C_vt62D238.hpp"
-#include "ui/C_vt622368.hpp"
-#include "gfx/C_vt620A64.hpp"
-extern float g_651144;
-static inline RGE_Game_World* W43ECC0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x43ECC0)
 void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6)
 {
@@ -316,13 +331,6 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
     }
 }
 
-// 0x43F460 — group a growable id list by proximity: drop dead ids (and, with
-// `usable` == 1, ids the AI's 0x5812A0 rejects), then repeatedly take the unit
-// with the most neighbours within `radius` on its own map zone together with
-// the neighbours sharing that zone, until no more than count - `keep` remain.
-#include "sim/C_vt629C5C.hpp"
-#include "gfx/S440A20.hpp"
-static inline float Z43F460(const Vector3& v) { return v.z; }
 MATCH_FUNC(0x43F460)
 void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, TribeTacticalAIModule* ai)
 {

@@ -68,7 +68,6 @@ void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 void __cdecl sub_619860(int a1);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
-
 class C_pnl_btn_5A5C50base {
 public:
     int field_00;                  // +0x00 vtable
@@ -117,6 +116,31 @@ public:
     C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 };
 
+#endif // !MATCHED_NATIVE
+
+#include "sim/S5AGetBulk.hpp"
+
+// 0x5A6830 — state setter on the object with a vtable at +0: update the two
+// +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
+
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5C50 — tpnl_btn constructor: pnl_btn base ctor 0x4AF0E0, zero the
 // tpnl fields, a7 -> background shape +0x2E8, vtable 0x62B970, then the
 // 0x4AF2E0 init (failure sets +0xDC) and the 0x4AF7D0 triple a4..a6. The
@@ -157,7 +181,25 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int
     }
     SetFont_4AF7D0(a4, a5, a6);
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5D90 — set the button text from a string-table id: null or -1 uses the
 // 0x662BE0 global, otherwise the +0x2F97C-style lookup 0x4A2180(id).
 MATCH_FUNC(0x5A5D90)
@@ -168,7 +210,25 @@ void TRIBE_Panel_Button::SetTextId_5A5D90(int id)
     else
         SetText_5A5DD0((char*)0x662be0);
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5DD0 — set the +0x2F4 text buffer: null clears its first byte; else
 // copy 0x100 bytes through strncpy and force the last byte (+0x3F3) to zero.
 MATCH_FUNC(0x5A5DD0)
@@ -182,7 +242,25 @@ void TRIBE_Panel_Button::SetText_5A5DD0(char* text)
     strncpy_5FCB40(text_2f4, text, 0x100);
     text_2f4[0xff] = 0;
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5E10 — set the +0x3FC name buffer: null clears its first byte; else
 // copy 0x200 bytes through strncpy and force the last byte (+0x5FB) to zero.
 MATCH_FUNC(0x5A5E10)
@@ -196,7 +274,25 @@ void TRIBE_Panel_Button::SetName_5A5E10(char* name)
     strncpy_5FCB40(name_3fc, name, 0x200);
     zero_5fb = 0;
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5E50 — mouse-down hit test. Mode 100 defers to pnl_btn 0x4B0BA0; else
 // the +0xCC test, then (unless +0x19C) the background-shape pixel test, which
 // arms the +0x5FE animation on a hit.
@@ -216,7 +312,25 @@ int TRIBE_Panel_Button::MouseHit_5A5E50(int x, int y)
     }
     return 1;
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A5EF0 — hover test: on a hit (rect and background-shape pixel) step the
 // frame to base+1 (unless the +0x1068 sub-panel of the parent claims it);
 // otherwise restore the base frame.
@@ -250,7 +364,25 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
     }
     return 0;
 }
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+#if (!defined(MATCHED_NATIVE))
 // 0x5A6030 — slot 12 (tpnl_btn::draw). Mode 100 defers to pnl_btn::draw.
 // Otherwise (surface/+0x70/+0x6C gates) draw the background shape +0x2E8
 // (with a drop-shadow pass when this is the focus panel), the state picture
@@ -382,82 +514,24 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     slot_011();
 }
-#endif // !MATCHED_NATIVE
+#endif
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
-// 0x5A6700 — set the count mode; redraw (slot +0x20) on a change.
-MATCH_FUNC(0x5A6700)
-void TRIBE_Panel_Button::SetCountMode_5A6700(int v)
-{
-    if (count_mode_2d8 != v) {
-        count_mode_2d8 = v;
-        SetRedraw_20(1);
-    }
-}
-
-// 0x5A6720 — set the shown count / total; redraw when the count changes in a
-// counting mode, or the total in mode 3.
-MATCH_FUNC(0x5A6720)
-void TRIBE_Panel_Button::SetCount_5A6720(int count, int total)
-{
-    if (count_2dc != count) {
-        count_2dc = count;
-        if (count_mode_2d8)
-            SetRedraw_20(1);
-    }
-    if (total_2e0 != total) {
-        total_2e0 = total;
-        if (count_mode_2d8 == 3)
-            SetRedraw_20(1);
-    }
-}
-
-#include "sim/S5AGetBulk.hpp"
-
-
-MATCH_FUNC(0x5A6780)
-void TRIBE_Panel_Button::Set_5A6780()
-{
-    field_2d4 = 0x0;
-}
-
-MATCH_FUNC(0x5A6790)
-void TRIBE_Panel_Button::Set_5A6790()
-{
-    field_2d4 = 0x1;
-}
-
-MATCH_FUNC(0x5A67A0)
-void TRIBE_Panel_Button::M_5A67A0()
-{
-    field_61c = 0x1;
-}
-
-
-MATCH_FUNC(0x5A67B0)
-void TRIBE_Panel_Button::M_5A67B0(int v)
-{
-    if (v < 0)
-        v = base_frame_600;
-    field_620 = v;
-}
-
-// 0x5A67D0 — switch the background frame between the +0x600 base and the
-// +0x620 dragged frame, tracking the choice in +0x618.
-MATCH_FUNC(0x5A67D0)
-void TRIBE_Panel_Button::SetDragFrame_5A67D0(int a1)
-{
-    if (a1)
-    {
-        field_618 = 1;
-        running_total_2f0 = field_620;
-    }
-    else
-    {
-        field_618 = 0;
-        running_total_2f0 = base_frame_600;
-    }
-}
-
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
 // 0x5A6680 — periodic button update: bail unless both +0x5FC and +0x5FE are
 // set, compare the elapsed timestamp against +0x60C, roll the +0x608 counter
 // into +0x2F0 (resetting everything once it reaches 20), notify the button
@@ -484,7 +558,205 @@ int TRIBE_Panel_Button::Tick_5A6680()
     last_time_610 = now();
     return 0;
 }
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+// 0x5A6700 — set the count mode; redraw (slot +0x20) on a change.
+MATCH_FUNC(0x5A6700)
+void TRIBE_Panel_Button::SetCountMode_5A6700(int v)
+{
+    if (count_mode_2d8 != v) {
+        count_mode_2d8 = v;
+        SetRedraw_20(1);
+    }
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+// 0x5A6720 — set the shown count / total; redraw when the count changes in a
+// counting mode, or the total in mode 3.
+MATCH_FUNC(0x5A6720)
+void TRIBE_Panel_Button::SetCount_5A6720(int count, int total)
+{
+    if (count_2dc != count) {
+        count_2dc = count;
+        if (count_mode_2d8)
+            SetRedraw_20(1);
+    }
+    if (total_2e0 != total) {
+        total_2e0 = total;
+        if (count_mode_2d8 == 3)
+            SetRedraw_20(1);
+    }
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+MATCH_FUNC(0x5A6780)
+void TRIBE_Panel_Button::Set_5A6780()
+{
+    field_2d4 = 0x0;
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+MATCH_FUNC(0x5A6790)
+void TRIBE_Panel_Button::Set_5A6790()
+{
+    field_2d4 = 0x1;
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+MATCH_FUNC(0x5A67A0)
+void TRIBE_Panel_Button::M_5A67A0()
+{
+    field_61c = 0x1;
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+MATCH_FUNC(0x5A67B0)
+void TRIBE_Panel_Button::M_5A67B0(int v)
+{
+    if (v < 0)
+        v = base_frame_600;
+    field_620 = v;
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
+// 0x5A67D0 — switch the background frame between the +0x600 base and the
+// +0x620 dragged frame, tracking the choice in +0x618.
+MATCH_FUNC(0x5A67D0)
+void TRIBE_Panel_Button::SetDragFrame_5A67D0(int a1)
+{
+    if (a1)
+    {
+        field_618 = 1;
+        running_total_2f0 = field_620;
+    }
+    else
+    {
+        field_618 = 0;
+        running_total_2f0 = base_frame_600;
+    }
+}
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
+
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
 // 0x5A6810 — toggle focus (4A1E20 stores +0x78 and notifies +0x3C), then
 // re-frame from the stored +0x78 value.
 MATCH_FUNC(0x5A6810)
@@ -495,10 +767,23 @@ void TRIBE_Panel_Button::ToggleFocus_5A6810(int a1)
     SetDragFrame_5A67D0(have_focus_78);
 #endif
 }
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
-// 0x5A6830 — state setter on the object with a vtable at +0: update the two
-// +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
-
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
 MATCH_FUNC(0x5A6830)
 void TRIBE_Panel_Button::M_5A6830(int a1)
 {
@@ -510,7 +795,23 @@ void TRIBE_Panel_Button::M_5A6830(int a1)
         this->SetRedraw_20(1);
     }
 }
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C
 
+#if (!defined(MATCHED_NATIVE))
+#define SelectObject_61C06C SelectObject
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetBkMode_61C074 SetBkMode
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define TextOutA_61C078 TextOutA
+#endif
+#if (!defined(MATCHED_NATIVE))
+#define SetTextColor_61C07C SetTextColor
+#endif
 // 0x5A6870 — set the background frame +0x2F0; on change clear +0x38 and
 // redraw through slot +0x20.
 MATCH_FUNC(0x5A6870)
@@ -523,3 +824,7 @@ void TRIBE_Panel_Button::SetFrame_5A6870(int frame)
         SetRedraw_20(1);
     }
 }
+#undef SelectObject_61C06C
+#undef SetBkMode_61C074
+#undef TextOutA_61C078
+#undef SetTextColor_61C07C

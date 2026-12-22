@@ -15,6 +15,66 @@ struct TDrsHeader4BE0F0 {
     int first_3c;                 // +0x3C end of the table area
 };
 
+extern int __cdecl sub_5ED915();
+extern int __cdecl sub_5ED91B(int src, int srcoff, int* srclen, int dst, int dstoff,
+                              int* dstlen, int work, int flag);
+extern int g_6539ac;
+extern int g_6539b0;
+extern int g_73fe18;
+extern int g_73fe1c;
+extern int g_73fe20;
+extern int g_73fe24;
+extern int g_73fe28;
+extern int g_73fe2c;
+extern unsigned char g_73fe30;
+extern int g_73fe34;
+extern int g_73fe38;
+extern int g_73fe3c;
+extern int g_73fe40;
+
+int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6);   // defined below
+// 0x4BE490 — locate a resource through the matched 0x4BE3B0 lookup, which
+// fills (fd, pos, inline, size) into the dead parameter slots. Inline hit:
+// *a3 = 0, return pos + inline. Otherwise *a3 = 1, allocate size bytes
+// (0x5F8F80), _lseek(fd, pos, 0) and _read(fd, p, size); return p only when
+// the read returned size. *a4 receives size on both hit paths.
+extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
+                              int* a6);
+
+// 0x4BE650 — load one animation resource: locate the record through
+// 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
+// id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),
+// then fclose. tag == 1 frees the record; returns whether the file opened.
+
+// 0x4BE6D0 — guarded indirect call through the global 0x61C11C function pointer.
+extern int (__stdcall* g_61C11C)(int a1, int a2, int a3);
+
+// 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
+// bytes, install the two 0x10000-byte blocks, zero the counters and return the
+// allocation size (also on failure).
+extern int __cdecl sub_5FDCD4(int a1, int a2);
+
+// 0x4BE7E0 — 0x4BE760 with the three-argument _open (path, flags, mode).
+extern int __cdecl sub_5FDCD4(int a1, int a2, int a3);
+
+// 0x4BE860 — close/clean the 0x73FE18 file cache: when the ready byte is 1 and
+// the +0x24 handle is live, run the 0x440F90(handle,0,0,1) probe (a result of 2
+// marks +0x40), release through 0x4437F0, set +0x1C to -1 and free the three
+// +0x24/+0x34/+0x38 blocks, then hand `a1` to 0x5FDA2B and return its result.
+extern int __cdecl sub_440F90(int a1, int a2, int a3, int a4);
+extern void __cdecl sub_4437F0(int a1);
+
+// 0x4BEBD0 — write n bytes to the cached file fd. Uncompressed mode: plain
+// _write (nonpositive result sets the 0x73FE40 error flag). Compressed mode:
+// on first use (0x73FE30 != 1) allocate the deflate state and open the stream
+// (0x443810, output through 0x4BEBA0 in 64 KiB blocks), then deflate buf
+// (0x440F90); result 2 sets the error flag.
+extern int __cdecl sub_443960();
+extern void __cdecl sub_443810(int state, int level, int a3, int a4, int out, int outlen,
+                               int (__cdecl* flush)(void*, int));
+extern int __cdecl sub_440F90(int state, void* buf, int n, int flush);
+
+
 // 0x4BE0F0 — register a DRS archive: path = dir + name. use_file == 0 maps
 // the whole file (CreateFile/CreateFileMapping/MapViewOfFile) and the node's
 // inline base and record both point at the view (fd -1). Otherwise _open it
@@ -86,7 +146,6 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
         strncmp_5FF7F0(node->header_8->version_28, "1.00", 4);
 }
 
-
 // 0x4BE300 — unregister the DRS archive `name`: unlink its node from the
 // 0x73FACC list, free a loaded (non-mapped) record, close the file handle,
 // unmap a mapped view and free the node.
@@ -153,31 +212,6 @@ int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
     return 0;
 }
 
-extern int __cdecl sub_5ED915();
-extern int __cdecl sub_5ED91B(int src, int srcoff, int* srclen, int dst, int dstoff,
-                              int* dstlen, int work, int flag);
-extern int g_6539ac;
-extern int g_6539b0;
-extern int g_73fe18;
-extern int g_73fe1c;
-extern int g_73fe20;
-extern int g_73fe24;
-extern int g_73fe28;
-extern int g_73fe2c;
-extern unsigned char g_73fe30;
-extern int g_73fe34;
-extern int g_73fe38;
-extern int g_73fe3c;
-extern int g_73fe40;
-
-// 0x4BE490 — locate a resource through the matched 0x4BE3B0 lookup, which
-// fills (fd, pos, inline, size) into the dead parameter slots. Inline hit:
-// *a3 = 0, return pos + inline. Otherwise *a3 = 1, allocate size bytes
-// (0x5F8F80), _lseek(fd, pos, 0) and _read(fd, p, size); return p only when
-// the read returned size. *a4 receives size on both hit paths.
-extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
-                              int* a6);
-
 MATCH_FUNC(0x4BE490)
 int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4)
 {
@@ -237,11 +271,6 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
     return *out != 0;
 }
 
-// 0x4BE650 — load one animation resource: locate the record through
-// 0x4BE490(tag,id,&tag,&id); if found, fopen the name (0x5FCE01), and when
-// id > 0 read id bytes into the record (0x5FFC19) and rewind (0x5FFB8D),
-// then fclose. tag == 1 frees the record; returns whether the file opened.
-
 MATCH_FUNC(0x4BE650)
 int __cdecl sub_4BE650(int tag, int id, char* name)
 {
@@ -264,8 +293,6 @@ release:
     return f != 0;
 }
 
-// 0x4BE6D0 — guarded indirect call through the global 0x61C11C function pointer.
-extern int (__stdcall* g_61C11C)(int a1, int a2, int a3);
 MATCH_FUNC(0x4BE6D0)
 int __cdecl sub_4BE6D0(int a1, int a2)
 {
@@ -274,16 +301,6 @@ int __cdecl sub_4BE6D0(int a1, int a2)
     return 0;
 }
 
-// 0x4BE700 — attach an already-open handle (fd, size) to the 0x73FE18 read
-// cache: mode 2, a fresh 0x10000-byte buffer, zeroed counters. Returns fd.
-extern unsigned char g_73fe30;
-extern int g_73fe28;
-extern int g_73fe34;
-extern int g_73fe2c;
-extern int g_73fe38;
-extern int g_73fe24;
-extern int g_73fe1c;
-extern int g_73fe3c;
 MATCH_FUNC(0x4BE700)
 int __cdecl sub_4BE700(int fd, int size)
 {
@@ -300,20 +317,6 @@ int __cdecl sub_4BE700(int fd, int size)
     g_73fe3c = size;
     return fd;
 }
-
-// 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
-// bytes, install the two 0x10000-byte blocks, zero the counters and return the
-// allocation size (also on failure).
-extern int __cdecl sub_5FDCD4(int a1, int a2);
-extern unsigned char g_73fe30;
-extern int g_73fe28;
-extern int g_73fe34;
-extern int g_73fe2c;
-extern int g_73fe38;
-extern int g_73fe24;
-extern int g_73fe1c;
-extern int g_73fe3c;
-extern int g_73fe18;
 
 MATCH_FUNC(0x4BE760)
 int __cdecl sub_4BE760(int a1, int a2)
@@ -337,8 +340,6 @@ int __cdecl sub_4BE760(int a1, int a2)
     return r;
 }
 
-// 0x4BE7E0 — 0x4BE760 with the three-argument _open (path, flags, mode).
-extern int __cdecl sub_5FDCD4(int a1, int a2, int a3);
 MATCH_FUNC(0x4BE7E0)
 int __cdecl sub_4BE7E0(int a1, int a2, int a3)
 {
@@ -360,13 +361,6 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
     lseek_5FDFB5(r, 0, 0);
     return r;
 }
-
-// 0x4BE860 — close/clean the 0x73FE18 file cache: when the ready byte is 1 and
-// the +0x24 handle is live, run the 0x440F90(handle,0,0,1) probe (a result of 2
-// marks +0x40), release through 0x4437F0, set +0x1C to -1 and free the three
-// +0x24/+0x34/+0x38 blocks, then hand `a1` to 0x5FDA2B and return its result.
-extern int __cdecl sub_440F90(int a1, int a2, int a3, int a4);
-extern void __cdecl sub_4437F0(int a1);
 
 MATCH_FUNC(0x4BE860)
 int __cdecl sub_4BE860(int a1)
@@ -426,16 +420,6 @@ void __cdecl sub_4BE950(int fd, void* buf, int n)
         return;
     if (write_5FE04F(fd, buf, n) <= 0)
         g_73fe40 = 1;
-}
-
-// 0x4BEBA0 — _write on the cached file 0x73FE1C and the same error flag;
-// returns 0.
-MATCH_FUNC(0x4BEBA0)
-int __cdecl sub_4BEBA0(void* buf, int n)
-{
-    if (write_5FE04F(g_73fe1c, buf, n) <= 0)
-        g_73fe40 = 1;
-    return 0;
 }
 
 // 0x4BE980 — read n bytes from the cached file fd into buf. Uncompressed
@@ -504,15 +488,16 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
     }
 }
 
-// 0x4BEBD0 — write n bytes to the cached file fd. Uncompressed mode: plain
-// _write (nonpositive result sets the 0x73FE40 error flag). Compressed mode:
-// on first use (0x73FE30 != 1) allocate the deflate state and open the stream
-// (0x443810, output through 0x4BEBA0 in 64 KiB blocks), then deflate buf
-// (0x440F90); result 2 sets the error flag.
-extern int __cdecl sub_443960();
-extern void __cdecl sub_443810(int state, int level, int a3, int a4, int out, int outlen,
-                               int (__cdecl* flush)(void*, int));
-extern int __cdecl sub_440F90(int state, void* buf, int n, int flush);
+// 0x4BEBA0 — _write on the cached file 0x73FE1C and the same error flag;
+// returns 0.
+MATCH_FUNC(0x4BEBA0)
+int __cdecl sub_4BEBA0(void* buf, int n)
+{
+    if (write_5FE04F(g_73fe1c, buf, n) <= 0)
+        g_73fe40 = 1;
+    return 0;
+}
+
 MATCH_FUNC(0x4BEBD0)
 void __cdecl sub_4BEBD0(int fd, void* buf, int n)
 {

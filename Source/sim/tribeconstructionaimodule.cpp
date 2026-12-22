@@ -1,7 +1,6 @@
 #include "C_vt6296A0.hpp"
 #include "crt/crt_callees.hpp"
 
-
 // 0x550900 — constructor: base 0x40B6B0(a1, a2) (T_40B6B0,
 // app/C_vt61D384.hpp), clear +0x314, vtable (stored explicitly: the base is
 // not polymorphic).
@@ -12,13 +11,6 @@ public:
     int f314;                     // +0x314
     C_vt6296A0_550900(int a1, int a2);
 };
-MATCH_FUNC(0x550900)
-C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
-    : T_40B6B0(a1, a2)
-{
-    f314 = 0;
-    vtbl_00 = (void*)0x6296a0;
-}
 #endif
 
 // Scalar deleting destructor wrappers.
@@ -32,30 +24,7 @@ public:
     int f314;                     // +0x314
     C_vt6296A0_550950(int a1, int fd);
 };
-MATCH_FUNC(0x550950)
-C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
-    : T_40B7D0(a1, fd)
-{
-    f314 = 0;
-    vtbl_00 = (void*)0x6296a0;
-}
 #endif
-
-MATCH_FUNC(0x550930)
-TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
-{
-    Init_550980();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
-
-MATCH_FUNC(0x550980)
-void TribeConstructionAIModule::Init_550980()
-{
-    *(int*)((char*)this) = 0x6296a0;
-    ((T40BCE0*)this)->Init_40BCE0();
-}
 
 #include "sim/C_cluster_5502B0.hpp"
 
@@ -75,38 +44,6 @@ public:
 };
 #endif
 #include "sim/S55SetBulk.hpp"
-MATCH_FUNC(0x550990)
-void S55SetBulk::SetInt_550990(int v)
-{
-    *(int*)((char*)this + 0x314) = v;
-}
-
-MATCH_FUNC(0x5509A0)
-int T6296A0List::M_5509A0(T5502B0Node* u)
-{
-#ifndef MATCHED_NATIVE
-    if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
-        if (u->Type_48F970() == 0x2d)
-            return 1;
-        if (g_664558 == 1)
-            return 1;
-        if (!f_f0)
-            return 1;
-        T5509A0Tmp tmp;
-        tmp.next_6c = &tmp;
-        tmp.prev_70 = &tmp;
-        for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4 && n; n = n->next_6c) {
-            if (n->Type_48F970() == u->Type_48F970()
-                || (n->X_40A110() == u->X_40A110() && n->Y_40A120() == u->Y_40A120() && n->Type_48F970() == -1)) {
-                if (!n->M_40B630() && !n->M_40A310())
-                    return 1;
-            }
-        }
-        return 0;
-    }
-#endif
-    return 1;
-}
 
 // 0x550B60 — walk the tiles from (x0, y0) to (x1, y1) one step per axis and
 // count the object's slot +0x24 path results: out[0] = 5s, out[1] = 0s.
@@ -119,38 +56,6 @@ public:
     char pad_04[0x6c - 4];
     char f6c;                     // +0x6C
 };
-MATCH_FUNC(0x550B60)
-void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int* out)
-{
-#ifndef MATCHED_NATIVE
-    int dx, dy;
-    if (x0 == x1)
-        dx = 0;
-    else
-        dx = (x1 > x0) ? 1 : -1;
-    if (y0 == y1)
-        dy = 0;
-    else
-        dy = (y1 > y0) ? 1 : -1;
-    int x = x0;
-    int y = y0;
-    out[0] = 0;
-    out[1] = 0;
-    for (;;) {
-        float fy = (float)y + 0.5f;
-        float fx = (float)x + 0.5f;
-        int r = o->Path_24(ai_314->diplo_f0, fx, fy, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0);
-        if (r == 5)
-            out[0]++;
-        else if (r == 0)
-            out[1]++;
-        if (x == x1 && y == y1)
-            break;
-        x += dx;
-        y += dy;
-    }
-#endif
-}
 
 // 0x550C70 — pick a build spot for node `u`: walls (0x2D) go straight to the
 // +0x178 list; the listed types and the no-plan case ask the AI info
@@ -203,6 +108,114 @@ public:
 };
 #endif
 static inline int W_550C70(T6296A0List* p) { return p->f308; }
+
+#undef V550C70
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x550900)
+C_vt6296A0_550900::C_vt6296A0_550900(int a1, int a2)
+    : T_40B6B0(a1, a2)
+{
+    f314 = 0;
+    vtbl_00 = (void*)0x6296a0;
+}
+#endif
+
+MATCH_FUNC(0x550930)
+TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
+{
+    Init_550980();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x550950)
+C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
+    : T_40B7D0(a1, fd)
+{
+    f314 = 0;
+    vtbl_00 = (void*)0x6296a0;
+}
+#endif
+
+MATCH_FUNC(0x550980)
+void TribeConstructionAIModule::Init_550980()
+{
+    *(int*)((char*)this) = 0x6296a0;
+    ((T40BCE0*)this)->Init_40BCE0();
+}
+
+MATCH_FUNC(0x550990)
+void S55SetBulk::SetInt_550990(int v)
+{
+    *(int*)((char*)this + 0x314) = v;
+}
+
+MATCH_FUNC(0x5509A0)
+int T6296A0List::M_5509A0(T5502B0Node* u)
+{
+#ifndef MATCHED_NATIVE
+    if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {
+        if (u->Type_48F970() == 0x2d)
+            return 1;
+        if (g_664558 == 1)
+            return 1;
+        if (!f_f0)
+            return 1;
+        T5509A0Tmp tmp;
+        tmp.next_6c = &tmp;
+        tmp.prev_70 = &tmp;
+        for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4 && n; n = n->next_6c) {
+            if (n->Type_48F970() == u->Type_48F970()
+                || (n->X_40A110() == u->X_40A110() && n->Y_40A120() == u->Y_40A120() && n->Type_48F970() == -1)) {
+                if (!n->M_40B630() && !n->M_40A310())
+                    return 1;
+            }
+        }
+        return 0;
+    }
+#endif
+    return 1;
+}
+
+MATCH_FUNC(0x550B60)
+void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int* out)
+{
+#ifndef MATCHED_NATIVE
+    int dx, dy;
+    if (x0 == x1)
+        dx = 0;
+    else
+        dx = (x1 > x0) ? 1 : -1;
+    if (y0 == y1)
+        dy = 0;
+    else
+        dy = (y1 > y0) ? 1 : -1;
+    int x = x0;
+    int y = y0;
+    out[0] = 0;
+    out[1] = 0;
+    for (;;) {
+        float fy = (float)y + 0.5f;
+        float fx = (float)x + 0.5f;
+        int r = o->Path_24(ai_314->diplo_f0, fx, fy, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0);
+        if (r == 5)
+            out[0]++;
+        else if (r == 0)
+            out[1]++;
+        if (x == x1 && y == y1)
+            break;
+        x += dx;
+        y += dy;
+    }
+#endif
+}
+
+#ifndef MATCHED_NATIVE
+#define V550C70(n) virtual void v550c70_##n();
+#endif
 // 2026-12-21 wave 6 (66 -> 4): the inner bounds test reads f308 through an inline accessor (B5's accx5
 // this-member mode, second of two sites; f30c too: 66). Left: two frame slots swapped ([esp+0x24]/[0x30]).
 WIP_FUNC(0x550C70)
@@ -311,7 +324,11 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
     return 0;
 #endif
 }
+#undef V550C70
 
+#ifndef MATCHED_NATIVE
+#define V550C70(n) virtual void v550c70_##n();
+#endif
 // 0x551330 — create a node for `a` over the area (+0x2FC, +0x300) and append
 // it to the +0x178 list; +0x310 = 5 when the info object refused.
 MATCH_FUNC(0x551330)
@@ -333,7 +350,11 @@ T551330Node* T6296A0List::AddNode_551330(int a)
 #endif
     return 0;
 }
+#undef V550C70
 
+#ifndef MATCHED_NATIVE
+#define V550C70(n) virtual void v550c70_##n();
+#endif
 // 0x5513B0 — a unit was placed: notify the first node of its type at its
 // tile (0x40B660) and record the placement in the AI info (0x565100).
 MATCH_FUNC(0x5513B0)
@@ -349,7 +370,11 @@ void T6296A0List::UnitPlaced_5513B0(T5502B0Unit* u, int a)
     ((T5502B0Info*)ai_314->info_1658)->M_565100(u->type_8->id_10, (int)u->x_38, (int)u->y_3c, 1);
 #endif
 }
+#undef V550C70
 
+#ifndef MATCHED_NATIVE
+#define V550C70(n) virtual void v550c70_##n();
+#endif
 // 0x551450 — the node with the lower 0x40B640 value (b on a tie).
 MATCH_FUNC(0x551450)
 T5502B0Node* T6296A0List::Lower_551450(T5502B0Node* a, T5502B0Node* b)
@@ -358,3 +383,4 @@ T5502B0Node* T6296A0List::Lower_551450(T5502B0Node* a, T5502B0Node* b)
         return b;
     return a;
 }
+#undef V550C70

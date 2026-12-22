@@ -2,7 +2,6 @@
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 
-
 // Scalar deleting destructor wrappers.
 
 class Td548720 {
@@ -88,60 +87,13 @@ class C_vt628F04_5485A0 : public T5485A0Action {
 public:
     C_vt628F04_5485A0(int file, int unit, int load);
 };
-MATCH_FUNC(0x5485A0)
-C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
-    : T5485A0Action(file, unit, 0)
-{
-    f44 = 0;
-    if (load)
-        ((TRIBE_Action_Repair*)this)->Load_548790(file, unit);
-    code_04 = 0x6a;
-}
 #endif
-MATCH_FUNC(0x548620)
-TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
-{
-    ((Td548720*)this)->Other_548720();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
 #ifndef MATCHED_NATIVE
 class C_vt628F04_548640 : public T5485A0Action {
 public:
     C_vt628F04_548640(int unit, int target, T5485A0Obj* obj);
 };
-MATCH_FUNC(0x548640)
-C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
-    : T5485A0Action(unit, 1)
-{
-    target_30 = target;
-    code_04 = 0x6a;
-    b40 = 0;
-    f44 = 0;
-    ((TRIBE_Action_Repair*)this)->SetTarget_549260((RGE_Action_Object*)obj);
-    if (obj) {
-        x_20 = obj->x_38;
-        y_24 = obj->y_3c;
-        z_28 = obj->z_40;
-        ((TRIBE_Action_Repair*)this)->Aim_5490C0();
-    }
-}
 #endif
-MATCH_FUNC(0x5486D0)
-TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
-{
-    Init_409600(a1, 1);
-    this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_628F04f;
-    this->actionType_04 = 0x6a;
-    this->targetX_20 = a3;
-    this->targetY_24 = a4;
-    this->f44 = 0;
-    this->b40 = 0;
-    this->targetZ_28 = a5;
-    return this;
-}
 // 0x548720 — dtor: release the resource claim at +0x44, then the base
 // action dtor 0x409630.
 #ifndef MATCHED_NATIVE
@@ -149,16 +101,6 @@ class C_vt628F04_548720 : public T5485A0Action {
 public:
     ~C_vt628F04_548720();
 };
-MATCH_FUNC(0x548720)
-C_vt628F04_548720::~C_vt628F04_548720()
-{
-    if (f44) {
-        T628F04Res* r = ((TRIBE_Action_Repair*)this)->Res_53E790();
-        if (r)
-            r->users_194--;
-        f44 = 0;
-    }
-}
 #endif
 // 0x548790 — load: base action load 0x409660, then the +0x40 flag (data
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
@@ -166,37 +108,7 @@ C_vt628F04_548720::~C_vt628F04_548720()
 extern float g_6611fc;                // data file version
 extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, int unit); };
-MATCH_FUNC(0x548790)
-int TRIBE_Action_Repair::Load_548790(int file, int unit)
-{
-    int r = ((T548790Base*)this)->Load_409660(file, unit);
-    if (g_6611fc >= 6.5f)
-        sub_4BE980(file, &b40, 1);
-    else
-        b40 = 0;
-    if (g_6611fc >= 10.47f)
-        sub_4BE980(file, &f44, 4);
-    else
-        f44 = 0;
-    return r;
-}
 #endif
-MATCH_FUNC(0x548810)
-void TRIBE_Action_Repair::Save_548810(int a1)
-{
-    Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 1);
-    sub_4BEBD0(a1, (char*)this + 0x44, 4);
-}
-
-MATCH_FUNC(0x548840)
-void TRIBE_Action_Repair::Activate_548840(unsigned char v)
-{
-    if (v != 0 && ((RGE_Action_Object*)target_10) != 0)
-        SetState_4015F0(4);
-    else
-        SetState_4015F0(3);
-}
 
 // 0x548870 — vtable +0x5C: release the resource claim (+0x44), store the
 // state; 3 / 1 play the work sound (0x202 / 0x1FA unless +0x3C) and, like 2,
@@ -252,6 +164,197 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
+
+// 0x548BC0 — vtable +0x28 update (twin of 0x542E00): drop a vanished, dead,
+// below-half or hostile (non-gaia) target (state 1); 11 / 4 follow the move,
+// 4 then compares the target distance - 2 (kept in 0x7409D8) with 0.1 (6 at
+// the target, else 10); 6 waits for reach (7); 7 works the target by world
+// dt * master rate * type rate, shared by the +0x194 users (kind 0x46 / 0x50
+// via slot +0x370, else +0x94), full -> report 0x6B, state 2; 10 waits 1 s
+// then re-checks the distance. 13 plays 0x1F9, state 2, ret 3.
+// `<=` puts SetState(6) on the fall-through in cases 4 and 10; case 10's copy
+// ends in `return 0` (not break), which keeps SP5 from cross-jumping the two
+// SetState(6) tails. Matches the 0x46/0x50 arms only after 0x548870 in this
+// TU (the FPO/SIB size estimate).
+#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+extern float g_7409d8;
+class RGE_Action_Object;
+#include "engine-late/C_vt62D238.hpp"   // folded: T548BC0World
+class T548BC0Player {
+public:
+    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c();
+    virtual void p010(); virtual void p014(); virtual void p018();
+    virtual int Ally_1C(int player);                          // +0x1C
+    char pad_04[0x8c - 0x04];
+    RGE_Game_World* world_8c;       // +0x8C
+    char pad_90[0x9c - 0x90];
+    int id_9c;                    // +0x9C
+};
+#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
+class T548BC0List {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual unsigned char Status_10();                        // +0x10
+};
+#endif
+
+// 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
+#include "sim/TActionView.hpp"
+
+// 0x549260 — vtable +0x54: on a new target release the tracked one (its
+// +0x194 count, +0x44 flag), then 0x409AD0.
+#include "sim/TActionView.hpp"
+
+// 0x5490C0 — aim at the target: for docks/shore-type targets (class 20-22,
+// 2, 53) take a free spot next to it (FindSpot +0x1DC) unless another
+// unit of type 0x9C already works it, then send the target there.
+
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5485A0)
+C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
+    : T5485A0Action(file, unit, 0)
+{
+    f44 = 0;
+    if (load)
+        ((TRIBE_Action_Repair*)this)->Load_548790(file, unit);
+    code_04 = 0x6a;
+}
+#endif
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+MATCH_FUNC(0x548620)
+TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
+{
+    ((Td548720*)this)->Other_548720();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x548640)
+C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
+    : T5485A0Action(unit, 1)
+{
+    target_30 = target;
+    code_04 = 0x6a;
+    b40 = 0;
+    f44 = 0;
+    ((TRIBE_Action_Repair*)this)->SetTarget_549260((RGE_Action_Object*)obj);
+    if (obj) {
+        x_20 = obj->x_38;
+        y_24 = obj->y_3c;
+        z_28 = obj->z_40;
+        ((TRIBE_Action_Repair*)this)->Aim_5490C0();
+    }
+}
+#endif
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+MATCH_FUNC(0x5486D0)
+TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
+{
+    Init_409600(a1, 1);
+    this->task_30 = (RGE_Task*)a2;
+    *(void**)this = &g_vt_628F04f;
+    this->actionType_04 = 0x6a;
+    this->targetX_20 = a3;
+    this->targetY_24 = a4;
+    this->f44 = 0;
+    this->b40 = 0;
+    this->targetZ_28 = a5;
+    return this;
+}
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x548720)
+C_vt628F04_548720::~C_vt628F04_548720()
+{
+    if (f44) {
+        T628F04Res* r = ((TRIBE_Action_Repair*)this)->Res_53E790();
+        if (r)
+            r->users_194--;
+        f44 = 0;
+    }
+}
+#endif
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x548790)
+int TRIBE_Action_Repair::Load_548790(int file, int unit)
+{
+    int r = ((T548790Base*)this)->Load_409660(file, unit);
+    if (g_6611fc >= 6.5f)
+        sub_4BE980(file, &b40, 1);
+    else
+        b40 = 0;
+    if (g_6611fc >= 10.47f)
+        sub_4BE980(file, &f44, 4);
+    else
+        f44 = 0;
+    return r;
+}
+#endif
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+MATCH_FUNC(0x548810)
+void TRIBE_Action_Repair::Save_548810(int a1)
+{
+    Save_4098D0(a1);
+    sub_4BEBD0(a1, (char*)this + 0x40, 1);
+    sub_4BEBD0(a1, (char*)this + 0x44, 4);
+}
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+MATCH_FUNC(0x548840)
+void TRIBE_Action_Repair::Activate_548840(unsigned char v)
+{
+    if (v != 0 && ((RGE_Action_Object*)target_10) != 0)
+        SetState_4015F0(4);
+    else
+        SetState_4015F0(3);
+}
+#undef T5485A0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548870)
 void TRIBE_Action_Repair::SetState_548870(unsigned char s)
 {
@@ -333,39 +436,20 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         return;
     }
 }
+#endif
+#undef T5485A0_P4
+#undef T548870_P4
 
-// 0x548BC0 — vtable +0x28 update (twin of 0x542E00): drop a vanished, dead,
-// below-half or hostile (non-gaia) target (state 1); 11 / 4 follow the move,
-// 4 then compares the target distance - 2 (kept in 0x7409D8) with 0.1 (6 at
-// the target, else 10); 6 waits for reach (7); 7 works the target by world
-// dt * master rate * type rate, shared by the +0x194 users (kind 0x46 / 0x50
-// via slot +0x370, else +0x94), full -> report 0x6B, state 2; 10 waits 1 s
-// then re-checks the distance. 13 plays 0x1F9, state 2, ret 3.
-// `<=` puts SetState(6) on the fall-through in cases 4 and 10; case 10's copy
-// ends in `return 0` (not break), which keeps SP5 from cross-jumping the two
-// SetState(6) tails. Matches the 0x46/0x50 arms only after 0x548870 in this
-// TU (the FPO/SIB size estimate).
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
 #define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-extern float g_7409d8;
-class RGE_Action_Object;
-#include "engine-late/C_vt62D238.hpp"   // folded: T548BC0World
-class T548BC0Player {
-public:
-    virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c();
-    virtual void p010(); virtual void p014(); virtual void p018();
-    virtual int Ally_1C(int player);                          // +0x1C
-    char pad_04[0x8c - 0x04];
-    RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-};
-#include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
-class T548BC0List {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual unsigned char Status_10();                        // +0x10
-};
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548BC0)
 char TRIBE_Action_Repair::Update_548BC0()
 {
@@ -494,9 +578,19 @@ char TRIBE_Action_Repair::Update_548BC0()
     return 0;
 }
 #endif
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4
 
-// 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
-#include "sim/TActionView.hpp"
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 MATCH_FUNC(0x548FF0)
 int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, float z)
 {
@@ -507,7 +601,19 @@ int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, f
     SetState_4015F0(0xb);
     return 1;
 }
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4
 
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 // 0x549030 — vtable +0x30: work object t (aim 0x5490C0, code 4) or go to
 // the point (code 0xB).
 MATCH_FUNC(0x549030)
@@ -531,27 +637,19 @@ int TRIBE_Action_Repair::Work_549030(RGE_Action_Object* t, float x, float y, flo
     SetState_4015F0(0xb);
     return 1;
 }
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4
 
-// 0x549260 — vtable +0x54: on a new target release the tracked one (its
-// +0x194 count, +0x44 flag), then 0x409AD0.
-#include "sim/TActionView.hpp"
-MATCH_FUNC(0x549260)
-void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
-{
-    if (t != ((RGE_Action_Object*)target_10)) {
-        if (f44) {
-            T628F04Res* o = Res_53E790();
-            if (o)
-                o->users_194--;
-            f44 = 0;
-        }
-    }
-    M_409AD0(t);
-}
-
-// 0x5490C0 — aim at the target: for docks/shore-type targets (class 20-22,
-// 2, 53) take a free spot next to it (FindSpot +0x1DC) unless another
-// unit of type 0x9C already works it, then send the target there.
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5490C0)
 void TRIBE_Action_Repair::Aim_5490C0()
@@ -592,3 +690,32 @@ void TRIBE_Action_Repair::Aim_5490C0()
     }
 }
 #endif
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4
+
+#ifndef MATCHED_NATIVE
+#define T5485A0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548870_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
+#define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+MATCH_FUNC(0x549260)
+void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
+{
+    if (t != ((RGE_Action_Object*)target_10)) {
+        if (f44) {
+            T628F04Res* o = Res_53E790();
+            if (o)
+                o->users_194--;
+            f44 = 0;
+        }
+    }
+    M_409AD0(t);
+}
+#undef T5485A0_P4
+#undef T548870_P4
+#undef T548BC0_P4

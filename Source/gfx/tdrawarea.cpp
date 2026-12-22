@@ -56,27 +56,6 @@ struct DDObj {
 #include "gfx/TDrawArea.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"   // draw system (0x45F6F0 palette load)
 
-
-// Records the display mode in field_EC; a zero mode resets field_FC to 0xff,
-// otherwise the driver object is told the new 8-bit palette index.
-// Looks like DirectDraw: fn_74 is IDirectDrawSurface::SetColorKey(DDCKEY_SRCBLT,
-// &DDCOLORKEY{flag, flag}).
-// The original re-tests `mode` after the store: VC6 jump-threads the 0xff
-// arm past the (known false) second test, giving it its own exit copy.
-MATCH_FUNC(0x460EC0)
-void TDrawArea::SetMode_460EC0(int mode, unsigned char flag)
-{
-    ColorKeyOn_EC = mode;
-    if (mode) ColorKey_FC = flag;
-    else ColorKey_FC = 0xff;
-    if (mode && Surface_3C != 0 && DrawSystem_0 != 0 && DrawSystem_0->type_3C == 2) {
-        int entries[2];
-        entries[0] = flag;
-        entries[1] = flag;
-        Surface_3C->lpVtbl->fn_74(Surface_3C, 8, entries);
-    }
-}
-
 // DirectDraw surface description / blit-effects blocks used by the surface
 // (re)builders below (DDSURFACEDESC 0x6C, DDBLTFX 0x64).
 struct DDSDesc {
@@ -95,6 +74,122 @@ struct DDBltFx {
     int dwFillColor;          // +0x50
     char pad_54[0x64 - 0x54];
 };
+
+// Draw-system list node (field_AC, built by 0x45FB60).
+struct DANode {
+    int pad_00;
+    DANode* prev_4;           // +0x04
+    DANode* next_8;           // +0x08
+};
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+#include "crt/win32_imports.hpp"
+
+// 0x45FB60 — attach to draw system a1 (a5 -> +0xF0): copy its +0x04, append a
+// lazily built 0xC-byte node (+0xAC) to the system's list (+0x14), then size
+// the area (0x45FED0) unless the system is in mode 1.
+struct TDrawNode {
+    int field_0;                  // +0x00 owner draw area
+    int field_4;                  // +0x04 previous tail
+    TDrawNode* field_8;           // +0x08 next
+};
+struct TDrawSysList {
+    char pad_00[0x14];
+    TDrawNode* field_14;          // +0x14 list head
+    char pad_18[0x3c - 0x18];
+    unsigned char field_3c;       // +0x3C mode byte
+};
+
+// MFILL switch (0x65299C): nonzero = fill here, 0 = defer to 0x460360.
+extern int g_65299c;
+
+// Fills rect a1 (inclusive {l,t,r,b}, whole area when 0) with colour a2: a
+// GDI (type-1) area memsets its DIB rows clipped to the area, a DirectDraw
+// area colour-fills its +0x3C surface (errors go to 0x45F1A0).
+// MATCHED: the DD rect is a struct copy (*a1, then right/bottom ++), which
+// puts the surface in ecx so VC6 tail-merges the two Blt calls; the GDI row
+// pointer reads the Bits member directly (a cached local reorders the adds).
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+
+// Stores the (already clamped) clip bounds, rebuilds the clip-span object when
+// the surface height changed (delete + new), then re-initialises it and clips
+// every row in the band. The EH frame and state variable come from `new
+// TClipSpan`: the memory must be freed if the ctor throws, and only /GX makes
+// VC6 emit that frame.
+//
+// The span-row read goes through an inline getter (on the right of the
+// compare): it moves the round-robin pick to the field_50 load, which lines up
+// every later argument preload.
+static inline int SpanRows_460740(TClipSpan* s) { return s->field_50; }
+
+// 0x460880 — copy rect (inclusive; null = whole area) of this area to dst at
+// (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /
+// 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
+// clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
+extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits, int a10,
+                           int sl, int st, int sw, int sh, int a15, int a16, int a17,
+                           int a18);
+extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
+                           int w, int h, int* sblk, unsigned char* sbits,
+                           int sl, int st, int sw, int sh, int a14, int a15, int a16);
+extern int g_66c9b0;
+extern int g_66c9b4;
+
+// One opaque run of a row's span list: inclusive [start, end] columns.
+struct TSpan {
+    TSpan* next;              // +0x00
+    int field_4;              // +0x04
+    int start;                // +0x08
+    int end;                  // +0x0C
+};
+
+// 0x460FC0 — Bresenham line from (x0,y0) to (x1,y1) in `color`, drawn as
+// horizontal runs through the span filler 0x619A00 (x_from, x_to, y, color).
+extern "C" void __cdecl sub_619A00(int x0, int x1, int y, int color);
+
+// 0x461CE0 — take_snapshot: find the first free "C:\AOE_%03d.BMP" (or
+// fmt % *counter) name, then write the surface as an 8-bit bottom-up BMP.
+struct DABmpInfoHdr {             // BITMAPINFOHEADER
+    int biSize;
+    int biWidth;
+    int biHeight;
+    unsigned short biPlanes;
+    unsigned short biBitCount;
+    int biCompression;
+    int biSizeImage;
+    int biXPelsPerMeter;
+    int biYPelsPerMeter;
+    int biClrUsed;
+    int biClrImportant;
+};
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
+struct DARgbQuad { unsigned char rgbBlue, rgbGreen, rgbRed, rgbReserved; };
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+typedef int(__cdecl* Sprintf3_461CE0)(char*, char*, int);
+extern int __cdecl sub_5FDCD4(char* path, int flags);              // _open
+extern int __cdecl sub_5FDCD4(char* path, int flags, int mode);    // _open
+#pragma pack(push, 2)
+struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1, r2; unsigned int off; };
+
+// 0x462090 — save the translucency tables (version 1.0f, then 20x256 rows).
+extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);    // rge open (write)
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);          // rge write
+extern void __cdecl sub_4BE860(int fd);                            // rge close
+
+// 0x462110 — load the translucency tables from `name` (remembered at +0x104).
+extern int __cdecl sub_4BE760(char* name, int flags);              // rge open (read)
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);          // rge read
+typedef int(__cdecl* Sprintf3s_462110)(char*, char*, char*);
+
+#ifdef MATCHED_NATIVE
+// Native link: callers (TDrawSystem, `new S_45FB60(name, 0)`) bind to the
+// PE constructor name; its body is TDrawArea::Init_45F8E0.
+#include "gfx/C_cluster_45DF20.hpp"   // S_45FB60
+S_45FB60::S_45FB60(char* name, int a2)
+{
+    ((TDrawArea*)this)->Init_45F8E0(name, a2);
+}
+#endif
 
 
 // Constructor body: clears every field, keeps a2 at +0xE4, allocates the
@@ -150,15 +245,6 @@ TDrawArea* TDrawArea::Init_45F8E0(char* name, int a2)
     return this;
 }
 
-// Draw-system list node (field_AC, built by 0x45FB60).
-struct DANode {
-    int pad_00;
-    DANode* prev_4;           // +0x04
-    DANode* next_8;           // +0x08
-};
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-#include "crt/win32_imports.hpp"
-
 // Destructor body: unlinks the draw-system list node, releases the GDI DIB
 // (type 1) or the DirectDraw surface, frees the descriptor, row tables, clip
 // spans and name, and the 0x100 table (0x4621F0).
@@ -202,20 +288,6 @@ void TDrawArea::Destroy_45FA20()
         FreeTables_4621F0();
 }
 
-// 0x45FB60 — attach to draw system a1 (a5 -> +0xF0): copy its +0x04, append a
-// lazily built 0xC-byte node (+0xAC) to the system's list (+0x14), then size
-// the area (0x45FED0) unless the system is in mode 1.
-struct TDrawNode {
-    int field_0;                  // +0x00 owner draw area
-    int field_4;                  // +0x04 previous tail
-    TDrawNode* field_8;           // +0x08 next
-};
-struct TDrawSysList {
-    char pad_00[0x14];
-    TDrawNode* field_14;          // +0x14 list head
-    char pad_18[0x3c - 0x18];
-    unsigned char field_3c;       // +0x3C mode byte
-};
 MATCH_FUNC(0x45FB60)
 int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
 {
@@ -344,20 +416,6 @@ void TDrawArea::Unlock_45FE10(const char* who)
     }
 }
 
-// Releases the HDC a GetDC call left at +0x38 (secondary-surface vtable slot
-// +0x68 = ReleaseDC). The type-1 GDI path and a no-DC area do nothing.
-MATCH_FUNC(0x45FEA0)
-void TDrawArea::ReleaseDC_45FEA0(const char* who)
-{
-    (void)who;
-    if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
-        if (Surface_3C != 0 && DC_38 != 0) {
-            Surface_3C->lpVtbl->fn_68(Surface_3C, (int)DC_38);
-            DC_38 = 0;
-        }
-    }
-}
-
 // Gets an HDC for text drawing on this area (used by pnl_btn/pnl_txt GDI text).
 // A type-1 driver (a GDI draw area) returns its cached HDC at +0x38; otherwise
 // the secondary surface (field_3C) gets the DC through its vtable slot +0x44.
@@ -377,6 +435,20 @@ int TDrawArea::GetDC_45FE50(const char* who)
         return (int)DC_38;
     }
     return (int)DC_38;
+}
+
+// Releases the HDC a GetDC call left at +0x38 (secondary-surface vtable slot
+// +0x68 = ReleaseDC). The type-1 GDI path and a no-DC area do nothing.
+MATCH_FUNC(0x45FEA0)
+void TDrawArea::ReleaseDC_45FEA0(const char* who)
+{
+    (void)who;
+    if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
+        if (Surface_3C != 0 && DC_38 != 0) {
+            Surface_3C->lpVtbl->fn_68(Surface_3C, (int)DC_38);
+            DC_38 = 0;
+        }
+    }
 }
 
 // Resizes the draw area: rebuilds the offscreen DirectDraw surface (or adopts
@@ -452,16 +524,6 @@ clip:
     CurClipSpans_D0 = ClipSpans_CC;
 }
 
-// MFILL switch (0x65299C): nonzero = fill here, 0 = defer to 0x460360.
-extern int g_65299c;
-
-// Fills rect a1 (inclusive {l,t,r,b}, whole area when 0) with colour a2: a
-// GDI (type-1) area memsets its DIB rows clipped to the area, a DirectDraw
-// area colour-fills its +0x3C surface (errors go to 0x45F1A0).
-// MATCHED: the DD rect is a struct copy (*a1, then right/bottom ++), which
-// puts the surface in ecx so VC6 tail-merges the two Blt calls; the GDI row
-// pointer reads the Bits member directly (a cached local reorders the adds).
-#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 MATCH_FUNC(0x460180)
 void TDrawArea::Fill_460180(int* a1, int a2)
 {
@@ -615,37 +677,6 @@ void TDrawArea::Fill_460360(int* rect, int color)
         Unlock_45FE10("PtrClear");
 }
 
-// Stores one dword at +0xC8 (a mode/index setter). No calls.
-MATCH_FUNC(0x461B40)
-void TDrawArea::Set_461B40(int v)
-{
-    field_C8 = v;
-}
-
-// Copies 256 dwords from [(driver object +0xb8) + 4*i] to dest[4*i].
-MATCH_FUNC(0x461C70)
-void TDrawArea::CopyPalette_461C70(int* dest)
-{
-    for (int i = 0; i < 256; i++)
-        dest[i] = ((int*)((char*)DrawSystem_0 + 0xb8))[i];
-}
-
-// 0x461CA0 — force palette entries 0 (black) and 255 (white) in `pal` (256
-// dwords), then load it into the draw system (0x45F6F0).
-MATCH_FUNC(0x461CA0)
-void TDrawArea::SetPalette_461CA0(char* pal)
-{
-    pal[0] = 0;
-    pal[1] = 0;
-    pal[2] = 0;
-    pal[3] = 0;
-    pal[0x3fc] = 0xff;
-    pal[0x3fd] = 0xff;
-    pal[0x3fe] = 0xff;
-    pal[0x3ff] = 0;
-    ((TDrawSystem*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (PaletteEntry*)pal);
-}
-
 // (Re)builds the row-pointer table field_BC from Bits: entry i is the start
 // of row i, honoring Orientation and field_F8. Refreshes the rotated copy.
 MATCH_FUNC(0x460490)
@@ -777,16 +808,6 @@ void TDrawArea::SetClipRect_460660(const int* rect)
     SetClipBounds_460740(ClipLeft, ClipTop, ClipRight, ClipBottom);
 }
 
-// Stores the (already clamped) clip bounds, rebuilds the clip-span object when
-// the surface height changed (delete + new), then re-initialises it and clips
-// every row in the band. The EH frame and state variable come from `new
-// TClipSpan`: the memory must be freed if the ctor throws, and only /GX makes
-// VC6 emit that frame.
-//
-// The span-row read goes through an inline getter (on the right of the
-// compare): it moves the round-robin pick to the field_50 load, which lines up
-// every later argument preload.
-static inline int SpanRows_460740(TClipSpan* s) { return s->field_50; }
 MATCH_FUNC(0x460740)
 void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 {    ClipLeft = left;
@@ -807,20 +828,6 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 
 }
 
-
-// 0x460880 — copy rect (inclusive; null = whole area) of this area to dst at
-// (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /
-// 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
-// clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
-extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
-                           int w, int h, int* sblk, unsigned char* sbits, int a10,
-                           int sl, int st, int sw, int sh, int a15, int a16, int a17,
-                           int a18);
-extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
-                           int w, int h, int* sblk, unsigned char* sbits,
-                           int sl, int st, int sw, int sh, int a14, int a15, int a16);
-extern int g_66c9b0;
-extern int g_66c9b4;
 // 2026-12-20 MATCH: the GDI branch `goto done` to one shared final `g_66c9b4 = 0` (VC6 tail-copies it into
 // both GDI arms) plus `g_66c9b4 = 0; if (hr && (g_66c9b4 = Error(hr))) return;` before it. The old form (each
 // path its own store) split the #0 web and hoisted 0 into edi.
@@ -928,14 +935,6 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
 done:
     g_66c9b4 = 0;
 }
-
-// One opaque run of a row's span list: inclusive [start, end] columns.
-struct TSpan {
-    TSpan* next;              // +0x00
-    int field_4;              // +0x04
-    int start;                // +0x08
-    int end;                  // +0x0C
-};
 
 // 0x460BF0 — copy the source rect to dst at (dx, dy), only the columns listed
 // in each source row's span list (spans[y]); rows clipped to dst's height. A
@@ -1136,6 +1135,26 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
         Unlock_45FE10("OverlayMemCopy");
 }
 
+// Records the display mode in field_EC; a zero mode resets field_FC to 0xff,
+// otherwise the driver object is told the new 8-bit palette index.
+// Looks like DirectDraw: fn_74 is IDirectDrawSurface::SetColorKey(DDCKEY_SRCBLT,
+// &DDCOLORKEY{flag, flag}).
+// The original re-tests `mode` after the store: VC6 jump-threads the 0xff
+// arm past the (known false) second test, giving it its own exit copy.
+MATCH_FUNC(0x460EC0)
+void TDrawArea::SetMode_460EC0(int mode, unsigned char flag)
+{
+    ColorKeyOn_EC = mode;
+    if (mode) ColorKey_FC = flag;
+    else ColorKey_FC = 0xff;
+    if (mode && Surface_3C != 0 && DrawSystem_0 != 0 && DrawSystem_0->type_3C == 2) {
+        int entries[2];
+        entries[0] = flag;
+        entries[1] = flag;
+        Surface_3C->lpVtbl->fn_74(Surface_3C, 8, entries);
+    }
+}
+
 // Writes one clipped pixel. Returns void.
 MATCH_FUNC(0x460F20)
 void TDrawArea::SetPixel_460F20(int x, int y, unsigned char color)
@@ -1163,9 +1182,6 @@ unsigned char* TDrawArea::GetPixelPtr_460F80(int x, int y)
     return Bits + (Height - y - 1) * Pitch + x;
 }
 
-// 0x460FC0 — Bresenham line from (x0,y0) to (x1,y1) in `color`, drawn as
-// horizontal runs through the span filler 0x619A00 (x_from, x_to, y, color).
-extern "C" void __cdecl sub_619A00(int x0, int x1, int y, int color);
 // The endpoint swap exchanges y before x (x1 stays live in ebx for dx).
 MATCH_FUNC(0x460FC0)
 void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
@@ -1386,6 +1402,69 @@ void TDrawArea::VLine_461400(int x, int y, int len, unsigned char color)
     }
 }
 
+MATCH_FUNC(0x461490)
+void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color)
+{    if (!Bits)
+        return;
+    if (x0 > x1) {
+        int t = x0;
+        x0 = x1;
+        x1 = t;
+    }
+    if (y0 > y1) {
+        int t = y0;
+        y0 = y1;
+        y1 = t;
+    }
+    if (x0 > ClipRight || x1 < ClipLeft || y0 > ClipBottom || y1 < ClipTop)
+        return;
+    if (x0 < ClipLeft)
+        x0 = ClipLeft;
+    if (x1 > ClipRight)
+        x1 = ClipRight;
+    if (y0 < ClipTop)
+        y0 = ClipTop;
+    if (y1 > ClipBottom)
+        y1 = ClipBottom;
+    int w = x1 - x0 + 1;
+    int h = y1 - y0 + 1;
+    if (w < 1)
+        return;
+    if (h < 1)
+        return;
+    int step;
+    unsigned char* p;
+    if (Orientation == 1) {
+        p = Bits + Pitch * y0 + x0;
+        step = Pitch;
+    } else {
+        p = Bits + (Height - y0 - 1) * Pitch + x0;
+        step = -Pitch;
+    }
+    for (; h > 0; h--) {
+        memset(p, (unsigned char)color, w);
+        p += step;
+    }
+
+}
+
+// 0x461590 — two-colour frame: c0 on the top and right edges, c1 on the
+// bottom and left edges.
+MATCH_FUNC(0x461590)
+void TDrawArea::Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1)
+{
+    if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
+    if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
+    int w = x1 - x0 + 1;
+    if (w < 1) return;
+    int h = y1 - y0 + 1;
+    if (h < 1) return;
+    HLine_461370(x0 + 1, y0, w - 1, c0);
+    VLine_461400(x1, y0 + 1, h - 1, c0);
+    HLine_461370(x0, y1, w, c1);
+    VLine_461400(x0, y0, h - 1, c1);
+}
+
 // Fills the (sorted) rectangle (x0,y0)-(x1,y1) inclusive with `color`, clipped
 // to the clip rectangle. One memset per row; row order follows Orientation.
 //
@@ -1502,67 +1581,11 @@ void TDrawArea::Bevel5_4619E0(int x0, int y0, int x1, int y1, unsigned char c0, 
     VLine_461400(x0 + 1, y0 + 1, h - 3, c4);
 }
 
-MATCH_FUNC(0x461490)
-void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color)
-{    if (!Bits)
-        return;
-    if (x0 > x1) {
-        int t = x0;
-        x0 = x1;
-        x1 = t;
-    }
-    if (y0 > y1) {
-        int t = y0;
-        y0 = y1;
-        y1 = t;
-    }
-    if (x0 > ClipRight || x1 < ClipLeft || y0 > ClipBottom || y1 < ClipTop)
-        return;
-    if (x0 < ClipLeft)
-        x0 = ClipLeft;
-    if (x1 > ClipRight)
-        x1 = ClipRight;
-    if (y0 < ClipTop)
-        y0 = ClipTop;
-    if (y1 > ClipBottom)
-        y1 = ClipBottom;
-    int w = x1 - x0 + 1;
-    int h = y1 - y0 + 1;
-    if (w < 1)
-        return;
-    if (h < 1)
-        return;
-    int step;
-    unsigned char* p;
-    if (Orientation == 1) {
-        p = Bits + Pitch * y0 + x0;
-        step = Pitch;
-    } else {
-        p = Bits + (Height - y0 - 1) * Pitch + x0;
-        step = -Pitch;
-    }
-    for (; h > 0; h--) {
-        memset(p, (unsigned char)color, w);
-        p += step;
-    }
-
-}
-
-// 0x461590 — two-colour frame: c0 on the top and right edges, c1 on the
-// bottom and left edges.
-MATCH_FUNC(0x461590)
-void TDrawArea::Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1)
+// Stores one dword at +0xC8 (a mode/index setter). No calls.
+MATCH_FUNC(0x461B40)
+void TDrawArea::Set_461B40(int v)
 {
-    if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
-    if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
-    int w = x1 - x0 + 1;
-    if (w < 1) return;
-    int h = y1 - y0 + 1;
-    if (h < 1) return;
-    HLine_461370(x0 + 1, y0, w - 1, c0);
-    VLine_461400(x1, y0 + 1, h - 1, c0);
-    HLine_461370(x0, y1, w, c1);
-    VLine_461400(x0, y0, h - 1, c1);
+    field_C8 = v;
 }
 
 // 0x461B50 — palette remap over a clipped rectangle: when +0xC8 and Bits are
@@ -1616,29 +1639,30 @@ void TDrawArea::RemapRect_461B50(int left, int top, int right, int bottom)
     }
 }
 
-// 0x461CE0 — take_snapshot: find the first free "C:\AOE_%03d.BMP" (or
-// fmt % *counter) name, then write the surface as an 8-bit bottom-up BMP.
-struct DABmpInfoHdr {             // BITMAPINFOHEADER
-    int biSize;
-    int biWidth;
-    int biHeight;
-    unsigned short biPlanes;
-    unsigned short biBitCount;
-    int biCompression;
-    int biSizeImage;
-    int biXPelsPerMeter;
-    int biYPelsPerMeter;
-    int biClrUsed;
-    int biClrImportant;
-};
-#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct DARgbQuad { unsigned char rgbBlue, rgbGreen, rgbRed, rgbReserved; };
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-typedef int(__cdecl* Sprintf3_461CE0)(char*, char*, int);
-extern int __cdecl sub_5FDCD4(char* path, int flags);              // _open
-extern int __cdecl sub_5FDCD4(char* path, int flags, int mode);    // _open
-#pragma pack(push, 2)
-struct DABmpFile { unsigned short bfType; unsigned int bfSize; unsigned short r1, r2; unsigned int off; };
+// Copies 256 dwords from [(driver object +0xb8) + 4*i] to dest[4*i].
+MATCH_FUNC(0x461C70)
+void TDrawArea::CopyPalette_461C70(int* dest)
+{
+    for (int i = 0; i < 256; i++)
+        dest[i] = ((int*)((char*)DrawSystem_0 + 0xb8))[i];
+}
+
+// 0x461CA0 — force palette entries 0 (black) and 255 (white) in `pal` (256
+// dwords), then load it into the draw system (0x45F6F0).
+MATCH_FUNC(0x461CA0)
+void TDrawArea::SetPalette_461CA0(char* pal)
+{
+    pal[0] = 0;
+    pal[1] = 0;
+    pal[2] = 0;
+    pal[3] = 0;
+    pal[0x3fc] = 0xff;
+    pal[0x3fd] = 0xff;
+    pal[0x3fe] = 0xff;
+    pal[0x3ff] = 0;
+    ((TDrawSystem*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (PaletteEntry*)pal);
+}
+
 #pragma pack(pop)
 MATCH_FUNC(0x461CE0)
 void TDrawArea::Snapshot_461CE0(char* fmt, int* counter)
@@ -1737,10 +1761,6 @@ void TDrawArea::BuildTables_461F00()
     }
 }
 
-// 0x462090 — save the translucency tables (version 1.0f, then 20x256 rows).
-extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);    // rge open (write)
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);          // rge write
-extern void __cdecl sub_4BE860(int fd);                            // rge close
 MATCH_FUNC(0x462090)
 void TDrawArea::SaveTables_462090(char* name)
 {
@@ -1755,10 +1775,6 @@ void TDrawArea::SaveTables_462090(char* name)
     sub_4BE860(fd);
 }
 
-// 0x462110 — load the translucency tables from `name` (remembered at +0x104).
-extern int __cdecl sub_4BE760(char* name, int flags);              // rge open (read)
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);          // rge read
-typedef int(__cdecl* Sprintf3s_462110)(char*, char*, char*);
 MATCH_FUNC(0x462110)
 char TDrawArea::LoadTables_462110(char* name)
 {
@@ -1887,13 +1903,3 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     if (tmp->Bits)
         tmp->Unlock_45FE10(0);
 }
-
-#ifdef MATCHED_NATIVE
-// Native link: callers (TDrawSystem, `new S_45FB60(name, 0)`) bind to the
-// PE constructor name; its body is TDrawArea::Init_45F8E0.
-#include "gfx/C_cluster_45DF20.hpp"   // S_45FB60
-S_45FB60::S_45FB60(char* name, int a2)
-{
-    ((TDrawArea*)this)->Init_45F8E0(name, a2);
-}
-#endif

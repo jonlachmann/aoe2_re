@@ -109,14 +109,10 @@ extern float g_621d48;
 extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
-extern double g_621d30;
-extern float g_62117c;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
 extern float g_620b10;
-extern float g_621d48;
-extern float g_61c588;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
@@ -344,21 +340,10 @@ static inline Vector3* Last48(T48EAE0Pts* p)
 #undef CLS48
 #endif
 
-#ifndef MATCHED_NATIVE
-int __cdecl sub_48BF10(int a1);
-#endif
-
 // Unit direction from a to b in the ground plane (y dropped); the facing
 // vec_F0 when a == b. Always 1. The b - a temp goes through a by-value copy
 // helper (loads into ecx/edx/esi, then stores), as in 0x489CD0.
 static inline void CopyV_4919E0(Vector3* d, Vector3 s) { *d = s; }
-
-MATCH_FUNC(0x52A440)
-void RGE_Action_Object::M_52A440(int v)
-{
-    if (sprite_list_18 != 0)
-        sprite_list_18->Remove_41A820(v);
-}
 
 // 0x538140 — tail-call forwarder to 0x48CB20.
 extern void sub_48CB20();
@@ -464,15 +449,46 @@ public:
 };
 
 #include "sim/C_vt627094.hpp"
+
+// sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
+// virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
+
+// 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
+class T5274A0List {               // 0x14 bytes
+public:
+    T5274A0List(int n, int grow); // 0x49AD80
+    void** items_00;
+    int count_04;
+    int cap_08;
+    int grow_0c;
+    char flag_10;
+};
+
+#undef UNIT
+#undef OWNER
+#undef P48
+#undef OW48
+#undef CLS48
+
+MATCH_FUNC(0x5274A0)
+void* RGE_Action_Object::Make_5274A0()
+{
+    return new T5274A0List(8, 8);
+}
+
+MATCH_FUNC(0x52A440)
+void RGE_Action_Object::M_52A440(int v)
+{
+    if (sprite_list_18 != 0)
+        sprite_list_18->Remove_41A820(v);
+}
+
 MATCH_FUNC(0x52ADE0)
 void RGE_Static_Object::Call_52ADE0(int v)
 {
     if (sprite_10 != 0 && sprite_list_18 != 0)
         sprite_list_18->Set_1C((int)sprite_10, v);
 }
-
-// sub_52AE00 (VA 0x52AE00) - member: when both +0x10 and +0x18 are set, calls
-// virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
 
 MATCH_FUNC(0x52AE00)
 short RGE_Static_Object::M_52AE00()
@@ -481,6 +497,51 @@ short RGE_Static_Object::M_52AE00()
         return sprite_list_18->Frame_04((int)sprite_10);
     return 0;
 }
+
+MATCH_FUNC(0x52AE20)
+bool RGE_Action_Object::Less_52AE20()
+{
+    if (Value() < master_08->garrison_capacity_30)
+        return true;
+    return false;
+}
+
+MATCH_FUNC(0x52AF30)
+void RGE_Action_Object::M_52AF30()
+{
+    RGE_Static_Object* sub = inside_obj_20;
+    if (sub)
+        sub->Detach_EC(this);
+}
+
+MATCH_FUNC(0x52B330)
+void RGE_Action_Object::Set_52B330(unsigned short a, float b)
+{
+    attribute_type_u_4c = a;
+    attribute_amount_held_44 = b;
+}
+
+MATCH_FUNC(0x52BC80)
+char RGE_Action_Object::Get_52BC80()
+{
+    return field_76;
+}
+
+MATCH_FUNC(0x52BC90)
+void RGE_Action_Object::SetByte_52BC90(unsigned char v)
+{
+    field_76 = v;
+}
+
+MATCH_FUNC(0x52C6A0)
+int RGE_Action_Object::Get_52C6A0()
+{
+    int* result = (int*)this->objects_24;
+    if (!result)
+        return (int)result;
+    return *(int*)((char*)result + 4);
+}
+
 MATCH_FUNC(0x532DC0)
 TRIBE_Combat_Object* TRIBE_Combat_Object::D_532DC0(int flags)
 {
@@ -551,11 +612,13 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
     }
     return r;
 }
+
 MATCH_FUNC(0x538140)
 void __cdecl sub_538140()
 {
     sub_48CB20();
 }
+
 // 0x53CBC0 — constructor of the 0x627D4C object: base 0x526890(a1..a5, 0),
 // vtable 0x627D4C; a6 != 0 also runs the base init 0x526E10(a1..a5).
 MATCH_FUNC(0x55B500)
@@ -565,64 +628,4 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
     if (flags & 1)
         free_5F90B0(this);
     return this;
-}
-
-// 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
-class T5274A0List {               // 0x14 bytes
-public:
-    T5274A0List(int n, int grow); // 0x49AD80
-    void** items_00;
-    int count_04;
-    int cap_08;
-    int grow_0c;
-    char flag_10;
-};
-MATCH_FUNC(0x5274A0)
-void* RGE_Action_Object::Make_5274A0()
-{
-    return new T5274A0List(8, 8);
-}
-
-MATCH_FUNC(0x52AE20)
-bool RGE_Action_Object::Less_52AE20()
-{
-    if (Value() < master_08->garrison_capacity_30)
-        return true;
-    return false;
-}
-
-MATCH_FUNC(0x52B330)
-void RGE_Action_Object::Set_52B330(unsigned short a, float b)
-{
-    attribute_type_u_4c = a;
-    attribute_amount_held_44 = b;
-}
-
-MATCH_FUNC(0x52BC80)
-char RGE_Action_Object::Get_52BC80()
-{
-    return field_76;
-}
-
-MATCH_FUNC(0x52BC90)
-void RGE_Action_Object::SetByte_52BC90(unsigned char v)
-{
-    field_76 = v;
-}
-
-MATCH_FUNC(0x52C6A0)
-int RGE_Action_Object::Get_52C6A0()
-{
-    int* result = (int*)this->objects_24;
-    if (!result)
-        return (int)result;
-    return *(int*)((char*)result + 4);
-}
-
-MATCH_FUNC(0x52AF30)
-void RGE_Action_Object::M_52AF30()
-{
-    RGE_Static_Object* sub = inside_obj_20;
-    if (sub)
-        sub->Detach_EC(this);
 }

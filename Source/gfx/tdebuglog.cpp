@@ -20,6 +20,31 @@ public:
     void Other_440b30();
 };
 
+// 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
+// logger is absent, report the new state through the empty 0x4378C0 stub.
+extern "C" int* __stdcall sub_440F70(int flag);
+
+// 0x440C40 — report elapsed milliseconds through the +0x2C logger slot. Read
+// timeGetTime, seed a time_t through 0x5FD3A5 and resolve the struct tm through
+// 0x5FD245, then form (now - +0x24) as a 64-bit delta scaled by 0.001 into a
+// float. When +0x2C is clear, format the tm through 0x5FD16F (or use the 0x651400
+// fallback when it is null) and log this object, format 0x6513D8, that string,
+// and the elapsed float as a double through the empty 0x4378C0 logger.
+extern void __cdecl Hook_4378C0_V(int a1, ...);
+
+// Native scaffolding for the two still-lifted 0x440A90 tail calls: the empty
+// logger 0x440D40(0,1) and the 0x440C40 finaliser.
+extern void __cdecl sub_4378C0(int a1, ...);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+#pragma intrinsic(strcpy)
+
+// 0x440F70 — stdcall: the log-format table for flag (0x6514FC set / 0x6514E4
+// clear) passed to the 0x4378C0 logger by the probe members above.
+extern int g_6514FC;
+extern int g_6514E4;
+
+#pragma intrinsic(strcpy)
+
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and
 // the +0xC68/+0xBE8/+0xCE8 tail fields, then drives the matched 0x440D00/
@@ -69,10 +94,6 @@ void T440B30::Other_440B30()
     ((TDebugLog*)this)->Close_440F00();
 }
 
-// 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
-// logger is absent, report the new state through the empty 0x4378C0 stub.
-extern "C" int* __stdcall sub_440F70(int flag);
-
 MATCH_FUNC(0x440B40)
 void TDebugLog::SetToFile_440B40(int a1)
 {
@@ -117,24 +138,6 @@ void TDebugLog::SetDateTime_440C00(int a1)
         date_time_08 = 0;
 }
 
-MATCH_FUNC(0x440CC0)
-void TDebugLog::SetFlush_440CC0(int a1)
-{
-    if (logger_2c == 0)
-        Hook_4378C0(this, 0x651404, sub_440F70(a1));
-    if (a1)
-        flush_18 = 1;
-    else
-        flush_18 = 0;
-}
-
-// 0x440C40 — report elapsed milliseconds through the +0x2C logger slot. Read
-// timeGetTime, seed a time_t through 0x5FD3A5 and resolve the struct tm through
-// 0x5FD245, then form (now - +0x24) as a 64-bit delta scaled by 0.001 into a
-// float. When +0x2C is clear, format the tm through 0x5FD16F (or use the 0x651400
-// fallback when it is null) and log this object, format 0x6513D8, that string,
-// and the elapsed float as a double through the empty 0x4378C0 logger.
-extern void __cdecl Hook_4378C0_V(int a1, ...);
 MATCH_FUNC(0x440C40)
 void TDebugLog::LogTime_440C40()
 {
@@ -156,6 +159,17 @@ void TDebugLog::LogTime_440C40()
                   (double)elapsed);
 }
 
+MATCH_FUNC(0x440CC0)
+void TDebugLog::SetFlush_440CC0(int a1)
+{
+    if (logger_2c == 0)
+        Hook_4378C0(this, 0x651404, sub_440F70(a1));
+    if (a1)
+        flush_18 = 1;
+    else
+        flush_18 = 0;
+}
+
 MATCH_FUNC(0x440D00)
 void TDebugLog::SetSequence_440D00(int a1)
 {
@@ -169,12 +183,6 @@ void TDebugLog::SetSequence_440D00(int a1)
     if (logger_2c == 0)
         Hook_4378C0(this, 0x651420, M_440F70(a1));
 }
-
-// Native scaffolding for the two still-lifted 0x440A90 tail calls: the empty
-// logger 0x440D40(0,1) and the 0x440C40 finaliser.
-extern void __cdecl sub_4378C0(int a1, ...);
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-#pragma intrinsic(strcpy)
 
 // 0x440D40 — probe for a free 0x66955C-named file. Copy a2 into +0xC68 (or the
 // 0x6514A8 default when the buffer is empty), then, when +0x0C is set and the
@@ -254,7 +262,9 @@ void TDebugLog::Open_440D40(char* a1, int a2)
     }
 }
 #pragma function(strcpy)
+#pragma intrinsic(strcpy)
 
+#pragma function(strcpy)
 // 0x440F00 — teardown body: only with +0x0C set, log the probe path, run the
 // 0x440C40 probe close, log the clear state, then fclose/clear +0xCE8 and
 // clear the +0x1C found flag.
@@ -276,13 +286,12 @@ void TDebugLog::Close_440F00()
         opened_1c = 0;
     }
 }
+#pragma intrinsic(strcpy)
 
-// 0x440F70 — stdcall: the log-format table for flag (0x6514FC set / 0x6514E4
-// clear) passed to the 0x4378C0 logger by the probe members above.
-extern int g_6514FC;
-extern int g_6514E4;
+#pragma function(strcpy)
 MATCH_FUNC(0x440F70)
 extern "C" int* __stdcall sub_440F70(int flag)
 {
     return flag ? &g_6514FC : &g_6514E4;
 }
+#pragma intrinsic(strcpy)

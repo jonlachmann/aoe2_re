@@ -6,12 +6,78 @@
 #include "ui/C_cluster_47DA00.hpp"
 #include "globals.hpp"
 
-
 // The child payload destroys through virtual slot +0 with argument 1.
 class TVt4BF2A0 {
 public:
     virtual void slot_00(int a1);
 };
+
+// 0x4BF310 — run the child generators: insertion-sort the +0x08 child links
+// by each child's +0x24 priority (0x409DF0, ascending), log, then run every
+// child through its virtual slot +4 (pumping the comm object first); 0 as
+// soon as one fails.
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
+class T4BF310Obj {
+public:
+    virtual void slot_00(int a1);
+    virtual char slot_04();
+    float Get_409DF0();
+};
+struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
+extern int g_669558;
+extern void __cdecl sub_4378C0(int a1, ...);
+typedef void (__cdecl* Log3_4BF310)(int, char*, int);
+
+// 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
+// (*a3,*a4) with per-terrain costs a5: 4 straight steps (states 7/6/4/5),
+// 4 diagonals (8/9/0xA/0xB, cost x1.36) allowed only when both adjacent
+// straight steps are open; reaching the goal cell (state 2) stores the step
+// cell in *a3/*a4.
+// WIP (2336 bytes, distance 18; was 599). The terrain byte is one
+// function-scope `t` read twice per step (`if (BF_COST[t] > 0) ng = g +
+// BF_COST[t]`): a twice-used variable is spilled like the original's
+// `mov [esp+18],dl; mov eax,[esp+18]; and eax,ff`, where `float* c` or a single
+// use kept it in a register; the W step indexes through a tile pointer (the
+// original's dead `lea eax,[ecx+eax*4]`). One function-scope `ng` (24 refs)
+// and `h` shared by all four straight steps, and a separate okE for the east
+// step (okW/okE share one byte slot) give the original's frame (0x24) and
+// slots. Left: hm1 [esp+2c] and the slot shared by the west-diagonal p spills
+// and the sqrt temp [esp+28] are swapped (hm1 has 4 refs, the temps 3, so
+// hm1 sorts first; the original needs the temp slot first); the east-south
+// diagonal schedules `fadd [ng]` before the two loads; the final n->next
+// test loads n into ecx instead of edx.
+// 2026-12-17: slotlog lists the 3-ref slots as `?` spill pieces of the
+// register-allocated diagonal pointers, so one shared `p`/`pd` (W block or
+// function scope) or a named sqrt operand (int/double d2) leaves the list
+// unchanged (18).
+// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 18 (baseline), no drop.
+// Tried split float dist declaration/assignment (18), swap hm1/wm1 declaration order (23), swap sqrt sum dx*dx+dy*dy (18);
+// guided_search 18 -> 18.
+#define BF_POOL ((unsigned char**)pool_2c)
+#define BF_PX ((int*)a3)
+#define BF_PY ((int*)a4)
+#define BF_COST ((float*)a5)
+#undef BF_POOL
+#undef BF_PX
+#undef BF_PY
+#undef BF_COST
+
+// 0x4C2790 — RMS tile test at (x,y): with radius > 0 every tile within the
+// clamped square must have terrain `need` (never 0xFF) and elevation >=
+// minElev, else 0; then return the count of tiles in the clamped 5x5 whose
+// elevation byte equals `terr`.
+// The row pointer lives in the outer for: `p = &rows[y0][x0], j = y0` init and
+// `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
+// as orig); the box bounds are shared function-scope locals.
+#include "ui/RmMap_4C2790.hpp"
+
+extern float g_61c584;   // 0.0f
+extern float g_61c588;   // 0.5f
+
+#undef BF_POOL
+#undef BF_PX
+#undef BF_PY
+#undef BF_COST
 
 // 0x4BF1C0 — vtable-0x62363C grid constructor: store the literal vtable, the
 // +0x04 parent object and the +0x0C map object; non-null map derives tiles/
@@ -102,21 +168,6 @@ void RGE_RANDOM_MAP_MODULE::D_4BF2A0()
     height = 0;
 }
 
-// 0x4BF310 — run the child generators: insertion-sort the +0x08 child links
-// by each child's +0x24 priority (0x409DF0, ascending), log, then run every
-// child through its virtual slot +4 (pumping the comm object first); 0 as
-// soon as one fails.
-#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-class T4BF310Obj {
-public:
-    virtual void slot_00(int a1);
-    virtual char slot_04();
-    float Get_409DF0();
-};
-struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
-extern int g_669558;
-extern void __cdecl sub_4378C0(int a1, ...);
-typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 MATCH_FUNC(0x4BF310)
 char RGE_RANDOM_MAP_MODULE::Run_4BF310()
 {
@@ -310,6 +361,19 @@ void RGE_RANDOM_MAP_MODULE::InitNode_4BF6B0(int* out)
     *(int*)((char*)out + 0xc) = zero;
 }
 
+// 0x4BF6E0 — detach the node from the list headed by its owner: clear the
+// successor's prev link and the node's next link.
+MATCH_FUNC(0x4BF6E0)
+void RGE_RANDOM_MAP_MODULE::Detach_4BF6E0(GridNode4BF6B0* n)
+{
+    GridNode4BF6B0* q = n->next;
+    if (q != 0)
+    {
+        q->prev = 0;
+        n->next = 0;
+    }
+}
+
 MATCH_FUNC(0x4BF700)
 void RGE_RANDOM_MAP_MODULE::Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key)
 {
@@ -377,16 +441,56 @@ void RGE_RANDOM_MAP_MODULE::ClearLinks_4BF840()
         }
 }
 
-// 0x4BF6E0 — detach the node from the list headed by its owner: clear the
-// successor's prev link and the node's next link.
-MATCH_FUNC(0x4BF6E0)
-void RGE_RANDOM_MAP_MODULE::Detach_4BF6E0(GridNode4BF6B0* n)
+// 0x4BF890 — test helper: initialise 100 local nodes, twice insert nodes from
+// a1's +0x10 list at random local indices, then scan pairs of local nodes and
+// insert their +0x10 links after a1. Returns nothing (ret 4 proves one arg).
+// logic-check 2026-12-17: +0x978 immediate flag is false positive; original
+// byte-offset IV starts 0x18, steps 0x30, stops before 0x978 = 50 iterations
+// ((0x978-0x18)/0x30); ours down-counter 0x32 -> 0 is also 50 iterations.
+// WIP (224 vs 234): pair loop shape now exact (`while (a.next || b.next)`
+// re-tests, as orig). Left: orig keeps two pair IVs, ebp = &nodes[k].next and
+// a stack byte offset (k+1)*0x18 (frame 0x968, bound 0x978), this in ebx,
+// a1 in edi; ours folds both into one pointer IV + counter (frame 0x964,
+// this ebp, a1 ebx). Tried k/k+1, k-1/k, separate j counter; permute x4.
+// W5-06: an outer `a` pointer (+= 2 at the end) and an inner `b = &nodes[k+1]`
+// fix this/a1 (ebx/edi) and ebp = a (44 -> 22 lines); b is still a pointer IV
+// esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
+// `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
+// W8-6: explicit byte-offset k (b = (char*)nodes + k): 23; inline nodes[k+1]
+// without b: 47; `bn = &nodes[k+1].next` gives the orig's `cmp [esi],0` but
+// swaps this/a1 to ebp/ebx (25). Orig's b = frame base + memory offset IV is not reproduced.
+// W9-4: orig b = lea [esp+off+0x28] recomputed per outer iteration from a
+// spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
+// (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
+WIP_FUNC(0x4BF890)
+void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {
-    GridNode4BF6B0* q = n->next;
-    if (q != 0)
+    GridNode4BF6B0 nodes[100];
+    int k;
+    for (k = 0; k < 100; k++)
+        InitNode_4BF6B0((int*)&nodes[k]);
+    for (int pass = 2; pass != 0; pass--)
     {
-        q->prev = 0;
-        n->next = 0;
+        while (a1->next != 0)
+        {
+            int idx = rand_5FCA45() * 100 / 32767;
+            if (idx > 99)
+                idx = 99;
+            Insert_4BF7D0(&nodes[idx], a1->next);
+        }
+        GridNode4BF6B0* a = nodes;
+        for (k = 0; k < 100; k += 2)
+        {
+            GridNode4BF6B0* b = &nodes[k + 1];
+            while (a->next != 0 || b->next != 0)
+            {
+                if (a->next != 0)
+                    Insert_4BF7D0(a1, a->next);
+                if (b->next != 0)
+                    Insert_4BF7D0(a1, b->next);
+            }
+            a += 2;
+        }
     }
 }
 
@@ -402,31 +506,6 @@ char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, 
     return r;
 }
 
-// 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
-// (*a3,*a4) with per-terrain costs a5: 4 straight steps (states 7/6/4/5),
-// 4 diagonals (8/9/0xA/0xB, cost x1.36) allowed only when both adjacent
-// straight steps are open; reaching the goal cell (state 2) stores the step
-// cell in *a3/*a4.
-// WIP (2336 bytes, distance 18; was 599). The terrain byte is one
-// function-scope `t` read twice per step (`if (BF_COST[t] > 0) ng = g +
-// BF_COST[t]`): a twice-used variable is spilled like the original's
-// `mov [esp+18],dl; mov eax,[esp+18]; and eax,ff`, where `float* c` or a single
-// use kept it in a register; the W step indexes through a tile pointer (the
-// original's dead `lea eax,[ecx+eax*4]`). One function-scope `ng` (24 refs)
-// and `h` shared by all four straight steps, and a separate okE for the east
-// step (okW/okE share one byte slot) give the original's frame (0x24) and
-// slots. Left: hm1 [esp+2c] and the slot shared by the west-diagonal p spills
-// and the sqrt temp [esp+28] are swapped (hm1 has 4 refs, the temps 3, so
-// hm1 sorts first; the original needs the temp slot first); the east-south
-// diagonal schedules `fadd [ng]` before the two loads; the final n->next
-// test loads n into ecx instead of edx.
-// 2026-12-17: slotlog lists the 3-ref slots as `?` spill pieces of the
-// register-allocated diagonal pointers, so one shared `p`/`pd` (W block or
-// function scope) or a named sqrt operand (int/double d2) leaves the list
-// unchanged (18).
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 18 (baseline), no drop.
-// Tried split float dist declaration/assignment (18), swap hm1/wm1 declaration order (23), swap sqrt sum dx*dx+dy*dy (18);
-// guided_search 18 -> 18.
 #define BF_POOL ((unsigned char**)pool_2c)
 #define BF_PX ((int*)a3)
 #define BF_PY ((int*)a4)
@@ -689,68 +768,4 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
 #undef BF_PX
 #undef BF_PY
 #undef BF_COST
-
-// 0x4C2790 — RMS tile test at (x,y): with radius > 0 every tile within the
-// clamped square must have terrain `need` (never 0xFF) and elevation >=
-// minElev, else 0; then return the count of tiles in the clamped 5x5 whose
-// elevation byte equals `terr`.
-// The row pointer lives in the outer for: `p = &rows[y0][x0], j = y0` init and
-// `j++, p = &rows[j][x0]` step (VC6 then loads the next row before the test,
-// as orig); the box bounds are shared function-scope locals.
-#include "ui/RmMap_4C2790.hpp"
-
-extern float g_61c584;   // 0.0f
-extern float g_61c588;   // 0.5f
-
-// 0x4BF890 — test helper: initialise 100 local nodes, twice insert nodes from
-// a1's +0x10 list at random local indices, then scan pairs of local nodes and
-// insert their +0x10 links after a1. Returns nothing (ret 4 proves one arg).
-// logic-check 2026-12-17: +0x978 immediate flag is false positive; original
-// byte-offset IV starts 0x18, steps 0x30, stops before 0x978 = 50 iterations
-// ((0x978-0x18)/0x30); ours down-counter 0x32 -> 0 is also 50 iterations.
-// WIP (224 vs 234): pair loop shape now exact (`while (a.next || b.next)`
-// re-tests, as orig). Left: orig keeps two pair IVs, ebp = &nodes[k].next and
-// a stack byte offset (k+1)*0x18 (frame 0x968, bound 0x978), this in ebx,
-// a1 in edi; ours folds both into one pointer IV + counter (frame 0x964,
-// this ebp, a1 ebx). Tried k/k+1, k-1/k, separate j counter; permute x4.
-// W5-06: an outer `a` pointer (+= 2 at the end) and an inner `b = &nodes[k+1]`
-// fix this/a1 (ebx/edi) and ebp = a (44 -> 22 lines); b is still a pointer IV
-// esi + a 50-count instead of the orig's (k+1)*0x18 stack offset IV. In-loop
-// `nodes[k+1]`, k from 1, b = a + 1, a/b both inside: 36-54.
-// W8-6: explicit byte-offset k (b = (char*)nodes + k): 23; inline nodes[k+1]
-// without b: 47; `bn = &nodes[k+1].next` gives the orig's `cmp [esi],0` but
-// swaps this/a1 to ebp/ebx (25). Orig's b = frame base + memory offset IV is not reproduced.
-// W9-4: orig b = lea [esp+off+0x28] recomputed per outer iteration from a
-// spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
-// (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
-WIP_FUNC(0x4BF890)
-void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
-{
-    GridNode4BF6B0 nodes[100];
-    int k;
-    for (k = 0; k < 100; k++)
-        InitNode_4BF6B0((int*)&nodes[k]);
-    for (int pass = 2; pass != 0; pass--)
-    {
-        while (a1->next != 0)
-        {
-            int idx = rand_5FCA45() * 100 / 32767;
-            if (idx > 99)
-                idx = 99;
-            Insert_4BF7D0(&nodes[idx], a1->next);
-        }
-        GridNode4BF6B0* a = nodes;
-        for (k = 0; k < 100; k += 2)
-        {
-            GridNode4BF6B0* b = &nodes[k + 1];
-            while (a->next != 0 || b->next != 0)
-            {
-                if (a->next != 0)
-                    Insert_4BF7D0(a1, a->next);
-                if (b->next != 0)
-                    Insert_4BF7D0(a1, b->next);
-            }
-            a += 2;
-        }
-    }
-}
+#pragma function(memset)

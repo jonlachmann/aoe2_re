@@ -9,110 +9,45 @@ extern "C" int isdigit(int);
 extern "C" int isalpha(int);
 #endif
 
-// 0x410680 — default-construct one 24-byte operator descriptor (all zero).
-MATCH_FUNC(0x410680)
-C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
-{
-    int zero = 0;
-    *(int*)((char*)this) = zero;
-    this->valid_04 = zero;
-    this->value_08 = zero;
-    this->argc_0c = zero;
-    *(int*)((char*)this + 0x10) = zero;
-    this->t_14 = zero;
-    this->t_15 = zero;
-    this->t_16 = zero;
-    this->t_17 = zero;
-    return this;
-}
-
-// 0x4106A0 — drop the operator function.
-MATCH_FUNC(0x4106A0)
-void C_cluster_40F0C0_Op::Clear_4106A0()
-{
-    *(int*)((char*)this + 0x10) = 0x0;
-}
-
-// 0x4106B0 — fill one 24-byte operator descriptor.
-MATCH_FUNC(0x4106B0)
-void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
-                                      unsigned char a, unsigned char b, unsigned char c, unsigned char d)
-{
-    kind_00 = kind;
-    valid_04 = 0;
-    value_08 = 0;
-    argc_0c = argc;
-    fn_10 = fn;
-    t_14 = a;
-    t_15 = b;
-    t_16 = c;
-    t_17 = d;
-}
-
-// 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 function
-// (caller 0x40E2B0 walks the +0x10 operator array). Kind-3 operators are
-// nullary functions ("true" 0x5532F0, "false" 0x409A10, "cheats-enabled"
-// 0x5542B0), so fn_10 is called with no arguments.
-MATCH_FUNC(0x4106F0)
-void C_cluster_40F0C0_Op::Refresh_4106F0()
-{
-    if (kind_00 == 3)
-        value_08 = ((int (*)())fn_10)();
-}
-
-// 0x410700 — kind 2: drop the memoized result.
-MATCH_FUNC(0x410700)
-void C_cluster_40F0C0_Op::Reset_410700()
-{
-    if (this->kind_00 == 2)
-        this->valid_04 = 0;
-}
-
-// 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
-// arguments), kind 2 memoizes a nullary call, otherwise the last value is
-// returned. The stored fn_10 is called with the selected number of arguments.
-// The separate (empty) `case 3:` gives the original's early dec/return block.
-MATCH_FUNC(0x410710)
-int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
-{
-    switch (kind_00)
-    {
-    case 1:
-        switch (argc_0c)
-        {
-        case 0: value_08 = ((int (*)())fn_10)(); break;
-        case 1: value_08 = ((int (*)(int))fn_10)(a); break;
-        case 2: value_08 = ((int (*)(int, int))fn_10)(a, b); break;
-        case 3: value_08 = ((int (*)(int, int, int))fn_10)(a, b, c); break;
-        case 4: value_08 = ((int (*)(int, int, int, int))fn_10)(a, b, c, d); break;
-        }
-        return value_08;
-    case 2:
-        if (!valid_04)
-        {
-            value_08 = ((int (*)())fn_10)();
-            valid_04 = 1;
-        }
-        return value_08;
-    case 3:
-        return value_08;
-    default:
-        return value_08;
-    }
-}
-
-// 0x4107E0 — the operator's argument count (+0x0C).
-MATCH_FUNC(0x4107E0)
-int C_cluster_40F0C0_Op::Argc_4107E0()
-{
-    return this->argc_0c;
-}
-
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
 typedef void (__cdecl* Op2Fn2)(int, int);
 typedef void (__cdecl* Op2Fn3)(int, int, int);
 typedef void (__cdecl* Op2Fn4)(int, int, int, int);
+
+// 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
+// 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
+#ifndef MATCHED_NATIVE
+#include "app/C_cluster_40E1C0.hpp"
+class T40ED90Tab {
+public:
+    T40ED90Tab(int n);            // 0x52C6B0
+    int field_0;
+    int field_4;
+};
+#endif
+
+// 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
+// replace its name table with a fresh 0xD3-bucket one.
+#ifndef MATCHED_NATIVE
+class T40EE00Tab {
+public:
+    T40EE00Tab(int n);            // 0x52C6B0
+    ~T40EE00Tab();                // 0x52C6F0
+    int field_0;
+    int field_4;
+};
+#endif
+
+// 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for
+// codes 1 and 18), message and code (unknown codes become 0x16).
+struct E410570 {
+    char file[0x104];             // +0x000
+    int line_104;                 // +0x104
+    char msg[0x80];               // +0x108
+    int code_188;                 // +0x188
+};
+
 
 // Name registration helpers: insert {kind, id} under `name` and report
 // whether the stored entry is the one just inserted.
@@ -213,17 +148,6 @@ int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, int b)
 #endif
 }
 
-// 0x40ED90 — add a rule context: claim a rule set (0x40E2E0) and give it a
-// 0xD3-bucket name table (0x52C6B0) at +0x3C[index].
-#ifndef MATCHED_NATIVE
-#include "app/C_cluster_40E1C0.hpp"
-class T40ED90Tab {
-public:
-    T40ED90Tab(int n);            // 0x52C6B0
-    int field_0;
-    int field_4;
-};
-#endif
 MATCH_FUNC(0x40ED90)
 int TAIRuleEngine::AddCtx_40ED90(short n)
 {
@@ -237,17 +161,6 @@ int TAIRuleEngine::AddCtx_40ED90(short n)
 #endif
 }
 
-// 0x40EE00 — reset rule context idx: reset its rule set (0x40E400) and
-// replace its name table with a fresh 0xD3-bucket one.
-#ifndef MATCHED_NATIVE
-class T40EE00Tab {
-public:
-    T40EE00Tab(int n);            // 0x52C6B0
-    ~T40EE00Tab();                // 0x52C6F0
-    int field_0;
-    int field_4;
-};
-#endif
 MATCH_FUNC(0x40EE00)
 int TAIRuleEngine::ResetCtx_40EE00(int idx)
 {
@@ -290,7 +203,9 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
     return 0;
 #endif
 }
+#pragma function(memset)
 
+#pragma intrinsic(memset)
 #pragma function(memset)
 // Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
 MATCH_FUNC(0x40EF50)
@@ -340,6 +255,7 @@ int TAIRuleEngine::Load_40EF50(const char* name)
     return 0;
 #endif
 }
+#pragma function(memset)
 
 // 0x40F0C0 — id of `name` in the current context's table, else a new id
 // slot (0x40E1C0) registered there as a kind-4 entry; -1 when full.
@@ -1137,14 +1053,6 @@ void TAIRuleEngine::Reset_410530()
 #endif
 }
 
-// 0x410570 — fill the error record behind +0x3FC: file name, line (-1 for
-// codes 1 and 18), message and code (unknown codes become 0x16).
-struct E410570 {
-    char file[0x104];             // +0x000
-    int line_104;                 // +0x104
-    char msg[0x80];               // +0x108
-    int code_188;                 // +0x188
-};
 MATCH_FUNC(0x410570)
 void TAIRuleEngine::Error_410570(int code, const char* msg)
 {
@@ -1175,4 +1083,103 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
         strcpy(errorOut_3FC->msg, (char*)0x662be0);
     errorOut_3FC->code_188 = code;
 #endif
+}
+
+// 0x410680 — default-construct one 24-byte operator descriptor (all zero).
+MATCH_FUNC(0x410680)
+C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
+{
+    int zero = 0;
+    *(int*)((char*)this) = zero;
+    this->valid_04 = zero;
+    this->value_08 = zero;
+    this->argc_0c = zero;
+    *(int*)((char*)this + 0x10) = zero;
+    this->t_14 = zero;
+    this->t_15 = zero;
+    this->t_16 = zero;
+    this->t_17 = zero;
+    return this;
+}
+
+// 0x4106A0 — drop the operator function.
+MATCH_FUNC(0x4106A0)
+void C_cluster_40F0C0_Op::Clear_4106A0()
+{
+    *(int*)((char*)this + 0x10) = 0x0;
+}
+
+// 0x4106B0 — fill one 24-byte operator descriptor.
+MATCH_FUNC(0x4106B0)
+void C_cluster_40F0C0_Op::Init_4106B0(int kind, unsigned char argc, int (*fn)(int, int, int, int),
+                                      unsigned char a, unsigned char b, unsigned char c, unsigned char d)
+{
+    kind_00 = kind;
+    valid_04 = 0;
+    value_08 = 0;
+    argc_0c = argc;
+    fn_10 = fn;
+    t_14 = a;
+    t_15 = b;
+    t_16 = c;
+    t_17 = d;
+}
+
+// 0x4106F0 — kind 3: refresh the +0x08 value through the +0x10 function
+// (caller 0x40E2B0 walks the +0x10 operator array). Kind-3 operators are
+// nullary functions ("true" 0x5532F0, "false" 0x409A10, "cheats-enabled"
+// 0x5542B0), so fn_10 is called with no arguments.
+MATCH_FUNC(0x4106F0)
+void C_cluster_40F0C0_Op::Refresh_4106F0()
+{
+    if (kind_00 == 3)
+        value_08 = ((int (*)())fn_10)();
+}
+
+// 0x410700 — kind 2: drop the memoized result.
+MATCH_FUNC(0x410700)
+void C_cluster_40F0C0_Op::Reset_410700()
+{
+    if (this->kind_00 == 2)
+        this->valid_04 = 0;
+}
+
+// 0x410710 — operator call. kind 1 dispatches through argc_0c (0..4 leading
+// arguments), kind 2 memoizes a nullary call, otherwise the last value is
+// returned. The stored fn_10 is called with the selected number of arguments.
+// The separate (empty) `case 3:` gives the original's early dec/return block.
+MATCH_FUNC(0x410710)
+int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
+{
+    switch (kind_00)
+    {
+    case 1:
+        switch (argc_0c)
+        {
+        case 0: value_08 = ((int (*)())fn_10)(); break;
+        case 1: value_08 = ((int (*)(int))fn_10)(a); break;
+        case 2: value_08 = ((int (*)(int, int))fn_10)(a, b); break;
+        case 3: value_08 = ((int (*)(int, int, int))fn_10)(a, b, c); break;
+        case 4: value_08 = ((int (*)(int, int, int, int))fn_10)(a, b, c, d); break;
+        }
+        return value_08;
+    case 2:
+        if (!valid_04)
+        {
+            value_08 = ((int (*)())fn_10)();
+            valid_04 = 1;
+        }
+        return value_08;
+    case 3:
+        return value_08;
+    default:
+        return value_08;
+    }
+}
+
+// 0x4107E0 — the operator's argument count (+0x0C).
+MATCH_FUNC(0x4107E0)
+int C_cluster_40F0C0_Op::Argc_4107E0()
+{
+    return this->argc_0c;
 }

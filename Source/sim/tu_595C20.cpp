@@ -7,50 +7,11 @@
 #include "C_cluster_520720.hpp"
 #include <math.h>
 
-
-
 // Scalar deleting destructor wrappers.
-
-MATCH_FUNC(0x595DD0)
-C_vt62B024* C_vt62B024::D_595DD0(int flags)
-{
-    Dtor_595E20();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x595DF0)
-C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
-{
-    owner_4 = (RGE_Game_World*)owner;
-    vtbl_0 = 0x62b024;
-    field_8 = 0;
-    field_c = 0;
-    field_e = 0;
-    field_10 = -1.0f;
-    return this;
-}
-
 
 // 0x595E20 — destructor body: free the +0x08 chain (next at +0x2C) and
 // reset the fields.
 struct S595E20Node { char pad_00[0x2c]; int next_2c; };
-MATCH_FUNC(0x595E20)
-void C_vt62B024::Dtor_595E20()
-{
-#ifndef MATCHED_NATIVE
-    vtbl_0 = 0x62b024;
-    while (field_8) {
-        int next = ((S595E20Node*)field_8)->next_2c;
-        free_5F90B0((void*)field_8);
-        field_8 = next;
-    }
-    field_e = 0;
-    field_10 = -1.0f;
-    owner_4 = 0;
-    field_c = 0;
-#endif
-}
 
 // 0x595FC0 — advance every record of the +0x08 chain whose start time lies
 // in (previous computed time, current computed time], clearing stale
@@ -119,6 +80,15 @@ public:
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
 struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
+
+// 0x595E70 — save: the three header fields, then each 0x30 record of the
+// +0x08 block with its two unit references as owner player ids (-1 none).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
+struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
+
+#undef V4F
+
 MATCH_FUNC(0x595C20)
 C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
 {
@@ -163,11 +133,44 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     return this;
 }
 
-// 0x595E70 — save: the three header fields, then each 0x30 record of the
-// +0x08 block with its two unit references as owner player ids (-1 none).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
-struct T595E70Owner { char pad_00[0x9c]; short id_9c; };
-struct T595E70Unit { char pad_00[0xc]; T595E70Owner* owner_c; };
+MATCH_FUNC(0x595DD0)
+C_vt62B024* C_vt62B024::D_595DD0(int flags)
+{
+    Dtor_595E20();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x595DF0)
+C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
+{
+    owner_4 = (RGE_Game_World*)owner;
+    vtbl_0 = 0x62b024;
+    field_8 = 0;
+    field_c = 0;
+    field_e = 0;
+    field_10 = -1.0f;
+    return this;
+}
+
+MATCH_FUNC(0x595E20)
+void C_vt62B024::Dtor_595E20()
+{
+#ifndef MATCHED_NATIVE
+    vtbl_0 = 0x62b024;
+    while (field_8) {
+        int next = ((S595E20Node*)field_8)->next_2c;
+        free_5F90B0((void*)field_8);
+        field_8 = next;
+    }
+    field_e = 0;
+    field_10 = -1.0f;
+    owner_4 = 0;
+    field_c = 0;
+#endif
+}
+
 MATCH_FUNC(0x595E70)
 void C_vt62B024::Save_595E70(int fd)
 {

@@ -10,6 +10,10 @@ public:
     virtual void vslot_00();
 };
 
+#endif
+
+
+#ifndef MATCHED_NATIVE
 // 0x587300 — TribeFishingShipUnitAIModule constructor: 13-entry type table.
 MATCH_FUNC(0x587300)
 C_vt62A460_587300::C_vt62A460_587300(int a, int b) : C_cluster_411D20(a, b)
@@ -35,6 +39,12 @@ C_vt62A460_587300::C_vt62A460_587300(int a, int b) : C_cluster_411D20(a, b)
 }
 #endif
 
+MATCH_FUNC(0x587420)
+int TribeFishingShipUnitAIModule::M_587420(int v)
+{
+    return v == 0x1f || v == 5;
+}
+
 // 0x587440 — map a small set of tags to slot 2; -1 when unknown.
 MATCH_FUNC(0x587440)
 int TribeFishingShipUnitAIModule::MapTag_587440(int a1)
@@ -45,14 +55,7 @@ int TribeFishingShipUnitAIModule::MapTag_587440(int a1)
         return -1;
 }
 
-MATCH_FUNC(0x587420)
-int TribeFishingShipUnitAIModule::M_587420(int v)
-{
-    return v == 0x1f || v == 5;
-}
-
 #ifndef MATCHED_NATIVE
-
 // 0x587470 — slot 53 (notify). 0x20F: 2 when the player's stance beats a
 // percent roll, else handled like 0x1F4: record the caller (0x201/0x209
 // notifies), flag the unit; idle (or 0x48F970-player) units resume their

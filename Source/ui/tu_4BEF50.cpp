@@ -11,6 +11,29 @@
 // +0x10C table, and three trailing zero slots; returns this.
 #include "ui/S4BEF50.hpp"
 
+// 0x4BEFB0 — call the helper on the nonzero field at +0x2b0.
+extern void __cdecl sub_5FCD00v(int a1);
+
+// 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
+// ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
+// Matched by reading +0x2A4 directly (no `prev` local) and storing +0x108
+// before +0x2A4.
+extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
+typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, char* c);
+#include "game/S438120.hpp"   // TCommSpeedControl
+#include "globals.hpp"
+
+// 0x4BF130 — format "min avg max n" of the last n frame times into this
+// object's text buffer (+0x00) and return it.
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+typedef int (__cdecl *Sprintf4_4BF130)(char* dst, const char* fmt, int a, int b, int c, int d);
+
+#include "crt/win32_imports.hpp"
+
+// sub_4BF110 (VA 0x4BF110, 0x15 bytes) - member: field_2a4 <- global function
+// pointer 0x61C3C8's result.
+
+
 MATCH_FUNC(0x4BEF50)
 S4BEF50* S4BEF50::Init_4BEF50()
 {
@@ -29,8 +52,6 @@ S4BEF50* S4BEF50::Init_4BEF50()
     return this;
 }
 
-// 0x4BEFB0 — call the helper on the nonzero field at +0x2b0.
-extern void __cdecl sub_5FCD00v(int a1);
 MATCH_FUNC(0x4BEFB0)
 void S4BEF50::Dtor_4BEFB0()
 {
@@ -57,14 +78,13 @@ int S4BEF50::Avg_4BEFD0(int n)
     return average_2b8 = sum / n;
 }
 
-// 0x4BF040 — frame tick: the ms since the last tick into +0x108 and the
-// ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
-// Matched by reading +0x2A4 directly (no `prev` local) and storing +0x108
-// before +0x2A4.
-extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
-typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, char* c);
-#include "game/S438120.hpp"   // TCommSpeedControl
-#include "globals.hpp"
+// 0x4BF020 — ms elapsed since the +0x2A4 baseline.
+MATCH_FUNC(0x4BF020)
+int S4BEF50::Elapsed_4BF020()
+{
+    return timeGetTime() - baseline_2a4;
+}
+
 MATCH_FUNC(0x4BF040)
 int S4BEF50::Tick_4BF040()
 {
@@ -84,10 +104,12 @@ int S4BEF50::Tick_4BF040()
     return last_frame_108;
 }
 
-// 0x4BF130 — format "min avg max n" of the last n frame times into this
-// object's text buffer (+0x00) and return it.
-extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
-typedef int (__cdecl *Sprintf4_4BF130)(char* dst, const char* fmt, int a, int b, int c, int d);
+MATCH_FUNC(0x4BF110)
+void S4BEF50::Restamp_4BF110()
+{
+    baseline_2a4 = g_61C3C8();
+}
+
 MATCH_FUNC(0x4BF130)
 int S4BEF50::Stats_4BF130(int n)
 {
@@ -119,22 +141,4 @@ int S4BEF50::Stats_4BF130(int n)
     }
     ((Sprintf4_4BF130)sub_5FCE14)((char*)this, "%d %d %d %d", lo, avg, hi, n);
     return (int)this;
-}
-
-#include "crt/win32_imports.hpp"
-
-// 0x4BF020 — ms elapsed since the +0x2A4 baseline.
-MATCH_FUNC(0x4BF020)
-int S4BEF50::Elapsed_4BF020()
-{
-    return timeGetTime() - baseline_2a4;
-}
-
-// sub_4BF110 (VA 0x4BF110, 0x15 bytes) - member: field_2a4 <- global function
-// pointer 0x61C3C8's result.
-
-MATCH_FUNC(0x4BF110)
-void S4BEF50::Restamp_4BF110()
-{
-    baseline_2a4 = g_61C3C8();
 }

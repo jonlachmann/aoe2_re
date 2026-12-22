@@ -5,7 +5,6 @@
 #include "sim/C_cluster_525610.hpp"   // +0x10 sprite record (0x526920.., 0x52AD70..)
 #include <math.h>
 
-
 class T627094Grid {
 public:
     void Remove_482760(T627094Tile* t, RGE_Static_Object* o);
@@ -29,7 +28,6 @@ extern char g_772215;
 extern int g_772218;
 #include "globals.hpp"
 
-
 // Scalar deleting destructor wrappers.
 
 // 0x526890 — constructor (6 args): field defaults, vtable 0x627094, then
@@ -41,6 +39,317 @@ public:
     void* vptr;
     C_vt627094_526890* Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init);
 };
+
+class Td526980 {
+public:
+    void Other_526980();
+};
+
+// The +0x18 sprite player (0x41A420 family) as these methods use it.
+class T627094bSprite {
+public:
+    virtual void s00();
+    virtual short Frame(RGE_Sprite* rec);                     // +0x04
+    virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
+    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
+    virtual void s0a();
+    virtual void SetFacing(RGE_Sprite* rec, short facing);    // +0x2c
+    unsigned char Box_41AB80(int* x0, int* y0, int* x1, int* y1, RGE_Sprite* rec, int facing);
+};
+
+#include "sim/C_vt627094_526920.hpp"
+
+// 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
+// recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
+class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
+#include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
+class T627094Del { public: virtual ~T627094Del(); };
+extern float g_61c584;
+extern float g_61c598;              // 1.0f
+extern float g_61c588;              // 0.5f
+
+// 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
+// 0x52AA10 teardown, return carried attributes, delete the sprite, detach
+// from owner/map/grid/obstruction lists, the attached objects and the group
+// (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
+// The destructor symbol carries the address in its class name.
+#include "types/gfx/C_cluster_46BE70.h"   // folded: T4AACE0Group, T627094Group
+class C_vt627094_526980 {
+public:
+    virtual void v00(int flags);
+    ~C_vt627094_526980();
+};
+
+// 0x526FD0 — load from a saved game (versioned by g_6611fc): owner player,
+// unit type, sprite record, sub-action index, position/state bytes, the
+// dropped pre-10.85 fields, the pushed values, the linked object id, then the
+// sprite object and the owner's object lists.
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* p, int n);
+class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
+public:
+#define V526FD0_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
+    V526FD0_4(0) V526FD0_4(1) V526FD0_4(2) V526FD0_4(3) V526FD0_4(4) V526FD0_4(5)
+    V526FD0_4(6) V526FD0_4(7) V526FD0_4(8) V526FD0_4(9) V526FD0_4(10) V526FD0_4(11)
+    V526FD0_4(12) V526FD0_4(13) V526FD0_4(14) V526FD0_4(15) V526FD0_4(16)
+#undef V526FD0_4
+    virtual void v44();
+    virtual void V114(RGE_Static_Object* o);                          // +0x114
+};
+
+// 0x5276E0 — draw: set the selection/player-colour globals, draw the sprite
+// (field_18) or the static graphic (field_10) at the screen offsets.
+// Fields of the type-0x19 derived object read by 0x5276E0 (past the static
+// object's 0xA4 bytes; kept as a view so the base keeps its real size).
+struct T5276E0Ext {
+    char pad_00[0xa8];
+    T627094Hit* field_a8;         // +0xa8
+    char pad_ac[0xc0 - 0xac];
+    unsigned int field_c0;        // +0xc0
+};
+
+// 0x527AE0 — draw the object's shadow/outline when enabled (0x7407AC) and
+// not on game screen 1: game modes 0/1 go to two empty (linker-folded
+// 0x409CB0) hooks, 2/3 to 0x527B60.
+extern int g_7407ac;
+class S527AE0Hooks {
+public:
+    void Hook0_409CB0(int area, short x, short y);
+    void Hook1_409CB0(int area, short x, short y);
+    void Draw_527B60(int area, short x, short y);
+};
+
+// 0x527B60 — selection overlay (game modes 2/3): pick the outline colour
+// (selected / player / flashing 0x772218 toggles), queue the footprint
+// diamond (obstruction shape via 0x49EAE0 when it has one), the selection
+// group digit, the hit-point bar, and the debug object/link id digits.
+// WIP: full size, structurally complete. Remaining diff (ours vs original):
+// (1) scratch round-robin one pick behind from the x/y adds at +0x110 (ours
+// x eax / y ecx / -h edx, original ecx / edx / eax) through the first
+// ToScreen_482270 calls; writing the toggles with an `unsigned char off` local fixes
+// that rotation but then widens `off` through a stack slot (ralog -l: the
+// toggles' temp picks are where the count differs); (2) hp bar block: ours
+// keeps sx0+23 in a register and computes sy1/sy0 with `dec edx`, the
+// original reloads sx1 ([ebp-4]) and uses lea eax,[edx-1] / lea edx,[eax-1],
+// and stores hp (ecx) for sy2 where ours constant-folds 0.
+// W8-7 (301 -> 261): the hp-bar arms store sx2, sy2, sx3, sy3 in that order
+// (the original's store order) and `sy0 = by - 2` lines the block up to the
+// same size; left in that block: the original computes sy1 with `lea eax,
+// [edx-1]` / sy0 `lea edx,[eax-1]` (ours dec edx / add edx,-2) and reloads sx1
+// for sx2 (`sx2 = sx1` reproduces the reload but costs 313 elsewhere).
+// W11 (232 -> 134): `int c = color;` in both toggles fixes the rr phase (1)
+// from the x/y adds to the end (the toggles then reload color as a dword +
+// `and eax,0xff` where the original zero-extends the global byte in edx: the
+// only diff left up there; one toggle in that form, an `off` local for
+// g_65e3c7, a named byte local, or `c` first: worse). `sy0 = sy1 - 1` puts
+// bx/by in the original's slots; left in the hp block: sy1/sy0 as dec edx
+// (orig lea eax,[edx-1] / lea edx,[eax-1]), the early `cmp hp,max`, and the
+// sx1 reload in the hp==max arm (`sx2 = sx1` reloads it but re-rotates: 147).
+// 2026-12-17 (20 -> 9): each toggle reads the global twice (`color = g;
+// int c = g;`: the byte is zero-extended from al like the original) and
+// stores g_772218 in both arms (if/else), which restores the rr phase for the
+// x/y adds. Left: the hp block only (sy1/sy0 via dec edx vs the original's
+// lea eax,[edx-1] / lea edx,[eax-1], and the early `cmp hp,max`); `sx2 = sx1`
+// now 21, sy0 = by - 2 18, sy1 before sx1 10.
+// blk-near 2026-12-18: 2 tries, best blk 9 (baseline), no drop.
+// Left: hp block sy1/sy0 use dec edx vs orig lea eax,[edx-1]/lea edx,[eax-1], and early cmp hp,max.
+// Tried sy0 = sy1; sy0 -= 1 (9), invert hp==max and swap arms (90).
+// close-WIP 2026-12-18: ralog: the `sx0 + 23` CSE temp (prio 52) holds eax into the hp==max arm, so sy1 (prio 28)
+// can't take eax (orig sy1 = eax, sy0 = edx, sx2 reloaded from sx1's home). `sx2 = sx1` gives an sx1 web in edi
+// instead (21, hp/max colours swap). Store orders of the 4 statements 10-15, sx1 = bx + 11 64, arm reorder 33.
+#include "engine-late/V5D_List.hpp"
+#include "ui/T51E7F0Entry.hpp"
+extern int g_655bc0;
+extern unsigned char g_65e3c4;
+extern unsigned char g_65e3c5;
+extern unsigned char g_65e3c7;
+extern unsigned char g_65e3c8;
+extern unsigned char g_65e3c9;
+extern V5D_List* g_7407b0;
+
+// 0x5283B0 — stat_obj::draw_frame_3d_square_back: with the game's main view
+// panel, draw the two back edges of the unit's +0xB8/+0xBC footprint square
+// in white through GDI, clipped to the view's region.
+#include "ui/C_vt621F6C.hpp"   // TField20Obj draw area, main view panel
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+#include "crt/win32_imports.hpp"
+
+// 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
+// for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
+// above it (frame g_65E3C4, background g_65E3C7, fill g_65E3C8).
+#include "types/gfx/C_cluster_461130.h"
+class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
+class T5294D0Sprite {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a();
+    virtual short SetFacing(RGE_Sprite* rec, short facing);   // +0x2c
+};
+
+// 0x529E50 — move to (x, y, z): clamp to the map, relink into the tile's
+// object list when the tile changes, derive the terrain height from the tile
+// shape (field_04) and elevation, and refresh the screen offsets.
+// 0x529AB0 — vtable +0xC4: spawn the dead-unit object (+0x50 of the type)
+// at this position through its graphic factory slot +0x1C.
+class T627094Gfx {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06();
+    virtual int Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
+};
+
+// 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
+// saved +0x20 owner id (stored as id + 1) back to an object, re-attaching
+// through vtable +0xE0.
+class S529AF0Ids { public: RGE_Static_Object* GetObject_529B40(int id); };
+
+// sub_529B40 (VA 0x529B40) - member: two-hop pointer: field_c -> +0x8c object,
+// called with the arg.
+class T5EA420 {
+public:
+    int GetObject_5EA420(int v);
+};
+
+// 0x529B60 — word-indexed dword table through a member object.
+
+// 0x529B90 — save: owner/type/target/link ids, the position and state
+// fields, the +0x5C id list and the sprite record (0x41A630).
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+struct Target529B90 { char pad_00[0x72]; short id_72; };
+#include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
+#include "app/C_vt61DDB0.hpp"
+
+// 0x52A680 / 0x52A710 — vtable +0x54 / +0x58: add v to / scale by v either
+// the hit points (mode 0, kept whole) or the line of sight (mode 1, placed
+// and alive: drop and re-add visibility through vtable +0xF4 / +0xF0).
+// 0x52A460 — vtable +0x4C: give the object to owner o (when o has this
+// type): deselect, keep the hit-point fraction, move the visibility, the
+// owner registrations (+0x114 / +0x110) and the graphic over to o's version
+// of the type, then report it through vtable +0x170 (event 0x20B).
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+static inline int PickGfx_52A460(int cur, RGE_Master_Static_Object* from, RGE_Master_Static_Object* to)
+{
+    if (cur == ((int)(RGE_Sprite*)from->standing_graphic_18))
+        return ((int)(RGE_Sprite*)to->standing_graphic_18);
+    if (cur == ((int)(void*)from->dying_graphic_20))
+        return ((int)(void*)to->dying_graphic_20);
+    if (cur == ((int)(void*)from->undead_graphic_24))
+        return ((int)(void*)to->undead_graphic_24);
+    return ((int)(RGE_Sprite*)to->standing_graphic_18);
+}
+
+// 0x52AA10 — vtable +0x68 (also run by the destructor): for a unit type that
+// reveals or is tracked (+0xB1/+0xB2), walk the players whose bit is set in
+// the tile's visibility word (0x77227C rows; high half seen, low half
+// explored): notify each one's visibility object (+0x164, 0x5DD6E0) and, for
+// +0xB2 == 1 on an unexplored bit, its +0x74 handler slot +0x64. +0xB2 == 2
+// finally reports to the owner's +0x90 object (0x45DAB0).
+// Remaining diff: register roles in the loop. The original keeps hi in ebp
+// (copied to eax for the bit test) and lo cached in ebx (spilled to the stack
+// around the +0x64 call, whose float pushes reuse ebx); ours keeps hi in ebx
+// and lo only in memory, pushing through ebp. Declaring hi before lo is
+// needed for the test/jbe guard. Tried: lo first, lo = v; lo &= 0xffff,
+// char/uchar bit tests, (lo & 1) == 0.
+#include "engine-late/C_objlists.hpp"   // player +0x164
+class T627094Handler {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
+    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
+    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
+    virtual void s18();
+    virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
+};
+struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
+class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
+
+// 0x52AD70 — the current frame's box: through the sprite player when there
+// is one, else straight from the sprite record (0x526160).
+#include "types/ui/C_cluster_499BC0.h"
+
+// 0x52AE50 — vtable +0xE0: board o (unless o's vtable +0xDC refuses and not
+// forced): leave any current carrier, take this object off the map and the
+// obstruction lists, leave its group (vtable +0x258), then attach to o
+// (o's vtable +0xE8) and deselect.
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#include "sim/C_vt627094.hpp"   // folded: T52AE50Self
+
+// 0x52AF50 — vtable +0xE8: attach o to this object's +0x24 list (created on
+// first use through vtable +0x234), link it back and move it here.
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+
+// 0x52B2C0 — vtable +0x7C: sum of scale * the second shorts of n pairs.
+struct T52B2C0Pair { short a; short b; };
+
+class T52B9C0Type {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08();
+    virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
+                          int a7, int a8, int a9, int a10, int a11);       // +0x24
+    char pad_04[0x34 - 4];
+    float f34;                    // +0x34 half width
+    float f38;                    // +0x38 half height
+};
+struct T52BDA0Pos {
+    char pad_00[0x16c];
+    float x_16c;                  // +0x16C
+    float y_170;                  // +0x170
+    void Set(float x, float y) { x_16c = x; y_170 = y; }
+};
+
+#include "sim/S52BC00.hpp"
+
+// 0x52BCA0 — vtable +0x168: variadic unit debug log (cdecl, this on the
+// stack). When logging is on (0x664560) and the unit's player passes the
+// filter (0x64D4D4, -1 = all), append to c:\aoeunit.txt (opened on first use
+// with a world-time header).
+#ifndef MATCHED_NATIVE
+typedef int (__cdecl* Fn627094Vsprintf)(char* buf, char* fmt, void* args);
+typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
+typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
+extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
+extern int g_664560;
+extern int g_64d4d4;
+extern void* g_7408e4;
+#endif
+
+// 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
+// created on first use and cached in field_70.
+class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
+    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, int c, int d, int e, int f); };
+class T627094Sounds {
+public:
+    T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
+    T627094SoundEntry* M_5EC6E0(int id);
+};
+
+// 0x52C240 — screen position of the object for a positional sound: pan in *x
+// (from the view-relative tile offset), volume in *y (depth + off-screen
+// falloff); 0 when the tile is not visible to the viewing player.
+// WIP: everything matches except one block: the original keeps a second copy of
+// the "*x = 0; *y = -5000; return 0;" fail block (own epilogue, placed after the
+// visibility tests); ours folds the !vis path into the tx<0 copy at the end.
+// Tried: goto/|| forms (fail block lands after the 0x80 arm), nested ifs,
+// inline helper, if(vis) arms, permute.py (no gain).
+extern float g_626f8c;
+#include "engine-late/C_visgrid.hpp"
+struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
+#include "ui/C_vt6213C0.hpp"   // folded: Map52C240
+#include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
+
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
+
 MATCH_FUNC(0x526890)
 C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init)
 {
@@ -66,10 +375,6 @@ C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, R
     return this;
 }
 
-class Td526980 {
-public:
-    void Other_526980();
-};
 MATCH_FUNC(0x526900)
 RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
 {
@@ -79,23 +384,6 @@ RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
     return this;
 }
 
-// The +0x18 sprite player (0x41A420 family) as these methods use it.
-class T627094bSprite {
-public:
-    virtual void s00();
-    virtual short Frame(RGE_Sprite* rec);                     // +0x04
-    virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
-    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
-    virtual void s0a();
-    virtual void SetFacing(RGE_Sprite* rec, short facing);    // +0x2c
-    unsigned char Box_41AB80(int* x0, int* y0, int* x1, int* y1, RGE_Sprite* rec, int facing);
-};
-
-
-// 0x526920 — load constructor (3 args): field defaults, vtable 0x627094, then
-// Load_526FD0(fd, owner) when `load`. Same vptr-view shape as 0x526890.
-extern char g_vt_627094;
-#include "sim/C_vt627094_526920.hpp"
 MATCH_FUNC(0x526920)
 C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int load)
 {
@@ -123,26 +411,6 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int loa
     return this;
 }
 
-// 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
-// recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
-class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
-#include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
-class T627094Del { public: virtual ~T627094Del(); };
-extern float g_61c584;
-extern float g_61c598;              // 1.0f
-extern float g_61c588;              // 0.5f
-
-// 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
-// 0x52AA10 teardown, return carried attributes, delete the sprite, detach
-// from owner/map/grid/obstruction lists, the attached objects and the group
-// (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
-// The destructor symbol carries the address in its class name.
-#include "types/gfx/C_cluster_46BE70.h"   // folded: T4AACE0Group, T627094Group
-class C_vt627094_526980 {
-public:
-    virtual void v00(int flags);
-    ~C_vt627094_526980();
-};
 MATCH_FUNC(0x526980)
 C_vt627094_526980::~C_vt627094_526980()
 {
@@ -355,22 +623,6 @@ int RGE_Static_Object::Init_526E10(RGE_Master_Static_Object* u, RGE_Player* o, f
     return 1;
 }
 
-// 0x526FD0 — load from a saved game (versioned by g_6611fc): owner player,
-// unit type, sprite record, sub-action index, position/state bytes, the
-// dropped pre-10.85 fields, the pushed values, the linked object id, then the
-// sprite object and the owner's object lists.
-extern float g_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
-class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
-public:
-#define V526FD0_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
-    V526FD0_4(0) V526FD0_4(1) V526FD0_4(2) V526FD0_4(3) V526FD0_4(4) V526FD0_4(5)
-    V526FD0_4(6) V526FD0_4(7) V526FD0_4(8) V526FD0_4(9) V526FD0_4(10) V526FD0_4(11)
-    V526FD0_4(12) V526FD0_4(13) V526FD0_4(14) V526FD0_4(15) V526FD0_4(16)
-#undef V526FD0_4
-    virtual void v44();
-    virtual void V114(RGE_Static_Object* o);                          // +0x114
-};
 MATCH_FUNC(0x526FD0)
 int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
 {
@@ -561,16 +813,6 @@ void RGE_Static_Object::TakeMode2Attrs_527680()
     }
 }
 
-// 0x5276E0 — draw: set the selection/player-colour globals, draw the sprite
-// (field_18) or the static graphic (field_10) at the screen offsets.
-// Fields of the type-0x19 derived object read by 0x5276E0 (past the static
-// object's 0xA4 bytes; kept as a view so the base keeps its real size).
-struct T5276E0Ext {
-    char pad_00[0xa8];
-    T627094Hit* field_a8;         // +0xa8
-    char pad_ac[0xc0 - 0xac];
-    unsigned int field_c0;        // +0xc0
-};
 MATCH_FUNC(0x5276E0)
 void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
 {
@@ -648,16 +890,6 @@ void RGE_Static_Object::Draw_527940(int a1, short x, short y)
         DrawPost_18(a1, x, y);
 }
 
-// 0x527AE0 — draw the object's shadow/outline when enabled (0x7407AC) and
-// not on game screen 1: game modes 0/1 go to two empty (linker-folded
-// 0x409CB0) hooks, 2/3 to 0x527B60.
-extern int g_7407ac;
-class S527AE0Hooks {
-public:
-    void Hook0_409CB0(int area, short x, short y);
-    void Hook1_409CB0(int area, short x, short y);
-    void Draw_527B60(int area, short x, short y);
-};
 MATCH_FUNC(0x527AE0)
 void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 {
@@ -679,53 +911,6 @@ void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
     }
 }
 
-// 0x527B60 — selection overlay (game modes 2/3): pick the outline colour
-// (selected / player / flashing 0x772218 toggles), queue the footprint
-// diamond (obstruction shape via 0x49EAE0 when it has one), the selection
-// group digit, the hit-point bar, and the debug object/link id digits.
-// WIP: full size, structurally complete. Remaining diff (ours vs original):
-// (1) scratch round-robin one pick behind from the x/y adds at +0x110 (ours
-// x eax / y ecx / -h edx, original ecx / edx / eax) through the first
-// ToScreen_482270 calls; writing the toggles with an `unsigned char off` local fixes
-// that rotation but then widens `off` through a stack slot (ralog -l: the
-// toggles' temp picks are where the count differs); (2) hp bar block: ours
-// keeps sx0+23 in a register and computes sy1/sy0 with `dec edx`, the
-// original reloads sx1 ([ebp-4]) and uses lea eax,[edx-1] / lea edx,[eax-1],
-// and stores hp (ecx) for sy2 where ours constant-folds 0.
-// W8-7 (301 -> 261): the hp-bar arms store sx2, sy2, sx3, sy3 in that order
-// (the original's store order) and `sy0 = by - 2` lines the block up to the
-// same size; left in that block: the original computes sy1 with `lea eax,
-// [edx-1]` / sy0 `lea edx,[eax-1]` (ours dec edx / add edx,-2) and reloads sx1
-// for sx2 (`sx2 = sx1` reproduces the reload but costs 313 elsewhere).
-// W11 (232 -> 134): `int c = color;` in both toggles fixes the rr phase (1)
-// from the x/y adds to the end (the toggles then reload color as a dword +
-// `and eax,0xff` where the original zero-extends the global byte in edx: the
-// only diff left up there; one toggle in that form, an `off` local for
-// g_65e3c7, a named byte local, or `c` first: worse). `sy0 = sy1 - 1` puts
-// bx/by in the original's slots; left in the hp block: sy1/sy0 as dec edx
-// (orig lea eax,[edx-1] / lea edx,[eax-1]), the early `cmp hp,max`, and the
-// sx1 reload in the hp==max arm (`sx2 = sx1` reloads it but re-rotates: 147).
-// 2026-12-17 (20 -> 9): each toggle reads the global twice (`color = g;
-// int c = g;`: the byte is zero-extended from al like the original) and
-// stores g_772218 in both arms (if/else), which restores the rr phase for the
-// x/y adds. Left: the hp block only (sy1/sy0 via dec edx vs the original's
-// lea eax,[edx-1] / lea edx,[eax-1], and the early `cmp hp,max`); `sx2 = sx1`
-// now 21, sy0 = by - 2 18, sy1 before sx1 10.
-// blk-near 2026-12-18: 2 tries, best blk 9 (baseline), no drop.
-// Left: hp block sy1/sy0 use dec edx vs orig lea eax,[edx-1]/lea edx,[eax-1], and early cmp hp,max.
-// Tried sy0 = sy1; sy0 -= 1 (9), invert hp==max and swap arms (90).
-// close-WIP 2026-12-18: ralog: the `sx0 + 23` CSE temp (prio 52) holds eax into the hp==max arm, so sy1 (prio 28)
-// can't take eax (orig sy1 = eax, sy0 = edx, sx2 reloaded from sx1's home). `sx2 = sx1` gives an sx1 web in edi
-// instead (21, hp/max colours swap). Store orders of the 4 statements 10-15, sx1 = bx + 11 64, arm reorder 33.
-#include "engine-late/V5D_List.hpp"
-#include "ui/T51E7F0Entry.hpp"
-extern int g_655bc0;
-extern unsigned char g_65e3c4;
-extern unsigned char g_65e3c5;
-extern unsigned char g_65e3c7;
-extern unsigned char g_65e3c8;
-extern unsigned char g_65e3c9;
-extern V5D_List* g_7407b0;
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 {
@@ -935,13 +1120,6 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     }
 }
 
-// 0x5283B0 — stat_obj::draw_frame_3d_square_back: with the game's main view
-// panel, draw the two back edges of the unit's +0xB8/+0xBC footprint square
-// in white through GDI, clipped to the view's region.
-#include "ui/C_vt621F6C.hpp"   // TField20Obj draw area, main view panel
-extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-#include "crt/win32_imports.hpp"
 MATCH_FUNC(0x5283B0)
 void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 {
@@ -1202,18 +1380,6 @@ void RGE_Static_Object::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
     area->Lock_45FD90(0, 1);
 }
 
-// 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
-// for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
-// above it (frame g_65E3C4, background g_65E3C7, fill g_65E3C8).
-#include "types/gfx/C_cluster_461130.h"
-class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
-class T5294D0Sprite {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a();
-    virtual short SetFacing(RGE_Sprite* rec, short facing);   // +0x2c
-};
 MATCH_FUNC(0x5294D0)
 void RGE_Static_Object::DrawBox_5294D0(int area, short x, short y)
 {
@@ -1385,17 +1551,6 @@ void RGE_Static_Object::UpdateDamage_529870()
     }
 }
 
-// 0x529E50 — move to (x, y, z): clamp to the map, relink into the tile's
-// object list when the tile changes, derive the terrain height from the tile
-// shape (field_04) and elevation, and refresh the screen offsets.
-// 0x529AB0 — vtable +0xC4: spawn the dead-unit object (+0x50 of the type)
-// at this position through its graphic factory slot +0x1C.
-class T627094Gfx {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
-};
 MATCH_FUNC(0x529AB0)
 int RGE_Static_Object::Corpse_529AB0()
 {
@@ -1408,10 +1563,6 @@ int RGE_Static_Object::Corpse_529AB0()
     return 0;
 }
 
-// 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
-// saved +0x20 owner id (stored as id + 1) back to an object, re-attaching
-// through vtable +0xE0.
-class S529AF0Ids { public: RGE_Static_Object* GetObject_529B40(int id); };
 MATCH_FUNC(0x529AF0)
 void RGE_Static_Object::Relink_529AF0()
 {
@@ -1426,20 +1577,11 @@ void RGE_Static_Object::Relink_529AF0()
     }
 }
 
-// sub_529B40 (VA 0x529B40) - member: two-hop pointer: field_c -> +0x8c object,
-// called with the arg.
-class T5EA420 {
-public:
-    int GetObject_5EA420(int v);
-};
-
 MATCH_FUNC(0x529B40)
 int RGE_Static_Object::GetObject_529B40(int v)
 {
     return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->GetObject_5EA420(v);
 }
-
-// 0x529B60 — word-indexed dword table through a member object.
 
 MATCH_FUNC(0x529B60)
 int RGE_Static_Object::Get_529B60(__int16 a2)
@@ -1452,12 +1594,6 @@ int RGE_Static_Object::Get_529B60(__int16 a2)
     return 0;
 }
 
-// 0x529B90 — save: owner/type/target/link ids, the position and state
-// fields, the +0x5C id list and the sprite record (0x41A630).
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
-struct Target529B90 { char pad_00[0x72]; short id_72; };
-#include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
-#include "app/C_vt61DDB0.hpp"
 MATCH_FUNC(0x529B90)
 void RGE_Static_Object::Save_529B90(int fd)
 {
@@ -1713,25 +1849,8 @@ void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
         sprite_list_18->Add_41A760(g, a, 0, 0, facet_35);
 }
 
-// 0x52A680 / 0x52A710 — vtable +0x54 / +0x58: add v to / scale by v either
-// the hit points (mode 0, kept whole) or the line of sight (mode 1, placed
-// and alive: drop and re-add visibility through vtable +0xF4 / +0xF0).
-// 0x52A460 — vtable +0x4C: give the object to owner o (when o has this
-// type): deselect, keep the hit-point fraction, move the visibility, the
-// owner registrations (+0x114 / +0x110) and the graphic over to o's version
-// of the type, then report it through vtable +0x170 (event 0x20B).
 #define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-static inline int PickGfx_52A460(int cur, RGE_Master_Static_Object* from, RGE_Master_Static_Object* to)
-{
-    if (cur == ((int)(RGE_Sprite*)from->standing_graphic_18))
-        return ((int)(RGE_Sprite*)to->standing_graphic_18);
-    if (cur == ((int)(void*)from->dying_graphic_20))
-        return ((int)(void*)to->dying_graphic_20);
-    if (cur == ((int)(void*)from->undead_graphic_24))
-        return ((int)(void*)to->undead_graphic_24);
-    return ((int)(RGE_Sprite*)to->standing_graphic_18);
-}
 // WIP (2 bytes short): the original loads field_08 into edx and copies it
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
 // ours uses one register. Tried: direct field_08 reads, a u local, u read
@@ -1773,7 +1892,10 @@ void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
     GiveAttrs_5275B0();
     this->M_407BF0(id_04, id_04, 0x20b, o->player_id, 0, 0);
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A5A0 — vtable +0x50: set attribute mode to v: 0 = maximum hit points
 // (current hit points keep their fraction), 1 = line of sight (visibility
 // redone through vtable +0xF4 / +0xF0), 0x15 = the carried attribute amount
@@ -1801,7 +1923,10 @@ void RGE_Static_Object::SetHp_52A5A0(float v, unsigned char mode)
         break;
     }
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52A680)
 void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
 {
@@ -1819,7 +1944,10 @@ void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
     }
     }
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52A710)
 void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
 {
@@ -1835,7 +1963,10 @@ void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
         break;
     }
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A7A0 — change the object's type to t (alive states only): keep the
 // hit-point fraction, move the owner's per-type counts and the obstruction
 // entries over, switch to the new type's graphic.
@@ -1867,7 +1998,10 @@ void RGE_Static_Object::SetType_52A7A0(RGE_Master_Static_Object* t)
         UpdateDamage_28();
     GiveMode2Attrs_527620();
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A8B0 — vtable +0x60: switch to type t: redo visibility for its line
 // of sight, keep the hit-point fraction, carry the standing/walking/dying
 // graphic over (vtable +0x40), and run vtable +0x28 under each type.
@@ -1899,7 +2033,10 @@ void RGE_Static_Object::Retype_52A8B0(RGE_Master_Static_Object* t)
         UpdateDamage_28();
     master_08 = old;
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A990 — vtable +0x70: kill (detach, zero hit points, state 7).
 MATCH_FUNC(0x52A990)
 void RGE_Static_Object::Kill_52A990()
@@ -1914,7 +2051,10 @@ void RGE_Static_Object::Kill_52A990()
         SetState_52AC50(7);
     }
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52A9E0 — vtable +0x74: deselect, stop, zero hit points.
 MATCH_FUNC(0x52A9E0)
 void RGE_Static_Object::ZeroHp_52A9E0()
@@ -1924,33 +2064,10 @@ void RGE_Static_Object::ZeroHp_52A9E0()
     SetSleep_52C190(0);
     hp_30 = 0;
 }
+#undef T52A460_PAD10
 
-// 0x52AA10 — vtable +0x68 (also run by the destructor): for a unit type that
-// reveals or is tracked (+0xB1/+0xB2), walk the players whose bit is set in
-// the tile's visibility word (0x77227C rows; high half seen, low half
-// explored): notify each one's visibility object (+0x164, 0x5DD6E0) and, for
-// +0xB2 == 1 on an unexplored bit, its +0x74 handler slot +0x64. +0xB2 == 2
-// finally reports to the owner's +0x90 object (0x45DAB0).
-// Remaining diff: register roles in the loop. The original keeps hi in ebp
-// (copied to eax for the bit test) and lo cached in ebx (spilled to the stack
-// around the +0x64 call, whose float pushes reuse ebx); ours keeps hi in ebx
-// and lo only in memory, pushing through ebp. Declaring hi before lo is
-// needed for the test/jbe guard. Tried: lo first, lo = v; lo &= 0xffff,
-// char/uchar bit tests, (lo & 1) == 0.
-#include "engine-late/C_objlists.hpp"   // player +0x164
-class T627094Handler {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18();
-    virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
-};
-struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
-class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
 // `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
 MATCH_FUNC(0x52AA10)
@@ -1980,7 +2097,10 @@ void RGE_Static_Object::NotifyVis_52AA10()
     if (master_08->doppelganger_b2 == 2)
         ((T627094Notify*)owner_0c->field_90)->Remove_45DAB0(this);
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
 // player that sees but has not explored the tile its +0x74 handler slot
 // +0x64 call, then register the unit in its map cell (0x45DA00).
@@ -2012,7 +2132,10 @@ void RGE_Static_Object::TrackVis_52AB60()
     }
     ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
 // side effects.
 MATCH_FUNC(0x52AC50)
@@ -2042,7 +2165,10 @@ void RGE_Static_Object::SetState_52AC50(unsigned char s)
     if (sleep_flag_49 && s != 2 && s != 6)
         SetSleep_52C190(0);
 }
+#undef T52A460_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AD50 — true unless the state byte (+0x48) is below 3 or equal to 6.
 MATCH_FUNC(0x52AD50)
 bool RGE_Static_Object::M_52AD50()
@@ -2052,10 +2178,10 @@ bool RGE_Static_Object::M_52AD50()
         return false;
     return true;
 }
+#undef T52A460_PAD10
 
-// 0x52AD70 — the current frame's box: through the sprite player when there
-// is one, else straight from the sprite record (0x526160).
-#include "types/ui/C_cluster_499BC0.h"
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AD70)
 int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 {
@@ -2069,14 +2195,12 @@ int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
     return ((C_cluster_499BC0*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
 #endif
 }
+#undef T52A460_PAD10
 
-// 0x52AE50 — vtable +0xE0: board o (unless o's vtable +0xDC refuses and not
-// forced): leave any current carrier, take this object off the map and the
-// obstruction lists, leave its group (vtable +0x258), then attach to o
-// (o's vtable +0xE8) and deselect.
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-#include "sim/C_vt627094.hpp"   // folded: T52AE50Self
 MATCH_FUNC(0x52AE50)
 void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
 {
@@ -2102,9 +2226,13 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
     if (selected_36 & 1)
         owner_0c->SelectRemove_4AD860((S622368Item*)this);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
 
-// 0x52AF50 — vtable +0xE8: attach o to this object's +0x24 list (created on
-// first use through vtable +0x234), link it back and move it here.
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AF50)
@@ -2117,7 +2245,16 @@ void RGE_Static_Object::Attach_52AF50(RGE_Static_Object* o)
     o->world_x_38 = world_x_38;
     o->world_y_3c = world_y_3c;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AF90 — detach o from this object's +0x24 attached list and clear its
 // +0x20 owner link.
 MATCH_FUNC(0x52AF90)
@@ -2126,7 +2263,16 @@ void RGE_Static_Object::Detach_52AF90(RGE_Static_Object* o)
     objects_24->Remove_49AE60((int)o);
     o->inside_obj_20 = 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52AFB0 — vtable +0xF8: the owner's visibility span table for this
 // type's line of sight.
 MATCH_FUNC(0x52AFB0)
@@ -2138,7 +2284,16 @@ void* RGE_Static_Object::Spans_52AFB0()
     int r = (int)master_08->line_of_sight_2c;
     return ((T627094Vis*)o->visible_88)->Spans_5DDD00(r, 0);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AFE0)
 int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 {
@@ -2164,7 +2319,16 @@ int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
     }
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B110 — the inverse of 0x52AFE0: drop this object's visibility.
 // WIP: only o/vis swap registers (original o=ebx, vis=ebp); 20 variants tried.
 // Batch 12 also tried (no change): the exact 0x52AFE0 shape (x0..y1 temps,
@@ -2200,10 +2364,16 @@ void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
         }
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-// 0x52B2C0 — vtable +0x7C: sum of scale * the second shorts of n pairs.
-struct T52B2C0Pair { short a; short b; };
-
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B220 — vtable +0x78: take the vtable +0x7C damage; below one hit
 // point die (0x52C190(0)); play the type's +0x4C hit sound at the 0x52C240
 // position without disturbing the random sequence.
@@ -2224,7 +2394,16 @@ void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4
         srand_5FCA3B(seed);
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B2C0)
 float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 {
@@ -2236,7 +2415,16 @@ float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, 
     }
     return sum;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B300 — vtable +0x80: turn by d facings, wrapped to the graphic's
 // +0x60 facing count.
 MATCH_FUNC(0x52B300)
@@ -2250,7 +2438,16 @@ void RGE_Static_Object::Turn_52B300(int d)
         f -= n;
     SetFacing_52C200(f);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B350 — vtable +0x8C: set or add to the carried attribute amount,
 // optionally capped at the type's +0x84.
 MATCH_FUNC(0x52B350)
@@ -2266,7 +2463,16 @@ void RGE_Static_Object::SetAttr_52B350(float v, char add, char clamp)
             attribute_amount_held_44 = m;
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B3A0 — vtable +0x94: add v hit points (damage never leaves less than
 // one), capped at the type's maximum; 1 when capped.
 MATCH_FUNC(0x52B3A0)
@@ -2283,7 +2489,16 @@ char RGE_Static_Object::Heal_52B3A0(float v)
     }
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B400)
 void RGE_Static_Object::AddWorker_52B400(int a, int b, int c)
 {
@@ -2292,7 +2507,16 @@ void RGE_Static_Object::AddWorker_52B400(int a, int b, int c)
         worker_num_4f++;
     SetSleep_52C190(0);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B420 — vtable +0xD0: count the +0x4F timer down; at zero, restart
 // (0x52C190(1)) when alive with hit points left or in state 6.
 MATCH_FUNC(0x52B420)
@@ -2307,7 +2531,16 @@ void RGE_Static_Object::Tick_52B420(int a)
             SetSleep_52C190(1);
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Edge-to-edge distance to another object (footprint radii subtracted, each
 // axis clamped at 0); FLT_MAX when there is none.
 MATCH_FUNC(0x52B460)
@@ -2315,7 +2548,16 @@ float RGE_Static_Object::Dist_52B460(RGE_Static_Object* o)
 {
     return Dist_52B480(o, world_x_38, world_y_3c);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52B480)
 float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
 {
@@ -2332,7 +2574,16 @@ float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
         d = 0.0f;
     return d;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Distance from this object's footprint edge to a point (z unused).
 MATCH_FUNC(0x52B510)
 float RGE_Static_Object::Dist_52B510(float x, float y, float z)
@@ -2349,7 +2600,16 @@ float RGE_Static_Object::Dist_52B510(float x, float y, float z)
         d = 0.0f;
     return d;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B590 — hit test the sprite at (x, y) relative to the object's screen
 // position minus (ox, oy); with a radius r, also every offset in [-r, r).
 MATCH_FUNC(0x52B590)
@@ -2376,7 +2636,16 @@ char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
     }
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B670 — does the sprite's frame box (at the screen position plus
 // (ox, oy)) intersect the rectangle (l, t)-(r, b)?
 // WIP (~52 lines): structure, stack slots and branch layout match; only the
@@ -2430,7 +2699,16 @@ char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r
     }
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B820 — set the stored position (+0x38/+0x3c/+0x40) without the
 // SetLocation side effects.
 MATCH_FUNC(0x52B820)
@@ -2440,25 +2718,16 @@ void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
     world_y_3c = y;
     world_z_40 = z;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-class T52B9C0Type {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08();
-    virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
-                          int a7, int a8, int a9, int a10, int a11);       // +0x24
-    char pad_04[0x34 - 4];
-    float f34;                    // +0x34 half width
-    float f38;                    // +0x38 half height
-};
-struct T52BDA0Pos {
-    char pad_00[0x16c];
-    float x_16c;                  // +0x16C
-    float y_170;                  // +0x170
-    void Set(float x, float y) { x_16c = x; y_170 = y; }
-};
-
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B840 — scatter the attached objects (+0x24, last first) around this
 // one: each is placed next to the most recently placed object on a stack of
 // up to 29 anchors (0x52B9C0), popping anchors that have no room left.
@@ -2503,7 +2772,16 @@ char RGE_Static_Object::Scatter_52B840(int zone)
     return n;
 #endif
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52B9C0 — try up to 50 random spots on the four sides of the (w, h) box
 // around (ox, oy), padded by the type's half size: on the map, in `zone` (or
 // a zone 0x52BE30 accepts) when zone != -1, placeable by the type (+0x24)
@@ -2558,15 +2836,32 @@ char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type
     return 0;
 #endif
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-#include "sim/S52BC00.hpp"
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BC00)
 S52BC00* S52BC00::Init_52BC00()
 {
     *(int*)((char*)this) = 0;
     return this;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BC10 / 0x52BC40 — free / push onto the singly linked list at +0x00.
 MATCH_FUNC(0x52BC10)
 void S52BC00::Free_52BC10()
@@ -2578,7 +2873,16 @@ void S52BC00::Free_52BC10()
         head_00 = next;
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BC40)
 void S52BC00::Push_52BC40(int a, int b, int c, char d)
 {
@@ -2591,20 +2895,16 @@ void S52BC00::Push_52BC40(int a, int b, int c, char d)
     n->d_0c = d;
     *head = n;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-// 0x52BCA0 — vtable +0x168: variadic unit debug log (cdecl, this on the
-// stack). When logging is on (0x664560) and the unit's player passes the
-// filter (0x64D4D4, -1 = all), append to c:\aoeunit.txt (opened on first use
-// with a world-time header).
-#ifndef MATCHED_NATIVE
-typedef int (__cdecl* Fn627094Vsprintf)(char* buf, char* fmt, void* args);
-typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
-typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
-extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
-extern int g_664560;
-extern int g_64d4d4;
-extern void* g_7408e4;
-#endif
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BCA0)
 void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
 {
@@ -2627,23 +2927,32 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
         ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "UNIT #%5d\n", id_04);
 #endif
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BDA0 — the unit's action/AI object (+0x6C).
 MATCH_FUNC(0x52BDA0)
 T52BDA0Pos* RGE_Static_Object::GetAI_52BDA0()
 {
     return (T52BDA0Pos*)ai_6c;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-// 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
-// created on first use and cached in field_70.
-class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
-    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, int c, int d, int e, int f); };
-class T627094Sounds {
-public:
-    T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
-    T627094SoundEntry* M_5EC6E0(int id);
-};
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BDB0)
 char RGE_Static_Object::Sound_52BDB0(int a, int b)
@@ -2661,7 +2970,16 @@ char RGE_Static_Object::Sound_52BDB0(int a, int b)
         return e->M_5EC090(a, b);
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BE30 — the sound entry's 0x5EB8B0(z, zone) test (entry resolved as
 // in 0x52BDB0).
 MATCH_FUNC(0x52BE30)
@@ -2678,7 +2996,16 @@ char RGE_Static_Object::M_52BE30(char z, int zone)
         return e->M_5EB8B0(z, zone);
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BEA0 — 0x52BDB0 at the object's own tile position.
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BEA0)
@@ -2695,7 +3022,16 @@ char RGE_Static_Object::Sound_52BEA0()
         return e->M_5EC090((int)world_x_38, (int)world_y_3c);
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52BF20 / 0x52BFB0 — the sound entry's 0x5EC0F0 (at the object's tile)
 // and 0x5EC270 calls (entry resolved as in 0x52BDB0).
 MATCH_FUNC(0x52BF20)
@@ -2714,7 +3050,16 @@ int RGE_Static_Object::Sound_52BF20(int a, int b)
         return e->Find_5EC0F0(a, x, y, b, 0);
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52BFB0)
 int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 {
@@ -2729,7 +3074,38 @@ int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
         return e->Nearest_5EC270(a, b, c, d, f, g);
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+// 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
+MATCH_FUNC(0x52C040)
+int RGE_Static_Object::HasGroup_52C040()
+{
+    int r = 0;
+    if (group_id_78 != -1) {
+        C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
+        if (g && g->f_f4)
+            r = 1;
+    }
+    return r;
+}
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
+
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C080 — append v to the growable int list (+0x5C items, +0x60 count,
 // +0x64 capacity; first 24, then doubled, new slots -1).
 MATCH_FUNC(0x52C080)
@@ -2756,20 +3132,16 @@ void RGE_Static_Object::Push_52C080(int v)
     id_list_5c[id_list_count_60] = v;
     id_list_count_60++;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-// 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
-MATCH_FUNC(0x52C040)
-int RGE_Static_Object::HasGroup_52C040()
-{
-    int r = 0;
-    if (group_id_78 != -1) {
-        C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
-        if (g && g->f_f4)
-            r = 1;
-    }
-    return r;
-}
-
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C130 — mark the map rectangle covered by the unit's footprint
 // (radius +0x34/+0x38, height +0x3c) via map 0x47C740.
 MATCH_FUNC(0x52C130)
@@ -2780,7 +3152,16 @@ void RGE_Static_Object::Set_52C130()
         (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
         (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Set the facing byte and re-orient the sprite at the current tile position.
 MATCH_FUNC(0x52C200)
 void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
@@ -2791,20 +3172,16 @@ void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
             sprite_list_18->SetFacing(facing, (int)world_x_38, (int)world_y_3c);
     }
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
-// 0x52C240 — screen position of the object for a positional sound: pan in *x
-// (from the view-relative tile offset), volume in *y (depth + off-screen
-// falloff); 0 when the tile is not visible to the viewing player.
-// WIP: everything matches except one block: the original keeps a second copy of
-// the "*x = 0; *y = -5000; return 0;" fail block (own epilogue, placed after the
-// visibility tests); ours folds the !vis path into the tx<0 copy at the end.
-// Tried: goto/|| forms (fail block lands after the 0x80 arm), nested ifs,
-// inline helper, if(vis) arms, permute.py (no gain).
-extern float g_626f8c;
-#include "engine-late/C_visgrid.hpp"
-struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
-#include "ui/C_vt6213C0.hpp"   // folded: Map52C240
-#include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
 // inline fail helper on either copy and an outer tx>=0 if still merge.
@@ -2872,7 +3249,16 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
     }
     return *y > -5000;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10
 
+#define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AE50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
+#define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
+    virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),
 // 1 = the type has a non-zero 3D size (+0x34/+0x38/+0x3C all > 0), 3/4 always.
 MATCH_FUNC(0x52C620)
@@ -2892,3 +3278,6 @@ int RGE_Static_Object::IsMode_52C620(int mode)
         return 1;
     return 0;
 }
+#undef T52A460_PAD10
+#undef T52AE50_PAD10
+#undef T52AF50_PAD10

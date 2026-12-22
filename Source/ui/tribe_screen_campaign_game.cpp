@@ -4,7 +4,6 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt624AF4.hpp"
 
-
 // 0x4E8620 — constructor ("Campaign Game Screen", vtable 0x624AF4): screen
 // base ctor 0x4B9B30 (EH state 0), reset the fields, load the "cam" screen
 // info, then build the title text, the scenario list, the back button (tab
@@ -78,6 +77,84 @@ public:
     char pad_97c[0x984 - 0x97c];
     TListPnl4E8620* f_984;        // +0x984
 };
+#endif
+
+class Td4e8940 {
+public:
+    void Other_4e8940();
+};
+
+// 0x4E8940 — dtor: release the child panels (0x4A2120), then the screen base
+// dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).
+
+class B4E8940 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4E8940();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7e4 - 4];
+};
+class C_vt624AF4_4E8940 : public B4E8940 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt624AF4_4E8940();
+    void* f_7e4;                  // +0x7E4
+    char pad_7e8[0x7fc - 0x7e8];
+    void* f_7fc;                  // +0x7FC
+    void* f_800;                  // +0x800
+    void* f_804;                  // +0x804
+    void* f_808;                  // +0x808
+    void* f_80c;                  // +0x80C
+    void* f_810[8];               // +0x810
+    char pad_830[0x8d0 - 0x830];
+    void* f_8d0[8];               // +0x8D0
+    char pad_8f0[0x970 - 0x8f0];
+    void* f_970;                  // +0x970
+    void* f_974;                  // +0x974
+    void* f_978;                  // +0x978
+    void* f_97c;                  // +0x97C
+    void* f_980;                  // +0x980
+    void* f_984;                  // +0x984
+    void* f_988;                  // +0x988
+};
+
+// 0x4E8880 — reset the child panel pointers and the eight per-scenario button
+// tables, and sync the game object's +0x9BE byte from 0x422320.
+#include "sim/C_vt62C1E0.hpp"
+
+// 0x4E8A70 — slot +0xC4 child notify: back opens the mission dialog, main
+// menu rebuilds the main menu screen, +0x978 quits through 0x41F5F0, and a
+// scenario button (id 1..8) selects that scenario before opening the dialog.
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt6251E4.hpp"   // T4E91A0_4E91A0 mission dialog ctor
+#include "gfx/T464FD0.hpp"
+class T4E8A70Menu {              // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
+public:
+    T4E8A70Menu();
+    char pad_00[0xd2c];
+};
+
+// 0x4E8C40 — read the campaign button table: extract resource 'bina' 0xC4A8
+// to a temp file, read it whole, split it into up to eight lines and parse
+// each line's space-separated numbers into the per-button tables (the last
+// four optional), then close and delete the temp file.
+#ifndef MATCHED_NATIVE
+#include "ui/tu_4BE0F0.hpp"
+#endif
+
+// 0x4E8EA0 — build the campaign buttons: map each "cam<n>" campaign file to
+// its button n (+0x8B0), then create the eight picture buttons (+0x810) and
+// their eight caption texts (+0x8D0) from the table 0x4E8C40 read.
+#ifndef MATCHED_NATIVE
+#include "sim/C_tpnl_btn.hpp"
+#include <stdio.h>
+#include <string.h>
+#endif
+
+// 0x4E9110 — open the "Game Mission Dialog" and drop the campaign screen.
+
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8620)
 C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
 {
@@ -119,10 +196,6 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
 }
 #endif
 
-class Td4e8940 {
-public:
-    void Other_4e8940();
-};
 MATCH_FUNC(0x4E8860)
 TRIBE_Screen_Campaign_Game* TRIBE_Screen_Campaign_Game::D_4E8860(int flags)
 {
@@ -132,68 +205,6 @@ TRIBE_Screen_Campaign_Game* TRIBE_Screen_Campaign_Game::D_4E8860(int flags)
     return this;
 }
 
-
-// 0x4E8940 — dtor: release the child panels (0x4A2120), then the screen base
-// dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).
-
-class B4E8940 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4E8940();                   // 0x4B9B50
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
-};
-class C_vt624AF4_4E8940 : public B4E8940 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_vt624AF4_4E8940();
-    void* f_7e4;                  // +0x7E4
-    char pad_7e8[0x7fc - 0x7e8];
-    void* f_7fc;                  // +0x7FC
-    void* f_800;                  // +0x800
-    void* f_804;                  // +0x804
-    void* f_808;                  // +0x808
-    void* f_80c;                  // +0x80C
-    void* f_810[8];               // +0x810
-    char pad_830[0x8d0 - 0x830];
-    void* f_8d0[8];               // +0x8D0
-    char pad_8f0[0x970 - 0x8f0];
-    void* f_970;                  // +0x970
-    void* f_974;                  // +0x974
-    void* f_978;                  // +0x978
-    void* f_97c;                  // +0x97C
-    void* f_980;                  // +0x980
-    void* f_984;                  // +0x984
-    void* f_988;                  // +0x988
-};
-#ifndef MATCHED_NATIVE
-MATCH_FUNC(0x4E8940)
-C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
-{
-    Destroy_4A2120(&f_7e4);
-    Destroy_4A2120(&f_984);
-    Destroy_4A2120(&f_988);
-    Destroy_4A2120(&f_7fc);
-    Destroy_4A2120(&f_800);
-    Destroy_4A2120(&f_804);
-    Destroy_4A2120(&f_808);
-    Destroy_4A2120(&f_80c);
-    Destroy_4A2120(&f_970);
-    Destroy_4A2120(&f_974);
-    Destroy_4A2120(&f_978);
-    Destroy_4A2120(&f_97c);
-    Destroy_4A2120(&f_980);
-    for (int i = 0; i < 8; i++)
-    {
-        Destroy_4A2120(&f_810[i]);
-        Destroy_4A2120(&f_8d0[i]);
-    }
-}
-#endif
-
-// 0x4E8880 — reset the child panel pointers and the eight per-scenario button
-// tables, and sync the game object's +0x9BE byte from 0x422320.
-#include "sim/C_vt62C1E0.hpp"
 MATCH_FUNC(0x4E8880)
 void TRIBE_Screen_Campaign_Game::Init_4E8880()
 {
@@ -226,17 +237,31 @@ void TRIBE_Screen_Campaign_Game::Init_4E8880()
     }
 }
 
-// 0x4E8A70 — slot +0xC4 child notify: back opens the mission dialog, main
-// menu rebuilds the main menu screen, +0x978 quits through 0x41F5F0, and a
-// scenario button (id 1..8) selects that scenario before opening the dialog.
-#include "ui/C_cluster_49F630.hpp"
-#include "ui/C_vt6251E4.hpp"   // T4E91A0_4E91A0 mission dialog ctor
-#include "gfx/T464FD0.hpp"
-class T4E8A70Menu {              // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
-public:
-    T4E8A70Menu();
-    char pad_00[0xd2c];
-};
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4E8940)
+C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
+{
+    Destroy_4A2120(&f_7e4);
+    Destroy_4A2120(&f_984);
+    Destroy_4A2120(&f_988);
+    Destroy_4A2120(&f_7fc);
+    Destroy_4A2120(&f_800);
+    Destroy_4A2120(&f_804);
+    Destroy_4A2120(&f_808);
+    Destroy_4A2120(&f_80c);
+    Destroy_4A2120(&f_970);
+    Destroy_4A2120(&f_974);
+    Destroy_4A2120(&f_978);
+    Destroy_4A2120(&f_97c);
+    Destroy_4A2120(&f_980);
+    for (int i = 0; i < 8; i++)
+    {
+        Destroy_4A2120(&f_810[i]);
+        Destroy_4A2120(&f_8d0[i]);
+    }
+}
+#endif
+
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8A70)
 int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, int id2)
@@ -274,12 +299,7 @@ int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, in
 }
 #endif
 
-// 0x4E8C40 — read the campaign button table: extract resource 'bina' 0xC4A8
-// to a temp file, read it whole, split it into up to eight lines and parse
-// each line's space-separated numbers into the per-button tables (the last
-// four optional), then close and delete the temp file.
 #ifndef MATCHED_NATIVE
-#include "ui/tu_4BE0F0.hpp"
 MATCH_FUNC(0x4E8C40)
 void TRIBE_Screen_Campaign_Game::M_4E8C40()
 {
@@ -354,13 +374,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8C40()
 }
 #endif
 
-// 0x4E8EA0 — build the campaign buttons: map each "cam<n>" campaign file to
-// its button n (+0x8B0), then create the eight picture buttons (+0x810) and
-// their eight caption texts (+0x8D0) from the table 0x4E8C40 read.
 #ifndef MATCHED_NATIVE
-#include "sim/C_tpnl_btn.hpp"
-#include <stdio.h>
-#include <string.h>
 MATCH_FUNC(0x4E8EA0)
 void TRIBE_Screen_Campaign_Game::M_4E8EA0()
 {
@@ -415,7 +429,6 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
 }
 #endif
 
-// 0x4E9110 — open the "Game Mission Dialog" and drop the campaign screen.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E9110)
 void TRIBE_Screen_Campaign_Game::OpenMission_4E9110()

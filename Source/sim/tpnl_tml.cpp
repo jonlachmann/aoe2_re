@@ -63,6 +63,286 @@ public:
     int d_25c[8];
     C_vt62C064_5AD270();
 };
+
+// ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
+class Td5ad430 {
+public:
+    void Other_5ad430();
+};
+
+// 0x5AD430 — TRIBE_Panel_Timeline destructor body (called by the deleting dtor 0x5AD410):
+// free the column records (+0x1E0, 0x5B0970 each) and the legend markers
+// (+0x1E8, 0x5B08C0 each) with their arrays, the three shapes (+0x154/+0x15C/
+// +0x164), destroy the four text-panel tables (0x4A2120), then the panel base
+// dtor 0x4A03B0. The vtable store is compiler-emitted (EH state 0 = base).
+#ifndef MATCHED_NATIVE
+class B5AD430 {
+public:
+    virtual void vslot_00(int a1);
+    ~B5AD430();                    // 0x4A03B0
+};
+class C_vt62C064_5AD430 : public B5AD430 {
+public:
+    virtual void vslot_00(int a1);
+    char pad_04[0x154 - 0x04];
+    TShape* shape_154;
+    char pad_158[0x15c - 0x158];
+    TShape* shape_15c;
+    char pad_160[0x164 - 0x160];
+    TShape* shape_164;
+    char pad_168[0x1dc - 0x168];
+    int count_1dc;
+    S5B0910** items_1e0;
+    int count_1e4;
+    S5B08C0** items_1e8;
+    void* a_1ec[10];
+    void* b_214[10];
+    void* c_23c[8];
+    void* d_25c[8];
+    ~C_vt62C064_5AD430();
+    void Destroy_4A2120(void* slot);
+};
+#endif
+
+// 0x5AD5E0 — set up the timeline (achievements chart) panel: panel base setup
+// (0x4A0460), fill colour/border (a14..a17; a16 also selects frame mode 1),
+// palette indices for black/white/grey (+0x140..+0x142; the first two then
+// reset to 0/0xFF), the four font records a7..a10 (3 dwords each), text
+// colours, the background (a11) and marker (a12) shapes; then the two 10-entry
+// legend text rows (+0x1EC/+0x214, " ") and the two 8-entry player text rows
+// (+0x23C/+0x25C, empty), the seven legend captions (string ids 0x2C58..
+// 0x2C63; the last two columns get " ") and their positions: seven columns of
+// (width - 27) / 7 from x 31, rows at height - 32 and height - 20.
+#ifndef MATCHED_NATIVE
+#include "ui/C_pnl_txt.hpp"
+extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
+extern char g_662be0[];   // empty string
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
+// Slot +0xF4 (0x5B0A90) is the screen's own first virtual.
+class Scr5AD5E0 : public TPanel {
+public:
+    virtual int MakeText_F4(TRIBE_Panel_Timeline* parent, TTextPanel** out, int a3, int x, int y, int w, int h,
+                            int font, int a9, int a10, int a11);
+};
+#endif
+
+extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
+
+// Family 0x5AE440/70/A0/D0: four setters writing three consecutive dwords in the
+// block at +0x100 (+0x10c, +0x118, +0x124), each then calling virtual slot 0x20
+// with 1.
+
+#include "sim/S5AGetBulk.hpp"
+
+// 0x5AE710 — slot +0x30 draw: base draw, clear the redraw state; when
+// drawable, pre-draw, the six graph/legend passes, post-draw.
+#include "ui/C_vt621F6C.hpp"
+
+// 0x5AE770 — draw the graph axes: five filled bars (colours +0x140/+0x141)
+// around the graph area (+0x19C wide, +0x1A0 high) offset from the panel
+// origin, then the three axis labels (strings 0x2C57/0x2C56/0x2C64) with the
+// legend font (+0x100) and text colour (+0x144) through GDI on the surface DC.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+class T5AE770View {
+public:
+    int GetX_47DA00();   // +0x0C x
+    int GetCurrentPanel_49F620();   // +0x10 y
+};
+#endif
+
+// 0x5AEC30 — draw the seven legend key icons of the marker shape (+0x15C,
+// frames 0,1,2,7,8,3,9) in a row along the bottom edge: x from +0x0C + 17 in
+// (width - 27) / 7 steps, y = height + top - 26. Missing shape/frames: no-op.
+class T5AEC30View {
+public:
+    int GetX_47DA00();   // +0x0C
+    int Get_5C07A0();   // +0x14
+    int Get_5C05A0();   // +0x18
+    int GetCurrentPanel_49F620();   // +0x10
+};
+
+// 0x5AED70 — palette index for player's graph colour (which 1 = edge, else
+// fill); white when the player is out of range or missing.
+#ifndef MATCHED_NATIVE
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+#include "game/C_vt61E15C.hpp"
+#endif
+
+// 0x5AEE00 — fill the column records: walk the history (+0x1B0 entries) and
+// lay out one column per entry (0x5AF080 then 0x5AF320 at the running x),
+// x advancing by the +0x1A4 scale with its fraction carried; while skipping
+// (+0x1D0 > 0), up to +0x1D0 entries with no player event (0x5398D0) are
+// dropped, one every +0x1D4 columns (fraction carried). Column groups of
+// +0x1A8 (steps / 12, at least 1) start a new label; then build the legend
+// markers (0x5AF540).
+#ifndef MATCHED_NATIVE
+#include "sim/S538660.hpp"
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+static inline RGE_Game_World* T5AEE00W() { return g_game_6645c4->world_41C; }
+struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
+#endif
+
+// 0x5AF080 — fill history entry `entry` into column `col`: sum every player's
+// two resource values (0x5397A0) as the column total (new maximum -> +0x1B4/
+// +0x1B8), then per player row store entry/col/total/value/parts/row into the
+// column record and copy the player's site events of this entry (0x539910 /
+// 0x539890; kinds 11/12 only at f14 == 1.0) into it (0x5B09E0). With `first`
+// set, a kind-3 total event goes to record [entry]. Note: the event copy
+// writes +0x14 twice (f10, then f14) and never +0x18 (original bug).
+#ifndef MATCHED_NATIVE
+class T5AF080Ev {
+public:
+    unsigned char key_00;
+    char pad_01[3];
+    int f04;
+    int f08;
+    int f0c;
+    float f10;
+    float f14;
+    float f18;
+    T5AF080Ev();                   // 0x5B0800
+    ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
+};
+static inline RGE_Game_World* T5AF080W() { return g_game_6645c4->world_41C; }
+#endif
+
+// 0x5AF540 — turn the column records' pending event lists into legend
+// markers: count the non-null events of every (column, player row) record,
+// allocate +0x1E8 for them, then per event new a 0xB0 marker (0x5B0870) with
+// the event time, the record's bar rect, the player colour byte (+0x155) and
+// row, move the event into it, build its labels (0x5AF760) and append it.
+#ifndef MATCHED_NATIVE
+class T5AF540Marker {
+public:
+    S5B0800* rec_00;
+    int f04;
+    int x_08;
+    int y_0c;
+    int len_10;
+    unsigned char color_14;
+    unsigned char player_15;
+    char pad_16[2];
+    int value_18;
+    char pad_1c[0xb0 - 0x1c];
+    T5AF540Marker();               // 0x5B0870
+};
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x5AF760 — build a legend marker's two label lines by event kind: kinds
+// 0..2 load string 0x106A..0x106C into line 1, kind 3 prints the value (+0x18)
+// and the event time (world +0x26C * +0x04, as h:mm) into lines 1/2 with
+// their lengths; then the icon flag from 0x5AF950, cleared for kinds 6/7/12.
+struct T5AF760Marker {
+    S5B0800* rec_00;
+    int time_04;
+    char pad_08[0x18 - 0x08];
+    int value_18;
+    char pad_1c[0x3c - 0x1c];
+    int len_3c;
+    char text_40[0x34];
+    int len_74;
+    char text_78[0x34];
+    int icon_ac;
+};
+class T5AF950View {
+public:
+    int M_5AF950(S5B0870* m);
+};
+
+#endif
+
+// 0x5AF950 — place a legend marker's icon and label: the icon frame by event
+// kind (as 0x5B0220) must exist in the marker shape (+0x15C; 16x16 without
+// one) and fit the bar (+0x10) and the graph x range, else no icon (returns
+// 0). The icon is centred on the bar at x; the label goes right of x (kinds
+// 0/2: clamped to the graph, below the bar; kind 1: at the top; kind 9: two
+// characters under the icon).
+#ifndef MATCHED_NATIVE
+struct T5AF950Marker {
+    S5B0800* rec_00;
+    int f04;
+    int x_08;
+    int y_0c;
+    int len_10;
+    char pad_14[0x24 - 0x14];
+    int icon_x_24;
+    int icon_y_28;
+    int text_x_2c;
+    int text_y_30;
+    char pad_34[0x3c - 0x34];
+    int len_3c;
+    char text_40[0x34];
+};
+struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
+#endif
+
+// 0x5AFE40 — draw the timeline: for every column pixel of every history
+// column, stack each player's band (fill + edge colour); when the column is
+// wider than one step the band heights are interpolated (0x5AFDB0) and the
+// rounding error is carried down the stack.
+// WIP: 89 instructions differ (was 103; permute: moved bc and x declarations earlier; rejected candidate that moved acc += h - hi after the rounding check and e computation, changing rounding timing). Left: register allocation/scheduling differences.
+// WIP: 87 instructions differ (was 89; permute: swapped acc += h - hi before bc read, independent local update/field read; kept prior bc/x decl moves). Left: register/scheduling differences.
+// 2026-12-21 (wave 5, 87 -> 74): the two Lerp calls read rb's +0x20 record +8 through an inline
+// accessor, and the first also ra's (accessor sweep + 12-combination cross product); the e Lerp's ra
+// record through Rec_5AFE40 (greedy accessor search): 74 -> 72. Left: frame
+// slot numbering (start/w/acc and friends one slot off) and the rb/y register story above.
+// 2026-12-21 (wave 6, 72 -> 30): bc read right before the e Lerp, after `int ea = ..` (the e Lerp's
+// arguments as locals in left-to-right order) and the first Lerp's ra height as an `int ha` local
+// (declmove.py: each declaration moved through its block; argloc.py). Left: frame slot numbering of
+// p/k/hi and friends, the else arm's Lerp argument loads (ha/hb locals or plain chains: 39..49).
+// Then (30 -> 15) one function-scope `int hi` for the two arms' block-scoped `int hi` (scopehoist.py).
+// Left: the `y + hi` lea operand order (any `hi + y` site subset: 15), the else arm's Lerp argument
+// loads, its lim load order.
+static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
+static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
+
+// 0x5B0220 — draw the special-event markers: per event kind a marker line
+// and an icon frame (shape +0x15C), then the two-line labels of kind-3
+// events (Win32 GDI on the locked surface DC, font +0x10C).
+#ifndef MATCHED_NATIVE
+#include "ui/T51E7F0Entry.hpp"
+#endif
+
+// 0x5B0530 — (re)build the graph: free the per-player column records and the
+// legend markers, lay out the graph area from the panel rect, find the longest
+// player history (player +0x1674 count), derive the column scale, allocate
+// (players - 1) * columns 0x5B0910 records, then fill them (0x5AEE00) and
+// place the name texts (0x5B0C30).
+#ifndef MATCHED_NATIVE
+#include "sim/S538660.hpp"
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+#endif
+
+// 0x5B08C0..0x5B09E0 — the 0x5B0910 container (two -1 key pairs, a 0x14
+// S5B08F0 at +0x20 and a growable S5B0800* list +0x24 cap / +0x28 count /
+// +0x2C items) and the holder slot that owns one. Allocation goes through
+// operator new (0x5F8F60) + the record init methods (no EH frame).
+class S4378C0 { public: void D_4378C0(); };       // folded empty destructor
+
+// Guest-only bodies (folded 0x4378C0 dtor, guest heap).
+
+// 0x5B0A90 — slot +0xF4: create a text panel at the unscaled rect with the
+// font slot `font` (10 when negative) for all four states, the a9/a10
+// alignment, a11, and the +0x134..+0x13C colours.
+#ifndef MATCHED_NATIVE
+#include "ui/C_pnl_txt.hpp"
+#include "ui/C_vt622368.hpp"
+
+#endif
+
+#ifdef MATCHED_NATIVE
+// Native stub for the marker label body 0x5AF760 (guest-only: world/string helpers).
+int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
+#endif
+
+
 MATCH_FUNC(0x5AD270)
 C_vt62C064_5AD270::C_vt62C064_5AD270()
 {
@@ -129,11 +409,6 @@ C_vt62C064_5AD270::C_vt62C064_5AD270()
     f162 = 0x10;
 }
 
-// ---- 0x5AD410-0x5AED60: methods of the screen itself (formerly sim/free_sim.cpp).
-class Td5ad430 {
-public:
-    void Other_5ad430();
-};
 MATCH_FUNC(0x5AD410)
 TRIBE_Panel_Timeline* TRIBE_Panel_Timeline::D_5AD410(int flags)
 {
@@ -143,38 +418,7 @@ TRIBE_Panel_Timeline* TRIBE_Panel_Timeline::D_5AD410(int flags)
     return this;
 }
 
-// 0x5AD430 — TRIBE_Panel_Timeline destructor body (called by the deleting dtor 0x5AD410):
-// free the column records (+0x1E0, 0x5B0970 each) and the legend markers
-// (+0x1E8, 0x5B08C0 each) with their arrays, the three shapes (+0x154/+0x15C/
-// +0x164), destroy the four text-panel tables (0x4A2120), then the panel base
-// dtor 0x4A03B0. The vtable store is compiler-emitted (EH state 0 = base).
 #ifndef MATCHED_NATIVE
-class B5AD430 {
-public:
-    virtual void vslot_00(int a1);
-    ~B5AD430();                    // 0x4A03B0
-};
-class C_vt62C064_5AD430 : public B5AD430 {
-public:
-    virtual void vslot_00(int a1);
-    char pad_04[0x154 - 0x04];
-    TShape* shape_154;
-    char pad_158[0x15c - 0x158];
-    TShape* shape_15c;
-    char pad_160[0x164 - 0x160];
-    TShape* shape_164;
-    char pad_168[0x1dc - 0x168];
-    int count_1dc;
-    S5B0910** items_1e0;
-    int count_1e4;
-    S5B08C0** items_1e8;
-    void* a_1ec[10];
-    void* b_214[10];
-    void* c_23c[8];
-    void* d_25c[8];
-    ~C_vt62C064_5AD430();
-    void Destroy_4A2120(void* slot);
-};
 MATCH_FUNC(0x5AD430)
 C_vt62C064_5AD430::~C_vt62C064_5AD430()
 {
@@ -226,27 +470,6 @@ C_vt62C064_5AD430::~C_vt62C064_5AD430()
 }
 #endif
 
-// 0x5AD5E0 — set up the timeline (achievements chart) panel: panel base setup
-// (0x4A0460), fill colour/border (a14..a17; a16 also selects frame mode 1),
-// palette indices for black/white/grey (+0x140..+0x142; the first two then
-// reset to 0/0xFF), the four font records a7..a10 (3 dwords each), text
-// colours, the background (a11) and marker (a12) shapes; then the two 10-entry
-// legend text rows (+0x1EC/+0x214, " ") and the two 8-entry player text rows
-// (+0x23C/+0x25C, empty), the seven legend captions (string ids 0x2C58..
-// 0x2C63; the last two columns get " ") and their positions: seven columns of
-// (width - 27) / 7 from x 31, rows at height - 32 and height - 20.
-#ifndef MATCHED_NATIVE
-#include "ui/C_pnl_txt.hpp"
-extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
-extern char g_662be0[];   // empty string
-extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
-// Slot +0xF4 (0x5B0A90) is the screen's own first virtual.
-class Scr5AD5E0 : public TPanel {
-public:
-    virtual int MakeText_F4(TRIBE_Panel_Timeline* parent, TTextPanel** out, int a3, int x, int y, int w, int h,
-                            int font, int a9, int a10, int a11);
-};
-#endif
 MATCH_FUNC(0x5AD5E0)
 int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
                              void* c7, void* c8, void* c9, void* c10, int z11, int z12,
@@ -416,8 +639,6 @@ int TRIBE_Panel_Timeline::SetShape_5ADE70(char* name)
     return 1;
 }
 
-extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
-
 // 0x5ADF80 — load/replace the background shape with a name transform: same
 // release as 0x5ADE70 but on the +0x154 entry (zero +0x158/+0x15A), then when
 // `name` holds a suffix marker it sprintf's a buffer (two formats for
@@ -537,10 +758,6 @@ int TRIBE_Panel_Timeline::SetMarkerShapeX_5AE260(char* name, int a2)
     return 0;
 }
 
-// Family 0x5AE440/70/A0/D0: four setters writing three consecutive dwords in the
-// block at +0x100 (+0x10c, +0x118, +0x124), each then calling virtual slot 0x20
-// with 1.
-
 MATCH_FUNC(0x5AE440)
 void TRIBE_Panel_Timeline::SetFont1_5AE440(void* a, int b, int c)
 {
@@ -576,7 +793,6 @@ void TRIBE_Panel_Timeline::SetFont4_5AE4D0(void* a, int b, int c)
     c_12c = c;
     SetRedraw_20(1);
 }
-
 
 MATCH_FUNC(0x5AE500)
 void TRIBE_Panel_Timeline::Set_5AE500(int a, unsigned char b)
@@ -635,12 +851,6 @@ void TRIBE_Panel_Timeline::DrawBorder_5AE520()
     }
 }
 
-#include "sim/S5AGetBulk.hpp"
-
-
-// 0x5AE710 — slot +0x30 draw: base draw, clear the redraw state; when
-// drawable, pre-draw, the six graph/legend passes, post-draw.
-#include "ui/C_vt621F6C.hpp"
 MATCH_FUNC(0x5AE710)
 void TRIBE_Panel_Timeline::Draw_5AE710()
 {
@@ -659,19 +869,7 @@ void TRIBE_Panel_Timeline::Draw_5AE710()
     b->EndDraw_2C();
 }
 
-// 0x5AE770 — draw the graph axes: five filled bars (colours +0x140/+0x141)
-// around the graph area (+0x19C wide, +0x1A0 high) offset from the panel
-// origin, then the three axis labels (strings 0x2C57/0x2C56/0x2C64) with the
-// legend font (+0x100) and text colour (+0x144) through GDI on the surface DC.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-class T5AE770View {
-public:
-    int GetX_47DA00();   // +0x0C x
-    int GetCurrentPanel_49F620();   // +0x10 y
-};
 MATCH_FUNC(0x5AE770)
 void TRIBE_Panel_Timeline::DrawAxis_5AE770()
 {
@@ -792,16 +990,6 @@ void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
     }
 }
 
-// 0x5AEC30 — draw the seven legend key icons of the marker shape (+0x15C,
-// frames 0,1,2,7,8,3,9) in a row along the bottom edge: x from +0x0C + 17 in
-// (width - 27) / 7 steps, y = height + top - 26. Missing shape/frames: no-op.
-class T5AEC30View {
-public:
-    int GetX_47DA00();   // +0x0C
-    int Get_5C07A0();   // +0x14
-    int Get_5C05A0();   // +0x18
-    int GetCurrentPanel_49F620();   // +0x10
-};
 MATCH_FUNC(0x5AEC30)
 void TRIBE_Panel_Timeline::M_5AEC30()
 {
@@ -833,15 +1021,6 @@ void TRIBE_Panel_Timeline::SetInt_5AED60(int v)
     this->field_150 = v;
 }
 
-// 0x5AED70 — palette index for player's graph colour (which 1 = edge, else
-// fill); white when the player is out of range or missing.
-#ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"
-#include "engine-late/C_vt62D238.hpp"
-extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
-#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
-#include "game/C_vt61E15C.hpp"
-#endif
 MATCH_FUNC(0x5AED70)
 unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3)
 {
@@ -875,18 +1054,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
 #endif
 }
 
-// 0x5AEE00 — fill the column records: walk the history (+0x1B0 entries) and
-// lay out one column per entry (0x5AF080 then 0x5AF320 at the running x),
-// x advancing by the +0x1A4 scale with its fraction carried; while skipping
-// (+0x1D0 > 0), up to +0x1D0 entries with no player event (0x5398D0) are
-// dropped, one every +0x1D4 columns (fraction carried). Column groups of
-// +0x1A8 (steps / 12, at least 1) start a new label; then build the legend
-// markers (0x5AF540).
 #ifndef MATCHED_NATIVE
-#include "sim/S538660.hpp"
-#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
-static inline RGE_Game_World* T5AEE00W() { return g_game_6645c4->world_41C; }
-struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 // 2026-12-21 (wave 6): MATCH. No wait0 local (`wait = si - 1` written at both sites; unname.py, 24 -> 2:
 // the named local was the wait0 web that took eax), and the double-step decrement as
 // `acc2 = (float)(acc2 - 1.0)` (fstp before the w++ like the original; `-=` scheduled the inc between).
@@ -963,28 +1131,7 @@ void TRIBE_Panel_Timeline::FillColumns_5AEE00()
 }
 #endif
 
-// 0x5AF080 — fill history entry `entry` into column `col`: sum every player's
-// two resource values (0x5397A0) as the column total (new maximum -> +0x1B4/
-// +0x1B8), then per player row store entry/col/total/value/parts/row into the
-// column record and copy the player's site events of this entry (0x539910 /
-// 0x539890; kinds 11/12 only at f14 == 1.0) into it (0x5B09E0). With `first`
-// set, a kind-3 total event goes to record [entry]. Note: the event copy
-// writes +0x14 twice (f10, then f14) and never +0x18 (original bug).
 #ifndef MATCHED_NATIVE
-class T5AF080Ev {
-public:
-    unsigned char key_00;
-    char pad_01[3];
-    int f04;
-    int f08;
-    int f0c;
-    float f10;
-    float f14;
-    float f18;
-    T5AF080Ev();                   // 0x5B0800
-    ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
-};
-static inline RGE_Game_World* T5AF080W() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x5AF080)
 void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 {
@@ -1136,27 +1283,7 @@ int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
     return 1;
 }
 
-// 0x5AF540 — turn the column records' pending event lists into legend
-// markers: count the non-null events of every (column, player row) record,
-// allocate +0x1E8 for them, then per event new a 0xB0 marker (0x5B0870) with
-// the event time, the record's bar rect, the player colour byte (+0x155) and
-// row, move the event into it, build its labels (0x5AF760) and append it.
 #ifndef MATCHED_NATIVE
-class T5AF540Marker {
-public:
-    S5B0800* rec_00;
-    int f04;
-    int x_08;
-    int y_0c;
-    int len_10;
-    unsigned char color_14;
-    unsigned char player_15;
-    char pad_16[2];
-    int value_18;
-    char pad_1c[0xb0 - 0x1c];
-    T5AF540Marker();               // 0x5B0870
-};
-#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 MATCH_FUNC(0x5AF540)
 int TRIBE_Panel_Timeline::BuildLegend_5AF540()
 {
@@ -1205,26 +1332,6 @@ int TRIBE_Panel_Timeline::BuildLegend_5AF540()
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x5AF760 — build a legend marker's two label lines by event kind: kinds
-// 0..2 load string 0x106A..0x106C into line 1, kind 3 prints the value (+0x18)
-// and the event time (world +0x26C * +0x04, as h:mm) into lines 1/2 with
-// their lengths; then the icon flag from 0x5AF950, cleared for kinds 6/7/12.
-struct T5AF760Marker {
-    S5B0800* rec_00;
-    int time_04;
-    char pad_08[0x18 - 0x08];
-    int value_18;
-    char pad_1c[0x3c - 0x1c];
-    int len_3c;
-    char text_40[0x34];
-    int len_74;
-    char text_78[0x34];
-    int icon_ac;
-};
-class T5AF950View {
-public:
-    int M_5AF950(S5B0870* m);
-};
 MATCH_FUNC(0x5AF760)
 int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* mk)
 {
@@ -1317,32 +1424,9 @@ int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* mk)
     }
     return 1;
 }
-
 #endif
 
-// 0x5AF950 — place a legend marker's icon and label: the icon frame by event
-// kind (as 0x5B0220) must exist in the marker shape (+0x15C; 16x16 without
-// one) and fit the bar (+0x10) and the graph x range, else no icon (returns
-// 0). The icon is centred on the bar at x; the label goes right of x (kinds
-// 0/2: clamped to the graph, below the bar; kind 1: at the top; kind 9: two
-// characters under the icon).
 #ifndef MATCHED_NATIVE
-struct T5AF950Marker {
-    S5B0800* rec_00;
-    int f04;
-    int x_08;
-    int y_0c;
-    int len_10;
-    char pad_14[0x24 - 0x14];
-    int icon_x_24;
-    int icon_y_28;
-    int text_x_2c;
-    int text_y_30;
-    char pad_34[0x3c - 0x34];
-    int len_3c;
-    char text_40[0x34];
-};
-struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 // WIP: blk 62 -> 61 via moving ok=1 init after the frame switch (118 instr differ, was 119; guided on 61 no gain). Permute: parens around tw/h/0, if->ternary for tx, temps tmp2/tmp3, field pointers fp1/fp2, comm swap iy addition, reordered frame/ok/ty declarations; cleaned parens and inlined tmp1. Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 1/1 = codegen: -2 is folded as add ecx,-2 on the sum in the original vs sub eax,2 in ours (same `x+w-off-2 > limit` test); +4 is our switch table past the body end
 // 2026-12-21 (wave 5): a clean rewrite with the real TRIBE_Panel_Timeline fields (h_110/c_114, no T5AF950Fields /
@@ -1523,25 +1607,6 @@ float TRIBE_Panel_Timeline::Lerp_5AFDB0(int a, int b, int step, int total)
     return r;
 }
 
-// 0x5AFE40 — draw the timeline: for every column pixel of every history
-// column, stack each player's band (fill + edge colour); when the column is
-// wider than one step the band heights are interpolated (0x5AFDB0) and the
-// rounding error is carried down the stack.
-// WIP: 89 instructions differ (was 103; permute: moved bc and x declarations earlier; rejected candidate that moved acc += h - hi after the rounding check and e computation, changing rounding timing). Left: register allocation/scheduling differences.
-// WIP: 87 instructions differ (was 89; permute: swapped acc += h - hi before bc read, independent local update/field read; kept prior bc/x decl moves). Left: register/scheduling differences.
-// 2026-12-21 (wave 5, 87 -> 74): the two Lerp calls read rb's +0x20 record +8 through an inline
-// accessor, and the first also ra's (accessor sweep + 12-combination cross product); the e Lerp's ra
-// record through Rec_5AFE40 (greedy accessor search): 74 -> 72. Left: frame
-// slot numbering (start/w/acc and friends one slot off) and the rb/y register story above.
-// 2026-12-21 (wave 6, 72 -> 30): bc read right before the e Lerp, after `int ea = ..` (the e Lerp's
-// arguments as locals in left-to-right order) and the first Lerp's ra height as an `int ha` local
-// (declmove.py: each declaration moved through its block; argloc.py). Left: frame slot numbering of
-// p/k/hi and friends, the else arm's Lerp argument loads (ha/hb locals or plain chains: 39..49).
-// Then (30 -> 15) one function-scope `int hi` for the two arms' block-scoped `int hi` (scopehoist.py).
-// Left: the `y + hi` lea operand order (any `hi + y` site subset: 15), the else arm's Lerp argument
-// loads, its lim load order.
-static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
-static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
 // W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
 void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
@@ -1642,14 +1707,7 @@ void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
     b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_timeline");
 }
 
-// 0x5B0220 — draw the special-event markers: per event kind a marker line
-// and an icon frame (shape +0x15C), then the two-line labels of kind-3
-// events (Win32 GDI on the locked surface DC, font +0x10C).
 #ifndef MATCHED_NATIVE
-#include "ui/T51E7F0Entry.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 MATCH_FUNC(0x5B0220)
 void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
 {
@@ -1737,14 +1795,7 @@ void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
 }
 #endif
 
-// 0x5B0530 — (re)build the graph: free the per-player column records and the
-// legend markers, lay out the graph area from the panel rect, find the longest
-// player history (player +0x1674 count), derive the column scale, allocate
-// (players - 1) * columns 0x5B0910 records, then fill them (0x5AEE00) and
-// place the name texts (0x5B0C30).
 #ifndef MATCHED_NATIVE
-#include "sim/S538660.hpp"
-#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 // local view kept: TRIBE player +0x1674 only
 // The array frees are `delete items` (the delete temp takes a copy-hint pick)
 // and both world reads go through the T5AEE00W() getter.
@@ -1880,24 +1931,6 @@ S5B0870* S5B0870::Init_5B0870()
     return this;
 }
 
-MATCH_FUNC(0x5B08F0)
-S5B08F0* S5B08F0::Fill_5B08F0()
-{
-    field_0 = -1;
-    field_4 = -1;
-    field_8 = -1;
-    field_c = -1;
-    field_10 = -1;
-    return this;
-}
-
-// 0x5B08C0..0x5B09E0 — the 0x5B0910 container (two -1 key pairs, a 0x14
-// S5B08F0 at +0x20 and a growable S5B0800* list +0x24 cap / +0x28 count /
-// +0x2C items) and the holder slot that owns one. Allocation goes through
-// operator new (0x5F8F60) + the record init methods (no EH frame).
-class S4378C0 { public: void D_4378C0(); };       // folded empty destructor
-
-// Guest-only bodies (folded 0x4378C0 dtor, guest heap).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B08C0)
 void S5B08C0::Free_5B08C0()
@@ -1909,7 +1942,20 @@ void S5B08C0::Free_5B08C0()
         obj_00 = 0;
     }
 }
+#endif
 
+MATCH_FUNC(0x5B08F0)
+S5B08F0* S5B08F0::Fill_5B08F0()
+{
+    field_0 = -1;
+    field_4 = -1;
+    field_8 = -1;
+    field_c = -1;
+    field_10 = -1;
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B0910)
 S5B0910* S5B0910::Init_5B0910()
 {
@@ -1932,7 +1978,9 @@ S5B0910* S5B0910::Init_5B0910()
         rec_20 = 0;
     return this;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B0970)
 void S5B0910::Free_5B0970()
 {
@@ -1953,7 +2001,9 @@ void S5B0910::Free_5B0970()
     if (count_28 > 0)
         free_5F90B0(items_2c);
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B09E0)
 int S5B0910::Add_5B09E0(S5B0800* src)
 {
@@ -1975,14 +2025,9 @@ int S5B0910::Add_5B09E0(S5B0800* src)
     count_28++;
     return 1;
 }
-#endif // !MATCHED_NATIVE
+#endif
 
-// 0x5B0A90 — slot +0xF4: create a text panel at the unscaled rect with the
-// font slot `font` (10 when negative) for all four states, the a9/a10
-// alignment, a11, and the +0x134..+0x13C colours.
 #ifndef MATCHED_NATIVE
-#include "ui/C_pnl_txt.hpp"
-#include "ui/C_vt622368.hpp"
 MATCH_FUNC(0x5B0A90)   // W9-5: the early `if (!*out || error_dc) { error_dc = 1; return 0; }` exit gives `this` an entry piece in esi (zero register then shares ebp with m8)
 int TRIBE_Panel_Timeline::MakeText_5B0A90(int a1, TTextPanel** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
@@ -2037,7 +2082,9 @@ int TRIBE_Panel_Timeline::MakeText_5B0A90(int a1, TTextPanel** out, int a3, int 
     error_dc = 1;
     return 0;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x5B0C30 — place the per-player civ / name texts at the left of each
 // player's first graph row (vertically centred on it), filled from the
 // civ string (id 0x69, player +0x155) and the player name.
@@ -2088,8 +2135,3 @@ void TRIBE_Panel_Timeline::Colors_5B0DB0(int index, int* fill, int* edge)
     default: *fill = 0xffffff; *edge = 0xffffff; return;
     }
 }
-
-#ifdef MATCHED_NATIVE
-// Native stub for the marker label body 0x5AF760 (guest-only: world/string helpers).
-int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
-#endif

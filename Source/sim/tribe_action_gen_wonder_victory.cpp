@@ -4,7 +4,6 @@
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-
 // Scalar deleting destructor wrappers.
 
 class Td54cde0 {
@@ -46,6 +45,53 @@ public:
     unsigned char b44;            // +0x44
     unsigned char b45;            // +0x45
 };
+#endif
+
+// 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
+// the unit from, then re-reveals it to, every other player, arms the 0x422260
+// countdown unless the world's +0x200 flag is set and announces 0x6D; state
+// 6 reveals it to the others and announces 0x6C (both with the +0x40 time).
+#ifndef MATCHED_NATIVE
+#include "engine-late/C_vt62D238.hpp"
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
+#include "ui/C_vt622368.hpp"   // folded: P54D120
+
+// 0x54CDE0 — dtor: unless the game is over, drop the visibility the held
+// monument gave (state 6: the others' +1 reveal, state 7: the hide) and, for
+// state 7 outside scenarios, clear the owner's 0x422240 countdown and re-arm
+// it (0x422260) when the owner holds another type-0x114 unit; announce 0x6E.
+// Then the base action dtor 0x409630.
+// WIP: 2 spots: before the 0x422240 / 0x422260 calls the original loads the
+// id into edx and g_game_6645c4 into ecx before the push; ours loads the id into
+// ecx, pushes, then g_game_6645c4 (tried id/arg locals, an inline g getter).
+class M54CDE0 { public: char pad_00[0x10]; short id_10; };
+class G54CDE0 {
+public:
+    char pad_00[8];
+    M54CDE0* master_08;           // +0x08
+    char pad_0c[0x48 - 0x0c];
+    unsigned char state_48;       // +0x48
+};
+struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };
+class C_vt629458_54CDE0 : public T54CC60Action {
+public:
+    ~C_vt629458_54CDE0();
+    float f40;                    // +0x40
+};
+// W7-6: ralog -l: the Clear_422240 id pick (L283) needs one more round-robin
+// pick before it (cursor 1, needs 2). Tried an L54CDE0* list local, found/cnt/
+// items orders, pl before u, a named id local, a direct owner chain, (short)0x114:
+// no gain. SymPad scan 0..63: no change. W8: the Clear and SetBound picks are
+// both one round-robin step early, while the notify picks already match, so a
+// single extra pick is not enough (needs +1 before Clear and -1 after). Park.
+// pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
+// 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
+// field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
+static inline RGE_Game_World* World_54CDE0() { return g_game_6645c4->world_41C; }
+#endif
+
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54CC60)
 C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
     : T54CC60Action(file, unit, 1)
@@ -100,6 +146,47 @@ C_vt629458_54CD30::C_vt629458_54CD30(int unit)
 }
 #endif
 
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x54CDE0)
+C_vt629458_54CDE0::~C_vt629458_54CDE0()
+{
+    if (!World_54CDE0()->game_state_29) {
+        RGE_Player** players = World_54CDE0()->players_4c;
+        int n = World_54CDE0()->player_count_48;
+        int i;
+        if (state_0c == 6) {
+            for (i = 1; i < n; i++)
+                if (i != unit_08->owner_0c->player_id)
+                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 1, -1, 0);
+        }
+        if (state_0c == 7) {
+            for (i = 1; i < n; i++)
+                if (i != unit_08->owner_0c->player_id)
+                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 0, -1, 0);
+            if (!((TRIBE_World*)World_54CDE0())->field_200) {
+                G54CDE0* u = (G54CDE0*)unit_08;
+                RGE_Player* pl = ((RGE_Action_Object*)u)->owner_0c;
+                int found = 0;
+                G54CDE0** items = ((L54CDE0*)pl->list_78)->items_4;
+                int cnt = pl->list_78->count;
+                for (int j = 0; j < cnt; j++) {
+                    G54CDE0* o = items[j];
+                    if (o != u && o->master_08->id_10 == 0x114 && o->state_48 >= 2) {
+                        found = 1;
+                        break;
+                    }
+                }
+                g_game_6645c4->Clear_422240(pl->player_id);
+                if (found)
+                    g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
+            }
+        }
+        g_game_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
+                            ((RGE_Action_Object*)unit_08)->id_04, 0);
+    }
+}
+#endif
+
 MATCH_FUNC(0x54CF90)
 void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
 {
@@ -107,14 +194,7 @@ void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
         SetState_4015F0(2);
 }
 
-// 0x54CFB0 — set state (vtable +0x5C): state 7 (monument held) hides
-// the unit from, then re-reveals it to, every other player, arms the 0x422260
-// countdown unless the world's +0x200 flag is set and announces 0x6D; state
-// 6 reveals it to the others and announces 0x6C (both with the +0x40 time).
 #ifndef MATCHED_NATIVE
-#include "engine-late/C_vt62D238.hpp"
-#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
-#include "ui/C_vt622368.hpp"   // folded: P54D120
 MATCH_FUNC(0x54CFB0)
 void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
 {
@@ -147,7 +227,9 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
     }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x54D120 — update: state 2 waits for the unit (+0x21D clear, then state 6),
 // state 6 for its owner to hold it (unit state 2, then state 7); state 7
 // counts the +0x2C timer down at twice the world rate, mirrors it into the
@@ -197,76 +279,5 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
         break;
     }
     return 0;
-}
-
-// 0x54CDE0 — dtor: unless the game is over, drop the visibility the held
-// monument gave (state 6: the others' +1 reveal, state 7: the hide) and, for
-// state 7 outside scenarios, clear the owner's 0x422240 countdown and re-arm
-// it (0x422260) when the owner holds another type-0x114 unit; announce 0x6E.
-// Then the base action dtor 0x409630.
-// WIP: 2 spots: before the 0x422240 / 0x422260 calls the original loads the
-// id into edx and g_game_6645c4 into ecx before the push; ours loads the id into
-// ecx, pushes, then g_game_6645c4 (tried id/arg locals, an inline g getter).
-class M54CDE0 { public: char pad_00[0x10]; short id_10; };
-class G54CDE0 {
-public:
-    char pad_00[8];
-    M54CDE0* master_08;           // +0x08
-    char pad_0c[0x48 - 0x0c];
-    unsigned char state_48;       // +0x48
-};
-struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };
-class C_vt629458_54CDE0 : public T54CC60Action {
-public:
-    ~C_vt629458_54CDE0();
-    float f40;                    // +0x40
-};
-// W7-6: ralog -l: the Clear_422240 id pick (L283) needs one more round-robin
-// pick before it (cursor 1, needs 2). Tried an L54CDE0* list local, found/cnt/
-// items orders, pl before u, a named id local, a direct owner chain, (short)0x114:
-// no gain. SymPad scan 0..63: no change. W8: the Clear and SetBound picks are
-// both one round-robin step early, while the notify picks already match, so a
-// single extra pick is not enough (needs +1 before Clear and -1 after). Park.
-// pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
-// 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
-// field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
-static inline RGE_Game_World* World_54CDE0() { return g_game_6645c4->world_41C; }
-MATCH_FUNC(0x54CDE0)
-C_vt629458_54CDE0::~C_vt629458_54CDE0()
-{
-    if (!World_54CDE0()->game_state_29) {
-        RGE_Player** players = World_54CDE0()->players_4c;
-        int n = World_54CDE0()->player_count_48;
-        int i;
-        if (state_0c == 6) {
-            for (i = 1; i < n; i++)
-                if (i != unit_08->owner_0c->player_id)
-                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 1, -1, 0);
-        }
-        if (state_0c == 7) {
-            for (i = 1; i < n; i++)
-                if (i != unit_08->owner_0c->player_id)
-                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 0, -1, 0);
-            if (!((TRIBE_World*)World_54CDE0())->field_200) {
-                G54CDE0* u = (G54CDE0*)unit_08;
-                RGE_Player* pl = ((RGE_Action_Object*)u)->owner_0c;
-                int found = 0;
-                G54CDE0** items = ((L54CDE0*)pl->list_78)->items_4;
-                int cnt = pl->list_78->count;
-                for (int j = 0; j < cnt; j++) {
-                    G54CDE0* o = items[j];
-                    if (o != u && o->master_08->id_10 == 0x114 && o->state_48 >= 2) {
-                        found = 1;
-                        break;
-                    }
-                }
-                g_game_6645c4->Clear_422240(pl->player_id);
-                if (found)
-                    g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
-            }
-        }
-        g_game_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
-                            ((RGE_Action_Object*)unit_08)->id_04, 0);
-    }
 }
 #endif

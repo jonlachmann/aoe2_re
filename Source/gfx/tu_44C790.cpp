@@ -5,14 +5,6 @@ class Td44c7f0 {
 public:
     void Other_44c7f0();
 };
-MATCH_FUNC(0x44C7D0)
-C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
-{
-    ((Td44c7f0*)this)->Other_44c7f0();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
 
 #ifndef MATCHED_NATIVE
 // 0x44C790 — constructor: screen base 0x4B0F30(name), clear +0x800..+0x810,
@@ -30,16 +22,6 @@ public:
     int buttons_808[3];
     C_vt61F71C_44C790(char* name);
 };
-MATCH_FUNC(0x44C790)
-C_vt61F71C_44C790::C_vt61F71C_44C790(char* name)
-    : B44C790_4B0F30(name)
-{
-    field_800 = 0;
-    field_804 = 0;
-    *(int*)this = 0x61f71c;
-    for (int i = 0; i < 3; i++)
-        buttons_808[i] = 0;
-}
 
 // 0x44C7F0 — destructor body: delete the +0x804 child and the three
 // buttons, then the screen base dtor 0x4B11A0.
@@ -60,6 +42,39 @@ public:
     virtual void vslot_00();
     ~C_vt61F71C_44C7F0();
 };
+#endif
+
+// 0x44C870 — setup: the dialog frame (0x4B0FA0), the parent's colours and
+// font, the message text (+0x804) above the button row, then 1..3 buttons
+// (mode +0x800: 0 ok, 1-3 two buttons, 4 three) spread evenly across the
+// width, their captions, Esc on the last, the tab ring and focus.
+#include "ui/S4AGetBulk.hpp"
+extern char g_662be0[];
+
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x44C790)
+C_vt61F71C_44C790::C_vt61F71C_44C790(char* name)
+    : B44C790_4B0F30(name)
+{
+    field_800 = 0;
+    field_804 = 0;
+    *(int*)this = 0x61f71c;
+    for (int i = 0; i < 3; i++)
+        buttons_808[i] = 0;
+}
+#endif
+
+MATCH_FUNC(0x44C7D0)
+C_vt61F71C* C_vt61F71C::D_44C7D0(int flags)
+{
+    ((Td44c7f0*)this)->Other_44c7f0();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44C7F0)
 C_vt61F71C_44C7F0::~C_vt61F71C_44C7F0()
 {
@@ -69,12 +84,6 @@ C_vt61F71C_44C7F0::~C_vt61F71C_44C7F0()
 }
 #endif
 
-// 0x44C870 — setup: the dialog frame (0x4B0FA0), the parent's colours and
-// font, the message text (+0x804) above the button row, then 1..3 buttons
-// (mode +0x800: 0 ok, 1-3 two buttons, 4 three) spread evenly across the
-// width, their captions, Esc on the last, the tab ring and focus.
-#include "ui/S4AGetBulk.hpp"
-extern char g_662be0[];
 MATCH_FUNC(0x44C870)
 int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, char mode,
                              int text, int bw, int bh, int font)

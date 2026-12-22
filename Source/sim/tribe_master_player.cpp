@@ -2,6 +2,30 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt62B450.hpp"
 
+// Scalar deleting destructor wrappers.
+
+// 0x59BA00 — text-read factory override: types 0x46/0x50/0x0F get the
+// read ctors 597AB0/596220/599030 stored at objs_1c[idx]; anything else goes
+// to the base 0x498350.
+class TRead59BA00Base {
+public:
+    void Read_498350(int a1, unsigned char type, int a3, int a4, short idx);
+};
+class TR597AB0 : public TObj59B8A0 { public: TR597AB0(int, int, int, short, int); char p_[0x1b8 - 4]; };
+class TR596220 : public TObj59B8A0 { public: TR596220(int, int, int, short, int); char p_[0x214 - 4]; };
+class TR599030 : public TObj59B8A0 { public: TR599030(int, int, int, short, int); char p_[0xc4 - 4]; };
+
+// 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
+// right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
+// 0x59BB70 — two-argument constructor wrapper installing vtable 0x62B4E8.
+extern char g_vt_62B4E8;
+
+// 0x59BB90 — vtable 0x62B4E8 factory override (void: the ctors register the
+// new objects themselves): type 0x46 builds a 0x1AC
+// object (ctor 532DE0), 0x50 a 0x258 object (ctor 52CD90), anything else goes
+// to the base 0x49A3A0.
+
+
 // 0x59B830 — the other 1-arg vtable-0x62B450 constructor: base init 497DA0,
 // literal vtable store, then +0x29 = 1; returns this.
 MATCH_FUNC(0x59B830)
@@ -13,8 +37,6 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(int a1)
     return this;
 }
 
-// Scalar deleting destructor wrappers.
-
 MATCH_FUNC(0x59B850)
 TRIBE_Master_Player* TRIBE_Master_Player::D_59B850(int flags)
 {
@@ -22,13 +44,6 @@ TRIBE_Master_Player* TRIBE_Master_Player::D_59B850(int flags)
     if (flags & 1)
         free_5F90B0(this);
     return this;
-}
-
-MATCH_FUNC(0x59B890)
-void TRIBE_Master_Player::Init_59B890()
-{
-    *(int*)((char*)this) = 0x62b450;
-    ((RGE_Master_Player*)this)->Clear_497F40();
 }
 
 // 0x59B870 — the 1-arg vtable-0x62B450 constructor: base init 497E90, literal
@@ -40,6 +55,13 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B870(int a1)
     *(int*)((char*)this) = 0x62b450;
     *(unsigned char*)((char*)this + 0x29) = 1;
     return this;
+}
+
+MATCH_FUNC(0x59B890)
+void TRIBE_Master_Player::Init_59B890()
+{
+    *(int*)((char*)this) = 0x62b450;
+    ((RGE_Master_Player*)this)->Clear_497F40();
 }
 
 // 0x59B8A0 — factory override: types 0x46/0x50/0x0F get their own object
@@ -66,16 +88,6 @@ void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, int a3, int a4
 #endif
 }
 
-// 0x59BA00 — text-read factory override: types 0x46/0x50/0x0F get the
-// read ctors 597AB0/596220/599030 stored at objs_1c[idx]; anything else goes
-// to the base 0x498350.
-class TRead59BA00Base {
-public:
-    void Read_498350(int a1, unsigned char type, int a3, int a4, short idx);
-};
-class TR597AB0 : public TObj59B8A0 { public: TR597AB0(int, int, int, short, int); char p_[0x1b8 - 4]; };
-class TR596220 : public TObj59B8A0 { public: TR596220(int, int, int, short, int); char p_[0x214 - 4]; };
-class TR599030 : public TObj59B8A0 { public: TR599030(int, int, int, short, int); char p_[0xc4 - 4]; };
 MATCH_FUNC(0x59BA00)
 void TRIBE_Master_Player::Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx)
 {
@@ -96,13 +108,3 @@ void TRIBE_Master_Player::Read_59BA00(int a1, unsigned char type, int a3, int a4
     }
 #endif
 }
-
-// 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
-// right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
-// 0x59BB70 — two-argument constructor wrapper installing vtable 0x62B4E8.
-extern char g_vt_62B4E8;
-
-// 0x59BB90 — vtable 0x62B4E8 factory override (void: the ctors register the
-// new objects themselves): type 0x46 builds a 0x1AC
-// object (ctor 532DE0), 0x50 a 0x258 object (ctor 52CD90), anything else goes
-// to the base 0x49A3A0.

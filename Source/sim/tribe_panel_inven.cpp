@@ -5,9 +5,6 @@
 #include "C_tpnl_inv.hpp"
 #include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, TPanel parent panel
 
-#ifndef MATCHED_NATIVE
-#endif
-
 struct C_tpnl_inv_Res {
     float field_00;                // +0x00
     float field_04;                // +0x04
@@ -34,7 +31,6 @@ struct C_tpnl_inv_App {
     int field_b48;                 // +0xB48 (0x5A7340)
 };
 extern C_tpnl_inv_App* g_tpnl_inv_6645C4;
-
 
 class T5A6B60Obj190 {
 public:
@@ -87,6 +83,40 @@ public:
     TShape* field_190;      // +0x190 "pocap.shp"
 };
 extern C_tpnl_inv_5A68A0* g_75fc5c;
+
+// 0x5A6AC0 — destructor: unpublish g_75fc5c, free the two shapes, run the
+// panel teardown 0x4A03B0, then the panel-base dtor.
+#include "ui/T4A03B0.hpp"
+class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
+public:
+    ~C_tpnl_inv_5A6AC0();
+    virtual void vslot_00();
+    TShape* field_f8;       // +0xF8
+    char pad_fc[0x190 - 0xfc];
+    TShape* field_190;      // +0x190
+};
+#endif
+
+// Scalar deleting destructor wrappers.
+
+class Td5a6ac0 {
+public:
+    void Other_5a6ac0();
+};
+
+// 0x5A6AA0 — store two arguments then vtable call with constant one.
+struct VT5A6AA0 {
+    char pad_00[0x20];
+    void (__stdcall *slot_20)(int a1);
+};
+
+// 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the
+// rect test helper 0x4A1D50(x,y,rect); return i+0xA8C1 when a3 is set, i+0xA4D9
+// otherwise, and 0 when no row is hit.
+#include "ui/C_pnl_lst.hpp"   // folded: S4A1D50Fwd
+
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A68A0)
 C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
 {
@@ -129,18 +159,26 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
         field_190 = 0;
     }
 }
+#endif
 
-// 0x5A6AC0 — destructor: unpublish g_75fc5c, free the two shapes, run the
-// panel teardown 0x4A03B0, then the panel-base dtor.
-#include "ui/T4A03B0.hpp"
-class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
-public:
-    ~C_tpnl_inv_5A6AC0();
-    virtual void vslot_00();
-    TShape* field_f8;       // +0xF8
-    char pad_fc[0x190 - 0xfc];
-    TShape* field_190;      // +0x190
-};
+MATCH_FUNC(0x5A6A80)
+TRIBE_Panel_Inven* TRIBE_Panel_Inven::D_5A6A80(int flags)
+{
+    ((Td5a6ac0*)this)->Other_5a6ac0();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+
+MATCH_FUNC(0x5A6AA0)
+void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
+{
+    this->text_color_128 = a1;
+    this->shadow_color_12c = a2;
+    ((VT5A6AA0*)*(void**)this)->slot_20(1);
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5A6AC0)
 C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 {
@@ -309,35 +347,6 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
 #endif
 }
 
-
-// Scalar deleting destructor wrappers.
-
-class Td5a6ac0 {
-public:
-    void Other_5a6ac0();
-};
-
-// 0x5A6AA0 — store two arguments then vtable call with constant one.
-struct VT5A6AA0 {
-    char pad_00[0x20];
-    void (__stdcall *slot_20)(int a1);
-};
-MATCH_FUNC(0x5A6A80)
-TRIBE_Panel_Inven* TRIBE_Panel_Inven::D_5A6A80(int flags)
-{
-    ((Td5a6ac0*)this)->Other_5a6ac0();
-    if (flags & 1)
-        free_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x5A6AA0)
-void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
-{
-    this->text_color_128 = a1;
-    this->shadow_color_12c = a2;
-    ((VT5A6AA0*)*(void**)this)->slot_20(1);
-}
-
 // 0x5A6F90 — tpnl_inv idle tick: base idle; while the game runs (state
 // 4..7) with a player, toggle the blink phase every 750 ms and, every +0x120
 // ms, re-read the player's resources and redraw when any changed.
@@ -498,10 +507,6 @@ int TRIBE_Panel_Inven::GetHelp_5A7340(int x, int y, int* help, int* a4, int* pag
 #endif
 }
 
-// 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the
-// rect test helper 0x4A1D50(x,y,rect); return i+0xA8C1 when a3 is set, i+0xA4D9
-// otherwise, and 0 when no row is hit.
-#include "ui/C_pnl_lst.hpp"   // folded: S4A1D50Fwd
 MATCH_FUNC(0x5A73C0)
 int TRIBE_Panel_Inven::RowAt_5A73C0(int x, int y, int a3)
 {

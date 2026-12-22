@@ -51,32 +51,6 @@ static inline short Caret_4B5320(TInputPanel* p) { return p->caret_1d4; }
 
 #pragma function(memset)
 
-// 0x4BD680 (pnl_txt) — store the arg at +0x178, then redraw (slot +0x20, 1).
-MATCH_FUNC(0x4BD680)
-void TTextPanel::M_4BD680(int v)
-{
-    field_178 = v;
-    SetRedraw_20(1);
-}
-
-// 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
-// run the 0x4BCBC0 row draw with six arguments, then restore and release.
-MATCH_FUNC(0x4BD6A0)
-int TTextPanel::GetTextRect_4BD6A0(int a1)
-{
-    void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50("pnl_txt::get_text_rect");
-    if (found != 0)
-    {
-        int (__stdcall *fn)(void*, int) = g_61C038;
-        int saved = fn(found, font_108);
-        MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
-        fn(found, saved);
-        render_area_20->ReleaseDC_45FEA0("pnl_txt::get_text_rect");
-        return 1;
-    }
-    return 0;
-}
-
 void __cdecl Append_4BAF80(char** out, char* s);   // moved to Source/ui/pnl_txt.cpp
 
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
@@ -87,12 +61,40 @@ extern void* __cdecl New_5F8F60_inp(unsigned int n);
 
 #include "types/sim/T59C600Tech.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern char s_10_653700[];                                  // "10"
 #include "ui/C_pnl_txt.hpp"
 extern "C" long __cdecl Ftol_5FCA14_inp(float v);
 extern void __cdecl Append_4BAF80(char** out, char* s);
 typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
+
+#pragma intrinsic(memset)
+
+#pragma function(memset)
+
+// Callee owners reached from the +0x40 subobject (duplicated as minimal class
+// declarations so the mangled symbols resolve to the matched bodies).
+#include "ui/C_cluster_47DA00.hpp"
+// 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
+// parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
+// name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
+// ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
+
+#include "ui/C_cluster_4BAE20.hpp"
+
+extern int g_73F360;
+extern int g_73F35C;
+#include "globals.hpp"
+
+#define I32(o) (*(int*)((char*)this + o))
+
+// Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
+// and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
+// stub it was, and nothing native calls DrawRow_4BC750.
+
+#undef I32
+
+#undef I32
+#pragma function(memset)
 
 // 0x4BD5F0 — tear down the +0xF8 indexed node chain: free each node's +0x00
 // and +0x04 pointers, unlink and free the +0x0C chain through +0x08, then
@@ -130,6 +132,32 @@ void TInputPanel::ClearLines_4BD5F0()
     SetRedraw_20(1);
 }
 
+// 0x4BD680 (pnl_txt) — store the arg at +0x178, then redraw (slot +0x20, 1).
+MATCH_FUNC(0x4BD680)
+void TTextPanel::M_4BD680(int v)
+{
+    field_178 = v;
+    SetRedraw_20(1);
+}
+
+// 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
+// run the 0x4BCBC0 row draw with six arguments, then restore and release.
+MATCH_FUNC(0x4BD6A0)
+int TTextPanel::GetTextRect_4BD6A0(int a1)
+{
+    void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50("pnl_txt::get_text_rect");
+    if (found != 0)
+    {
+        int (__stdcall *fn)(void*, int) = g_61C038;
+        int saved = fn(found, font_108);
+        MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
+        fn(found, saved);
+        render_area_20->ReleaseDC_45FEA0("pnl_txt::get_text_rect");
+        return 1;
+    }
+    return 0;
+}
+
 // 0x4BD760 — mouse wheel (slot +0x80): scroll the view up/down by one step.
 MATCH_FUNC(0x4BD760)
 int TInputPanel::Wheel_4BD760(unsigned msg, unsigned w, int l)
@@ -147,29 +175,3 @@ int TInputPanel::Wheel_4BD760(unsigned msg, unsigned w, int l)
     }
     return 0;
 }
-
-#pragma intrinsic(memset)
-
-#pragma function(memset)
-
-// Callee owners reached from the +0x40 subobject (duplicated as minimal class
-// declarations so the mangled symbols resolve to the matched bodies).
-#include "ui/C_cluster_47DA00.hpp"
-// 0x49F620 is a linker-folded "return [this+0x10]" body: here it reads the
-// parent panel's +0x10 (y) word, not the 0x66EA48 panel system that owns the
-// name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
-// ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
-
-#include "ui/C_cluster_4BAE20.hpp"
-
-extern int g_73F360;
-extern int g_73F35C;
-#include "globals.hpp"
-
-#define I32(o) (*(int*)((char*)this + o))
-
-// Guest-only for now: the bodies need lifted-only callees (0x4BA6E0, 0x4BCBC0)
-// and CRT entries the native link lacks; natively Hook_4BA810 stays the weak
-// stub it was, and nothing native calls DrawRow_4BC750.
-
-#undef I32

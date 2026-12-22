@@ -54,27 +54,22 @@ public:
     char Sub_47CC40(int x, int y, int* col, int* row);
     char Sub_47CCF0(int x, int y, int* a, int* b, int* c, int* d);
 };
-// 0x5DDB50 — visibility of tile (x, y) for the +0x08 player masks: 0x0F
-// when the explored-now mask (+0x124) hits, 0x80 for the seen mask (+0x120).
-MATCH_FUNC(0x5DDB50)
-unsigned char VisGrid::Get_5DDB50(int x, int y)
-{
-    int v = g_77227c[y][x];
-    VisPlayer* m = player_08;
-    if (v & m->visible_124)
-        return 0xf;
-    unsigned char r = (m->seen_120 & v) ? 0x80 : 0;
-    return r;
-}
-
-// 0x5DDCF0 — explored ratio: explored tiles / grid size, as a float.
-MATCH_FUNC(0x5DDCF0)
-float VisGrid::Ratio_5DDCF0()
-{
-    return (float)this->explored_1c / this->size_20;
-}
 
 // Visibility map (fog of war) helpers 0x5DDD40..0x5DE320.
+
+// 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
+// player id (2 bytes) and the counter grid; then the player's bit masks.
+extern float g_6611fc;
+extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+
+// 0x5DE690 — load: width, height and the bit words (reallocated when the
+// size changed); an empty size clears the block.
+extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
+
+extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
+
 
 // 0x5DD890 — per-player counter grid (0xFF = never seen) and the player's
 // visible / explored bit masks.
@@ -106,11 +101,8 @@ VisGrid* VisGrid::Init_5DD890(VisMap* map, VisPlayer* player)
     return this;
 }
 #pragma function(memset)
+#pragma function(memset)
 
-// 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
-// player id (2 bytes) and the counter grid; then the player's bit masks.
-extern float g_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 MATCH_FUNC(0x5DD960)
 VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
 {
@@ -157,10 +149,6 @@ void VisGrid::Free_5DDA80()
     map_0c = 0;
 }
 
-// 0x5DDAC0 — save: the grid size, the explored count (save version >= 6.7),
-// the player id (2 bytes) and the counter grid.
-extern float g_6611fc;
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x5DDAC0)
 void VisGrid::Save_5DDAC0(int fd)
 {
@@ -171,6 +159,19 @@ void VisGrid::Save_5DDAC0(int fd)
     sub_4BEBD0(fd, &player_08->id_9c, 2);
     if (w_14 > 0 && h_18 > 0)
         sub_4BEBD0(fd, grid_10, h_18 * w_14);
+}
+
+// 0x5DDB50 — visibility of tile (x, y) for the +0x08 player masks: 0x0F
+// when the explored-now mask (+0x124) hits, 0x80 for the seen mask (+0x120).
+MATCH_FUNC(0x5DDB50)
+unsigned char VisGrid::Get_5DDB50(int x, int y)
+{
+    int v = g_77227c[y][x];
+    VisPlayer* m = player_08;
+    if (v & m->visible_124)
+        return 0xf;
+    unsigned char r = (m->seen_120 & v) ? 0x80 : 0;
+    return r;
 }
 
 // 0x5DDB90 — set every counter to v; 0xFF (never seen) / 0 clear the
@@ -215,6 +216,13 @@ void VisGrid::ExploreAll_5DDC60()
                 player_08->explore_ac.Mark_4AEF90(x, y);
             }
     player_08->explore_ac.dirty_c = 1;
+}
+
+// 0x5DDCF0 — explored ratio: explored tiles / grid size, as a float.
+MATCH_FUNC(0x5DDCF0)
+float VisGrid::Ratio_5DDCF0()
+{
+    return (float)this->explored_1c / this->size_20;
 }
 
 // 0x5DDD00 — span table for radius r (clamped 0..20): square or circle.
@@ -542,9 +550,6 @@ VisBits* VisBits::Init_5DE630(int w, int h)
     return this;
 }
 
-// 0x5DE690 — load: width, height and the bit words (reallocated when the
-// size changed); an empty size clears the block.
-extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 MATCH_FUNC(0x5DE690)
 void VisBits::Load_5DE690(int fd)
 {
@@ -575,8 +580,6 @@ void VisBits::Free_5DE730()
     if (bits_8)
         free_5F90B0(bits_8);
 }
-
-extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
 // 0x5DE760 — write width, height and (when non-empty) the bit words to fd.
 MATCH_FUNC(0x5DE760)

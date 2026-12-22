@@ -65,6 +65,179 @@ typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
 typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
 typedef int (__cdecl *SpI_500940)(char*, const char*, int);
 typedef int (__cdecl *Open_500940)(const char*, int, int);
+#endif
+
+class Td501790 {
+public:
+    void Other_501790();
+};
+
+// 0x501120 — "Custom Multimedia Screen" ctor: like 0x500940 but for a named
+// sequence (<name>.mm / <name>.slp, background <name>.slp, blend table
+// <name>.bln, each tried under the install media dir, then the CD); a null
+// name leaves the screen unset.
+#ifndef MATCHED_NATIVE
+class C_vt625DA4_501120 : public B500940 {   // local view kept: one EH ctor view per ctor
+public:
+    virtual void vslot_00(int a1);
+    C_vt625DA4_501120(char* name);
+    void Reset_5018A0();
+    int Load_502CB0();
+    char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
+    char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
+    int field_afc;                // +0xAFC
+    char pad_b00[0xb0c - 0xb00];
+    int field_b0c;                // +0xB0C
+    int field_b10;                // +0xB10
+    char pad_b14[0xb28 - 0xb14];
+    TShape* field_b28;      // +0xB28
+    char pad_b2c[0xb70 - 0xb2c];
+    int field_b70;                // +0xB70
+    int field_b74;                // +0xB74
+    TDrawArea* field_b78;         // +0xB78
+    TDrawArea* field_b7c;         // +0xB7C
+    TDrawArea* field_b80;         // +0xB80
+};
+typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
+#endif
+
+// sub_501AF0 (VA 0x501AF0, 0x15 bytes) - member: field_af4 <- global function
+// pointer 0x61C3C8's result.
+
+// 0x501960 — forward the four args to the panel action handler 0x4A6360 on
+// the same `this` (ecx passes through; the callee pops the 0x10 args).
+class S4A6360Fwd {
+public:
+    int M_4A6360(int a1, int a2, int a3, int a4);
+};
+
+// 0x501790 — dtor: free the shapes (+0xB28/+0xB34) and draw areas
+// (+0xB78..+0xB80), clear +0xB38[10], release the rest (0x502BA0), then the
+// screen base dtor 0x4B9B50. Address-suffixed dtor view (like 0x503E00).
+#include "gfx/TDrawArea.hpp"
+#include "ui/T51E7F0Entry.hpp"
+class B501790 {
+public:
+    virtual void vslot_00(int a1);
+    ~B501790();                   // 0x4B9B50
+    char pad_04[0xb28 - 4];
+};
+class C_vt625DA4_501790 : public B501790 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt625DA4_501790();
+    void FreeList_502BA0();
+    TShape* field_b28;      // +0xB28
+    int field_b2c;                // +0xB2C
+    int field_b30;                // +0xB30
+    TShape* field_b34;      // +0xB34
+    int field_b38[10];            // +0xB38
+    int field_b60[4];             // +0xB60
+    char pad_b70[0xb78 - 0xb70];
+    TDrawArea* field_b78;         // +0xB78
+    TDrawArea* field_b7c;         // +0xB7C
+    TDrawArea* field_b80;         // +0xB80
+};
+
+// 0x5019A0 — slot +0x4C (tick): on the first tick of a "Multimedia" screen
+// build the custom screen (0x501EB0) and wait for it; then run the timer,
+// step the sequence (0x501B10), end on sound end; a finished "Custom" screen
+// returns to the "Multimedia Screen" and deletes the custom screen.
+#include "sim/C_vt62C1E0.hpp"
+#include "sim/C_cluster_520720.hpp"
+#include "ui/C_cluster_49F630.hpp"
+class T5019A0Obj {
+public:
+    virtual void Delete_00(int flags);   // scalar deleting dtor
+};
+
+// 0x501B10 — step the sequence at elapsed time +0xAF8: start the entries
+// whose time has come (text/picture: fade in, sound: play "campaign\\<name>"),
+// poll playing sounds once a second, end the entries whose duration ran out
+// (text/picture: fade out) and update the fade levels (redraw on change).
+// Each step is logged through OutputDebugStringA.
+#include "sim/C_cluster_520CE0.hpp"
+struct T501B10Data {
+    int id_00;                    // +0x00
+    int kind_04;                  // +0x04 0 text, 1 picture, 2 sound
+    int state_08;                 // +0x08 0 wait, 1 fade in, 2 on, 3 fade out, 4 done
+    int x_0c;                     // +0x0C
+    int y_10;                     // +0x10
+    int pad_14[2];
+    unsigned start_1c;            // +0x1C start time
+    unsigned len_20;              // +0x20 duration
+    int frame_24;                 // +0x24
+    char* name_28;                // +0x28 sound file
+    int pad_2c;
+    int sound_30;                 // +0x30 sound id
+    int fade_34;                  // +0x34 fade level (0..100)
+    unsigned time_38;             // +0x38 last sound poll
+};
+struct T501B10Node {
+    T501B10Data* d;               // +0x00
+    T501B10Node* next;            // +0x04
+};
+
+// 0x501EB0 — for each kind-4 entry of the sequence list build the custom
+// multimedia screen (0xB90 bytes, ctor 0x501120) and show it.
+class T501EB0Scr {
+public:
+    T501EB0Scr(int a1);           // 0x501120
+    char pad_00[0xb90];
+};
+
+// 0x501F70 — draw the sequence list ("scr_multim::pe"): fade shape (kind 1)
+// and text (kind 0) entries in over the background (+0xB78) via the work
+// surface (+0xB7C), or redraw them all after a full redraw / no-fade mode.
+// WIP: full size, 19 B long; layout and the first 0x3CE bytes match. (1) In the
+// b74 tail the constant 1 gets ebx (ralog: '#1' web, prio -7, split around x1):
+// the original compares/pushes 1 as immediates and keeps node in ebp, SetRect
+// in ebx (ours swapped); the else-loop node is memory-only in the original
+// (ours reaches the head with it in ecx: rotated entry jmp). `>= 2` removes
+// the constant but gives cmp 2/jl. (2) Round-robin scratch picks are one off
+// in the two text blocks (SelectObject args) and the full-redraw shape draw.
+// Tried: else/any-if/level placement, separate loop nodes, while form, swapped
+// main/full-redraw order, permute (6x60, no gain).
+// W9-6: logic re-checked against the asm (b74 tail, bounding box, level):
+// matches. `(unsigned)draw_mode_b74 == 1u`: no change (226).
+// wave 3 2026-12-21 (blk 98 -> 86): both SelectObject font handles named (`fh`, only both at once
+// move it: 99/100 one at a time). prioscan (old source): _y1$=12 with _x1$=892 gives 54.
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+
+// 0x5027B0 — append a copy of a parsed sequence entry to the +0xB2C list:
+// copy the fields, no sound (-1), fade 0, and a private copy of the text for
+// text/sound/custom entries (kind 0/2/4; a numeric text is a string id, whose
+// lookup result is unused). A kind-3 entry sets the screen duration instead.
+struct T5027B0Node {
+    T501B10Data* d;               // +0x00
+    T5027B0Node* next;            // +0x04
+    T5027B0Node* prev;            // +0x08
+};
+class T5027B0 : public TRIBE_Screen_Multimedia {
+public:
+    void Add_5027B0(T501B10Data* src);
+};
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+
+#include "sim/C_cluster_520CE0.hpp"
+
+// 0x502CB0 — read the sequence file (+0x7E8, else the 'bina' resource
+// +0xB10 extracted to a temp file) and parse it (0x502E00).
+#include "ui/tu_4BE0F0.hpp"
+
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x500940)
 C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
     : B500940("Multimedia Screen")
@@ -202,11 +375,15 @@ fail:
     field_dc = 1;
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
-class Td501790 {
-public:
-    void Other_501790();
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 MATCH_FUNC(0x501100)
 TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 {
@@ -215,38 +392,20 @@ TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
         free_5F90B0(this);
     return this;
 }
+#undef CFG_500940
+#undef CD_500940
 
-// 0x501120 — "Custom Multimedia Screen" ctor: like 0x500940 but for a named
-// sequence (<name>.mm / <name>.slp, background <name>.slp, blend table
-// <name>.bln, each tried under the install media dir, then the CD); a null
-// name leaves the screen unset.
 #ifndef MATCHED_NATIVE
-class C_vt625DA4_501120 : public B500940 {   // local view kept: one EH ctor view per ctor
-public:
-    virtual void vslot_00(int a1);
-    C_vt625DA4_501120(char* name);
-    void Reset_5018A0();
-    int Load_502CB0();
-    char name_7e8[0x8ec - 0x7e8]; // +0x7E8 sequence file
-    char name_8ec[0xafc - 0x8ec]; // +0x8EC shape file
-    int field_afc;                // +0xAFC
-    char pad_b00[0xb0c - 0xb00];
-    int field_b0c;                // +0xB0C
-    int field_b10;                // +0xB10
-    char pad_b14[0xb28 - 0xb14];
-    TShape* field_b28;      // +0xB28
-    char pad_b2c[0xb70 - 0xb2c];
-    int field_b70;                // +0xB70
-    int field_b74;                // +0xB74
-    TDrawArea* field_b78;         // +0xB78
-    TDrawArea* field_b7c;         // +0xB7C
-    TDrawArea* field_b80;         // +0xB80
-};
-typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#ifndef MATCHED_NATIVE
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
-// counter"): 16 enumerators (structure pass 4; was 29 in a 16..42 window before the shared
+// counter"): 31 enumerators (structure pass 4; 1-2, 10, 21-41 match since the file went to address order; was 29 before the shared
 // CRT/Win32 headers entered the TU) keep the cd/name spill reloads after the CD strcpy swap.
-enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15 };   // structure pass 4: 16 (13-18, 20-22, 30 match) after crt/crt_callees.hpp and crt/win32_imports.hpp entered the TU
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15, kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19, kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23, kSymPad501120_24, kSymPad501120_25, kSymPad501120_26, kSymPad501120_27, kSymPad501120_28, kSymPad501120_29, kSymPad501120_30 };   // structure pass 4: 31 (1-2, 10, 21-41 match) after the file went to address order
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")
@@ -356,78 +515,15 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     field_afc = 0;
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
-MATCH_FUNC(0x501950)
-int S50GetBulk::Get_501950()
-{
-    return *(int*)((char*)this + 0xafc);
-}
-
-MATCH_FUNC(0x501980)
-int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
-{
-    (void)a3; (void)a4; (void)a5; (void)a6;
-    if (a2 == 27 || a2 == 32)
-        this->done_afc = 1;
-    return 0;
-}
-
-// sub_501AF0 (VA 0x501AF0, 0x15 bytes) - member: field_af4 <- global function
-// pointer 0x61C3C8's result.
-
-MATCH_FUNC(0x501AF0)
-void TRIBE_Screen_Multimedia::M_501AF0()
-{
-    this->start_time_af4 = g_61C3C8();
-}
-
-MATCH_FUNC(0x503310)
-int TRIBE_Screen_Multimedia::Set_503310(int a, int b, int c, int d, int e)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e;
-    done_afc = 1;
-    return 1;
-}
-
-// 0x501960 — forward the four args to the panel action handler 0x4A6360 on
-// the same `this` (ecx passes through; the callee pops the 0x10 args).
-class S4A6360Fwd {
-public:
-    int M_4A6360(int a1, int a2, int a3, int a4);
-};
-MATCH_FUNC(0x501960)
-int TRIBE_Screen_Multimedia::Action_501960(int a1, int a2, int a3, int a4)
-{
-    return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
-}
-
-// 0x501790 — dtor: free the shapes (+0xB28/+0xB34) and draw areas
-// (+0xB78..+0xB80), clear +0xB38[10], release the rest (0x502BA0), then the
-// screen base dtor 0x4B9B50. Address-suffixed dtor view (like 0x503E00).
-#include "gfx/TDrawArea.hpp"
-#include "ui/T51E7F0Entry.hpp"
-class B501790 {
-public:
-    virtual void vslot_00(int a1);
-    ~B501790();                   // 0x4B9B50
-    char pad_04[0xb28 - 4];
-};
-class C_vt625DA4_501790 : public B501790 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_vt625DA4_501790();
-    void FreeList_502BA0();
-    TShape* field_b28;      // +0xB28
-    int field_b2c;                // +0xB2C
-    int field_b30;                // +0xB30
-    TShape* field_b34;      // +0xB34
-    int field_b38[10];            // +0xB38
-    int field_b60[4];             // +0xB60
-    char pad_b70[0xb78 - 0xb70];
-    TDrawArea* field_b78;         // +0xB78
-    TDrawArea* field_b7c;         // +0xB7C
-    TDrawArea* field_b80;         // +0xB80
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501790)
 C_vt625DA4_501790::~C_vt625DA4_501790()
@@ -465,7 +561,15 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
     FreeList_502BA0();
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 // 0x5018A0 — reset the multimedia state (+0xB04 = 1, +0xB08 = 5000 ms,
 // +0xB60[4] = -1).
 MATCH_FUNC(0x5018A0)
@@ -496,18 +600,60 @@ void TRIBE_Screen_Multimedia::Reset_5018A0()
     field_b60[2] = -1;
     field_b60[3] = -1;
 }
+#undef CFG_500940
+#undef CD_500940
 
-// 0x5019A0 — slot +0x4C (tick): on the first tick of a "Multimedia" screen
-// build the custom screen (0x501EB0) and wait for it; then run the timer,
-// step the sequence (0x501B10), end on sound end; a finished "Custom" screen
-// returns to the "Multimedia Screen" and deletes the custom screen.
-#include "sim/C_vt62C1E0.hpp"
-#include "sim/C_cluster_520720.hpp"
-#include "ui/C_cluster_49F630.hpp"
-class T5019A0Obj {
-public:
-    virtual void Delete_00(int flags);   // scalar deleting dtor
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+MATCH_FUNC(0x501950)
+int S50GetBulk::Get_501950()
+{
+    return *(int*)((char*)this + 0xafc);
+}
+#undef CFG_500940
+#undef CD_500940
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+MATCH_FUNC(0x501960)
+int TRIBE_Screen_Multimedia::Action_501960(int a1, int a2, int a3, int a4)
+{
+    return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
+}
+#undef CFG_500940
+#undef CD_500940
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+MATCH_FUNC(0x501980)
+int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
+{
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a2 == 27 || a2 == 32)
+        this->done_afc = 1;
+    return 0;
+}
+#undef CFG_500940
+#undef CD_500940
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 MATCH_FUNC(0x5019A0)
 int TRIBE_Screen_Multimedia::Tick_5019A0()
 {
@@ -550,7 +696,15 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
     }
     return M_4A1160();
 }
+#undef CFG_500940
+#undef CD_500940
 
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 // 0x501AC0 — slot +0x30 (draw): base draw on a full redraw, then the
 // sequence frame (0x501F70) with the redraw state kept; state cleared.
 MATCH_FUNC(0x501AC0)
@@ -563,33 +717,29 @@ void TRIBE_Screen_Multimedia::Draw_501AC0()
     DrawSequence_501F70();
     need_redraw_38 = 0;
 }
+#undef CFG_500940
+#undef CD_500940
 
-// 0x501B10 — step the sequence at elapsed time +0xAF8: start the entries
-// whose time has come (text/picture: fade in, sound: play "campaign\\<name>"),
-// poll playing sounds once a second, end the entries whose duration ran out
-// (text/picture: fade out) and update the fade levels (redraw on change).
-// Each step is logged through OutputDebugStringA.
-#include "sim/C_cluster_520CE0.hpp"
-struct T501B10Data {
-    int id_00;                    // +0x00
-    int kind_04;                  // +0x04 0 text, 1 picture, 2 sound
-    int state_08;                 // +0x08 0 wait, 1 fade in, 2 on, 3 fade out, 4 done
-    int x_0c;                     // +0x0C
-    int y_10;                     // +0x10
-    int pad_14[2];
-    unsigned start_1c;            // +0x1C start time
-    unsigned len_20;              // +0x20 duration
-    int frame_24;                 // +0x24
-    char* name_28;                // +0x28 sound file
-    int pad_2c;
-    int sound_30;                 // +0x30 sound id
-    int fade_34;                  // +0x34 fade level (0..100)
-    unsigned time_38;             // +0x38 last sound poll
-};
-struct T501B10Node {
-    T501B10Data* d;               // +0x00
-    T501B10Node* next;            // +0x04
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+MATCH_FUNC(0x501AF0)
+void TRIBE_Screen_Multimedia::M_501AF0()
+{
+    this->start_time_af4 = g_61C3C8();
+}
+#undef CFG_500940
+#undef CD_500940
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501B10)
 void TRIBE_Screen_Multimedia::Step_501B10()
@@ -703,14 +853,15 @@ void TRIBE_Screen_Multimedia::Step_501B10()
     }
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
-// 0x501EB0 — for each kind-4 entry of the sequence list build the custom
-// multimedia screen (0xB90 bytes, ctor 0x501120) and show it.
-class T501EB0Scr {
-public:
-    T501EB0Scr(int a1);           // 0x501120
-    char pad_00[0xb90];
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501EB0)
 void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
@@ -734,26 +885,15 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
     }
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
-// 0x501F70 — draw the sequence list ("scr_multim::pe"): fade shape (kind 1)
-// and text (kind 0) entries in over the background (+0xB78) via the work
-// surface (+0xB7C), or redraw them all after a full redraw / no-fade mode.
-// WIP: full size, 19 B long; layout and the first 0x3CE bytes match. (1) In the
-// b74 tail the constant 1 gets ebx (ralog: '#1' web, prio -7, split around x1):
-// the original compares/pushes 1 as immediates and keeps node in ebp, SetRect
-// in ebx (ours swapped); the else-loop node is memory-only in the original
-// (ours reaches the head with it in ecx: rotated entry jmp). `>= 2` removes
-// the constant but gives cmp 2/jl. (2) Round-robin scratch picks are one off
-// in the two text blocks (SelectObject args) and the full-redraw shape draw.
-// Tried: else/any-if/level placement, separate loop nodes, while form, swapped
-// main/full-redraw order, permute (6x60, no gain).
-// W9-6: logic re-checked against the asm (b74 tail, bounding box, level):
-// matches. `(unsigned)draw_mode_b74 == 1u`: no change (226).
-// wave 3 2026-12-21 (blk 98 -> 86): both SelectObject font handles named (`fh`, only both at once
-// move it: 99/100 one at a time). prioscan (old source): _y1$=12 with _x1$=892 gives 54.
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 WIP_FUNC(0x501F70)
@@ -933,20 +1073,15 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
     }
 }
 #endif
+#undef CFG_500940
+#undef CD_500940
 
-// 0x5027B0 — append a copy of a parsed sequence entry to the +0xB2C list:
-// copy the fields, no sound (-1), fade 0, and a private copy of the text for
-// text/sound/custom entries (kind 0/2/4; a numeric text is a string id, whose
-// lookup result is unused). A kind-3 entry sets the screen duration instead.
-struct T5027B0Node {
-    T501B10Data* d;               // +0x00
-    T5027B0Node* next;            // +0x04
-    T5027B0Node* prev;            // +0x08
-};
-class T5027B0 : public TRIBE_Screen_Multimedia {
-public:
-    void Add_5027B0(T501B10Data* src);
-};
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
 #define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
 #pragma intrinsic(memset)
 #pragma intrinsic(strlen)
@@ -1061,8 +1196,22 @@ void T5027B0::Add_5027B0(T501B10Data* src)
 #pragma function(strcpy)
 #pragma function(strlen)
 #pragma function(memset)
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma function(memset)
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
-#include "sim/C_cluster_520CE0.hpp"
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(strcpy)
+#pragma function(strlen)
 // 0x502BA0 — free the sequence list from the tail back to the head: stop
 // each sound entry's sound, free each entry's buffer, entry and node.
 MATCH_FUNC(0x502BA0)
@@ -1104,10 +1253,21 @@ void TRIBE_Screen_Multimedia::FreeList_502BA0()
         free_5F90B0(seq_list_b2c);
     }
 }
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
-// 0x502CB0 — read the sequence file (+0x7E8, else the 'bina' resource
-// +0xB10 extracted to a temp file) and parse it (0x502E00).
-#include "ui/tu_4BE0F0.hpp"
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(strcpy)
+#pragma function(strlen)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502CB0)
 int TRIBE_Screen_Multimedia::Load_502CB0()
@@ -1152,7 +1312,22 @@ int TRIBE_Screen_Multimedia::Load_502CB0()
     return 1;
 }
 #pragma function(memset)
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma function(memset)
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(strcpy)
+#pragma function(strlen)
 // 0x502E00 — parse the sequence text: whitespace-separated fields per line
 // (id, TEXT/PICT/SND/WND/MULT, x, y, w, h, start, length, frame, "text",
 // r, g, b[, end]); a line starting with a letter is a comment. Each complete
@@ -1320,7 +1495,22 @@ int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
     return 0;
 }
 #pragma function(memset)
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma function(memset)
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(strcpy)
+#pragma function(strlen)
 // 0x5032B0 — timer: advance the running/paused time pair (+0xAF4/+0xAF8);
 // without sound-end mode, done once the elapsed time passes +0xB08.
 MATCH_FUNC(0x5032B0)
@@ -1333,7 +1523,37 @@ void TRIBE_Screen_Multimedia::Timer_5032B0()
     if (!end_on_sound_b04 && elapsed_af8 > duration_b08)
         done_afc = 1;
 }
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)
 
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+MATCH_FUNC(0x503310)
+int TRIBE_Screen_Multimedia::Set_503310(int a, int b, int c, int d, int e)
+{
+    (void)a; (void)b; (void)c; (void)d; (void)e;
+    done_afc = 1;
+    return 1;
+}
+#undef CFG_500940
+#undef CD_500940
+
+#ifndef MATCHED_NATIVE
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#endif
+#ifndef MATCHED_NATIVE
+#define CD_500940() ((char*)g_game_6645c4->registry_1D4->ReadString_4BE010(0, "CDPath"))
+#endif
+#define HEAD5027B0 (*(T5027B0Node**)&seq_list_b2c)
+#pragma function(strcpy)
+#pragma function(strlen)
 // 0x503320 — slot +0xD0 (focus): base handler, then pause/resume the game
 // object's sound for the active state.
 MATCH_FUNC(0x503320)
@@ -1345,3 +1565,8 @@ void TRIBE_Screen_Multimedia::Focus_503320(int on)
     else
         g_game_6645c4->M_41F8B0();
 }
+#undef CFG_500940
+#undef CD_500940
+#undef HEAD5027B0
+#pragma intrinsic(strcpy)
+#pragma intrinsic(strlen)

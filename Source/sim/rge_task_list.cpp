@@ -4,6 +4,25 @@
 #include "S62AExpert.hpp"
 #include "sim/S589AF0.hpp"
 
+// 0x58A160 — load the record table from fd: free the old one (0x58A2F0),
+// read the short count, then per entry a short kind, build the record
+// through slot 0 (0x58A350) and let it load itself (0x589B70).
+#ifndef MATCHED_NATIVE
+void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
+
+#endif
+
+// 0x58A350 — mode 1 allocates a 0x4C object and calls 589AF0(arg); other modes
+// return 0. The ctor 589AF0 reads a word arg and inits the object fields.
+class S58A350 {
+public:
+    S58A350(short arg);
+    char pad_00[0x4c];
+};
+
+
 // 0x58A130 — ctor: vptr 0x62AA3C, clear +4 / +8 (S58A130 in C_vt62AA3C.hpp).
 MATCH_FUNC(0x58A130)
 S58A130* S58A130::Init_58A130()
@@ -22,13 +41,7 @@ void RGE_Task_List::Dtor_58A150()
     Free_58A2F0();
 }
 
-// 0x58A160 — load the record table from fd: free the old one (0x58A2F0),
-// read the short count, then per entry a short kind, build the record
-// through slot 0 (0x58A350) and let it load itself (0x589B70).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);
-void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 MATCH_FUNC(0x58A160)
 void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
 {
@@ -45,7 +58,9 @@ void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x58A200 — text form of 0x58A160: "%hd" count, then per entry a "%hd"
 // kind, slot 0 builds the record and 0x589D90 reads it.
 MATCH_FUNC(0x58A200)
@@ -64,7 +79,9 @@ void RGE_Task_List::LoadText_58A200(void* f, void** a, void** b)
         }
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x58A2B0 — write the short count, then each record (0x589F20).
 MATCH_FUNC(0x58A2B0)
 void RGE_Task_List::Save_58A2B0(int fd)
@@ -73,7 +90,9 @@ void RGE_Task_List::Save_58A2B0(int fd)
     for (short i = 0; i < count_08; i++)
         recs_04[i]->Save_589F20(fd);
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x58A2F0 — delete every record, free the table, clear the count.
 MATCH_FUNC(0x58A2F0)
 void RGE_Task_List::Free_58A2F0()
@@ -90,6 +109,17 @@ void RGE_Task_List::Free_58A2F0()
     }
     count_08 = 0;
 }
+#endif
+
+MATCH_FUNC(0x58A350)
+void* RGE_Task_List::MakeTask_58A350(short mode, int arg)
+{
+    if (mode != 1)
+        return 0;
+    return new S58A350(arg);
+}
+
+#ifndef MATCHED_NATIVE
 // 0x58A3C0 — the record for an action on obj (unwrapping a class-0x50
 // object to its +0x1C4 target): weak-unit records (+0x0C) first, then by obj
 // type (+0x0A), then by obj class (+0x08), each passing slot +0x0C; else the
@@ -137,7 +167,15 @@ RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, int a2, RGE_Action_
     }
     return 0;
 }
+#endif
 
+MATCH_FUNC(0x58A5C0)
+bool __stdcall RGE_Task_List::M_58A5C0(char* p)
+{
+    return *(short*)(p + 6) == 7;
+}
+
+#ifndef MATCHED_NATIVE
 // 0x58A5E0 — slot +0x0C: whether record r applies to obj for who. Kind 1
 // own units, 2 enemies (0x4AD440), 3 gaia, 4 own/allied/gaia, 5 enemies or
 // flagged gaia types, 6 anyone else; ids 3/0x6A never; +0x11 needs a live
@@ -187,25 +225,3 @@ int RGE_Task_List::Accepts_58A5E0(RGE_Task* r, RGE_Action_Object* who, RGE_Actio
     return who != obj;
 }
 #endif
-
-// 0x58A350 — mode 1 allocates a 0x4C object and calls 589AF0(arg); other modes
-// return 0. The ctor 589AF0 reads a word arg and inits the object fields.
-class S58A350 {
-public:
-    S58A350(short arg);
-    char pad_00[0x4c];
-};
-
-MATCH_FUNC(0x58A350)
-void* RGE_Task_List::MakeTask_58A350(short mode, int arg)
-{
-    if (mode != 1)
-        return 0;
-    return new S58A350(arg);
-}
-
-MATCH_FUNC(0x58A5C0)
-bool __stdcall RGE_Task_List::M_58A5C0(char* p)
-{
-    return *(short*)(p + 6) == 7;
-}

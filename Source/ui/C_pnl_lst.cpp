@@ -39,41 +39,6 @@ public:
     void Destroy_4A2120_4A2120(void* p);
 };
 
-// 0x4B1230 — TDropDownPanel constructor body: run the panel-base init 0x4A0270,
-// install the 0x622744 vtable, zero the child pointers/geometry/colour block,
-// set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
-MATCH_FUNC(0x4B1230)
-TDropDownPanel* TDropDownPanel::Ctor_4B1230()
-{
-    Hook_4A0270();
-    *(int*)this = 0x622744;
-    text_f8 = 0;
-    button_fc = 0;
-    list_100 = 0;
-    scrollbar_104 = 0;
-    drop_state_108 = 0;
-    row_base_10c = 0;
-    opens_up_134 = 0;
-    field_140 = 0;
-    highlight_148 = 0;
-    scheme_14c = 0;
-    scheme_colors_150[0] = 0;
-    scheme_colors_150[1] = 0;
-    scheme_colors_150[2] = 0;
-    scheme_colors_150[3] = 0;
-    scheme_colors_150[4] = 0;
-    scheme_colors_150[5] = 0;
-    field_15c = 0;
-    field_160 = 0;
-    field_164 = 0;
-    field_16c = 0;
-    panel_type_f2 = 6;
-    field_144 = 1;
-    field_158 = 0xffffff;
-    field_168 = 2;
-    return this;
-}
-
 // 0x4B1390 children: text panel (0x1A8, ctor 0x4B9F70), button (0x2D8, ctor
 // 0x4B2C00(owner)), list panel (0x1CC, ctor 0x4B5950), scroll bar (0x1C8,
 // ctor 0x4B8730).
@@ -130,6 +95,309 @@ class Td4b1310 {
 public:
     void Other_4b1310();
 };
+
+// 0x4B1700 — tail-call forwarder to 0x4A0A50.
+extern void sub_4A0A50();
+
+// 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
+// colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
+// +0x104 scroll bar, +0xFC button) map the mode to the child's own scheme id
+// in +0x14C and forward it with the six colours.
+class T4B1B80Pnl {
+public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void slot_35();
+    virtual void slot_36();
+    virtual void slot_37();
+    virtual void slot_38();
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual void slot_42();
+    virtual void slot_43();
+    virtual void slot_44();
+    virtual void slot_45();
+    virtual void slot_46();
+    virtual void slot_47();
+    virtual void slot_48();
+    virtual void slot_49();
+    virtual void slot_50();
+    virtual void slot_51();
+    virtual void slot_52();
+    virtual void slot_53();
+    virtual void slot_54();
+    virtual void slot_55();
+    virtual void slot_56();
+    virtual void slot_57();
+    virtual void slot_58();
+    virtual void slot_59();
+    virtual void slot_60();
+    virtual void slot_61();
+    virtual void slot_62();
+    virtual void slot_63();
+    virtual void slot_64();
+    virtual void slot_65();
+    virtual void slot_66();
+    virtual void SetColors_67(int mode, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3, unsigned char c4,
+                              unsigned char c5);   // +0x10C
+};
+class T4B1B80Scb {
+public:
+    void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
+                          unsigned char c3, unsigned char c4, unsigned char c5);
+};
+
+// 0x4B1E60 helpers: the child/parent panel view (slot +0x14 show, +0x18 tab
+// links, +0x1C set rect, +0x20 redraw, +0xC4 notify; the 0x47DA00/0x49F620/
+// 0x5C07A0/0x5C05A0 x/y/w/h getters; the pnl_lst row-count getters
+// 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
+class T4B1E60Pnl {
+public:
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05(int a1);
+    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                         int a8, int a9, void* a10, void* a11, void* a12, void* a13);
+    virtual void slot_07(int x, int y, int w, int h);
+    virtual void slot_08(int a1);
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
+    virtual void slot_18();
+    virtual void slot_19();
+    virtual void slot_20();
+    virtual void slot_21();
+    virtual void slot_22();
+    virtual void slot_23();
+    virtual void slot_24();
+    virtual void slot_25();
+    virtual void slot_26();
+    virtual void slot_27();
+    virtual void slot_28();
+    virtual void slot_29();
+    virtual void slot_30();
+    virtual void slot_31();
+    virtual void slot_32();
+    virtual void slot_33();
+    virtual void slot_34();
+    virtual void slot_35();
+    virtual void slot_36();
+    virtual void slot_37();
+    virtual void slot_38();
+    virtual void slot_39();
+    virtual void slot_40();
+    virtual void slot_41();
+    virtual void slot_42();
+    virtual void slot_43();
+    virtual void slot_44();
+    virtual void slot_45();
+    virtual void slot_46();
+    virtual void slot_47();
+    virtual void slot_48();
+    virtual void slot_49(void* from, int a2, int a3, int a4);
+    int GetX_47DA00();
+    int GetY_49F620();
+    int GetW_5C07A0();
+    int GetH_5C05A0();
+    int M_4BCE40();
+    int GetVisibleLines_4BCE50();
+    void SetCurrChild_4A1DD0(void* child);
+    void M_4A1E50(int a1, int a2);
+    char pad_04[0x40 - 4];
+    T4B1E60Pnl* field_40;         // +0x40
+    char pad_44[0x6c - 0x44];
+    int field_6c;                 // +0x6C
+    char pad_70[0x198 - 0x70];
+    int field_198;                // +0x198
+    int field_19c;                // +0x19C
+};
+
+#include "ui/C_cluster_4BD5A0.hpp"
+
+#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
+
+class Tc4BD430 {
+public:
+    int FindText_4BD430(int a1);
+};
+
+// 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
+// (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
+// selection), then a two-pixel separator (colour +0x1C4) under every empty
+// row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
+
+// S4BSetBulk: ui/C_pnl_lst.hpp
+
+// S4BGetBulk: ui/C_pnl_lst.hpp
+
+// S4BCE50: ui/C_pnl_lst.hpp
+
+// 0x4BCED0 — select the first line whose text (node +0x00) equals a1 (inline
+// strcmp; the +0x104 selection stays when none does), then refresh (0x4BBD30).
+extern "C" int __cdecl strcmp(const char* a, const char* b);
+
+// 0x4BCE70 — stdcall forwarder to 0x4BCEB0.
+extern int __stdcall sub_4BCEB0(__int16 a1);
+
+#include "ui/C_pnl_lst.hpp"
+
+// 0x51E7F0's 0x1C entry object: the ctor (0x51E7F0) takes (char*, int), the
+// accessor (matched 0x51EB90) fills four outputs from the +0x10 entry array at
+// index 0, and the destructor (matched 0x51EAE0) releases the +0x0C/+0x08
+// buffers.
+#include "ui/T51E7F0Entry.hpp"
+
+#include "ui/C_cluster_4B8B20.hpp"
+
+#undef S16
+#undef I32
+
+#include "crt/win32_imports.hpp"
+
+// 0x4B5F60 — char (slot +0x5C): type-ahead. Find the next line after the
+// selection (else the first one before it) whose text starts with the
+// character (case-insensitive), scroll it into view unless visible or the
+// caret line already starts with it, and select it.
+extern "C" int __cdecl toupper(int c);
+
+// The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
+class T4B60B0Owner {
+public:
+    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
+    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
+    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
+    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
+    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
+    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
+    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
+    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
+    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
+    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
+    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
+    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
+    virtual void Vt_48();
+    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
+};
+
+// 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
+// a2 (clamped to 0..+0xFC-1, scrolling the +0x100/+0x102 window into view),
+// 2/3 = next/previous row, 4/5 = page down/up, 6/7 = home/end. The scroll
+// itself goes through 0x4BBF20 with the same codes; then slot +0x20(1) and,
+// when the row changed and is valid, the +0x40 owner's slot +0xC4, whose eax is
+// returned on that path; otherwise the new row (`ret 0xc`). Matched with the
+// 4/5 store duplicated in both arms and +0x40 read in the condition, not hoisted.
+#define Owner40() (((T4B60B0Owner *)this->parent_40))
+#undef Owner40
+
+class S4BD7C0 {
+public:
+    int field_0;
+    int field_4;
+    int field_8;
+    S4BD7C0* Init_4BD7C0(int a, int b, int c);
+};
+
+#include "ui/Tc4BD7A0.hpp"
+
+// One 0x28-byte line node of the +0xF8 chain.
+struct TLstNode {
+    char* text_00;                // +0x00 owned text
+    char* text_04;                // +0x04 owned second text
+    int value_08;                 // +0x08
+    int field_0c;                 // +0x0C
+    unsigned char colored_10;     // +0x10 own colours set
+    char pad_11[3];
+    int color_14;                 // +0x14..+0x20 colours
+    int color_18;
+    int color_1c;
+    int color_20;
+    TLstNode* next_24;            // +0x24
+};
+
+// sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
+// dword equals the arg (following +0x24), or -1.
+
+#undef Owner40
+
+// 0x4B1230 — TDropDownPanel constructor body: run the panel-base init 0x4A0270,
+// install the 0x622744 vtable, zero the child pointers/geometry/colour block,
+// set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
+MATCH_FUNC(0x4B1230)
+TDropDownPanel* TDropDownPanel::Ctor_4B1230()
+{
+    Hook_4A0270();
+    *(int*)this = 0x622744;
+    text_f8 = 0;
+    button_fc = 0;
+    list_100 = 0;
+    scrollbar_104 = 0;
+    drop_state_108 = 0;
+    row_base_10c = 0;
+    opens_up_134 = 0;
+    field_140 = 0;
+    highlight_148 = 0;
+    scheme_14c = 0;
+    scheme_colors_150[0] = 0;
+    scheme_colors_150[1] = 0;
+    scheme_colors_150[2] = 0;
+    scheme_colors_150[3] = 0;
+    scheme_colors_150[4] = 0;
+    scheme_colors_150[5] = 0;
+    field_15c = 0;
+    field_160 = 0;
+    field_164 = 0;
+    field_16c = 0;
+    panel_type_f2 = 6;
+    field_144 = 1;
+    field_158 = 0xffffff;
+    field_168 = 2;
+    return this;
+}
+
 MATCH_FUNC(0x4B12F0)
 TDropDownPanel* TDropDownPanel::D_4B12F0(int flags)
 {
@@ -211,8 +479,6 @@ int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6,
     return 1;
 }
 
-// 0x4B1700 — tail-call forwarder to 0x4A0A50.
-extern void sub_4A0A50();
 MATCH_FUNC(0x4B1700)
 void __cdecl sub_4B1700()
 {
@@ -350,17 +616,6 @@ void TDropDownPanel::Resize_4B1A20(int a1, int a2, int a3, int a4)
     }
 }
 
-MATCH_FUNC(0x4B1AE0)
-void TDropDownPanel::M_4B1AE0(int v)
-{
-    field_168 = v;
-    if (text_f8 != 0)
-    {
-        if (highlight_148 == 0)
-            text_f8->M_4BBA40(v);
-    }
-}
-
 MATCH_FUNC(0x4B1AB0)
 void TDropDownPanel::SetTextColors_4B1AB0(int a1, int a2)
 {
@@ -370,18 +625,15 @@ void TDropDownPanel::SetTextColors_4B1AB0(int a1, int a2)
         text_f8->SetTextColors_4BBA80(a1, a2);
 }
 
-MATCH_FUNC(0x4B1E00)
-void TDropDownPanel::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
+MATCH_FUNC(0x4B1AE0)
+void TDropDownPanel::M_4B1AE0(int v)
 {
-    if (button_fc != 0)
+    field_168 = v;
+    if (text_f8 != 0)
     {
-        if (a1 != 0)
-            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, a1, a2);
-        else
-            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, 0, -1);
+        if (highlight_148 == 0)
+            text_f8->M_4BBA40(v);
     }
-    if (scrollbar_104 != 0)
-        ((S4B8C30*)scrollbar_104)->SetFrames_4B8C30(a1, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x4B1B10)
@@ -407,88 +659,6 @@ void TDropDownPanel::M_4B1B40(int v)
     }
 }
 
-// 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
-// colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
-// +0x104 scroll bar, +0xFC button) map the mode to the child's own scheme id
-// in +0x14C and forward it with the six colours.
-class T4B1B80Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49();
-    virtual void slot_50();
-    virtual void slot_51();
-    virtual void slot_52();
-    virtual void slot_53();
-    virtual void slot_54();
-    virtual void slot_55();
-    virtual void slot_56();
-    virtual void slot_57();
-    virtual void slot_58();
-    virtual void slot_59();
-    virtual void slot_60();
-    virtual void slot_61();
-    virtual void slot_62();
-    virtual void slot_63();
-    virtual void slot_64();
-    virtual void slot_65();
-    virtual void slot_66();
-    virtual void SetColors_67(int mode, unsigned char c0, unsigned char c1,
-                              unsigned char c2, unsigned char c3, unsigned char c4,
-                              unsigned char c5);   // +0x10C
-};
-class T4B1B80Scb {
-public:
-    void SetColors_4B8C70(int mode, unsigned char c0, unsigned char c1, unsigned char c2,
-                          unsigned char c3, unsigned char c4, unsigned char c5);
-};
 MATCH_FUNC(0x4B1B80)
 void TDropDownPanel::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
                           int a5, int a6, int a7)
@@ -550,79 +720,19 @@ void TDropDownPanel::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
     }
 }
 
-// 0x4B1E60 helpers: the child/parent panel view (slot +0x14 show, +0x18 tab
-// links, +0x1C set rect, +0x20 redraw, +0xC4 notify; the 0x47DA00/0x49F620/
-// 0x5C07A0/0x5C05A0 x/y/w/h getters; the pnl_lst row-count getters
-// 0x4BCE40/0x4BCE50 and its +0x198 border / +0x19C row gap).
-class T4B1E60Pnl {
-public:
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05(int a1);
-    virtual void slot_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                         int a8, int a9, void* a10, void* a11, void* a12, void* a13);
-    virtual void slot_07(int x, int y, int w, int h);
-    virtual void slot_08(int a1);
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-    virtual void slot_40();
-    virtual void slot_41();
-    virtual void slot_42();
-    virtual void slot_43();
-    virtual void slot_44();
-    virtual void slot_45();
-    virtual void slot_46();
-    virtual void slot_47();
-    virtual void slot_48();
-    virtual void slot_49(void* from, int a2, int a3, int a4);
-    int GetX_47DA00();
-    int GetY_49F620();
-    int GetW_5C07A0();
-    int GetH_5C05A0();
-    int M_4BCE40();
-    int GetVisibleLines_4BCE50();
-    void SetCurrChild_4A1DD0(void* child);
-    void M_4A1E50(int a1, int a2);
-    char pad_04[0x40 - 4];
-    T4B1E60Pnl* field_40;         // +0x40
-    char pad_44[0x6c - 0x44];
-    int field_6c;                 // +0x6C
-    char pad_70[0x198 - 0x70];
-    int field_198;                // +0x198
-    int field_19c;                // +0x19C
-};
+MATCH_FUNC(0x4B1E00)
+void TDropDownPanel::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+    if (button_fc != 0)
+    {
+        if (a1 != 0)
+            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, a1, a2);
+        else
+            ((C_cluster_4AF360*)button_fc)->SetShape_4AF4D0(0, 0, -1);
+    }
+    if (scrollbar_104 != 0)
+        ((S4B8C30*)scrollbar_104)->SetFrames_4B8C30(a1, a3, a4, a5, a6);
+}
 
 // 0x4B1E60 — set the drop-down state (+0x108): 1 = closed (text + button
 // only), 2 = open (list and scroll bar shown below, or above when the list
@@ -864,25 +974,6 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
     drop_state_108 = v;
 }
 
-MATCH_FUNC(0x4B2910)
-int TDropDownPanel::AddText_4B2910(char* a1, int a2)
-{
-    if (list_100 != 0)
-        list_100->AddLine_4BCF90((int)a1, a2, 0);
-    else
-        return 0;
-}
-
-// 0x4B2940 — forward the pair to the +0x100 owner's 0x4BCFE0 row-capture path,
-// or 0 when no owner is attached.
-MATCH_FUNC(0x4B2940)
-int TDropDownPanel::AddString_4B2940(int a1, int a2)
-{
-    if (list_100 != 0)
-        return ((C_cluster_4BAE20*)list_100)->AppendLineId_4BCFE0(a1, a2);
-    return 0;
-}
-
 // S4BCE40: ui/C_pnl_lst.hpp
 // 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
 // +0x100 child pointer, zero when the child is absent.
@@ -930,50 +1021,6 @@ int TDropDownPanel::M_4B27A0()
     return 0;
 }
 
-// 0x4B2860 — pass the capture arg to the +0x100 owner's 0x4BCED0 path, then
-// when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
-// to the chain's slot +0xFC.
-MATCH_FUNC(0x4B2860)
-void TDropDownPanel::SelectByText_4B2860(char* a1)
-{
-    if (list_100 != 0)
-    {
-        list_100->SelectByText_4BCED0((int)a1);
-        if (text_f8 != 0)
-            ((TListPanel*)text_f8)->SetTextLines_FC(
-                list_100->GetCurLineValue_4BD490(), 0);
-    }
-}
-
-// 0x4B2970 — dispatch the three args (plus a 0) to the +0x100 owner's
-// 0x4BD000 path, or 0 when no owner.
-MATCH_FUNC(0x4B2970)
-int TDropDownPanel::M_4B2970(int a1, int a2, int a3)
-{
-    if (list_100 != 0)
-        return list_100->InsertLineText_4BD000(a1, a2, a3, 0);
-    return 0;
-}
-
-// 0x4B29A0 — dispatch the three args (plus a 0) to the +0x100 owner's
-// 0x4BD260 path, or 0 when no owner.
-MATCH_FUNC(0x4B29A0)
-int TDropDownPanel::M_4B29A0(int a1, int a2, int a3)
-{
-    if (list_100 != 0)
-        return list_100->InsertLineId_4BD260(a1, a2, a3, 0);
-    return 0;
-}
-
-// 0x4B2A70 — call the +0x100 row owner's slot +0x11C with a1, or 0.
-MATCH_FUNC(0x4B2A70)
-int TDropDownPanel::M_4B2A70(int a1)
-{
-    if (list_100 != 0)
-        return (int)list_100->GetLineText_11C(a1);
-    return 0;
-}
-
 // 0x4B27C0 — slot +0xD4 (tab links) override: run the base 0x4A2040 link
 // update, then clear the +0xF8 child's links. The catalog's 0x4B27DF entry is
 // this function's tail (the child call after the null test).
@@ -1009,7 +1056,113 @@ void TDropDownPanel::SelectByValue_4B2810(int v)
     }
 }
 
-#include "ui/C_cluster_4BD5A0.hpp"
+// 0x4B2860 — pass the capture arg to the +0x100 owner's 0x4BCED0 path, then
+// when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
+// to the chain's slot +0xFC.
+MATCH_FUNC(0x4B2860)
+void TDropDownPanel::SelectByText_4B2860(char* a1)
+{
+    if (list_100 != 0)
+    {
+        list_100->SelectByText_4BCED0((int)a1);
+        if (text_f8 != 0)
+            ((TListPanel*)text_f8)->SetTextLines_FC(
+                list_100->GetCurLineValue_4BD490(), 0);
+    }
+}
+
+MATCH_FUNC(0x4B2910)
+int TDropDownPanel::AddText_4B2910(char* a1, int a2)
+{
+    if (list_100 != 0)
+        list_100->AddLine_4BCF90((int)a1, a2, 0);
+    else
+        return 0;
+}
+
+// 0x4B2940 — forward the pair to the +0x100 owner's 0x4BCFE0 row-capture path,
+// or 0 when no owner is attached.
+MATCH_FUNC(0x4B2940)
+int TDropDownPanel::AddString_4B2940(int a1, int a2)
+{
+    if (list_100 != 0)
+        return ((C_cluster_4BAE20*)list_100)->AppendLineId_4BCFE0(a1, a2);
+    return 0;
+}
+
+// 0x4B2970 — dispatch the three args (plus a 0) to the +0x100 owner's
+// 0x4BD000 path, or 0 when no owner.
+MATCH_FUNC(0x4B2970)
+int TDropDownPanel::M_4B2970(int a1, int a2, int a3)
+{
+    if (list_100 != 0)
+        return list_100->InsertLineText_4BD000(a1, a2, a3, 0);
+    return 0;
+}
+
+// 0x4B29A0 — dispatch the three args (plus a 0) to the +0x100 owner's
+// 0x4BD260 path, or 0 when no owner.
+MATCH_FUNC(0x4B29A0)
+int TDropDownPanel::M_4B29A0(int a1, int a2, int a3)
+{
+    if (list_100 != 0)
+        return list_100->InsertLineId_4BD260(a1, a2, a3, 0);
+    return 0;
+}
+
+MATCH_FUNC(0x4B29D0)
+int TDropDownPanel::M_4B29D0(int a1)
+{
+    if (this->list_100)
+        return this->list_100->RemoveLine_4BD310(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x4B29F0)
+int TDropDownPanel::M_4B29F0()
+{
+    if (this->list_100)
+        return this->list_100->GetSelection_4BD3E0();
+    return 0;
+}
+
+MATCH_FUNC(0x4B2A10)
+int TDropDownPanel::M_4B2A10(int a1)
+{
+    if (this->list_100)
+        return this->list_100->FindValue_4BD400(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x4B2A30)
+int TDropDownPanel::M_4B2A30(int a1)
+{
+    if (this->list_100)
+        return ((Tc4BD430*)this->list_100)->FindText_4BD430(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x4B2A50)
+char* TDropDownPanel::GetSelectedText_4B2A50()
+{
+    return list_100 ? (char*)list_100->GetCurLineValue_4BD490() : 0;
+}
+
+// 0x4B2A70 — call the +0x100 row owner's slot +0x11C with a1, or 0.
+MATCH_FUNC(0x4B2A70)
+int TDropDownPanel::M_4B2A70(int a1)
+{
+    if (list_100 != 0)
+        return (int)list_100->GetLineText_11C(a1);
+    return 0;
+}
+
+MATCH_FUNC(0x4B2A90)
+int TDropDownPanel::M_4B2A90()
+{
+    return list_100 ? list_100->GetSelectedValue_4BD5A0() : 0;
+}
+
 MATCH_FUNC(0x4B2AB0)
 int TDropDownPanel::M_4B2AB0(int a1)
 {
@@ -1058,167 +1211,6 @@ void TDropDownPanel::SetHighlight_4B2AF0(int v)
     }
 }
 
-MATCH_FUNC(0x4B2A90)
-int TDropDownPanel::M_4B2A90()
-{
-    return list_100 ? list_100->GetSelectedValue_4BD5A0() : 0;
-}
-
-MATCH_FUNC(0x4B29D0)
-int TDropDownPanel::M_4B29D0(int a1)
-{
-    if (this->list_100)
-        return this->list_100->RemoveLine_4BD310(a1);
-    return 0;
-}
-
-MATCH_FUNC(0x4B29F0)
-int TDropDownPanel::M_4B29F0()
-{
-    if (this->list_100)
-        return this->list_100->GetSelection_4BD3E0();
-    return 0;
-}
-
-#include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
-MATCH_FUNC(0x4B2A10)
-int TDropDownPanel::M_4B2A10(int a1)
-{
-    if (this->list_100)
-        return this->list_100->FindValue_4BD400(a1);
-    return 0;
-}
-
-class Tc4BD430 {
-public:
-    int FindText_4BD430(int a1);
-};
-MATCH_FUNC(0x4B2A30)
-int TDropDownPanel::M_4B2A30(int a1)
-{
-    if (this->list_100)
-        return ((Tc4BD430*)this->list_100)->FindText_4BD430(a1);
-    return 0;
-}
-
-MATCH_FUNC(0x4B2A50)
-char* TDropDownPanel::GetSelectedText_4B2A50()
-{
-    return list_100 ? (char*)list_100->GetCurLineValue_4BD490() : 0;
-}
-
-// 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
-// (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
-// selection), then a two-pixel separator (colour +0x1C4) under every empty
-// row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
-
-// S4BSetBulk: ui/C_pnl_lst.hpp
-
-// S4BGetBulk: ui/C_pnl_lst.hpp
-
-// S4BCE50: ui/C_pnl_lst.hpp
-
-// 0x4BCED0 — select the first line whose text (node +0x00) equals a1 (inline
-// strcmp; the +0x104 selection stays when none does), then refresh (0x4BBD30).
-extern "C" int __cdecl strcmp(const char* a, const char* b);
-
-// 0x4BCE70 — stdcall forwarder to 0x4BCEB0.
-extern int __stdcall sub_4BCEB0(__int16 a1);
-
-#include "ui/C_pnl_lst.hpp"
-
-// 0x51E7F0's 0x1C entry object: the ctor (0x51E7F0) takes (char*, int), the
-// accessor (matched 0x51EB90) fills four outputs from the +0x10 entry array at
-// index 0, and the destructor (matched 0x51EAE0) releases the +0x0C/+0x08
-// buffers.
-#include "ui/T51E7F0Entry.hpp"
-
-#include "ui/C_cluster_4B8B20.hpp"
-
-#undef S16
-#undef I32
-
-#include "crt/win32_imports.hpp"
-
-// 0x4B5F60 — char (slot +0x5C): type-ahead. Find the next line after the
-// selection (else the first one before it) whose text starts with the
-// character (case-insensitive), scroll it into view unless visible or the
-// caret line already starts with it, and select it.
-extern "C" int __cdecl toupper(int c);
-
-// The +0x40 owner/notify target of a list: slot +0xC4 takes (list, 1, row, 0).
-class T4B60B0Owner {
-public:
-    virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
-    virtual void Vt_04(); virtual void Vt_05(); virtual void Vt_06(); virtual void Vt_07();
-    virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
-    virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
-    virtual void Vt_16(); virtual void Vt_17(); virtual void Vt_18(); virtual void Vt_19();
-    virtual void Vt_20(); virtual void Vt_21(); virtual void Vt_22(); virtual void Vt_23();
-    virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
-    virtual void Vt_28(); virtual void Vt_29(); virtual void Vt_30(); virtual void Vt_31();
-    virtual void Vt_32(); virtual void Vt_33(); virtual void Vt_34(); virtual void Vt_35();
-    virtual void Vt_36(); virtual void Vt_37(); virtual void Vt_38(); virtual void Vt_39();
-    virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
-    virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
-    virtual void Vt_48();
-    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
-};
-
-// 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
-// a2 (clamped to 0..+0xFC-1, scrolling the +0x100/+0x102 window into view),
-// 2/3 = next/previous row, 4/5 = page down/up, 6/7 = home/end. The scroll
-// itself goes through 0x4BBF20 with the same codes; then slot +0x20(1) and,
-// when the row changed and is valid, the +0x40 owner's slot +0xC4, whose eax is
-// returned on that path; otherwise the new row (`ret 0xc`). Matched with the
-// 4/5 store duplicated in both arms and +0x40 read in the condition, not hoisted.
-#define Owner40() (((T4B60B0Owner *)this->parent_40))
-#undef Owner40
-
-class S4BD7C0 {
-public:
-    int field_0;
-    int field_4;
-    int field_8;
-    S4BD7C0* Init_4BD7C0(int a, int b, int c);
-};
-
-#include "ui/Tc4BD7A0.hpp"
-
-MATCH_FUNC(0x4BD7A0)
-void Tc4BD7A0::Other_4BD7A0(int v)
-{
-    field_1a4 = v;
-    SetRedraw_20(1);
-}
-
-MATCH_FUNC(0x4BD7C0)
-S4BD7C0* S4BD7C0::Init_4BD7C0(int a, int b, int c)
-{
-    field_0 = a;
-    field_4 = b;
-    field_8 = c;
-    return this;
-}
-
-// One 0x28-byte line node of the +0xF8 chain.
-struct TLstNode {
-    char* text_00;                // +0x00 owned text
-    char* text_04;                // +0x04 owned second text
-    int value_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    unsigned char colored_10;     // +0x10 own colours set
-    char pad_11[3];
-    int color_14;                 // +0x14..+0x20 colours
-    int color_18;
-    int color_1c;
-    int color_20;
-    TLstNode* next_24;            // +0x24
-};
-
-// sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
-// dword equals the arg (following +0x24), or -1.
-
 // 0x4BD710 — give line row its own four colours (+0x10 flag), then redraw.
 MATCH_FUNC(0x4BD710)
 void TListPanel::SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4)
@@ -1239,4 +1231,20 @@ void TListPanel::SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4)
         n->color_20 = a4;
         SetRedraw_20(1);
     }
+}
+
+MATCH_FUNC(0x4BD7A0)
+void Tc4BD7A0::Other_4BD7A0(int v)
+{
+    field_1a4 = v;
+    SetRedraw_20(1);
+}
+
+MATCH_FUNC(0x4BD7C0)
+S4BD7C0* S4BD7C0::Init_4BD7C0(int a, int b, int c)
+{
+    field_0 = a;
+    field_4 = b;
+    field_8 = c;
+    return this;
 }
