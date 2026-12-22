@@ -1193,7 +1193,9 @@
    "0x410700",
    "0x410710",
    "0x4107E0"
-  ]
+  ],
+  "path": "Source/app/tairuleengine.cpp",
+  "path_name": "inferred: core nv:0x40F0C0 TAIRuleEngine"
  },
  "TU025": {
   "kind": "game",

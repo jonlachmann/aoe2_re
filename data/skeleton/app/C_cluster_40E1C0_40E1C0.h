@@ -10,5 +10,5 @@ public:
     void method_001();  // sub_40E400 [matched] — Source/app/tairuleengine_40D830.cpp
     void method_002();  // sub_40E530 [matched] — Source/app/tairuleengine_40D830.cpp
     void method_003();  // sub_40E6E0 [matched] — Source/app/tairuleengine_40D830.cpp
-    void method_004();  // sub_40EE00 [matched] — Source/app/C_cluster_40F0C0.cpp
+    void method_004();  // sub_40EE00 [matched] — Source/app/tairuleengine.cpp
 };

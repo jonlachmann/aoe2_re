@@ -7,5 +7,5 @@
 class C_cluster_40E2E0 {
 public:
     void method_000();  // sub_40E2E0 [matched] — Source/app/tairuleengine_40D830.cpp
-    void method_001();  // sub_40ED90 [matched] — Source/app/C_cluster_40F0C0.cpp
+    void method_001();  // sub_40ED90 [matched] — Source/app/tairuleengine.cpp
 };

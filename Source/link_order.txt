@@ -28,7 +28,7 @@ TU020  40CA70-40D370  low     Source/app/diplomacyaimodule.cpp  [inferred: core 
 TU021  40D370-40D830  low     Source/app/emotionalaimodule.cpp  [inferred: core vt:0x61D4A0 EmotionalAIModule]
 TU022  40D830-40E8D0  low     Source/app/tairuleengine_40D830.cpp  [inferred: 11 of 22 functions are TAIRuleEngine; TU024 holds more of the class]
 TU023  40E8D0-40EBA0  low     Source/app/tu_40E8D0.cpp  [placeholder]
-TU024  40EBA0-4107F0  low     Source/app/C_cluster_40F0C0.cpp(39)  [current]
+TU024  40EBA0-4107F0  low     Source/app/tairuleengine.cpp  [inferred: core nv:0x40F0C0 TAIRuleEngine]
 TU025  4107F0-410850  low     Source/app/informationaimodule.cpp  [inferred: core vt:0x61D4E8 InformationAIModule]
 TU026  410850-4108D0  medium  Source/app/tu_410850.cpp  [placeholder]
 TU027  4108D0-4113A0  medium  Source/app/tu_4108D0.cpp  [placeholder]
