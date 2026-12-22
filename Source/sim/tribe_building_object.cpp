@@ -982,9 +982,9 @@ int TRIBE_Building_Object::Get_52CB50()
 }
 
 MATCH_FUNC(0x52CB60)
-int TRIBE_Building_Object::Get_52CB60()
+int TRIBE_Building_Object::IsLocked_52CB60()
 {
-    return this->field_23C;
+    return this->locked_23C;
 }
 
 MATCH_FUNC(0x52CB70)
@@ -1159,7 +1159,7 @@ void TRIBE_Building_Object::Reset_52D170()
     p[3] = 0;
     p[4] = 0;
     p[5] = 0;
-    field_23C = 0;
+    locked_23C = 0;
     field_240 = 1;
     field_244 = 0;
     pending_terrain_248 = (char)0xff;
@@ -1237,7 +1237,7 @@ int TRIBE_Building_Object::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x,
     p[3] = 0;
     p[4] = 0;
     p[5] = 0;
-    field_23C = 0;
+    locked_23C = 0;
     field_240 = 1;
     field_244 = 0;
     if (owner_0C->id_9c && owner_0c->world_8c->game_state_29 == 3
@@ -1323,7 +1323,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
     if (g_6611fc >= 10.65f) {
         sub_4BE980(fd, field_224, 12);
         sub_4BE980(fd, field_224, 12);
-        sub_4BE980(fd, &field_23C, 4);
+        sub_4BE980(fd, &locked_23C, 4);
         sub_4BE980(fd, &field_240, 4);
     }
     if (g_6611fc >= 10.65f)
@@ -1613,7 +1613,7 @@ char TRIBE_Building_Object::Update_52E420()
         if (table[i] && (unsigned char)((TRIBE_Building_Object*)table[i])->object_state_48 >= 7)
             table[i] = 0;
     if (M52E420->cls_16 == 0x27)
-        this->M_531BF0();
+        this->UpdateGate_531BF0();
     switch ((unsigned char)object_state_48) {
     case 0: {
         short build = M52E420->train_time_17e;
@@ -2976,7 +2976,7 @@ int TRIBE_Building_Object::IsVisiblePlayer_531B50(int a1)
 {
     if (master_08->cls_16 == 0x27
         && ((S535EC0Sub*)master_08)->field_1fa != -1
-        && field_23C != 1
+        && locked_23C != 1
         && owner_0C->Vt_1c(a1)
         && ((Vt1cItem627428*)((void**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[a1])
                ->Vt_1c(owner_0C->id_9c))
@@ -2985,16 +2985,16 @@ int TRIBE_Building_Object::IsVisiblePlayer_531B50(int a1)
 }
 
 MATCH_FUNC(0x531BC0)
-void TRIBE_Building_Object::M_531BC0(int a1)
+void TRIBE_Building_Object::SetLocked_531BC0(int a1)
 {
-    field_23C = a1;
+    locked_23C = a1;
     if (a1 == 1)
         moveTime_114 = ((S531BC0Lookup*)g_game_6645c4->world_41C)->f10;
 }
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x531BF0)
-void TRIBE_Building_Object::M_531BF0()
+void TRIBE_Building_Object::UpdateGate_531BF0()
 {
     if (((TRIBE_Master_Building_Object*)master_08)->transform_unit_1fa == -1)
         return;
@@ -3005,11 +3005,11 @@ void TRIBE_Building_Object::M_531BF0()
         *(Vector3*)&field_224[3] = ((RGE_Static_Object*)table[1])->Position_407CB0();
         field_240 = 0;
     }
-    if (field_23C == 1 && master_08->height_3c > g_61d998)
+    if (locked_23C == 1 && master_08->height_3c > g_61d998)
         return;
     int allied, count;
     Scan_531D80(g_7408fc, &count, 0x19, &allied);
-    if (master_08->height_3c > g_61d998 && allied > 0 && field_23C == 0) {
+    if (master_08->height_3c > g_61d998 && allied > 0 && locked_23C == 0) {
         owner_0c->Slot_148(id_04);
         field_244 = 0;
         return;

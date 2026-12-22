@@ -98,7 +98,7 @@ public:
     void F_419700(unsigned long t);
     class RGE_Static_Object* Lookup_419790(int id);
     void F_417250(int id);
-    void F_416D20();
+    void ClearTarget_416D20();
     int F_4156B0(int a, int b);
 
     // +0x9C id list (as TribeBoarUnitAIModule): grow by 32, index with grow.

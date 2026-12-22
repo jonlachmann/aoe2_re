@@ -644,7 +644,7 @@ void RGE_Active_Animated_Sprite::M_41B580(short a1, int x, int y, int a4, int a5
 }
 
 MATCH_FUNC(0x41B5F0)
-unsigned short RGE_Active_Sprite::Get_41B5F0()
+unsigned short RGE_Active_Sprite::GetFrame_41B5F0()
 {
     return this->frame_14;
 }
@@ -677,7 +677,7 @@ int RGE_Active_Animated_Sprite::M_41B630(short p)
 }
 
 MATCH_FUNC(0x41B660)
-char RGE_Active_Animated_Sprite::Get_41B660()
+char RGE_Active_Animated_Sprite::GetWrapped_41B660()
 {
     return this->wrapped_23;
 }

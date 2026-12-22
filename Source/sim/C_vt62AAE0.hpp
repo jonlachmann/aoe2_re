@@ -77,7 +77,7 @@ public:
     char pad_24[0x259C];
     GPTR(void) f_25c0;            // +0x25C0 (a C_cluster_42A9F0 object); sizeof 0x25C4: new(0x25C4) before the ctor 0x58AA50 in 0x5C8E70
 
-    void M_58AA90();
+    void Dtor_58AA90();
     void Dispatch_58AAA0(void* c);
     void Target_43E480(int id, int a, float x, float y);
     void Do04_58ACE0(struct T62AAE0Cmd04* c);

@@ -275,7 +275,7 @@ public:
     void ScatterFrom_583E60(int a1);
     int Get_579640(int index);
     int Get_579580();             // total civilians (0x5A0640)
-    int Get_579590(); int Get_5795A0(); int Get_5795B0(); int Get_5795C0(); int Get_5795D0();   // counts (0x5A1FC0)
+    int Get_579590(); int GetRecCount_5795A0(); int Get_5795B0(); int Get_5795C0(); int Get_5795D0();   // counts (0x5A1FC0)
     const char* StepName_573680();
     int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
@@ -305,7 +305,7 @@ public:
 class TB5Diff1498 { public: void SetPersonality_40D690(int level); };   // +0x1498 difficulty
 class TB5View3818 {               // +0x3818 rules / VC file module
 public:
-    char* Get_56F2D0();           // VC file name
+    char* GetName_56F2D0();           // VC file name
     void SetNames_56F350(char* name, char* path, char* base);
     int Load_56F3B0();
 };
@@ -559,13 +559,13 @@ public:
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();
     int GetSN_5A0EB0(int a);
-    int M_5A0F30(int a1, int a2, int a3, int a4, int a5);
+    int Notify_5A0F30(int a1, int a2, int a3, int a4, int a5);
     int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void M_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
-    void M_5A1CF0(int a1, int a2);
+    void Track_5A1CF0(int a1, int a2);
     void M_5A12C0(int a, int b, int c, int d);
     void New84_5A23B0();
     void AddSN_5A2310(int a1, int a2, int a3);
@@ -579,7 +579,7 @@ public:
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);
     void SubCosts_5A3830(int id, int tech);
-    int M_5A19A0();
+    int Load_5A19A0();
     void Inc_5A5190(int a1);
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);

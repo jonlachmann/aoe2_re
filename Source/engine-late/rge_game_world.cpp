@@ -3286,7 +3286,7 @@ int RGE_Game_World::PlayerTime_5E68C0(int index)
 
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x5E68D0)
-char RGE_Game_World::Get_5E68D0()
+char RGE_Game_World::GetGameState_5E68D0()
 {
     return this->game_state_29;
 }

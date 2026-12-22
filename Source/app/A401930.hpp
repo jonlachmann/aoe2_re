@@ -22,7 +22,7 @@ public:
     float hx_16c;                 // +0x16C
     float hy_170;                 // +0x170
     int Order_412BD0();
-    void F_416D20();
+    void ClearTarget_416D20();
     float HomeX() { return hx_16c; }
     float HomeY() { return hy_170; }
 };

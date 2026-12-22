@@ -163,7 +163,7 @@ void RGE_Active_Sprite::M_41AF10(short a1, int a2, int a3, int a4, int a5, char 
 }
 
 MATCH_FUNC(0x41AF50)
-void RGE_Active_Sprite::Set_41AF50(unsigned short v)
+void RGE_Active_Sprite::SetFrame_41AF50(unsigned short v)
 {
     this->frame_14 = v;
 }

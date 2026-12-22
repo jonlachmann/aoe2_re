@@ -82,5 +82,5 @@ public:
     void Refresh_56F470(int arg);
     int Update_56E5E0(int a1);         // vtable +0x30
     TribeStrategyAIModule* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
-    char* Get_56F2D0();
+    char* GetName_56F2D0();
 };

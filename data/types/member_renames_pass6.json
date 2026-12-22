@@ -1018,5 +1018,23 @@
 "name": "work_rate_198",
 "new": "total_projectiles_198",
 "why": "correction of pass-6 batch 1: the unit copy of master TotalProjectiles (attribute 0x66 written by SetHp_5339E0; clamped to master max_total_projectiles_198 in 0x531740; garrisoned creatables add to it in 0x537610 / 0x537690)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "field_23C",
+"new": "locked_23C",
+"why": "gate lock flag: IsLocked_52CB60 / SetLocked_531BC0 (slots +0x2D8 / +0x2DC)"
+},
+{
+"cls": "TRIBE_Scenario",
+"name": "f488c",
+"new": "diplomacy_488c",
+"why": "16 x 16 player stances (SetDiplomacy_5C14A0 accepts 0 / 1 / 3)"
+},
+{
+"cls": "C_vt62C47C_5C0BB0",
+"name": "f488c",
+"new": "diplomacy_488c",
+"why": "view of TRIBE_Scenario (same field at +0x488C): 16 x 16 player stances (SetDiplomacy_5C14A0 accepts 0 / 1 / 3)"
 }
 ]

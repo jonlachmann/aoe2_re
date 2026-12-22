@@ -3214,7 +3214,7 @@ int TribeTacticalAIModule::Get_579590()
 }
 
 MATCH_FUNC(0x5795A0)
-int TribeTacticalAIModule::Get_5795A0()
+int TribeTacticalAIModule::GetRecCount_5795A0()
 {
     return this->recCount_a14;
 }

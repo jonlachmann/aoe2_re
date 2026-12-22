@@ -47,7 +47,7 @@ public:
         int f1b8c[0xb40];         // +0x1B8C
         VictoryCond5C1C30 conds_1b8c[16][12];   // 12 custom conditions per player
     };
-    int f488c[16][16];            // +0x488C
+    int diplomacy_488c[16][16];            // +0x488C
     int f4c8c[16];                // +0x4C8C
     int f4ccc;                    // +0x4CCC 0/1 flag (0x5C1360 / 0x5C1390)
     int f_4cd0;  // +0x4CD0 aka pad_4cd0
@@ -70,7 +70,7 @@ public:
     void Init_5C1270();
     void Clear_5C12F0();
     void Reset_5C1440();
-    void Set_5C14A0(int a, int b, int v);
+    void SetDiplomacy_5C14A0(int a, int b, int v);
     int Add_5C1630(int p, int v);
     int Add_5C1680(int p, int v);
     int Add_5C16D0(int p, int v);
@@ -93,7 +93,7 @@ public:
     int Set_5C1360(int value);
     void M_5C13A0(int v);
     void Init_5C1480();
-    int Get_5C14E0(int a2, int a3);
+    int GetDiplomacy_5C14E0(int a2, int a3);
     void Set_5C1510(int index, int value);
     void Set_5C1530(int index, int value);
     void Set_5C1550(int index, int value);

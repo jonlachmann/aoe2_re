@@ -14,5 +14,5 @@ public:
     int f18;                      // +0x18 (master 0x4CF690)
     void Save_5C0A70(int fd);     // 0x5C0A70 save (base 0x4CD430, then +0x14/+0x18)
     TRIBE_Scenario_Header* D_5C09B0(int flags);   // 0x5C09B0 scalar deleting dtor (slot 0)
-    int M_5C0A60();
+    int Size_5C0A60();
 };

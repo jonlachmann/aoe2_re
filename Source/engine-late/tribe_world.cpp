@@ -2421,7 +2421,7 @@ char TRIBE_World::Start_5CC840(int a1, int a2)
         sub_556D50(0, 0, 0);
         for (i = 1; i < player_count_48; i++)
             if (players_4c[i]->Get_48F970())
-                ((TRIBE_Player*)players_4c[i])->M_5A19A0();
+                ((TRIBE_Player*)players_4c[i])->Load_5A19A0();
     }
     if (!obj_298)
         obj_298 = (TWorld298*)new TWorld298Obj(this);

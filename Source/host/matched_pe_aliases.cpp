@@ -204,7 +204,7 @@ int T463260::Other_463260()
 #include "ui/C_cluster_47DA00.hpp"
 
 int TPanelSystem::GetCapturePanel_48F970()
-{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
 
 int TPanelSystem::Get_47D9F0()
 { return this->Get_47D9F0(); }
@@ -216,7 +216,7 @@ int T4A5C10Panels::M_49FE60()
 { this->M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
-{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
 
 void S408650Nop::M_408650(int a1)
 { ((RGE_Action_Object*)this)->RGE_Action_Object::M_408650(a1); }
@@ -246,7 +246,7 @@ void T4B9D70::Other_4B9D70()
 { this->Other_4B9D70(); }
 
 int T48F970::Other_48F970()
-{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
 
 int T4364F0::Other_4364F0(int a1, int a2)
 { return this->Other_4364F0(a1, a2); }

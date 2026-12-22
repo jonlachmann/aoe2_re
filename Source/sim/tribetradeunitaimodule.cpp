@@ -79,12 +79,12 @@ int TribeTradeUnitAIModule::Notify_586B30(S62ANote* n, unsigned long t)
         } else if (action_30 == 0x25d) {
             int x, y;
             if (V_44(&x, &y, 1) != 1 || (AddVisited_4156B0(x, y), V_7C(x, y, 1) == 0)) {
-                F_416D20();
+                ClearTarget_416D20();
                 V_54(1);
                 ForwardNotify_1C((S413Note*)n);
             }
         }
-        F_416D20();
+        ClearTarget_416D20();
         V_54(1);
         ForwardNotify_1C((S413Note*)n);
         return 2;

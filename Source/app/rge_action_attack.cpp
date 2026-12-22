@@ -629,7 +629,7 @@ char RGE_Action_Attack::Update_401930()
             if (ACT->Get_52BDA0())
             {
                 if (!target_10 || TGT->owner_0c->id_9c != 0 || ACT->master_08->cls_16 != 4)
-                    ACT->Get_52BDA0()->F_416D20();
+                    ACT->Get_52BDA0()->ClearTarget_416D20();
             }
             SetTarget_402960(0);
             targetX_20 = -1.0f;
@@ -680,7 +680,7 @@ char RGE_Action_Attack::Update_401930()
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
             if (ACT->Get_52BDA0())
-                ACT->Get_52BDA0()->F_416D20();
+                ACT->Get_52BDA0()->ClearTarget_416D20();
             SetState_4015F0(5);
             return 0;
         }

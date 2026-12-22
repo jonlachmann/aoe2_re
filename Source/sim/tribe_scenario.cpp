@@ -117,7 +117,7 @@ public:
     int f1b74;                    // +0x1B74
     int f1b78[5];                 // +0x1B78
     int f1b8c[16][0xb4];          // +0x1B8C
-    int f488c[16][16];            // +0x488C
+    int diplomacy_488c[16][16];            // +0x488C
     int f4c8c[16];                // +0x4C8C
     int f4ccc;                    // +0x4CCC
     int pad_4cd0;
@@ -283,7 +283,7 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
         f5228 = 900;
         f522c = 9000;
     }
-    sub_4BE980(fd, f488c, 0x400);
+    sub_4BE980(fd, diplomacy_488c, 0x400);
     for (i = 0; i < 16; i++)
         sub_4BE980(fd, f1b8c[i], 0x2d0);
     if (version_18ec > 1.02f)
@@ -349,7 +349,7 @@ void TRIBE_Scenario::Save_5C1080(int fd)
     sub_4BEBD0(fd, &f5224, 4);
     sub_4BEBD0(fd, &f5228, 4);
     sub_4BEBD0(fd, &f522c, 4);
-    sub_4BEBD0(fd, f488c, 0x400);
+    sub_4BEBD0(fd, diplomacy_488c, 0x400);
     for (i = 0; i < 16; i++)
         sub_4BEBD0(fd, &f1b8c[i * 0xb4], 0x2d0);
     sub_4BEBD0(fd, &marker, 4);
@@ -498,16 +498,16 @@ void TRIBE_Scenario::Init_5C1480()
 
 // 0x5C14A0 — set the +0x488C 16x16 relation cell (values 0/1/3 only).
 MATCH_FUNC(0x5C14A0)
-void TRIBE_Scenario::Set_5C14A0(int a, int b, int v)
+void TRIBE_Scenario::SetDiplomacy_5C14A0(int a, int b, int v)
 {
     if (v == 1 || v == 3 || v == 0) {
         if (a >= 0 && a < 16 && b >= 0 && b < 16)
-            f488c[a][b] = v;
+            diplomacy_488c[a][b] = v;
     }
 }
 
 MATCH_FUNC(0x5C14E0)
-int TRIBE_Scenario::Get_5C14E0(int a2, int a3)
+int TRIBE_Scenario::GetDiplomacy_5C14E0(int a2, int a3)
 {
     if (a2 < 0 || a2 >= 0x10 || a3 < 0 || a3 >= 0x10)
         return -1;
@@ -798,7 +798,7 @@ void TRIBE_Scenario::Apply_5C1A50()
         for (int j = 1; j < world_08->player_count_48; j++) {
             if (j != p) {
                 char s;
-                switch (f488c[p - 1][j - 1]) {
+                switch (diplomacy_488c[p - 1][j - 1]) {
                 case 0:
                     s = 4;
                     break;

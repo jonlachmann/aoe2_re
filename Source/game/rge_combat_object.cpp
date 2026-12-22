@@ -64,7 +64,7 @@ public:
     virtual void s18(); virtual void s19(); virtual void s20();
     virtual void V_54(int a);                                          // +0x54
     void Update_412C30(int v);
-    void F_416D20();
+    void ClearTarget_416D20();
 };
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 class T435AD0Snd { public: void Flash_5D3AA0(int a, int b, int c, int d); };
@@ -1057,7 +1057,7 @@ void RGE_Combat_Object::StopActions_434BC0()
     StopActions_4088A0();
     if (field_6c) {
         field_6c->V_54(0);
-        field_6c->F_416D20();
+        field_6c->ClearTarget_416D20();
     }
 #endif
 }

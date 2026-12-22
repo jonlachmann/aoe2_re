@@ -761,7 +761,7 @@ int TribeStrategyAIModule::Save_56EF40(int fd)
 }
 
 MATCH_FUNC(0x56F2D0)
-char* TribeStrategyAIModule::Get_56F2D0()
+char* TribeStrategyAIModule::GetName_56F2D0()
 {
     return this->name_f8;
 }

@@ -29,7 +29,7 @@ public:
     void F_413580(S417A40Notify* n);
     int F_413810(Point3i p);
     void F_4156B0(int a, int b);
-    void F_416D20();
+    void ClearTarget_416D20();
     void F_417250(int id);
     void F_419700(unsigned long t);
     S417A40Obj* Lookup_419790(int id);

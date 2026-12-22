@@ -181,14 +181,14 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
             if (((VisGrid*)field_04->owner_0c->visible_88)->Get_5DDB50(x, (int)o->world_y_3c) == 0xf)
                 return 2;
         }
-        ((UnitAIModule*)this)->F_416D20();
+        ((UnitAIModule*)this)->ClearTarget_416D20();
         vslot_54(1);
         V_1C(n);
         return 2;
     }
     case 0x1fa:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((UnitAIModule*)this)->F_416D20();
+            ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -196,7 +196,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     case 0x1f9:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((UnitAIModule*)this)->F_416D20();
+            ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -204,7 +204,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     case 0x1fb:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((UnitAIModule*)this)->F_416D20();
+            ((UnitAIModule*)this)->ClearTarget_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -221,7 +221,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
     case 0x2bb:
         break;
     default:
-        ((UnitAIModule*)this)->F_416D20();
+        ((UnitAIModule*)this)->ClearTarget_416D20();
         vslot_54(1);
         V_1C(n);
         return 2;
@@ -259,7 +259,7 @@ MATCH_FUNC(0x588890)
 int C_vt62A628::M_588890()
 {
     if (M_588830(1) == 6) {
-        ((UnitAIModule*)this)->F_416D20();
+        ((UnitAIModule*)this)->ClearTarget_416D20();
         V_54(1);
         field_134 = 0;
         return 10;

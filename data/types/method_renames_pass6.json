@@ -1552,5 +1552,317 @@
 "name": "V_330",
 "new": "Area_330",
 "why": "vtable 0x61E328 slot +0x330 Area_434CB0 (area damage)"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4AC4B0",
+"new": "Update_4AC4B0",
+"why": "null-guarded forward to Update_45DB50"
+},
+{
+"cls": "RGE_Game_World",
+"name": "Get_5E68D0",
+"new": "GetGameState_5E68D0",
+"why": "returns game_state_29"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "Get_41B5F0",
+"new": "GetFrame_41B5F0",
+"why": "returns frame_14"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "Get_41B660",
+"new": "GetWrapped_41B660",
+"why": "returns wrapped_23"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "Set_41AF50",
+"new": "SetFrame_41AF50",
+"why": "sets frame_14 from its parameter"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "Get_5795A0",
+"new": "GetRecCount_5795A0",
+"why": "returns recCount_a14"
+},
+{
+"cls": "TribeStrategyAIModule",
+"name": "Get_56F2D0",
+"new": "GetName_56F2D0",
+"why": "returns name_f8"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A0F30",
+"new": "Notify_5A0F30",
+"why": "null-guarded forward to Notify_56BE30"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A19A0",
+"new": "Load_5A19A0",
+"why": "null-guarded forward to Load_56F3B0"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A1CF0",
+"new": "Track_5A1CF0",
+"why": "null-guarded forward to Track_569DD0"
+},
+{
+"cls": "TRIBE_Scenario_Header",
+"name": "M_5C0A60",
+"new": "Size_5C0A60",
+"why": "forwards to Size_4CD410"
+},
+{
+"cls": "TRIBE_Command",
+"name": "M_58AA90",
+"new": "Dtor_58AA90",
+"why": "forwards to Dtor_43A3F0"
+},
+{
+"cls": "UnitAIModule",
+"name": "Get_412BC0",
+"new": "GetOwner_412BC0",
+"why": "returns unit_04->owner_int_0c (the owner player)"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415A70",
+"new": "Heal_415A70",
+"why": "unit OrderHeal_090 (+0x090), then Target_4159D0(id, order 0x25B)"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416E20",
+"new": "TileVisibility_416E20",
+"why": "0xF when the owner mask_124 bit of g_77227c[y][x] is set (visible), 0x80 for mask_120 (explored), else 0"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_419EB0",
+"new": "PushRecord_419EB0",
+"why": "links the record at the head of ring_60, nring_94++"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_419EE0",
+"new": "PopRecord_419EE0",
+"why": "unlinks and returns the head of ring_60 (0 when empty), nring_94--"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416B60",
+"new": "MoveToObject_416B60",
+"why": "order 0x259 on the object id at its position with range_48 = a2 (no unit command)"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416BE0",
+"new": "MoveToPoint_416BE0",
+"why": "order 0x259 to the point (x, y) with range_48 = a3"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415E00",
+"new": "Enter_415E00",
+"why": "unit OrderEnter_1A8, order 0x269"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415E60",
+"new": "UnloadAt_415E60",
+"why": "unit OrderUnloadAt_1B0, order 0x266"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416C40",
+"new": "UseUnitAt_416C40",
+"why": "unit UseUnit_178, order 0x26E at (x, y)"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416CB0",
+"new": "Explore_416CB0",
+"why": "unit OrderExplore_1A4, order 0x26F"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "target_34 / targetType_38 move to prevTarget_58 / prevTargetType_5C, target and tx/ty/tz reset to -1"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416D50",
+"new": "SetTargetPos_416D50",
+"why": "target_34 = id, tx_3c / ty_40 / tz_44 = (x, y, z), targetType_38 = the object master class; previous target kept"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_4157E0",
+"new": "UseUnit_4157E0",
+"why": "unit UseUnit_178 on an accepted target (AcceptsTarget_4C), order 0x258"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415B10",
+"new": "Gather_415B10",
+"why": "unit OrderGather_190, order 0x261"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415BB0",
+"new": "Repair_415BB0",
+"why": "unit OrderRepair_198, order 0x26A"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415C50",
+"new": "Build_415C50",
+"why": "unit OrderBuild_19C, order 0x25A"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415CF0",
+"new": "Trade_415CF0",
+"why": "unit OrderTrade_1A0, order 0x267"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415ED0",
+"new": "TransportTo_415ED0",
+"why": "unit OrderTransportTo_1AC, order 0x26D"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415F70",
+"new": "Attack_415F70",
+"why": "unit OrderAttack_184, order 0x262"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_416000",
+"new": "AttackTarget_416000",
+"why": "unit Attack_436240 (id, a2, a3), order 0x262"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_415920",
+"new": "Hunt_415920",
+"why": "unit OrderHunt_18C, order 0x265"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_414CA0",
+"new": "FindClosest_414CA0",
+"why": "record of the g_772270 scan with the smallest r_30 (distance)"
+},
+{
+"cls": "UnitAIModule",
+"name": "F_414BD0",
+"new": "FindStrongest_414BD0",
+"why": "record of the g_772270 scan with the largest Sum (+0x7C) of its attacks against this unit"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Get_52CB60",
+"new": "IsLocked_52CB60",
+"why": "slot +0x2D8 getter of field_23C (gate lock: SetLocked_531BC0, UpdateGate_531BF0 stays shut while locked)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_531BC0",
+"new": "SetLocked_531BC0",
+"why": "slot +0x2DC: field_23C = a1; locking stamps moveTime_114 with the world time"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_531BF0",
+"new": "UpdateGate_531BF0",
+"why": "masters with a transform_unit_1fa: opens for allied units within 0x19 (Scan_531D80) unless locked (field_23C) and closed"
+},
+{
+"cls": "TRIBE_Scenario",
+"name": "Set_5C14A0",
+"new": "SetDiplomacy_5C14A0",
+"why": "f488c[a][b] = stance (0 / 1 / 3), 16 x 16 players"
+},
+{
+"cls": "TRIBE_Scenario",
+"name": "Get_5C14E0",
+"new": "GetDiplomacy_5C14E0",
+"why": "f488c[a][b] (-1 out of range)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_2D8",
+"new": "IsLocked_2D8",
+"why": "slot +0x2D8 (building override IsLocked_52CB60)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_2DC",
+"new": "SetLocked_2DC",
+"why": "slot +0x2DC (building override SetLocked_531BC0; views: Lock_2DC)"
+},
+{
+"cls": "S412C30AI",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "S418930AI",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "A401930",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "S417A40AI",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "T435AD0Obj6c",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "TribeCivilianUnitAIModule",
+"name": "F_416D20",
+"new": "ClearTarget_416D20",
+"why": "view of UnitAIModule: same slot/body (F_416D20)"
+},
+{
+"cls": "TB5View40E4",
+"name": "Get_5795A0",
+"new": "GetRecCount_5795A0",
+"why": "view of TribeTacticalAIModule: same slot/body (Get_5795A0)"
+},
+{
+"cls": "TB5View3818",
+"name": "Get_56F2D0",
+"new": "GetName_56F2D0",
+"why": "view of TribeStrategyAIModule: same slot/body (Get_56F2D0)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_48F970",
+"new": "GetId_48F970",
+"why": "view of RGE_Action_Object: same slot/body (Get_48F970)"
 }
 ]

@@ -278,7 +278,7 @@ public:
     virtual float Range_48F860(float a1, float a2, float a3, int a4);          // +0x294 0x41A0A0 (unit 0x48F860)
     virtual int MoveTime_407CF0();                                                  // +0x298 0x407B40 (unit 0x407CF0)
     virtual void SetWait_48F950(float t);                                      // +0x29C 0x407C50 (unit 0x48F950)
-    virtual int Get_48F970();                                                  // +0x2A0 0x41A0B0 (unit 0x48F970)
+    virtual int GetId_48F970();                                                  // +0x2A0 0x41A0B0 (unit 0x48F970)
     virtual int Follow_2A4();                                                      // +0x2A4 621A28 48F980 (Follow_48F980: name clashes with a non-virtual body)
     virtual double Get_4919A0(int unused);                                     // +0x2A8 0x4747F0 (unit 0x4919A0)
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out);              // +0x2AC 0x407C20 (unit 0x4919E0)
@@ -292,8 +292,8 @@ public:
     virtual int UseCC_4921B0();                                                // +0x2CC 0x407B40 (unit 0x4921B0)
     virtual int UseC8_4921D0();                                                // +0x2D0 0x407B40 (unit 0x4921D0)
     virtual int M_4921F0();                                                    // +0x2D4 0x407B40 (unit 0x4921F0)
-    virtual int Slot_2D8();                                                      // +0x2D8 627428 52CB60
-    virtual void Slot_2DC(int);                                                  // +0x2DC 627428 531BC0
+    virtual int IsLocked_2D8();                                                      // +0x2D8 627428 52CB60
+    virtual void SetLocked_2DC(int);                                                  // +0x2DC 627428 531BC0
     virtual int IsVisiblePlayer_2E0(int);                                                   // +0x2E0 627428 531B50 (IsVisiblePlayer_531B50: name clashes with a non-virtual body)
     virtual int M_407C60(int unused);                                          // +0x2E4 0x407C60
 

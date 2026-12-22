@@ -87,33 +87,33 @@ public:
     int F_414F00_414F00(int type, int side, int state, int id, int hp, int* val);
     int FindNearbyOfClass_415160(int kind, int id, int maxv, int* out);
     int PickExploreTile_4153F0(int* outx, int* outy, int checkVisited);
-    unsigned char F_416E20(int a, int x, int y);
+    unsigned char TileVisibility_416E20(int a, int x, int y);
     int F_418880_418880(int a);   // 0x418880
     int AddVisited_4156B0(int a1, int a2);
     int WasVisited_415700(int a1, int a2);
     int F_415760_415760(int a);
     char* Name_417560(int a1);
     int F_415D90_415D90(int a1, int a2, int a3);
-    int F_415E00(int a1, int a2);
-    int F_415E60(float a1, float a2, float a3, int a4);
-    int F_415ED0(int a1, float a2, float a3);
-    int F_415F70(int a1, int a2);
-    int F_416000(int a1, int a2, int a3);
-    int F_4157E0(int a1, int a2);
+    int Enter_415E00(int a1, int a2);
+    int UnloadAt_415E60(float a1, float a2, float a3, int a4);
+    int TransportTo_415ED0(int a1, float a2, float a3);
+    int Attack_415F70(int a1, int a2);
+    int AttackTarget_416000(int a1, int a2, int a3);
+    int UseUnit_4157E0(int a1, int a2);
     int F_415870(int a1);
-    int F_415920(int a1, int a2);
+    int Hunt_415920(int a1, int a2);
     int F_4159D0(int a1, int a2);
-    int F_415A70(int a1, int a2);
-    int F_415B10(int a1, int a2);
-    int F_415BB0(int a1, int a2);
-    int F_415C50(int a1, int a2);
-    int F_415CF0(int a1, int a2);
+    int Heal_415A70(int a1, int a2);
+    int Gather_415B10(int a1, int a2);
+    int Repair_415BB0(int a1, int a2);
+    int Build_415C50(int a1, int a2);
+    int Trade_415CF0(int a1, int a2);
     int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
     int F_416AC0(int a1, float a2, int a3);
-    int F_416B60(int a1, float a2, int a3);
-    int F_416BE0(float a1, float a2, float a3, int a4);
-    int F_416C40(int a1, int a2, int a3, int a4);
-    int F_416CB0(int a1, int a2, int a3);
+    int MoveToObject_416B60(int a1, float a2, int a3);
+    int MoveToPoint_416BE0(float a1, float a2, float a3, int a4);
+    int UseUnitAt_416C40(int a1, int a2, int a3, int a4);
+    int Explore_416CB0(int a1, int a2, int a3);
     void SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5);
     void SetStance_4174A0(char a1);       // 0x4174A0 stance (body in app/C_vt62A628.cpp)
     int F_416DE0(int v);
@@ -137,9 +137,9 @@ public:
     void F_419190_419190();
     void F_419700_419700(unsigned long t);
     void SetAction_412BF0(int v);   // 0x412BF0 save +0x30 into +0x54, set +0x30
-    void F_416D20();
+    void ClearTarget_416D20();
     void CallForHelp_417250(int id);
-    void F_416D50(int id, float x, float y, float z);
+    void SetTargetPos_416D50(int id, float x, float y, float z);
     int MoveTo_416100(float x, float y, float z, int a4);
     int MoveNear_416360(float x, float y, float z, int a4, int a5);   // slot +0x9C
     int Flee_416610(int a, int id);   // slot +0xA0
@@ -148,22 +148,22 @@ public:
     int AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
     RGE_Action_Object* Lookup_419790(int id);
-    int F_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
-    int F_414CA0(float* out);     // 0x414CA0 slot +0x34
+    int FindStrongest_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
+    int FindClosest_414CA0(float* out);     // 0x414CA0 slot +0x34
     int NearestTracked_414D30(float* out);
     bool F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2);
     bool F_419E80_419E80(S4199Rec* r);
-    S4199Rec* F_419EE0();
+    S4199Rec* PopRecord_419EE0();
     void ClearRing_419F20();
     void AddOrderRecord_419310(S413Ord* o, int a2);
     int AddNoteRecord_4195B0(S413Note* n);
-    bool F_419EB0(S4199Rec* r);
+    bool PushRecord_419EB0(S4199Rec* r);
     int F_419F60();
     void Save_412080(int fd);   // slot +0x04
     int BackAway_419B20(int id, float r, int f);   // 0x419B20 back away from id
 
     // 0x412BC0..0x412C20 accessors (were views S412BD0/S412BE0/S412C00/S412C10/S412C20)
-    int Get_412BC0();             // unit +0x0C
+    int GetOwner_412BC0();             // unit +0x0C
     int Order_412BD0();             // +0x28
     void SetOrder_412BE0(int v);         // save +0x28 into +0x50, set +0x28
     int Target_412C00();             // +0x34

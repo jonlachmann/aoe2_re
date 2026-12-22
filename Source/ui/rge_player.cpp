@@ -1386,7 +1386,7 @@ void RGE_Player::Update_4AC440()
 
 // 0x4AC4B0 — drop the global 0x66DB7C owner, then flush lists 0x80 and 0x90.
 MATCH_FUNC(0x4AC4B0)
-void RGE_Player::M_4AC4B0()
+void RGE_Player::Update_4AC4B0()
 {
     if (g_mouse_pointer_66db7c)
         g_mouse_pointer_66db7c->Poll_48B5B0();

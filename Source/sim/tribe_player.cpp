@@ -3411,7 +3411,7 @@ void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
 // 0x5A0F30 — forward five command args to the +0x1068 view entry 0x56BE30;
 // returns 0 when there is no view.
 MATCH_FUNC(0x5A0F30)
-int TRIBE_Player::M_5A0F30(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Player::Notify_5A0F30(int a1, int a2, int a3, int a4, int a5)
 {
     if (!view_1068)
         return 0;
@@ -3656,7 +3656,7 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
 // 0x5A19A0 — when the +0x1068 view exists, tail-forward to the object embedded
 // at view+0x3818 (0x56F3B0).
 MATCH_FUNC(0x5A19A0)
-int TRIBE_Player::M_5A19A0()
+int TRIBE_Player::Load_5A19A0()
 {
 #ifndef MATCHED_NATIVE
     if (view_1068 == 0)
@@ -3759,7 +3759,7 @@ int TRIBE_Player::M_5A1CD0(int a)
 // 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
 // setup with a2 and then its two-argument update with (a1, a2).
 MATCH_FUNC(0x5A1CF0)
-void TRIBE_Player::M_5A1CF0(int a1, int a2)
+void TRIBE_Player::Track_5A1CF0(int a1, int a2)
 {
     if (view_1068) {
         view_1068->obj_1658.M_5603C0(a2);
@@ -3850,7 +3850,7 @@ void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
         } else {
             ((Fn5A1FC0P3s)sub_5FD58E)(f, "  Computer Player, %s.\n", buf);
             ((Fn5A1FC0P3s)sub_5FD58E)(f, "  City Plan:       %s.\n", view_1068->name_1030.Get_40C520());
-            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  VC File:         %s.\n", view_1068->plan_3818.Get_56F2D0());
+            ((Fn5A1FC0P3s)sub_5FD58E)(f, "  VC File:         %s.\n", view_1068->plan_3818.GetName_56F2D0());
         }
     }
     ((Fn5A1FC0P2)sub_5FD58E)(f, "  Points:\n");
@@ -3874,7 +3874,7 @@ void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
     if (view_1068) {
         ((Fn5A1FC0P7)sub_5FD58E)(f, "Civilians: Total=%d, Exp(%d/%d), Gat(%d/%d).\n",
             view_1068->tact_40e4.Get_579580(), view_1068->tact_40e4.Get_579590(), view_1068->tact_40e4.Get_5795B0(),
-            view_1068->tact_40e4.Get_5795A0(), view_1068->tact_40e4.Get_5795C0());
+            view_1068->tact_40e4.GetRecCount_5795A0(), view_1068->tact_40e4.Get_5795C0());
         ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", view_1068->tact_40e4.Get_5795D0());
     }
 }

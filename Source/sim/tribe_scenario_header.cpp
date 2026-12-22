@@ -90,7 +90,7 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
 #endif
 
 MATCH_FUNC(0x5C0A60)
-int TRIBE_Scenario_Header::M_5C0A60()
+int TRIBE_Scenario_Header::Size_5C0A60()
 {
     return ((RGE_Scenario_Header*)this)->Size_4CD410() + 8;
 }

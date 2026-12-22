@@ -240,7 +240,7 @@ public:
     virtual void SetAttr_4AC250(short i, float v);                                   // +0x074 (TRIBE 5A2410 SetAttr_5A2410)
     virtual void AddAttr_4AC310(short i, float v, char unused);                      // +0x078 (TRIBE 5A2480 AddAttr_5A2480)
     virtual void Update_4AC440();                                                         // +0x07C (TRIBE 59D370 Update_59D370)
-    virtual void M_4AC4B0();                                                         // +0x080 (TRIBE 59D7F0 sub_59D7F0)
+    virtual void Update_4AC4B0();                                                         // +0x080 (TRIBE 59D7F0 sub_59D7F0)
     virtual void Save_4AC4E0(int stream);                                            // +0x084 (TRIBE 59CE70 Save_59CE70)
     virtual void LoadObjTable_4AC890(int stream);                                    // +0x088
     virtual void Call_4AC9F0(int v);                                                 // +0x08C

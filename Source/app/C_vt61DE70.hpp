@@ -28,10 +28,10 @@ public:
     char M_41AFD0(int a1, int a2, int a3, int a4, int a5);
     void Draw_41AE50(short facing, int x, int y, int a4, int a5, int a6,
                      int a7, struct C_vt61DEB8_View* view);
-    void Set_41AF50(unsigned short v);
+    void SetFrame_41AF50(unsigned short v);
     void Shadow_41AF60(short facing, struct C_vt61DEB8_View* view);
     bool M_41AF90(int unused);
     unsigned short Get_41AFA0(short a1);
-    unsigned short Get_41B5F0();
+    unsigned short GetFrame_41B5F0();
     RGE_Active_Sprite* D_41AD00(int flags);   // 0x41AD00 scalar deleting dtor
 };

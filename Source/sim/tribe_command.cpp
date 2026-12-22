@@ -45,14 +45,14 @@ TRIBE_Command* TRIBE_Command::Init_58AA50(int a1, int a2)
 MATCH_FUNC(0x58AA70)
 TRIBE_Command* TRIBE_Command::D_58AA70(int flags)
 {
-    M_58AA90();
+    Dtor_58AA90();
     if (flags & 1)
         free_5F90B0(this);
     return this;
 }
 
 MATCH_FUNC(0x58AA90)
-void TRIBE_Command::M_58AA90()
+void TRIBE_Command::Dtor_58AA90()
 {
     ((RGE_Command*)this)->Dtor_43A3F0();
 }

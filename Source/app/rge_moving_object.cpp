@@ -2174,7 +2174,7 @@ void RGE_Action_Object::SetWait_48F950(float t)
 }
 
 MATCH_FUNC(0x48F970)
-int RGE_Action_Object::Get_48F970()
+int RGE_Action_Object::GetId_48F970()
 {
     return id_04;
 }
@@ -2713,7 +2713,7 @@ int RGE_Action_Object::FollowPath_48F990()
                             RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
                             if (!o)
                                 continue;
-                            if (o->Get_48F970() > Get_48F970())
+                            if (o->GetId_48F970() > GetId_48F970())
                                 o->SetWait_48F950(0.5f);
                         }
                         C_cluster_4A6990* nx = P48->field_04;

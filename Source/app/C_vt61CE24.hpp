@@ -369,7 +369,7 @@ public:
     virtual float Range_48F860(float a1, float a2, float a3, int a4); // +0x294 0x48F860
     virtual int MoveTime_407CF0();                                    // +0x298 0x407CF0
     virtual void SetWait_48F950(float t);                        // +0x29C 0x48F950 path wait time (+0x28)
-    virtual int Get_48F970();                                    // +0x2A0 0x48F970
+    virtual int GetId_48F970();                                    // +0x2A0 0x48F970
     virtual double Get_4919A0(int unused);                       // +0x2A8 0x4919A0
     virtual int Dir_4919E0(Vector3* a, Vector3* b, Vector3* out); // +0x2AC 0x4919E0
     virtual float TurnAngle_491AA0(Vector3* a, Vector3* b, float scale, int* clamped); // +0x2B0 0x491AA0

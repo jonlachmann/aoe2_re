@@ -71,7 +71,7 @@ public:
     void M_41B600(short v);
     bool Check_41B610();
     int M_41B630(short p);
-    char Get_41B660();
+    char GetWrapped_41B660();
     short Get_41B670(short a1);
     char M_41B6A0(int a1, int a2, int a3, int a4, int a5);
     void Move_41B6E0();

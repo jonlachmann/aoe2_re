@@ -67,7 +67,7 @@ public:
     char f_21e[2];  // +0x21E aka p21e
     int f_220;  // +0x220 aka f220
     int field_224[6];             // +0x224..+0x238 (0x52D170 clear)
-    int field_23C;                // +0x23C
+    int locked_23C;                // +0x23C
     int field_240;                // +0x240
     float field_244;              // +0x244 timer (0x531BF0 fld/fst, 0.5f store)
     char pending_terrain_248;               // +0x248
@@ -101,7 +101,7 @@ public:
     void DrawFrame_527A10(int a1, int a2, int a3);
     void DrawFrame2_527A90(int a1, int a2, int a3);
     int Get_52CB50();
-    int Get_52CB60();
+    int IsLocked_52CB60();
     int Diff_531B00();
     int Get_531F00(int index);
     static bool __stdcall M_535E70(int id);
@@ -115,7 +115,7 @@ public:
     void UpdateFacet_530AC0();
     void DropCarried_530CA0(short type, short amt);
     void DropCarriedAt_530E00(int index);
-    void M_531BF0();
+    void UpdateGate_531BF0();
     void Scan_531D80(int* ids, int* count, int max, int* allied);
     short CarriedType_530F40(int a1);
     void DropFirstCarried_530FA0();
@@ -147,7 +147,7 @@ public:
     void SetGraphic_537710(int a1);
     void UpdatePileFacet_537150();
     int M_531740();
-    void M_531BC0(int a1);
+    void SetLocked_531BC0(int a1);
     char Research_530A20(int tech, int a2);
     void SetType_533A80(class M533A80* t);
     char Repair_536B20(float amount);

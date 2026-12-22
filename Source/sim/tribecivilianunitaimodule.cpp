@@ -336,7 +336,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
                     id = n->p2_10;
                     if (id == -1) {
                     done:
-                        F_416D20();
+                        ClearTarget_416D20();
                         slot_21(1);
                         V_1C(n);
                     ret2:
@@ -355,14 +355,14 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
                 if (V_64(r, 1) == 1)
                     return 3;
             drop:
-                F_416D20();
+                ClearTarget_416D20();
                 slot_21(1);
                 V_1C(n);
             } else {
             none:
                 if (U_585060->owner_c->F_48F970() == 1) {
                 again:
-                    F_416D20();
+                    ClearTarget_416D20();
                     slot_21(1);
                     V_1C(n);
                 }
@@ -413,7 +413,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
         }
         goto tail;
     final:
-        F_416D20();
+        ClearTarget_416D20();
         slot_21(1);
         V_1C(n);
         break;
