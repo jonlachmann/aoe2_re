@@ -32,7 +32,7 @@ public:
     virtual void slot_020();  // slot +0x050: sub_56BC00 [matched] — Source/sim/tribemaindecisionaimodule.cpp
     virtual void slot_021();  // slot +0x054: sub_56ABD0 [matched] — Source/sim/tribemaindecisionaimodule.cpp
     virtual void slot_022();  // slot +0x058: sub_56ABF0 [matched] — Source/sim/tribemaindecisionaimodule.cpp
-    void method_000();  // sub_410F20 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D5A8.cpp
+    void method_000();  // sub_410F20 [matched]: same object, connected by this-edge call sites — Source/app/tu_4108D0.cpp
     void method_001();  // sub_56BC60 [matched]: same object, connected by this-edge call sites — Source/sim/tribemaindecisionaimodule.cpp
     void method_002();  // sub_56AFA0 [matched]: same object, connected by this-edge call sites — Source/sim/tribemaindecisionaimodule.cpp
 };

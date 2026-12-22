@@ -1284,7 +1284,9 @@
    "0x410F40",
    "0x4111C0",
    "0x4111E0"
-  ]
+  ],
+  "path": "Source/app/tu_4108D0.cpp",
+  "path_name": "placeholder"
  },
  "TU028": {
   "kind": "game",

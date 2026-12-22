@@ -11,14 +11,6 @@ extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
 extern "C" int __cdecl sub_5FD481(void* f);
 
-// 0x4111C0 — log the AI-module diagnostic string and return -1.
-MATCH_FUNC(0x4111C0)
-int AIModule::M_4111C0(int a1)
-{
-    Log_411630(this, (char*)0x64d3d8, a1);
-    return -1;
-}
-
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 

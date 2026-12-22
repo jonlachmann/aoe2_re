@@ -7,7 +7,7 @@
 
 class C_vt61D5A8 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_410950 [matched] — Source/app/C_vt61D5A8.cpp
+    virtual void slot_000();  // slot +0x000: sub_410950 [matched] — Source/app/tu_4108D0.cpp
     virtual void slot_001();  // slot +0x004: sub_411590 [matched] — Source/app/C_vt61D328.cpp
     virtual void slot_002();  // slot +0x008: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_003();  // slot +0x00C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
@@ -22,11 +22,11 @@ public:
     virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_015();  // slot +0x03C: sub_410BA0 [matched] — Source/app/C_vt61D5A8.cpp
-    virtual void slot_016();  // slot +0x040: sub_410CC0 [matched] — Source/app/C_vt61D5A8.cpp
-    virtual void slot_017();  // slot +0x044: sub_410DA0 [matched] — Source/app/C_vt61D5A8.cpp
+    virtual void slot_015();  // slot +0x03C: sub_410BA0 [matched] — Source/app/tu_4108D0.cpp
+    virtual void slot_016();  // slot +0x040: sub_410CC0 [matched] — Source/app/tu_4108D0.cpp
+    virtual void slot_017();  // slot +0x044: sub_410DA0 [matched] — Source/app/tu_4108D0.cpp
     virtual void slot_018();  // slot +0x048: sub_407C60 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_019();  // slot +0x04C: sub_4111C0 [matched] — Source/app/C_vt61D604.cpp
+    virtual void slot_019();  // slot +0x04C: sub_4111C0 [matched] — Source/app/tu_4108D0.cpp
     virtual void slot_020();  // slot +0x050: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_021();  // slot +0x054: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_022();  // slot +0x058: sub_407B80 [matched] — Source/app/C_vt61CE24.cpp

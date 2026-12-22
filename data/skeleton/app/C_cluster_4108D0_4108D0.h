@@ -6,6 +6,6 @@
 
 class C_cluster_4108D0 {
 public:
-    void method_000();  // sub_4108D0 [matched] — Source/app/C_vt61D5A8.cpp
+    void method_000();  // sub_4108D0 [matched] — Source/app/tu_4108D0.cpp
     void method_001();  // sub_56A880 [matched] — Source/sim/tribemaindecisionaimodule.cpp
 };

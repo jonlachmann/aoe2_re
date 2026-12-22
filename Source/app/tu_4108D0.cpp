@@ -1,6 +1,10 @@
+// tu_4108D0.cpp: TU027 of the original link order (0x4108D0-0x4113A0), medium confidence; name: placeholder.
+// Classes: vt:0x61D5A8
+// Assembled by Scripts/tu_move.py from Source/app/C_vt61D5A8.cpp, Source/app/C_vt61D604.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/app/C_vt61D5A8.cpp
 #include "C_vt61D5A8.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
-
 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
@@ -9,14 +13,6 @@ class Td410b20 {
 public:
     void Other_410b20();
 };
-MATCH_FUNC(0x410950)
-C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
-{
-    ((Td410b20*)this)->Other_410b20();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x410970 / 0x410B20 — load constructor and destructor. Under VC6 they are
 // written on local views with a real base (the AI module base 0x61D608:
@@ -109,12 +105,57 @@ public:
 // front end opens the EH state, the optimizer drops the call and the stores).
 // Without it VC6 SP5 drops the frame (no call after the base ctor).
 static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) sub_5F90B0(0); return w; }
+
+#endif
+
+// 0x410BA0 — save: id count, then every id (read through the growing At()).
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
+
+// ---- from Source/app/C_vt61D604.cpp
+#include "C_vt61D604.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
+#include "matched_mem.h"
+#include <string.h>
+
+extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);   // strncpy
+typedef int (__cdecl* Fn5FD11E)(char* buf, char* fmt, void* args); // vsprintf
+typedef int (__cdecl* Fn5FD58E_3)(void* f, const char* fmt, int a);
+typedef int (__cdecl* Fn5FD58E_5)(void* f, const char* fmt, int a, char* b, char* c);
+extern "C" int __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
+extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
+extern "C" int __cdecl sub_5FD481(void* f);
+
+// 0x4114F0 — AI module base teardown: reinstall the 0x61D608 vtable, close
+// the shared log file (0x662BE8) when this module opened it (+0x9C), clear
+// +0xA0 and reset the named subobject's vtable (0x411420).
+extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
+
+extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
+extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
+extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
+extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
+typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
+
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4108D0)
 C_vt61D5A8_4108D0::C_vt61D5A8_4108D0(int a4, int player, C_vt61D5A8_World* w)
     : B410970((char*)0x64d3c4, 0x3e8, player, a4), world_f0(Id_4108D0(w))
 {
 }
+#endif
 
+MATCH_FUNC(0x410950)
+C_vt61D5A8* C_vt61D5A8::D_410950(int flags)
+{
+    ((Td410b20*)this)->Other_410b20();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x410970)
 C_vt61D5A8_410970::C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd)
     : B410970((char*)0x64d3c4, 0x3e8, player, 0), world_f0(w)
@@ -127,7 +168,9 @@ C_vt61D5A8_410970::C_vt61D5A8_410970(int player, C_vt61D5A8_World* w, int fd)
         ids.Add(id);
     }
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x410B20)
 C_vt61D5A8_410B20::~C_vt61D5A8_410B20()
 {
@@ -135,8 +178,6 @@ C_vt61D5A8_410B20::~C_vt61D5A8_410B20()
 }
 #endif
 
-// 0x410BA0 — save: id count, then every id (read through the growing At()).
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x410BA0)
 int C_vt61D5A8::Save_410BA0(int fd)
 {
@@ -250,6 +291,14 @@ RGE_Action_Object* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player,
         return o;
     }
     return 0;
+}
+
+// 0x4111C0 — log the AI-module diagnostic string and return -1.
+MATCH_FUNC(0x4111C0)
+int AIModule::M_4111C0(int a1)
+{
+    Log_411630(this, (char*)0x64d3d8, a1);
+    return -1;
 }
 
 // Most damaged (percent of max hp lost) listed object of type `t16`.
