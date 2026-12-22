@@ -169,7 +169,7 @@ TU161  4D3F90-4D53F0  medium  Source/ui/tribe_screen_campaign_editor.cpp  [infer
 TU162  4D53F0-4D6120  low     Source/ui/tribe_screen_campaign_selection.cpp  [inferred: core vt:0x6244B8 TRIBE_Screen_Campaign_Selection]
 TU163  4D6120-4D6930  low     Source/ui/tribe_screen_credits.cpp  [inferred: core vt:0x624614 TRIBE_Screen_Credits]
 TU164  4D6930-4D70C0  medium  Source/ui/scr_cred.cpp  [stem]
-TU165  4D70C0-4E8620  low     Source/ui/C_scr_game.cpp(147), Source/ui/C_cluster_4DF1A0.cpp(1), Source/ui/C_cluster_4DF990.cpp(1)  [current]
+TU165  4D70C0-4E8620  low     Source/ui/C_scr_game.cpp(149)  [current]
 TU166  4E8620-4E91A0  low     Source/ui/tribe_screen_campaign_game.cpp  [inferred: core vt:0x624AF4 TRIBE_Screen_Campaign_Game]
 TU167  4E91A0-4EA260  low     Source/ui/tribe_dialog_game_mission.cpp  [inferred: core vt:0x624CD0 TRIBE_Dialog_Game_Mission]
 TU168  4EA260-4EAB30  low     Source/ui/tribe_screen_history.cpp  [inferred: core vt:0x624E2C TRIBE_Screen_History]

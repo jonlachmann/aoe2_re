@@ -3284,6 +3284,14 @@ void TRIBE_Screen_Game::SetStatusText_4DF960(int a1, char* a2, int a3, int a4)
     pnl_1164->M_4B6C60(a1, a2, a3, a4, 0, 0, 0, -1, 0, -1);
 }
 
+// 0x4DF990 — clear the word at +0x1232 and forward to 0x4E8180.
+MATCH_FUNC(0x4DF990)
+void TRIBE_Screen_Game::M_4DF990()
+{
+    f_1232 = 0;
+    M_4E8180();
+}
+
 // 0x4DF9A0 — reset the 15 command buttons: free the slot (+0x3F4), enable,
 // clear the picture/name, background shape = +0x1040, state 0.
 MATCH_FUNC(0x4DF9A0)
@@ -4821,6 +4829,13 @@ void TRIBE_Screen_Game::M_4E8180()
     case 0: ResetButtons_4E6C10(); return;
     default: M_4E4CE0(); return;
     }
+}
+
+// 0x4E8560 — tail-call through the member pointer at +0x1164 (the message panel).
+MATCH_FUNC(0x4E8560)
+void TRIBE_Screen_Game::HideMessage_4E8560()
+{
+    pnl_1164->Hide_4B70F0();
 }
 
 // 0x4E85F0 — true when the help panel pointer exists and its +0x6C active
