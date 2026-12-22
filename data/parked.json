@@ -9,7 +9,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x49ADD0": {
-  "file": "Source/ui/free_ui.cpp",
+  "file": "Source/ui/tu_49AD80.cpp",
   "parked": "2026-12-15",
   "attempts": "~50 turns + wave 7",
   "remaining": "&data[count] formed before v is loaded (lea eax,[edx+ecx*4])",

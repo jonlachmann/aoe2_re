@@ -6609,7 +6609,9 @@
    "0x49AE00",
    "0x49AE60",
    "0x49AEB0"
-  ]
+  ],
+  "path": "Source/ui/tu_49AD80.cpp",
+  "path_name": "placeholder"
  },
  "TU117": {
   "kind": "game",
