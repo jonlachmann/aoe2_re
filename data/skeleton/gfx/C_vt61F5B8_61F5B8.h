@@ -8,7 +8,7 @@
 
 class C_vt61F5B8 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_44C150 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_000();  // slot +0x000: sub_44C150 [matched] — Source/ui/tribe_dialog_menu.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/C_pnl_btn.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
@@ -57,7 +57,7 @@ public:
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_047();  // slot +0x0BC: sub_407C40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_049();  // slot +0x0C4: sub_44C1E0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_049();  // slot +0x0C4: sub_44C1E0 [matched] — Source/ui/tribe_dialog_menu.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4B1220 [matched] — Source/ui/tdialogpanel.cpp

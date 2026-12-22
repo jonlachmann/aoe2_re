@@ -12137,7 +12137,7 @@
     "address": "0x44C150",
     "name": "sub_44C150",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_menu.cpp"
    },
    {
     "address": "0x4A0460",
@@ -12431,7 +12431,7 @@
     "address": "0x44C1E0",
     "name": "sub_44C1E0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_menu.cpp"
    },
    {
     "address": "0x4A22F0",

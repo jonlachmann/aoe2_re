@@ -75,7 +75,7 @@ TU067  447E00-449290  medium  Source/ui/tribe_dialog_config.cpp  [inferred: core
 TU068  449290-44B400  medium  Source/gfx/tribe_dialog_diplomacy.cpp  [inferred: core vt:0x61F084 TRIBE_Dialog_Diplomacy]
 TU069  44B400-44B980  medium  Source/gfx/tribe_dialog_help.cpp  [inferred: core vt:0x61F268 TRIBE_Dialog_Help]
 TU070  44B980-44BD30  medium  Source/gfx/tu_44B980.cpp  [placeholder]
-TU071  44BD30-44C790  medium  Source/ui/C_TRIBE_Screen_Options.cpp(4)  [current]
+TU071  44BD30-44C790  medium  Source/ui/tribe_dialog_menu.cpp  [inferred: core vt:0x61F5B8 TRIBE_Dialog_Menu]
 TU072  44C790-44CBD0  medium  Source/gfx/tu_44C790.cpp  [placeholder]
 TU073  44CBD0-44D1B0  medium  Source/gfx/tribe_dialog_player_name.cpp  [inferred: core vt:0x61F900 TRIBE_Dialog_Player_Name]
 TU074  44D1B0-44D7E0  medium  Source/gfx/tribe_dialog_scenario_menu.cpp  [inferred: core vt:0x61FB64 TRIBE_Dialog_Scenario_Menu]

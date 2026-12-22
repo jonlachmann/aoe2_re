@@ -3871,7 +3871,9 @@
    "0x44C150",
    "0x44C170",
    "0x44C1E0"
-  ]
+  ],
+  "path": "Source/ui/tribe_dialog_menu.cpp",
+  "path_name": "inferred: core vt:0x61F5B8 TRIBE_Dialog_Menu"
  },
  "TU072": {
   "kind": "game",

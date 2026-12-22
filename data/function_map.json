@@ -24531,7 +24531,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_dialog_menu.cpp"
  },
  {
   "address": "0x44C150",
@@ -24547,7 +24547,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_dialog_menu.cpp"
  },
  {
   "address": "0x44C170",
@@ -24561,7 +24561,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_dialog_menu.cpp"
  },
  {
   "address": "0x44C1E0",
@@ -24577,7 +24577,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/ui/tribe_dialog_menu.cpp"
  },
  {
   "address": "0x44C790",

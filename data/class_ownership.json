@@ -1219,12 +1219,13 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 60,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tribe_dialog_menu.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -1232,7 +1233,8 @@
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_vt621F6C.cpp",
-    "Source/ui/tdialogpanel.cpp"
+    "Source/ui/tdialogpanel.cpp",
+    "Source/ui/tribe_dialog_menu.cpp"
    ],
    "staged_files": [],
    "split": true
