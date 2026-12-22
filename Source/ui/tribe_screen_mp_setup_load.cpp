@@ -390,7 +390,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
         Base()->player_drop_9a0[i]->Clear_4B2AD0();
         if (st == 2) {
-            Base()->player_drop_9a0[i]->AddText_4B2910((char*)g_comm_handler_664520->PlayerName_42DB70(p), st);
+            Base()->player_drop_9a0[i]->AddText_4B2910(g_comm_handler_664520->PlayerName_42DB70(p), st);
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
         } else if (!REC.used_00) {
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);

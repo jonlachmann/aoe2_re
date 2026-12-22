@@ -4,6 +4,7 @@
 #include "ui/S47GetBulk.hpp"
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
+#include "globals.hpp"
 
 
 // The child payload destroys through virtual slot +0 with argument 1.

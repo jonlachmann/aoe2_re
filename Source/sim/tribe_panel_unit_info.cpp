@@ -475,8 +475,6 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
 #ifndef MATCHED_NATIVE
-class T5A9040Comm { public: char* Name_42DB70(int player); };
-extern T5A9040Comm* g_5A9040_664520;
 #endif
 
 // 0x5A92C0 — slot +0xF8: stat row `row` (0..3) of the object panel: the

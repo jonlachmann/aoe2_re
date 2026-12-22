@@ -17,6 +17,7 @@
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 #include "app/C_vt61D890.hpp"   // base unit AI (0x419B20)
+#include "globals.hpp"
 
 #ifndef MATCHED_NATIVE
 class C_vt629EF4_584580 : public C_cluster_411D20 {

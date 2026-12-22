@@ -3,6 +3,8 @@
 // teardown, 0x438730/0x438820 use 0x4BF020/0x4BF110). +0x2A4 is the
 // timeGetTime baseline (0x4BF110 restamps it, 0x4BF020 returns the elapsed ms).
 #include "Function.hpp"
+#include "globals.hpp"
+#include "game/C_global_66451C.hpp"
 
 // 0x4BEF50 — reset a large UI-state object: sentinel/flag fields, the current
 // clock copied to three +0x2A4/+0x2A8/+0x2AC slots, a 0x65-dword zeroed
@@ -62,17 +64,9 @@ int S4BEF50::Avg_4BEFD0(int n)
 // before +0x2A4.
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
-typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, int c);
-class T4BF040Game {
-public:
-    int Summary_4382F0();
-};
-class T4BF040Comm {
-public:
-    char pad_00[0x15f8];
-    T4BF040Game* field_15f8;      // +0x15F8
-};
-extern T4BF040Comm* g_comm_handler_664520;
+typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, char* c);
+#include "game/S438120.hpp"   // TCommSpeedControl
+#include "globals.hpp"
 MATCH_FUNC(0x4BF040)
 int S4BEF50::Tick_4BF040()
 {
@@ -88,7 +82,7 @@ int S4BEF50::Tick_4BF040()
     max_104 = (unsigned)last_frame_108 > (unsigned)max_104 ? last_frame_108 : max_104;
     if (log_file_2b0)
         ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%d\t%d\t%d\n", last_frame_108,
-                                              average_2b8, g_comm_handler_664520->field_15f8->Summary_4382F0());
+                                              average_2b8, g_comm_handler_664520->turnTiming_15f8->Summary_4382F0());
     return last_frame_108;
 }
 

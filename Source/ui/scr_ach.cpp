@@ -1,4 +1,6 @@
 #include "C_scr_ach.hpp"
+#include "globals.hpp"
+#include "game/C_global_66451C.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -25,6 +27,7 @@
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C064.hpp"
 #include "ui/C_pnl_btn.hpp"
+#include "globals.hpp"
 class B4CFC10 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     virtual void vslot_00(int a1);

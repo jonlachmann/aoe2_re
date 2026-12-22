@@ -5,6 +5,7 @@
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "ui/C_cluster_49F630.hpp"
 #include <string.h>
+#include "globals.hpp"
 
 
 #define PROF6244B8 ((T6244B8Prof*)g_game_6645c4->playerProfile_1C)

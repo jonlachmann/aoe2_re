@@ -22,7 +22,6 @@ extern void (__stdcall *g_61C2F4)(void* a1, int a2, int a3, int a4);
 extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
-extern int g_comm_handler_664520;                         // host config pointer slot (0x664520)
 extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S50GetBulk.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -530,7 +529,7 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 
-extern int g_664514, g_664518, g_comm_handler_664520, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_66452c, g_saved_game_list_66450c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];

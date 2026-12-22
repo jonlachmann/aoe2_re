@@ -346,3 +346,5 @@ extern unsigned int g_6221bc[32];                           // 0x6221BC bit-mask
 extern unsigned int* g_77227c[256];                                   // 0x77227C per-row visibility bit words (VisBits, engine-late/C_visgrid.hpp)
 class TChatLog;
 extern TChatLog* g_chat_log_664524;                         // 0x664524 chat log (game/C_cluster_422A40.hpp)
+class TCommunications_Handler;
+extern TCommunications_Handler* g_comm_handler_664520;          // 0x664520 comm handler (game/C_global_66451C.hpp; 0x41DF9A stores app+0x1B0)

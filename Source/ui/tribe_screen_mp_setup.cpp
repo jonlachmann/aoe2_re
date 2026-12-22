@@ -3027,7 +3027,7 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
             if (player_drop_9a0[i]->M_4B2AB0(0) == 2)
                 player_drop_9a0[i]->M_4B29D0(0);
             if (type == 2)
-                player_drop_9a0[i]->M_4B2970(0, g_comm_handler_664520->PlayerName_42DB70(i + 1), type);
+                player_drop_9a0[i]->M_4B2970(0, (int)g_comm_handler_664520->PlayerName_42DB70(i + 1), type);
             if (type != 4)
                 player_drop_9a0[i]->SelectByValue_4B2810(player_drop_9a0[i]->M_4B2A10(type));
             else if (*g_game_6645c4->M_5BB060(i) == 0)

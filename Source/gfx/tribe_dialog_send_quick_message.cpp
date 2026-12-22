@@ -1,5 +1,6 @@
 #include "C_vt61FEAC.hpp"
 #include "crt/crt_callees.hpp"
+#include "globals.hpp"
 
 
 #ifndef MATCHED_NATIVE

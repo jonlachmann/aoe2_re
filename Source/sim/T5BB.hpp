@@ -5,6 +5,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "globals.hpp"
 
 class TPanelSystem;
 

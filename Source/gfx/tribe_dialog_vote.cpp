@@ -710,7 +710,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
                     st = g_comm_handler_664520->PlayerState_42D580(j);
             }
             if (st == 2) {
-                if (!Label_4A4830(this, &arr_810[row], (char*)g_comm_handler_664520->PlayerName_42DB70(i), 0x32, y,
+                if (!Label_4A4830(this, &arr_810[row], g_comm_handler_664520->PlayerName_42DB70(i), 0x32, y,
                                   0xbe, 0x1e, 0xb, 0, 1, 0))
                     return;
                 if (!Label_4A4830(this, &arr_830[row], "--", 0xf0, y, 0xbe, 0x1e, 0xb, 0, 1, 0))

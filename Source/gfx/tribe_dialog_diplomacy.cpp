@@ -8,6 +8,7 @@
 #include "crt/win32_imports.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
+#include "globals.hpp"
 
 extern "C" void __cdecl sub_619860(int a1);
 

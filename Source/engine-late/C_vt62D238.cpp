@@ -1,4 +1,6 @@
 #include "C_vt62D238.hpp"
+#include "globals.hpp"
+#include "game/C_global_66451C.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
@@ -1197,7 +1199,6 @@ class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class TCommunications_Handler;
-extern TCommunications_Handler* g_comm_handler_664520;
 extern int g_object_manager_66db74;
 MATCH_FUNC(0x5E48C0)
 char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
@@ -2308,7 +2309,7 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
     for (i = 0; i < 9; i++) {
         int v = g_game_6645c4->Get_422210(i);
         int state = g_comm_handler_664520->PlayerState_42D580(i);
-        char* name = (char*)g_comm_handler_664520->PlayerName_42DB70(i);
+        char* name = g_comm_handler_664520->PlayerName_42DB70(i);
         int len = 0;
         if (name)
             len = strlen(name);

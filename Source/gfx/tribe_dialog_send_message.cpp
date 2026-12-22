@@ -178,7 +178,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
         eight:
             color = 8;
         if (g_comm_handler_664520->PlayerState_42D580(i) == 2) {
-            if (!Text_4A4830(this, &col_804[row], (char*)g_comm_handler_664520->PlayerName_42DB70(i), 0x4e, y, 0xbe,
+            if (!Text_4A4830(this, &col_804[row], g_comm_handler_664520->PlayerName_42DB70(i), 0x4e, y, 0xbe,
                              0x1e, color, 0, 1, 0))
                 return;
         } else {

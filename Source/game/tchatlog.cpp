@@ -13,6 +13,7 @@
 #include "game/C_global_66451C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include <string.h>
+#include "globals.hpp"
 
 // Scalar deleting destructor wrappers.
 

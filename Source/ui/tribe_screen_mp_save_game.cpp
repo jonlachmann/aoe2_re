@@ -15,6 +15,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"
 #include <string.h>
+#include "globals.hpp"
 extern char g_vt_625c48;
 class TScr4FFE70 {                // local view kept: real base ctor/dtor for the EH frame
 public:

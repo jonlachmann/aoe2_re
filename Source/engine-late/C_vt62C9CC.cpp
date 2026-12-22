@@ -2245,7 +2245,7 @@ void TRIBE_World::SendZoneScore_5CD6B0()
             continue;
         int idx = g_game_6645c4->Get_422210(p);
         rec.slots_20++;
-        strcpy(rec.players_48[p - 1].name_00, (char*)COMMZ->PlayerName_42DB70(p));
+        strcpy(rec.players_48[p - 1].name_00, COMMZ->PlayerName_42DB70(p));
         rec.players_48[p - 1].id_10 = PZ(idx)->score_84->Get_4A2060();
         for (i = 1; i < 9; i++)
             if (g_game_6645c4->Get_422210(i) > 0)

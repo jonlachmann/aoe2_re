@@ -896,6 +896,7 @@ public:
 class T42E730Fmt { public: void M_438FA0(int* dst, int src); };
 
 typedef void (__cdecl *Log4Fn_42E920)(int h, const char* s, int a, int b);
+typedef void (__cdecl *Log4sFn_42E920)(int h, const char* s, int a, const char* b);
 
 // 0x42EB70 — create our DirectPlay player (id into g_665348) named after
 // +0x10F8 / +0x1179; on failure close and release DirectPlay (state 1).
@@ -1263,7 +1264,7 @@ class T438FA0_432970 { public: void M_438FA0(int a1, int* block); };
 
 typedef void (__cdecl *Log4Fn_4329C0)(int h, int lvl, const char* fmt, int v);
 
-class T4DB790Scr { public: void ShowPause_4DB790(int a1, int a2); };
+class T4DB790Scr { public: void ShowPause_4DB790(int a1, char* who); };
 
 // 0x10C-byte command 0x1B (save request) queued through 0x426620.
 struct Msg432A60 {
@@ -1746,7 +1747,7 @@ MATCH_FUNC(0x425530)
 char* TCommunications_Handler::PlayerLabel_425530(int player)
 {
     char* s = text_fc5;
-    ((Sprintf3_425530)sub_5FCE14)(s, "[%d] %s - %s", player, (char*)PlayerName_42DB70(player), PlayerStateText_425570(player));
+    ((Sprintf3_425530)sub_5FCE14)(s, "[%d] %s - %s", player, PlayerName_42DB70(player), PlayerStateText_425570(player));
     return s;
 }
 #endif
@@ -3025,7 +3026,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
         r.v = MI427600(4);
         long hr = FastSend_427550(dpId_1e44[p], (char*)&r, 8, 0, 0, 1);
         errors_1604->ReportError_424C20(hr, "TX Debug Ping");
-        ((Ss2_427600)sub_5FCE14)(line, "Received debug ping from %s (#%d)", (char*)PlayerName_42DB70(p), p);
+        ((Ss2_427600)sub_5FCE14)(line, "Received debug ping from %s (#%d)", PlayerName_42DB70(p), p);
         ((L2_427600)sub_4378C0)(g_669558, line);
         chatLog_18->AddLine_422A80("DEBUG", line, -1, 0);
         return 1;
@@ -3085,7 +3086,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
     if (buf[0] == '4') {
         char line[0x100];
         int el = timeGetTime() - MI427600(4);
-        ((Ss3_427600)sub_5FCE14)(line, "%s #%d Debug ping - elapsed=%d", (char*)PlayerName_42DB70(p), p, el);
+        ((Ss3_427600)sub_5FCE14)(line, "%s #%d Debug ping - elapsed=%d", PlayerName_42DB70(p), p, el);
         ((L2_427600)sub_4378C0)(g_669558, line);
         chatLog_18->AddLine_422A80("DEBUG", line, -1, 0);
         return 1;
@@ -3896,7 +3897,7 @@ void TCommunications_Handler::SendChat_429930(char* text)
     if (isHost_1c) {
         int log = APP_LOG_429930;
         if (log)
-            ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)PlayerName_42DB70(me_10e0), text);
+            ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", PlayerName_42DB70(me_10e0), text);
         return;
     }
     m.len = strlen(text) > 0xff ? 0xff : strlen(text);
@@ -3936,7 +3937,7 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 {
     int log = APP_LOG_429930;
     if (log && isHost_1c)
-        ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", (char*)PlayerName_42DB70(player), msg + 0x11);
+        ((Log4Fn_429930)sub_4378C0)(log, "%s: %s", PlayerName_42DB70(player), msg + 0x11);
 }
 #endif
 #undef DP_4262E0
@@ -6813,14 +6814,14 @@ char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
 // 0x42DB70 — record of player index (0x80-byte rows at +0x12C8; the +0x10E0
 // index maps to the +0x10F8 record); 0 past the +0x12D8 count.
 MATCH_FUNC(0x42DB70)
-int TCommunications_Handler::PlayerName_42DB70(int player)
+char* TCommunications_Handler::PlayerName_42DB70(int player)
 {
     unsigned index = (unsigned)player;
     if (index > this->count_12d8)
         return 0;
     if (index == this->me_10e0)
-        return (int)((char*)this + 0x10f8);
-    return (int)(*(int*)((char*)this + 0x12c8) + (index << 7));
+        return text_10f8;
+    return (char*)(*(int*)((char*)this + 0x12c8) + (index << 7));
 }
 #undef DP_4262E0
 #undef DP_427200
@@ -7569,13 +7570,13 @@ void TCommunications_Handler::M_42E920()
                     playerTurn_203c[i] = playerTurn_203c[j];
                     time_1344[i] = time_1344[j];
                     ((Log4Fn_42E920)sub_4378C0)(g_669558, "Moved %d->%d", j, i);
-                    ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
+                    ((Log4sFn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
                     InitPlayer_42DEC0(j, 0, (int)" ", (int)" ");
                     break;
                 }
             }
         } else
-            ((Log4Fn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
+            ((Log4sFn_42E920)sub_4378C0)(g_669558, "Position %d *LOCKED*.   Plr=%s", i, PlayerName_42DB70(i));
     }
     SetSelfId_429650();
 }
@@ -11227,7 +11228,7 @@ MATCH_FUNC(0x4321B0)
 void TCommunications_Handler::M_4321B0()
 {
     char path[0x104];
-    M_4329F0(0, (int)g_game_6645c4->GetStringStatic_020(0x2649));
+    M_4329F0(0, g_game_6645c4->GetStringStatic_020(0x2649));
     RGE_Game_World* w = g_game_6645c4->world_41C;
     int oos = syncCheck_15fc->field_30;
     ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
@@ -11478,7 +11479,7 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             if (rec->field_4 == 3)
                 strcpy(rec->name_10, Player_432470(i)->str_98);
             else
-                strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
+                strcpy(rec->name_10, PlayerName_42DB70(i));
             rec->field_94 = g_game_6645c4->Get_5BAFF0(i - 1);
             RGE_Game_World* w = g_game_6645c4->world_41C;
             int idx = g_game_6645c4->Get_422210(i);
@@ -11731,7 +11732,7 @@ void TCommunications_Handler::SetSaveChecksums_4329C0(int v)
 // 0x4329F0 — unless the current player is type +0xA2, show `a2` on the game
 // screen (kept at +0x4700) and with `a1` broadcast message 0x7D ("0").
 MATCH_FUNC(0x4329F0)
-void TCommunications_Handler::M_4329F0(int a1, int a2)
+void TCommunications_Handler::M_4329F0(int a1, char* a2)
 {
     if (g_game_6645c4->CurrentPlayer_41F840()->field_a2)
         return;

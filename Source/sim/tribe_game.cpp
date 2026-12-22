@@ -5,6 +5,7 @@
 
 // ---- from Source/sim/C_vt62C1E0.cpp
 #include "C_vt62C1E0.hpp"
+#include "game/C_global_66451C.hpp"
 #include "globals.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
@@ -30,7 +31,6 @@ extern void (__stdcall *g_61C2F4)(void* a1, int a2, int a3, int a4);
 extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
-extern int g_comm_handler_664520;                         // host config pointer slot (0x664520)
 extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S50GetBulk.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -536,7 +536,7 @@ class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); }
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* field_15f0; T15F0* Get15F0() { return field_15f0; } };
 
-extern int g_664514, g_664518, g_comm_handler_664520, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_66452c, g_saved_game_list_66450c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];
@@ -6121,15 +6121,15 @@ int TRIBE_Game::Idle_5BB2D0()
     {
         if ((int)cv_61c3c8() - *(int*)(self + 0x1c5c) <= 0x7530)
         {
-            int cfg = g_comm_handler_664520 != 0 ? *(int*)(g_comm_handler_664520 + 1404 * 4) : 0;
+            S434530* cfg = g_comm_handler_664520 != 0 ? g_comm_handler_664520->lobby_15f0 : 0;
             if (cfg != 0)
-                Receive_433ED0((void*)(size_t)cfg);
+                Receive_433ED0(cfg);
         }
         else
         {
             *(int*)(self + 0x1c58) = 0;
-            int cfg = g_comm_handler_664520 != 0 ? *(int*)(g_comm_handler_664520 + 1404 * 4) : 0;
-            if (cfg != 0 && *(int*)(cfg + 380) == 0)
+            S434530* cfg = g_comm_handler_664520 != 0 ? g_comm_handler_664520->lobby_15f0 : 0;
+            if (cfg != 0 && *(int*)((char*)cfg + 380) == 0)
                 new_5F8F60(2032);
             g_panel_system_66ea48.SetCurrentPanel_49F770((const char*)*(int*)g_str_mp_setup_screen_6504E8, 0);
             g_panel_system_66ea48.DestroyPanel_49F960((const char*)*(int*)g_str_status_screen_64D90C);
@@ -6190,8 +6190,8 @@ int TRIBE_Game::Idle_5BB2D0()
                 if (g_75ff35 != 0)
                 {
                     g_75ff35 = 0;
-                    int base = g_comm_handler_664520;
-                    if (base != 0 && ((S42D490*)base)->IsHost_42D490() != 0)
+                    TCommunications_Handler* base = g_comm_handler_664520;
+                    if (base != 0 && base->IsHost_42D490() != 0)
                     {
                         int v8 = *(int*)(self + 0x41c);
                         if (v8 != 0 && *(int*)(v8 + 504) == 0)

@@ -3802,7 +3802,7 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
         }
         name[0] = 0;
         if (g_comm_handler_664520->PlayerName_42DB70(recs[i].slot_0))
-            strcpy(name, (char*)g_comm_handler_664520->PlayerName_42DB70(recs[i].slot_0));
+            strcpy(name, g_comm_handler_664520->PlayerName_42DB70(recs[i].slot_0));
         if (!name[0])
             strcpy(name, (char*)game_1200->objs_4c[recs[i].player_4]->f98);
         GetString_4A2140(0xc22, ally, 0x1e);

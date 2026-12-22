@@ -18,6 +18,7 @@
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_vt6258F8.hpp"
+#include "globals.hpp"
 extern char g_vt_624CD0;
 extern int g_75ff40;
 class TScr4E91A0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame

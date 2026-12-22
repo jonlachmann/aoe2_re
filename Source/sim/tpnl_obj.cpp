@@ -5,6 +5,8 @@
 // ---- from Source/sim/C_tpnl_obj.cpp
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "globals.hpp"
+#include "game/C_global_66451C.hpp"
 #include "crt/crt_callees.hpp"
 #include "crt/win32_imports.hpp"
 #include "matched_mem.h"
@@ -186,8 +188,7 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
 #ifndef MATCHED_NATIVE
-class T5A9040Comm { public: char* Name_42DB70(int player); };
-extern T5A9040Comm* g_5A9040_664520;
+#include "globals.hpp"
 class T5A9040Color { public: char pad_0[4]; int index_4; };
 class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0x88]; T5A9040Color* f158; };
 #endif
@@ -1086,7 +1087,7 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
             default: color = 0xffffff; break;
             }
             SetTextColor(render_area_20->DC_38, color);
-            strcpy(name, g_5A9040_664520->Name_42DB70(i));
+            strcpy(name, g_comm_handler_664520->PlayerName_42DB70(i));
             int ty = y + off;
             TextOutA(render_area_20->DC_38, x1, ty, name, strlen(name));
             ((Sprintf524130a)sub_5FCE14)(name, "%d", pl->f84->Get_4A2060());

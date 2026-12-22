@@ -69,7 +69,6 @@ public:
 };
 // Views for the 0x54E010..0x54ED50 rule actions.
 extern char* g_world_7409f4;                // game world (players at +0x4C)
-extern char* g_comm_handler_664520;                // comm object
 extern char g_7409F8[];               // 256-byte chat string buffer
 class T5628D0Slot {
 public:

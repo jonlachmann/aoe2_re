@@ -10,6 +10,7 @@
 // / dtor 0x4B9B50) so the vtable and EH-state stores are compiler-emitted.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "globals.hpp"
 class P51CFE0;
 class B51CFE0 {
 public:

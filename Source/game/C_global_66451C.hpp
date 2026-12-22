@@ -457,7 +457,7 @@ public:
     int SetHostOptions_42FAE0(char* buf, unsigned int len); // 0x42FAE0 host options block
     void FreeHostOptions_42FB90();              // 0x42FB90
     int GetLoadPercent_431CD0(int player);     // 0x431CD0 load percentage (-1 = none)
-    int PlayerName_42DB70(int player);     // 0x42DB70
+    char* PlayerName_42DB70(int player);   // 0x42DB70
     int IsLobbyLaunched_42DBB0();               // 0x42DBB0
     int CheckLobbyLaunch_42DBC0();               // 0x42DBC0 start from a lobby launch
     void SetMyName_42E2F0(char* name);    // 0x42E2F0 own name
@@ -567,7 +567,7 @@ public:
     int M_4323F0(char* p, int n); // 0x4323F0
     int FillSaveHeader_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
     void SetSaveChecksums_4329C0(int v);         // 0x4329C0 SetSaveChecksums
-    void M_4329F0(int a1, int a2);// 0x4329F0
+    void M_4329F0(int a1, char* who);// 0x4329F0 pause (shows `who` on the game screen)
     int IssueSave_432A60(char* name, int a1); // 0x432A60
     int HandleGameMessage_432D70(void* a1, char* msg, int* from, unsigned long size); // 0x432D70 '5' game message
     // Inlined slot search of 0x430F40: slot whose +0x1E44 id matches (0 = none).
@@ -583,4 +583,3 @@ public:
 
 // The global 0x664520 holds this object (0x41DF9A: g_comm_handler_664520 = app+0x1B0).
 // 0x66451C itself holds the registry object (app+0x1D4, 0x41BB96).
-extern TCommunications_Handler* g_comm_handler_664520;
