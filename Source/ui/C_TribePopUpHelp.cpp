@@ -5,20 +5,6 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int (__stdcall *g_61C2A0)(int a1);
 
-MATCH_FUNC(0x407C20)
-int TribePopUpHelp::Nop_407C20(int a, int b, int c)
-{
-    (void)a; (void)b; (void)c;
-    return 0;
-}
-
-MATCH_FUNC(0x407C40)
-int TribePopUpHelp::Nop_407C40(int a, int b, int c, int d, int e)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e;
-    return 0;
-}
-
 // 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
 // append the +0x24 node, then optionally replay it with the +0xF3 byte.
 extern void (__stdcall *g_61c06c)(int a1, int a2);
@@ -472,7 +458,6 @@ void TribePopUpHelp::SetStyle_45AF70(int style)
         return;
     }
 }
-
 
 // 0x45AFE0 — TribePopUpHelp::draw (slot +0x30): the panel base draw, then
 // for each hot spot holding a tree item: its "technode" frame (state and

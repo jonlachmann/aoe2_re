@@ -55,7 +55,7 @@ public:
     virtual void slot_045();  // slot +0x0B4: sub_416CB0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_046();  // slot +0x0B8: sub_416DE0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_047();  // slot +0x0BC: sub_5A4790 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_417560 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_051();  // slot +0x0CC: sub_587D20 [matched] — Source/sim/C_vt629EF4.cpp

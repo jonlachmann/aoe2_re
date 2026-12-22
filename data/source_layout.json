@@ -532,7 +532,9 @@
    "0x408C00",
    "0x408C20",
    "0x408C40"
-  ]
+  ],
+  "path": "Source/app/rge_action_object.cpp",
+  "path_name": "inferred: core vt:0x61CE24 RGE_Action_Object"
  },
  "TU012": {
   "kind": "game",

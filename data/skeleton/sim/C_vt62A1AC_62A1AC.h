@@ -58,7 +58,7 @@ public:
     virtual void slot_048();  // slot +0x0C0: sub_586090 [matched] — Source/sim/C_vt62A1AC.cpp
     virtual void slot_049();  // slot +0x0C4: sub_417560 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_053();  // slot +0x0D4: sub_5866B0 [matched] — Source/sim/C_vt62A1AC.cpp
     virtual void slot_054();  // slot +0x0D8: sub_586820 [wip] — Source/sim/C_vt62A1AC.cpp

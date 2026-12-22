@@ -37,14 +37,14 @@ public:
     virtual void slot_025();  // slot +0x064: sub_46AAB0 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_026();  // slot +0x068: sub_4885E0 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_027();  // slot +0x06C: sub_46AAC0 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_028();  // slot +0x070: sub_407C70 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_028();  // slot +0x070: sub_407C70 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_029();  // slot +0x074: sub_488640 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_030();  // slot +0x078: sub_488680 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_031();  // slot +0x07C: sub_4886F0 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_032();  // slot +0x080: sub_488710 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_033();  // slot +0x084: sub_488850 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_034();  // slot +0x088: sub_488900 [matched] — Source/gfx/C_vt620A64.cpp
-    virtual void slot_035();  // slot +0x08C: sub_407C50 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_035();  // slot +0x08C: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_5E2CC0 [matched] — Source/app/C_vt61DF78.cpp
     virtual void slot_037();  // slot +0x094: sub_46AAD0 [matched] — Source/gfx/C_vt620A64.cpp
     virtual void slot_038();  // slot +0x098: sub_46AB00 [matched] — Source/gfx/C_vt620A64.cpp

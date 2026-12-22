@@ -21,7 +21,6 @@ public:
 // accepts it, 1 in the 0xA1..0xDF range, otherwise 0.
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
-
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
 extern int (__stdcall *g_61C038)(void* a1, int a2);
 
@@ -961,12 +960,6 @@ char* TInputPanel::GetLineText_4BD4B0(int index)
     return (char*)&g_73e355;
 }
 
-MATCH_FUNC(0x408050)
-void TInputPanel::M_408050(int a, int b)
-{
-    (void)a; (void)b;
-}
-
 MATCH_FUNC(0x4B4600)
 void TInputPanel::SetInt_4B4600(int v)
 {
@@ -1673,7 +1666,6 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
         }
     }
 }
-
 
 #include "ui/C_cluster_4BAE20.hpp"
 
@@ -2502,7 +2494,6 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
 #endif  // MATCHED_NATIVE
 
 #undef I32
-
 
 // 0x4B36D0 — replace the +0x100 text buffer for a requested capacity a2.
 // Non-positive a2 returns 0. Otherwise free the old +0x100 pointer through

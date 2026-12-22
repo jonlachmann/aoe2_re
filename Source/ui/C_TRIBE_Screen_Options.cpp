@@ -40,18 +40,10 @@ public:
     void Other_448960();
 };
 
-
-
 class Td44c170 {
 public:
     void Other_44c170();
 };
-
-
-
-
-
-
 
 class Td45c8b0 {
 public:
@@ -239,7 +231,6 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     M_4A1FF0(ring, 6);
     SetCurrChild_4A1DD0(group_list_81c);
 }
-
 
 // 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
 // the parent's picture, two background text panels (+0x824/+0x828), the title,
@@ -1423,20 +1414,6 @@ void TPanel::M_4A0C60()
     need_restore_f7 = 0;
 }
 
-MATCH_FUNC(0x407C00)
-int TRIBE_Screen_Options::Nop_407C00(int a, int b)
-{
-    (void)a; (void)b;
-    return 0;
-}
-
-MATCH_FUNC(0x407C10)
-int TRIBE_Screen_Options::Nop_407C10(int a, int b, int c, int d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-    return 0;
-}
-
 MATCH_FUNC(0x4237A0)
 void TRIBE_Screen_Options::Nop_4237A0()
 {
@@ -2357,7 +2334,6 @@ public:
     short MoveSelection_4B60B0(int a1, short a2, int a3);
     char pad_1a8[0x1cc - 0x1a8];
 };
-
 
 // 0x4A4010 — create a style-6 button panel: font a7 (0 when negative) for
 // 0x4AF2E0, then font slot, state 2, the 0x41F6A0(0) colour triple, the
@@ -3592,7 +3568,6 @@ void __stdcall sub_4A1FF0(TPanel** list, short n)
     }
 }
 
-
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 
@@ -3611,7 +3586,6 @@ public:
     void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
 };
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
-
 
 #ifndef MATCHED_NATIVE
 #include "globals.hpp"
@@ -3757,7 +3731,6 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     SetCurrChild_4A1DD0(group_list_81c);
 }
 #endif
-
 
 // 0x503E00 — options screen destructor: drop the 0x5047D0 hook, refresh the
 // "Game Screen" panel (0x4DA260), release the child panels (0x4A2120 on

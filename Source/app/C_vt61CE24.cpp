@@ -19,13 +19,6 @@ extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
-MATCH_FUNC(0x407B50)
-void RGE_Action_Object::M_407B50(void* a1)
-{
-    int x = (int)this->world_y_alias_3c;
-    int y = (int)this->world_x_38;
-    ((VisGrid*)*(void**)((char*)a1 + 0x88))->Get_5DDB50(y, x);
-}
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
 
@@ -72,25 +65,11 @@ class T405F50 {
 public:
     void Append_405F50(int a1);     // unresolved callee at 0x405F50
 };
-MATCH_FUNC(0x407D30)
-RGE_Action_Object* RGE_Action_Object::D_407D30(int flags)
-{
-    Dtor_407DC0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 #ifndef MATCHED_NATIVE
 // 0x407D50 — unit load ctor: base 0x48C0B0(fd, a2, 0), then the unit's own
 // saved fields (0x407ED0) when a3 is set.
 #include "app/T_407D50.hpp"
-MATCH_FUNC(0x407D50)
-T_407D50::T_407D50(int fd, int a2, int a3) : B407D50(fd, a2, 0)
-{
-    if (a3)
-        Load_407ED0(fd, a2);
-}
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -111,41 +90,10 @@ public:
     char pad_04[0x130 - 4];
     L407DC0* list_130;            // +0x130
 };
-MATCH_FUNC(0x407DC0)
-T_407DC0::~T_407DC0()
-{
-    if (list_130) {
-        delete list_130;
-        list_130 = 0;
-    }
-}
 #endif
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
-// 0x407ED0 — vtable +0x22C: load from a saved game: base 0x48C430, the +0x12C
-// byte, the +0x134 byte (data version >= 6.5), then a fresh action list.
-MATCH_FUNC(0x407ED0)
-int RGE_Action_Object::Load_407ED0(int fd, int a2)
-{
-    Load_48C430(fd, a2);
-    byte_4e = 0x28;
-    sub_4BE980(fd, &byte_12c, 1);
-    if (g_6611fc >= 6.5f)
-        sub_4BE980(fd, &orders_134, 1);
-    else
-        orders_134 = 0;
-    actions_130 = (T4058C0Target*)Make_407F50();
-    actions_130->Load_4057F0(fd);
-    return 1;
-}
-
-// 0x407F50 — vtable +0x32C: build the unit's action list.
-MATCH_FUNC(0x407F50)
-void* RGE_Action_Object::Make_407F50()
-{
-    return new T4058C0Target(this);
-}
 
 // 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
 // (field_08 +0x474400); if the +0x130 list doesn't hold its class yet, add it
@@ -165,91 +113,10 @@ public:
     virtual void* Add_08(T408770Type* t, int a, float b, float c, float d); // +0x08
     int Find_4060B0(int a1);
 };
-MATCH_FUNC(0x408770)
-void RGE_Action_Object::Attach_408770(short id)
-{
-    T408770Type* t = ((T408770Types*)master_08)->Find_474400(id);
-    if (t && !actions_130->Find_4060B0(t->field_06)) {
-        void* e = ((T408770List*)actions_130)->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
-        if (e)
-            SetAction_408850(e);
-    }
-}
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
 #include "ui/C_vt621200.hpp"   // folded: T48D580Type, T48CB20Proto, T48F990Master, T4087D0Types
-MATCH_FUNC(0x4087D0)
-void RGE_Action_Object::AttachById_4087D0(int a1)
-{
-    void* t = ((RGE_Master_Action_Object*)master_08)->FindAct_474430(a1);
-    if (t && !actions_130->Find_4060B0(a1)) {
-        T61CE24Action* e = actions_130->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
-        if (e)
-            SetAction_408850(e);
-    }
-}
-
-MATCH_FUNC(0x408830)
-void RGE_Action_Object::M_408830(int a1)
-{
-    if (a1 != 0)
-        ((T405F00*)this->actions_130)->Prepend_405F00(a1);
-}
-// 0x408850 — vtable +0x318: clear the +0x130 list, then add a1 when non-null.
-MATCH_FUNC(0x408850)
-void RGE_Action_Object::SetAction_408850(void* a1)
-{
-    actions_130->Clear_4058C0();
-    if (a1)
-        ((T405F00*)actions_130)->Prepend_405F00((int)a1);
-}
-MATCH_FUNC(0x408880)
-void RGE_Action_Object::M_408880(int a1)
-{
-    if (a1 != 0)
-        ((T405F50*)this->actions_130)->Append_405F50(a1);
-}
-// 0x4088A0 — vtable +0xB0: clear the +0x130 action list unless 0x4060F0 says
-// it is busy.
-MATCH_FUNC(0x4088A0)
-void RGE_Action_Object::StopActions_4088A0()
-{
-    if (!actions_130->IsBusy_4060F0())
-        actions_130->Clear_4058C0();
-}
-
-// 0x408960 — vtable +0x4C: clear the actions, base 0x52A460, reset slot +0x318.
-MATCH_FUNC(0x408960)
-void RGE_Action_Object::ChangeOwner_408960(RGE_Player* a1)
-{
-    StopActions_4088A0();
-    ChangeOwner_52A460(a1);
-    SetAction_408850(0);
-}
-
-// 0x408990 — vtable +0x60: update the action list (slot +0x18), then 0x48E8F0.
-MATCH_FUNC(0x408990)
-void RGE_Action_Object::Retype_408990(int a1)
-{
-    actions_130->Update_18(a1);
-    Change_48E8F0(a1);
-}
-MATCH_FUNC(0x4089C0)
-bool RGE_Action_Object::HasAction_4089C0()
-{
-    return this->actions_130->State_4060A0() ? true : false;
-}
-
-// 0x4089E0 — vtable +0x1E4: the current action's type, -1 when none.
-MATCH_FUNC(0x4089E0)
-int RGE_Action_Object::ActionType_4089E0()
-{
-    T61CE24Action* e = actions_130->Cur_406170();
-    if (!e)
-        return -1;
-    return e->type_04;
-}
 
 // 0x408A00 — vtable +0x164: is the unit idle? With a resolved target (+0x78)
 // its +0x33C must be -1; else the current action's state (+0x0C) is one of
@@ -263,25 +130,6 @@ struct T408A00Owner {
     char pad_00[0x8c];
     RGE_Game_World* world_8c;
 };
-MATCH_FUNC(0x408A00)
-bool RGE_Action_Object::IsIdle_408A00()
-{
-    if (group_id_78 != -1) {
-        T408A00Unit* u = ((T408A00Unit*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
-        if (u)
-            return u->field_33c == -1 ? true : false;
-    }
-    T61CE24Action* e = actions_130->Cur_406170();
-    if (e) {
-        int s = e->byte_0c;
-        if (s == 0 || s == 1 || s == 2 || s == 13 || s == 3 || s == 14)
-            return 1;
-        if (e->type_04 == 0x6b && !e->Target_4C() && e->Time_409DE0() == g_61c5a8)
-            return 1;
-        return 0;
-    }
-    return 1;
-}
 // 0x408A90 — vtable +0xD8: forward to slot +0x4C of the +0x130 list's current
 // entry, zero when there is none.
 class T408A90Entry {
@@ -297,14 +145,6 @@ class T408A90List {
 public:
     T408A90Entry* CurrentAction_406170();
 };
-MATCH_FUNC(0x408A90)
-RGE_Static_Object* RGE_Action_Object::ActionTarget_408A90()
-{
-    T408A90Entry* e = ((T408A90List*)actions_130)->CurrentAction_406170();
-    if (e)
-        return e->V4C();
-    return 0;
-}
 
 // 0x408B90 — vtable +0x150: the current entry's +0x0C byte when the +0x130
 // list has one, else 0.
@@ -312,85 +152,6 @@ struct T408B90Entry {
     char pad_00[0xc];
     unsigned char byte_0c;        // +0x0C
 };
-MATCH_FUNC(0x408B90)
-unsigned char RGE_Action_Object::ActionState_408B90()
-{
-    if (actions_130->State_4060A0() == 1)
-        return ((T408B90Entry*)((T408A90List*)actions_130)->CurrentAction_406170())->byte_0c;
-    return 0;
-}
-
-// 0x408BD0 — vtable +0x20C: current action's state + type, 0 when none.
-MATCH_FUNC(0x408BD0)
-int RGE_Action_Object::ActionKey_408BD0()
-{
-    int r = 0;
-    if (actions_130) {
-        T61CE24Action* e = actions_130->Cur_406170();
-        if (e)
-            r = e->byte_0c + e->type_04;
-    }
-    return r;
-}
-
-// 0x408C00 — vtable +0x244: current action's type, -1 when no list/action.
-MATCH_FUNC(0x408C00)
-int RGE_Action_Object::CurActionType_408C00()
-{
-    if (!actions_130)
-        return -1;
-    T61CE24Action* e = actions_130->Cur_406170();
-    if (!e)
-        return -1;
-    return e->type_04;
-}
-
-MATCH_FUNC(0x408C20)
-int RGE_Action_Object::HasActionType_408C20(int a1)
-{
-    if (this->actions_130)
-        return this->actions_130->Find_4060B0(a1);
-    return 0;
-}
-
-// 0x408C40 — vtable +0x324: tell the unit AI (+0x6C) about an order of the
-// given kind (pair of AI codes per kind), toward a target unit or a point.
-MATCH_FUNC(0x408C40)
-void RGE_Action_Object::NotifyAI_408C40(int kind, RGE_Action_Object* target, float x, float y, float z)
-{
-    if (!unit_ai_6c)
-        return;
-    int a = -1;
-    int b = -1;
-    switch (kind) {
-    case 9: b = 0x258; a = 0x2bc; break;
-    case 101: b = 0x25a; a = 0x2be; break;
-    case 3: b = 0x269; a = 0x2cd; break;
-    case 4: b = 0x25d; a = 0x2c1; break;
-    case 5: b = 0x261; a = 0x2c5; break;
-    case 1: b = 0x262; a = 0x2c6; break;
-    case 110: b = 0x265; a = 0x2c9; break;
-    case 12: b = 0x266; a = 0x2ca; break;
-    case 111: b = 0x267; a = 0x2cb; break;
-    case 104: b = 0x25c; a = 0x2c0; break;
-    case 105: b = 0x25b; a = 0x2bf; break;
-    case 106: b = 0x26a; a = 0x2ce; break;
-    }
-    unit_ai_6c->SetA_412BE0(a);
-    unit_ai_6c->SetB_412BF0(b);
-    if (target) {
-        unit_ai_6c->Set_416DA0(target->id_04, target->master_08->cls_16, x, y, z);
-        unit_ai_6c->Notify_4199C0(a, b, Position_407CB0(), target->id_04, target->Position_407CB0());
-    } else {
-        unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
-        Vector3 p;
-        p.x = x;
-        p.y = z;              // sic: the original passes (x, z, y)
-        p.z = y;
-        unit_ai_6c->Notify_4199C0(a, b, Position_407CB0(), -1, p);
-    }
-    unit_ai_6c->Flush_416ED0();
-}
 
 MATCH_FUNC(0x40C520)
 char* S40GetBulk::Get_40C520()
@@ -467,65 +228,6 @@ void TacticalAIModule::M_411A30()
     sub_4114F0();
 }
 
-MATCH_FUNC(0x407FD0)
-void RGE_Action_Object::Save_407FD0(void* a1)
-{
-    sub_48C860(a1);
-    sub_4BEBD0(a1, &this->byte_12c, 1);
-    sub_4BEBD0(a1, &this->orders_134, 1);
-    this->actions_130->Method_405880(a1);
-}
-
-MATCH_FUNC(0x407E30)
-void RGE_Action_Object::Destroy_407E30()
-{
-    if (this->actions_130 != 0)
-        this->actions_130->Clear_4058C0();
-    this->RGE_Static_Object::Destroy_526CA0();
-}
-
-MATCH_FUNC(0x407FB0)
-void RGE_Action_Object::Relink_407FB0()
-{
-    this->Relink_529AF0();
-    this->actions_130->Clear_405860();
-}
-
-MATCH_FUNC(0x408010)
-void RGE_Action_Object::SetType_408010(RGE_Master_Static_Object* a1)
-{
-    sub_48CB50((int)a1);
-    this->actions_130->Clear_4058C0();
-}
-
-MATCH_FUNC(0x408030)
-void RGE_Action_Object::Kill_408030()
-{
-    this->actions_130->Clear_4058C0();
-    this->Kill_52A990();
-}
-
-MATCH_FUNC(0x407E80)
-int RGE_Action_Object::Init_407E80(int a1, int a2, int a3, int a4, int a5)
-{
-    RGE_Action_Object::Init_48C330(a1, a2, a3, a4, a5);
-    this->byte_4e = 0x28;
-    this->byte_12c = 0;
-    this->actions_130 = (T4058C0Target*)this->Make_407F50();
-    this->orders_134 = 0;
-    return 1;
-}
-
-MATCH_FUNC(0x408060)
-void RGE_Action_Object::OrderTask_408060(void* a1, float a2, float a3, float a4)
-{
-    if (a1 != this)
-    {
-        Order_408370(a1, a2, a3, a4, 0, -1);
-        this->orders_134++;
-    }
-}
-
 #ifndef MATCHED_NATIVE
 // Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
 // 0x4073F0 move to a point.
@@ -540,48 +242,6 @@ public:
     char pad_00[0x44];
 };
 #endif
-
-// 0x408200 — vtable +0xA8: order a move to a target unit or a point. Returns
-// 1 when the action list already holds it; else queues a new move action,
-// notifies the unit AI and bumps the order counter.
-MATCH_FUNC(0x408200)
-char RGE_Action_Object::MoveTo_408200(RGE_Action_Object* target, float x, float y, float z)
-{
-#ifndef MATCHED_NATIVE
-    if (target != this) {
-        if (actions_130->Find_406110(target, x, y, z))
-            return 1;
-        void* a;
-        if (target)
-            a = new N61CE24MoveObj(this, target, 0, 0);
-        else
-            a = new N61CE24MovePt(this, x, y, z, 0, 0);
-        if (unit_ai_6c) {
-            unit_ai_6c->SetA_412BE0(0x2c6);
-            unit_ai_6c->SetB_412BF0(0x262);
-            if (target)
-                unit_ai_6c->Set_416DA0(target->id_04, target->master_08->cls_16, x, y, z);
-            else
-                unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
-        }
-        if (a)
-            SetAction_408850(a);
-        orders_134++;
-    }
-#endif
-    return 0;
-}
-
-// 0x408330 — vtable +0xAC: 0x408060 with mode 1.
-MATCH_FUNC(0x408330)
-void RGE_Action_Object::OrderTaskMode1_408330(void* a1, float a2, float a3, float a4)
-{
-    if (a1 != this)
-    {
-        Order_408370(a1, a2, a3, a4, 1, -1);
-        this->orders_134++;
-    }
-}
 
 // 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
 // unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
@@ -611,63 +271,6 @@ public:
     char b_10c;                   // +0x10C
 };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
-MATCH_FUNC(0x408370)
-void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6)
-{
-    RGE_Action_Object* target = (RGE_Action_Object*)a1;
-    if (target == this)
-        return;
-    T408370Task* task = ((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
-    if (!task || task->type_06 == 7) {
-        T408370Task* first = task;
-        if (((T408370Master*)master_08)->b_10c) {
-            for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
-                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
-                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
-                    task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
-                    if (task && (!first || first->type_06 != task->type_06)) {
-                        SetType_408010((RGE_Master_Static_Object*)o);
-                        break;
-                    }
-                }
-            }
-        }
-        if (!task)
-            task = first;
-    }
-    if (!task && (short)a6 != -1)
-        return;
-    void* cur = actions_130->CurrentTask_4061B0();
-    int done = 0;
-    if (cur && task == cur) {
-        if (actions_130->Can_406140(target, a2, a3, a4)) {
-            NotifyAI_408C40(actions_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
-            done = 1;
-        }
-    }
-    if (actions_130->State_4060A0() == 1
-        && actions_130->Cur_406170()->Target_4C() == target
-        && actions_130->Cur_406170()->GetType_18() == 9
-        && actions_130->Cur_406170()->Retarget_34(target, a2, a3, a4)) {
-        NotifyAI_408C40(actions_130->Cur_406170()->GetType_18(), target, a2, a3, a4);
-        return;
-    }
-    if (done)
-        return;
-    if (task) {
-        T61CE24Action* a = actions_130->Add_08(task, target, a2, a3, a4);
-        if (a) {
-            NotifyAI_408C40(a->GetType_18(), target, a2, a3, a4);
-            SetAction_408850(a);
-            return;
-        }
-    }
-    if (((T408370Master*)master_08)->range_c4 > g_61c584) {
-        NotifyAI_408C40(1, target, a2, a3, a4);
-        MoveTo_408200(target, a2, a3, a4);
-    }
-}
 
 struct T4080A0Diplo {
     char pad_00[0x70];
@@ -679,92 +282,6 @@ struct T4080A0Task {
     char pad_08[0x24 - 8];
     float f24;                    // +0x24
 };
-// 0x4080A0 — vtable +0xA4: task type this unit would get for a target/point
-// (trying the owner's other unit types of the same class), and its range.
-MATCH_FUNC(0x4080A0)
-int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5)
-{
-    *a5 = 0;
-    if (a1 != this) {
-        T4080A0Task* task = (T4080A0Task*)((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
-        if (!task && ((T408370Master*)master_08)->b_10c) {
-            for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
-                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
-                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
-                    task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
-                    if (task)
-                        break;
-                }
-            }
-        }
-        if (task) {
-            if (task->type_06 == 0x68) {
-                short c = ((RGE_Action_Object*)a1)->master_08->cls_16;
-                if ((c == 3 || c == 0x34) && ((T4080A0Diplo*)owner_0c->attrs)->f70 <= g_61c598) {
-                    *a5 = 1.0f;
-                    return task->type_06;
-                }
-                *a5 = F_474800();
-                return task->type_06;
-            }
-            *a5 = task->f24;
-            return task->type_06;
-        }
-    }
-    return -1;
-}
-
-// 0x408680 — vtable +0xC8: the unit type (this one or another of the owner's
-// types of the same class) that has a task for the target/point.
-MATCH_FUNC(0x408680)
-void* RGE_Action_Object::TaskMaster_408680(void* a1, float a2, float a3, float a4)
-{
-    if (a1 != this && ((T408370Master*)master_08)->b_10c) {
-        if (((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
-            return master_08;
-        if (((T408370Master*)master_08)->b_10c) {
-            for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
-                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
-                    && o->b_10c == ((T408370Master*)master_08)->b_10c) {
-                    if (o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
-                        return o;
-                }
-            }
-        }
-    }
-    return master_08;
-}
-
-// 0x408AB0 — vtable +0x320: make a task for the target/point, switching to
-// another of the owner's unit types of the same class when this one has none.
-MATCH_FUNC(0x408AB0)
-void* RGE_Action_Object::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5)
-{
-    T408370Task* task = ((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, a5, 0);
-    if (!task && ((T408370Master*)master_08)->b_10c) {
-        for (int i = 0; i < owner_0c->obj_count; i++) {
-            T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
-            if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
-                && o->b_10c == ((T408370Master*)master_08)->b_10c) {
-                task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
-                if (task) {
-                    SetType_408010((RGE_Master_Static_Object*)o);
-                    break;
-                }
-            }
-        }
-    }
-    return task;
-}
-
-MATCH_FUNC(0x407E50)
-void RGE_Action_Object::Reinit_407E50(int a1, int a2, int a3, int a4, int a5)
-{
-    this->Init_48C240(a1, a2, a3, a4, a5);
-    this->byte_12c = 0;
-}
 
 #ifndef MATCHED_NATIVE
 // 0x407AA0 — unit constructor: base 0x48BF30(a1..a5, 0), vtable 0x61CE24,
@@ -780,196 +297,7 @@ public:
     T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6);
     int M_407E80(int a1, int a2, int a3, int a4, int a5);
 };
-MATCH_FUNC(0x407AA0)
-T_407AA0::T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6)
-    : B407AA0(a1, a2, a3, a4, a5, 0)
-{
-    if (a6)
-        M_407E80(a1, a2, a3, a4, a5);
-}
 #endif
-
-MATCH_FUNC(0x407B30)
-bool RGE_Action_Object::M_407B30()
-{
-    return false;
-}
-
-MATCH_FUNC(0x407B40)
-int RGE_Action_Object::M_407B40()
-{
-    return 0;
-}
-
-MATCH_FUNC(0x407B80)
-int RGE_Action_Object::M_407B80(int unused)
-{
-    (void)unused;
-    return 0;
-}
-
-MATCH_FUNC(0x407B90)
-float RGE_Action_Object::Get_407B90(int unused)
-{
-    (void)unused;
-    return g_61c598;
-}
-
-MATCH_FUNC(0x407BA0)
-int RGE_Action_Object::M_407BA0()
-{
-    return -1;
-}
-
-MATCH_FUNC(0x407BB0)
-float RGE_Action_Object::Get_407BB0()
-{
-    return g_61c5a8;
-}
-
-MATCH_FUNC(0x407BC0)
-bool RGE_Action_Object::M_407BC0(int unused)
-{
-    (void)unused;
-    return false;
-}
-
-MATCH_FUNC(0x407BD0)
-bool RGE_Action_Object::M_407BD0(int unused)
-{
-    (void)unused;
-    return true;
-}
-
-MATCH_FUNC(0x407BE0)
-bool RGE_Action_Object::M_407BE0()
-{
-    return true;
-}
-
-MATCH_FUNC(0x407BF0)
-void RGE_Action_Object::M_407BF0(int a, int b, int c, int d, int e, int f)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
-}
-
-MATCH_FUNC(0x407C30)
-int RGE_Action_Object::M_407C30(float a, float b, float c, float d, int e, int f)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
-    return 0;
-}
-
-MATCH_FUNC(0x407C50)
-void RGE_Action_Object::M_407C50(int unused)
-{
-    (void)unused;
-}
-
-MATCH_FUNC(0x407C60)
-int RGE_Action_Object::M_407C60(int unused)
-{
-    (void)unused;
-    return -1;
-}
-
-MATCH_FUNC(0x407C70)
-float RGE_Action_Object::Get_407C70()
-{
-    return field_A4;
-}
-
-MATCH_FUNC(0x407C80)
-float RGE_Action_Object::Angle_407C80()
-{
-    return angle_B8;
-}
-
-MATCH_FUNC(0x407C90)
-void RGE_Action_Object::ResetWaypoints_407C90()
-{
-    waypointCount_DC = 0;
-}
-
-MATCH_FUNC(0x407CA0)
-int RGE_Action_Object::WaypointCount_407CA0()
-{
-    return waypointCount_DC;
-}
-
-MATCH_FUNC(0x407CB0)
-S407CB0Vec3 RGE_Action_Object::Position_407CB0()
-{
-    return position_E4;
-}
-
-MATCH_FUNC(0x407CE0)
-int RGE_Action_Object::GetPath_407CE0()
-{
-    return (int)path_108;
-}
-
-MATCH_FUNC(0x407CF0)
-int RGE_Action_Object::MoveTime_407CF0()
-{
-    return moveTime_114;
-}
-
-MATCH_FUNC(0x407D00)
-S407CB0Vec3 RGE_Action_Object::Forward_407D00()
-{
-    return forward_F0;
-}
-
-MATCH_FUNC(0x408650)
-void RGE_Action_Object::M_408650(int unused)
-{
-    (void)unused;
-}
-
-MATCH_FUNC(0x408660)
-void RGE_Action_Object::Wrap_408660()
-{
-    ((S408660Target*)master_08)->Vat_30(owner_int_0c);
-}
-
-MATCH_FUNC(0x408670)
-void RGE_Action_Object::Wrap_408670()
-{
-    ((S408660Target*)master_08)->Vat_34(owner_int_0c);
-}
-
-// 0x4088C0 — update override: base update 0x48D490, then drive the attached
-// action list at +0x130 by state (+0x48), then 0x48D550.
-MATCH_FUNC(0x4088C0)
-unsigned char RGE_Action_Object::Update_4088C0()
-{
-    unsigned char r = Update_48D490();
-    if (state_48 > 2) {
-        if (actions_130->head_08)
-            actions_130->Clear_4058C0();
-    } else if (!actions_130->head_08) {
-        if (state_48 == 2) {
-            short id = *(short*)((char*)master_08 + 0xfc);
-            if (id != -1)
-                Attach_408770(id);
-        }
-    } else if (inside_obj_20) {
-        actions_130->Vt_0C();
-    } else {
-        unsigned char s = actions_130->State_10();
-        if (s == 3 || s == 1)
-            actions_130->PopFront_405FD0();
-    }
-    Post_48D550();
-    return r;
-}
-
-MATCH_FUNC(0x408BC0)
-float RGE_Action_Object::Get_408BC0()
-{
-    return *(float*)((char*)master_08 + 0x100);
-}
 
 MATCH_FUNC(0x41A0A0)
 float RGE_Action_Object::Get_41A0A0(float a, float b, float c, float d)

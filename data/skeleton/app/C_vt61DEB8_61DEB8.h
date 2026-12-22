@@ -19,7 +19,7 @@ public:
     virtual void slot_007();  // slot +0x01C: sub_41B5F0 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_008();  // slot +0x020: sub_41B610 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_009();  // slot +0x024: sub_41B600 [matched] — Source/app/rge_active_animated_sprite.cpp
-    virtual void slot_010();  // slot +0x028: sub_408050 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_010();  // slot +0x028: sub_408050 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_011();  // slot +0x02C: sub_41B630 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_012();  // slot +0x030: sub_41B660 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_013();  // slot +0x034: sub_41B670 [matched] — Source/app/rge_active_animated_sprite.cpp
