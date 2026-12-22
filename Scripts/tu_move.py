@@ -179,6 +179,20 @@ class Src:
             # `#endif` after the marker) ends at the #endif that closes what it opened
             while end + 1 < n and self.pdepth[end + 1] > self.pdepth[start]:
                 end += 1
+            # the marker on an inline helper whose (unmarked) caller of the same address follows
+            # directly: `MATCH_FUNC(0x4159D0) inline ... Target_4159D0(...) {..}` `int F_4159D0(..) {..}`
+            while end + 1 < n and L[end + 1].strip() and not MARK.search(self.code[end + 1]) \
+                    and re.search(r'_%X\s*\(' % addrs[0], self.code[end + 1], re.I) \
+                    and not self.code[end + 1].rstrip().endswith(';') and self.depth[end + 1] == 0:
+                j = end + 1
+                opened = False
+                while j < n:
+                    if not self.is_directive(j) and '{' in self.code[j]:
+                        opened = True
+                    if opened and j + 1 < n and self.depth[j + 1] <= 0 and not self.is_directive(j):
+                        break
+                    j += 1
+                end = j
             while end + 1 < n and re.match(r'\s*#pragma\s+(optimize\(.*,\s*on\)|function|intrinsic)', L[end + 1]):
                 end += 1
             out.append((addrs, start, end))
@@ -478,6 +492,27 @@ def crt_header():
 
 
 # ---------------------------------------------------------------- the move
+PLAIN_PROTO = re.compile(r'^\s*(?:extern\s+)?(?!extern\b)[A-Za-z_][\w\s\*&]*?\b(\w+)\s*\([^;{]*\)\s*;')
+C_PROTO = re.compile(r'^(\s*)extern\s+"C"\s+(?!\{)(.*?\b(\w+)\s*\([^;{]*\)\s*;.*)$')
+
+
+def c_linkage_fix(lines):
+    """A callee one source declared with C++ linkage and a later one `extern "C"` (C2732
+    once they meet): the later declaration drops its `extern "C"`."""
+    plain = set()
+    out = []
+    for l in lines:
+        m = C_PROTO.match(l)
+        if m and m.group(3) in plain:
+            l = m.group(1) + m.group(2)
+        else:
+            m2 = PLAIN_PROTO.match(l)
+            if m2 and not l.lstrip().startswith(('return', 'typedef')):
+                plain.add(m2.group(1))
+        out.append(l)
+    return out
+
+
 def git(*args):
     subprocess.run(['git', *args], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 
@@ -734,6 +769,7 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
     text = []
     if banner:
         text += banner
+    pre = c_linkage_fix(pre)
     text += tidy(pre)
     text += ['']
     for _, t in moved:
