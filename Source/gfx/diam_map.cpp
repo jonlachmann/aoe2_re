@@ -1029,6 +1029,10 @@ void RGE_Diamond_Map::Mark_4450E0(short x, short y, unsigned char color, short s
 // 71..77.
 // 2026-12-21 wave 6 (67 -> 41): no left/right locals in the edge rows; the span ends are written out like the
 // middle rows' tests (unname sweep: left alone 53, both 41).
+// 2026-12-22 wave 7 (41): a slot pointer `DiamMapPlayer** pp = &player_fc;` read for the index's view_x and
+// player_fc for vy (copysub) re-runs the index ftol like the original (39), but by reloading player_fc
+// where the original keeps p in ebx: not taken. `(RGE_Player*)p` reads, (int)/(long)/(unsigned short)
+// conversions on either side: the ftol is still CSE'd (41).
 WIP_FUNC(0x445270)
 void RGE_Diamond_Map::DrawView_445270()
 {
