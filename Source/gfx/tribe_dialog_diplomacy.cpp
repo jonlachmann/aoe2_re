@@ -54,7 +54,6 @@ public:
     unsigned char civ_155;        // +0x155
     char pad_156[0x102c - 0x156];
     T59C600Tech* tree_102c;       // +0x102C
-    char M_4AD440(int player);    // stance towards a player
     unsigned char M_4AD430();
 };
 class B449290_4B0F30 {
@@ -188,6 +187,8 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 // WIP: 284 instructions differ (was 308; permute: moved any=0 earlier and removed tmp1 temp kept for gain; repaired invalid row++/flag swaps and restored neutral decl/tmp2/compound/comm/parens/pad/flag-if). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (264 -> 160): the third stance button's index `k + 2` named once (`int k2 = k + 2;`,
 // namesub2) at the top of the stance block; naming `k + 1` as well is worse (196).
+// 2026-12-22 wave 8: 0x4AD440 called through RGE_Player::Stance_4AD440 at all three sites (was also a
+// T449290Player::M_4AD440 symbol, two call symbols never cross-jump): blk unchanged (160; 0x44A440 64).
 WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
 C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     : B449290_4B0F30("Diplomacy Dialog")
@@ -353,7 +354,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
                     if (g_game_6645c4->gameMode_1D8 == 5)
                         s->stance_930[j]->SetDisabled_4AF980(1);
                 }
-                st = ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD440(i);
+                st = ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440(i);
                 if (i != w->curr_player_94 && st) {
                     if (st == 1)
                         s->stance_930[k + 1]->SelectRadio_4AF870();
@@ -541,7 +542,7 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
                     else
                         st = stance_930[k + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
                     if (g_commands_enabled_6542c0) {
-                        if (((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD440(i) != st)
+                        if (((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Stance_4AD440(i) != st)
                             sim->SendStance_58DE90(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, i,
                                           (unsigned char)st);
                         if (arr_9cc[i - 1] > 0.0f)
