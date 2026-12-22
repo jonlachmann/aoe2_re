@@ -11,8 +11,9 @@ function whose target symbol carries an address in its name (`M_4BBA20`,
                           (or a `jmp` thunk at the original target leads there)
   DIR32 (absolute):       original dword == name address + our addend
 
-Targets without an address in the name (CRT, ctors/dtors named after their class,
-local helpers named after the caller) are counted, not checked. Uses the objects match.py left in build/vc6, so run
+Targets without an address in the name (CRT, local helpers named after the caller,
+ctors/dtors of a class with no or several marked ctors/dtors) are counted, not checked;
+a ctor/dtor of a class with exactly one marked body is checked against that body's address. Uses the objects match.py left in build/vc6, so run
 match.py first.
 
   check_calls.py              # all MATCH_FUNCs; exit 1 on a mismatch
@@ -67,14 +68,32 @@ def coff(path):
     return {n: secs[sec - 1] for n, v, sec, t in entries if t == 0x20 and sec > 0 and v == 0}
 
 
+_XIDX = None
+
+
+def _xtor_index():
+    """{(class, "0"/"1"): [va, ...]} over every marked ctor/dtor body in Source/."""
+    global _XIDX
+    if _XIDX is None:
+        _XIDX = {}
+        for va, (cls, k, _, _) in M.xtor_markers().items():
+            _XIDX.setdefault((cls, k), []).append(va)
+    return _XIDX
+
+
 def name_addrs(sym):
     """Addresses in the function/variable-name part of a (mangled) symbol.
 
-    Ctors/dtors and compiler names (??0 ??1 ??_7 ...) return [] -- their name is the
-    class name, and classes are named after an anchor (C_cluster_522EB0), not after
-    the function. A name can carry two addresses (g_664304_4206A0: the global and
+    Compiler names (??_7 ...) return []. A ctor/dtor (??0 / ??1) returns the address
+    of its class's only marked ctor/dtor body (match.xtor_markers), else [] (overloads,
+    or not reconstructed). A name can carry two addresses (g_664304_4206A0: the global and
     its user), so callers accept any of them."""
     s = sym
+    if s.startswith(("??0", "??1")):
+        # a ctor/dtor: the class's only marked ctor (dtor) in Source/ (match.xtor_markers)
+        cls = s[3:].split("@", 1)[0]
+        vas = _xtor_index().get((cls, s[2]), [])
+        return vas if len(vas) == 1 else []
     if s.startswith("??"):
         return []
     if s.startswith("?"):

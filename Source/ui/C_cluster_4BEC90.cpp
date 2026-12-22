@@ -13,7 +13,7 @@ extern int __cdecl sub_5FDADE(int fd, void* buf, int n);       // _read
 
 // 0x4BEC90 — ctor: reset, then copy the path.
 MATCH_FUNC(0x4BEC90)
-C_cluster_4BEC90::C_cluster_4BEC90(char* path)
+TFileReader::TFileReader(char* path)
 {
     Reset_4BECC0();
     SetPath_4BECF0(path);
@@ -23,7 +23,7 @@ C_cluster_4BEC90::C_cluster_4BEC90(char* path)
 // 0x4BECB0 — return the flag at +0x105, forwarding when set.
 #include "ui/C_cluster_4BEC90.hpp"
 MATCH_FUNC(0x4BECB0)
-void C_cluster_4BEC90::CloseIfOpen_4BECB0()
+void TFileReader::CloseIfOpen_4BECB0()
 {
     if (this->open_105)
         (this)->Close_4BEE10();
@@ -31,7 +31,7 @@ void C_cluster_4BEC90::CloseIfOpen_4BECB0()
 
 // 0x4BECC0 — clear the path and mark closed.
 MATCH_FUNC(0x4BECC0)
-void C_cluster_4BEC90::Reset_4BECC0()
+void TFileReader::Reset_4BECC0()
 {
     SetPath_4BECF0(g_662be0);
     fd_108 = -1;
@@ -41,7 +41,7 @@ void C_cluster_4BEC90::Reset_4BECC0()
 
 // 0x4BECF0 — copy a non-null path (0x104 bytes) and terminate it.
 MATCH_FUNC(0x4BECF0)
-void C_cluster_4BEC90::SetPath_4BECF0(char* path)
+void TFileReader::SetPath_4BECF0(char* path)
 {
     if (path)
     {
@@ -52,7 +52,7 @@ void C_cluster_4BEC90::SetPath_4BECF0(char* path)
 
 // 0x4BED20 — close if open, set a new path and open it.
 MATCH_FUNC(0x4BED20)
-char C_cluster_4BEC90::Reopen_4BED20(char* path)
+char TFileReader::Reopen_4BED20(char* path)
 {
     if (open_105)
         Close_4BEE10();
@@ -63,7 +63,7 @@ char C_cluster_4BEC90::Reopen_4BED20(char* path)
 // 0x4BED50 — open the path O_BINARY and measure its length (seek end, back to 0);
 // already open rewinds instead.
 MATCH_FUNC(0x4BED50)
-char C_cluster_4BEC90::Open_4BED50()
+char TFileReader::Open_4BED50()
 {
     if (open_105)
     {
@@ -94,7 +94,7 @@ char C_cluster_4BEC90::Open_4BED50()
 
 // 0x4BEE10 — close the fd if open and reset the state.
 MATCH_FUNC(0x4BEE10)
-char C_cluster_4BEC90::Close_4BEE10()
+char TFileReader::Close_4BEE10()
 {
     if (!open_105)
         return 0;
@@ -108,7 +108,7 @@ char C_cluster_4BEC90::Close_4BEE10()
 
 // 0x4BEE60 — seek to an absolute offset; true when it landed there.
 MATCH_FUNC(0x4BEE60)
-bool C_cluster_4BEC90::Seek_4BEE60(int off)
+bool TFileReader::Seek_4BEE60(int off)
 {
     if (!open_105)
         return 0;
@@ -126,7 +126,7 @@ bool C_cluster_4BEC90::Seek_4BEE60(int off)
 
 // 0x4BEEB0 — read exactly n bytes.
 MATCH_FUNC(0x4BEEB0)
-char C_cluster_4BEC90::Read_4BEEB0(void* buf, int n)
+char TFileReader::Read_4BEEB0(void* buf, int n)
 {
     if (open_105 && fd_108 != -1 && n > 0 && buf)
     {

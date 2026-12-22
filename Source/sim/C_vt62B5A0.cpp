@@ -925,7 +925,7 @@ public:
     int f_1678;                   // +0x1678
     int f_167c, f_1680, f_1684, f_1688, f_168c, f_1690, f_1694, f_1698;   // +0x167C
     int arr_169c[9];              // +0x169C
-    C_cluster_591BC0* obj_16c0;   // +0x16C0
+    TRIBE_Tech_Tree* obj_16c0;   // +0x16C0
     unsigned char b_16c4;         // +0x16C4
     unsigned char b_16c5;         // +0x16C5
     unsigned char stance_16c6[9]; // +0x16C6
@@ -1122,7 +1122,7 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
             arr_169c[i] = 0;
     }
     if (g_6611fc >= 9.38f)
-        obj_16c0 = new C_cluster_591BC0(fd, 0);
+        obj_16c0 = new TRIBE_Tech_Tree(fd, 0);
     else
         obj_16c0 = 0;
     if (g_6611fc >= 10.55f)

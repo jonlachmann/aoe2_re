@@ -194,5 +194,8 @@
  "C_vt61DEB8": "RGE_Active_Animated_Sprite",
  "C_vt6222D4": "RGE_Path_Finder",
  "C_vt61ECBC": "TRIBE_Dialog_Address_List",
- "C_vt622F54": "TScreenPanel"
+ "C_vt622F54": "TScreenPanel",
+ "C_cluster_591BC0": "TRIBE_Tech_Tree",
+ "C_cluster_522EB0": "TClipSpan",
+ "C_cluster_4BEC90": "TFileReader"
 }

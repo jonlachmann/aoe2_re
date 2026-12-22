@@ -1,5 +1,5 @@
 // C_cluster_522D20 — appendable record container (sim, 0x522C70..0x522E90).
-// Base class of the clip-span builder C_cluster_522EB0 (TClipSpan). Former
+// Base class of the clip-span builder TClipSpan (TClipSpan). Former
 // views merged here: S522C70 (ctor 0x522C70), the base half of
 // C_cluster_522CD0 (dtor 0x522CD0) and the reset 0x522E90.
 // 0x522D20 stores an entry in the +0x00 pointer array and its size in the
@@ -26,7 +26,7 @@ public:
     int f_30;  // +0x30
     int field_34;                 // +0x34 appended counter
     int field_38;                 // +0x38 reset counter (0x522E90)
-    // sizeof == 0x3C (derived C_cluster_522EB0 starts at +0x3C)
+    // sizeof == 0x3C (derived TClipSpan starts at +0x3C)
 
     C_cluster_522D20(int a1, int a2, int a3);           // 0x522C70
     C_cluster_522D20* M_522C70(int a1, int a2, int a3); // 0x522C70 same body, named

@@ -274,9 +274,9 @@ public:
     char pad_164[4];
     TShape* f168;           // +0x168
     char pad_16c[0x18c - 0x16c];
-    C_cluster_522EB0* f18c;       // +0x18C
-    C_cluster_522EB0* f190;       // +0x190
-    C_cluster_522EB0* f194;       // +0x194
+    TClipSpan* f18c;       // +0x18C
+    TClipSpan* f190;       // +0x190
+    TClipSpan* f194;       // +0x194
     void* f198;                   // +0x198
     void* f19c;                   // +0x19C
     char pad_1a0[0x2dc - 0x1a0];
@@ -521,7 +521,7 @@ struct ViewTemplate {
     int off_14;                   // +0x14 file offset, relocated to a pointer
     int off_18;                   // +0x18
 };
-class ViewDatFile : public C_cluster_4BEC90 {
+class ViewDatFile : public TFileReader {
 public:
     ~ViewDatFile();               // 0x4BECB0
 };
@@ -539,7 +539,7 @@ void RGE_View::Sub_5D28D0()
     int len;
     int tmp;
     int v;
-    ViewDatFile* f = (ViewDatFile*)new C_cluster_4BEC90("DATA\\VIEW_ICM.DAT");
+    ViewDatFile* f = (ViewDatFile*)new TFileReader("DATA\\VIEW_ICM.DAT");
     if (!f->Open_4BED50())
         goto done;
     for (i0 = 0; i0 < 9; i0++) {
@@ -1804,9 +1804,9 @@ void RGE_View::Draw_5D46C0()
     short old_x = this->start_x;
     short old_y = this->start_y;
     short old_tx = this->start_tx;
-    ((C_cluster_522EB0*)this->clip_18c)->Begin_523060();
-    ((C_cluster_522EB0*)this->f190)->Begin_523060();
-    ((C_cluster_522EB0*)this->f194)->Begin_523060();
+    ((TClipSpan*)this->clip_18c)->Begin_523060();
+    ((TClipSpan*)this->f190)->Begin_523060();
+    ((TClipSpan*)this->f194)->Begin_523060();
     int old_sx = this->scroll_x;
     int old_sy = this->scroll_y;
     this->dirty2 = 0;
@@ -2932,7 +2932,7 @@ void RGE_View::Post_5D8280()
 // kind (+0x2C) 1 quad outline, 2/3 filled rect (4-pixel aligned), 4 rect
 // outline, 5 line, 6 octagon, 7/8 open/closed polyline of +0x2D points.
 MATCH_FUNC(0x5D8340)
-void RGE_View::Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip)
+void RGE_View::Dirty_5D8340(ViewOutline* s, TClipSpan* clip)
 {
     unsigned char k = s->kind;
     if (k == 1) {

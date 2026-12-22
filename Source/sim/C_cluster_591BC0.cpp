@@ -6,7 +6,7 @@ extern "C" void* __cdecl calloc_5F8FF0(unsigned int n, unsigned int size);
 // 0x591BC0 — load constructor body: clear, then read from fd (0x592AF0)
 // when it is valid.
 MATCH_FUNC(0x591BC0)
-C_cluster_591BC0::C_cluster_591BC0(int fd, int a2)
+TRIBE_Tech_Tree::TRIBE_Tech_Tree(int fd, int a2)
 {
     r0_04 = 0;
     r1_0c = 0;
@@ -26,7 +26,7 @@ C_cluster_591BC0::C_cluster_591BC0(int fd, int a2)
 // 0x591C10 — copy constructor body: clear, then deep-copy src's four record
 // arrays and every per-record int list (calloc + memcpy each).
 MATCH_FUNC(0x591C10)
-C_cluster_591BC0* C_cluster_591BC0::Copy_591C10(C_cluster_591BC0* src, int a2)
+TRIBE_Tech_Tree* TRIBE_Tech_Tree::Copy_591C10(TRIBE_Tech_Tree* src, int a2)
 {
     int i;
     r0_04 = 0;
@@ -115,7 +115,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 // id lists / requirement pairs from a whitespace-separated text file; every
 // record read gets 2 at +4/+8. Then lays the tree out (0x594060).
 MATCH_FUNC(0x592110)
-C_cluster_591BC0* C_cluster_591BC0::LoadText_592110(char* name)
+TRIBE_Tech_Tree* TRIBE_Tech_Tree::LoadText_592110(char* name)
 {
     void* f;
     int ok;
@@ -321,7 +321,7 @@ void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 // 0x592AF0 — read the four record arrays from fd (versioned): before 10.84
 // every record's three int lists have a fixed length, later each is counted.
 MATCH_FUNC(0x592AF0)
-void C_cluster_591BC0::Load_592AF0(int fd)
+void TRIBE_Tech_Tree::Load_592AF0(int fd)
 {
     int i;
     int sz;
@@ -500,7 +500,7 @@ void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 // 0x593590 — write the four record arrays (the counted-list layout of
 // 0x592AF0's >= 10.84 path); the version-gated fields follow g_6611fc.
 MATCH_FUNC(0x593590)
-void C_cluster_591BC0::Save_593590(int fd)
+void TRIBE_Tech_Tree::Save_593590(int fd)
 {
     int i;
     sub_4BEBD0(fd, &n_00, 1);

@@ -27,7 +27,7 @@ void C_cluster_522D20::Free_522CD0()
 
 // 0x522F90 — free the five +0x3C..+0x4C pointer arrays then run the base clear.
 MATCH_FUNC(0x522F90)
-void C_cluster_522EB0::Free_522F90()
+void TClipSpan::Free_522F90()
 {
     if (field_3c)
         sub_5F90B0(field_3c);

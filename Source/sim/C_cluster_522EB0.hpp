@@ -1,4 +1,4 @@
-// C_cluster_522EB0 — the 0x68-byte clip-span builder (TClipSpan), allocated by
+// TClipSpan — the 0x68-byte clip-span builder, allocated by
 // TDrawArea::SetClipBounds_460740 into TDrawArea+0xCC and by the view at
 // +0x18C/+0x190/+0x194. Ctor 0x522EB0, dtor 0x522F90, SetRect 0x522FF0,
 // Begin 0x523060, ClipSpan 0x5230F0, 0x5237A0, Merge 0x5239A0.
@@ -20,7 +20,8 @@ struct T5230F0Span {
     int x1_c;                     // +0x0C last column
 };
 
-class C_cluster_522EB0 : public C_cluster_522D20 {
+// was C_cluster_522EB0
+class TClipSpan : public C_cluster_522D20 {
 public:
     T5230F0Span** field_3c;       // +0x3C per-row span list head
     T5230F0Span** field_40;       // +0x40 per-row span list tail
@@ -35,8 +36,8 @@ public:
     int field_64;                 // +0x64 clip y max
     // sizeof == 0x68 (`new` size in 0x460740)
 
-    C_cluster_522EB0(int w, int h);                     // 0x522EB0
-    ~C_cluster_522EB0();                                // 0x522F90
+    TClipSpan(int w, int h);                     // 0x522EB0
+    ~TClipSpan();                                // 0x522F90
     void Free_522F90();                                    // 0x522F90 same body, named
     int FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last); // 0x522E30 free a chain to the pool
     void SetRect_522FF0(int l, int t, int r, int b);    // 0x522FF0
@@ -47,6 +48,5 @@ public:
     void AddRuns_523700(unsigned char* p, int dx, int dy);   // 0x523700
     void EraseRuns_523750(unsigned char* p, int dx, int dy); // 0x523750
     void EraseRun_5237A0(int x0, int x1, int y);               // 0x5237A0
-    void Union_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b); // 0x5239A0
+    void Union_5239A0(TClipSpan* a, TClipSpan* b); // 0x5239A0
 };
-typedef C_cluster_522EB0 TClipSpan;

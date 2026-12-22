@@ -5,7 +5,8 @@
 
 #include "Function.hpp"
 
-class C_cluster_4BEC90 {
+// was C_cluster_4BEC90
+class TFileReader {
 public:
     char path_0[0x104];           // +0x000 file path
     char term_104;                // +0x104 path terminator
@@ -14,7 +15,7 @@ public:
     int fd_108;                   // +0x108 CRT fd (-1 closed)
     int size_10c;                 // +0x10C file length (-1 unknown)
 
-    C_cluster_4BEC90(char* path);
+    TFileReader(char* path);
     void Reset_4BECC0();
     void SetPath_4BECF0(char* path);
     char Reopen_4BED20(char* path);

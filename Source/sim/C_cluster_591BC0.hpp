@@ -124,7 +124,8 @@ struct T591BC0Rec3 {              // 0x84
     int f_80;                     // +0x80
 };
 
-class C_cluster_591BC0 {
+// was C_cluster_591BC0
+class TRIBE_Tech_Tree {
 public:
     unsigned char n_00;           // +0x00
     char pad_01[3];
@@ -141,9 +142,9 @@ public:
     int f_20;                     // +0x20
     int f_24;                     // +0x24
     int f_28;                     // +0x28
-    C_cluster_591BC0(int fd, int a2);   // 0x591BC0
-    C_cluster_591BC0* Copy_591C10(C_cluster_591BC0* src, int a2);
-    C_cluster_591BC0* LoadText_592110(char* name);
+    TRIBE_Tech_Tree(int fd, int a2);   // 0x591BC0
+    TRIBE_Tech_Tree* Copy_591C10(TRIBE_Tech_Tree* src, int a2);
+    TRIBE_Tech_Tree* LoadText_592110(char* name);
     void Load_592AF0(int fd);
     void Save_593590(int fd);
 };

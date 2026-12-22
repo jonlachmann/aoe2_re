@@ -62,7 +62,7 @@ C_cluster_522D20* C_cluster_522D20::M_522C70(int a1, int a2, int a3)
 // are clamped to at least 16, SetRect_522FF0(0,0,w-1,h-1) runs, and five
 // h-entry integer arrays (+0x3C..+0x4C) are allocated through 0x5F8FF0.
 MATCH_FUNC(0x522EB0)
-C_cluster_522EB0::C_cluster_522EB0(int w, int h)
+TClipSpan::TClipSpan(int w, int h)
     : C_cluster_522D20((w + 0x1f) / 32 * h, h << 4, 0x10)
 {
     field_50 = h;

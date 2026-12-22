@@ -522,7 +522,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     if (!n->b2c)
                         this->f194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
-                        ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (C_cluster_522EB0*)this->f194);
+                        ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (TClipSpan*)this->f194);
                 }
             }
             for (n = this->f348->f58[bi]; n; n = n->next) {
@@ -543,7 +543,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     if (!n->b2c)
                         this->f194->Span_5234B0(n->f20, (int)n->fc, n->f14, n->f18, (n->f1c >> 1) & 1);
                     else
-                        ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (C_cluster_522EB0*)this->f194);
+                        ((RGE_View*)this)->Dirty_5D8340((ViewOutline*)n, (TClipSpan*)this->f194);
                 }
             }
         }

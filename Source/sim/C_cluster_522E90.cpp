@@ -16,7 +16,7 @@ void S522E10::Add_522E10(S522E10Node* node)
 // 0x522E30 — return the span chain first..last (to the end when last is 0)
 // to the +0x10 free list; counts the nodes into +0x20 and returns the count.
 MATCH_FUNC(0x522E30)
-int C_cluster_522EB0::FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last)
+int TClipSpan::FreeSpans_522E30(T5230F0Span* first, T5230F0Span* last)
 {
     int n = 0;
     T5230F0Span* p = first;
@@ -61,7 +61,7 @@ void C_cluster_522D20::M_522E90()
 
 // 0x522FF0 — sort the two coordinate pairs, clamp to +0x50/+0x54 and store.
 MATCH_FUNC(0x522FF0)
-void C_cluster_522EB0::SetRect_522FF0(int a1, int a2, int a3, int a4)
+void TClipSpan::SetRect_522FF0(int a1, int a2, int a3, int a4)
 {
     if (a1 > a3) {
         int t = a1;
@@ -97,7 +97,7 @@ void C_cluster_522EB0::SetRect_522FF0(int a1, int a2, int a3, int a4)
 
 // 0x523060 — clear the five +0x3C..+0x4C pools through the base reset first.
 MATCH_FUNC(0x523060)
-void C_cluster_522EB0::Begin_523060()
+void TClipSpan::Begin_523060()
 {
     this->M_522E90();
     memset(field_3c, 0, field_50 * 4);
@@ -121,7 +121,7 @@ void C_cluster_522EB0::Begin_523060()
 // The middle case walks with its own cursor (cur/s/tail reuse sets the
 // register assignment); store orders follow the original.
 MATCH_FUNC(0x5230F0)
-void C_cluster_522EB0::ClipSpan_5230F0(int x0, int x1, int y)
+void TClipSpan::ClipSpan_5230F0(int x0, int x1, int y)
 {
     if (y < field_60 || y > field_64)
         return;
@@ -307,7 +307,7 @@ struct T5234B0Shape {
     int h_14;                     // +0x14 height
 };
 MATCH_FUNC(0x5234B0)
-void C_cluster_522EB0::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror)
+void TClipSpan::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror)
 {
     if (!s)
         return;
@@ -339,7 +339,7 @@ void C_cluster_522EB0::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy,
 // is `while (1)` with `return` at the end test (a `for (;;) ... break` is
 // rotated with a duplicated head call, which raised y's priority over y0).
 MATCH_FUNC(0x5235A0)
-void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
+void TClipSpan::AddLine_5235A0(int x0, int y0, int x1, int y1)
 {
     if (x0 == x1) {
         if (y0 > y1) {
@@ -409,7 +409,7 @@ void C_cluster_522EB0::AddLine_5235A0(int x0, int y0, int x1, int y1)
 
 // 0x523700 — add a run list {y, x0, x1} (0xFF-terminated) offset by (dx, dy).
 MATCH_FUNC(0x523700)
-void C_cluster_522EB0::AddRuns_523700(unsigned char* p, int dx, int dy)
+void TClipSpan::AddRuns_523700(unsigned char* p, int dx, int dy)
 {
     for (; p; p += 3) {
         int y = p[0];
@@ -421,7 +421,7 @@ void C_cluster_522EB0::AddRuns_523700(unsigned char* p, int dx, int dy)
 
 // 0x523750 — erase a run list {y, x0, x1} (0xFF-terminated) offset by (dx, dy).
 MATCH_FUNC(0x523750)
-void C_cluster_522EB0::EraseRuns_523750(unsigned char* p, int dx, int dy)
+void TClipSpan::EraseRuns_523750(unsigned char* p, int dx, int dy)
 {
     for (; p; p += 3) {
         int y = p[0];
@@ -437,7 +437,7 @@ void C_cluster_522EB0::EraseRuns_523750(unsigned char* p, int dx, int dy)
 // covered ones (0x522E10) and trim the next. The loop needs the explicit
 // `if (!s) break;` at its end for the original latch layout.
 MATCH_FUNC(0x5237A0)
-void C_cluster_522EB0::EraseRun_5237A0(int x0, int x1, int y)
+void TClipSpan::EraseRun_5237A0(int x0, int x1, int y)
 {
     if (y < field_60 || y > field_64)
         return;
@@ -524,7 +524,7 @@ void C_cluster_522EB0::EraseRun_5237A0(int x0, int x1, int y)
 // 0x5239A0 — rebuild from the union of two same-sized span sets: reset, then
 // re-add every span of a and b row by row, widened to 4-column alignment.
 MATCH_FUNC(0x5239A0)
-void C_cluster_522EB0::Union_5239A0(C_cluster_522EB0* a, C_cluster_522EB0* b)
+void TClipSpan::Union_5239A0(TClipSpan* a, TClipSpan* b)
 {
     Begin_523060();
     if (field_50 != a->field_50 || field_50 != b->field_50)

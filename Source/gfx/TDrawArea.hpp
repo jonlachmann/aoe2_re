@@ -6,8 +6,7 @@
 #pragma once
 
 struct DDObj;      // display/surface driver object (draw_area.cpp)
-class C_cluster_522EB0;                  // 0x68-byte clip-span builder
-typedef C_cluster_522EB0 TClipSpan;      // (sim/C_cluster_522EB0.hpp)
+class TClipSpan;                  // 0x68-byte clip-span builder (sim/C_cluster_522EB0.hpp)
 struct TSpan;      // span list node (draw_area.cpp)
 
 struct DANode;

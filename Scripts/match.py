@@ -204,12 +204,54 @@ def markers(cpp):
     return [(m.group(1), int(m.group(2), 16)) for m in MARKER.finditer(open(cpp, errors="replace").read())]
 
 
+_XTORS = None
+XTOR_DEF = re.compile(r"\b([A-Za-z_]\w*)\s*::\s*(~?)\s*([A-Za-z_]\w*)\s*\(")
+
+
+def xtor_markers():
+    """{va: (class, "0" ctor / "1" dtor, ordinal, count)} for every MATCH/WIP marker in
+    Source/ whose body is a constructor or destructor (`X::X(` / `X::~X(` right after the
+    marker). ordinal/count: its position among that class's ctors (dtors) in its file.
+    A ctor's symbol (`??0X@@...`) carries no address suffix, so find_symbol falls back to
+    this when the class name has no address either (structure pass 2)."""
+    global _XTORS
+    if _XTORS is not None:
+        return _XTORS
+    _XTORS = {}
+    for p in glob.glob(os.path.join(ROOT, "Source", "**", "*.cpp"), recursive=True):
+        if "/Source/lifted/" in p or "/Source/host/" in p:
+            continue
+        s = open(p, errors="replace").read()
+        per = {}
+        for m in MARKER.finditer(s):
+            va = int(m.group(2), 16)
+            # the definition head: up to the body's `{` (comments between marker and head allowed)
+            head = s[m.end():m.end() + 2000]
+            cut = head.find("{")
+            head = re.sub(r"//[^\n]*|/\*.*?\*/", " ", head[:cut] if cut >= 0 else head, flags=re.S)
+            d = XTOR_DEF.search(head)
+            if not d or d.group(1) != d.group(3) or head[:d.start()].count("(") != head[:d.start()].count(")"):
+                continue
+            if re.search(r"\b(MATCH|WIP)_FUNC\b", head[:d.start()]):
+                continue
+            key = (d.group(1), "1" if d.group(2) else "0")
+            per.setdefault(key, []).append(va)
+        for (cls, k), vas in per.items():
+            for i, va in enumerate(vas):
+                _XTORS.setdefault(va, (cls, k, i, len(vas)))
+    return _XTORS
+
+
 def find_symbol(funcs, va):
     """Match the address suffix in the function-name part only.
 
     The full mangled name includes the class, and many recovered class names
     embed the address of their anchor function (C_cluster_4CED80). Searching
     the whole symbol then finds every member of that class, not one function.
+    A constructor / destructor of a class whose name carries no address
+    (`??0TRIBE_Tech_Tree@@...`) is found through its marker in Source/
+    (xtor_markers): the class's only `??0X@@` / `??1X@@` symbol in the obj, or,
+    with several overloads, the one at the marker's position among them.
     """
     tag = f"_{va:X}"
     hits = []
@@ -218,6 +260,16 @@ def find_symbol(funcs, va):
         name = bare.split("@", 1)[0]
         if re.search(tag + r"(?![0-9A-F])", name, re.I):
             hits.append(n)
+    if not hits:
+        x = xtor_markers().get(va)
+        if x:
+            cls, k, i, cnt = x
+            cands = [n for n in funcs if n.startswith("??%s%s@@" % (k, cls))]
+            if len(cands) == 1:
+                return cands[0]
+            if len(cands) == cnt and cnt > 1:
+                return cands[i]
+            return None if not cands else cands
     if len(hits) > 1:
         # A dtor named after its address (T_4371D0) also tags the
         # compiler-generated deleting dtors (??_E/??_G): prefer the real one.

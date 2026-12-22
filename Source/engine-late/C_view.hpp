@@ -5,7 +5,7 @@
 #include "Function.hpp"
 
 class TShape;
-class C_cluster_522EB0;          // TClipSpan (sim/C_cluster_522EB0.hpp)
+class TClipSpan;          // TClipSpan (sim/C_cluster_522EB0.hpp)
 struct ViewOutline;               // draw-list node outline view (C_view.cpp)
 
 // One map tile (28 bytes; row pointer table at map+0x8E8C).
@@ -509,7 +509,7 @@ public:
     int MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5);
     int Screen_5D6000(short tx, short ty, short* sx, short* sy, int elev);
     void Post_5D8280();
-    void Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip);
+    void Dirty_5D8340(ViewOutline* s, TClipSpan* clip);
     void Outline_5D8650(struct ViewOutline* s, class TDrawArea* da);
     void FreeAnims_5DB200();
     char Visible_5DB240(int id, char any);
