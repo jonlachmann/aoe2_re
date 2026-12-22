@@ -3197,3 +3197,51 @@ force over which variable each loop uses or the order of independent increments.
   then merges into the shared epilogue), 0x520170's `ch` spellings, 0x4A15B0 (a4/a5 tie at prio 26, a5's live
   range is created first), 0x4834F0's levelW/levelH re-reads (18 at best), 0x484BE0's `j = size + y0` first
   def for the original's spilled sum.
+- (agent B: engine-late view / tribe_main_view, gfx rge_unit_group, sim tribe_player / tribe_game / tribe_command,
+  small ui/sim TUs) **A `sub reg,K` per iteration with `lea [reg+K_i]` uses is C2's strength reduction of
+  `n * K`, not a hand-decremented variable (0x5A6B60, 30 -> MATCH).** The inventory blink loop draws each
+  active row at its DrawRow column minus 0x43 per row drawn so far. Five waves wrote the compiler's output
+  (`xoff += 0x98` once, `xoff -= 0x43` per drawn row, per-case `xoff + K`) and C2 then strength-reduced one
+  `xoff + K` into a second IV in every spelling. The natural source, a drawn-row counter, `int n = 0; .. n++;
+  switch (i) { case 0: case 1: Draw(xoff + 0x17f - n * 0x43, ..); ..}`, matched on the first compile: the
+  `sub ebp,0x43` is the SR of `n * 0x43` and an SR temp is not reduced again, so the per-case `lea` stays.
+  When a WIP steps a variable by a constant inside a loop and reads it with several offsets, write the
+  counter-times-constant form.
+- **Undo the permuter's "kept for gain" edits that contradict the binary, after the other levers (0x46B270,
+  170 -> 52).** Its WIP header listed them: a commutative swap `dir * 3.0f` (the binary calls the same cdecl
+  scalar*vector operator as the `5.0f * dir_10` line below it; `3.0f * dir`: 164 -> 107), float temps
+  tmp1/tmp2/tmp3 for the DrawLine arguments (wave 6 had measured them as gains; after the next fix both
+  DrawLine blocks are byte-identical without them), SaveValues and a flag clear swapped (the binary calls
+  SaveValues right after Refresh and clears bit 9 after the relayout: restored in the binary's order). Grep
+  the `permute:` notes and compare each listed edit with the original's code. Some were logic changes the
+  permuter accepted as "store swaps": 0x5D5210's fourth search loop had `x1 = x0 + 5` after the x1 clamp
+  (fixed to the binary's order, 237 -> 231).
+- **A float compare whose memory operand is loaded onto the x87 stack (`fld [r]; fcompp`) where the
+  original has `fcomp [r]`: assign the left side to a float local inside the condition (0x46C980, 18 -> 6).**
+  The third test already read `(l = sqrt(..)) > nearR`; writing tests 1/2 as `(l = sqrt(..)) < farR` gave
+  the original's `fcomp [farR]`. Likewise `(float)fabs(..) > g` (fabs returns double) gave 0x46B270's `fcomp
+  [g]`. Before that, copysub.py found the re-read `form_F0->type_00 != 1` in place of the cached `ft != 1`
+  (34 -> 18): the member read between the tests stops C2 from CSE-ing the sqrt across them (the original
+  recomputes it per test).
+- **`{ unsigned* f = &flags; *f &= ~m; }` for clears inside an `if` that tested the same flags (0x46B270,
+  110 -> 52):** with plain `flags_FC &= ~m` C2 reused the tested value across the x87 compare; the original
+  reloads `[esi+0xfc]` after it. The same form for the bit-9 clear kept the form_F0 load after the store.
+- **Small dword clears in a load ctor: a 5-int `for` loop gives fresh `xor r,r` + `[ebp+disp]` stores (C2
+  unrolls it), unrolled source stores reuse the function's zero register (0x59BC60, 93 -> 26).** Same lesson
+  as the matched 0x59C600 in that TU. With both clears as loops the clear bytes are exactly the original's,
+  but an i-reconstruct temp in the 9.13 loop exit then loses its split piece (`add eax,ebx` instead of `lea
+  ecx,[ebx+eax]`) and every later round-robin pick is one off (98); memset for the 9.17 clear scores 26. The
+  faithful form can score worse while an upstream pressure effect is still missing; note both.
+- **Layout of an if/else whose arms share a returning tail (0x4712D0, analysis only).** RPO lays out the
+  jcc fall-through first and the target arm last; with a tail copy per arm the original's A, T, B-jmp-T
+  needs cross-jumping to keep the then-arm's copy, but the epilog join's candidate list is in reverse
+  creation order, so the else-arm's (later) copy survives (A jumps). Inverted/dup/goto/label/no-else forms
+  all gave A, jmp, B, T or B first. The same function's entry block needs `t = 0;` and `e = 0;` each right
+  before its own `if` (the original zeroes e after t's arm).
+- Tool pitfalls: C6/t/namesub2.py still has the file-wide type lookup; copying it after E6/tools overwrote the
+  fixed one (its 0x5D5210 "237 -> 151" was the known float fake; with `short` it is 243). Copy E6's last.
+- Found nothing over the 31 open and parked WIPs of this pool: tails, loopx, swapadj, unmove, unname,
+  namesub2, argloc, scopehoist, hoistdecl, accx5 (this/self), declmove, compound, zsweep; copysub only the
+  0x46C980 hit; guided_search on 5 near WIPs; SymPad scan 0..64 on 0x5A2800 (flat: its last diff is the
+  back-edge reload order edi/ebp); `while (1)` for its `for (;;)` (2 -> 21); the dead-store `volatile` of
+  0x5D8B30 cannot be replaced by plain locals or an inline no-op call (both eliminated, 342).
