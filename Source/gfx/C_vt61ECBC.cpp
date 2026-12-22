@@ -143,7 +143,7 @@ public:
     void Other_447c10();
 };
 MATCH_FUNC(0x447BE0)
-C_vt61ECBC* C_vt61ECBC::D_447BE0(int flags)
+TRIBE_Dialog_Address_List* TRIBE_Dialog_Address_List::D_447BE0(int flags)
 {
     ((Td447c10*)this)->Other_447c10();
     if (flags & 1)
@@ -152,7 +152,7 @@ C_vt61ECBC* C_vt61ECBC::D_447BE0(int flags)
 }
 
 MATCH_FUNC(0x447C00)
-void C_vt61ECBC::M_447C00()
+void TRIBE_Dialog_Address_List::M_447C00()
 {
     g_66EA48.DestroyPanel_49F960((const char*)&g_652304);
 }
@@ -211,7 +211,7 @@ C_vt61ECBC_447C10::~C_vt61ECBC_447C10()
 // local view kept: 0x4A1BE0 lives on the panel base header shared by most TUs.
 class S447D10Base { public: int Forward_4A1BE0(int src, int code, int a3, int a4); };
 MATCH_FUNC(0x447D10)
-int C_vt61ECBC::Handle_447D10(int src, int code, int a3, int a4)
+int TRIBE_Dialog_Address_List::Handle_447D10(int src, int code, int a3, int a4)
 {
     if (src != 0) {
         if (src == (int)edit_804) {
@@ -251,7 +251,7 @@ int C_vt61ECBC::Handle_447D10(int src, int code, int a3, int a4)
 // 0x447DD0 — hand the edit box text to the +0x820 receiver, then close.
 class S447DD0Target { public: void JoinNamed_4F1280(char* text); };
 MATCH_FUNC(0x447DD0)
-void C_vt61ECBC::Accept_447DD0()
+void TRIBE_Dialog_Address_List::Accept_447DD0()
 {
     if (target_820)
         ((S447DD0Target*)target_820)->JoinNamed_4F1280(edit_804->GetText_4B32E0());

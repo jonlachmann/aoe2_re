@@ -7309,7 +7309,7 @@ MATCH_FUNC(0x514410)
 void TRIBE_Screen_Game::SetActive_514410(int a)
 {
 #ifndef MATCHED_NATIVE
-    ((C_vt622F54*)this)->SetActive_4B9BB0(a);
+    ((TScreenPanel*)this)->SetActive_4B9BB0(a);
     if (have_focus_78)
         g_6645c4->M_41F980(0);
     else

@@ -192,5 +192,7 @@
  "C_vt61DDB0": "RGE_Active_Sprite_List",
  "C_vt61DE70": "RGE_Active_Sprite",
  "C_vt61DEB8": "RGE_Active_Animated_Sprite",
- "C_vt6222D4": "RGE_Path_Finder"
+ "C_vt6222D4": "RGE_Path_Finder",
+ "C_vt61ECBC": "TRIBE_Dialog_Address_List",
+ "C_vt622F54": "TScreenPanel"
 }

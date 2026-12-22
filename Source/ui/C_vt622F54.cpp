@@ -15,7 +15,7 @@ public:
     void Other_4b9b50();
 };
 MATCH_FUNC(0x4B9B10)
-C_vt622F54* C_vt622F54::D_4B9B10(int flags)
+TScreenPanel* TScreenPanel::D_4B9B10(int flags)
 {
     this->Dtor_4B9B50();
     if (flags & 1)
@@ -30,7 +30,7 @@ public:
     void Other_4A2370(int a1);
 };
 MATCH_FUNC(0x4B9B30)
-C_vt622F54* C_vt622F54::Init_4B9B30(int a1)
+TScreenPanel* TScreenPanel::Init_4B9B30(int a1)
 {
     ((Tc4A2370*)this)->Other_4A2370(a1);
     *(void**)this = &g_vt_622F54;
@@ -44,7 +44,7 @@ public:
     void Other_4A2C00();
 };
 MATCH_FUNC(0x4B9B50)
-void C_vt622F54::Dtor_4B9B50()
+void TScreenPanel::Dtor_4B9B50()
 {
     *(void**)this = &g_vt_622F54;
     ((T4A2C00*)this)->Other_4A2C00();
@@ -54,7 +54,7 @@ void C_vt622F54::Dtor_4B9B50()
 // (ecx is never touched), returns the nonzero flag. The callee is the
 // C_vt622060 info-script setup (C_vt621F6C.cpp).
 MATCH_FUNC(0x4B9B60)
-int C_vt622F54::Setup_4B9B60(int a1, int a2, int a3, int a4)
+int TScreenPanel::Setup_4B9B60(int a1, int a2, int a3, int a4)
 {
     return ((TEasy_Panel*)this)->M_4A23E0(a1, 0, (char*)a2, a3, 1, 0, 0, 0, 0, a4) != 0;
 }
@@ -74,7 +74,7 @@ public:
     void Other_4A1440();
 };
 MATCH_FUNC(0x4B9BA0)
-int C_vt622F54::M_4B9BA0()
+int TScreenPanel::M_4B9BA0()
 {
     ((T4A1440*)this)->Other_4A1440();
     return 0;
@@ -109,10 +109,10 @@ public:
 };
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
-class C_vt622F54;
-extern C_vt622F54* g_73E350;
+class TScreenPanel;
+extern TScreenPanel* g_73E350;
 MATCH_FUNC(0x4B9BB0)
-void C_vt622F54::SetActive_4B9BB0(int a1)
+void TScreenPanel::SetActive_4B9BB0(int a1)
 {
     int old78;
     bool notFocus;

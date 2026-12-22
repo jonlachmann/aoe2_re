@@ -3,7 +3,8 @@
 
 class T4B9BB0Area;   // ui/C_vt622F54.cpp
 
-class C_vt622F54 {
+// vtable 0x622F54 (was C_vt622F54)
+class TScreenPanel {
 public:
     virtual void Delete_00(); virtual void Vt_01(); virtual void SetRect_08(); virtual void SetPosSize_0C();
     virtual void Vt_04(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void Vt_07();
@@ -21,8 +22,8 @@ public:
     char pad_214[0x7e4 - 0x214];   // +0x214..+0x7E4: sizeof 0x7E4 (new(0x7E4) before the ctor 0x4B9B30 in 0x41EA60); +0x45C..+0x484 are C_vt622060 base fields
     void Other_4A5C10(int a1);
     void SetActive_4B9BB0(int a1);
-    C_vt622F54* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
-    C_vt622F54* Init_4B9B30(int a1);
+    TScreenPanel* D_4B9B10(int flags);   // 0x4B9B10 scalar deleting dtor (slot 0)
+    TScreenPanel* Init_4B9B30(int a1);
     void Dtor_4B9B50();
     int Setup_4B9B60(int a1, int a2, int a3, int a4);
     int M_4B9BA0();
