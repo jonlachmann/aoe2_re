@@ -9593,7 +9593,9 @@
    "0x4F22F0",
    "0x4F2350",
    "0x4F2370"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_main_menu.cpp",
+  "path_name": "inferred: core vt:0x6251E4 TRIBE_Screen_Main_Menu"
  },
  "TU171": {
   "kind": "game",

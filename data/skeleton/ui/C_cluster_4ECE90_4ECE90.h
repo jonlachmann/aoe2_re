@@ -6,6 +6,6 @@
 
 class C_cluster_4ECE90 {
 public:
-    void method_000();  // sub_4ECE90 [matched] — Source/ui/C_vt6251E4.cpp
-    void method_001();  // sub_4F1390 [matched] — Source/ui/C_vt6251E4.cpp
+    void method_000();  // sub_4ECE90 [matched] — Source/ui/tribe_screen_main_menu.cpp
+    void method_001();  // sub_4F1390 [matched] — Source/ui/tribe_screen_main_menu.cpp
 };

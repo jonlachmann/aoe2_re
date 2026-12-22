@@ -37748,7 +37748,7 @@
     "address": "0x4ECE70",
     "name": "sub_4ECE70",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A0460",
@@ -37862,7 +37862,7 @@
     "address": "0x4EDC70",
     "name": "sub_4EDC70",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -37874,7 +37874,7 @@
     "address": "0x4EDC50",
     "name": "sub_4EDC50",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A1500",
@@ -37898,7 +37898,7 @@
     "address": "0x4F1F50",
     "name": "sub_4F1F50",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4364F0",
@@ -38030,7 +38030,7 @@
     "address": "0x4EE0A0",
     "name": "sub_4EE0A0",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x407C00",
@@ -38042,7 +38042,7 @@
     "address": "0x4EE340",
     "name": "sub_4EE340",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -38060,7 +38060,7 @@
     "address": "0x4EDC60",
     "name": "sub_4EDC60",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A2040",
@@ -38084,13 +38084,13 @@
     "address": "0x4F2350",
     "name": "sub_4F2350",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4F2370",
     "name": "sub_4F2370",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4237A0",
@@ -38272,7 +38272,7 @@
     "address": "0x4EE210",
     "name": "sub_4EE210",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4EE210.cpp",
+    "file": "Source/ui/tribe_screen_main_menu.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -41735,7 +41735,7 @@
     "address": "0x4EDC50",
     "name": "sub_4EDC50",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4A1500",
@@ -77642,13 +77642,13 @@
     "address": "0x4ECE90",
     "name": "sub_4ECE90",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    },
    {
     "address": "0x4F1390",
     "name": "sub_4F1390",
     "state": "matched",
-    "file": "Source/ui/C_vt6251E4.cpp"
+    "file": "Source/ui/tribe_screen_main_menu.cpp"
    }
   ],
   "extra_methods": []
