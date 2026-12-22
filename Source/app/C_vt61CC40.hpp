@@ -18,12 +18,12 @@ public:
     void M_406670(bool a1);                                    // +0x1C (slot 7)   // slot body (the slot is the base's)
     char Update_406B70();                                      // +0x28 (slot 10)   // slot body (the slot is the base's)
 
-    float field_40;               // +0x40 direction x
-    float field_44;               // +0x44 direction y
-    float field_48;               // +0x48 direction z
-    float field_4c;               // +0x4C vertical speed
-    float field_50;               // +0x50 gravity
-    float field_54;               // +0x54 remaining distance
+    float dir_x_40;               // +0x40 direction x
+    float dir_y_44;               // +0x44 direction y
+    float dir_z_48;               // +0x48 direction z
+    float vertical_speed_4c;               // +0x4C vertical speed
+    float gravity_50;               // +0x50 gravity
+    float remaining_dist_54;               // +0x54 remaining distance
     unsigned char mode_58;        // +0x58 hit mode (0 target only, 1 area, 2 any)
     char pad_59[3];
     CC40HitList* hits_5c;         // +0x5C objects already hit

@@ -130,8 +130,8 @@ RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, int a2, RGE_Action_
     if (!count_08 || mode == 2)
         return 0;
     if (obj) {
-        if (obj->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
-            obj = ((TRIBE_Building_Object*)obj)->field_1c4;
+        if (obj->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->host_1c4)
+            obj = ((TRIBE_Building_Object*)obj)->host_1c4;
         if (obj) {
             if (obj->object_state_48 < 3 && obj->master_08->combat_level_94 > 0) {
                 for (int i = 0; i < count_08; i++) {

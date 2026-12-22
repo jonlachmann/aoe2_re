@@ -68,7 +68,7 @@ public:
     char pad_14[0xa4 - 0x14];
     float speed_a4;                 // +0xA4
     float f_a8, f_ac, f_b0, f_b4;     // +0xA8..+0xB4
-    float f_b8;                     // +0xB8 facing angle (radians)
+    float angle_b8;                     // +0xB8 facing angle (radians)
     float f_bc;                       // +0xBC
     char f_c0;                      // +0xC0
     char pad_c1[3];

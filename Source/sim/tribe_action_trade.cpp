@@ -370,7 +370,7 @@ void TRIBE_Action_Trade::Save_54B210(int file)
     Save_4098D0(file);
     sub_4BEBD0(file, &b48, 1);
     sub_4BEBD0(file, &f4c, 4);
-    sub_4BEBD0(file, &f50, 4);
+    sub_4BEBD0(file, &trade_amount_50, 4);
     sub_4BEBD0(file, &world_x_40, 4);
     sub_4BEBD0(file, &field_44, 4);
 }
@@ -521,9 +521,9 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
             if (d < 0.1f)
                 d = 0.1f;
             float v = (d / u->owner_0c->world_8c->map_34->width + 0.3f) * ((RGE_Master_Action_Object*)u->master_08)->work_rate_104 * d * 2.0f / ((RGE_Master_Action_Object*)u->master_08)->speed;
-            f50 = v;
+            trade_amount_50 = v;
             u->owner_0c->AddAttr_4AC310(3, v, 1);
-            actor_08->owner_0c->AddAttr_4AC310(0x65, f50, 0);
+            actor_08->owner_0c->AddAttr_4AC310(0x65, trade_amount_50, 0);
         }
         actor_08->attribute_amount_held_44 = 0;
         actor_08->attribute_type_held_4c = -1;

@@ -900,7 +900,7 @@ int C_cluster_593D30::ApplyCiv_593D30(TRIBE_Player* a1)
 {
     if (!a1)
         return (int)a1;
-    return ApplyCivTree_593D50(a1->b155);
+    return ApplyCivTree_593D50(a1->civ_155);
 }
 
 WIP_FUNC(0x593D50)

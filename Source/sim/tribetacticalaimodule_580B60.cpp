@@ -77,9 +77,9 @@ static inline RGE_Game_World* W5815E0() { return g_game_6645c4->world_41C; }
 
 static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 {
-    g->f104 = x;
-    g->f108 = y;
-    g->f10c = z;
+    g->target_x_104 = x;
+    g->target_y_108 = y;
+    g->target_z_10c = z;
 }
 // Matched by an `id` local for the GetObject_5EA420(g->f_fc) argument (fixes
 // the eax/ecx/edx rotation) and reading the phase-1/3 loop bounds through an
@@ -415,9 +415,9 @@ int TribeTacticalAIModule::Retaskable_580B60(int id)
 MATCH_FUNC(0x580BA0)
 int TribeTacticalAIModule::M_580BA0()
 {
-    if (f444 <= 0)
+    if (sn_initial_exploration_required_444 <= 0)
         return 1;
-    return (int)(player_f4->info_f0->ratio_88->Ratio_5DDCF0() * 100.0f) >= f444;
+    return (int)(player_f4->info_f0->ratio_88->Ratio_5DDCF0() * 100.0f) >= sn_initial_exploration_required_444;
 }
 
 // The game world seen through info +0x8C: players and the elected leader.
@@ -428,11 +428,11 @@ int TribeTacticalAIModule::M_580BA0()
 MATCH_FUNC(0x580BF0)
 void TribeTacticalAIModule::AllyMessage_580BF0(int a, int b, int c)
 {
-    if (f4b8 != 1)
+    if (sn_coop_share_attacking_4b8 != 1)
         return;
     C_vt629C5C_Owner* p = player_f4;
     unsigned int now = p->info_f0->clock_8c->time_10;
-    if ((int)(now - time_ec4) / 1000 < f4bc)
+    if ((int)(now - time_ec4) / 1000 < sn_coop_share_attacking_interval_4bc)
         return;
     time_ec4 = now;
     RGE_Game_World* w = (RGE_Game_World*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
@@ -543,12 +543,12 @@ void TribeTacticalAIModule::Rebalance_581070()
         if (!u)
             continue;
         int res = u->attribute_type_held_4c;
-        if (player_f4->res_3720.Amount_56C520(res) >= f508)
+        if (player_f4->res_3720.Amount_56C520(res) >= sn_minimum_amount_for_trading_508)
             continue;
         for (int r = 2; r >= 0; r--) {
             if (r == res)
                 continue;
-            if (player_f4->res_3720.Amount_56C520(r) >= f508) {
+            if (player_f4->res_3720.Amount_56C520(r) >= sn_minimum_amount_for_trading_508) {
                 int id = list_168.AtG(i);
                 player_f4->retask_5278->Retask_59F000(id, r);
                 break;
@@ -621,18 +621,18 @@ void TribeTacticalAIModule::Form_581340()
     for (int k = 0; k < 2; k++) {
         int n;
         if (k == 0) {
-            if (f534 <= 0)
+            if (sn_percent_attack_soldiers_534 <= 0)
                 continue;
             n = Collect_57E4E0();
-            n = (int)ceil((float)f534 * n * 0.01f);
+            n = (int)ceil((float)sn_percent_attack_soldiers_534 * n * 0.01f);
         } else {
-            if (k == 1 && f538 <= 0)
+            if (k == 1 && sn_percent_attack_boats_538 <= 0)
                 continue;
             n = Collect_57F0E0();
-            n = (int)ceil((float)f538 * n * 0.01f);
+            n = (int)ceil((float)sn_percent_attack_boats_538 * n * 0.01f);
         }
         g_6670ac_581340 = 0;
-        g_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)f540, 0, this);
+        g_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)sn_group_form_distance_540, 0, this);
         int done = 0;
         for (int i = 0; i < g_665660.groupCount_A8; i++) {
             int* ids = g_665660.Ids_43EC20(i);
@@ -647,7 +647,7 @@ void TribeTacticalAIModule::Form_581340()
             else
                 g->type_48 = 102;
             g->sub_f8 = 1;
-            g->f_fc = -1;
+            g->target_id_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
             { unsigned* p = &g->flags_1a0.bits; *p |= g_629d04; }
@@ -792,7 +792,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
         sd = u->Dist_52B460(site);
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
-    if (sd <= (float)f2d0) {
+    if (sd <= (float)sn_maximum_town_size_2d0) {
         if ((b > a && extra < list_f8.count / 3 && n < 5) || t->master_08->id_10 == 0x7e)
             mode = 0;
         else
@@ -949,10 +949,10 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                     if (g->type_48 == 0x64
                         && (g->sub_f8 == 0 || g->sub_f8 == 1 || g->sub_f8 == 2 || g->sub_f8 == 0x12)) {
                         Vector3 p = *(Vector3*)&g->f194;
-                        float d = town->Dist_52B510(p.x, p.z, 0); if (d < (float)f2d0 * 1.2f) {
+                        float d = town->Dist_52B510(p.x, p.z, 0); if (d < (float)sn_maximum_town_size_2d0 * 1.2f) {
                             int cur = -1;
                             if (g->sub_f8 == 2) {
-                                int id = g->f_fc;
+                                int id = g->target_id_fc;
                                 RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
                                 if (t) {
                                     if (!player_f4->sites_1658.M_5605B0(t))
@@ -964,7 +964,7 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                             if (!u)
                                 goto next;
                             int tid = player_f4->sites_1658.Pick_56A0A0(u);
-                            if (tid < 0 || tid == g->f_fc)
+                            if (tid < 0 || tid == g->target_id_fc)
                                 goto next;
                             RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
                             if (!t)
@@ -974,7 +974,7 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                                 goto next;
                             if (!u->Path_48D820(tid, u->GetMaxRange_128(), 0, -1, -1, 0))
                                 goto next;
-                            g->f_fc = tid;
+                            g->target_id_fc = tid;
                             g->f100 = t->master_08->id_10;
                             SetTarget_582250(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                             g->sub_f8 = 2;
@@ -1188,7 +1188,7 @@ void TribeTacticalAIModule::Retarget_582D30()
         if (!t || t->type_08->cls_16 != 4)
             continue;
         float d = m->Dist_52B460((RGE_Action_Object*)u);
-        float r = (float)f2d0;
+        float r = (float)sn_maximum_town_size_2d0;
         if (d > r)
             Order_57BE80(u->id_04, 100);
     }
@@ -1208,7 +1208,7 @@ void TribeTacticalAIModule::Retarget_582D30()
         if (e->Get_52BDA0()->Id_5BF820() != 0x25a)
             continue;
         float de = m->Dist_52B460((RGE_Action_Object*)e);
-        float re = (float)f2d0;
+        float re = (float)sn_maximum_town_size_2d0;
         if (de > re)
             continue;
         if (CountOn_5833D0(e->id_04) > 0)

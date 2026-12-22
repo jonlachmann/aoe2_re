@@ -59,19 +59,19 @@ RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsig
 {
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
-    field_04 = (C_vt61DEB8_Drawer*)gfx;
-    field_0C = 0;
-    field_10 = 0;
-    field_14 = 0;
-    field_16 = 0;
-    if (((C_vt61DEB8_Gfx*)field_04)->flags & 4) {
-        field_14 = (unsigned short)(rand_5FCA45() * ((C_vt61DEB8_Gfx*)field_04)->frames / 0x7fff);
-        if ((short)field_14 >= ((C_vt61DEB8_Gfx*)field_04)->frames)
-            field_14 = ((C_vt61DEB8_Gfx*)field_04)->frames - 1;
+    sprite_04 = (C_vt61DEB8_Drawer*)gfx;
+    x_0C = 0;
+    y_10 = 0;
+    frame_14 = 0;
+    owner_only_16 = 0;
+    if (((C_vt61DEB8_Gfx*)sprite_04)->flags & 4) {
+        frame_14 = (unsigned short)(rand_5FCA45() * ((C_vt61DEB8_Gfx*)sprite_04)->frames / 0x7fff);
+        if ((short)frame_14 >= ((C_vt61DEB8_Gfx*)sprite_04)->frames)
+            frame_14 = ((C_vt61DEB8_Gfx*)sprite_04)->frames - 1;
     } else
-        field_14 = 0;
-    if (shadow && field_04)
-        ((G41AC60*)field_04)->Sound_525880(0, 1, a2, a3, 0, 0);
+        frame_14 = 0;
+    if (shadow && sprite_04)
+        ((G41AC60*)sprite_04)->Sound_525880(0, 1, a2, a3, 0, 0);
     return this;
 }
 
@@ -92,13 +92,13 @@ RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
     *((unsigned char*)this + 8) = 1;
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
-        field_04 = (C_vt61DEB8_Drawer*)gfx_table[id];
+        sprite_04 = (C_vt61DEB8_Drawer*)gfx_table[id];
     else
-        field_04 = 0;
-    sub_4BE980(fd, &field_0C, 4);
-    sub_4BE980(fd, &field_10, 4);
-    sub_4BE980(fd, &field_14, 2);
-    sub_4BE980(fd, &field_16, 1);
+        sprite_04 = 0;
+    sub_4BE980(fd, &x_0C, 4);
+    sub_4BE980(fd, &y_10, 4);
+    sub_4BE980(fd, &frame_14, 2);
+    sub_4BE980(fd, &owner_only_16, 1);
     return this;
 }
 
@@ -106,7 +106,7 @@ MATCH_FUNC(0x41ADA0)
 void RGE_Active_Sprite::Init_41ADA0()
 {
     *(int*)((char*)this) = 0x61de70;
-    this->field_04 = 0;
+    this->sprite_04 = 0;
 }
 
 MATCH_FUNC(0x41ADB0)
@@ -121,58 +121,58 @@ MATCH_FUNC(0x41ADD0)
 void RGE_Active_Sprite::Save_41ADD0(int fd)
 {
     short id;
-    if (field_04)
-        id = ((G41ADD0*)field_04)->id_72;
+    if (sprite_04)
+        id = ((G41ADD0*)sprite_04)->id_72;
     else
         id = -1;
     sub_4BEBD0(fd, pad_08, 1);
     sub_4BEBD0(fd, &id, 2);
-    sub_4BEBD0(fd, &field_0C, 4);
-    sub_4BEBD0(fd, &field_10, 4);
-    sub_4BEBD0(fd, &field_14, 2);
-    sub_4BEBD0(fd, &field_16, 1);
+    sub_4BEBD0(fd, &x_0C, 4);
+    sub_4BEBD0(fd, &y_10, 4);
+    sub_4BEBD0(fd, &frame_14, 2);
+    sub_4BEBD0(fd, &owner_only_16, 1);
 }
 
 MATCH_FUNC(0x41AE50)
 void RGE_Active_Sprite::Draw_41AE50(short facing, int x, int y, int a4, int a5,
                              int a6, int a7, C_vt61DEB8_View* view)
 {
-    if (field_16) {
-        if (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94 && field_04)
-            field_04->Draw_525D20(facing, (short)field_14,
-                field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
-    } else if (field_04)
-        field_04->Draw_525D20(facing, (short)field_14,
-            field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
+    if (owner_only_16) {
+        if (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94 && sprite_04)
+            sprite_04->Draw_525D20(facing, (short)frame_14,
+                x_0C + x, y_10 + y, a4, a5, a6, a7, 0);
+    } else if (sprite_04)
+        sprite_04->Draw_525D20(facing, (short)frame_14,
+            x_0C + x, y_10 + y, a4, a5, a6, a7, 0);
 }
 
 MATCH_FUNC(0x41AED0)
 void RGE_Active_Sprite::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
 {
     (void)view;
-    if (field_04)
-        field_04->Draw_525E50(a1, (short)field_14, field_0C + x,
-            field_10 + y, a4, a5);
+    if (sprite_04)
+        sprite_04->Draw_525E50(a1, (short)frame_14, x_0C + x,
+            y_10 + y, a4, a5);
 }
 
 MATCH_FUNC(0x41AF10)
 void RGE_Active_Sprite::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
 {
-    if (field_04)
-        field_04->Draw_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
+    if (sprite_04)
+        sprite_04->Draw_525F50(a1, (short)frame_14, a2, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AF50)
 void RGE_Active_Sprite::Set_41AF50(unsigned short v)
 {
-    this->field_14 = v;
+    this->frame_14 = v;
 }
 
 MATCH_FUNC(0x41AF60)
 void RGE_Active_Sprite::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
 {
-    if (field_04)
-        field_04->Shadow_525880(0, 1, facing, view, 0, 0);
+    if (sprite_04)
+        sprite_04->Shadow_525880(0, 1, facing, view, 0, 0);
 }
 
 MATCH_FUNC(0x41AF90)
@@ -187,17 +187,17 @@ MATCH_FUNC(0x41AFA0)
 unsigned short RGE_Active_Sprite::Get_41AFA0(short a1)
 {
     short r = 0;
-    if (field_04)
-        field_04->Frame_525A40(a1, 0, &r);
+    if (sprite_04)
+        sprite_04->Frame_525A40(a1, 0, &r);
     return r;
 }
 
 MATCH_FUNC(0x41AFD0)
 char RGE_Active_Sprite::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 {
-    if (!field_04)
+    if (!sprite_04)
         return 0;
-    return field_04->Box_526160(a1, a2, a3, a4, a5, 0);
+    return sprite_04->Box_526160(a1, a2, a3, a4, a5, 0);
 }
 
 #ifndef MATCHED_NATIVE

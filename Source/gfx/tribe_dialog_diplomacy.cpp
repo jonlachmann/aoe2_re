@@ -316,7 +316,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
             if (!s->Text_4A4830(s, &s->name_82c[i - 1], w->players_4c[i]->str_98,
                                 0x25, y, 0x82, 0x1e, color, 0, 1, 0))
                 return;
-            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i]->b155, 0, (int)buf, 100);
+            g_game_6645c4->GetMessageText_028(0x69, w->players_4c[i]->civ_155, 0, (int)buf, 100);
             if (!s->Text_4A4830(s, &s->civ_86c[i - 1], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
             if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))

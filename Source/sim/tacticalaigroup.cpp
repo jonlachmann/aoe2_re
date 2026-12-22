@@ -23,12 +23,12 @@ public:
     int next_38, prev_3c;
     int id_40, f44, type_48, f4c;
     int units_50[40];
-    int count_f0, f_f4, sub_f8, f_fc, f100;
-    float f104, f108, f10c;
+    int count_f0, f_f4, sub_f8, target_id_fc, f100;
+    float target_x_104, target_y_108, target_z_10c;
     int f110;
     float x_114, y_118, z_11c;
     int f120, f124, f128, f12c, time_130;
-    char b134;
+    char task_repeat_134;
     int f138;
     int f13c[20];
     int f18c, time_190;
@@ -42,10 +42,10 @@ public:
 MATCH_FUNC(0x56F9C0)
 C_vt629C38_56F9C0::C_vt629C38_56F9C0()
     : pts_04(-1), id_40(-1), f44(0), type_48(-1), f4c(-1), count_f0(0), f_f4(0), sub_f8(0),
-      f_fc(-1), f100(-1), f124(0), f128(-1), f12c(-1), time_130(0), b134(0), f138(0),
+      target_id_fc(-1), f100(-1), f124(0), f128(-1), f12c(-1), time_130(0), task_repeat_134(0), f138(0),
       f18c(-1), time_190(0), f194(0), f198(0), f19c(0), f250(0)
 {
-    f104 = -1.0f; f108 = -1.0f; f10c = -1.0f; x_114 = -1.0f; y_118 = -1.0f; z_11c = -1.0f;
+    target_x_104 = -1.0f; target_y_108 = -1.0f; target_z_10c = -1.0f; x_114 = -1.0f; y_118 = -1.0f; z_11c = -1.0f;
     int i;
     for (i = 0; i < 40; i++) {
         units_50[i] = -1;
@@ -128,9 +128,9 @@ int TacticalAIGroup::Load_56FB00(int fd)
             sub_4BE980(fd, buf, 16);
     }
     sub_4BE980(fd, &sub_f8, 4);
-    sub_4BE980(fd, &f_fc, 4);
+    sub_4BE980(fd, &target_id_fc, 4);
     sub_4BE980(fd, &f100, 4);
-    sub_4BE980(fd, &f104, 16);
+    sub_4BE980(fd, &target_x_104, 16);
     sub_4BE980(fd, &x_114, 16);
     if (g_6611fc < 10.86f)
         sub_4BE980(fd, buf, 16);
@@ -149,9 +149,9 @@ int TacticalAIGroup::Load_56FB00(int fd)
         sub_4BE980(fd, &tmp10, 4);
     }
     if (g_6611fc >= 6.94f)
-        sub_4BE980(fd, &b134, 1);
+        sub_4BE980(fd, &task_repeat_134, 1);
     else
-        b134 = 0;
+        task_repeat_134 = 0;
     if (g_6611fc >= 7.13f) {
         sub_4BE980(fd, &f138, 4);
         sub_4BE980(fd, f13c, 0x50);
@@ -174,11 +174,11 @@ int TacticalAIGroup::Load_56FB00(int fd)
         flags_1a0.bits = 0;
     if (g_6611fc >= 10.92f) {
         sub_4BE980(fd, f1a4, 0xa0);
-        sub_4BE980(fd, &f244, 12);
+        sub_4BE980(fd, &random_x_244, 12);
         sub_4BE980(fd, &f250, 4);
     } else {
         memset(f1a4, 0, sizeof(f1a4));
-        f244 = 0; f248 = 0; f24c = 0; f250 = 0;
+        random_x_244 = 0; f248 = 0; random_y_24c = 0; f250 = 0;
     }
     f254 = 0;
     if (g_6611fc >= 11.18f)
@@ -200,9 +200,9 @@ int TacticalAIGroup::Save_56FF90(int fd)
     sub_4BEBD0(fd, &count_f0, 4);
     sub_4BEBD0(fd, &count_f4, 4);
     sub_4BEBD0(fd, &sub_f8, 4);
-    sub_4BEBD0(fd, &f_fc, 4);
+    sub_4BEBD0(fd, &target_id_fc, 4);
     sub_4BEBD0(fd, &f100, 4);
-    sub_4BEBD0(fd, &f104, 16);
+    sub_4BEBD0(fd, &target_x_104, 16);
     sub_4BEBD0(fd, &x_114, 16);
     sub_4BEBD0(fd, &f124, 4);
     sub_4BEBD0(fd, &f128, 4);
@@ -210,7 +210,7 @@ int TacticalAIGroup::Save_56FF90(int fd)
     sub_4BEBD0(fd, &type_48, 4);
     sub_4BEBD0(fd, &f4c, 4);
     sub_4BEBD0(fd, &time_130, 4);
-    sub_4BEBD0(fd, &b134, 1);
+    sub_4BEBD0(fd, &task_repeat_134, 1);
     sub_4BEBD0(fd, &f138, 4);
     sub_4BEBD0(fd, f13c, 0x50);
     sub_4BEBD0(fd, &f18c, 4);
@@ -219,7 +219,7 @@ int TacticalAIGroup::Save_56FF90(int fd)
     unsigned int bits = flags_1a0.bits;
     sub_4BEBD0(fd, &bits, 4);
     sub_4BEBD0(fd, f1a4, 0xa0);
-    sub_4BEBD0(fd, &f244, 12);
+    sub_4BEBD0(fd, &random_x_244, 12);
     sub_4BEBD0(fd, &f250, 4);
     ((TPtList_4A6E60*)pad_04)->Save_4A7370(fd);
     return 1;
@@ -474,7 +474,7 @@ int TacticalAIGroup::Split_5708B0(TribeTacticalAIModule* ai)
         if (g->count_f0 > 0) {
             g->type_48 = type_48;
             g->sub_f8 = 1;
-            g->f_fc = -1;
+            g->target_id_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
             g->flags_1a0 = flags_1a0;
@@ -562,7 +562,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
     T629C5CUnit* t;
     ai->Log_4378C0(id_40, "Entering task:  taskID=%d, oCA=%d.", task, force);
     if (task != 7 && task != 12)
-        b134 = 0;
+        task_repeat_134 = 0;
     switch (task) {
     case 0:
     case 1: {
@@ -581,7 +581,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
         for (i = 0; i < count_f0; i++) {
             u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
             if (u) {
-                t = (T629C5CUnit*)player->Get_410F20(f_fc);
+                t = (T629C5CUnit*)player->Get_410F20(target_id_fc);
                 if (t) {
                     T61CE24Action* a = u->actions_130->Cur_406170();
                     if (!a || a->type_04 != 3)
@@ -594,8 +594,8 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
     case 7:
     case 12: {
         int i;
-        if (b134 < 0xff)
-            b134++;
+        if (task_repeat_134 < 0xff)
+            task_repeat_134++;
         for (i = 0; i < count_f0; i++) {
             u = (T629C5CUnit*)player->Get_410F20(units_50[i]);
             if (u) {
@@ -619,11 +619,11 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
     }
     case 18: {
         int pt[2];
-        pt[0] = rand() % 40 + (int)f244 - 20;
-        pt[1] = rand() % 40 + (int)f24c - 20;
+        pt[0] = rand() % 40 + (int)random_x_244 - 20;
+        pt[1] = rand() % 40 + (int)random_y_24c - 20;
         player->sites_1658.Clamp_564E20(pt);
         ai->Log_4378C0(id_40, "      Tasking group to random move to (%d, %d), RMP=(%f, %f).",
-                       pt[0], pt[1], (double)f244, (double)f24c);
+                       pt[0], pt[1], (double)random_x_244, (double)random_y_24c);
         Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, -1, -1,
                                   (float)pt[0], (float)pt[1]);
         return 1;
@@ -653,17 +653,17 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
         int pt2[2];
         unsigned char xs[256];
         unsigned char zs[256];
-        ai->Log_4378C0(id_40, "  Going to send my units to attack targetID=%d at (%f, %f).", f_fc,
-                       (double)f104, (double)f108);
+        ai->Log_4378C0(id_40, "  Going to send my units to attack targetID=%d at (%f, %f).", target_id_fc,
+                       (double)target_x_104, (double)target_y_108);
         f44 = 1;
-        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        t = (T629C5CUnit*)player->Get_410F20(target_id_fc);
         if (t) {
             ai->Log_4378C0(id_40, "        Saving attack memory in infoAI.");
-            pt[0] = (int)f104 - 7;
-            pt[1] = (int)f108 - 7;
+            pt[0] = (int)target_x_104 - 7;
+            pt[1] = (int)target_y_108 - 7;
             player->sites_1658.Clamp_564E20(pt);
-            pt2[0] = (int)f104 + 7;
-            pt2[1] = (int)f108 + 7;
+            pt2[0] = (int)target_x_104 + 7;
+            pt2[1] = (int)target_y_108 + 7;
             player->sites_1658.Clamp_564E20(pt2);
             player->sites_1658.Add_5654B0(0, pt[0], pt[1], pt2[0], pt2[1], player->info_f0->id_9c,
                                           OWN570BF0(t)->id_9c, 0, 0, player->info_f0->clock_8c->time_10, -1);
@@ -698,7 +698,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
                                    u->Get_52BDA0()->Id_5BF820());
                 } else {
                     ai->Log_4378C0(id_40, "      Tasking Unit #%d to fish.", units_50[i]);
-                    ai->Assign_57D730(units_50[i], f_fc, f104, f108);
+                    ai->Assign_57D730(units_50[i], target_id_fc, target_x_104, target_y_108);
                 }
             }
         }
@@ -706,7 +706,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
         return 1;
     }
     case 9: {
-        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        t = (T629C5CUnit*)player->Get_410F20(target_id_fc);
         if (t) {
             ai->Log_4378C0(id_40, "  Sending my units to trade with Unit #%d.", t->id_04);
             Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->id_04,
@@ -716,10 +716,10 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
         return 1;
     }
     case 19: {
-        ai->Log_4378C0(id_40, "  Going to send my units to GetRelic #%d at (%f, %f).", f_fc,
-                       (double)f104, (double)f108);
+        ai->Log_4378C0(id_40, "  Going to send my units to GetRelic #%d at (%f, %f).", target_id_fc,
+                       (double)target_x_104, (double)target_y_108);
         f44 = 1;
-        t = (T629C5CUnit*)player->Get_410F20(f_fc);
+        t = (T629C5CUnit*)player->Get_410F20(target_id_fc);
         if (t)
             Cmd570BF0()->Cmd02_43D7B0(player->info_f0->id_9c, units_50, count_f0, t->id_04,
                                       OWN570BF0(t)->id_9c, t->world_x_38, t->world_y_alias_3c);
@@ -765,13 +765,13 @@ static inline void Target571620(TacticalAIGroup* g, float x, float y, float z) {
 MATCH_FUNC(0x571620)
 void TacticalAIGroup::Reset_571620(char a)
 {
-    f_fc = -1;
+    target_id_fc = -1;
     f100 = -1;
     f44 = 0;
-    f104 = -1.0f;
-    f108 = -1.0f;
+    target_x_104 = -1.0f;
+    target_y_108 = -1.0f;
     sub_f8 = 1;
-    f10c = -1.0f;
+    target_z_10c = -1.0f;
     f138 = 0;
     if (a == 1) {
         Target571620(this, f194, f19c, f198);

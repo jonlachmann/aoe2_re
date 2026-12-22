@@ -960,7 +960,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
             } else {
                 for (j = 1; j < W()->player_count_48 && j < 9; j++) {
                     if (s->player_814->stance_16c6[j] == 4
-                        && W()->players_4c[j]->b155 == i) {
+                        && W()->players_4c[j]->civ_155 == i) {
                         g_game_6645c4->GetString_41C920(0x4e9f, ally, 0x80);
                         break;
                     }

@@ -60,7 +60,7 @@ public:
     int target_34;                // +0x34
     int f38;                      // +0x38
     float f3c, f40, f44;          // +0x3C target point
-    float f48;                    // +0x48 range
+    float range_48;                    // +0x48 range
     char pad_4c[0x5c - 0x4c];
     int f5c;                      // +0x5C
     char pad_60[0x9c - 0x60];

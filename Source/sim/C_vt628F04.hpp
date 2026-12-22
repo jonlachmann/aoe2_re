@@ -16,7 +16,7 @@ class TRIBE_Action_Repair : public RGE_Action {
 public:
     unsigned char b40;            // +0x40 dock spot claim (target +0x134)
     char pad_41[0x3];
-    int f44;                      // +0x44 1: counted in the resource's users
+    int counted_user_44;                      // +0x44 1: counted in the resource's users
 
     TRIBE_Action_Repair* D_548620(int flags);   // 0x548620 scalar deleting dtor
     TRIBE_Action_Repair* Init_5486D0(int a1, int a2, float x, float y, float z);

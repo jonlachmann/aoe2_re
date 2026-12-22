@@ -629,8 +629,8 @@ void Sb477C60::M_477C60(int a1)
 MATCH_FUNC(0x477C90)
 void RGE_Master_Moving_Object::Save_477C90(int stream)
 {
-    short c8 = walk_graphic_C8 ? walk_graphic_C8->field_72 : -1;
-    short cc = run_graphic_CC ? run_graphic_CC->field_72 : -1;
+    short c8 = walk_graphic_C8 ? walk_graphic_C8->id_72 : -1;
+    short cc = run_graphic_CC ? run_graphic_CC->id_72 : -1;
     ((T474CE0*)this)->M_474CE0(stream);
     sub_4BEBD0(stream, &c8, 2);
     sub_4BEBD0(stream, &cc, 2);

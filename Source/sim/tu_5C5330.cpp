@@ -839,7 +839,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F500(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
                     id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -854,7 +854,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F2A0(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
                     id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -868,8 +868,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
             if (obj) {
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
-                    obj = ((TRIBE_Building_Object*)obj)->field_1c4;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->host_1c4)
+                    obj = ((TRIBE_Building_Object*)obj)->host_1c4;
                 if (world_10c->Cmd_59F400(obj))
                     Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
                 else
@@ -948,7 +948,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_E4(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
                     id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -963,7 +963,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
             if (obj && world_10c->Cmd_E8(obj)) {
                 int id = obj->id_04;
-                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->host_1c4) != 0)
                     id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
@@ -1043,8 +1043,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         for (int i = 0; i < cnt; i++) {
                             int id = g_771f08[i].id;
                             RGE_Action_Object* o = map_108->GetObject_5EA420(id);
-                            if (o && ((RGE_Master_Combat_Object*)o->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4)
-                                id = ((TRIBE_Building_Object*)o)->field_1c4->id_04;
+                            if (o && ((RGE_Master_Combat_Object*)o->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4)
+                                id = ((TRIBE_Building_Object*)o)->host_1c4->id_04;
                             if (id == selId) {
                                 int lv = g_771f08[i].level;
                                 if (lv == 1 || lv == 2)
@@ -1053,8 +1053,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                             }
                         }
                     }
-                } else if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
-                    obj = ((TRIBE_Building_Object*)obj)->field_1c4;
+                } else if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->host_1c4)
+                    obj = ((TRIBE_Building_Object*)obj)->host_1c4;
                 if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                     void* objs;
                     int n;

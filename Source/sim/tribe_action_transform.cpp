@@ -35,19 +35,19 @@ public:
 class C_vt629374_54C6B0 : public T54C6B0Action {
 public:
     C_vt629374_54C6B0(int file, int unit);
-    int f40;                      // +0x40
+    int new_type_40;                      // +0x40
 };
 class C_vt629374_54C740 : public T54C6B0Action {
 public:
     C_vt629374_54C740(T54C740Unit* unit, int a2);
-    int f40;                      // +0x40
+    int new_type_40;                      // +0x40
 };
 MATCH_FUNC(0x54C6B0)
 C_vt629374_54C6B0::C_vt629374_54C6B0(int file, int unit)
     : T54C6B0Action(file, unit, 1)
 {
     code_04 = 0x86;
-    sub_4BE980(file, &f40, 4);
+    sub_4BE980(file, &new_type_40, 4);
 }
 #endif
 
@@ -69,7 +69,7 @@ TRIBE_Action_Transform* TRIBE_Action_Transform::D_54C720(int flags)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54C740)
 C_vt629374_54C740::C_vt629374_54C740(T54C740Unit* unit, int a2)
-    : T54C6B0Action(unit, 1), f40(a2)
+    : T54C6B0Action(unit, 1), new_type_40(a2)
 {
     code_04 = 0x86;
     if (unit_08->Get_52BDA0()) {
@@ -172,7 +172,7 @@ void TRIBE_Action_Transform::SetState_54C850(unsigned char s)
 // drop vanished field_18/field_1c targets, then per state 1/4/6/11/13. State 4/11 poll the
 // +0x34 list's slot +0x10 and sub-switch; state 6 clears a null target, asks field_10's
 // slot +0xDC, flags the unit (+0x180 = 5), hands the target to the unit's slot +0xE0,
-// sets state 1 and then passes the owner's +0x74 table[f40] to unit slot +0x5C.
+// sets state 1 and then passes the owner's +0x74 table[new_type_40] to unit slot +0x5C.
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
 class L54CAB0 {

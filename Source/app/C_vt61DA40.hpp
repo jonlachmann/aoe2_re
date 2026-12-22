@@ -47,11 +47,11 @@ class RGE_Animated_Object {
 public:
     void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
     float f_4;  // +0x4
-    C_vt61DA40_UpdOwner* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
-    void* field_0c;               // +0x0C owner player
-    S52C470Spr* field_10;         // +0x10 current graphic (facing count at +0x60)
+    C_vt61DA40_UpdOwner* master_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
+    void* owner_0c;               // +0x0C owner player
+    S52C470Spr* sprite_10;         // +0x10 current graphic (facing count at +0x60)
     char pad_14[4];
-    C_vt61DA40_UpdTgt* field_18;               // +0x18 sprite list (slot +0x238 result)
+    C_vt61DA40_UpdTgt* sprite_list_18;               // +0x18 sprite list (slot +0x238 result)
     char pad_1c[0x38 - 0x1c];
     float field_38;               // +0x38
     float field_3C;               // +0x3C

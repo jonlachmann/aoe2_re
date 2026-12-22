@@ -84,10 +84,10 @@ public:
     float field_24;               // +0x24
     float field_28;               // +0x28
     char pad_2c[0x40 - 0x2c];
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    float field_4c;               // +0x4C
+    int move_graphic_40;                 // +0x40
+    int attack_graphic_44;                 // +0x44
+    int idle_graphic_48;                 // +0x48
+    float range_4c;               // +0x4C
     float field_50;               // +0x50 (x87 in 0x402230)
     short field_54;               // +0x54
     short field_56;               // +0x56
@@ -96,8 +96,8 @@ public:
     unsigned char field_5a;       // +0x5A
     char pad_5b;
     float field_5c;               // +0x5C
-    float field_60;               // +0x60
-    float field_64;               // +0x64
+    float world_y_60;               // +0x60
+    float world_z_64;               // +0x64
 
     T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
              float a7, short a8, short a9);
@@ -284,28 +284,28 @@ T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, i
 {
     this->type_04 = 9;
     if (((RGE_Master_Combat_Object*)this->unit_08->master_08)->blast_width_138 > 0.0f &&
-        ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->field_1c4 != 0)
-        target = ((TRIBE_Building_Object*)target)->field_1c4;
+        ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->host_1c4 != 0)
+        target = ((TRIBE_Building_Object*)target)->host_1c4;
     M_402960(target);
     if (target != 0)
     {
         this->field_5c = target->world_x_38;
-        this->field_60 = target->world_y_3c;
-        this->field_64 = target->world_z_40;
+        this->world_y_60 = target->world_y_3c;
+        this->world_z_64 = target->world_z_40;
     }
     else
     {
         this->field_5c = -1.0f;
-        this->field_60 = -1.0f;
-        this->field_64 = -1.0f;
+        this->world_y_60 = -1.0f;
+        this->world_z_64 = -1.0f;
     }
     this->field_20 = -1.0f;
     this->field_24 = -1.0f;
     this->field_28 = -1.0f;
-    this->field_40 = a3;
-    this->field_44 = a4;
-    this->field_48 = a5;
-    this->field_4c = a6;
+    this->move_graphic_40 = a3;
+    this->attack_graphic_44 = a4;
+    this->idle_graphic_48 = a5;
+    this->range_4c = a6;
     this->field_50 = a7;
     this->field_54 = a8;
     this->field_56 = a9;
@@ -319,24 +319,24 @@ T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, i
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
         if (((int)m->run_graphic_CC))
-            this->field_40 = ((int)m->run_graphic_CC);
+            this->move_graphic_40 = ((int)m->run_graphic_CC);
         else
-            this->field_40 = ((int)m->walk_graphic_C8);
+            this->move_graphic_40 = ((int)m->walk_graphic_C8);
     }
     if (!a4)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->field_44 = ((int)m->attack_graphic_11c);
+        this->attack_graphic_44 = ((int)m->attack_graphic_11c);
     }
     if (!a5)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->field_48 = ((int)m->standing_graphic_18);
+        this->idle_graphic_48 = ((int)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
         RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
-        this->field_4c = m->max_range_134;
+        this->range_4c = m->max_range_134;
     }
 }
 #endif
@@ -405,22 +405,22 @@ void RGE_Action_Attack::Save_4013F0(int fd)
 {
     short id;
     Save_4098D0(fd);
-    sub_4BEBD0(fd, &field_4c, 4);
+    sub_4BEBD0(fd, &range_4c, 4);
     sub_4BEBD0(fd, &field_50, 4);
     sub_4BEBD0(fd, &field_54, 2);
     sub_4BEBD0(fd, &field_56, 2);
     sub_4BEBD0(fd, &field_58, 1);
     sub_4BEBD0(fd, &field_59, 1);
     sub_4BEBD0(fd, &field_5a, 1);
-    if ((*(Id72_4013F0 **)&field_40)) id = (*(Id72_4013F0 **)&field_40)->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&move_graphic_40)) id = (*(Id72_4013F0 **)&move_graphic_40)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
-    if ((*(Id72_4013F0 **)&field_44)) id = (*(Id72_4013F0 **)&field_44)->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&attack_graphic_44)) id = (*(Id72_4013F0 **)&attack_graphic_44)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
-    if ((*(Id72_4013F0 **)&field_48)) id = (*(Id72_4013F0 **)&field_48)->id_72; else id = -1;
+    if ((*(Id72_4013F0 **)&idle_graphic_48)) id = (*(Id72_4013F0 **)&idle_graphic_48)->id_72; else id = -1;
     sub_4BEBD0(fd, &id, 2);
     sub_4BEBD0(fd, &world_x_5c, 4);
-    sub_4BEBD0(fd, &field_60, 4);
-    sub_4BEBD0(fd, &field_64, 4);
+    sub_4BEBD0(fd, &world_y_60, 4);
+    sub_4BEBD0(fd, &world_z_64, 4);
 }
 #endif
 
@@ -495,15 +495,15 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
             field_5a--;
         N4073F0* a;
         if (st == 5)
-            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, field_4c, field_40);
+            a = new N4073F0(actor_08, world_x_5c, world_y_60, world_z_64, range_4c, move_graphic_40);
         else if (st == 11)
-            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, 0, field_40);
+            a = new N4073F0(actor_08, world_x_5c, world_y_60, world_z_64, 0, move_graphic_40);
         else if (target_10 != 0)
-            a = (N4073F0*)new N407460(actor_08, (int)target_10, field_4c, field_40);
+            a = (N4073F0*)new N407460(actor_08, (int)target_10, range_4c, move_graphic_40);
         else if (targetX_20 != -1.0f)
-            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, field_4c, field_40);
+            a = new N4073F0(actor_08, targetX_20, targetY_24, targetZ_28, range_4c, move_graphic_40);
         else if (world_x_5c != -1.0f)
-            a = new N4073F0(actor_08, world_x_5c, field_60, field_64, field_4c, field_40);
+            a = new N4073F0(actor_08, world_x_5c, world_y_60, world_z_64, range_4c, move_graphic_40);
         else
             a = 0;
         if (a == 0)
@@ -544,19 +544,19 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
             return;
         }
         if (field_54 == -1)
-            actor_08->SetGraphic_52A380(field_44);
+            actor_08->SetGraphic_52A380(attack_graphic_44);
         else
-            actor_08->SetGraphic_52A380(field_48);
+            actor_08->SetGraphic_52A380(idle_graphic_48);
         return;
     }
     case 7:
-        actor_08->SetGraphic_52A380(field_44);
+        actor_08->SetGraphic_52A380(attack_graphic_44);
         field_58 = 1;
         return;
     case 1:
     case 13:
     case 14:
-        actor_08->SetGraphic_52A380(field_48);
+        actor_08->SetGraphic_52A380(idle_graphic_48);
         return;
     }
 #endif
@@ -594,11 +594,11 @@ char RGE_Action_Attack::Update_401930()
         if (target_10 && ACT->owner_0c->world_8c->Get_5EA420(targetId_18) &&
             (!target_10 || TGT->state_48 < 3))
         {
-            if (TGT->x_38 != world_x_5c || TGT->y_3c != field_60)
+            if (TGT->x_38 != world_x_5c || TGT->y_3c != world_y_60)
             {
                 world_x_5c = TGT->x_38;
-                field_60 = TGT->y_3c;
-                field_64 = TGT->z_40;
+                world_y_60 = TGT->y_3c;
+                world_z_64 = TGT->z_40;
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
                 if (r != 0xf && (r != 0x80 || !TGT->master_08->fog_visibility_6d))
                 {
@@ -715,7 +715,7 @@ char RGE_Action_Attack::Update_401930()
                 unsigned char r = TGT->V_FC(ACT->owner_0c);
                 if (r == 0 || (r == 0x80 && !TGT->master_08->fog_visibility_6d))
                 {
-                    if (state_0c == 5 && ACT->owner_0c->id_9c && field_4c >= 1.0f &&
+                    if (state_0c == 5 && ACT->owner_0c->id_9c && range_4c >= 1.0f &&
                         !ACT->owner_0c->Get_48F970())
                     {
                         SetState_4015F0(0xb);
@@ -734,8 +734,8 @@ char RGE_Action_Attack::Update_401930()
                 ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
             return 3;
         case 0:
-            if (target_10 && fabs(field_4c) > 1e-7f &&
-                ACT->Dist_52B460(TGT) <= field_4c)
+            if (target_10 && fabs(range_4c) > 1e-7f &&
+                ACT->Dist_52B460(TGT) <= range_4c)
             {
                 SetState_4015F0(6);
                 return 0;
@@ -830,8 +830,8 @@ int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int
 {
     if (t != 0)
     {
-        if (((RGE_Master_Combat_Object*)actor_08->master_08)->blast_width_138 > 0.0f && t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->field_1c4)
-            t = ((TRIBE_Building_Object*)t)->field_1c4;
+        if (((RGE_Master_Combat_Object*)actor_08->master_08)->blast_width_138 > 0.0f && t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->host_1c4)
+            t = ((TRIBE_Building_Object*)t)->host_1c4;
         if (t == (RGE_Action_Object*)target_10)
         {
             if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
@@ -841,7 +841,7 @@ int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int
             goto set;
         {
         float d = actor_08->Dist_52B460(t);
-        float r = field_4c;
+        float r = range_4c;
         if (actor_08->GetMaxRange_128() <= 0.1f)
             r += 0.5f;
         if (d <= r)
@@ -853,8 +853,8 @@ set:
     field_5a = 0;
     SetTarget_402960(t);
     world_x_5c = t->world_x_38;
-    field_60 = t->world_y_3c;
-    field_64 = t->world_z_40;
+    world_y_60 = t->world_y_3c;
+    world_z_64 = t->world_z_40;
     SetState_4015F0(4);
     return 1;
 }
@@ -874,7 +874,7 @@ int RGE_Action_Attack::M_402230(int* out)
     O401930* obj = ACT->owner_0c->world_8c->Find_5EB0F0(id);
     if (obj && obj->field_f4 == 1 && target_10 && !obj->M_46C770(ACT->id_04, TGT->id_04))
     {
-        if (dist > field_4c || (dist < field_50 && field_50 > 0.1f))
+        if (dist > range_4c || (dist < field_50 && field_50 > 0.1f))
             return 2;
     }
     if (!target_10)
@@ -887,7 +887,7 @@ int RGE_Action_Attack::M_402230(int* out)
             x2 = world_x_5c;
             if (x2 == -1.0f)
                 goto fail;
-            dist = ACT->Dist_52B510(x2, field_60, field_64);
+            dist = ACT->Dist_52B510(x2, world_y_60, world_z_64);
         }
         if (dist < field_50)
         {
@@ -901,7 +901,7 @@ int RGE_Action_Attack::M_402230(int* out)
             }
             return 0;
         }
-        range = field_4c;
+        range = range_4c;
         if (ACT->V_128() <= 0.1f)
             range += 0.5f;
         if (dist > range)
@@ -955,7 +955,7 @@ int RGE_Action_Attack::M_402230(int* out)
                     }
                     return 0;
                 }
-                range = field_4c;
+                range = range_4c;
                 if (ACT->V_128() <= 0.1f)
                     range += 0.5f;
                 if (TGT->master_08->cls_16 == 0x27)
@@ -1028,30 +1028,30 @@ void RGE_Action_Attack::M_402850()
 MATCH_FUNC(0x402890)
 void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to)
 {
-    if (field_40)
+    if (move_graphic_40)
     {
-        if (from && to && field_40 == from->f34)
-            field_40 = to->f34;
-        else if (field_40 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
-            field_40 = ((int)(RGE_Sprite*)m->walk_graphic_C8);
+        if (from && to && move_graphic_40 == from->f34)
+            move_graphic_40 = to->f34;
+        else if (move_graphic_40 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
+            move_graphic_40 = ((int)(RGE_Sprite*)m->walk_graphic_C8);
     }
-    if (field_44)
+    if (attack_graphic_44)
     {
-        if (from && to && field_44 == from->f38)
-            field_44 = to->f38;
-        else if (from && to && field_44 == from->f3c)
-            field_44 = to->f3c;
-        else if (field_44 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
-            field_44 = ((int)(RGE_Sprite*)m->attack_graphic_11c);
+        if (from && to && attack_graphic_44 == from->f38)
+            attack_graphic_44 = to->f38;
+        else if (from && to && attack_graphic_44 == from->f3c)
+            attack_graphic_44 = to->f3c;
+        else if (attack_graphic_44 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
+            attack_graphic_44 = ((int)(RGE_Sprite*)m->attack_graphic_11c);
     }
-    if (field_48)
+    if (idle_graphic_48)
     {
-        if (from && to && field_48 == from->f38)
-            field_48 = to->f38;
-        else if (from && to && field_48 == from->f3c)
-            field_48 = to->f3c;
-        else if (field_48 == ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18))
-            field_48 = ((int)(RGE_Sprite*)m->standing_graphic_18);
+        if (from && to && idle_graphic_48 == from->f38)
+            idle_graphic_48 = to->f38;
+        else if (from && to && idle_graphic_48 == from->f3c)
+            idle_graphic_48 = to->f3c;
+        else if (idle_graphic_48 == ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18))
+            idle_graphic_48 = ((int)(RGE_Sprite*)m->standing_graphic_18);
     }
 }
 

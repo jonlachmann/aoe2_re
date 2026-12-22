@@ -338,30 +338,30 @@ public:
     T629C5CList list_178;         // +0x178
     T629C5CList list_188;         // +0x188
     T629C5CList list_198;         // +0x198 unit ids
-    int f_1a8;  // +0x1A8
+    int sn_1a8;  // +0x1A8
     char pad_1AC[0x84];
-    int f230;                     // +0x230 sn[34]
+    int sn_zero_priority_distance_230;                     // +0x230 sn[34]
     char pad_234[0x2d0 - 0x234];
-    int f2d0;                     // +0x2D0 sn[74] retarget radius
+    int sn_maximum_town_size_2d0;                     // +0x2D0 sn[74] retarget radius
     char pad_2d4[0x2d8 - 0x2d4];
-    int f2d8;                     // +0x2D8 sn[76]
+    int sn_consecutive_idle_unit_limit_2d8;                     // +0x2D8 sn[76]
     char pad_2DC[0x6C];
-    int f_348;  // +0x348
+    int sn_initial_attack_delay_348;  // +0x348
     char pad_34C[0x74];
-    int f3c0;                     // +0x3C0 sn[134]
+    int sn_initial_attack_delay_type_3c0;                     // +0x3C0 sn[134]
     char pad_3c4[0x444 - 0x3c4];
-    int f444;                     // +0x444 sn[167]
+    int sn_initial_exploration_required_444;                     // +0x444 sn[167]
     char pad_448[0x4b8 - 0x448];
-    int f4b8;                     // +0x4B8 sn[196]
-    int f4bc;                     // +0x4BC sn[197] seconds
+    int sn_coop_share_attacking_4b8;                     // +0x4B8 sn[196]
+    int sn_coop_share_attacking_interval_4bc;                     // +0x4BC sn[197] seconds
     char pad_4c0[0x508 - 0x4c0];
-    int f508;                     // +0x508 sn[216]
+    int sn_minimum_amount_for_trading_508;                     // +0x508 sn[216]
     char pad_50c[0x530 - 0x50c];
-    int f530;                     // +0x530 sn[226]
-    int f534;                     // +0x534 sn[227] % of 0x57E4E0 candidates to group
-    int f538;                     // +0x538 sn[228] % of 0x57F0E0 candidates to group
-    int f53c;                     // +0x53C
-    int f540;                     // +0x540 sn[230] grouping radius
+    int sn_number_forward_builders_530;                     // +0x530 sn[226]
+    int sn_percent_attack_soldiers_534;                     // +0x534 sn[227] % of 0x57E4E0 candidates to group
+    int sn_percent_attack_boats_538;                     // +0x538 sn[228] % of 0x57F0E0 candidates to group
+    int sn_do_not_scale_for_difficulty_level_53c;                     // +0x53C
+    int sn_group_form_distance_540;                     // +0x540 sn[230] grouping radius
     char pad_544[0x564 - 0x544];
     T629C5CRec recs_564[50];      // +0x564 tracked (gatherer) units
     int recCount_a14;             // +0xA14
@@ -414,7 +414,7 @@ public:
     unsigned int time_1098;       // +0x1098 0x583E60 throttle
     unsigned int time_109c;       // +0x109C 0x583DD0 throttle
 
-    int& Sn(int i) { return ((&this->f_1a8))[i]; } // strategic number i
+    int& Sn(int i) { return ((&this->sn_1a8))[i]; } // strategic number i
 
     void Log_4378C0();            // folded empty debug hook
     void __cdecl Log_4378C0(int group, const char* fmt, ...);  // same hook, group debug log

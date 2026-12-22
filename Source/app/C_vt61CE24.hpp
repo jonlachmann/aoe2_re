@@ -410,7 +410,7 @@ public:
     bool Less_52AE20();            // 0x52AE20 slot +0xDC body (dispatch CanAttach_DC)
 
     // +0x04..+0xA3: RGE_Static_Object (static object) fields; the unit spellings
-    // (field_0C, field_1C, field_3C, field_4C, byte_35, state_48, byte_4e,
+    // (field_0C, field_1C, field_3C, field_4C, facet_35, state_48, byte_4e,
     // field_6C, field_28i, field_44i) are union aliases there.
     float field_A4;               // +0xA4
     float trailRemainder_A8;               // +0xA8, trail distance carry

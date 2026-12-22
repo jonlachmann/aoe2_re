@@ -259,7 +259,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, 
     this->actionType_04 = 0x6a;
     this->targetX_20 = a3;
     this->targetY_24 = a4;
-    this->f44 = 0;
+    this->counted_user_44 = 0;
     this->b40 = 0;
     this->targetZ_28 = a5;
     return this;
@@ -288,9 +288,9 @@ int TRIBE_Action_Repair::Load_548790(int file, int unit)
     else
         b40 = 0;
     if (g_6611fc >= 10.47f)
-        sub_4BE980(file, &f44, 4);
+        sub_4BE980(file, &counted_user_44, 4);
     else
-        f44 = 0;
+        counted_user_44 = 0;
     return r;
 }
 #endif
@@ -316,11 +316,11 @@ void TRIBE_Action_Repair::Activate_548840(unsigned char v)
 MATCH_FUNC(0x548870)
 void TRIBE_Action_Repair::SetState_548870(unsigned char s)
 {
-    if (f44) {
+    if (counted_user_44) {
         T628F04Res* r = Res_53E790();
         if (r)
             r->users_194--;
-        f44 = 0;
+        counted_user_44 = 0;
     }
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -377,11 +377,11 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
-        if (!f44) {
+        if (!counted_user_44) {
             T628F04Res* r = Res_53E790();
             if (r) {
                 r->users_194++;
-                f44 = 1;
+                counted_user_44 = 1;
             }
         }
         return;
@@ -606,11 +606,11 @@ MATCH_FUNC(0x549260)
 void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
 {
     if (t != ((RGE_Action_Object*)target_10)) {
-        if (f44) {
+        if (counted_user_44) {
             T628F04Res* o = Res_53E790();
             if (o)
                 o->users_194--;
-            f44 = 0;
+            counted_user_44 = 0;
         }
     }
     M_409AD0(t);

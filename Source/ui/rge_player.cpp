@@ -108,7 +108,7 @@ class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14];
     int total_14; \
     int total_18; \
     int total_1c; \
-    char b20; \
+    char totals_valid_20; \
     char pad_21[3]; \
     int field_24; \
     int field_28; \
@@ -149,7 +149,7 @@ class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14];
     int via_12c[9]; \
     int ally_all_150; \
     unsigned char b154; \
-    unsigned char b155; \
+    unsigned char civ_155; \
     char pad_156[2]; \
     int field_158; \
     int field_15c; \
@@ -277,7 +277,7 @@ struct S622368QOwner {
     char pad_a0;
     unsigned char b_a1;           // +0xA1
     char pad_a2[0x155 - 0xa2];
-    unsigned char b155;           // +0x155
+    unsigned char civ_155;           // +0x155
 };
 extern int g_772248;
 extern int g_65e578;
@@ -429,7 +429,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     sub_4BE980(fd, &view_170, 2);
     sub_4BE980(fd, &view_172, 2);
     sub_4BE980(fd, &b_a1, 1);
-    sub_4BE980(fd, &b155, 1);
+    sub_4BE980(fd, &civ_155, 1);
     sub_4BE980(fd, &b_a2, 1);
     sub_4BE980(fd, &b_a3, 1);
     if (g_6611fc >= g_622364)
@@ -479,7 +479,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     }
     if (g_6611fc >= g_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
-    b20 = 0;
+    totals_valid_20 = 0;
     total_14 = 0;
 }
 
@@ -523,7 +523,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
         field_60[i] = 0;
     }
     scroll_time_18c = 0;
-    b155 = civ;
+    civ_155 = civ;
     b_a0 = 0;
     world_8c = world;
     player_id = id;
@@ -602,7 +602,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     field_160 = info->s_2c;
     if (full && field_15c >= 0)
         world_8c->slot_58->V08((short)field_15c, this);
-    b20 = 0;
+    totals_valid_20 = 0;
     total_14 = 0;
 }
 
@@ -1209,25 +1209,25 @@ void RGE_Player::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int 
     if (g_6611fc >= 10.8f) {
         switch (kind) {
         case 10:
-            masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 20:
-            masters_74[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 30:
-            masters_74[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 60:
-            masters_74[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 40:
-            masters_74[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 50:
-            masters_74[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 25:
-            masters_74[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         }
     } else {
@@ -1273,7 +1273,7 @@ void RGE_Player::M_4AC140(int a1)
 MATCH_FUNC(0x4AC180)
 unsigned char RGE_Player::Totals_4AC180(int* a1, int* a2, int* a3)
 {
-    if (!b20)
+    if (!totals_valid_20)
         Recalc_4AC1B0();
     *a1 = total_14;
     *a2 = total_18;
@@ -1290,7 +1290,7 @@ int RGE_Player::Recalc_4AC1B0()
     int n = 0;
     int attrSum = 0;
     float pos = 0;
-    b20 = 1;
+    totals_valid_20 = 1;
     total_1c = 0;
     int i;
     for (i = 0; i < attr_count; i++)
@@ -1379,7 +1379,7 @@ void RGE_Player::Update_4AC440()
     M_4ADEF0();
     if (((S4AC9Sub*)score_84)->Refresh_5D0700() == 1)
         this->SetState_4AACE0(2);
-    b20 = 0;
+    totals_valid_20 = 0;
     if (map_164)
         map_164->Scan_5DD520(member_ac);
 }
@@ -1996,7 +1996,7 @@ int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
                 if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                     S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                     if ((RGE_Player*)own == this || own->player_id == 0)
-                        o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                        o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->civ_155, own->b_a1);
                 }
             }
             return 1;
@@ -2009,7 +2009,7 @@ int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
             if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                 S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                 if ((RGE_Player*)own == this || own->player_id == 0)
-                    o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                    o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->civ_155, own->b_a1);
             }
             if (o->HasGroup_52C040()) {
                 int key = o->group_id_78;

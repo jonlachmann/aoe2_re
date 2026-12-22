@@ -34,11 +34,11 @@ public:
     int count_f0;                 // +0xF0
     int count_f4;                     // +0xF4
     int sub_f8;                   // +0xF8 task
-    int f_fc;                     // +0xFC
+    int target_id_fc;                     // +0xFC
     int f100;                     // +0x100
-    float f104;                   // +0x104 target tile x
-    float f108;                   // +0x108 target tile y
-    float f10c;                   // +0x10C target tile z
+    float target_x_104;                   // +0x104 target tile x
+    float target_y_108;                   // +0x108 target tile y
+    float target_z_10c;                   // +0x10C target tile z
     int f110;                     // +0x110
     float x_114;                  // +0x114
     float y_118;                  // +0x118
@@ -48,7 +48,7 @@ public:
     int f128;                     // +0x128
     int f12c;                     // +0x12C
     int time_130;                 // +0x130
-    unsigned char b134;           // +0x134 task repeat count (0x570BF0)
+    unsigned char task_repeat_134;           // +0x134 task repeat count (0x570BF0)
     char pad_135[3];
     int f138;                     // +0x138
     int f13c[20];                 // +0x13C
@@ -59,9 +59,9 @@ public:
     float f19c;                   // +0x19C
     C_vt629C38_Flags flags_1a0;   // +0x1A0
     int f1a4[40];                 // +0x1A4
-    float f244;                   // +0x244 random-move point x (0x570BF0)
+    float random_x_244;                   // +0x244 random-move point x (0x570BF0)
     float f248;                   // +0x248
-    float f24c;                   // +0x24C random-move point y
+    float random_y_24c;                   // +0x24C random-move point y
     int f250;                     // +0x250
     int f254;                     // +0x254
 

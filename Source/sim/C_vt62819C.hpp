@@ -10,7 +10,7 @@ class T53E790Obj;   // TU-local view in sim/C_vt62819C.cpp (the worked target)
 // vtable 0x62819C (was C_vt62819C)
 class TRIBE_Action_Build : public RGE_Action {
 public:
-    int f40;                      // +0x40 1: counted in the target's +0x194 workers
+    int counted_worker_40;                      // +0x40 1: counted in the target's +0x194 workers
     TRIBE_Action_Build* D_53D8E0(int flags);   // 0x53D8E0 scalar deleting dtor (slot 0)
     TRIBE_Action_Build* Init_53D9A0(int a1, int a2, float x, float y, float z);
     void Save_53DA60(int a1);

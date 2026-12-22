@@ -408,7 +408,7 @@ void RGE_Action::Save_4098D0(int fd)
     sub_4BEBD0(fd, &sid, 2);
     sub_4BEBD0(fd, &field_3c, 1);
     subActions_34->Save_405880(fd);
-    if (sprite_38 == 0) sid = -1; else sid = sprite_38->field_72;
+    if (sprite_38 == 0) sid = -1; else sid = sprite_38->id_72;
     sub_4BEBD0(fd, &sid, 2);
 }
 #endif

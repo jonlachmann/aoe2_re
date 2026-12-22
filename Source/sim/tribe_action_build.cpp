@@ -23,7 +23,7 @@ public:
 class C_vt62819C_53D850 : public T53D850Action {
 public:
     C_vt62819C_53D850(int file, int unit);
-    int f40;                      // +0x40
+    int counted_worker_40;                      // +0x40
 };
 MATCH_FUNC(0x53D850)
 C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
@@ -31,9 +31,9 @@ C_vt62819C_53D850::C_vt62819C_53D850(int file, int unit)
 {
     code_04 = 0x65;
     if (g_6611fc >= 10.47f)
-        sub_4BE980(file, &f40, 4);
+        sub_4BE980(file, &counted_worker_40, 4);
     else
-        f40 = 0;
+        counted_worker_40 = 0;
 }
 #endif
 
@@ -145,7 +145,7 @@ TRIBE_Action_Build* TRIBE_Action_Build::Init_53D9A0(int a1, int a2, float a3, fl
     this->targetX_20 = a3;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
-    this->f40 = 0;
+    this->counted_worker_40 = 0;
     return this;
 }
 
@@ -295,11 +295,11 @@ MATCH_FUNC(0x53DAC0)
 void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)
 {
     int x, y;
-    if (f40) {
+    if (counted_worker_40) {
         T53DAC0Claim* c = (T53DAC0Claim*)this->Target_53E790();
         if (c)
             c->workers_194--;
-        f40 = 0;
+        counted_worker_40 = 0;
     }
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -434,11 +434,11 @@ void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)
             actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
-        if (!f40) {
+        if (!counted_worker_40) {
             T53DAC0Claim* c = (T53DAC0Claim*)this->Target_53E790();
             if (c) {
                 c->workers_194++;
-                f40 = 1;
+                counted_worker_40 = 1;
             }
         }
         break;
@@ -661,12 +661,12 @@ void TRIBE_Action_Build::SetTarget_53E7E0(RGE_Action_Object* t)
 {
     if (t != (RGE_Action_Object*)target_10)
     {
-        if (f40)
+        if (counted_worker_40)
         {
             T53E790Obj* o = this->Target_53E790();
             if (o)
                 o->b194--;
-            f40 = 0;
+            counted_worker_40 = 0;
         }
     }
     M_409AD0(t);

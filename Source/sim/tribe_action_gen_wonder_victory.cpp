@@ -34,16 +34,16 @@ public:
 class C_vt629458_54CC60 : public T54CC60Action {
 public:
     C_vt629458_54CC60(int file, int unit);
-    float f40;                    // +0x40
-    unsigned char b44;            // +0x44
-    unsigned char b45;            // +0x45
+    float countdown_40;                    // +0x40
+    unsigned char warned_1000_44;            // +0x44
+    unsigned char warned_500_45;            // +0x45
 };
 class C_vt629458_54CD30 : public T54CC60Action {
 public:
     C_vt629458_54CD30(int unit);
-    float f40;                    // +0x40
-    unsigned char b44;            // +0x44
-    unsigned char b45;            // +0x45
+    float countdown_40;                    // +0x40
+    unsigned char warned_1000_44;            // +0x44
+    unsigned char warned_500_45;            // +0x45
 };
 #endif
 
@@ -76,7 +76,7 @@ struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };
 class C_vt629458_54CDE0 : public T54CC60Action {
 public:
     ~C_vt629458_54CDE0();
-    float f40;                    // +0x40
+    float countdown_40;                    // +0x40
 };
 // W7-6: ralog -l: the Clear_422240 id pick (L283) needs one more round-robin
 // pick before it (cursor 1, needs 2). Tried an L54CDE0* list local, found/cnt/
@@ -97,12 +97,12 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
     : T54CC60Action(file, unit, 1)
 {
     code_04 = 0x78;
-    b44 = 0;
-    b45 = 0;
+    warned_1000_44 = 0;
+    warned_500_45 = 0;
     if (g_6611fc >= 9.33f)
-        sub_4BE980(file, &f40, 4);
+        sub_4BE980(file, &countdown_40, 4);
     else
-        f40 = 2000.0f;
+        countdown_40 = 2000.0f;
     if (state_0c == 7)
         g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f2c);
 }
@@ -123,26 +123,26 @@ C_vt629458_54CD30::C_vt629458_54CD30(int unit)
     : T54CC60Action(unit, 1)
 {
     code_04 = 0x78;
-    b44 = 0;
-    b45 = 0;
+    warned_1000_44 = 0;
+    warned_500_45 = 0;
     switch (g_game_6645c4->Get_5BAD70()) {
     case 0:
     case 1:
     case 2:
-        f40 = 2000.0f;
+        countdown_40 = 2000.0f;
         break;
     case 4:
-        f40 = 3500.0f;
+        countdown_40 = 3500.0f;
         break;
     case 5:
-        f40 = 4000.0f;
+        countdown_40 = 4000.0f;
         break;
     case 3:
     default:
-        f40 = 3000.0f;
+        countdown_40 = 3000.0f;
         break;
     }
-    f2c = f40;
+    f2c = countdown_40;
 }
 #endif
 
@@ -178,7 +178,7 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                 }
                 g_game_6645c4->Clear_422240(pl->player_id);
                 if (found)
-                    g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
+                    g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)countdown_40);
             }
         }
         g_game_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
@@ -210,8 +210,8 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
             }
         }
         if (!((TRIBE_World*)g_game_6645c4->world_41C)->field_200)
-            g_game_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)f40);
-        g_game_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)f40,
+            g_game_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)countdown_40);
+        g_game_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)countdown_40,
                             actor_08->id_04, 0);
         break;
     }
@@ -221,7 +221,7 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
         for (int i = 1; i < n; i++)
             if (i != actor_08->owner_0c->player_id)
                 actor_08->Explore_F0(players[i], 1, -1, 0);
-        g_game_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)f40,
+        g_game_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)countdown_40,
                             actor_08->id_04, 0);
         break;
     }
@@ -257,15 +257,15 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
                 return 0;
             }
             int t = (int)timer_2C;
-            if (t < 1000 && !b44) {
+            if (t < 1000 && !warned_1000_44) {
                 g_game_6645c4->Notify_40(0x82, actor_08->owner_0c->player_id, 1000,
                                     actor_08->id_04, 0);
-                b44 = 1;
+                warned_1000_44 = 1;
             }
-            if (t < 500 && !b45) {
+            if (t < 500 && !warned_500_45) {
                 g_game_6645c4->Notify_40(0x83, actor_08->owner_0c->player_id, 500,
                                     actor_08->id_04, 0);
-                b45 = 1;
+                warned_500_45 = 1;
             }
         }
         break;

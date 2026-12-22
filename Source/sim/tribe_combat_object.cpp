@@ -1196,8 +1196,8 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     byte_4e = 0x46;
     field_180 = 0;
     this->MakeAI_374();
-    field_195 = 0;
-    field_198 = *(float*)((char*)master_08 + 0x194);
+    own_master_195 = 0;
+    work_rate_198 = *(float*)((char*)master_08 + 0x194);
     field_19C = 0;
     overlayShown_19D = 0;
     sub_532F10(this, 1.0f);
@@ -1234,7 +1234,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     field_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
-    field_198 = *(float*)((char*)master_08 + 0x194);
+    work_rate_198 = *(float*)((char*)master_08 + 0x194);
     if (g_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
@@ -1243,8 +1243,8 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         sub_4BE980(fd, &overlayShown_19D, 1);
     else
         overlayShown_19D = 0;
-    sub_4BE980(fd, &field_195, 1);
-    if (field_195) {
+    sub_4BE980(fd, &own_master_195, 1);
+    if (own_master_195) {
         char type;
         sub_4BE980(fd, &type, 1);
         if (type == 0x46)
@@ -1319,8 +1319,8 @@ void TRIBE_Building_Object::Save_533570(int fd)
     Save_434B20(fd);
     sub_4BEBD0(fd, &field_19C, 1);
     sub_4BEBD0(fd, &overlayShown_19D, 1);
-    sub_4BEBD0(fd, &field_195, 1);
-    if (field_195)
+    sub_4BEBD0(fd, &own_master_195, 1);
+    if (own_master_195)
         ((SaveV08*)master_08)->Save(fd);
     for (int i = 0; i < 6; i++)
         sub_4BEBD0(fd, (short*)&carried_170 + i, 2);
@@ -1413,7 +1413,7 @@ MATCH_FUNC(0x5339E0)
 void TRIBE_Building_Object::SetHp_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
-        *(int*)&field_198 = *(volatile int*)&a1;
+        *(int*)&work_rate_198 = *(volatile int*)&a1;
     ((T5339Call*)this)->SetHp_52A5A0(a1, a2);
 }
 
@@ -1421,7 +1421,7 @@ MATCH_FUNC(0x533A00)
 void TRIBE_Building_Object::AddHp_533A00(float a1, char a2)
 {
     if (a2 == 0x66) {
-        float* p = &field_198;
+        float* p = &work_rate_198;
         *p += a1;
     }
     ((T5339Call*)this)->AddHp_52A680(a1, a2);
@@ -1431,7 +1431,7 @@ MATCH_FUNC(0x533A30)
 void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 {
     if (a2 == 0x66) {
-        float* p = &field_198;
+        float* p = &work_rate_198;
         *p *= a1;
     }
     ((T5339Call*)this)->MulHp_52A710(a1, a2);
@@ -1530,7 +1530,7 @@ void TRIBE_Building_Object::SetState_533B00(unsigned char state)
                 sum += m->cost[i].amount;
         }
         if (m->kind_4 == 0x50) {
-            if (!field_1c4) {
+            if (!host_1c4) {
                 float neg = -sum;
                 owner_0C->Vt_78(0x62, neg, 0);
                 if (owner_0C->res_a8->f[0x188 / 4] < g_61c584)
@@ -1727,7 +1727,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
     if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
         return 0;
     if (m->f198 > 0) {
-        int v = (int)field_198;
+        int v = (int)work_rate_198;
         if (!field_19C)
             first = 1;
         if (v > m->f198)
@@ -1745,7 +1745,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
             count = n;
             field_19C = 0;
         } else {
-            field_168 = 0.05f;
+            reload_timer_168 = 0.05f;
             field_19C += count;
         }
         if (first)
@@ -1820,7 +1820,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             changed = 1;
             goto gate;
         }
-        k = (int)field_198;
+        k = (int)work_rate_198;
         tb = field_19C;
         if (tb == 0)
             changed = 1;
@@ -1840,7 +1840,7 @@ bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, i
             if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
                 this->Notify_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
         } else {
-            field_168 = 0.05f;
+            reload_timer_168 = 0.05f;
             field_19C = (char)(field_19C + (char)k);
         }
 after_n:
@@ -2516,7 +2516,7 @@ char TRIBE_Building_Object::Splash_536730(float x, float y, float z, int a4, TRI
                 Master536730* m = (Master536730*)master_08;
                 if (om->b93 < m->b13c)
                     continue;
-                if (om->kind_4 == 0x50 && o->field_1c4)
+                if (om->kind_4 == 0x50 && o->host_1c4)
                     continue;
                 if (!(m->field_134 > g_61c598) && owner_0C->Vt_1c(o->owner_0C->id_9c))
                     continue;
@@ -2874,7 +2874,7 @@ int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
         return 0;
     if (master_08->type_04 != 0x50)
         return 0;
-    TRIBE_Building_Object* t = field_1c4;
+    TRIBE_Building_Object* t = host_1c4;
     TRIBE_Building_Object* u = t ? t : this;
     if (!(u->hp_30 > u->master_08->hit_points_2a * 0.2))
         return 0;
@@ -2928,7 +2928,7 @@ void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->AddRate_537290(&field_198, v);
+        o->AddRate_537290(&work_rate_198, v);
     }
     this->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
@@ -2943,14 +2943,14 @@ void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
-        o->SubRate_5372E0(&field_198, v);
+        o->SubRate_5372E0(&work_rate_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 == 1)
         sprite_list_18->Remove_41A820(snd);
     this->Detach_52AF90(o);
     if (!objects_24 || !objects_24->count_4)
-        *(int*)&field_198 = ((M533A80*)master_08)->rate_194;
+        *(int*)&work_rate_198 = ((M533A80*)master_08)->rate_194;
 }
 
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
@@ -2964,7 +2964,7 @@ void TRIBE_Building_Object::M_537610()
             for (int i = 0; i < objects_24->count_4; i++) {
                 TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
-                    it->SubRate_5372E0(&field_198, v);
+                    it->SubRate_5372E0(&work_rate_198, v);
             }
         }
     }
@@ -2979,7 +2979,7 @@ void TRIBE_Building_Object::M_537690()
             for (int i = 0; i < objects_24->count_4; i++) {
                 TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
-                    it->AddRate_537290(&field_198, v);
+                    it->AddRate_537290(&work_rate_198, v);
             }
         }
     }
@@ -3152,13 +3152,13 @@ int TRIBE_Building_Object::ActionProgress_537B60(short* a, short* b, short* c, i
 MATCH_FUNC(0x537C50)
 int TRIBE_Building_Object::CopyMaster_537C50()
 {
-    if (field_195)
+    if (own_master_195)
         return 1;
     MasterCopy537C50* m = ((MasterCopy537C50*)master_08)->Copy();
     if (!m)
         return 0;
     master_08 = (RGE_Master_Static_Object*)m;
-    field_195 = 1;
+    own_master_195 = 1;
     return 1;
 }
 
@@ -3166,12 +3166,12 @@ MATCH_FUNC(0x537C90)
 void TRIBE_Building_Object::RestoreMaster_537C90()
 {
 #ifndef MATCHED_NATIVE
-    if (field_195) {
+    if (own_master_195) {
         RGE_Master_Static_Object* k = master_08;
         RGE_Player* o = owner_0c;
         int i = k->id_10;
         master_08 = ((RGE_Master_Static_Object**)o->masters_74)[i];
-        field_195 = 0;
+        own_master_195 = 0;
         if (k)
             ((S537C90Vt*)k)->Vt_00(1);
     }

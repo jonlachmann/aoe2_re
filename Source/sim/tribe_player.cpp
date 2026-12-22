@@ -3319,8 +3319,8 @@ char* TRIBE_Player::Status_5A0640(int line)
         if (u != 0 && u->group_78 != -1)
             fg = ((TB5FormGroup*)world_8c->FindEffect_5EB0F0(u->group_78));
         TB5Obj* t = 0;
-        if (view_1068->tact_40e4.group_f0->f_fc != -1)
-            t = ((TB5Obj*)world_8c->GetObject_5EA420(view_1068->tact_40e4.group_f0->f_fc));
+        if (view_1068->tact_40e4.group_f0->target_id_fc != -1)
+            t = ((TB5Obj*)world_8c->GetObject_5EA420(view_1068->tact_40e4.group_f0->target_id_fc));
         int task = view_1068->tact_40e4.group_f0->sub_f8;
         int units = view_1068->tact_40e4.group_f0->count_f0;
         int type = view_1068->tact_40e4.group_f0->type_48;
@@ -3844,7 +3844,7 @@ void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
         return;
     ((Fn5A1FC0P3)sub_5FD58E)(f, "Player %d:\n", player_id);
     if (detail == 1) {
-        g_game_6645c4->GetString_41C920(b155 + 0x27f6, buf, 0x100);
+        g_game_6645c4->GetString_41C920(civ_155 + 0x27f6, buf, 0x100);
         if (!view_1068) {
             ((Fn5A1FC0P3s)sub_5FD58E)(f, "  Human Player, %s.\n", buf);
         } else {

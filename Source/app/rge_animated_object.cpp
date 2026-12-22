@@ -439,7 +439,7 @@ MATCH_FUNC(0x41A060)
 int RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    return ((int)this->field_08);
+    return ((int)this->master_08);
 }
 
 MATCH_FUNC(0x41A070)
@@ -539,10 +539,10 @@ int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     field_4e = 0x14;
     field_a4 = 0;
     SetSleep_52C190(0);
-    if (!field_18) {
-        field_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
-        field_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((int)((RGE_Animated_Object*)field_08)->field_18));
+    if (!sprite_list_18) {
+        sprite_list_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
+        sprite_10 = 0;
+        ((RGE_Static_Object*)this)->SetGraphic_52A380(((int)((RGE_Animated_Object*)master_08)->sprite_list_18));
     }
 #endif
     return 1;
@@ -566,28 +566,28 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
     unsigned char r = Update_529640();
     switch (state_48) {
     case 4:
-        if (!field_18->Test_18((int)field_10)) {
+        if (!sprite_list_18->Test_18((int)sprite_10)) {
             state_48 = 5;
             field_a4 = 0;
         }
         break;
     case 3:
-        if (field_08->field_20 == 0)
+        if (master_08->field_20 == 0)
             ((C_vt61DA40_Upd*)this)->SetState_64(5);
         else
             ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
-    field_18->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, field_a4);
-    if (field_08->id_1c) {
-        if ((int)field_10 == field_08->id_18) {
-            if (field_18->Test_28((int)field_10) && rand_5FCA45() > 0x3fff) {
-                ((C_vt61DA40_Upd*)this)->Target_40(field_08->id_1c);
+    sprite_list_18->Set_08(((C_vt61DA40_UpdOuter*)owner_0c)->field_8c->field_a8, field_a4);
+    if (master_08->id_1c) {
+        if ((int)sprite_10 == master_08->id_18) {
+            if (sprite_list_18->Test_28((int)sprite_10) && rand_5FCA45() > 0x3fff) {
+                ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_1c);
                 return r;
             }
-        } else if ((int)field_10 == field_08->id_1c) {
-            if (field_18->Test_28((int)field_10) && rand_5FCA45() > 0x3fff)
-                ((C_vt61DA40_Upd*)this)->Target_40(field_08->id_18);
+        } else if ((int)sprite_10 == master_08->id_1c) {
+            if (sprite_list_18->Test_28((int)sprite_10) && rand_5FCA45() > 0x3fff)
+                ((C_vt61DA40_Upd*)this)->Target_40(master_08->id_18);
         }
     }
     return r;

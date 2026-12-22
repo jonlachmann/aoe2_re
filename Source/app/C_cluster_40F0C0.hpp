@@ -171,7 +171,7 @@ public:
     E410570* errorOut_3FC;                // +0x3fc
     int inc_depth;                // +0x400
     C_cluster_40F0C0_Inc inc[10]; // +0x404
-    int field_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)
+    int load_if_depth_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)
     int cond_stack[0x32];         // +0xEA8 saved loadFlag_1E0 per #load-if level
     void (*fn_F70)(char* out, char* name); // +0xF70 cdecl callback (load-random entries)
 

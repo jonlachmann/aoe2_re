@@ -84,18 +84,18 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
 static inline void SetGroupTile(T629C5CGroup* g, float x, float y, float z)
 {
-    g->f104 = x;
-    g->f108 = y;
-    g->f10c = z;
+    g->target_x_104 = x;
+    g->target_y_108 = y;
+    g->target_z_10c = z;
 }
 
 static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float y, float z)
 {
-    g->f_fc = obj;
+    g->target_id_fc = obj;
     g->f100 = b;
-    g->f104 = x;
-    g->f108 = y;
-    g->f10c = z;
+    g->target_x_104 = x;
+    g->target_y_108 = y;
+    g->target_z_10c = z;
 }
 
 // 0x576120 — owner unknown (called only from 0x574CA0; same object as the
@@ -116,7 +116,7 @@ static inline void SetGroupDest(T629C5CGroup* g, int obj, int b, float x, float 
 // g->f_fc is read into a local (`int fc`) before the Land_565E30 args; fail block via goto.
 static inline void Abort_577200(T629C5CGroup* g)
 {
-    g->f_fc = -1;
+    g->target_id_fc = -1;
     g->f100 = -1;
     g->f138 = 0;
     g->sub_f8 = 1;
@@ -214,7 +214,7 @@ extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // Pass-1 tail shapes (continue/if-ok/switch) unchanged at 98.
 // 2026-12-21 wave 6 (98 -> 96): the task-8 target id named before the Get_410F20 call (argloc sweep).
 static inline void SetSub_5787C0(T629C5CGroup* h, int v) { h->sub_f8 = v; }
-static inline int AcG5787C0_10(TacticalAIGroup* p) { return p->f_fc; }
+static inline int AcG5787C0_10(TacticalAIGroup* p) { return p->target_id_fc; }
 static inline C_vt629C5C_Owner* AcG5787C0_31(TribeTacticalAIModule* p) { return p->player_f4; }
 
 // Local views for 0x57B7B0.
@@ -528,9 +528,9 @@ static inline RGE_Game_World* W5815E0() { return g_game_6645c4->world_41C; }
 
 static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 {
-    g->f104 = x;
-    g->f108 = y;
-    g->f10c = z;
+    g->target_x_104 = x;
+    g->target_y_108 = y;
+    g->target_z_10c = z;
 }
 // Matched by an `id` local for the GetObject_5EA420(g->f_fc) argument (fixes
 // the eax/ecx/edx rotation) and reading the phase-1/3 loop bounds through an
@@ -997,7 +997,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
                 p.y = (int)att->world_y_alias_3c;
                 p.z = (int)att->world_z_40;
                 if (u->Path_48D790(p, u->GetMaxRange_128(), att->id_04, 0, -1, -1, 0) == 1) {
-                    d->f_fc = other;
+                    d->target_id_fc = other;
                     d->f100 = Type579AF0(att)->id_10;
                     SetGroupTile(d, att->world_x_38, att->world_y_alias_3c, att->world_z_40);
                     d->sub_f8 = 2;
@@ -1011,7 +1011,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
         if (tc)
             dist = tc->Dist_52B460(victim);
         int close;
-        if (dist < f2d0 + 4)
+        if (dist < sn_maximum_town_size_2d0 + 4)
             close = f1074 = 1;
         else
             close = 0;
@@ -1760,7 +1760,7 @@ found:
     if (a3 == 1)
         v = 10;
     else {
-        if (((&this->f_1a8))[203] == 1) {
+        if (((&this->sn_1a8))[203] == 1) {
             short k = o->master_08->id_10;
             if (k == 0x32)
                 v = 0x32;
@@ -1772,10 +1772,10 @@ found:
                 v = 0x32;
             else if (slot == 2)
                 v = 0x32;
-        } else if (v < ((&this->f_1a8))[148])
-            v = ((&this->f_1a8))[148];
-        else if (v > ((&this->f_1a8))[149])
-            v = ((&this->f_1a8))[149];
+        } else if (v < ((&this->sn_1a8))[148])
+            v = ((&this->sn_1a8))[148];
+        else if (v > ((&this->sn_1a8))[149])
+            v = ((&this->sn_1a8))[149];
         if (fec8 == 1)
             v = 0x14;
     }
@@ -1783,7 +1783,7 @@ found:
     rec->fc = 0;
     ((T57CCA0Retask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_0c->player_id, a, b);
     if (o->master_08->id_10 == 0x30)
-        Send_580E70(id, ((&this->f_1a8))[204] - 1, target);
+        Send_580E70(id, ((&this->sn_1a8))[204] - 1, target);
     if (o->master_08->id_10 == 0x32)
         ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_04);
 #endif
@@ -1938,7 +1938,7 @@ void TribeTacticalAIModule::Forget_57DD40(int id)
 MATCH_FUNC(0x57DE20)
 int TribeTacticalAIModule::Percent_57DE20(float d)
 {
-    int r = (int)(f230 / d);
+    int r = (int)(sn_zero_priority_distance_230 / d);
     if (r > 99)
         r = 99;
     return r;
@@ -1994,7 +1994,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
             break;
         g->type_48 = 0x65;
         g->count_f4 = Sn(43);
-        g->f_fc = -1;
+        g->target_id_fc = -1;
         g->f100 = -1;
         g->sub_f8 = 1;
         g->f44 = 0;
@@ -2018,7 +2018,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
         if (size > Sn(26))
             size = Sn(26);
         g->type_48 = 0x64;
-        g->f_fc = -1;
+        g->target_id_fc = -1;
         g->f100 = -1;
         g->sub_f8 = 1;
         g->f44 = 0;
@@ -2216,7 +2216,7 @@ void TribeTacticalAIModule::Regroup_57E780()
         if (!g)
             break;
         g->type_48 = 0x66;
-        g->f_fc = -1;
+        g->target_id_fc = -1;
         g->f100 = -1;
         g->sub_f8 = 1;
         g->f44 = 0;
@@ -2465,7 +2465,7 @@ T629C5CGroup* TribeTacticalAIModule::Find_57FDA0(int a, int type, int b, int c)
         if (!g)
             break;
         if ((a == -1 || g->id_40 == a) && (type == -1 || g->type_48 == type)
-            && (b == -1 || g->sub_f8 == b) && (c == -1 || g->f_fc == c))
+            && (b == -1 || g->sub_f8 == b) && (c == -1 || g->target_id_fc == c))
             return g;
     }
 #endif
@@ -2676,7 +2676,7 @@ MATCH_FUNC(0x580680)
 void TribeTacticalAIModule::M_580680(int id)
 {
     if (fd08 != 1) {
-        if (f3c0 == 0 || f3c0 == id)
+        if (sn_initial_attack_delay_type_3c0 == 0 || sn_initial_attack_delay_type_3c0 == id)
             fd08 = 1;
     }
 }

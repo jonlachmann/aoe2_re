@@ -11,12 +11,12 @@ class C_vt61DEB8_Drawer;
 class RGE_Active_Sprite {
 public:
     char pad_00[4];
-    C_vt61DEB8_Drawer* field_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
+    C_vt61DEB8_Drawer* sprite_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
     char pad_08[4];
-    int field_0C;                 // +0x0C draw offset x
-    int field_10;                 // +0x10 draw offset y
-    unsigned short field_14;      // +0x14 current frame
-    unsigned char field_16;       // +0x16 owner-only draw flag
+    int x_0C;                 // +0x0C draw offset x
+    int y_10;                 // +0x10 draw offset y
+    unsigned short frame_14;      // +0x14 current frame
+    unsigned char owner_only_16;       // +0x16 owner-only draw flag
 
     RGE_Active_Sprite* Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow);
     RGE_Active_Sprite* Load_41AD20(int fd, int* gfx_table);

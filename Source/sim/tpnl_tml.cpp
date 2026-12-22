@@ -1315,7 +1315,7 @@ int TRIBE_Panel_Timeline::BuildLegend_5AF540()
                     m->x_08 = r->rec_20->field_0;
                     m->y_0c = r->rec_20->field_4;
                     m->len_10 = r->rec_20->field_8;
-                    m->color_14 = pl->b155;
+                    m->color_14 = pl->civ_155;
                     m->player_15 = (unsigned char)p;
                     m->value_18 = r->field_08;
                     m->rec_00 = e;
@@ -2105,7 +2105,7 @@ void TRIBE_Panel_Timeline::PlaceNames_5B0C30()
         name[0] = 0;
         RGE_Player* p = g_game_6645c4->world_41C->players_4c[i];
         if (p) {
-            g_game_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
+            g_game_6645c4->GetMessageText_028(0x69, p->civ_155, 0, (int)civ, 0x80);
             strcpy(name, p->str_98);
             S5B0910* r = items_1e0[cols_1d8 * (i - 1)];
             int h = r->rec_20->field_8;

@@ -68,7 +68,7 @@ public:
 class TRIBE_Action_Hunt : public RGE_Action {
 public:
 
-    int f40;                      // +0x40 target class (10: none)
+    int target_class_40;                      // +0x40 target class (10: none)
     int f44;                      // +0x44 group gathered (0x544AE0)
     int id_48;                      // +0x48 drop-site id
     short w4c;                    // +0x4C

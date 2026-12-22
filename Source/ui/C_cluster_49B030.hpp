@@ -25,10 +25,10 @@ struct TObNode {
     int cell_10;                          // +0x10 cell index
     int idx_14;                           // +0x14 slot in the cell
     int id_18;                            // +0x18
-    unsigned char c1C;                    // +0x1C index into v_20: min y
-    unsigned char c1D;                    // +0x1D max y
-    unsigned char c1E;                    // +0x1E max x
-    unsigned char c1F;                    // +0x1F min x
+    unsigned char min_y_idx_1C;                    // +0x1C index into v_20: min y
+    unsigned char max_y_idx_1D;                    // +0x1D max y
+    unsigned char max_x_idx_1E;                    // +0x1E max x
+    unsigned char min_x_idx_1F;                    // +0x1F min x
     union {
         struct {
             float x0_20;                  // +0x20

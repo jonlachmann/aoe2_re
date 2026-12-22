@@ -301,7 +301,7 @@ RGE_Action_Object* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
     for (int i = 0; i < ids.count; i++) {
         RGE_Action_Object* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0() || !o->object_state_48) continue;
-        if (o->type_4e == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4) o = ((TRIBE_Building_Object*)o)->field_1c4;
+        if (o->type_4e == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4) o = ((TRIBE_Building_Object*)o)->host_1c4;
         if (!all && o->Get_52BC80()) continue;
         if (o->master_08->cls_16 != t16) continue;
         if (!((float)o->master_08->hit_points_2a > o->hp_30)) continue;

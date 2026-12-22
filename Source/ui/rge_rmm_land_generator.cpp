@@ -30,7 +30,7 @@ RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(int a1, int a2, void
     else
     {
         this->zone_count_1454 = 0;
-        this->f1458 = 0;
+        this->terrain_1458 = 0;
     }
     return this;
 }
@@ -47,9 +47,9 @@ char RGE_RMM_Land_Generator::Generate_4C3090()
     int n = width_14 * height_18;
     memset(buf_28, 0xfefefefe, n);
     obj_0c->Paint_481BA0(0, 0, 0, 0, width_14 - 1, height_18 - 1,
-                                      f1458, 1, 0);
+                                      terrain_1458, 1, 0);
     GrowLands_4C33C0();
-    obj_0c->GrowTerrain_47E630(0, 0, width_14, height_18, f1458);
+    obj_0c->GrowTerrain_47E630(0, 0, width_14, height_18, terrain_1458);
     return 1;
 }
 #pragma function(memset)

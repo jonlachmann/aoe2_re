@@ -299,7 +299,7 @@ public:
     int total_14;                 // +0x14 cached unit total (0x4AC1B0)
     int total_18;                 // +0x18 cached x1000 position sum (0x4AC1B0)
     int total_1c;                 // +0x1C
-    char b20;                     // +0x20 totals valid
+    char totals_valid_20;                     // +0x20 totals valid
     char pad_21_2[0x3];
     int f_24;  // +0x24 aka field_24
     int f_28;  // +0x28 aka field_28
@@ -339,7 +339,7 @@ public:
     int via_12c[9];               // +0x12C per player: mask of the allies linking it
     int ally_all_150;             // +0x150 1 = ally with every neutral-to-neutral player
     unsigned char b154;           // +0x154 (per-player valid flag of 4ACD30/4ACC80)
-    unsigned char b155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
+    unsigned char civ_155;           // +0x155 civ id (string 0x69 in 0x5B0C30)
     char pad_156[0x158 - 0x156];
     class RGE_Color_Table* color_table_158; // +0x158 player colour record (world tab_7c[i], 0x4ACB40; 0x5276E0 reads its +0x10)
     int f_15c;  // +0x15C aka field_15c

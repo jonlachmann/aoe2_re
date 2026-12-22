@@ -133,7 +133,7 @@ TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3
     this->targetX_20 = a3;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;
-    this->f40 = -1;
+    this->target_class_40 = -1;
     return this;
 }
 
@@ -146,7 +146,7 @@ MATCH_FUNC(0x543420)
 void TRIBE_Action_Hunt::Save_543420(int file)
 {
     Save_4098D0(file);
-    sub_4BEBD0(file, &f40, 4);
+    sub_4BEBD0(file, &target_class_40, 4);
     sub_4BEBD0(file, &f44, 4);
     sub_4BEBD0(file, &w4c, 2);
     sub_4BEBD0(file, &world_x_50, 4);
@@ -165,8 +165,8 @@ void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
         RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         if (t) {
             RGE_Action_Object* r = t;
-            if (t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->field_1c4)
-                r = ((TRIBE_Building_Object*)t)->field_1c4;
+            if (t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->host_1c4)
+                r = ((TRIBE_Building_Object*)t)->host_1c4;
             RGE_Action_Object* u = actor_08;
             if (t->owner_0c == u->owner_0c
                 && (r->master_08->id_10 == ((T6288B8Master*)u->master_08)->work_id_108
@@ -214,7 +214,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        if (f40 == 10) {
+        if (target_class_40 == 10) {
             if (!actor_08->owner_0c->Get_48F970()) {
                 SetState_4015F0(2);
                 return;
@@ -223,14 +223,14 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
             return;
         }
         if (target2_14)
-            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, target2_14->id_04);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, target2_14->id_04);
         else if (((T6288B8Master*)actor_08->master_08)->work_id_108 == -1)
-            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, -1);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, -1);
         else {
             RGE_Action_Object* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                 ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                 actor_08->world_x_38, actor_08->world_y_3c, 1, 2, actor_08);
-            o ? actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, o->id_04) : actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, 0);
+            o ? actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, o->id_04) : actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, target_class_40, 0);
         }
         actor_08->SetGraphic_52A380(Value_547F20());
         timer_2C = -10.0f;
@@ -576,7 +576,7 @@ public:
     RGE_Task* type_30;         // +0x30
     T543ED0List* actions_34;      // +0x34
     char pad_38[0x40 - 0x38];
-    int f40;                      // +0x40
+    int target_class_40;                      // +0x40
     int f44;                      // +0x44
     int f48;                      // +0x48
     short w4c;                    // +0x4C
@@ -624,17 +624,17 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             if (timer_2c > 0.0) {
                 timer_2c = -10.0f;
                 if (target2_14)
-                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, target2_14->id_04);
+                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, target_class_40, target2_14->id_04);
                 else if (u->master_08->drop_site_108 == -1)
-                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, f40, -1);
+                    u->Note_170(u->id_04, u->id_04, 0x202, 0x265, target_class_40, -1);
                 else {
                     T543ED0Unit* o = u->owner_0c->arr_78->Find_49A6F0(
                         u->master_08->drop_site_108, u->master_08->drop_site2_10A,
                         u->x_38, u->y_3c, 1, 2, u);
                     if (o)
-                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, o->id_04);
+                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, target_class_40, o->id_04);
                     else
-                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, f40, 0);
+                        unit_08->Note_170(unit_08->id_04, unit_08->id_04, 0x202, 0x265, target_class_40, 0);
                 }
             }
         }
@@ -674,7 +674,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             timer_2c += unit_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2c > 0.0f) {
                 timer_2c = 0;
-                if (f40 == 10)
+                if (target_class_40 == 10)
                     SetState_5C(4);
                 else
                     SetState_5C(0xb);
@@ -865,7 +865,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 else if (unit_08->Group_52BDA0()->PrevTargetType_412C20() != -1)
                     r = unit_08->Group_52BDA0()->Slot_BC(unit_08->Group_52BDA0()->PrevTargetType_412C20());
                 else
-                    r = unit_08->Group_52BDA0()->Slot_BC(f40);
+                    r = unit_08->Group_52BDA0()->Slot_BC(target_class_40);
                 if (r != -1) {
                     int id;
                     if (r == 0) {

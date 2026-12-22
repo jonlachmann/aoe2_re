@@ -187,7 +187,7 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
     field_1DC = 0;
     loadFlag_1E0 = 1;
     inc_depth = 0;
-    field_EA4 = 0;
+    load_if_depth_EA4 = 0;
     memset(inc, 0, sizeof(inc));
     memset(cond_stack, 0, sizeof(cond_stack));
     Reset_410530();
@@ -217,7 +217,7 @@ int TAIRuleEngine::Load_40EF50(const char* name)
         Error_410570(1, 0);
         return 0;
     }
-    int depth = field_EA4;
+    int depth = load_if_depth_EA4;
     cur = line;
     line[0] = 0;
     line_no = 0;
@@ -243,7 +243,7 @@ int TAIRuleEngine::Load_40EF50(const char* name)
     fclose((FILE*)file);
     if (!r)
         return 0;
-    if (depth != field_EA4) {
+    if (depth != load_if_depth_EA4) {
         Error_410570(10, 0);
         return 0;
     }
@@ -445,20 +445,20 @@ int TAIRuleEngine::Next_40F1F0()
 MATCH_FUNC(0x40F4A0)
 int TAIRuleEngine::Empty_40F4A0()
 {
-    return field_EA4 == 0;
+    return load_if_depth_EA4 == 0;
 }
 
 MATCH_FUNC(0x40F4B0)
 int TAIRuleEngine::Check_40F4B0()
 {
-    return field_EA4 == 0x32;
+    return load_if_depth_EA4 == 0x32;
 }
 
 // 0x40F4C0 — the innermost saved load flag (cond_stack[field_EA4 - 1]).
 MATCH_FUNC(0x40F4C0)
 int TAIRuleEngine::Top_40F4C0()
 {
-    int index = this->field_EA4;
+    int index = this->load_if_depth_EA4;
     return *(int*)((char*)this + 0xea4 + index * 4);
 }
 
@@ -1006,8 +1006,8 @@ void TAIRuleEngine::Pop_410390()
 MATCH_FUNC(0x410410)
 void TAIRuleEngine::PopCond_410410()
 {
-    int i = field_EA4 - 1;
-    field_EA4 = i;
+    int i = load_if_depth_EA4 - 1;
+    load_if_depth_EA4 = i;
     this->loadFlag_1E0 = cond_stack[i];
 }
 
@@ -1029,8 +1029,8 @@ void TAIRuleEngine::Push_410430()
 MATCH_FUNC(0x410500)
 void TAIRuleEngine::PushCond_410500()
 {
-    cond_stack[field_EA4] = loadFlag_1E0;
-    field_EA4++;
+    cond_stack[load_if_depth_EA4] = loadFlag_1E0;
+    load_if_depth_EA4++;
 }
 
 // 0x410530 — reset the record behind the +0x3FC pointer (name, -1, flag, 0x19).

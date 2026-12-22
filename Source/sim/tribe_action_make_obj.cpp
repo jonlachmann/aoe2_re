@@ -265,7 +265,7 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
     actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     RGE_Action_Object* u = actor_08;
     if (((TRIBE_Building_Object*)u)->rallySet_1FC) {
-        int id = ((TRIBE_Building_Object*)u)->field_20C;
+        int id = ((TRIBE_Building_Object*)u)->rally_target_20C;
         float x = ((TRIBE_Building_Object*)u)->rallyX_200;
         float y = ((TRIBE_Building_Object*)u)->rallyY_204;
         RGE_Action_Object* t = 0;

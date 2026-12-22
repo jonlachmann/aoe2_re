@@ -28,7 +28,7 @@ public:
 
     RGE_Action_Object* unit_04;             // +0x04
     char pad_08[0x28 - 8];
-    int field_28;                    // +0x28 current target (-1 none)
+    int target_28;                    // +0x28 current target (-1 none)
     char pad_2c[0x9c - 0x2c];
     int* arr_9c;                     // +0x9C ids seen
     int num_a0;                      // +0xA0

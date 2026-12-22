@@ -12,9 +12,9 @@
 // vtable 0x629458 (was C_vt629458)
 class TRIBE_Action_Gen_Wonder_Victory : public RGE_Action {
 public:
-    float f40;                    // +0x40 countdown start (default 2000)
-    unsigned char b44;            // +0x44 1000 warning sent
-    unsigned char b45;            // +0x45 500 warning sent
+    float countdown_40;                    // +0x40 countdown start (default 2000)
+    unsigned char warned_1000_44;            // +0x44 1000 warning sent
+    unsigned char warned_500_45;            // +0x45 500 warning sent
 
     void SetState_54CFB0(unsigned char st);   // 0x54CFB0 slot +0x5C
     char Update_54D120();                     // 0x54D120 update

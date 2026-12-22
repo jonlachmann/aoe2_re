@@ -1,0 +1,788 @@
+[
+{
+"cls": "RGE_Action_Attack",
+"name": "field_40",
+"new": "move_graphic_40",
+"why": "ctor 0x401170: a3, default master run_graphic_CC else walk_graphic_C8"
+},
+{
+"cls": "T_401170",
+"name": "field_40",
+"new": "move_graphic_40",
+"why": "view of RGE_Action_Attack (same field at +0x40): ctor 0x401170: a3, default master run_graphic_CC else walk_graphic_C8"
+},
+{
+"cls": "RGE_Action_Attack",
+"name": "field_44",
+"new": "attack_graphic_44",
+"why": "ctor 0x401170: a4, default master attack_graphic_11c; SetGraphic_52A380(field_44)"
+},
+{
+"cls": "T_401170",
+"name": "field_44",
+"new": "attack_graphic_44",
+"why": "view of RGE_Action_Attack (same field at +0x44): ctor 0x401170: a4, default master attack_graphic_11c; SetGraphic_52A380(field_44)"
+},
+{
+"cls": "RGE_Action_Attack",
+"name": "field_48",
+"new": "idle_graphic_48",
+"why": "ctor 0x401170: a5, default master standing_graphic_18"
+},
+{
+"cls": "T_401170",
+"name": "field_48",
+"new": "idle_graphic_48",
+"why": "view of RGE_Action_Attack (same field at +0x48): ctor 0x401170: a5, default master standing_graphic_18"
+},
+{
+"cls": "RGE_Action_Attack",
+"name": "field_4c",
+"new": "range_4c",
+"why": "ctor 0x401170: a6, default master max_range_134; 0x402230 `range = field_4c`"
+},
+{
+"cls": "T_401170",
+"name": "field_4c",
+"new": "range_4c",
+"why": "view of RGE_Action_Attack (same field at +0x4C): ctor 0x401170: a6, default master max_range_134; 0x402230 `range = field_4c`"
+},
+{
+"cls": "RGE_Action_Attack",
+"name": "field_60",
+"new": "world_y_60",
+"why": "ctor 0x401170: target->world_y_3c (after world_x_5c); Dist_52B510(x, field_60, field_64)"
+},
+{
+"cls": "T_401170",
+"name": "field_60",
+"new": "world_y_60",
+"why": "view of RGE_Action_Attack (same field at +0x60): ctor 0x401170: target->world_y_3c (after world_x_5c); Dist_52B510(x, field_60, field_64)"
+},
+{
+"cls": "RGE_Action_Attack",
+"name": "field_64",
+"new": "world_z_64",
+"why": "ctor 0x401170: target->world_z_40"
+},
+{
+"cls": "T_401170",
+"name": "field_64",
+"new": "world_z_64",
+"why": "view of RGE_Action_Attack (same field at +0x64): ctor 0x401170: target->world_z_40"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_40",
+"new": "dir_x_40",
+"why": "header: direction x; `dx = field_40`"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_44",
+"new": "dir_y_44",
+"why": "direction y; `dy = field_44`"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_48",
+"new": "dir_z_48",
+"why": "direction z; `dz = field_48`"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_4c",
+"new": "vertical_speed_4c",
+"why": "header: vertical speed"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_50",
+"new": "gravity_50",
+"why": "header: gravity"
+},
+{
+"cls": "RGE_Action_Missile",
+"name": "field_54",
+"new": "remaining_dist_54",
+"why": "header: remaining distance"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "field_04",
+"new": "sprite_04",
+"why": "graphic drawer; `field_04 = (C_vt61DEB8_Drawer*)gfx` (ctor param gfx)"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "field_0C",
+"new": "x_0C",
+"why": "draw offset x (Draw_525D20 x arg)"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "field_10",
+"new": "y_10",
+"why": "draw offset y"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "field_14",
+"new": "frame_14",
+"why": "current frame: Draw_525D20 / _525E50 / _525F50 parameter `frame`"
+},
+{
+"cls": "RGE_Active_Sprite",
+"name": "field_16",
+"new": "owner_only_16",
+"why": "owner-only draw flag"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_04",
+"new": "sprite_04",
+"why": "graphic (as RGE_Active_Sprite +0x04)"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_08",
+"new": "kind_08",
+"why": "sprite kind (1 base, 2 animated)"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_14",
+"new": "frame_14",
+"why": "current frame: Draw_525D20 `frame`, Shadow_525880 `cur`"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_16",
+"new": "owner_only_16",
+"why": "owner-only draw flag"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_20",
+"new": "prev_frame_20",
+"why": "previous frame: Shadow_525880 parameter `prev`"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_22",
+"new": "frame_changed_22",
+"why": "frame changed flag (0x41B2C0)"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_23",
+"new": "wrapped_23",
+"why": "animation wrapped flag"
+},
+{
+"cls": "RGE_Active_Animated_Sprite",
+"name": "field_24",
+"new": "play_mode_24",
+"why": "play mode"
+},
+{
+"cls": "RGE_Animated_Object",
+"name": "field_08",
+"new": "master_08",
+"why": "master object (RGE_Static_Object master_08)"
+},
+{
+"cls": "RGE_Animated_Object",
+"name": "field_0c",
+"new": "owner_0c",
+"why": "owner player (RGE_Static_Object owner_0c)"
+},
+{
+"cls": "RGE_Animated_Object",
+"name": "field_10",
+"new": "sprite_10",
+"why": "current graphic (RGE_Static_Object sprite_10)"
+},
+{
+"cls": "RGE_Animated_Object",
+"name": "field_18",
+"new": "sprite_list_18",
+"why": "sprite list (RGE_Static_Object sprite_list_18)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_40",
+"new": "z_40",
+"why": "z after x_38 / y_3c (unit world_z_40)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_168",
+"new": "reload_timer_168",
+"why": "0x435830 sets it to master reload_time_140; IsReloaded_435810 tests <= 0"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "field_168",
+"new": "reload_timer_168",
+"why": "as RGE_Combat_Object +0x168 (reload timer)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "field_195",
+"new": "own_master_195",
+"why": "CopyMaster_537C50 sets 1 after giving the unit a private master copy; RestoreMaster_537C90 clears it"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "field_198",
+"new": "work_rate_198",
+"why": "header: work rate (fadd/fmul in AddHp/MulHp overrides); GatherRate accumulation in 0x537610 / 0x537690"
+},
+{
+"cls": "RGE_Moving_Object",
+"name": "f_b8",
+"new": "angle_b8",
+"why": "facing angle in radians (cos/sin in 0x434FB0, TRIBE angle_B8)"
+},
+{
+"cls": "C_vt621A28_Mid",
+"name": "f_b8",
+"new": "angle_b8",
+"why": "view of RGE_Moving_Object (same field at +0xB8): facing angle in radians (cos/sin in 0x434FB0, TRIBE angle_B8)"
+},
+{
+"cls": "RGE_Player",
+"name": "b155",
+"new": "civ_155",
+"why": "civ id (civ name string 0x69 in 0x5B0C30; Play_51FF10 `civ` argument)"
+},
+{
+"cls": "C_vt622368_4A9FD0",
+"name": "b155",
+"new": "civ_155",
+"why": "view of RGE_Player (same field at +0x155): civ id (civ name string 0x69 in 0x5B0C30; Play_51FF10 `civ` argument)"
+},
+{
+"cls": "C_vt622368_4AA600",
+"name": "b155",
+"new": "civ_155",
+"why": "view of RGE_Player (same field at +0x155): civ id (civ name string 0x69 in 0x5B0C30; Play_51FF10 `civ` argument)"
+},
+{
+"cls": "S622368QOwner",
+"name": "b155",
+"new": "civ_155",
+"why": "view of RGE_Player (same field at +0x155): civ id (civ name string 0x69 in 0x5B0C30; Play_51FF10 `civ` argument)"
+},
+{
+"cls": "RGE_Player",
+"name": "b20",
+"new": "totals_valid_20",
+"why": "header: totals valid"
+},
+{
+"cls": "C_vt622368_4A9FD0",
+"name": "b20",
+"new": "totals_valid_20",
+"why": "view of RGE_Player (same field at +0x20): header: totals valid"
+},
+{
+"cls": "C_vt622368_4AA600",
+"name": "b20",
+"new": "totals_valid_20",
+"why": "view of RGE_Player (same field at +0x20): header: totals valid"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_10",
+"new": "slp_10",
+"why": "DAT Graphic SLP id (0x525080 read order: name, file name, SLP)"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_14",
+"new": "is_loaded_14",
+"why": "DAT Graphic IsLoaded"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_28",
+"new": "old_color_flag_28",
+"why": "DAT Graphic OldColorFlag"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_29",
+"new": "layer_29",
+"why": "DAT Graphic Layer; text loader `layer`"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_2a",
+"new": "player_color_2a",
+"why": "DAT Graphic PlayerColor (table index, <0: caller palette)"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_2c",
+"new": "transparent_selection_2c",
+"why": "DAT Graphic TransparentSelection; text loader `sel`"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_2e",
+"new": "box_x0_2e",
+"why": "DAT Graphic Coordinates[0]; `*minx = field_2e`"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_30",
+"new": "box_y0_30",
+"why": "DAT Graphic Coordinates[1]"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_32",
+"new": "box_x1_32",
+"why": "DAT Graphic Coordinates[2]"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_34",
+"new": "box_y1_34",
+"why": "DAT Graphic Coordinates[3]"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_40",
+"new": "attack_sound_used_40",
+"why": "DAT Graphic AttackSoundUsed (gates the per-angle sound table ents_44)"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_64",
+"new": "speed_mult_64",
+"why": "DAT Graphic SpeedMultiplier (unit speed factor in GetSpeed_48E2D0)"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_68",
+"new": "frame_duration_68",
+"why": "DAT Graphic FrameDuration"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_6c",
+"new": "replay_delay_6c",
+"why": "DAT Graphic ReplayDelay"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_70",
+"new": "sequence_type_70",
+"why": "DAT Graphic SequenceType"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_72",
+"new": "id_72",
+"why": "DAT Graphic ID (text loader: field_72 = id; saved as the graphic id)"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_74",
+"new": "mirroring_mode_74",
+"why": "DAT Graphic MirroringMode"
+},
+{
+"cls": "RGE_Sprite",
+"name": "field_75",
+"new": "editor_flag_75",
+"why": "DAT Graphic EditorFlag (data version >= 10.72)"
+},
+{
+"cls": "TAIRuleEngine",
+"name": "field_EA4",
+"new": "load_if_depth_EA4",
+"why": "#load-if nesting depth (max 0x32)"
+},
+{
+"cls": "TRIBE_Action_Build",
+"name": "f40",
+"new": "counted_worker_40",
+"why": "1: counted in the target +0x194 workers"
+},
+{
+"cls": "C_vt62819C_53D850",
+"name": "f40",
+"new": "counted_worker_40",
+"why": "view of TRIBE_Action_Build (same field at +0x40): 1: counted in the target +0x194 workers"
+},
+{
+"cls": "TRIBE_Action_Gen_Wonder_Victory",
+"name": "f40",
+"new": "countdown_40",
+"why": "countdown start (default 2000)"
+},
+{
+"cls": "C_vt629458_54CC60",
+"name": "f40",
+"new": "countdown_40",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x40): countdown start (default 2000)"
+},
+{
+"cls": "C_vt629458_54CD30",
+"name": "f40",
+"new": "countdown_40",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x40): countdown start (default 2000)"
+},
+{
+"cls": "C_vt629458_54CDE0",
+"name": "f40",
+"new": "countdown_40",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x40): countdown start (default 2000)"
+},
+{
+"cls": "TRIBE_Action_Gen_Wonder_Victory",
+"name": "b44",
+"new": "warned_1000_44",
+"why": "1000 warning sent"
+},
+{
+"cls": "C_vt629458_54CC60",
+"name": "b44",
+"new": "warned_1000_44",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x44): 1000 warning sent"
+},
+{
+"cls": "C_vt629458_54CD30",
+"name": "b44",
+"new": "warned_1000_44",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x44): 1000 warning sent"
+},
+{
+"cls": "TRIBE_Action_Gen_Wonder_Victory",
+"name": "b45",
+"new": "warned_500_45",
+"why": "500 warning sent"
+},
+{
+"cls": "C_vt629458_54CC60",
+"name": "b45",
+"new": "warned_500_45",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x45): 500 warning sent"
+},
+{
+"cls": "C_vt629458_54CD30",
+"name": "b45",
+"new": "warned_500_45",
+"why": "view of TRIBE_Action_Gen_Wonder_Victory (same field at +0x45): 500 warning sent"
+},
+{
+"cls": "TRIBE_Action_Hunt",
+"name": "f40",
+"new": "target_class_40",
+"why": "target class (10: none)"
+},
+{
+"cls": "C_vt6288B8_543ED0",
+"name": "f40",
+"new": "target_class_40",
+"why": "view of TRIBE_Action_Hunt (same field at +0x40): target class (10: none)"
+},
+{
+"cls": "TRIBE_Action_Off_Map_Trade",
+"name": "f44",
+"new": "site_id_44",
+"why": "trade site id (0x5A5400)"
+},
+{
+"cls": "TRIBE_Action_Pack",
+"name": "f40",
+"new": "target_40",
+"why": "target"
+},
+{
+"cls": "TRIBE_Action_Repair",
+"name": "f44",
+"new": "counted_user_44",
+"why": "1: counted in the resource users"
+},
+{
+"cls": "TRIBE_Action_Trade",
+"name": "f50",
+"new": "trade_amount_50",
+"why": "last delivered amount; AddAttr_4AC310(0x65, f50) `amount`"
+},
+{
+"cls": "TRIBE_Action_Transform",
+"name": "f40",
+"new": "new_type_40",
+"why": "owner masters_74 table index handed to SetType"
+},
+{
+"cls": "C_vt629374_54C6B0",
+"name": "f40",
+"new": "new_type_40",
+"why": "view of TRIBE_Action_Transform (same field at +0x40): owner masters_74 table index handed to SetType"
+},
+{
+"cls": "C_vt629374_54C740",
+"name": "f40",
+"new": "new_type_40",
+"why": "view of TRIBE_Action_Transform (same field at +0x40): owner masters_74 table index handed to SetType"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "field_1c4",
+"new": "host_1c4",
+"why": "host building of an annex"
+},
+{
+"cls": "C_vt627428_52F480",
+"name": "field_1c4",
+"new": "host_1c4",
+"why": "view of TRIBE_Building_Object (same field at +0x1C4): host building of an annex"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "field_20C",
+"new": "rally_target_20C",
+"why": "EjectUnit_530460: rally target object id next to rallySet_1FC / rallyX_200 / rallyY_204"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "field_248",
+"new": "pending_terrain_248",
+"why": "0x531720 applies it with M_531550(terrain) then -1; set from `terrain`"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f_fc",
+"new": "target_id_fc",
+"why": "log \"attack targetID=%d\" / \"GetRelic #%d\""
+},
+{
+"cls": "C_vt629C38_56F9C0",
+"name": "f_fc",
+"new": "target_id_fc",
+"why": "view of TacticalAIGroup (same field at +0xFC): log \"attack targetID=%d\" / \"GetRelic #%d\""
+},
+{
+"cls": "TacticalAIGroup",
+"name": "b134",
+"new": "task_repeat_134",
+"why": "task repeat count (0x570BF0)"
+},
+{
+"cls": "C_vt629C38_56F9C0",
+"name": "b134",
+"new": "task_repeat_134",
+"why": "view of TacticalAIGroup (same field at +0x134): task repeat count (0x570BF0)"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f104",
+"new": "target_x_104",
+"why": "target tile x"
+},
+{
+"cls": "C_vt629C38_56F9C0",
+"name": "f104",
+"new": "target_x_104",
+"why": "view of TacticalAIGroup (same field at +0x104): target tile x"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f108",
+"new": "target_y_108",
+"why": "target tile y"
+},
+{
+"cls": "C_vt629C38_56F9C0",
+"name": "f108",
+"new": "target_y_108",
+"why": "view of TacticalAIGroup (same field at +0x108): target tile y"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f10c",
+"new": "target_z_10c",
+"why": "target tile z"
+},
+{
+"cls": "C_vt629C38_56F9C0",
+"name": "f10c",
+"new": "target_z_10c",
+"why": "view of TacticalAIGroup (same field at +0x10C): target tile z"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f244",
+"new": "random_x_244",
+"why": "random-move point x (0x570BF0)"
+},
+{
+"cls": "TacticalAIGroup",
+"name": "f24c",
+"new": "random_y_24c",
+"why": "random-move point y"
+},
+{
+"cls": "TribeCivilianUnitAIModule",
+"name": "f48",
+"new": "range_48",
+"why": "range"
+},
+{
+"cls": "TribePreyUnitAIModule",
+"name": "field_28",
+"new": "target_28",
+"why": "current target (-1 none)"
+},
+{
+"cls": "TribeSoldierUnitAIModule",
+"name": "field_28",
+"new": "order_28",
+"why": "current order"
+},
+{
+"cls": "TribeStrategyAIModule",
+"name": "f740",
+"new": "error_file_740",
+"why": "parse error: file name"
+},
+{
+"cls": "TObNode",
+"name": "c1C",
+"new": "min_y_idx_1C",
+"why": "index into v_20: min y"
+},
+{
+"cls": "TObNode",
+"name": "c1D",
+"new": "max_y_idx_1D",
+"why": "index into v_20: max y"
+},
+{
+"cls": "TObNode",
+"name": "c1E",
+"new": "max_x_idx_1E",
+"why": "index into v_20: max x"
+},
+{
+"cls": "TObNode",
+"name": "c1F",
+"new": "min_x_idx_1F",
+"why": "index into v_20: min x"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "byte_35",
+"new": "facet_35",
+"why": "sprite facet: Add_524420 parameter `frame`; TRIBE code calls it facet_35; the union alias byte_35 of facet_35 removed, its uses renamed"
+},
+{
+"cls": "AIModule",
+"name": "field_4c",
+"new": "player_4c",
+"why": "Init_411450: `field_4c = player`"
+},
+{
+"cls": "RGE_RMM_Land_Generator",
+"name": "f1458",
+"new": "terrain_1458",
+"why": "GrowTerrain_47E630 parameter `ter`"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f_1a8",
+"new": "sn_1a8",
+"why": "base of the strategic-number copy (239 ints, sn[0] .. sn[238] up to recs_564): 0x57xxxx indexes (&f_1a8)[148] / [149] / [203] / [204]"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f230",
+"new": "sn_zero_priority_distance_230",
+"why": "strategic number 34 (sn-zero-priority-distance): +0x1A8 + 4*34 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f2d0",
+"new": "sn_maximum_town_size_2d0",
+"why": "strategic number 74 (sn-maximum-town-size): +0x1A8 + 4*74 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f2d8",
+"new": "sn_consecutive_idle_unit_limit_2d8",
+"why": "strategic number 76 (sn-consecutive-idle-unit-limit): +0x1A8 + 4*76 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f_348",
+"new": "sn_initial_attack_delay_348",
+"why": "strategic number 104 (sn-initial-attack-delay): +0x1A8 + 4*104 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f3c0",
+"new": "sn_initial_attack_delay_type_3c0",
+"why": "strategic number 134 (sn-initial-attack-delay-type): +0x1A8 + 4*134 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f444",
+"new": "sn_initial_exploration_required_444",
+"why": "strategic number 167 (sn-initial-exploration-required): +0x1A8 + 4*167 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f4b8",
+"new": "sn_coop_share_attacking_4b8",
+"why": "strategic number 196 (sn-coop-share-attacking): +0x1A8 + 4*196 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f4bc",
+"new": "sn_coop_share_attacking_interval_4bc",
+"why": "strategic number 197 (sn-coop-share-attacking-interval): +0x1A8 + 4*197 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f508",
+"new": "sn_minimum_amount_for_trading_508",
+"why": "strategic number 216 (sn-minimum-amount-for-trading): +0x1A8 + 4*216 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f530",
+"new": "sn_number_forward_builders_530",
+"why": "strategic number 226 (sn-number-forward-builders): +0x1A8 + 4*226 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f534",
+"new": "sn_percent_attack_soldiers_534",
+"why": "strategic number 227 (sn-percent-attack-soldiers): +0x1A8 + 4*227 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f538",
+"new": "sn_percent_attack_boats_538",
+"why": "strategic number 228 (sn-percent-attack-boats): +0x1A8 + 4*228 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f53c",
+"new": "sn_do_not_scale_for_difficulty_level_53c",
+"why": "strategic number 229 (sn-do-not-scale-for-difficulty-level): +0x1A8 + 4*229 (header sn[] comments; AddConst_40ECA0 table)"
+},
+{
+"cls": "TribeTacticalAIModule",
+"name": "f540",
+"new": "sn_group_form_distance_540",
+"why": "strategic number 230 (sn-group-form-distance): +0x1A8 + 4*230 (header sn[] comments; AddConst_40ECA0 table)"
+}
+]

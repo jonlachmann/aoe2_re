@@ -185,7 +185,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
                              y, 0xbe, 0x1e, color, 0, 1, 0))
                 return;
         }
-        g_game_6645c4->GetMessageText_028(0x69, w->players_4c[p]->b155, 0, (int)civ, 100);
+        g_game_6645c4->GetMessageText_028(0x69, w->players_4c[p]->civ_155, 0, (int)civ, 100);
         if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
             return;
         if (i != g_comm_handler_664520->GetMe_42D470()

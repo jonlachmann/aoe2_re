@@ -89,10 +89,10 @@ public:
     virtual void SetTarget_402960(RGE_Static_Object* a1);   // override (slot +0x54)
     virtual void SetState_4015F0(unsigned char st);   // override (slot +0x5C)
 
-    int field_40;                 // +0x40
-    int field_44;                 // +0x44
-    int field_48;                 // +0x48
-    float field_4c;                // +0x4C
+    int move_graphic_40;                 // +0x40
+    int attack_graphic_44;                 // +0x44
+    int idle_graphic_48;                 // +0x48
+    float range_4c;                // +0x4C
     float field_50;                // +0x50
     short field_54;               // +0x54
     short field_56;               // +0x56
@@ -101,8 +101,8 @@ public:
     unsigned char field_5a;       // +0x5A
     char pad_5b;
     float world_x_5c;               // +0x5C
-    float field_60;               // +0x60
-    float field_64;               // +0x64
+    float world_y_60;               // +0x60
+    float world_z_64;               // +0x64
 
     int M_4015E0();
     int M_402230(int* out);

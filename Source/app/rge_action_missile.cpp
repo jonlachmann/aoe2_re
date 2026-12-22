@@ -271,7 +271,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         float dy = y - u->world_y_3c;
         float dz = z - u->world_z_40;
         float dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
-        field_54 = dist;
+        remaining_dist_54 = dist;
         if (((M406830*)u->master_08)->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && target_10->Get_407C70() > 0.0) {
             float speed = target_10->Get_407C70();
             if (speed > 1.15f)
@@ -294,10 +294,10 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         RGE_Action_Object* v = actor_08;
         switch (((M406830*)v->master_08)->arc_16c) {
         case 0:
-            field_40 = dx / dist;
-            field_44 = dy / dist;
-            field_48 = dz / dist;
-            v->SetAngle_48D470((float)atan2(field_44, field_40));
+            dir_x_40 = dx / dist;
+            dir_y_44 = dy / dist;
+            dir_z_48 = dz / dist;
+            v->SetAngle_48D470((float)atan2(dir_y_44, dir_x_40));
             timer_2C = 0;
             break;
         case 1:
@@ -307,9 +307,9 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
             SetState_4015F0(4);
             break;
         case 3:
-            field_40 = dx;
-            field_44 = dy;
-            field_48 = dz;
+            dir_x_40 = dx;
+            dir_y_44 = dy;
+            dir_z_48 = dz;
             v->SetAngle_48D470((float)atan2(dy, dx));
             break;
         }
@@ -318,16 +318,16 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         if (m->arc_174 != 0.0f) {
             double ht = (m->speed_c4 > 0.0f ? dist / m->speed_c4 : 0.0f) * 0.5f;
             double h = m->arc_174 > 0.0f ? -(dist * m->arc_174) : dist * m->arc_174 * dist;
-            field_50 = 2.0f * h / (ht * ht);
-            field_4c = -(field_50 * ht);
+            gravity_50 = 2.0f * h / (ht * ht);
+            vertical_speed_4c = -(gravity_50 * ht);
         } else {
-            field_4c = 0;
-            field_50 = 0;
+            vertical_speed_4c = 0;
+            gravity_50 = 0;
         }
         RGE_Sprite* sp = v->sprite_10;
-        if (sp->count_5e > 1 && (sp->field_70 & 1) != 1)
+        if (sp->count_5e > 1 && (sp->sequence_type_70 & 1) != 1)
             ((G406830*)v->sprite_list_18)->SetFrame_1C(sp, (int)((float)atan2(((M406830*)v->master_08)->speed_c4,
-                                         (field_48 + field_4c) * 0.5f) * sp->count_5e * g_61cca4));
+                                         (dir_z_48 + vertical_speed_4c) * 0.5f) * sp->count_5e * g_61cca4));
         SetState_4015F0(4);
         break;
     }
@@ -486,32 +486,32 @@ char RGE_Action_Missile::Update_406B70()
         unsigned char arc = ((CC40Obj*)actor_08)->master_08->b16c;
         if (arc != 0) {
             if (arc == 3) {
-                dx = field_40;
-                dy = field_44;
-                dz = field_48;
-                field_54 = 0.0f;
+                dx = dir_x_40;
+                dy = dir_y_44;
+                dz = dir_z_48;
+                remaining_dist_54 = 0.0f;
             }
         } else {
-            dx = step * field_40;
-            dy = step * field_44;
-            dz = step * field_48;
+            dx = step * dir_x_40;
+            dy = step * dir_y_44;
+            dz = step * dir_z_48;
             timer_2C += step;
-            field_54 -= step;
+            remaining_dist_54 -= step;
             if (timer_2C >= ((CC40Obj*)actor_08)->range_170)
                 SetState_4015F0(1);
         }
         if (((CC40Obj*)actor_08)->master_08->f174 != 0.0f) {
-            float a = t * field_50;
-            dz += (a * 0.5f + field_4c) * t;
-            field_4c += a;
+            float a = t * gravity_50;
+            dz += (a * 0.5f + vertical_speed_4c) * t;
+            vertical_speed_4c += a;
         }
         ((CC40Obj*)actor_08)->M_48D440(dx, dy, dz);
         RGE_Sprite* s = actor_08->sprite_10;
-        if (s->count_5e > 1 && (s->field_70 & 1) != 1) {
+        if (s->count_5e > 1 && (s->sequence_type_70 & 1) != 1) {
             ((CC40Obj*)actor_08)->gfx_18->SetFrame_1C(s, (int)((float)atan2(((CC40Obj*)actor_08)->master_08->b16c == 0 ? step : sqrt(dy * dy + dx * dx),
                                                          dz * 0.5f) * s->count_5e * g_61cca4));
         }
-        if (field_54 > 0.1f)
+        if (remaining_dist_54 > 0.1f)
             ((CC40Obj*)actor_08)->b174 = 1;
         else
             ((CC40Obj*)actor_08)->b174 = 0;
@@ -653,10 +653,10 @@ MATCH_FUNC(0x407300)
 void RGE_Action_Missile::M_407300(void* a1)
 {
     sub_4098D0(a1);
-    sub_4BEBD0((int)a1, &this->field_40, 4);
-    sub_4BEBD0((int)a1, &this->field_44, 4);
-    sub_4BEBD0((int)a1, &this->field_48, 4);
-    sub_4BEBD0((int)a1, &this->field_4c, 4);
-    sub_4BEBD0((int)a1, &this->field_50, 4);
-    sub_4BEBD0((int)a1, &this->field_54, 4);
+    sub_4BEBD0((int)a1, &this->dir_x_40, 4);
+    sub_4BEBD0((int)a1, &this->dir_y_44, 4);
+    sub_4BEBD0((int)a1, &this->dir_z_48, 4);
+    sub_4BEBD0((int)a1, &this->vertical_speed_4c, 4);
+    sub_4BEBD0((int)a1, &this->gravity_50, 4);
+    sub_4BEBD0((int)a1, &this->remaining_dist_54, 4);
 }

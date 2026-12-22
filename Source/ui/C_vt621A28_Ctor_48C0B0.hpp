@@ -32,7 +32,7 @@ public:
         f_ac = 0;
         f_b0 = 0;
         f_b4 = 0;
-        f_b8 = 0;
+        angle_b8 = 0;
         f_bc = 0;
         f_c0 = 0;
         f_c4 = 0;
@@ -67,7 +67,7 @@ public:
         f_ac = 0;
         f_b0 = 0;
         f_b4 = 0;
-        f_b8 = 0;
+        angle_b8 = 0;
         f_bc = 0;
         f_c0 = 0;
         f_c4 = 0;
@@ -97,7 +97,7 @@ public:
     }
     char pad_04[0xa8 - 4];
     float f_a8, f_ac, f_b0, f_b4;               // +0xA8..+0xB4
-    float f_b8;                               // +0xB8 facing angle (0x48C240 fst)
+    float angle_b8;                               // +0xB8 facing angle (0x48C240 fst)
     float f_bc;                                 // +0xBC
     char f_c0;                                // +0xC0
     char pad_c1[3];

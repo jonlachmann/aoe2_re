@@ -280,8 +280,8 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
         }
         RGE_Action_Object* o = (RGE_Action_Object*)target_10;
         RGE_Action_Object* p = o;
-        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4)
-            p = ((TRIBE_Building_Object*)o)->field_1c4;
+        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4)
+            p = ((TRIBE_Building_Object*)o)->host_1c4;
         RGE_Action_Object* u = actor_08;
         if (o->owner_0c == u->owner_0c && p->master_08->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget2_409B50(o);
@@ -450,7 +450,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
             unit_08->Res_88(0x39, 1.0f);
             return 0;
         }
-        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->field_70 & 1))
+        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->sequence_type_70 & 1))
             SetState_5C(8);
         break;
     case 8:
@@ -544,8 +544,8 @@ int TRIBE_Action_Kidnap::MoveTo_53F0B0(RGE_Action_Object* o, float x, float y, f
 {
     RGE_Action_Object* p = o;
     if (o) {
-        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4)
-            p = ((TRIBE_Building_Object*)o)->field_1c4;
+        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4)
+            p = ((TRIBE_Building_Object*)o)->host_1c4;
         RGE_Action_Object* u = actor_08;
         if (o->owner_0c == u->owner_0c && p->master_08->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);
@@ -573,8 +573,8 @@ int TRIBE_Action_Kidnap::Work_53F150(RGE_Action_Object* o, float x, float y, flo
         if (o == (RGE_Action_Object*)target2_14 && state_0c == 8)
             return 1;
         RGE_Action_Object* p = o;
-        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4)
-            p = ((TRIBE_Building_Object*)o)->field_1c4;
+        if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4)
+            p = ((TRIBE_Building_Object*)o)->host_1c4;
         RGE_Action_Object* u = actor_08;
         if (o->owner_0c == u->owner_0c && p->master_08->id_10 == 0x6d && u->attribute_type_held_4c == 0x39) {
             SetTarget_402960(0);

@@ -223,12 +223,12 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
         }
         actor_08->SetGraphic_52A380(Value_547EF0());
         if (f40 < 0) {
-            f44 = ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Find_5A5400(actor_08);
-            if (f44 < 0) {
+            site_id_44 = ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Find_5A5400(actor_08);
+            if (site_id_44 < 0) {
                 SetState_4015F0(3);
                 return;
             }
-            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f44);
+            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(site_id_44);
             float j = ((float)rand() * timer_2C) * g_flt_0_1_61E0D4 * g_61cca0;
             timer_2C = j + timer_2C;
         } else
@@ -240,7 +240,7 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
         return;
     case 100:
         if (f40 < 0)
-            ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->M_5A5490(actor_08, f44);
+            ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->M_5A5490(actor_08, site_id_44);
         else
             ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Apply_5A56C0(f40, actor_08);
         ((RGE_Static_Object*)actor_08)->SetLocation_48CF00(targetX_20, targetY_24, targetZ_28);

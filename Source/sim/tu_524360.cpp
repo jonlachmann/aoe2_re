@@ -72,7 +72,7 @@ void C_cluster_524360::Grow_5243D0()
 // `count` seconds ahead (count < 0: the sprite's own duration; flag 4 sprites
 // get a random start offset). Real-time (0x20) entries never expire.
 #include "crt/win32_imports.hpp"
-static inline float SpritePeriod(RGE_Sprite* s) { return s->field_68; }
+static inline float SpritePeriod(RGE_Sprite* s) { return s->frame_duration_68; }
 MATCH_FUNC(0x524420)
 T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
 {
@@ -121,7 +121,7 @@ T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int
         count = a6;
     else
         count = (int)(sprite->count_5e * SpritePeriod(sprite)) + 1;
-    if (sprite->field_70 & 4) {
+    if (sprite->sequence_type_70 & 4) {
         float len = sprite->count_5e * SpritePeriod(sprite);
         if (++field_108 > 100)
             field_108 = 0;
@@ -328,7 +328,7 @@ void C_cluster_524360::Save_5249E0(int fd)
         sub_4BEBD0(fd, &n->time_08, 4);
         sub_4BEBD0(fd, &n->field_0c, 4);
         sub_4BEBD0(fd, &n->count_10, 4);
-        sub_4BEBD0(fd, &n->sprite_28->field_72, 2);
+        sub_4BEBD0(fd, &n->sprite_28->id_72, 2);
         sub_4BEBD0(fd, &n->x_1c, 4);
         sub_4BEBD0(fd, &n->y_20, 4);
         sub_4BEBD0(fd, &n->field_24, 4);

@@ -49,7 +49,7 @@ public:
     char field_161;               // +0x161
     char pad_162[0x164 - 0x162];
     int field_164;                // +0x164 (0x434FB0)
-    float field_168;              // +0x168
+    float reload_timer_168;              // +0x168
     char field_16C;               // +0x16C
     char pad_16D[3];
     union {
@@ -65,9 +65,9 @@ public:
     float field_18C;              // +0x18C
     float field_190;              // +0x190
     char field_194;               // +0x194
-    char field_195;               // +0x195
+    char own_master_195;               // +0x195
     char pad_196[2];
-    float field_198;              // +0x198 work rate (0x533A00 fadd/fstp, 0x533A30 fmul/fstp, 0x531740 fld)
+    float work_rate_198;              // +0x198 work rate (0x533A00 fadd/fstp, 0x533A30 fmul/fstp, 0x531740 fld)
     char field_19C;               // +0x19C
     char overlayShown_19D;               // +0x19D sprite overlay shown (0x5336C0)
     char pad_19E[2];

@@ -17,9 +17,9 @@ int main()
     float f = e->TravelFactor_434BE0(0);
     if (f != 1.0f) { printf("TravelFactor_434BE0 %f != 1.0\n", f); failures++; }
 
-    e->field_168 = 1;
+    e->reload_timer_168 = 1;
     if (e->IsReloaded_435810() != 0) { printf("IsReloaded_435810 expect 0 above 0.0\n"); failures++; }
-    e->field_168 = -1;
+    e->reload_timer_168 = -1;
     if (e->IsReloaded_435810() != 1) { printf("IsReloaded_435810 expect 1 below 0.0\n"); failures++; }
 
     RGE_Animated_Object* d = (RGE_Animated_Object*)calloc(1, sizeof(RGE_Animated_Object));

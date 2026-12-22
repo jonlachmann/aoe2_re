@@ -341,8 +341,8 @@ T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) :
 {
     this->type_04 = 3;
     this->field_30 = a2;
-    if (target != 0 && ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->field_1c4 != 0)
-        target = ((TRIBE_Building_Object*)target)->field_1c4;
+    if (target != 0 && ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->host_1c4 != 0)
+        target = ((TRIBE_Building_Object*)target)->host_1c4;
     Hook_409AD0(target);
     TargetPoint_403740(&this->field_20, &this->field_24);
 }

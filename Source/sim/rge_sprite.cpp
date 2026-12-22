@@ -12,35 +12,35 @@ MATCH_FUNC(0x525010)
 RGE_Sprite* RGE_Sprite::Init_525010(short id)
 {
     table_18 = 0;
-    field_72 = id;
+    id_72 = id;
     field_20 = 0;
     field_24 = 0;
     name_48[0] = 0;
     name_00[0] = 0;
-    field_10 = 0;
+    slp_10 = 0;
     count_5e = 0;
     count_60 = 0;
-    field_2a = 0;
-    field_2e = 0;
-    field_30 = 0;
-    field_32 = 0;
-    field_34 = 0;
-    field_64 = 0;
-    field_68 = 0;
-    field_6c = 0;
+    player_color_2a = 0;
+    box_x0_2e = 0;
+    box_y0_30 = 0;
+    box_x1_32 = 0;
+    box_y1_34 = 0;
+    speed_mult_64 = 0;
+    frame_duration_68 = 0;
+    replay_delay_6c = 0;
     count_36 = 0;
-    field_14 = 0;
+    is_loaded_14 = 0;
     entry_1c = 0;
     sound_3c = 0;
-    field_74 = 0;
-    field_28 = 0;
-    field_29 = 0;
-    field_2c = 0;
-    field_40 = 0;
-    field_70 = 0;
+    mirroring_mode_74 = 0;
+    old_color_flag_28 = 0;
+    layer_29 = 0;
+    transparent_selection_2c = 0;
+    attack_sound_used_40 = 0;
+    sequence_type_70 = 0;
     data_38 = 0;
     ents_44 = 0;
-    field_75 = 0;
+    editor_flag_75 = 0;
     return this;
 }
 
@@ -55,31 +55,31 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
     field_24 = 0;
     sub_4BE980(fd, name_48, 0x15);
     sub_4BE980(fd, name_00, 0xd);
-    sub_4BE980(fd, &field_10, 4);
-    sub_4BE980(fd, &field_14, 1);
-    sub_4BE980(fd, &field_28, 1);
-    sub_4BE980(fd, &field_29, 1);
-    sub_4BE980(fd, &field_2a, 2);
-    sub_4BE980(fd, &field_2c, 1);
-    sub_4BE980(fd, &field_2e, 2);
-    sub_4BE980(fd, &field_30, 2);
-    sub_4BE980(fd, &field_32, 2);
-    sub_4BE980(fd, &field_34, 2);
+    sub_4BE980(fd, &slp_10, 4);
+    sub_4BE980(fd, &is_loaded_14, 1);
+    sub_4BE980(fd, &old_color_flag_28, 1);
+    sub_4BE980(fd, &layer_29, 1);
+    sub_4BE980(fd, &player_color_2a, 2);
+    sub_4BE980(fd, &transparent_selection_2c, 1);
+    sub_4BE980(fd, &box_x0_2e, 2);
+    sub_4BE980(fd, &box_y0_30, 2);
+    sub_4BE980(fd, &box_x1_32, 2);
+    sub_4BE980(fd, &box_y1_34, 2);
     sub_4BE980(fd, &count_36, 2);
     sub_4BE980(fd, &idx, 2);
-    sub_4BE980(fd, &field_40, 1);
+    sub_4BE980(fd, &attack_sound_used_40, 1);
     sub_4BE980(fd, &count_5e, 2);
     sub_4BE980(fd, &count_60, 2);
-    sub_4BE980(fd, &field_64, 4);
-    sub_4BE980(fd, &field_68, 4);
-    sub_4BE980(fd, &field_6c, 4);
-    sub_4BE980(fd, &field_70, 1);
-    sub_4BE980(fd, &field_72, 2);
-    sub_4BE980(fd, &field_74, 1);
+    sub_4BE980(fd, &speed_mult_64, 4);
+    sub_4BE980(fd, &frame_duration_68, 4);
+    sub_4BE980(fd, &replay_delay_6c, 4);
+    sub_4BE980(fd, &sequence_type_70, 1);
+    sub_4BE980(fd, &id_72, 2);
+    sub_4BE980(fd, &mirroring_mode_74, 1);
     if (g_6611fc >= 10.72f)
-        sub_4BE980(fd, &field_75, 1);
+        sub_4BE980(fd, &editor_flag_75, 1);
     else
-        field_75 = 0;
+        editor_flag_75 = 0;
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
         data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
@@ -87,7 +87,7 @@ RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table*
     } else {
         data_38 = 0;
     }
-    if (field_40) {
+    if (attack_sound_used_40) {
         ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
@@ -114,34 +114,34 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
     short pal_idx, ncues;
     short prev = -1;
     short n = 0;
-    field_72 = id;
+    id_72 = id;
     table_18 = 0;
     field_20 = 0;
     field_24 = 0;
     if (fscanf_5FE1FC(f, " %s %s %d %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %hd %f %f %f %hd %hd %hd %hd",
-            name_48, name_00, &field_10, &count_5e, &count_60, &mir, &type, &layer, &field_2a,
-            &flag4, &sel, &flag1, &flag2, &flag8, &field_2e, &field_30, &field_32, &field_34,
-            &field_64, &field_68, &field_6c, &sound, &count_36, &pal_idx, &ncues) == -1)
+            name_48, name_00, &slp_10, &count_5e, &count_60, &mir, &type, &layer, &player_color_2a,
+            &flag4, &sel, &flag1, &flag2, &flag8, &box_x0_2e, &box_y0_30, &box_x1_32, &box_y1_34,
+            &speed_mult_64, &frame_duration_68, &replay_delay_6c, &sound, &count_36, &pal_idx, &ncues) == -1)
         return this;
-    field_14 = 0;
+    is_loaded_14 = 0;
     entry_1c = 0;
     sound_3c = (pal_idx >= 0) ? sounds[pal_idx] : 0;
     if (mir > 0)
-        field_74 = (count_60 >> 2) + (count_60 >> 1);
+        mirroring_mode_74 = (count_60 >> 2) + (count_60 >> 1);
     else
-        field_74 = 0;
-    field_28 = (unsigned char)type;
-    field_29 = (unsigned char)layer;
-    field_2c = (unsigned char)sel;
-    field_75 = (unsigned char)sound;
-    field_40 = ncues > 0;
-    field_70 = flag1 > 0;
+        mirroring_mode_74 = 0;
+    old_color_flag_28 = (unsigned char)type;
+    layer_29 = (unsigned char)layer;
+    transparent_selection_2c = (unsigned char)sel;
+    editor_flag_75 = (unsigned char)sound;
+    attack_sound_used_40 = ncues > 0;
+    sequence_type_70 = flag1 > 0;
     if (flag2)
-        field_70 += 2;
+        sequence_type_70 += 2;
     if (flag4)
-        field_70 += 4;
+        sequence_type_70 += 4;
     if (flag8)
-        field_70 += 8;
+        sequence_type_70 += 8;
     if (count_36 > 0) {
         data_38 = (T525Delta*)calloc_5F8FF0(count_36, 0x10);
         for (short i = 0; i < count_36; i++) {
@@ -151,7 +151,7 @@ RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
     } else {
         data_38 = 0;
     }
-    if (field_40) {
+    if (attack_sound_used_40) {
     ents_44 = (T525Ent*)calloc_5F8FF0(count_60, 0x14);
     for (short i = 0; i < count_60; i++) {
         for (int j = 0; j < 3; j++)
@@ -187,9 +187,9 @@ public:
 MATCH_FUNC(0x5255B0)
 TSpriteRec_5255B0::~TSpriteRec_5255B0()
 {
-    if (entry_1c && field_14) {
+    if (entry_1c && is_loaded_14) {
         delete entry_1c;
-        field_14 = 0;
+        is_loaded_14 = 0;
     }
     entry_1c = 0;
     if (ents_44) {
@@ -231,31 +231,31 @@ void RGE_Sprite::Save_525670(int fd)
         idx = sound_3c->id_0c;
     sub_4BEBD0(fd, name_48, 0x15);
     sub_4BEBD0(fd, name_00, 0xd);
-    sub_4BEBD0(fd, &field_10, 4);
-    sub_4BEBD0(fd, &field_14, 1);
-    sub_4BEBD0(fd, &field_28, 1);
-    sub_4BEBD0(fd, &field_29, 1);
-    sub_4BEBD0(fd, &field_2a, 2);
-    sub_4BEBD0(fd, &field_2c, 1);
-    sub_4BEBD0(fd, &field_2e, 2);
-    sub_4BEBD0(fd, &field_30, 2);
-    sub_4BEBD0(fd, &field_32, 2);
-    sub_4BEBD0(fd, &field_34, 2);
+    sub_4BEBD0(fd, &slp_10, 4);
+    sub_4BEBD0(fd, &is_loaded_14, 1);
+    sub_4BEBD0(fd, &old_color_flag_28, 1);
+    sub_4BEBD0(fd, &layer_29, 1);
+    sub_4BEBD0(fd, &player_color_2a, 2);
+    sub_4BEBD0(fd, &transparent_selection_2c, 1);
+    sub_4BEBD0(fd, &box_x0_2e, 2);
+    sub_4BEBD0(fd, &box_y0_30, 2);
+    sub_4BEBD0(fd, &box_x1_32, 2);
+    sub_4BEBD0(fd, &box_y1_34, 2);
     sub_4BEBD0(fd, &count_36, 2);
     sub_4BEBD0(fd, &idx, 2);
-    sub_4BEBD0(fd, &field_40, 1);
+    sub_4BEBD0(fd, &attack_sound_used_40, 1);
     sub_4BEBD0(fd, &count_5e, 2);
     sub_4BEBD0(fd, &count_60, 2);
-    sub_4BEBD0(fd, &field_64, 4);
-    sub_4BEBD0(fd, &field_68, 4);
-    sub_4BEBD0(fd, &field_6c, 4);
-    sub_4BEBD0(fd, &field_70, 1);
-    sub_4BEBD0(fd, &field_72, 2);
-    sub_4BEBD0(fd, &field_74, 1);
-    sub_4BEBD0(fd, &field_75, 1);
+    sub_4BEBD0(fd, &speed_mult_64, 4);
+    sub_4BEBD0(fd, &frame_duration_68, 4);
+    sub_4BEBD0(fd, &replay_delay_6c, 4);
+    sub_4BEBD0(fd, &sequence_type_70, 1);
+    sub_4BEBD0(fd, &id_72, 2);
+    sub_4BEBD0(fd, &mirroring_mode_74, 1);
+    sub_4BEBD0(fd, &editor_flag_75, 1);
     if (data_38)
         sub_4BEBD0(fd, data_38, count_36 * 16);
-    if (field_40) {
+    if (attack_sound_used_40) {
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
                 int k;
@@ -274,7 +274,7 @@ MATCH_FUNC(0x525870)
 void RGE_Sprite::Set_525870(int unused)
 {
     this->entry_1c = 0;
-    this->field_14 = 1;
+    this->is_loaded_14 = 1;
 }
 
 // 0x525880 — play the frame-transition sounds between frames `from` and
@@ -297,7 +297,7 @@ void RGE_Sprite::Sound_525880(short from, short to, short facing, RGE_Static_Obj
         } else
             sound_3c->Play_51FF10(2, pan, vol, -1, -1);
     }
-    if (!field_40)
+    if (!attack_sound_used_40)
         return;
     if (from < to) {
         for (int i = 0; i < 3; i++) {
@@ -333,11 +333,11 @@ void RGE_Sprite::Sound_525880(short from, short to, short facing, RGE_Static_Obj
 MATCH_FUNC(0x525A40)
 bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
 {
-    if (field_74 && count_60 == 2) {
+    if (mirroring_mode_74 && count_60 == 2) {
         *frame = a2;
         return *(bool*)&a1;
     }
-    if (field_74 && (a1 > field_74 || a1 < count_60 >> 2)) {
+    if (mirroring_mode_74 && (a1 > mirroring_mode_74 || a1 < count_60 >> 2)) {
         if (a1 > count_60 >> 1)
             *frame = (count_60 >> 1) - a1 + count_60;
         else
@@ -345,7 +345,7 @@ bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
         *frame = (*frame - (count_60 >> 2)) * count_5e + a2;
         return 1;
     }
-    if (field_74) {
+    if (mirroring_mode_74) {
         *frame = (a1 - (count_60 >> 2)) * count_5e + a2;
         return 0;
     }
@@ -374,42 +374,42 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
     if (a2 >= count_5e)
         a2 = 0;
     if (entry_1c == 0) {
-        if (!field_14)
+        if (!is_loaded_14)
             return;
         sub_499BC0(&name, name_00, ".shp");
         unsigned long t0 = timeGetTime();
-        entry_1c = new TShape(name, field_10);
+        entry_1c = new TShape(name, slp_10);
         g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
         free_5F90B0(name);
     }
     field_24 = 0;
-    int m = field_29;
+    int m = layer_29;
     g_7407a4 = m;
     if (m < a7)
         g_7407a4 = a7;
     if (g_7407b0) {
         g_7407b0->field_78 = 0;
-        if (field_2e)
-            g_7407b0->field_78 = &field_2e;
+        if (box_x0_2e)
+            g_7407b0->field_78 = &box_x0_2e;
     }
     if (Frame_525A40(a1, a2, &frame)) {
-        if (field_2a < 0) {
+        if (player_color_2a < 0) {
             if (pal)
                 sub_619860(pal->f_0C);
             entry_1c->Draw_51F1A0(area, x, y, frame, 0);
         } else {
-            if (table_18[field_2a])
-                sub_619860(table_18[field_2a]->f_0C);
+            if (table_18[player_color_2a])
+                sub_619860(table_18[player_color_2a]->f_0C);
             entry_1c->Draw_51F1A0(area, x, y, frame, 0);
         }
     } else {
-        if (field_2a < 0) {
+        if (player_color_2a < 0) {
             if (pal)
                 sub_619860(pal->f_0C);
             entry_1c->Draw_51EFF0(area, x, y, frame, 0);
         } else {
-            if (table_18[field_2a])
-                sub_619860(table_18[field_2a]->f_0C);
+            if (table_18[player_color_2a])
+                sub_619860(table_18[player_color_2a]->f_0C);
             entry_1c->Draw_51EFF0(area, x, y, frame, 0);
         }
     }
@@ -447,14 +447,14 @@ int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, R
             if (d->frame_0c < 0 || d->frame_0c == frame) {
                 RGE_Sprite* c = d->sprite_04;
                 int sf = c->count_60 * frame / count_60;
-                if (c->field_29 <= 10)
+                if (c->layer_29 <= 10)
                     c->Draw_525B00(sf, a2, d->x_08 + x0, d->y_0a + y0, pal, area, a9);
                 else
                     c->Draw_525B00(sf, a2, d->x_08 + x1, d->y_0a + y1, pal, area, a9);
             }
         }
     } else {
-        if (field_29 <= 10)
+        if (layer_29 <= 10)
             Draw_525B00(frame, a2, x0, y0, pal, area, a9);
         else
             Draw_525B00(frame, a2, x1, y1, pal, area, a9);
@@ -474,11 +474,11 @@ char RGE_Sprite::Draw_525E50(int frame, int a2, int x, int y, RGE_Color_Table* p
         for (i = 0; i < count_36; i++) {
             RGE_Sprite* c = data_38[i].sprite_04;
             T525Delta* d = &data_38[i];
-            if (c->field_29 == 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
+            if (c->layer_29 == 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
         }
     } else {
-        if (field_29 == 0x14)
+        if (layer_29 == 0x14)
             Draw_525B00(frame, a2, x, y, pal, area, 0);
         i = 1;
     }
@@ -503,11 +503,11 @@ char RGE_Sprite::Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* p
         for (i = 0; i < count_36; i++) {
             RGE_Sprite* c = ((T525Delta*)*pp)[i].sprite_04;
             T525Delta* d = &((T525Delta*)*pp)[i];
-            if (c->field_29 != skip && c->field_29 < 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
+            if (c->layer_29 != skip && c->layer_29 < 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
         }
     } else {
-        if (field_29 != skip && field_29 < 0x14)
+        if (layer_29 != skip && layer_29 < 0x14)
             Draw_525B00(frame, a2, x, y, pal, area, 0);
         i = 1;
     }
@@ -522,11 +522,11 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 {
 #ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
-        if (field_14) {
+        if (is_loaded_14) {
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new TShape(name, field_10);
+            entry_1c = new TShape(name, slp_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             free_5F90B0(name);
         } else {
@@ -548,22 +548,22 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
 {
 #ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
-        if (field_14) {
+        if (is_loaded_14) {
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new TShape(name, field_10);
+            entry_1c = new TShape(name, slp_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             free_5F90B0(name);
         } else {
             return 0;
         }
     }
-    if ((field_2e || field_32) && (field_30 || field_34)) {
-        *minx = field_2e;
-        *miny = field_30;
-        *maxx = field_32;
-        *maxy = field_34;
+    if ((box_x0_2e || box_x1_32) && (box_y0_30 || box_y1_34)) {
+        *minx = box_x0_2e;
+        *miny = box_y0_30;
+        *maxx = box_x1_32;
+        *maxy = box_y1_34;
         return 1;
     }
     *minx = 0;
@@ -572,7 +572,7 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
     *maxy = 0;
     if (count_36 > 0 && data_38) {
         for (int i = 0; i < count_36; i++) {
-            if (field_2c > 0) {
+            if (transparent_selection_2c > 0) {
                 data_38[i].sprite_04->Bounds_526350(minx, miny, maxx, maxy,
                     data_38[i].sprite_04->count_60 * a1 / count_60, a2,
                     data_38[i].x_08, data_38[i].y_0a);
@@ -681,10 +681,10 @@ MATCH_FUNC(0x526430)
 unsigned char RGE_Sprite::MinType_526430()
 {
     if (count_36 == 0)
-        return field_29;
+        return layer_29;
     unsigned char m = 0x14;
     for (short i = 0; i < count_36; i++) {
-        unsigned char t = data_38[i].sprite_04->field_29;
+        unsigned char t = data_38[i].sprite_04->layer_29;
         if (t < m)
             m = t;
     }
@@ -699,9 +699,9 @@ unsigned char RGE_Sprite::MinType_526430()
 MATCH_FUNC(0x526470)
 char RGE_Sprite::Hit_526470(short x, short y, int frame, int a4)
 {
-    if (field_2e != 0 || field_32 != 0) {
-        if (field_30 != 0 || field_34 != 0) {
-            if (x >= field_2e && x <= field_32 && y >= field_30 && y <= field_34)
+    if (box_x0_2e != 0 || box_x1_32 != 0) {
+        if (box_y0_30 != 0 || box_y1_34 != 0) {
+            if (x >= box_x0_2e && x <= box_x1_32 && y >= box_y0_30 && y <= box_y1_34)
                 return 1;
         }
     }
@@ -730,11 +730,11 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
     int f;
     int x0, y0, x1, y1;
     if (entry_1c == 0) {
-        if (field_14) {
+        if (is_loaded_14) {
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new TShape(name, field_10);
+            entry_1c = new TShape(name, slp_10);
             g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             free_5F90B0(name);
         } else {
@@ -744,7 +744,7 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
     if (a4 > count_5e)
         a4 = 0;
     char mir = Frame_525A40(frame, a4, &f);
-    switch (field_2c) {
+    switch (transparent_selection_2c) {
     case 2:
         if (entry_1c) {
             entry_1c->FrameRect_51EB90(&x0, &y0, &x1, &y1, f);
@@ -784,7 +784,7 @@ class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, int a3, unsig
 MATCH_FUNC(0x526710)
 void* RGE_Sprite::MakeSprite_526710(int a1, int a2)
 {
-    if (field_70 & 1)
+    if (sequence_type_70 & 1)
         return new T526710Anim(this, a2, a1);
     return new T526710Static(this, a2, a1, 1);
 }
@@ -797,10 +797,10 @@ int RGE_Sprite::Small_5267D0()
 {
     if (count_36 > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            if (data_38[i].sprite_04->field_29 <= 5)
+            if (data_38[i].sprite_04->layer_29 <= 5)
                 return 1;
         }
-    } else if (field_29 <= 5) {
+    } else if (layer_29 <= 5) {
         return 1;
     }
     return 0;
@@ -811,7 +811,7 @@ int RGE_Sprite::Small_5267D0()
 MATCH_FUNC(0x526810)
 void RGE_Sprite::Age_526810(int now)
 {
-    if (field_14 && entry_1c) {
+    if (is_loaded_14 && entry_1c) {
         if (field_24 == 0.0) {
             field_24 = 1;
             field_20 = now;

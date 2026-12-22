@@ -209,7 +209,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
             goto dflt;
         float dx = o->world_x_38 - U_585060->x_38;
         float dy = o->world_y_3c - U_585060->y_3c;
-        V_10(U_585060->id_4, 0x2c9, target_34, -1, f3c, f40, f44, f48, 0, 1, f2c);
+        V_10(U_585060->id_4, 0x2c9, target_34, -1, f3c, f40, f44, range_48, 0, 1, f2c);
         for (int i = 0; i < num_a0; i++) {
             if (At(i) != target_34) {
                 RGE_Static_Object* q = U_585060->owner_c->world_8c->GetObject_5EA420(At(i));
@@ -266,7 +266,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
             break;
         if (!a->owner_0c->player_id) {
             if (order_28 != -1 && a->id_04 != target_34) {
-                V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
+                V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, range_48, 0, 0, f2c);
                 order_28 = 0x2bc;
                 f2c = 0x64;
                 V_58(n->caller_0, 1);
@@ -277,7 +277,7 @@ int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
             return 3;
         }
         if (task_30 != 0x262 || w == 0.0f) {
-            V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
+            V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, range_48, 0, 0, f2c);
             slot_21(1);
             V_E8(1);
         }

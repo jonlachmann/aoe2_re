@@ -38,7 +38,7 @@ public:
 
     T62A544U* unit_04;               // +0x04
     char pad_08[0x28 - 8];
-    int field_28;                    // +0x28 current order
+    int order_28;                    // +0x28 current order
     int field_2c;                    // +0x2C
     int field_30;                    // +0x30
     int field_34;                    // +0x34

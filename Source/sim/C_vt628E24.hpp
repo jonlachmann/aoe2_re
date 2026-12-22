@@ -13,7 +13,7 @@
 // vtable 0x628E24 (was C_vt628E24)
 class TRIBE_Action_Pack : public RGE_Action {
 public:
-    int f40;                      // +0x40 target
+    int target_40;                      // +0x40 target
     unsigned char b44;            // +0x44
     void Save_548400(int file);                  // slot +0x14
     void SetCode_548440(unsigned char c);        // slot +0x5C

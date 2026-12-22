@@ -686,11 +686,11 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
             if (this->line_844 != -1)
                 ((Sprintf10_629B74)sub_5FCE14)(msg,
                     "                                           %s\n\n    %s %d\n    %s  %s.per\n    %s %d: %s",
-                    title, player, this->ai_f0->player_5278->id_9c, file, this->f740, line, this->line_844, err);
+                    title, player, this->ai_f0->player_5278->id_9c, file, this->error_file_740, line, this->line_844, err);
             else
                 ((Sprintf8_629B74)sub_5FCE14)(msg,
                     "                                           %s\n\n    %s %d\n    %s  %s.per\n    %s",
-                    title, player, this->ai_f0->player_5278->id_9c, file, this->f740, err);
+                    title, player, this->ai_f0->player_5278->id_9c, file, this->error_file_740, err);
             if (this->text_848[0]) {
                 strcat(msg, ": ");
                 strcat(msg, this->text_848);
@@ -811,7 +811,7 @@ int TribeStrategyAIModule::Load_56F3B0()
     if (this->file_1f9[0] == 0)
         return 1;
     g_75fad4 = strcmp(this->file_1f9, "RandomGame") == 0;
-    if (this->rules_72c->Parse_40EEA0(this->ctx_730, this->file_1f9, Resolve_56F2E0, this->f740) == 0) {
+    if (this->rules_72c->Parse_40EEA0(this->ctx_730, this->file_1f9, Resolve_56F2E0, this->error_file_740) == 0) {
         this->rules_72c->Free_40EE00(this->ctx_730);
         this->failed_73c = 1;
         return 0;

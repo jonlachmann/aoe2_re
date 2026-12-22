@@ -18,9 +18,9 @@ int main()
     if (a->vtbl_0 != (void*)0x61cab4) { printf("405790 vtbl_0 %p != 0x61cab4\n", a->vtbl_0); failures++; }
 
     TAIRuleEngine* b = (TAIRuleEngine*)calloc(1, sizeof(TAIRuleEngine));
-    b->field_EA4 = 0x32;
+    b->load_if_depth_EA4 = 0x32;
     if (!b->Check_40F4B0()) { printf("40F4B0 true expected at 0x32\n"); failures++; }
-    b->field_EA4 = 0x31;
+    b->load_if_depth_EA4 = 0x31;
     if (b->Check_40F4B0()) { printf("40F4B0 false expected at 0x31\n"); failures++; }
 
     printf("probe: %d failures\n", failures);

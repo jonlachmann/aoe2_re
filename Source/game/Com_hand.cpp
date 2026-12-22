@@ -7720,7 +7720,7 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             rec->field_94 = g_game_6645c4->Get_5BAFF0(i - 1);
             RGE_Game_World* w = g_game_6645c4->world_41C;
             int idx = g_game_6645c4->Get_422210(i);
-            rec->field_98 = w->players_4c[idx]->b155;
+            rec->field_98 = w->players_4c[idx]->civ_155;
             rec->field_9c = g_game_6645c4->GetIndexed9C0_421A00(i - 1);
         }
         hdr->array_59c[i] = g_chat_log_664524->GetChatTo_422D70(i);

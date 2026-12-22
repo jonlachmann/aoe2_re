@@ -69,7 +69,7 @@ public:
     short f736;                   // +0x736
     int f738;                     // +0x738
     int failed_73c;               // +0x73C script load failed
-    char f740[0x104];             // +0x740 parse error: file name
+    char error_file_740[0x104];             // +0x740 parse error: file name
     int line_844;                 // +0x844 parse error line (-1 none)
     char text_848[0x80];          // +0x848 parse error detail
     int err_8c8;                  // +0x8C8 parse error code (0..26)

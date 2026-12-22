@@ -24,7 +24,7 @@ class AIModule {
 public:
     void* vtbl_00;                // +0x00
     C_vt61D604 named_04;          // +0x04
-    int field_4c;                 // +0x4C
+    int player_4c;                 // +0x4C
     char name_50[0x40];           // +0x50
     int field_90;                 // +0x90
     int field_94;                 // +0x94

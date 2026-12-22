@@ -76,7 +76,7 @@ MATCH_FUNC(0x411450)
 AIModule* AIModule::Init_411450(char* name, int id, int player, int a4)
 {
     this->named_04.Init_4113A0(name, id);
-    this->field_4c = player;
+    this->player_4c = player;
     this->field_90 = 0;
     this->field_94 = 0;
     this->field_98 = 0;
@@ -106,7 +106,7 @@ void AIModule::Dtor_4114F0()
 MATCH_FUNC(0x411540)
 void AIModule::SetName_411540(int player, char* name)
 {
-    this->field_4c = player;
+    this->player_4c = player;
     if (name != 0)
         strncpy_5FCB40(this->name_50, name, 0x3f);
     else
@@ -147,15 +147,15 @@ void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x400];
-    if (*(int*)0x64d4d0 == -1 || *(int*)0x64d4d0 == m->field_4c)
+    if (*(int*)0x64d4d0 == -1 || *(int*)0x64d4d0 == m->player_4c)
     {
         if (*(void**)0x662be8 != 0)
         {
             vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
             if (strlen(buf) != 0)
-                ((Fn5FD58E_5)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d444, m->field_4c, m->named_04.name_08, buf);
+                ((Fn5FD58E_5)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d444, m->player_4c, m->named_04.name_08, buf);
             else
-                ((Fn5FD58E_3)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d43c, m->field_4c);
+                ((Fn5FD58E_3)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d43c, m->player_4c);
             fflush_5FD481(*(void**)0x662be8);
         }
     }

@@ -11,7 +11,7 @@
 // vtable 0x629374 (was C_vt629374)
 class TRIBE_Action_Transform : public RGE_Action {
 public:
-    int f40;                           // +0x40 owner +0x74 table index
+    int new_type_40;                           // +0x40 owner +0x74 table index
     void SetState_54C850(unsigned char s);   // 0x54C850 slot +0x5C set state
     TRIBE_Action_Transform* D_54C720(int flags);   // 0x54C720 scalar deleting dtor (slot 0)
     char Update_54CAB0();              // 0x54CAB0 vtable slot +0x28 state update

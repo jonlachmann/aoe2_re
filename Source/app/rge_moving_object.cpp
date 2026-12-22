@@ -686,11 +686,11 @@ void RGE_Moving_Object::Init_48C240(int a1, int a2, int a3, int a4, int a5)
     C_vt621A28_Sprite** ps = &sprite_10;
     if (sprite_10 && (sprite_10->flags_70 & 2) && sprite_10->facets_60 > 1) {
         float a = RandFacing_48C240(*ps);
-        f_b8 = a;
+        angle_b8 = a;
         if (a < 0.0f) {
-            f_b8 = a + 6.2831855f;
+            angle_b8 = a + 6.2831855f;
         } else if (a > 6.2831855f) {
-            f_b8 = a - 6.2831855f;
+            angle_b8 = a - 6.2831855f;
         }
     }
     ((C_vt621A28_VT*)this)->Sync_2F4();
@@ -704,7 +704,7 @@ int RGE_Action_Object::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     Init_41A210(a1, a2, a3, a4, a5);
     byte_4e = 0x1e;
     RGE_Sprite* g = sprite_10;
-    if (g && (g->field_70 & 2) && g->count_60 > 1) {
+    if (g && (g->sequence_type_70 & 2) && g->count_60 > 1) {
         angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
         if (angle_B8 < g_61c584)
             angle_B8 += g_62117c;
@@ -1047,7 +1047,7 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
         if (g != 0) {
                 switch (UNIT->trailMode_D8) {
                 case 1:
-                    OWNER->field_8c->field_70->Add_524420(g->field_18, world_x_38, world_y_alias_3c, world_z_40, byte_35, 0, -1);
+                    OWNER->field_8c->field_70->Add_524420(g->field_18, world_x_38, world_y_alias_3c, world_z_40, facet_35, 0, -1);
                     break;
                 case 2: {
                     float dx = x - world_x_38;
@@ -1065,7 +1065,7 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
                         dy = dy / fn;
                         dz = dz / fn;
                         do {
-                            OWNER->field_8c->field_70->Add_524420(g->field_18, px, py, pz, byte_35, 0, -1);
+                            OWNER->field_8c->field_70->Add_524420(g->field_18, px, py, pz, facet_35, 0, -1);
                             px += dx;
                             py += dy;
                             pz += dz;
@@ -1116,27 +1116,27 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
                 if (oldT != newT) {
                     int s = snd[newT].field_04;
                     if (s > 0)
-                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 8, -1);
+                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, facet_35, 8, -1);
                     snd += oldT;
                     if (snd->field_00 > 0)
-                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[snd->field_04], ox, oy, oz, byte_35, 8, -1);
+                        OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[snd->field_04], ox, oy, oz, facet_35, 8, -1);
                 } else {
                     int s = snd[newT].field_08;
                     if (s > 0) {
                         float scale = (float)snd[newT].field_0c;
                         if ((int)(world_x_38 * scale) != (int)(ox * scale) || (int)(world_y_alias_3c * scale) != (int)(oy * scale))
-                            OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 0, -1);
+                            OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, facet_35, 0, -1);
                     }
                 }
             } else {
                 int s = snd[oldT].field_00;
                 if (s > 0)
-                    OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], ox, oy, oz, byte_35, 8, -1);
+                    OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], ox, oy, oz, facet_35, 8, -1);
             }
         } else if (onGround_C0 && oldTile) {
             int s = snd[newT].field_04;
             if (s > 0)
-                OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, byte_35, 8, -1);
+                OWNER->field_8c->field_70->Add_524420(OWNER->field_8c->field_44[s], world_x_38, world_y_alias_3c, world_z_40, facet_35, 8, -1);
         }
     }
 
@@ -2102,11 +2102,11 @@ void RGE_Action_Object::Rotate_48F6A0(float angle)
         n = sub->count_60;
     else
         n = 8;
-    if (byte_35 >= n) {
+    if (facet_35 >= n) {
         angle_B8 = 0.0f;
         return;
     }
-    angle_B8 = (byte_35 + 1) * (6.2831855f / n);
+    angle_B8 = (facet_35 + 1) * (6.2831855f / n);
 }
 
 // 0x48F7F0 — vtable +0x28C: the movement record's velocity is non-zero.
@@ -2152,8 +2152,8 @@ float RGE_Action_Object::Range_48F860(float a1, float a2, float a3, int a4)
     }
     float range;
     RGE_Sprite* sub = sprite_10;
-    if (sub && sub->field_64 > 0.0)
-        range = ((RGE_Master_Animated_Object*)master_08)->speed * sub->field_64;
+    if (sub && sub->speed_mult_64 > 0.0)
+        range = ((RGE_Master_Animated_Object*)master_08)->speed * sub->speed_mult_64;
     else
         range = ((RGE_Master_Animated_Object*)master_08)->speed;
     if (a2 > range)
@@ -3076,7 +3076,7 @@ void RGE_Moving_Object::Reset_492210()
     f_ac = 0;
     f_b0 = 0;
     f_b4 = 0;
-    f_b8 = 0;
+    angle_b8 = 0;
     f_bc = 0;
     f_c4 = 0;
     f_c8 = 0;

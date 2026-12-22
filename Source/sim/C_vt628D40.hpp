@@ -16,7 +16,7 @@ class TRIBE_Action_Off_Map_Trade : public RGE_Action {
 public:
     // +0x30 (type_30) = T628D40Target*, +0x08 (unit_08) = T628D40Unit*
     int f40;                      // +0x40 target record id (-1: none)
-    int f44;                      // +0x44 site id (0x5A5400)
+    int site_id_44;                      // +0x44 site id (0x5A5400)
 
     TRIBE_Action_Off_Map_Trade* Init_5478B0(int a1, RGE_Task* a2, float x, float y, float z);
     void Save_547900(int a1);

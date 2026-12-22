@@ -304,10 +304,10 @@ int TribeSoldierUnitAIModule::CanTarget_587A20(T62A544U* o)
     float lim = unit_04->Range_128() + 0.5f;
     if (!o->owner_0c->id_9c)
         lim += 1.5f;
-    if (f169 == 2 && field_28 != 0x2bd && d > lim)
+    if (f169 == 2 && order_28 != 0x2bd && d > lim)
         return 0;
     if (f169 == 1) {
-        if (field_28 == 0x2c7 && unit_04->V_2C4() == 1) {
+        if (order_28 == 0x2c7 && unit_04->V_2C4() == 1) {
             float dd = unit_04->Dist_200(((RGE_Action_Object*)o)->Position_407CB0());
             if (unit_04->Range_128() + 5.0f < dd)
                 return 0;
@@ -395,8 +395,8 @@ int TribeSoldierUnitAIModule::Notify_587DC0(S62A544Notify* n, unsigned long t)
             break;
         if (field_30 == -1)
             break;
-        if (field_28 != -1)
-            V_10(unit_04->id_04, field_28, field_34, -1, field_3c, field_40, field_44, field_48, 0, 0, field_2c);
+        if (order_28 != -1)
+            V_10(unit_04->id_04, order_28, field_34, -1, field_3c, field_40, field_44, field_48, 0, 0, field_2c);
         T62A544U* u = unit_04;
         float x = (float)(rand_5FCA45() % 8) + (u->x_38 - 4.0f);
         if (x == u->x_38) {
@@ -437,24 +437,24 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
     if (unit_04->owner_0c->id_9c) {
         if (f169 == 3) {
             V_20(unit_04->x_38, unit_04->y_3c, 1);
-            if (field_28 != 0x2c7)
+            if (order_28 != 0x2c7)
                 F_4174F0();
             if (f178 > 0)
                 f17c = V_CC();
         } else if (unit_04->type_08->id_10 != 0x2c2) {
             int id = F_413810(unit_04->Pos_23C(0, 1, 1, 0, 0, 1, 0));
             if (id != -1) {
-                if (field_28 == 0x2c7)
+                if (order_28 == 0x2c7)
                     F_419820();
                 if (V_58(id, 1) == 1) {
-                    if (field_28 != 0x2bd)
-                        field_28 = -1;
+                    if (order_28 != 0x2bd)
+                        order_28 = -1;
                     return 6;
                 }
-                if (field_28 == 0x2c7)
+                if (order_28 == 0x2c7)
                     F_419980();
             }
-            if (field_28 != 0x2c7) {
+            if (order_28 != 0x2c7) {
                 if (f178 > 0)
                     f17c = V_CC();
                 if (!unit_04->owner_0c->F_48F970()) {
@@ -467,7 +467,7 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
                         }
                     }
                 } else if ((g_game_6645c4->Get9A9_4217B0() != 1 || g_comm_handler_664520->cmdLog_1610->field_524 == 1
-                            || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
+                            || unit_04->owner_0c->f1028) && order_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {
                         RGE_Static_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(tgt);

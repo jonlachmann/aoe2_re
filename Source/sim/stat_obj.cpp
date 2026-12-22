@@ -1172,7 +1172,7 @@ void RGE_Static_Object::Reinit_526B00(RGE_Master_Static_Object* u, RGE_Player* o
     world_z_40 = z;
     SetGraphic_52A380(((int)(RGE_Sprite*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
-    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+    if (sprite_10 && (sprite_10->sequence_type_70 & 4) && sprite_10->count_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
         if (facet_35 >= sprite_10->count_60)
             facet_35 = sprite_10->count_60 - 1;
@@ -1272,7 +1272,7 @@ int RGE_Static_Object::Init_526E10(RGE_Master_Static_Object* u, RGE_Player* o, f
     world_z_40 = z;
     SetGraphic_52A380(((int)(RGE_Sprite*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
-    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+    if (sprite_10 && (sprite_10->sequence_type_70 & 4) && sprite_10->count_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
         if (facet_35 >= sprite_10->count_60)
             facet_35 = sprite_10->count_60 - 1;
@@ -2148,7 +2148,7 @@ char RGE_Static_Object::Update_529640()
             if (hp_30 < 1.0f) {
                 SetState_52AC50(3);
                 SetGraphic_52A380(((int)(void*)master_08->dying_graphic_20));
-                if (sprite_list_18 == 0 && sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+                if (sprite_list_18 == 0 && sprite_10 && (sprite_10->sequence_type_70 & 4) && sprite_10->count_60 > 0) {
                     facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
                     if (facet_35 >= sprite_10->count_60)
                         facet_35 = sprite_10->count_60 - 1;
@@ -2314,7 +2314,7 @@ void RGE_Static_Object::Save_529B90(int fd)
     if (!sprite_10)
         target = -1;
     else
-        target = sprite_10->field_72;
+        target = sprite_10->id_72;
     sub_4BEBD0(fd, &target, 2);
     int link;
     if (!inside_obj_20)
@@ -3722,8 +3722,8 @@ void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, int unused)
     if (c.y < 0.0f)
         pos = 0;
     int n;
-    if (field_10 && field_10->count_60 > 8)
-        n = field_10->count_60;
+    if (sprite_10 && sprite_10->count_60 > 8)
+        n = sprite_10->count_60;
     else
         n = 8;
     ang = ang / (6.2831855f / n);
@@ -3739,7 +3739,7 @@ void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, int unused)
 MATCH_FUNC(0x52C610)
 float RGE_Animated_Object::Get_52C610()
 {
-    return *(float*)((char*)field_08 + 0x2c);
+    return *(float*)((char*)master_08 + 0x2c);
 }
 
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),

@@ -32,36 +32,36 @@ struct T525Delta {
 class RGE_Sprite {
 public:
     char name_00[0x10];           // +0x00 13-byte name
-    int field_10;                 // +0x10 resource id
-    unsigned char field_14;       // +0x14 loadable
+    int slp_10;                 // +0x10 resource id
+    unsigned char is_loaded_14;       // +0x14 loadable
     char pad_15[3];
     RGE_Color_Table** table_18;        // +0x18 colour tables (the world's +0x7C; field_2a indexes it)
     TShape* entry_1c;       // +0x1C shape (lazy)
     int field_20;                 // +0x20
     int field_24;                 // +0x24
-    unsigned char field_28;       // +0x28
-    unsigned char field_29;       // +0x29
-    short field_2a;               // +0x2A table index (<0: caller palette)
-    unsigned char field_2c;       // +0x2C
+    unsigned char old_color_flag_28;       // +0x28
+    unsigned char layer_29;       // +0x29
+    short player_color_2a;               // +0x2A table index (<0: caller palette)
+    unsigned char transparent_selection_2c;       // +0x2C
     char pad_2d;
-    short field_2e;               // +0x2E
-    short field_30, field_32, field_34;  // +0x30..+0x34
+    short box_x0_2e;               // +0x2E
+    short box_y0_30, box_x1_32, box_y1_34;  // +0x30..+0x34
     short count_36;               // +0x36 16-byte records at +0x38
     T525Delta* data_38;           // +0x38 deltas (16 bytes each)
     RGE_Sound* sound_3c;   // +0x3C
-    unsigned char field_40;       // +0x40 has +0x44 table
+    unsigned char attack_sound_used_40;       // +0x40 has +0x44 table
     char pad_41[3];
     T525Ent* ents_44;             // +0x44 count_60 entries
     char name_48[0x16];           // +0x48 21-byte name
     short count_5e;               // +0x5E
     short count_60;               // +0x60
     char pad_62[2];
-    float field_64, field_68, field_6c;  // +0x64..+0x6C (read with %f by 0x525300)
-    unsigned char field_70;       // +0x70
+    float speed_mult_64, frame_duration_68, replay_delay_6c;  // +0x64..+0x6C (read with %f by 0x525300)
+    unsigned char sequence_type_70;       // +0x70
     char pad_71;
-    short field_72;               // +0x72
-    unsigned char field_74;       // +0x74
-    unsigned char field_75;       // +0x75 (data version >= 10.72)
+    short id_72;               // +0x72
+    unsigned char mirroring_mode_74;       // +0x74
+    unsigned char editor_flag_75;       // +0x75 (data version >= 10.72)
 
     RGE_Sprite* Init_525010(short id);
     RGE_Sprite* Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table** table);

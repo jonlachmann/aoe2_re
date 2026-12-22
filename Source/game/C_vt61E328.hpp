@@ -234,7 +234,7 @@ public:
     char pad_34[0x38 - 0x34];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    float field_40;               // +0x40 z (x87 in 0x48D400/0x529DB0; unit world_z_40)
+    float z_40;               // +0x40 z (x87 in 0x48D400/0x529DB0; unit world_z_40)
     char pad_44[0x48 - 0x44];
     unsigned char state_48;       // +0x48
     char pad_49[0x4e - 0x49];
@@ -254,7 +254,7 @@ public:
     unsigned char field_161;      // +0x161
     char pad_162[0x164 - 0x162];
     int field_164;                // +0x164
-    float field_168;              // +0x168
+    float reload_timer_168;              // +0x168
     unsigned char field_16c;      // +0x16C
     unsigned char field_16d;      // +0x16D
     unsigned char field_16e;      // +0x16E

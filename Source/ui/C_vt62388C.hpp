@@ -40,7 +40,7 @@ public:
     char pad_2c[0x38 - 0x2c];
     RmZone_62388C zones_38[99];   // +0x38 (through +0x1454)
     int zone_count_1454;                    // +0x1454 zone count
-    unsigned char f1458;          // +0x1458
+    unsigned char terrain_1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
     RGE_RMM_Land_Generator* Init_4C3030(int a1, int a2, void* a3);

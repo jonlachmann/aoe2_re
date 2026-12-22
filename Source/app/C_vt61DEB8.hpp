@@ -44,20 +44,20 @@ public:
 class RGE_Active_Animated_Sprite {
 public:
     char pad_00[4];
-    int field_04;                 // +0x04, base pointer stored as int
-    unsigned char field_08;       // +0x08 sprite kind (1 base, 2 animated)
+    int sprite_04;                 // +0x04, base pointer stored as int
+    unsigned char kind_08;       // +0x08 sprite kind (1 base, 2 animated)
     char pad_09[3];
     int x_0c;                     // +0x0c draw offset x (Draw_41B4D0)
     int y_10;                     // +0x10 draw offset y
-    short field_14;               // +0x14 current frame
-    unsigned char field_16;       // +0x16 owner-only draw flag
+    short frame_14;               // +0x14 current frame
+    unsigned char owner_only_16;       // +0x16 owner-only draw flag
     char pad_17;
     float rate_18;                // +0x18 seconds per frame
     float accum_1c;               // +0x1c
-    short field_20;               // +0x20 previous frame
-    unsigned char field_22;       // +0x22 frame changed
-    char field_23;                // +0x23 wrapped
-    unsigned char field_24;       // +0x24 play mode
+    short prev_frame_20;               // +0x20 previous frame
+    unsigned char frame_changed_22;       // +0x22 frame changed
+    char wrapped_23;                // +0x23 wrapped
+    unsigned char play_mode_24;       // +0x24 play mode
     char pad_25[3];
     float speed_28;               // +0x28
 

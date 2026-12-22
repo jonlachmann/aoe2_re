@@ -324,10 +324,7 @@ public:
     short shadow_y_offset_2e;               // +0x2e
     float hp_30;               // +0x30
     unsigned char curr_damage_percent_34;       // +0x34
-    union {
-        unsigned char facet_35;   // +0x35
-        unsigned char byte_35;
-    };
+    unsigned char facet_35;   // +0x35
     unsigned char selected_36;       // +0x36
     unsigned char sel_group_37;       // +0x37
     float world_x_38;               // +0x38

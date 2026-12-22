@@ -133,7 +133,7 @@ MATCH_FUNC(0x584300)
 int TribePreyUnitAIModule::Update_584300(int a1)
 {
     if (unit_04->master_08->cls_16 == 0x3b) {
-        if (unit_04->master_08->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
+        if (unit_04->master_08->id_10 != 0x2c0 && !unit_04->inside_obj_20 && target_28 == -1
             && unit_04->owner_0c->Get_48F970()) {
             T584300Owner* o = (T584300Owner*)unit_04->owner_0c;
             RGE_Static_Object* r;

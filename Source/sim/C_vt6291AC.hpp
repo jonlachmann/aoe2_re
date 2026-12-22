@@ -22,7 +22,7 @@ public:
     unsigned char b48;            // +0x48 (saves >= 10.04)
     char pad_49[3];
     int f4c;                      // +0x4C
-    float f50;                    // +0x50 last delivered amount (0x54B2B0)
+    float trade_amount_50;                    // +0x50 last delivered amount (0x54B2B0)
     void Init_54B1F0();
     void Save_54B210(int file);   // 0x54B210 slot +0x14 save
     void Activate_54B270(char a);        // 0x54B270 slot +0x1C

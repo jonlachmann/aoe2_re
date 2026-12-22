@@ -466,37 +466,37 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 // sim/free_sim.cpp); natively built.
 #include <math.h>
 
-#define G41B020 ((C_vt61DEB8_Gfx*)field_04)
+#define G41B020 ((C_vt61DEB8_Gfx*)sprite_04)
 MATCH_FUNC(0x41B020)
 RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int a2, int a3)
 {
     ((RGE_Active_Sprite*)this)->Ctor_41AC60(gfx, a2, a3, 0);
     speed_28 = 0;
     *(int*)this = 0x61deb8;
-    field_08 = 2;
-    field_20 = 0;
+    kind_08 = 2;
+    prev_frame_20 = 0;
     rate_18 = G41B020->frame_time;
     if (rate_18 < 0.001)
         rate_18 = 0.001f;
     if (G41B020->flags & 4) {
         if (G41B020->frame_time <= 0.0f) {
-            field_14 = rand_5FCA45() * G41B020->frames / 0x7fff;
+            frame_14 = rand_5FCA45() * G41B020->frames / 0x7fff;
         } else {
             float total = G41B020->frames * G41B020->frame_time + G41B020->f6c;
             float t = rand_5FCA45() * total * 3.0518509e-05f;
-            field_14 = (short)(t / G41B020->frame_time);
-            if (field_14 >= G41B020->frames) {
-                field_14 = G41B020->frames - 1;
-                rate_18 = t - field_14 * G41B020->frame_time;
+            frame_14 = (short)(t / G41B020->frame_time);
+            if (frame_14 >= G41B020->frames) {
+                frame_14 = G41B020->frames - 1;
+                rate_18 = t - frame_14 * G41B020->frame_time;
             }
         }
-        field_20 = field_14;
+        prev_frame_20 = frame_14;
     } else
-        field_14 = 0;
+        frame_14 = 0;
     accum_1c = 0;
-    field_22 = 0;
-    field_23 = 0;
-    field_24 = 1;
+    frame_changed_22 = 0;
+    wrapped_23 = 0;
+    play_mode_24 = 1;
     return this;
 }
 
@@ -538,10 +538,10 @@ void RGE_Active_Animated_Sprite::Save_41B250(int fd)
     ((RGE_Active_Sprite*)this)->Save_41ADD0(fd);
     sub_4BEBD0(fd, &rate_18, 4);
     sub_4BEBD0(fd, &accum_1c, 4);
-    sub_4BEBD0(fd, &field_20, 2);
-    sub_4BEBD0(fd, &field_22, 1);
-    sub_4BEBD0(fd, &field_23, 1);
-    sub_4BEBD0(fd, &field_24, 1);
+    sub_4BEBD0(fd, &prev_frame_20, 2);
+    sub_4BEBD0(fd, &frame_changed_22, 1);
+    sub_4BEBD0(fd, &wrapped_23, 1);
+    sub_4BEBD0(fd, &play_mode_24, 1);
     sub_4BEBD0(fd, &speed_28, 4);
 }
 
@@ -550,12 +550,12 @@ void RGE_Active_Animated_Sprite::Save_41B250(int fd)
 MATCH_FUNC(0x41B2C0)
 void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
 {
-    C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)field_04;
-    field_22 = 0;
-    field_23 = 0;
-    if (g && field_24) {
-        if (field_14 >= g->frames)
-            field_14 = g->frames - 1;
+    C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)sprite_04;
+    frame_changed_22 = 0;
+    wrapped_23 = 0;
+    if (g && play_mode_24) {
+        if (frame_14 >= g->frames)
+            frame_14 = g->frames - 1;
         if (g->flags & 1) {
             float acc = accum_1c += dt;
             if (speed_28 != spd) {
@@ -568,14 +568,14 @@ void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
                 speed_28 = spd;
             }
             if (acc >= rate_18) {
-                field_22 = 1;
-                field_20 = field_14;
+                frame_changed_22 = 1;
+                prev_frame_20 = frame_14;
                 short n = (short)(acc / rate_18);
                 accum_1c = acc - n * rate_18;
                 if (spd > 0.0 || g->f64 == 0.0) {
-                    field_14 += (unsigned char)n;
-                    if (field_14 >= g->frames)
-                        field_23 = 1;
+                    frame_14 += (unsigned char)n;
+                    if (frame_14 >= g->frames)
+                        wrapped_23 = 1;
                 }
                 if (g->f64 != 0.0 && spd != 0.0)
                     rate_18 = g->f64 * g->frame_time / spd;
@@ -584,24 +584,24 @@ void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
                 if (rate_18 < 0.001)
                     rate_18 = 0.001f;
                 speed_28 = spd;
-                if (!field_23)
+                if (!wrapped_23)
                     return;
-                if (g->f6c > 0.0 && field_24 != 2) {
-                    rate_18 = g->f6c - (field_14 - g->frames) * g->frame_time;
-                    field_14 = g->frames - 1;
-                    field_24 = 2;
-                    field_23 = 0;
+                if (g->f6c > 0.0 && play_mode_24 != 2) {
+                    rate_18 = g->f6c - (frame_14 - g->frames) * g->frame_time;
+                    frame_14 = g->frames - 1;
+                    play_mode_24 = 2;
+                    wrapped_23 = 0;
                 } else {
-                    field_24 = 1;
-                    while (field_14 >= g->frames)
-                        field_14 -= g->frames;
+                    play_mode_24 = 1;
+                    while (frame_14 >= g->frames)
+                        frame_14 -= g->frames;
                 }
             }
         }
     }
-    if (field_23 && (g->flags & 8)) {
-        field_24 = 0;
-        field_14 = g->frames - 1;
+    if (wrapped_23 && (g->flags & 8)) {
+        play_mode_24 = 0;
+        frame_14 = g->frames - 1;
     }
 }
 
@@ -611,18 +611,18 @@ MATCH_FUNC(0x41B4D0)
 void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int a4, int a5,
                              int a6, int a7, C_vt61DEB8_View* view)
 {
-    C_vt61DEB8_Drawer* d = (C_vt61DEB8_Drawer*)field_04;
+    C_vt61DEB8_Drawer* d = (C_vt61DEB8_Drawer*)sprite_04;
     if (!d)
         return;
-    if (!field_16 ||
+    if (!owner_only_16 ||
         (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94))
-        d->Draw_525D20(facing, field_14, x_0c + x, y_10 + y, a4, a5, a6,
+        d->Draw_525D20(facing, frame_14, x_0c + x, y_10 + y, a4, a5, a6,
                        a7, 0);
-    if (field_22) {
+    if (frame_changed_22) {
         if (!g_74079c)
-            ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(field_20, field_14,
+            ((C_vt61DEB8_Drawer*)sprite_04)->Shadow_525880(prev_frame_20, frame_14,
                                                          facing, view, 0, 0);
-        field_22 = 0;
+        frame_changed_22 = 0;
     }
 }
 
@@ -632,37 +632,37 @@ MATCH_FUNC(0x41B580)
 void RGE_Active_Animated_Sprite::M_41B580(short a1, int x, int y, int a4, int a5,
                           C_vt61DEB8_View* view)
 {
-    if (!field_04)
+    if (!sprite_04)
         return;
-    ((C_vt61DEB8_Drawer*)field_04)->Draw_525E50(a1, field_14, x_0c + x, y_10 + y,
+    ((C_vt61DEB8_Drawer*)sprite_04)->Draw_525E50(a1, frame_14, x_0c + x, y_10 + y,
                                              a4, a5);
-    if (field_22) {
-        ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(field_20, field_14, a1,
+    if (frame_changed_22) {
+        ((C_vt61DEB8_Drawer*)sprite_04)->Shadow_525880(prev_frame_20, frame_14, a1,
                                                      view, 0, 0);
-        field_22 = 0;
+        frame_changed_22 = 0;
     }
 }
 
 MATCH_FUNC(0x41B5F0)
 unsigned short RGE_Active_Sprite::Get_41B5F0()
 {
-    return this->field_14;
+    return this->frame_14;
 }
 
 MATCH_FUNC(0x41B600)
 void RGE_Active_Animated_Sprite::M_41B600(short v)
 {
-    this->field_14 = v;
-    this->field_20 = v;
+    this->frame_14 = v;
+    this->prev_frame_20 = v;
 }
 
 MATCH_FUNC(0x41B610)
 bool RGE_Active_Animated_Sprite::Check_41B610()
 {
-    int v1 = this->field_04;
+    int v1 = this->sprite_04;
     if (!v1)
         return false;
-    return this->field_24 != 0 && (*(unsigned char*)(v1 + 0x70) & 1) != 0;
+    return this->play_mode_24 != 0 && (*(unsigned char*)(v1 + 0x70) & 1) != 0;
 }
 
 // 0x41B630 — 1 when the frame changed and either wrapped or the word `p` lies
@@ -670,8 +670,8 @@ bool RGE_Active_Animated_Sprite::Check_41B610()
 MATCH_FUNC(0x41B630)
 int RGE_Active_Animated_Sprite::M_41B630(short p)
 {
-    if (field_22 != 0 &&
-        (field_23 != 0 || (field_14 >= p && field_20 < p)))
+    if (frame_changed_22 != 0 &&
+        (wrapped_23 != 0 || (frame_14 >= p && prev_frame_20 < p)))
         return 1;
     return 0;
 }
@@ -679,33 +679,33 @@ int RGE_Active_Animated_Sprite::M_41B630(short p)
 MATCH_FUNC(0x41B660)
 char RGE_Active_Animated_Sprite::Get_41B660()
 {
-    return this->field_23;
+    return this->wrapped_23;
 }
 
 MATCH_FUNC(0x41B670)
 short RGE_Active_Animated_Sprite::Get_41B670(short a1)
 {
     short r = 0;
-    if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Frame_525A40(a1, field_14, &r);
+    if (sprite_04)
+        ((C_vt61DEB8_Drawer*)sprite_04)->Frame_525A40(a1, frame_14, &r);
     return r;
 }
 
 MATCH_FUNC(0x41B6A0)
 char RGE_Active_Animated_Sprite::M_41B6A0(int a1, int a2, int a3, int a4, int a5)
 {
-    if (!field_04)
+    if (!sprite_04)
         return 0;
-    return ((C_vt61DEB8_Drawer*)field_04)->Box_526160(a1, a2, a3, a4, a5, field_14);
+    return ((C_vt61DEB8_Drawer*)sprite_04)->Box_526160(a1, a2, a3, a4, a5, frame_14);
 }
 
 MATCH_FUNC(0x41B6E0)
 void RGE_Active_Animated_Sprite::Move_41B6E0()
 {
-    unsigned short v = field_14;
-    field_22 = 1;
-    field_20 = v;
-    field_14 = 0;
+    unsigned short v = frame_14;
+    frame_changed_22 = 1;
+    prev_frame_20 = v;
+    frame_14 = 0;
 }
 
 MATCH_FUNC(0x41B700)
