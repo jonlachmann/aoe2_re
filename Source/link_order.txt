@@ -199,7 +199,7 @@ TU191  525010-526890  low     Source/sim/rge_sprite.cpp  [inferred: core nv:0x52
 TU192  526890-52C6B0  low     Source/sim/stat_obj.cpp (edge functions left in place: 52C6A0 C_vt61CE24.cpp)  [stem]
 TU193  52C6B0-52C930  low     Source/sim/tu_52C6B0.cpp  [placeholder]
 TU194  52C930-532CD0  low     Source/sim/tribe_building_object.cpp  [inferred: core vt:0x627428 TRIBE_Building_Object]
-TU195  532CD0-538660  low     Source/sim/C_vt627428.cpp(79), Source/app/C_vt61CE24.cpp(3)  [current]
+TU195  532CD0-538660  low     Source/sim/tribe_combat_object.cpp  [inferred: core vt:0x627844 TRIBE_Combat_Object]
 TU196  538660-539A60  low     Source/sim/tu_538660.cpp  [placeholder]
 TU197  539A60-539B00  low     Source/sim/tu_539A60.cpp  [placeholder]
 TU198  539B00-53CBC0  low     Source/game/thotkeytable_539B00.cpp  [inferred: 5 of 8 functions are THotkeyTable; TU092 holds more of the class]

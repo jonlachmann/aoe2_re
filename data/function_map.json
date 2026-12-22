@@ -71654,7 +71654,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x532DC0",
@@ -71670,7 +71670,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/app/C_vt61CE24.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x532DE0",
@@ -71684,7 +71684,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x532EB0",
@@ -71698,7 +71698,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x532F10",
@@ -71712,7 +71712,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x532FB0",
@@ -71729,7 +71729,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533170",
@@ -71745,7 +71745,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533510",
@@ -71762,7 +71762,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533570",
@@ -71778,7 +71778,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5336C0",
@@ -71794,7 +71794,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/app/C_vt61CE24.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5339E0",
@@ -71810,7 +71810,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533A00",
@@ -71827,7 +71827,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533A30",
@@ -71844,7 +71844,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533A60",
@@ -71860,7 +71860,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533A80",
@@ -71876,7 +71876,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533B00",
@@ -71892,7 +71892,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533FC0",
@@ -71908,7 +71908,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x533FF0",
@@ -71924,7 +71924,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534580",
@@ -71940,7 +71940,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534700",
@@ -71956,7 +71956,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534770",
@@ -71973,7 +71973,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534940",
@@ -71990,7 +71990,7 @@
   "module": "sim",
   "region": "sim",
   "state": "wip",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534C10",
@@ -72004,7 +72004,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534E10",
@@ -72021,7 +72021,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x534FB0",
@@ -72038,7 +72038,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535020",
@@ -72055,7 +72055,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5350A0",
@@ -72069,7 +72069,7 @@
   "module": "sim",
   "region": "sim",
   "state": "wip",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5353E0",
@@ -72086,7 +72086,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535440",
@@ -72103,7 +72103,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535480",
@@ -72120,7 +72120,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5354D0",
@@ -72137,7 +72137,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535660",
@@ -72154,7 +72154,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5357F0",
@@ -72171,7 +72171,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535980",
@@ -72188,7 +72188,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535B50",
@@ -72205,7 +72205,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535CE0",
@@ -72222,7 +72222,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535E70",
@@ -72239,7 +72239,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535E90",
@@ -72256,7 +72256,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535EC0",
@@ -72273,7 +72273,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x535EE0",
@@ -72290,7 +72290,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5362A0",
@@ -72307,7 +72307,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536450",
@@ -72324,7 +72324,7 @@
   "module": "sim",
   "region": "sim",
   "state": "wip",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536730",
@@ -72341,7 +72341,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536B20",
@@ -72357,7 +72357,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536BE0",
@@ -72373,7 +72373,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536CA0",
@@ -72390,7 +72390,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536CE0",
@@ -72404,7 +72404,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536E80",
@@ -72418,7 +72418,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x536FF0",
@@ -72432,7 +72432,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537090",
@@ -72446,7 +72446,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5370E0",
@@ -72462,7 +72462,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537150",
@@ -72478,7 +72478,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5371A0",
@@ -72492,7 +72492,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537290",
@@ -72506,7 +72506,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5372E0",
@@ -72520,7 +72520,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537330",
@@ -72534,7 +72534,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537510",
@@ -72550,7 +72550,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537590",
@@ -72566,7 +72566,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537610",
@@ -72580,7 +72580,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537690",
@@ -72594,7 +72594,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537710",
@@ -72610,7 +72610,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537770",
@@ -72624,7 +72624,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537790",
@@ -72638,7 +72638,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5377F0",
@@ -72652,7 +72652,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537880",
@@ -72669,7 +72669,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537B30",
@@ -72686,7 +72686,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537B60",
@@ -72702,7 +72702,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537C50",
@@ -72716,7 +72716,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537C90",
@@ -72730,7 +72730,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537CD0",
@@ -72744,7 +72744,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537D50",
@@ -72761,7 +72761,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537D70",
@@ -72778,7 +72778,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537D90",
@@ -72795,7 +72795,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537DB0",
@@ -72812,7 +72812,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537DE0",
@@ -72826,7 +72826,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x537F70",
@@ -72843,7 +72843,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538140",
@@ -72859,7 +72859,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/app/C_vt61CE24.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538150",
@@ -72873,7 +72873,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538200",
@@ -72887,7 +72887,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x5382B0",
@@ -72904,7 +72904,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538470",
@@ -72921,7 +72921,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538560",
@@ -72938,7 +72938,7 @@
   "module": "sim",
   "region": "sim",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/sim/tribe_combat_object.cpp"
  },
  {
   "address": "0x538660",

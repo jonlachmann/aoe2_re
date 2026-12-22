@@ -7,5 +7,5 @@
 class C_cluster_52AE20 {
 public:
     void method_000();  // sub_52AE20 [matched] — Source/sim/stat_obj.cpp
-    void method_001();  // sub_5353E0 [matched] — Source/sim/C_vt627428.cpp
+    void method_001();  // sub_5353E0 [matched] — Source/sim/tribe_combat_object.cpp
 };

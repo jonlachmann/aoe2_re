@@ -559,7 +559,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x536450": {
-  "file": "Source/sim/C_vt627428.cpp",
+  "file": "Source/sim/tribe_combat_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame-slot sharing of the fild temp; SymPad flat",

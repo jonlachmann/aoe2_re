@@ -3702,18 +3702,18 @@
     "Source/app/rge_animated_object.cpp": 1,
     "Source/app/rge_moving_object.cpp": 60,
     "Source/game/rge_combat_object.cpp": 30,
-    "Source/sim/C_vt627428.cpp": 36,
     "Source/sim/stat_obj.cpp": 19,
     "Source/sim/tribe_building_object.cpp": 48,
+    "Source/sim/tribe_combat_object.cpp": 36,
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/game/rge_combat_object.cpp",
-    "Source/sim/C_vt627428.cpp",
     "Source/sim/stat_obj.cpp",
     "Source/sim/tribe_building_object.cpp",
+    "Source/sim/tribe_combat_object.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -3730,14 +3730,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_moving_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 4,
+    "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/rge_action_object.cpp": 43,
     "Source/app/rge_animated_object.cpp": 3,
     "Source/app/rge_moving_object.cpp": 62,
     "Source/game/rge_combat_object.cpp": 32,
-    "Source/sim/C_vt627428.cpp": 54,
     "Source/sim/stat_obj.cpp": 23,
     "Source/sim/tribe_building_object.cpp": 1,
+    "Source/sim/tribe_combat_object.cpp": 57,
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
@@ -3745,9 +3745,9 @@
     "Source/app/rge_action_object.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/game/rge_combat_object.cpp",
-    "Source/sim/C_vt627428.cpp",
     "Source/sim/stat_obj.cpp",
     "Source/sim/tribe_building_object.cpp",
+    "Source/sim/tribe_combat_object.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -6313,10 +6313,10 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 1,
-    "Source/sim/C_vt627428.cpp": 1
+    "Source/sim/tribe_combat_object.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt627428.cpp"
+    "Source/sim/tribe_combat_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7077,10 +7077,10 @@
    "primary_file": "Source/game/rge_combat_object.cpp",
    "owner_files": {
     "Source/game/rge_combat_object.cpp": 1,
-    "Source/sim/C_vt627428.cpp": 1
+    "Source/sim/tribe_combat_object.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt627428.cpp"
+    "Source/sim/tribe_combat_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10106,11 +10106,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/stat_obj.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 1,
-    "Source/sim/stat_obj.cpp": 1
+    "Source/sim/stat_obj.cpp": 1,
+    "Source/sim/tribe_combat_object.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt627428.cpp"
+    "Source/sim/tribe_combat_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10126,11 +10126,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/stat_obj.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 1,
-    "Source/sim/stat_obj.cpp": 1
+    "Source/sim/stat_obj.cpp": 1,
+    "Source/sim/tribe_combat_object.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt627428.cpp"
+    "Source/sim/tribe_combat_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10146,11 +10146,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/stat_obj.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 1,
-    "Source/sim/stat_obj.cpp": 1
+    "Source/sim/stat_obj.cpp": 1,
+    "Source/sim/tribe_combat_object.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt627428.cpp"
+    "Source/sim/tribe_combat_object.cpp"
    ],
    "staged_files": [],
    "split": true

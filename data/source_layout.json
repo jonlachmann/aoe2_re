@@ -11413,7 +11413,9 @@
    "0x5382B0",
    "0x538470",
    "0x538560"
-  ]
+  ],
+  "path": "Source/sim/tribe_combat_object.cpp",
+  "path_name": "inferred: core vt:0x627844 TRIBE_Combat_Object"
  },
  "TU196": {
   "kind": "game",

@@ -7,5 +7,5 @@
 class C_cluster_408200 {
 public:
     void method_000();  // sub_408200 [matched] — Source/app/rge_action_object.cpp
-    void method_001();  // sub_537B30 [matched] — Source/sim/C_vt627428.cpp
+    void method_001();  // sub_537B30 [matched] — Source/sim/tribe_combat_object.cpp
 };
