@@ -998,13 +998,13 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/gfx/C_diam_map_rge.cpp": 11,
+    "Source/gfx/diam_map.cpp": 11,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/gfx/C_diam_map_rge.cpp",
+    "Source/gfx/diam_map.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
@@ -5347,7 +5347,7 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/C_vt62CEE8.cpp": 9,
-    "Source/gfx/C_diam_map_rge.cpp": 5,
+    "Source/gfx/diam_map.cpp": 5,
     "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 6,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
@@ -5356,7 +5356,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62CEE8.cpp",
-    "Source/gfx/C_diam_map_rge.cpp",
+    "Source/gfx/diam_map.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -5470,7 +5470,7 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/C_vt62CEE8.cpp": 11,
-    "Source/gfx/C_diam_map_rge.cpp": 9,
+    "Source/gfx/diam_map.cpp": 9,
     "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
@@ -5479,7 +5479,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62CEE8.cpp",
-    "Source/gfx/C_diam_map_rge.cpp",
+    "Source/gfx/diam_map.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -7224,7 +7224,7 @@
     "Source/engine-late/C_vt62CEE8.cpp": 1,
     "Source/engine-late/C_vt62D080.cpp": 1,
     "Source/gfx/C_cluster_443970.cpp": 1,
-    "Source/gfx/C_diam_map_rge.cpp": 1,
+    "Source/gfx/diam_map.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 1,
     "Source/sim/tpnl_per.cpp": 1,
@@ -7252,7 +7252,7 @@
     "Source/engine-late/C_vt62CEE8.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/gfx/C_cluster_443970.cpp",
-    "Source/gfx/C_diam_map_rge.cpp",
+    "Source/gfx/diam_map.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tpnl_obj.cpp",
     "Source/sim/tpnl_per.cpp",
@@ -7286,9 +7286,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_vt61E9CC.cpp",
+   "primary_file": "Source/gfx/diam_map.cpp",
    "owner_files": {
-    "Source/game/C_vt61E9CC.cpp": 1,
+    "Source/gfx/diam_map.cpp": 1,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/tpanel.cpp": 1
    },

@@ -1,3 +1,8 @@
+// diam_map.cpp: TU063 of the original link order (0x443970-0x445850), low confidence; name: stem.
+// Classes: vt:0x61E9CC
+// Assembled by Scripts/tu_move.py from Source/game/C_vt61E9CC.cpp, Source/gfx/C_diam_map_rge.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_diam_map_rge.cpp
 // RGE_Diamond_Map — RGE base of the isometric diamond minimap (vtable 0x61E9CC,
 // 67 slots; diam_map::draw* at 0x444370..0x444D30, see docs/symbol_map.md).
 // Derives from the panel base TPanel; slots 61..66 and fields from +0xF8
@@ -69,7 +74,6 @@ public:
     void Reset_4AF020();
     void Get_4AF0B0(DiamMapCell** list, int* count);
 };
-class DiamMapObj;
 struct DiamMapList {              // object list: items/count
     int pad_00;
     DiamMapObj** items_04;        // +0x04
@@ -127,6 +131,129 @@ public:
 extern void __cdecl free_5F90B0(void* p);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 
+#ifndef MATCHED_NATIVE
+// 0x443A70 — destructor body: release the offscreen image (0x444210), free
+// the line and span tables, then the panel base dtor 0x4A03B0.
+// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
+class B443A70_4A03B0 {
+public:
+    virtual void vslot_00();
+    ~B443A70_4A03B0();            // 0x4A03B0
+    char pad_04[0x12c - 4];
+};
+class C_diam_map_rge_443A70 : public B443A70_4A03B0 {
+public:
+    void* spans_12c;
+    void* lines_130;
+    virtual void vslot_00();
+    ~C_diam_map_rge_443A70();
+};
+#endif
+
+// Minimap view of a world object (unit): owner player, master record,
+// position and minimap colours.
+// local view kept: the unit class RGE_Action_Object models +0x0C/+0xC0 differently.
+#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
+#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
+class DiamMapObj {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v2a();
+    virtual void v2b();
+    virtual void v2c();
+    virtual void v2d();
+    virtual void v2e();
+    virtual void v2f();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v3a();
+    virtual void v3b();
+    virtual void v3c();
+    virtual void v3d();
+    virtual void v3e();
+    virtual void v3f();
+    virtual void v40();
+    virtual char Selected_104();  // +0x104
+    int pad_04;
+    RGE_Master_Static_Object* master_08;     // +0x08
+    RGE_Player* owner_0c;       // +0x0C
+    char pad_10[0x1c - 0x10];
+    void* tile_1c;                // +0x1C (placed on the map)
+    char pad_20[0x36 - 0x20];
+    unsigned char flags_36;       // +0x36 bit 0: hidden
+    char pad_37;
+    float x_38;                   // +0x38
+    float y_3c;                   // +0x3C
+    char pad_40[0x4e - 0x40];
+    unsigned char type_4e;        // +0x4E object type (0x19 = doppelganger)
+    char pad_4f[0xc0 - 0x4f];
+    int seen_mask_c0;             // +0xC0 players that saw it
+    unsigned char mode_c4;        // +0xC4 remembered minimap mode
+    unsigned char color_c5;       // +0xC5 remembered colour
+};
+
+// 0x4447D0 — slot 61, draw one map tile (x, y) into the image: the tile's
+// pixel run on its diagonal (skipped when the diagonal is not laid out, the
+// tile is unexplored, or a compressed diagonal skips it); colour `color`, or
+// the terrain colour (flat/sloped), overridden by a minimap-mode-4 object on
+// the tile or its 8 neighbours. `direct` draws straight onto the panel's
+// draw area in the +0x15C colour instead.
+// Matched with Scripts/permute (added 3 dead pad locals pad1..pad3 in the
+// direct-branch block to shift symbol-id keys; pads are dead, logic same).
+extern unsigned int* g_77227c[];  // per-row tile mask bits
+
+// ---- from Source/game/C_vt61E9CC.cpp
+#include "game/C_vt61E9CC.hpp"
+
 
 // 0x443970 — constructor body: panel-base init 0x4A0270, clear the map state,
 // vtable 0x61E9CC, last view tile -1/-1, full redraw pending, +0x15C = 0xFF.
@@ -182,22 +309,6 @@ RGE_Diamond_Map* RGE_Diamond_Map::Delete_443A50(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x443A70 — destructor body: release the offscreen image (0x444210), free
-// the line and span tables, then the panel base dtor 0x4A03B0.
-// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
-class B443A70_4A03B0 {
-public:
-    virtual void vslot_00();
-    ~B443A70_4A03B0();            // 0x4A03B0
-    char pad_04[0x12c - 4];
-};
-class C_diam_map_rge_443A70 : public B443A70_4A03B0 {
-public:
-    void* spans_12c;
-    void* lines_130;
-    virtual void vslot_00();
-    ~C_diam_map_rge_443A70();
-};
 MATCH_FUNC(0x443A70)
 C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 {
@@ -212,6 +323,18 @@ C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
     }
 }
 #endif
+
+// 0x443B00 — panel setup: base 0x4A0460 with the first seven args, keep a9
+// at +0x16C, clear +0x168.
+MATCH_FUNC(0x443B00)
+int C_vt61E9CC::Setup_443B00(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                             int a8, int a9)
+{
+    field_16c = a9;
+    field_168 = 0;
+    Setup_4A0460(a1, a2, a3, a4, a5, a6, a7);
+    return 1;
+}
 
 // 0x443B50 — build the per-row span table from the diamond mask bitmap
 // (each row's first run of 0xFF pixels), then re-lay the lines for the world.
@@ -552,106 +675,6 @@ void RGE_Diamond_Map::DrawExploredTiles_444740()
     area_16c->Unlock_45FE10("diam_map::draw_explored_tiles");
 }
 
-// Minimap view of a world object (unit): owner player, master record,
-// position and minimap colours.
-// local view kept: the unit class RGE_Action_Object models +0x0C/+0xC0 differently.
-#include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-#include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
-class DiamMapObj {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v1a();
-    virtual void v1b();
-    virtual void v1c();
-    virtual void v1d();
-    virtual void v1e();
-    virtual void v1f();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v2a();
-    virtual void v2b();
-    virtual void v2c();
-    virtual void v2d();
-    virtual void v2e();
-    virtual void v2f();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v3a();
-    virtual void v3b();
-    virtual void v3c();
-    virtual void v3d();
-    virtual void v3e();
-    virtual void v3f();
-    virtual void v40();
-    virtual char Selected_104();  // +0x104
-    int pad_04;
-    RGE_Master_Static_Object* master_08;     // +0x08
-    RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x1c - 0x10];
-    void* tile_1c;                // +0x1C (placed on the map)
-    char pad_20[0x36 - 0x20];
-    unsigned char flags_36;       // +0x36 bit 0: hidden
-    char pad_37;
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x4e - 0x40];
-    unsigned char type_4e;        // +0x4E object type (0x19 = doppelganger)
-    char pad_4f[0xc0 - 0x4f];
-    int seen_mask_c0;             // +0xC0 players that saw it
-    unsigned char mode_c4;        // +0xC4 remembered minimap mode
-    unsigned char color_c5;       // +0xC5 remembered colour
-};
-
-// 0x4447D0 — slot 61, draw one map tile (x, y) into the image: the tile's
-// pixel run on its diagonal (skipped when the diagonal is not laid out, the
-// tile is unexplored, or a compressed diagonal skips it); colour `color`, or
-// the terrain colour (flat/sloped), overridden by a minimap-mode-4 object on
-// the tile or its 8 neighbours. `direct` draws straight onto the panel's
-// draw area in the +0x15C colour instead.
-// Matched with Scripts/permute (added 3 dead pad locals pad1..pad3 in the
-// direct-branch block to shift symbol-id keys; pads are dead, logic same).
-extern unsigned int* g_77227c[];  // per-row tile mask bits
 MATCH_FUNC(0x4447D0)
 void RGE_Diamond_Map::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
 {
@@ -815,7 +838,6 @@ void RGE_Diamond_Map::DrawSelectedArea_444C90()
     render_area_20->Unlock_45FE10("diam_map::draw_selected_area");
 }
 
-
 // 0x444D30 — slot 63 (diam_map::draw_objects): gaia objects in white,
 // every other player's doppelgangers and visible objects (ours only when
 // not selected) in the player colour, our selection in white, then our
@@ -882,7 +904,6 @@ void RGE_Diamond_Map::DrawObjects_444D30()
     }
     render_area_20->Unlock_45FE10("diam_map::draw_objects");
 }
-extern unsigned int* g_77227c[];  // per-row tile mask bits
 
 // 0x444F40 — slot 64: put one object on the minimap when the player can see
 // it (fog: visible / explored bits of its tile); remembered (type 0x19)

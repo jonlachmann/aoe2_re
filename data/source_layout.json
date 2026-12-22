@@ -3632,7 +3632,9 @@
    "0x445750",
    "0x4457F0",
    "0x445800"
-  ]
+  ],
+  "path": "Source/gfx/diam_map.cpp",
+  "path_name": "stem"
  },
  "TU064": {
   "kind": "game",

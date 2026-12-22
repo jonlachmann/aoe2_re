@@ -8382,7 +8382,7 @@
     "address": "0x443A50",
     "name": "sub_443A50",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A0460",
@@ -8430,7 +8430,7 @@
     "address": "0x4441E0",
     "name": "sub_4441E0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A0920",
@@ -8454,7 +8454,7 @@
     "address": "0x444370",
     "name": "diam_map::draw",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -8502,7 +8502,7 @@
     "address": "0x445660",
     "name": "sub_445660",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1440",
@@ -8688,7 +8688,7 @@
     "address": "0x445800",
     "name": "sub_445800",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1E20",
@@ -8748,37 +8748,37 @@
     "address": "0x4447D0",
     "name": "sub_4447D0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444C90",
     "name": "diam_map::draw_selected_area",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444D30",
     "name": "diam_map::draw_objects",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444F40",
     "name": "sub_444F40",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4450E0",
     "name": "sub_4450E0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x445270",
     "name": "sub_445270",
     "state": "wip",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    }
   ],
   "extra_methods": []
@@ -67266,7 +67266,7 @@
     "address": "0x445660",
     "name": "sub_445660",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1440",
@@ -67452,7 +67452,7 @@
     "address": "0x445800",
     "name": "sub_445800",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1E20",
@@ -67518,7 +67518,7 @@
     "address": "0x444C90",
     "name": "diam_map::draw_selected_area",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x5C3730",
@@ -67530,7 +67530,7 @@
     "address": "0x444F40",
     "name": "sub_444F40",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x5C40B0",
@@ -67542,7 +67542,7 @@
     "address": "0x445270",
     "name": "sub_445270",
     "state": "wip",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x5DED30",
@@ -69058,7 +69058,7 @@
     "address": "0x4441E0",
     "name": "sub_4441E0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A0920",
@@ -69130,7 +69130,7 @@
     "address": "0x445660",
     "name": "sub_445660",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1440",
@@ -69316,7 +69316,7 @@
     "address": "0x445800",
     "name": "sub_445800",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A1E20",
@@ -69376,37 +69376,37 @@
     "address": "0x4447D0",
     "name": "sub_4447D0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444C90",
     "name": "diam_map::draw_selected_area",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444D30",
     "name": "diam_map::draw_objects",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x444F40",
     "name": "sub_444F40",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4450E0",
     "name": "sub_4450E0",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x445270",
     "name": "sub_445270",
     "state": "wip",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x5DED30",
@@ -73604,7 +73604,7 @@
     "address": "0x443970",
     "name": "sub_443970",
     "state": "matched",
-    "file": "Source/gfx/C_diam_map_rge.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x45A510",
@@ -73792,7 +73792,7 @@
     "address": "0x443B00",
     "name": "sub_443B00",
     "state": "matched",
-    "file": "Source/game/C_vt61E9CC.cpp"
+    "file": "Source/gfx/diam_map.cpp"
    },
    {
     "address": "0x4A0460",

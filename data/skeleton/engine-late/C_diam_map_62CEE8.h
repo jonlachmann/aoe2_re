@@ -18,7 +18,7 @@ public:
     virtual void slot_005();  // slot +0x014: sub_4A07A0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_007();  // slot +0x01C: sub_4A0890 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_008();  // slot +0x020: sub_4441E0 [matched] — Source/gfx/C_diam_map_rge.cpp
+    virtual void slot_008();  // slot +0x020: sub_4441E0 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
@@ -30,7 +30,7 @@ public:
     virtual void slot_017();  // slot +0x044: sub_4A0C90 [matched] — Source/ui/tpanel.cpp
     virtual void slot_018();  // slot +0x048: sub_4A0CD0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_019();  // slot +0x04C: sub_4A1160 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_020();  // slot +0x050: sub_445660 [matched] — Source/gfx/C_diam_map_rge.cpp
+    virtual void slot_020();  // slot +0x050: sub_445660 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
@@ -61,7 +61,7 @@ public:
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4A1BE0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_051();  // slot +0x0CC: sub_445800 [matched] — Source/gfx/C_diam_map_rge.cpp
+    virtual void slot_051();  // slot +0x0CC: sub_445800 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4A1E20 [matched] — Source/ui/tpanel.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
@@ -71,12 +71,12 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4447D0 [matched] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_062();  // slot +0x0F8: diam_map::draw_selected_area [matched] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_063();  // slot +0x0FC: diam_map::draw_objects [matched] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_065();  // slot +0x104: sub_4450E0 [matched] — Source/gfx/C_diam_map_rge.cpp
-    virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/C_diam_map_rge.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_4447D0 [matched] — Source/gfx/diam_map.cpp
+    virtual void slot_062();  // slot +0x0F8: diam_map::draw_selected_area [matched] — Source/gfx/diam_map.cpp
+    virtual void slot_063();  // slot +0x0FC: diam_map::draw_objects [matched] — Source/gfx/diam_map.cpp
+    virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/diam_map.cpp
+    virtual void slot_065();  // slot +0x104: sub_4450E0 [matched] — Source/gfx/diam_map.cpp
+    virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/diam_map.cpp
     virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_068();  // slot +0x110: sub_5DEDC0 [matched] — Source/engine-late/C_vt62CEE8.cpp
     virtual void slot_069();  // slot +0x114: sub_5DEE60 [matched] — Source/engine-late/C_vt62CEE8.cpp

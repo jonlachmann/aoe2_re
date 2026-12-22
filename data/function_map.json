@@ -23239,7 +23239,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x443A50",
@@ -23255,7 +23255,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x443A70",
@@ -23269,7 +23269,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x443B00",
@@ -23283,7 +23283,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/game/C_vt61E9CC.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x443B50",
@@ -23297,7 +23297,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x443D90",
@@ -23311,7 +23311,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4441C0",
@@ -23325,7 +23325,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4441E0",
@@ -23341,7 +23341,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444210",
@@ -23355,7 +23355,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444260",
@@ -23369,7 +23369,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444370",
@@ -23387,7 +23387,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444540",
@@ -23403,7 +23403,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444690",
@@ -23417,7 +23417,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4446D0",
@@ -23433,7 +23433,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444740",
@@ -23449,7 +23449,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4447D0",
@@ -23465,7 +23465,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444C90",
@@ -23483,7 +23483,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444D30",
@@ -23501,7 +23501,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x444F40",
@@ -23517,7 +23517,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4450E0",
@@ -23533,7 +23533,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445270",
@@ -23549,7 +23549,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445560",
@@ -23563,7 +23563,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445660",
@@ -23579,7 +23579,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4456A0",
@@ -23593,7 +23593,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445750",
@@ -23607,7 +23607,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x4457F0",
@@ -23621,7 +23621,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445800",
@@ -23637,7 +23637,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_diam_map_rge.cpp"
+  "file": "Source/gfx/diam_map.cpp"
  },
  {
   "address": "0x445850",
