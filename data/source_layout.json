@@ -7939,7 +7939,9 @@
    "0x4B7840",
    "0x4B7850",
    "0x4B7EE0"
-  ]
+  ],
+  "path": "Source/ui/pnl_msg.cpp",
+  "path_name": "stem"
  },
  "TU135": {
   "kind": "game",

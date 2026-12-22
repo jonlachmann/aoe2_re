@@ -1,3 +1,131 @@
+// pnl_msg.cpp: TU134 of the original link order (0x4B6890-0x4B7F20), low confidence; name: stem.
+// Classes: vt:0x622C74 nv:0x4B70F0 nv:0x4B7720; pnl_msg (view)
+// Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4B7720.cpp, Source/ui/C_pnl_msg.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_pnl_msg.cpp
+// TMessagePanel — pnl_msg panel (vtable 0x622C74, 62 slots; ctor 0x4B6890 calls
+// the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
+// Fields from +0xF8 are its own.
+#include "Function.hpp"
+#include "crt/win32_imports.hpp"
+#include "crt/crt_callees.hpp"
+#include "C_pnl_msg.hpp"
+
+#ifndef MATCHED_NATIVE
+// Constructor shape written as a real C++ ctor so VC6 emits the EH frame; the
+// base subobject is the panel base (ctor 0x4A0270).
+#include "ui/TField20Obj.hpp"
+class C_pnl_msg_Base {
+public:
+    C_pnl_msg_Base();             // 0x4A0270
+    ~C_pnl_msg_Base();
+    virtual void vslot_00();
+    void SetActive_4A07A0(int v);
+    void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
+    char pad_04[0x0c - 4];
+    int field_0c;                 // +0x0C
+    int field_10;                 // +0x10
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    int field_1c;                 // +0x1C name pointer
+    TDrawArea* field_20;        // +0x20 draw area
+    char pad_24[0x80 - 0x24];
+    int field_80;                 // +0x80
+    char pad_84[0xf7 - 0x84];
+    unsigned char field_f7;       // +0xF7
+};
+class C_pnl_msg_4B6890 : public C_pnl_msg_Base {
+public:
+    C_pnl_msg_4B6890(int a1, int a2, int a3);
+    int field_f8;                 // +0xF8
+    unsigned char field_fc;       // +0xFC
+    char pad_fd[0x2fc - 0xfd];
+    int field_2fc;                // +0x2FC
+    int field_300;                // +0x300
+    int field_304;                // +0x304 default 10000
+    int field_308;                // +0x308 a1
+    int field_30c;                // +0x30C a2
+    int field_310;                // +0x310 a3
+    unsigned char field_314;      // +0x314
+    unsigned char field_315;      // +0x315
+    char pad_316[0x324 - 0x316];
+    int field_324;                // +0x324 default 2
+    int field_328;                // +0x328
+    int field_32c;                // +0x32C
+    int field_330;                // +0x330
+    int field_334;                // +0x334
+    int field_338;                // +0x338
+    int field_33c;                // +0x33C
+    int field_340;                // +0x340
+    int field_344;                // +0x344
+    int field_348[4];             // +0x348 copied rect
+    char pad_358[0x368 - 0x358];
+    int field_368;                // +0x368 default -1
+    int field_36c;                // +0x36C default -1
+    int field_370;                // +0x370
+    int field_374;                // +0x374
+    int field_378;                // +0x378
+    int field_37c;                // +0x37C
+    int field_380;                // +0x380
+    int field_384;                // +0x384 default -1
+    char pad_388[4];
+    int field_38c;                // +0x38C
+    int field_390;                // +0x390
+    int field_394;                // +0x394
+};
+
+#endif
+
+class Td4b69c0 {
+public:
+    void Other_4b69c0();
+};
+
+#ifndef MATCHED_NATIVE
+// 0x4B69C0 — destructor body: release the +0x330 GDI object and the +0x334
+// draw area, stop the +0x384 sound on the game's sound manager, free the
+// +0x38C chain (next link at +0x240), then the panel-base destructor.
+#include "sim/C_cluster_520CE0.hpp"
+#include "sim/C_vt62C1E0.hpp"   // g_game_6645c4 (TRIBE_Game)
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
+class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
+public:
+    ~C_pnl_msg_4B69C0();
+    char pad_f8[0x330 - 0xf8];
+    int field_330;                // +0x330 GDI object
+    int field_334;                // +0x334 draw area
+    char pad_338[0x384 - 0x338];
+    int field_384;                // +0x384 sound id (-1 = none)
+    char pad_388[4];
+    int field_38c;                // +0x38C chain head
+};
+#endif
+
+#ifndef MATCHED_NATIVE
+
+// 0x4B6AA0 — vtable slot +0x0C: configure the message panel's rect, cull the
+// old draw area and create the 0x208 one, then copy the rect or clear the two
+// sentinels and notify slot +0x20.
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
+class S4B6AAArea208 {
+public:
+    S4B6AAArea208(char* name, int a2);
+    char pad_00[0x208];
+};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+#include "ui/C_pnl_msg.hpp"   // folded: S4B6AAVT
+#endif
+
+// sub_4B6C30 (VA 0x4B6C30) - member: stores three args at +0x324, +804, +808.
+
+#ifndef MATCHED_NATIVE
+// 0x4B75E0 — the visible text rect: the +0x358 one when the +0x334 draw area
+// exists and the panel is drawable with text (+0x2FC), else the +0x90 rect.
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+
+#endif
+
+// ---- from Source/ui/C_cluster_4B7720.cpp
 #include "C_cluster_4B7720.hpp"
 #include "crt/crt_callees.hpp"
 #include "ui/C_vt621F6C.hpp"
@@ -7,7 +135,6 @@
 #include "sim/C_cluster_520CE0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-
 // 0x4B6C60 — show (or queue) a message. Unless the same state/text/font is
 // already shown: when no sound is pending here or on the +0x390/+0x394
 // sibling panels, take the font triple (when font is given), state and text,
@@ -16,6 +143,179 @@
 // run a10 through 0x4222C0 and start the scenario\a9.mp3 (else .wav) sound
 // (0x521090/0x5215F0). Otherwise append a 0x244-byte copy to the +0x38C queue.
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+
+// 0x4B7170 — pnl_msg::draw. Skip (clear the +0x38 redraw state) unless the
+// panel has a draw area and is visible, active and shown. With a cached image
+// (+0x370, +0x334 area): re-render it through 0x4B7850 when dirty (+0xF7),
+// else blit it into the panel area. Otherwise GDI-draw the text: the shadow
+// four times at +-1 and the colour once (DrawTextA, format from state +0xF8
+// and the +0x324/+0x328 alignment), colours from the palette (+0x318) or
+// +0x31C/+0x320. Matched with x+w / y+h written inline (no right/bottom
+// locals) and one shared exit through slot +0x2C (VC6 pushes ebp up front).
+#include "gfx/TDrawArea.hpp"
+#include <string.h>
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, int rgn);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
+
+#include "ui/C_pnl_lst.hpp"
+
+// S4BSetBulk: see ui/C_pnl_lst.hpp
+
+// 0x4B7850 — pnl_msg::render_to_image_buffer: clear the +0x334 area's +0x338
+// rect (0x460360 colour 1); with no text set a 1x1 source rect at the panel
+// origin; else GDI-draw the text into the area (shadow at +-1, then colour, as
+// 0x4B7170), lay the text rect out in +0x348 by state/alignment (clamped to
+// +0x338), draw the +0x374/+0x378 shapes (frames +0x37C/+0x380) to its left,
+// set the panel-space blit rect +0x358..+0x364 and return +0x370 (cached).
+// WIP: 1648 vs 1666 bytes here (1664 alone in a scratch TU). Original keeps &field_338 in ebx and the text
+// in edi (ours swaps them, so x/y land in ebx/ebp the other way), clamps with
+// `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
+// line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
+#include "ui/T51E7F0Entry.hpp"
+#define A4B7850 ((TDrawArea*)drawArea_334)
+#define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
+
+#undef P4B7170
+#undef RGB_4B7170
+#undef A4B7850
+#undef DC4B7850
+
+#ifndef MATCHED_NATIVE
+// 0x4B6890 — constructor: panel base, keep a1/a2/a3 at +0x308/+0x30C/+0x310,
+// clear the message state (+0x304 = 10000, +0x324 = 2, three -1 fields),
+// vtable 0x622C74, then the base 0x4A07A0(0).
+// Matched by writing the stores in field (offset) order; the scheduler then
+// produces the original interleaving.
+MATCH_FUNC(0x4B6890)
+C_pnl_msg_4B6890::C_pnl_msg_4B6890(int a1, int a2, int a3)
+{
+    field_f8 = 0;
+    field_2fc = 0;
+    field_300 = 0;
+    field_304 = 10000;
+    field_308 = a1;
+    field_30c = a2;
+    field_310 = a3;
+    field_314 = 0;
+    field_315 = 0;
+    field_324 = 2;
+    field_328 = 0;
+    field_32c = 0;
+    field_330 = 0;
+    field_334 = 0;
+    field_368 = -1;
+    field_36c = -1;
+    field_370 = 0;
+    field_374 = 0;
+    field_378 = 0;
+    field_37c = 0;
+    field_380 = 0;
+    field_384 = -1;
+    field_38c = 0;
+    field_390 = 0;
+    field_394 = 0;
+    *(int*)this = 0x622c74;
+    field_fc = 0;
+    field_80 = 0;
+    SetActive_4A07A0(0);
+}
+#endif
+
+MATCH_FUNC(0x4B69A0)
+TMessagePanel* TMessagePanel::D_4B69A0(int flags)
+{
+    ((Td4b69c0*)this)->Other_4b69c0();
+    if (flags & 1)
+        free_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4B69C0)
+C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
+{
+    if (field_330 != 0)
+    {
+        g_61C098((void*)field_330);
+        field_330 = 0;
+    }
+    TDrawArea* d = (TDrawArea*)field_334;
+    if (d != 0)
+    {
+        d->Destroy_45FA20();
+        free_5F90B0(d);
+        field_334 = 0;
+    }
+    if (field_384 != -1)
+    {
+        if (g_game_6645c4->soundManager_90)
+            g_game_6645c4->soundManager_90->Release_521470(field_384);
+        field_384 = -1;
+    }
+    while (field_38c != 0)
+    {
+        int n = field_38c;
+        field_38c = *(int*)(n + 0x240);
+        free_5F90B0((void*)n);
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4B6AA0)
+void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
+{
+    SetPosSize_4A0630(a1, a2, a3, a4);
+    int old;
+    S4B6AAArea208* p;
+    if (width_14 <= areaWidth_368 && height_18 <= areaHeight_36c &&
+        areaWidth_368 + a1 < render_area_20->Width)
+        goto tail;
+    if (gdiObject_330 != 0) {
+        g_61C098((void*)gdiObject_330);
+        gdiObject_330 = 0;
+    }
+    old = drawArea_334;
+    if (old != 0) {
+        ((TDrawArea*)old)->Destroy_45FA20();
+        free_5F90B0((void*)old);
+        drawArea_334 = 0;
+    }
+    p = new S4B6AAArea208((char*)0x653750, 0);
+    drawArea_334 = (int)p;
+    ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
+    areaWidth_368 = width_14;
+    areaHeight_36c = height_18;
+    field_338 = 0;
+    field_33c = 0;
+    field_340 = width_14 - 1;
+    field_344 = height_18 - 1;
+    gdiObject_330 = g_61C088(0, 0, field_340, field_344);
+tail:
+    if (drawArea_334 != 0) {
+        *(TRect*)&savedRect_348 = *(TRect*)&field_338;
+    } else {
+        areaWidth_368 = -1;
+        areaHeight_36c = -1;
+    }
+    need_restore_f7 = 1;
+    this->SetRedraw_20(1);
+}
+#endif
+
+MATCH_FUNC(0x4B6C30)
+void TMessagePanel::M_4B6C30(int a, int b, int c)
+{
+    field_324 = a;
+    field_328 = b;
+    field_32c = c;
+}
+
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4B6C60)
 void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsigned char shadow,
@@ -98,6 +398,7 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         queue_38c = m;
 }
 #pragma function(memset)
+#pragma function(memset)
 
 // 0x4B6F80 — show a message: unless the same text/state/font/a8..a11 are
 // already shown, record the font triple (when a5 is given), the state and
@@ -141,6 +442,7 @@ void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int 
         this->parent_40->SetRedraw_20(1);
 }
 #pragma function(memset)
+#pragma function(memset)
 
 // 0x4B70F0 — hide the message: when shown, clear the shown flag and timer,
 // deactivate (slot +0x14) and redraw this panel and its parent (slot +0x20);
@@ -168,20 +470,6 @@ void C_cluster_4B7720::Hide_4B70F0()
     }
 }
 
-// 0x4B7170 — pnl_msg::draw. Skip (clear the +0x38 redraw state) unless the
-// panel has a draw area and is visible, active and shown. With a cached image
-// (+0x370, +0x334 area): re-render it through 0x4B7850 when dirty (+0xF7),
-// else blit it into the panel area. Otherwise GDI-draw the text: the shadow
-// four times at +-1 and the colour once (DrawTextA, format from state +0xF8
-// and the +0x324/+0x328 alignment), colours from the palette (+0x318) or
-// +0x31C/+0x320. Matched with x+w / y+h written inline (no right/bottom
-// locals) and one shared exit through slot +0x2C (VC6 pushes ebp up front).
-#include "gfx/TDrawArea.hpp"
-#include <string.h>
-extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, int rgn);
-extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 #define P4B7170 ((TPanel*)this)
 #define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
                                              | (((unsigned long)(unsigned char)(b)) << 16)))
@@ -285,7 +573,24 @@ void C_cluster_4B7720::Draw_4B7170()
     }
     P4B7170->EndDraw_2C();
 }
+#undef P4B7170
+#undef RGB_4B7170
 
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x4B75E0)
+void TMessagePanel::GetRect_4B75E0(int* out)
+{
+    if (drawArea_334 && render_area_20 && this->visible_70 && this->active_6c
+        && hasText_2fc)
+        *(TRect*)out = *(TRect*)((char*)this + 0x358);
+    else
+        *(TRect*)out = *(TRect*)((char*)this + 0x90);
+}
+#endif
+
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
 // once the +0x300/+0x304 timer expires. With a pending id at +0x384, poll the
@@ -324,7 +629,12 @@ int C_cluster_4B7720::Tick_4B7650()
     }
     return 0;
 }
+#undef P4B7170
+#undef RGB_4B7170
 
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7720)
 int C_cluster_4B7720::GetQueueTime_4B7720()
 {
@@ -333,7 +643,12 @@ int C_cluster_4B7720::GetQueueTime_4B7720()
         return *(int*)p;
     return 0;
 }
+#undef P4B7170
+#undef RGB_4B7170
 
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B7730 — of this panel and its two siblings (+0x390/+0x394), show the
 // queued message that is due first (smallest non-zero due time) via 0x4B77B0.
 MATCH_FUNC(0x4B7730)
@@ -364,7 +679,12 @@ void C_cluster_4B7720::ShowNextQueued_4B7730()
     if (who)
         who->ShowQueued_4B77B0();
 }
+#undef P4B7170
+#undef RGB_4B7170
 
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 // 0x4B77B0 — pop the first queued message: hide the current one (0x4B70F0),
 // show the queued one through 0x4B6C60, unlink and free it.
 MATCH_FUNC(0x4B77B0)
@@ -380,34 +700,34 @@ void C_cluster_4B7720::ShowQueued_4B77B0()
     queue_38c = q->next_240;
     free_5F90B0(q);
 }
+#undef P4B7170
+#undef RGB_4B7170
 
-#include "ui/C_pnl_lst.hpp"
-
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7830)
 int S4BGetBulk::Get_4B7830()
 {
     return *(int*)((char*)this + 0x300);
 }
+#undef P4B7170
+#undef RGB_4B7170
 
-// S4BSetBulk: see ui/C_pnl_lst.hpp
-
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7840)
 void S4BSetBulk::SetInt_4B7840(int v)
 {
     *(int*)((char*)this + 0x300) = v;
 }
+#undef P4B7170
+#undef RGB_4B7170
 
-// 0x4B7850 — pnl_msg::render_to_image_buffer: clear the +0x334 area's +0x338
-// rect (0x460360 colour 1); with no text set a 1x1 source rect at the panel
-// origin; else GDI-draw the text into the area (shadow at +-1, then colour, as
-// 0x4B7170), lay the text rect out in +0x348 by state/alignment (clamped to
-// +0x338), draw the +0x374/+0x378 shapes (frames +0x37C/+0x380) to its left,
-// set the panel-space blit rect +0x358..+0x364 and return +0x370 (cached).
-// WIP: 1648 vs 1666 bytes here (1664 alone in a scratch TU). Original keeps &field_338 in ebx and the text
-// in edi (ours swaps them, so x/y land in ebx/ebp the other way), clamps with
-// `test ecx,ecx; jge` (ours `jns`) and places the field_328 == 1 arm out of
-// line after the ret (0x657). Tried: text/clip locals, x/y/w/h order, switch.
-#include "ui/T51E7F0Entry.hpp"
+#define P4B7170 ((TPanel*)this)
+#define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
+                                             | (((unsigned long)(unsigned char)(b)) << 16)))
 #define A4B7850 ((TDrawArea*)drawArea_334)
 #define DC4B7850 ((void*)((TDrawArea*)drawArea_334)->DC_38)
 // W5-06: the orig `lea edi,[esi+0xfc]` is the strlen text pointer hoisted to
@@ -595,3 +915,24 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     blitBottom_364 = savedRect_348[3] + P4B7170->rect_t_94;
     return field_370;
 }
+#undef P4B7170
+#undef RGB_4B7170
+#undef A4B7850
+#undef DC4B7850
+
+#ifndef MATCHED_NATIVE
+// 0x4B7EE0 — set the message (a1) with its two parameters; on change mark
+// dirty (+0xF7) and redraw (slot +0x20).
+MATCH_FUNC(0x4B7EE0)
+void TMessagePanel::SetText_4B7EE0(int a1, int a2, int a3)
+{
+    if (msgId_308 != a1)
+    {
+        msgId_308 = a1;
+        msgParam1_30c = a2;
+        msgParam2_310 = a3;
+        need_restore_f7 = 1;
+        this->SetRedraw_20(1);
+    }
+}
+#endif

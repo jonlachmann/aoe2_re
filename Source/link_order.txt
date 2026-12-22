@@ -138,7 +138,7 @@ TU130  4B2C00-4B2D50  low     Source/ui/tscrollbuttonpanel.cpp  [inferred: core 
 TU131  4B2D50-4B4570  medium  Source/ui/pnl_edit.cpp  [stem]
 TU132  4B4570-4B5950  low     Source/ui/pnl_inp.cpp  [stem]
 TU133  4B5950-4B6890  low     Source/ui/pnl_lst.cpp  [stem]
-TU134  4B6890-4B7F20  low     Source/ui/C_cluster_4B7720.cpp(11), Source/ui/C_pnl_msg.cpp(7)  [current]
+TU134  4B6890-4B7F20  low     Source/ui/pnl_msg.cpp  [stem]
 TU135  4B7F20-4B8730  medium  Source/ui/pnl_pic.cpp  [stem]
 TU136  4B8730-4B9B30  low     Source/ui/pnl_scbr.cpp  [stem]
 TU137  4B9B30-4B9D20  low     Source/ui/tscreenpanel.cpp  [inferred: core vt:0x622F54 TScreenPanel]

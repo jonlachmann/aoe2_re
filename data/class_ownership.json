@@ -2285,16 +2285,14 @@
     "Source/app/rge_action_object.cpp": 18,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/ui/C_cluster_4B7720.cpp": 2,
-    "Source/ui/C_pnl_msg.cpp": 5,
+    "Source/ui/pnl_msg.cpp": 7,
     "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
-    "Source/ui/C_cluster_4B7720.cpp",
-    "Source/ui/C_pnl_msg.cpp"
+    "Source/ui/pnl_msg.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7472,11 +7470,11 @@
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2,
     "Source/ui/C_pnl_lst.cpp": 1,
-    "Source/ui/C_pnl_msg.cpp": 1,
     "Source/ui/pnl_btn.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
     "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/pnl_lst.cpp": 1,
+    "Source/ui/pnl_msg.cpp": 1,
     "Source/ui/pnl_pic.cpp": 1,
     "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/pnl_txt.cpp": 1,
@@ -7501,11 +7499,11 @@
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_msg.cpp",
     "Source/ui/pnl_btn.cpp",
     "Source/ui/pnl_edit.cpp",
     "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_lst.cpp",
+    "Source/ui/pnl_msg.cpp",
     "Source/ui/pnl_pic.cpp",
     "Source/ui/pnl_scbr.cpp",
     "Source/ui/pnl_txt.cpp",
@@ -9378,9 +9376,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4B7720.cpp",
+   "primary_file": "Source/ui/pnl_msg.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4B7720.cpp": 2
+    "Source/ui/pnl_msg.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9395,9 +9393,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4B7720.cpp",
+   "primary_file": "Source/ui/pnl_msg.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4B7720.cpp": 2
+    "Source/ui/pnl_msg.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
