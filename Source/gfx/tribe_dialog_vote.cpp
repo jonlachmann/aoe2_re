@@ -770,6 +770,9 @@ void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
 // the state (16), tt/pid/split locals, inline accessors for g_comm_handler_664520 / turnTiming, a slot pointer: 2..6.
 // 2026-12-21 wave 6 (2): pickdiff: our extra rr pick is merged away on the Latency line; st/pid locals, an
 // `int* sp` state pointer, `1 + i`, a turnTiming local: 2..6.
+// 2026-12-22 wave 8 (2): @L log: the Latency line makes two rr picks (edx for i + 1, eax for the
+// g_comm_handler_664520 load), the original one (so its first sprintf lea takes eax). buf vs &buf[0], 1 + i,
+// unsigned/top-scoped/split lat, a state local, a p = i + 1 local, `!arr_830[i]`: 2.
 WIP_FUNC(0x45BFD0)
 void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
 {

@@ -315,6 +315,10 @@ int TSoundMixer::Reset_520130()
 // Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W7-6: SymPad scan 0..63: no change. ralog: stereo is spilled (not coloured),
 // so the reload register comes from spill code, not a round-robin pick.
+// 2026-12-22 wave 8 (2): pickdiff -s: the stereo reload is a Riscify split (cmp, L378); its register
+// comes from the GetReg cursor of the candidate ops below it in the block (ch's add, bits' neg/sbb/and, the
+// nBlockAlign divide): the original's eax needs one candidate op more or fewer below the split. 48
+// ch/bits/nBlockAlign and 7 nAvgBytesPerSec spellings (same code): 2; bits before ch: 11.
 WIP_FUNC(0x520170)
 int TSoundMixer::Hook_520170(int a1, int a2)
 {

@@ -1852,6 +1852,8 @@ int TribeTacticalAIModule::Assign_57D730(int id, int b, float x, float y)
 
 // 2026-12-21 wave 3: ralog: the cap+32 temp has own ecx-2 / ebx-1 here but only ebx-1 in the matched
 // 0x57DAC0 (same header AddUnique gives blk 3 here); 16 Grow spellings scripted (best 3), arm/percent forms no change.
+// 2026-12-22 wave 8 (3): ralog: our cap+32 temp has own ecx-2 (two priority passes) where 0x57DAC0's has
+// only ebx-1 (nc: own eax-3 vs -1), so the extra passes come from elsewhere in this body; 6 more Grow forms 3..31.
 WIP_FUNC(0x57D850)
 int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
                              int c, int d, int e)
@@ -2681,6 +2683,10 @@ void TribeTacticalAIModule::EndAttackDelay_580680(int id)
     }
 }
 
+// 2026-12-22 wave 8 (24): pickdiff: case 5's `xy[1] += r` is a copy-hint pick into the dispatch's eax
+// (`add eax,ebp`, which then cross-jumps into case 6's tail); the original's is an rr pick (`lea
+// ecx,[eax+ebp]`, its own block). That one extra rr pick is the phase break at the Sound_52BDB0 line.
+// 11 case 5/6 spellings (plain, reversed, temp, parens, slot pointer): no change.
 WIP_FUNC(0x5806B0)
 int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 {

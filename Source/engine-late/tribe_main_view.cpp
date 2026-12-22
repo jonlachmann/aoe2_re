@@ -566,6 +566,10 @@ int TRIBE_Main_View::Update_5DF020()
 // W7-9: SymPad scan (0..63 enumerators right above it): constant 61 lines, so
 // not the C1 symbol counter; the TU dependence comes from earlier bodies.
 // W9 (56): plain `if (!scrolling_8c8)` and a cached `scr` flag local: no change.
+// 2026-12-22 wave 8 (25): a first-function effect, not these bodies: with all four functions above it
+// removed (scratch) it is 10; any one function before it (even `int f() { return 0; }`) brings the sink
+// back (25). 0x5DF040 placed right before it as the TU's first function matches, and 0x5DF370 is 25 again,
+// so the two cannot both get first-function state in one TU.
 WIP_FUNC(0x5DF370)
 int E5DF_KView::KeyScroll_5DF370()
 {

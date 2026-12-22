@@ -3250,6 +3250,10 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // the row-loop pick. Left: Riscify splits the guard's `cmp byte [eax],0` into dl (busy eax/ecx/esi, edx
 // free); the original keeps the memory compare. for-init/while/do-while/top-exit, unsigned idx, an
 // `if (count)` wrapper (29), early returns (4..19): no change.
+// 2026-12-22 wave 8 (2): pickdiff -s: the guard's `cmp byte [eax],0` is a Riscify split into dl because
+// only eax/ecx/esi are busy there (edx free); the original's busy set must hold edx there (or its cmp is no
+// split candidate). An explicit `if (count > 0) do {} while` guard (2; `!= 0` 3, wrapping for 29), `count >
+// idx`, `(unsigned)idx`, idx for-init/declaration places, `*feec`: no change.
 WIP_FUNC(0x456840)
 void TribeTechHelpScreen::M_456840()
 {
@@ -4287,6 +4291,10 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 // wave 7 2026-12-22 (parked 14 -> 10): x before y, then x0 un-named (pairx). Left: the original loads h
 // (+0xE64) into ebp before y, so the f284 load CSE gets no register and y re-reads [f284]; ours CSEs
 // f284 into ebp for the entry test and y and loads h after the clip test. x/y/h orders: 10..23, h first: 37+.
+// 2026-12-22 wave 8 (10): `int h = fe64; .. h -= 2;` gives h's first value one use, so C2 forwards the
+// load into the `h -= 2` after the clip test (the original keeps the load ahead in ebp, which also leaves
+// the f284 CSE without a register). With h read twice (scratch: `(h - 2)` in both TextOuts) the load stays
+// ahead but the -2 folds into the lea (35); h before w / at the top 37/40; a wrapping if: 10.
 WIP_FUNC(0x459310)
 void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
 {
@@ -4460,6 +4468,11 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // original's jbe); `int cy = 0;` (cy's first reference before ht's) gives `lea ebx,[ht + cy]` like the
 // original. Left: the original stores cnt as a byte (`mov byte [esp+0x28],cl; test cl,cl`, ours a dword
 // via xor/mov; unsigned short/char types: 57..71) and pushes ebx after the popup test (exit shapes: 25..31).
+// 2026-12-22 wave 8 (25): the register that holds `cell` is the one saved at entry: with bw made a
+// constant (scratch) cell lands in ebp, ebp is pushed at entry and ebx (then p) is shrink-wrapped to its
+// first def; dropping any of the bw / lines / cx statements moves the entry push the same way. So the open
+// question is why cell's register is saved at entry (the original pushes it right before HitTest).
+// `return (int)popup_1c7c`, a wrapping `if (popup)`, an early `if (!cell)` return, cy/w/h inits: no change.
 WIP_FUNC(0x4598F0)
 int TribeTechHelpScreen::M_4598F0(int x, int y)
 {

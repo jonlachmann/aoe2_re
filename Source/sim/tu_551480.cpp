@@ -1165,6 +1165,9 @@ int Fact_553960(int index)
 // wins on its later redefinition), so the roles are right. Left: g's load is scheduled before the pushes
 // (orig: `mov ecx,[0x741f68]` right before the call). An inline Me() accessor, g before the s test, m/Map
 // spellings: 8..13.
+// 2026-12-22 wave 8 (4): prio.sh: g adds a fifth live range to the Can block (t +8 -> +10, ties i); it
+// also pins the load: g lives in ecx, so the float slot's `push ecx` pushes g (orig: push ecx, then mov
+// ecx,[0x741f68]). Without g (inline helpers, r/one/zero/float/int locals, a g reference/pointer): 8..12.
 WIP_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {

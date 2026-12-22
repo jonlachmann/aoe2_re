@@ -1885,6 +1885,10 @@ void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 // (sched: they hang off the call with height 44 vs the colour load's 148; the
 // original loads sy0 into eax and `lea ecx,[eax-1]`, ours `movsx ecx; dec`).
 // by2/block-scoped/function-scope by, half in bar 2, operand orders: no change.
+// 2026-12-22 wave 8 (6): the original's second bar loads sy0 into its own temp (eax) and by with `lea
+// ecx,[eax-1]`; the colour byte then reuses eax (al), and that anti-dependency is what keeps the sy0/sx0
+// loads ahead of the colour load. Ours coalesces sy0 into by (movsx ecx; dec). 7 by spellings, by-free
+// forms (10), a scoped b2: no change.
 WIP_FUNC(0x528570)
 void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 {
@@ -3632,6 +3636,8 @@ void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
 // the tx<0 stores falling into the shared `return 0` (all 44); a switch keeps
 // a separate fail but after the 0x80 arm (98). Note: the original's end fail
 // shares the !p path's epilogue (je 0x1e6), the inline one has its own.
+// 2026-12-22 wave 8 (21): goto vis / goto fail chains (fail after the c == 0 arm, 0x80 arm ending in
+// `goto fail`, nested all_visible test): 51..67.
 WIP_FUNC(0x52C240)
 char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
 {
