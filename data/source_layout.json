@@ -2687,7 +2687,9 @@
    "0x4334F0",
    "0x433500",
    "0x433520"
-  ]
+  ],
+  "path": "Source/game/Com_hand.cpp",
+  "path_name": "FILE"
  },
  "TU047": {
   "kind": "game",

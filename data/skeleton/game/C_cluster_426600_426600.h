@@ -6,6 +6,6 @@
 
 class C_cluster_426600 {
 public:
-    void method_000();  // sub_426600 [matched] — Source/game/C_global_66451C.cpp
-    void method_001();  // sub_426620 [matched] — Source/game/C_global_66451C.cpp
+    void method_000();  // sub_426600 [matched] — Source/game/Com_hand.cpp
+    void method_001();  // sub_426620 [matched] — Source/game/Com_hand.cpp
 };

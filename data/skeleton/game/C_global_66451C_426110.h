@@ -6,30 +6,30 @@
 
 class C_global_66451C {
 public:
-    void method_000();  // sub_426110 [matched] — Source/game/C_global_66451C.cpp
-    void method_001();  // sub_427120 [matched] — Source/game/C_global_66451C.cpp
-    void method_002();  // sub_42AC10 [matched] — Source/game/C_global_66451C.cpp
-    void method_003();  // sub_42BF00 [matched] — Source/game/C_global_66451C.cpp
-    void method_004();  // sub_42F820 [matched] — Source/game/C_global_66451C.cpp
-    void method_005();  // sub_42F8E0 [matched] — Source/game/C_global_66451C.cpp
-    void method_006();  // sub_42FA40 [matched] — Source/game/C_global_66451C.cpp
-    void method_007();  // sub_42FB90 [matched] — Source/game/C_global_66451C.cpp
-    void method_008();  // sub_42FBC0 [matched] — Source/game/C_global_66451C.cpp
-    void method_009();  // sub_42FD20 [matched] — Source/game/C_global_66451C.cpp
-    void method_010();  // sub_42FD60 [matched] — Source/game/C_global_66451C.cpp
-    void method_011();  // sub_4302F0 [matched] — Source/game/C_global_66451C.cpp
-    void method_012();  // sub_4308C0 [matched] — Source/game/C_global_66451C.cpp
-    void method_013();  // sub_430A70 [matched] — Source/game/C_global_66451C.cpp
-    void method_014();  // sub_430AF0 [matched] — Source/game/C_global_66451C.cpp
-    void method_015();  // sub_430B20 [matched] — Source/game/C_global_66451C.cpp
-    void method_016();  // sub_431680 [matched] — Source/game/C_global_66451C.cpp
-    void method_017();  // sub_4316A0 [matched] — Source/game/C_global_66451C.cpp
-    void method_018();  // sub_431710 [matched] — Source/game/C_global_66451C.cpp
-    void method_019();  // sub_431960 [wip] — Source/game/C_global_66451C.cpp
-    void method_020();  // sub_432B30 [matched] — Source/game/C_global_66451C.cpp
-    void method_021();  // sub_432C50 [matched] — Source/game/C_global_66451C.cpp
-    void method_022();  // sub_432CC0 [matched] — Source/game/C_global_66451C.cpp
-    void method_023();  // sub_432D30 [matched] — Source/game/C_global_66451C.cpp
-    void method_024();  // sub_433320 [matched] — Source/game/C_global_66451C.cpp
-    void method_025();  // sub_433350 [matched] — Source/game/C_global_66451C.cpp
+    void method_000();  // sub_426110 [matched] — Source/game/Com_hand.cpp
+    void method_001();  // sub_427120 [matched] — Source/game/Com_hand.cpp
+    void method_002();  // sub_42AC10 [matched] — Source/game/Com_hand.cpp
+    void method_003();  // sub_42BF00 [matched] — Source/game/Com_hand.cpp
+    void method_004();  // sub_42F820 [matched] — Source/game/Com_hand.cpp
+    void method_005();  // sub_42F8E0 [matched] — Source/game/Com_hand.cpp
+    void method_006();  // sub_42FA40 [matched] — Source/game/Com_hand.cpp
+    void method_007();  // sub_42FB90 [matched] — Source/game/Com_hand.cpp
+    void method_008();  // sub_42FBC0 [matched] — Source/game/Com_hand.cpp
+    void method_009();  // sub_42FD20 [matched] — Source/game/Com_hand.cpp
+    void method_010();  // sub_42FD60 [matched] — Source/game/Com_hand.cpp
+    void method_011();  // sub_4302F0 [matched] — Source/game/Com_hand.cpp
+    void method_012();  // sub_4308C0 [matched] — Source/game/Com_hand.cpp
+    void method_013();  // sub_430A70 [matched] — Source/game/Com_hand.cpp
+    void method_014();  // sub_430AF0 [matched] — Source/game/Com_hand.cpp
+    void method_015();  // sub_430B20 [matched] — Source/game/Com_hand.cpp
+    void method_016();  // sub_431680 [matched] — Source/game/Com_hand.cpp
+    void method_017();  // sub_4316A0 [matched] — Source/game/Com_hand.cpp
+    void method_018();  // sub_431710 [matched] — Source/game/Com_hand.cpp
+    void method_019();  // sub_431960 [wip] — Source/game/Com_hand.cpp
+    void method_020();  // sub_432B30 [matched] — Source/game/Com_hand.cpp
+    void method_021();  // sub_432C50 [matched] — Source/game/Com_hand.cpp
+    void method_022();  // sub_432CC0 [matched] — Source/game/Com_hand.cpp
+    void method_023();  // sub_432D30 [matched] — Source/game/Com_hand.cpp
+    void method_024();  // sub_433320 [matched] — Source/game/Com_hand.cpp
+    void method_025();  // sub_433350 [matched] — Source/game/Com_hand.cpp
 };

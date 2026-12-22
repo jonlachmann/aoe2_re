@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 295 have split owner files.
+- 531 classes in the map; 293 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -74,17 +74,15 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62D238` | engine-late | 0x62D238 | Source/engine-late/C_vt62D238.cpp | Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp | 72/72 |
 | `C_cluster_421430` | game | — | Source/app/C_vt61DF78.cpp | Source/game/C_cluster_421430.cpp | 2/2 |
 | `C_cluster_421820` | game | — | Source/game/C_cluster_421820.cpp | Source/sim/tribe_game.cpp | 2/2 |
-| `C_cluster_42A9F0` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_42A9F0.cpp | 4/4 |
-| `C_cluster_42E3E0` | game | — | Source/game/tlobbyhandler.cpp | Source/engine-late/C_cluster_42E3E0.cpp, Source/game/C_global_66451C.cpp | 5/5 |
-| `C_cluster_42E650` | game | — | Source/game/C_global_66451C.cpp | Source/engine-late/C_cluster_42E650.cpp | 2/2 |
-| `C_cluster_4328E0` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_4328E0.cpp | 2/2 |
+| `C_cluster_42E3E0` | game | — | Source/game/tlobbyhandler.cpp | Source/engine-late/C_cluster_42E3E0.cpp, Source/game/Com_hand.cpp | 5/5 |
+| `C_cluster_42E650` | game | — | Source/game/Com_hand.cpp | Source/engine-late/C_cluster_42E650.cpp | 2/2 |
 | `C_cluster_435A50` | game | — | Source/game/rge_combat_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_436BE0` | game | — | Source/sim/C_vt627094.cpp | Source/game/rge_combat_object.cpp | 3/3 |
 | `C_cluster_43A0A0` | game | — | Source/ui/tu_4927C0.cpp | Source/game/tsyncchecker.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/rge_command.cpp | Source/sim/tribe_command.cpp | 5/5 |
-| `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/tu_54DE00.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
+| `C_global_664524` | game | — | Source/game/Com_hand.cpp | Source/sim/tu_54DE00.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
 | `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/tribe_game.cpp, Source/sim/tu_54DE00.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
-| `C_global_669558` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/C_global_669558.cpp, Source/game/tcommspeedcontrol.cpp, Source/game/tlobbyhandler.cpp, Source/game/tsyncchecker_439CB0.cpp, Source/game/tu_4378D0.cpp | 12/12 |
+| `C_global_669558` | game | — | Source/game/Com_hand.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/tcommspeedcontrol.cpp, Source/game/tlobbyhandler.cpp, Source/game/tsyncchecker_439CB0.cpp, Source/game/tu_4378D0.cpp | 12/12 |
 | `C_vt61E328` | game | 0x61E328 | Source/app/rge_moving_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/rge_combat_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_pnl_edit.cpp | 214/214 |
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
 | `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp | 62/62 |

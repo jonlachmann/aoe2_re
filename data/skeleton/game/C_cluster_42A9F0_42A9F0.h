@@ -6,8 +6,8 @@
 
 class C_cluster_42A9F0 {
 public:
-    void method_000();  // sub_42A9F0 [matched] — Source/game/C_global_66451C.cpp
-    void method_001();  // sub_42D470 [matched] — Source/game/C_cluster_42A9F0.cpp
-    void method_002();  // sub_431F50 [matched] — Source/game/C_global_66451C.cpp
-    void method_003();  // sub_433500 [matched] — Source/game/C_cluster_42A9F0.cpp
+    void method_000();  // sub_42A9F0 [matched] — Source/game/Com_hand.cpp
+    void method_001();  // sub_42D470 [matched] — Source/game/Com_hand.cpp
+    void method_002();  // sub_431F50 [matched] — Source/game/Com_hand.cpp
+    void method_003();  // sub_433500 [matched] — Source/game/Com_hand.cpp
 };

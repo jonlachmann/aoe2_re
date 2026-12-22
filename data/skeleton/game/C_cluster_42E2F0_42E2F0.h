@@ -6,6 +6,6 @@
 
 class C_cluster_42E2F0 {
 public:
-    void method_000();  // sub_42E2F0 [matched] — Source/game/C_global_66451C.cpp
-    void method_001();  // sub_42E360 [matched] — Source/game/C_global_66451C.cpp
+    void method_000();  // sub_42E2F0 [matched] — Source/game/Com_hand.cpp
+    void method_001();  // sub_42E360 [matched] — Source/game/Com_hand.cpp
 };

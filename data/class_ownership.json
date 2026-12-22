@@ -5866,11 +5866,10 @@
    "methods": 12,
    "owned_methods": 12,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
     "Source/game/C_cluster_424BC0.cpp": 1,
-    "Source/game/C_global_66451C.cpp": 5,
-    "Source/game/C_global_669558.cpp": 2,
+    "Source/game/Com_hand.cpp": 7,
     "Source/game/tcommspeedcontrol.cpp": 1,
     "Source/game/tlobbyhandler.cpp": 1,
     "Source/game/tsyncchecker_439CB0.cpp": 1,
@@ -5878,7 +5877,6 @@
    },
    "other_files": [
     "Source/game/C_cluster_424BC0.cpp",
-    "Source/game/C_global_669558.cpp",
     "Source/game/tcommspeedcontrol.cpp",
     "Source/game/tlobbyhandler.cpp",
     "Source/game/tsyncchecker_439CB0.cpp",
@@ -5896,9 +5894,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 1
+    "Source/game/Com_hand.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
@@ -5913,9 +5911,9 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 26
+    "Source/game/Com_hand.cpp": 26
    },
    "other_files": [],
    "staged_files": [],
@@ -5930,9 +5928,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 1,
+    "Source/game/Com_hand.cpp": 1,
     "Source/sim/tu_54DE00.cpp": 1,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/tribe_screen_mp_setup.cpp": 1
@@ -5954,9 +5952,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 1
+    "Source/game/Com_hand.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
@@ -6960,9 +6958,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -6977,9 +6975,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -6994,9 +6992,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7011,16 +7009,13 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_cluster_42A9F0.cpp": 2,
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 4
    },
-   "other_files": [
-    "Source/game/C_cluster_42A9F0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_42AEE0",
@@ -7031,9 +7026,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_cluster_42AEE0.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_cluster_42AEE0.cpp": 3
+    "Source/game/Com_hand.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -7048,9 +7043,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7068,12 +7063,12 @@
    "primary_file": "Source/game/tlobbyhandler.cpp",
    "owner_files": {
     "Source/engine-late/C_cluster_42E3E0.cpp": 1,
-    "Source/game/C_global_66451C.cpp": 1,
+    "Source/game/Com_hand.cpp": 1,
     "Source/game/tlobbyhandler.cpp": 3
    },
    "other_files": [
     "Source/engine-late/C_cluster_42E3E0.cpp",
-    "Source/game/C_global_66451C.cpp"
+    "Source/game/Com_hand.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7087,10 +7082,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
     "Source/engine-late/C_cluster_42E650.cpp": 1,
-    "Source/game/C_global_66451C.cpp": 1
+    "Source/game/Com_hand.cpp": 1
    },
    "other_files": [
     "Source/engine-late/C_cluster_42E650.cpp"
@@ -7107,9 +7102,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_global_66451C.cpp": 2
+    "Source/game/Com_hand.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7124,16 +7119,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_66451C.cpp",
+   "primary_file": "Source/game/Com_hand.cpp",
    "owner_files": {
-    "Source/game/C_cluster_4328E0.cpp": 1,
-    "Source/game/C_global_66451C.cpp": 1
+    "Source/game/Com_hand.cpp": 2
    },
-   "other_files": [
-    "Source/game/C_cluster_4328E0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_435A50",
