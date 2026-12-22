@@ -190,7 +190,7 @@
   "diff_note": "2026-12-21 wave 2: blk 6 -> 2 (cap_1c store order); keep parked unless a lever for the hoisted cap stores appears"
  },
  "0x4B3DB0": {
-  "file": "Source/ui/C_pnl_edit.cpp",
+  "file": "Source/ui/pnl_edit.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "cross-jump shape (one accept block, unmerged beeps) not reproducible with SP5",

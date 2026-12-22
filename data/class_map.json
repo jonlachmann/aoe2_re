@@ -25909,7 +25909,7 @@
     "address": "0x4B2E10",
     "name": "sub_4B2E10",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A0460",
@@ -25927,7 +25927,7 @@
     "address": "0x4B3580",
     "name": "sub_4B3580",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A0780",
@@ -25939,7 +25939,7 @@
     "address": "0x4B32F0",
     "name": "sub_4B32F0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A07E0",
@@ -25957,7 +25957,7 @@
     "address": "0x4B3690",
     "name": "sub_4B3690",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A0920",
@@ -25981,7 +25981,7 @@
     "address": "0x4B4030",
     "name": "pnl_edit::draw",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -26017,7 +26017,7 @@
     "address": "0x4B3860",
     "name": "sub_4B3860",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A1160",
@@ -26077,7 +26077,7 @@
     "address": "0x4B4520",
     "name": "sub_4B4520",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A1830",
@@ -26221,7 +26221,7 @@
     "address": "0x4B3330",
     "name": "sub_4B3330",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A2040",
@@ -26263,7 +26263,7 @@
     "address": "0x4B44F0",
     "name": "sub_4B44F0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4A2320",
@@ -26277,21 +26277,21 @@
     "address": "0x4B2E30",
     "name": "sub_4B2E30",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp",
+    "file": "Source/ui/pnl_edit.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4B2F30",
     "name": "sub_4B2F30",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp",
+    "file": "Source/ui/pnl_edit.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4B3550",
     "name": "sub_4B3550",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp",
+    "file": "Source/ui/pnl_edit.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -73640,7 +73640,7 @@
     "address": "0x4B2D50",
     "name": "sub_4B2D50",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4B4570",
@@ -76842,19 +76842,19 @@
     "address": "0x4B3220",
     "name": "sub_4B3220",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4B32E0",
     "name": "sub_4B32E0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4B3220.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x4B4400",
     "name": "sub_4B4400",
     "state": "matched",
-    "file": "Source/ui/C_pnl_edit.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    }
   ],
   "extra_methods": []
@@ -76874,7 +76874,7 @@
     "address": "0x4B4550",
     "name": "sub_4B4550",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4B4550.cpp"
+    "file": "Source/ui/pnl_edit.cpp"
    },
    {
     "address": "0x5ED9E8",

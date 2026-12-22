@@ -1566,34 +1566,6 @@ void TInputPanel::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, ch
 
 #pragma intrinsic(memset)
 
-// 0x4B3160 — string setter: when +0xF8 is set, clear the +0x100 buffer of the
-// signed +0xFC capacity, copy up to capacity-1 bytes from the argument through
-// 0x5FCB40, terminate, store the measured length at +0x104; a null argument
-// clears the first byte and length. Then notify 61C318(+0xF8, buffer), clear
-// +0x150 and always dispatch slot +0x20 with 1.
-MATCH_FUNC(0x4B3160)
-void TInputPanel::SetText_4B3160(char* a2)
-{
-    if (lines_f8 != 0)
-    {
-        if (a2 != 0)
-        {
-            memset(field_100, 0, field_fc);
-            Hook_5FCB40(field_100, a2, field_fc - 1);
-            field_100[field_fc - 1] = 0;
-            field_104 = strlen(field_100);
-        }
-        else
-        {
-            *field_100 = 0;
-            field_104 = 0;
-        }
-        g_61C318((int)lines_f8, field_100);
-        field_150 = 0;
-    }
-    SetRedraw_20(1);
-}
-
 #pragma function(memset)
 
 // Callee owners reached from the +0x40 subobject (duplicated as minimal class
@@ -2494,26 +2466,3 @@ int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, i
 #endif  // MATCHED_NATIVE
 
 #undef I32
-
-// 0x4B36D0 — replace the +0x100 text buffer for a requested capacity a2.
-// Non-positive a2 returns 0. Otherwise free the old +0x100 pointer through
-// 0x5F90B0, clear it, allocate (a2+2, 1) through 0x5F8FF0, store the result at
-// +0x100, and when allocation failed return its zero. On success store the
-// a2 capacity at +0xFC, write a terminator at the new buffer start, clear the
-// +0x104 measured length, and return 1.
-MATCH_FUNC(0x4B36D0)
-int TInputPanel::SetCapacity_4B36D0(int a2)
-{
-    if (a2 <= 0)
-        return 0;
-    sub_5F90B0(field_100);
-    field_100 = 0;
-    char* result = (char*)sub_5F8FF0(a2 + 2, 1);
-    field_100 = result;
-    if (result == 0)
-        return (int)result;
-    field_fc = (short)a2;
-    *result = 0;
-    field_104 = 0;
-    return 1;
-}

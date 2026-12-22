@@ -4,7 +4,6 @@ extern void (*g_pfn_61c0b8)();
 extern void (*g_pfn_61c0bc)();
 extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -13,14 +12,6 @@ public:
     void Other_4b2e30();
 };
 
-MATCH_FUNC(0x4B2E10)
-TEditPanel* TEditPanel::D_4B2E10(int flags)
-{
-    ((Td4b2e30*)this)->Other_4b2e30();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 // 0x4B2E30 — pnl_edit destructor: reinstall the 0x622934 vtable, hide the
 // edit window (+0xF8) unless +0x108 already did, free the +0x100 text buffer,
 // then release the +0x164 input context (0x5ED9F4/0x4B2F30, and 0x5ED9EE when
@@ -59,88 +50,6 @@ public:
     int field_164;                // +0x164 input context
     int field_168;                // +0x168
 };
-MATCH_FUNC(0x4B2E30)
-C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
-{
-#ifdef MATCHED_NATIVE
-    *(int*)this = 0x622934;
-#endif
-    if (field_f8 != 0 && field_108 == 0)
-    {
-        g_61C2FC(field_f8, 0);
-        field_108 = 1;
-    }
-    if (field_100 != 0)
-    {
-        sub_5F90B0((void*)field_100);
-        field_100 = 0;
-    }
-    if (field_f8 != 0)
-    {
-        if (field_164 != 0)
-        {
-            sub_5ED9F4(field_164, 0x15, 4, 0);
-            sub_4B2F30(field_f8, 0);
-            if (field_168 != 0)
-                sub_5ED9EE(field_f8, field_164);
-            field_164 = 0;
-        }
-        if (g_61C30C(field_f8))
-            g_61C2EC(field_f8);
-        field_f8 = 0;
-    }
-#ifdef MATCHED_NATIVE
-    ((T4A03B0*)this)->Other_4A03B0();
-#endif
-}
-
-// 0x4B3740 — store two arguments then vtable call with constant one.
-MATCH_FUNC(0x4B3740)
-void TEditPanel::M_4B3740(int a1, int a2)
-{
-    this->field_114[1] = a1;      // +0x118
-    this->field_114[2] = a2;      // +0x11C
-    SetRedraw_20(1);
-}
-
-// 0x4B3760 — seven-argument display configuration: store +0x154 and the six
-// +0x158..+0x15D bytes, map the first argument to +0x160 (1/2/5 -> 1,
-// 3/6 -> 2, 4/7 -> 3, otherwise 0 — the 0x4B3808 table groups a1-1 values
-// 0/1/4 -> 1, 2/5 -> 2 and 3/6 -> 3), propagate the four +0x0C..+0x18 values
-// through slot +0x0C, then notify through slot +0x20 with 1.
-MATCH_FUNC(0x4B3760)
-void TEditPanel::SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4,
-                         unsigned char a5, unsigned char a6, unsigned char a7)
-{
-    field_154 = a1;
-    array_158[0] = a2;
-    array_158[1] = a3;
-    array_158[2] = a4;
-    array_158[3] = a5;
-    array_158[4] = a6;
-    array_158[5] = a7;
-    switch (a1 - 1)
-    {
-    case 0:
-    case 1:
-    case 4:
-        border_160 = 1;
-        break;
-    case 2:
-    case 5:
-        border_160 = 2;
-        break;
-    case 3:
-    case 6:
-        border_160 = 3;
-        break;
-    default:
-        border_160 = 0;
-        break;
-    }
-    SetPosSize_0C(x_0c, y_10, width_14, height_18);
-    SetRedraw_20(1);
-}
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 extern void* (__stdcall *g_61C370)(int a1, int a2);
@@ -148,14 +57,6 @@ class T4B3120Target {
 public:
     void* WndProc_4B3950(int a1, int a2, int a3, int a4);
 };
-MATCH_FUNC(0x4B3120)
-void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
-{
-    void* p = g_61C370(a1, -0x15);
-    if (p)
-        return ((T4B3120Target*)p)->WndProc_4B3950(a1, a2, a3, a4);
-    return 0;
-}
 
 #ifndef MATCHED_NATIVE
 // 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC
@@ -165,38 +66,7 @@ extern int (__stdcall *g_61C280)(void* hwnd, int buf, int n);
 extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
-MATCH_FUNC(0x4B3220)
-void TEditPanel::ReadWindowText_4B3220()
-{
-    int end;
-    int start;
-    if (hwnd_f8)
-    {
-        g_61C280(hwnd_f8, (int)text_100, maxLen_fc + 1);
-        textLen_104 = strlen(text_100);
-        text_100[maxLen_fc - 1] = 0;
-        if (textLen_104 > maxLen_fc - 1)
-        {
-            g_61C318((int)hwnd_f8, text_100);
-            MessageBeep(0xffffffff);
-        }
-        start = 0;
-        end = 0;
-        g_61C2F4_e(hwnd_f8, 0xb0, &start, &end);
-        field_150 = end - start;
-    }
-}
 #endif
-
-MATCH_FUNC(0x4B32F0)
-void TEditPanel::SetActive_4B32F0(int a1)
-{
-    this->SetActive_4A07A0(a1);
-    if (hwnd_f8 != 0 && active_6c == 0) {
-        g_61C2FC(hwnd_f8, 0);
-        field_108 = 1;
-    }
-}
 
 MATCH_FUNC(0x4378C0)
 void TEditPanel::M_4378C0()
@@ -219,55 +89,6 @@ extern void (__stdcall *g_61C278)(void* a1, int a2, int a3);
 extern void (__stdcall *cv_61C084)(int a1, int a2);
 extern void (__stdcall *cv_61C074)(int a1, int a2);
 extern void (__stdcall *cv_61C07C)(int a1, int a2);
-
-// 0x4B3690 — slot 8: clear the +0x6c flag then free the +0xf8 block.
-MATCH_FUNC(0x4B3690)
-void TEditPanel::Hide_4B3690(int a1)
-{
-    this->Hook_4A08C0(1);
-    if (active_6c != 0 && a1 != 0 && hwnd_f8 != 0 && field_108 == 0)
-        g_61C278(hwnd_f8, 0, 1);
-}
-
-// 0x4B2D50 — panel-edit reset constructor: run the base 0x4A0270 init and
-// zero the +0xF8/+0x100/+0xFC/+0x10C/+0x114..+0x128/+0x150/+0x158..+0x15D/
-// +0x160..+0x170 block, set the +0x108/+0x154 flags to 1, the +0xF2 mode
-// byte to 0xA and return this. Source order is ctor-shaped: the vtable store
-// and +0x80 = 1 come first (VC6 sinks them below the zero stores); putting
-// them at the end hoists the vtable store above the zeros instead.
-MATCH_FUNC(0x4B2D50)
-TEditPanel* TEditPanel::Init_4B2D50()
-{
-    this->Hook_4A0270();
-    *(int*)((char*)this) = 0x622934;
-    handle_mouse_80 = 1;
-    hwnd_f8 = 0;
-    text_100 = 0;
-    maxLen_fc = 0;
-    field_10C = 0;
-    field_114[0] = 0;
-    field_114[1] = 0;
-    field_114[2] = 0;
-    field_114[3] = 0;
-    field_114[4] = 0;
-    field_114[5] = 0;
-    field_150 = 0;
-    array_158[0] = 0;
-    array_158[1] = 0;
-    array_158[2] = 0;
-    array_158[3] = 0;
-    array_158[4] = 0;
-    array_158[5] = 0;
-    border_160 = 0;
-    field_164 = 0;
-    field_168 = 0;
-    field_16C = 0;
-    field_170 = 0;
-    field_108 = 1;
-    field_154 = 1;
-    panel_type_f2 = 0xA;
-    return this;
-}
 
 // 0x4B2F60 — panel-edit setup (11 args): record the edit style (+0x12C), max
 // length (+0xFC, +1 for the terminator when positive), font (+0x130) and
@@ -304,130 +125,24 @@ extern "C" int __cdecl Ismbcspace_5FD716(unsigned int c);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
 extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
-#pragma intrinsic(memset, strcpy)
-MATCH_FUNC(0x4B4400)
-char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
-{
-    char buf[256];
-    ReadWindowText_4B3220();
-    memset(buf, 0, sizeof(buf));
-    strcpy(buf, text_100);
-    memset(out, 0, n);
-    char* p = buf;
-    char* q = out;
-    while (Ismbcspace_5FD716((unsigned char)*p))
-        p = Mbsinc_5FF5E6(p);
-    while (*p)
-    {
-        Mbsnbcpy_5FF645(q, p, 1);
-        q = Mbsinc_5FF5E6(q);
-        p = Mbsinc_5FF5E6(p);
-    }
-    while (1)
-    {
-        *q = 0;
-        if (q == out)
-            break;
-        q = Mbsdec_5FF5FD(out, q);
-        if (Ismbcspace_5FD716((unsigned char)*q))
-            continue;
-        return out;
-    }
-    return out;
-}
-#pragma function(memset, strcpy)
 
 // 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
 extern "C" __declspec(dllimport) void* __stdcall GetFocus(void);
 extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
-MATCH_FUNC(0x4B44F0)
-void TEditPanel::SyncFocus_4B44F0()
-{
-    if (hwnd_f8 && have_focus_78)
-    {
-        void* h = GetFocus();
-        void* w = hwnd_f8;
-        if (h != w)
-            SetFocus(w);
-    }
-}
-
-MATCH_FUNC(0x4B4520)
-void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
-{
-    MouseDown_4A16C0(a1, a2, a3, a4, a5);
-}
 
 #endif
 
 // 0x4B3550 — when the id argument is 0xF029, cancel the timer on the object
 // and re-run the 4B2F30 cleanup.
 extern int (__stdcall *g_61C314)(void* a1, int a2);
-MATCH_FUNC(0x4B3550)
-void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
-{
-    if (a3 == 0xF029)
-    {
-        g_61C314(a1, 0xF029);
-        sub_4B2F30(a1, 1);
-    }
-}
-
-#ifndef MATCHED_NATIVE
-
-// 0x4B3580 — geometry for the static-text edit: forward the four origin/size
-// words to the matched 4A0630, then if the +0xF8 window exists move it into
-// the panel box (+0x160 border, +0x0C/+0x10 origin, +0x14/+0x18 extent) with
-// repaint only when +0x108 is clear and +0x70/+0x6C are set. Then update the
-// +0x138/+0x13C/+0x140/+0x144 text rectangle against +0x90/+0x94/+0x98/+0x9C
-// and the +0x160 border: style 7 adds the +0x15 metric and one-pixel lead,
-// otherwise it uses the 8-pixel lead. Returns +0x160 normally, or the
-// +0x9C-derived height in style 7.
-// Matched with Scripts/permute (inlined temporaries b = border_160 and
-// v8 = rect_l_90; re-read border_160/rect_l_90 directly).
-MATCH_FUNC(0x4B3580)
-int TEditPanel::SetPosition_4B3580(int a2, int a3, int a4, int a5)
-{
-    SetPosSize_4A0630(a2, a3, a4, a5);
-    if (hwnd_f8 != 0)
-    {
-        int repaint;
-        if (field_108 == 0 && visible_70 != 0 && active_6c != 0)
-            repaint = 1;
-        else
-            repaint = 0;
-        MoveWindow(hwnd_f8, x_0c + border_160, y_10 + border_160,
-                   width_14 - border_160 * 2 - 1, height_18 - border_160 * 2 - 1, repaint);
-    }
-    if (editStyle_12c == 7)
-    {
-        field_138 = rect_l_90 + border_160 + 1;
-        field_13c = border_160 + rect_t_94;
-        field_140 = rect_r_98 - border_160 - GetSystemMetrics(21) - 1;
-        field_144 = rect_b_9c - border_160;
-        return field_144;
-    }
-    field_138 = rect_l_90 + border_160 + 8;
-    field_13c = border_160 + rect_t_94;
-    field_140 = rect_r_98 - border_160;
-    field_144 = rect_b_9c - border_160;
-    return border_160;
-}
-
-#endif
+void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);   // moved to Source/ui/pnl_edit.cpp
 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
 // (a2 != 0) + 1.
 extern int __stdcall sub_5ED9FA(int a1);
 extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
-MATCH_FUNC(0x4B2F30)
-void __cdecl sub_4B2F30(void* a1, int a2)
-{
-    void* p = (void*)sub_5ED9FA((int)a1);
-    if (p != 0)
-        g_61C2F4(p, 0x282, (void*)((a2 != 0) + 1), 0);
-}
+void __cdecl sub_4B2F30(void* a1, int a2);   // moved to Source/ui/pnl_edit.cpp
 
 // 0x4B3330 — slot +0xD0 (focus): remember the IME open state when losing
 // focus, run the base 0x4A1E20, then move the Win32 focus to the edit window
@@ -446,150 +161,8 @@ extern int (__stdcall *g_61C304)(void* hwnd, int id, int ms, void* proc); // Set
 extern int g_73E344;
 extern int g_73E348;
 extern int g_73E34C;
-MATCH_FUNC(0x4B3330)
-void TEditPanel::Focus_4B3330(int on)
-{
-    int had = have_focus_78;
-    if (!on && field_164 && field_168 && field_170)
-        field_16C = sub_5ED9E8(field_164);
-    Focus_4A1E20(on);
-    if (hwnd_f8) {
-        void* f = g_61C39C();
-        if (have_focus_78) {
-            if (f != hwnd_f8)
-                g_61C300(hwnd_f8);
-            if (!field_164) {
-                if (field_168)
-                    field_164 = sub_5ED9E2(hwnd_f8);
-                else
-                    field_164 = sub_5ED9D6((int)hwnd_f8, 0);
-            }
-            if (field_164 && field_168) {
-                if (field_16C)
-                    g_73E344 = sub_5ED9DC(field_164, 1);
-                else
-                    g_73E344 = sub_5ED9DC(field_164, 0);
-                g_61C304(hwnd_f8, 0xF029, 1, (void*)sub_4B3550);
-                sub_5ED9F4(field_164, 0x15, 4, 0);
-            }
-        } else if (f == hwnd_f8 && f != render_area_20->Wnd_4) {
-            if (field_164 && field_168) {
-                sub_5ED9F4(field_164, 0x15, 4, 0);
-                sub_4B2F30(hwnd_f8, 0);
-            }
-            g_61C300(render_area_20->Wnd_4);
-        }
-    }
-    if (had && !have_focus_78) {
-        ReadWindowText_4B3220();
-        SetRedraw_20(1);
-    }
-    if (hwnd_f8 && have_focus_78 && !had && field_14c)
-        g_61C2F4(hwnd_f8, 0xB1, 0, (void*)-1);
-    if (!g_73E348 && hwnd_f8 && !have_focus_78 && !field_108) {
-        g_61C2FC(hwnd_f8, 0);
-        field_108 = 1;
-    }
-    if (have_focus_78) {
-        g_73E34C = 0;
-        parent_40->Notify_C4(this, 3, 0, 0);
-    } else
-        parent_40->Notify_C4(this, 4, 0, 0);
-}
-
-#ifndef MATCHED_NATIVE
-
-MATCH_FUNC(0x4B2F60)
-int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
-                         short maxlen, char* text, int style, int a11)
-{
-    editStyle_12c = style;
-    if (maxlen > 0)
-        maxlen++;
-    maxLen_fc = maxlen;
-    font_130 = font;
-    field_14c = a11;
-    if (!Setup_4A0460((int)area, (int)parent, x, y, w, h, 0xff))
-        return 0;
-    unsigned long ws = (editStyle_12c == 7) ? 0x40200044 : 0x40000080;
-    hwnd_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
-        ((TDrawArea*)area)->Wnd_4, (void*)1, **(void***)render_area_20, 0);
-    if (hwnd_f8 == 0)
-        return 0;
-    SetWindowLongA(hwnd_f8, -21, (long)this);
-    field_114[0] = GetWindowLongA(hwnd_f8, -4);
-    SetWindowLongA(hwnd_f8, -4, (long)WndProc_4B3120);
-    text_100 = (char*)sub_5F8FF0(maxLen_fc + 2, 1);
-    if (text_100 == 0)
-        return 0;
-    *text_100 = 0;
-    textLen_104 = 0;
-    if (text != 0 && *text != 0)
-        SetText_4B3160(text);
-    field_10C = (int)GetStockObject(4);
-    field_114[1] = 0xffffff;
-    field_114[3] = 0xffffff;
-    field_114[5] = 0;
-    field_114[2] = 0;
-    field_114[4] = 0;
-    if (font_130 != 0)
-        SendMessageA(hwnd_f8, 0x30, font_130, 0);
-    formatFlags_148 = 0x2000;
-    if (editStyle_12c == 7)
-        formatFlags_148 = 0x2010;
-    else
-        formatFlags_148 = 0x2020;
-    return 1;
-}
-#endif
 
 // sub_4B3830 (VA 0x4B3830) - member: stores three args at +0x168, +360, +364.
-
-MATCH_FUNC(0x4B3830)
-void TEditPanel::M_4B3830(int a, int b, int c)
-{
-    field_168 = a;
-    field_16C = b;
-    field_170 = c;
-}
-
-// 0x4B3860 — four-argument panel-edit dispatcher. When the guard chain
-// (+0xF8, +0x6C, +0x70 set, +0x108 clear) passes, switch on a2:
-//   7     -> return M_4A0CD0(a1, 7, a3, a4);
-//   0x111 -> when a4 equals +0xF8 and HIWORD(a3) is 0x400 (the WORD cast
-//            keeps shr+cmp; a bare (a3>>16)==0x400 folds to and/cmp), replay
-//            g_61C278(+0xF8, 0, 1) and fall through to the default;
-//   0x133 -> when +0x10C is set and a4 equals +0xF8, replay the
-//            g_61C084(+0x128, a3), g_61C074(a3, 2), g_61C07C(a3, +0x120)
-//            triple and return +0x10C;
-// default -> M_4A0CD0(a1, a2, a3, a4).
-MATCH_FUNC(0x4B3860)
-int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
-{
-    if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
-    {
-        switch (a2)
-        {
-        case 7:
-            return TPanel::M_4A0CD0(a1, 7, a3, a4);
-        case 0x111:
-            if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
-                g_61C278(hwnd_f8, 0, 1);
-            break;
-        case 0x133:
-            if (field_10C != 0 && a4 == (int)hwnd_f8)
-            {
-                cv_61C084(a3, field_114[5]);
-                cv_61C074(a3, 2);
-                cv_61C07C(a3, field_114[3]);
-                return field_10C;
-            }
-            break;
-        }
-    }
-    return TPanel::M_4A0CD0(a1, a2, a3, a4);
-}
-
 
 // 0x4B3950 — subclassed edit-control window procedure (hwnd, msg, wParam,
 // lParam). While the control (+0xF8) is live, focused (+0x6C, +0x70) and not
@@ -632,127 +205,6 @@ extern int (__stdcall *g_61C364)(int proc, void* hwnd, int msg, int w, unsigned 
 extern int (__stdcall *g_61C2CC)(void* hwnd);                                 // UpdateWindow
 extern int (__stdcall *g_61C284)(void* cursor);                               // SetCursor
 
-MATCH_FUNC(0x4B3950)
-int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
-{
-    int pt[2];
-    int a4;
-    TRect rc;
-    if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
-    {
-        switch (msg)
-        {
-        case 0x100:
-            if (parent_40 != 0)
-            {
-                if (parent_40->M_4A0CD0((int)hwnd, msg, wparam, lparam))
-                    return 0;
-                if (wparam == 9)
-                {
-                    int alt = GetKeyState(0x12) < 0;
-                    int ctrl = GetKeyState(0x11) < 0;
-                    int shift = GetKeyState(0x10) < 0;
-                    g_73E348 = 1;
-                    Key_58(9, lparam, alt, ctrl, shift);
-                    g_73E348 = 0;
-                    return 0;
-                }
-                if (wparam == 0xd)
-                {
-                    parent_40->Notify_C4(this, 0, 0, 0);
-                    return 0;
-                }
-                if (wparam == 0x1b)
-                {
-                    if (parent_40->Notify_C4(this, 1, 0, 0) == 0)
-                        g_61C2F4(hwnd_f8, 0xc7, 0, 0);
-                    return 0;
-                }
-            }
-            else if (wparam == 0x1b)
-            {
-                g_61C2F4(hwnd_f8, 0xc7, 0, 0);
-                return 0;
-            }
-            break;
-        case 0x101:
-            if (wparam == 9)
-                return 0;
-            break;
-        case 0xf:
-            g_61C278(hwnd, 0, 1);
-            break;
-        case 0x14:
-            if (field_10C != 0)
-            {
-                cv_61C038(wparam, field_10C);
-                g_61C2C4(hwnd, &rc);
-                g_61C294(wparam, &rc, field_10C);
-                return 1;
-            }
-            break;
-        case 0x102:
-            if (FilterChar_4B3DB0(wparam) == 0)
-                return 0;
-            break;
-        case 0x104:
-            if (field_164 == 0 || field_168 == 0)
-            {
-                g_61C300(render_area_20->Wnd_4);
-                g_61C32C(render_area_20->Wnd_4, 0x104, wparam, lparam);
-            }
-            return 0;
-        case 0x200:
-            if (g_game_6645c4->field_1f8 == 0)
-            {
-                g_664508 = 1;
-                g_game_6645c4->M_41F920();
-            }
-            if (parent_40 != 0)
-            {
-                int a5;
-                M_4A1C10(wparam, lparam, pt, &a4, &a5);
-                parent_40->MouseMove_74(x_0c + pt[0], y_10 + pt[1], a4, a5);
-            }
-            break;
-        }
-    }
-    int sel = 0;
-    int s1 = 0;
-    int e1 = 0;
-    int s2 = 0;
-    int e2 = 0;
-    if (hwnd_f8 != 0 && msg != 0xb0)
-    {
-        sel = 1;
-        g_61C2F4(hwnd_f8, 0xb0, &s1, &e1);
-    }
-    int r = g_61C364(field_114[0], hwnd, msg, wparam, lparam);
-    if (sel)
-    {
-        g_61C2F4(hwnd_f8, 0xb0, &s2, &e2);
-        if (s2 != s1 || e2 != e1)
-        {
-            g_61C278(hwnd_f8, 0, 1);
-            g_61C2CC(hwnd_f8);
-        }
-    }
-    if (msg == 0x302)
-    {
-        ReadWindowText_4B3220();
-        if (g_game_6645c4->field_1f8 == 0 && g_664508 == 0)
-            g_61C284(0);
-    }
-    else if (msg == 0x201 || msg == 0x202 || msg == 0x204 || msg == 0x205)
-    {
-        int x = (unsigned short)lparam + x_0c;
-        int y = (unsigned short)(lparam >> 16) + y_10;
-        TPanel* t = (TPanel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
-        r = t->M_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
-                      (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
-    }
-    return r;
-}
 #endif  // MATCHED_NATIVE
 
 #ifndef MATCHED_NATIVE  // guest-only like 0x4B3950 (USER32 imports, 0x73E34C)
@@ -781,105 +233,6 @@ extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
 extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
 extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
-WIP_FUNC(0x4B3DB0)
-int TEditPanel::FilterChar_4B3DB0(int ch)
-{
-    if (g_73E34C)
-    {
-        g_73E34C = 0;
-        return 0;
-    }
-    if (ch == 9)
-        return 0;
-    if (ch == 13)
-    {
-        if (editStyle_12c != 7)
-            return 0;
-    }
-    else if (ch == 8)
-        return 1;
-    ReadWindowText_4B3220();
-    if (!field_150 && textLen_104 >= maxLen_fc - 1)
-    {
-        MessageBeep(0xffffffff);
-        return 0;
-    }
-    if (!field_150 && textLen_104 >= maxLen_fc - 2 && IsDBCSLeadByte(ch))
-    {
-        g_73E34C = 1;
-        MessageBeep(0xffffffff);
-        return 0;
-    }
-    switch (editStyle_12c)
-    {
-    case 8:
-        if (textLen_104 < 2 && ch >= '0' && ch <= '9')
-            return 1;
-        if (textLen_104 != 2 || ch != '0')
-            break;
-        if (Mbscmp_5FF55F(s_10_653700, text_100) == 0)
-            return 1;
-        MessageBeep(0xffffffff);
-        return 0;
-    case 1:
-    case 2:
-    case 3:
-        ReadWindowText_4B3220();
-        if (ch >= '0' && ch <= '9')
-            return 1;
-        if (ch == '-')
-        {
-            if (*text_100 != 0)
-                break;
-            if (editStyle_12c != 3)
-                return 1;
-            MessageBeep(0xffffffff);
-            return 0;
-        }
-        if (ch != '.')
-            break;
-        if (!Mbschr_5FF4EC(text_100, ch))
-            break;
-        if (editStyle_12c == 1)
-            return 1;
-        MessageBeep(0xffffffff);
-        return 0;
-    case 4:
-    case 5:
-        ReadWindowText_4B3220();
-        if (ch == '.')
-        {
-            if (editStyle_12c != 4)
-                break;
-            if (!Mbschr_5FF4EC(text_100, ch))
-                return 1;
-            MessageBeep(0xffffffff);
-            return 0;
-        }
-        if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
-            ch == '?' || ch == '>' || ch == '<' || ch == '|')
-            break;
-        return 1;
-    case 6:
-        ReadWindowText_4B3220();
-        if (ch == ':')
-        {
-            if (textLen_104 != 1)
-                break;
-            return 1;
-        }
-        if (ch == '/' || ch == '"' || ch == '*' || ch == '?' || ch == '>' ||
-            ch == '<' || ch == '|')
-            break;
-        return 1;
-    case 7:
-        return 1;
-    default:
-        return 1;
-    }
-    MessageBeep(0xffffffff);
-    return 0;
-}
 #endif  // MATCHED_NATIVE
 
 // 0x4B4030 — pnl_edit::draw: clear +0x38; when visible, pre-draw (slot +0x28)
@@ -900,109 +253,4 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
 extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, TRect* r,
                                                            unsigned int fmt, void* params);
-MATCH_FUNC(0x4B4030)
-void TEditPanel::Draw_4B4030()
-{
-    need_redraw_38 = 0;
-    if (!visible_70)
-        return;
-    BeginDraw_28(0);
-    if (field_10C && active_6c && have_focus_78)
-    {
-        unsigned char c = (unsigned char)GetNearestPaletteIndex(
-            ((int*)render_area_20->DrawSystem_0)[2], field_114[5]);
-        render_area_20->Fill_460180(clip_rect_24, c);
-    }
-    else if (parent_40)
-    {
-        if (field_154 >= 2 && field_154 <= 7)
-            parent_40->DrawBackground_3C(clip_rect_24);
-        else if (!parent_40->just_drawn_84)
-            parent_40->DrawBackground_34(clip_rect_24);
-    }
-    else
-        render_area_20->Fill_460180(clip_rect_24, color_f3);
-    if (field_154)
-    {
-        if (render_area_20->Lock_45FD90(0x653704, 1))
-        {
-            switch (field_154)
-            {
-            case 1:
-                render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1,
-                                           y_10 + height_18 - 1, array_158[0]);
-                break;
-            case 2:
-                render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[5], array_158[0]);
-                break;
-            case 3:
-                render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[5], array_158[4],
-                                        array_158[1], array_158[0]);
-                break;
-            case 4:
-                render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[5], array_158[4],
-                                        array_158[3], array_158[2], array_158[1], array_158[0]);
-                break;
-            case 5:
-                render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[0], array_158[5]);
-                break;
-            case 6:
-                render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[0], array_158[1],
-                                        array_158[4], array_158[5]);
-                break;
-            case 7:
-                render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1,
-                                        y_10 + height_18 - 1, array_158[0], array_158[1],
-                                        array_158[2], array_158[3], array_158[4], array_158[5]);
-                break;
-            }
-        }
-        render_area_20->Unlock_45FE10(0x653704);
-    }
-    if (hwnd_f8 && active_6c)
-    {
-        if (have_focus_78)
-        {
-            if (field_108)
-            {
-                g_61C2FC(hwnd_f8, 5);
-                g_61C278(hwnd_f8, 0, 1);
-                field_108 = 0;
-            }
-        }
-        else
-        {
-            if (!field_108)
-            {
-                g_61C2FC(hwnd_f8, 0);
-                field_108 = 1;
-            }
-            int dc = render_area_20->GetDC_45FE50(0x653704);
-            if (dc)
-            {
-                SelectClipRgn(dc, clip_rgn_8c);
-                int old = SelectObject(dc, font_130);
-                SetBkMode(dc, 1);
-                SetTextColor(dc, field_114[2]);
-                TRect r;
-                r.left = field_138 - 1;
-                r.top = field_13c + 1;
-                r.right = field_140 - 1;
-                r.bottom = field_144 + 1;
-                DrawTextExA(dc, text_100, -1, &r, formatFlags_148, 0);
-                SetTextColor(dc, field_114[1]);
-                DrawTextExA(dc, text_100, -1, (TRect*)&field_138, formatFlags_148, 0);
-                SelectObject(dc, old);
-                SelectClipRgn(dc, 0);
-                render_area_20->ReleaseDC_45FEA0(0x653704);
-            }
-        }
-    }
-    EndDraw_2C();
-}
 #endif  // MATCHED_NATIVE

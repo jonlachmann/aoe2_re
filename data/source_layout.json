@@ -7530,7 +7530,9 @@
    "0x4B44F0",
    "0x4B4520",
    "0x4B4550"
-  ]
+  ],
+  "path": "Source/ui/pnl_edit.cpp",
+  "path_name": "stem"
  },
  "TU132": {
   "kind": "game",
