@@ -153,12 +153,6 @@ struct T408B90Entry {
     unsigned char byte_0c;        // +0x0C
 };
 
-MATCH_FUNC(0x40CBC0)
-void S40SetBulk::SetInt_40CBC0(int v)
-{
-    *(int*)((char*)this + 0xf0) = v;
-}
-
 #ifndef MATCHED_NATIVE
 // Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
 // 0x4073F0 move to a point.

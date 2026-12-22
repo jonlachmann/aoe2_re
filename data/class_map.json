@@ -3474,7 +3474,7 @@
     "address": "0x40CAD0",
     "name": "sub_40CAD0",
     "state": "matched",
-    "file": "Source/app/C_vt61D460.cpp"
+    "file": "Source/app/diplomacyaimodule.cpp"
    },
    {
     "address": "0x411590",
@@ -3546,7 +3546,7 @@
     "address": "0x40CBD0",
     "name": "sub_40CBD0",
     "state": "matched",
-    "file": "Source/app/C_vt61D460.cpp"
+    "file": "Source/app/diplomacyaimodule.cpp"
    },
    {
     "address": "0x408650",
@@ -3564,7 +3564,7 @@
     "address": "0x40CC70",
     "name": "sub_40CC70",
     "state": "matched",
-    "file": "Source/app/C_vt61D460.cpp"
+    "file": "Source/app/diplomacyaimodule.cpp"
    }
   ],
   "extra_methods": [
@@ -3572,7 +3572,7 @@
     "address": "0x40CBA0",
     "name": "sub_40CBA0",
     "state": "matched",
-    "file": "Source/app/C_vt61D460.cpp",
+    "file": "Source/app/diplomacyaimodule.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]

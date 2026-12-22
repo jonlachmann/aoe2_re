@@ -980,7 +980,9 @@
    "0x40D280",
    "0x40D2D0",
    "0x40D320"
-  ]
+  ],
+  "path": "Source/app/diplomacyaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D460 DiplomacyAIModule"
  },
  "TU021": {
   "kind": "game",

@@ -449,16 +449,16 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61D328.cpp": 1,
-    "Source/app/C_vt61D460.cpp": 4,
     "Source/app/aimodule.cpp": 2,
+    "Source/app/diplomacyaimodule.cpp": 4,
     "Source/app/rge_action_object.cpp": 6,
     "Source/engine-late/C_vt62D238.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61D328.cpp",
-    "Source/app/C_vt61D460.cpp",
     "Source/app/aimodule.cpp",
+    "Source/app/diplomacyaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
