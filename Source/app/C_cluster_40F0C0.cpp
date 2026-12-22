@@ -9,50 +9,6 @@ extern "C" int isdigit(int);
 extern "C" int isalpha(int);
 #endif
 
-// Recursive rule-condition evaluator: node kind 3 calls the operator, id 0
-// is NOT of the next subtree, ids 1..6 are AND/XOR/OR/NOR/XNOR/NAND of two.
-MATCH_FUNC(0x40E710)
-int TAIRuleEngine::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
-{
-    C_cluster_40F0C0_Node* n = &r->nodes[(*idx)++];
-    if (n->kind == 3)
-        return ops[n->id].Call_410710(n->arg[0], n->arg[1], n->arg[2], n->arg[3]);
-    if (n->id == 0)
-        return Eval_40E710(r, idx) == 0;
-    int a = Eval_40E710(r, idx);
-    int b = Eval_40E710(r, idx);
-    switch (n->id) {
-    case 1: return a && b;
-    case 2: return (a && !b) || (!a && b);
-    case 3: return a || b;
-    case 4: return !a && !b;
-    case 5: return (a && b) || (!a && !b);
-    case 6: return !a || !b;
-    }
-    return 0;
-}
-
-// Evaluate every condition node of the rule (stop on the first false), then
-// run its action nodes through the 12-byte action table at +0x18.
-MATCH_FUNC(0x40E830)
-int TAIRuleEngine::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
-{
-#ifndef MATCHED_NATIVE
-    int i = 0;
-    while (i < r->lhs_end) {
-        if (!Eval_40E710(r, &i))
-            return 0;
-    }
-    for (i = r->lhs_end; i < r->rhs_end; i++) {
-        C_cluster_40F0C0_Node* n = &r->nodes[i];
-        ops2[n->id].Call_409EC0(n->arg[0], n->arg[1], n->arg[2], n->arg[3]);
-    }
-    return 1;
-#else
-    return 0;
-#endif
-}
-
 // 0x410680 — default-construct one 24-byte operator descriptor (all zero).
 MATCH_FUNC(0x410680)
 C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()

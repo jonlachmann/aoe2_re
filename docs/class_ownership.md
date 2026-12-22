@@ -20,8 +20,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_40A040` | app | — | Source/app/tu_409F50.cpp | Source/app/tu_40B4F0.cpp | 2/2 |
 | `C_cluster_40B1A0` | app | — | Source/app/buildaimodule.cpp | Source/sim/tu_5502B0.cpp | 2/2 |
 | `C_cluster_40B600` | app | — | Source/app/tu_40B6B0.cpp | Source/app/tu_40B4F0.cpp | 3/3 |
-| `C_cluster_40E1C0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 5/5 |
-| `C_cluster_40E2E0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 2/2 |
+| `C_cluster_40E1C0` | app | — | Source/app/tairuleengine_40D830.cpp | Source/app/C_cluster_40F0C0.cpp | 5/5 |
+| `C_cluster_40E2E0` | app | — | Source/app/tairuleengine_40D830.cpp | Source/app/C_cluster_40F0C0.cpp | 2/2 |
 | `C_cluster_4107F0` | app | — | Source/app/informationaimodule.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
 | `C_cluster_4108D0` | app | — | Source/app/tu_4108D0.cpp | Source/sim/tribemaindecisionaimodule.cpp | 2/2 |
 | `C_cluster_411980` | app | — | Source/app/strategyaimodule.cpp | Source/sim/tribestrategyaimodule.cpp | 2/2 |

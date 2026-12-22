@@ -9,6 +9,6 @@
 
 class C_vt61D4E0 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_40D9E0 [matched] — Source/app/C_vt61D4E0.cpp
-    void method_000();  // sub_40DD20 [matched]: same object, connected by this-edge call sites — Source/app/C_vt61D4E0.cpp
+    virtual void slot_000();  // slot +0x000: sub_40D9E0 [matched] — Source/app/tairuleengine_40D830.cpp
+    void method_000();  // sub_40DD20 [matched]: same object, connected by this-edge call sites — Source/app/tairuleengine_40D830.cpp
 };

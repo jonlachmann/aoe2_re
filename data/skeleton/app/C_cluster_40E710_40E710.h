@@ -6,6 +6,6 @@
 
 class C_cluster_40E710 {
 public:
-    void method_000();  // sub_40E710 [matched] — Source/app/C_cluster_40F0C0.cpp
-    void method_001();  // sub_40E830 [matched] — Source/app/C_cluster_40F0C0.cpp
+    void method_000();  // sub_40E710 [matched] — Source/app/tairuleengine_40D830.cpp
+    void method_001();  // sub_40E830 [matched] — Source/app/tairuleengine_40D830.cpp
 };

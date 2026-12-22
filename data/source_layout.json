@@ -1079,7 +1079,9 @@
    "0x40E6E0",
    "0x40E710",
    "0x40E830"
-  ]
+  ],
+  "path": "Source/app/tairuleengine_40D830.cpp",
+  "path_name": "inferred: 11 of 22 functions are TAIRuleEngine; TU024 holds more of the class"
  },
  "TU023": {
   "kind": "game",
