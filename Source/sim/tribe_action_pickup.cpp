@@ -152,10 +152,7 @@ public:
     void SetOrder_412BE0(int id);
     void SetAction_412BF0(int id);
 };
-class T5461F0Unit {
-public:
-    T5461F0Sound* Get_52BDA0();
-};
+#include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 class T5461F0Action {
 public:
     T5461F0Action(int file, int unit, int a3);
@@ -165,7 +162,7 @@ public:
     void Hook_409AD0(int target);
     short code_04;                // +0x04
     short pad_06;
-    T5461F0Unit* unit_08;         // +0x08
+    RGE_Static_Object* unit_08;         // +0x08
     char pad_0c[0x20 - 0x0c];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[4];

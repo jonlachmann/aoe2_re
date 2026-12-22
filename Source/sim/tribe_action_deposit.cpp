@@ -25,10 +25,7 @@ public:
     void SetOrder_412BE0(int id);
     void SetAction_412BF0(int id);
 };
-class T5461F0Unit {
-public:
-    T5461F0Sound* Get_52BDA0();
-};
+#include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 class T5461F0Action {
 public:
     T5461F0Action(int file, int unit, int a3);
@@ -38,7 +35,7 @@ public:
     void Hook_409AD0(int target);
     short code_04;                // +0x04
     short pad_06;
-    T5461F0Unit* unit_08;         // +0x08
+    RGE_Static_Object* unit_08;         // +0x08
     char pad_0c[0x20 - 0x0c];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[4];
@@ -123,9 +120,9 @@ C_vt628A9C_5461F0::C_vt628A9C_5461F0(int file, int unit)
     : T5461F0Action(file, unit, 1)
 {
     code_04 = 0x88;
-    if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
-        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
+    if (unit_08->GetAI_52BDA0()) {
+        ((T5461F0Sound*)unit_08->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
+        ((T5461F0Sound*)unit_08->GetAI_52BDA0())->SetAction_412BF0(0x277);
     }
 }
 #endif
@@ -152,9 +149,9 @@ C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
         y_24 = -1.0f;
         z_28 = -1.0f;
     }
-    if (unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
-        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
+    if (unit_08->GetAI_52BDA0()) {
+        ((T5461F0Sound*)unit_08->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
+        ((T5461F0Sound*)unit_08->GetAI_52BDA0())->SetAction_412BF0(0x277);
     }
 }
 #endif
@@ -163,7 +160,7 @@ C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
 MATCH_FUNC(0x546350)
 C_vt628A9C_546350::~C_vt628A9C_546350()
 {
-    if (unit_08->Get_52BDA0()) {
+    if (unit_08->GetAI_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
         u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }

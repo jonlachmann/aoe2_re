@@ -1040,12 +1040,12 @@ public:
     int track_248;                // +0x248
     void PlayRange_499020(int a, int b, int c, int d, int e);
 };
-class T5B9DF0Set { public: int field_0; int count_4; };
+#include "game/C_cluster_423AC0.hpp"   // folded: T5B9DF0Set
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).
 class T5B9DF0Cfg {
 public:
     char pad_00[0x1610];
-    T5B9DF0Set* field_1610;       // +0x1610 player settings
+    TCommandLog* field_1610;       // +0x1610 player settings
     int M_42D490();
     int M_42D580(unsigned int player);
     int Get1E31_432100();
@@ -5297,7 +5297,7 @@ void TRIBE_Game::M_5B9DF0()
     if (Get9A9_4217B0() == 1)
         Hook_41F730(0, 0);
     pausedByFocus_B38 = 0;
-    if (!CFG_5B9DF0->Get1E31_432100() && CFG_5B9DF0->field_1610->count_4 <= 0) {
+    if (!CFG_5B9DF0->Get1E31_432100() && CFG_5B9DF0->field_1610->playing_4 <= 0) {
         CHAT_5B9DF0->ClearLines_422D00();
         for (i = 0; i < 9; i++) {
             int p = Get_422210(i);
@@ -5305,7 +5305,7 @@ void TRIBE_Game::M_5B9DF0()
                 CHAT_5B9DF0->SetChatTo_422D50(i, 1);
         }
     }
-    if (!g_664544 && CFG_5B9DF0->field_1610->count_4 <= 0 && mousePtr_1E8 && appActive_30
+    if (!g_664544 && CFG_5B9DF0->field_1610->playing_4 <= 0 && mousePtr_1E8 && appActive_30
         && !IsIconic(hwnd_28))
         mousePtr_1E8->Center_48B540();
     Get9AA_4217C0();

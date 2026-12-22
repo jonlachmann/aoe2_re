@@ -51,7 +51,7 @@ public:
     char pad_1030[0x1068 - 0x1030];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
-    struct EJ_Tbl554* tbl_1674; // +0x1674
+    class S539870* tbl_1674; // +0x1674
     int M_5A4D90(int id, int* out, int a, int b);
     int IsActive_48F970();
     char Stance_4AD440(int player);
@@ -175,7 +175,7 @@ int Fact_556650(int player, int x);
 
 struct EJ_Slot553 { char pad_00[0x14]; int f14; };
 struct EJ_Obj554 { char pad_00[8]; unsigned f8; };
-struct EJ_Tbl554 { EJ_Obj554* Find_539870(int i); };
+#include "sim/S538660.hpp"   // folded: EJ_Tbl554
 int Fact_553E50(int player, int op, int x);
 int Fact_554040(int player, int op, int x);
 
@@ -1841,9 +1841,9 @@ int Fact_554550(int op, int x)
     EJ_Me552* me = g_ej_741f68;
     EJ_Obj554* o;
     switch ((int)me->attrs[6]) {
-    case 1: o = me->tbl_1674->Find_539870(0); goto have;
-    case 2: o = me->tbl_1674->Find_539870(1); goto have;
-    case 3: o = me->tbl_1674->Find_539870(2);
+    case 1: o = ((EJ_Obj554*)me->tbl_1674->Find_539870(0)); goto have;
+    case 2: o = ((EJ_Obj554*)me->tbl_1674->Find_539870(1)); goto have;
+    case 3: o = ((EJ_Obj554*)me->tbl_1674->Find_539870(2));
     have:
         if (o)
             v -= o->f8 / 1000;
@@ -2525,9 +2525,9 @@ int Fact_555570(int player, int op, int x)
     int v = g_ej_741f70->time_10 / 1000;
     EJ_Obj554* o;
     switch ((int)p->attrs[6]) {
-    case 1: o = p->tbl_1674->Find_539870(0); goto have;
-    case 2: o = p->tbl_1674->Find_539870(1); goto have;
-    case 3: o = p->tbl_1674->Find_539870(2);
+    case 1: o = ((EJ_Obj554*)p->tbl_1674->Find_539870(0)); goto have;
+    case 2: o = ((EJ_Obj554*)p->tbl_1674->Find_539870(1)); goto have;
+    case 3: o = ((EJ_Obj554*)p->tbl_1674->Find_539870(2));
     have:
         if (o)
             v -= o->f8 / 1000;

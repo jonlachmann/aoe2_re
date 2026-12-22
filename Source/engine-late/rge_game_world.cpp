@@ -1655,7 +1655,6 @@ public:
     void Res_59FCF0();
     int Get_48F970();
 };
-struct T5CA7E0Sim { char pad_00[0x25c0]; TCommunications_Handler* comm_25c0; };
 #include "types/ui/C_cluster_4873F0.h"
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
@@ -1719,7 +1718,7 @@ static inline void KillAll_5CD1C0(T5CD1C0List* l)
 #include "sim/S538660.hpp"
 #include "sim/C_cluster_5942E0.hpp"
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
-#define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
+#define COMMZ (((C_cluster_43D450*)sim_68)->comm_25c0)
 #undef PZ
 #undef COMMZ
 #endif

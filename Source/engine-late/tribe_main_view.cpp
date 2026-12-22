@@ -237,15 +237,7 @@ public:
     float x;                      // +0x38
     float y;                      // +0x3C
 };
-class E5DF_KWorld {
-public:
-    char pad_00[0x168];
-    float x;                      // +0x168
-    float y;                      // +0x16C
-    char pad_170[0x1a4 - 0x170];
-    E5DF_KObj* obj_1a4;           // +0x1A4
-    void Scroll_4ACA30(float x, float y, int a3);
-};
+#include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
 class E5DF_KView : public E5DF_Panel {
 public:
     char pad_04[0x20 - 4];
@@ -253,7 +245,7 @@ public:
     char pad_24[0x78 - 0x24];
     int f78;                      // +0x78
     char pad_7c[0x10c - 0x7c];
-    E5DF_KWorld* world;           // +0x10C
+    C_cluster_4AD860* world;           // +0x10C
     char pad_110[0x8b0 - 0x110];
     E5DF_Panel* f8b0;             // +0x8B0
     char pad_8b4[0x8c4 - 0x8b4];
@@ -837,21 +829,21 @@ int E5DF_KView::KeyScroll_5DF370()
         short dy = 0;
         ProgInfo* cfg = g_game_6645c4->progInfo_24;
         if (g_game_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
-            E5DF_KObj* o = this->world->obj_1a4;
+            E5DF_KObj* o = ((E5DF_KObj*)this->world->obj_1a4);
             if (keys[0x26] > 1) {
-                this->world->obj_1a4->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
+                ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x28] > 1) {
-                this->world->obj_1a4->Move(o->x - cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
+                ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x - cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x25] > 1) {
-                this->world->obj_1a4->Move(o->x - cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
+                ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x - cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
                 moved = 1;
             }
             if (keys[0x27] > 1) {
-                this->world->obj_1a4->Move(o->x + cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
+                ((E5DF_KObj*)this->world->obj_1a4)->Move(o->x + cfg->objStep_8dc, o->y + cfg->objStep_8dc, 0);
                 moved = 1;
             }
         } else if (this->world) {

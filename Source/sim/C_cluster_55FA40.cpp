@@ -5623,8 +5623,7 @@ void C_cluster_55FA40::Check_567C90()
 // grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
 #ifndef MATCHED_NATIVE
 class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
-struct W567EB0 { char pad_00[0x34]; Map567EB0* map_34; };
-inline W567EB0* W_567EB0() { return (W567EB0*)g_game_6645c4->world_41C; }
+inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #endif
 // The world getter returns a view with a typed map_34 and the body spells
 // `W_567EB0()->map_34->Width()` (a map getter put the chain in other regs).
@@ -5637,8 +5636,8 @@ void C_cluster_55FA40::MarkZone_567EB0(int id)
         return;
     char zone = o->Zone_52BEA0();
     VisGrid* map = player_100->f0f0->map_88;
-    for (int x = 0; x < W_567EB0()->map_34->Width_47D9F0(); x++) {
-        for (int y = 0; y < W_567EB0()->map_34->Height_47DA00(); y++) {
+    for (int x = 0; x < ((Map567EB0*)W_567EB0()->map_34)->Width_47D9F0(); x++) {
+        for (int y = 0; y < ((Map567EB0*)W_567EB0()->map_34)->Height_47DA00(); y++) {
             if (o->ZoneAt_52BDB0(x, y) == zone && grid_300.Get_473690(x, y) != 0xff
                 && map->Get_5DDB50(x, y) != 0xf)
                 grid_300.Set_4736C0(x, y, 2);

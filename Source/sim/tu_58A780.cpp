@@ -151,7 +151,6 @@ struct T62AAE0XType {
     char b200;                    // +0x200
 };
 class T62AAE0XObj;
-struct T62AAE0XList { T62AAE0XObj** items; int count; };
 class T62AAE0XPlayer {
 public:
     VD10(a) virtual void b0(); virtual void b1(); virtual void b2();
@@ -220,7 +219,7 @@ public:
     T62AAE0XType* type_8;         // +0x08
     T62AAE0XPlayer* owner_c;      // +0x0C
     char pad_10[0x24 - 0x10];
-    struct T62AAE0XList* list_24; // +0x24
+    class TB5Kids* list_24; // +0x24
     char pad_28[0x36 - 0x28];
     unsigned char b36;            // +0x36
     char pad_37;

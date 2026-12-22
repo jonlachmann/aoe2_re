@@ -377,7 +377,7 @@ public:
 };
 struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28]; short w_2c; };
 class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
-struct T5CA7E0Sim { char pad_00[0x25c0]; TCommunications_Handler* comm_25c0; };
+#include "types/game/C_cluster_43D450.h"   // folded: T5CA7E0Sim
 #include "types/ui/C_cluster_4873F0.h"
 class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFCC0
 struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
@@ -526,7 +526,7 @@ struct TZoneScore {             // 0x82C
 };
 class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c name getter only
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
-#define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
+#define COMMZ (((C_cluster_43D450*)sim_68)->comm_25c0)
 #undef PZ
 #undef COMMZ
 #endif
@@ -1172,12 +1172,12 @@ public:
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_422A40.hpp"
 #include "ui/C_mouseptr.hpp"
-class T5B9DF0Set { public: int field_0; int count_4; };
+#include "game/C_cluster_423AC0.hpp"   // folded: T5B9DF0Set
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).
 class T5B9DF0Cfg {
 public:
     char pad_00[0x1610];
-    T5B9DF0Set* field_1610;       // +0x1610 player settings
+    TCommandLog* field_1610;       // +0x1610 player settings
     int M_42D490();
     int M_42D580(unsigned int player);
     int Get1E31_432100();
@@ -2323,13 +2323,13 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
                 P5CA(me)->Reveal_A4(0x14c, u->x_38, u->y_3c, u->z_40, 0);
         }
 
-    me = ((T5CA7E0Sim*)sim_68)->comm_25c0->GetMe_42D470();
+    me = sim_68->path_25c0->GetMe_42D470();
     team = g_game_6645c4->GetIndexed9C0_421A00(me - 1);
     grp = g_game_6645c4->Get_422210(me);
     for (i = 1; i < 9; i++) {
         if (i == me)
             continue;
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
+        st = sim_68->path_25c0->PlayerState_42D580(i);
         int log = g_comm_handler_664520->log_160c;
         ((TLog5CA)sub_4378C0)(log, 6, "any_team_mate - %d, %d, %d, %d, %d", i,
             g_game_6645c4->GetIndexed9C0_421A00(i - 1), team, g_game_6645c4->Get_422210(i), grp);
@@ -2339,14 +2339,14 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
             goto mates;
     }
     for (i = 1; i < 9; i++) {
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
+        st = sim_68->path_25c0->PlayerState_42D580(i);
         if (st == 2 || st == 4)
             g_chat_log_664524->SetChatTo_422D50(i, 1);
     }
     goto groups_done;
 mates:
     for (i = 1; i < 9; i++) {
-        st = ((T5CA7E0Sim*)sim_68)->comm_25c0->PlayerState_42D580(i);
+        st = sim_68->path_25c0->PlayerState_42D580(i);
         if (st != 2 && st != 4)
             continue;
         if (g_game_6645c4->GetIndexed9C0_421A00(i - 1) != team && g_game_6645c4->Get_422210(i) != grp) {
@@ -3219,7 +3219,7 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
 #define PZ(i) (((T5CA7E0Player**)players_4c)[i])
 #endif
 #ifndef MATCHED_NATIVE
-#define COMMZ (((T5CA7E0Sim*)sim_68)->comm_25c0)
+#define COMMZ (((C_cluster_43D450*)sim_68)->path_25c0)
 #endif
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)

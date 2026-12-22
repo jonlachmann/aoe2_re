@@ -309,15 +309,7 @@ public:
     float x;                      // +0x38
     float y;                      // +0x3C
 };
-class E5DF_KWorld {
-public:
-    char pad_00[0x168];
-    float x;                      // +0x168
-    float y;                      // +0x16C
-    char pad_170[0x1a4 - 0x170];
-    E5DF_KObj* obj_1a4;           // +0x1A4
-    void Scroll_4ACA30(float x, float y, int a3);
-};
+#include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
 class E5DF_KView : public E5DF_Panel {
 public:
     char pad_04[0x20 - 4];
@@ -325,7 +317,7 @@ public:
     char pad_24[0x78 - 0x24];
     int f78;                      // +0x78
     char pad_7c[0x10c - 0x7c];
-    E5DF_KWorld* world;           // +0x10C
+    C_cluster_4AD860* world;           // +0x10C
     char pad_110[0x8b0 - 0x110];
     E5DF_Panel* f8b0;             // +0x8B0
     char pad_8b4[0x8c4 - 0x8b4];

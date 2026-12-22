@@ -4,6 +4,6 @@
 
 class C_cluster_5942E0;
 class RGE_Victory_Conditions;
-class EJ_Tbl554;
+class S539870;
 
 #include "ui/C_vt622368.hpp"   // folded: C_cluster_4AD450

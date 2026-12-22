@@ -1697,7 +1697,7 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            it->unit_8->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -1785,7 +1785,7 @@ char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            it->unit_8->Slot_2E0(this->filter_1FC))
             continue;
         return 1;
     }
@@ -2181,7 +2181,7 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            it->unit_8->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -2751,7 +2751,7 @@ char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode**
                 continue;
         }
         if (filter_1FC != -2 && it->unit_8 != 0 &&
-            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(filter_1FC))
+            it->unit_8->Slot_2E0(filter_1FC))
             continue;
         out[*n] = it;
         (*n)++;

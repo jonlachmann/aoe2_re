@@ -290,19 +290,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 // local view kept: slots +0x1BC/+0x1C0 (RGE_Action_Object::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
-class T57C830Path {
-public:
-#define S57C830(n) virtual void s##n();
-#define S57C830x8(n) S57C830(n##0) S57C830(n##1) S57C830(n##2) S57C830(n##3) S57C830(n##4) \
-    S57C830(n##5) S57C830(n##6) S57C830(n##7)
-    S57C830x8(0) S57C830x8(1) S57C830x8(2) S57C830x8(3) S57C830x8(4) S57C830x8(5) S57C830x8(6)
-    S57C830x8(7) S57C830x8(8) S57C830x8(9) S57C830x8(a) S57C830x8(b) S57C830x8(c)
-    S57C830(d0) S57C830(d1) S57C830(d2) S57C830(d3) S57C830(d4) S57C830(d5) S57C830(d6)
-#undef S57C830x8
-#undef S57C830
-    virtual int Path_1BC(int id, float r, int a, int b, int c, int d);              // +0x1BC
-    virtual int Path_1C0(Point3i p, float r, int a, int b, int c, int d, int e);   // +0x1C0
-};
 #endif
 
 #ifndef MATCHED_NATIVE

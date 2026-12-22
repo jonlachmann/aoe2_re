@@ -830,7 +830,7 @@ public:
     char pad_1030[0x1068 - 0x1030];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
-    struct EJ_Tbl554* tbl_1674; // +0x1674
+    class S539870* tbl_1674; // +0x1674
     int M_5A4D90(int id, int* out, int a, int b);
     int IsActive_48F970();
     char Stance_4AD440(int player);
@@ -953,7 +953,7 @@ int Fact_556650(int player, int x);
 
 struct EJ_Slot553 { char pad_00[0x14]; int f14; };
 struct EJ_Obj554 { char pad_00[8]; unsigned f8; };
-struct EJ_Tbl554 { EJ_Obj554* Find_539870(int i); };
+#include "sim/S538660.hpp"   // folded: EJ_Tbl554
 int Fact_553E50(int player, int op, int x);
 int Fact_554040(int player, int op, int x);
 

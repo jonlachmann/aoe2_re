@@ -445,7 +445,6 @@ struct T62AAE0XType {
     char b200;                    // +0x200
 };
 class T62AAE0XObj;
-struct T62AAE0XList { T62AAE0XObj** items; int count; };
 class T62AAE0XPlayer {
 public:
     VD10(a) virtual void b0(); virtual void b1(); virtual void b2();
@@ -514,7 +513,7 @@ public:
     T62AAE0XType* type_8;         // +0x08
     T62AAE0XPlayer* owner_c;      // +0x0C
     char pad_10[0x24 - 0x10];
-    struct T62AAE0XList* list_24; // +0x24
+    class TB5Kids* list_24; // +0x24
     char pad_28[0x36 - 0x28];
     unsigned char b36;            // +0x36
     char pad_37;
@@ -1244,15 +1243,15 @@ go:
             if (busy)
                 break;
             if (o->type_8->id_10 == 0x6d) {
-                if (o->list_24 && o->list_24->count > 0) {
-                    for (int k = o->list_24->count - 1; k >= 0; k--) {
-                        if (!o->M_530460(o->list_24->items[k], -1.0f, -1.0f))
+                if (o->list_24 && o->list_24->count_04 > 0) {
+                    for (int k = o->list_24->count_04 - 1; k >= 0; k--) {
+                        if (!o->M_530460(((T62AAE0XObj**)o->list_24->items_00)[k], -1.0f, -1.0f))
                             break;
                     }
                 }
-                if (o->list_24 && o->list_24->count > 0) {
-                    for (int k = o->list_24->count - 1; k >= 0; k--) {
-                        T62AAE0XObj* u = o->list_24->items[k];
+                if (o->list_24 && o->list_24->count_04 > 0) {
+                    for (int k = o->list_24->count_04 - 1; k >= 0; k--) {
+                        T62AAE0XObj* u = ((T62AAE0XObj**)o->list_24->items_00)[k];
                         u->VE4();
                         u->V70();
                     }
@@ -1395,9 +1394,9 @@ void TRIBE_Command::Do111_58CC30(unsigned char* cc)
             }
             if (!o->list_24)
                 continue;
-            int j = o->list_24->count - 1;
+            int j = o->list_24->count_04 - 1;
             while (j >= 0) {
-                T62AAE0XObj* u = o->list_24->items[j--];
+                T62AAE0XObj* u = ((T62AAE0XObj**)o->list_24->items_00)[j--];
                 if (!u)
                     continue;
                 char m = c->mode;

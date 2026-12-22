@@ -128,19 +128,7 @@ static inline void Abort_577200(T629C5CGroup* g)
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 // local view kept: slots +0x1BC/+0x1C0 (RGE_Action_Object::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
-class T57C830Path {
-public:
-#define S57C830(n) virtual void s##n();
-#define S57C830x8(n) S57C830(n##0) S57C830(n##1) S57C830(n##2) S57C830(n##3) S57C830(n##4) \
-    S57C830(n##5) S57C830(n##6) S57C830(n##7)
-    S57C830x8(0) S57C830x8(1) S57C830x8(2) S57C830x8(3) S57C830x8(4) S57C830x8(5) S57C830x8(6)
-    S57C830x8(7) S57C830x8(8) S57C830x8(9) S57C830x8(a) S57C830x8(b) S57C830x8(c)
-    S57C830(d0) S57C830(d1) S57C830(d2) S57C830(d3) S57C830(d4) S57C830(d5) S57C830(d6)
-#undef S57C830x8
-#undef S57C830
-    virtual int Path_1BC(int id, float r, int a, int b, int c, int d);              // +0x1BC
-    virtual int Path_1C0(Point3i p, float r, int a, int b, int c, int d, int e);   // +0x1C0
-};
+#include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
                        int c, int d, int e, int f, int g, int h);
 #endif
@@ -1862,7 +1850,7 @@ int TribeTacticalAIModule::Order_57C830(int id, T629C5CUnit* t)
     p.y = (int)t->world_y_alias_3c;
     p.z = (int)t->world_z_40;
     if (!t) {
-        if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, -1, 0, -1, -1, 0))
+        if (!((RGE_Static_Object*)o)->Path_48D790(p, 1.0f, -1, 0, -1, -1, 0))
             return 0;
     } else if (!sub_4A7CC0(o, t, o->Position_407CB0(), t->Position_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0)) {
         if (t->master_08->id_10 != 0x114 && t->master_08->cls_16 != 0x1b)

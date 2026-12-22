@@ -396,8 +396,7 @@ inline RGE_Game_World* World_567BF0() { return g_game_6645c4->world_41C; }
 // grid, skipping 0xFF cells and terrain 0xF (0x5DDB50).
 #ifndef MATCHED_NATIVE
 class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
-struct W567EB0 { char pad_00[0x34]; Map567EB0* map_34; };
-inline W567EB0* W_567EB0() { return (W567EB0*)g_game_6645c4->world_41C; }
+inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #endif
 
 // 0x568DA0 — pick the next attack site for group g against `player` (-1: any).

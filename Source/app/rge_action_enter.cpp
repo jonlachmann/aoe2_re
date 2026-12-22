@@ -48,14 +48,13 @@ extern void sub_409630();
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
 #ifndef MATCHED_NATIVE
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
-class U401000 { public: char pad_00[8]; RGE_Master_Combat_Object* master_08; int Get_529B60(short id); };
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 // 0x61C524 move-to action (type 9) fields after the action base.
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -488,7 +487,7 @@ T_402D50::T_402D50(int fd, int a2) : BActApp(fd, a2, 1)
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -537,7 +536,7 @@ RGE_Action_Enter* RGE_Action_Enter::D_402DF0(int flags)
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -590,7 +589,7 @@ T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) :
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -637,7 +636,7 @@ void RGE_Action_Enter::Dtor_402EB0()
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -699,7 +698,7 @@ void RGE_Action_Enter::M_402EC0(char a1)
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -826,7 +825,7 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -943,7 +942,7 @@ char RGE_Action_Enter::Update_403250()
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -1047,7 +1046,7 @@ int RGE_Action_Enter::Complete_403490()
 #define MOVE_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    U401000* unit_08;             /* +0x08 */ \
+    RGE_Static_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
