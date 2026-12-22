@@ -15,13 +15,17 @@ all moved chunks in address order. Each chunk is wrapped in the preprocessor sta
 its source, undone after it:
   - the #if/#ifdef/#ifndef/#else nesting around it (a body inside `#ifndef MATCHED_NATIVE`
     stays inside it),
-  - the #define macros still active (each under its own conditions), #undef'd after,
-  - the `#pragma optimize` flags switched off outside the chunk, switched back on after,
+  - the #define macros still active (each under its own conditions),
+  - the `#pragma optimize` flags switched off outside the chunk,
   - the intrinsic/function state of every name any source switches, where it differs from
-    the default (memset `function` (Function.hpp), the rest `intrinsic`: /O2 implies /Oi),
-    set back to the default after the chunk.
+    the default (memset `function` (Function.hpp), the rest `intrinsic`: /O2 implies /Oi).
 Each source's macros are #undef'd at the end of its declaration block, so they do not leak
-into another source's chunks (the chunks re-define what they use).
+into another source's chunks. The assembled file is then reduced by dedupe() (also
+`tu_move.py --dedupe FILE...` for files assembled before it existed): every macro / pragma
+line between the functions is dropped and replayed only where the state a function needs
+differs from the state the file has reached, so a macro all its users agree on is defined
+once (before its first use) and restated only where its definition really differs, and a
+pragma state is switched only where it changes (structure pass 5).
 
 Declarations that are textually identical to one already emitted under the same conditions
 (a view or helper two sources both declared) are emitted once. A source whose chunks all move
@@ -838,6 +842,7 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
         open(s.path, 'w').write('\n'.join(rest))
     os.makedirs(os.path.dirname(destabs), exist_ok=True)
     open(destabs, 'w').write('\n'.join(text).rstrip('\n') + '\n')
+    dedupe(destabs)
     if not dest_was_source:
         git('add', '-N', dest)
     if not quiet:
@@ -845,6 +850,198 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False, keep=()):
         for w in warn:
             print('  warning:', w)
     return len(moved), warn
+
+
+# ---------------------------------------------------------------- macro / pragma state, once per file
+PRAGMA_STATE = re.compile(r'\s*#\s*pragma\s+(optimize\s*\(|intrinsic\s*\(|function\s*\()')
+
+
+def _removable_kind(src, k):
+    """A preprocessor line that only sets state: #define / #undef (and a define's continuation
+    lines), #pragma optimize / intrinsic / function, #if / #else / #endif, or a blank line."""
+    s = src.code[k].strip()
+    if not src.lines[k].strip():
+        return True
+    if k > 0 and src.lines[k - 1].rstrip().endswith('\\') and _removable_kind(src, k - 1) \
+            and src.code[k - 1].strip():
+        return True                            # continuation of a #define
+    if not s.startswith('#'):
+        return False
+    return bool(DEF.match(s) or UNDEF.match(s) or PRAGMA_STATE.match(s) or COND_OPEN.match(s)
+                or COND_ELSE.match(s) or COND_END.match(s))
+
+
+def _snap(st):
+    return ({n: sorted(v) for n, v in st.defs.items()}, dict(st.opts), dict(st.intr))
+
+
+def dedupe_lines(path):
+    """The lines of PATH with the macro / pragma restatements around its function chunks reduced
+    to the transitions the code needs (structure pass 5): every #define / #undef and #pragma
+    optimize / intrinsic / function line at the top level of the function area (from the state
+    lines right before the first marked function to the end) is dropped and replayed only where
+    the state a function (or other code) saw in the original differs from the state the new
+    text has reached: a macro the code names (directly or through another macro's body; every
+    macro for code that #includes) is (re)defined or #undef'd before it, the optimize flags and
+    the intrinsic / function state of each name are switched where they change. A macro all
+    its users agree on is therefore defined once, before its first use."""
+    src = Src(path)
+    L, n = src.lines, len(src.lines)
+    ch = src.chunks()
+    if not ch:
+        return None
+    first = ch[0][1]
+    while first > 0 and src.pdepth[first] > 0:
+        first -= 1                             # the #if that wraps the first chunk
+    R = first
+    k = first
+    while k > 0 and _removable_kind(src, k - 1):
+        k -= 1
+        if src.pdepth[k] == 0:
+            R = k
+    names = set()
+    for l in L:
+        m = INTR.match(l)
+        if m:
+            names.update(x.strip() for x in m.group(2).split(','))
+    orig = State(names)
+    for k in range(R):
+        orig.step(src, k, False)
+    import copy
+    cur = copy.deepcopy(orig)
+    chunk_at = {a: (b, addrs) for addrs, a, b in ch}
+    out = L[:R]
+
+    def stepboth(k):
+        orig.step(src, k, False)
+        cur.step(src, k, False)
+
+    def transition(lines_idx, code_lines):
+        """Emit what makes cur's state equal orig's for code_lines."""
+        ids = set()
+        for k in code_lines:
+            ids.update(IDENT.findall(src.code[k]))
+        need, have = orig.defs, cur.defs
+        if any(re.match(r'\s*#\s*include\b', src.code[k]) for k in code_lines):
+            rel = set(need) | set(have)
+        else:
+            rel = set()
+            todo = [i for i in ids if i in need or i in have]
+            while todo:
+                nm = todo.pop()
+                if nm in rel:
+                    continue
+                rel.add(nm)
+                for key, txt in need.get(nm, []) + have.get(nm, []):
+                    for i in IDENT.findall(txt.split(nm, 1)[-1]):
+                        if (i in need or i in have) and i not in rel:
+                            todo.append(i)
+        emit = []
+        for nm in sorted(rel):
+            nv, cv = sorted(need.get(nm, [])), sorted(have.get(nm, []))
+            if nv == cv:
+                continue
+            if cv:
+                emit.append('#undef %s' % nm)
+            for key, txt in need.get(nm, []):
+                emit += wrap(txt.split('\n'), key)
+            if nv:
+                have[nm] = list(need[nm])
+            else:
+                have.pop(nm, None)
+        if orig.opts != cur.opts:
+            if cur.opts:
+                emit.append('#pragma optimize("", on)')
+            emit += list(orig.opts.values())
+            cur.opts = dict(orig.opts)
+        for nm in sorted(names):
+            if orig.intr.get(nm) != cur.intr.get(nm):
+                emit.append('#pragma %s(%s)' % (orig.intr[nm], nm))
+                cur.intr[nm] = orig.intr[nm]
+        return emit
+
+    def is_state_line(k):
+        return src.pdepth[k] == 0 and src.depth[k] == 0 and bool(PRAGMA_STATE.match(src.code[k]))
+
+    k = R
+    while k < n:
+        if k in chunk_at and src.pdepth[k] == 0:
+            b, _ = chunk_at[k]
+            # the state lines above the first code line and below the last one are replayed as
+            # transitions; the ones in between stay (the code after them depends on them)
+            codel = [j for j in range(k, b + 1) if src.code[j].strip() and not is_state_line(j)]
+            c0, c1 = (codel[0], codel[-1]) if codel else (b + 1, b)
+            keep = []
+            for j in range(k, c0):
+                if is_state_line(j):
+                    orig.step(src, j, False)
+                else:
+                    keep.append(j)
+            out.extend(transition(None, codel))
+            for j in keep:
+                out.append(L[j])
+            for j in range(c0, c1 + 1):
+                out.append(L[j])
+                stepboth(j)
+            for j in range(c1 + 1, b + 1):
+                if is_state_line(j):
+                    orig.step(src, j, False)
+                else:
+                    out.append(L[j])
+            k = b + 1
+            continue
+        if COND_OPEN.match(src.code[k]) and src.pdepth[k] == 0:
+            j = k + 1
+            while j < n and src.pdepth[j] > 0 and not (COND_END.match(src.code[j]) and src.pdepth[j] == 1):
+                j += 1
+            j = min(j, n - 1)
+            idx = list(range(k, j + 1))
+            if all(_removable_kind(src, x) for x in idx):
+                for x in idx:
+                    orig.step(src, x, False)
+                k = j + 1
+                continue
+            code = [x for x in idx if src.code[x].strip() and not src.code[x].lstrip().startswith('#')
+                    or re.match(r'\s*#\s*include\b', src.code[x])]
+            out.extend(transition(idx, code))
+            for x in idx:
+                out.append(L[x])
+                stepboth(x)
+            k = j + 1
+            continue
+        if _removable_kind(src, k) and L[k].strip():
+            orig.step(src, k, False)
+            k += 1
+            continue
+        if not src.code[k].strip():            # blank or comment
+            out.append(L[k])
+            k += 1
+            continue
+        # other code at the top level: one declaration / definition
+        j = k
+        while j + 1 < n and (src.depth[j + 1] > 0 or (src.code[j].strip() and not src.code[j].rstrip().endswith((';', '}'))
+                                                      and not src.is_directive(j) and not src.is_directive(j + 1))):
+            j += 1
+        idx = list(range(k, j + 1))
+        out.extend(transition(idx, [x for x in idx if src.code[x].strip()]))
+        for x in idx:
+            out.append(L[x])
+            stepboth(x)
+        k = j + 1
+    return tidy(out)
+
+
+def dedupe(path):
+    """Rewrite PATH with dedupe_lines(); True when it changed."""
+    new = dedupe_lines(path)
+    if new is None:
+        return False
+    old = open(path, errors='replace').read()
+    txt = '\n'.join(new).rstrip('\n') + '\n'
+    if txt == old:
+        return False
+    open(path, 'w').write(txt)
+    return True
 
 
 def files_with_markers_in(lo, hi):
@@ -868,12 +1065,18 @@ def main():
     ap.add_argument('--tu')
     ap.add_argument('--dest')
     ap.add_argument('--plan', action='store_true')
+    ap.add_argument('--dedupe', action='store_true',
+                    help='rewrite the given files with each macro / pragma state stated once where the code needs it')
     ap.add_argument('--keep', default='',
                     help='comma-separated addresses in the range that stay in their current file')
     ap.add_argument('--why', default='placeholder',
                     help='how the name was chosen (FILE / stem / inferred: ... / placeholder), recorded '
                          'in data/source_layout.json and Source/link_order.txt')
     a = ap.parse_args()
+    if a.dedupe:
+        for f in a.args:
+            print('%s: %s' % (f, 'rewritten' if dedupe(os.path.join(ROOT, f)) else 'unchanged'))
+        sys.exit(0)
     if a.tu:
         lpath = os.path.join(ROOT, 'data', 'source_layout.json')
         layout = json.load(open(lpath))
