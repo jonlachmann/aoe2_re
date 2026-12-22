@@ -289,7 +289,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4915B0": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "d/len frame slots; slot-sort simulation finds no solution",
@@ -298,7 +298,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48CC70": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "x87 step hoisting; step locals spill d",
@@ -685,7 +685,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48EFC0": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "np's new temp outranks p for esi; 3 sessions",
@@ -883,7 +883,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48D580": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-15",
   "attempts": "15",
   "remaining": "scheduler load chain order (colour index vs owner chain)",
@@ -892,7 +892,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48D680": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-15",
   "attempts": "15",
   "remaining": "scheduler load chain order (colour index vs owner chain)",
@@ -901,7 +901,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48CF00": {
-  "file": "Source/app/C_vt61CE24.cpp",
+  "file": "Source/app/rge_moving_object.cpp",
   "parked": "2026-12-16",
   "attempts": "16",
   "remaining": "2 diff: int temp of (float)i spills to fn slot [1c] not pz slot [28]",

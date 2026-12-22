@@ -6,6 +6,6 @@
 
 class C_cluster_48CBC0 {
 public:
-    void method_000();  // sub_48CBC0 [matched] — Source/app/C_vt61CE24.cpp
-    void method_001();  // sub_48CC70 [wip] — Source/app/C_vt61CE24.cpp
+    void method_000();  // sub_48CBC0 [matched] — Source/app/rge_moving_object.cpp
+    void method_001();  // sub_48CC70 [wip] — Source/app/rge_moving_object.cpp
 };

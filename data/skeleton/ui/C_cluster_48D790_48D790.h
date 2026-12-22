@@ -6,6 +6,6 @@
 
 class C_cluster_48D790 {
 public:
-    void method_000();  // sub_48D790 [matched] — Source/app/C_vt61CE24.cpp
+    void method_000();  // sub_48D790 [matched] — Source/app/rge_moving_object.cpp
     void method_001();  // sub_4A7900 [matched] — Source/ui/C_cluster_4A76D0.cpp
 };

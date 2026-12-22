@@ -113,7 +113,7 @@ TU105  4878C0-488160  low     Source/ui/rge_missile_object.cpp  [inferred: core 
 TU106  488160-48A410  low     Source/ui/tu_488160.cpp  [placeholder]
 TU107  48A410-48BAC0  low     Source/ui/mouseptr.cpp  [stem]
 TU108  48BAC0-48BF30  low     Source/ui/tu_48BAC0.cpp  [placeholder]
-TU109  48BF30-4927C0  low     Source/app/C_vt61CE24.cpp(76), Source/ui/C_vt621A28.cpp(9), Source/ui/free_ui.cpp(2)  [current]
+TU109  48BF30-4927C0  low     Source/app/rge_moving_object.cpp  [inferred: core vt:0x621A28 RGE_Moving_Object]
 TU110  4927C0-497DA0  low     Source/ui/tu_4927C0.cpp (edge functions left in place: 4927C0 free_ui.cpp, 4927D0 free_ui.cpp)  [placeholder]
 TU111  497DA0-498700  low     Source/ui/rge_master_player.cpp  [inferred: core vt:0x621E20 RGE_Master_Player]
 TU112  498700-498E00  low     Source/ui/tmusic_system_498700.cpp  [inferred: 6 of 7 functions are TMusic_System; TU113 holds more of the class]

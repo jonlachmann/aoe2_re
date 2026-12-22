@@ -22,8 +22,8 @@ public:
     virtual void slot_012();  // slot +0x030: sub_434B20 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_013();  // slot +0x034: sub_529DB0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_014();  // slot +0x038: sub_436D50 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_015();  // slot +0x03C: sub_48D400 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_016();  // slot +0x040: sub_48CAE0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_015();  // slot +0x03C: sub_48D400 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_016();  // slot +0x040: sub_48CAE0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_017();  // slot +0x044: sub_52A410 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_018();  // slot +0x048: sub_52A440 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_019();  // slot +0x04C: sub_408960 [matched] — Source/app/rge_action_object.cpp
@@ -39,7 +39,7 @@ public:
     virtual void slot_029();  // slot +0x074: sub_52A9E0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_030();  // slot +0x078: sub_4355E0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_031();  // slot +0x07C: sub_4356F0 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_032();  // slot +0x080: sub_48E940 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_032();  // slot +0x080: sub_48E940 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_033();  // slot +0x084: sub_435810 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_034();  // slot +0x088: sub_52B330 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_035();  // slot +0x08C: sub_52B350 [matched] — Source/sim/C_vt627094.cpp
@@ -55,12 +55,12 @@ public:
     virtual void slot_045();  // slot +0x0B4: sub_408650 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_046();  // slot +0x0B8: sub_408660 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_047();  // slot +0x0BC: sub_408670 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_048();  // slot +0x0C0: sub_48D470 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_049();  // slot +0x0C4: sub_48CB20 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_048();  // slot +0x0C0: sub_48D470 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_049();  // slot +0x0C4: sub_48CB20 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_050();  // slot +0x0C8: sub_408680 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_051();  // slot +0x0CC: sub_41A3F0 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_435A10 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_48CB90 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_48CB90 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_054();  // slot +0x0D8: sub_408A90 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_055();  // slot +0x0DC: sub_52AE20 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_056();  // slot +0x0E0: sub_435A50 [matched] — Source/game/C_vt61E328.cpp
@@ -77,20 +77,20 @@ public:
     virtual void slot_067();  // slot +0x10C: sub_434BE0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_068();  // slot +0x110: sub_407C70 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_069();  // slot +0x114: sub_407C80 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_070();  // slot +0x118: sub_48E2D0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_070();  // slot +0x118: sub_48E2D0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_071();  // slot +0x11C: sub_436B40 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_072();  // slot +0x120: sub_436BA0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_073();  // slot +0x124: sub_436B50 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_074();  // slot +0x128: sub_436C50 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_075();  // slot +0x12C: sub_436C60 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_076();  // slot +0x130: sub_48D680 [wip] — Source/app/C_vt61CE24.cpp
-    virtual void slot_077();  // slot +0x134: sub_48D580 [wip] — Source/app/C_vt61CE24.cpp
+    virtual void slot_076();  // slot +0x130: sub_48D680 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_077();  // slot +0x134: sub_48D580 [wip] — Source/app/rge_moving_object.cpp
     virtual void slot_078();  // slot +0x138: sub_436C70 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_079();  // slot +0x13C: sub_436CC0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_080();  // slot +0x140: sub_436CF0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_081();  // slot +0x144: sub_436D20 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_082();  // slot +0x148: sub_48E330 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_083();  // slot +0x14C: sub_48E300 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_082();  // slot +0x148: sub_48E330 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_083();  // slot +0x14C: sub_48E300 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_084();  // slot +0x150: sub_408B90 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_085();  // slot +0x154: sub_407BC0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_086();  // slot +0x158: sub_407BD0 [matched] — Source/app/rge_action_object.cpp
@@ -118,28 +118,28 @@ public:
     virtual void slot_108();  // slot +0x1B0: sub_436900 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_109();  // slot +0x1B4: sub_436AF0 [matched] — Source/game/C_vt61E328.cpp
     virtual void slot_110();  // slot +0x1B8: sub_436B20 [matched] — Source/game/C_vt61E328.cpp
-    virtual void slot_111();  // slot +0x1BC: sub_48D820 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_112();  // slot +0x1C0: sub_48D790 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_113();  // slot +0x1C4: sub_48D8D0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_114();  // slot +0x1C8: sub_48DA30 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_115();  // slot +0x1CC: sub_48DC00 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_116();  // slot +0x1D0: sub_48DCD0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_111();  // slot +0x1BC: sub_48D820 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_112();  // slot +0x1C0: sub_48D790 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_113();  // slot +0x1C4: sub_48D8D0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_114();  // slot +0x1C8: sub_48DA30 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_115();  // slot +0x1CC: sub_48DC00 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_116();  // slot +0x1D0: sub_48DCD0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_117();  // slot +0x1D4: sub_407C30 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_118();  // slot +0x1D8: sub_407C40 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_119();  // slot +0x1DC: sub_48E120 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_119();  // slot +0x1DC: sub_48E120 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_120();  // slot +0x1E0: sub_4089C0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_121();  // slot +0x1E4: sub_4089E0 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_122();  // slot +0x1E8: sub_48E340 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_123();  // slot +0x1EC: sub_48E370 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_122();  // slot +0x1E8: sub_48E340 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_123();  // slot +0x1EC: sub_48E370 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_124();  // slot +0x1F0: sub_407C90 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_125();  // slot +0x1F4: sub_48E4C0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_125();  // slot +0x1F4: sub_48E4C0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_126();  // slot +0x1F8: sub_407CA0 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_127();  // slot +0x1FC: sub_48E5C0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_128();  // slot +0x200: sub_48E710 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_129();  // slot +0x204: sub_48E6A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_130();  // slot +0x208: sub_48E790 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_127();  // slot +0x1FC: sub_48E5C0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_128();  // slot +0x200: sub_48E710 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_129();  // slot +0x204: sub_48E6A0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_130();  // slot +0x208: sub_48E790 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_131();  // slot +0x20C: sub_408BD0 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_132();  // slot +0x210: sub_48E9F0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_132();  // slot +0x210: sub_48E9F0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_133();  // slot +0x214: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_134();  // slot +0x218: sub_52C6A0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_135();  // slot +0x21C: sub_407B40 [matched] — Source/app/rge_action_object.cpp
@@ -155,52 +155,52 @@ public:
     virtual void slot_145();  // slot +0x244: sub_408C00 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_146();  // slot +0x248: sub_408C20 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_147();  // slot +0x24C: sub_407C40 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_148();  // slot +0x250: sub_48EEB0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_149();  // slot +0x254: sub_48EFC0 [wip] — Source/app/C_vt61CE24.cpp
-    virtual void slot_150();  // slot +0x258: sub_48F170 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_151();  // slot +0x25C: sub_48F190 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_152();  // slot +0x260: sub_48F230 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_153();  // slot +0x264: sub_48F2A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_154();  // slot +0x268: sub_48F350 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_155();  // slot +0x26C: sub_48F3C0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_156();  // slot +0x270: sub_48F470 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_157();  // slot +0x274: sub_48F490 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_158();  // slot +0x278: sub_48F520 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_159();  // slot +0x27C: sub_48F540 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_160();  // slot +0x280: sub_48F5D0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_161();  // slot +0x284: sub_48F660 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_162();  // slot +0x288: sub_48F6A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_163();  // slot +0x28C: sub_48F7F0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_164();  // slot +0x290: sub_48F830 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_165();  // slot +0x294: sub_48F860 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_148();  // slot +0x250: sub_48EEB0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_149();  // slot +0x254: sub_48EFC0 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_150();  // slot +0x258: sub_48F170 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_151();  // slot +0x25C: sub_48F190 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_152();  // slot +0x260: sub_48F230 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_153();  // slot +0x264: sub_48F2A0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_154();  // slot +0x268: sub_48F350 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_155();  // slot +0x26C: sub_48F3C0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_156();  // slot +0x270: sub_48F470 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_157();  // slot +0x274: sub_48F490 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_158();  // slot +0x278: sub_48F520 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_159();  // slot +0x27C: sub_48F540 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_160();  // slot +0x280: sub_48F5D0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_161();  // slot +0x284: sub_48F660 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_162();  // slot +0x288: sub_48F6A0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_163();  // slot +0x28C: sub_48F7F0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_164();  // slot +0x290: sub_48F830 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_165();  // slot +0x294: sub_48F860 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_166();  // slot +0x298: sub_407CF0 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_167();  // slot +0x29C: sub_48F950 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_168();  // slot +0x2A0: sub_48F970 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_169();  // slot +0x2A4: sub_48F980 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_170();  // slot +0x2A8: sub_4919A0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_171();  // slot +0x2AC: sub_4919E0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_172();  // slot +0x2B0: sub_491AA0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_173();  // slot +0x2B4: sub_491B50 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_174();  // slot +0x2B8: sub_491CA0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_175();  // slot +0x2BC: sub_491CF0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_176();  // slot +0x2C0: sub_492040 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_177();  // slot +0x2C4: sub_492180 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_167();  // slot +0x29C: sub_48F950 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_168();  // slot +0x2A0: sub_48F970 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_169();  // slot +0x2A4: sub_48F980 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_170();  // slot +0x2A8: sub_4919A0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_171();  // slot +0x2AC: sub_4919E0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_172();  // slot +0x2B0: sub_491AA0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_173();  // slot +0x2B4: sub_491B50 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_174();  // slot +0x2B8: sub_491CA0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_175();  // slot +0x2BC: sub_491CF0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_176();  // slot +0x2C0: sub_492040 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_177();  // slot +0x2C4: sub_492180 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_178();  // slot +0x2C8: sub_407D00 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_179();  // slot +0x2CC: sub_4921B0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_180();  // slot +0x2D0: sub_4921D0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_181();  // slot +0x2D4: sub_4921F0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_179();  // slot +0x2CC: sub_4921B0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_180();  // slot +0x2D0: sub_4921D0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_181();  // slot +0x2D4: sub_4921F0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_182();  // slot +0x2D8: sub_407B40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_183();  // slot +0x2DC: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_184();  // slot +0x2E0: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_185();  // slot +0x2E4: sub_407C60 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_186();  // slot +0x2E8: sub_41A210 [matched] — Source/app/rge_animated_object.cpp
-    virtual void slot_187();  // slot +0x2EC: sub_48CBB0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_188();  // slot +0x2F0: sub_48CC70 [wip] — Source/app/C_vt61CE24.cpp
-    virtual void slot_189();  // slot +0x2F4: sub_48CE80 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_190();  // slot +0x2F8: sub_48DFC0 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_191();  // slot +0x2FC: sub_48DE30 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_192();  // slot +0x300: sub_48C330 [matched] — Source/app/C_vt61CE24.cpp
-    virtual void slot_193();  // slot +0x304: sub_48EAE0 [matched] — Source/app/C_vt61CE24.cpp
+    virtual void slot_187();  // slot +0x2EC: sub_48CBB0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_188();  // slot +0x2F0: sub_48CC70 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_189();  // slot +0x2F4: sub_48CE80 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_190();  // slot +0x2F8: sub_48DFC0 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_191();  // slot +0x2FC: sub_48DE30 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_192();  // slot +0x300: sub_48C330 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_193();  // slot +0x304: sub_48EAE0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_194();  // slot +0x308: sub_408370 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_195();  // slot +0x30C: sub_408770 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_196();  // slot +0x310: sub_4087D0 [matched] — Source/app/rge_action_object.cpp

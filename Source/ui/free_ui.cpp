@@ -104,14 +104,6 @@ public:
     void M_48D440(int a, int b, int c);
 };
 
-MATCH_FUNC(0x48D440)
-void S48D440::M_48D440(int a, int b, int c)
-{
-    field_a = a;
-    field_b = b;
-    field_c = c;
-}
-
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
 #endif
@@ -120,12 +112,6 @@ void S48D440::M_48D440(int a, int b, int c)
 
 // 0x492340 — call a free helper and consume one stacked argument.
 extern int __stdcall sub_492210();
-MATCH_FUNC(0x492340)
-int __stdcall sub_492340(int a2)
-{
-    int result = sub_492210();
-    return result;
-}
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern int __cdecl sub_5F90B0(int a1);

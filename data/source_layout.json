@@ -6265,7 +6265,9 @@
    "0x492350",
    "0x4923D0",
    "0x4926B0"
-  ]
+  ],
+  "path": "Source/app/rge_moving_object.cpp",
+  "path_name": "inferred: core vt:0x621A28 RGE_Moving_Object"
  },
  "TU110": {
   "kind": "game",
