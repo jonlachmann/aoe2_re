@@ -4445,6 +4445,11 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // full if/else popup arms (38), declare/init cell at HitTest after popup check (38); guided_search 38 -> 38.
 // 2026-12-21 wave 6 (38): a slot pointer to cnt (`unsigned char* pc = &cnt;` at the def, either test or
 // both) is copy-propagated like the plain local (69); the volatile stand-in stays.
+// wave 7 2026-12-22 (38 -> 25, volatile removed): `unsigned int cnt = cell->b20c;` is not re-read through the
+// cell (the zero-extension makes it its own web) and lands in the original's [esp+0x28] slot (unsigned: the
+// original's jbe); `int cy = 0;` (cy's first reference before ht's) gives `lea ebx,[ht + cy]` like the
+// original. Left: the original stores cnt as a byte (`mov byte [esp+0x28],cl; test cl,cl`, ours a dword
+// via xor/mov; unsigned short/char types: 57..71) and pushes ebx after the popup test (exit shapes: 25..31).
 WIP_FUNC(0x4598F0)
 int TribeTechHelpScreen::M_4598F0(int x, int y)
 {
@@ -4460,10 +4465,10 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     char* p;
     int bw;
     int lines;
-    unsigned char cnt;
+    unsigned int cnt;
     int ht;
     int cx;
-    int cy;
+    int cy = 0;
     if (popup_1c7c == 0)
         return 0;
     cell = (TTechCell*)HitTest_4596A0(x, y);
@@ -4504,7 +4509,7 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     bw = fe2c;
     lines = cell->b20c > 0;
     lines += ((TribePopUpHelp*)popup_1c7c)->Lines_45AF20();
-    cnt = *(volatile unsigned char*)&cell->b20c;
+    cnt = cell->b20c;
     ht = (((TribePopUpHelp*)popup_1c7c)->field_17c + 3) * lines + 0x19;
     if (cnt > 0)
         ht = (int)((float)ht + h - 30.0f);
