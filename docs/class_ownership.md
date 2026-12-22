@@ -212,7 +212,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_48F190` | ui | — | Source/app/rge_moving_object.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
 | `C_cluster_48F830` | ui | — | Source/app/rge_moving_object.cpp | Source/sim/C_cluster_48F830.cpp | 2/2 |
 | `C_cluster_48F990` | ui | — | Source/app/rge_moving_object.cpp | Source/sim/C_vt627094.cpp | 2/2 |
-| `C_cluster_494560` | ui | — | Source/ui/tu_4927C0.cpp | Source/ui/C_cluster_494560.cpp | 2/2 |
+| `C_cluster_494560` | ui | — | Source/ui/tu_4927C0.cpp | Source/ui/tu_4A6930.cpp | 2/2 |
 | `C_cluster_497DA0` | ui | — | Source/ui/rge_master_player.cpp | Source/sim/tribe_master_player.cpp | 2/2 |
 | `C_cluster_498AD0` | ui | — | Source/ui/tmusic_system_498700.cpp | Source/ui/tmusic_system.cpp | 2/2 |
 | `C_cluster_499BC0` | ui | — | Source/sim/rge_sprite.cpp | Source/ui/free_ui.cpp | 4/4 |
