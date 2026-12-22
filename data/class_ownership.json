@@ -1368,7 +1368,7 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/gfx/C_TribeTechHelpScreen.cpp": 14,
+    "Source/gfx/tribetechhelpscreen.cpp": 14,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
     "Source/ui/C_vt621F6C.cpp": 3,
     "Source/ui/C_vt622F54.cpp": 2,
@@ -1376,7 +1376,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "Source/gfx/tribetechhelpscreen.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp"
@@ -1396,14 +1396,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/gfx/tribetechhelpscreen.cpp": 4,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_TribePopUpHelp.cpp": 4,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp"
+    "Source/gfx/tribetechhelpscreen.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7222,6 +7222,7 @@
     "Source/engine-late/C_vt62D080.cpp": 1,
     "Source/gfx/C_cluster_443970.cpp": 1,
     "Source/gfx/diam_map.cpp": 1,
+    "Source/gfx/tribetechhelpscreen.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 1,
     "Source/sim/tpnl_per.cpp": 1,
@@ -7230,7 +7231,6 @@
     "Source/sim/tribe_panel_inven.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 2,
     "Source/ui/C_pnl_inp.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
@@ -7250,6 +7250,7 @@
     "Source/engine-late/C_vt62D080.cpp",
     "Source/gfx/C_cluster_443970.cpp",
     "Source/gfx/diam_map.cpp",
+    "Source/gfx/tribetechhelpscreen.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tpnl_obj.cpp",
     "Source/sim/tpnl_per.cpp",
@@ -7258,7 +7259,6 @@
     "Source/sim/tribe_panel_inven.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
@@ -7322,9 +7322,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+   "primary_file": "Source/gfx/tribetechhelpscreen.cpp",
    "owner_files": {
-    "Source/gfx/C_TribeTechHelpScreen.cpp": 2
+    "Source/gfx/tribetechhelpscreen.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7339,9 +7339,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+   "primary_file": "Source/gfx/tribetechhelpscreen.cpp",
    "owner_files": {
-    "Source/gfx/C_TribeTechHelpScreen.cpp": 1,
+    "Source/gfx/tribetechhelpscreen.cpp": 1,
     "Source/sim/C_cluster_456360.cpp": 1
    },
    "other_files": [
@@ -7359,9 +7359,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+   "primary_file": "Source/gfx/tribetechhelpscreen.cpp",
    "owner_files": {
-    "Source/gfx/C_TribeTechHelpScreen.cpp": 3
+    "Source/gfx/tribetechhelpscreen.cpp": 3
    },
    "other_files": [],
    "staged_files": [],

@@ -325,7 +325,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x459310": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "file": "Source/gfx/tribetechhelpscreen.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "f284 never in a register: early h load takes the last free one",
@@ -829,7 +829,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x456470": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "file": "Source/gfx/tribetechhelpscreen.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "n's entry piece wrong register; 3 sessions",
@@ -1018,7 +1018,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x451440": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+  "file": "Source/gfx/tribetechhelpscreen.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "goto fwd from both f810 arms gives the exact layout except the tail-merge direction (keeps the wrong arm's copy, blk 26)",

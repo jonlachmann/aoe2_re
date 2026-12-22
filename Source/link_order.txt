@@ -81,7 +81,7 @@ TU073  44CBD0-44D1B0  medium  Source/gfx/tribe_dialog_player_name.cpp  [inferred
 TU074  44D1B0-44D7E0  medium  Source/gfx/tribe_dialog_scenario_menu.cpp  [inferred: core vt:0x61FB64 TRIBE_Dialog_Scenario_Menu]
 TU075  44D7E0-44EE00  medium  Source/gfx/tribe_dialog_send_message.cpp  [inferred: core vt:0x61FD48 TRIBE_Dialog_Send_Message]
 TU076  44EE00-44F1D0  medium  Source/gfx/tribe_dialog_send_quick_message.cpp  [inferred: core vt:0x61FEAC TRIBE_Dialog_Send_Quick_Message]
-TU077  44F1D0-45B600  low     Source/gfx/C_TribeTechHelpScreen.cpp(57), Source/ui/C_TribePopUpHelp.cpp(17), Source/gfx/free_gfx.cpp(1)  [current]
+TU077  44F1D0-45B600  low     Source/gfx/tribetechhelpscreen.cpp  [inferred: 55 of 75 functions are TribeTechHelpScreen]
 TU078  45B600-45CEA0  low     Source/gfx/tribe_dialog_vote.cpp  [inferred: core vt:0x6203EC TRIBE_Dialog_Vote]
 TU079  45CEA0-45D960  low     Source/gfx/rge_doppelganger_object.cpp  [inferred: core vt:0x6205D0 RGE_Doppelganger_Object]
 TU080  45D960-45DDB0  low     Source/gfx/tu_45D960.cpp  [placeholder]

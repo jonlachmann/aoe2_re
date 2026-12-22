@@ -8,19 +8,19 @@
 
 class C_TribePopUpHelp {
 public:
-    virtual void slot_000();  // slot +0x000: sub_45A5C0 [matched] — Source/ui/C_TribePopUpHelp.cpp
+    virtual void slot_000();  // slot +0x000: sub_45A5C0 [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/tpanel.cpp
     virtual void slot_004();  // slot +0x010: sub_4A0780 [matched] — Source/ui/tpanel.cpp
     virtual void slot_005();  // slot +0x014: sub_4A07A0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_007();  // slot +0x01C: sub_45AB50 [matched] — Source/ui/C_TribePopUpHelp.cpp
+    virtual void slot_007();  // slot +0x01C: sub_45AB50 [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_008();  // slot +0x020: sub_4A08C0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: TribePopUpHelp::draw [matched] — Source/ui/C_TribePopUpHelp.cpp
+    virtual void slot_012();  // slot +0x030: TribePopUpHelp::draw [matched] — Source/gfx/tribetechhelpscreen.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
@@ -69,5 +69,5 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_45ADD0 [matched] — Source/ui/C_TribePopUpHelp.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_45ADD0 [matched] — Source/gfx/tribetechhelpscreen.cpp
 };

@@ -919,12 +919,6 @@ public:
 
 #include "gfx/S45SetBulk.hpp"
 
-MATCH_FUNC(0x45AF60)
-void S45SetBulk::SetByte_45AF60(unsigned char v)
-{
-    *(unsigned char*)((char*)this + 0x196) = v;
-}
-
 class S440720 {
 public:
     char pad_00[0x1c];

@@ -4263,7 +4263,9 @@
    "0x45B520",
    "0x45B540",
    "0x45B5A0"
-  ]
+  ],
+  "path": "Source/gfx/tribetechhelpscreen.cpp",
+  "path_name": "inferred: 55 of 75 functions are TribeTechHelpScreen"
  },
  "TU078": {
   "kind": "game",

@@ -6,7 +6,7 @@
 
 class C_cluster_456B10 {
 public:
-    void method_000();  // sub_456B10 [matched] — Source/gfx/C_TribeTechHelpScreen.cpp
-    void method_001();  // sub_457460 [matched] — Source/gfx/C_TribeTechHelpScreen.cpp
-    void method_002();  // sub_4575E0 [matched] — Source/gfx/C_TribeTechHelpScreen.cpp
+    void method_000();  // sub_456B10 [matched] — Source/gfx/tribetechhelpscreen.cpp
+    void method_001();  // sub_457460 [matched] — Source/gfx/tribetechhelpscreen.cpp
+    void method_002();  // sub_4575E0 [matched] — Source/gfx/tribetechhelpscreen.cpp
 };

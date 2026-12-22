@@ -15464,7 +15464,7 @@
     "address": "0x451180",
     "name": "sub_451180",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A0460",
@@ -15536,7 +15536,7 @@
     "address": "0x457760",
     "name": "TribeTechHelpScreen::draw_node_pic",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -15572,13 +15572,13 @@
     "address": "0x45B5A0",
     "name": "sub_45B5A0",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x451A60",
     "name": "sub_451A60",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -15614,7 +15614,7 @@
     "address": "0x45B540",
     "name": "sub_45B540",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4364F0",
@@ -15632,13 +15632,13 @@
     "address": "0x451860",
     "name": "sub_451860",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4518E0",
     "name": "sub_4518E0",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A19E0",
@@ -15746,7 +15746,7 @@
     "address": "0x451970",
     "name": "sub_451970",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x407C00",
@@ -15758,7 +15758,7 @@
     "address": "0x451440",
     "name": "sub_451440",
     "state": "wip",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -15988,35 +15988,35 @@
     "address": "0x4511A0",
     "name": "sub_4511A0",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "file": "Source/gfx/tribetechhelpscreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4598F0",
     "name": "sub_4598F0",
     "state": "wip",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "file": "Source/gfx/tribetechhelpscreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4596A0",
     "name": "sub_4596A0",
     "state": "wip",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "file": "Source/gfx/tribetechhelpscreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x451BA0",
     "name": "sub_451BA0",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "file": "Source/gfx/tribetechhelpscreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x459400",
     "name": "sub_459400",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
+    "file": "Source/gfx/tribetechhelpscreen.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -16037,7 +16037,7 @@
     "address": "0x45A5C0",
     "name": "sub_45A5C0",
     "state": "matched",
-    "file": "Source/ui/C_TribePopUpHelp.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A0460",
@@ -16079,7 +16079,7 @@
     "address": "0x45AB50",
     "name": "sub_45AB50",
     "state": "matched",
-    "file": "Source/ui/C_TribePopUpHelp.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A08C0",
@@ -16109,7 +16109,7 @@
     "address": "0x45AFE0",
     "name": "TribePopUpHelp::draw",
     "state": "matched",
-    "file": "Source/ui/C_TribePopUpHelp.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -16403,7 +16403,7 @@
     "address": "0x45ADD0",
     "name": "sub_45ADD0",
     "state": "matched",
-    "file": "Source/ui/C_TribePopUpHelp.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    }
   ],
   "extra_methods": []
@@ -73610,7 +73610,7 @@
     "address": "0x45A510",
     "name": "sub_45A510",
     "state": "matched",
-    "file": "Source/ui/C_TribePopUpHelp.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4A0270",
@@ -73850,13 +73850,13 @@
     "address": "0x455930",
     "name": "sub_455930",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x456840",
     "name": "sub_456840",
     "state": "wip",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    }
   ],
   "extra_methods": []
@@ -73876,7 +73876,7 @@
     "address": "0x456360",
     "name": "sub_456360",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x5532F0",
@@ -73902,19 +73902,19 @@
     "address": "0x456B10",
     "name": "sub_456B10",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x457460",
     "name": "sub_457460",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
     "address": "0x4575E0",
     "name": "sub_4575E0",
     "state": "matched",
-    "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+    "file": "Source/gfx/tribetechhelpscreen.cpp"
    }
   ],
   "extra_methods": []

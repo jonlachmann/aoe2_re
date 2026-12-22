@@ -25023,7 +25023,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451180",
@@ -25039,7 +25039,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4511A0",
@@ -25053,7 +25053,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451440",
@@ -25069,7 +25069,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451860",
@@ -25085,7 +25085,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4518E0",
@@ -25101,7 +25101,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451970",
@@ -25117,7 +25117,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451A60",
@@ -25133,7 +25133,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451BA0",
@@ -25147,7 +25147,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451DC0",
@@ -25161,7 +25161,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x451DE0",
@@ -25175,7 +25175,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4520E0",
@@ -25189,7 +25189,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4521E0",
@@ -25203,7 +25203,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4522D0",
@@ -25217,7 +25217,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x452CE0",
@@ -25231,7 +25231,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x453FC0",
@@ -25245,7 +25245,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x455590",
@@ -25259,7 +25259,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4556E0",
@@ -25273,7 +25273,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x455930",
@@ -25287,7 +25287,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x455D00",
@@ -25301,7 +25301,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456310",
@@ -25315,7 +25315,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456360",
@@ -25329,7 +25329,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4563C0",
@@ -25343,7 +25343,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456410",
@@ -25357,7 +25357,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456470",
@@ -25371,7 +25371,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456540",
@@ -25385,7 +25385,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456650",
@@ -25399,7 +25399,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456730",
@@ -25413,7 +25413,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456760",
@@ -25427,7 +25427,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456790",
@@ -25441,7 +25441,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4567C0",
@@ -25455,7 +25455,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4567F0",
@@ -25469,7 +25469,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456820",
@@ -25483,7 +25483,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456840",
@@ -25497,7 +25497,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456980",
@@ -25511,7 +25511,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456A10",
@@ -25525,7 +25525,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456A70",
@@ -25539,7 +25539,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456AC0",
@@ -25553,7 +25553,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456B10",
@@ -25567,7 +25567,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456B60",
@@ -25581,7 +25581,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x456FD0",
@@ -25595,7 +25595,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x457460",
@@ -25609,7 +25609,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4575E0",
@@ -25623,7 +25623,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x457760",
@@ -25642,7 +25642,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x457EC0",
@@ -25658,7 +25658,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x458120",
@@ -25674,7 +25674,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x458960",
@@ -25690,7 +25690,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x459090",
@@ -25704,7 +25704,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x459310",
@@ -25718,7 +25718,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x459400",
@@ -25732,7 +25732,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4596A0",
@@ -25746,7 +25746,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x4598F0",
@@ -25760,7 +25760,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x459C90",
@@ -25774,7 +25774,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x459E20",
@@ -25788,7 +25788,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A1D0",
@@ -25802,7 +25802,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A510",
@@ -25816,7 +25816,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A5C0",
@@ -25832,7 +25832,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A5E0",
@@ -25846,7 +25846,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A670",
@@ -25860,7 +25860,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45A820",
@@ -25874,7 +25874,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AB10",
@@ -25888,7 +25888,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AB50",
@@ -25904,7 +25904,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45ABD0",
@@ -25918,7 +25918,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45ADD0",
@@ -25934,7 +25934,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AE80",
@@ -25948,7 +25948,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AEF0",
@@ -25962,7 +25962,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AF20",
@@ -25976,7 +25976,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AF40",
@@ -25990,7 +25990,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AF60",
@@ -26004,7 +26004,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AF70",
@@ -26018,7 +26018,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45AFE0",
@@ -26037,7 +26037,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45B330",
@@ -26053,7 +26053,7 @@
   "module": "ui",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45B520",
@@ -26067,7 +26067,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TribePopUpHelp.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45B540",
@@ -26083,7 +26083,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45B5A0",
@@ -26099,7 +26099,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp"
+  "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
   "address": "0x45B600",

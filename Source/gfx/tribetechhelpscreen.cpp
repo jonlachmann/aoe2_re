@@ -1,3 +1,8 @@
+// tribetechhelpscreen.cpp: TU077 of the original link order (0x44F1D0-0x45B600), low confidence; name: inferred: 55 of 75 functions are TribeTechHelpScreen.
+// Classes: vt:0x620090 vt:0x620274 nv:0x456B10 nv:0x455930; TribePopUpHelp
+// Assembled by Scripts/tu_move.py from Source/gfx/C_TribeTechHelpScreen.cpp, Source/gfx/free_gfx.cpp, Source/ui/C_TribePopUpHelp.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_TribeTechHelpScreen.cpp
 #include "C_TribeTechHelpScreen.hpp"
 #include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
@@ -59,6 +64,624 @@ public:
     char pad_7f8[0x1d98 - 0x7f8];
 };
 extern char g_vt_620090;
+#endif
+
+class Td4511a0 {
+public:
+    void Other_4511a0();
+};
+
+// 0x4511A0 — destructor body: hand the view position (+0xE10/+0xE14, when
+// both >= 0) back to the player, free the column/row tables, the tech data,
+// the close-button area, both node lists and the four shapes, drop every
+// child panel (0x4A2120), then the screen base dtor 0x4B9B50.
+#ifndef MATCHED_NATIVE
+class TScrBase_4511A0 {           // local view: screen base (dtor 0x4B9B50) with its vptr
+public:
+    virtual void vslot_00();
+    ~TScrBase_4511A0();
+    char pad_04[0x7f8 - 4];
+};
+// The view's virtual makes the compiler store the vptr at entry, before the
+// EH state store (an explicit store was scheduled after it).
+class C_TribeTechHelpScreen_4511A0 : public TScrBase_4511A0 {   // local view kept: EH dtor over the real base
+public:
+    virtual void vslot_00();
+    ~C_TribeTechHelpScreen_4511A0();
+    char pad_7f8[0x1d98 - 0x7f8];
+};
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x451440 — child notify: the close-program dialog going away (unpausing
+// unless it said "cancel") returns to this screen; the close button goes
+// back to the +0x808 panel; the scroll buttons scroll by 16x the speed
+// (capped at 512) and re-lay the view; a civ picked in the drop-down
+// copies that civ's tech tree (the player's own, researched, for its civ)
+// and rebuilds (0x451DE0). Everything else goes to the panel base.
+// WIP: 1040 vs 1050 B; all arms match except the civ block's layout: the
+// orig places "+0xF10 = 0x451DE0()" + the panel-base forward right after the
+// own-civ arm and the two other-civ arms (merged from the SetAll tail on) after
+// it, with a second 0x451DE0 copy jumping back; ours puts the shared call
+// last. Tried per-arm 0x451DE0 calls, `player && civ == pc`, goto layouts
+// (an early return there pushes the constant code 2).
+#include "sim/C_vt62C1E0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+#include <string.h>
+#endif
+
+// 0x451970 — key: the tech-tree hotkey (0x2B) or Esc closes the screen back
+// to the +0x808 panel (unpausing first).
+#include "sim/C_vt62C1E0.hpp"
+#include "game/C_global_6645C4.hpp"
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+
+#ifndef MATCHED_NATIVE
+// 0x451A60 — idle tick: refresh (0x459400), arrow-key scroll (0x451BA0),
+// then the hover timer: a cursor resting 500 ms on a tree item opens its
+// popup; finally the panel base tick and the +0x808 panel's slot 19.
+// local view kept: the app's +0x24 config object is kept as an int.
+#include <string.h>
+struct T451A60Point { int x, y; };
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(T451A60Point* pt);
+extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
+extern "C" int __cdecl sub_5FCA14();
+
+#endif
+
+// 0x4522D0 — first layout pass: the town centre column (0x6D, tech list 1)
+// then two fixed chains of buildings, each building's node-A boxes linked
+// after the previous one (0x456470) and marked placed (0x4567F0). Returns
+// the box count (-1 when the tech list or the town centre is missing).
+// Batch 46 (ralog): prev is one web from `prev = 0` to the end (prio 80, tie
+// from its last chain-2 def) and is coloured before the chain-1 rec webs
+// (prio 52 each, one per step) and takes ebx, so the recs get ebp. The original
+// colours the chain-1 recs first (or prev avoids ebx); passing a literal 0 in
+// the first chain-1 call left prev at 80. Batch 48 (priolog): prev = 8 in the
+// first block, -4/-5 for each of the ~30 chain-1 blocks it is live through,
+// +20 -8 per chain-2 step; it needs <= 67 to lose to the rec webs (68, lower
+// tie). A separate `first` local (first = BuildBoxes_456470(..); st.first = first;
+// cur = first; block 2 passes first) reproduces block 2's `mov ecx,edi; push
+// ecx` and the next block's `mov ecx,[rec]` rotation, but `first` takes a
+// stack slot (frame 0xc vs 8); passing st.first reloads it from memory.
+#define TT4522(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
+#define TT4522_0(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+#define TT4522_LAST(r, v, id) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(id); \
+        } \
+    }
+#undef TT4522
+#undef TT4522_0
+#undef TT4522_LAST
+
+// 0x452CE0 — second layout pass: one node-B per node-A (0x456650), clear the
+// placed-id tables, then for each run of node-Bs of one building place the
+// building's fixed units/techs (switch on the building id), then every unit
+// and tech of the building that belongs to each column; finally place the
+// remaining nodes' entries and mark each node-B's first free cell. Returns
+// the node count.
+#define TT452_U(q, id) \
+    r470 = tech_80c->Find_595470(id); \
+    cr = tech_80c->Find_595380(tech_80c->M_595500((S5953D0Rec*)r470)); \
+    if (CanPlaceUnit_457460(0, 0, -1, 0, q, (int*)bld, (int*)cr, r470) == 1) \
+        PlaceUnit_456FD0(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r470);
+#define TT452_T(q, id) \
+    r420 = tech_80c->Find_595420(id); \
+    cr = tech_80c->Find_595380(tech_80c->M_5954C0(r420)); \
+    if (CanPlaceTech_4575E0(0, 0, -1, 0, q, (int*)bld, (int*)cr, r420) == 1) \
+        PlaceTech_456B60(0, 0, -1, 0, q, last, 0, (int*)bld, (int*)cr, r420);
+#undef TT452_U
+#undef TT452_T
+
+// 0x453FC0 — third layout pass: build the column table (+0x7FC, one per
+// node-A: ids, names from the civ's unit table or the string table) and the
+// row table (+0x804, one per node-B: 5x5 cells, unit/tech names, colours),
+// numbering columns then cells with one running index; then fill the cells'
+// and columns' requirement links (0x595780/0x595600/0x5958F0 + 0x459C90).
+// local view kept: the base world's per-civ unit table (+0x54 entries).
+#include "engine-late/C_vt62D238.hpp"
+#include "sim/C_cluster_58F260.hpp"
+struct T453FC0Unit {
+    char pad_00[8];
+    char* name_8;                 // +0x08
+    short s0c;                    // +0x0C name string id
+    short s0e;                    // +0x0E
+    char pad_10[0x54 - 0x10];
+    short s54;                    // +0x54
+    char pad_56[0xa4 - 0x56];
+    int ia4;                      // +0xA4
+    int ia8;                      // +0xA8
+    char pad_ac[0x1c2 - 0xac];
+    short s1c2;                   // +0x1C2
+};
+struct T453FC0Civ {
+    char pad_00[0x18];
+    short count_18;               // +0x18
+    char pad_1a[2];
+    T453FC0Unit** units_1c;       // +0x1C
+};
+#define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
+#undef TT453_CIV
+
+// 0x4556E0 — split every "line1\nline2" label of the columns (+0x9C) and of
+// the row cells (+0x84) into its two line buffers.
+// logic-check 2026-12-17: callee flag was a real logic bug; original calls
+// strncat (0x5FED10) twice for the p != 0 line1 copies, ours called strncpy
+// (0x5FCB40); fixed to strncat (obj now relocates _strncat at both calls).
+// WIP: 85 instructions differ: logic/layout right; orig keeps this in ebx and
+// the cell offset in ebp with extra induction vars.
+// 2026-12-21 wave 5 (83 -> MATCH): one rows_804 read through an inline accessor (the strncat
+// destination; the source or the `p - name` operand alone match too): accx sweep.
+static inline TTechRow* Rows4556E0(TribeTechHelpScreen* p) { return p->rows_804; }
+
+// 0x455930 — place the boxes: column x (0x14 gap per new record id plus
+// (width + 3) per column), row cell x (row slot * (width + 3) + sub slot *
+// cell width), then the y of every marked column / unit-tech cell from its
+// age band (0x456B10) and depth, and each row's first used cell.
+// Left: ~79 diff lines; loops 1-3 and 5 exact apart from the frame. In the
+// cell-y loop the original keeps r and r*0xCD0 (the loop test) in memory, the
+// k counter counting down in memory, and two cell induction variables (edi
+// for the reads, ebx + ebp for the f284 store); ours has one and keeps r/k in
+// registers (frame 0x10 vs 0x18). Index shapes (cell[0][r*5+k], cell pointer)
+// canonicalise to the same code. The `c < 0 ? 0.0 : (float)...` ternaries
+// reproduce the fld/fild join.
+// WIP: 51 instructions differ (was 53; permute: split reassigned loop counters i and k into i_s1/k_s1).
+// logic-check 2026-12-16: imm 0x18 = codegen: the frame size (sub esp,0x18 vs ours 0x10, r/k kept in memory as noted above)
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 47 (baseline), no drop.
+// Tried hoist off/kind declarations to function scope (47), scoped TTechCell* cell local in inner cell-y loop (52);
+// guided_search 47 -> 47.
+// 2026-12-21 wave 5 (47 -> MATCH): fdd8 through an inline accessor in the cell-y loop (accx sweep,
+// 47 -> 2), then the first-used-cell search's r loop as a do-while (the original's `jge exit; jmp top`
+// back edge; for/while/top-exit/goto shapes all 2).
+static inline float Scale455930(TribeTechHelpScreen* p) { return p->fdd8; }
+
+#ifndef MATCHED_NATIVE
+// 0x457760 — TribeTechHelpScreen::draw (slot +0x30): clip to the tree view
+// (when scrolling, blit the old view over by +0xE04 and redraw only the
+// uncovered strip), draw the background, then the node pictures (pass 1,
+// locked surface) and texts (pass 2, DC) of every visible column and row
+// cell, the connector lines, the visible text children, and the buttons.
+#include "gfx/TDrawArea.hpp"
+#include "sim/C_vt62C1E0.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
+extern "C" void __cdecl sub_619860(int a1);
+
+#endif
+
+// 0x459310 — TribeTechHelpScreen::draw_node_text: the cell's two label lines
+// (white, set up by the caller) below the node box.
+// WIP: 24 diff lines: ours keeps the first-tested +0x284 in a register (ecx)
+// for y; the original re-reads it and loads +0xE64 before the clip test (as in
+// 0x459090). Tried x/right/y locals and orders, h before the test; permute.py
+// no gain. W8: ralog: the f284 param range (prio 10) gets ecx; the original
+// leaves it unallocated. h early, h-=2 early, wrapping ifs, y inlined: no gain.
+// W9: ralog shows h's only def as `h -= 2` (the fe64 load is folded past the
+// clip test); the orig loads it into ebp before the test, which leaves no free
+// register for f284. Array/pointer spellings of f280/f284 compile identically.
+// close2: `h - 2` written in both calls (37), an `hh = h - 2` local (16),
+// `h = h - 2`, h declared before w / x0 / y / after the check (16..34): the
+// load still folds into the post-check sub whenever h has one use.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+#endif
+
+// 0x459400 — mouse-edge scrolling (option +0x8C0 of the app's +0x24 config):
+// while this window is in front, this screen holds the mouse (or nobody does),
+// no arrow-key scroll runs and the close-program dialog is not up, a cursor
+// within +0x8C8 px of the left/right panel edge (no mouse button held)
+// scrolls by elapsed time (capped at 128) through 0x456A10; a scroll drops the
+// hover popup and re-lays the view (0x45A1D0). Returns the scrolling flag.
+// VC6 calls the two pure getters of `width - edge + x` in the other order
+// (check_calls KNOWN, like 0x44B500); forcing the order swaps cfg/IAT regs.
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, int* rect);
+extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
+#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
+#endif
+
+#ifndef MATCHED_NATIVE
+#include "ui/C_vt622368.hpp"
+extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
+#endif
+
+#undef TT4522
+#undef TT4522P
+#undef TT4522_0
+#undef TT4522_LAST
+#undef TT452_U
+#undef TT452_T
+#undef TT453_CIV
+#pragma intrinsic(abs)
+
+// ---- from Source/ui/C_TribePopUpHelp.cpp
+#include "ui/C_TribePopUpHelp.hpp"
+#include "matched_mem.h"
+#include "ui/C_pnl_txt.hpp"
+
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+extern int (__stdcall *g_61C2A0)(int a1);
+
+// 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
+// append the +0x24 node, then optionally replay it with the +0xF3 byte.
+extern void (__stdcall *g_61c06c)(int a1, int a2);
+class T4A0C20 {
+public:
+    void SetClipRect_460660(void* a1);
+    void Fill_460180(void* a1, int a2);
+};
+#include "ui/S4A0C10.hpp"   // S4A0C10 / T4A0C10
+
+class Td45a5e0 {
+public:
+    void Other_45a5e0();
+};
+
+#ifndef MATCHED_NATIVE
+// 0x45A510 — init: panel base 0x4A0270, clear the help state, border style 3
+// and the four (-1, 0, 0, -1, -1) hot-spot records at +0x100.
+// 0x45A5E0 — destructor body: drop the text panel (0x4A2120), clear the
+// layout fields, then the panel base dtor 0x4A03B0.
+// local view kept: an EH dtor needs a real base class with the 0x4A03B0 dtor.
+class B45A5E0_4A03B0 {
+public:
+    virtual void vslot_00();
+    ~B45A5E0_4A03B0();            // 0x4A03B0
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x150 - 4];
+};
+class C_TribePopUpHelp_45A5E0 : public B45A5E0_4A03B0 {
+public:
+    int f_150, f_154, f_158, f_15c;
+    char pad_160[0x178 - 0x160];
+    int f_178, f_17c, f_180, f_184;
+    void* txt_188;
+    virtual void vslot_00();
+    ~C_TribePopUpHelp_45A5E0();
+};
+#endif
+
+// 0x45A670 — setup: panel base setup (0x4A0460), no border, then new the
+// text panel inside a (28, 13) margin (8 px on the right, 13 at the bottom;
+// the full size when too small) with fonts 10/0x11/0x12/0x13.
+#ifndef MATCHED_NATIVE
+#include "gfx/S45SetBulk.hpp"
+#endif
+
+// 0x45A820 — panel_ez-style creator: new a popup (0x19C, ctor 0x45A510) into
+// *out, read string 0x65 (atoi, result unused), take the font record (font,
+// else 10) and its line height (GetTextMetrics: height + external leading,
+// at least 1), set it up (0x45A670) with the font, the icon geometry
+// (64x64, 36x36, 14, 3) and a8..a11. Failure sets this +0xDC and returns 0.
+// Note: the original calls it with ecx = the (still empty) out slot.
+// The first branch's `ext + h` add: C2 orders a commutative add by symbol id
+// (larger first); a named h defined before ext makes ext the first operand
+// (`add eax,edx` into ext), which also lines up every later scratch register.
+#ifndef MATCHED_NATIVE
+extern "C" int __cdecl sub_5FD067(const char* s);   // atoi
+extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(void* dc, void* tm);
+struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
+    int tmHeight;
+    int tmAscent;
+    int tmDescent;
+    int tmInternalLeading;
+    int tmExternalLeading;
+    int rest[9];
+};
+class T45A820Pop : public TribePopUpHelp {   // ctor 0x45A510
+public:
+    T45A820Pop();
+};
+struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
+#endif
+
+// 0x45AB50 — slot +0x1C: lay out the panel, then place the text panel
+// inside the border (x = border + 25, y = border + 10, or 0 when too small).
+// WIP: register roles only (orig border in eax, y base in ebx kept for the
+// final lea; ours edx/eax). ralog: yb (prio 46) is coloured before y (prio 28)
+// and takes eax; the original needs y first (edx) so yb lands in ebx. Tried
+// 9 local/expression forms and permute.py --climb 10: no change.
+// W5-02: h-(b+10)*2 / 2*(..) / -yb-yb CSE forms, th local, h -= yb*2, a lim
+// local, compare on yb: same 22-line miss (orig `lea esi,[ebx+ebx]` keeps yb).
+// W8-7: y-first copy, `h-b-10 < y`, compare on yb: 19..20.
+// W9-9: inline helpers (y as copied param, clamp in helper, whole body in
+// helper), ternary arg: 19..59, never better. Recommend park.
+// Parked 2026-12-16: 19 diff, yb(prio46)->eax before y(prio28) need y first; 9 local/expr forms + permute climb 10 tried.
+
+// 0x45ABD0 — lay out up to four help icons (rows of 64 px cells) above the
+// text, store them as hot spots, then place the text panel; no icons ->
+// plain slot +0x1C layout.
+
+// 0x45AFE0 — TribePopUpHelp::draw (slot +0x30): the panel base draw, then
+// for each hot spot holding a tree item: its "technode" frame (state and
+// colour steps like 0x459090) and its icon (picture +0x150/+0x154/+0x158 by
+// kind 1/3/4, offset +0x170/+0x174) when it fits inside the border, then
+// (DC pass) its two label lines in white, and finally the border (0x45B330).
+// Matched (W9-9): every colour case written out (raises step's ref count so
+// its frame slot sorts first, which also fixed the 0/1 constant registers),
+// and a `DrawSpot& sp` reference in the DC loop (moves the y-address temp id
+// so ty sorts before sp.y in both text-y sums).
+#ifndef MATCHED_NATIVE
+#include <string.h>
+struct TPopCell_45AFE0 {          // tree cell shown in a hot spot (TechHelp TTechCell)
+    char pad_00[0x10];
+    int frame_10;                 // +0x10 icon frame
+    char pad_14[0x104 - 0x14];
+    char line1_104[120];          // +0x104
+    char line2_17c[120];          // +0x17C
+    char pad_1f4[0x1fc - 0x1f4];
+    int state_1fc;                // +0x1FC
+    int colour_200;               // +0x200
+};
+class TPopDraw_45AFE0 {           // local view: panel base fields + the popup's hot spots
+public:
+    char pad_00[0xc];
+    int field_0c;                 // +0x0C x
+    int field_10;                 // +0x10 y
+    int field_14;                 // +0x14 width
+    int field_18;                 // +0x18 height
+    char pad_1c[4];
+    TDrawArea* field_20;        // +0x20 draw area
+    char pad_24[0x6c - 0x24];
+    int field_6c;                 // +0x6C
+    int field_70;                 // +0x70
+    char pad_74[0xf8 - 0x74];
+    int field_f8;                 // +0xF8 hot spots valid
+    int field_fc;                 // +0xFC hot spot count
+    struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
+    TShape* pic_150;        // +0x150 kind 1 picture
+    TShape* pic_154;        // +0x154 kind 3
+    TShape* pic_158;        // +0x158 kind 4
+    TShape* node_15c;       // +0x15C node frames
+    int h_160;                    // +0x160
+    int w_164;                    // +0x164
+    int f168;
+    int f16c;
+    int ox_170;                   // +0x170 icon offset
+    int oy_174;                   // +0x174
+    int f178;
+    int lineh_17c;                // +0x17C line height
+    int font_180;                 // +0x180
+    char pad_184[0x198 - 0x184];
+    int border_198;               // +0x198
+    void Draw_45AFE0();
+};
+#endif
+
+// 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
+#include "ui/Tc4BD7A0.hpp"
+
+// ---- from Source/gfx/free_gfx.cpp
+// free_gfx — gfx-region free functions migrated from Source/simple.
+// Sections keep per-file order; preambles are carried only when the file's
+// first marker lives in another module.
+#include "app/C_vt61DA40.hpp"
+#include "ui/C_TribePopUpHelp.hpp"
+#include "Function.hpp"
+#include "matched_mem.h"
+
+extern int g_66d4b0;
+extern int g_66d4b4;
+extern int g_66d4b8;
+
+// 0x4654A0 — clear 0x28 records of three dwords (stride 12) at 0x66d7e8.
+struct S4654A0 {
+public:
+    int field_00;                 // +0
+    int field_04;                 // +4
+    int field_08;                 // +8
+};
+extern S4654A0 g_66d7e8[0x28];
+
+// 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
+// categories 0/1/2 (and an empty list) report 2.
+struct S4654F0Rec {
+    char pad_000[0x190];
+    unsigned char cat_190;        // +0x190
+};
+#include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
+
+// 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
+// (y is clamped against the map width too, as in the original).
+#include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
+#include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
+#include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
+class TRIBE_Game;
+extern TRIBE_Game* g_game_6645c4;
+
+// 0x465770 — formation rank of a unit by its type class (+0x16): 3 front,
+// 2/1 middle, 0 rear, -1 none; type-70 units with +0x1B1 go front, and
+// class-13 ids 0x23/0x1A6/0x224 against a target with +0x4E == 0x50 go rear.
+// Case groups are in this order so the bodies land like the original's.
+struct S465770Type {
+    char pad_00[4];
+    char kind_4;                  // +0x04
+    char pad_05[0x10 - 0x05];
+    short id_10;                  // +0x10
+    char pad_12[0x16 - 0x12];
+    short class_16;               // +0x16
+    char pad_18[0x34 - 0x18];
+    float f_34;                   // +0x34
+    char pad_38[0x1b1 - 0x38];
+    unsigned char b_1b1;          // +0x1B1
+};
+class S465770Sub {
+public:
+    int Get_48F970();
+};
+struct S465770Unit {
+    char pad_00[8];
+    S465770Type* type_8;          // +0x08
+    S465770Sub* sub_c;            // +0x0C
+};
+struct S465770Target {
+    char pad_00[0x4e];
+    char b_4e;                    // +0x4E
+};
+
+struct TPalFix446D50 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
+
+// 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
+// +8 height, negative = top-down; 0x446050 gives stride/height/direction).
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+
+// Per-row opaque span of an 8-bit mask image (built by 0x446090).
+struct Span446090 {
+    int empty;                    // +0x00 no opaque pixel in the row
+    int solid;                    // +0x04 no hole between first and last
+    int first;                    // +0x08 first opaque pixel (width when empty)
+    int last;                     // +0x0C last opaque pixel
+};
+struct Mask446090 {
+    int any_clear;                // +0x00 some pixel is 0
+    char pad_04[0x14 - 4];
+    Span446090* rows;             // +0x14 one span per row
+};
+#ifndef MATCHED_NATIVE
+extern int g_66a9a4[];            // per-column source x of a scaled blit
+
+#endif
+
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
+struct TLogPal44 {
+    unsigned short version;
+    unsigned short count;
+    PaletteEntry entries[1];
+};
+struct TPalFix44 {
+    int index;
+    unsigned char r, g, b, pad;
+};
+extern TPalFix44 g_6521d8[];
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+class S44GetBulk {
+public:
+    int Get_440730();
+    int GetDesignH_4474F0();
+    int GetDesignW_447500();
+    int Get_44B9E0();
+};
+
+#include "gfx/S45SetBulk.hpp"
+
+class S440720 {
+public:
+    char pad_00[0x1c];
+    int Get_440720();
+};
+
+// Scalar deleting destructor wrappers.
+
+#ifndef MATCHED_NATIVE
+// 0x440760 — stdcall combat estimate between two unit-id lists (called from
+// the AI at 0x581BA9): for each side, total hit points of the other side over
+// the summed damage rate (unit +0x120 attack value / target +0x11C, or 0.1*hp
+// when the attacker's AI +0xC0 check passes); FLT_MAX when nothing hits.
+// Local views: unit AI object (+0x6C via 0x52BDA0), unit, world lookup.
+class T440760AI {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
+    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
+    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
+    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
+    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
+    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
+    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
+    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
+    virtual void s2D(); virtual void s2E(); virtual void s2F();
+    virtual int Check_C0(int player, int a2);   // +0xC0
+};
+class T440760Unit {
+public:
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void
+    s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08();
+    virtual void s09(); virtual void s0A(); virtual void s0B(); virtual void s0C(); virtual void
+    s0D(); virtual void s0E(); virtual void s0F(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void
+    s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1A();
+    virtual void s1B(); virtual void s1C(); virtual void s1D(); virtual void s1E(); virtual void
+    s1F(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void
+    s28(); virtual void s29(); virtual void s2A(); virtual void s2B(); virtual void s2C();
+    virtual void s2D(); virtual void s2E(); virtual void s2F(); virtual void s30(); virtual void
+    s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void
+    s3A(); virtual void s3B(); virtual void s3C(); virtual void s3D(); virtual void s3E();
+    virtual void s3F(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void
+    s43(); virtual void s44(); virtual void s45(); virtual void s46();
+    virtual float Get_11C();                    // +0x11C
+    virtual float Get_120(T440760Unit* other);  // +0x120
+    int field_04;                 // +0x04 owning player
+    char pad_08[0x30 - 0x08];
+    float field_30;               // +0x30 hit points
+    T440760AI* AI_52BDA0();       // 0x52BDA0: returns +0x6C
+};
+class T440760Game {
+public:
+    char pad_000[0x41C];
+    RGE_Game_World* world_41c;      // +0x41C
+};
+
+#endif
+
+// 0x440A20 — growable pointer array: reallocate the +0x00 table to hold n
+// entries (or 32 more than now when n only just outgrows it), keeping the
+// old entries. Returns 0 when the allocation fails.
+// WIP: only diff is a register swap (original: count in ebx, new table in edi;
+// ours the reverse). Tried ternary/||/&&/nested-if forms, reassigning n, local
+// declaration orders, while loop, operator new, delete[], swapped loop tests.
+#include "gfx/S440A20.hpp"
+
+
+#ifndef MATCHED_NATIVE
 // 0x44F1D0 — tech tree screen ctor. Matched 2026-12-17 (big-WIP wave, 118 -> 0): the five
 // resolution blocks are one uniform if/else shape (the permuter's ternaries were difflib
 // alignment gains), `ff08 = fe78; ff08 += fe74` gives the original's `mov ecx,eax; add ecx,edx`,
@@ -872,10 +1495,6 @@ fail_19: fail_20: fail_21: fail_22: fail_23: fail_24: fail_25: fail_26:;
 }
 #endif
 
-class Td4511a0 {
-public:
-    void Other_4511a0();
-};
 MATCH_FUNC(0x451180)
 TribeTechHelpScreen* TribeTechHelpScreen::D_451180(int flags)
 {
@@ -885,25 +1504,7 @@ TribeTechHelpScreen* TribeTechHelpScreen::D_451180(int flags)
     return this;
 }
 
-// 0x4511A0 — destructor body: hand the view position (+0xE10/+0xE14, when
-// both >= 0) back to the player, free the column/row tables, the tech data,
-// the close-button area, both node lists and the four shapes, drop every
-// child panel (0x4A2120), then the screen base dtor 0x4B9B50.
 #ifndef MATCHED_NATIVE
-class TScrBase_4511A0 {           // local view: screen base (dtor 0x4B9B50) with its vptr
-public:
-    virtual void vslot_00();
-    ~TScrBase_4511A0();
-    char pad_04[0x7f8 - 4];
-};
-// The view's virtual makes the compiler store the vptr at entry, before the
-// EH state store (an explicit store was scheduled after it).
-class C_TribeTechHelpScreen_4511A0 : public TScrBase_4511A0 {   // local view kept: EH dtor over the real base
-public:
-    virtual void vslot_00();
-    ~C_TribeTechHelpScreen_4511A0();
-    char pad_7f8[0x1d98 - 0x7f8];
-};
 MATCH_FUNC(0x4511A0)
 C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 {
@@ -997,23 +1598,6 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x451440 — child notify: the close-program dialog going away (unpausing
-// unless it said "cancel") returns to this screen; the close button goes
-// back to the +0x808 panel; the scroll buttons scroll by 16x the speed
-// (capped at 512) and re-lay the view; a civ picked in the drop-down
-// copies that civ's tech tree (the player's own, researched, for its civ)
-// and rebuilds (0x451DE0). Everything else goes to the panel base.
-// WIP: 1040 vs 1050 B; all arms match except the civ block's layout: the
-// orig places "+0xF10 = 0x451DE0()" + the panel-base forward right after the
-// own-civ arm and the two other-civ arms (merged from the SetAll tail on) after
-// it, with a second 0x451DE0 copy jumping back; ours puts the shared call
-// last. Tried per-arm 0x451DE0 calls, `player && civ == pc`, goto layouts
-// (an early return there pushes the constant code 2).
-#include "sim/C_vt62C1E0.hpp"
-#include "ui/C_cluster_49F630.hpp"
-#include "ui/C_vt621F6C_views.hpp"
-#include "sim/C_cluster_520CE0.hpp"
-#include <string.h>
 // W11: own-civ arm in place, the two other-civ arms after the final return
 // (goto other/noplayer, goto back to the SelectCiv label): 129, worse.
 // logic-check 2026-12-16: calls 35/34 = codegen: the original duplicates the +0xF10 = 0x451DE0() call into the other-civ arms' tail (jumps back), ours shares one copy (the layout described above)
@@ -1202,12 +1786,6 @@ int TribeTechHelpScreen::Move_4518E0(int x, int y, int a3, int a4)
     return M_4A6570(x, y, a3, a4);
 }
 
-// 0x451970 — key: the tech-tree hotkey (0x2B) or Esc closes the screen back
-// to the +0x808 panel (unpausing first).
-#include "sim/C_vt62C1E0.hpp"
-#include "game/C_global_6645C4.hpp"
-#include "ui/C_cluster_49F630.hpp"
-#include "ui/C_vt621F6C_views.hpp"
 MATCH_FUNC(0x451970)
 int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shift)
 {
@@ -1228,18 +1806,6 @@ int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shif
 }
 
 #ifndef MATCHED_NATIVE
-// 0x451A60 — idle tick: refresh (0x459400), arrow-key scroll (0x451BA0),
-// then the hover timer: a cursor resting 500 ms on a tree item opens its
-// popup; finally the panel base tick and the +0x808 panel's slot 19.
-// local view kept: the app's +0x24 config object is kept as an int.
-#include <string.h>
-struct T451A60Point { int x, y; };
-#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(T451A60Point* pt);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
-extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
-extern "C" int __cdecl sub_5FCA14();
 MATCH_FUNC(0x451A60)
 int TribeTechHelpScreen::Idle_451A60()
 {
@@ -1276,7 +1842,9 @@ int TribeTechHelpScreen::Idle_451A60()
         panel_808->slot_19();
     return r;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x451BA0 — arrow-key scrolling while this window is in front (and the
 // close-program dialog is not up): left/right held scroll by elapsed time
 // (capped at 128) through 0x456A10; a scroll drops the hover popup and
@@ -1527,21 +2095,6 @@ int TribeTechHelpScreen::Reset_4521E0()
     return 1;
 }
 
-// 0x4522D0 — first layout pass: the town centre column (0x6D, tech list 1)
-// then two fixed chains of buildings, each building's node-A boxes linked
-// after the previous one (0x456470) and marked placed (0x4567F0). Returns
-// the box count (-1 when the tech list or the town centre is missing).
-// Batch 46 (ralog): prev is one web from `prev = 0` to the end (prio 80, tie
-// from its last chain-2 def) and is coloured before the chain-1 rec webs
-// (prio 52 each, one per step) and takes ebx, so the recs get ebp. The original
-// colours the chain-1 recs first (or prev avoids ebx); passing a literal 0 in
-// the first chain-1 call left prev at 80. Batch 48 (priolog): prev = 8 in the
-// first block, -4/-5 for each of the ~30 chain-1 blocks it is live through,
-// +20 -8 per chain-2 step; it needs <= 67 to lose to the rec webs (68, lower
-// tie). A separate `first` local (first = BuildBoxes_456470(..); st.first = first;
-// cur = first; block 2 passes first) reproduces block 2's `mov ecx,edi; push
-// ecx` and the next block's `mov ecx,[rec]` rotation, but `first` takes a
-// stack slot (frame 0xc vs 8); passing st.first reloads it from memory.
 #define TT4522(r, v, id) \
     r = tech_80c->Find_5953D0(id); \
     if (r) { \
@@ -1647,16 +2200,21 @@ int TribeTechHelpScreen::M_4522D0()
     return count;
 }
 #undef TT4522
+#undef TT4522P
 #undef TT4522_0
 #undef TT4522_LAST
 
-
-// 0x452CE0 — second layout pass: one node-B per node-A (0x456650), clear the
-// placed-id tables, then for each run of node-Bs of one building place the
-// building's fixed units/techs (switch on the building id), then every unit
-// and tech of the building that belongs to each column; finally place the
-// remaining nodes' entries and mark each node-B's first free cell. Returns
-// the node count.
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #define TT452_U(q, id) \
     r470 = tech_80c->Find_595470(id); \
     cr = tech_80c->Find_595380(tech_80c->M_595500((S5953D0Rec*)r470)); \
@@ -1881,36 +2439,22 @@ int TribeTechHelpScreen::M_452CE0()
     return count;
 }
 #pragma function(memset)
+#undef TT4522P
 #undef TT452_U
 #undef TT452_T
+#pragma function(memset)
 
-// 0x453FC0 — third layout pass: build the column table (+0x7FC, one per
-// node-A: ids, names from the civ's unit table or the string table) and the
-// row table (+0x804, one per node-B: 5x5 cells, unit/tech names, colours),
-// numbering columns then cells with one running index; then fill the cells'
-// and columns' requirement links (0x595780/0x595600/0x5958F0 + 0x459C90).
-// local view kept: the base world's per-civ unit table (+0x54 entries).
-#include "engine-late/C_vt62D238.hpp"
-#include "sim/C_cluster_58F260.hpp"
-struct T453FC0Unit {
-    char pad_00[8];
-    char* name_8;                 // +0x08
-    short s0c;                    // +0x0C name string id
-    short s0e;                    // +0x0E
-    char pad_10[0x54 - 0x10];
-    short s54;                    // +0x54
-    char pad_56[0xa4 - 0x56];
-    int ia4;                      // +0xA4
-    int ia8;                      // +0xA8
-    char pad_ac[0x1c2 - 0xac];
-    short s1c2;                   // +0x1C2
-};
-struct T453FC0Civ {
-    char pad_00[0x18];
-    short count_18;               // +0x18
-    char pad_1a[2];
-    T453FC0Unit** units_1c;       // +0x1C
-};
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
 // WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (182 -> 176): the Find_5953D0 result as a local before the Deps_5958F0 call (argloc).
@@ -2273,8 +2817,20 @@ int TribeTechHelpScreen::M_453FC0()
     }
     return 1;
 }
+#undef TT4522P
 #undef TT453_CIV
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x455590 — mark rows whose 25 cells are all done (+0x18), then flag the
 // columns of each id run (+0x2BC) that follow a fully-done row.
 MATCH_FUNC(0x455590) // 20 diff lines: `flag == 0` arm first reproduces the original's block polarity; only the two register roles remain swapped (orig cols-7fc ptr esi / column id edx; ours edx / esi). permute.py no gain. W8: ralog: cols temp and start tie at prio 254, the temp's tie (90 > 73) colours it first; def-order swaps (id first, arm order, cols[start] in the flag arm) no gain.
@@ -2315,17 +2871,19 @@ void TribeTechHelpScreen::MarkDoneRows_455590()
             flag = 0;
     }
 }
+#undef TT4522P
 
-// 0x4556E0 — split every "line1\nline2" label of the columns (+0x9C) and of
-// the row cells (+0x84) into its two line buffers.
-// logic-check 2026-12-17: callee flag was a real logic bug; original calls
-// strncat (0x5FED10) twice for the p != 0 line1 copies, ours called strncpy
-// (0x5FCB40); fixed to strncat (obj now relocates _strncat at both calls).
-// WIP: 85 instructions differ: logic/layout right; orig keeps this in ebx and
-// the cell offset in ebp with extra induction vars.
-// 2026-12-21 wave 5 (83 -> MATCH): one rows_804 read through an inline accessor (the strncat
-// destination; the source or the `p - name` operand alone match too): accx sweep.
-static inline TTechRow* Rows4556E0(TribeTechHelpScreen* p) { return p->rows_804; }
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 MATCH_FUNC(0x4556E0)
 void TribeTechHelpScreen::SplitLabels_4556E0()
 {
@@ -2357,27 +2915,19 @@ void TribeTechHelpScreen::SplitLabels_4556E0()
         }
     }
 }
+#undef TT4522P
 
-// 0x455930 — place the boxes: column x (0x14 gap per new record id plus
-// (width + 3) per column), row cell x (row slot * (width + 3) + sub slot *
-// cell width), then the y of every marked column / unit-tech cell from its
-// age band (0x456B10) and depth, and each row's first used cell.
-// Left: ~79 diff lines; loops 1-3 and 5 exact apart from the frame. In the
-// cell-y loop the original keeps r and r*0xCD0 (the loop test) in memory, the
-// k counter counting down in memory, and two cell induction variables (edi
-// for the reads, ebx + ebp for the f284 store); ours has one and keeps r/k in
-// registers (frame 0x10 vs 0x18). Index shapes (cell[0][r*5+k], cell pointer)
-// canonicalise to the same code. The `c < 0 ? 0.0 : (float)...` ternaries
-// reproduce the fld/fild join.
-// WIP: 51 instructions differ (was 53; permute: split reassigned loop counters i and k into i_s1/k_s1).
-// logic-check 2026-12-16: imm 0x18 = codegen: the frame size (sub esp,0x18 vs ours 0x10, r/k kept in memory as noted above)
-// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 47 (baseline), no drop.
-// Tried hoist off/kind declarations to function scope (47), scoped TTechCell* cell local in inner cell-y loop (52);
-// guided_search 47 -> 47.
-// 2026-12-21 wave 5 (47 -> MATCH): fdd8 through an inline accessor in the cell-y loop (accx sweep,
-// 47 -> 2), then the first-used-cell search's r loop as a do-while (the original's `jge exit; jmp top`
-// back edge; for/while/top-exit/goto shapes all 2).
-static inline float Scale455930(TribeTechHelpScreen* p) { return p->fdd8; }
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 MATCH_FUNC(0x455930)
 void TribeTechHelpScreen::M_455930()
 {
@@ -2447,7 +2997,19 @@ void TribeTechHelpScreen::M_455930()
     next:;
     }
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x455D00 — final column/row layout pass: centre every marked column whose
 // 0x456360 box count is even by half a box; number the column groups (+0x2E4
 // changes) into +0x2D8 / row +0x4050; per column store the top of its group's
@@ -2626,7 +3188,19 @@ void TribeTechHelpScreen::AlignColumns_455D00()
         }
     }
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456310 — sum 0x456360 over a prerequisite list.
 MATCH_FUNC(0x456310)
 int TribeTechHelpScreen::SumBoxes_456310(TTechReqList* list)
@@ -2640,7 +3214,19 @@ int TribeTechHelpScreen::SumBoxes_456310(TTechReqList* list)
     }
     return sum;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456360 — boxes a tech needs: its column span (0x594E10) over the per-box
 // width (0x5532F0), rounded up, at least 1; 0 when the record is missing.
 // A tech-data local for the first lookup gives `this` the priority over the
@@ -2660,7 +3246,19 @@ int TribeTechHelpScreen::BoxCount_456360(int id)
         q = 1;
     return q;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x4563C0 — insert a node-A after prev (or at the head).
 MATCH_FUNC(0x4563C0)
 void TribeTechHelpScreen::InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node)
@@ -2682,7 +3280,19 @@ void TribeTechHelpScreen::InsertNodeA_4563C0(TTechNodeA* prev, TTechNodeA* node)
     if (node->next == 0)
         tailA_820 = node;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456410 — insert a node-B after prev (or at the head).
 MATCH_FUNC(0x456410)
 void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
@@ -2704,7 +3314,19 @@ void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
     if (node->next == 0)
         tailB_828 = node;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
 // W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
@@ -2741,7 +3363,19 @@ TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* 
     }
     return node;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456540 — allocate and fill a node-A for record rec.
 MATCH_FUNC(0x456540)
 TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec, int kind, int a5)
@@ -2787,7 +3421,19 @@ TTechNodeA* TribeTechHelpScreen::NewNodeA_456540(int a1, int a2, S5953D0Rec* rec
     n->next = 0;
     return n;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456650 — allocate and fill a node-B under parent.
 MATCH_FUNC(0x456650)
 TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechNodeA* parent, int a4)
@@ -2823,7 +3469,19 @@ TTechNodeB* TribeTechHelpScreen::NewNodeB_456650(int a1, S5953D0Rec* rec, TTechN
     n->next = 0;
     return n;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456730 — is v in the +0x908 table?
 MATCH_FUNC(0x456730)
 int TribeTechHelpScreen::InTable908_456730(int v)
@@ -2836,7 +3494,19 @@ int TribeTechHelpScreen::InTable908_456730(int v)
         }
     return r;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456760 — is v in the +0xB60 table?
 MATCH_FUNC(0x456760)
 int TribeTechHelpScreen::InTableB60_456760(int v)
@@ -2849,7 +3519,19 @@ int TribeTechHelpScreen::InTableB60_456760(int v)
         }
     return r;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456790 / 0x4567C0 — put v in the first free (<= 0) slot of the +0xB60 /
 // +0x908 table.
 MATCH_FUNC(0x456790)
@@ -2861,7 +3543,19 @@ void TribeTechHelpScreen::AddTableB60_456790(int v)
             return;
         }
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 MATCH_FUNC(0x4567C0)
 void TribeTechHelpScreen::AddTable908_4567C0(int v)
 {
@@ -2871,7 +3565,19 @@ void TribeTechHelpScreen::AddTable908_4567C0(int v)
             return;
         }
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x4567F0 — put v in the first free (<= 0) slot of the +0x840 table;
 // returns that index (50 when full).
 MATCH_FUNC(0x4567F0)
@@ -2886,7 +3592,19 @@ int TribeTechHelpScreen::Add_4567F0(int v)
     }
     return i;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456820 — store child in node->child[node->childCount] (bounds 0..4).
 MATCH_FUNC(0x456820)
 void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
@@ -2894,7 +3612,19 @@ void TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
     if (node != 0 && node->childCount >= 0 && node->childCount < 5)
         node->child[node->childCount] = child;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456840 — per tech-row box height -> cumulative y offsets in feec.
 // logic-check 2026-12-17: +0xef0 immediate flag was a real logic bug; feec is
 // at +0xEEC, so the original loop stores feec[idx+1] (ours stored feec[idx]);
@@ -2938,7 +3668,19 @@ void TribeTechHelpScreen::M_456840()
     }
     feec[0] = 0;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456980 — height of a row box: base part when the row matches *a1, plus
 // one line per cell of the matching column whose kind is 3, 4 or 5.
 MATCH_FUNC(0x456980)
@@ -2958,7 +3700,19 @@ short TribeTechHelpScreen::RowHeight_456980(int* a1, TTechRow* row)
     }
     return (fe50 + 8) * cnt + h;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456A10 — scroll x by d, clamped to [content-extent, 0]; returns |moved|.
 MATCH_FUNC(0x456A10)
 int TribeTechHelpScreen::ScrollX_456A10(int d)
@@ -2971,7 +3725,19 @@ int TribeTechHelpScreen::ScrollX_456A10(int d)
         fee4 = 0;
     return abs(old - fee4);
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456A70 — set the x scroll, clamped to [content-extent, 0].
 MATCH_FUNC(0x456A70)
 int TribeTechHelpScreen::SetScrollX_456A70(int v)
@@ -2983,7 +3749,19 @@ int TribeTechHelpScreen::SetScrollX_456A70(int v)
         fee4 = 0;
     return fee4;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456AC0 — set the y scroll, clamped to [content-extent, 0].
 MATCH_FUNC(0x456AC0)
 int TribeTechHelpScreen::SetScrollY_456AC0(int v)
@@ -2995,7 +3773,19 @@ int TribeTechHelpScreen::SetScrollY_456AC0(int v)
         fee8 = 0;
     return fee8;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456B10 — column (0..4) of the tech-data 0x90-row whose id is *id, or -1.
 MATCH_FUNC(0x456B10)
 int TribeTechHelpScreen::ColumnOf_456B10(int* id)
@@ -3014,7 +3804,19 @@ int TribeTechHelpScreen::ColumnOf_456B10(int* id)
         r = -1;
     return r;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456B60 — place tech a10 in cell (col of a9, row a4) of node a7 (or of the
 // first free node from a5 up to a6), then recurse over its children.
 MATCH_FUNC(0x456B60)
@@ -3126,7 +3928,19 @@ tail:
     }
     return result;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x456FD0 — the unit twin of 0x456B60: place unit a10 in cell (col of a9,
 // row a4) of node a7 (or of the first free node from a5 up to a6), then
 // recurse over its child units (a child with id 0x65..0x68 only under a
@@ -3240,7 +4054,19 @@ tail:
     }
     return result;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x457460 — can the unit chain of rec be placed from cell (col of colRec,
 // row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
 // whose parent is *parent (same column: next row; other column: row 0).
@@ -3295,7 +4121,19 @@ found:
     }
     return result;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x4575E0 — can the tech chain of rec be placed from cell (col of colRec,
 // row) of node (prevRow/id: the caller's cell, unused): 1 when that cell is free, else recurse into the first child
 // whose parent is *parent (same column: next row; other column: row 0).
@@ -3349,20 +4187,20 @@ found:
     }
     return result;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #ifndef MATCHED_NATIVE
-// 0x457760 — TribeTechHelpScreen::draw (slot +0x30): clip to the tree view
-// (when scrolling, blit the old view over by +0xE04 and redraw only the
-// uncovered strip), draw the background, then the node pictures (pass 1,
-// locked surface) and texts (pass 2, DC) of every visible column and row
-// cell, the connector lines, the visible text children, and the buttons.
-#include "gfx/TDrawArea.hpp"
-#include "sim/C_vt62C1E0.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
-extern "C" void __cdecl sub_619860(int a1);
-
 MATCH_FUNC(0x457760)
 void TribeTechHelpScreen::Draw_457760()
 {
@@ -3503,7 +4341,19 @@ void TribeTechHelpScreen::Draw_457760()
     fe0c = 0;
 }
 #endif
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x457EC0 — TribeTechHelpScreen::draw_background_art: without
 // "techback.slp" fill one colour band per age (colour_1cf0[24..27], else
 // [23]; the last band runs to the view bottom), else tile techback frame
@@ -3567,7 +4417,19 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_background_art");
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
 // colour color_1d64[11]: per row cell linked to another cell of its row, a
 // vertical stub; per run of columns with the same id_4, a stub down from the
@@ -3694,7 +4556,19 @@ void TribeTechHelpScreen::DrawLines_458120()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_lines");
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x458960 — TribeTechHelpScreen::draw_highlight: with the hover highlight
 // on (+0xE40) and a placed hovered item (+0xE44, a TTechCell or a column's
 // cell view), frame it in color_1d64[12] and walk up its chain (0x459C90 by
@@ -3840,7 +4714,19 @@ void TribeTechHelpScreen::DrawHighlight_458960()
     }
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_highlight");
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x459090 — TribeTechHelpScreen::draw_node_pic: the cell's node frame
 // ("technode.slp": state 2..4 = available, +2 per colour step of +0x200;
 // state 3 adds the researched overlay frame 6) or, without the shape, a box
@@ -3954,22 +4840,20 @@ void TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
             pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
     }
 }
+#undef TT4522P
 
-// 0x459310 — TribeTechHelpScreen::draw_node_text: the cell's two label lines
-// (white, set up by the caller) below the node box.
-// WIP: 24 diff lines: ours keeps the first-tested +0x284 in a register (ecx)
-// for y; the original re-reads it and loads +0xE64 before the clip test (as in
-// 0x459090). Tried x/right/y locals and orders, h before the test; permute.py
-// no gain. W8: ralog: the f284 param range (prio 10) gets ecx; the original
-// leaves it unallocated. h early, h-=2 early, wrapping ifs, y inlined: no gain.
-// W9: ralog shows h's only def as `h -= 2` (the fe64 load is folded past the
-// clip test); the orig loads it into ebp before the test, which leaves no free
-// register for f284. Array/pointer spellings of f280/f284 compile identically.
-// close2: `h - 2` written in both calls (37), an `hh = h - 2` local (16),
-// `h = h - 2`, h declared before w / x0 / y / after the check (16..34): the
-// load still folds into the post-check sub whenever h has one use.
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 // 2026-12-21 (wave 4, 14): h through int* / an inline accessor / a self pointer, f284 through a slot
 // pointer: no change (the load still folds into the post-test sub).
 WIP_FUNC(0x459310)
@@ -3995,19 +4879,20 @@ void TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
     TextOutA(render_area_20->DC_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
 }
 #endif
+#undef TT4522P
 
-// 0x459400 — mouse-edge scrolling (option +0x8C0 of the app's +0x24 config):
-// while this window is in front, this screen holds the mouse (or nobody does),
-// no arrow-key scroll runs and the close-program dialog is not up, a cursor
-// within +0x8C8 px of the left/right panel edge (no mouse button held)
-// scrolls by elapsed time (capped at 128) through 0x456A10; a scroll drops the
-// hover popup and re-lays the view (0x45A1D0). Returns the scrolling flag.
-// VC6 calls the two pure getters of `width - edge + x` in the other order
-// (check_calls KNOWN, like 0x44B500); forcing the order swaps cfg/IAT regs.
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, int* rect);
-extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
-#include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 MATCH_FUNC(0x459400)
 int TribeTechHelpScreen::EdgeScroll_459400()
 {
@@ -4080,7 +4965,19 @@ done:
     return fdf0;
 }
 #endif
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x4596A0 — hit test: the marked column (cell view at +0x10) or row cell
 // whose box contains (x, y); 0 if none. VC6 reproduces the original's odd
 // row return (row offset IV + i * 0x405C, without the rows base) from this
@@ -4131,7 +5028,19 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
     }
     return 0;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #ifndef MATCHED_NATIVE
 // 0x4598F0 — hover popup: hit-test (x, y); on a new item fill the popup with
 // its name (split before "(<cost>"), the link caption when it has link icons,
@@ -4241,7 +5150,19 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
     return 0;
 }
 #endif
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x459C90 — find the item drawn for id: kind 4 (unit) / 3 (tech) search
 // the row cells (the last match wins), kind 1 the marked columns (cell
 // view at +0x10); 0 if none.
@@ -4281,10 +5202,20 @@ int TribeTechHelpScreen::FindItem_459C90(int id, int kind)
     }
     return (int)ret;
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 #ifndef MATCHED_NATIVE
-#include "ui/C_vt622368.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 // 0x459E20 — scroll to the selected object: 1 resets the scroll; otherwise
 // centre the view on the selected object's box (a building's column, a unit's
 // row cell; the 0x6D column when nothing matches) and move the cursor onto it
@@ -4366,7 +5297,19 @@ done:
     M_45A1D0();
 }
 #endif
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x45A1D0 — lay out the child panels (slot +0x1C): the civ text, the civ
 // name, the civ selector, the per-age name pairs (centred between the age
 // bands) and the legend / button rows, then reload the civ text.
@@ -4409,7 +5352,555 @@ void TribeTechHelpScreen::M_45A1D0()
     txt_1ce8[1]->slot_07(fe88 + self->fee4 + fe98, fe8c + self->fee8, fe90, fe94);
     text_1c78->SetText_108(text_143c, 0, 0);
 }
+#undef TT4522P
 
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45A510)
+TribePopUpHelp* TribePopUpHelp::Init_45A510()
+{
+    this->Hook_4A0270();
+    field_180 = 0xc;
+    field_f8 = 0;
+    field_fc = 0;
+    field_150 = 0;
+    field_154 = 0;
+    field_158 = 0;
+    field_160[0] = 0;
+    field_160[1] = 0;
+    field_160[2] = 0;
+    field_160[3] = 0;
+    field_160[4] = 0;
+    field_160[5] = 0;
+    width_184 = 0;
+    txt_188 = 0;
+    style_18c = 0;
+    field_196 = 0;
+    border_198 = 3;
+    *(void**)this = (void*)0x620274;
+    for (int i = 0; i < 4; i++) {
+        spot_100[i].a = -1;
+        spot_100[i].b = 0;
+        spot_100[i].c = 0;
+        spot_100[i].d = -1;
+        spot_100[i].e = -1;
+    }
+    return this;
+}
+#endif
+
+MATCH_FUNC(0x45A5C0)
+TribePopUpHelp* TribePopUpHelp::D_45A5C0(int flags)
+{
+    ((Td45a5e0*)this)->Other_45a5e0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45A5E0)
+C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
+{
+    Destroy_4A2120(&txt_188);
+    f_150 = 0;
+    f_154 = 0;
+    f_158 = 0;
+    f_15c = 0;
+    f_180 = 0xc;
+    f_178 = 0;
+    f_17c = 0;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45A670)
+int TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
+                                    int a8, int a9, int a10, int a11, int a12, int a13,
+                                    int a14)
+{
+    int fonts[4];
+    this->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
+    SetStyle_F4(0, 0, 0, 0, 0, 0, 0);
+    ((S45SetBulk*)this)->SetByte_45AF60(0);
+    txt_188 = (TTextPanel*)new C_pnl_txt_4B9F70;
+    if (!txt_188)
+        return 0;
+    int x = 0x1c;
+    if (w - 0x1c < x)
+        x = 0;
+    int r = w - 8;
+    if (r < x)
+        r = w;
+    int y = 0xd;
+    if (h - 0xd < y)
+        y = 0;
+    int b = h - 0xd;
+    if (b < y)
+        b = h;
+    fonts[0] = *(int*)g_game_6645c4->Font_41F6A0(10);
+    fonts[1] = *(int*)g_game_6645c4->Font_41F6A0(0x11);
+    fonts[2] = *(int*)g_game_6645c4->Font_41F6A0(0x12);
+    fonts[3] = *(int*)g_game_6645c4->Font_41F6A0(0x13);
+    if (!txt_188->Setup16_4BA190((void*)a1, (int)this, x, y, r, b, fonts, a8, a9, 0, 0, 0, 0, 0, 0, a14))
+        return 0;
+    width_184 = r - x;
+    txt_188->SetAlign_4BB9E0(3, 1);
+    txt_188->M_4BBA20(1);
+    txt_188->M_4BBA40(0);
+    return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45A820)
+int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
+                                    int a8, int a9, int a10, int a11, int a12, int a13)
+{
+    TribePopUpHelp** o = (TribePopUpHelp**)out;
+    char buf[12];
+    T45A820Metrics tm;
+    *o = new T45A820Pop;
+    if (!*o || (*o)->error_dc) {
+        this->error_dc = 1;
+        return 0;
+    }
+    buf[0] = 0;
+    g_game_6645c4->GetString_41C920(0x65, buf, 10);
+    if (buf[0])
+        sub_5FD067(buf);
+    for (int i = 0; i < 14; i++)
+        ((int*)&tm)[i] = 0;
+    int* f = (int*)g_game_6645c4->Font_41F6A0(font);
+    if (f) {
+        (*o)->field_180 = font;
+        (*o)->field_178 = f[1];
+        (*o)->field_17c = f[2];
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        if (dc) {
+            SelectObject(dc, (void*)f[0]);
+            if (GetTextMetricsA(dc, &tm) == 1) {
+                int h = tm.tmHeight;      // named first: ext gets the larger C2 id
+                int ext = tm.tmExternalLeading;
+                if (!ext)
+                    ext = 1;
+                (*o)->field_17c = ext + h;
+            }
+            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+        }
+    } else {
+        f = (int*)g_game_6645c4->Font_41F6A0(10);
+        (*o)->field_180 = 10;
+        (*o)->field_178 = f[1];
+        (*o)->field_17c = f[2];
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        if (dc) {
+            SelectObject(dc, (void*)f[0]);
+            if (GetTextMetricsA(dc, &tm) == 1) {
+                int ext = tm.tmExternalLeading;
+                if (!ext)
+                    ext = 1;
+                (*o)->field_17c = ext + tm.tmHeight;
+            }
+            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
+        }
+    }
+    if (!(*o)->Setup_45A670((int)((TPanel*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
+                            0, 0, 0, 0, 0)) {
+        this->error_dc = 1;
+        return 0;
+    }
+    (*o)->field_150 = a8;
+    (*o)->field_154 = a11;
+    (*o)->field_158 = a9;
+    (*o)->field_15c = a10;
+    (*o)->field_160[0] = 0x40;
+    (*o)->field_160[1] = 0x40;
+    (*o)->field_160[2] = 0x24;
+    (*o)->field_160[3] = 0x24;
+    (*o)->field_160[4] = 0xe;
+    (*o)->field_160[5] = 3;
+    return 1;
+}
+#endif
+
+// 0x45AB10 — outer size for a w x h text area: *a5 = a4 * (a2 + 30) plus
+// both borders + 30, *a6 = a3 plus both borders + 8.
+MATCH_FUNC(0x45AB10)
+int* TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
+{
+    *a5 = a4 * (a2 + 30) + 2 * this->border_198 + 30;
+    int* result = a6;
+    *a6 = a3 + 2 * this->border_198 + 8;
+    return result;
+}
+
+#ifndef MATCHED_NATIVE
+// 2026-12-20: scripted 6 y/yb forms x 4 tw positions x 3 arg spellings, with and without a `b` local
+// (border_198 re-read): all 18.
+// 2026-12-21 wave 5: no `yb` local: `y = b + 10` and the height written as h - ((b + 10) + (b + 10))
+// (the original CSEs the three b + 10 itself; scripted unname.py): MATCH.
+MATCH_FUNC(0x45AB50)
+void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
+{
+    this->M_4A0890(a1, a2, w, h);
+    field_f8 = 0;
+    if (txt_188)
+    {
+        int b = border_198;
+        int x = b + 0x19;
+        if (x > w - b - 0x19)
+            x = 0;
+        int tw = width_184;
+        int y = b + 10;
+        if (y > h - b - 10)
+            y = 0;
+        txt_188->slot_07(x, y, tw, h - ((b + 10) + (b + 10)));
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// Left: register roles. Original: this esi, w ebx, per ebp, cx edi, rows in
+// ecx/[esp+0x10] (not enregistered), top in the dead y slot; ours gives rows
+// ebp and cx ecx. Spot anchors (&spot.c / icons->c) and the frame match.
+// Tried n local, if(count>0) around the loop, store orders; permute.py
+// --climb 8: 178 -> 169 (cnt++/col moves only).
+// W9-9: 174 -> 77. `y +=` as the row top (lands in y's slot like the
+// original), per computed from border before cx (icons walk now ecx). Left:
+// per edi / cx ebp swapped (cx prio 88 < per 96; cx-first gives cx ecx),
+// cnt=i=0 via a zero register (orig immediates), y add not sunk past the
+// count>0 guard.
+// WIP: 49 instructions differ (was 63; permute: swapped cx/col and y +=/col/i declaration order; cleaned pad).
+// blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 49 (baseline), no drop.
+// Tried swap i/cx declaration order (49), move y += before i/cx declarations (54); guided_search 49 -> 49.
+WIP_FUNC(0x45ABD0)
+void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
+{
+    field_f8 = 0;
+    if (icons && icons->count > 0)
+    {
+        this->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
+        int per = (w - (border_198 + 0x1e) * 2) / 64;
+        int col = 1;
+        int rows = icons->count / per;
+        if (rows <= 0)
+            rows = 1;
+        else if (icons->count % per > 0)
+            rows++;
+        int i = 0;
+        int cx = border_198 + 0x1e;
+        y += h - rows * 0x44 - border_198;
+        int cnt = 0;
+        for (; i < icons->count; i++)
+        {
+            if (i >= 4)
+                break;
+            spot_100[i].a = icons->a[i];
+            spot_100[i].c = icons->c[i];
+            spot_100[i].b = icons->b[i];
+            spot_100[i].d = x + cx;
+            spot_100[i].e = y;
+            cnt++;
+            if (++col > per)
+            {
+                cx = border_198 + 0x1e;
+                y += 0x44;
+            }
+            else
+                cx += 0x5e;
+        }
+        field_fc = cnt;
+        field_f8 = 1;
+        int tx = border_198 + 0x19;
+        if (tx > w - border_198 - 0x19)
+            tx = 0;
+        int ty = border_198 + 10;
+        int th = h - rows * 40 - border_198;
+        if (th < ty)
+            th = h;
+        txt_188->M_4A0890(tx, ty, width_184, th);
+        return;
+    }
+    field_fc = 0;
+    this->slot_07(x, y, w, h);
+}
+#endif
+
+// 0x45ADD0 / 0x45AF70 — border style (and colours): styles 1/2/5 draw a
+// 1-pixel border, 3/6 two pixels, 4/7 three; anything else none.
+MATCH_FUNC(0x45ADD0)
+void TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
+                                       unsigned char c3, unsigned char c4, unsigned char c5)
+{
+    style_18c = style;
+    col_190[0] = c0;
+    col_190[1] = c1;
+    col_190[2] = c2;
+    col_190[3] = c3;
+    col_190[4] = c4;
+    col_190[5] = c5;
+    switch (style)
+    {
+    case 1:
+    case 2:
+    case 5:
+        border_198 = 1;
+        return;
+    case 3:
+    case 6:
+        border_198 = 2;
+        return;
+    case 4:
+    case 7:
+        border_198 = 3;
+        return;
+    default:
+        border_198 = 0;
+        return;
+    }
+}
+
+MATCH_FUNC(0x45AE80)
+void TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int unused2)
+{
+    field_150 = a;
+    field_154 = c;
+    field_158 = b;
+    field_160[0] = 0x40;
+    field_160[1] = 0x40;
+    field_15c = d;
+    field_160[2] = 0x24;
+    field_160[3] = 0x24;
+    field_160[4] = 0xe;
+    field_160[5] = 3;
+}
+
+// 0x45AEF0 — forward to the text panel's slot +0x108 when there is one.
+MATCH_FUNC(0x45AEF0)
+void TribePopUpHelp::SetMarkupText_45AEF0(int a, int b, int c)
+{
+    if (txt_188 != 0)
+        txt_188->SetMarkupText_108((char*)a, b, c);
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45AF20)
+int TribePopUpHelp::Lines_45AF20()
+{
+    int r = 0;
+    if (txt_188)
+        r = txt_188->GetLineCount_4BCE40();
+    return r;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45AF40)
+void TribePopUpHelp::SetColor_45AF40(int color, int shadow)
+{
+    if (txt_188)
+        txt_188->SetTextColors_4BBA80(color, shadow);
+}
+#endif
+
+MATCH_FUNC(0x45AF60)
+void S45SetBulk::SetByte_45AF60(unsigned char v)
+{
+    *(unsigned char*)((char*)this + 0x196) = v;
+}
+
+MATCH_FUNC(0x45AF70)
+void TribePopUpHelp::SetStyle_45AF70(int style)
+{
+    style_18c = style;
+    switch (style)
+    {
+    case 1:
+    case 2:
+    case 5:
+        border_198 = 1;
+        return;
+    case 3:
+    case 6:
+        border_198 = 2;
+        return;
+    case 4:
+    case 7:
+        border_198 = 3;
+        return;
+    default:
+        border_198 = 0;
+        return;
+    }
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x45AFE0)
+void TPopDraw_45AFE0::Draw_45AFE0()
+{
+    int ty = 0;
+    if (!field_20 || !field_70 || !field_6c)
+        return;
+    ((TPanel*)this)->Draw_4A0A50();
+    int ox = ox_170;
+    int oy = oy_174;
+    int i;
+    if (field_20->Lock_45FD90("TribePopUpHelp::draw", 1)) {
+        if (field_f8 == 1) {
+            for (i = 0; i < field_fc; i++) {
+                if (!spot_100[i].cell)
+                    continue;
+                int sel;
+                switch (spot_100[i].cell->state_1fc) {
+                case 2:
+                    sel = 1;
+                    break;
+                case 3:
+                    sel = 1;
+                    break;
+                case 4:
+                    sel = 1;
+                    break;
+                case 5:
+                    sel = 0;
+                    break;
+                default:
+                    sel = 0;
+                    break;
+                }
+                int step;
+                switch (spot_100[i].cell->colour_200) {
+                case 2:
+                    step = 1;
+                    break;
+                case 3:
+                    step = 1;
+                    break;
+                case 4:
+                    step = 2;
+                    break;
+                case 5:
+                    step = 0;
+                    break;
+                case 6:
+                    step = 0;
+                    break;
+                default:
+                    step = 0;
+                    break;
+                }
+                TShape* pic;
+                switch (spot_100[i].kind) {
+                case 1:
+                    ty = oy_174;
+                    pic = pic_150;
+                    break;
+                case 3:
+                    ty = oy_174;
+                    pic = pic_154;
+                    break;
+                case 4:
+                    ty = oy_174;
+                    pic = pic_158;
+                    break;
+                default:
+                    ty = oy_174;
+                    continue;
+                }
+                if (pic && node_15c && w_164 + spot_100[i].x < field_14 + field_0c - border_198
+                    && h_160 + spot_100[i].y < field_18 + field_10 - border_198) {
+                    node_15c->Draw_51EFF0(field_20, spot_100[i].x, spot_100[i].y, sel + step * 2, 0);
+                    pic->Draw_51EFF0(field_20, spot_100[i].x + ox, spot_100[i].y + oy, spot_100[i].cell->frame_10, 0);
+                }
+            }
+        }
+        field_20->Unlock_45FE10("TribePopUpHelp::draw");
+    }
+    if (field_20->GetDC_45FE50("TribePopUpHelp::draw_node")) {
+        if (field_f8 == 1) {
+            for (i = 0; i < field_fc; i++) {
+                DrawSpot& sp = spot_100[i];
+                if (!sp.cell)
+                    continue;
+                int* font = (int*)g_game_6645c4->Font_41F6A0(font_180);
+                SetBkMode(field_20->DC_38, 1);
+                void* old = SelectObject(field_20->DC_38, (void*)*font);
+                SetTextColor(field_20->DC_38, 0xffffff);
+                TextOutA(field_20->DC_38, sp.x + 2, ty + sp.y + 0x21,
+                         sp.cell->line1_104, strlen(sp.cell->line1_104));
+                TextOutA(field_20->DC_38, sp.x + 2, lineh_17c + ty + sp.y + 0x1d,
+                         sp.cell->line2_17c, strlen(sp.cell->line2_17c));
+                SelectObject(field_20->DC_38, old);
+            }
+        }
+        field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
+    }
+    ((TribePopUpHelp*)this)->DrawBorder_45B330();
+}
+#endif
+
+// 0x45B330 — TribePopUpHelp::draw_border: style +0x18C (0 = none) picks the
+// draw-area primitive like pnl_txt's 0x4BC560: 1 frame (+0x196), 2/5
+// two-colour, 3/6 four-colour, 4/7 six-colour bevels from +0x190..+0x195.
+// Unlock runs even when Lock fails.
+MATCH_FUNC(0x45B330)
+void TribePopUpHelp::DrawBorder_45B330()
+{
+    if (style_18c == 0)
+        return;
+    if (render_area_20->Lock_45FD90("TribePopUpHelp::draw_border", 1))
+    {
+        switch (style_18c)
+        {
+        case 1:
+            render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, field_196);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 2:
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[0]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 3:
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 4:
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[3], col_190[2], col_190[1], col_190[0]);
+            break;
+        case 5:
+            render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[5]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 6:
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
+            render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+            return;
+        case 7:
+            render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[2], col_190[3], col_190[4], col_190[5]);
+            break;
+        }
+    }
+    render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
+}
+
+MATCH_FUNC(0x45B520)
+void TribePopUpHelp::M_45B520(int a1)
+{
+    if (this->txt_188)
+        ((Tc4BD7A0*)this->txt_188)->Other_4BD7A0(a1);
+}
+
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x45B540 — slot +0x64 (WM_USER): message 0x17D2 closes the screen back to
 // the +0x808 panel; the message goes to that panel first, else to the
 // screen base handler.
@@ -4427,7 +5918,19 @@ int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
     }
     return M_4364F0(msg, a2);
 }
+#undef TT4522P
 
+#define TT4522P(r, v, id, aid, pre) \
+    r = tech_80c->Find_5953D0(id); \
+    if (r) { \
+        pre \
+        BoxCount_456360(r->field_0); \
+        cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
+        if (cr) { \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
+            Add_4567F0(aid); \
+        } \
+    }
 // 0x45B5A0 — slot +0x48 input: WM_CLOSE (0x10) during a game opens the
 // "CloseProgramDialog" quit box once; else the panel base dispatcher.
 MATCH_FUNC(0x45B5A0)
@@ -4440,3 +5943,4 @@ int TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
     }
     return TPanel::M_4A0CD0(a1, msg, a3, a4);
 }
+#undef TT4522P
