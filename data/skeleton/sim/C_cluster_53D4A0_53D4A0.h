@@ -6,6 +6,6 @@
 
 class C_cluster_53D4A0 {
 public:
-    void method_000();  // sub_53D4A0 [matched] — Source/sim/C_cluster_53D4A0.cpp
-    void method_001();  // sub_53D4C0 [matched] — Source/sim/C_cluster_53D4A0.cpp
+    void method_000();  // sub_53D4A0 [matched] — Source/sim/tribe_action_auto_convert.cpp
+    void method_001();  // sub_53D4C0 [matched] — Source/sim/tribe_action_auto_convert.cpp
 };

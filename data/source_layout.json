@@ -11285,7 +11285,9 @@
    "0x53D750",
    "0x53D790",
    "0x53D7F0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_auto_convert.cpp",
+  "path_name": "inferred: core vt:0x6280B4 TRIBE_Action_Auto_Convert"
  },
  "TU201": {
   "kind": "game",
