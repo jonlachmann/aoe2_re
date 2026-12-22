@@ -42,7 +42,7 @@ public:
     void method_033();  // sub_539C80 [matched] — Source/game/thotkeytable_539B00.cpp
     void method_034();  // sub_53A1C0 [matched] — Source/game/thotkeytable_539B00.cpp
     void method_035();  // sub_53BD10 [matched] — Source/game/thotkeytable_539B00.cpp
-    void method_036();  // sub_54F0D0 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_036();  // sub_54F0D0 [matched] — Source/sim/tu_54DE00.cpp
     void method_037();  // sub_5B4AE0 [matched] — Source/sim/tribe_game.cpp
     void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_vt62D238.cpp
 };

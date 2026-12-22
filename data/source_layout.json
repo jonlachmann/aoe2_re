@@ -12688,7 +12688,9 @@
    "0x54F4D0",
    "0x54F640",
    "0x54FCF0"
-  ]
+  ],
+  "path": "Source/sim/tu_54DE00.cpp",
+  "path_name": "placeholder"
  },
  "TU225": {
   "kind": "game",

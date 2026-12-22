@@ -6,5 +6,5 @@
 
 class C_global_7409DC {
 public:
-    void method_000();  // sub_54F030 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_000();  // sub_54F030 [matched] — Source/sim/tu_54DE00.cpp
 };

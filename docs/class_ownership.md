@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 298 have split owner files.
+- 531 classes in the map; 295 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -82,8 +82,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_436BE0` | game | — | Source/sim/C_vt627094.cpp | Source/game/rge_combat_object.cpp | 3/3 |
 | `C_cluster_43A0A0` | game | — | Source/ui/tu_4927C0.cpp | Source/game/tsyncchecker.cpp | 5/5 |
 | `C_cluster_43D450` | game | — | Source/game/rge_command.cpp | Source/sim/tribe_command.cpp | 5/5 |
-| `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/C_global_7409EC.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
-| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/C_global_7409EC.cpp, Source/sim/tribe_game.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
+| `C_global_664524` | game | — | Source/game/C_global_66451C.cpp | Source/sim/tu_54DE00.cpp, Source/ui/C_scr_game.cpp, Source/ui/tribe_screen_mp_setup.cpp | 4/4 |
+| `C_global_6645C4` | game | — | Source/ui/C_scr_game.cpp | Source/engine-late/C_vt62D238.cpp, Source/game/C_global_6645C4.cpp, Source/game/rge_command.cpp, Source/game/thotkeytable.cpp, Source/game/thotkeytable_539B00.cpp, Source/gfx/tplayerprofile.cpp, Source/sim/tribe_game.cpp, Source/sim/tu_54DE00.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/rge_rmm_script_module.cpp, Source/ui/rge_scenario.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_game.cpp, Source/ui/tribe_screen_campaign_selection.cpp | 39/39 |
 | `C_global_669558` | game | — | Source/game/C_global_66451C.cpp | Source/game/C_cluster_424BC0.cpp, Source/game/C_global_669558.cpp, Source/game/tcommspeedcontrol.cpp, Source/game/tlobbyhandler.cpp, Source/game/tsyncchecker_439CB0.cpp, Source/game/tu_4378D0.cpp | 12/12 |
 | `C_vt61E328` | game | 0x61E328 | Source/app/rge_moving_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/rge_combat_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_pnl_edit.cpp | 214/214 |
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
@@ -120,10 +120,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_52A710` | sim | — | Source/sim/C_vt627094.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_52AE20` | sim | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_54ADD0` | sim | — | Source/sim/tribe_action_make_tech.cpp | Source/sim/tribe_scenario.cpp | 2/2 |
-| `C_cluster_54D2C0` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54D2C0.cpp | 4/4 |
-| `C_cluster_54E420` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E420.cpp | 2/2 |
-| `C_cluster_54E580` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E580.cpp | 2/2 |
-| `C_cluster_54E750` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/C_cluster_54E750.cpp | 2/2 |
+| `C_cluster_54D2C0` | sim | — | Source/sim/tu_54DE00.cpp | Source/sim/C_cluster_54D2C0.cpp | 4/4 |
 | `C_cluster_55A0D0` | sim | — | Source/sim/tu_551480.cpp | Source/sim/C_vt62B5A0.cpp | 2/2 |
 | `C_cluster_55FA40` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/tu_5680B0.cpp | 2/2 |
 | `C_cluster_55FF90` | sim | — | Source/sim/C_cluster_55FA40.cpp | Source/sim/C_cluster_55FF90.cpp | 5/5 |
@@ -140,7 +137,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_5C30C0` | sim | — | Source/engine-late/tribe_victory_conditions.cpp | Source/engine-late/rge_victory_conditions.cpp | 2/2 |
 | `C_cluster_5C3140` | sim | — | Source/engine-late/rge_victory_conditions.cpp | Source/engine-late/tribe_victory_conditions.cpp | 14/14 |
 | `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
-| `C_global_741F58` | sim | — | Source/sim/C_global_7409EC.cpp | Source/sim/tu_551480.cpp | 3/3 |
+| `C_global_741F58` | sim | — | Source/sim/tu_54DE00.cpp | Source/sim/tu_551480.cpp | 3/3 |
 | `C_tpnl_inv` | sim | 0x62BAEC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_panel_inven.cpp | 62/62 |
 | `C_tpnl_obj` | sim | 0x626E04 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp | 64/64 |
 | `C_tpnl_obj` | sim | 0x62BC64 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp | 66/66 |

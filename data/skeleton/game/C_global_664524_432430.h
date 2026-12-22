@@ -9,5 +9,5 @@ public:
     void method_000();  // sub_432430 [matched] — Source/game/C_global_66451C.cpp
     void method_001();  // sub_4DCB10 [matched] — Source/ui/C_scr_game.cpp
     void method_002();  // sub_4FB4D0 [matched] — Source/ui/tribe_screen_mp_setup.cpp
-    void method_003();  // sub_54E2E0 [matched] — Source/sim/C_global_7409EC.cpp
+    void method_003();  // sub_54E2E0 [matched] — Source/sim/tu_54DE00.cpp
 };

@@ -5933,12 +5933,12 @@
    "primary_file": "Source/game/C_global_66451C.cpp",
    "owner_files": {
     "Source/game/C_global_66451C.cpp": 1,
-    "Source/sim/C_global_7409EC.cpp": 1,
+    "Source/sim/tu_54DE00.cpp": 1,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/tribe_screen_mp_setup.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_global_7409EC.cpp",
+    "Source/sim/tu_54DE00.cpp",
     "Source/ui/C_scr_game.cpp",
     "Source/ui/tribe_screen_mp_setup.cpp"
    ],
@@ -6013,8 +6013,8 @@
     "Source/game/thotkeytable.cpp": 5,
     "Source/game/thotkeytable_539B00.cpp": 4,
     "Source/gfx/tplayerprofile.cpp": 4,
-    "Source/sim/C_global_7409EC.cpp": 1,
     "Source/sim/tribe_game.cpp": 1,
+    "Source/sim/tu_54DE00.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_scr_game.cpp": 14,
     "Source/ui/rge_rmm_script_module.cpp": 1,
@@ -6031,8 +6031,8 @@
     "Source/game/thotkeytable.cpp",
     "Source/game/thotkeytable_539B00.cpp",
     "Source/gfx/tplayerprofile.cpp",
-    "Source/sim/C_global_7409EC.cpp",
     "Source/sim/tribe_game.cpp",
+    "Source/sim/tu_54DE00.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/rge_rmm_script_module.cpp",
     "Source/ui/rge_scenario.cpp",
@@ -6145,9 +6145,9 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_global_7409EC.cpp": 5
+    "Source/sim/tu_54DE00.cpp": 5
    },
    "other_files": [],
    "staged_files": [],
@@ -6162,9 +6162,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_global_7409EC.cpp": 2
+    "Source/sim/tu_54DE00.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -6179,9 +6179,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_global_7409EC.cpp": 2,
+    "Source/sim/tu_54DE00.cpp": 2,
     "Source/sim/tu_551480.cpp": 1
    },
    "other_files": [
@@ -6199,9 +6199,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_global_7409EC.cpp": 2
+    "Source/sim/tu_54DE00.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -6216,9 +6216,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_global_7409EC.cpp": 1
+    "Source/sim/tu_54DE00.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
@@ -10408,10 +10408,10 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
     "Source/sim/C_cluster_54D2C0.cpp": 1,
-    "Source/sim/C_global_7409EC.cpp": 3
+    "Source/sim/tu_54DE00.cpp": 3
    },
    "other_files": [
     "Source/sim/C_cluster_54D2C0.cpp"
@@ -10428,16 +10428,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_54E420.cpp": 1,
-    "Source/sim/C_global_7409EC.cpp": 1
+    "Source/sim/tu_54DE00.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_54E420.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_54E580",
@@ -10448,16 +10445,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_54E580.cpp": 1,
-    "Source/sim/C_global_7409EC.cpp": 1
+    "Source/sim/tu_54DE00.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_54E580.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_54E750",
@@ -10468,16 +10462,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_global_7409EC.cpp",
+   "primary_file": "Source/sim/tu_54DE00.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_54E750.cpp": 1,
-    "Source/sim/C_global_7409EC.cpp": 1
+    "Source/sim/tu_54DE00.cpp": 2
    },
-   "other_files": [
-    "Source/sim/C_cluster_54E750.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_551480",
