@@ -14604,7 +14604,9 @@
    "0x59B890",
    "0x59B8A0",
    "0x59BA00"
-  ]
+  ],
+  "path": "Source/sim/tribe_master_player.cpp",
+  "path_name": "inferred: core vt:0x62B450 TRIBE_Master_Player"
  },
  "TU267": {
   "kind": "game",

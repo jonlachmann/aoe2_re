@@ -190,7 +190,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62B214` | sim | 0x62B214 | Source/sim/rge_task_list.cpp | Source/sim/C_vt62B214.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/ui/C_cluster_473C10.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/C_vt620C7C.cpp | 26/26 |
 | `C_vt62B308` | sim | 0x62B308 | Source/sim/C_vt62B308.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |
-| `C_vt62B450` | sim | 0x62B450 | Source/sim/C_vt62B450.cpp | Source/ui/rge_master_player.cpp | 7/7 |
+| `C_vt62B450` | sim | 0x62B450 | Source/sim/tribe_master_player.cpp | Source/ui/rge_master_player.cpp | 7/7 |
 | `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 102/102 |
 | `C_vt62B750` | sim | 0x62B750 | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61D890.cpp, Source/app/C_vt61DA40.cpp, Source/app/C_vt61DF78.cpp, Source/app/rge_action_object.cpp, Source/sim/C_vt62B750.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt622368.cpp | 102/102 |
 | `C_vt62C064` | sim | 0x62C064 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_tml.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
@@ -209,7 +209,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_48F190` | ui | — | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
 | `C_cluster_48F830` | ui | — | Source/app/C_vt61CE24.cpp | Source/sim/C_cluster_48F830.cpp | 2/2 |
 | `C_cluster_48F990` | ui | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt627094.cpp | 2/2 |
-| `C_cluster_497DA0` | ui | — | Source/ui/rge_master_player.cpp | Source/sim/C_vt62B450.cpp | 2/2 |
+| `C_cluster_497DA0` | ui | — | Source/ui/rge_master_player.cpp | Source/sim/tribe_master_player.cpp | 2/2 |
 | `C_cluster_498AD0` | ui | — | Source/ui/tmusic_system_498700.cpp | Source/ui/C_cluster_498E00.cpp | 2/2 |
 | `C_cluster_498F00` | ui | — | Source/ui/C_cluster_498E00.cpp | Source/ui/C_cluster_498F00.cpp | 7/7 |
 | `C_cluster_499BC0` | ui | — | Source/sim/rge_sprite.cpp | Source/ui/free_ui.cpp | 4/4 |

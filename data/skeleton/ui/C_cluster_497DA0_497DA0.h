@@ -7,5 +7,5 @@
 class C_cluster_497DA0 {
 public:
     void method_000();  // sub_497DA0 [matched] — Source/ui/rge_master_player.cpp
-    void method_001();  // sub_59B830 [matched] — Source/sim/C_vt62B450.cpp
+    void method_001();  // sub_59B830 [matched] — Source/sim/tribe_master_player.cpp
 };
