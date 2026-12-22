@@ -3245,3 +3245,51 @@ force over which variable each loop uses or the order of independent increments.
   0x46C980 hit; guided_search on 5 near WIPs; SymPad scan 0..64 on 0x5A2800 (flat: its last diff is the
   back-edge reload order edi/ebp); `while (1)` for its `for (;;)` (2 -> 21); the dead-store `volatile` of
   0x5D8B30 cannot be replaced by plain locals or an inline no-op call (both eliminated, 342).
+- (agent C: tribeinformationaimodule, tribetacticalaimodule, rge_victory_conditions, tu_445850, tribe_world*,
+  diplomacy, rmm land, path finder, objective, make_obj, tu_465490, shear) **A switch compare tree is built
+  before cross-jumping: explicit `case X: return -1;` ids must be separate case bodies (0x560E10, parked 91 ->
+  MATCH).** The original roots its id map at 0x15 (left: a [4..0xB] dword table) where ours rooted at 0xE8 with
+  one [4..0x9B] table; "the -1 group written out moves the root to 0x21A" (old note). The byte index tables
+  show which ids are explicit (own index, default's address: 0x9B; 0xEB/0x14A/0x166; 0x1DA..0x2B6) and 0x1BA is
+  a tree node; written as one `case a: case b: ...: return -1;` group they count as one target, as separate
+  `case X: return -1;` bodies each counts (cross-jumping merges them into the default return afterwards, so
+  the bytes and the index tables come out identical). One more explicit id sat in the dword table (no index
+  information): a toy switch in a scratch TU (C7/t/toy.py: every case returns its own value, compile, print
+  the cmp/base/table sequence; C7/t/swtree.py for the real body) found that only 5 or 6 there gives the root
+  0x15; 6 (the Elite Skirmisher, top-of-line like the other -1 ids) was taken. VC6's tree is not a plain
+  median split: probe it with toys instead of reasoning about it.
+- **Full cross product of exit forms, not greedy flips (0x562F20, parked 2 -> MATCH).** The last diff was the
+  inner class switch's fall-through (`je case_0x20` + default block next vs ours `jne default`). Every single
+  break/return flip had been tried; 0x9F's fail arm `return 0;` AND the inner `default: return 0;` together
+  (with the inner cases on `break;`) matched. C7/t/xshape.py lists the exits that are provably equivalent
+  (`break;` leaving a switch whose next statement is `return K;`, `return K;`, `goto L;` to a `L: return K;`,
+  `break;` <-> `continue;` at a loop body's end) and tries the full product when small, else singles + pairs +
+  greedy.
+- **Map the original's frame per variable before guessing scopes (0x55B520 69 -> 38).** C7/t/slotmap.py
+  pairs the original's and our `[esp+X]` operands on aligned lines (same push depth there), adds the delta to
+  our symbol's `_x$ = -N` from the /FAs listing and prints the original's frame offset for each of our
+  variables; t/origslots.py prints the original lines that touch a given frame offset (a slot we have no
+  variable for: here a spilled `&e->last_10` CSE temp, in 0x55EB60 a spilled `this`). Shared slots in the
+  original are scope facts: the track-loop n shared the k-loop count's slot (n block-scoped), len shared the
+  list values (len wrapped in a block, the six list loops on one function-scope lv): 69 -> 46 from a 2^5
+  scope product; then a greedy over declaration edits (C7/t/scopex.py: hoist same-name block locals, sink
+  function-scope `T v;` into the innermost block, wrap a mid-body declaration and its uses in `{ }`, split a
+  nested `for (v =` into `for (T v =`) took kn to function scope: 38 (that one fixes the frame size at the
+  cost of kn's slot; the original shares kn with n). Over the other 28 WIPs scopex found one step (0x4A83B0
+  385 -> 382: its two `cnt` locals as one).
+- **Check which column is the original before trusting an old note.** match.py's LEFT column is the
+  original; 0x446090's notes (two waves) said "the original loads the width after the null test" where the
+  original loads it before malloc and stores `any = 0` after the test (ours does the reverse). Re-derive such
+  claims from `match.py --target`.
+- Rejected (logic or binary order): copysub's 0x58EA60 `b`/p_80c site split (17 -> 8) re-reads p_80c twice
+  (two loads the original does not have; the Font colours' rr phase then lines up by accident); swap2's
+  0x571760 next/prev (14 -> 12) and 0x5787C0 sub_f8/f_fc (78 -> 76) stores reverse the binary's store order;
+  declmove's 0x566500 `int id = -1;` at the function top (12 -> 2) adds an entry store (the found path's
+  registers then match: the #-1 web and a split grow-block pointer become only-edi neighbours of the i*24
+  temp; ralog), noted in the WIP.
+- Sweeps that found nothing more here (copies of the A5..E6 tools in C7/t, marker regexes fixed): loopx, tails,
+  swap2, dupx, argloc, unname, unmove, namesub2, compound, declmove, scopehoist, hoistdecl, swapcmp, cmpflip,
+  elseif, copysub, widen, zsweep, loopform, swapadj over the 18 WIPs up to blk 36 and the big ones up to
+  0x565E30; accgreedy, accx5 (self and this modes) and slotcombo over the 18; xshape over the switch WIPs;
+  jtcmp flagged only 0x560E10. pickwhatif on 0x5D1D70: no single or pair shift matches (the reload's position
+  is scheduling, not the rr phase).
