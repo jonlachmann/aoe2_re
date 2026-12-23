@@ -11,10 +11,16 @@ function whose target symbol carries an address in its name (`M_4BBA20`,
                           (or a `jmp` thunk at the original target leads there)
   DIR32 (absolute):       original dword == name address + our addend
 
-Targets without an address in the name (CRT, local helpers named after the caller,
-ctors/dtors of a class with no or several marked ctors/dtors) are counted, not checked;
-a ctor/dtor of a class with exactly one marked body is checked against that body's address. Uses the objects match.py left in build/vc6, so run
-match.py first.
+A ctor/dtor of a class with exactly one marked body is checked against that body's address.
+Targets without an address in the name are checked in the MATCH_FUNCs only (class Unnamed):
+  content       string literals, float constants, file statics, EH funclets and unwind tables: every byte
+                equals the original's, and what they point to is checked the same way
+  import        the original's import slot has the same name
+  one address   a symbol (CRT, overloaded ctor, helper, vtable, static) always stands for the same address:
+                that of its marked body, else of data/crt_ident.json, else the first one seen
+  statics       two of them do not overlap
+Not comparable: vtable slots filled by a view's placeholder virtual (counted). KNOWN lists reviewed exceptions.
+Uses the objects match.py left in build/vc6, so run match.py first.
 
   check_calls.py              # all MATCH_FUNCs; exit 1 on a mismatch
   check_calls.py --wip        # WIP_FUNCs too (informational)
@@ -47,32 +53,35 @@ KNOWN = {
 ADDR = re.compile(r"_([0-9A-Fa-f]{6})(?![0-9A-Fa-f])")
 
 
-def coff(path):
-    """{func symbol: (code, [(offset, type, target symbol name)])}."""
+def load(path):
+    """({symbol index: (name, value, section number, type, class)}, [(section name, flags, data, [(offset, symbol index, type)])])"""
     b = open(path, "rb").read()
     _, nsec, _, symoff, nsym, opt, _ = struct.unpack_from("<HHIIIHH", b, 0)
     strtab = symoff + nsym * 18
-    names, entries = {}, []
+    syms = {}
     i = 0
     while i < nsym:
         name, value, secnum, typ, sclass, naux = struct.unpack_from("<8sIhHBB", b, symoff + i * 18)
         if name[:4] == b"\0\0\0\0":
             o = strtab + struct.unpack_from("<I", name, 4)[0]
             name = b[o:b.index(b"\0", o)]
-        name = name.rstrip(b"\0").decode(errors="replace")
-        names[i] = name
-        entries.append((name, value, secnum, typ))
+        syms[i] = (name.rstrip(b"\0").decode(errors="replace"), value, secnum, typ, sclass)
         i += 1 + naux
     secs = []
     for s in range(nsec):
         h = 20 + opt + s * 40
         size, raw, reloc, _, nreloc = struct.unpack_from("<IIIIH", b, h + 16)
-        rel = []
-        for r in range(nreloc):
-            rva, si, rtype = struct.unpack_from("<IIH", b, reloc + r * 10)
-            rel.append((rva, rtype, names.get(si, "?")))
-        secs.append((b[raw:raw + size], rel))
-    fn = [(n, v, sec) for n, v, sec, t in entries if t == 0x20 and sec > 0]
+        rel = [struct.unpack_from("<IIH", b, reloc + r * 10) for r in range(nreloc)]
+        secs.append((b[h:h + 8].rstrip(b"\0").decode(), struct.unpack_from("<I", b, h + 36)[0],
+                     b[raw:raw + size] if raw else bytes(size), rel))      # .bss has no raw data
+    return syms, secs
+
+
+def coff(path, loaded=None):
+    """{func symbol: (code, [(offset, type, target symbol name)])}."""
+    syms, secs = loaded or load(path)
+    secs = [(d, [(o, t, syms[si][0]) for o, si, t in rel]) for _, _, d, rel in secs]
+    fn = [(n, v, sec) for n, v, sec, t, _ in syms.values() if t == 0x20 and sec > 0]
     starts = {}
     for n, v, sec in fn:
         starts.setdefault(sec, set()).add(v)
@@ -135,6 +144,104 @@ def thunk_to(pe_read, va):
     return None
 
 
+class Unnamed:
+    """Checks the masked words of the MATCH_FUNCs whose symbol has no address in its name (see the top of the file)."""
+
+    def __init__(self, pe):
+        self.base = pe.OPTIONAL_HEADER.ImageBase
+        self.img = pe.get_memory_mapped_image()
+        self.rdata = next((self.base + s.VirtualAddress, self.base + s.VirtualAddress + s.Misc_VirtualSize)
+                          for s in pe.sections if s.Name.startswith(b".rdata"))
+        pe.parse_data_directories([1])                                     # imports
+        self.iat = {i.address: i.name.decode() for d in pe.DIRECTORY_ENTRY_IMPORT for i in d.imports if i.name}
+        crt = json.load(open(os.path.join(M.ROOT, "data", "crt_ident.json")))
+        self.addr = {f["symbol"]: int(a, 16) for a, f in crt.items() if f["status"] == "exact"}
+        self.seen, self.statics, self.n, self.slots, self.bad = [], {}, 0, 0, []
+
+    def read(self, va, n):
+        return self.img[max(va - self.base, 0):max(va - self.base, 0) + n].ljust(n, b"\0")
+
+    def func(self, obj, loaded, va, sym, size):
+        """one MATCH_FUNC: its body is a known address of its symbol, its masked words are walked"""
+        syms, secs = loaded
+        _, v, sec, _, _ = next(x for x in syms.values() if x[0] == sym and x[3] == 0x20 and x[2] > 0)
+        self.addr[sym] = va
+        self.obj, self.syms, self.secs, self.va, self.sym = obj, syms, secs, va, sym
+        self.walk(sec, v, v + size, va, None)
+
+    def walk(self, sec, lo, hi, ova, via):
+        """our section bytes lo..hi stand at ova in the original; via: (offset in the function, symbol) that led here"""
+        _, _, data, rel = self.secs[sec - 1]
+        for off, si, rtype in rel:
+            if not lo <= off or off + 4 > hi:
+                continue
+            tgt, v, s, typ, sclass = self.syms[si]
+            at = ova + off - lo
+            to = struct.unpack("<I", self.read(at, 4))[0] - struct.unpack_from("<i", data, off)[0]
+            if rtype == 0x14:
+                to += at + 4
+                to = thunk_to(self.read, to & 0xFFFFFFFF) or to
+            to &= 0xFFFFFFFF
+            top = via or (off - lo, tgt)
+            if s == sec and typ != 0x20:                                   # a table in the same section
+                ok = to == ova + v - lo
+            elif tgt.startswith("__imp_"):
+                ok = self.iat.get(to) == tgt[7:].split("@")[0]
+            else:
+                wants = name_addrs(tgt)
+                wants = [self.va] if tgt == self.sym else [w for w in wants if w != self.va]
+                if wants and not via:
+                    continue                                               # main() checks it
+                if wants:
+                    ok = any(to == w or thunk_to(self.read, w) == to for w in wants)
+                elif via and via[1].startswith("??_7"):
+                    self.slots += 1
+                    continue
+                else:
+                    ok = self.content(tgt, si, to, top) if s > 0 and (typ != 0x20 or sclass == 3) else True
+                    vt = re.search(r"^\?\?_7.*vt(6[0-9A-F]{5})", tgt)       # the class name carries the table's address
+                    ok = ok and (not vt or to == int(vt.group(1), 16))
+                    if not tgt.startswith(("__real", "??_C")):             # the original has some constants twice
+                        self.seen.append((tgt if sclass == 2 else (self.obj, tgt), to, self.where(top, tgt)))
+            self.n += 1
+            if not ok:
+                self.bad.append((self.where(top, tgt), to))
+
+    def where(self, top, tgt):
+        return self.va, top[0], tgt if top[1] == tgt else "%s, %s" % (top[1], tgt), self.obj
+
+    def content(self, tgt, si, to, top):
+        """the object behind symbol si equals the original's bytes, `to` being the symbol's address there"""
+        _, v, s, typ, sclass = self.syms[si]
+        name, flags, data, rel = self.secs[s - 1]
+        lo, hi = v, min([x[1] for x in self.syms.values() if x[2] == s and x[1] > v] + [len(data)])
+        if flags & 0x1000 or "$x" in name:                                 # COMDAT, or all funclets of the function
+            lo, hi = 0, len(data)
+        elif typ != 0x20:                                                  # up to 7 zeros may be alignment
+            hi = min(hi, max(lo + len(data[lo:hi].rstrip(b"\0")) + 1, hi - 7))
+        key, ova = (self.obj, s, lo), to - v + lo
+        if (key, ova) in self.statics:
+            return self.statics[key, ova][1]
+        mask = {o + k for o, _, _ in rel for k in range(4)}
+        want = self.read(ova, hi - lo)
+        ok = all(data[lo + k] == want[k] or lo + k in mask for k in range(hi - lo)) and \
+            (name != ".rdata" or self.rdata[0] <= to < self.rdata[1])
+        own = sclass == 3 and typ != 0x20 and name in (".data", ".bss")
+        self.statics[key, ova] = own and (ova, ova + hi - lo, self.where(top, tgt)), ok
+        if ok:
+            self.walk(s, lo, hi, ova, top)
+        return ok
+
+    def finish(self):
+        """all mismatches: [((function, offset, symbol, obj), original address)]"""
+        for sym, to, where in self.seen:
+            if self.addr.setdefault(sym, to) != to:
+                self.bad.append((where, to))
+        own = sorted(o for o, _ in self.statics.values() if o)
+        self.bad += [(b[2], b[0]) for a, b in zip(own, own[1:]) if b[0] < a[1]]
+        return self.bad
+
+
 def split_args(s):
     """the arguments of a signature, each as p (pointer), f (float) or i"""
     depth, out = 0, [""]
@@ -193,6 +300,7 @@ def main():
     pe = pefile.PE(M.EXE, fast_load=True)
     base = pe.OPTIONAL_HEADER.ImageBase
     read = lambda va, n: pe.get_data(va - base, n)
+    un = Unnamed(pe)
     cpps = [os.path.abspath(f) for f in a.files] or M.all_marked()
     bad = checked = unnamed = funcs_n = 0
     seen, wip_seen = collections.defaultdict(set), collections.defaultdict(set)
@@ -200,20 +308,23 @@ def main():
         obj = os.path.join(M.OUT, os.path.splitext(os.path.relpath(cpp, M.ROOT))[0] + ".obj")
         if not os.path.exists(obj):
             continue
-        objs = coff(obj)
+        loaded = load(obj)
+        objs = coff(obj, loaded)
         plain = {n: (c, set()) for n, (c, _) in objs.items()}
         for kind, va in M.markers(cpp):
             if kind == "WIP" and not (a.wip or a.targets):
                 continue
             sym = M.find_symbol(plain, va)
-            if not isinstance(sym, str) or va not in cat:
+            if not isinstance(sym, str):
                 continue
             code, rels = objs[sym]
-            size = cat[va]["size"]
+            size = cat.get(va, {}).get("size", len(code))
             if kind == "WIP" and len(code) != size:
                 continue                          # offsets don't line up; nothing to compare
             orig = read(va, max(size, len(code)))
             funcs_n += 1
+            if kind == "MATCH":
+                un.func(os.path.relpath(cpp, M.ROOT), loaded, va, sym, len(code))
             for off, rtype, tgt in rels:
                 if off + 4 > size:
                     continue                      # COMDAT jump-table tail
@@ -254,8 +365,11 @@ def main():
                         bad += 1
                     print(f"{kind} 0x{va:X} +0x{off:X}: ours -> {tgt}, original -> {exp}"
                           f"  [{os.path.relpath(cpp, M.ROOT)}]")
-    print(f"{funcs_n} functions, {checked} named relocations checked, {unnamed} unnamed skipped, "
-          f"{bad} MATCH mismatches")
+    for (va, off, tgt, cpp), to in un.finish():
+        bad += 1
+        print(f"MATCH 0x{va:X} +0x{off:X}: ours -> {tgt}, original -> 0x{to:X} is something else  [{cpp}]")
+    print(f"{funcs_n} functions, {checked} named and {un.n} unnamed relocations checked, "
+          f"{un.slots} vtable placeholders skipped, {bad} MATCH mismatches")
     if a.targets:
         # a WIP function of the right size tells the target of a name no matched one calls
         seen.update({t: v for t, v in wip_seen.items() if t not in seen and v <= set(cat)})
