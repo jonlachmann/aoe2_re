@@ -4132,6 +4132,9 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // 2026-12-23 wave 11 (2): joint search over 14 spots and 10 more in pairs (loop counters, exits, guards): 2.
 // 2026-12-23 wave 11, second pass (2): joint search (286 variants: declaration order, count / found_level init, guards, loop
 // forms, pool addressing, count++ forms): 2.
+// 2026-12-23 wave 12, J (2): about 10000 joint bodies, no gain; queued-shape +0x14 / +0x18 as int x / y (as 0x5DC6D0 stores them): 2.
+// Left: the reloads at the layer loop's exit come out in live-range heap order (row, lo, this, count; original count, this), so
+// the original has another number of live ranges earlier. Ablation flips it from many unrelated statements.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4638,6 +4641,9 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // cast, both SetPos lines with a world local or ny/nx locals, pw's place, the 1/16 factor, ox/oy order, exit form): 11.
 // 2026-12-23 wave 12 (11): about 3150 joint variants. Without the `pw` slot pointer: 77, 47 at best. Left: the world temp of the
 // entry gets no register in the default arm, drag_x stays in edx and &drag_x in ebp in the original.
+// 2026-12-23 wave 12, J (11): without the `pw` slot pointer it is 77. There the original keeps drag_x_170 in edx into the default arm and
+// folds world back to memory; ours gives edx to world. prioscan on that body: the `switch` value at priority 9 (ours 35)
+// gives 38, no single range matches. Getters for world, drag and the scroll (4900 bodies): identical code.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {

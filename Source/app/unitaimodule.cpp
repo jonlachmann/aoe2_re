@@ -1663,13 +1663,14 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
 // o is spilled around that block. `master->f_2c + 10.0f < dist` gets the eax
 // reuse but fld-before-fild (58); master/float locals, cur==t, cur->master_08,
 // nesting, (float) cast all 56.
-enum { kSymPad415160_0, kSymPad415160_1, kSymPad415160_2, kSymPad415160_3, kSymPad415160_4, kSymPad415160_5, kSymPad415160_6, kSymPad415160_7, kSymPad415160_8, kSymPad415160_9, kSymPad415160_10, kSymPad415160_11, kSymPad415160_12, kSymPad415160_13, kSymPad415160_14, kSymPad415160_15, kSymPad415160_16, kSymPad415160_17, kSymPad415160_18, kSymPad415160_19 };
 // 2026-12-23 wave 11 (56 -> 52): cur->master_08 in the second range test. Left: the original spills `o` (frame 4
 // bytes larger) because its second range test loads t into eax and converts the distance byte through edx (one rr
 // pick more). Joint searches (550 variants: tests nested / || / else-if, dist locals, phase switch, loop forms,
 // declaration order): nothing below 52.
 // 2026-12-23 wave 12 (52): about 10000 joint variants, no gain. Left: the original loads `t` into eax again for `t == cur` and
 // keeps it for t->master_08; the distance byte takes edx and spills `o` (the 4 frame bytes missing here).
+// 2026-12-23 wave 12, J (52): blind body agrees on types and flow; 12000 joint variants (inline range tests, byte types, loop forms) none
+// spills `o`. prioscan: `o` at priority -8 (ours 12) gives 43, no single range matches. SymPad enum removed (no effect).
 WIP_FUNC(0x415160)
 int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {

@@ -1797,6 +1797,9 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // 2026-12-23 wave 11 (2): the post-loop reloads are x0,x1,this,y0 in the original (y0's split piece last), ours x0,y0,x1,this:
 // y0's last-pass prio is 135 against this 137, x1 144. exitsearch, statement moves (157) and named-local pairs (900): 2.
 // 2026-12-23 wave 11 (2): joint search over clamps, loop and declaration forms, about 3000 bodies: nothing below 2.
+// 2026-12-23 wave 12, J (2): about 12000 joint bodies (clamp forms, accessors, flag types, loop scopes, zeroing order), no gain. Left:
+// the four reloads after the row loop come out in live-range heap order (x0, y0, x1, this); the original has y0 after this, so
+// it creates or frees another number of live ranges earlier. Parameter types agree with all callees and callers.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

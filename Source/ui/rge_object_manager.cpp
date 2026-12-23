@@ -1487,6 +1487,9 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 // 2026-12-23 wave 12 (22): listing read again, same logic and plain form as here. 1886 joint variants of the crossing block
 // (copies of y3/x3, getters, order, t and its parts): 22. One inline getter in the block already pushes the first
 // Ccw pair out of line (227), so the inline budget is used up at this point.
+// 2026-12-23 wave 12, J (22): inline budget: the original fits four equal Ccw copies in SegsCross plus exactly one more inline site at the
+// top level, an inlined Intersect_49CEE0 (no ctor arguments or getters there). Left: it loads y4, x4 on the x87 stack first and
+// copies y3, x3 as integers to the dead argument slots; about 7000 variants, none starts with `fld y4; fld x4`.
 WIP_FUNC(0x49D7E0)
 char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
