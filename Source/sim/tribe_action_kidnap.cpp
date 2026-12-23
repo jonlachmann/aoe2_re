@@ -464,10 +464,10 @@ PTRINT TRIBE_Action_Kidnap::M_53F040()
 }
 
 MATCH_FUNC(0x53F060)
-int TRIBE_Action_Kidnap::Get_53F060()
+PTRINT TRIBE_Action_Kidnap::Get_53F060()
 {
     int* p = ((int *)actor_08->master_08);
-    return *(int*)((char*)p + OFF(RGE_Master_Action_Object, 0x11c, 376));
+    return *(PTRINT*)((char*)p + OFF(RGE_Master_Action_Object, 0x11c, 376));
 }
 
 MATCH_FUNC(0x53F070)

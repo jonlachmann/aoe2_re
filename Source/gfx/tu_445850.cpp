@@ -87,20 +87,20 @@ extern void __cdecl sub_446D50(void* pal);
 #include "crt/win32_imports.hpp"
 
 struct TBmpInfoHdr {              // BITMAPINFOHEADER
-    unsigned long biSize;
-    long biWidth;
-    long biHeight;
+    unsigned int biSize;
+    int biWidth;
+    int biHeight;
     unsigned short biPlanes;
     unsigned short biBitCount;
-    unsigned long biCompression;
-    unsigned long biSizeImage;
-    long biXPelsPerMeter;
-    long biYPelsPerMeter;
-    unsigned long biClrUsed;
-    unsigned long biClrImportant;
+    unsigned int biCompression;
+    unsigned int biSizeImage;
+    int biXPelsPerMeter;
+    int biYPelsPerMeter;
+    unsigned int biClrUsed;
+    unsigned int biClrImportant;
 };
 struct TBmpCoreHdr {              // BITMAPCOREHEADER
-    unsigned long bcSize;
+    unsigned int bcSize;
     unsigned short bcWidth;
     unsigned short bcHeight;
     unsigned short bcPlanes;
@@ -109,10 +109,10 @@ struct TBmpCoreHdr {              // BITMAPCOREHEADER
 #pragma pack(push, 2)
 struct TBmpFileHdr {              // BITMAPFILEHEADER
     unsigned short bfType;
-    unsigned long bfSize;
+    unsigned int bfSize;
     unsigned short bfReserved1;
     unsigned short bfReserved2;
-    unsigned long bfOffBits;
+    unsigned int bfOffBits;
 };
 #pragma pack(pop)
 struct TRgbQuad { unsigned char rgbBlue, rgbGreen, rgbRed, rgbReserved; };

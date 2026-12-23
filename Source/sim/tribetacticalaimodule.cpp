@@ -372,7 +372,7 @@ struct S574CA0IntVec {
 };
 struct S574CA0Player {
     char pad_00[PAD(0xf0, 256)];
-    C_vt61D5A8* game_f0;
+    RGE_Player* game_f0;
     char pad_f4[PAD(0x104 - 0xf4, 24)];
     S574CA0Sub104 sub_104;
     char pad_105[PAD(0x1030 - 0x105, 3935)];
@@ -421,7 +421,7 @@ public:
     char pad_eac[0xeb4 - 0xeac];
     int time_eb4;                   // 0xeb4
     char pad_eb8[0xf20 - 0xeb8];
-    unsigned long last_f20;         // 0xf20
+    unsigned int last_f20;         // 0xf20
     int avg_f24;                    // 0xf24
     int n_f28;                      // 0xf28
     int sum_f2c;                    // 0xf2c

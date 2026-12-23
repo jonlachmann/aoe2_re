@@ -422,9 +422,9 @@ int RGE_Action_List::Retarget_406140(RGE_Static_Object* t, float x, float y, flo
 MATCH_FUNC(0x406170)
 PTRINT RGE_Action_List::CurrentAction_406170()
 {
-    int* v1 = (int*)this->head_08;
+    N4061C0* v1 = this->head_08;
     if (v1)
-        return *v1;
+        return (PTRINT)v1->obj_0;
     else
         return 0;
 }

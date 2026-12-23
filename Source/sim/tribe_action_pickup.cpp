@@ -315,9 +315,9 @@ unsigned char TRIBE_Action_Pickup::Update_547470()
 }
 
 MATCH_FUNC(0x5477D0)
-int TRIBE_Action_Pickup::Get_5477D0()
+PTRINT TRIBE_Action_Pickup::Get_5477D0()
 {
-    return *(int*)((char*)task_30 + OFF(RGE_Task, 0x34, 56));
+    return *(PTRINT*)((char*)task_30 + OFF(RGE_Task, 0x34, 56));
 }
 
 MATCH_FUNC(0x5477E0)
