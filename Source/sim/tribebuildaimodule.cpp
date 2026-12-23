@@ -158,10 +158,9 @@ int TribeBuildAIModule::Save_54FE70(int file)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 wave 3: ralog: ours has a #-1 web (prio 3, ebx) only for the AddCost push; the original's
-// web also covers the `Type != -1` compare (`or ebx,-1` there and again at the k-test join 0x2B3).
-// 2026-12-23 wave 11, 7: `||`/`&&` splits, loop-guard flips: no gain. Left: the -1 web in ebx (see above).
-WIP_FUNC(0x54FED0)
+// 2026-12-23 wave 11: MATCH (7 -> 0): the CanAfford and list checks are two ifs, each with its own `next; continue`
+// (the merged copy gives the #-1 constant its register across the `Type != -1` compare).
+MATCH_FUNC(0x54FED0)
 T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
 {
     int n = 0;
@@ -228,8 +227,11 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
         }
         T54FED0Cost cost(4);
         ((T54FED0Ai*)ai_5c0)->ctx_5278->AddCost_5A01F0(node->Type_48F970(), -1, &cost, 1);
-        if (!((T54FED0Ai*)ai_5c0)->res_3720.CanAfford_56C560(&cost)
-            || !((T54FED0Ai*)ai_5c0)->list_1030.M_5509A0(node)) {
+        if (!((T54FED0Ai*)ai_5c0)->res_3720.CanAfford_56C560(&cost)) {
+            node = (T54FED0Node*)node->next_6c;
+            continue;
+        }
+        if (!((T54FED0Ai*)ai_5c0)->list_1030.M_5509A0(node)) {
             node = (T54FED0Node*)node->next_6c;
             continue;
         }
