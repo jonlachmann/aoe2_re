@@ -5926,6 +5926,8 @@ static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
 // 2026-12-23 wave 10 (79): the original's i lives in edi (the #0 register: `inc edi`) and val_24c is reloaded at the
 // latch; ours CSEs the guard's val_24c load into edx for the do-while, the pointer takes edi and i is spilled
 // (`mov [esp+0x2c],edi` at i = 0). for/while forms of the loop 81, i = 0 at the guard 210, at the top 164.
+// 2026-12-23 wave 11 (79): joint grid of 170 bodies (scan loop with a hit flag, for / while, i placement, accessor,
+// button order): 79.
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {

@@ -509,6 +509,7 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 // puts who back in ebp and this in esi. Left: ours keeps the zero register (ebx) from entry, the original only from the
 // btn_998 arm on. `cheat` as int scores 28, but the original's `mov bl,al; and ebx,0xff` is a byte local. Inert on this
 // base: chained zero stores, separate loop counters, inline close/hook helpers, early return of Forward (52..54).
+// 2026-12-23 wave 11 (30): joint grid of 303 bodies (loop base, k derived from i, cheat type, world local, p loop): 30.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
 int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id2)
 {
