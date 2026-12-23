@@ -17,7 +17,6 @@ struct T435AD0Tbl { int count; int pad; int xy[1]; };
 #include "ui/C_vt6213C0.hpp"   // folded: T435170Map, T435AD0Map
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "engine-late/C_vt62D238.hpp"   // folded: T435AD0World
-struct T435EB0Tech { char pad[PAD(0x14c, 396)]; int a_14c; char pad_150[PAD(0x494 - 0x150, 1012)]; int a_494; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt62B198.hpp"   // TRIBE_Master_Combat_Object
 class T435AD0Obj6c {
@@ -1471,13 +1470,13 @@ int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
         return 1;
     }
     if (master_08->cls_16 == 4) {
-        int p;
+        PTRINT p;
         if (master_08->task_swap_group_10C == 1) {
-            p = ((T435EB0Tech*)owner_0c->masters_74)->a_14c;
+            p = (PTRINT)owner_0c->masters_74[0x14c / 4];
             if (p)
                 SetType_05C(p);
         } else {
-            p = ((T435EB0Tech*)owner_0c->masters_74)->a_494;
+            p = (PTRINT)owner_0c->masters_74[0x494 / 4];
             if (p)
                 SetType_05C(p);
         }

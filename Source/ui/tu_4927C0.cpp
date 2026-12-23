@@ -322,7 +322,7 @@ char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
     float den = (a->b.x - a->a.x) * (b->b.y - b->a.y) - (a->b.y - a->a.y) * (b->b.x - b->a.x);
     float r = (a->a.y - b->a.y) * (b->b.x - b->a.x) - (a->a.x - b->a.x) * (b->b.y - b->a.y);
-    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f) {
+    if ((*(unsigned int*)&den & 0x7fffffff) < 1e-7f) {
         if (r == 0.0f)
             return 0;   // collinear
         return 0;       // parallel
@@ -2649,8 +2649,8 @@ MATCH_FUNC(0x497D40)
 void Path_496480_Sys::Reset_497D40()
 {
     int off;
-    for (off = 0; off < 0xd0; off += 0x34)
-        *(int*)((char*)c0 + off + 0xc) = 0;
+    for (off = 0; off < 4 * (int)sizeof(Path_496480); off += sizeof(Path_496480))
+        *(int*)((char*)c0 + off + OFF(Path_496480, 0xc, 20)) = 0;
 }
 
 // 0x497D60 — the same clear over the c4 path slots.
@@ -2658,8 +2658,8 @@ MATCH_FUNC(0x497D60)
 void Path_496480_Sys::Reset_497D60()
 {
     int off;
-    for (off = 0; off < 0xd0; off += 0x34)
-        *(int*)((char*)c4 + off + 0xc) = 0;
+    for (off = 0; off < 4 * (int)sizeof(Path_496480); off += sizeof(Path_496480))
+        *(int*)((char*)c4 + off + OFF(Path_496480, 0xc, 20)) = 0;
 }
 
 #pragma intrinsic(fmod)

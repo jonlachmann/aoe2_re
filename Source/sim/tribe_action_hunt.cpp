@@ -359,9 +359,9 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
         RGE_Action_Object* u = actor_08;
         short id = u->master_08->id_10;
         if (id == 0x250)
-            u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35bc);
+            u->SetGraphic_52A380((PTRINT)u->owner_0c->world_8c->sprites_44[0x35bc / 4]);
         else if (id == 0x24e)
-            u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35b4);
+            u->SetGraphic_52A380((PTRINT)u->owner_0c->world_8c->sprites_44[0x35b4 / 4]);
         timer_2C = -1.0f;
         break;
     }

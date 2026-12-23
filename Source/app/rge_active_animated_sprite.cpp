@@ -118,7 +118,7 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // to the "Game Screen".
 #include "ui/S4CGetBulk.hpp"
 
-#define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
+#define U_5B5AB0(o) (*(unsigned int*)((char*)this + (o)))
 #undef U_5B5AB0
 
 // 0x5B5C70 — the name string of entry `i` of the world's +0x1F4 table

@@ -25,8 +25,11 @@ extern "C" unsigned long GetLastError() { return g_last_error; }
 // ---- time
 extern "C" unsigned timeBeginPeriod(unsigned) { return 0; }
 extern "C" unsigned timeEndPeriod(unsigned) { return 0; }
+unsigned (*g_test_clock)();      // host/world_test.cpp
 extern "C" unsigned long timeGetTime()
 {
+    if (g_test_clock)
+        return g_test_clock();
     timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return (unsigned)(t.tv_sec * 1000ull + t.tv_nsec / 1000000);   // wraps at 32 bits, as there

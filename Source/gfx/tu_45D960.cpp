@@ -34,11 +34,6 @@ public:
     virtual void V18();
     virtual void Notify_64(void* player, float x, float y, float z, TrkObj45DB* obj);
 };
-class TrkPlayerInfo45DB {
-public:
-    char pad_00[PAD(0x3cc, 1212)];
-    TrkView45DB* view_3cc;
-};
 #include "ui/C_vt622368.hpp"   // folded: TrkPlayer45DB
 #include "engine-late/C_vt62D238.hpp"   // folded: TrkWorld45DB
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -141,7 +136,7 @@ void C_cluster_45DAB0::Update_45DB50()
             while (bits) {
                 if ((bits & 1) == 1 && p != game_00->player_id) {
                     RGE_Player* pl = game_00->world_8c->players_4c[p];
-                    ((TrkPlayerInfo45DB*)pl->masters_74)->view_3cc->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
+                    ((TrkView45DB*)pl->masters_74[0x3cc / 4])->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
                     if (game_00->world_8c->players_4c[p]->Get_48F970())
                         game_00->world_8c->players_4c[p]->Notify_4AE900(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);
                 }

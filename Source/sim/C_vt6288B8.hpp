@@ -29,7 +29,6 @@ public:
 };
 class RGE_Action_Object;
 class T6288B8Arr { public: RGE_Action_Object* Find_49A6F0(int type1, int type2, float x, float y, int a5, int a6, RGE_Action_Object* ref); };
-struct T6288B8Gfx { char pad_00[PAD(0x35b4, 13956)]; int f35b4; char pad_35b8[4]; int f35bc; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6288B8World
 #include "ui/C_vt622368.hpp"   // folded: T6288B8Player
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
