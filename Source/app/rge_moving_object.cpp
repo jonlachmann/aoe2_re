@@ -1220,6 +1220,7 @@ void RGE_Action_Object::Post_48D550()
 // 2026-12-23 wave 10 (2): without the row local the load is an IL temp and takes the dying index register (the
 // original's edx shape), but the owner chain then loads first (`int t` / no pl / direct / byte-offset: 7..8); the
 // original needs the index evaluated before the base inside one expression. prioscan, guided_search: no.
+// 2026-12-23 wave 11 (2): joint grid of 278 bodies (player / row / terrain locals, table and index forms, margins): 2.
 WIP_FUNC(0x48D580)
 int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
@@ -2803,6 +2804,7 @@ int RGE_Action_Object::FollowPath_48F990()
 // list+K&R-qsort simulation finds no refs combination (len 3-8, hits 3-8, d
 // 10-17, tz 5-8, i 2-4) giving the original order: likely a slot shared with
 // another local, or an extra one. Park.
+// 2026-12-23 wave 11 (22): 30 hand forms and a joint grid of 314 bodies (vector locals, scopes, length and division forms): 22.
 WIP_FUNC(0x4915B0)
 int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
 {

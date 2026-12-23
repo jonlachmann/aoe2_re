@@ -669,6 +669,7 @@ void M_569C70();
 // reverse; loop 2: d/i swapped), the esi/edi reloads after loop 1 sit in each
 // arm of the sum test in the original, and one jcc chain after loop 2. Tried a
 // function-scope d, pad scan 0..63 (no effect), permute.py 6x60 (87 lines).
+// 2026-12-23 wave 11 (24): joint grid of 212 bodies (d per loop or shared, counters, sum test, chain after loop 2): 24.
 WIP_FUNC(0x5680B0)
 void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, int zone,
                                  RGE_Action_Object* o, int rec)

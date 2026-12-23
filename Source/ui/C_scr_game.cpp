@@ -766,7 +766,6 @@ struct SGAttr_4E6680 { char pad[0x148]; float f148; };
 // call (no `SRec1224* r = f121c` snapshot): the original reloads +0x121C there (C5 unname.py).
 // Then the permuter's `int* fp1 = &f121c->f0` slot pointer (kept for gain before) is removed: 111.
 // wave 6 2026-12-21 (blk 111 -> 110): the train button shape through an inline accessor (accx5 this-member).
-static inline int TrainShape_4E6C30(TRIBE_Screen_Game* p) { return p->train_shape_1024; }
 
 // Idle-unit cycling (0x4E7840 / 0x4E7930): units of the player's +0x78 list,
 // +0x20 is the unit this one is attached to (garrison/transport).
@@ -3137,6 +3136,7 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 // 2026-12-23 wave 10 (8): the original's mode reloads are not an alias effect C2 sees from &team: `int* tp`/`int&`
 // team stores with full chains 17 (mode still CSE'd into ecx), with the mode pointer 8; prioscan, guided_search: no.
 // 2026-12-23 wave 11 (8): the mode tests as else-ifs, switch, log pointer or full chain, in both store orders: 8..51.
+// Joint grid of 309 bodies (mode, store order, locals, dispatch forms): 8.
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -6632,10 +6632,13 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // 2026-12-23 wave 11 (110): the flag test split per term or as a value, queue set in both arms: 109 at best (1
 // instruction, not applied); sel read before the player test or after it: 110..112. The original holds 0 in ebp
 // from entry and player in ebx; ours has the zero in ebx only from the queue block on.
+// 2026-12-23 wave 11 (110 -> 76): the id read into `idx` before the button (as in 0x4E6680 / 0x4E68A0), flag set in both arms,
+// no record pointer in the research loop, train_shape_1024 read directly; sel stays its local everywhere. Left: player in ebx
+// with the entry zero in ebp, the i / sel frame slots. Two joint grids (650 bodies: guards, plist / pcnt pointers, queue, locals): 76.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
-#ifndef MATCHED_NATIVE
+    #ifndef MATCHED_NATIVE
     short k;
     ResetButtons_4DF9A0();
     SGPlayer* player = (SGPlayer*)g_game_6645c4->CurrentPlayer_41F840();
@@ -6669,12 +6672,13 @@ void TRIBE_Screen_Game::M_4E6C30()
                     g_game_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
                     M_4DFA70(row, &records_1220[i], 0x12, obj->f_e);
                     k = SlotIndex_4DFC90(id);
-                    k = SetupButton_4DFF50(TrainShape_4E6C30(this), k, records_1220[i].f6, 0x12, records_1220[i].idx_4,
-                                            obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
+                    k = SetupButton_4DFF50(train_shape_1024, k, records_1220[i].f6, 0x12, records_1220[i].idx_4,
+                        obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
+                    int idx = records_1220[i].idx_4;
                     TRIBE_Panel_Button* bt = btn_1074[k];
                     bt->overrideId1_140 = 0x71;
+                    bt->overrideId2_144 = idx;
                     int n = 0;
-                    bt->overrideId2_144 = records_1220[i].idx_4;
                     for (int q = 0; q < sel->queue_n_1e2; q++)
                         if (sel->queue_1dc[q].type == obj->id_10)
                             n += sel->queue_1dc[q].count;
@@ -6682,10 +6686,12 @@ void TRIBE_Screen_Game::M_4E6C30()
             }
             if (sel->queue_n_1e2 <= 0) {
                 count_1230 = 0;
-                int flag = 0;
                 player->List_59E740(&records_121c, &count_1230, ((SGSelObj*)player_1214)->master_8->id_10);
+                int flag;
                 if (cmd == 0x67 || cmd == 0x66 || sel->queue_n_1e2 > 0)
                     flag = 1;
+                else
+                    flag = 0;
                 for (i = 0; i < count_1230; i++) {
                     id = (unsigned char)player->tech_102c->M_59181A(records_121c[i].idx_4);
                     if (id > -1 && id < 0xe6 &&
@@ -6693,7 +6699,7 @@ void TRIBE_Screen_Game::M_4E6C30()
                         if (f17c4 == 10)
                             id -= 0x14;
                         g_game_6645c4->GetString_41C920(player->tech_102c->M_59179E(records_121c[i].idx_4), buf,
-                                                0x200);
+                            0x200);
                         int pic = player->tech_102c->M_5917DC(records_121c[i].idx_4);
                         int pic2 = pic + 0x4e20;
                         if (records_121c[i].idx_4 == 0x198) {
@@ -6702,10 +6708,9 @@ void TRIBE_Screen_Game::M_4E6C30()
                         }
                         M_4DFA70(row, &records_121c[i], 0x11, pic);
                         k = SlotIndex_4DFC90(id);
-                        SRec1224* r = &records_121c[i];
-                        SetupButton_4DFF50(research_shape_1020, k, r->f6, 0x11, r->idx_4, pic2, 0,
-                                      player->tech_102c->M_591B47(records_121c[i].idx_4), 0, (int)buf, (int)row,
-                                      flag);
+                        SetupButton_4DFF50(research_shape_1020, k, records_121c[i].f6, 0x11, records_121c[i].idx_4, pic2, 0,
+                            player->tech_102c->M_591B47(records_121c[i].idx_4), 0, (int)buf, (int)row,
+                            flag);
                     }
                 }
                 if (sel->master_8->id_10 == 0x6d &&
@@ -6732,12 +6737,12 @@ void TRIBE_Screen_Game::M_4E6C30()
                             records_121c->f20 = player->tech_102c->M_591AD5(t);
                             records_121c->f24 = player->tech_102c->M_591B0E(t);
                             g_game_6645c4->GetString_41C920(player->tech_102c->M_59179E(records_121c->idx_4), buf,
-                                                    0x200);
+                                0x200);
                             M_4DFA70(row, records_121c, 0x11, player->tech_102c->M_5917DC(records_121c->idx_4));
                             k = SlotIndex_4DFC90(player->tech_102c->M_59181A(records_121c->idx_4));
                             SetupButton_4DFF50(research_shape_1020, k, records_121c->f6, 0x11, records_121c->idx_4,
-                                          player->tech_102c->M_5917DC(records_121c->idx_4) + 0x4e20, 0,
-                                          player->tech_102c->M_591B47(records_121c->idx_4), 0, (int)buf, (int)row, 1);
+                                player->tech_102c->M_5917DC(records_121c->idx_4) + 0x4e20, 0,
+                                player->tech_102c->M_591B47(records_121c->idx_4), 0, (int)buf, (int)row, 1);
                         }
                     }
                 }
@@ -6758,14 +6763,14 @@ void TRIBE_Screen_Game::M_4E6C30()
         if (sel->b48 == 2) {
             if (count_122e == 0)
                 player->List_59E910(&records_1220, &count_122e,
-                                 ((SGSelObj*)player_1214)->master_8->id_10);
+                    ((SGSelObj*)player_1214)->master_8->id_10);
             if (count_122e > 0 || sel->master_8->b30 > 0 && sel->master_8->b200)
                 SetupButton_4DFF50(f101c, 4, 0x2d, 0x33, 0, 0x1350, -1, 0, 0, 0, 0, 0);
             if (sel->V_218() > 0)
                 SetupButton_4DFF50(f101c, 9, 2, 0x4e, 0, 0xa036, -1, 0, 0, 0, 0, 0);
             if (sel->V_218() > 0 &&
                 (sel->master_8->id_10 == 0x6d || sel->master_8->id_10 == 0x52 ||
-                 sel->master_8->id_16 == 0x34) &&
+                sel->master_8->id_16 == 0x34) &&
                 sel->list_24 &&
                 ((T49AD80List*)sel->list_24)->Collect_49AEB0(-1, 4, -1, -1, -1, -1, -1, -1, 0) > 0)
                 SetupButton_4DFF50(f101c, 8, 0x40, 0xab, 0, 0xa037, -1, 0, 0, 0, 0, 0);
@@ -6809,12 +6814,12 @@ void TRIBE_Screen_Game::M_4E6C30()
             }
             if (sel->master_8->id_10 == 0x52 && g_game_6645c4->Get_5BB150())
                 SetupButton_4DFF50(f101c, 0xe, 0x3a, 0xa4, 0, 0xa098, 0, 0, 0, 0, 0,
-                              player->attr_a8->fc < 400.0f ? 1 : 0);
+                    player->attr_a8->fc < 400.0f ? 1 : 0);
         }
     } else
         f17c4 = 0;
     ShowButtons_4DFA20();
-#endif
+    #endif
 }
 
 // 0x4E7840 — next idle villager (types 4/0x15/0x13/2) after the selection
