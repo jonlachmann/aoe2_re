@@ -3607,16 +3607,9 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
         return 0;
     if (!p->Setup_4B9B60(this->drawArea_6C, 0, -1, 0))
         return 0;
-#ifdef MATCHED_NATIVE
-    // 0x66EA48 and 0x61C2F4 still hold raw guest words in the native image, and
-    // the 0x49F770/0x422420 matched bodies dereference guest-owned pointers; the
-    // bring-up path only needs the allocated dialog and its setup call.
-    (void)&g_panel_system_66ea48;
-#else
     g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_blank_screen_64D694, 0);
     Mark_422420();
     g_iat_SendMessageA_61C2F4(this->hwnd_28, 0xf, 0, 0);
-#endif
     return 1;
 }
 

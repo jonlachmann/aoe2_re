@@ -8,7 +8,7 @@
     int width_14;                 // +0x14 width
     int height_18;                 // +0x18 height
     char* name_1c;                 // +0x1C name pointer set by 0x4A2070
-    TDrawArea* render_area_20;        // +0x20 draw area
+    class TDrawArea* render_area_20;        // +0x20 draw area
     int clip_rect_24[4];              // +0x24 panel rect, swapped by 0x4A0AB0
     int position_mode_34;                 // +0x34
     int need_redraw_38;                 // +0x38 redraw state (2 = full)
@@ -18,9 +18,9 @@
     class TPanel* top_border_48;                 // +0x48
     class TPanel* right_border_4c;                 // +0x4C
     class TPanel* bottom_border_50;                 // +0x50
-    T4A2280Node* node_54;        // +0x54 own node in the parent chain
-    T4A2280Node* first_child_58;        // +0x58 child chain head
-    T4A2280Node* last_child_5c;        // +0x5C child chain tail
+    class T4A2280Node* node_54;        // +0x54 own node in the parent chain
+    class T4A2280Node* first_child_58;        // +0x58 child chain head
+    class T4A2280Node* last_child_5c;        // +0x5C child chain tail
     class TPanel* tab_prev_60;                 // +0x60
     class TPanel* tab_next_64;                 // +0x64
     int mouse_captured_68;                 // +0x68

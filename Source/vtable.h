@@ -7,3 +7,10 @@
 #else
 #define SET_VTABLE(p, va) *(unsigned int*)(p) = 0x##va
 #endif
+// VDELETE(p): `delete p` for an object whose table is one of the exe's. VC6's slot 0 is the
+// deleting destructor, called with 1; clang's delete would look for its own in another slot.
+#ifdef MATCHED_NATIVE
+#define VDELETE(p) ((p) ? (void)(*(void (***)(void*, int))(p))[0]((p), 1) : (void)0)
+#else
+#define VDELETE(p) delete (p)
+#endif

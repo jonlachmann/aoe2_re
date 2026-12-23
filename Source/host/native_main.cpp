@@ -10,6 +10,28 @@
 
 int sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int nCmdShow);
 
+// The original's global constructors, in the order of its table at 0x64D004 (_cinit calls them
+// before WinMain). Each also registers its destructor with atexit.
+void sub_43E7C0();
+void sub_43EB30();
+void sub_465490();
+void sub_4654C0();
+void sub_48BAC0();
+void sub_4927C0();
+void sub_49F4A0();
+void sub_4A6E30();
+void sub_4A76D0();
+void sub_55A590();
+void sub_55A5E0();
+void sub_55A630();
+void sub_5BD500();
+void sub_5CFAE0();
+static void (*const g_constructors[])() = {
+    sub_43E7C0, sub_43EB30, sub_465490, sub_4654C0, sub_48BAC0,
+    sub_4927C0, sub_49F4A0, sub_4A6E30, sub_4A76D0, sub_55A590,
+    sub_55A5E0, sub_55A630, sub_5BD500, sub_5CFAE0,
+};
+
 static void Crashed(int sig, siginfo_t* info, void*)
 {
     void* at[40];
@@ -32,6 +54,8 @@ int main(int argc, char** argv)
         fprintf(stderr, "usage: aoe_native AOE2.EXE [command line]\n");
         return 2;
     }
+    for (void (*init)() : g_constructors)
+        init();
     int r = sub_47AE20(0x400000, 0, argc > 2 ? argv[2] : none, 1);
     fprintf(stderr, "native: WinMain returned %d\n", r);
     return r;

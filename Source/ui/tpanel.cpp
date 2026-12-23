@@ -747,7 +747,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     help_page_ec = -1;
     need_restore_f7 = 0;
     if (name_1c != 0 && *name_1c != 0)
-        ((TPanelSystem*)0x66ea48)->AddPanel_49F650((T49F650Key*)this, 0, 0);
+        g_panel_system_66ea48.AddPanel_49F650((T49F650Key*)this, 0, 0);
 }
 
 MATCH_FUNC(0x4A0250)
@@ -1820,9 +1820,9 @@ void TPanel::Hook_4A1CD0()
 {
     if (mouse_captured_68 != 0)
     {
-        if (((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (PTRINT)this)
+        if (g_panel_system_66ea48.GetCapturePanel_48F970() == (PTRINT)this)
         {
-            ((TPanelSystem*)0x66ea48)->SetCapturePanel_5BE8D0(0);
+            g_panel_system_66ea48.SetCapturePanel_5BE8D0(0);
             g_pfn_61c320();
         }
         mouse_captured_68 = 0;

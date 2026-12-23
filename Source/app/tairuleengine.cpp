@@ -1050,6 +1050,7 @@ void TAIRuleEngine::Reset_410530()
 #endif
 }
 
+extern char g_str_empty_662BE0[];
 MATCH_FUNC(0x410570)
 void TAIRuleEngine::Error_410570(int code, const char* msg)
 {
@@ -1059,7 +1060,7 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
     if (name_3f4)
         strcpy(errorOut_3FC->file, name_3f4);
     else
-        strcpy(errorOut_3FC->file, (char*)0x662be0);
+        strcpy(errorOut_3FC->file, g_str_empty_662BE0);
     switch (code) {
     case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
@@ -1077,7 +1078,7 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
     if (msg)
         strcpy(errorOut_3FC->msg, msg);
     else
-        strcpy(errorOut_3FC->msg, (char*)0x662be0);
+        strcpy(errorOut_3FC->msg, g_str_empty_662BE0);
     errorOut_3FC->code_188 = code;
 #endif
 }

@@ -271,6 +271,9 @@ extern "C" unsigned long SetClassLongA(int, int, long) { return 0; }
 extern "C" int GetSystemMetrics(int i) { return i == 0 ? g_w : i == 1 ? g_h : i == 21 ? 16 : 0; }
 
 // ---- timers
+// the standard Windows colours, 0x00BBGGRR: COLOR_WINDOW is white and COLOR_WINDOWTEXT black
+extern "C" unsigned GetSysColor(int i) { return i == 5 ? 0xffffff : i == 15 ? 0xc0c0c0 : 0; }
+
 extern "C" int KillTimer(int h, int id)
 {
     for (size_t i = 0; i < g_timers.size(); i++)

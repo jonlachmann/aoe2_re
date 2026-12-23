@@ -13,13 +13,15 @@
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "C_vt622F54.hpp"
+#include "vtable.h"
+#include "gfx/TDrawArea.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
 // 0x4B9B30 — construct via helper then install vtable 0x622F54.
-extern char g_vt_622F54;
 class Tc4A2370 {
 public:
-    void Other_4A2370(int a1);
+    void Other_4A2370(char* name);
 };
 
 class T4A2C00 {
@@ -44,27 +46,22 @@ extern void sub_4A2F40();
 // Finally, when a1 differs from the old +0x78 and +0x78 is now set, record
 // this panel in g_screen_panel_73e350. Locals are written colour-first, then the
 // not-current flag, then the old +0x78 (that order fixes the prologue).
-// Guest-only: GetPaletteEntries is a GDI32 import.
-#ifndef MATCHED_NATIVE
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-#include "ui/pnl_scbr_tscreenpanel_shared.hpp"   // T4B9BB0Surf, T4B9BB0Area
-extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
-class TScreenPanel;
+extern void __cdecl sub_422FF0(TDrawArea* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
 extern TScreenPanel* g_screen_panel_73e350;
-#endif
 
 MATCH_FUNC(0x4B9B30)
-TScreenPanel* TScreenPanel::Init_4B9B30(int a1)
+TScreenPanel* TScreenPanel::Init_4B9B30(char* name)
 {
-    ((Tc4A2370*)this)->Other_4A2370(a1);
-    *(void**)this = &g_vt_622F54;
+    ((Tc4A2370*)this)->Other_4A2370(name);
+    SET_VTABLE(this, 622F54);
     return this;
 }
 
 MATCH_FUNC(0x4B9B50)
 void TScreenPanel::Dtor_4B9B50()
 {
-    *(void**)this = &g_vt_622F54;
+    SET_VTABLE(this, 622F54);
     ((T4A2C00*)this)->Other_4A2C00();
 }
 
@@ -90,7 +87,6 @@ int TScreenPanel::M_4B9BA0()
     return 0;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B9BB0)
 void TScreenPanel::SetActive_4B9BB0(int a1)
 {
@@ -103,32 +99,31 @@ void TScreenPanel::SetActive_4B9BB0(int a1)
     c.peBlue = 0;
     c.peFlags = 0;
     notFocus = (this != g_screen_panel_73e350);
-    old78 = active_78;
-    if (render_area_20 != 0 && render_area_20->field_0 != 0 && a1 != 0 && notFocus
-        && (render_area_20->field_0->field_3d == 2 || render_area_20->field_0->field_3c == 1))
+    old78 = have_focus_78;
+    if (render_area_20 != 0 && render_area_20->DrawSystem_0 != 0 && a1 != 0 && notFocus
+        && (((TDrawSystem*)render_area_20->DrawSystem_0)->screen_mode_3d == 2 || ((TDrawSystem*)render_area_20->DrawSystem_0)->draw_type_3c == 1))
     {
         c.peRed = 0;
         c.peGreen = 0;
         c.peBlue = 0;
         if (palette_210 == 0)
-            render_area_20->CopyPalette_461C70(pal);
+            render_area_20->CopyPalette_461C70((int*)pal);
         else
-            GetPaletteEntries(palette_210, 0, 0x100, pal);
+            GetPaletteEntries((void*)palette_210, 0, 0x100, pal);
         sub_422FF0(render_area_20, c, 0.13f, 1, 0, -1, -1);
         render_area_20->Fill_460180(0, 0);
-        render_area_20->field_0->Present_45EF10(0);
+        ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
     }
-    Other_4A5C10(a1);
-    if (render_area_20 != 0 && render_area_20->field_0 != 0 && a1 != 0 && notFocus
-        && (render_area_20->field_0->field_3d == 2 || render_area_20->field_0->field_3c == 1))
+    ((T4A5C10*)this)->Other_4A5C10(a1);
+    if (render_area_20 != 0 && render_area_20->DrawSystem_0 != 0 && a1 != 0 && notFocus
+        && (((TDrawSystem*)render_area_20->DrawSystem_0)->screen_mode_3d == 2 || ((TDrawSystem*)render_area_20->DrawSystem_0)->draw_type_3c == 1))
     {
         sub_422FF0(render_area_20, c, 0.0f, 2, pal, -1, -1);
-        Redraw_54();
+        Paint_54();
         sub_422FF0(render_area_20, c, 0.0f, 1, 0, -1, -1);
-        render_area_20->field_0->Present_45EF10(0);
+        ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
         sub_422FF0(render_area_20, c, 0.13f, 2, pal, -1, -1);
     }
-    if (a1 != old78 && active_78 != 0)
+    if (a1 != old78 && have_focus_78 != 0)
         g_screen_panel_73e350 = this;
 }
-#endif

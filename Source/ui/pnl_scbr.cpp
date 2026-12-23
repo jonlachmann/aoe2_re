@@ -113,35 +113,6 @@ extern void sub_4B9600();
 #include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
-// 0x4B9B30 — construct via helper then install vtable 0x622F54.
-extern char g_vt_622F54;
-
-// 0x4B9B90 — tail-call forwarder to 0x4A2F40.
-extern void sub_4A2F40();
-
-// 0x4B9BA0 — run the cleanup helper and report success.
-#include "ui/C_TribePopUpHelp.hpp"   // folded: T4A1160, T4A1440
-
-// 0x4B9BB0 — panel_ez (vtable 0x622F54) slot 52 (+0xD0), the set-active
-// override around the base 0x4A5C10. When the panel is not the current
-// g_screen_panel_73e350 one, a1 is set and the +0x20 draw area's surface is in mode
-// +0x3D == 2 (or +0x3C == 1), fade it out first: snapshot the palette (the
-// +0x210 HPALETTE through GetPaletteEntries, else the area's own 0x461C70
-// copy), 0x422FF0(black, 0.13) then clear (0x460180) and release (0x45EF10).
-// After the base call, fade back in: 0x422FF0(mode 2 with the snapshot),
-// redraw through slot +0x54, 0x422FF0(mode 1), release, 0x422FF0(mode 2, 0.13).
-// Finally, when a1 differs from the old +0x78 and +0x78 is now set, record
-// this panel in g_screen_panel_73e350. Locals are written colour-first, then the
-// not-current flag, then the old +0x78 (that order fixes the prologue).
-// Guest-only: GetPaletteEntries is a GDI32 import.
-#ifndef MATCHED_NATIVE
-#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-#include "ui/pnl_scbr_tscreenpanel_shared.hpp"   // T4B9BB0Surf, T4B9BB0Area
-extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
-class TScreenPanel;
-extern TScreenPanel* g_screen_panel_73e350;
-#endif
-
 MATCH_FUNC(0x4B8730)
 TScrollBarPanel* TScrollBarPanel::Init_4B8730()
 {

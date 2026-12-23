@@ -27,12 +27,12 @@ void __cdecl sub_4A7700()
 }
 
 // 0x4A7710 — forward through the global object at 0x66FA50.
-extern char g_path_finder_66FA50;
 #include "ui/C_vt6222D4.hpp"
+extern RGE_Path_Finder g_path_finder_66FA50;
 MATCH_FUNC(0x4A7710)
 void __cdecl sub_4A7710()
 {
-    ((RGE_Path_Finder*)&g_path_finder_66FA50)->SetVt_4A8310();
+    g_path_finder_66FA50.SetVt_4A8310();
 }
 
 #ifndef MATCHED_NATIVE
@@ -209,7 +209,7 @@ int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, f
 fail:
         return 0;
     }
-    return ((PFinder_4A7900*)0x66fa50)->Find_4A83B0((int)from.x, (int)from.z, (int)to.x, (int)to.z,
+    return ((PFinder_4A7900*)&g_path_finder_66FA50)->Find_4A83B0((int)from.x, (int)from.z, (int)to.x, (int)to.z,
         u, range, id, len, a7, a8, 0, a9);
 }
 
@@ -297,7 +297,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
             return 1;
         return 0;
     }
-    return ((PFinder_4A7CC0*)0x66fa50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, range,
+    return ((PFinder_4A7CC0*)&g_path_finder_66FA50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, range,
         t->id_04, len, a11, a12, 0, 0);
 }
 
@@ -363,7 +363,7 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
         }
         return 1;
     }
-    return ((PFinder_4A8010*)0x66fa50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, r, -1,
+    return ((PFinder_4A8010*)&g_path_finder_66FA50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, r, -1,
         len, a7, a8, 0, 1);
 }
 #endif

@@ -311,3 +311,6 @@ extern "C" int sub_5FCE14_sprintf(char* out, const char* fmt, ...)
     va_end(ap);
     return r;
 }
+
+// _onexit: the destructors of the global objects (host/native_main.cpp runs their constructors)
+void* onexit_5FD5C0(void* fn) { return atexit((void (*)())fn) == 0 ? fn : 0; }

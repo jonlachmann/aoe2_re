@@ -52,8 +52,8 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
         && !g_game_6645c4->Hook_41F660(0)
         && g_game_6645c4->progInfo_24->scroll_8c0
         && GetForegroundWindow() == this->area_20->hwnd_4
-        && !((TPanelSystem*)0x66ea48)->GetFocusPanel_47DA00()
-        && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (PTRINT)this)
+        && !g_panel_system_66ea48.GetFocusPanel_47DA00()
+        && (!g_panel_system_66ea48.GetCapturePanel_48F970() || g_panel_system_66ea48.GetCapturePanel_48F970() == (PTRINT)this)
         && !this->scrolling_8c8) {
         TRect r;
         tagPOINT_ pt;

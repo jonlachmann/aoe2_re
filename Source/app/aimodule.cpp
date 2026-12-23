@@ -149,14 +149,14 @@ void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
     char buf[0x400];
     if (*(int*)0x64d4d0 == -1 || *(int*)0x64d4d0 == m->player_4c)
     {
-        if (*(void**)0x662be8 != 0)
+        if (g_ai_log_file_662BE8 != 0)
         {
             vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
             if (strlen(buf) != 0)
-                ((Fn5FD58E_5)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d444, m->player_4c, m->named_04.name_08, buf);
+                ((Fn5FD58E_5)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)0x64d444, m->player_4c, m->named_04.name_08, buf);
             else
-                ((Fn5FD58E_3)sub_5FD58E)(*(void**)0x662be8, (const char*)0x64d43c, m->player_4c);
-            fflush_5FD481(*(void**)0x662be8);
+                ((Fn5FD58E_3)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)0x64d43c, m->player_4c);
+            fflush_5FD481(g_ai_log_file_662BE8);
         }
     }
 #endif

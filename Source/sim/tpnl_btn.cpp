@@ -176,7 +176,7 @@ void TRIBE_Panel_Button::SetTextId_5A5D90(int id)
     if (id != 0 && id != -1)
         SetText_5A5DD0(sub_4A2180(id));
     else
-        SetText_5A5DD0((char*)0x662be0);
+        SetText_5A5DD0(g_str_empty_662BE0);
 }
 #endif
 

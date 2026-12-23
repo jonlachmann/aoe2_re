@@ -767,9 +767,9 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
         strcpy(slot, s);
         if (tok != 0)
         {
-            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
             sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c70, s);
-            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
             cmd = 0;
             while (ReadLabel_4C70E0(tok, &cmd))
             {
@@ -782,9 +782,9 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
                 sub_4378C0_2(g_rms_log_73fe44, (char*)0x653c44);
                 remark_depth_28860 = 0;
             }
-            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
             sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c28, temp);
-            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, g_str_empty_662BE0);
         }
         else
             sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c04, s);

@@ -61,7 +61,7 @@ void __cdecl sub_43EB50()
 MATCH_FUNC(0x43EB60)
 void sub_43EB60()
 {
-    ((T43EB70*)0x665660)->Other_43EB80();
+    ((T43EB70*)&g_unit_grouper_665660)->Other_43EB80();
 }
 
 // 0x43EB70 — clear the object through its init helper and return itself.

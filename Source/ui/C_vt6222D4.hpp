@@ -71,7 +71,7 @@ public:
     bool Blocked_4A9680(int x, int y, int* ids, int n);
     void CopyIds_4A9A00(TIdSet_4A9A00* set);
 
-    int vtbl_00;
+    PTRINT vtbl_00;
     int field_04;
     int field_08;
     PTRINT field_0c;

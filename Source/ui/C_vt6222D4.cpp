@@ -8,10 +8,12 @@
 // The global object at 0x66FA50 is a RGE_Path_Finder instance (0x4A8240 writes its
 // vtable pointer 0x6222D4 and its own fields). 0x4A76E0 constructs it with five
 // constant arguments.
+extern RGE_Path_Finder g_path_finder_66FA50;
+
 MATCH_FUNC(0x4A76E0)
 void sub_4A76E0()
 {
-    ((RGE_Path_Finder*)0x66fa50)->Hook_4A8240(0xff, 0xff, 0, 0, 0);
+    g_path_finder_66FA50.Hook_4A8240(0xff, 0xff, 0, 0, 0);
 }
 
 #ifndef MATCHED_NATIVE

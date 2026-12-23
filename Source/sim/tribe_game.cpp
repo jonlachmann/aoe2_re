@@ -599,30 +599,22 @@ class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int 
 // Scenarios" 0x4E91A0, else 0x4D53F0), 4 "King Scenarios", 3 open, default
 // editor menu. A failed screen (+0xDC set) is deleted; otherwise its panel is
 // shown, vtable +0x0C(2) signalled and the pending +0x664538 message posted.
-// Guest-only (guest panel list / screens).
-#ifndef MATCHED_NATIVE
 class T5B50D0Screen {
 public:
     virtual ~T5B50D0Screen();
-    char pad_04[0xdc - 0x04];
-    int field_dc;                  // +0xDC construction error
+#include "ui/tpanel_fields.inc"
     char* M_4A2060();
     void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5);
 };
-class T5B50D0Menu : public T5B50D0Screen { public: char pad_e0[0xd2c - 0xe0]; T5B50D0Menu(); };      // 0x4EB4B0
-class T5B50D0Open : public T5B50D0Screen { public: char pad_e0[0x98c - 0xe0]; T5B50D0Open(); };      // 0x4E8620
+class T5B50D0Menu : public T5B50D0Screen { public: char pad_f8[0xd2c - 0xf8]; T5B50D0Menu(); };      // 0x4EB4B0
+class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[0x98c - 0xf8]; T5B50D0Open(); };      // 0x4E8620
 class T5B50D0List : public T5B50D0Screen {                                                         // 0x4E91A0
 public:
-    char pad_e0[0x978 - 0xe0];
+    char pad_f8[0x978 - 0xf8];
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
-class T5B50D0Save : public T5B50D0Screen { public: char pad_e0[0x838 - 0xe0]; T5B50D0Save(); };      // 0x4D53F0
-#define PANELS_5B50D0 (&g_panel_system_66ea48)
-#define PANELREM_5B50D0 (&g_panel_system_66ea48)
+class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[0x838 - 0xf8]; T5B50D0Save(); };      // 0x4D53F0
 
-#undef PANELS_5B50D0
-#undef PANELREM_5B50D0
-#endif // !MATCHED_NATIVE
 
 // 0x5B7B60 — slot +0x44 override: a message for the current player beeps
 // (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
@@ -1010,8 +1002,6 @@ extern char g_75FF58;
 #undef PANELS_5B4590
 #undef VIEW_5B4590
 #undef PANELS_5B4B10
-#undef PANELS_5B50D0
-#undef PANELREM_5B50D0
 #undef SLOTS_5B88C0
 #undef WORLD_5B88C0
 #undef GAME_5B9430
@@ -1298,9 +1288,6 @@ int TRIBE_Game::SetupGame_5B17D0()
         this->keyHeld_1C68[i] = 0;
         this->keyTime_1C70[i] = 0;
     }
-#ifdef MATCHED_NATIVE
-    return 1;   // the screens (panels, fonts, movies) come next in the port: docs/sdl3_port_plan.md
-#endif
     this->early_exit_204 = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
                              0, 0, 1, 1, (PTRINT)(PTRINT)this->hwnd_28, 0, this->progInfo_24->hInstance_410, 0);
     g_have_codec_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
@@ -2445,25 +2432,18 @@ void TRIBE_Game::Hook_5B4B10(int a1)
 }
 #endif
 
-#ifndef MATCHED_NATIVE
-#define PANELREM_5B50D0 (&g_panel_system_66ea48)
-#endif
-#ifndef MATCHED_NATIVE
-#define PANELS_5B50D0 (&g_panel_system_66ea48)
-#endif
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)
 {
     T5B50D0Screen* s;
     if (this->videoPlaying_1474 != 0)
         EndVideo_5BC7C0();
-    PANELS_5B50D0->SetCurrentPanel_49F770("Blank Screen", 0);
+    g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
     UnregisterPanels_5B1560(1);
-    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Menu");
-    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Open");
-    PANELREM_5B50D0->DestroyPanel_49F960("Save Game Screen");
-    PANELREM_5B50D0->DestroyPanel_49F960("Scenario Editor Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Menu");
+    g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Open");
+    g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Screen");
     M_421F40();
     if (a1 == 1)
         s = new T5B50D0Menu();
@@ -2484,12 +2464,12 @@ int TRIBE_Game::OpenEditor_5B50D0(int a1)
         s = new T5B50D0Menu();
     if (s == 0)
         return 0;
-    if (s->field_dc != 0)
+    if (s->error_dc != 0)
     {
-        delete s;
+        VDELETE(s);
         return 0;
     }
-    PANELS_5B50D0->SetCurrentPanel_49F770(s->M_4A2060(), 0);
+    g_panel_system_66ea48.SetCurrentPanel_49F770(s->M_4A2060(), 0);
     SetGameMode_00C(2);
     if (g_low_memory_664538 != 0)
     {
@@ -2498,7 +2478,6 @@ int TRIBE_Game::OpenEditor_5B50D0(int a1)
     }
     return 1;
 }
-#endif
 
 #pragma intrinsic(strcpy)
 #ifndef MATCHED_NATIVE

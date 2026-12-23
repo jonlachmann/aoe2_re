@@ -7,7 +7,6 @@
 // campaigns +0xE49, AI scripts +0x156C, ...). It holds no pointers, so the
 // native layout is the same.
 #pragma once
-#include "ptrint.h"
 
 struct ProgInfoGuid {             // 16-byte session GUID (+0x910 / +0x920)
     int d0, d1, d2, d3;
@@ -21,7 +20,7 @@ struct ProgInfo {
     char pad_402[0x408 - 0x402];
     int field_408;                // +0x408
     int field_40c;                // +0x40C
-    PTRINT hInstance_410;            // +0x410 module instance
+    int hInstance_410;            // +0x410 module instance
     int field_414;                // +0x414
     char cmdline_418[0x100];      // +0x418 command line
     char str_518[0x100];          // +0x518 command line, upper-cased copies are searched for options
@@ -88,3 +87,8 @@ struct ProgInfo {
     char dir_1776[0x105];         // +0x1776 music (.mp3)
     char dir_187b[0x105];         // +0x187B
 };
+
+// WinMain (0x47AE20) fills the record by raw offset, so the native layout must stay the original's.
+#ifdef MATCHED_NATIVE
+static_assert(sizeof(ProgInfo) == 0x1980, "ProgInfo layout");
+#endif

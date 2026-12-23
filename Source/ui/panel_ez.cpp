@@ -1390,7 +1390,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     PaletteEntry pPalEntries[0x100];
     if (this->palette_210 != 0)
     {
-        ((TPanelSystem*)0x66ea48)->ReleasePalette_49FE00(this->palette_210);
+        g_panel_system_66ea48.ReleasePalette_49FE00(this->palette_210);
         this->palette_210 = 0;
     }
     T460Obj* old = (T460Obj*)((void*)this->bg_remap_460);
@@ -1403,7 +1403,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
         (String1 == 0 || *String1 == 0 ||
          strcmpi_5FF460(String1, g_str_none_653520) == 0))
         return 1;
-    PTRINT v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
+    PTRINT v = g_panel_system_66ea48.GetPalette_49FB60(String1, Delimiter, 1);
     this->palette_210 = v;
     if (v != 0 && shade_id_464 > 0)
     {

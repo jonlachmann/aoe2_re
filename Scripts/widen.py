@@ -45,7 +45,7 @@ os.environ["WIDEN_STAMP"] = STAMP
 # fields that never hold a pointer, whatever a doubtful pairing of views says
 PLAIN = re.compile(r"^(dw|bi)?([xywh][01]?|width|height|left|right|top|bottom|\w+_[xywh]|num_rows|row_count|count|\w*(width|height|_w|_h|[xy][01]?))(_?[0-9a-fA-F]{1,4})?$", re.I)
 # places that hold coordinates or file offsets as well as pointers: left to hand-written native code
-STOP = re.compile(r" blk_19c$|@E5E2Pick x$| 4A1C10/|^P0 4BEBD0/|^G g_7740")
+STOP = re.compile(r" blk_19c$|@E5E2Pick x$| 4A1C10/|^P0 4BEBD0/|^G g_7740| hInstance_410$")
 # native support code, written with its widths on purpose (matched_mem.h cuts guest addresses to 32 bits)
 OURS = re.compile(r"Source/(matched_mem\.h|guest_ptr\.hpp|ptrint\.h|vtable\.h|host/|platform/|crt/this_cod_native\.hpp)")
 FOLDED = {a for a in ("47D9F0", "47DA00", "5C07A0", "48F970")}
@@ -380,6 +380,8 @@ def main():
             continue
         for o in both:
             (ka, na, _, ca), (kb, nb, _, cb) = x[o], y[o]
+            if PLAIN.search(na.split()[-1]) or PLAIN.search(nb.split()[-1]):
+                continue
             if ka == "i" and kb == "i":
                 edges[na].add(nb)
                 edges[nb].add(na)

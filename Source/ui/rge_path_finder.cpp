@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt6222D4.cpp
 #include "ptrint.h"
 #include "C_vt6222D4.hpp"
+#include "vtable.h"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
@@ -277,7 +278,7 @@ MATCH_FUNC(0x4A8240)
 RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
 {
     field_ce848 = a3;
-    vtbl_00 = 0x6222d4;
+    SET_VTABLE(this, 6222D4);
     field_04 = -1;
     field_08 = -1;
     heap_count_ce62c = 0;
@@ -307,7 +308,7 @@ RGE_Path_Finder* RGE_Path_Finder::D_4A82F0(int flags)
 MATCH_FUNC(0x4A8310)
 void RGE_Path_Finder::SetVt_4A8310()
 {
-    vtbl_00 = 0x6222d4;
+    SET_VTABLE(this, 6222D4);
 }
 
 // 0x4A8320 — initializer: store the passed extent/step pair, derive +4/+8 from

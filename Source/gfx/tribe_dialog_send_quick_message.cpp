@@ -46,7 +46,7 @@ C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
         text = 0x266d;
     if (!AddLabel_4A4570(this, &label_804, text, 5, 5, 0x78, 0x19, 4, 1, 1, 0))
         return;
-    if (!AddEdit_4A4CE0(this, &edit_800, (void*)0x662be0, 0x41, 0, 0x82, 5, 0x195, 0x19, 0xb, 1,
+    if (!AddEdit_4A4CE0(this, &edit_800, g_str_empty_662BE0, 0x41, 0, 0x82, 5, 0x195, 0x19, 0xb, 1,
                         g_quick_msg_ime_66BDAC, 1))
         return;
     Focus_4A1DD0(edit_800);

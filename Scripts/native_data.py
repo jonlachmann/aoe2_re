@@ -75,6 +75,27 @@ def size(t, guest):
     return (at + a - 1) // a * a
 
 
+def offset(t, at):
+    """where the element at guest offset `at` of a t is in the host layout; None when it is inside a scalar"""
+    if at == 0:
+        return 0
+    if isinstance(t, str):
+        return None
+    if t[0] == "a":
+        n = size(t[2], True)
+        o = offset(t[2], at % n) if n and at // n < t[1] else None
+        return None if o is None else at // n * size(t[2], False) + o
+    g = h = 0
+    for e in t[2]:
+        ag, ah = (1, 1) if t[1] else (min(align(e), 4), align(e))
+        g, h = (g + ag - 1) // ag * ag, (h + ah - 1) // ah * ah
+        if g <= at < g + size(e, True):
+            o = offset(e, at - g)
+            return None if o is None else h + o
+        g, h = g + size(e, True), h + size(e, False)
+    return None
+
+
 class Data:
     def __init__(self, exe, types, func_at):
         """types: name -> IR type text; func_at: address -> native function symbol or None"""
@@ -91,6 +112,23 @@ class Data:
             if m and LO <= int(m.group(1), 16) < HI:
                 self.at.setdefault(int(m.group(1), 16), n)
         self.sorted = sorted(self.at)
+        # files declare what they need of a global: the largest declaration has its real layout
+        for n in types:
+            m = ADDR.search(n)
+            va = int(m.group(1), 16) if m else 0
+            if va in self.at and self.at[va] != n and size(parse(types[n]), True) > size(parse(types[self.at[va]]), True):
+                self.types[self.at[va]] = types[n]
+        # a name for a field inside a larger object: the same storage, where the host layout has it
+        self.inside, end, base = {}, 0, None
+        for va in self.sorted:
+            t = parse(self.types[self.at[va]])
+            if va < end:
+                o = offset(parse(self.types[self.at[base]]), va - base)
+                if o is not None and va + size(t, True) <= end:
+                    self.inside[va] = (self.at[base], o)
+                    continue
+            if isinstance(t, tuple) and t[0] == "s" and not self.at[va].startswith(("g_iat_", "g_vt_")):
+                base, end = va, va + size(t, True)
         self.blobs, self.funcs, self.imports, self.out = {}, set(), set(), []
         self.unknown, self.notes = collections.Counter(), []
 
@@ -167,6 +205,9 @@ class Data:
             va = int(m.group(1), 16)
             self.out.append('@"%s" = alias i8, ptr @"%s"' % (name, self.at[va]))
             return
+        if va in self.inside:
+            self.out.append('@"%s" = alias i8, getelementptr (i8, ptr @"%s", i64 %d)' % (name, *self.inside[va]))
+            return
         if name.startswith("g_iat_") and va:
             imp = name[6:-7]
             self.imports.add(imp)
@@ -187,7 +228,7 @@ class Data:
             self.out.append('@"%s" = global [%d x i8] %s, align 16' % (name, SPAN, cstr(self.raw(va, SPAN))))
             return
         # declared size, then room to spare for uses past it (still typed as declared)
-        over = [a for a in self.sorted if va < a < va + size(t, True)]
+        over = [a for a in self.sorted if va < a < va + size(t, True) and a not in self.inside]
         if over and parse(self.types[name])[:2] != ("a", 0):
             self.notes.append("%s (%d bytes) contains %s" % (name, size(t, True), ", ".join(self.at[a] for a in over)))
         body = self.value(t, va)
