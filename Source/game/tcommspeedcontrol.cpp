@@ -57,7 +57,6 @@ extern void __cdecl sub_4378C0_3(PTRINT, char*, PTRINT);
 #include "globals.hpp"   // structure pass 2: named guest data
 
 // 0x438F00 — tail-call forwarder (this still in ecx) to the 0x438F10 teardown.
-extern void sub_438F10();
 
 #include "matched_mem.h"
 
@@ -715,9 +714,9 @@ C_cluster_438ED0* C_cluster_438ED0::M_438ED0(T438ED0Obj* owner)
 }
 
 MATCH_FUNC(0x438F00)
-void __cdecl sub_438F00()
+void TSavedGameList::Dtor_438F00()
 {
-    sub_438F10();
+    M_438F10();
 }
 
 // 0x438F10 — free the 0x20-stride records at +0xE54 and then the array

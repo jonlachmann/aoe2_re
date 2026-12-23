@@ -516,7 +516,7 @@ public:
     PTRINT SetCapacity_4B36D0(int max);    // 0x4B36D0 edit length
     char* Get_4B32E0();
     void SetInt_4B67D0(int a);
-    int M_4B67E0();
+    PTRINT M_4B67E0();
     int M_4BCE40();
     int GetCurLine_4BCE60();
     void SetCurLine_4BCEB0(short v);

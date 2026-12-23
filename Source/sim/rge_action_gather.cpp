@@ -76,7 +76,6 @@ public:
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
 
-extern void __stdcall sub_4098D0(void* a1);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #ifndef MATCHED_NATIVE
@@ -236,7 +235,7 @@ RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(PTRINT a1, RGE_Task* a2, float
 MATCH_FUNC(0x403F50)
 void RGE_Action_Gather::Clear_403F50(void* a1)
 {
-    sub_4098D0(a1);
+    Save_4098D0((PTRINT)a1);
     sub_4BEBD0((PTRINT)a1, &this->field_40, 4);
     sub_4BEBD0((PTRINT)a1, &this->field_44, 1);
     sub_4BEBD0((PTRINT)a1, &this->field_45, 1);

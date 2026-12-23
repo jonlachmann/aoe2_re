@@ -26,7 +26,6 @@
 extern unsigned char g_str_empty_75fdc4;
 
 extern PTRINT g_cursor_id_66459C;
-extern void __stdcall Hook_421FC0(int a1, int a2);
 extern int __stdcall sub_41FAC0(TRIBE_Game* a1, PTRINT a2, int a3, int a4, PTRINT a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
@@ -577,7 +576,7 @@ public:
     char* M_4CE690();
     char* GetStr_4CFA00(int a1);
 };
-class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D3970(); };
+class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
@@ -2292,7 +2291,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
                 M_421F40();
                 UnregisterPanels_5B1560(0);
-                if (new T4CFC10(M_5BC350(2)) == 0)
+                if (new T4CFC10(Title_5BC350(), 2) == 0)
                 {
                     GameOver_5B5360();
                     return;
@@ -2367,7 +2366,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
         M_421F40();
         UnregisterPanels_5B1560(0);
-        T4CFC10* scr = new T4CFC10(M_5BC350(2));
+        T4CFC10* scr = new T4CFC10(Title_5BC350(), 2);
         if (scr == 0)
         {
             GameOver_5B5360();
@@ -5831,7 +5830,7 @@ void TRIBE_Game::M_5BCA10(int a1, int a2)
     PTRINT e = this->drawArea_6C;
     int b = *(int*)(e + 0x18);
     int c = *(int*)(e + 0x1c);
-    Hook_421FC0(a1, a2);
+    RGE_Base_Game::Resize_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {
         PTRINT o = ((PTRINT)this->screen_game_149c);

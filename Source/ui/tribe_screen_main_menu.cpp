@@ -341,7 +341,7 @@ public:
 
 
 // 0x4EDC50 — tail-call forwarder to 0x4B9BA0.
-extern void sub_4B9BA0();
+#include "ui/C_vt622F54.hpp"
 
 // 0x4EDC60 — thiscall forwarder to 0x4B9BB0.
 class T4B9BB0 {
@@ -1456,9 +1456,9 @@ C_vt6251E4_4ED7C0::~C_vt6251E4_4ED7C0()
 }
 
 MATCH_FUNC(0x4EDC50)
-void __cdecl sub_4EDC50()
+int TRIBE_Screen_Main_Menu::M_4EDC50()
 {
-    sub_4B9BA0();
+    return ((TScreenPanel*)this)->M_4B9BA0();
 }
 
 MATCH_FUNC(0x4EDC60)

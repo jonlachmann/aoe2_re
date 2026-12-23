@@ -105,7 +105,7 @@ public:
 };
 class T550C70Info {
 public:
-    T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, int a4, PTRINT a5, int a6, int a7,
+    T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, float rad, PTRINT a5, int a6, int a7,
                               int a8, int a9, PTRINT a10, int a11);
 };
 #endif

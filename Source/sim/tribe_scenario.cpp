@@ -17,7 +17,6 @@
 #include <math.h>
 
 // 0x5C0BA0 — tail-call forwarder to 0x4CE010.
-extern void sub_4CE010();
 
 // Scalar deleting destructor wrappers.
 
@@ -220,10 +219,11 @@ TRIBE_Scenario* TRIBE_Scenario::D_5C0B80(int flags)
     return this;
 }
 
+#include "ui/C_vt623E5C.hpp"
 MATCH_FUNC(0x5C0BA0)
-void __cdecl sub_5C0BA0()
+void TRIBE_Scenario::Dtor_5C0BA0()
 {
-    sub_4CE010();
+    ((RGE_Scenario*)this)->Dtor_4CE010();
 }
 
 #ifndef MATCHED_NATIVE

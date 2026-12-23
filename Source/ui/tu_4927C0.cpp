@@ -193,8 +193,8 @@ extern TObDrawList* g_draw_list_7407b0;
 #include "app/C_vt61CE24.hpp"   // Vector3
 #include "ui/C_cluster_494560.hpp"
 
-// 0x494560 — call the -1 setup helper.
-extern void __stdcall sub_4A6E60(int a1);
+// 0x494560 — the point list's constructor with its default argument, for the list arrays.
+class TPtList_494560 { public: void* Ctor_4A6E60(int a1); void* Init_494560(); };
 
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
@@ -1235,9 +1235,9 @@ void TObHelperData::Init_494400()
 
 #pragma function(memset)
 MATCH_FUNC(0x494560)
-void __cdecl sub_494560()
+void* TPtList_494560::Init_494560()
 {
-    sub_4A6E60(-1);
+    return Ctor_4A6E60(-1);
 }
 
 #pragma intrinsic(memset)
@@ -2067,6 +2067,9 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT
 // tested after it (C2 folds the test, and the found block lands after the inner loop, before the return groups).
 // Left: radius should hold ebp over the outer loop (p12 does, same priority, better tie), which moves the frame slots;
 // the target exit's place; the tail finishes each squared distance before the next (statement inlines, locals: no change).
+// 2026-12-23 wave 12, correctness (254 -> 251): the target-range test and both squared-distance tests compare in the
+// original's operand order (0x496F47, 0x4973CB, 0x4975D8). The old order took the other branch on a NaN coordinate; the
+// distance is its own local because the bare expression swaps the operands again.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)
@@ -2353,7 +2356,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             Remove_495F80(0, node);
             if (target)
             {
-                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_flt_0_0001_621dd0 + range)
+                float dist = target->Dist_52B510(node->x, node->y, 0) - radius;
+                if (dist <= g_flt_0_0001_621dd0 + range)
                 {
                     if (target && targetId >= 0)
                         found = 1;
@@ -2444,7 +2448,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     int result = 3;
     if (node || flag19)
     {
-        if (found || !flag19 || (node && D2P_496480(&path->pts[path->count - 1], &goal) > D2N_496480(node, &goal)))
+        if (found || !flag19 || (node && D2N_496480(node, &goal) < D2P_496480(&path->pts[path->count - 1], &goal)))
         {
             path->count = 0;
             Build_497C80(path, node, p7, p10, p11, p12);
@@ -2482,7 +2486,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     result = 3;
                 }
             }
-            if (D2P_496480(last, &goal) >= (sx - gx) * (sx - gx) + (sy - gy) * (sy - gy))
+            if ((sx - gx) * (sx - gx) + (sy - gy) * (sy - gy) <= D2P_496480(last, &goal))
             {
                 path->count = 0;
                 result = 3;

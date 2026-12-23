@@ -642,9 +642,6 @@ extern "C" int cv_cfg_sound;   // defined in Source/app/C_vt61DF78.cpp
 // S520410: see sim/C_cluster_5200F0.hpp
 #include "sim/C_cluster_520CE0.hpp"
 #include "ui/C_cluster_4BDE90.hpp"   // TRegistry
-extern void __cdecl sub_520120();
-extern int __cdecl sub_5E4610(PTRINT a1);
-extern int __cdecl sub_42FD00(PTRINT a1);
 
 extern "C" int Native_CreateWindow(int clsId);
 extern "C" int Native_RegisterClass(void* wc);
@@ -2040,7 +2037,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-enum { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
+enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -3162,12 +3159,12 @@ int RGE_Base_Game::SetupComm_41DE50()
         cv_screen47_pop = pop;
     }
 #endif
-    if (((PTRINT)this->world_41C) != 0)
-        sub_5E4610((PTRINT)(size_t)p);
+    if (this->world_41C != 0)
+        ((T5E4610*)this->world_41C)->SetGame_5E4610((T425750*)p);
     if (g_6645A0 != 0)
-        sub_42FD00((PTRINT)(size_t)p);
+        ((TCommunications_Handler*)p)->M_42FD00(g_6645A0);
     if (g_6645A4 != 0)
-        sub_42FD00((PTRINT)(size_t)p);
+        ((TCommunications_Handler*)p)->M_42FD00(g_6645A4);
     return 1;
 #endif
 }
@@ -3302,7 +3299,7 @@ int RGE_Base_Game::SetupSound_41E070()
             }
             else
             {
-                sub_520120();
+                ((TSoundMixer*)s1)->Dtor_520120();
                 free_5F90B0(s1);
                 this->soundSystem_80 = 0;
 #ifdef MATCHED_NATIVE

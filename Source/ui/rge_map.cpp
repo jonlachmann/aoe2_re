@@ -438,10 +438,6 @@ public:
 // terrain `only`, keeping master ids in [keepMin, keepMax]) and then spawn the
 // tile terrain's units (density /1000 per placement, centralize 0 = random
 // offset, 1 = tile centre). Terrain array (0x1A0 each) at map +0x8C.
-// WIP: register allocation. Original keeps y in ebp through the spawn loop and
-// re-converts (int)x/(int)y per use; ours CSEs the tile-index conversions into
-// stack temps, which also merges the two RemoveObj call sites into one tail
-// and moves every later stack slot.
 extern bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int miny,
                             int maxx, int maxy);
 class RGE_Static_Object;
@@ -1802,6 +1798,9 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // 2026-12-23 wave 12, J (2): about 12000 joint bodies (clamp forms, accessors, flag types, loop scopes, zeroing order), no gain. Left:
 // the four reloads after the row loop come out in live-range heap order (x0, y0, x1, this); the original has y0 after this, so
 // it creates or frees another number of live ranges earlier. Parameter types agree with all callees and callers.
+// 2026-12-23 wave 12, L (2): only live-range ids are left: with y0's free-list id forced below this's in C2 the function is exact. Needed: one
+// more folded or coalesced web with an id below h's, before the row loop. The Wd47E0D0 accessor only shifts these ids too (any inline
+// call with a parameter does 4 -> 2), so it is no evidence. Clamp helpers (1852), reads through inlines (about 3000, sets of 1-8): 2.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
@@ -2697,19 +2696,15 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 }
 
 #pragma intrinsic(strcpy)
-// 2026-12-23 wave 12 (96 -> 52, rewritten from the listing): the removal part is inside `if (cnt > 0) {..}`, not behind
-// an early return: then the tile index does not dominate the placement loop, so (int)x / (int)y are no longer CSE'd
-// into it. The unit id is read before the owner test, the placement byte before the `m == 0` test (stored, then & 0xff).
-// Left (registers only, rr phase in step): the original keeps cnt in edx through the tile block and spills tile and the
-// list cursor in the loop; ours has tile in edx, cnt in eax, so y/d take ebx/ebp instead of ebp/ebx. 15000 joint
-// variants (declaration forms, id re-read, tile/objs spellings, rec pointer, loop forms): 51..52.
-WIP_FUNC(0x480C20)
+// 2026-12-23 wave 12 (96 -> 52 -> 0): rewritten blind from the listing. The removal part is inside `if (cnt > 0) {..}`, not
+// behind an early return, so the tile index is not CSE'd into the placement loop. The id is widened to an int before the
+// owner test (movsx above the jne) and that int is what the range test uses; the terrain id search compares the short.
+MATCH_FUNC(0x480C20)
 void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, PTRINT unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
     float fx = 0.0f;
     float fy = 0.0f;
-    (void)unused;
     short t = TerrainAt_481740(x, y);
     short cnt = trec[t].nObj_19c;
     if (cnt > 0) {
@@ -2718,17 +2713,16 @@ void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, PTRINT unused, short y, short
         RGE_Static_Object** objs = tile->objs;
         if (n > 0) {
             for (int i = 0; i < n; i++) {
-                RGE_Static_Object* obj = objs[i];
-                short id = obj->master_08->id_10;
-                if (((S480C20Player*)obj->owner_0c) == pl && (id < keepMin || id > keepMax)) {
+                short id = objs[i]->master_08->id_10;
+                int idNum = id;
+                if ((S480C20Player*)objs[i]->owner_0c == pl && (idNum < keepMin || idNum > keepMax)) {
                     if (only < 0) {
                         if (remove) {
                             RemoveAt_482670((M6213List*)tile, i);
                             i--;
                             n--;
-                        } else {
-                            obj->Kill_408030();
-                        }
+                        } else
+                            objs[i]->Kill_408030();
                     } else {
                         short k;
                         for (k = trec[only].nObj_19c; k >= 0; k--) {
@@ -2740,9 +2734,8 @@ void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, PTRINT unused, short y, short
                                 RemoveAt_482670((M6213List*)tile, i);
                                 i--;
                                 n--;
-                            } else {
+                            } else
                                 objs[i]->Kill_408030();
-                            }
                         }
                     }
                 }
@@ -2753,30 +2746,28 @@ void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, PTRINT unused, short y, short
         short type = trec[t].objId_106[j];
         if (type == -1)
             continue;
-        short d = trec[t].objDens_142[j];
         S480C20Master* m = pl->masters[type];
-        unsigned char place = trec[t].objPlace_17e[j];
-        if (m == 0)
-            continue;
-        for (; d > 0; d -= 1000) {
-            switch (place) {
-            case 0:
-                fx = rand_5FCA45() * 3.0518509e-05f + x;
-                fy = rand_5FCA45() * 3.0518509e-05f + y;
-                break;
-            case 1:
-                fx = x + 0.5f;
-                fy = y + 0.5f;
-                break;
-            }
-            int ok;
-            if (d >= 1000)
-                ok = 1;
-            else
-                ok = rand_5FCA45() * 1000 / 32767 < d;
-            if (ok) {
-                if (!m->CheckPlacement_24(pl, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0))
-                    m->Create_1c(pl, fx, fy, 0);
+        short d = trec[t].objDens_142[j];
+        unsigned char c = trec[t].objPlace_17e[j];
+        if (m) {
+            for (; d > 0; d -= 1000) {
+                switch (c) {
+                case 0:
+                    fx = rand_5FCA45() * 3.0518509e-05f + x;
+                    fy = rand_5FCA45() * 3.0518509e-05f + y;
+                    break;
+                case 1:
+                    fx = x + 0.5f;
+                    fy = y + 0.5f;
+                    break;
+                }
+                int ok = 1;
+                if (d < 1000)
+                    ok = rand_5FCA45() * 1000 / 32767 < d;
+                if (ok) {
+                    if (!m->CheckPlacement_24(pl, fx, fy, 0, 0, 1, 0, 1, 0, 1, 0, 0))
+                        m->Create_1c(pl, fx, fy, 0);
+                }
             }
         }
     }

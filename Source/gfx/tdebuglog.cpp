@@ -88,7 +88,7 @@ TDebugLog* TDebugLog::D_440B10(int flags)
 MATCH_FUNC(0x440B30)
 void T440B30::Other_440B30()
 {
-    *(void**)this = (void*)0x61E948;
+    SET_VTABLE(this, 61E948);
     ((TDebugLog*)this)->Close_440F00();
 }
 

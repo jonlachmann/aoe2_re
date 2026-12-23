@@ -116,7 +116,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
         RGE_Game_World* w = g_game_6645c4->world_41C;
         if (!w->game_state_29) {
         self->actor_08->owner_0c->Count_4AEA70(self->type_40, -1);
-        ((T628B7CPlayer*)self->actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)self->actor_08->owner_0c)->Attr_5A5AD0(self->type_40, 0));
+        ((T628B7CPlayer*)self->actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)self->actor_08->owner_0c)->Attr_5A5AD0(self->type_40), 0);
         if (!self->field_3c)
             ((T628B7CPlayer*)self->actor_08->owner_0c)->Release_59FA00(self->type_40);
         }
@@ -157,7 +157,7 @@ void TRIBE_Action_Make_Obj::Done_546A30(unsigned char ok)
     }
     if (field_3c == 1 || ((T628B7CPlayer*)actor_08->owner_0c)->CanMake_59F980(id, 1.0f, 1)) {
         actor_08->owner_0c->Count_4AEA70(type_40, 1);
-        ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, ((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
+        ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, ((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40), 0);
         SetState_4015F0(6);
         return;
     }
@@ -259,7 +259,7 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
         return 0;
     }
     actor_08->owner_0c->Count_4AEA70(type_40, -1);
-    ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
+    ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40), 0);
     SetState_4015F0(1);
     g_game_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
     ((TRIBE_Player*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
@@ -350,7 +350,7 @@ MATCH_FUNC(0x547080)
 int TRIBE_Action_Make_Obj::Cancel_547080()
 {
     actor_08->owner_0c->Count_4AEA70(type_40, -1);
-    ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
+    ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40), 0);
     SetState_4015F0(1);
     if (!field_3c)
         ((T628B7CPlayer*)actor_08->owner_0c)->Release_59FA00(type_40);

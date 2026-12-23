@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C524.cpp, Source/app/C_vt61C62C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61C524.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61CB58.hpp"
 #include "crt/crt_callees.hpp"
@@ -287,7 +288,7 @@ RGE_Action* RGE_Action::Init_409600(PTRINT a1, int a2)
 MATCH_FUNC(0x409630)
 void RGE_Action::Dtor_409630()
 {
-    *(void**)this = (void*)0x61D2C0;
+    SET_VTABLE(this, 61D2C0);
     this->SetTarget_409AD0(0);
     this->RGE_Action::SetTarget2_409B50(0);
     if (this->subActions_34 != 0)

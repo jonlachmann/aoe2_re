@@ -45,6 +45,7 @@ public:
     int group_count;             // +0x22B8C
 
     char Build_4C99D0();
+    void Dtor_4C99C0();
     bool IsWater_4C9A70(unsigned char terrain);
     void MarkShore_4C9AA0();
     void Connect_4C9C30(int group, int a, int b);

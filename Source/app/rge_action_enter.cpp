@@ -7,6 +7,7 @@
 // lives here: it must be the first function compiled in its TU to get the
 // original's separate EH epilogue on the read branch (see C_vt61C524.cpp for
 // the class's other bodies).
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -38,7 +39,6 @@ public:
 #include "C_vt61CAB4.hpp"
 
 // 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
-extern void sub_409630();
 
 // 0x402EB0 — install the vtable at 0x61C71C and forward to 0x409630.
 
@@ -352,8 +352,8 @@ T_402E10::T_402E10(RGE_Action_Object* unit, PTRINT a2, RGE_Action_Object* target
 MATCH_FUNC(0x402EB0)
 void RGE_Action_Enter::Dtor_402EB0()
 {
-    *(void**)this = (void*)0x61C71C;
-    sub_409630();
+    SET_VTABLE(this, 61C71C);
+    Dtor_409630();
 }
 
 #ifndef MATCHED_NATIVE

@@ -17,5 +17,6 @@ public:
     int Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7,
                  PTRINT a8, int a9, int a10, int a11, int a12, int a13,
                  int a14);
+    void Draw_4B9F60();                // 0x4B9F60 forwards to DrawAll_4B9600
     C_vt6230B0* D_4B9D50(int flags);   // 0x4B9D50 scalar deleting dtor
 };

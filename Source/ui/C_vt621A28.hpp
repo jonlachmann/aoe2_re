@@ -77,7 +77,7 @@ public:
     int f_cc, f_d0;                 // +0xCC/+0xD0
     char f_d4, f_d5;                // +0xD4/+0xD5
     char pad_d6[2];
-    int f_d8;                       // +0xD8
+    PTRINT f_d8;                       // +0xD8
     char pad_dc[8];
     float f_e4, f_e8, f_ec;           // +0xE4..+0xEC
     C_vt621A28_Dir dir_f0;          // +0xF0 (reset to 1,0,0)

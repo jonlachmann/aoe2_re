@@ -58,8 +58,8 @@ public:
     void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, PTRINT a7);
     int Move_487DE0();
     T621518List* LineHits_487E90(float x, float y, float z);
-    float SetZ_488000(int a);
-    float SetZ_48D400(int a);
+    float SetZ_488000(float z);
+    float SetZ_48D400(float z);
     int MakePrivateMaster_488030(RGE_Missile_Object* src);
     void RestoreMaster_488120();
     RGE_Missile_Object* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)
@@ -70,4 +70,6 @@ public:
     int Load_487AA0(int fd, PTRINT a2);
     void Save_434B20(int fd);
     void Save_487BE0(int fd);
+    void Relink_487BD0();               // 0x487BD0 slot +0x2C: the base 0x407FB0
+    unsigned char Update_487C40();      // 0x487C40 slot +0x24: the base 0x435AD0
 };

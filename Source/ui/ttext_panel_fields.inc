@@ -1,3 +1,4 @@
+#include "ptrint.h"
 // TTextPanel's own fields, +0xF8..+0x1A7. Included inside every class that is a
 // text panel (TTextPanel, TListPanel, TInputPanel and the constructor view), so
 // all of them have one layout whatever the pointer size. The four font handles
@@ -10,7 +11,7 @@
     short bottomLine_102;              // +0x102 end index
     short curLine_104;              // +0x104
     short field_106;              // +0x106
-    int font_108;                   // +0x108 font
+    PTRINT font_108;                   // +0x108 font
     int field_10c;                // +0x10C
     int field_110;                // +0x110
     int field_114;                // +0x114

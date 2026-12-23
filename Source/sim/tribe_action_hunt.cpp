@@ -485,7 +485,7 @@ public:
     virtual void u064(); virtual void u068(); virtual void u06c(); virtual void u070();
     virtual void u074(); virtual void u078(); virtual void u07c(); virtual void u080();
     virtual void u084();
-    virtual void SetTask_88(short id, int a2);  // +0x88
+    virtual void SetTask_88(short id, float v);  // +0x88
     virtual void Work_8C(float v, int a2, int a3);  // +0x8C
     virtual void u090(); virtual void u094(); virtual void u098(); virtual void u09c();
     virtual void u0a0(); virtual void u0a4(); virtual void u0a8(); virtual void u0ac();

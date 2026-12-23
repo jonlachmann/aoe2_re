@@ -10,7 +10,6 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 // 0x4C9FF0 — tail-call forwarder to 0x4C1160.
-extern void sub_4C1160();
 
 // 0x4CA060 — run the reset helper and report success.
 #include "ui/C_vt6237E0.hpp"   // folded: T4C1510
@@ -46,9 +45,9 @@ RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::D_4C9FD0(int flags)
     return this;
 }
 MATCH_FUNC(0x4C9FF0)
-void __cdecl sub_4C9FF0()
+void RGE_RMM_Standard_Module::Dtor_4C9FF0()
 {
-    sub_4C1160();
+    Destroy_4C1160();
 }
 MATCH_FUNC(0x4CA000)
 RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Init_4CA000(int a1)

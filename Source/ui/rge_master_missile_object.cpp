@@ -218,7 +218,7 @@ extern float g_flt_two_pi_62117c;
 // the 0x180-byte object through its ctor 0x4878C0.
 class SNew476F70 {
 public:
-    SNew476F70(RGE_Master_Missile_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew476F70(RGE_Master_Missile_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x180 - 4];
 };
@@ -370,16 +370,16 @@ void RGE_Master_Missile_Object::Dtor_476F60()
 }
 
 MATCH_FUNC(0x476F70)
-void* RGE_Master_Missile_Object::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Missile_Object::Make_476F70(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew476F70(this, arg, a2, a3, a4, 1);
+    return new SNew476F70(this, arg, x, y, z, 1);
 }
 
 // 0x477040 — clone: new 0x178-byte type-60 record copied from this.

@@ -47,5 +47,5 @@ public:
     void Set_474C20(float v, unsigned char attr);
     void Dtor_474AB0();
     RGE_Master_Animated_Object* D_474820(int flags);
-    void* Make_474AC0(struct S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_474AC0(struct S4778C0Arg* arg, float x, float y, float z);   // +0x1C make
 };

@@ -695,9 +695,14 @@ void __cdecl XaL3ScaleLsf_5F5A20(XaBits* b, XaL3* s, int ch)
 // 2026-12-23 wave 12 (549 -> 322): rewritten from the assembly. xr belongs to the short branch only (the original sets
 // its slot after lwin/cb), the long branch sets pretab and scf before gain, the region halves are signed `/ 2`.
 // Differentially tested: 300 random granules (side info, tables, bit positions) give the same state and bit reader.
-// Left: the original shares `ch * sizeof(XaChan)` between the three channel addresses and adds s again each time (ours
-// shares s + offset; 92 spellings of the addresses change nothing), keeps the count pointer in a slot, and has the
-// refill path of the first prefix walk at the end of the function.
+// Wave 12, second look (comments only, blk 322 unchanged). Structure found, not used here because it scores worse (376):
+// - there is no count pointer: s->ch[ch].count_1b00 is written directly, = 0 after l[3] and = i / 18 at the end;
+// - the three channel addresses share only `ch * size`, as in the original, when the file declares more in front of the
+//   function (about 220-470 symbols; <stdio.h> alone does it and keeps the other 16 functions matched). What the
+//   original file included is not known.
+// With both, 103 of 1434 instructions have no counterpart (registers and slot numbers ignored). Left: the original
+// spills xrpnt around the first prefix walk, ours keeps it in ebx; the refill block of the other prefix walk goes to the
+// end of the function; six slots (0x34, 0x3c, 0x40, 0x44, 0x48, 0x4c) are shared differently.
 WIP_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XaBits* b, XaL3* s, int gr, int ch)
 {

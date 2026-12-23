@@ -15,4 +15,6 @@ public:
     void DefineCommands_4CBD90();      // slot +0x0C
     TRIBE_RMM_Script_Module* Init_4CBD40(PTRINT a1, int a2);
     char PlaceLands_4CBFC0();          // slot +0x08
+    void Dtor_4CBD80();
+    void Dtor_4C5640();                // the RGE_RMM_Script_Module destructor
 };

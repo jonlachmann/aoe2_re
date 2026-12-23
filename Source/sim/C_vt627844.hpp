@@ -7,6 +7,7 @@
 // The bracketed levels have no header in the chain yet; their fields live in the
 // next class down (0x138..0x16F of the combat object are declared here).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -58,7 +59,7 @@ public:
     };
     short decayTimer_17C;              // +0x17C decay timer
     char pad_17E[2];
-    int field_180;                // +0x180
+    PTRINT field_180;                // +0x180
     char field_184;               // +0x184
     char pad_185[3];
     int id_188;                // +0x188

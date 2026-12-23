@@ -140,7 +140,7 @@ public:
     void AddWorker_531F30(int a1, int a2, int a3);
     int M_531380(short* b, short* c);
     int ActionProgress_537B60(short* a, short* b, short* c, int d, int e);
-    void MoveTo_537B30(PTRINT a1, int a2, int a3, int a4);
+    void MoveTo_537B30(PTRINT target, float x, float y, float z);
     void SetType_533A60(PTRINT a1);
     bool M_537770();
     void RestoreMaster_537C90();

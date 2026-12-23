@@ -19,7 +19,6 @@
 #include "vtable.h"
 
 // 0x4C99C0 — tail-call forwarder to 0x4BF2A0.
-extern void sub_4BF2A0();
 
 // 0x4C9980 — vtable-0x623A5C copy constructor: base init 4BF1C0(a1,a2,1),
 // literal vtable store, +0x24 = 2.1f, copy the 0x8AD6-dword block from src
@@ -36,9 +35,9 @@ RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a
 }
 
 MATCH_FUNC(0x4C99C0)
-void __cdecl sub_4C99C0()
+void RGE_RMM_Connection_Generator::Dtor_4C99C0()
 {
-    sub_4BF2A0();
+    D_4BF2A0();
 }
 
 #pragma function(memcpy)

@@ -584,6 +584,7 @@ public:
     void Inc_5A5190(int a1);
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
+    void Update_59D7F0();         // 0x59D7F0 slot +0x80: the base 0x4AC4B0
     TRIBE_Player* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
     void Add_5A3760(int index, float value);
     void Sub_5A3810(int index, float value);

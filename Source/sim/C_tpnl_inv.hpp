@@ -79,7 +79,7 @@ public:
     int active_6c;                  // +0x6C active
     int visible_70;                  // +0x70 visible
     char pad_74[0x8c - 0x74];
-    int background_mode_8c;                  // +0x8C background mode
+    PTRINT background_mode_8c;                  // +0x8C background mode
     char pad_90[0xf8 - 0x90];
     PTRINT field_f8;                  // +0xF8
     C_tpnl_inv_Player* player_fc;   // +0xFC

@@ -1,5 +1,6 @@
 // C_vt61E8C0 — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "vtable.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61E8C0.hpp"
@@ -14,7 +15,7 @@ MATCH_FUNC(0x43E740)
 C_vt61E8C0* C_vt61E8C0::M_43E740()
 {
     ((TDebugLog*)this)->Init_440A90();
-    *(void**)this = (void*)0x61E8C0;
+    SET_VTABLE(this, 61E8C0);
     field_10d4 = 0;
     field_10d8 = 0;
     field_10dc = 0;
@@ -41,6 +42,6 @@ C_vt61E8C0* C_vt61E8C0::D_43E790(int flags)
 MATCH_FUNC(0x43E7B0)
 void C_vt61E8C0::M_43E7B0()
 {
-    *(void**)this = (void*)0x61E8C0;
+    SET_VTABLE(this, 61E8C0);
     ((T440B30*)this)->Other_440B30();
 }

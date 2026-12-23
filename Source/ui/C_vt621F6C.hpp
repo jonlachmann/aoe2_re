@@ -47,7 +47,7 @@ public:
     virtual void SetColor_10(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)
     virtual void SetPositioning_18(int z0, int a1, PTRINT a2, int z1, int z2, int a3, int a3b, int a4, int a4b, TPanel* left, TPanel* top, TPanel* right, TPanel* bottom);
-    virtual void SetFixedPos_1C(int a1, PTRINT a2, int a3, int a4);           // +0x1C (0x4A0890)
+    virtual void SetFixedPos_1C(int a1, PTRINT a2, PTRINT a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
     virtual void RedrawOverlaps_24(TPanel* item, TPanel* skip, int arg); // +0x24 (0x4A0920)
     virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw

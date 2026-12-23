@@ -179,7 +179,7 @@ extern float g_flt_two_pi_62117c;
 // (S4778C0Arg / T5EA880 / T4778C0Ret: ui/C_vt621110.hpp)
 class SNew4778C0 {
 public:
-    SNew4778C0(RGE_Master_Moving_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4778C0(RGE_Master_Moving_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x12c - 4];
 };
@@ -224,7 +224,6 @@ public:
 // only when the +0x5b flag byte is 0.
 // S47A910: ui/C_vt620C7C.hpp
 
-extern void sub_474AB0();
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
@@ -471,20 +470,20 @@ MATCH_FUNC(0x4778B0)
 void RGE_Master_Moving_Object::Dtor_4778B0()
 {
     SET_VTABLE(this, 621110);
-    sub_474AB0();
+    ((RGE_Master_Animated_Object*)this)->Dtor_474AB0();
 }
 
 MATCH_FUNC(0x4778C0)
-void* RGE_Master_Moving_Object::Make_4778C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Moving_Object::Make_4778C0(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew4778C0(this, arg, a2, a3, a4, 1);
+    return new SNew4778C0(this, arg, x, y, z, 1);
 }
 
 MATCH_FUNC(0x477990)

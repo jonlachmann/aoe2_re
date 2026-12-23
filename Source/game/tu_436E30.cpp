@@ -22,12 +22,11 @@ C_cluster_436E30* C_cluster_436E30::Init_436E30(PTRINT a1)
     return this;
 }
 
-// 0x436E60 — free __cdecl call growing a null list with a zero count.
-extern int __stdcall sub_436E70(PTRINT a1);
+// 0x436E60 — free both arrays (grow to 0 entries).
 MATCH_FUNC(0x436E60)
-int __cdecl sub_436E60()
+void C_cluster_436E30::Clear_436E60()
 {
-    return sub_436E70(0);
+    Grow_436E70(0);
 }
 
 // 0x436E70 — realloc storage: allocate n 0x10-byte entries and n bytes of the

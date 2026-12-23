@@ -68,7 +68,6 @@ public:
 
 
 
-void sub_58A7E0();
 int __stdcall sub_4A2140(int,char*,int);
 void Init_4A6E40();
 void __cdecl sub_5F90B0(void*);
@@ -253,9 +252,6 @@ float TRIBE_Building_Object::Sub_48E2D0()
 
 void T474CE0::Other_474CE0(int a1)
 { ((Sb474CE0*)this)->M_474CE0(a1); }
-
-void S58A780::Other_58A7E0()
-{ sub_58A7E0(); }
 
 int __stdcall TInputPanel::Other_4A2140(int a1, char* a2, int a3)
 { return sub_4A2140(a1, a2, a3); }

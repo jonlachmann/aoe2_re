@@ -221,7 +221,6 @@ extern char g_vt_621028;
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
 // 0x474250 — install the vtable at 0x620C7C and forward to 0x4778B0.
-extern void sub_4778B0();
 
 // 0x474260 — vtable +0x64: allocate a 0xC-byte object and construct it (the
 // constructor is 58A130, which writes vtable 0x62AA3C and clears +4/+8).
@@ -237,7 +236,7 @@ public:
 // through its ctor 0x407AA0.
 class SNew4742C0 {
 public:
-    SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x138 - 4];
 };
@@ -471,7 +470,7 @@ MATCH_FUNC(0x474250)
 void S474250::M_474250()
 {
     SET_VTABLE(this, 620C7C);
-    sub_4778B0();
+    ((RGE_Master_Moving_Object*)this)->Dtor_4778B0();
 }
 
 MATCH_FUNC(0x474260)
@@ -481,16 +480,16 @@ void* RGE_Master_Action_Object::MakeActList_474260()
 }
 
 MATCH_FUNC(0x4742C0)
-void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew4742C0(this, arg, a2, a3, a4, 1);
+    return new SNew4742C0(this, arg, x, y, z, 1);
 }
 
 // 0x474390 — clone: new 0x11C-byte type-40 record copied from this.

@@ -16,6 +16,7 @@ public:
     RGE_Game_World* world;        // +0x08
 
     void Clear_487300();
+    void Dtor_4872F0();
     C_cluster_483790* GetQuadtree_487370(S4873F0Unit* u);
     C_cluster_483790* Find_4873A0(PTRINT a, int b);
     void Add_4873F0(S4873F0Unit* u);

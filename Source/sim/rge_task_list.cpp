@@ -39,7 +39,7 @@ S58A130* S58A130::Init_58A130()
 MATCH_FUNC(0x58A150)
 void RGE_Task_List::Dtor_58A150()
 {
-    *(void**)this = (void*)0x62AA3C;
+    SET_VTABLE(this, 62AA3C);
     Free_58A2F0();
 }
 

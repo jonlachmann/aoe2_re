@@ -5949,6 +5949,12 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
 // `if (!f3 && f9)` after the second button group. Written so, all blocks are in the original's places but ebx and ebp swap for
 // the whole function (blk 196): ralog gives player 14 there against the scan pointer's 17, with f9 first 18 (and the early tail merge
 // moves the f7 loop). Player needs +4; 60 spellings (block shapes, named locals, accessors) leave the 14 unchanged.
+// 2026-12-23 wave 12 round 2 (47 -> 22): f3 is tested before f9 as in the original, every block in place. Player's missing +4 comes
+// from one more live range in the block of the owner test: nb = 0 before that test instead of after it (player 18, ebp). The binary
+// stores nb's 0 only after the test (0x4E4ED2), so nb there is a GUESS (probably another value was live in that block); an owner / sel /
+// flag local, kind copies and other places for nb do not give it. Left besides that: rec's constant stores are scheduled later, and
+// the zero register starts at the M_4ADC10(4) test (`xor ebx,ebx; cmp eax,ebx`), ours one block later. Joint grid of rec order,
+// flag order, king and the (4) / (6) results (1655 bodies): 22. Rejected: `short i` (the original's index is an int).
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
@@ -5976,6 +5982,8 @@ void TRIBE_Screen_Game::M_4E4CE0()
     }
     unsigned char kind;
     kind = player->CommonClass_4ADCB0();
+    int nb;
+    nb = 0;
     if (((SGSelObj*)player_1214)->owner_c != player)
     {
         if (kind != 10 && kind != 2)
@@ -6006,8 +6014,6 @@ void TRIBE_Screen_Game::M_4E4CE0()
         return;
     }
     int f11, f16, f7, f9, f3;
-    int nb;
-    nb = 0;
     switch (kind)
     {
         case 2:
@@ -6087,6 +6093,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
                 short v12, v10, v2c, v2e, v1a, v22;
                 player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
                 rec.idx_4 = p->id_10;
+                rec.f0 = 0;
                 rec.f6 = -1;
                 rec.f8 = v12;
                 rec.fc = v10;
@@ -6096,14 +6103,13 @@ void TRIBE_Screen_Game::M_4E4CE0()
                 rec.f1c = v22;
                 rec.f20 = -1;
                 rec.f24 = -1;
-                rec.f0 = 0;
                 g_game_6645c4->GetString_41C920(p->f_c, text, 0x200);
                 M_4DFA70(text2, &rec, 0x13, p->f_e);
                 Button_4DFF50((PTRINT)shape_101c, nb++, 0x21, 0x13, p->id_10, p->f_e + 20000, 0, p->f_ac, 0,
                 text, text2, 0);
             }
         }
-        if (f9 && !f3)
+        if (!f3 && f9)
         {
             ShowButtons_4DFA20();
             return;
@@ -6126,12 +6132,12 @@ void TRIBE_Screen_Game::M_4E4CE0()
     }
     if (player->M_4ADC10(4))
     {
-        int has33 = 0;
+        int has36 = 0;
         int ok36 = 0;
         int ok33 = 0;
         int special = 0;
         int allMil = 1;
-        int has36 = 0;
+        int has33 = 0;
         int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
         for (int n = 0; n < player->val_24c; n++)
         {
@@ -6719,6 +6725,12 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // which the original reads again; its other edits (queue reused for flag, sel before player, getters): 76..81.
 // 2026-12-23 wave 12 (76): control flow read again from the assembly agrees with this body; joint grid of guards, queue / flag
 // forms and locals (6 min): 76. player loses ebx because its range is split (piece prio 13).
+// 2026-12-23 wave 12 round 2 (76): two pieces of player are cut differently. (1) Entry piece: in the original it (ebx) and the zero
+// (ebp) reach the first List_59E910 call; ours gets eax for the first blocks only (prio 13). (2) Second piece (from List_59E740): the
+// original's ends before the f17c test, which reads player from [esp+0x24]; ours covers it (ebx). A sweep's second `f17c4 == 10` in
+// front of `queue_n_1e2 <= 0` (blk 50) fixes (2) only and is wrong: the binary reads f17c4 in the two loops and nowhere between
+// (research would vanish on page 1). Tried: zero inits of i, n, queue, flag moved to earlier blocks (116 bodies), the forms of the
+// 0x2d / f17c / t tests (58), parameter types of SetupButton_4DFF50 (514), statement ablation (2500): none gives (1), best 76.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {

@@ -15,41 +15,15 @@
 #pragma intrinsic(memset)
 
 #ifndef MATCHED_NATIVE
-// 0x4A83B0 — A* tile search on the 255-wide tile grid from (sx, sy) to
-// (gx, gy) for unit u (or to the target object's footprint): open list =
+// 0x4A83B0 — A* tile search on the 255-wide tile grid from (x0, y0) to
+// (x1, y1) for unit obj (or to the target object's footprint): open list =
 // binary heap at +0x4F61C (1-based, [0] = sentinel), per-tile best cost at
 // +0xFE18 and arrival direction (tagged with the +0xCE634 generation) at
 // +0x14. Neighbours are visited clockwise from the up-left one; corner steps
 // need both orthogonal neighbours free (obstruction mask at 0x66DB74, then the
 // 0x4A9680 tile objects); gates of the unit's player count as free. On
-// success the path is traced back by 0x4A9710 and *len gets the cost; when the
+// success the path is traced back by 0x4A9710 and *dist gets the cost; when the
 // open list runs out (or the iteration budget) the closest tile is traced.
-// WIP (ours 4736 vs 4732 bytes, distance 553; was 914): logic checked
-// branch by branch (W9) and the block structure now follows the original:
-// - HeapPush's sift-up walks two indices (k and its parent p, both halved per
-//   step), not k/2 recomputed (fixed the loop shape).
-// - The original keeps 0xFE in eax for the `blk != 0xfe` tests, so every
-//   "bad" site is `mov eax,0xfe; mov [blk],eax; jmp checked`; VC6 only
-//   registers the constant with enough store sites, so the fall-through sites
-//   store per site and the jump sites share `bad`/`bad2` (mix found by a
-//   site-by-site climb; all-shared or all-per-site are worse).
-// - The gate search breaks out with `goto gateFound` (the loop exit falls
-//   into the per-site store, the entry test shares `bad`), and the map is
-//   re-read from +0x0C, not cached.
-// - The mask2 corner cases load the second neighbour into v and share one
-//   `v & mask2` test (the original's `mov edx,[..]; jmp; test ecx,edx`).
-// - `if (n > 0) do {...} while (n > 0)` puts the exhausted block after found
-//   like the original (`while (n > 0)` lays it out right after the loop).
-// - Direction cases written out one per value (Rule 1): VC6 merges them back
-//   but ny then gets its eax piece (`mov eax,[ny]; dec eax; mov [ny],eax`).
-// - The current cost is read into g before the heuristic call (`g -= ...`);
-//   the turn penalty and goal reset update nc itself.
-// Remaining: `bad` lands after the Blocked call instead of right after the
-// mask2 switch (case 0's first test keeps a per-site store); frame 0x474 vs
-// 0x478 (one dword slot fewer) and the register/slot choices that follow:
-// iter is ebx in ours (orig memory), cx stays in ebp so HeapDown's count CSE
-// gets no register (orig: ebp), c2 shares a slot with nidx in the original,
-// nc's last piece is ecx in the original (ours `inc [nc]`).
 // local view kept: the unit/object slot and field views (the search is the
 // only body that uses slots +0x118/+0x14C/+0x28C on the unit).
 #define V83(n) virtual void v##n();
@@ -87,21 +61,6 @@ struct TPathGroup_4A83B0 {
 extern int g_path_search_budget_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_path_skip_dirs_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
-// WIP: 541 instructions differ (was 553; permute: field ptr fp1=&u->master_08, decl reorders, comm swap field_0c+0x8e8c, swapped heap/dx/dy and cx/nx/cy/ny/ex/ey decl order, ++nx, compound bit<<1, comm swap ==; rejected candidate 450 that moved v=dir_14[idx] after use (used outer v=dir_14[nidx]) and cost write before check; restored add block). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 0x478 vs 0x474 = codegen: frame size, ours one dword slot fewer
-// WIP: 510 instructions differ (was 541; permute: restored original nidx/nc and xlo/xhi order and repaired invalid add-block cost/v swap; kept valid idx-before-heap and g-before-step order; cleaned neutral y decl order, compound expands, parens, fp2/fp3 temps, and mask comm). Left: register/scheduling differences.
-// WIP: 500 instructions differ (was 510; permute: kept iter/field increment swap, xlo/xhi decl order, and hc-before-ex order for gain; removed neutral tmp1 temp, restored ii increment and field postincrement). Left: register/scheduling differences.
-// slots 2026-12-18 (orig frame 0x478, ours 0x474): the original increments
-// field_ce630 right before the heap pop and iter at the end of the outer loop
-// (the permuter's swap; restoring it: 446 -> 455) and stores iter = 0 as an
-// immediate before the sqrt (iter never in a register; ours gets an ebx piece at
-// prio -7, `int iter = 0` before d: 449). The missing dword not found yet.
-// 2026-12-21 wave 5 (446 -> 396, scripted namesub2): `int ym = ny - 1;` named at the top of the
-// neighbour block and used for the case-4 `v = rows_1C[ny - 1][nx]` read (the other ny - 1 sites: no gain).
-// Then no `m = tobj->master_08` local (tobj->master_08 at its three uses, scripted unname.py): 396 -> 394;
-// dropping the permuter's fp1 slot pointer costs 2 (kept).
-// 2026-12-21 wave 6 (394 -> 385): accgreedy: the FindObj_5EA2C0 world read through an accessor.
-static inline RGE_Game_World* W4A83B0(RGE_Path_Finder* p) { return p->field_10; }
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -346,420 +305,355 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-22 wave 7 (385 -> 382): the tile-count `cnt` and the FindObj out-count `cnt` as one function-scope
-// local (C7/t/scopex.py greedy over declaration hoists/sinks/block wraps; no other edit helped).
-// 2026-12-23 wave 11 (382 -> 333): searched moves of independent locals/stores (goalY before xhi, iter before the heap
-// stores, step before the cost read) and one `||` for the two found tests.
-// 2026-12-23 wave 12 (333 -> 322): rewritten blind from the listing; the step cost is summed from separate locals (step, old,
-// hc, hn), and the diagonal switches set blk = 0xfe with one test after them, which VC6 threads away. About 25000 joint
-// variants. Rejected: 304 with `gate = 0` and a null test, 305 with units_14[g] read again after the loop (the original
-// does neither). Left: the frame is 4 bytes short (139 with stack offsets masked at 328), and the original pushes nx/ny
-// (ebx, eax) for the first estimate of an iteration where cx/cy (ebp, edi) are pushed here.
-WIP_FUNC(0x4A83B0)
-unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r, PTRINT target,
-                                           float* len, int a9, int a10, TPtList_4A6E60* path, char a12)
+// Tile (x, y) of the 255-wide search grids.
+static inline int TileIndex_4A83B0(int x, int y) { return x * 255 + y; }
+#define DIR_4A83B0(x, y) (((unsigned char (*)[255])dir_14)[x][y])
+#define COST_4A83B0(x, y) (((int (*)[255])cost_fe18)[x][y])
+// 2026-12-23 wave 12 (322 -> 0): rewritten blind. The neighbour is one pair n[2] (its two dwords give the frame), the grid
+// indices are 2-D accesses, and the bad-tile cases set flags (blocked, open, tile_cost) that VC6 threads into jumps.
+MATCH_FUNC(0x4A83B0)
+unsigned char RGE_Path_Finder::Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Static_Object* obj, float range, PTRINT target_id,
+                                           float* dist, int player, int type, TPtList_4A6E60* path, char near_only)
 {
-    if (!u) {
+    if (!obj) {
         if (path)
             path->count_0c = 0;
-        if (len)
-            *len = 0;
+        if (dist)
+            *dist = 0;
         return 0;
     }
-    if (!(sx >= 0 && sy >= 0 && sx <= field_04 && sy <= field_04 && gx >= 0 && gy >= 0 && gx <= field_04 &&
-          gy <= field_04)) {
-        if (len)
-            *len = 0;
-        if (path)
-            path->count_0c = 0;
-        return 0;
-    }
-    RGE_Static_Object* tobj = 0;
-    if (target != -1)
-        tobj = (RGE_Static_Object*)field_10->GetObject_5EA420(target);
-    int goalX = gx;
-    int goalY = gy;
-    int xhi = gx;
-    int xlo = gx;
-    int yhi = gy;
-    int ylo = gy;
-    if (tobj) {
-        if (u->Dist_52B460(tobj) <= r) {
-            if (len)
-                *len = 0;
+    if (x0 >= 0 && y0 >= 0 && x0 <= field_04 && y0 <= field_04 && x1 >= 0 && y1 >= 0 && x1 <= field_04 && y1 <= field_04) {
+        RGE_Static_Object* target = 0;
+        if (target_id != -1)
+            target = (RGE_Static_Object*)field_10->GetObject_5EA420(target_id);
+        int goal_x = x1;
+        int goal_y = y1;
+        int max_x = x1;
+        int min_x = x1;
+        int max_y = y1;
+        int min_y = y1;
+        if (target) {
+            if (obj->Dist_52B460(target) <= range) {
+                if (dist)
+                    *dist = 0;
+                if (path)
+                    path->count_0c = 0;
+                return 1;
+            }
+            goal_x = (int)target->world_x_38;
+            goal_y = (int)target->world_y_3c;
+            min_x = (int)(target->world_x_38 - target->master_08->radius_x_34);
+            min_y = (int)(target->world_y_3c - target->master_08->radius_y_38);
+            max_x = (int)(target->world_x_38 + target->master_08->radius_x_34 - 0.01f);
+            max_y = (int)(target->world_y_3c + target->master_08->radius_y_38 - 0.01f);
+        }
+        if (range > 1.0f && !target) {
+            if ((float)sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)) < range) {
+                if (dist)
+                    *dist = 0;
+                if (path)
+                    path->count_0c = 0;
+                return 1;
+            }
+        }
+        if (obj->GetSpeed_48E2D0() == 0.0f && obj->master_08->id_10 != 0x2a) {
+            if (dist)
+                *dist = 0;
             if (path)
                 path->count_0c = 0;
-            return 1;
+            return 0;
         }
-        goalX = (int)tobj->world_x_38;
-        goalY = (int)tobj->world_y_3c;
-        xlo = (int)(tobj->world_x_38 - tobj->master_08->radius_x_34);
-        ylo = (int)(tobj->world_y_3c - tobj->master_08->radius_y_38);
-        xhi = (int)(tobj->world_x_38 + tobj->master_08->radius_x_34 - 0.01f);
-        yhi = (int)(tobj->master_08->radius_y_38 + tobj->world_y_3c - 0.01f);
-    }
-    if (r > 1.0f && !tobj) {
-        int dx = gx - sx;
-        int dy = gy - sy;
-        if ((float)sqrt((double)(dx * dx + dy * dy)) < r) {
-            if (len)
-                *len = 0;
-            if (path)
-                path->count_0c = 0;
-            return 1;
+        int hard_mask = g_object_manager_66db74->Mask_49C070((float*)field_10->tbl_60[obj->master_08->terrain_table_6E]) ^ 0xff;
+        int soft_mask = (g_object_manager_66db74->Mask_49C070((float*)field_10->tbl_60[obj->master_08->terrain_table_6E]) ^ 0xff) | 0x4000;
+        id_count_ce638 = 0;
+        int ids[255];
+        int id_count = 1;
+        ids[0] = obj->id_04;
+        if (target) {
+            ids[1] = target->id_04;
+            id_count = 2;
         }
-    }
-    if (u->GetSpeed_48E2D0() == 0.0f && u->master_08->id_10 != 0x2a) {
-        if (len)
-            *len = 0;
-        if (path)
-            path->count_0c = 0;
-        return 0;
-    }
-    unsigned int mask1 =
-        g_object_manager_66db74->Mask_49C070((float*)field_10->tbl_60[u->master_08->terrain_table_6E]) ^ 0xff;
-    unsigned int mask2 =
-        (g_object_manager_66db74->Mask_49C070((float*)field_10->tbl_60[u->master_08->terrain_table_6E]) ^ 0xff) |
-        0x4000;
-    id_count_ce638 = 0;
-    int ids[255];
-    int nids = 1;
-    ids[0] = u->id_04;
-    if (tobj)
-        ids[nids++] = tobj->id_04;
-    if (u->group_id_78 == -1) {
-        for (int ii = 0; ii < u->id_list_count_60 && nids < 255; ii++) {
-            RGE_Static_Object* o = (RGE_Static_Object*)field_10->GetObject_5EA420(u->id_list_5c[ii]);
-            if (o && o->id_04 != u->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1))
-                ids[nids++] = o->id_04;
+        if (obj->group_id_78 == -1) {
+            for (int k = 0; k < obj->id_list_count_60 && id_count < 255; k++) {
+                RGE_Static_Object* o = (RGE_Static_Object*)field_10->GetObject_5EA420(obj->id_list_5c[k]);
+                if (o && o->id_04 != obj->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1))
+                    ids[id_count++] = o->id_04;
+            }
         }
-    }
-    if (u->group_id_78 != -1) {
-        TPathGroup_4A83B0* grp = (TPathGroup_4A83B0*)field_10->FindEffect_5EB0F0(u->group_id_78);
-        if (grp) {
-            int* q = grp->ids_d8;
-            for (int jj = 0; jj < grp->count_d0 && nids < 255; jj++)
-                if (q[jj] != u->id_04)
-                    ids[nids++] = q[jj];
+        if (obj->group_id_78 != -1) {
+            TPathGroup_4A83B0* group = (TPathGroup_4A83B0*)field_10->FindEffect_5EB0F0(obj->group_id_78);
+            if (group) {
+                int* list = group->ids_d8;
+                for (int n = 0; n < group->count_d0 && id_count < 255; n++)
+                    if (list[n] != obj->id_04)
+                        ids[id_count++] = list[n];
+            }
         }
-    }
-    if ((unsigned char)field_ce634 >= 0xf0) {
-        field_ce634 = 0;
-        memset(dir_14, 0xff, 0xfe01);
-    } else
-        field_ce634 += 8;
-    heap_count_ce62c = 1;
-    field_ce630 = 0;
-    TPathNode_4A83B0 best;
-    best.cost = sub_4A9630(sx, sy, gx, gy);
-    best.x = sx;
-    best.y = sy;
-    cost_fe18[sx * 255 + sy] = best.cost;
-    heap_4f61c[1].cost = best.cost;
-    heap_4f61c[1].x = sx;
-    heap_4f61c[1].y = sy;
-    heap_4f61c[0].cost = -2000000000;
-    int ex = gx - sx;
-    int ey = gy - sy;
-    int dist = (int)sqrt((double)(ex * ex + ey * ey));
-    int iter = 0;
-    int budget = dist * g_path_search_budget_64d4c8 / 100;
-    if (u->owner_0c->Get_48F970() == 1)
-        budget = dist * 2500 / 100;
-    int cx, cy, nx, ny;
-    int nidx;
-    int cnt;
-    if (heap_count_ce62c > 0) {
-        do {
-            if (g_path_search_budget_64d4c8 != -1 && iter > budget)
+        if ((unsigned char)field_ce634 >= 0xf0) {
+            field_ce634 = 0;
+            memset(dir_14, 0xff, sizeof(dir_14) - 3);
+        } else
+            field_ce634 += 8;
+        heap_count_ce62c = 1;
+        field_ce630 = 0;
+        TPathNode_4A83B0 best;
+        best.cost = sub_4A9630(x0, y0, x1, y1);
+        best.x = (unsigned char)x0;
+        best.y = (unsigned char)y0;
+        cost_fe18[x0 * 255 + y0] = best.cost;
+        heap_4f61c[1].x = (unsigned char)x0;
+        heap_4f61c[1].y = (unsigned char)y0;
+        heap_4f61c[1].cost = best.cost;
+        heap_4f61c[0].cost = -2000000000;
+        int iter = 0;
+        int d = (int)sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+        int limit = d * g_path_search_budget_64d4c8 / 100;
+        if (((S48F970Get*)obj->owner_0c)->Get_48F970() == 1)
+            limit = d * 2500 / 100;
+        if (heap_count_ce62c > 0) do {
+            if (g_path_search_budget_64d4c8 != -1 && iter > limit)
                 break;
             if (iter > 20000)
                 break;
-            cx = heap_4f61c[1].x;
-            cy = heap_4f61c[1].y;
-            nx = cx;
-            ny = cy;
-            int h = sub_4A9630(nx, ny, gx, gy);
-            int cdx = nx - gx;
-            int cdy = ny - gy;
-            float cd = (float)sqrt((double)(cdx * cdx + cdy * cdy));
-            if (!tobj) {
-                if (a12 ? cd - r < 1e-7f : cd < 1.0f)
+            int n[2];
+            int cur_x = heap_4f61c[1].x;
+            n[0] = heap_4f61c[1].x;
+            int cur_y = heap_4f61c[1].y;
+            n[1] = heap_4f61c[1].y;
+            int left = sub_4A9630(n[0], n[1], x1, y1);
+            float r = (float)sqrt((x1 - n[0]) * (x1 - n[0]) + (y1 - n[1]) * (y1 - n[1]));
+            if (!target) {
+                if (near_only) {
+                    if (r - range < 0.0000001f)
+                        goto found;
+                } else if (r < 1.0f)
                     goto found;
-            } else if (u->Dist_52B460(tobj) - r < 1e-7f || cd < 1.0f)
-                goto found;
-            if ((cx >= xlo && cx <= xhi && cy >= ylo && cy <= yhi))
-                goto found;
-            if (best.cost > h) {
-                best.cost = h;
+            } else {
+                if (obj->Dist_52B460(target) - range < 0.0000001f || r < 1.0f)
+                    goto found;
+            }
+            if (cur_x >= min_x && cur_x <= max_x && cur_y >= min_y && cur_y <= max_y) {
+found:
+                if (path && !Trace_4A9710(obj, x0, y0, path, player, type)) {
+                    path->count_0c = 0;
+                    return 0;
+                }
+                if (dist)
+                    *dist = (float)cost_fe18[cur_x * 255 + cur_y];
+                return 1;
+            }
+            if (left < best.cost) {
                 best.x = heap_4f61c[1].x;
                 best.y = heap_4f61c[1].y;
+                best.cost = left;
             }
             field_ce630++;
             heap_4f61c[1].x = heap_4f61c[heap_count_ce62c].x;
             heap_4f61c[1].y = heap_4f61c[heap_count_ce62c].y;
             heap_4f61c[1].cost = heap_4f61c[heap_count_ce62c].cost;
-            --heap_count_ce62c;
+            heap_count_ce62c--;
             HeapDown(1);
-            int dir, bit;
-            for (dir = 0, bit = 1; dir < 8; dir++, bit <<= 1) {
-                switch (dir) {
-                case 0:
-                    nx--;
-                    ny--;
-                    break;
-                case 1:
-                case 2:
-                    nx++;
-                    break;
-                case 3:
-                case 4:
-                    ny++;
-                    break;
-                case 5:
-                case 6:
-                    nx--;
-                    break;
-                case 7:
-                    ny--;
-                    break;
+            for (int i = 0, bit = 1; i < 8; i++, bit <<= 1) {
+                switch (i) {
+                    case 0: n[0]--; n[1]--; break;
+                    case 1: n[0]++; break;
+                    case 2: n[0]++; break;
+                    case 3: n[1]++; break;
+                    case 4: n[1]++; break;
+                    case 5: n[0]--; break;
+                    case 6: n[0]--; break;
+                    case 7: n[1]--; break;
                 }
                 int from;
-                {
-                    unsigned char v = dir_14[cx * 255 + cy];
-                    if ((v & 0xf8) == (unsigned char)field_ce634)
-                        from = v & 7;
-                    else
-                        from = 8;
-                }
+                if ((dir_14[TileIndex_4A83B0(cur_x, cur_y)] & 0xf8) == (unsigned char)field_ce634)
+                    from = dir_14[TileIndex_4A83B0(cur_x, cur_y)] & 7;
+                else
+                    from = 8;
                 if (g_path_skip_dirs_6536b0[from] & bit)
                     continue;
-                if (nx < 0 || ny < 0 || nx >= field_04 || ny >= field_08)
+                if (n[0] < 0 || n[1] < 0 || n[0] >= field_04 || n[1] >= field_08)
                     continue;
-                if (nx == sx && ny == sy)
+                if (n[0] == x0 && n[1] == y0)
                     continue;
-                int step = sub_4A9630(cx, cy, nx, ny);
-                int old = cost_fe18[cx * 255 + cy];
-                int hc = sub_4A9630(cx, cy, gx, gy);
-                int hn = sub_4A9630(nx, ny, gx, gy);
-                int nc = old - hc + (step + hn);
-                nidx = nx * 255 + ny;
-                unsigned char okD = (dir_14[nidx] & 0xf8) == (unsigned char)field_ce634 ? dir_14[nidx] & 7 : 0xff;
-                if (okD < 8 && cost_fe18[nidx] <= nc)
+                int step = sub_4A9630(cur_x, cur_y, n[0], n[1]);
+                int old = cost_fe18[TileIndex_4A83B0(cur_x, cur_y)];
+                int from_left = sub_4A9630(cur_x, cur_y, x1, y1);
+                int next_left = sub_4A9630(n[0], n[1], x1, y1);
+                int total = old - from_left;
+                step += next_left;
+                total += step;
+                unsigned char next_dir;
+                if ((DIR_4A83B0(n[0], n[1]) & 0xf8) == (unsigned char)field_ce634)
+                    next_dir = DIR_4A83B0(n[0], n[1]) & 7;
+                else
+                    next_dir = 0xff;
+                if (next_dir < 8 && COST_4A83B0(n[0], n[1]) <= total)
                     continue;
-                unsigned int m = g_object_manager_66db74->rows_1C[ny][nx];
-                if (m & mask1)
-                    goto terr;
-                switch (dir) {
-                case 0:
-                    if ((g_object_manager_66db74->rows_1C[ny][nx + 1] & mask1) ||
-                        (g_object_manager_66db74->rows_1C[ny + 1][nx] & mask1)) {
-                        goto terr;
-                    }
-                    break;
-                case 2:
-                    if ((g_object_manager_66db74->rows_1C[ny + 1][nx] & mask1) ||
-                        (g_object_manager_66db74->rows_1C[ny][nx - 1] & mask1)) {
-                        goto terr;
-                    }
-                    break;
-                case 4:
-                    if ((g_object_manager_66db74->rows_1C[ny][nx - 1] & mask1) ||
-                        (g_object_manager_66db74->rows_1C[ny - 1][nx] & mask1)) {
-                        goto terr;
-                    }
-                    break;
-                case 6:
-                    if ((g_object_manager_66db74->rows_1C[ny - 1][nx] & mask1) ||
-                        (g_object_manager_66db74->rows_1C[ny][nx + 1] & mask1)) {
-                        goto terr;
-                    }
-                    break;
-                }
-                goto clear;
-            terr: {
-                if (field_ce83c == -1 && field_ce840 == -1 && field_ce844 == -1)
-                    continue;
-                unsigned char tt = ((TPathMap_4A83B0*)field_0c)->rows_8e8c[ny][nx].terrain_05;
-                if (tt != field_ce83c && tt != field_ce840 && tt != field_ce844)
-                    continue;
-            }
-            clear:;
-                char atGoal = 0;
-                if ((nx == goalX && ny == goalY) || (nx >= xlo && nx <= xhi && ny >= ylo && ny <= yhi))
-                    atGoal = 1;
-                int blk = 1;
-                if (m & mask2) {
-                    if ((m & 0x3f00) == 0x500) {
-                        if (!u->owner_0c->IsSelf_4AAEE0(m >> 16)) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
-                        if (!(((TPathMap_4A83B0*)field_0c)->rows_8e8c[ny][nx].flags_0b & 0x60)) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
-                        int ox, oy;
-                        if (!((TPathMap_4A83B0*)field_0c)->Link_47CC40(nx, ny, &ox, &oy)) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
-                        TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
-                        int n = tile->count_0d;
-                        RGE_Static_Object* gate;
-                        int g;
-                        for (g = 0; g < n; g++) {
-                            gate = tile->units_14[g];
-                            if (gate->master_08->cls_16 == 0x27)
-                                goto gateFound;
-                        }
-                        blk = 0xfe;
-                        goto checked;
-                    gateFound:
-                        if (gate->IsVisiblePlayer_2E0(u->owner_0c->player_id) != 1) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
-                    } else {
-                        if (!atGoal) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
-                        if (atGoal == 1 && !tobj) {
-                            blk = 0xfe;
-                            goto checked;
-                        }
+                int** rows = g_object_manager_66db74->rows_1C;
+                unsigned int cell = rows[n[1]][n[0]];
+                int blocked = 0;
+                if (cell & hard_mask)
+                    blocked = 1;
+                else {
+                    switch (i) {
+                        case 0:
+                            if ((rows[n[1]][n[0] + 1] & hard_mask) || (rows[n[1] + 1][n[0]] & hard_mask))
+                                blocked = 1;
+                            break;
+                        case 2:
+                            if ((rows[n[1] + 1][n[0]] & hard_mask) || (rows[n[1]][n[0] - 1] & hard_mask))
+                                blocked = 1;
+                            break;
+                        case 4:
+                            if ((rows[n[1]][n[0] - 1] & hard_mask) || (rows[n[1] - 1][n[0]] & hard_mask))
+                                blocked = 1;
+                            break;
+                        case 6:
+                            if ((rows[n[1] - 1][n[0]] & hard_mask) || (rows[n[1]][n[0] + 1] & hard_mask))
+                                blocked = 1;
+                            break;
                     }
                 }
-                switch (dir) {
-                case 0:
-                    if ((g_object_manager_66db74->rows_1C[ny][nx + 1] & mask2) ||
-                        (g_object_manager_66db74->rows_1C[ny + 1][nx] & mask2)) {
-                        blk = 0xfe;
-                    }
-                    break;
-                case 2:
-                    if ((g_object_manager_66db74->rows_1C[ny + 1][nx] & mask2) ||
-                        (g_object_manager_66db74->rows_1C[ny][nx - 1] & mask2)) {
-                        blk = 0xfe;
-                    }
-                    break;
-                case 4:
-                    if ((g_object_manager_66db74->rows_1C[ny][nx - 1] & mask2) ||
-                        (g_object_manager_66db74->rows_1C[ny - 1][nx] & mask2)) {
-                        blk = 0xfe;
-                    }
-                    break;
-                case 6:
-                    if ((g_object_manager_66db74->rows_1C[ny - 1][nx] & mask2) ||
-                        (g_object_manager_66db74->rows_1C[ny][nx + 1] & mask2)) {
-                        blk = 0xfe;
-                    }
-                    break;
-                }
-                if (blk == 0xfe)
-                    goto checked;
-                if (Blocked_4A9680(nx, ny, ids, nids) == 1) {
-                    blk = 0xfe;
-                    goto checked;
-                }
-                switch (dir) {
-                case 0:
-                    if (Blocked_4A9680(nx + 1, ny, ids, nids) == 1 || Blocked_4A9680(nx, ny + 1, ids, nids) == 1) {
-                        blk = 0xfe;
-                        goto checked;
-                    }
-                    break;
-                case 2:
-                    if (Blocked_4A9680(nx, ny + 1, ids, nids) == 1 || Blocked_4A9680(nx - 1, ny, ids, nids) == 1) {
-                        blk = 0xfe;
-                        goto checked;
-                    }
-                    break;
-                case 4:
-                    if (Blocked_4A9680(nx - 1, ny, ids, nids) == 1 || Blocked_4A9680(nx, ny - 1, ids, nids) == 1) {
-                        blk = 0xfe;
-                        goto checked;
-                    }
-                    break;
-                case 6:
-                    if (Blocked_4A9680(nx, ny - 1, ids, nids) == 1 || Blocked_4A9680(nx + 1, ny, ids, nids) == 1) {
-                        blk = 0xfe;
-                        goto checked;
-                    }
-                    break;
-                }
-            checked:;
-                if (field_ce83c != -1 ? (blk == 0xfe && ((TPathMap_4A83B0*)field_0c)->rows_8e8c[ny][nx].count_0d != 0)
-                                      : blk == 0xfe) {
-                    if (a10 == -1)
+                if (blocked) {
+                    if (field_ce83c == -1 && field_ce840 == -1 && field_ce844 == -1)
                         continue;
-                    char found = 0;
-                    int ox1;
-                    ox1 = nx - 1;
-                    if (ox1 < 0)
-                        ox1 = 0;
-                    for (; ox1 <= nx + 1; ox1++) {
-                        if (ox1 < field_04 && !found) {
-                            int oy1;
-                            oy1 = ny - 1;
-                            if (oy1 < 0)
-                                oy1 = 0;
-                            for (; oy1 <= ny + 1; oy1++) {
-                                if (oy1 < field_08 && !found) {
-                                    cnt = 0;
-                                    int fo = field_10->FindObj_5EA2C0(a9, a10, ox1, oy1, &cnt, 0);
-                                    if (cnt > 0 && fo == -1)
-                                        found = 1;
+                    unsigned char terrain = ((TPathMap_4A83B0*)field_0c)->rows_8e8c[n[1]][n[0]].terrain_05;
+                    if (terrain != field_ce83c && terrain != field_ce840 && terrain != field_ce844)
+                        continue;
+                }
+                char at_goal = 0;
+                if ((n[0] == goal_x && n[1] == goal_y) || (n[0] >= min_x && n[0] <= max_x && n[1] >= min_y && n[1] <= max_y))
+                    at_goal = 1;
+                int tile_cost = 1;
+                if (cell & soft_mask) {
+                    if ((cell & 0x3f00) == 0x500) {
+                        int gate_x, gate_y;
+                        int open = 0;
+                        if (obj->owner_0c->IsSelf_4AAEE0(cell >> 16)
+                            && (((TPathMap_4A83B0*)field_0c)->rows_8e8c[n[1]][n[0]].flags_0b & 0x60)
+                            && ((TPathMap_4A83B0*)field_0c)->Link_47CC40(n[0], n[1], &gate_x, &gate_y)) {
+                            TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[gate_y][gate_x];
+                            for (int g = 0; g < tile->count_0d; g++) {
+                                RGE_Static_Object* o = tile->units_14[g];
+                                if (o->master_08->cls_16 == 0x27) {
+                                    if (o->IsVisiblePlayer_2E0(obj->owner_0c->player_id) == 1)
+                                        open = 1;
+                                    break;
                                 }
                             }
                         }
+                        if (!open)
+                            tile_cost = 0xfe;
+                    } else {
+                        if (!at_goal)
+                            tile_cost = 0xfe;
+                        if (at_goal == 1 && !target)
+                            tile_cost = 0xfe;
                     }
-                    if (found == 1)
+                }
+                if (tile_cost != 0xfe) {
+                    RGE_Object_Manager* mg = g_object_manager_66db74;
+                    switch (i) {
+                        case 0:
+                            if ((mg->rows_1C[n[1]][n[0] + 1] & soft_mask) || (mg->rows_1C[n[1] + 1][n[0]] & soft_mask))
+                                tile_cost = 0xfe;
+                            break;
+                        case 2:
+                            if ((mg->rows_1C[n[1] + 1][n[0]] & soft_mask) || (mg->rows_1C[n[1]][n[0] - 1] & soft_mask))
+                                tile_cost = 0xfe;
+                            break;
+                        case 4:
+                            if ((mg->rows_1C[n[1]][n[0] - 1] & soft_mask) || (mg->rows_1C[n[1] - 1][n[0]] & soft_mask))
+                                tile_cost = 0xfe;
+                            break;
+                        case 6:
+                            if ((mg->rows_1C[n[1] - 1][n[0]] & soft_mask) || (mg->rows_1C[n[1]][n[0] + 1] & soft_mask))
+                                tile_cost = 0xfe;
+                            break;
+                    }
+                }
+                if (tile_cost != 0xfe && Blocked_4A9680(n[0], n[1], ids, id_count) == 1)
+                    tile_cost = 0xfe;
+                if (tile_cost != 0xfe) {
+                    switch (i) {
+                        case 0:
+                            if (Blocked_4A9680(n[0] + 1, n[1], ids, id_count) == 1 || Blocked_4A9680(n[0], n[1] + 1, ids, id_count) == 1)
+                                tile_cost = 0xfe;
+                            break;
+                        case 2:
+                            if (Blocked_4A9680(n[0], n[1] + 1, ids, id_count) == 1 || Blocked_4A9680(n[0] - 1, n[1], ids, id_count) == 1)
+                                tile_cost = 0xfe;
+                            break;
+                        case 4:
+                            if (Blocked_4A9680(n[0] - 1, n[1], ids, id_count) == 1 || Blocked_4A9680(n[0], n[1] - 1, ids, id_count) == 1)
+                                tile_cost = 0xfe;
+                            break;
+                        case 6:
+                            if (Blocked_4A9680(n[0], n[1] - 1, ids, id_count) == 1 || Blocked_4A9680(n[0] + 1, n[1], ids, id_count) == 1)
+                                tile_cost = 0xfe;
+                            break;
+                    }
+                }
+                if (field_ce83c != -1 ? tile_cost == 0xfe && ((TPathMap_4A83B0*)field_0c)->rows_8e8c[n[1]][n[0]].count_0d : tile_cost == 0xfe) {
+                    if (type == -1)
+                        continue;
+                    int px = n[0] - 1;
+                    if (px < 0)
+                        px = 0;
+                    char hit = 0;
+                    for (; px <= n[0] + 1 && px < field_04 && hit == 0; px++) {
+                        int py = n[1] - 1;
+                        if (py < 0)
+                            py = 0;
+                        for (; py <= n[1] + 1 && py < field_08 && hit == 0; py++) {
+                            int found_count = 0;
+                            int id = field_10->FindObj_5EA2C0(player, type, px, py, &found_count, 0);
+                            if (found_count > 0 && id == -1)
+                                hit = 1;
+                        }
+                    }
+                    if (hit == 1)
                         continue;
                 }
-                unsigned char pd =
-                    (dir_14[cx * 255 + cy] & 0xf8) == (unsigned char)field_ce634 ? dir_14[cx * 255 + cy] & 7 : 0xff;
-                if (dir != pd)
-                    nc++;
-                if (atGoal == 1)
-                    nc = 0;
-                if (okD < 8 && nc >= cost_fe18[nidx])
+                unsigned char cur_dir;
+                if ((dir_14[TileIndex_4A83B0(cur_x, cur_y)] & 0xf8) == (unsigned char)field_ce634)
+                    cur_dir = dir_14[TileIndex_4A83B0(cur_x, cur_y)] & 7;
+                else
+                    cur_dir = 0xff;
+                if (i != cur_dir)
+                    total++;
+                if (at_goal == 1)
+                    total = 0;
+                if (next_dir < 8 && total >= COST_4A83B0(n[0], n[1]))
                     continue;
-                cost_fe18[nidx] = nc;
-                dir_14[nidx] = (dir & 7) | field_ce634;
-                HeapPush(nx, ny, nc);
-                if (atGoal == 1) {
-                    if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
+                COST_4A83B0(n[0], n[1]) = total;
+                DIR_4A83B0(n[0], n[1]) = (i & 7) | field_ce634;
+                HeapPush(n[0], n[1], total);
+                if (at_goal == 1) {
+                    if (path && !Trace_4A9710(obj, x0, y0, path, player, type)) {
                         path->count_0c = 0;
                         return 0;
                     }
-                    if (len)
-                        *len = (float)cost_fe18[cx * 255 + cy];
+                    if (dist)
+                        *dist = (float)cost_fe18[cur_x * 255 + cur_y];
                     return 1;
                 }
             }
             iter++;
         } while (heap_count_ce62c > 0);
-    }
-    goto fail;
-found: {
-    if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
-        path->count_0c = 0;
+        HeapPush(best.x, best.y, 0);
+        if (path && !Trace_4A9710(obj, x0, y0, path, player, type)) {
+            path->count_0c = 0;
+            return 0;
+        }
+        if (dist)
+            *dist = (float)best.cost;
         return 0;
     }
-    if (len)
-        *len = (float)cost_fe18[cx * 255 + cy];
-    return 1;
-}
-fail:;
-    HeapPush(best.x, best.y, 0);
-    if (path && !Trace_4A9710(u, sx, sy, path, a9, a10)) {
+    if (dist)
+        *dist = 0;
+    if (path)
         path->count_0c = 0;
-        return 0;
-    }
-    if (len)
-        *len = (float)best.cost;
     return 0;
 }
 #endif

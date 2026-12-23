@@ -4136,6 +4136,9 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // 2026-12-23 wave 12, J (2): about 10000 joint bodies, no gain; queued-shape +0x14 / +0x18 as int x / y (as 0x5DC6D0 stores them): 2.
 // Left: the reloads at the layer loop's exit come out in live-range heap order (row, lo, this, count; original count, this), so
 // the original has another number of live ranges earlier. Ablation flips it from many unrelated statements.
+// 2026-12-23 wave 12, L (2): only live-range ids are left: with `this`'s web given the next free id (31 for 19) in C2 the function is exact.
+// Needed: one web more, or one freed id less, before the split round that makes this / count. Extra symbols at any statement
+// and reads through inlines (sets of 1-8): 2.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {

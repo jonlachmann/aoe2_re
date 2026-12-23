@@ -18,7 +18,7 @@ public:
     T628B7C_PAD4(a) T628B7C_PAD4(b) T628B7C_PAD4(c) T628B7C_PAD4(d)
     T628B7C_PAD4(e) T628B7C_PAD4(f) T628B7C_PAD4(g)
     virtual void h0(); virtual void h1();
-    virtual void AddAttr_78(short i, float v);   // +0x78
+    virtual void AddAttr_78(short i, float v, char a3);   // +0x78
     T628B7C_PAD4(i0) T628B7C_PAD4(i1) T628B7C_PAD4(i2) T628B7C_PAD4(i3)
     T628B7C_PAD4(j0) T628B7C_PAD4(j1) T628B7C_PAD4(j2) T628B7C_PAD4(j3)
     T628B7C_PAD4(k0) T628B7C_PAD4(k1) T628B7C_PAD4(k2) T628B7C_PAD4(k3)
@@ -33,7 +33,7 @@ public:
     int IsHuman_48F970();
     void Count_4AEA70(int id, int delta);
     char CanMake_59F980(short id, float n, int a3);
-    float Attr_5A5AD0(int id, int a2);
+    float Attr_5A5AD0(int id);
     void Release_59FA00(short id);
 };
 #include "app/C_vt61CE24.hpp"   // folded: U403FC0, T628B7CUnit, T54B2B0Obj, T53FE60Obj

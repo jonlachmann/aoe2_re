@@ -53,7 +53,7 @@ public:
     void PlayAttackSound_4746F0(PTRINT a1);
     void PlayMoveSound_474740(PTRINT a1);
     void* MakeActList_474260();
-    void* Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_4742C0(S4778C0Arg* arg, float x, float y, float z);   // +0x1C make
     PTRINT GetAct_474400(short id);
     RGE_Master_Action_Object* D_473CB0(int flags);   // 0x473CB0 scalar deleting dtor
     void Save_474610(int fd);

@@ -80,11 +80,10 @@ TMusic_System* TMusic_System::Init_498700(char mode, PTRINT a2, PTRINT a3, PTRIN
 }
 
 // 0x4988D0 — tail-call forwarder to 0x498AD0.
-extern void sub_498AD0();
 MATCH_FUNC(0x4988D0)
-void __cdecl sub_4988D0()
+void TMusic_System::Dtor_4988D0()
 {
-    sub_498AD0();
+    Close_498AD0();
 }
 
 // 0x4988E0 — open the music source for the +0x104 mode: 1 = MCI sequencer

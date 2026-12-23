@@ -16,7 +16,6 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_49F630.hpp"
 
-extern "C" int __stdcall sub_4BCF50(int v);
 
 // TDropDownPanel — the 0x622744 panel object whose rows are rewritten by the
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
@@ -642,7 +641,7 @@ void TListPanel::SetInt_4B67D0(int v)
 }
 
 MATCH_FUNC(0x4B67E0)
-int TListPanel::Get_4B67E0()
+PTRINT TListPanel::Get_4B67E0()
 {
     return drawHighlight_1bc;
 }
@@ -660,7 +659,7 @@ void TListPanel::Focus_4B67F0(int on)
 MATCH_FUNC(0x4B6840)
 int TListPanel::HasValue_4B6840(int v)
 {
-    return sub_4BCF50(v) >= 0;
+    return FindValueIndex_4BCF50(v) >= 0;
 }
 
 #pragma function(strcmp)

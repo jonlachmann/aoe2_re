@@ -356,8 +356,18 @@ public:
 
 extern Dir655C70 g_build_dirs_655c70[];
 extern float g_flt_two_pi_62117c;  // 2*pi
+#ifdef MATCHED_NATIVE
+// the overlap test was folded onto a plain `return 1`; native_bind.py binds no call with another
+// argument count, its stub returned 0 and 0x5362A0 never counted a building as in the way
+#include "sim/C_cluster_456360.hpp"
+static int sub_5532F0(float, float, float, float, float, float, float, float)
+{
+    return C_cluster_456360::Get_5532F0();
+}
+#else
 extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
                               float bx0, float by0, float bx1, float by1);
+#endif
 
 // 0x536730 — splash damage around (x, y): walk the tiles within the master's
 // +0x138 radius (plus a 6-tile margin), skip `skip`, this, units whose
@@ -404,7 +414,7 @@ extern unsigned char g_740960;
 #define V_AT(n) virtual void va_##n();
 #include "sim/AttachUnit627428.hpp"   // AttachUnit627428
 class T530460Call { public: void EjectUnit_530460(AttachUnit627428* p, float a, float b); };
-class T408200Call { public: void MoveTo_408200(PTRINT a1, int a2, int a3, int a4); };
+class T408200Call { public: void MoveTo_408200(PTRINT target, float x, float y, float z); };
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
 
@@ -1017,7 +1027,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #endif
 
 // 0x538140 — tail-call forwarder to 0x48CB20.
-extern void sub_48CB20();
 
 class Td532eb0 {
 public:
@@ -3075,10 +3084,10 @@ AFTER:
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void TRIBE_Building_Object::MoveTo_537B30(PTRINT a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::MoveTo_537B30(PTRINT target, float x, float y, float z)
 {
     field_184 = 0;
-    ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);
+    ((T408200Call*)this)->MoveTo_408200(target, x, y, z);
 }
 
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
@@ -3259,10 +3268,11 @@ void TRIBE_Building_Object::NotifyAI_537F70(int kind, RGE_Action_Object* target,
     self->unit_ai_6c->Flush_416ED0();
 }
 
+class TRIBE_Combat_Object_538140 : public TRIBE_Combat_Object { public: void* Corpse_538140(); };   // declared here, not in the header: one more name there moves 0x51A2E0 (scr_sed.cpp)
 MATCH_FUNC(0x538140)
-void __cdecl sub_538140()
+void* TRIBE_Combat_Object_538140::Corpse_538140()
 {
-    sub_48CB20();
+    return ((RGE_Action_Object*)this)->Corpse_48CB20();
 }
 
 MATCH_FUNC(0x538150)

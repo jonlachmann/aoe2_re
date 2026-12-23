@@ -456,13 +456,12 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "ui/C_vt620D6C.hpp"
 
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
-extern void sub_4791D0();
 
 // 0x474AC0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0xA8-byte object through its ctor 0x419FA0.
 class SNew474AC0 {
 public:
-    SNew474AC0(RGE_Master_Animated_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew474AC0(RGE_Master_Animated_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0xa8 - 4];
 };
@@ -610,20 +609,20 @@ MATCH_FUNC(0x474AB0)
 void RGE_Master_Animated_Object::Dtor_474AB0()
 {
     SET_VTABLE(this, 620D6C);
-    sub_4791D0();
+    ((RGE_Master_Static_Object*)this)->Dtor_4791D0();
 }
 
 MATCH_FUNC(0x474AC0)
-void* RGE_Master_Animated_Object::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Animated_Object::Make_474AC0(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew474AC0(this, arg, a2, a3, a4, 1);
+    return new SNew474AC0(this, arg, x, y, z, 1);
 }
 
 // 0x474B90 — clone: new 0xC8-byte type-20 record copied from this.

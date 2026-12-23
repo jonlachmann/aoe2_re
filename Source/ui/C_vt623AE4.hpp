@@ -15,6 +15,7 @@ public:
     RGE_RMM_Standard_Module* Init_4CA000(int a1);
     char Generate_4CA020(PTRINT a1, int a2, int a3, int a4, char a5);
     char Reset_4CA060();
+    void Dtor_4C9FF0();
     void InitLands_4CA070(int a1);             // slot 8
     void InitTerrain_4CA390();                   // slot 0xC
     void InitObjects_4CA540();                   // slot 0x10

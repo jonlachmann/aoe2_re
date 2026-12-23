@@ -26,7 +26,7 @@ public:
     int Read_476E20(void* f, PTRINT a2, PTRINT a3, int a4);
     int Load_476EC0(int fd, void** tbl, PTRINT a3, PTRINT a4);
     void Dtor_476F60();
-    void* Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_476F70(S4778C0Arg* arg, float x, float y, float z);   // +0x1C make
     RGE_Master_Missile_Object* Clone_477040();
     void Update_4770B0(RGE_Master_Missile_Object* src);
     void Set_477110(float v, int id);

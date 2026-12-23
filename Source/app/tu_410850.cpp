@@ -1,5 +1,6 @@
 // C_vt61D524 — bodies moved out of free_app.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "vtable.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt61D524.hpp"
@@ -7,7 +8,7 @@
 
 
 // 0x410890 — install the vtable at 0x61D524 and forward to 0x440B30.
-extern void sub_440B30();
+#include "game/T440B30.hpp"
 #include "app/S410890.hpp"
 
 // Scalar deleting destructor wrappers.
@@ -19,7 +20,7 @@ MATCH_FUNC(0x410850)
 C_vt61D524* C_vt61D524::Init_410850()
 {
     ((TDebugLog*)this)->Init_440A90();
-    *(void**)this = (void*)0x61D524;
+    SET_VTABLE(this, 61D524);
     *((char*)this + 0xcec) = 0;
     return this;
 }
@@ -35,8 +36,8 @@ C_vt61D524* C_vt61D524::D_410870(int flags)
 MATCH_FUNC(0x410890)
 void S410890::M_410890()
 {
-    *(void**)this = (void*)0x61D524;
-    sub_440B30();
+    SET_VTABLE(this, 61D524);
+    ((T440B30*)this)->Other_440B30();
 }
 
 // 0x4108A0 — format into the +0xCEC buffer and pass it to the (empty) debug

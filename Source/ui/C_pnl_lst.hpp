@@ -35,12 +35,12 @@ public:
     int lastTick_1ac;                // +0x1AC last tick
     int tickInterval_1b0;                // +0x1B0 tick interval
     int autoScrollUp_1b4;                // +0x1B4 one-shot mode
-    int autoScrollDown_1b8;                // +0x1B8 one-shot gate
-    int drawHighlight_1bc;                // +0x1BC draw the selection highlight
-    int field_1c0;                // +0x1C0
+    PTRINT autoScrollDown_1b8;                // +0x1B8 one-shot gate
+    PTRINT drawHighlight_1bc;                // +0x1BC draw the selection highlight
+    PTRINT field_1c0;                // +0x1C0
     unsigned char separatorColor_1c4;      // +0x1C4 separator colour
     char pad_1c5[0x1c8 - 0x1c5];
-    int alwaysHighlight_1c8;                // +0x1C8 always highlight the selection
+    PTRINT alwaysHighlight_1c8;                // +0x1C8 always highlight the selection
     enum { kSizeof = 0x1CC };     // new(0x1CC) before the ctor 0x4B5950 in 0x4B1390 / 0x4A5230 (keeps the C1 name count of the dropped tail pad)
 
     int UpdateScroll_4BBD30(int v);
@@ -124,6 +124,6 @@ public:
     void Other_4A2140(PTRINT id, char* out, int size);
     void SetInt_4B5A00(int v);
     void SetInt_4B67D0(int v);
-    int Get_4B67E0();
+    PTRINT Get_4B67E0();
     void SetInt_4B6880(int v);
 };

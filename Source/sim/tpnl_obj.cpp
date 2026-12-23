@@ -191,7 +191,7 @@ typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 #ifndef MATCHED_NATIVE
 #include "types/sim/T59C600Tech.h"
 #include "sim/T5A9780Wld.hpp"   // T5A9780Wld
-class T5A9780Scr { public: PTRINT Get_4E8530(); int Get_4E8550(); };
+class T5A9780Scr { public: PTRINT Get_4E8530(); PTRINT Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 class T5A9780Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);

@@ -215,7 +215,6 @@ struct T4BB930Rec {
 extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 // 0x4BCE70 — stdcall forwarder to 0x4BCEB0.
-extern int __stdcall sub_4BCEB0(__int16 a1);
 
 #include "ui/C_pnl_lst.hpp"
 
@@ -474,7 +473,6 @@ void TListPanel::Other_4A2140(PTRINT a1, char* a2, int a3)
 extern char g_str_empty_73e354[];
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
-extern int __stdcall sub_4BD5B0(PTRINT a1);
 
 #include "vtable.h"
 
@@ -669,7 +667,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
             d0c = this->x_0c;
             d10 = this->y_10;
         }
-        int base = field_180;
+        PTRINT base = field_180;
         scrollbar_148->SetFixedPos_1C(field_17c - base + d0c, d10, base,
                           this->height_18);
     }
@@ -2279,11 +2277,12 @@ int TListPanel::GetCurLine_4BCE60()
     return curLine_104;
 }
 
+class TListPanel_4BCE70 : public TListPanel { public: void SetCurLine_4BCE70(short v); };   // declared here, not in the header: one more name there moves 0x51A2E0 (scr_sed.cpp)
 #pragma function(strcmp)
 MATCH_FUNC(0x4BCE70)
-int __stdcall sub_4BCE70(__int16 a1)
+void TListPanel_4BCE70::SetCurLine_4BCE70(short a1)
 {
-    return sub_4BCEB0(a1);
+    SetCurLine_4BCEB0(a1);
 }
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
@@ -2663,7 +2662,7 @@ PTRINT TListPanel::GetLineText2_4BD560(int a1)
 MATCH_FUNC(0x4BD5A0)
 int TListPanel::GetSelectedValue_4BD5A0()
 {
-    return sub_4BD5B0(curLine_104);
+    return GetLineValue_4BD5B0(curLine_104);
 }
 
 MATCH_FUNC(0x4BD5B0)
