@@ -226,6 +226,9 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
 
 // 2026-12-23 wave 11 (12): delete / placement new / dtor call / scoped object over each pointer with inline empty operator
 // new/delete, ctor and dtor (23 forms): all dropped.
+// Joint search over class shape (inline/virtual/no dtor, own operator delete, base, member) x 16 uses x 3 groupings (2880
+// forms): 12 at best. The slot is the `new` temporaries' ($T, read by the unwind funclets), so what writes it six times
+// must be EH-visible too.
 WIP_FUNC(0x4C56B0)
 char RGE_RMM_Script_Module::Generate_4C56B0()
 {
@@ -1131,6 +1134,10 @@ void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // 2026-12-23 wave 10 (88 -> 69): one `return 1` for the remark block and the rest: the remark switch's
 // cases `break` and everything after it is the block's `else` (A10's gotoinl3 found it as the final
 // `return 1` jumping into the remark block's own `return 1`; the returns-in-cases form scores the same).
+// 2026-12-23 wave 11 (69 -> 50): case 6 with the error arm first and its own `break`, as cases 4/5. Left: ebp keeps the
+// constant 2 through the last `random_state == 2` check (the original compares with the immediate there), which shifts
+// the eax/ecx/edx round robin of everything after it. 592 joint spellings of the two guards, `skipping` and the final
+// switch (nested ifs, ||, inline predicates, int/byte copies of the depth): none ends the web earlier.
 WIP_FUNC(0x4C7900)
 char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
@@ -1251,13 +1258,13 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
                 }
                 break;
             case 6:
-                if (if_depth_289f8 > 0) {
-                    if_depth_289f8--;
-                    if (if_state_28868[if_depth_289f8] == 2)
-                        sub_4378C0(g_rms_log_73fe44, "%s", text);
-                } else {
+                if (if_depth_289f8 <= 0) {
                     sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
+                    break;
                 }
+                if_depth_289f8--;
+                if (if_state_28868[if_depth_289f8] == 2)
+                    sub_4378C0(g_rms_log_73fe44, "%s", text);
                 break;
             }
         }
