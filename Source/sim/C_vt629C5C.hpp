@@ -351,7 +351,9 @@ public:
     int sn_initial_attack_delay_348;  // +0x348
     char pad_34C[0x74];
     int sn_initial_attack_delay_type_3c0;                     // +0x3C0 sn[134]
-    char pad_3c4[0x444 - 0x3c4];
+    char pad_3c4[0x3f8 - 0x3c4];
+    int sn148_3f8;                // +0x3F8 sn[148]
+    char pad_3fc[0x444 - 0x3fc];
     int sn_initial_exploration_required_444;                     // +0x444 sn[167]
     char pad_448[0x4b8 - 0x448];
     int sn_coop_share_attacking_4b8;                     // +0x4B8 sn[196]

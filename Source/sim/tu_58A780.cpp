@@ -21,7 +21,7 @@
 
 void sub_58A9A0();
 
-#include "ui/C_cluster_4ED280.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.
@@ -168,15 +168,15 @@ void sub_58A7E0()
 }
 
 MATCH_FUNC(0x58A7F0)
-void S58SetBulk::SetInt_58A7F0(int v)
+void S58A780::M_58A7F0(int v)
 {
-    *(int*)((char*)this + 0x194) = v;
+    mute_194 = v;
 }
 
 MATCH_FUNC(0x58A800)
-int T4ED280Bulk::M_58A800()
+int S58A780::Muted_58A800()
 {
-    return *(int*)((char*)this + 0x194);
+    return mute_194;
 }
 
 MATCH_FUNC(0x58A810)
@@ -244,7 +244,7 @@ int S58A780::M_58A9D0(PTRINT a1)
     for (int i = 0; i < 4; i++)
     {
         S58AObj* p = new S58AObj(a1, (PTRINT)g_str_silence_659E78, -1);
-        *(PTRINT*)((char*)this + i * sizeof(void*)) = (PTRINT)p;
+        snd_00[i] = p;
     }
     return 1;
 }

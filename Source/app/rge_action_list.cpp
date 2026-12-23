@@ -164,21 +164,21 @@ char* RGE_Action_List::Make_4058E0(int fd, short type)
 {
     switch (type) {
     case 9:
-        return (char*)new L401000(fd, (*(int*)&owner_04));
+        return (char*)new L401000(fd, (*(PTRINT*)&owner_04));
     case 10:
-        return (char*)new L402990(fd, (*(int*)&owner_04));
+        return (char*)new L402990(fd, (*(PTRINT*)&owner_04));
     case 4:
-        return (char*)new L4039B0(fd, (*(int*)&owner_04));
+        return (char*)new L4039B0(fd, (*(PTRINT*)&owner_04));
     case 5:
-        return (char*)new L403CF0(fd, (*(int*)&owner_04));
+        return (char*)new L403CF0(fd, (*(PTRINT*)&owner_04));
     case 8:
-        return (char*)new L406460(fd, (*(int*)&owner_04));
+        return (char*)new L406460(fd, (*(PTRINT*)&owner_04));
     case 1:
-        return (char*)new L407360(fd, (*(int*)&owner_04));
+        return (char*)new L407360(fd, (*(PTRINT*)&owner_04));
     case 0x15:
-        return (char*)new L406230(fd, (*(int*)&owner_04));
+        return (char*)new L406230(fd, (*(PTRINT*)&owner_04));
     case 13:
-        return (char*)new L405680(fd, (*(int*)&owner_04));
+        return (char*)new L405680(fd, (*(PTRINT*)&owner_04));
     case 2:
         return 0;
     }

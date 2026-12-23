@@ -17,7 +17,7 @@
 
 void sub_58A9A0();
 
-#include "ui/C_cluster_4ED280.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 // 0x58A810 — chat line hook: "!MUTE" / "!NOMUTE" (case-insensitive prefix,
 // only when `cmd`) set +0x194; unless muted, a leading number plays taunt n.

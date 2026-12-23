@@ -17,9 +17,9 @@ struct S4873F0Unit { char pad[0x6e]; short kind_6e; };
 MATCH_FUNC(0x4872D0)
 C_cluster_4872D0* C_cluster_4872D0::Init_4872D0(PTRINT v)
 {
-    (*(int*)&items) = 0;
+    items = 0;
     count = 0;
-    (*(int*)&world) = v;
+    (*(PTRINT*)&world) = v;
     return this;
 }
 

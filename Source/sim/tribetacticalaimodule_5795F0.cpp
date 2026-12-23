@@ -511,7 +511,7 @@ extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
-#include "ui/C_cluster_4ED280.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,

@@ -13,6 +13,7 @@ public:
     int mute_194;                 // +0x194 (0x58A7F0 / 0x58A800)
     int M_58A9D0(PTRINT a1);
     void M_58A7F0(int a1);
+    int Muted_58A800();
     S58A780* Init_58A780(int a1);
     int Chat_58A810(char* text, char cmd);
     int Play_58A8B0(int n);
@@ -20,8 +21,4 @@ public:
     void Free_58A9A0();
     void Other_58A7E0();          // 0x58A7E0 teardown (tail-calls 0x58A9A0; the matched body is the free
                                   // sub_58A7E0 in sim/tu_58A780.cpp, forwarded natively)
-};
-class S58SetBulk {
-public:
-    void SetInt_58A7F0(int v);
 };

@@ -580,7 +580,7 @@ extern void __cdecl sub_4EE210();
 #pragma intrinsic(strlen)
 
 // ---- from Source/ui/C_cluster_4ED280.cpp
-#include "C_cluster_4ED280.hpp"
+#include "game/C_cluster_422A40.hpp"
 #include "sim/C_vt62C1E0.hpp"   // structure pass 2: the global
 #include "matched_mem.h"
 
@@ -1229,9 +1229,9 @@ void TRIBE_Screen_Main_Menu::BuildOptions_4ED280()
     S58A780* r = g->GetDisplay_422A70();
     if (r == 0)
         return;
-    if (((T4ED280Bulk*)r)->M_58A800() != 0)
+    if (r->Muted_58A800() != 0)
         return;
-    ((T4ED280Obj*)voice_check_97c)->SetState_F4(1);
+    ((TButtonPanel*)voice_check_97c)->SetState_F4(1);
 }
 
 // 0x4ED310 — pass a1 to slot +0x14 of the +0x990, +0x988, +0x994, +0x998

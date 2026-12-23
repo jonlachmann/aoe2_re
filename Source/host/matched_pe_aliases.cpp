@@ -202,8 +202,6 @@ void S408650Nop::M_408650(int a1)
 void T4A0C10::Other_4A0C10(int a1)
 { ((S4A0C10*)this)->S4A0C10::M_4A0C10(a1); }
 
-void S58A780::M_58A7F0(int a1)
-{ ((S58SetBulk*)this)->S58SetBulk::SetInt_58A7F0(a1); }
 
 void Td474250::Other_474250()
 { ((S474250*)this)->S474250::M_474250(); }
@@ -224,7 +222,7 @@ void T4B9D70::Other_4B9D70()
 int T48F970::Other_48F970()
 { return ((RGE_Action_Object*)this)->RGE_Action_Object::GetId_48F970(); }
 
-int T4364F0::Other_4364F0(int a1, int a2)
+int T4364F0::Other_4364F0(PTRINT a1, PTRINT a2)
 { return ((TRIBE_Screen_Options*)this)->TRIBE_Screen_Options::Nop_4364F0(a1, a2); }
 
 int T567BD0::Get_567BD0(int a1)
@@ -283,6 +281,6 @@ void sub_4654D0()
 // 0x5EA410: linker-folded `xor eax,eax; ret 4`, called by 0x521870 on the
 // sound manager.
 #include "sim/C_cluster_520CE0.hpp"
-int TSound_Driver::Stub_5EA410(int)
+int TSound_Driver::Stub_5EA410(PTRINT)
 { return 0; }
 

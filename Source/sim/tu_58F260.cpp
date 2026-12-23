@@ -54,7 +54,7 @@ extern void __cdecl sub_55A0D0(int a1);
 // Scalar deleting destructor wrappers.
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
-#include "ui/C_cluster_4ED280.hpp"
+#include "game/C_cluster_422A40.hpp"
 
 #ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,

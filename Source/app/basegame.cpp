@@ -3019,7 +3019,7 @@ MATCH_FUNC(0x41DBA0)
 int RGE_Base_Game::slot38_41DBA0()
 {
     T422980* p = new T422980(((PTRINT)this->hwnd_28));
-    *(int*)&g_chat_log_664524 = (PTRINT)(size_t)p;
+    g_chat_log_664524 = (TChatLog*)p;
     return p != 0;
 }
 
@@ -3092,7 +3092,7 @@ int RGE_Base_Game::SetupComm_41DE50()
 {
 #ifndef MATCHED_NATIVE
     APPV->screen_1b0 = new T425750((PTRINT)APPV->hwnd_28, APPV->cfg_24->opt_878,
-        *(int*)&g_chat_log_664524, APPV->cfg_24->r900);
+        *(PTRINT*)&g_chat_log_664524, APPV->cfg_24->r900);
     APPV->screen_1b0->M_408650((PTRINT)APPV->blk_1078);
     if (APPV->screen_1b0 == 0)
         return 0;
@@ -3135,7 +3135,7 @@ int RGE_Base_Game::SetupComm_41DE50()
         b3 = *(int*)(cfg + 0x90c);
     }
     ((S47C4Screen*)p)->Init_425750(hwnd, (PTRINT)(size_t)cfg,
-        *(int*)&g_chat_log_664524, b0, b1, b2, b3);
+        *(PTRINT*)&g_chat_log_664524, b0, b1, b2, b3);
     this->comm_1B0 = p;
     ((S408650Nop*)p)->M_408650(
         (PTRINT)(size_t)(this->block_1078));

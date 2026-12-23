@@ -153,7 +153,7 @@ MATCH_FUNC(0x41A740)
 void RGE_Active_Sprite_List::M_41A740(PTRINT a1)
 {
     (this)->Clear_41A690();
-    (*(int*)&this->list_4) = a1;
+    (*(PTRINT*)&this->list_4) = a1;
 }
 
 // Add a sprite for `g` (or bump the existing one's reference count), keeping

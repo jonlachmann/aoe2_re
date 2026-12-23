@@ -2192,7 +2192,7 @@ int TRIBE_Game::StartMovie_5B4590(int id, char* name)
     videoWnd_1460 = MCIWndCreate_5ECE3E(hwnd_28, *(int*)(CV_CFG() + 0x410), 0x50001f0a, path);
     if (videoWnd_1460 == 0)
         goto fail;
-    *(int*)&this->videoProc_1468 = GetWindowLongA(videoWnd_1460, -4);
+    *(PTRINT*)&this->videoProc_1468 = GetWindowLongA(videoWnd_1460, -4);
     SetWindowLongA(videoWnd_1460, -4, (long)WndProc_5B4AE0);
     if (this->field_1480 == 0)
         VIEW_5B4590->SetPalette_45F5C0(SendMessageA(videoWnd_1460, 0x47e, 0, 0));

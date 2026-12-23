@@ -25,13 +25,13 @@ extern void __cdecl sub_55A0D0(int a1);
 // Scalar deleting destructor wrappers.
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
-#include "ui/C_cluster_4ED280.hpp"
+#include "sim/C_vt629C5C.hpp"
 #include "crt/win32_imports.hpp"
 
 MATCH_FUNC(0x580B20)
-int T4ED280Bulk::Get_580B20(int unused)
+int TribeTacticalAIModule::Rate_580B20(int unused)
 {
-    return *(int*)((char*)this + 0x3f8);
+    return sn148_3f8;
 }
 
 // 0x580B30 — look up a1 in the +0x564 table and, when its +0x04 key equals a2,

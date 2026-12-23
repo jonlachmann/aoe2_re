@@ -2223,7 +2223,7 @@ void RGE_Game_World::SoundsInit_5E45E0()
 MATCH_FUNC(0x5E4610)
 void RGE_Game_World::SetGame_5E4610(PTRINT a1)
 {
-    *(int*)&this->game_0c = a1;
+    *(PTRINT*)&this->game_0c = a1;
     ((T43A410*)this->sim_68)->SetComm_43A410(a1);
 }
 
