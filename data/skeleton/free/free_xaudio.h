@@ -139,5 +139,5 @@ void sub_5F8760();  // size 71, calls 5, matched, module xaudio
 void sub_5F87B0();  // size 32, calls 0, matched, module xaudio
 void sub_5F87D0();  // size 273, calls 2, matched, module xaudio
 void sub_5F8900();  // size 489, calls 2, matched, module xaudio
-void sub_5F8B00();  // size 683, calls 1, wip, module xaudio
+void sub_5F8B00();  // size 683, calls 1, matched, module xaudio
 void sub_5F8DC0();  // size 273, calls 1, matched, module xaudio

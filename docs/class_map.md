@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6958 |
-| wip | 76 |
+| matched | 6959 |
+| wip | 75 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -604,7 +604,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | runtime-data | 20 | 20 | 0 | 0 |
 | sim | 1211 | 1202 | 9 | 0 |
 | ui | 1160 | 1144 | 16 | 0 |
-| xaudio | 138 | 130 | 8 | 0 |
+| xaudio | 138 | 131 | 7 | 0 |
 
 ## Skeleton tree
 `data/skeleton/` holds declarations only, generated from this map and
