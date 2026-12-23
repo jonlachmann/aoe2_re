@@ -314,9 +314,6 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
 MATCH_FUNC(0x5A6F90)
 int TRIBE_Panel_Inven::HandleIdle_5A6F90()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     Base_4A1160();
     int s = g_game_6645c4->gameMode_1D8;
     if ((s == 4 || s == 6 || s == 7 || s == 5) && player_fc)
@@ -355,7 +352,6 @@ int TRIBE_Panel_Inven::HandleIdle_5A6F90()
         }
     }
     return 0;
-#endif
 }
 
 // 0x5A70E0 — set the tracked player at +0xFC, refresh the cached resource
@@ -451,9 +447,6 @@ void TRIBE_Panel_Inven::SetRowFlag_5A72E0(unsigned int a1, char a2)
 MATCH_FUNC(0x5A7340)
 int TRIBE_Panel_Inven::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (!Contains_CC(x, y))
         return 0;
     int mode = g_game_6645c4->helpMode_B48;
@@ -465,7 +458,6 @@ int TRIBE_Panel_Inven::GetHelp_5A7340(int x, int y, int* help, int* a4, int* pag
     if (flag)
         *flag = 0;
     return 1;
-#endif
 }
 
 MATCH_FUNC(0x5A73C0)
