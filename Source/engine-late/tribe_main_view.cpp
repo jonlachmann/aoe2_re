@@ -1477,21 +1477,9 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
 #endif
 
 #ifndef MATCHED_NATIVE
-// WIP 2026-12-17 (Scripts/guided_search.py, blk 54 -> 1): `d < f158` arm first and the
-// `!a3` exit joined to the later `return 0` fixed every register; left: the original lays
-// the 0xBFB/picked arm after the big out-of-range block (ours right after the test: one
-// moved block, jump sizes shift by 6 bytes). The no-else spelling gives the same layout.
-// blk-near 2026-12-18: 2 tries + guided_search, best blk 1 (baseline), no drop.
-// Left: 0xBFB block after big out-of-range block vs right after test; inverted d >= f158 arms gave
-// big block first but swapped 0xBFB/0xBFC block order (11); independent ifs no-else stayed 1.
-// close-wave 2026-12-18: the orig's 0xBFB block shares only the call with 0xBFC (n=1 merge, not in
-// the jumps.sh FlowOpts log) and sits between the big block's `return 1` and 0xBFC. Labels don't move
-// it: `goto close` with close: before or after bad:, the big block moved out of the loop under its own
-// label, `break` instead of goto picked, `sk->f158 > d`, `!(d >= f158)`, nested if for f134: all 1.
-// Inverted arms (also with goto close) give big, 0xBFC, 0xBFB with the merge reversed (11); per-site
-// 0xBFC copies 75/44.
-// 2026-12-22 wave 9 (1): armswap/ifswap: the inverted d < f158 test 11 again.
-WIP_FUNC(0x5E1470)
+// MATCH 2026-12-23 (wave 11): the two refusals leave the unit loop with a status (err 1 = too close, 2 = can't
+// attack) that is tested after it; C2 threads the known values, which lays the 0xBFB arm between the big block and 0xBFC.
+MATCH_FUNC(0x5E1470)
 int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
 {
     short count;
@@ -1510,6 +1498,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
     if (o || (g_last_clicked_id_65e578 != -1 && abs(g_last_click_x_772240 - x) < 20 && abs(g_last_click_y_772244 - y) < 20 &&
               timeGetTime() - g_last_click_time_77223c <= 300 &&
               (o = ((E5E2Obj*)table_108->GetObject_5EA420(g_last_clicked_id_65e578))) != 0 && ((E5E1Unit*)o)->Ok_d4())) {
+        int err = 0;
         if (out) {
             for (int k = 0; k < player_10c->nsel_24c; k++) {
                 E5E1Unit* s = (E5E1Unit*)player_10c->sels_1a8[k];
@@ -1517,8 +1506,8 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
                     E5E2Kind* sk = ((E5E2Obj*)s)->kind_8;
                     float d = s->Dist_52B460(o);
                     if (d < sk->f158) {
-                        g_game_6645c4->slot_017(0xbfb, player_10c->id_9c);
-                        goto picked;
+                        err = 1;
+                        break;
                     } else {
                         if (d > sk->f134 && s->Range_118() == 0.0f) {
                             {
@@ -1552,16 +1541,18 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
                                 if (ok)
                                     return 1;
                             }
-                            goto bad;
+                        bad:
+                            err = 2;
+                            break;
                         }
                     }
                 }
             }
         }
-        goto picked;
-    bad:
-        g_game_6645c4->slot_017(0xbfc, player_10c->id_9c);
-    picked:
+        if (err == 1)
+            g_game_6645c4->slot_017(0xbfb, player_10c->id_9c);
+        else if (err == 2)
+            g_game_6645c4->slot_017(0xbfc, player_10c->id_9c);
         if (o) {
             int r;
             if (a5 && o == Find_130(x, y, 0, 3, 0, 0, 0, a5)) {
