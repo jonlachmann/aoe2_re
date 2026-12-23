@@ -924,12 +924,30 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // in ebx at the top (`xor ebx,ebx`, `cmp eax,ebx`, `push ebx`), the original uses immediates.
 // 2026-12-22 wave 9 (67): ours registers #0 at `target = 0` like 0x4E9C20 did (an init the original lacks?):
 // no extra zero use found yet; armswap/ifswap/contwrap: no.
+// 2026-12-23 wave 11 (67 -> 59): the message as a typed struct instead of `c + offset` casts (the original copies x/y as
+// ints when passing them on, a cast access goes through the x87). Left: #0 takes ebx at `target = 0`, the original keeps
+// n there until the Build call; no gain from target/count/loop/exit spellings searched jointly on top of the struct.
+// Command 117: order kind, target and point for the listed units.
+struct Cmd117_58C420 {
+    unsigned char op_0;
+    unsigned char count_1;
+    char pad_2[2];
+    int target_4;
+    unsigned char kind_8;
+    unsigned char arg_9;
+    char pad_a[2];
+    float x_c;
+    float y_10;
+    int range_14;
+    int ids_18[1];
+};
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
-    int n = PB(1);
-    int* ids = (int*)(c + 0x18);
-    if (PB(8) == 6) {
+    Cmd117_58C420* m = (Cmd117_58C420*)c;
+    int n = m->count_1;
+    int* ids = m->ids_18;
+    if (m->kind_8 == 6) {
         for (int k = 0; k < n; k++) {
             T62AAE0XObj* u = FindX(ids[k]);
             if (u && !u->M_52C040())
@@ -939,11 +957,11 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
     }
 go:
     T62AAE0XObj* target = 0;
-    if (PI(4) != -1)
-        target = world_4x->Get_5EA420(PI(4));
-    if (PB(8) == 5 && target) {
+    if (m->target_4 != -1)
+        target = world_4x->Get_5EA420(m->target_4);
+    if (m->kind_8 == 5 && target) {
         g_order_group_ids_6670ac.count = 0;
-        g_unit_grouper_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
+        g_unit_grouper_665660.Build_43ECC0(m->ids_18, n, target, target->x_38, target->y_3c, 0);
         int i;
         for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++) {
             int* gids = g_unit_grouper_665660.Ids_43EC20(i);
@@ -1005,7 +1023,7 @@ go:
             if (a == 0x67 || a == 0x66 || a == 0x7b || a == 0x7c || a == 0x7d)
                 busy = 1;
         }
-        switch (PB(8)) {
+        switch (m->kind_8) {
         case 1: {
             if (busy)
                 break;
@@ -1024,7 +1042,7 @@ go:
                     }
                 }
             }
-            T62AAE0XAct548220* act = new T62AAE0XAct548220(o, PI(0x14));
+            T62AAE0XAct548220* act = new T62AAE0XAct548220(o, m->range_14);
             if (act)
                 o->V318(act);
             if ((o->b36 & 1) && g_game_6645c4->screen_game_149c)
@@ -1035,10 +1053,10 @@ go:
             if (busy)
                 break;
             T62AAE0XAct54C060* act;
-            if ((PF(0xc) <= 0.0f || PF(0x10) <= 0.0f) && !target)
-                act = new T62AAE0XAct54C060(o, target, o->x_38, o->y_3c, PI(0x14));
+            if ((m->x_c <= 0.0f || m->y_10 <= 0.0f) && !target)
+                act = new T62AAE0XAct54C060(o, target, o->x_38, o->y_3c, m->range_14);
             else
-                act = new T62AAE0XAct54C060(o, target, PF(0xc), PF(0x10), PI(0x14));
+                act = new T62AAE0XAct54C060(o, target, m->x_c, m->y_10, m->range_14);
             if (act)
                 o->V318(act);
             if ((o->b36 & 1) && g_game_6645c4->screen_game_149c)
@@ -1048,13 +1066,13 @@ go:
         case 3: {
             if ((busy || o->w4c == 4) && o->f44 >= 45.0f)
                 break;
-            T62AAE0XAct544D80* act = new T62AAE0XAct544D80(o, PI(0x14));
+            T62AAE0XAct544D80* act = new T62AAE0XAct544D80(o, m->range_14);
             if (act)
                 o->V318(act);
             break;
         }
         case 4:
-            o->DropCarriedAt_530E00(PB(9));
+            o->DropCarriedAt_530E00(m->arg_9);
             break;
         case 6: {
             if (o->M_52C040())
