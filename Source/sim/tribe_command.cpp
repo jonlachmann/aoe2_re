@@ -949,6 +949,9 @@ struct Cmd117_58C420 {
 // (`Group_5EB0F0(ids[i])` without the id local) `this` is ecx as in the original, and shifting the round robin by one pick
 // at the count of the Link_46B1B0 call gives a MATCH (pickwhatif @17+1 and @17-1). So one pick that leaves no code is
 // missing (or one is too many) between `this` and that count. ~1700 more bodies of this loop: none has it.
+// 2026-12-23 wave 12, agent II (3, unchanged): a blind draft gave the same logic. ~120 neutral edits (inline helpers for the lookups,
+// the id list and the link step, locals, loop forms) alone and in ~9000 random sets: with `this` in ecx the pick at the count is never
+// ecx, unless the count is tested once more before the call (`if (g && count > 0)`: 2), a test the binary does not have.
 static inline int GroupCount_58C420(T62AAE0XGroup* g) { return g->count_d0; }
 static inline short HeldType_58C420(T62AAE0XObj* o) { return o->w4c; }
 WIP_FUNC(0x58C420)
