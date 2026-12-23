@@ -710,7 +710,8 @@ void TButtonPanel::DrawSelf_4AFAA0()
 }
 
 #pragma intrinsic(strlen)
-WIP_FUNC(0x4AFAC0)
+// 2026-12-23 wave 11: MATCH (blk 21 -> 0): both label picks as `sel ? sel : [0]`.
+MATCH_FUNC(0x4AFAC0)
 void TButtonPanel::draw_4AFAC0()
 {
     int len;
@@ -788,9 +789,7 @@ void TButtonPanel::draw_4AFAC0()
             g_iat_SetBkMode_61C074(dc, 1);
             cx = textX_1ec == -1 ? width_14 / 2 : textX_1ec;
             cy = textY_1f0 == -1 ? height_18 / 2 : textY_1f0;
-            text = text1_1a4[curState_202];
-            if (text == 0)
-                text = text1_1a4[0];
+            text = text1_1a4[curState_202] ? text1_1a4[curState_202] : text1_1a4[0];
             if (text != 0)
             {
                 len = (short)strlen(text);
@@ -829,9 +828,7 @@ void TButtonPanel::draw_4AFAC0()
                     g_iat_TextOutA_61C078(dc, x, y, text, len);
                 }
 
-                text2 = text2_1c8[curState_202];
-                if (text2 == 0)
-                    text2 = text2_1c8[0];
+                text2 = text2_1c8[curState_202] ? text2_1c8[curState_202] : text2_1c8[0];
                 if (text2 != 0)
                 {
                     len2 = (short)strlen(text2);
