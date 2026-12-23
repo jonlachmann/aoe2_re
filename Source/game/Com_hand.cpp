@@ -2710,14 +2710,9 @@ int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4
 #endif
 #endif
 #ifndef MATCHED_NATIVE
-// 2026-12-21 (wave 4, 6): need/rest/sz locals, slot pointers to h.size/h.data, size - 0x20c compare: 6..7.
-// 2026-12-22 wave 9 (6): ralog: h.size's web 2 (L-size tests, pass-0 prio 12) takes edx, h.data's web 2 has pass-0
-// prio -16 and is recoloured to ebx afterwards; the original has data edx / size ebx (data coloured first).
-// `new char[h.size]`, `0x20c <= h.size` (6), flipped second test (7), data/sz locals, &h.data[0x20c]: 6; prioscan: no.
-// 2026-12-23 wave 11, 6: helper/reference/struct-copy forms, `||`/`&&` splits, loop-guard flips, accessor removal: no gain.
-// 2026-12-23 wave 11 (6): 14 more forms of the h.size / h.data block (pointer and size locals, index, flipped, struct copies, flag):
-// 6..7. The original colours data before size.
-WIP_FUNC(0x427600)
+// The missing-player arm ('?') has one exit: `if (isHost) {..} return 1;`. Early returns there swap the size /
+// data registers in the 'Z' arm.
+MATCH_FUNC(0x427600)
 int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
 #ifndef MATCHED_NATIVE
@@ -2913,25 +2908,25 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
         return 1;
     }
     if (buf[0] == '?') {
-        if (!isHost_1c)
-            return 1;
-        int q = FindPlayer_430F40(MI427600(4));
-        if (programState_1e38 == 3) {
-            ((S3_427600)sub_5FCE14)(text_fc5, " P#%d reported P#%d (dco=%d) was invalid ", p, q,
-                                    MI427600(4));
-            ((L2_427600)sub_4378C0)(g_debug_log_669558, text_fc5);
-            ((L5_427600)sub_4378C0)(g_debug_log_669558,
-                "Rcvd Missing Player report for player #%d, ID=%d from player %d", q, MI427600(4), p);
-            ready_1e74[q] = 0;
-            flags_1fdc[q] = 1;
-            sharedDirty_1e30 = 1;
-            return 1;
+        if (isHost_1c) {
+            int q = FindPlayer_430F40(MI427600(4));
+            if (programState_1e38 == 3) {
+                ((S3_427600)sub_5FCE14)(text_fc5, " P#%d reported P#%d (dco=%d) was invalid ", p, q,
+                                        MI427600(4));
+                ((L2_427600)sub_4378C0)(g_debug_log_669558, text_fc5);
+                ((L5_427600)sub_4378C0)(g_debug_log_669558,
+                    "Rcvd Missing Player report for player #%d, ID=%d from player %d", q, MI427600(4), p);
+                ready_1e74[q] = 0;
+                flags_1fdc[q] = 1;
+                sharedDirty_1e30 = 1;
+                return 1;
+            }
+            ((L5_427600)sub_4378C0)(g_debug_log_669558, "Rcvd MAX TX report for player #%d, ID=%d from player %d",
+                                    q, MI427600(4), p);
+            ((LL4_427600)sub_4378C0)(log_160c, 1,
+                                     "Got MSGTYPE_MISSING_PLAYER. Kicking player #%d, and saving.", q);
+            Kick_42F940(q);
         }
-        ((L5_427600)sub_4378C0)(g_debug_log_669558, "Rcvd MAX TX report for player #%d, ID=%d from player %d",
-                                q, MI427600(4), p);
-        ((LL4_427600)sub_4378C0)(log_160c, 1,
-                                 "Got MSGTYPE_MISSING_PLAYER. Kicking player #%d, and saving.", q);
-        Kick_42F940(q);
         return 1;
     }
     if (buf[0] == '2') {
