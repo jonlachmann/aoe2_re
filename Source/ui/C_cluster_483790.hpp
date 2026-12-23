@@ -39,7 +39,7 @@ struct C_cluster_483790_Tile {               // 0x1C bytes (map tile)
 #include "ui/C_vt621200.hpp"   // folded: C_cluster_483790_Master
 
 struct C_cluster_483790_Obj {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master;         // +0x08
 };
 

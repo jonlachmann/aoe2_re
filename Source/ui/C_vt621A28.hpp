@@ -34,9 +34,9 @@ public:
 
 // Sprite at +0x10: facet count +0x60, flags +0x70 (bit 1 = random facing).
 struct C_vt621A28_Sprite {
-    char pad_00[PAD(0x60, 152)];
+    char pad_00[PAD(0x60, 120)];
     short facets_60;              // +0x60
-    char pad_62[PAD(0x70 - 0x62, 22)];
+    char pad_62[PAD(0x70 - 0x62, 14)];
     unsigned char flags_70;       // +0x70
 };
 
