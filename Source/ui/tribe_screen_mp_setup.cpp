@@ -37,15 +37,6 @@ extern unsigned char g_64d4ac;
 // summary lines, the chat box and the bottom buttons, then fills them
 // (0x4FC3B0, 0x4FC7D0, 0x4FB500). The catalog size (542) is wrong: the body
 // runs to 0x4F5A88 (0x1170 bytes).
-// WIP (compared over the full 0x1170 bytes): same length and instruction
-// stream, but the scratch-register rotation is shifted one step through the
-// whole body (orig eax/ecx/edx where ours picks ecx/edx/eax, from the first
-// temp after the unchecked 0x4A4830 call on), and two stack-slot pairs are
-// swapped: `this` (orig +0x18) vs the tpnl_per new-temp (+0x1C), and the
-// "ai\\*.ai" spec (+0x354) vs the "%d" buffer (+0x458). Not moved by: a dummy
-// function before it, compiling it in the 0x6256F8 TU, non-virtual vs
-// devirtualized slot calls, a void result for the unchecked 0x4A4830, direct
-// vs typedef'd sprintf/log calls, local declaration order.
 #include "game/C_cluster_423AC0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
@@ -134,21 +125,6 @@ public:
 #include "ui/mp_setup_fields.inc"
 };
 
-// W11-2: one round-robin pick ahead from 0x12B on; frame: orig has spec[] below
-// num[] and `this` 4 lower. Swapping the num/spec declarations: no change (slot
-// order follows ref counts, not declarations).
-// Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 195 instructions differ (was 197; permute: field ptr fp1=&field_20->field_00 hoisted, parens around 0x18; cleaned 0x18 parens; kept fp1 for gain). Left: register/scheduling differences.
-// big-WIP 2026-12-17: 195 -> 10 by round-robin picks (pickdiff/pickwhatif): the
-// permuter's fp1 removed (the original's first pick is g_debug_log_669558); `int dd =
-// g_game_6645c4->drawArea_6C;` before M_4A23E0 like the sibling screen ctors (two rr
-// picks); the two `->field_2d0 = 1` stores through a block pointer local (the
-// original loads field_960[i] into the dying &field_960[i] register, no rr pick).
-// Left: frame slots (orig `this` at 0x18 and the new-T4920Per temp at 0x1C, ours
-// swapped; spec[] below num[]) and one rr pick before the T4920Per args.
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
-// Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
-// scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
 static inline PTRINT DA_4F4920() { return g_game_6645c4->drawArea_6C; }
 
 class Td4f6080 {
@@ -406,28 +382,14 @@ typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 // copies (31), gotos into the -1 block (22..31) tried.
 static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_90; }
 
-// wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
-// (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
-// 0x1C/0x20 and the spec/num arrays swapped).
-// 2026-12-22 wave 9 (6, analysis): frame > 0x80, slots sort by refs*1000/size (K&R quicksort, ties by
-// partition): num 2/256 and spec 2/260 both key 7, this and the `new` $T both 250. A simulation of the
-// quicksort (scratchpad A9/t/qs*.py) over the slotlog table reproduces OUR order exactly; no change of ref
-// counts, slot membership or creation order of the existing slots gives the original's (spec before num
-// AND this before $T); only an extra slot created between the 4-byte slots and num does, which would
-// grow the frame (the original's is ours): the table or the sort model is incomplete for this one.
-// 2026-12-23 wave 11 (6): declaration-order / `= 0` search over the top locals, 93 forms: best 6.
-// 2026-12-23 wave 12 (6): about 11000 bodies (array scopes and order, a variable per loop, unused counters, the AI-list and
-// team-number blocks as inlines, inline setters / getters at every site, dead tests of each buffer): 6 at best. In
-// about 1400 of them checked for it, `this` reached the original's slot 3 times, each through a spilled counter that
-// adds a slot and code the original does not have.
-// 2026-12-23 wave 12, agent CC (6): class table 0x6258F8 checked: 93 slots as here, and the 11 virtuals named with an address sit at their
-// slots. The vs_N placeholders are not compared by name.
-WIP_FUNC(0x4F4920)
+// The title text and the AI script name are two arrays in separate blocks (256 and 260 bytes). They share one frame slot, and the
+// 256-byte one comes earlier in C2's slot list, which decides the ties in the slot sort (this / the new temporary, spec / num).
+// The T4920Per loop reads the draw area through an inline accessor.
+MATCH_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
     int i;
     int k;
-    char name[260];
     char text[280];
     T4920Find fd;
     char num[256];
@@ -458,15 +420,16 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4570(this, &panel_7fc, 0x25ce, 0x64, 0xd, 0x258, 0x25, 1, 1, 0, 0))
             return;
     } else {
+        char title[256];
         if (g_game_6645c4->Get928_421760())
-            GetString_4A2140(0x240e, name, 0x100);
+            GetString_4A2140(0x240e, title, 0x100);
         else if (g_game_6645c4->Get_5BB150())
-            GetString_4A2140(0x240c, name, 0x100);
+            GetString_4A2140(0x240c, title, 0x100);
         else if (g_game_6645c4->Get_5BB140())
-            GetString_4A2140(0x240b, name, 0x100);
+            GetString_4A2140(0x240b, title, 0x100);
         else
-            GetString_4A2140(0x240a, name, 0x100);
-        if (!M_4A4830(this, &panel_7fc, name, 0x64, 0xa, 0x258, 0x25, 1, 1, 0, 0))
+            GetString_4A2140(0x240a, title, 0x100);
+        if (!M_4A4830(this, &panel_7fc, title, 0x64, 0xa, 0x258, 0x25, 1, 1, 0, 0))
             return;
     }
     if (!M_4A4570(this, &panel_800, 0x25d0, 0x33, 0x36, 0xa0, 0x1e, 0, 0, 1, 0))
@@ -520,6 +483,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             player_drop_9a0[i]->SelectByValue_4B2810(0);
         }
         if (g_game_6645c4->Get9A9_4217B0()) {
+            char name[260];
             sub_5FCE14(spec, "ai\\*.ai");
             long h = findfirst_5FEB15(spec, &fd);
             if (h != -1) {
