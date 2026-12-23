@@ -1221,17 +1221,18 @@ void RGE_Action_Object::Post_48D550()
 // original's edx shape), but the owner chain then loads first (`int t` / no pl / direct / byte-offset: 7..8); the
 // original needs the index evaluated before the base inside one expression. prioscan, guided_search: no.
 // 2026-12-23 wave 11 (2): joint grid of 278 bodies (player / row / terrain locals, table and index forms, margins): 2.
-WIP_FUNC(0x48D580)
+// 2026-12-23 wave 11 (2 -> 0): `c ^= 0xff;` as its own statement and the row read in the argument, no locals. With
+// `(c ^ 0xff)` in the test the same argument form scores 8, so the row local had looked like the better body.
+MATCH_FUNC(0x48D580)
 int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
     int ix = (int)x;
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
-    RGE_Game_World* pl = owner_0c->world_8c;
-    float* row = ((float**)pl->tbl_60)[master_08->terrain_table_6E];
-    int c = g_object_manager_66db74->Mask_49C070(row);
-    if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Mask_49C070(((float**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
+    c ^= 0xff;
+    if (g_object_manager_66db74->rows_1C[iy][ix] & c)
         return 0;
     g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
     g_skip_id_66dfd4 = id_04;
@@ -1244,17 +1245,17 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
 
 #ifndef MATCHED_NATIVE
 // 2026-12-22 wave 7 (4 -> 2): `float* row` local as in 0x48D580; same eax/edx row register left.
-WIP_FUNC(0x48D680)
+// 2026-12-23 wave 11 (2 -> 0): as 0x48D580.
+MATCH_FUNC(0x48D680)
 int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
 {
     int ix = (int)x;
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
-    RGE_Game_World* pl = owner_0c->world_8c;
-    float* row = ((float**)pl->tbl_60)[master_08->terrain_table_6E];
-    int c = g_object_manager_66db74->Mask_49C070(row);
-    if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Mask_49C070(((float**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
+    c ^= 0xff;
+    if (g_object_manager_66db74->rows_1C[iy][ix] & c)
         return 0;
     g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
     if (ids && n > 0) {
