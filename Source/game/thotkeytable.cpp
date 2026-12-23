@@ -157,12 +157,12 @@ bool THotkeyTable::AddRow_473200(int a1, int a2)
     {
         int n = a1 + 1;
         int* rows = (int*)calloc_5F8FF0(n, 4);
-        int** blocks = (int**)calloc_5F8FF0(n, 4);
+        int** blocks = (int**)calloc_5F8FF0(n, sizeof(int*));
         if (rowCount_8 > 0)
         {
             memcpy(rows, rowCap_10, rowCount_8 * 4);
             free_5F90B0(rowCap_10);
-            memcpy(blocks, rows_c, rowCount_8 * 4);
+            memcpy(blocks, rows_c, rowCount_8 * sizeof(int*));
             free_5F90B0(rows_c);
         }
         rowCap_10 = rows;

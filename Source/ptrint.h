@@ -2,9 +2,11 @@
 // unchanged; the native build gets an integer wide enough for a 64-bit pointer.
 #pragma once
 #ifdef MATCHED_NATIVE
-typedef long PTRINT;
+typedef __PTRDIFF_TYPE__ PTRINT;   // long, or long long on Windows
+typedef __SIZE_TYPE__ UPTRINT;
 #else
 typedef int PTRINT;
+typedef unsigned int UPTRINT;
 #endif
 
 // A float local that VC6 kept on the x87 stack, where it has 53 bits: assigning to it does not
