@@ -714,16 +714,8 @@ void TRIBE_Map::SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 #pragma function(strcmp)
-// WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
-// only the prologue registers differ: the original keeps col in esi and row1
-// in eax (spilled to [esp+0x10]), ours row1 in esi and col in eax, which also
-// moves the rr[col] load ahead of the row*28 multiply. Tried decl order,
-// no c0/rr locals (worse), permute.py (no gain).
-// W7-8: ralog: ours zeroes i (esi) before the c0 = rr[col] load, so col
-// interferes with i and takes eax; check/def order variants and a pad scan
-// 0..63 change nothing.
-// W8: one loop counter per loop (i/j/k/m): no change.
-WIP_FUNC(0x599E60)
+// MATCH (2026-12-23): each loop names its own tile record (`&rr[col][row]`) instead of the column pointer c0.
+MATCH_FUNC(0x599E60)
 S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
 {
     int row = a1 * 3 + 1;
@@ -735,27 +727,29 @@ S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
     if (col1 > height)
         return 0;
     TWorldTile** rr = (TWorldTile**)rows;
-    TWorldTile* c0 = rr[col];
-    int i;
-    for (i = 0; i < c0[row].count_d; i++) {
-        short id = ((S599Obj**)c0[row].objs_14)[i]->type_8->id_10;
+    TWorldTile* t0 = &rr[col][row];
+    for (int i0 = 0; i0 < t0->count_d; i0++) {
+        short id = ((S599Obj**)t0->objs_14)[i0]->type_8->id_10;
         if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)c0[row].objs_14[i];
+            return (S599FD0Item*)t0->objs_14[i0];
     }
-    for (i = 0; i < rr[col1][row].count_d; i++) {
-        short id = ((S599Obj**)rr[col1][row].objs_14)[i]->type_8->id_10;
+    TWorldTile* t1 = &rr[col1][row];
+    for (int i1 = 0; i1 < t1->count_d; i1++) {
+        short id = ((S599Obj**)t1->objs_14)[i1]->type_8->id_10;
         if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)rr[col1][row].objs_14[i];
+            return (S599FD0Item*)t1->objs_14[i1];
     }
-    for (i = 0; i < c0[row1].count_d; i++) {
-        short id = ((S599Obj**)c0[row1].objs_14)[i]->type_8->id_10;
+    TWorldTile* t2 = &rr[col][row1];
+    for (int i2 = 0; i2 < t2->count_d; i2++) {
+        short id = ((S599Obj**)t2->objs_14)[i2]->type_8->id_10;
         if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)c0[row1].objs_14[i];
+            return (S599FD0Item*)t2->objs_14[i2];
     }
-    for (i = 0; i < rr[col1][row1].count_d; i++) {
-        short id = ((S599Obj**)rr[col1][row1].objs_14)[i]->type_8->id_10;
+    TWorldTile* t3 = &rr[col1][row1];
+    for (int i3 = 0; i3 < t3->count_d; i3++) {
+        short id = ((S599Obj**)t3->objs_14)[i3]->type_8->id_10;
         if (id >= 0x108 && id <= 0x111)
-            return (S599FD0Item*)rr[col1][row1].objs_14[i];
+            return (S599FD0Item*)t3->objs_14[i3];
     }
     return 0;
 }
