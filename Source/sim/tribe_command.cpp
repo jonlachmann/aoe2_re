@@ -741,6 +741,14 @@ void TRIBE_Command::DoDelete_58BE60(unsigned char* c)
 }
 
 // 0x58BEA0 — command 107: listed units of a few types get slot +0x174.
+struct T58BEA0Cmd {               // 0x6B
+    char kind;
+    unsigned char count;          // +0x01
+    char pad_02[2];
+    float x;                      // +0x04
+    float y;                      // +0x08
+    int ids[1];                   // +0x0C
+};
 MATCH_FUNC(0x58BEA0)
 void TRIBE_Command::DoAttackGround_58BEA0(unsigned char* c)
 {
@@ -753,7 +761,7 @@ void TRIBE_Command::DoAttackGround_58BEA0(unsigned char* c)
             short id = t->id_10;
             if (id == 0x118 || id == 0x226 || id == 0x24c || id == 0x1a4 || id == 0x24
                 || t->w16 == 0x36 || id == 0xec)
-                o->V174(PI(4), PI(8), 0, 1);
+                o->V174(((T58BEA0Cmd*)c)->x, ((T58BEA0Cmd*)c)->y, 0, 1);
         }
     }
 }
@@ -1683,7 +1691,7 @@ void TRIBE_Command::SendBuild_58DA50(T62AAE0XObj** objs, short n, int a, int b, 
 
 // 0x58DB40 — command 0x66 carrying count object ids.
 MATCH_FUNC(0x58DB40)
-void TRIBE_Command::SendBuild_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
+void TRIBE_Command::SendBuild_58DB40(int player, int* ids, int count, int a4, float a5, float a6, int a7)
 {
     if (!ids || count < 1)
         return;
@@ -1973,12 +1981,12 @@ struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
     unsigned char a;              // +0x01 player
     unsigned char b;              // +0x02
     unsigned char c;              // +0x03
-    int d;                        // +0x04
-    int e;                        // +0x08
+    float d;                      // +0x04
+    float e;                       // +0x08
 };
 // 0x58E1E0 — command 0x6C for player a (no allocation check).
 MATCH_FUNC(0x58E1E0)
-void TRIBE_Command::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
+void TRIBE_Command::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, float d, float e)
 {
     T62AAE0XC6C* p = (T62AAE0XC6C*)calloc_5F8FF0(1, 0xc);
     p->a = a;

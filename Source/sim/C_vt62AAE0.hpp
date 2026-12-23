@@ -35,8 +35,8 @@ struct T62AAE0Cmd66 {             // 0x66, 0x18 + 4*count bytes
     unsigned char count;          // +0x01
     unsigned char player;         // +0x02
     char pad3;
-    int a5;                       // +0x04
-    int a6;                       // +0x08
+    float a5;                     // +0x04
+    float a6;                     // +0x08
     short a4;                     // +0x0C
     short pade;
     int a7;                       // +0x10
@@ -89,7 +89,7 @@ public:
     void Target_43E710(int* ids, int count, int id, float x, float y);
     int Submit_43D4A0(void* p, int size, int player);
     void SendTrain_58D8D0(int player, int id, int a, int b);
-    void SendBuild_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
+    void SendBuild_58DB40(int player, int* ids, int count, int a4, float a5, float a6, int a7);
     void SendAISettings_58E030(short a, unsigned char b, short c);
     TRIBE_Command* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
     // packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58EA20
@@ -126,7 +126,7 @@ public:
     void SendSpeed_58DF50(int a);
     void Send103Sub4_58DF90(short a);
     void SendSpies_58DFD0(short a);
-    void SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e);
+    void SendTribute_58E1E0(int a, unsigned char b, unsigned char c, float d, float e);
     void SendDelete_58E080(T62AAE0XObj* o);
     void SendAttackGround_58E0E0(T62AAE0XObj** objs, short n, int a, int b);
     void Send103Sub6_58E1A0(short a, short b);
