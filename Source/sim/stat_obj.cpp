@@ -50,7 +50,7 @@ public:
     virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
     virtual void s0a();
     virtual void SetFacing(RGE_Sprite* rec, short facing);    // +0x2c
-    unsigned char Box_41AB80(int* x0, int* y0, int* x1, int* y1, RGE_Sprite* rec, int facing);
+    unsigned char Box_41AB80(short* x0, short* y0, short* x1, short* y1, RGE_Sprite* rec, int facing);
 };
 
 #include "sim/C_vt627094_526920.hpp"
@@ -2861,7 +2861,7 @@ bool RGE_Static_Object::M_52AD50()
 }
 
 MATCH_FUNC(0x52AD70)
-int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
+int RGE_Static_Object::Box_52AD70(short* x0, short* y0, short* x1, short* y1)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2870,7 +2870,7 @@ int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
         return 0;
     if (sprite_list_18)
         return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, sprite_10, facet_35);
-    return ((C_cluster_499BC0*)sprite_10)->Box_526160(x0, y0, x1, y1, facet_35, 0);
+    return sprite_10->Box_526160(x0, y0, x1, y1, facet_35, 0);
 #endif
 }
 
@@ -3194,34 +3194,10 @@ char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
 
 // 0x52B670 — does the sprite's frame box (at the screen position plus
 // (ox, oy)) intersect the rectangle (l, t)-(r, b)?
-// WIP (~52 lines): structure, stack slots and branch layout match; only the
-// corner registers differ (original: left edi, top ebx, right ecx, bottom
-// eax, field_28+ox kept twice). Tried all 24 corner orders x 4 expression
-// forms (incl. X/Y temps, in-place x0 +=); the || pairing fixed the layout.
-// W8-7: opdump: VC6 builds x0 + (sx+ox); the 2-leaf sum outranks x0 in C2's
-// add reshaping, the original has x0 first. Dead-store X/Y ids, ox += sx,
-// operand swaps: 48..94.
-// WIP: blk 58 -> 48 via guided_search L2440 comm swap `right <= r` -> `r >= right`;
-// guided on blk 48 no gain. Flat 52 instructions differ (was 49; blk 58).
-// WIP: permute: swapped left/right declaration statements; cleaned neutral right paren. Left: register/scheduling differences.
-// 2026-12-20: the frame slots differ too: the original has x0,y0,x1,y1 at ascending homes
-// (0x14..0x20, frame temp at 0x10); declaring the corners left,top,right,bottom gives those slots
-// exactly but scores 50 (corner registers: ralog colours left (prio 104) eax first; the
-// original gives left edi, top ebx, right ecx, bottom eax and keeps ox/oy in ecx/edx). All 24
-// orders, 9 add spellings (canonicalised), int[4]/struct box: 47..61.
-// 2026-12-21 (blk 48 -> 45): the original's second test is `cmp cx,[r]; jg` = `right <= r` (the guided
-// `r >= right` swap was against the binary); with it the corner order left, top, bottom, right scores best
-// (72 orders x 3 add spellings). The original computes sx+ox and sy+oy twice (lea, then add), ours once;
-// an inline Corner(c, off, o) helper did not stop that CSE (45).
-// 2026-12-22 wave 7 (45): all 144 add spellings of the left/right pair (and casts to short on any operand) give the
-// same CSE'd code (45..78); short ox/oy params 63. prioscan: oy 60 -> 88 gives 38 (the original's second
-// sy+oy add is oy's extra use), so the missing piece is still the un-CSE'd second sum.
-// 2026-12-23 wave 11 (45 -> 28): moving the corners in place (`x0 += sx + ox`) stops the CSE of the second sum (lea, then
-// add, as in the original) and gives the corner registers. Left: the original loads the two offsets as 16-bit values
-// (`mov ax`), so sum and narrowing are one expression there. About 7500 bodies searched jointly (in place or one
-// expression, order, operand order, short/int copies, a helper with short params): one expression brings the CSE back.
-WIP_FUNC(0x52B670)
-char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
+// Matched in wave 12 (28 -> 0): the box corners and the offsets are shorts (0x526160 stores words, the caller in view.cpp passes
+// shorts). As ints no source form gave the original's twice computed, unextended sums.
+MATCH_FUNC(0x52B670)
+char RGE_Static_Object::HitRect_52B670(short ox, short oy, short l, short t, short r, short b)
 {
     if (sprite_10) {
         if (sprite_list_18) {
@@ -3230,27 +3206,23 @@ char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r
             int frame = 0;
             sprite_10->Frame_525A40(facet_35, 0, &frame);
         }
-        int x0, y0, x1, y1;
+        short x0, y0, x1, y1;
         if (Box_52AD70(&x0, &y0, &x1, &y1)) {
-            y0 += screen_y_offset_2a + oy;
             x0 += screen_x_offset_28 + ox;
+            y0 += screen_y_offset_2a + oy;
             x1 += screen_x_offset_28 + ox;
             y1 += screen_y_offset_2a + oy;
-            short left = x0;
-            short top = y0;
-            short right = x1;
-            short bottom = y1;
-            if (left >= l && left <= r && top >= t && top <= b)
+            if (x0 >= l && x0 <= r && y0 >= t && y0 <= b)
                 return 1;
-            if (right >= l && right <= r && bottom >= t && bottom <= b)
+            if (x1 >= l && x1 <= r && y1 >= t && y1 <= b)
                 return 1;
-            if (l >= left && l <= right && t >= top && t <= bottom)
+            if (l >= x0 && l <= x1 && t >= y0 && t <= y1)
                 return 1;
-            if (r >= left && r <= right && b >= top && b <= bottom)
+            if (r >= x0 && r <= x1 && b >= y0 && b <= y1)
                 return 1;
-            if (l < left && r > right && ((t > top && t < bottom) || (b > top && b < bottom)))
+            if (l < x0 && r > x1 && ((t > y0 && t < y1) || (b > y0 && b < y1)))
                 return 1;
-            if (t < top && b > bottom && ((l > left && l < right) || (r > left && r < right)))
+            if (t < y0 && b > y1 && ((l > x0 && l < x1) || (r > x0 && r < x1)))
                 return 1;
         }
     }

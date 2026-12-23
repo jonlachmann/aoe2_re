@@ -415,9 +415,9 @@ public:
     int Load_526FD0(int fd, RGE_Player* o);
     void Reid_527430();
     bool M_52AD50();
-    int Box_52AD70(int* x0, int* y0, int* x1, int* y1);
+    int Box_52AD70(short* x0, short* y0, short* x1, short* y1);
     char Hit_52B590(int ox, int oy, short x, short y, short r);
-    char HitRect_52B670(int ox, int oy, short l, short t, short r, short b);
+    char HitRect_52B670(short ox, short oy, short l, short t, short r, short b);
     void SetPos_52B820(float x, float y, float z);
     char Scatter_52B840(int zone);
     char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class RGE_Static_Object* t,
