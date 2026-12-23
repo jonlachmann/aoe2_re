@@ -163,13 +163,14 @@ int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out,
 
 #pragma function(memset)
 // Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
 MATCH_FUNC(0x40EF50)
 int TAIRuleEngine::Load_40EF50(const char* name)
 {
     char path[0x108];
     name_3f4 = name;
     fn_F70(path, (char*)name);
-    file = (C_cluster_40F0C0_File*)fopen(path, (const char*)ADDR(0x64d2b4));
+    file = (C_cluster_40F0C0_File*)fopen_5FCE01(path, (const char*)ADDR(0x64d2b4));
     if (!file) {
         Error_410570(1, 0);
         return 0;

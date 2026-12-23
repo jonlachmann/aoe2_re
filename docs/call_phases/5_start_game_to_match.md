@@ -1312,7 +1312,7 @@
 | 1437 | `sub_40EC20` | 248 | MATCH | 5_start_game_to_match | TAIRuleEngine::AddConst_40EC20 |
 | 1438 | `sub_40EBE0` | 2 | MATCH | 5_start_game_to_match | TAIRuleEngine::AddFlag_40EBE0 |
 | 1439 | `sub_40EC60` | 7 | MATCH | 5_start_game_to_match | TAIRuleEngine::AddFlag_40EC60 |
-| 1440 | `sub_5C9B90` | 1 | MATCH | 5_start_game_to_match | T5BB_Scene::RegisterAnims_5C9B90 |
+| 1440 | `sub_5C9B90` | 1 | MATCH | 5_start_game_to_match | T5BB_Scene::UnpackScripts_5C9B90 |
 | 1441 | `sub_4BE650` | 27 | MATCH | 5_start_game_to_match | sub_4BE650 |
 | 1442 | `sub_5A19A0` | 2 | MATCH | 5_start_game_to_match | TRIBE_Player::Load_5A19A0 |
 | 1443 | `sub_56F3B0` | 2 | MATCH | 5_start_game_to_match | TribeStrategyAIModule::Load_56F3B0 |

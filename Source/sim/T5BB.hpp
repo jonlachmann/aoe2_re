@@ -47,7 +47,7 @@ public:
     char pad_96[PAD(0x1f8 - 0x96, 450)];
     PTRINT field_1f8;                // +0x1F8
     void InitScripts_5C9A50();
-    void RegisterAnims_5C9B90();
+    void UnpackScripts_5C9B90();
     void ResetScripts_5C9DC0();
 };
 class T5BB_Ui { public: void Tick_4DB890(); };
