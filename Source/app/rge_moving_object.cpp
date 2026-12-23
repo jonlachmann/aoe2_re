@@ -2211,8 +2211,13 @@ int RGE_Action_Object::Follow_48F980()
 // 2026-12-23 wave 12 (213 -> 203): correctness check by differential execution (original code against ours, stubbed calls)
 // found a wrong store: when flag bit 2 is set the original clears `left` (0x48FE4A: [esp+0x1c] with two pushes pending
 // is [esp+0x14]), so the unit counts as arrived; the body cleared `target` instead. No other difference found.
+// 2026-12-23 wave 12, agent Z (203 -> 158, unmatched instructions 92 -> 51): the tail (forward vector, turn, speed
+// update) stands behind the while (1), the loop body ends in a break; one test for the 4AB200 / tries >= 3 exit; the
+// garrison loops read the world before the M_407C60 call; ids and the state-4 `next` are plain reads. Left: one
+// allocation decision. The loop parts of `target` are coloured with priority 132 / 92, before the world temp (80) and
+// `i` (72). With `target` forced to 50..72 every instruction and register is the original's and only stack slots
+// differ (dt / clamped, l2 / endDist, targetDist / len, the order of the Vector3 locals). No source form found for it.
 static inline int Count48F990(T48EAE0Pts* p) { return p->count_0c; }
-static inline int EntryId48F990(C_cluster_4A6990* p) { return p->entryId_14; }
 static inline int Link48F990(C_cluster_4A6990* p) { return p->field_08; }
 static inline int Mode48F990(C_cluster_4A6990* p) { return p->field_0c; }
 static inline C_cluster_4A6990* Next48F990(C_cluster_4A6990* p) { return p->field_04; }
@@ -2227,10 +2232,6 @@ static inline float RadiusX48F990(RGE_Action_Object* o)
 }
 static inline float LengthXZ48F990(const Vector3& v) { return (float)sqrt(v.x * v.x + v.z * v.z); }
 static inline float GetZ48F990(const Vector3& v) { return v.z; }
-static inline RGE_Action_Object* Garrisoned48F990(RGE_Action_Object* t, int i)
-{
-    return g_game_6645c4->world_41C->GetObject_5EA420(t->M_407C60(i));
-}
 static inline short Class48F990(RGE_Action_Object* t) { return ((RGE_Master_Static_Object*)t->master_08)->cls_16; }
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
@@ -2262,7 +2263,7 @@ int RGE_Action_Object::FollowPath_48F990()
             return 1;
         T48EAE0Pts* pts = Entry48F990(P48);
         if (!pts) {
-            pts = (T48EAE0Pts*)OW48->FindPath_5EACB0(EntryId48F990(P48));
+            pts = (T48EAE0Pts*)OW48->FindPath_5EACB0(P48->entryId_14);
             if (!pts)
                 return 1;
             P48->entry_10 = (S4A6Child*)pts;
@@ -2278,7 +2279,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 targetDist = Dist_52B460(target);
                 if (Class48F990(target) == 0x27) {
                     for (int i = 0; i < 2; i++) {
-                        RGE_Action_Object* o = Garrisoned48F990(target, i);
+                        RGE_Action_Object* o = W48()->GetObject_5EA420(target->M_407C60(i));
                         if (!o)
                             continue;
                         float t = Dist_52B460(o) - 0.1f;
@@ -2296,7 +2297,7 @@ int RGE_Action_Object::FollowPath_48F990()
             if (last) {
                 T48EAE0Pts* p = Entry48F990(last);
                 if (!p)
-                    p = (T48EAE0Pts*)W48()->FindPath_5EACB0(EntryId48F990(last));
+                    p = (T48EAE0Pts*)W48()->FindPath_5EACB0(last->entryId_14);
                 if (p) {
                     endDist =
                         Dist_52B510(p->GetAt_4A6EE0(Count48F990(p) - 1).x, p->GetAt_4A6EE0(Count48F990(p) - 1).z, 0.0f);
@@ -2328,7 +2329,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     left = Dist_52B460(target) - P48->range_20 - 0.1f;
                     if (Class48F990(target) == 0x27) {
                         for (int i = 0; i < 2; i++) {
-                            RGE_Action_Object* o = Garrisoned48F990(target, i);
+                            RGE_Action_Object* o = W48()->GetObject_5EA420(target->M_407C60(i));
                             if (!o)
                                 continue;
                             float t = Dist_52B460(o) - P48->range_20 - 0.1f;
@@ -2368,12 +2369,12 @@ int RGE_Action_Object::FollowPath_48F990()
             }
         }
         if (P48->state_1c == 4 || P48->state_1c == 5) {
-            C_cluster_4A6990* next = Next48F990(P48);
-            if (!next || targetDist <= P48->range_20) {
+            if (!P48->field_04 || targetDist <= P48->range_20) {
                 P48->Reset_4A6990();
                 Stop_48F830();
                 return 2;
             }
+            C_cluster_4A6990* next = P48->field_04;
             if (Link48F990(P48) == 1) {
                 P48->field_04 = 0;
                 delete P48;
@@ -2401,12 +2402,7 @@ int RGE_Action_Object::FollowPath_48F990()
         if (P48->state_1c == 2) {
             (*(Vector3*)&position_E4) - pts->GetAt_4A6EE0(P48->step_18);
             if (IsMode_52C620(1)) {
-                if (!owner_0c->M_4AB200((unsigned char)byte_D5)) {
-                    Stop_48F830();
-                    byte_D5++;
-                    return 0;
-                }
-                if (tries >= 3) {
+                if (!owner_0c->M_4AB200((unsigned char)byte_D5) || tries >= 3) {
                     Stop_48F830();
                     byte_D5++;
                     return 0;
@@ -2447,7 +2443,6 @@ int RGE_Action_Object::FollowPath_48F990()
             } else {
                 Vector3 v;
                 v = pts->GetAt_4A6EE0(P48->step_18) - *(Vector3*)&position_E4;
-                float l0 = LengthXZ48F990(v);
                 float len = LengthXZ48F990(v);
                 if (Mode48F990(P48) == 2 && g_use_quadtree_path_64d4e0 == 1 && len > g_path_leg_threshold_653268) {
                     T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
@@ -2462,21 +2457,21 @@ int RGE_Action_Object::FollowPath_48F990()
                             res, position_E4.x, position_E4.z, pts->GetAt_4A6EE0(P48->step_18).x,
                             pts->GetAt_4A6EE0(P48->step_18).z, r + master_08->radius_x_34, P48->range_20, 0, 0, 0);
                         if (res1 != 3 && res1 != 4 && res1 != 0) {
-                            planned = 1;
                             quadUsed = 1;
+                            planned = 1;
                             Smooth_48BD90(this, res);
                             Vector3 w;
                             w = pts->GetAt_4A6EE0(P48->step_18) - res->GetAt_4A6EE0(Count48F990(res) - 1);
                             if (LengthXZ48F990(w) > len) {
-                                planned = 0;
                                 res->count_0c = 0;
+                                planned = 0;
                             }
                         }
                     } else {
                         res->PushFront_4A6F50((const Vector3&)position_E4);
                         res->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
-                        planned = 1;
                         quadUsed = 1;
+                        planned = 1;
                     }
                     res->ComputeLength_4A70C0();
                     res->time_1c = WorldTime48F990(OW48);
@@ -2570,8 +2565,8 @@ int RGE_Action_Object::FollowPath_48F990()
                             w = pts->GetAt_4A6EE0(P48->step_18) - tmp.GetAt_4A6EE0(tmp.count_0c - 1);
                             if (res3 != 3 && res3 != 4 && res3 != 0 && l2 > LengthXZ48F990(w)) {
                                 planned = 1;
-                                quadUsed = 1;
                                 res->count_0c = 0;
+                                quadUsed = 1;
                                 Smooth_48BD90(this, res);
                                 res->ComputeLength_4A70C0();
                                 res->time_1c = WorldTime48F990(OW48);
@@ -2743,7 +2738,7 @@ int RGE_Action_Object::FollowPath_48F990()
             float left = Dist_52B460(target) - P48->range_20;
             if (Class48F990(target) == 0x27) {
                 for (int i = 0; i < 2; i++) {
-                    RGE_Action_Object* o = Garrisoned48F990(target, i);
+                    RGE_Action_Object* o = W48()->GetObject_5EA420(target->M_407C60(i));
                     if (!o)
                         continue;
                     float t = Dist_52B460(o) - P48->range_20;
@@ -2767,24 +2762,25 @@ int RGE_Action_Object::FollowPath_48F990()
                 }
             }
         }
-        Vector3 fwd = *(Vector3*)&forward_F0;
-        if (IsMode_52C620(3) || IsMode_52C620(4)) {
-            float m = (float)sqrt(fwd.z * fwd.z + fwd.x * fwd.x);
-            fwd.x /= m;
-            fwd.y = 0.0f / m;
-            fwd.z /= m;
-        }
-        int clamped = 0;
-        float ang = TurnAngle_491AA0(&fwd, &dir, dt, &clamped);
-        if (!((g_path_category_bit0_6219a8 & (unsigned int)P48->categoryMask_30) > 0))
-            Rotate_48F6A0(ang);
-        T48EAE0Pts* e = (T48EAE0Pts*)((S4A69F0*)path_108)->M_4A6A10();
-        if (e && fabs(Last48(e)->x - cur.x) < 0.5 && fabs(Last48(e)->z - cur.z) < 0.5)
-            UpdateSpeed_491CF0(&cur, 1, clamped);
-        else
-            UpdateSpeed_491CF0(&cur, 0, clamped);
-        return 0;
+        break;
     }
+    Vector3 fwd = *(Vector3*)&forward_F0;
+    if (IsMode_52C620(3) || IsMode_52C620(4)) {
+        float m = (float)sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
+        fwd.x /= m;
+        fwd.y = 0.0f / m;
+        fwd.z /= m;
+    }
+    int clamped = 0;
+    float ang = TurnAngle_491AA0(&fwd, &dir, dt, &clamped);
+    if (!((g_path_category_bit0_6219a8 & (unsigned int)P48->categoryMask_30) > 0))
+        Rotate_48F6A0(ang);
+    T48EAE0Pts* e = (T48EAE0Pts*)((S4A69F0*)path_108)->M_4A6A10();
+    if (e && fabs(Last48(e)->x - cur.x) < 0.5 && fabs(Last48(e)->z - cur.z) < 0.5)
+        UpdateSpeed_491CF0(&cur, 1, clamped);
+    else
+        UpdateSpeed_491CF0(&cur, 0, clamped);
+    return 0;
 #else
     return 0;
 #endif
