@@ -15,7 +15,7 @@ public:
     virtual void V10();  // slot 4
     virtual void V14();  // slot 5
     virtual void Cmd_18(int, int, int, float, int);  // slot 6
-    char pad_4[0x25BC];
+    char pad_4[PAD(0x25BC, 9672)];
     TCommunications_Handler *path_25c0;  // +0x25C0
     void Init_43A420();
     void ResetBatch_43A440();

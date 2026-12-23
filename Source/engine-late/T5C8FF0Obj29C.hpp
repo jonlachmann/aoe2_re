@@ -11,7 +11,7 @@ public:
     int Setup_593D50(int player); // 0x593D50
     void Clear_5945E0();
     void Layout_594060();
-    char pad_00[0x24];
+    char pad_00[PAD(0x24, 68)];
     int player_24;                // +0x24
-    char pad_28[4];
+    char pad_28[PAD(4, 8)];
 };

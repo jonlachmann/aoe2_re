@@ -785,7 +785,7 @@ class T41EB60Mgr : public TSound_Driver { public: ~T41EB60Mgr(); };   // 0x520CE
 // volume to the registry under 0x64D85C).
 
 // 0x41F590 — factory: `new` the 0x1F4-byte 0x5E28B0 object.
-class T5E28B0 { public: char pad_00[0x1f4]; T5E28B0(); };
+class T5E28B0 { public: char pad_00[PAD(0x1f4, 680)]; T5E28B0(); };
 
 // 0x41F630 — select world player a1 (when in range): +0x94, then the map's
 // 0x47C800 refresh.
@@ -1856,7 +1856,7 @@ RGE_Base_Game* RGE_Base_Game::D_41BC60(int flags)
 // every `return 0` (2096 bytes); in this full TU it shares one epilogue as
 // the original does, so always measure this function in the real file.
 // The `avail` local (PageFile + Phys) is what gives `add eax,edx`.
-enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20, kSymPad41BC80_21, kSymPad41BC80_22, kSymPad41BC80_23, kSymPad41BC80_24 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
+enum SymPad_41BC80 { kSymPad41BC80_0, kSymPad41BC80_1, kSymPad41BC80_2, kSymPad41BC80_3, kSymPad41BC80_4, kSymPad41BC80_5, kSymPad41BC80_6, kSymPad41BC80_7, kSymPad41BC80_8, kSymPad41BC80_9, kSymPad41BC80_10, kSymPad41BC80_11, kSymPad41BC80_12, kSymPad41BC80_13, kSymPad41BC80_14, kSymPad41BC80_15, kSymPad41BC80_16, kSymPad41BC80_17, kSymPad41BC80_18, kSymPad41BC80_19, kSymPad41BC80_20, kSymPad41BC80_21, kSymPad41BC80_22, kSymPad41BC80_23, kSymPad41BC80_24, kSymPad41BC80_25, kSymPad41BC80_26, kSymPad41BC80_27, kSymPad41BC80_28, kSymPad41BC80_29, kSymPad41BC80_30, kSymPad41BC80_31, kSymPad41BC80_32, kSymPad41BC80_33, kSymPad41BC80_34, kSymPad41BC80_35, kSymPad41BC80_36, kSymPad41BC80_37, kSymPad41BC80_38, kSymPad41BC80_39, kSymPad41BC80_40, kSymPad41BC80_41, kSymPad41BC80_42, kSymPad41BC80_43, kSymPad41BC80_44, kSymPad41BC80_45, kSymPad41BC80_46 };   // keeps 0x41BC80 at its best C1 symbol numbering (structure pass 4: the TU040 merge and the folds move it; 1..40 enumerators all match, 0 swaps the avail loads at +0x2A4)
 MATCH_FUNC(0x41BC80)
 int RGE_Base_Game::Setup_41BC80()
 {
@@ -3393,10 +3393,6 @@ int RGE_Base_Game::CreateFontEx_41EFE0(PTRINT a1, char* a2, int a3, int a4, int 
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
 {
-#ifdef MATCHED_NATIVE
-    (void)a1;
-    return 1;
-#else
     unsigned long serial;
     unsigned long flags;
     unsigned long maxLen;
@@ -3427,7 +3423,6 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
                                fsName, 0x100))
         return 0;
     return strcmpi_5FF460(volName, (this->progInfo_24->volume_2fd)) == 0;
-#endif
 }
 
 // 0x41F200 / 0x41F3A0 / 0x41F0C0 / 0x465270 — startup gates. The native build
@@ -3443,9 +3438,6 @@ int RGE_Base_Game::CheckCD_41F0C0(int a1)
 MATCH_FUNC(0x41F200)
 int RGE_Base_Game::CheckExpiry_41F200()
 {
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
     int now;
     char name[8];
     char path[0x14];
@@ -3484,7 +3476,6 @@ int RGE_Base_Game::CheckExpiry_41F200()
     }
     delete reg;
     return 1;
-#endif
 }
 
 // 0x41F3A0 should only be reached when the device path is active; it

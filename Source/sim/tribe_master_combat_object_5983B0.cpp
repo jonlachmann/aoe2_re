@@ -17,7 +17,7 @@
 // run ctor 532CD0 with (this, a1, a2, a3, a4, 1).
 class TNew598A20 {
 public:
-    char pad_00[0x1ac];           // TRIBE_Combat_Object object size 0x1AC
+    char pad_00[PAD(0x1ac, 800)];           // TRIBE_Combat_Object object size 0x1AC
     TNew598A20(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
 
@@ -159,7 +159,7 @@ void TRIBE_Master_Combat_Object::Add_5985E0(float v, int id)
             break;
         }
         {
-            short* p = (short*)((char*)this + 0x16e);
+            short* p = (short*)((char*)this + OFF(TRIBE_Master_Combat_Object, 0x16e, 478));
             for (int i = 3; i != 0; i--) {
                 if (*((char*)p + 2)) {
                     if (sel == -1 || *(short*)((char*)p - 2) == sel) {
@@ -213,7 +213,7 @@ void TRIBE_Master_Combat_Object::Mul_598700(float v, int id)
             break;
         }
         {
-            short* p = (short*)((char*)this + 0x16e);
+            short* p = (short*)((char*)this + OFF(TRIBE_Master_Combat_Object, 0x16e, 478));
             for (int i = 3; i != 0; i--) {
                 if (*((char*)p + 2)) {
                     if (sel == -1 || *(short*)((char*)p - 2) == sel) {
@@ -244,14 +244,14 @@ MATCH_FUNC(0x598850)
 void TRIBE_Master_Combat_Object::Write_598850(int a1)
 {
     Write_476350(a1);
-    char* p = (char*)this + 0x16c;
+    char* p = (char*)this + OFF(TRIBE_Master_Combat_Object, 0x16c, 476);
     for (int i = 3; i != 0; i--) {
         sub_4BEBD0(a1, p, 6);
         p += 6;
     }
-    sub_4BEBD0(a1, (char*)this + 0x17e, 2);
-    sub_4BEBD0(a1, (char*)this + 0x194, 4);
-    sub_4BEBD0(a1, (char*)this + 0x198, 1);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Master_Combat_Object, 0x17e, 494), 2);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Master_Combat_Object, 0x194, 516), 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Master_Combat_Object, 0x198, 520), 1);
 }
 
 // 0x5988C0 — save the type-70 record after the base save 0x476450; the
@@ -261,7 +261,7 @@ void TRIBE_Master_Combat_Object::Save_5988C0(int fd)
 {
     int id = -1;
     if (garrison_graphic_1b4)
-        id = *(short*)(garrison_graphic_1b4 + 0x72);
+        id = *(short*)(garrison_graphic_1b4 + OFF(RGE_Sprite, 0x72, 138));
     Save_476450(fd);
     for (int i = 0; i < 3; i++)
         sub_4BEBD0(fd, &costs_16c[i], 6);

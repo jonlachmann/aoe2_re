@@ -22,9 +22,9 @@ void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
 public:
-    char pad_00[0x0c];
-    int owner_0c;                 // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_00[PAD(0x0c, 24)];
+    PTRINT owner_0c;                 // +0x0C
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
@@ -98,7 +98,7 @@ class T54B2B0Move {
 public:
     T54B2B0Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T54B2B0Move3 {
 public:
@@ -333,7 +333,7 @@ void TRIBE_Action_Trade::Init_54B1F0()
 {
     int* p = ((int *)this->actor_08);
     SET_VTABLE(this, 6291AC);
-    *(int*)((char*)p + 0x44) = 0;
+    *(int*)((char*)p + OFF(RGE_Static_Object, 0x44, 108)) = 0;
     *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
     Dtor_409630();
 }

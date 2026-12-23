@@ -74,7 +74,7 @@ static void* GuestPtr(UPTRINT va)
 class C_World5C85D0 {
 public:
     C_World5C85D0();
-    char pad[0x2A8];
+    char pad[PAD(0x2A8, 1088)];
 };
 
 // 0x5B2D00 — slot +0x14 override: switch the viewed player. Recount the
@@ -84,13 +84,13 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Unit {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_8;       // +0x08
-    char pad_0c[0x1ee - 0xc];
+    char pad_0c[PAD(0x1ee - 0xc, 666)];
     short id_1ee;                  // +0x1EE
 };
 class T5B2D00List { public: char pad_00[4]; T5B2D00Unit** items_4; int count_8; };
-class T5B2D00Player { public: char pad_00[0x78]; T5B2D00List* list_78; };
+class T5B2D00Player { public: char pad_00[PAD(0x78, 128)]; T5B2D00List* list_78; };
 #include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
 class T5B2D00Scr { public: void SetPlayer_4DF230(int old_id, int id); };
 extern T5B2D00Panel* g_inventory_panel_75fc5c;
@@ -772,7 +772,7 @@ public:
 class T5B9430Rec {
 public:
     T5B9430Rec(void* game);
-    char pad[0x820];
+    char pad[PAD(0x820, 2528)];
 };
 class T5B9430Slots { public: int M_42F640(); };
 #include "app/T5B9430Scen.hpp"   // T5B9430Scen
@@ -1330,9 +1330,6 @@ void TRIBE_Game::M_5B1CD0()
 MATCH_FUNC(0x5B1D40)
 int TRIBE_Game::CmdLine_5B1D40()
 {
-#ifdef MATCHED_NATIVE
-    return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::ParseCommandLine_41D070();
-#else
     char name[0x64];
     char buf[0x100];
     char num[0x100];
@@ -1375,7 +1372,6 @@ int TRIBE_Game::CmdLine_5B1D40()
         SetByte_5BB200(v);
     }
     return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::ParseCommandLine_41D070();
-#endif
 }
 
 #pragma function(memset)
@@ -5039,7 +5035,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 for (; i < SCENE_5BB->count_48; i++)
                 {
                     T5BB_Player* pl = SCENE_5BB->players_4c[i];
-                    if (pl->Get_48F970() != 0 && *(int*)((char*)pl + 0x1068) == 0)
+                    if (pl->Get_48F970() != 0 && *(int*)((char*)pl + OFF(TRIBE_Player, 0x1068, 4456)) == 0)
                     {
                         if (SCENE_5BB->field_1f8 == 0)
                         {

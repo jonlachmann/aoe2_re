@@ -2,11 +2,12 @@
 // One authoritative view shared by the owner TU (ui/C_vt6218FC.cpp) and the
 // formation class TU (gfx/C_vt620A64.cpp) that walks the same list.
 #pragma once
+#include "ptrint.h"
 
 class TWorldPath;               // engine-late/C_vt62D238.hpp (pointer-only here)
 
 // Path entry of the +0xA8 order list (C_cluster_4A6990, ui/C_cluster_4A6990.hpp).
-struct TUGPathEnt { char pad_00[0xc]; int count_0c; };
+struct TUGPathEnt { char pad_00[PAD(0xc, 20)]; int count_0c; };
 struct TUGOrderEnt {
     char pad_00[0x10];
     TWorldPath* path_10;          // +0x10

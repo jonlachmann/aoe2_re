@@ -31,8 +31,8 @@ extern float g_save_version_6611fc;                     // data file version
 #include "gfx/Q488160_88.hpp"   // Q488160_88
 #include "gfx/R488160_98.hpp"   // R488160_98
 #include "gfx/B46A700_488160.hpp"   // B46A700_488160
-class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[0x44]; };
-class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[0x1bc]; };
+class M46A700_130 { public: M46A700_130(); ~M46A700_130(); char pad[PAD(0x44, 80)]; };
+class M46A700_174 { public: __declspec(nothrow) M46A700_174(); ~M46A700_174(); char pad[PAD(0x1bc, 464)]; };
 class M46A700_340 { public: M46A700_340(); ~M46A700_340(); int a, b, c; };
 struct V46A700 {
     float x, y, z;
@@ -102,6 +102,7 @@ public:
     unsigned int f_fc;            // +0xFC flags
     int f_100, f_104, f_108;
     G46A700_10C g_10c;            // +0x10C
+    NPAD(130, 4)
     M46A700_130 m_130;            // +0x130 path list
     M46A700_174 m_174;            // +0x174 rank groups
     PTRINT f_330;
@@ -158,26 +159,26 @@ class B46AB90_488350 {
 public:
     virtual void vslot_00();
     ~B46AB90_488350();            // 0x488350
-    char pad_04[0x130 - 4];
+    char pad_04[PAD(0x130 - 4, 352)];
 };
 struct M46AB90_4695B0 {
     ~M46AB90_4695B0();            // 0x4695B0 formation path list
-    char pad_00[0x44];
+    char pad_00[sizeof(C_cluster_469570)];
 };
 struct M46AB90_46A280 {
     ~M46AB90_46A280();            // 0x46A280 per-rank groups
-    char pad_00[0x1bc];
+    char pad_00[sizeof(S46A260)];
 };
 struct M46AB90_43F8C0 {
     ~M46AB90_43F8C0();            // 0x43F8C0 saved formation list
     char pad_00[0xc];
 };
-struct TUGEff46AB90 { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+struct TUGEff46AB90 { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 class C_vt620A64_46AB90 : public B46AB90_488350 {
 public:
     M46AB90_4695B0 path_130;      // +0x130
     M46AB90_46A280 ranks_174;     // +0x174
-    char pad_330[0x340 - 0x330];
+    char pad_330[PAD(0x340 - 0x330, 24)];
     M46AB90_43F8C0 saved_340;     // +0x340
     ~C_vt620A64_46AB90();
 };
@@ -187,7 +188,7 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 // +0x169 mode (0..3, ties to the lower one), then store `stance` in every
 // member's AI +0x190 vote; with a1 == 1 also push the picked stance (0x4174A0).
 struct TUGAI169 {
-    char pad_00[0x169];
+    char pad_00[PAD(0x169, 397)];
     unsigned char mode_169;       // +0x169
 };
 
@@ -654,7 +655,7 @@ public:
 
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
-struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
+struct TUGEffect { char pad_00[PAD(0xd0, 236)]; int count_d0; char pad_d4[PAD(4, 8)]; int* ids_d8; };
 class TUGMaster2 { public: char pad_00[PAD(0x6d, 157)]; char byte_6d; };
 class TUnitFC {
 public:
@@ -822,25 +823,25 @@ void RGE_Unit_Group::SetPos_46A910(Vector3 v)
 MATCH_FUNC(0x46A940)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46A940()
 {
-    return (RGE_Unit_Group*)((char*)this + 0x10);
+    return (RGE_Unit_Group*)((char*)this + OFF(RGE_Unit_Group, 0x10, 20));
 }
 
 MATCH_FUNC(0x46A950)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46A950()
 {
-    return (RGE_Unit_Group*)((char*)this + 0x1c);
+    return (RGE_Unit_Group*)((char*)this + OFF(RGE_Unit_Group, 0x1c, 32));
 }
 
 MATCH_FUNC(0x46A960)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46A960()
 {
-    return (RGE_Unit_Group*)((char*)this + 0x28);
+    return (RGE_Unit_Group*)((char*)this + OFF(RGE_Unit_Group, 0x28, 44));
 }
 
 MATCH_FUNC(0x46A970)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46A970()
 {
-    return (RGE_Unit_Group*)((char*)this + 0x64);
+    return (RGE_Unit_Group*)((char*)this + OFF(RGE_Unit_Group, 0x64, 104));
 }
 
 MATCH_FUNC(0x46A980)
@@ -858,7 +859,7 @@ float RGE_Unit_Group::Get_46A9A0()
 MATCH_FUNC(0x46A9B0)
 void RGE_Unit_Group::SetInt_46A9B0(int v)
 {
-    *(int*)((char*)this + 0x6c) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x6c, 112)) = v;
 }
 
 MATCH_FUNC(0x46A9C0)
@@ -876,7 +877,7 @@ float RGE_Unit_Group::Get_46A9D0()
 MATCH_FUNC(0x46A9E0)
 void RGE_Unit_Group::SetInt_46A9E0(int v)
 {
-    *(int*)((char*)this + 0x68) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x68, 108)) = v;
 }
 
 MATCH_FUNC(0x46A9F0)
@@ -888,13 +889,13 @@ float RGE_Unit_Group::Get_46A9F0()
 MATCH_FUNC(0x46AA00)
 void RGE_Unit_Group::SetInt_46AA00(int v)
 {
-    *(int*)((char*)this + 0x64) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x64, 104)) = v;
 }
 
 MATCH_FUNC(0x46AA10)
 RGE_Unit_Group* RGE_Unit_Group::Ref_46AA10()
 {
-    return (RGE_Unit_Group*)((char*)this + 0x70);
+    return (RGE_Unit_Group*)((char*)this + OFF(RGE_Unit_Group, 0x70, 116));
 }
 
 MATCH_FUNC(0x46AA20)
@@ -912,7 +913,7 @@ float RGE_Unit_Group::Get_46AA40()
 MATCH_FUNC(0x46AA50)
 void RGE_Unit_Group::SetInt_46AA50(int v)
 {
-    *(int*)((char*)this + 0x78) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x78, 124)) = v;
 }
 
 MATCH_FUNC(0x46AA60)
@@ -924,7 +925,7 @@ float RGE_Unit_Group::Get_46AA60()
 MATCH_FUNC(0x46AA70)
 void RGE_Unit_Group::SetInt_46AA70(int v)
 {
-    *(int*)((char*)this + 0x74) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x74, 120)) = v;
 }
 
 MATCH_FUNC(0x46AA80)
@@ -936,7 +937,7 @@ float RGE_Unit_Group::Get_46AA80()
 MATCH_FUNC(0x46AA90)
 void RGE_Unit_Group::SetInt_46AA90(int v)
 {
-    *(int*)((char*)this + 0x70) = v;
+    *(int*)((char*)this + OFF(RGE_Unit_Group, 0x70, 116)) = v;
 }
 
 MATCH_FUNC(0x46AAA0)
@@ -4040,7 +4041,7 @@ MATCH_FUNC(0x472930)
 void C_cluster_46BF90::SaveValues_472930()
 {
     if (this->count > 0) {
-        memcpy(g_saved_ids_66d654, *(int**)((char*)this + 0xd8), this->count * sizeof(*g_saved_ids_66d654));
+        memcpy(g_saved_ids_66d654, *(int**)((char*)this + OFF(RGE_Unit_Group, 0xd8, 248)), this->count * sizeof(*g_saved_ids_66d654));
         g_saved_count_66d650 = this->count;
     } else {
         g_saved_count_66d650 = 0;

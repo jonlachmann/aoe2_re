@@ -13,9 +13,9 @@ class TRead59BA00Base {
 public:
     void Read_498350(PTRINT a1, unsigned char type, PTRINT a3, PTRINT a4, short idx);
 };
-class TR597AB0 : public TObj59B8A0 { public: TR597AB0(PTRINT, PTRINT, PTRINT, short, int); char p_[0x1b8 - 4]; };
-class TR596220 : public TObj59B8A0 { public: TR596220(PTRINT, PTRINT, PTRINT, short, int); char p_[0x214 - 4]; };
-class TR599030 : public TObj59B8A0 { public: TR599030(PTRINT, PTRINT, PTRINT, short, int); char p_[0xc4 - 4]; };
+class TR597AB0 : public TObj59B8A0 { public: TR597AB0(PTRINT, PTRINT, PTRINT, short, int); char p_[PAD(0x1b8 - 4, 556)]; };
+class TR596220 : public TObj59B8A0 { public: TR596220(PTRINT, PTRINT, PTRINT, short, int); char p_[PAD(0x214 - 4, 668)]; };
+class TR599030 : public TObj59B8A0 { public: TR599030(PTRINT, PTRINT, PTRINT, short, int); char p_[PAD(0xc4 - 4, 248)]; };
 
 // 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
 // right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).
@@ -35,7 +35,7 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(PTRINT a1)
 {
     ((C_cluster_497DA0*)this)->Init_497DA0(a1);
     SET_VTABLE(this, 62B450);
-    *(unsigned char*)((char*)this + 0x29) = 1;
+    *(unsigned char*)((char*)this + OFF(RGE_Master_Player, 0x29, 57)) = 1;
     return this;
 }
 
@@ -55,7 +55,7 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59B870(int a1)
 {
     ((C_cluster_497DA0*)this)->Init_497E90(a1);
     SET_VTABLE(this, 62B450);
-    *(unsigned char*)((char*)this + 0x29) = 1;
+    *(unsigned char*)((char*)this + OFF(RGE_Master_Player, 0x29, 57)) = 1;
     return this;
 }
 

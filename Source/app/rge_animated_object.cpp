@@ -61,7 +61,7 @@ struct C_vt61DA40_UpdOwner {
     PTRINT id_1c;
     PTRINT field_20;
 };
-struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 188)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
+struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 236)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
 struct C_vt61DA40_UpdOuter { char pad_00[PAD(0x8c, 204)]; C_vt61DA40_UpdInner* field_8c; };
 
 class C_vt61DA40_Upd {
@@ -139,7 +139,7 @@ extern float g_save_version_6611fc;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World
 struct T408A00Owner {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* world_8c;
 };
 
@@ -178,7 +178,7 @@ extern float g_flt_inv_two_pi_621d48;
 // `angle = d < 0 ? angle - c/n : angle + c/n` keep the fxch and the per-arm
 // step; float/double step locals spill d to memory. Park.
 struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
-struct T48CC70Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T48CC70Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 extern float g_flt_neg0_5_61c5a4;
 extern float g_flt_0_001_61e158;
 
@@ -210,7 +210,7 @@ extern float g_flt_quarter_pi_620b10;
 // W8 sched.sh: table chain prio 72 > index chain 70 (one load longer), so any
 // source shape with the same IL loads the chain first; inline TabAt(idx, owner)
 // is worse. Recommend park.
-struct T48D580Owner { char pad_00[0x8c]; RGE_Game_World* f8c; };
+struct T48D580Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* f8c; };
 extern int g_skip_id_66dfd4;
 extern int g_scan_count_66e3f4;
 
@@ -223,12 +223,12 @@ extern int g_skip_id_66dfcc;
 
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
-struct T48DC00Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T48DC00Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_path_ignore_id_66dfc0;
 
-struct T48DA30Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T48DA30Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 #include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
 extern T4A83B0Finder g_path_finder_66FA50;
 
@@ -240,7 +240,7 @@ extern int g_path_arg9_73e294;
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
-struct T48E120Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T48E120Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
@@ -250,7 +250,7 @@ struct T48E120Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
 
-struct T48E9F0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T48E9F0Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 // 0x48EAE0 — vtable +0x304: build the movement path. Create (or reset) the
 // path object at +0x108 and take a point list from the world pool. A pending
@@ -326,7 +326,7 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
 // owner (+0x0C -> +0x8C world -> +0x34 map).
-struct T4926B0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T4926B0Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 #include "sim/C_vt627844.hpp"
 
@@ -563,7 +563,7 @@ MATCH_FUNC(0x41A3B0)
 void RGE_Animated_Object::Save_41A3B0(PTRINT a1)
 {
     ((RGE_Static_Object*)this)->Save_529B90(a1);
-    sub_4BEBD0(a1, (char*)this + 0xa4, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(RGE_Static_Object, 0xa4, 232), 4);
 }
 
 MATCH_FUNC(0x41A3E0)

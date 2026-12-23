@@ -80,15 +80,15 @@ public:
     unsigned char field_5;
     char pad_06[0x8 - 0x06];
     int field_8;
-    int field_c;
+    PTRINT field_c;
     int field_10;
-    int field_14;
-    int field_18;
-    int field_1c;
+    PTRINT field_14;
+    PTRINT field_18;
+    PTRINT field_1c;
     int field_20;
     int field_24;
-    int field_28;
-    int field_2c;
+    PTRINT field_28;
+    PTRINT field_2c;
     int field_30;
     int field_34;
     int field_38;
@@ -97,16 +97,16 @@ public:
 };
 class S5BFBB0 {
 public:
-    char pad_00[0x14];
-    int field_14;
+    char pad_00[PAD(0x14, 32)];
+    PTRINT field_14;
     void Get_5BFBB0(PTRINT* out);
 };
 class S5BFBD0 {
 public:
-    char pad_00[0xc];
-    int field_c;
+    char pad_00[PAD(0xc, 16)];
+    PTRINT field_c;
     int field_10;
-    void M_5BFBD0(int* a, int* b);
+    void M_5BFBD0(PTRINT* a, int* b);
 };
 class S5BFBF0 {
 public:

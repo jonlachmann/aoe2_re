@@ -61,8 +61,8 @@ void RGE_Active_Sprite_List::Load_41A480(int fd, PTRINT a2)
 // 1 = plain sprite 0x41AD20, 2 = animated sprite 0x41B190), prepend it and,
 // from data version 9.23 on, read its group/flags/count bytes.
 // local view kept: the sprite load ctors need real C++ ctors for the new EH states.
-class S41A4E0Plain { public: S41A4E0Plain(int fd, PTRINT a2); char pad_00[0x18]; };
-class S41A4E0Anim { public: S41A4E0Anim(int fd, PTRINT a2); char pad_00[0x2c]; };
+class S41A4E0Plain { public: S41A4E0Plain(int fd, PTRINT a2); char pad_00[PAD(0x18, 32)]; };
+class S41A4E0Anim { public: S41A4E0Anim(int fd, PTRINT a2); char pad_00[PAD(0x2c, 64)]; };
 extern float g_save_version_6611fc;
 MATCH_FUNC(0x41A4E0)
 char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, PTRINT a2)

@@ -191,7 +191,7 @@ C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9B30(int a1, int a2)
     detail_0c = 0;
     if (a2 != 0 && buffer_00 != 0)
     {
-        detail_0c = (PTRINT)malloc_5F8F80(0x18);
+        detail_0c = (PTRINT)malloc_5F8F80(PAD(0x18, 32));
         if (detail_0c != 0)
         {
             char* b = (char*)buffer_00;
@@ -303,7 +303,7 @@ void C_cluster_4A9AE0::Load_4A9D80(PTRINT a1, int a2, int a3, PTRINT a4, int a5)
             sub_446840((void*)buffer_00, a4, a3, a5);
         if (a3 == 0)
             return;
-        detail_0c = (PTRINT)malloc_5F8F80(0x18);
+        detail_0c = (PTRINT)malloc_5F8F80(PAD(0x18, 32));
         if (detail_0c != 0)
         {
             char* r = (char*)buffer_00;

@@ -13,12 +13,12 @@ public:
     VD10(a) VD10(b) VD10(c) virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
     virtual void d4(); virtual void d5(); virtual void d6();
     virtual int Reset_94(int a);                     // +0x94
-    char pad_04[PAD(0xc4 - 0x4, 188)];
+    char pad_04[PAD(0xc4 - 0x4, 216)];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
     int count_d0_pad;             // +0xCC
     int count_d0;                 // +0xD0
-    char pad_d4[0xe0 - 0xd4];
+    char pad_d4[PAD(0xe0 - 0xd4, 24)];
     int stamp_e0;                 // +0xE0
     void Add_46BCE0(int id, PTRINT a2);
     void Refresh_46CE10(int a);

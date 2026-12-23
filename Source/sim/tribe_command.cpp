@@ -206,7 +206,7 @@ struct T58AEC0Avail { char pad_00[4]; short w4; char pad_06[0x10 - 6]; };   // 0
 struct T58AEC0Tech { char pad_00[0x30]; short w30; char pad_32[0x44 - 0x32]; };   // 0x44-byte rows
 struct T58AEC0Avails { T58AEC0Avail* rows_0; };
 struct T58AEC0Techs { T58AEC0Tech* rows_0; };
-struct T58AEC0World { char pad_00[PAD(0x1f4, 672)]; T58AEC0Techs* techs_1f4; };
+struct T58AEC0World { char pad_00[PAD(0x1f4, 680)]; T58AEC0Techs* techs_1f4; };
 class T58AEC0Owner {
 public:
     VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h) VD10(i)
@@ -214,7 +214,7 @@ public:
     virtual void Fail_178(int a, int id, int c, int b);   // +0x178
     char pad_04[PAD(0x8c - 4, 160)];
     T58AEC0World* world_8c;       // +0x8C
-    char pad_90[PAD(0x102c - 0x90, 4200)];
+    char pad_90[PAD(0x102c - 0x90, 4208)];
     T58AEC0Avails* avail_102c;    // +0x102C
 };
 class T58AEC0Unit {
@@ -228,7 +228,7 @@ public:
     T58AEC0Owner* owner_c;        // +0x0C
     char pad_10[PAD(0x48 - 0x10, 80)];
     char state_48;                // +0x48
-    char pad_49[PAD(0x220 - 0x49, 623)];
+    char pad_49[PAD(0x220 - 0x49, 631)];
     int f220;                     // +0x220
     char M_530A20(int a, int b);
     T58AD40Action* Get_52BDA0();
@@ -604,7 +604,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 class T58BA90Screen {
 public:
     T58BA90Screen(char* name, char* a, PTRINT b, int c, int d);   // 0x51CFE0
-    char pad_00[0x840];
+    char pad_00[PAD(0x840, 2200)];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 MATCH_FUNC(0x58BA90)

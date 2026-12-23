@@ -223,7 +223,7 @@ public:
 struct TTechPlayer {
     char pad_00[PAD(0xa8, 216)];
     float* attrs_a8;              // +0xA8 attribute values
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char civ_155;        // +0x155
     char pad_156[PAD(2, 2)];
     class RGE_Color_Table* civ_158;     // +0x158 civ record (+0x0C palette id)

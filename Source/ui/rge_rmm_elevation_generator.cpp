@@ -89,7 +89,7 @@ RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(PTRINT a1,
 {
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623804);
-    memcpy((char*)this + 0x38, (void*)a3, 0x3e0 * 4);
+    memcpy((char*)this + OFF(RGE_RMM_Elevation_Generator, 0x38, 96), (void*)a3, 0x3e0 * 4);
     this->field_24 = 1.5f;
     return this;
 }

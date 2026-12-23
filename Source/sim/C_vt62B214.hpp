@@ -48,7 +48,7 @@ public:
     short f4c;               // +0x4C
     char pad_4e;
     unsigned char f4f;       // +0x4F
-    char pad_50[PAD(0x174, 432)];
+    char pad_50[PAD(0x174, 496)];
     TlUnit62B214* f1c4;      // +0x1C4
 
     virtual void vpad000(); virtual void vpad001(); virtual void vpad002(); virtual void vpad003(); virtual void vpad004(); virtual void vpad005();
@@ -94,7 +94,7 @@ public:
 
 class C_vt62B214 {
 public:
-    char pad_00[4];
+    char pad_00[sizeof(void*)];
     TlTask62B214** list;   // +0x04
     short count;           // +0x08
 

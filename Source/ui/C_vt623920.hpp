@@ -40,11 +40,11 @@ struct S4C3Entry {
 // player-pointer array and +0x60 the terrain->float-table array.
 class S4C3Map {
 public:
-    char pad_00[0x48];
+    char pad_00[PAD(0x48, 104)];
     short player_count_48;              // +0x48
     char pad_4a[0x4c - 0x4a];
     void* players_4c;              // +0x4C player-pointer array
-    char pad_50[0x60 - 0x50];
+    char pad_50[PAD(0x60 - 0x50, 32)];
     void* terrain_tables_60;              // +0x60 terrain->float-table array
 };
 

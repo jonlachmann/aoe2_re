@@ -13,7 +13,7 @@ public:
     int id_9c;                    // +0x9C
     char pad_a0[2];
     char type_a2;                 // +0xA2
-    char pad_a3[PAD(0x1a8 - 0xa3, 289)];
+    char pad_a3[PAD(0x1a8 - 0xa3, 297)];
     SGSel_4E2CD0* sel_1a8[40];    // +0x1A8
     char pad_248[4];
     int count_24c;                // +0x24C

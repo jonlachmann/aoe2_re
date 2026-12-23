@@ -41,7 +41,7 @@ public:
 class T_407360 : public B407360 {
 public:
     short type_04;                // +0x04
-    char pad_06[0x40 - 6];
+    char pad_06[PAD(0x40 - 6, 90)];
     int field_40;                 // +0x40
     T_407360(int fd, PTRINT a2);
 };
@@ -78,11 +78,11 @@ public:
 // actor's current master (+0x18/+0xC8/+0x11C) to the new one, else from the
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 40)];
     RGE_Sprite* f18;            // +0x18 sprites of the master (RGE_Action_Move_To::sprite_38 candidates)
-    char pad_1c[0xc8 - 0x1c];
+    char pad_1c[PAD(0xc8 - 0x1c, 216)];
     RGE_Sprite* fc8;            // +0xC8
-    char pad_cc[0x11c - 0xcc];
+    char pad_cc[PAD(0x11c - 0xcc, 104)];
     RGE_Sprite* f11c;           // +0x11C
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
@@ -369,10 +369,10 @@ RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(PTRINT a1, float a2, float a
     this->sprite_38 = (RGE_Sprite*)a6;
     if (a6 == 0)
     {
-        PTRINT p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
-        PTRINT c = *(int*)((char*)p + 0xc8);
+        PTRINT p = *(PTRINT*)((char*)(*(void **)&this->actor_08) + OFF(RGE_Static_Object, 0x8, 16));
+        PTRINT c = *(PTRINT*)((char*)p + OFF(RGE_Master_Moving_Object, 0xc8, 264));
         if (c == 0)
-            this->sprite_38 = *(RGE_Sprite**)((char*)p + 0x18);
+            this->sprite_38 = *(RGE_Sprite**)((char*)p + OFF(RGE_Master_Moving_Object, 0x18, 40));
         else
             this->sprite_38 = (RGE_Sprite*)c;
     }

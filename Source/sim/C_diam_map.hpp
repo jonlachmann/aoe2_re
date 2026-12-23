@@ -30,7 +30,7 @@ public:
 // Action object returned by a unit's 0x52BDA0 getter.
 class DmAct { public: int Order_412BD0(); };
 // Record returned by the world's 0x5EB0F0 lookup.
-struct DmGroup { char pad_00[0x33c]; int kind_33c; };
+struct DmGroup { char pad_00[PAD(0x33c, 928)]; int kind_33c; };
 
 class DmObj {
 public:
@@ -143,11 +143,11 @@ public:
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
     char pad_4f[PAD(0x78 - 0x4f, 65)];
     int group_78;                 // +0x78 group id (-1 = none)
-    char pad_7c[0xc0 - 0x7c];
+    char pad_7c[PAD(0xc0 - 0x7c, 72)];
     int vis_mask_c0;              // +0xC0
     unsigned char kind_c4;        // +0xC4
     unsigned char color_c5;       // +0xC5
-    char pad_c6[PAD(0x1f0 - 0xc6, 422)];
+    char pad_c6[PAD(0x1f0 - 0xc6, 426)];
     int garrison_1f0;             // +0x1F0
     char pad_1f4[0x1fc - 0x1f4];
     int target_1fc;               // +0x1FC
@@ -187,18 +187,18 @@ public:
     DmList* objects_78;           // +0x78
     DmList* list_7c;              // +0x7C
     DmList* list_80;              // +0x80
-    char pad_84[0x88 - 0x84];
-    int fog_88;                   // +0x88 (0 = everything visible)
+    char pad_84[PAD(0x88 - 0x84, 8)];
+    PTRINT fog_88;                   // +0x88 (0 = everything visible)
     RGE_Game_World* world_8c;            // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int team_9c;                  // +0x9C
-    char pad_a0[0xfc - 0xa0];
+    char pad_a0[PAD(0xfc - 0xa0, 112)];
     int diplomacy_fc[9];          // +0xFC per player id
     int vis_mask_120;             // +0x120 bit tested against g_vis_rows_77227c[y][x]
     int explored_mask_124;        // +0x124
     char pad_128[0x158 - 0x128];
     DmColorInfo* color_158;       // +0x158
-    char pad_15c[0x1a4 - 0x15c];
+    char pad_15c[PAD(0x1a4 - 0x15c, 80)];
     DmObj* sel_1a4;               // +0x1A4 current selection
     DmObj* sel_1a8[40];           // +0x1A8
     int pad_248;
@@ -230,11 +230,11 @@ struct DmTerrain {                // 0x1A0 bytes, array at map +0x8C
 };
 
 struct DmMap {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 152)];
     DmTerrain terrain_8c[32];     // +0x8C
-    char pad_348c[0x8e8c - 0x348c];
+    char pad_348c[PAD(0x8e8c - 0x348c, 23424)];
     DmTile** rows_8e8c;           // +0x8E8C
-    char pad_8e90[0x8ecd - 0x8e90];
+    char pad_8e90[PAD(0x8ecd - 0x8e90, 73)];
     unsigned char all_visible_8ecd; // +0x8ECD
     unsigned char explored_8ece;  // +0x8ECE
 };

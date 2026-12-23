@@ -27,7 +27,7 @@ class T61C800Move {               // 0x44-byte move action, ctor 0x4073F0
 public:
     T61C800Move(RGE_Static_Object* u, float x, float y, float z, int a5, PTRINT a6);
     void SetByte_409E10(int v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 

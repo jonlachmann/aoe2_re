@@ -4,7 +4,7 @@
 
 class C_global_664524 {
 public:
-    char pad_0[0x1068];
+    char pad_0[PAD(0x1068, 4704)];
     void *map_1068;  // +0x1068 (T5B5D00Map *)
     void ShowChat_4DC7D0();
     void HideChat_4DC820();

@@ -17,7 +17,7 @@ public:
     void* GetFree_5EA880(char type);
 };
 struct S4778C0Arg {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     T5EA880* pool_8c;            // +0x8C
 };
 // A recycled object: slot +0x04 re-initialises it.

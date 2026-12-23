@@ -5,7 +5,7 @@
 
 class C_cluster_42E2F0 {
 public:
-    char pad_0[0x12DC];
+    char pad_0[PAD(0x12DC, 4852)];
     char f_12dc[16];  // +0x12DC (T6251Guid) aka field_12dc
     void UnlinkToLevel_42D020(int);
     int Get_42D470();

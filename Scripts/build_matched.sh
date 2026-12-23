@@ -107,6 +107,10 @@ else
 fi
 # The statically linked CRT functions the game calls by address name, on the host's libc,
 # and its file functions on POSIX (zlib stands in for the x86 inflater).
+# matched_folded: accessors the original linker folded, one body per class.
+INC=""; for d in "" /lifted /host /ui /game /gfx /sim /app /crt /engine-late; do INC="$INC -I$R/Source$d"; done
+"$CC" -x c++ -std=c++98 -w -O2 $SEM -DMATCHED_NATIVE -fms-extensions $INC \
+    -c "$R/Source/host/matched_folded.cpp" -o "$B/matched_folded.o" || echo "native matched_folded: FAILED"
 for n in matched_crt matched_files matched_win32; do
   if "$CC" -std=c++98 -w -O2 $SEM -I"$R/Source" \
       -c "$R/Source/host/$n.cpp" -o "$B/$n.o" 2>"$B/$n.err"; then
@@ -331,10 +335,14 @@ else
   head -8 "$B/link_globals_exec.err"
 fi
 
+# The world test (AOE_TEST_WORLD) uses the matched classes.
+"$CC" -x c++ -std=c++98 -w -O1 -g $SEM -DMATCHED_NATIVE -fms-extensions -Wno-cast-pointer-to-smaller-type \
+    -I"$R/Source" -c "$R/Source/host/world_test.cpp" -o "$B/world_test.o" || echo "world test: FAILED"
+
 # Stage 5: link every matched object into one executable. Names no object defines are bound to
 # the body at the same address, or become stubs that report themselves (native_bind.py).
 . "$B/ir.sh"
-for n in matched_pe_aliases matched_crt matched_files matched_win32; do
+for n in matched_pe_aliases matched_folded matched_crt matched_files matched_win32 world_test; do
   ir "$R/Source/host/$n.cpp" "$B/$n.ll" &
 done
 for n in $PLATFORM; do

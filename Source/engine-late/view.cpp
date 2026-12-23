@@ -677,7 +677,7 @@ int RGE_View::Setup_5D2410(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
     this->water_168 = new TShape("g_wtr.slp", 0x3a9a);
     this->Sub_5D25C0();
     for (i = 0; i < 5; i++) {
-        this->hit_pool[i] = (ViewHit*)calloc_5F8FF0(0x40, 0x14);
+        this->hit_pool[i] = (ViewHit*)calloc_5F8FF0(0x40, sizeof(ViewHit));
         this->hit_used[i] = 0;
     }
     this->Sub_5D28D0();

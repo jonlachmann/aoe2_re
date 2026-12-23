@@ -678,7 +678,7 @@ public:
 class T4A6160Dlg {
 public:
     T4A6160Dlg(TEasy_Panel* parent, PTRINT a1, char* name, int a3, int a4, int a5); // 0x44B400
-    char pad_00[0x914];
+    char pad_00[PAD(0x914, 2760)];
 };
 
 // 0x4A61E0 / 0x4A6240 — busy cursor on/off: flag +0x470, load the wait

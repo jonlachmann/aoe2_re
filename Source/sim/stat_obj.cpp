@@ -210,7 +210,7 @@ public:
 // 0x529B90 — save: owner/type/target/link ids, the position and state
 // fields, the +0x5C id list and the sprite record (0x41A630).
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
-struct Target529B90 { char pad_00[0x72]; short id_72; };
+struct Target529B90 { char pad_00[PAD(0x72, 162)]; short id_72; };
 #include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
 #include "app/C_vt61DDB0.hpp"
 
@@ -258,7 +258,7 @@ public:
     virtual void s18();
     virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
-struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1204)]; T627094Handler* field_3cc; };
+struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1212)]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
@@ -334,7 +334,7 @@ public:
 // inline helper, if(vis) arms, permute.py (no gain).
 extern float g_flt_2000_626f8c;
 #include "engine-late/C_visgrid.hpp"
-struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
+struct Player52C240 { char pad_00[PAD(0x88, 144)]; VisGrid* vis_88; char pad_8c[PAD(0x168 - 0x8c, 280)]; float x_168; float y_16c; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map52C240
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 
@@ -785,19 +785,19 @@ extern float g_save_version_6611fc;                                         // s
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
-AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
-AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
-AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
-AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
-AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
-AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
-AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
-AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
@@ -1599,6 +1599,10 @@ void RGE_Static_Object::DrawOutline_527AE0(PTRINT area, short x, short y)
 // (arm order and spelling, corner locals, clamp, hp / max forms): the lea pair never appears.
 // 2026-12-23 wave 12, agent CC (9): from the `sx2 = sx1` body: half / height / width as constant locals (700), redundant guards on every
 // statement and condition of the bar block (2500) and random ablation of the whole function (1000): the lea pair never appears.
+// 2026-12-23 wave 12, agent HH (9): blind rewrite of the bar gives the `sx2 = sx1;` form (21). There one force does all of V's (1):
+// sy1 from priority 24 to 48 or more takes eax, and hp then gets ecx and max edi (14). What is left after that: sx1 is held in edx over the
+// sy1 / sy0 statements, where the original keeps sx1 and sy1 in memory only (eax, edx, eax, edx are plain scratch picks).
+// `by--; sy1 = by; by--; sy0 = by;` gives hp ecx and max edi without a force, but stores `by` back, which the original does not (25).
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(PTRINT area, short x, short y)
 {
@@ -2812,15 +2816,11 @@ bool RGE_Static_Object::M_52AD50()
 MATCH_FUNC(0x52AD70)
 int RGE_Static_Object::Box_52AD70(short* x0, short* y0, short* x1, short* y1)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (!sprite_10)
         return 0;
     if (sprite_list_18)
         return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, sprite_10, facet_35);
     return sprite_10->Box_526160(x0, y0, x1, y1, facet_35, 0);
-#endif
 }
 
 MATCH_FUNC(0x52ADE0)
@@ -3194,9 +3194,6 @@ void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
 MATCH_FUNC(0x52B840)
 char RGE_Static_Object::Scatter_52B840(int zone)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     float h[30], w[30], x[30], y[30];
     float px, py;
     int k = 1;
@@ -3230,7 +3227,6 @@ char RGE_Static_Object::Scatter_52B840(int zone)
         }
     }
     return n;
-#endif
 }
 
 // 0x52B9C0 — try up to 50 random spots on the four sides of the (w, h) box
@@ -3241,9 +3237,6 @@ char RGE_Static_Object::Scatter_52B840(int zone)
 MATCH_FUNC(0x52B9C0)
 char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, RGE_Static_Object* t, float ox, float oy, float w, float h)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     float w2 = w + w;
     float w0 = w;
     float h2 = h + h;
@@ -3285,7 +3278,6 @@ char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type
             return 1;
     }
     return 0;
-#endif
 }
 
 MATCH_FUNC(0x52BC00)
@@ -3634,7 +3626,7 @@ void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, PTRINT unused)
 MATCH_FUNC(0x52C610)
 float RGE_Animated_Object::Get_52C610()
 {
-    return *(float*)((char*)master_08 + 0x2c);
+    return *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x2c, 76));
 }
 
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),

@@ -308,16 +308,16 @@ void RGE_RMM_Script_Module::Init_4C5A50()
     memset(b + 0x10dc, 0, 0x22b58);
     memset(b + 0x23c34, 0, 0x173c);
     memset(b + 0x25370, 0, 0x1be0);
-    int* p = (int*)(b + 0x26f50);
+    int* p = (int*)(b + OFF(RGE_RMM_Script_Module, 0x26f50, 159636));
     memset(p, 0, 0x4c4);
     memset(b + 0x27414, 0, 0x1438);
     p[0] = 3;
-    *(int*)(b + 0x26f54) = 9;
-    *(int*)(b + 0x26f5c) = 9;
-    *(int*)(b + 0x26f58) = 5;
-    *(int*)(b + 0x26f60) = 0x24;
-    *(int*)(b + 0x26f68) = 2;
-    *(int*)(b + 0x26f64) = 2;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f54, 159640)) = 9;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f5c, 159648)) = 9;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f58, 159644)) = 5;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f60, 159652)) = 0x24;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f68, 159660)) = 2;
+    *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f64, 159656)) = 2;
 }
 
 #pragma function(memset)

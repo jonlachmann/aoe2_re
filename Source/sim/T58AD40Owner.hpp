@@ -9,6 +9,6 @@ public:
     virtual void M_16C(int a, int b, int c, int d);   // +0x16C
     char pad_04[0x74 - 4];
     T58AD40Tech** techs_74;       // +0x74
-    char pad_78[PAD(0x1068 - 0x78, 4320)];
+    char pad_78[PAD(0x1068 - 0x78, 4328)];
     T58AD40Ai* ai_1068;           // +0x1068
 };

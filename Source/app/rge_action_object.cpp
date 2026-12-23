@@ -79,7 +79,7 @@ public:
 class T_407DC0 : public B407DC0 {
 public:
     ~T_407DC0();
-    char pad_04[PAD(0x130 - 4, 384)];
+    char pad_04[PAD(0x130 - 4, 392)];
     L407DC0* list_130;            // +0x130
 };
 
@@ -113,7 +113,7 @@ public:
 // its +0x33C must be -1; else the current action's state (+0x0C) is one of
 // 0/1/2/3/13/14, or it is a targetless type 107 action at time -1.
 struct T408A00Unit {
-    char pad_00[0x33c];
+    char pad_00[PAD(0x33c, 928)];
     int field_33c;
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World
@@ -145,12 +145,12 @@ struct T408B90Entry {
 class N61CE24MoveObj {
 public:
     N61CE24MoveObj(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, PTRINT a4);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class N61CE24MovePt {
 public:
     N61CE24MovePt(RGE_Action_Object* unit, float x, float y, float z, int a5, PTRINT a6);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 #include "app/C_vt61CE24_shared.hpp"   // T408370Task
@@ -537,7 +537,7 @@ void RGE_Action_Object::GetVisibility_407B50(void* a1)
 {
     int x = (int)this->world_y_alias_3c;
     int y = (int)this->world_x_38;
-    ((VisGrid*)*(void**)((char*)a1 + 0x88))->Get_5DDB50(y, x);
+    ((VisGrid*)*(void**)((char*)a1 + OFF(RGE_Player, 0x88, 160)))->Get_5DDB50(y, x);
 }
 
 MATCH_FUNC(0x407B80)
@@ -1049,7 +1049,7 @@ unsigned char RGE_Action_Object::Update_4088C0()
             actions_130->Clear_4058C0();
     } else if (!actions_130->head_08) {
         if (state_48 == 2) {
-            short id = *(short*)((char*)master_08 + 0xfc);
+            short id = *(short*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0xfc, 328));
             if (id != -1)
                 Attach_408770(id);
         }
@@ -1159,7 +1159,7 @@ unsigned char RGE_Action_Object::ActionState_408B90()
 MATCH_FUNC(0x408BC0)
 float RGE_Action_Object::GetSearchRadius_408BC0()
 {
-    return *(float*)((char*)master_08 + 0x100);
+    return *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x100, 332));
 }
 
 // 0x408BD0 — vtable +0x20C: current action's state + type, 0 when none.

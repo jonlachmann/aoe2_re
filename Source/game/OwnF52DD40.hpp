@@ -13,7 +13,7 @@ struct OwnF52DD40 {
     int id_9c;                  // +0x9C
     char pad_a0[0xa8 - 0xa0];
     Res52DD40* res_a8;          // +0xA8
-    char pad_ac[PAD(0x102c - 0xac, 4152)];
+    char pad_ac[PAD(0x102c - 0xac, 4160)];
     T59C600Tech* tech_102c;      // +0x102C
     char pad_1030[PAD(0x1674 - 0x1030, 1616)];
     Site52DD40* site_1674;      // +0x1674

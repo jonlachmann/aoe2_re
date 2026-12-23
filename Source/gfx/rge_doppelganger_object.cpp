@@ -44,7 +44,7 @@ struct T6205D0Player {
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[PAD(0x124 - 0xa0, 144)];
+    char pad_a0[PAD(0x124 - 0xa0, 152)];
     int explored_124;             // +0x124
     int allies_128;               // +0x128
     int ally_masks_12c[9];        // +0x12C
@@ -71,7 +71,7 @@ struct T6205D0Target {
     unsigned char color_35;       // +0x35
     char pad_36[0x48 - 0x36];
     unsigned char state_48;       // +0x48
-    char pad_49[PAD(0x15c - 0x49, 311)];
+    char pad_49[PAD(0x15c - 0x49, 375)];
     int vis_mask_15c;             // +0x15C
     unsigned char b_160;          // +0x160
 };

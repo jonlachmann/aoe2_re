@@ -19,7 +19,8 @@ public:
     int f_80, f_84;               // +0x80
     Q488160_88 q_88;              // +0x88..+0x94
     R488160_98 r_98;              // +0x98..+0xAC
-    int f_b0, f_b4, f_b8;         // +0xB0..+0xB8
+    int f_b0, f_b4;               // +0xB0
+    PTRINT f_b8;                  // +0xB8
     void* self_bc;                // +0xBC
     void* self_c0;                // +0xC0
     void M_488380(Vector3 a, Vector3 b, int c);

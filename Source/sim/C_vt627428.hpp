@@ -68,6 +68,7 @@ public:
     char f_21e[2];  // +0x21E aka p21e
     int f_220;  // +0x220 aka f220
     int field_224[6];             // +0x224..+0x238 (0x52D170 clear)
+    NPAD(23c, 4)
     int locked_23C;                // +0x23C
     int field_240;                // +0x240
     float field_244;              // +0x244 timer (0x531BF0 fld/fst, 0.5f store)

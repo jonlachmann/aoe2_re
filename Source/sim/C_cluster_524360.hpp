@@ -33,7 +33,7 @@ struct T524Node {
 
 // Owner of a chain of entries (+0x18 head, linked through +0x3C).
 struct T524Owner {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 32)];
     T524Node* list_18;            // +0x18
 };
 

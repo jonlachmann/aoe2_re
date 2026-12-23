@@ -95,10 +95,11 @@ extern int g_occ_counts2_772250[5];
 extern T586330Row* g_occ_rows_772264[5];
 #include "ui/C_vt621200.hpp"   // folded: T586330Type
 struct T586330Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;                     // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* type_8;          // +0x08
-    char pad_0c[0x30 - 0xc];
+    char pad_0c[PAD(0x30 - 0xc, 64)];
     float hp_30;                  // +0x30
     char pad_34[0x48 - 0x34];
     unsigned char state_48;       // +0x48

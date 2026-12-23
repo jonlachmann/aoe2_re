@@ -38,8 +38,8 @@ S5BEF30* S5BEF30::Init_5BEF30(PTRINT v)
 #include "sim/S5BFCC0.hpp"
 extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
 // local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
-class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
-class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };
+class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[PAD(0x74, 136)]; };
+class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[PAD(0x4c, 80)]; };
 MATCH_FUNC(0x5BEF80)
 Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
 {
@@ -236,8 +236,8 @@ void T5BF470::Tick_5BF470(int n)
 // effect (S5BE940, ctor 0x5BDDB0) built over the owner's field table, growing
 // the item and order arrays by 10. The argument is unused.
 // local view kept: the item ctors as real C++ ctors (EH frame around `new`).
-class T5BF570Cond { public: T5BF570Cond(unsigned char** table, int index); char pad_00[0x4c]; };
-class T5BF830Eff { public: T5BF830Eff(unsigned char** table, int index); char pad_00[0x74]; };
+class T5BF570Cond { public: T5BF570Cond(unsigned char** table, int index); char pad_00[PAD(0x4c, 80)]; };
+class T5BF830Eff { public: T5BF830Eff(unsigned char** table, int index); char pad_00[PAD(0x74, 136)]; };
 MATCH_FUNC(0x5BF570)
 void* T5BF470::AddCond_5BF570(int a1)
 {
@@ -429,7 +429,7 @@ int T5BF470::Move_5BFA60(int from, int to)
 MATCH_FUNC(0x5BFAF0)
 void T5BF470::SetName_5BFAF0(PTRINT a1)
 {
-    sub_499C40((char*)this + 0x14, a1);
+    sub_499C40((char*)&name_14, a1);
 }
 
 MATCH_FUNC(0x5BFB10)
@@ -485,7 +485,7 @@ char T5BF470::Get_5BFBC0()
 
 // 0x5BFBD0 — the +0x0C description text and +0x10 string id.
 MATCH_FUNC(0x5BFBD0)
-void S5BFBD0::M_5BFBD0(int* a, int* b)
+void S5BFBD0::M_5BFBD0(PTRINT* a, int* b)
 {
     *a = field_c;
     *b = field_10;

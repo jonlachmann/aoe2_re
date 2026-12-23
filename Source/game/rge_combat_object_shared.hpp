@@ -50,7 +50,7 @@ class T548220 {
 public:
     T548220(TRIBE_Building_Object* owner, int a2);
     ~T548220();
-    char pad_00[0x48];
+    char pad_00[PAD(0x48, 112)];
 };
 
 class B532EB0 {

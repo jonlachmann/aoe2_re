@@ -15,5 +15,5 @@ class C_vt61E328_4347F0 : public T4347F0Base {
 public:
     C_vt61E328_4347F0(int a1, PTRINT a2, int a3);
     int Load_4349F0(int a1, PTRINT a2);
-    char pad_04[0x170 - 4];
+    char pad_04[PAD(0x170 - 4, 860)];
 };

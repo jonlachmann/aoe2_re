@@ -66,7 +66,7 @@ public:
     int f_4c;  // +0x4C
     char pad_50[0x3C];
     RGE_Game_World *world_8c;  // +0x8C aka objects_8c
-    char pad_90[0x60];
+    char pad_90[PAD(0x60, 104)];
     C_vt61D5A8_World* world_f0;   // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
 

@@ -19,7 +19,7 @@ TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542A50(int a1, PTRINT a2)
 // 0x6287CC, code 0x69; aims at the target and takes its position as goal.
 class T542A80Target {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38, y_3c, z_40;       // +0x38
 };
 class T542A80Action {
@@ -101,7 +101,7 @@ class T542B80Move {
 public:
     T542B80Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 MATCH_FUNC(0x542B80)
 void TRIBE_Action_Heal::SetState_542B80(unsigned char s)

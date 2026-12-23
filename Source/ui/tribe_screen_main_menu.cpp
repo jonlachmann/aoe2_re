@@ -70,7 +70,7 @@ class T6251Obj9F8 {
 public:
     T6251Obj9F8();
     ~T6251Obj9F8();               // 0x4378C0 (empty, folded)
-    char pad[0x2584];
+    char pad[PAD(0x2584, 10408)];
 };
 
 // Join list at +0x9F4 (dtor 0x437BF0).
@@ -94,7 +94,7 @@ class T6251Shape {
 public:
     T6251Shape(char* name, int id);
     ~T6251Shape();                // 0x51EAE0
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
     unsigned char field_14;       // +0x14 loaded
     char pad_15[0x1c - 0x15];
 };

@@ -3,6 +3,6 @@
 
 class Aa53F020 {
 public:
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     void* field_08;               // +8
 };

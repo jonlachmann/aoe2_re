@@ -17,7 +17,7 @@ class O5AADOrd { public: char pad_0[PAD(0x169, 397)]; char b169; };
 #include "ui/C_vt6213C0.hpp"   // folded: O5AADWld
 class O5AADObj;
 #include "engine-late/C_vt62D238.hpp"   // folded: O5AADGm, O5AADWld2
-class O5AADGrp { public: char pad_0[PAD(0xc4, 216)]; int fc4; };
+class O5AADGrp { public: char pad_0[PAD(0xc4, 224)]; int fc4; };
 #include "game/C_vt61E15C.hpp"   // folded: O5AADPal, TTechCiv
 class O5AADFound { public: char pad_0[PAD(0x38, 96)]; float f38; float f3c; };
 class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, PTRINT e); };
@@ -35,7 +35,7 @@ public:
     int f9c; // 0x9c player id
     char pad_a0[8];
     O5AADAttr* fa8; // 0xa8
-    char pad_ac[PAD(0xa9, 173)];
+    char pad_ac[PAD(0xa9, 181)];
     unsigned char b155; // 0x155 civ
     char pad_156[PAD(2, 2)];
     RGE_Color_Table* f158; // 0x158
@@ -288,9 +288,9 @@ public:
     short attribute_type_held_4c; // 0x4c
     char pad_4e[PAD(0x2a, 66)];
     int group_id_78; // 0x78
-    char pad_7c[0xb8 - 0x7c];
+    char pad_7c[PAD(0xb8 - 0x7c, 64)];
     float fb8; // 0xb8
-    char pad_bc[PAD(0x130 - 0xbc, 140)];
+    char pad_bc[PAD(0x130 - 0xbc, 144)];
     O5AADSub130* f130; // 0x130
     char pad_134[PAD(0x28, 80)];
     int f15c; // 0x15c

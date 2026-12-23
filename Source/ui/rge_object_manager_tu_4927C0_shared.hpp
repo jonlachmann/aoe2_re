@@ -1,6 +1,7 @@
 // rge_object_manager_tu_4927C0_shared.hpp: TU-local records the files ui/rge_object_manager.cpp, ui/tu_4927C0.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // 0xD8-byte helper owned at +0x1B8 (ctor 0x494320(owner), dtor 0x494390).
 // 0x494570 clears the obstacle-pointer array and scratch allocations; the
@@ -49,7 +50,7 @@ public:
 // the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
 // one shared d (0.7071r, then 0.5r) gives the original's frame slots.
 struct TObDrawNode {
-    char pad_00[0x2D];
+    char pad_00[PAD(0x2D, 65)];
     unsigned char n_2D;                   // +0x2D last point index
     char pad_2E[2];
     short px_30[8];                       // +0x30

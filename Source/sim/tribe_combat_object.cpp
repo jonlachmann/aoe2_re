@@ -231,7 +231,7 @@ public:
 
 // Helpers for 0x534940.
 #include "ui/C_vt621200.hpp"   // folded: Unit627428, GarMaster52E420, Item537510Master, S534940Gfx, S537150Master, S537C90Kind, Master537610
-struct S534940Obj { char pad_00[0x44]; float f44; };
+struct S534940Obj { char pad_00[PAD(0x44, 108)]; float f44; };
 
 #include "game/rge_combat_object_tribe_combat_object_shared.hpp"   // VtMFB0
 
@@ -245,7 +245,7 @@ extern float g_flt_inv_32767_61cca0;
 class T534C10Obj {
 public:
     void TargetPoint_487D10(PTRINT a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
-    char pad_00[0x178];
+    char pad_00[PAD(0x178, 516)];
     int f178;
 };
 
@@ -310,19 +310,19 @@ class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
-AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
-AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
-AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
-AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
-AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
-AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
-AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
-AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
@@ -431,9 +431,9 @@ class T408200Call { public: void MoveTo_408200(PTRINT target, float x, float y, 
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 
-struct Tgt52E420 { char pad_00[0x5e]; short frames_5e; short icons_60; };
+struct Tgt52E420 { char pad_00[PAD(0x5e, 142)]; short frames_5e; short icons_60; };
 #include "game/Master52E420.hpp"   // Master52E420
-struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
+struct OwnA2_52E420 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0xa2 - 0x90, 30)]; char fA2; };
 #define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420
@@ -532,7 +532,7 @@ public:
 class T54C740 {
 public:
     T54C740(TRIBE_Building_Object* unit, int a2);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x538150 / 0x538200 — alert: remember the current target (slot +0xD8,
@@ -546,7 +546,7 @@ class T538150AI { public: int M_419F60(); };
 extern float g_flt_26_627c08;
 extern float g_flt_51_627c04;
 struct S537150Target {
-    char pad_00[0x60];
+    char pad_00[PAD(0x60, 144)];
     short count_60;               // +0x60
 };
 
@@ -604,7 +604,7 @@ public:
     B532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~B532CD0();
     virtual void V00();
-    char pad_04[PAD(0x170 - 4, 492)];
+    char pad_04[PAD(0x170 - 4, 500)];
 };
 class U_532CD0 : public B532CD0 {
 public:
@@ -629,7 +629,7 @@ public:
     B532DE0(int a1, PTRINT a2, int a3);   // 0x4347F0
     ~B532DE0();                        // 0x434860
     virtual void V00();
-    char pad_04[PAD(0x170 - 4, 492)];
+    char pad_04[PAD(0x170 - 4, 500)];
 };
 class U_532DE0 : public B532DE0 {
 public:
@@ -742,7 +742,7 @@ public:
 };
 
 #include "sim/T530770Type.hpp"   // T530770Type
-struct T530770Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
+struct T530770Game { char pad_00[PAD(0x41c, 1176)]; RGE_Game_World* world_41c; };
 extern RGE_Action_Object* g_object_74098c;
 static inline T530770Type* Type530770(RGE_Game_World* w, short id) { return ((T530770Type**)w->players_4c[0]->masters_74)[id]; }
 
@@ -1152,7 +1152,7 @@ int TRIBE_Building_Object::Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, in
     field_180 = 0;
     this->MakeAI_374();
     own_master_195 = 0;
-    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x194, 516));
     field_19C = 0;
     overlayShown_19D = 0;
     sub_532F10(this, 1.0f);
@@ -1188,7 +1188,7 @@ int TRIBE_Building_Object::Load_533170(int fd, PTRINT a2)
     deleted_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
-    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x194, 516));
     if (g_save_version_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
@@ -2017,7 +2017,7 @@ bool TRIBE_Building_Object::CanTakeMore_5353E0()
             if (objects_24)
                 n = *(int*)((char*)objects_24 + 4);
             int c = (int)(n + attribute_amount_held_44);
-            unsigned char cap = *((unsigned char*)m + 0x30);
+            unsigned char cap = *((unsigned char*)m + OFF(RGE_Master_Static_Object, 0x30, 80));
             bool r = c < cap;
             return r;
         }

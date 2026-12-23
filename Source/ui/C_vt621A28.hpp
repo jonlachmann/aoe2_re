@@ -49,8 +49,8 @@ class RGE_Moving_Object;
 class C_vt621A28_Mover {
 public:
     C_vt621A28_Vec3 vel;  // +0x00
-    PTRINT field_c;          // +0x0C
-    PTRINT field_10;         // +0x10
+    int field_c;          // +0x0C
+    int field_10;         // +0x10
     float speed_14;       // +0x14 speed factor (slot +0x294 argument)
     C_vt621A28_Mover* Init_4A68A0();
     int Step_4A68C0(RGE_Moving_Object* owner, float dt);
@@ -66,7 +66,7 @@ public:
     RGE_Master_Action_Object* master_08;   // +0x08
     RGE_Player* outer_0c;     // +0x0C
     C_vt621A28_Sprite* sprite_10;   // +0x10
-    char pad_14[0xa4 - 0x14];
+    char pad_14[PAD(0xa4 - 0x14, 192)];
     float speed_a4;                 // +0xA4
     float f_a8, f_ac, f_b0, f_b4;     // +0xA8..+0xB4
     float angle_b8;                     // +0xB8 facing angle (radians)

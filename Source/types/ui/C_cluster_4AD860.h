@@ -28,24 +28,25 @@ public:
     int nkinds_70;  // +0x70
     void *kinds_74;  // +0x74 (O5AADType **) aka f74
     void *f_78;  // +0x78 (O5AADList *) aka f78
-    char pad_7c[0xC];
+    char pad_7c[PAD(0xC, 24)];
     TribeTacticalAIModule *map_88;  // +0x88 aka f88
     RGE_Game_World *f_8c;  // +0x8C aka f8c
-    char pad_90[0x8];
+    char pad_90[PAD(0x8, 16)];
     char *f_98;  // +0x98 aka f98
     int id_9c;  // +0x9C aka f9c, w9c
     char pad_a0[0x8];
     void *f_a8;  // +0xA8 (O5AADAttr *) aka fa8
-    char pad_ac[0xA9];
+    char pad_ac[PAD(0xA9, 181)];
     unsigned char f_155;  // +0x155 aka b155
-    char pad_156[0x2];
+    char pad_156[PAD(0x2, 2)];
     RGE_Color_Table *pal_158;  // +0x158 aka f158
-    char pad_15c[0xC];
+    char pad_15c[PAD(0xC, 16)];
     float x;  // +0x168 aka x_168
     float y;  // +0x16C aka y_16c
-    char pad_170[0x34];
+    char pad_170[PAD(0x34, 56)];
     RGE_Action_Object *obj_1a4;  // +0x1A4 aka f1a4, sel_1a4
     char sels_1a8[164];  // +0x1A8 (E5E2Obj *[41]) aka sel_1a8
+    NPAD(24c, 160)
     int nsel_24c;  // +0x24C aka f24c
     void Scroll_4ACA30(float, float, int);
     // 0x4AD5A0 Sel_4AD5A0: void (E5E2Obj *, int) __attribute__((thiscall)) (types not canonical)

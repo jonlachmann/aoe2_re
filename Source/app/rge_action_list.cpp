@@ -54,15 +54,15 @@ public:
 
 // 0x4058E0 — slot +0x04: load one action of the saved type (each class's
 // (fd, owner) load ctor), 0 for unknown types.
-#define LOADCLS(n, sz) class L##n { public: L##n(int fd, int owner); char pad_[sz]; };
-LOADCLS(407360, 0x44)   // type 1
-LOADCLS(4039B0, 0x40)   // type 4
-LOADCLS(403CF0, 0x54)   // type 5
-LOADCLS(406460, 0x60)   // type 8
-LOADCLS(401000, 0x68)   // type 9
-LOADCLS(402990, 0x40)   // type 10
-LOADCLS(405680, 0x40)   // type 13
-LOADCLS(406230, 0x44)   // type 0x15
+#define LOADCLS(n, sz) class L##n { public: L##n(int fd, PTRINT owner); char pad_[sz]; };
+LOADCLS(407360, PAD(0x44, 104))   // type 1
+LOADCLS(4039B0, PAD(0x40, 104))   // type 4
+LOADCLS(403CF0, PAD(0x54, 120))   // type 5
+LOADCLS(406460, PAD(0x60, 136))   // type 8
+LOADCLS(401000, PAD(0x68, 160))   // type 9
+LOADCLS(402990, PAD(0x40, 104))   // type 10
+LOADCLS(405680, PAD(0x40, 104))   // type 13
+LOADCLS(406230, PAD(0x44, 104))   // type 0x15
 #undef LOADCLS
 
 #define G ((TGame405B70*)this->owner_04)
@@ -277,7 +277,7 @@ char RGE_Action_List::Update_405EB0()
 MATCH_FUNC(0x405F00)
 void RGE_Action_List::Prepend_405F00(void* a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);
@@ -297,7 +297,7 @@ void RGE_Action_List::Prepend_405F00(void* a1)
 MATCH_FUNC(0x405F50)
 void RGE_Action_List::Append_405F50(void* a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);
@@ -333,7 +333,7 @@ void RGE_Action_List::PopFront_405FD0()
             node->obj_0->Delete_00(1);
         free_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) < 3)
             next->obj_0->M_401500(0);
     }
 }
@@ -349,7 +349,7 @@ void* RGE_Action_List::M_406020()
         obj = node->obj_0;
         free_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) < 3)
             next->obj_0->M_401500(0);
     }
     return obj;
@@ -358,7 +358,7 @@ void* RGE_Action_List::M_406020()
 MATCH_FUNC(0x406060)
 void RGE_Action_List::M_406060(PTRINT a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);

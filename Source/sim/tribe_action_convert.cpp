@@ -9,7 +9,7 @@
 // +0x48 = -1, +0x5C = -1.
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
-class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
+class T53F310Target { public: char pad_00[PAD(0x38, 96)]; float x_38, y_3c, z_40; };
 class T53F310Action {
 public:
     T53F310Action(int file, PTRINT unit, int a3);
@@ -398,7 +398,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && target_10->owner_0c->player_id > 0)
             target_10->owner_0c->Make_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
-        timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);
+        timer_2C = *(float*)(((char*)actor_08->master_08) + OFF(RGE_Master_Static_Object, 0x140, 432));
         if (field_48 < 0.0f)
             field_48 = 0;
         break;
@@ -469,7 +469,7 @@ public:
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
     RGE_Action_Object* target_10;        // +0x10
-    int pad_14;
+    PTRINT pad_14;
     int target_id_18;             // +0x18
     int target2_id_1c;            // +0x1C
     char pad_20[0x2c - 0x20];

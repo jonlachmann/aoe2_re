@@ -42,7 +42,7 @@ C_vt629EF4_584580::C_vt629EF4_584580(RGE_Action_Object* unit, int b) : C_cluster
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: T629EF4Type
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
-struct T629EF4Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T629EF4Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 // 0x5845D0 — slot 53 (notify): 0x1F4 with no count re-arms the timer and
 // returns 4; otherwise records the caller, flags the unit (slot +0x108) and
@@ -187,7 +187,7 @@ public:
     RGE_Game_World* world_8c;          // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                       // +0x9C
-    char pad_a0[PAD(0x1028 - 0xa0, 4164)];
+    char pad_a0[PAD(0x1028 - 0xa0, 4172)];
     char f1028;                      // +0x1028
     char pad_1029[PAD(0x16c5 - 0x1029, 1720)];
     unsigned char f16c5;             // +0x16C5
@@ -237,7 +237,7 @@ public:
     unsigned short f4c;              // +0x4C
     char pad_4e[PAD(0x78 - 0x4e, 66)];
     int field_78;                    // +0x78
-    char pad_7c[PAD(0x130 - 0x7c, 204)];
+    char pad_7c[PAD(0x130 - 0x7c, 212)];
     T4058C0Target* actions_130;      // +0x130
     char pad_134[PAD(0x21d - 0x134, 333)];
     char f21d;                       // +0x21D

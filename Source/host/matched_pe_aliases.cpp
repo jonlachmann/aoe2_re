@@ -326,3 +326,6 @@ class T519B40Trigs { public: int Count_5C05A0(); };
 int T519B40Trigs::Count_5C05A0() { return ((S5BFCC0*)this)->count_18; }
 class T518110Trigs { public: int Count_5C05A0(); };
 int T518110Trigs::Count_5C05A0() { return ((S5BFCC0*)this)->count_18; }
+
+// 0x409A10 returns 0; the linker folded an argument-less AI condition with RGE_Action_Bird's method.
+int False_409A10() { return 0; }

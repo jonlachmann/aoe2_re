@@ -10,6 +10,7 @@
 // move them.
 #pragma once
 #include "ptrint.h"
+#include <stdarg.h>
 
 // struct tm (localtime / mktime / asctime) and struct hostent (gethostbyname)
 struct TTm { int sec, min, hour, mday, mon, year, wday, yday, isdst; };
@@ -71,7 +72,7 @@ int __cdecl isdigit_5FD0A0(int);
 // 0x5FD0F0 (_isalnum)
 int __cdecl isalnum_5FD0F0(int);
 // 0x5FD11E (_vsprintf)
-int __cdecl vsprintf_5FD11E(char*, const char*, void*);
+int __cdecl vsprintf_5FD11E(char*, const char*, va_list);
 // vsprintf for a function whose last named parameter is `fmt` and that ends in `...`
 #ifdef MATCHED_NATIVE
 int VSprintf(char* out, const char* fmt, __builtin_va_list ap);   // host/matched_crt.cpp

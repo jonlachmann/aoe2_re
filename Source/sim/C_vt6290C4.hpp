@@ -45,7 +45,7 @@ public:
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
-    char pad_a0[PAD(0x102c - 0xa0, 4172)];
+    char pad_a0[PAD(0x102c - 0xa0, 4180)];
     T6290C4Tech* tech_102c;       // +0x102C
     int IsHuman_48F970();
 };

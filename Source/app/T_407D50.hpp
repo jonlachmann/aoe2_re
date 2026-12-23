@@ -15,5 +15,5 @@ class T_407D50 : public B407D50 {
 public:
     T_407D50(int fd, PTRINT a2, int a3);
     int Load_407ED0(int fd, PTRINT a2);
-    char pad_04[0x138 - 4];
+    char pad_04[PAD(0x138 - 4, 500)];
 };

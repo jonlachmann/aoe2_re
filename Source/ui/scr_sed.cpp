@@ -79,7 +79,7 @@ public:
     char pad_00[PAD(0x70, 116)]; int count_70; T516Unit** units_74; TSedObjList* objs_78;
     char pad_7c[PAD(0x9c - 0x7c, 64)]; int id_9c; char pad_a0;
     unsigned char style_a1; char pad_a2[0xa8 - 0xa2]; TSedAttrs* attrs_a8;
-    TSedAc sub_ac; char pad_b0[PAD(0x155 - 0xb0, 169)]; unsigned char civ_155;
+    TSedAc sub_ac; char pad_b0[PAD(0x155 - 0xb0, 177)]; unsigned char civ_155;
     char pad_156[PAD(0x168 - 0x156, 26)]; float x_168; float y_16c;
     char pad_170[PAD(0x1a4 - 0x170, 56)]; TSedObj* sel_1a4; TSedObj* sels_1a8[41]; int sel_count_24c;
     char pad_250[PAD(0x102c - 0x250, 3552)]; T59C600Tech* tech_102c;
@@ -399,7 +399,7 @@ public:
 };
 class TSedTrigList { public: TSedTrig* Get_5C06B0(int i); void Del_5C06D0(int i); int Count_5C05A0(); };
 struct T514World { char pad_00[PAD(0x34, 64)]; TSedMap* map_34; char pad_38[PAD(0x48 - 0x38, 32)]; short player_count_48; char pad_4a[2]; class TSedPlayer** players_4c; short entry_count_50; char pad_52[PAD(0x6c - 0x52, 54)]; T514Scn* scn_6c;
-                   char pad_70[PAD(0x298 - 0x70, 664)]; TSedTrigList* trig_298; };
+                   char pad_70[PAD(0x298 - 0x70, 672)]; TSedTrigList* trig_298; };
 
 // Control helpers used by 0x50E2C0 (bodies elsewhere): radio grouping and
 // state text of buttons (0x4AF400/0x4AF720), bulk int setter (0x48A850),
@@ -1596,7 +1596,7 @@ extern int g_no_music_75FF18;
 #include "ui/C_cluster_47DA00.hpp"
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
+#define PX_(p) ((TPanel*)(p))->GetX_47DA00()
 #define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
 #define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
 #define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
@@ -9588,7 +9588,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

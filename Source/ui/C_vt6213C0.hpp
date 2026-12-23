@@ -25,14 +25,14 @@ struct M6213Tile {              // 0x1C bytes
     unsigned char f0f;          // +0x0F
     PTRINT f10;                    // +0x10
     class RGE_Static_Object** objs;    // +0x14
-    char pad_18[4];
+    void* list_18;                // +0x18 sprites on the tile (T524Node*)
 };
 
 struct M6213Terrain {           // 0x1A0 bytes, array at map+0xB4
     int blend_priority;                 // +0x00 (map+0xB4)
     char pad_04[0x94];
     short replacement;                // +0x98 (map+0x14C), -1 = none
-    char pad_9a[0x1a0 - 0x9a];
+    char pad_9a[PAD(0x1a0 - 0x9a, 270)];
 };
 
 // Draw-list types for 0x482BB0.
@@ -56,9 +56,9 @@ public:
     float y_3c;                 // +0x3C
     char pad_40[8];
     char f48;                   // +0x48
-    char pad_49[PAD(0x63, 123)];
+    char pad_49[PAD(0x63, 127)];
     int fac;                    // +0xAC
-    char pad_b0[PAD(0xac, 184)];
+    char pad_b0[PAD(0xac, 244)];
     int mask;                   // +0x15C
     char f160;                  // +0x160
     void DrawShadow_527AE0(PTRINT a, int b, int c);
@@ -221,7 +221,7 @@ public:
             M6213BordRec brec[16];  // +0x348C border records
         };
         struct {
-            char pad_8c[0x28];
+            char pad_8c[PAD(0x28, 48)];
             M6213Terrain terr[42];  // +0xB4 (terrain record +0x28 view)
         };
     };
@@ -278,9 +278,9 @@ public:
     PTRINT tab_90d0[17];           // +0x90D0
     TShape* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
-    RGE_Map* Load_47B730(int fd, int* remap, char loadTiles);
+    RGE_Map* Load_47B730(int fd, PTRINT* remap, char loadTiles);
     RGE_Map* Ctor_47B840(char* bordName, char* terrName, PTRINT unused, short w, short h,
-                            short elev, int* remap);   // 0x47B840 ctor body
+                            short elev, PTRINT* remap);   // 0x47B840 ctor body
     void SetOff_4813D0(unsigned char i, short a, short b, short c);
     bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
     bool Elev_47ECA0(int x, int y, int w, unsigned char v);    // slot +0x14
@@ -332,11 +332,11 @@ public:
     bool Line_47EB50(int x0, int y0, int x1, int y1, int w, int v);   // slot +0x10
     bool M_47EED0(int a, int b, int c, int d);
     bool Line_47EEE0(int x0, int y0, int x1, int y1, int w, int v);   // slot +0x20
-    void LoadTerrainShapes_480360(int* remap);
-    void LoadBorderShapes_480750(int* remap);
+    void LoadTerrainShapes_480360(PTRINT* remap);
+    void LoadBorderShapes_480750(PTRINT* remap);
     void Save_480180(int fd);
-    void LoadTerrains_480430(char* name, int* remap);
-    void LoadBorders_480820(char* name, int* remap);
+    void LoadTerrains_480430(char* name, PTRINT* remap);
+    void LoadBorders_480820(char* name, PTRINT* remap);
     void LoadTerrainObjects_480AD0(char* name);
     void Edge_482080(int x, int y);
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, int ox, int oy);

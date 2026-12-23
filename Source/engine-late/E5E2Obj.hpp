@@ -23,7 +23,7 @@ struct E5E2Obj {
     unsigned char b48;            // +0x48
     char pad_49[PAD(0x9c - 0x49, 107)];
     short w9c;                    // +0x9C
-    char pad_9e[PAD(0x1c4 - 0x9e, 330)];
+    char pad_9e[PAD(0x1c4 - 0x9e, 394)];
     E5E2Obj* ref_1c4;             // +0x1C4
     E5E2Obj* sub_1c8[4];          // +0x1C8
 };

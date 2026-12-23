@@ -76,7 +76,7 @@ public:
     unsigned char state_a2;                   // +0xA2
     char pad_a3[PAD(0xa8 - 0xa3, 9)];
     float* attrs_a8;                          // +0xA8
-    char pad_ac[PAD(0x102c - 0xac, 4152)];
+    char pad_ac[PAD(0x102c - 0xac, 4160)];
     T59C600Tech* tech_102c;                   // +0x102C
 };
 class T5BD640Sel { public: int Has_4ADC60(RGE_Static_Object* o); };

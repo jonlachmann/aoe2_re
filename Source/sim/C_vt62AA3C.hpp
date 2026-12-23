@@ -12,7 +12,7 @@
 class S58A130 {
 public:
     PTRINT vtbl_0;
-    int field_4;
+    PTRINT field_4;
     unsigned short field_8;
     S58A130* Init_58A130();
 };

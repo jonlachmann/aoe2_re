@@ -133,8 +133,8 @@ int __stdcall TribeCivilianUnitAIModule::M_584F80(char* p)
 {
     if (p == 0)
         return 0;
-    char* o = *(char**)(p + 8);
-    short id = *(short*)(o + 0x16);
+    char* o = *(char**)(p + OFF(RGE_Static_Object, 0x8, 16));
+    short id = *(short*)(o + OFF(RGE_Master_Static_Object, 0x16, 34));
     if (id == 1 || id == 0x2a)
         return 0;
     return 1;

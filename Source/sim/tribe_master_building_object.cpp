@@ -37,7 +37,7 @@ TMasterCopyBase70::~TMasterCopyBase70() {}
 class TMasterCopy80_596130 : public TMasterCopyBase70 {
 public:
     TMasterCopy80_596130(void* src, int copy);
-    char pad_01[0x214];           // guest object size 0x214
+    char pad_01[PAD(0x214, 672)];           // guest object size 0x214
 };
 // 0x5961B0 — type-80 load ctor (vtable 0x62B0A8): type-70 load ctor 0x597A40
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then Load_596480
@@ -105,7 +105,7 @@ public:
 // 52C930 with (this, a1, a2, a3, a4, a5, 1).
 class TNew596E50 {
 public:
-    char pad_00[0x258];           // guest object size 0x258
+    char pad_00[PAD(0x258, 816)];           // guest object size 0x258
     TNew596E50(void* owner, PTRINT a1, float x, float y, int a4, int a5, int flag);
 };
 
@@ -113,7 +113,7 @@ public:
 // 52CB90 with (this, a1, a2, a3, a4, 1).
 class TNew596ED0 {
 public:
-    char pad_00[0x258];           // guest object size 0x258
+    char pad_00[PAD(0x258, 816)];           // guest object size 0x258
     TNew596ED0(void* owner, PTRINT a1, float x, float y, float z, int flag);
 };
 
@@ -236,9 +236,6 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
 {
     short a, b, c;
     int i;
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
     Load_597CE0(fd, tbl2, tbl3);
     type_04 = 0x50;
     sub_4BE980(fd, &b, 2);
@@ -287,7 +284,6 @@ int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sou
     construction_graphic_1bc = b > -1 ? tbl2[b] : 0;
     construction_sound_1b8 = c > -1 ? tbl3[c] : 0;
     return 1;
-#endif
 }
 
 MATCH_FUNC(0x596720)
@@ -429,7 +425,7 @@ MATCH_FUNC(0x596C50)
 void TRIBE_Master_Building_Object::M_596C50(int a1)
 {
     Write_598850(a1);
-    sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Master_Building_Object, 0x1c2, 578), 2);
 }
 
 // 0x596C80 — save the type-80 record after the type-70 save 0x5988C0; the
@@ -442,7 +438,7 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
     short id1bc;
     short id1b8;
     short id1fc;
-    id1bc = construction_graphic_1bc ? *(short*)((char*)(void*)construction_graphic_1bc + 0x72) : -1;
+    id1bc = construction_graphic_1bc ? *(short*)((char*)(void*)construction_graphic_1bc + OFF(RGE_Sprite, 0x72, 138)) : -1;
     id1b8 = construction_sound_1b8 ? *(short*)((char*)(void*)construction_sound_1b8 + 0xc) : -1;
     id1fc = transform_sound_1fc ? *(short*)((char*)(void*)transform_sound_1fc + 0xc) : -1;
     sub_4BEBD0(fd, &id1bc, 2);
@@ -495,7 +491,7 @@ MATCH_FUNC(0x596FC0)
 void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
 {
-    if (!*(RGE_Sprite**)((char*)this + 0x18))
+    if (!*(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40)))
         return;
     int f = graphics_angle_1c2;
     if (adjacent_mode_1c0) {
@@ -506,14 +502,14 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
             --f;
         }
     }
-    (*(RGE_Sprite**)((char*)this + 0x18))->Draw_525D20(f, a6, sx, sy, sx, sy, (RGE_Color_Table*)pal, (TDrawArea*)area, 10);
-    if (stack_unit_1c6 != -1 && *(RGE_Sprite**)((char*)this + 0x18)) {
-        short n = (*(RGE_Sprite**)((char*)this + 0x18))->count_36;
+    (*(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40)))->Draw_525D20(f, a6, sx, sy, sx, sy, (RGE_Color_Table*)pal, (TDrawArea*)area, 10);
+    if (stack_unit_1c6 != -1 && *(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40))) {
+        short n = (*(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40)))->count_36;
         if (n > 1) {
             int save = g_shape_draw_key_7407a0;
             for (short i = 0; i < n; i++) {
-                T525Delta* p = SpritePart_596FC0(*(RGE_Sprite**)((char*)this + 0x18), i);
-                if (!p || p->sprite_04 == *(RGE_Sprite**)((char*)this + 0x18))
+                T525Delta* p = SpritePart_596FC0(*(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40)), i);
+                if (!p || p->sprite_04 == *(RGE_Sprite**)((char*)this + OFF(TRIBE_Master_Building_Object, 0x18, 40)))
                     continue;
                 int dy = p->y_0a;
                 if (!dy)

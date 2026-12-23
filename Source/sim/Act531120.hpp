@@ -5,5 +5,5 @@
 class Act531120 {
 public:
     Act531120(void* unit, short id, int a, int b);
-    char pad[0x50];
+    char pad[PAD(0x50, 112)];
 };

@@ -23,24 +23,24 @@ void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 // tables.
 
 struct T5940C0Civ {
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 28)];
     short count_18;               // +0x18
-    char pad_1a[2];
+    char pad_1a[PAD(2, 2)];
     int* avail_1c;                // +0x1C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
 #include "sim/C_vt62C1E0.hpp"   // folded: T596FC0Game, T5940C0App, T593D50Game
 struct T5940C0Proto {
-    char pad_00[0x5a];
+    char pad_00[PAD(0x5a, 138)];
     unsigned char b_5a;           // +0x5A
 };
 #include "types/sim/T59C600Tech.h"
 struct T5940C0Player {
     char pad_00[0x74];
     T5940C0Proto** masters_74;    // +0x74
-    char pad_78[0x155 - 0x78];
+    char pad_78[PAD(0x155 - 0x78, 277)];
     unsigned char civ_155;        // +0x155
-    char pad_156[0x102c - 0x156];
+    char pad_156[PAD(0x102c - 0x156, 3978)];
     T59C600Tech* tech_102c;       // +0x102C
 };
 class Cv_5940C0 : public C_cluster_5942E0 {
@@ -116,14 +116,14 @@ struct T593D50Effect {
     T593D50Entry* recs_28;        // +0x28
 };
 class T593D50Effects { public: T593D50Effect* M_462B20(short id); };
-struct T593D50Civ { char pad_00[0x2a]; short effect_2a; };
+struct T593D50Civ { char pad_00[PAD(0x2a, 58)]; short effect_2a; };
 struct T593D50World {
     char pad_00[PAD(0x50, 120)];
     short civCount_50;            // +0x50
     char pad_52[2];
     T593D50Civ** civs_54;         // +0x54
     T593D50Effects* effects_58;   // +0x58
-    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
+    char pad_5c[PAD(0x1f4 - 0x5c, 536)];
     C_cluster_58F260* techs_1f4;  // +0x1F4
 };
 
@@ -1890,8 +1890,8 @@ int __stdcall sub_5955C0(char* a1)
     int result = -1;
     if (!a1)
         return result;
-    if (*(unsigned char*)(a1 + 32) > 0)
-        result = **(int**)(a1 + 36);
+    if (((S595470Rec*)a1)->count_20 > 0)
+        result = *((S595470Rec*)a1)->list_24;
     return result;
 }
 
@@ -1902,7 +1902,7 @@ int __stdcall sub_5955E0(char* a1)
     if (!a1)
         return result;
     if (*(unsigned char*)(a1 + 24) > 0)
-        result = **(int**)(a1 + 28);
+        result = **(int**)(a1 + PAD(28, 32));
     return result;
 }
 

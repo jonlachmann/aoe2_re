@@ -4,18 +4,18 @@
 
 class S57BAC0 {
 public:
-    char pad_00[0xf4];
+    char pad_00[PAD(0xf4, 256)];
     S57BAC0Player* player_f4;     // +F4
     char pad_f8[0x37c - 0xf8];
     int b37c, b380, b384, b388;   // +37C
     char pad_38c[0x418 - 0x38c];
     int a418, a41c, a420, a424;   // +418
-    char pad_428[0x564 - 0x428];
+    char pad_428[PAD(0x564 - 0x428, 404)];
     S57BAC0Ent ents[(0xa14 - 0x564) / 0x18]; // +564
     int a14;                      // +A14
     int a18;                      // +A18
     S57BAC0Node head;             // +A1C
-    char pad_b48[0xcc8 - 0xb48];
+    char pad_b48[PAD(0xcc8 - 0xb48, 408)];
     S57BAC0Arr known;             // +CC8
     int order[4];                 // +CD8
     S57BAC0Quad counts;                // +CE8

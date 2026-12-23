@@ -30,15 +30,15 @@ class T4C3090World;
 // vtable 0x62388C (was C_vt62388C)
 class RGE_RMM_Land_Generator {
 public:
-    char pad_00[0xC];
+    char pad_00[PAD(0xC, 24)];
     T4C3090World* obj_0c;                 // +0x0C target object (callers set ecx to it)
-    char pad_10[0x14 - 0x10];
+    char pad_10[PAD(0x14 - 0x10, 8)];
     int width_14;                 // +0x14 (4C3090 passes it as short args)
     int height_18;                // +0x18
     char pad_1c[0x24 - 0x1c];
     float f24;                    // +0x24
     int* buf_28;                  // +0x28
-    char pad_2c[0x38 - 0x2c];
+    char pad_2c[PAD(0x38 - 0x2c, 24)];
     RmZone_62388C zones_38[99];   // +0x38 (through +0x1454)
     int zone_count_1454;                    // +0x1454 zone count
     unsigned char terrain_1458;          // +0x1458

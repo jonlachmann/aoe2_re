@@ -46,8 +46,8 @@ void TRIBE_Action_Deselect_When_Tasked::SetState_5410B0(unsigned char v)
     state_0c = v;
     if (v == 0x64) {
         char* a = (char*)actor_08;
-        char* b = *(char**)(a + 0xc);
-        char* c = *(char**)(b + 0xa8);
+        char* b = *(char**)(a + OFF(RGE_Static_Object, 0xc, 24));
+        char* c = *(char**)(b + OFF(RGE_Player, 0xa8, 216));
         *(int*)&timer_2C = *(int*)(c + 0x90);
     }
 }

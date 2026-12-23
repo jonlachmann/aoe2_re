@@ -10,7 +10,7 @@ public:
     virtual void Queue_160(int a, int b, int c, float d, float e, int f, int g);   // +0x160
     char pad_04[0x74 - 4];
     T58B050Tech** techs_74;       // +0x74
-    char pad_78[0x3aa - 0x78];
+    char pad_78[PAD(0x3aa - 0x78, 1050)];
     short w3aa;                   // +0x3AA
     char pad_3ac[0x7aa - 0x3ac];
     short w7aa;                   // +0x7AA

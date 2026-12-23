@@ -111,7 +111,7 @@ public:
     short civ_4c;                 // +0x4C
     char pad_4e[PAD(0x78 - 0x4e, 66)];
     int group_78;                 // +0x78 formation group id (0x5A0640)
-    char pad_7c[PAD(0x114 - 0x7c, 172)];
+    char pad_7c[PAD(0x114 - 0x7c, 180)];
     int time_114;                 // +0x114 (0x5A5340)
     char pad_118[PAD(0x130 - 0x118, 28)];
     class TB5Obj130* obj_130;     // +0x130 (0x5A5840)
@@ -230,7 +230,7 @@ public:
 class TB5List104 { public: void BindUnit_550380(PTRINT a1, int a2); void M_550600(int a1, int a2, int a3, float a4, float a5, PTRINT a6, int a7); };
 class TB5Obj1658 {
 public:
-    char pad_000[0x104];
+    char pad_000[PAD(0x104, 288)];
     int doctrine_104;             // +0x104 (0x5A0640)
     int Get_562EE0(int index);    // goal value (0x5A0640)
     void Clear_55EB20(int a1, int a2);
@@ -272,9 +272,9 @@ public:
     int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
     void AddSN_580B30(int a1, int a2, int a3);
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
     TacticalAIGroup* group_f0;         // +0xF0 selected AI group
-    char pad_f4[0x564 - 0xf4];
+    char pad_f4[PAD(0x564 - 0xf4, 1220)];
     TB5Rec40E4 rec_564[0x32];   // +0x564
     TB5Rec40E4* FindSN_580920(PTRINT id);
 };
@@ -309,25 +309,25 @@ public:
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void Add_40(TB5Obj* obj);   // +0x40
     virtual void Remove_44(int id);     // +0x44
-    char pad_04[0x104 - 4];
+    char pad_04[PAD(0x104 - 4, 280)];
     TB5List104 list_104;          // +0x104
-    char pad_105[0x1030 - 0x105];
+    char pad_105[PAD(0x1030 - 0x105, 3935)];
     TB5Plan1030 name_1030;        // +0x1030
-    char pad_1034[0x1348 - 0x1034];
+    char pad_1034[PAD(0x1348 - 0x1034, 852)];
     TB5Dipl1348 dipl_1348;        // +0x1348
-    char pad_1349[0x1498 - 0x1349];
+    char pad_1349[PAD(0x1498 - 0x1349, 359)];
     TB5Diff1498 diff_1498;        // +0x1498
-    char pad_1499[0x1658 - 0x1499];
+    char pad_1499[PAD(0x1658 - 0x1499, 467)];
     TB5Obj1658 obj_1658;          // +0x1658
-    char pad_1760[0x3818 - 0x1760];   // +0x3720 resource module (TribeResourceAIModule)
+    char pad_1760[PAD(0x3818 - 0x1760, 8548)];   // +0x3720 resource module (TribeResourceAIModule)
     TB5View3818 plan_3818;        // +0x3818
-    char pad_3819[0x3f4c - 0x3819];
+    char pad_3819[PAD(0x3f4c - 0x3819, 1907)];
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
     short rulesFired_3f4e;        // +0x3F4E rules fired per loop
     int loopMs_3f50;              // +0x3F50 ms per loop
-    char pad_3f54[0x40e4 - 0x3f54];
+    char pad_3f54[PAD(0x40e4 - 0x3f54, 404)];
     TB5View40E4 tact_40e4;        // +0x40E4 tactical module (+0xF0 its selected group)
-    char pad_4af8[0x5004 - 0x4af8];
+    char pad_4af8[PAD(0x5004 - 0x4af8, 1348)];
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object
@@ -339,7 +339,7 @@ class TB5FormGroup {
 public:
     virtual void V00();
     virtual float* Pos_04();
-    char pad_04[0xc4 - 4];
+    char pad_04[PAD(0xc4 - 4, 216)];
     int id_c4;                    // +0xC4
 };
 class TB5Obj84 {
@@ -347,7 +347,7 @@ public:
     TB5Obj84(void* owner);        // 0x5C30C0
     TB5Obj84(void* owner, int a1, PTRINT a2, int a3);   // 0x5C3090
     int Sum_5D1ED0(int i); int Last_5D1F00(int i); int Best_5D1F20(int i); PTRINT M_4A2060();   // scores (0x5A1FC0)
-    char pad[0x28];
+    char pad[PAD(0x28, 64)];
 };
 
 

@@ -36,7 +36,7 @@ struct SGPlayer {
              char pad_1c[0x10c - 0x1c]; float f10c;
              char pad_110[0x148 - 0x110]; float f148;
              char pad_14c[0x17c - 0x14c]; float f17c; }* attr_a8; // +0xA8
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char b155;           // +0x155 interface set
     char pad_156[PAD(0x158 - 0x156, 2)];
     struct { int f0; int id_4; }* color_158; // +0x158 player colour (+4 = colour index, 0x4E1060)
@@ -125,7 +125,7 @@ struct SGPoint { int x; int y; };
 class SGScore { public: PTRINT Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
 class SGObj { public: char Stance_4AD440(int index); char pad[PAD(0x84, 152)]; SGScore* score_84; char pad_88[PAD(0x98 - 0x88, 32)];
     PTRINT name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
-    char pad_a3[PAD(0x154 - 0xa3, 189)]; char b154; char pad_155[PAD(0x158 - 0x155, 3)];
+    char pad_a3[PAD(0x154 - 0xa3, 197)]; char b154; char pad_155[PAD(0x158 - 0x155, 3)];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
     char pad_15c[PAD(0xa1c - 0x15c, 2412)]; short sa1c; char pad_a1e[PAD(0x166c - 0xa1e, 3170)]; float f166c; float f1670; };
 class SGCiv { public: char* Name_520030(); };
@@ -183,7 +183,7 @@ struct SGSelObj {
     struct SGSelList* list_24;  // +0x24 {items, count}
     char pad_28[0x48 - 0x28];
     unsigned char b48;            // +0x48 state (0x4E6C30)
-    char pad_49[PAD(0x184 - 0x49, 415)];
+    char pad_49[PAD(0x184 - 0x49, 423)];
     unsigned char b184;           // +0x184
     char pad_185[PAD(0x1dc - 0x185, 127)];
     struct { short type; short count; }* queue_1dc;  // +0x1DC (0x4E6C30)
@@ -220,7 +220,7 @@ public:
     class SGCmdMap* cmd_70;       // +0x70 (0x4DF6B0)
     char pad_74[PAD(0x94 - 0x74, 44)];
     short cur_94;                 // +0x94
-    char pad_96[PAD(0x1f4 - 0x96, 434)];
+    char pad_96[PAD(0x1f4 - 0x96, 442)];
     struct { struct { int f0; char pad_04[0x2c - 4]; short w2c; char pad_2e[0x44 - 0x2e]; }* recs; }*
         tech_1f4;                 // +0x1F4 tech records (0x4E6C30)
     char pad_1f8[PAD(0x200 - 0x1f8, 16)];

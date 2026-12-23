@@ -60,7 +60,7 @@ public:
 class TMasterCopy25_4766F0 : public TMasterCopyBase20 {
 public:
     TMasterCopy25_4766F0(void* src, int copy);
-    char body_[0xc8];      // the type-25 master record size
+    char body_[PAD(0xc8, 264)];      // the type-25 master record size
 };
 class TMasterLoad25_476770 : public TMasterLoadBase20 {
 public:
@@ -118,7 +118,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };
 
@@ -321,13 +321,13 @@ public:
     T4769B0Obj* Find_5EA880(char type);
 };
 struct T4769B0World {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     T4769B0Pool* pool_8c;         // +0x8C
 };
 class T45CEA0Object {
 public:
     T45CEA0Object(PTRINT a1, PTRINT a2, float x, float y, float z, int a6, void* t);
-    char pad_00[0xcc];
+    char pad_00[PAD(0xcc, 296)];
 };
 
 

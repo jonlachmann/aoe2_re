@@ -18,24 +18,24 @@ public:
     void Run_40E530(int ctx, short* state);   // evaluate the rules (0x56E5E0)
 };
 struct World629B74 {
-    char pad_00[0x1f8];
+    char pad_00[PAD(0x1f8, 688)];
     Rules629B74* rules_1f8;       // +0x1F8
 };
 struct Player629B74 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     World629B74* world_8c;        // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C player number (0x56E5E0)
     char pad_a0[2];
     unsigned char state_a2;       // +0xA2 nonzero once out of the game (0x56E5E0)
-    char pad_a3[0x1068 - 0xa3];
+    char pad_a3[PAD(0x1068 - 0xa3, 4249)];
     char* ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
 class RGE_Player;
 struct Ai629B74 {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     RGE_Player* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
-    char pad_f4[0x5278 - 0xf4];
+    char pad_f4[PAD(0x5278 - 0xf4, 21520)];
     Player629B74* player_5278;    // +0x5278
 };
 
@@ -44,7 +44,7 @@ struct Ai629B74 {
 class TribeStrategyAIModule {
 public:
     void* vtbl_00;                // +0x000
-    char pad_04[0xf0 - 4];        // AI module base (0x61D6C8)
+    char pad_04[PAD(0xf0 - 4, 248)];        // AI module base (0x61D6C8)
     Ai629B74* ai_f0;              // +0x0F0 owning AI player
     int f0f4;                     // +0x0F4
     char name_f8[0x101];          // +0x0F8 strategy name

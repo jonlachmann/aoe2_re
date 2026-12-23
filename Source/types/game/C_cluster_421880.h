@@ -5,10 +5,10 @@
 
 class C_cluster_421880 {
 public:
-    char pad_0[0x4];
+    char pad_0[PAD(0x4, 8)];
     unsigned char f_4;  // +0x4 aka field_04
-    char pad_5[0x67];
-    int f_6c;  // +0x6C aka field_6c
+    char pad_5[PAD(0x67, 135)];
+    PTRINT f_6c;  // +0x6C aka field_6c
     char * M_41CE60();
     // 0x41F6A0 Entry_41F6A0: T6251Pal *(int) __attribute__((thiscall)) (types not canonical)
     PTRINT Sound_41F6E0(int);

@@ -17,7 +17,7 @@ struct T435AD0Tbl { int count; int pad; int xy[1]; };
 #include "ui/C_vt6213C0.hpp"   // folded: T435170Map, T435AD0Map
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "engine-late/C_vt62D238.hpp"   // folded: T435AD0World
-struct T435EB0Tech { char pad[PAD(0x14c, 388)]; int a_14c; char pad_150[PAD(0x494 - 0x150, 1012)]; int a_494; };
+struct T435EB0Tech { char pad[PAD(0x14c, 396)]; int a_14c; char pad_150[PAD(0x494 - 0x150, 1012)]; int a_494; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct S436B50Ent { short a; short v; };
 struct T435AD0Type {
@@ -103,13 +103,13 @@ class T4073F0Task {
 public:
     T4073F0Task(RGE_Combat_Object* o, float x, float y, float z, float a, PTRINT t);
     ~T4073F0Task();
-    char body[0x44];
+    char body[PAD(0x44, 104)];
 };
 class T4039E0Task {
 public:
     T4039E0Task(RGE_Combat_Object* o, PTRINT a, float x, float y, float c);
     ~T4039E0Task();
-    char body[0x40];
+    char body[PAD(0x40, 104)];
 };
 // 0x61D1D8-vtable entry built by 0x408F00; kind word at +0x04 is 0xc.
 class T408F00Task {
@@ -119,15 +119,15 @@ public:
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12();
     virtual void Move_34(int a, float x, float y, float c);              // +0x34
-    char pad_04[0x40 - 0x04];
+    char pad_04[PAD(0x40 - 0x04, 92)];
     T408F00Task(RGE_Combat_Object* o, PTRINT a2, float x, float y, float c);
 };
 struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 class T436DD0Player {
 public:
-    char pad_00[0x88]; VisGrid* vis_88;
-    char pad_8c[0x120 - 0x8c]; unsigned int mask_120; unsigned int mask_124;
+    char pad_00[PAD(0x88, 160)]; VisGrid* vis_88;
+    char pad_8c[PAD(0x120 - 0x8c, 184)]; unsigned int mask_120; unsigned int mask_124;
 };
 
 // 0x434740 — ctor: base (0x407AA0) then the 0x61E328 vptr; a6 != 0 runs Init.
@@ -161,10 +161,10 @@ public:
     int field_04;                 // +0x04, object id
     T435AD0Type* field_08;        // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[PAD(0x38 - 0x10, 52)];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float world_x_38;                   // +0x38
     float world_y_3c;                   // +0x3C
-    char pad_40[PAD(0x138 - 0x40, 260)];
+    char pad_40[PAD(0x138 - 0x40, 312)];
     S436D50Spr* sprites_138[9];     // +0x138
     unsigned int vis_15c;         // +0x15C
     unsigned char radius_160;     // +0x160
@@ -190,8 +190,8 @@ struct T434CB0Map {
     char pad_00[PAD(8, 16)]; short w_08; short pad_0a; short h_0c;
     char pad_0e[PAD(0x8e8c - 0xe, 36866)]; T434CB0Tile** rows_8e8c;
 };
-struct T434CB0Type { char pad_00[0x34]; float f34; float f38; char pad_3c[0x93 - 0x3c]; unsigned char b_93;
-                     char pad_94[0x13c - 0x94]; unsigned char b_13c; };
+struct T434CB0Type { char pad_00[PAD(0x34, 84)]; float f34; float f38; char pad_3c[PAD(0x93 - 0x3c, 103)]; unsigned char b_93;
+                     char pad_94[PAD(0x13c - 0x94, 232)]; unsigned char b_13c; };
 class T434CB0Tgt {
 public:
 #define V4E(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -207,8 +207,8 @@ public:
 // (z = the tile's height when inside the map); with blast damage (+0x134 > 1
 // and a radius +0x138) notify every human-player object under the circle (0x20F).
 struct T435170Type {
-    char pad_00[0x2a]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
-    char pad_3c[0x93 - 0x3c]; unsigned char b_93; char pad_94[0x134 - 0x94];
+    char pad_00[PAD(0x2a, 74)]; short hp_2a; char pad_2c[0x34 - 0x2c]; float f34; float f38;
+    char pad_3c[PAD(0x93 - 0x3c, 103)]; unsigned char b_93; char pad_94[PAD(0x134 - 0x94, 224)];
     float f134; float f138; unsigned char b_13c; char pad_13d[0x144 - 0x13d];
     short w_144; char pad_146[0x14c - 0x146]; float f14c; float f150; float f154;
 };
@@ -297,7 +297,7 @@ class T407460Task {
 public:
     T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, float range, PTRINT t);
     ~T407460Task();
-    char body[0x44];
+    char body[PAD(0x44, 104)];
 };
 
 // 0x436500 — gather from unit `id` (task 0x403DE0, 0x54 bytes, with the
@@ -306,7 +306,7 @@ class T403DE0Task {
 public:
     T403DE0Task(RGE_Combat_Object* o, PTRINT r, RGE_Combat_Object* target);
     ~T403DE0Task();
-    char body[0x54];
+    char body[PAD(0x54, 136)];
 };
 
 // 0x4367C0 — use unit `id` (task 0x402E10, 0x44 bytes, with the object
@@ -315,7 +315,7 @@ class T402E10Task {
 public:
     T402E10Task(RGE_Combat_Object* o, PTRINT r, RGE_Combat_Object* target);
     ~T402E10Task();
-    char body[0x44];
+    char body[PAD(0x44, 128)];
 };
 
 #undef TY_435840
@@ -524,19 +524,19 @@ extern float g_save_version_6611fc;                                         // s
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
-AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
-AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
-AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
-AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
-AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
-AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
-AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
-AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
-AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
@@ -1296,7 +1296,7 @@ MATCH_FUNC(0x435830)
 void RGE_Combat_Object::ResetReload_435830()
 {
     float* src = ((float *)this->master_08);
-    float t = *(float*)((char*)src + 0x140);
+    float t = *(float*)((char*)src + OFF(RGE_Master_Combat_Object, 0x140, 432));
     this->reload_timer_168 = t;
 }
 
@@ -1353,14 +1353,14 @@ MATCH_FUNC(0x4359B0)
 void RGE_Combat_Object::Range_4359B0(int* a, int* b)
 {
     *a = *(int*)&master_08->f134;
-    *b = *(int*)((char*)master_08 + 0x160);
+    *b = *(int*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x160, 464));
 }
 
 MATCH_FUNC(0x4359E0)
 void RGE_Combat_Object::Reload_4359E0(int* a, int* b)
 {
-    *a = *(int*)((char*)master_08 + 0x140);
-    *b = *(int*)((char*)master_08 + 0x164);
+    *a = *(int*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x140, 432));
+    *b = *(int*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x164, 468));
 }
 
 MATCH_FUNC(0x435A10)
@@ -1734,7 +1734,7 @@ int RGE_Combat_Object::SetIdleGraphic_436B20()
 MATCH_FUNC(0x436B40)
 float RGE_Combat_Object::GetReloadTime_436B40()
 {
-    return *(float*)((char*)master_08 + 0x140);
+    return *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x140, 432));
 }
 
 MATCH_FUNC(0x436B50)

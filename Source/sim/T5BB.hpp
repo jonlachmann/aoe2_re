@@ -44,7 +44,7 @@ public:
     T5BB_Player** players_4c;     // +0x4C
     char pad_50[PAD(0x94 - 0x50, 116)];
     short field_94;               // +0x94 local player index
-    char pad_96[PAD(0x1f8 - 0x96, 442)];
+    char pad_96[PAD(0x1f8 - 0x96, 450)];
     PTRINT field_1f8;                // +0x1F8
     void InitScripts_5C9A50();
     void RegisterAnims_5C9B90();

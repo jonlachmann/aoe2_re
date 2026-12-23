@@ -196,7 +196,7 @@ struct L_409BD0 {
     short count_08;               // +0x08
 };
 struct O_409BD0 {
-    char pad_00[0xf8];
+    char pad_00[PAD(0xf8, 320)];
     L_409BD0* list_f8;            // +0xF8
 };
 class Q_409BD0 {
@@ -567,7 +567,7 @@ float RGE_Action::TargetZ_409E00()
 MATCH_FUNC(0x409E10)
 void S40SetBulk::SetByte_409E10(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x3c) = v;
+    *(unsigned char*)((char*)this + OFF(RGE_Action, 0x3c, 96)) = v;
 }
 
 MATCH_FUNC(0x409E20)
