@@ -451,7 +451,7 @@ public:
     void M_582D30();
     int CountTraders_583510(int* out);
     void Garrison_583930();
-    char pad_f30[PAD(0x1084 - 0xf30, 364)];
+    char pad_f30[PAD(0x1084 - 0xf30, 368)];
     int f1084;
     int f1088;
     int f108c;

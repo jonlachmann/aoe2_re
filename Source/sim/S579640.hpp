@@ -4,7 +4,7 @@
 
 class S579640 {
 public:
-    char pad_00[106*4];
+    char pad_00[PAD(106*4, 528)];
     int values[239];              // self[106...]
 
     int Get_579640(int a2);

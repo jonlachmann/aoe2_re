@@ -36,11 +36,11 @@ public:
     char pad_eac[0x8];
     int time_eb4;  // +0xEB4
     char pad_eb8[0x68];
-    unsigned long last_f20;  // +0xF20
+    unsigned int last_f20;  // +0xF20
     int avg_f24;  // +0xF24
     int f_f28;  // +0xF28 aka n_f28
     int sum_f2c;  // +0xF2C
-    char pad_f30[PAD(0x154, 364)];
+    char pad_f30[PAD(0x154, 368)];
     int f_1084;  // +0x1084 aka f1084
     int f_1088;  // +0x1088 aka f1088
     int f_108c;  // +0x108C aka f108c

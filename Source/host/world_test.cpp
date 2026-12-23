@@ -5,6 +5,7 @@
 // AOE_TEST_VIEW=2 only its map view and minimap, on a screen without the panels.
 // AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
 // reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
+// AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
 #include <math.h>
 #include <stdio.h>
@@ -18,6 +19,8 @@
 #include "ui/C_vt6213C0.hpp"
 #include "ui/C_vt622368.hpp"
 #include "app/C_vt61CE24.hpp"
+#include "app/C_vt61CAB4.hpp"
+#include "app/C_vt61D2C0.hpp"
 #include "game/C_global_66451C.hpp"
 #include "globals.hpp"
 #include "ui/C_cluster_49F630.hpp"
@@ -71,6 +74,25 @@ static void PrintPlayers(RGE_Game_World* w)
             RGE_Static_Object* o = (RGE_Static_Object*)l->items[i];
             printf("world test:   object %d state %d at %g %g %g, %s a tile\n", o->master_08->id_10, o->object_state_48,
                    o->world_x_38, o->world_y_3c, o->world_z_40, o->tile_1c ? "on" : "without");
+        }
+    }
+}
+
+// type, id, place, hit points, goods carried and the chain of actions as kind:state(target)
+static void PrintUnits(RGE_Game_World* w)
+{
+    printf("world test: units at %u\n", w->world_time_10);
+    for (int i = 2; i < w->player_count_48; i++) {
+        RGE_Player* p = w->players_4c[i];
+        for (int k = 0; k < p->list_78->count; k++) {
+            RGE_Action_Object* o = (RGE_Action_Object*)p->list_78->items[k];
+            printf("world test:     %d %-10.20s type %d id %d (%.1f %.1f) hp %g holds %g of %d", i, o->master_08->name_08 ? (char*)o->master_08->name_08 : "",
+                   o->master_08->id_10, o->id_04, o->world_x_38, o->world_y_3c, o->hp_30, o->attribute_amount_held_44,
+                   o->attribute_type_held_4c);
+            RGE_Action_List* l = o->master_08->type_04 >= 0x28 ? (RGE_Action_List*)o->actions_130 : 0;
+            for (RGE_Action* a = l ? (RGE_Action*)l->CurrentAction_406170() : 0; a; a = a->subActions_34 ? (RGE_Action*)a->subActions_34->CurrentAction_406170() : 0)
+                printf(" %d:%d(%d)", a->actionType_04, a->state_0c, a->target_10 ? a->target_10->id_04 : -1);
+            printf("\n");
         }
     }
 }
@@ -183,9 +205,13 @@ static void Run()
     if (g->Hook_41F660(1))   // the game screen ends the start pause
         g->M_41F710();
     w->game_speed_24 *= Env("AOE_TEST_SPEED", 1);
-    int n = 0;
+    int n = 0, units = Env("AOE_TEST_UNITS", 0), next = 0;
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();
+        if (units && timeGetTime() - t >= (unsigned)next * 1000) {
+            PrintUnits(w);
+            next += units;
+        }
         if (g_test_clock)
             g_clock_10us += 500;
         else

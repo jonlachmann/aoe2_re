@@ -116,7 +116,7 @@ struct S622368Slot {
 class S622368WorldSub {
 public:
     int Queue_43DA20(int, int, int, int, int, int, float, float, float, float, int, int, int);
-    void SendOrder_43D500(int* a0, int a1, PTRINT a2, float a3, float a4);
+    void SendOrder_43D500(PTRINT* a0, int a1, PTRINT a2, float a3, float a4);
     void SendAddAttribute_43D9A0(int p, int id, float v);
     void SendResign_43DC40(int p, int a, int b);
     void Send0C_43DC80(int p, int a1, PTRINT a2, int a3);
@@ -225,7 +225,7 @@ public:
     virtual void Forward_4AB020(int a1, PTRINT a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
     virtual int Slot_03C(int a);                                                     // +0x03C 407C60 M_407C60 (shared stub); TRIBE 5A0EB0 GetSN_5A0EB0
-    virtual void CmdOrder_4AB0B0(int a1, PTRINT a2, float a3, float a4);                    // +0x040
+    virtual void CmdOrder_4AB0B0(PTRINT a1, PTRINT a2, float a3, float a4);                    // +0x040
     virtual void Cmd0C_4AB0E0(int a1, PTRINT a2, int a3);                               // +0x044
     virtual void AddWaypoints_4AB110(int id, unsigned char* p, int n);                          // +0x048
     virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 Notify_5A0F30
@@ -257,7 +257,7 @@ public:
     virtual bool CmdMove_4ADFB0(PTRINT a1, float a2, float a3);                             // +0x0B4
     virtual bool CmdWork_4AE030(PTRINT a1, float a2, float a3);                             // +0x0B8
     virtual bool CmdOrder_4AE130(PTRINT a1, float a2, float a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
-    virtual bool CmdOrder_4AE1C0(int a1, PTRINT a2, float a3, float a4);                    // +0x0C0
+    virtual bool CmdOrder_4AE1C0(PTRINT a1, PTRINT a2, float a3, float a4);                    // +0x0C0
     virtual bool CmdStop_4AE200();                                                   // +0x0C4
     virtual bool CmdCreate_4AE260(int a1, float a2, float a3, float a4);                   // +0x0C8
     virtual bool CmdAddAttr_4AE2B0(int id, float v);                                 // +0x0CC

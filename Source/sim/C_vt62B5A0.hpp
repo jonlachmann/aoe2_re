@@ -533,7 +533,7 @@ public:
     char CanAfford_59F7F0(short id, short* why, float mult, int noPop, int a5, int a6);
     void Start_59FD70();
     void AddCost_5A01F0(short id, int a2, class T5A01F0Out* out, int a4);
-    void InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5);
+    void InitAI_5A13A0(PTRINT a1, char* plan, char* rules, int a4, int a5);
     void Notify_5A19C0(PTRINT a1, int a2, int code, PTRINT a4, int a5, int a6);
     void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
     void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v

@@ -9,7 +9,7 @@ class TWorldPath;               // engine-late/C_vt62D238.hpp (pointer-only here
 // Path entry of the +0xA8 order list (C_cluster_4A6990, ui/C_cluster_4A6990.hpp).
 struct TUGPathEnt { char pad_00[PAD(0xc, 20)]; int count_0c; };
 struct TUGOrderEnt {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     TWorldPath* path_10;          // +0x10
     int path_id_14;               // +0x14
     int step_18;                  // +0x18

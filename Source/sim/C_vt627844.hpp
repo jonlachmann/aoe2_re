@@ -28,7 +28,7 @@ public:
     virtual bool Area_434CB0(float, float, float, PTRINT, TRIBE_Combat_Object*, TRIBE_Combat_Object*); // +0x330 61E328 434CB0 627844 536730
     virtual char Fire_334(float, float, float, RGE_Static_Object*);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
     virtual bool LaunchProjectile_338(RGE_Static_Object*, RGE_Static_Object*);                                     // +0x338 61E328 434FB0 627844 534940
-    virtual bool HitTarget_33C(TRIBE_Combat_Object*, int, int, int, int, float);               // +0x33C 61E328 4354E0 627844 534E10
+    virtual bool HitTarget_33C(TRIBE_Combat_Object*, PTRINT, float, float, float, float);               // +0x33C 61E328 4354E0 627844 534E10
     virtual void Attack_435840(short *, short *);                                // +0x340 61E328 435840 627844 534FB0
     virtual void Armor_435900(short *, short *);                                 // +0x344 61E328 435900
     virtual void Range_348(int *, int *);                                         // +0x348 61E328 4359B0

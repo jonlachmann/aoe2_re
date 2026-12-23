@@ -17,8 +17,6 @@ extern float g_flt_pi_621404;            // angle for dot <= lower
 #define VEC_TMP (*(C_cluster_5CFC50*)&g_vec_tmp_x_7715f0)
 
 // 0x5CFAE0 — this TU's static initializer: zero the shared temp vector.
-extern int g_vec_tmp_y_7715f4;
-extern int g_vec_tmp_z_7715f8;
 void Init_5CFAF0();
 MATCH_FUNC(0x5CFAE0)
 void sub_5CFAE0()
@@ -29,9 +27,9 @@ void sub_5CFAE0()
 MATCH_FUNC(0x5CFAF0)
 void Init_5CFAF0()
 {
-    *(volatile float*)&g_vec_tmp_x_7715f0 = 0.0f;
-    *(volatile float*)&g_vec_tmp_y_7715f4 = 0.0f;
-    *(volatile float*)&g_vec_tmp_z_7715f8 = 0.0f;
+    *(volatile float*)&VEC_TMP.x = 0.0f;
+    *(volatile float*)&VEC_TMP.y = 0.0f;
+    *(volatile float*)&VEC_TMP.z = 0.0f;
 }
 
 // 0x5CFB10 — vector * scalar.

@@ -23,9 +23,9 @@ public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10)
     virtual void v44();
-    virtual unsigned char Cmd_B4(int a, float x, float y);        // +0xB4
-    virtual unsigned char Cmd_B8(int a, float x, float y);        // +0xB8
-    virtual unsigned char Cmd_BC(int a, float x, float y);        // +0xBC
+    virtual unsigned char Cmd_B4(PTRINT a, float x, float y);        // +0xB4
+    virtual unsigned char Cmd_B8(PTRINT a, float x, float y);        // +0xB8
+    virtual unsigned char Cmd_BC(PTRINT a, float x, float y);        // +0xBC
     V4(12) virtual void v52(); virtual void v53(); virtual void v54();
     virtual void Goto_DC(float x, float y, float z);              // +0xDC
     void SelectClear_4AD800();

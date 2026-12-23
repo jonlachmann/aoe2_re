@@ -342,6 +342,14 @@ def main():
     path = ROOT + "/data/call_targets.json"
     targets = {k: int(v, 16) for k, v in json.load(open(path)).items()} if os.path.exists(path) else {}
     marked = {(c, k): va for va, (c, k, _, n) in match.xtor_markers().items() if n == 1}
+    # constructors only WIP functions call have no known target: `Name(...);  // 0xADDR` on the declaration gives it
+    said = {}
+    for p in glob.glob(ROOT + "/Source/**/*.?pp", recursive=True):
+        if "/lifted/" not in p:
+            for m in re.finditer(r"^(?:.*\b(?:class|struct) \w+ ?\{)?(?: *public:)? +(~?(\w+))\(([^(){};]*)\);[^\n]*?// 0x([0-9A-F]{6})\b",
+                                 open(p, encoding="latin1").read(), re.M):
+                n = len(split_args(m[3])) if m[3] not in ("", "void") else 0
+                said["%s::%s/%d" % (m[2], m[1], n)] = int(m[4], 16)
 
     def is_xtor(s):
         cls, _, meth = dem[s].partition("(")[0].rpartition("::")
@@ -362,7 +370,7 @@ def main():
         # name is only one of the two
         kind = "".join("p" if x.endswith(("*", "&")) else "f" if x in ("float", "double") else "i"
                        for x in split_args(args)) if n else ""
-        return targets.get("%s/%d" % (qual, n)) or targets.get("%s/%d:%s" % (qual, n, kind)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
+        return targets.get("%s/%d" % (qual, n)) or targets.get("%s/%d:%s" % (qual, n, kind)) or a or (is_xtor(s) and said.get("%s/%d" % (qual, n))) or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
     for s, files in defined.items():
         a = method_addr(s, True)
         if a:

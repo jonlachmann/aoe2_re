@@ -166,7 +166,7 @@ public:
     int GroupId_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
     void Order_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
-    char HitTarget_534E10(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6);
+    char HitTarget_534E10(TRIBE_Building_Object* a1, PTRINT a2, float a3, float a4, float a5, float a6);
     float TravelFactor_534700(TRIBE_Building_Object* a1);
     void Attack_534FB0(short* a, short* b);
     void PierceArmor_535020(short* a, short* b);
@@ -227,7 +227,7 @@ public:
     void MakeAI_535EE0();
     char Splash_536730(float x, float y, float z, PTRINT a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
     void SetState_533B00(unsigned char state);
-    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // TRIBE_Combat_Object slot +0x78
+    void Damage_533FF0(int a1, PTRINT a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // TRIBE_Combat_Object slot +0x78
     int OrderAttack_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, PTRINT a4);
     char Fire_435170(float x, float y, float z, PTRINT a4);
@@ -239,6 +239,6 @@ public:
     TRIBE_Building_Object* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
     void SetType_52F020(PTRINT a1);
     char FindSpot_532030(class T532C10Proto* p, float* ox, float* oy);
-    void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // slot +0x78
+    void Damage_52F8A0(int a1, PTRINT a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // slot +0x78
     void SetGraphic_532CC0(PTRINT a1);
 };

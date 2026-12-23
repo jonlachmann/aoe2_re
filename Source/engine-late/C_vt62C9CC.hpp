@@ -79,7 +79,7 @@ public:
     char LoadGame_5CA230(int fd, int full);              // slot +0xE0
     void WriteStatus_5C88A0(void* f, int full);          // slot +0xB0
     void LoadEntry_5C8A00(short id, short flag, void* src); // slot +0x20
-    void LoadMap_5C8A90(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9); // slot +0x28
+    void LoadMap_5C8A90(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9); // slot +0x28
     void LoadTree_5C8B30(char* name);                    // 0x5C8B30
     char Init_5C8B90(void* f);                           // slot +0x00
     void Load6C_5C8ED0(int a1, PTRINT a2);                  // slot +0x110

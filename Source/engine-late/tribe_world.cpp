@@ -18,7 +18,7 @@
 class TTribeMap {                                                                                   // 0x599220
 public:
     TTribeMap(int fd, RGE_Sound** sounds, int a3);
-    TTribeMap(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);  // 0x599570
+    TTribeMap(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);  // 0x599570
     void LoadTerrainObjects_480AD0(PTRINT a);
     char pad_00[PAD(0xb980, 48312)];
 };
@@ -267,7 +267,7 @@ class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void 
 #include "types/game/C_cluster_43D450.h"   // folded: T5CA7E0Sim
 #include "types/ui/C_cluster_4873F0.h"
 class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[PAD(0x30, 72)]; };   // 0x5BFCC0
-struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
+struct T5CA7E0Find { unsigned attrib; int t_create, t_access, t_write; unsigned int size; char name[260]; };
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, PTRINT a);
@@ -1081,7 +1081,7 @@ void TRIBE_World::LoadEntry_5C8A00(short id, short flag, void* src)
 
 // 0x5C8A90 — slot +0x28: the map (0x599570), then its 0x480AD0.
 MATCH_FUNC(0x5C8A90)
-void TRIBE_World::LoadMap_5C8A90(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9)
+void TRIBE_World::LoadMap_5C8A90(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8, PTRINT a9)
 {
     map_34 = (RGE_Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
     ((TTribeMap*)map_34)->LoadTerrainObjects_480AD0(a9);

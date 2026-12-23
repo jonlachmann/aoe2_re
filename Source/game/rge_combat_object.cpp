@@ -577,14 +577,6 @@ extern float g_flt_51_627c04;
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
 // Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
 #include "game/C_vt61E328.hpp"
-#ifdef MATCHED_NATIVE
-class U_532EB0 {
-public:
-    char pad_00[0x1AC];
-    void RestoreMaster_537C90();
-    ~U_532EB0();
-};
-#else
 extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
@@ -592,7 +584,6 @@ public:
     void RestoreMaster_537C90();
     ~U_532EB0();
 };
-#endif
 
 // 0x531470 — change the terrain under the building now, or defer it to
 // +0x248 while the tile is hidden from the viewing player.
@@ -1159,7 +1150,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
 }
 
 MATCH_FUNC(0x4354E0)
-bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, float a3, float a4, float a5, float a6)
+bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, PTRINT a2, float a3, float a4, float a5, float a6)
 {
     if (!target)
         return false;
@@ -1183,7 +1174,7 @@ bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, floa
 }
 
 MATCH_FUNC(0x4355E0)
-void RGE_Combat_Object::Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6)
+void RGE_Combat_Object::Damage_4355E0(int a1, PTRINT a2, float a3, void* a4, RGE_Combat_Object* a5, int a6)
 {
     hp_30 = hp_30 - ((T4355E0Self*)this)->V_7C(a1, a2, a3, a4, a5);
     int who = -1;
@@ -1585,7 +1576,7 @@ int RGE_Combat_Object::OrderGather_436500(int id, int a2)
         actions_130->M_406170()->Move_34((PTRINT)target, target->world_x_38, target->world_y_3c, target->world_z_40);
         return 1;
     }
-    int r = MakeTask_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
+    PTRINT r = MakeTask_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
     T403DE0Task* task = new T403DE0Task(this, r, target);
@@ -1623,7 +1614,7 @@ int RGE_Combat_Object::OrderEnter_4367C0(int id, int a2)
         actions_130->M_406170()->V_4C() == target &&
         actions_130->M_406170()->Kind_18() == 3)
         return 1;
-    int r = MakeTask_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
+    PTRINT r = MakeTask_320(target, target->world_x_38, target->world_y_3c, target->world_z_40, -1);
     if (!r)
         return 0;
     T402E10Task* task = new T402E10Task(this, r, target);

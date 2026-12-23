@@ -235,7 +235,7 @@ class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type
 class T546CC0Garrison {
 public:
     virtual void s00();
-    virtual int Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, float a6, int a7, int a8);
+    virtual PTRINT Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, float a6, int a7, int a8);
 };
 #include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
 #include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj

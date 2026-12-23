@@ -5,6 +5,10 @@
 
 class T4A83B0Finder {
 public:
+    char pad_00[PAD(0xce83c, 845896)];
+    int field_ce83c;              // +0xCE83C search arguments of 0x48DC00
+    int field_ce840;
+    int field_ce844;
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Action_Object* u, float a6, PTRINT a7,
                               PTRINT a8, int a9, int a10, void* pts, int a12);
     void CopyIds_4A9A00(void* out);

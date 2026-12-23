@@ -59,7 +59,7 @@ public:
 };
 struct T487AA0Tables { char pad_00[PAD(0x3c, 80)]; void* t3c; char pad_40[4]; void* t44; };
 struct T487AA0Owner { char pad_00[PAD(0x8c, 168)]; T487AA0Tables* tables_8c; };
-struct T487AA0MasterView { char pad_00[PAD(0x134, 420)]; int f134; };
+struct T487AA0MasterView { char pad_00[PAD(0x134, 420)]; float f134; };
 
 // 0x487970 — stream ctor: base (0x4347F0, no load) then the 0x621518 vptr;
 // a3 != 0 loads the rest (0x487AA0); +0x4E = 60.
@@ -217,7 +217,7 @@ void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int c
 // 0x487C50 — queue a 0x406550 target task at a2's position; record a3/a4
 // and the target id (a1, or -1).
 MATCH_FUNC(0x487C50)
-void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, int a3, int a4)
+void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, float a3, int a4)
 {
     field_164 = a4;
     T621518Task* t = new T621518Task(this, a1, (PTRINT)a2, a2->x_38, a2->y_3c, a2->z_40);
@@ -232,7 +232,7 @@ void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Ob
 
 // 0x487D10 — same as 0x487C50 with an explicit point (x, y, z).
 MATCH_FUNC(0x487D10)
-void RGE_Missile_Object::TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, PTRINT a7)
+void RGE_Missile_Object::TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, float a5, int a6, PTRINT a7)
 {
     T621518Task* t = new T621518Task(this, a1, a7, x, y, z);
     if (t)

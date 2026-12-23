@@ -428,7 +428,7 @@ public:
 
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
-struct Rec56C0A0 { int f0; int value_4; };
+struct Rec56C0A0 { void* vptr_00; int value_4; };
 class Types55F170 { public: char pad_00[0x74]; TRIBE_Master_Combat_Object** types_74; };
 class Player55F170 { public: char pad_00[PAD(0xf0, 256)]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 

@@ -18,7 +18,7 @@ public:
     S585060(y0) S585060(y1) S585060(y2) S585060(y3) S585060(y4) S585060(y5) S585060(y6)
     virtual void Notify_170(int a, int b, int type, int c, int d, int e);   // +0x170
     S585060x8(z) S585060x8(A) S585060(B0) S585060(B1)
-    virtual int V_1BC(int id, float r, int a, int b, int c, int d);   // +0x1BC
+    virtual int V_1BC(PTRINT id, float r, PTRINT a, int b, int c, int d);   // +0x1BC
 #undef S585060x8
 #undef S585060
     int id_4;                     // +0x04

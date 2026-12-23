@@ -20,7 +20,7 @@ public:
     V62A7F0(28) V62A7F0(29) V62A7F0(2a) V62A7F0(2b) V62A7F0(2c) V62A7F0(2d) V62A7F0(2e) V62A7F0(2f)
     V62A7F0(30) V62A7F0(31) V62A7F0(32) V62A7F0(33) V62A7F0(34) V62A7F0(35)
 #undef V62A7F0
-    virtual int Busy_D8();        // +0xD8
+    virtual PTRINT Busy_D8();        // +0xD8
     int f04;                      // +0x04
     RGE_Master_Static_Object* type_08;         // +0x08
 };

@@ -211,7 +211,7 @@ public:
     void Add_499D90(PTRINT v);                   // 0x499D90
     void Clear_499D10();                      // 0x499D10
     PTRINT field_0;
-    int* head_4;                              // +0x04, node value at +0
+    PTRINT* head_4;                           // +0x04, node value at +0
 };
 #include "types/ui/C_global_66DB7C.h"
 #include "gfx/C_cluster_45DAB0.hpp"
@@ -1817,7 +1817,7 @@ void RGE_Game_World::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, shor
 }
 
 MATCH_FUNC(0x5E3BE0)
-void RGE_Game_World::M_5E3BE0(int a, int b, int c, int d)
+void RGE_Game_World::M_5E3BE0(PTRINT a, PTRINT b, PTRINT c, PTRINT d)
 {
     map_34->Make_008(a, b, c, d);
 }
@@ -4914,7 +4914,7 @@ char RGE_Game_World::PushList_5EA770(unsigned char which, PTRINT v)
 MATCH_FUNC(0x5EA880)
 PTRINT RGE_Game_World::PopList_5EA880(int which)
 {
-    int v = 0;
+    PTRINT v = 0;
     TWorldList* l;
     switch ((unsigned char)which)
     {

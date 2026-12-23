@@ -18,7 +18,7 @@
 #include "Function.hpp"
 #include "vtable.h"
 struct Obj {
-    char pad_00[0x50];
+    char pad_00[PAD(0x50, 84)];
     float x;          // 0x50
     float y;          // 0x54
     char pad_58[0x88 - 0x58];

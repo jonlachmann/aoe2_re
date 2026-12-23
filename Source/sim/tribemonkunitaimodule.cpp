@@ -51,7 +51,7 @@ public:
     virtual void u18c(); virtual void u190(); virtual void u194(); virtual void u198();
     virtual void u19c(); virtual void u1a0(); virtual void u1a4(); virtual void u1a8();
     virtual void u1ac(); virtual void u1b0(); virtual void u1b4(); virtual void u1b8();
-    virtual int CanReach_1bc(int id, float a, int b, int c, int d, int e);   // +0x1BC
+    virtual int CanReach_1bc(PTRINT id, float a, PTRINT b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
     class RGE_Master_Static_Object* type_8;    // +0x08
     RGE_Player* info_c;           // +0x0C
@@ -90,9 +90,9 @@ struct T586090Obj {
 // listed classes, healthy or dying (state >= 3) objects and rows above *r
 // (above 5 unless a; above 2 when inactive) and unreachable ones; the lowest
 // max hp - hp / workers wins per band. -1 when none (or r is 0).
-extern int g_occ_counts2_772250[5];
+extern int g_occ_counts_77224c[5];
 #include "sim/T586330Row.hpp"
-extern T586330Row* g_occ_rows_772264[5];
+extern T586330Row* g_occ_buckets_772260[5];
 #include "ui/C_vt621200.hpp"   // folded: T586330Type
 struct T586330Obj {
     char pad_00[PAD(4, 8)];
@@ -105,16 +105,15 @@ struct T586330Obj {
     unsigned char state_48;       // +0x48
 };
 
-// 0x586570 — slot 58: the g_occ_pairs_772270 row whose live object (state < 3,
+// 0x586570 — slot 58: the g_occ_buckets_772260[4] row whose live object (state < 3,
 // accepted by slot +0xC0, row owner allowed by the player's +0x18) has the
 // best +0x2A value per row count (count clamped to 1, +4 for types
 // 0x1C0/0x222); *out = that row's count.
-extern int g_occ_row_count_77225C;
-extern int* g_occ_pairs_772270;            // 8-byte rows: id, count byte +4, player byte +5
+extern int g_occ_counts_77224c[5];
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 
 // 0x586820 — slot 54: (not for class 0x2B) pick a target with slot +0xE4
-// within 5 (inactive player) or the unit's range (sometimes, when g_occ_row_count_77225C
+// within 5 (inactive player) or the unit's range (sometimes, when g_occ_counts_77224c[4]
 // rows exist), else close in on slot +0x3C's object to the unit's +0x128
 // range (slot +0x98). 6 when an order was given, 5 otherwise.
 // local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
@@ -262,7 +261,7 @@ int TribeMonkUnitAIModule::Handles_586300(RGE_Static_Object* o)
 
 // 0x586330: pick the garrison/occupancy row's best repair target in the rings (lowest hp ratio), or -1.
 // 2026-12-23 wave 11: MATCH (24 -> 0): no named temps. Both the count byte and the CanReach id are read through
-// g_occ_rows_772264[lvl - 1][i] at every use; dropping only one of the two locals scores 17 or 35.
+// g_occ_buckets_772260[lvl][i] at every use; dropping only one of the two locals scores 17 or 35.
 MATCH_FUNC(0x586330)
 int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
 {
@@ -275,10 +274,10 @@ int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
     if (!unit_04->info_c->player_id)
         bands = 4;
     for (int lvl = 1; lvl <= bands; lvl++) {
-        for (int i = 0; i < g_occ_counts2_772250[lvl - 1]; i++) {
-            if (g_occ_rows_772264[lvl - 1][i].id == ((RGE_Static_Object*)unit_04)->id_04)
+        for (int i = 0; i < g_occ_counts_77224c[lvl]; i++) {
+            if (g_occ_buckets_772260[lvl][i].id == ((RGE_Static_Object*)unit_04)->id_04)
                 continue;
-            T586330Obj* o = (T586330Obj*)Lookup_419790(g_occ_rows_772264[lvl - 1][i].id);
+            T586330Obj* o = (T586330Obj*)Lookup_419790(g_occ_buckets_772260[lvl][i].id);
             if (!o)
                 continue;
             switch (o->type_8->cls_16) {
@@ -290,15 +289,15 @@ int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
                 continue;
             if (o->state_48 >= 3)
                 continue;
-            if ((float)g_occ_rows_772264[lvl - 1][i].n > *r)
+            if ((float)g_occ_buckets_772260[lvl][i].n > *r)
                 continue;
-            if (!a && g_occ_rows_772264[lvl - 1][i].n > 5)
+            if (!a && g_occ_buckets_772260[lvl][i].n > 5)
                 continue;
-            if (!unit_04->info_c->player_id && g_occ_rows_772264[lvl - 1][i].n > 2)
+            if (!unit_04->info_c->player_id && g_occ_buckets_772260[lvl][i].n > 2)
                 continue;
-            if (!unit_04->CanReach_1bc(g_occ_rows_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
+            if (!unit_04->CanReach_1bc(g_occ_buckets_772260[lvl][i].id, 0, 0, -1, -1, 0))
                 continue;
-            float v = (float)o->type_8->hit_points_2a - o->hp_30 / (float)g_occ_rows_772264[lvl - 1][i].n;
+            float v = (float)o->type_8->hit_points_2a - o->hp_30 / (float)g_occ_buckets_772260[lvl][i].n;
             if (best == -1 || v < bestv) {
                 bestv = v;
                 best = o->id_4;
@@ -316,15 +315,15 @@ int TribeMonkUnitAIModule::Best_586570(float* out)
     V_20(unit_04->x_38, unit_04->y_3c, 1);
     int best = -1;
     float bestv = 0;
-    for (int i = 0; i < g_occ_row_count_77225C; i++) {
-        if (!unit_04->info_c->IsEnemy_4AAEA0(((unsigned char*)&g_occ_pairs_772270[i * 2])[5]))
+    for (int i = 0; i < g_occ_counts_77224c[4]; i++) {
+        if (!unit_04->info_c->IsEnemy_4AAEA0(((unsigned char*)&((int*)g_occ_buckets_772260[4])[i * 2])[5]))
             continue;
-        S62A1ACObj* o = Lookup_419790(g_occ_pairs_772270[i * 2]);
+        S62A1ACObj* o = Lookup_419790(((int*)g_occ_buckets_772260[4])[i * 2]);
         if (!o || o->state_48 >= 3)
             continue;
         if (!V_C0(o->id_4, 0))
             continue;
-        float n = (float)((unsigned char*)&g_occ_pairs_772270[i * 2])[4];
+        float n = (float)((unsigned char*)&((int*)g_occ_buckets_772260[4])[i * 2])[4];
         if (n < 1.0f)
             n = 1.0f;
         float hp = (float)o->type_8->hit_points_2a;
@@ -422,7 +421,7 @@ int TribeMonkUnitAIModule::Update_586820(int a)
         } else {
             if (Base_418880(1) == 6)
                 return 6;
-            int n = g_occ_row_count_77225C;
+            int n = g_occ_counts_77224c[4];
             int k = 0;
             if (n > 0)
                 k = rand_5FCA45() % (n * 2);

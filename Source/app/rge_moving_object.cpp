@@ -500,7 +500,6 @@ class TRIBE_Combat_Object;
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
 extern float g_view_scale_621ddc[3];   // view scale x, y, z
-extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -1324,13 +1323,13 @@ int RGE_Action_Object::Path_48DC00(Point3i pos, float a4, PTRINT a5, PTRINT a6, 
     RGE_Map* m = owner_0c->world_8c->map_34;
     if (pos.x >= m->width || pos.y >= m->height || !a12)
         return 0;
-    g_path_arg7_73e28c = a7;
-    g_path_arg8_73e290 = a8;
-    g_path_arg9_73e294 = a9;
+    g_path_finder_66FA50.field_ce83c = a7;
+    g_path_finder_66FA50.field_ce840 = a8;
+    g_path_finder_66FA50.field_ce844 = a9;
     int r = g_path_finder_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pos.x, pos.y, this, a4, a5, a6, a10, a11, a12, 0);
-    g_path_arg7_73e28c = -1;
-    g_path_arg8_73e290 = -1;
-    g_path_arg9_73e294 = -1;
+    g_path_finder_66FA50.field_ce83c = -1;
+    g_path_finder_66FA50.field_ce840 = -1;
+    g_path_finder_66FA50.field_ce844 = -1;
     return r;
 }
 

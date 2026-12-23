@@ -27,7 +27,7 @@ public:
     virtual void u_1AC(); virtual void u_1B0();
     virtual void V_1B4();   // +0x1B4
     virtual void u_1B8();
-    virtual int V_1BC(int id, float range, int a, int b, int c, int d);   // +0x1BC
+    virtual int V_1BC(PTRINT id, float range, PTRINT a, int b, int c, int d);   // +0x1BC
     virtual void u_1C0(); virtual void u_1C4(); virtual void u_1C8(); virtual void u_1CC(); virtual void u_1D0(); virtual void u_1D4(); virtual void u_1D8(); virtual void u_1DC();
     virtual void u_1E0(); virtual void u_1E4(); virtual void u_1E8(); virtual void u_1EC(); virtual void u_1F0(); virtual void u_1F4(); virtual void u_1F8(); virtual void u_1FC();
     virtual void u_200(); virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();

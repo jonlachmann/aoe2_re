@@ -487,7 +487,7 @@ public:
     virtual void u0b0(); virtual void u0b4(); virtual void u0b8(); virtual void u0bc();
     virtual void u0c0(); virtual void u0c4(); virtual void u0c8(); virtual void u0cc();
     virtual void u0d0(); virtual void u0d4();
-    virtual int Busy_D8();  // +0xD8
+    virtual PTRINT Busy_D8();  // +0xD8
     virtual void u0dc(); virtual void u0e0(); virtual void u0e4(); virtual void u0e8();
     virtual void u0ec(); virtual void u0f0(); virtual void u0f4(); virtual void u0f8();
     virtual void u0fc(); virtual void u100(); virtual void u104(); virtual void u108();
@@ -982,7 +982,7 @@ public:
     virtual void k3();
     T6288B8_PAD4(l) T6288B8_PAD4(m)
     virtual void n0(); virtual void n1();
-    virtual int Busy_D8();                                         // +0xD8
+    virtual PTRINT Busy_D8();                                         // +0xD8
     virtual void n3();
     T6288B8_PAD4(o) T6288B8_PAD4(p) T6288B8_PAD4(q) T6288B8_PAD4(r)
     T6288B8_PAD4(s)

@@ -208,7 +208,7 @@ extern double g_dbl_0_001_61deb0;  // 0.001
 extern float g_flt_0_99_627c00;   // 0.99f
 class T4354E0 {
 public:
-    char HitTarget_4354E0(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6);
+    char HitTarget_4354E0(TRIBE_Building_Object* a1, PTRINT a2, float a3, float a4, float a5, float a6);
 };
 // The int-typed +0x78 view gives the original's store-to-a6-home + push (a
 // float param stores straight into the arg slot). The parenthesised +0x10C
@@ -564,23 +564,16 @@ class T48CAE0Call { public: void SetGraphic_48CAE0(PTRINT a1); };
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
 // Ownership fact: 0x532DC0 is the scalar deleting destructor that calls it.
 #include "game/C_vt61E328.hpp"
-#ifdef MATCHED_NATIVE
-class U_532EB0 {
-public:
-    char pad_00[0x1AC];
-    void RestoreMaster_537C90();
-    ~U_532EB0();
-};
-#else
 extern void sub_ThrowDummy();
+#ifndef MATCHED_NATIVE   // a body that can throw gives the EH frame; natively the call goes to 0x434860
 B532EB0::~B532EB0() { sub_ThrowDummy(); }
+#endif
 class U_532EB0 : public B532EB0 {
 public:
     char pad_04[0x1AC - 4];
     void RestoreMaster_537C90();
     ~U_532EB0();
 };
-#endif
 
 // 0x531470 — change the terrain under the building now, or defer it to
 // +0x248 while the tile is hidden from the viewing player.
@@ -1400,7 +1393,7 @@ void TRIBE_Building_Object::SetType_533A60(PTRINT a1)
 MATCH_FUNC(0x533A80)
 void TRIBE_Building_Object::SetType_533A80(M533A80* t)
 {
-    int snd = ((M533A80*)master_08)->sound_1b4;
+    PTRINT snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 > 0) {
         sprite_list_18->Remove_41A820(snd);
         void* old = master_08;
@@ -1429,7 +1422,7 @@ void TRIBE_Building_Object::SetState_533B00(unsigned char state)
     if (state < 3)
         goto base;
     if ((unsigned char)object_state_48 <= 2) {
-        int snd = ((M533B00*)master_08)->sound_1b4;
+        PTRINT snd = ((M533B00*)master_08)->sound_1b4;
         if (snd && objects_24 && objects_24->count_4 > 0)
             sprite_list_18->Remove_41A820(snd);
         if (sprite_list_18) {
@@ -1521,7 +1514,7 @@ void TRIBE_Building_Object::Delete_533FC0()
 }
 
 MATCH_FUNC(0x533FF0)
-void TRIBE_Building_Object::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
+void TRIBE_Building_Object::Damage_533FF0(int a1, PTRINT a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
 {
     float sum = 0.0f;
     float old = hp_30;
@@ -1848,7 +1841,7 @@ done:
 }
 
 MATCH_FUNC(0x534E10)
-char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, float a3, float a4, float a5, float a6)
+char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, PTRINT a2, float a3, float a4, float a5, float a6)
 {
     if (!a1)
         return false;
@@ -2848,7 +2841,7 @@ void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
         o->AddRate_537290(&total_projectiles_198, v);
     }
     this->Attach_52AF50(o);
-    int snd = ((M533A80*)master_08)->sound_1b4;
+    PTRINT snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 == 1) {
         sprite_list_18->Remove_41A820(snd);
         sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
@@ -2862,7 +2855,7 @@ void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
         float v = GatherRate_5371A0();
         o->SubRate_5372E0(&total_projectiles_198, v);
     }
-    int snd = ((M533A80*)master_08)->sound_1b4;
+    PTRINT snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 == 1)
         sprite_list_18->Remove_41A820(snd);
     this->Detach_52AF90(o);
