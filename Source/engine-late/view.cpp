@@ -366,13 +366,6 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // 9 = slot +0x108 drag. 7/8/edge warp the cursor back (ClientToScreen +
 // SetCursorPos) once it is 8 px from +0xC8/+0xCC. Returns 1 (and redraws)
 // when the view centre moved.
-// WIP (1664 B, size matches; 319 diff lines): (1) block layout: the original
-// places the view-centre compare right after case 6 (case 8 jumps back into
-// it) and gives the default arm its own copy at the end; ours has one copy at
-// the end. Per-case copies are not cross-jumped (VC6 interleaves case 6's
-// stores with the world load), goto labels move the block after case 8.
-// (2) drag_x (+0x170) read at entry stays in edx until the default edge test
-// in the original; ours spills it (frame 0x28 vs 0x24).
 #ifndef MATCHED_NATIVE
 struct ViewPOINT { int x; int y; };
 extern "C" int __cdecl abs(int);
@@ -4613,22 +4606,20 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-23 wave 12, FF (17, one allocator priority left): no slot pointer any more. The source is right down to one priority: with drag_x's live
-// range forced to 13..15 (it has 5; edge has 15), or the world pointer's piece forced to 4 or less (it has 12), VC6 gives the original byte for
-// byte. What did it:
+// 2026-12-23 wave 12, FF: what brought the body from 77 to 17:
 //  - the default arm stands before case 8 (any place before it): its `return 0` then merges into the switch join's (the last `jne` goes back to 0x5DA913);
 //  - the whole body sits in `if (x != drag_x || y != drag_y) { .. } return 0;`: the entry keeps its own `return 0` copy;
-//  - the cursor warps set pt.x before pt.y: down_y_cc is live when down_x_c8 gets its register, which is the round-robin step that was missing.
-// Left: world's piece (entry to the first scroll) is coloured before drag_x and takes edx. Priority = sum over blocks of N * refs * 2, N = ranges
-// referenced in the block, constants included; drag_x needs +8 (e.g. one more reference in the first edge block) or world -8 (e.g. one reference less
-// at the entry, or a block border between the vx / vy reads and the switch). About 6000 combinations of code-neutral spellings leave 5 / 12.
-// Older results: a `ViewWorld** pw = &world` slot pointer in the default arm gave 11, but nothing in the binary stands for it.
-WIP_FUNC(0x5DA7F0)
+//  - the cursor warps set pt.x before pt.y: down_y_cc is live when down_x_c8 gets its register.
+// 2026-12-23 wave 12, OO (17 -> 0): the view centre at the entry is read through a reference to the world pointer (as in 0x488930). That read is
+// a value of its own, so the default arm's first scroll loads the pointer again and drag_x keeps edx. An inline helper with the pointer as a
+// reference parameter gives the same code; a reference to the object, to the floats, or a pointer copy does not.
+MATCH_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
     if (x != drag_x_170 || y != drag_y_174) {
-        float vx = world->view_x;
-        float vy = world->view_y;
+        ViewWorld*& w = world;
+        float vx = w->view_x;
+        float vy = w->view_y;
         int d;
         ViewPick pick;
         ViewPOINT pt;
@@ -4703,7 +4694,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             if (edge) {
                 if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
                     pt.x = down_x_c8;
-                pt.y = down_y_cc;
+                    pt.y = down_y_cc;
                     ClientToScreen(render_area_20->Wnd_4, &pt);
                     SetCursorPos(pt.x, pt.y);
                     drag_x_170 = down_x_c8;
