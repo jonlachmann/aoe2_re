@@ -9,24 +9,24 @@
 
 
 struct List55FA40 {
-    PTRINT* data;   // +0
+    int* data;   // +0
     int count;   // +4
     int limit;   // +8
     int cap;     // +C
     int Resize_440A20(int n);
     void Clear() { count = 0; }
     int Contains_567FC0(const int& v);
-    int AddUnique_568000(PTRINT v);
-    PTRINT* At_56F940(int i);
+    int AddUnique_568000(int v);
+    int* At_56F940(int i);
     // Inlined form of 0x56F940.
-    PTRINT* At(int i)
+    int* At(int i)
     {
         if (i > cap - 1)
             Grow(i + 1);
         return &data[i];
     }
-    PTRINT& Ref(int i) { return *At(i); }
-    void Remove(PTRINT v)
+    int& Ref(int i) { return *At(i); }
+    void Remove(int v)
     {
         int i = 0;
         for (; i < cap; i++)
@@ -38,7 +38,7 @@ struct List55FA40 {
                 count = 0;
         }
     }
-    int Contains(const PTRINT& v)   // as 0x567FC0
+    int Contains(const int& v)   // as 0x567FC0
     {
         for (int k = 0; k < count && k < cap; k++)
             if (data[k] == v) return 1;
@@ -46,21 +46,21 @@ struct List55FA40 {
     }
     void Resize(int n)
     {
-        PTRINT nc;
+        int nc;
         if (n < cap)
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        PTRINT* p = (PTRINT*)new_5F8F60(nc * (int)sizeof(PTRINT));
+        int* p = (int*)new_5F8F60(nc * (int)sizeof(int));
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        PTRINT* old = data;   // the original: delete [] data
+        int* old = data;   // the original: delete [] data
         free_5F90B0(old);
         data = p;
         cap = nc;
     }
     void Grow(int n) { Resize(n); }
-    void AddInline(PTRINT v)
+    void AddInline(int v)
     {
         if (Contains(v)) return;
         if (count > cap - 1) Grow(count + 1);

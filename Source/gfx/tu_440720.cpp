@@ -216,7 +216,7 @@ int S440A20::Grow_440A20(int n)
             c = n;
     } else
         c = n;
-    void** p = new void*[c];
+    int* p = new int[c];
     if (p == 0)
         return 0;
     for (int i = 0; i < cap_0c && i < c; i++)

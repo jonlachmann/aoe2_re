@@ -345,7 +345,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
         return;
     if (units->cap_0c - 1 < 0)
         units->Grow_440A20(1);
-    a = W43ECC0()->GetObject_5EA420((PTRINT)units->data_00[0]);
+    a = W43ECC0()->GetObject_5EA420(units->data_00[0]);
     if (!a)
         return;
     RGE_Player* player = a->owner_0c;
@@ -358,7 +358,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
             break;
         if (i > units->cap_0c - 1)
             units->Grow_440A20(i + 1);
-        a = W43ECC0()->GetObject_5EA420((PTRINT)units->data_00[i]);
+        a = W43ECC0()->GetObject_5EA420(units->data_00[i]);
         if (!a)
             list[i] = -1;
         else if (usable == 1 && !ai->Usable_5812A0(a))

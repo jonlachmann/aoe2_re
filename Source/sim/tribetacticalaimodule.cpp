@@ -400,11 +400,11 @@ public:
     int f13c;                       // 0x13c
     char pad_140[PAD(0x19c - 0x140, 140)];
     int f19c;                       // 0x19c
-    char pad_1a0[0x1b8 - 0x1a0];
+    char pad_1a0[PAD(0x1b8 - 0x1a0, 28)];
     int limit_1b8;                  // 0x1b8
     char pad_1bc[0x548 - 0x1bc];
     int f548;                       // 0x548
-    char pad_54c[PAD(0xd0c - 0x54c, 2044)];
+    char pad_54c[PAD(0xd0c - 0x54c, 2040)];
     int step_d0c;                   // 0xd0c
     char pad_d10[0xd30 - 0xd10];
     int fd30;                       // 0xd30
@@ -413,8 +413,8 @@ public:
     int fe40;                       // 0xe40
     int fe44;                       // 0xe44
     char pad_e48[0xe5c - 0xe48];
-    int fe5c;                       // 0xe5c
-    char pad_e60[0xea0 - 0xe60];
+    PTRINT fe5c;                     // 0xe5c
+    char pad_e60[PAD(0xea0 - 0xe60, 56)];
     int fea0;                       // 0xea0
     int fea4;                       // 0xea4
     int fea8;                       // 0xea8
@@ -641,7 +641,7 @@ class T5782D0Pts {
 public:
     T5782D0Pts(int id);           // 0x4A6E60
     ~T5782D0Pts();                // 0x4A6ED0
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 72)];
 };
 static inline void Wait5782D0(T629C5CGroup* g, unsigned int t) { g->sub_f8 = 1; g->time_130 = t; }
 static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = t; g->sub_f8 = 1; }
