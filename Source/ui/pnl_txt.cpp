@@ -960,6 +960,10 @@ int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // 2026-12-22 wave 7 (106): `width -= 10` gives the original's `sub eax,0xa` but spills the pre-sub value (141); a local
 // dllimport SelectObject gives the original's `call esi` but hdc/zero swap ebp/ebx (134; with offset/cnt
 // declared later 119); I32 -> named fields: byte-identical. retshape's 105 flips a break (logic): rejected.
+// 2026-12-23 wave 11 (106 -> 102, logic fix): the first mbscat after the copy tests `cr` ([esp+0x34]), not hasCR; the
+// break-class test is one flat chain (`k1 == 0 && k2 == 0`, `k1 == 2 && ..`, `k1 == 1 && ..`, `k1 == 0 && (k2 == 2 ||
+// k2 == 1)`), which puts the last test's block behind the k1 == 1 one as in the original. Left: slots, hdc ebx/ebp,
+// the cached SelectObject (with this body a dllimport prototype gives 129).
 WIP_FUNC(0x4BA810)
 int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
 {
@@ -1086,26 +1090,17 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
                 {
                     int k1 = CharClass_4BA580(p);
                     int k2 = CharClass_4BA580(next);
-                    if (k1 == 0)
+                    if (k1 == 0 && k2 == 0)
                     {
-                        if (k2 == 0)
-                        {
-                            if (ismbcspace_5FD716((unsigned char)*p))
-                                goto copy;
-                        }
-                        else if (k2 == 2 || k2 == 1)
+                        if (ismbcspace_5FD716((unsigned char)*p))
                             goto copy;
                     }
-                    else if (k1 == 2)
-                    {
-                        if (k2 == k1 || k2 == 0)
-                            goto copy;
-                    }
-                    else if (k1 == 1)
-                    {
-                        if (k2 == k1 || k2 == 0)
-                            goto copy;
-                    }
+                    else if (k1 == 2 && (k2 == k1 || k2 == 0))
+                        goto copy;
+                    else if (k1 == 1 && (k2 == k1 || k2 == 0))
+                        goto copy;
+                    else if (k1 == 0 && (k2 == 2 || k2 == 1))
+                        goto copy;
                 }
                 else if (ismbcspace_5FD716((unsigned char)*p))
                     goto copy;
@@ -1127,7 +1122,7 @@ copy:
         int k = n;
         memset(buf, 0, sizeof(buf));
         mbsncpy_5FF645(buf, s, k);
-        if (hasCR)
+        if (cr)
             mbscat_5FF710(buf, g_str_x_64DB20);
         if (nl)
             mbscat_5FF710(buf, g_str_x_64DB20);
