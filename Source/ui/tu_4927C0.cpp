@@ -1828,29 +1828,15 @@ Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
 // it goes into open list `a` (sorted by g+h), else onto closed list `a`.
 // A node at the same point (d) or same obstacle vertex (!d) that is already
 // at least as cheap rejects it (returns 0); a dearer open one is replaced.
-// WIP: one diff left: in the !d closed-list scan the original loads `vert`
-// (ebp) before `obs` (ebx); ours loads obs first. b12 tried: while/reverse/
-// pointer loops, cached count, nested ifs, operand order, `int v = vert` /
-// `int o = obsI` copies -- swapping the compares swaps the registers too.
-// Bucket RA-CS (docs/wip_analysis.md): only the hoisting order of the two
-// w2: obsI == m->f1c / vert == m->f20 flips, nested if, `int vv = vert`: no change.
-// loop-invariant args differs. Scripts/permute.py: no exact form.
-// W3-H: the two loads are the split-piece reloads at the closed loop's
-// preheader (sched window: data, obsI, vert at equal prio, IL order). ralog
-// colours obsI web 1/2 (prio -2) before vert (-8); orig needs vert first
-// (equal prio would do: vert's tie 49 > 48). Nested ifs/continue/re-indexed
-// m: no change. W10: SymPad scan 0..63 flat. (match.py counts the 4 masked
-// `fcomp [g_flt_1em7_61d998]` lines as diffs: capstone prints the zero disp as "[0]".)
-// 2026-12-23 wave 11 (2): joint search, about 1000 bodies: nothing below 2.
-WIP_FUNC(0x495AD0)
+// 2026-12-23 wave 12: the parent distance goes through D2N_496480, the goal distance is written out. The helper's
+// locals change the live-range numbering, which sets the order of the two reloads before the closed-list scan.
+MATCH_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
     float g;
     float h;
     if (parent != 0) {
-        float dx = parent->x - p->x;
-        float dy = parent->y - p->y;
-        g = (float)sqrt(dx * dx + dy * dy) + parent->g_18;
+        g = (float)sqrt(D2N_496480(parent, p)) + parent->g_18;
     } else
         g = 0.0f;
     if (goal != 0) {
