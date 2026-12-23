@@ -865,6 +865,9 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 // else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
 // W8-6: an inline SetRun(tail, q, off) helper for the loop stores: same 20.
 // 2026-12-22 wave 7 (7): `<=`/`!`/`offset <`/`>=` arm conditions 8..11, else-if spellings 7.
+// 2026-12-23 wave 11 (7 -> 4): the guard arms set `ok`, tested after them (threaded after layout): guards exact.
+// Left: the append loop stores through nn (eax) where the original uses tail (edi). 40 spellings of the nn / tail / tail->next
+// copy (while, link pointer, else arms, int/void* nn, old-tail swap): 4..24; a second tail->next read makes a &tail->next IV (8).
 WIP_FUNC(0x4BA6E0)
 int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -882,40 +885,52 @@ int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int o
                 prev = p;
                 p = p->next;
             }
-            if (p == 0 && prev == 0)
+            int ok;
+            if (p == 0)
             {
-                free_5F90B0(head);
-                head = 0;
+                if (prev == 0)
+                {
+                    free_5F90B0(head);
+                    head = 0;
+                }
+                else
+                {
+                    ok = 1;
+                    goto copy;
+                }
             }
             else
             {
-                if (p != 0)
+                if (p->pos > offset) { if (prev == 0) ok = 0; else ok = 1; }
+                else { if (prev == 0) ok = 0; else ok = 1; }
+            copy:
+                if (ok)
                 {
-                    if (p->pos > offset) { if (prev == 0) goto fail; }
-                    else { if (prev == 0) goto fail; }
+                    T4BAFB0Run* tail = head;
+                    head->pos = prev->pos - offset;
+                    head->style = prev->style;
+                    head->next = 0;
+                    for (T4BAFB0Run* q = prev->next; q != 0 && q->pos < end; q = q->next)
+                    {
+                        T4BAFB0Run* nn = (T4BAFB0Run*)New_5F8F60_inp(0xc);
+                        tail->next = nn;
+                        if (tail->next == 0)
+                            return 0;
+                        tail = nn;
+                        tail->pos = q->pos - offset;
+                        tail->style = q->style;
+                        tail->next = 0;
+                    }
                 }
-                T4BAFB0Run* tail = head;
-                head->pos = prev->pos - offset;
-                head->style = prev->style;
-                head->next = 0;
-                for (T4BAFB0Run* q = prev->next; q != 0 && q->pos < end; q = q->next)
+                else
                 {
-                    T4BAFB0Run* nn = (T4BAFB0Run*)New_5F8F60_inp(0xc);
-                    tail->next = nn;
-                    if (tail->next == 0)
-                        goto out;
-                    tail = nn;
-                    tail->pos = q->pos - offset;
-                    tail->style = q->style;
-                    tail->next = 0;
+                    free_5F90B0(head);
+                    return 0;
                 }
             }
             return (int)head;
-fail:
-            free_5F90B0(head);
         }
     }
-out:
     return 0;
 }
 
