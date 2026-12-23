@@ -4504,6 +4504,9 @@ int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // 2026-12-23 wave 11 (25 -> 17): no `cnt` local at all, `cell->b20c` tested each time (the byte slot is C2's
 // own CSE). Left: only the ebx push, before the popup test in ours (the popup `return 0` shares the last
 // epilogue); 40 return/exit spellings: 17..29.
+// 2026-12-23 wave 11 round 3 (17 -> 16): one common end, `return fe1c`. The popup `return 0` now has its own epilogue
+// like the original. Left: ebx is pushed at entry (original: right before HitTest), and the end returns 1 and 0 as
+// constants in the original. 100 combinations of exit form and declaration place do not move the push.
 WIP_FUNC(0x4598F0)
 int TribeTechHelpScreen::M_4598F0(int x, int y)
 {
@@ -4585,10 +4588,9 @@ int TribeTechHelpScreen::M_4598F0(int x, int y)
         ((TribePopUpHelp*)popup_1c7c)->SetIcons_45ABD0(cx, cy, bw, ht, 0);
     hovered_item_e18 = (int)cell;
     fe1c = 1;
-    return 1;
-    }
-    fe1c = 0;
-    return 0;
+    } else
+        fe1c = 0;
+    return fe1c;
 }
 #endif
 
