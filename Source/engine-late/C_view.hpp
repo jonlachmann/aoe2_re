@@ -166,7 +166,7 @@ struct ViewObject {
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);
     char Hit_52B590(short sx, short sy, short px, short py, int slop);
     int HasGroup_52C040();
-    int Bounds_52AD70(int* x0, int* y0, int* x1, int* y1);
+    int Bounds_52AD70(short* x0, short* y0, short* x1, short* y1);   // passes them to 0x526160 (short*)
 };
 
 struct ViewObjTable {

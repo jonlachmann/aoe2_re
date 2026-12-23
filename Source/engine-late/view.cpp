@@ -4573,18 +4573,9 @@ int RGE_View::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty,
 // to the selection (0x4AD680). Otherwise point-tests (0x52B590, 5 px slop) and
 // prefers own units, then higher level; `prev` wins when nothing came before
 // it. Writes the object's screen anchor (+0x28/+0x2A plus 0x52AD70's offset).
-// WIP: 12 diff lines, stack slots only: the original homes the 0x52AD70 outs
-// x0/y0/x1/y1 in sx-arg/frame/sy-arg/pt-arg and the loop index at [esp+0x1c];
-// VC6 here assigns them in the reverse order (index at [esp+0x18]).
-// Declaration order, function-scope outs, do/while; Scripts/permute.py: no change.
-// W4-15: function-scope `int i` + outs, dy/dx zeroing order: no change.
-// W7-9: all 24 declaration orders of dx/dy/w/h at block and function scope:
-// always 12 lines; SymPad scan (0..63): no change.
-// close2: 24 scope combos (dx/dy and w/h at function scope, loop top, tail,
-// a call-only block for w/h; for-scope or function-scope i), dx = dy = 0,
-// operand orders of the out sums: all 11. slotlog list: found, this, dx, dy,
-// i, tile, pt, sy, sx, ..., h, w (orig homes dx->sx, w->sy, h->pt).
-WIP_FUNC(0x5DA460)
+// The four 0x52AD70 outs are shorts (0x526160 stores words): as the smallest slots they are placed first, in the dead
+// pt/sy/sx homes; as ints the frame came out in another order (11).
+MATCH_FUNC(0x5DA460)
 ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                                 ViewPoint* pt, int a4, short* out_x, short* out_y,
                                 ViewObject* prev, char flag)
@@ -4623,7 +4614,7 @@ ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, 
                 continue;
         }
         found = o;
-        int dx, dy, w, h;
+        short dx, dy, w, h;
         if (!o->Bounds_52AD70(&dx, &dy, &w, &h)) {
             dx = 0;
             dy = 0;
