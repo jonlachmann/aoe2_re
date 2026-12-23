@@ -540,6 +540,8 @@ static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
 static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
 // 2026-12-22 wave 7 (224 -> 212): the permuter's fp1 slot pointer declared after the new order node, right
 // before AddPath (declmove sweep; still not in the original, which reloads ORD->kind_0c).
+// 2026-12-23 wave 10 (212 -> 189): the end-of-path `if (!nx) goto reset_ret1;` as `if (nx) {link 1/2/3
+// arms} else goto reset_ret1;` (B9 elsewrap, greedy: no second site).
 #undef ORD
 #undef POS
 #endif
@@ -922,32 +924,33 @@ int RGE_Unit_Group::M_488930(int a, int b)
         if (4 == ORD->field_1c || ORD->field_1c == 5) {
             Reached_8C(&path->At_4A6EE0(PathCount488930(path) - 1));
             TUGOrder* nx = ORD->next_04;
-            if (!nx)
+            if (nx) {
+                if (ORD->link_08 == 1 || last == 1) {
+                    ORD->next_04 = 0;
+                    delete ORD;
+                    orders_A8 = (C_cluster_4A6990*)nx;
+                    nx->SetCategory_4A6B90(0, 1);
+                    continue;
+                }
+                if (ORD->link_08 == 2) {
+                    ORD->next_04 = 0;
+                    delete ORD;
+                    orders_A8 = (C_cluster_4A6990*)nx;
+                    nx->field_1c = 2;
+                    TPtList_4A6E60* p = ORD->path_10;
+                    if (p && (g_order_category_bit0_62187c & p->flags_20.v) > 0)
+                        ORD->field_18 = p->M_4A7140(ORD->field_18, 1);
+                    continue;
+                }
+                if (ORD->link_08 == 3) {
+                    ORD->next_04 = 0;
+                    delete ORD;
+                    orders_A8 = (C_cluster_4A6990*)nx;
+                    nx->field_1c = 2;
+                    continue;
+                }
+            } else
                 goto reset_ret1;
-            if (ORD->link_08 == 1 || last == 1) {
-                ORD->next_04 = 0;
-                delete ORD;
-                orders_A8 = (C_cluster_4A6990*)nx;
-                nx->SetCategory_4A6B90(0, 1);
-                continue;
-            }
-            if (ORD->link_08 == 2) {
-                ORD->next_04 = 0;
-                delete ORD;
-                orders_A8 = (C_cluster_4A6990*)nx;
-                nx->field_1c = 2;
-                TPtList_4A6E60* p = ORD->path_10;
-                if (p && (g_order_category_bit0_62187c & p->flags_20.v) > 0)
-                    ORD->field_18 = p->M_4A7140(ORD->field_18, 1);
-                continue;
-            }
-            if (ORD->link_08 == 3) {
-                ORD->next_04 = 0;
-                delete ORD;
-                orders_A8 = (C_cluster_4A6990*)nx;
-                nx->field_1c = 2;
-                continue;
-            }
         }
         if (ORD->field_1c == 2) {
             RGE_Player* player = nearest_B8->owner_0c;
