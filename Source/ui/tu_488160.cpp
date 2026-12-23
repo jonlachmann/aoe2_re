@@ -824,10 +824,10 @@ void RGE_Unit_Group::M_488900()
 // frame); World() read into a local inside each 0x4A7720 arm.
 // 2026-12-23 wave 12, fourth agent (7 -> 3): the first `!nx` arm has its own reset / slot_31 / return 1 (gives the
 // `cmp ebx,ebp` of the last delete and the eax/ecx order of the last path flag test); the count at d6 goes through
-// PathCount488930 like the other two At() calls. Left: after `nx = order->next_04` the original copies the order from
-// ecx to eax (`mov eax,ecx`) for the link_08 test, ours loads it into eax at once. No source form found: order locals at
-// each of the use sites (206 bodies, 2 codes), getters free / member / by view, link local, switch-like chains.
-WIP_FUNC(0x488930)
+// PathCount488930 like the other two At() calls.
+// 2026-12-23 wave 12, agent JJ (3 -> 0): `nx` is read through a reference to the list head. That read is a value of its own,
+// so the link_08 test gets the original's copy (`mov eax,ecx`) of it; with orders_A8 read by name both are one value.
+MATCH_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, PTRINT b)
 {
     float tr;
@@ -906,7 +906,8 @@ int RGE_Unit_Group::M_488930(int a, PTRINT b)
         }
         if (ORD->field_1c == 4 || ORD->field_1c == 5) {
             Reached_8C(&path->At_4A6EE0(PathCount488930(path) - 1));
-            TUGOrder* nx = ORD->next_04;
+            C_cluster_4A6990*& head = orders_A8;
+            TUGOrder* nx = ((TUGOrder*)head)->next_04;
             if (nx) {
                 if (ORD->link_08 == 1 || last == 1) {
                     ORD->next_04 = 0;
