@@ -247,14 +247,18 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 // W13: move k decl after i/j (73), swap is/tab decl (73); guided baseline no gain.
 // 2026-12-22 wave 9 (73): undoing the permuter's i_s1/k_s1 splits and the slen*num swap: 73..76; g defined after
 // the tab arms (so it can take s's dead home like the original's [esp+0x24]): 96.
+// 2026-12-23 wave 11 (73 -> 40): clean body found by a joint grid (2000+ compiles): one nr pointer stepped with i for
+// both arms, unsigned slen, no loop copies. Left: the long arm computes `is * 9` before reading tab[5]; the loop counter
+// is in esi with nr in memory (ours nr in esi, i in edi); nr/k home slots swapped.
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {
-    int k = 0;
     XkGr* g = &s->gr[0][ch];
-    int is;
+    int k = 0;
     unsigned char* tab;
+    int is;
     int i, j;
+    int* nr;
     if (ch == 1 && s->is_588 != 0) {
         tab = g_xa_l3_lsf_tab_is_638a08[g->sfc_10 >> 1];
         is = 1;
@@ -265,46 +269,39 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
     g->part2_4 = 0;
     g->pre_48 = tab[4];
     if (g->type_18 == 2) {
-        if (g->mixed_1c != 0)
-            return;
-        int* nr = g_xa_l3_lsf_nr_is_637d18[is * 9 + tab[5]];
-        for (i = 0; i < 4; i++) {
-            int slen = tab[i];
-            int num = nr[i];
-            if (slen != 0) {
-                for (j = 0; j < num; j += 3) {
-                    g->sfs_54[k][0] = sub_5F32C0(b, slen);
-                    g->sfs_54[k][1] = sub_5F32C0(b, slen);
-                    g->sfs_54[k][2] = sub_5F32C0(b, slen);
-                    k++;
-                }
-                g->part2_4 += num * slen;
-            } else {
-                for (j = 0; j < num; j += 3) {
-                    g->sfs_54[k][0] = g->sfs_54[k][1] = g->sfs_54[k][2] = 0;
-                    k++;
+        if (g->mixed_1c == 0) {
+            nr = g_xa_l3_lsf_nr_is_637d18[is * 9 + tab[5]];
+            for (i = 0; i < 4; i++, nr++) {
+                unsigned int slen = tab[i];
+                int num = *nr;
+                if (slen != 0) {
+                    for (j = 0; j < num; j += 3, ++k) {
+                        g->sfs_54[k][0] = sub_5F32C0(b, slen);
+                        g->sfs_54[k][1] = sub_5F32C0(b, slen);
+                        g->sfs_54[k][2] = sub_5F32C0(b, slen);
+                    }
+                    g->part2_4 += num * slen;
+                } else {
+                    for (j = 0; j < num; j += 3, ++k)
+                        g->sfs_54[k][0] = g->sfs_54[k][1] = g->sfs_54[k][2] = 0;
                 }
             }
+            g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
         }
-        g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
     } else {
-        int* nr = g_xa_l3_lsf_nr_637ce8[is * 9 + tab[5]];
-        int i_s1 = i;
-        for (i_s1 = 0; i_s1 < 4; i_s1++) {
-            int slen = tab[i_s1];
-            int num = nr[i_s1];
+        nr = g_xa_l3_lsf_nr_637ce8[is * 9 + tab[5]];
+        for (i = 0; i < 4; i++, nr++) {
+            unsigned int slen = tab[i];
+            int num = *nr;
             if (slen != 0) {
-                int k_s1 = k;
                 for (j = 0; j < num; j++)
-                    g->sfl_f0[k_s1++] = sub_5F32C0(b, slen);
-                k = k_s1;
-                g->part2_4 += slen * num;
+                    g->sfl_f0[k++] = sub_5F32C0(b, slen);
+                g->part2_4 += num * slen;
             } else {
                 for (j = 0; j < num; j++)
                     g->sfl_f0[k++] = 0;
             }
         }
-        i = i_s1;
         g->sfl_f0[21] = 0;
     }
 }
@@ -364,6 +361,8 @@ extern int g_xa_l3_no_pretab_637870[];            // zeros (no preflag)
 // WIP: 1001 instructions differ (was 1005; permute: swapped m/scf assignments in mixed/short branches, paren remove *scf++ + *pretab++ << shift, split i into i_s1; rejected candidate 589 dropping XK_IFBIT in a&4/a&1 ternaries and swapping m/i across loops that mutate m/xrpnt; restored blocks, m before loops and i pointer diff after block; removed mc split, cleaned dead i_s1 init/restore; kept i_s1 split for gain). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (728 -> 715): the two block-scoped `int* scf` and `pretab` at function scope (block-scope
 // hoist sweep, greedy).
+// 2026-12-23 wave 11 (715 -> 552): one y arm reads its power into a local before the sign bit (greedy hoist over all
+// expressions; no further single hoist gains).
 WIP_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
 {
@@ -602,7 +601,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XK_IFBIT(b, *xrpnt++ = -(g_xa_pow43_639810[y] * v), *xrpnt++ = g_xa_pow43_639810[y] * v)
+                    float pw = g_xa_pow43_639810[y];
+                    XK_IFBIT(b, *xrpnt++ = -(pw * v), *xrpnt++ = pw * v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
