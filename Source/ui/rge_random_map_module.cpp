@@ -493,12 +493,9 @@ char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, 
 #pragma intrinsic(memset)
 // wave 6 2026-12-21 (blk 18 -> 4): the six block-scoped `int ny` of the straight and diagonal steps as one
 // function-scope `ny` (scratchpad B6/tools/hoistdecl.py; any single one alone: 18).
-// Left: the east-south diagonal's join schedules `fadd [ng]` before the ng/n loads (h2 as `h2 = h; h2 -=`,
-// a ternary, `ng + h2`, a named sum: no change) and the final n->next test loads n into ecx: pickdiff puts
-// one rr pick more in the original between the last diagonal's `*BF_PY = ny` and `if (n->next)` (a named
-// next pointer, dx/dy order, the sqrt sum order: no change).
-// 2026-12-22 wave 9 (4): prioscan no; armswap/ifswap/contwrap: no.
-WIP_FUNC(0x4BF9D0)
+// MATCH (2026-12-23): the outer loop as `for (;;)` with the zero test first (one more rr pick before the final
+// n->next test) and `h2 = (h +- c);` with parentheses (a paren node: moves the `fadd [ng]` in the schedule).
+MATCH_FUNC(0x4BF9D0)
 char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {
     int ny;
@@ -514,7 +511,9 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
         int dx = a1 - *BF_PX;
         int dy = a2 - *BF_PY;
         float dist = (float)sqrt((double)(dy * dy + dx * dx));
-        while (dist != 0.0) {
+        for (;;) {
+        if (dist == 0.0)
+            break;
         char okS, okN, okW, okE;
         float ng;
         float h;
@@ -612,9 +611,9 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
                                 *p = 8;
                                 float h2;
                                 if (*BF_PY < a2)
-                                    h2 = h - 0.41f;
+                                    h2 = (h - 0.41f);
                                 else
-                                    h2 = h + 0.41f;
+                                    h2 = (h + 0.41f);
                                 Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
                             }
                         } else
@@ -638,9 +637,9 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
                                 *p = 9;
                                 float h2;
                                 if (*BF_PY > a2)
-                                    h2 = h - 0.41f;
+                                    h2 = (h - 0.41f);
                                 else
-                                    h2 = h + 0.41f;
+                                    h2 = (h + 0.41f);
                                 Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
                             }
                         } else
@@ -691,9 +690,9 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
                                 *p = 0xa;
                                 float h2;
                                 if (*BF_PY < a2)
-                                    h2 = h - 0.4f;
+                                    h2 = (h - 0.4f);
                                 else
-                                    h2 = h + 0.4f;
+                                    h2 = (h + 0.4f);
                                 Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
                             }
                         } else
@@ -717,9 +716,9 @@ char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, i
                                 *p = 0xb;
                                 float h2;
                                 if (*BF_PY > a2)
-                                    h2 = h - 0.4f;
+                                    h2 = (h - 0.4f);
                                 else
-                                    h2 = h + 0.4f;
+                                    h2 = (h + 0.4f);
                                 Push_4BF700_alias(n, nx, ny, ng, h2 + ng);
                             }
                         } else
