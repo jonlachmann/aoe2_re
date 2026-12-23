@@ -3586,6 +3586,9 @@ void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 // 2026-12-22 wave 9 (50): a3 assigned after the first if (52), FastSend(a3) (195), comma in the condition (50),
 // inline programState / msg->id accessors (51 / 50), slot pointer for a3 (51); armswap/ifswap: no.
 // 2026-12-23 wave 11, 50: reject/FastSend block copies, state locals, plain log_160c 50..115. Left: +0x1E38 is loaded (eax) before the id (ecx), one more rr pick.
+// 2026-12-23 wave 11 (50 -> 39): the "I" kick test in its own local after a3 is stored, the type log through log_160c. Joint
+// grids (417 + 364 compiles over a3 / msg->id per use, exits, the reject tests, the all-log accessor): nothing below 39. Left: the
+// original lays the kick arm out behind the case 3 body, and one rr phase from the drop logs (0x60B) on.
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
@@ -3593,6 +3596,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
     void* scr;
     unsigned int slot;
     int tag;
+    int kick;
     char num[2];
     T429A50Drop m;
     char name[260];
@@ -3605,7 +3609,8 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
     switch (msg->type) {
     case 3:
         a3 = msg->id;
-        if (programState_1e38 == 5 || turn_10c8 > 6) {
+        kick = programState_1e38 == 5 || turn_10c8 > 6;
+        if (kick) {
             text_fc5[0] = 'I';
             FastSend_427550(msg->id, text_fc5, 1, 0, 0, 1);
             break;
@@ -3631,7 +3636,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
             if (!IsLobbyLaunched_42DBB0()) {
                 if (!recs_2c74[atoi_5FD067(num)].in_use_0 || recs_2c74[atoi_5FD067(num)].kind_4 != 1) {
                     if (recs_2c74[atoi_5FD067(num)].kind_4 != 1)
-                        ((Log5Fn_429A50)sub_4378C0)(Log429A50(this), 8,
+                        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8,
                             "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", atoi_5FD067(num),
                             recs_2c74[atoi_5FD067(num)].kind_4);
                     if (!recs_2c74[atoi_5FD067(num)].in_use_0)
@@ -3664,7 +3669,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
             goto reject;
         }
     found:
-        if (slot == 0 || programState_1e38 != 3)
+        if (!slot || programState_1e38 != 3)
             goto reject;
         InitPlayer_42DEC0(slot, msg->id, (int)msg->shortName, (int)msg->longName);
         dpId_1e44[slot] = a3;
