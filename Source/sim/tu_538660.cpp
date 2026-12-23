@@ -444,7 +444,7 @@ S539870Node* S539870::Find_539870(unsigned char key)
 MATCH_FUNC(0x539890)
 char S539890::Find_539890(int a2, PTRINT* a3)
 {
-    int* v3 = this->head;
+    S539870Node* v3 = this->head;
     int v4 = 1;
     if (v3) {
         while (v3) {
@@ -452,7 +452,7 @@ char S539890::Find_539890(int a2, PTRINT* a3)
                 *a3 = (PTRINT)v3;
                 return 1;
             }
-            v3 = *(int**)((char*)v3 + 24);
+            v3 = v3->field_18;
             ++v4;
         }
     }
@@ -463,14 +463,14 @@ char S539890::Find_539890(int a2, PTRINT* a3)
 MATCH_FUNC(0x5398D0)
 char S5398D0::Find_5398D0(int a2, PTRINT* a3)
 {
-    int* v3 = this->head;
+    S539870Node* v3 = this->head;
     if (v3) {
         while (v3) {
-            if (*(int*)((char*)v3 + 4) == a2) {
+            if (v3->id_04 == a2) {
                 *a3 = (PTRINT)v3;
                 return 1;
             }
-            v3 = *(int**)((char*)v3 + 24);
+            v3 = v3->field_18;
         }
     }
     *a3 = 0;

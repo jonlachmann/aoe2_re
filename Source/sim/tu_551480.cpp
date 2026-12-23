@@ -2080,7 +2080,7 @@ int Fact_556CC0(int op, int x)
 // offsets give the original's. Every name declared above (here or in an
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
-enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15, kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19, kSymPad556D50_20, kSymPad556D50_21, kSymPad556D50_22, kSymPad556D50_23 };
+enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15, kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19, kSymPad556D50_20, kSymPad556D50_21, kSymPad556D50_22 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
 {

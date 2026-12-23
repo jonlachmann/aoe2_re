@@ -5008,40 +5008,10 @@ void C_cluster_55FA40::Append_566470(int k, int v)
 // its tile, the distance/id of the nearest usable drop site (0x566A50) and
 // the per-class best; a new record also flags +0x1324..+0x132C when it is
 // near the town center (sn[0x56]/sn[0x57]).
-// WIP: only the found-record path: orig keeps (int)d in edi and turns i into
-// i*24 in ebp; ours puts i*24 in edi and spills (int)d. Tried shared d/id/di
-// locals, di + di, inline Upd/Best helpers.
-// W9: ralog: the i*24 temp (prio 78) takes edi before i (53, ebp) and di
-// spills; a `goto found` tail after the switch (54, frame -4); pad scan: flat.
-// close2: Rule 1 split of the found-path `||` best update (32: no cross-jump
-// back because of the return), split in the new path (12), di + di, one i for
-// the copy loops and the search loop: no hit. The found-path di is a split
-// piece (prio 28) vs the i*24 temp (78) and i (53).
-// 2026-12-22 wave 7 (12): declmove: the new-record path's `int id = -1;` moved to the function top gives 2
-// (the found path then allocates like the original: (int)d in edi, i*24 in ebp), but adds the entry store
-// `mov [esp+0x18],-1` the original lacks (its -1 is stored right before the 566A50 call): rejected. The
-// entry store changes the #-1 web and splits p (the grow block's array), which makes p an only-edi
-// neighbour of the i*24 temp (ralog). One function-scope id for both paths: 31.
-// 2026-12-22 wave 8 (12): prioscan: `_di$` forced 60 -> 78 (over the i*24 temp) is a MATCH. Inline wrappers
-// for Nearest_566A50, the (int)d conversion or the record address add no `$T` range (di stays 60).
-// 2026-12-22 wave 9 (12): prio.sh: the prioscan's `_di$` is the NEW-record path's di (p=60: blk37 N=9 x 3
-// refs = 54, +8 at the best store, -2 live through the -1 test); the found path's di is `_di$19766` (split
-// pieces 28/21). +18 = one more di reference in blk37 (or N 9 -> 12 there): `di + di` folds to di*2, a di
-// declaration split from its init and an f_e store from di (one ftol less) don't add one.
-// 2026-12-23 wave 10 (12): raforce: `_i$` 79..83 (above the i*24 temp's 78, below j's 84) matches too, as
-// does the found path's `_di$19766` >= 79 alone: with i coloured first (ebp) the found-path di is only-edi
-// and its +800 sends the temp to ebp. Needs i +26 (2 refs in the found block N=6, 2 in the latch N=4 bw=2)
-// or di +37. No effect on i: the 0x566E60 sibling's `(int)d` / `(unsigned char)d` spellings, a named
-// bound, an explicit guard, inline Cnt/Rec/Id accessors in the loop (no $T weight there); clamp as a
-// ternary 21, split/goto/inverted best updates 12..31, an inline Find helper returning -1 (15: the -1
-// test is not threaded away); ternret/guardwrap/elsewrap/dropinit/guardx: 12.
-// 2026-12-23 wave 11 (12): joint search over 14 spots (di inline or named per path, k chain, copy loops on i): 12.
-// 2026-12-23 wave 12 (12): 3500 joint bodies (loop with found flag or index, arm spellings, clamp, declarations): 12.
-// 2026-12-23 wave 12, agent K (12): random ablation: only the grow guard taken as constant true gives the original registers of
-// the found path (p then has edi as its one neighbour). Guard spellings, inline Grow, hoists (about 2300 bodies): 12.
-// 2026-12-23 wave 12, agent V (12): 1248 bodies with the best update, the count and the return written once per arm (merged
-// copies add references), on both paths: i and di keep their priorities, 12.
-WIP_FUNC(0x566500)
+// The town center test is written with one arm per reason (`if (!tc) flag = 1; else if (near) flag = 1;`) and every case returns
+// itself: C2 merges the arms, but their references decide the registers of the found-record path far above (as `||` with
+// breaks: 12, there (int)d was spilled).
+MATCH_FUNC(0x566500)
 int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
 {
     int k;
@@ -5050,50 +5020,51 @@ int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
         k = 1;
     else if (cls == 8)
         k = 2;
+    else if (cls == 0x20)
+        k = 3;
     else
-        k = (cls == 0x20) ? 3 : 0;
+        k = 0;
+    int i;
     if (counts_115c[k] == caps_116c[k] || !recs_114c[k]) {
-        int nc;
-        if (!caps_116c[k])
-            nc = 100;
+        int n;
+        if (caps_116c[k] == 0)
+            n = 100;
         else
-            nc = caps_116c[k] * 2;
-        Rec18_55FA40* p = (Rec18_55FA40*)new_5F8F60(nc * sizeof(Rec18_55FA40));
+            n = caps_116c[k] * 2;
+        Rec18_55FA40* p = (Rec18_55FA40*)new_5F8F60(n * sizeof(Rec18_55FA40));
         if (!p)
             return 0;
-        int j = 0;
-        for (; recs_114c[k] && j < caps_116c[k]; j++) {
-            p[j].id_0 = recs_114c[k][j].id_0;
-            p[j].x_4 = recs_114c[k][j].x_4;
-            p[j].y_5 = recs_114c[k][j].y_5;
-            p[j].b_6 = recs_114c[k][j].b_6;
-            p[j].f8 = recs_114c[k][j].f8;
-            p[j].b_c = recs_114c[k][j].b_c;
-            p[j].b_d = recs_114c[k][j].b_d;
-            p[j].f_e = recs_114c[k][j].f_e;
-            p[j].kind_f = recs_114c[k][j].kind_f;
-            p[j].id_10 = recs_114c[k][j].id_10;
-            p[j].f14 = recs_114c[k][j].f14;
+        for (i = 0; recs_114c[k] && i < caps_116c[k]; i++) {
+            p[i].id_0 = recs_114c[k][i].id_0;
+            p[i].x_4 = recs_114c[k][i].x_4;
+            p[i].y_5 = recs_114c[k][i].y_5;
+            p[i].b_6 = recs_114c[k][i].b_6;
+            p[i].f8 = recs_114c[k][i].f8;
+            p[i].b_c = recs_114c[k][i].b_c;
+            p[i].b_d = recs_114c[k][i].b_d;
+            p[i].f_e = recs_114c[k][i].f_e;
+            p[i].kind_f = recs_114c[k][i].kind_f;
+            p[i].id_10 = recs_114c[k][i].id_10;
+            p[i].f14 = recs_114c[k][i].f14;
         }
-        for (; j < nc; j++) {
-            p[j].id_0 = -1;
-            p[j].x_4 = 0;
-            p[j].y_5 = 0;
-            p[j].b_6 = 0;
-            p[j].f8 = 0xff;
-            p[j].b_c = 0;
-            p[j].b_d = 0;
-            p[j].f_e = 0xff;
-            p[j].kind_f = 0xff;
-            p[j].id_10 = -1;
-            p[j].f14 = -1;
+        for (; i < n; i++) {
+            p[i].id_0 = -1;
+            p[i].x_4 = 0;
+            p[i].y_5 = 0;
+            p[i].b_6 = 0;
+            p[i].f8 = 0xff;
+            p[i].b_c = 0;
+            p[i].b_d = 0;
+            p[i].f_e = 0xff;
+            p[i].kind_f = 0xff;
+            p[i].id_10 = -1;
+            p[i].f14 = -1;
         }
         if (recs_114c[k])
             free_5F90B0(recs_114c[k]);
         recs_114c[k] = p;
-        caps_116c[k] = nc;
+        caps_116c[k] = n;
     }
-    int i;
     for (i = 0; i < counts_115c[k]; i++) {
         if (recs_114c[k][i].id_0 == o->id_04) {
             int id = -1;
@@ -5103,7 +5074,7 @@ int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
             int di = (int)d;
             recs_114c[k][i].f8 = di * 2;
             recs_114c[k][i].id_10 = id;
-            recs_114c[k][i].f_e = (unsigned char)(int)d;
+            recs_114c[k][i].f_e = (unsigned char)d;
             if (di < best_11bc[k] || best_11bc[k] == -1) {
                 best_11bc[k] = di;
                 ids_11cc[k] = recs_114c[k][i].id_0;
@@ -5112,17 +5083,17 @@ int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
         }
     }
     recs_114c[k][counts_115c[k]].id_0 = o->id_04;
-    recs_114c[k][counts_115c[k]].x_4 = (unsigned char)(int)o->world_x_38;
-    recs_114c[k][counts_115c[k]].y_5 = (unsigned char)(int)o->world_y_3c;
+    recs_114c[k][counts_115c[k]].x_4 = (unsigned char)o->world_x_38;
+    recs_114c[k][counts_115c[k]].y_5 = (unsigned char)o->world_y_3c;
     recs_114c[k][counts_115c[k]].b_6 = 0;
     recs_114c[k][counts_115c[k]].b_c = 0;
     recs_114c[k][counts_115c[k]].b_d = 0;
-    recs_114c[k][counts_115c[k]].kind_f = (unsigned char)k;
+    recs_114c[k][counts_115c[k]].kind_f = k;
     int id = -1;
     float d = Nearest_566A50(o, 1, &id);
     if (d > 255.0f)
         d = 255.0f;
-    recs_114c[k][counts_115c[k]].f_e = (unsigned char)(int)d;
+    recs_114c[k][counts_115c[k]].f_e = (unsigned char)d;
     recs_114c[k][counts_115c[k]].id_10 = id;
     int di = (int)d;
     recs_114c[k][counts_115c[k]].f8 = di * 2;
@@ -5135,19 +5106,25 @@ int C_cluster_55FA40::RecordBuilding_566500(RGE_Static_Object* o)
     Unit55FA40* tc = player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     switch (k) {
     case 3:
-        if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
+        if (!tc)
             flag_1328 = 1;
-        break;
+        else if (((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
+            flag_1328 = 1;
+        return 1;
     case 2:
-        if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
+        if (!tc)
             flag_132c = 1;
-        break;
+        else if (((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x56))
+            flag_132c = 1;
+        return 1;
     case 0:
         if (((TRIBE_Master_Combat_Object*)o->master_08)->cls_16 == 7) {
-            if (!tc || ((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x57))
+            if (!tc)
+                flag_1324 = 1;
+            else if (((Unit55FA40*)o)->Dist_52B460((RGE_Static_Object*)tc) < (float)player_100->attrs.Get_579640(0x57))
                 flag_1324 = 1;
         }
-        break;
+        return 1;
     }
     return 1;
 }

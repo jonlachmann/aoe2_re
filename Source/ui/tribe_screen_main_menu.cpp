@@ -2657,6 +2657,11 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
         }
         break;
     case 16:
+#ifdef MATCHED_NATIVE
+        // the Zone is a web page for a service that is gone: say so instead of starting a browser and quitting
+        ((TEasy_Panel*)this)->MessageBox_4A5D40(((TPanel*)this)->GetString_4A2180(0x2592), 0, 0x1c2, 0x64, 1);
+        break;
+#endif
         M_4EE2D0();
         g_game_6645c4->Hook_421E60();
         WinExec(browser_command_a08, 3);

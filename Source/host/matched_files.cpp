@@ -218,6 +218,7 @@ void* openfile_602809(const char* name, const char* mode, int, void*)
     return f && text && m[0] == 'r' && !plus ? TextFile(f) : f;
 }
 
+extern "C" void* sub_5FCE01_fopen(const char* name, const char* mode) { return fopen_5FCE01(name, mode); }
 int fclose_5FCD00(void* f) { return f ? fclose((FILE*)f) : -1; }
 int fseek_5FFB8D(void* f, int off, int from) { return f ? fseek((FILE*)f, off, from) : -1; }
 long ftell_5FFE0B(void* f) { return f ? ftell((FILE*)f) : -1; }

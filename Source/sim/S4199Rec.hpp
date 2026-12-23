@@ -2,7 +2,7 @@
 // shared by sim/C_cluster_411D20.hpp (the AI expert base) and app/C_vt61D890.cpp.
 #pragma once
 
-struct S4199Vec { int x, y, z; S4199Vec() { x = 0; y = 0; z = 0; } void Zero() { x = 0; y = 0; z = 0; } };
+struct S4199Vec { float x, y, z; S4199Vec() { x = 0; y = 0; z = 0; } void Zero() { x = 0; y = 0; z = 0; } };
 struct S4199Rec {
     int f_0, f_4, time_8;
     S4199Vec pos_c;

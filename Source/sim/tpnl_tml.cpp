@@ -14,6 +14,7 @@
 // base ctor 0x4A0270, zero/default the screen fields, install vtable 0x62C064,
 // clear the two 10-entry and two 8-entry pointer tables, marker size 16x16.
 #include "ui/C_vt621F6C.hpp"
+#include "gfx/C_cluster_45DF20.hpp"   // TDrawSystem
 #include "crt/win32_imports.hpp"
 class C_vt62C064_5AD270 : public C_vt621F6C_4A0270 {
 public:
@@ -86,22 +87,10 @@ extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-class T5AE770View {
-public:
-    int GetX_47DA00();   // +0x0C x
-    PTRINT GetCurrentPanel_49F620();   // +0x10 y
-};
 
 // 0x5AEC30 — draw the seven legend key icons of the marker shape (+0x15C,
 // frames 0,1,2,7,8,3,9) in a row along the bottom edge: x from +0x0C + 17 in
 // (width - 27) / 7 steps, y = height + top - 26. Missing shape/frames: no-op.
-class T5AEC30View {
-public:
-    int GetX_47DA00();   // +0x0C
-    int Get_5C07A0();   // +0x14
-    int Get_5C05A0();   // +0x18
-    PTRINT GetCurrentPanel_49F620();   // +0x10
-};
 
 // 0x5AED70 — palette index for player's graph colour (which 1 = edge, else
 // fill); white when the player is out of range or missing.
@@ -396,9 +385,9 @@ int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4,
     frameColor_178 = (unsigned char)z17;
     if (z16)
         frameMode_180 = 1;
-    line_140 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0);
-    line_141 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0xffffff);
-    line_142 = GetNearestPaletteIndex(*(void**)(((PTRINT)render_area_20->DrawSystem_0) + 8), 0x646464);
+    line_140 = GetNearestPaletteIndex(((TDrawSystem*)render_area_20->DrawSystem_0)->gdi_pal_08, 0);
+    line_141 = GetNearestPaletteIndex(((TDrawSystem*)render_area_20->DrawSystem_0)->gdi_pal_08, 0xffffff);
+    line_142 = GetNearestPaletteIndex(((TDrawSystem*)render_area_20->DrawSystem_0)->gdi_pal_08, 0x646464);
     line_140 = 0;
     line_141 = 0xff;
     SetFont1_5AE440((void*)((int*)c7)[0], ((int*)c7)[1], ((int*)c7)[2]);
@@ -570,10 +559,14 @@ int TRIBE_Panel_Timeline::SetBackgroundShape_5ADF80(char* name, int a2)
     }
     if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
         char buf[0x104];
+#ifdef MATCHED_NATIVE
+        sub_5FCE14(buf, "%s", name);   // the original's second format reads an argument it does not pass
+#else
         if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
+#endif
         shape_154 = new TShape(buf, a2);
     } else if (a2 != -1) {
         shape_154 = new TShape("", a2);
@@ -642,10 +635,14 @@ int TRIBE_Panel_Timeline::SetMarkerShapeX_5AE260(char* name, int a2)
     }
     if (name != 0 && *name != 0 && strcmpi_5FF460(name, ".") != 0) {
         char buf[0x104];
+#ifdef MATCHED_NATIVE
+        sub_5FCE14(buf, "%s", name);   // the original's second format reads an argument it does not pass
+#else
         if (strchr_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
+#endif
         shape_15c = new TShape(buf, a2);
     } else if (a2 != -1) {
         shape_15c = new TShape("", a2);
@@ -783,40 +780,39 @@ MATCH_FUNC(0x5AE770)
 void TRIBE_Panel_Timeline::DrawAxis_5AE770()
 {
     TPanel* b = this;
-    T5AE770View* v = (T5AE770View*)this;
     TRIBE_Panel_Timeline* f = this;
     char buf[100];
     if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + height_1a0 + 0x15,
-                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, f->line_141);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + 0x27, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, f->line_141);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0xa, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x1a, f->line_141);
+        b->render_area_20->FillRect_461490(b->GetX_47DA00() + 0x23, b->GetY_49F620() + 0x19,
+                                     b->GetX_47DA00() + width_19c + 0x22, b->GetY_49F620() + 0x19, line_140);
+        b->render_area_20->FillRect_461490(b->GetX_47DA00() + width_19c + 0x22, b->GetY_49F620() + 0x19,
+                                     b->GetX_47DA00() + width_19c + 0x22, b->GetY_49F620() + height_1a0 + 0x19, line_140);
+        b->render_area_20->FillRect_461490(b->GetX_47DA00() + 0x23, b->GetY_49F620() + height_1a0 + 0x15,
+                                     b->GetX_47DA00() + width_19c + 0x22, b->GetY_49F620() + height_1a0 + 0x19, f->line_141);
+        b->render_area_20->FillRect_461490(b->GetX_47DA00() + 0x23, b->GetY_49F620() + 0x19,
+                                     b->GetX_47DA00() + 0x27, b->GetY_49F620() + height_1a0 + 0x19, f->line_141);
+        b->render_area_20->FillRect_461490(b->GetX_47DA00() + 0xa, b->GetY_49F620() + 0x19,
+                                     b->GetX_47DA00() + 0x23, b->GetY_49F620() + 0x1a, f->line_141);
         b->render_area_20->Unlock_45FE10("tpnl_tml::draw_axis");
     }
     if (b->render_area_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
         SetBkMode(b->render_area_20->DC_38, 1);
         void* old = SelectObject(b->render_area_20->DC_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
-            int x = v->GetX_47DA00() + 8;
-            PTRINT y = v->GetCurrentPanel_49F620() + height_1a0 + 0x1d;
+            int x = b->GetX_47DA00() + 8;
+            PTRINT y = b->GetY_49F620() + height_1a0 + 0x1d;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
-            int x = v->GetX_47DA00() + 8;
-            PTRINT y = v->GetCurrentPanel_49F620() + height_1a0 + 0x2c;
+            int x = b->GetX_47DA00() + 8;
+            PTRINT y = b->GetY_49F620() + height_1a0 + 0x2c;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c64, buf, 100)) {
-            int x = v->GetX_47DA00() + 0xa;
-            PTRINT y = v->GetCurrentPanel_49F620() + 6;
+            int x = b->GetX_47DA00() + 0xa;
+            PTRINT y = b->GetY_49F620() + 6;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
@@ -886,12 +882,11 @@ MATCH_FUNC(0x5AEC30)
 void TRIBE_Panel_Timeline::M_5AEC30()
 {
     TPanel* b = this;
-    T5AEC30View* v = (T5AEC30View*)this;
     if (shape_15c == 0 || shape_15c->count_18 == 0)
         return;
-    int x = v->GetX_47DA00() + 17;
-    int step = (v->Get_5C07A0() - 27) / 7;
-    PTRINT y = v->Get_5C05A0() + v->GetCurrentPanel_49F620() - 26;
+    int x = b->GetX_47DA00() + 17;
+    int step = (b->GetWidth_5C07A0() - 27) / 7;
+    PTRINT y = b->GetHeight_5C05A0() + b->GetY_49F620() - 26;
     shape_15c->Draw_51EFF0(b->render_area_20, x, y, 0, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step, y, 1, 0);
     shape_15c->Draw_51EFF0(b->render_area_20, x + step * 2, y, 2, 0);
@@ -916,13 +911,10 @@ void TRIBE_Panel_Timeline::SetInt_5AED60(int v)
 MATCH_FUNC(0x5AED70)
 unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     TPanel* b = this;
     int fill;
     int edge;
-    unsigned int r = GetNearestPaletteIndex(*(void**)(((PTRINT)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
+    unsigned int r = GetNearestPaletteIndex(((TDrawSystem*)b->render_area_20->DrawSystem_0)->gdi_pal_08, 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
         RGE_Player* p = g_game_6645c4->world_41C->players_4c[player];
         if (p) {
@@ -939,11 +931,10 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
                 c = fill;
                 break;
             }
-            r = GetNearestPaletteIndex(*(void**)(((PTRINT)b->render_area_20->DrawSystem_0) + 8), c);
+            r = GetNearestPaletteIndex(((TDrawSystem*)b->render_area_20->DrawSystem_0)->gdi_pal_08, c);
         }
     }
     return r;
-#endif
 }
 
 // 2026-12-21 (wave 6): MATCH. No wait0 local (`wait = si - 1` written at both sites; unname.py, 24 -> 2:
@@ -1115,6 +1106,8 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // `mov edx,[y]; add edx,edi`, so there y reached C2 as a temp that copy propagation left alone. Only a value selected by a
 // test of y against 0 does that here (`(y ? y : y) + hi`, or the same as if / else: 0), a test the binary does not show, so it
 // is not used. Casts, copies, inline helpers, structs, unions, arrays, min / max forms (about 250) and 328 ablations: 4.
+// 2026-12-23 wave 12, agent CC (4): guards and duplicated arms on every statement, loop and condition (5600), zero / one locals, clip per
+// arm, second position variable, casts: only `y ? y : y` gives 0. `(short)y + hi` gives 1 (movsx): y must arrive as a conversion-like temp.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {
@@ -1734,7 +1727,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     right_194 = width_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
-        PTRINT n = ((TPanel*)((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
+        PTRINT n = ((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674->GetCount_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }

@@ -291,6 +291,11 @@ int TPanel::GetWidth_5C07A0() { return width_14; }
 int TPanel::GetHeight_5C05A0() { return height_18; }
 void* TPanel::GetRenderArea_460650() { return render_area_20; }
 void TButtonPanel::SetInt_5AED50(int a1) { drawMode_14c = a1; }
+#include "sim/C_vt62C064.hpp"        // timeline panel
+void TRIBE_Panel_Timeline::SetTextColor_48A840(int v) { text_color_144 = v; }
+void TRIBE_Panel_Timeline::SetField148_48A850(int v) { field_148 = v; }
+#include "sim/S538660.hpp"           // score history
+PTRINT S538660::GetCount_49F620() { return count_10; }
 void T4A3DE0Button::SetInt_5AED50(int a1) { ((TButtonPanel*)this)->drawMode_14c = a1; }
 
 // partial views of TPanel
