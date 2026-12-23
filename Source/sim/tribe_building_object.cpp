@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_vt627428.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt627428.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt627428.hpp"
 #include "crt/crt_callees.hpp"
@@ -421,7 +422,7 @@ public:
     char pad_40[0x93 - 0x40];
     unsigned char f93;                                  // +0x93
 };
-class KindDel52F510 { public: virtual ~KindDel52F510(); };
+class KindDel52F510 { public: VDTOR(KindDel52F510); };
 struct Map52F480 { int Add_45DA00(void* o, unsigned int* cell); void Remove_45DAB0(void* o); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class C_vt627428_52F480 {
@@ -563,7 +564,7 @@ AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
-class Del535EE0 { public: virtual ~Del535EE0(); };
+class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_build_dirs_655c70[];
@@ -1930,7 +1931,7 @@ void C_vt627428_52F480::Unfound_52F510()
     if (field_195 && field_21d) {
         int id = field_08->f10;
         if (field_08)
-            delete (KindDel52F510*)field_08;
+            VDEL((KindDel52F510*)field_08);
         field_08 = ((Kind52F480**)field_0c->masters_74)[id];
         field_195 = 0;
         field_21d = 0;

@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x52C6A0.
 
 // ---- from Source/sim/C_vt627094.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt627094.hpp"
 #include "ui/C_cluster_49B030.hpp"   // RGE_Object_Manager, TObNode
@@ -60,7 +61,7 @@ public:
 // recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
 class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
-class T627094Del { public: virtual ~T627094Del(); };
+class T627094Del { public: VDTOR(T627094Del); };
 extern float g_flt_1_61c598;              // 1.0f
 
 // 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
@@ -796,7 +797,7 @@ AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
-class Del535EE0 { public: virtual ~Del535EE0(); };
+class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_build_dirs_655c70[];
@@ -1052,7 +1053,7 @@ C_vt627094_526980::~C_vt627094_526980()
             ((T627094Cells*)t->owner_0c->score_84)->Notify_5D0760(t);
     }
     if (t->sprite_list_18) {
-        delete (T627094Del*)t->sprite_list_18;
+        VDEL((T627094Del*)t->sprite_list_18);
         t->sprite_list_18 = 0;
     }
     if (t->owner_0c) {
@@ -1086,7 +1087,7 @@ C_vt627094_526980::~C_vt627094_526980()
             g->Remove_46BE70(t->id_04);
     }
     if (t->ai_6c) {
-        delete t->ai_6c;
+        VDEL(t->ai_6c);
         t->ai_6c = 0;
     }
     if (t->id_list_5c) {
@@ -1183,7 +1184,7 @@ void RGE_Static_Object::Destroy_526CA0()
             objects_24 = 0;
         }
         if (ai_6c) {
-            delete ai_6c;
+            VDEL(ai_6c);
             ai_6c = 0;
         }
         Set_52C120();

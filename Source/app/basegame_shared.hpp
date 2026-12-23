@@ -1,6 +1,7 @@
 // basegame_shared.hpp: TU-local records the files app/basegame.cpp, engine-late/tribe_world.cpp, sim/C_vt62C1E0.cpp, sim/tribe_game.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "vtable.h"
 
 class T5B2D00Panel { public: void SetRowFlag_5A72E0(int k, int on); };
 
@@ -19,7 +20,7 @@ public:
 
 class T5B9430Game {
 public:
-    virtual ~T5B9430Game();
+    VDTOR(T5B9430Game);
     T5B9430Game();
     char pad_04[0xd8];
     int construct_failed_dc;                 // +0xDC nonzero = construction failed

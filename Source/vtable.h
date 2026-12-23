@@ -14,3 +14,12 @@
 #else
 #define VDELETE(p) delete (p)
 #endif
+// VDTOR(X) declares a virtual destructor in a class whose table is one of the exe's, VDEL(p)
+// deletes through it: one slot as in VC6, where clang would use two and shift the ones after.
+#ifdef MATCHED_NATIVE
+#define VDTOR(X) virtual void* VDel_(int flags); ~X()
+#define VDEL(p) ((p) ? (void)(p)->VDel_(1) : (void)0)
+#else
+#define VDTOR(X) virtual ~X()
+#define VDEL(p) delete (p)
+#endif

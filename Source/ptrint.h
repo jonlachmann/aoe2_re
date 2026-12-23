@@ -52,3 +52,10 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 #else
 #define INT3 __asm int 3
 #endif
+
+// EACH_FILE: a definition that several files repeat; VC6 links them apart, clang needs one kept.
+#ifdef MATCHED_NATIVE
+#define EACH_FILE __attribute__((weak))
+#else
+#define EACH_FILE
+#endif

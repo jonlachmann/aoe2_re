@@ -10,7 +10,7 @@
 
 class TListItem {
 public:
-    virtual ~TListItem();
+    VDTOR(TListItem);
     int id_4;                             // +0x04 key (0x499E40)
 };
 
@@ -41,7 +41,7 @@ void C_vt621EC8::Dtor_499CC0()
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;
-        delete n->data_0;
+        VDEL(n->data_0);
         n = next;
     }
     while (head_4) {
@@ -59,7 +59,7 @@ void C_vt621EC8::DeleteAll_499D10()
     TListNode* n = head_4;
     while (n) {
         TListNode* next = n->next_4;
-        delete n->data_0;
+        VDEL(n->data_0);
         n = next;
     }
     head_4 = 0;

@@ -3,6 +3,7 @@
 // The game map: slots 0x47ECA0/0x47F030 use the 0x1C-byte tile rows at
 // +0x8E8C, and the view keeps it at view+0x110 (callers of 0x482BB0).
 #pragma once
+#include "vtable.h"
 #include "ptrint.h"
 
 #include "Function.hpp"
@@ -41,7 +42,7 @@ struct M6213Surf { void Prep_5DC550(int a, int b); };
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 class M6213Unit {
 public:
-    virtual ~M6213Unit();       // slot 0: scalar deleting dtor
+    VDTOR(M6213Unit);       // slot 0: scalar deleting dtor
     virtual void v1();
     virtual void v2();
     virtual void Draw(PTRINT a, int b, int c, PTRINT d);  // +0x0C

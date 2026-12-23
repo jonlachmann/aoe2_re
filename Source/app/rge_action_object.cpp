@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_inp.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61CE24.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "sim/C_vt62983C.hpp"
 #include "crt/crt_callees.hpp"
@@ -68,7 +69,7 @@ public:
 // base 0x48C1F0. Real C++ dtor (EH state 0), named by class suffix.
 class L407DC0 {
 public:
-    virtual ~L407DC0();
+    VDTOR(L407DC0);
 };
 class B407DC0 {
 public:
@@ -709,7 +710,7 @@ MATCH_FUNC(0x407DC0)
 T_407DC0::~T_407DC0()
 {
     if (list_130) {
-        delete list_130;
+        VDEL(list_130);
         list_130 = 0;
     }
 }

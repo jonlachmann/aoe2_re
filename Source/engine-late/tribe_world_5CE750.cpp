@@ -4,6 +4,7 @@
 // Left in their files (boundary not settled by the evidence): 0x5CF9B0, 0x5CFA40.
 
 // ---- from Source/engine-late/C_vt62C9CC.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt62C9CC.hpp"
 #include "crt/crt_callees.hpp"
@@ -275,7 +276,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
             }
         }
         if (script_1f8) {
-            delete script_1f8;
+            VDEL(script_1f8);
             script_1f8 = 0;
         }
         if (script_1fc) {

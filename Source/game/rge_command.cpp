@@ -1378,7 +1378,7 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
     int n = cmd[2];
     g_order_group_ids_6670ac.count = 0;
-    g_unit_grouper_665660.Build_43ECC0(ids, n, 0, -1.0f, -1.0f, 0);
+    g_unit_grouper_665660.Build_43ECC0(ids, n, 0, (float)-1.0f, (float)-1.0f, 0);
     int i;
     for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
@@ -1458,7 +1458,7 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
     unsigned char* xs = cmd + 3 + n * 4;
     unsigned char* ys = cmd + 3 + n * 4 + m;
     g_order_group_ids_6670ac.count = 0;
-    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
+    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 3), n, 0, (float)-1.0f, (float)-1.0f, 0);
     for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
         int* gids = g_unit_grouper_665660.Ids_43EC20(i);
@@ -1777,7 +1777,7 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
         }
     }
     g_order_group_ids_6670ac.count = 0;
-    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
+    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 8), n, 0, (float)-1.0f, (float)-1.0f, 1);
     for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
         int* gids = g_unit_grouper_665660.Ids_43EC20(i);

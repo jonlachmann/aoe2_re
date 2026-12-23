@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61DF78.cpp, Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/C_vt62D238.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/engine-late/C_vt62D238.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt62D238.hpp"
 #include "globals.hpp"
@@ -128,8 +129,8 @@ class TDel499CC0 { public: ~TDel499CC0(); };   // +0xF8.. lists
 class TDel5255B0 { public: ~TDel5255B0(); };   // sprites
 class TDel51FCB0 { public: ~TDel51FCB0(); };   // sounds
 class TDel58A150 { public: ~TDel58A150(); };   // +0x18C objects
-class TDelV0 { public: virtual ~TDelV0(); };   // scalar deleting dtor in slot 0
-class TDelV2 { public: virtual void v00(); virtual void v04(); virtual ~TDelV2(); }; // slot 2
+class TDelV0 { public: VDTOR(TDelV0); };   // scalar deleting dtor in slot 0
+class TDelV2 { public: virtual void v00(); virtual void v04(); VDTOR(TDelV2); }; // slot 2
 class TWorldPathRing { public: ~TWorldPathRing(); char pad_00[0x34]; };  // 0x4A6ED0
 class TWorld_5E2CF0 {
 public:
@@ -186,7 +187,7 @@ struct TWorldTileObj;
 
 #include "types/game/C_cluster_43D450.h"   // folded: T5E5CF0Sim
 
-class T5E5CF0Obj6C { public: virtual void v00(); virtual ~T5E5CF0Obj6C(); virtual void v08(); virtual void Save_00c(int fd);
+class T5E5CF0Obj6C { public: virtual void v00(); VDTOR(T5E5CF0Obj6C); virtual void v08(); virtual void Save_00c(int fd);
     void M_4CEDE0(); char M_4CF6F0(); };
 class T5E5CF0Obj70 { public: void Tick_5248F0(); void Clear_5249A0(); void Save_5249E0(int fd); };
 class T5E5CF0Obj74 { public: void Clear_487300(); };
@@ -224,7 +225,7 @@ public:
 
 class T5E5CF0Effect {
 public:
-    virtual ~T5E5CF0Effect();
+    VDTOR(T5E5CF0Effect);
     virtual Vector3& Pos_004();
     virtual void slot_008();
     virtual void slot_00c();
@@ -1575,7 +1576,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
         w->obj_74 = 0;
     }
     if (w->sim_68) {
-        delete (TDelV2*)w->sim_68;
+        VDEL((TDelV2*)w->sim_68);
         w->sim_68 = 0;
     }
     w->Shutdown_5E4660();
@@ -1585,7 +1586,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
     }
     w->ClearEffects_5EAF10();
     if (w->effects_1d8) {
-        delete (TDelV0*)w->effects_1d8;
+        VDEL((TDelV0*)w->effects_1d8);
         w->effects_1d8 = 0;
     }
     delete (TDel499CC0*)w->lists_f8[0];
@@ -1598,7 +1599,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
     if (w->entries_54) {
         for (i = 0; i < w->entry_count_50; i++) {
             if (w->entries_54[i]) {
-                delete (TDelV0*)w->entries_54[i];
+                VDEL((TDelV0*)w->entries_54[i]);
                 w->entries_54[i] = 0;
             }
         }
@@ -1606,11 +1607,11 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
         w->entries_54 = 0;
     }
     if (w->tech_58) {
-        delete (TDelV0*)w->tech_58;
+        VDEL((TDelV0*)w->tech_58);
         w->tech_58 = 0;
     }
     if (w->map_34) {
-        delete (TDelV0*)w->map_34;
+        VDEL((TDelV0*)w->map_34);
         w->map_34 = 0;
     }
     if (w->sprites_44) {
@@ -1639,7 +1640,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
     }
     if (w->colors_7c) {
         for (i = 0; i < w->color_count_78; i++)
-            delete (TDelV0*)w->colors_7c[i];
+            VDEL((TDelV0*)w->colors_7c[i]);
         free_5F90B0(w->colors_7c);
         w->colors_7c = 0;
     }
@@ -2220,7 +2221,7 @@ void RGE_Game_World::Shutdown_5E4660()
         neg_ids_b8[i] = 0;
     SoundsInit_0c8();
     if (obj_6c) {
-        delete obj_6c;
+        VDEL(obj_6c);
         obj_6c = 0;
     }
     if (player_count_48 > 0 && players_4c) {
@@ -3086,7 +3087,7 @@ char RGE_Game_World::Update_5E5CF0()
                         effect_count_1dc--;
                         e->next_bc->prev_c0 = e->prev_c0;
                         e->prev_c0->next_bc = e->next_bc;
-                        delete e;
+                        VDEL(e);
                     }
                     else
                         e->Tick_088();
@@ -5208,7 +5209,7 @@ void RGE_Game_World::ClearEffects_5EAF10()
     T5E5CF0Effect* e = effects_1d8->next_bc;
     while (e != effects_1d8) {
         T5E5CF0Effect* next = e->next_bc;
-        delete e;
+        VDEL(e);
         e = next;
     }
     effects_1d8->next_bc = effects_1d8;
@@ -5285,7 +5286,7 @@ int RGE_Game_World::DeleteEffect_5EB210(int id)
             effect_count_1dc--;
             e->next_bc->prev_c0 = e->prev_c0;
             e->prev_c0->next_bc = e->next_bc;
-            delete e;
+            VDEL(e);
             return 1;
         }
     }

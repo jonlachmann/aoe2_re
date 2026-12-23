@@ -282,7 +282,7 @@ public:
 // base player dtor 0x4AAB20.
 class T59CBE0Tech { public: ~T59CBE0Tech(); };      // 0x590381
 class T59CBE0Obj16C0 { public: ~T59CBE0Obj16C0(); };   // 0x592960
-class T59CBE0Ai { public: virtual ~T59CBE0Ai(); };
+class T59CBE0Ai { public: VDTOR(T59CBE0Ai); };
 class T59CBE0Res { public: ~T59CBE0Res(); };        // 0x5387B0
 class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC0
 class B59CBE0 {
@@ -1850,7 +1850,7 @@ C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
         obj_16c0 = 0;
     }
     if (ai_1068) {
-        delete ai_1068;
+        VDEL(ai_1068);
         ai_1068 = 0;
     }
     if (res_1674) {

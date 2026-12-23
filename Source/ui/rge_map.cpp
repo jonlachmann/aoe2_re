@@ -212,7 +212,7 @@ static inline char Flip47F9F0(RGE_Map* self, M6213Copy* c, char horiz)
 class TGen47FC30 {
 public:
     TGen47FC30(PTRINT a1, int a2);   // 0x4C5540
-    virtual ~TGen47FC30();
+    VDTOR(TGen47FC30);
     virtual void Run_04();
     char pad_04[0x2f98c - 4];
 };
@@ -2344,7 +2344,7 @@ void RGE_Map::RandomMap_47FC30(int w, int h, PTRINT a3, int a4)
     TGen47FC30* g = new TGen47FC30(a3, -1);
     g->Run_04();
     if (g)
-        delete g;
+        VDEL(g);
     sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     world_8ee8->game_state_29 = old;
 }
@@ -3307,7 +3307,7 @@ void RGE_Map::Clear_4825F0(M6213List* list)
         return;
     list->busy_0f = 1;
     for (int i = 0; i < n; i++)
-        delete items[i];
+        VDEL(items[i]);
     Free_4829B0(&pools[cls], (void**)items);
     list->items = 0;
     list->count = 0;
@@ -3326,7 +3326,7 @@ void RGE_Map::RemoveAt_482670(M6213List* list, int i)
     int cls = cls_8f00[n];
     if (n > 0 && i < n) {
         list->busy_0f = 1;
-        delete items[i];
+        VDEL(items[i]);
         n--;
         list->busy_0f = 0;
         if (i < n)

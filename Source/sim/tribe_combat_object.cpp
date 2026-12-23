@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt627428.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt627428.hpp"
 #include "crt/crt_callees.hpp"
@@ -318,7 +319,7 @@ AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
-class Del535EE0 { public: virtual ~Del535EE0(); };
+class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 // 0x537330 — vtable +0x260 (can unit type `type` of player p use this?):
@@ -2248,7 +2249,7 @@ MATCH_FUNC(0x535EE0)
 void TRIBE_Building_Object::MakeAI_535EE0()
 {
     if (ai_int_6c) {
-        delete (Del535EE0*)unit_ai_6c;
+        VDEL((Del535EE0*)unit_ai_6c);
         ai_int_6c = 0;
     }
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;

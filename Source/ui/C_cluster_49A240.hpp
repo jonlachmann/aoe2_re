@@ -1,6 +1,7 @@
 // C_cluster_49A240 — vtable 0x621ECC (ui region). Destructor 0x49A240 writes
 // the literal vtable then clears the owned object array and frees it.
 #pragma once
+#include "vtable.h"
 
 #include "Function.hpp"
 #include "app/C_vt61CE24.hpp"
@@ -10,7 +11,7 @@
 
 class C_cluster_49A240 {
 public:
-    virtual ~C_cluster_49A240();
+    VDTOR(C_cluster_49A240);
     void** items_04;              // +0x04 owned object pointers
     int count_08;                 // +0x08
     char pad_0c[0x14 - 0x0c];

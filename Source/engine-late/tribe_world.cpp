@@ -212,7 +212,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // the nine +0x28B flags and four game settings; finally re-init the +0x74
 // object with gaia's object types 83 and 535.
 class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          // 0x499CA0
-class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); char pad_04[0xf70]; };   // 0x40EA20
+class T5CA230Script { public: T5CA230Script(int fd); VDTOR(T5CA230Script); char pad_04[0xf70]; };   // 0x40EA20
 class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
 class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
 class T5CA230App { public: void Set9B1_421B70(int v); };
@@ -1017,7 +1017,7 @@ C_TribeWorld_5C8790::~C_TribeWorld_5C8790()
 {
     TRIBE_World* w = (TRIBE_World*)this;
     if (w->script_1f8) {
-        delete w->script_1f8;
+        VDEL(w->script_1f8);
         w->script_1f8 = 0;
     }
     if (w->script_1fc) {
@@ -1602,7 +1602,7 @@ MATCH_FUNC(0x5CA1C0)
 void TRIBE_World::Shutdown_5CA1C0()
 {
     if (script_1f8) {
-        delete script_1f8;
+        VDEL(script_1f8);
         script_1f8 = 0;
     }
     if (script_1fc) {

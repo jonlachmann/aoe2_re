@@ -37,10 +37,10 @@ extern float g_save_version_6611fc;
 #include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
     class B { public: B(int fd, RGE_Sprite** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
 TMASTER_COPY_BASE(TMasterCopyBase30, CopyCtor30)
@@ -69,10 +69,10 @@ public:
 
 #define TMASTER_READ_BASE(B, FN) \
     class B { public: B(void* f, PTRINT a2, PTRINT a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 #define TMASTER_TBL_BASE(B, FN) \
     class B { public: B(int fd, void** tbl, PTRINT a3, PTRINT a4) { ((TMasterCtorCalls4*)this)->FN(fd, tbl, a3, a4, 0); } ~B(); }; \
-    B::~B() {}
+    EACH_FILE B::~B() {}
 TMASTER_READ_BASE(TMasterReadBase10, ReadCtor10)
 TMASTER_READ_BASE(TMasterReadBase20, ReadCtor20)
 TMASTER_READ_BASE(TMasterReadBase30, ReadCtor30)

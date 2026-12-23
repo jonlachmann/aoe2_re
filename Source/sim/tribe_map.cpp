@@ -54,7 +54,7 @@ struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
 class T5995D0Rms {
 public:
     T5995D0Rms(char* name, int id);   // 0x4CBD40
-    virtual ~T5995D0Rms();
+    VDTOR(T5995D0Rms);
     virtual void Run_04();
     char pad_04[0x2f98c - 4];
 };
@@ -480,7 +480,7 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
     if (players > 0)
         self->world_8ee8->player_count_48 = (short)old;
     if (r)
-        delete r;
+        VDEL(r);
     sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     self->world_8ee8->game_state_29 = mode;
 }
