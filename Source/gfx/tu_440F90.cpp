@@ -54,26 +54,6 @@ typedef int(__cdecl* CompWriteFn)(int buf, int n);
 // 0x441330 — append an n-bit code to the bit buffer, flushing whole bytes
 // (or a 16-bit word when there is room) to the output; while counting only
 // (g_comp_flush_failed_66A47C) just add n to the +0x3811C bit total. 1 when a flush fails.
-// WIP: orig keeps the new bit buffer in eax for the byte/word stores (reloads
-// only after a flush) and the constant 2 in ecx; ours registers 2 in eax and
-// reloads the buffer; the shared `return 1` also lands mid-function in orig.
-// W8: the orig's eax is the or'ed g_comp_bitbuf_66A484 kept on no-flush paths and reloaded
-// after a flush (PRE-like); an int macro temp / direct (unsigned short) store:
-// no change; a `buf` local goes to ebx.
-// W9 (123): the orig's eax stays live only if the constant 2 is not put in eax:
-// an if/else PUTBYTE (`if (--n < 0) { do {..} while (--n < 0); store } else
-// store`) gets edx/ecx for the 2 like the orig, but the do-loop entry becomes
-// `mov edx,ecx; inc edx` instead of `inc [mem]` (141); an inline Put(char)
-// helper keeps eax (word store uses ax) but puts the byte in ebx (106).
-#define PUTBYTE_441330(c) \
-    while (--g_comp_out_room_66A480 < 0) { \
-        g_comp_out_room_66A480++; \
-        if (sub_4412B0()) \
-            return 1; \
-    } \
-    { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_comp_outptr_66A488 = ch_; } \
-    g_comp_outptr_66A488++;
-#undef PUTBYTE_441330
 
 #endif
 
@@ -349,56 +329,73 @@ int C_cluster_4412B0::Init_441300()
 }
 
 #ifndef MATCHED_NATIVE
+// 2026-12-23 wave 11 (40 -> 0). The original keeps the or'ed bit buffer in eax for the stores that no flush precedes.
+// What it took: the buffer shifted as unsigned and before the count, both steps written in each arm; the byte path's
+// store and bookkeeping written once per loop exit (flushed / not flushed); the first flush failure jumping to the
+// function's last `return 1` (exit spellings searched jointly; with a plain `return 1` the shared copy lands elsewhere).
+#define BITBUF_441330 (*(unsigned int*)&g_comp_bitbuf_66A484)
 #define PUTBYTE_441330(c) \
-    while (--g_comp_out_room_66A480 < 0) { \
-        g_comp_out_room_66A480++; \
-        if (sub_4412B0()) \
-            return 1; \
-    } \
-    { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_comp_outptr_66A488 = ch_; } \
+    *(unsigned char*)g_comp_outptr_66A488 = (unsigned char)(c); \
     g_comp_outptr_66A488++;
-#endif
-#ifndef MATCHED_NATIVE
-// guided search 2026-12-17: blk 48 -> 42 via arm 1 of the if at L186: copy 1 tail stmt(s) (L195) + goto
-// 2026-12-21 wave 6 (42): `& 0xff` / `& 0xffff` arguments, an inline Buf() accessor, an int/char macro temp
-// and a direct byte store are byte-identical: the miss is the original's register forward of the or-result
-// (`mov [ecx],al`, `mov [edx],ax` without reloading +0x66A484), lost once #2 takes eax.
-// wave 7 2026-12-22 (42 -> 40, G7 sinkinc.py): the 8-bit path stores the buffer before the count, as the
-// binary does (+0x66A488, +0x66A484, +0x6696F0).
-WIP_FUNC(0x441330)
+#define DROPBITS_441330(n) \
+    BITBUF_441330 = BITBUF_441330 >> n; \
+    g_comp_bitcount_6696f0 -= n;
+MATCH_FUNC(0x441330)
 extern "C" int F_441330(int code, int n)
 {
     if (g_comp_flush_failed_66A47C) {
         g_comp_state_66A478->f_3811C += n;
         return 0;
     }
-    g_comp_bitbuf_66A484 |= code << g_comp_bitcount_6696f0;
+    BITBUF_441330 |= code << g_comp_bitcount_6696f0;
     g_comp_bitcount_6696f0 += n;
     if (g_comp_bitcount_6696f0 >= 8) {
         if (g_comp_bitcount_6696f0 >= 16) {
-            g_comp_out_room_66A480 -= 2;
-            if (g_comp_out_room_66A480 < 0) {
+            if ((g_comp_out_room_66A480 -= 2) < 0) {
                 g_comp_out_room_66A480 += 2;
-                PUTBYTE_441330(g_comp_bitbuf_66A484);
-                PUTBYTE_441330((unsigned int)g_comp_bitbuf_66A484 >> 8);
-                g_comp_bitcount_6696f0 -= 16;
-                goto gs_j156;
+                while (--g_comp_out_room_66A480 < 0) {
+                    g_comp_out_room_66A480++;
+                    if (sub_4412B0())
+                        goto fail;
+                }
+                PUTBYTE_441330(BITBUF_441330)
+                while (--g_comp_out_room_66A480 < 0) {
+                    g_comp_out_room_66A480++;
+                    if (sub_4412B0())
+                        return 1;
+                }
+                PUTBYTE_441330(BITBUF_441330 >> 8)
+                DROPBITS_441330(16)
             } else {
-                unsigned short w = (unsigned short)g_comp_bitbuf_66A484;
-                *(unsigned short*)g_comp_outptr_66A488 = w;
+                *(unsigned short*)g_comp_outptr_66A488 = (unsigned short)BITBUF_441330;
                 g_comp_outptr_66A488 += 2;
+                DROPBITS_441330(16)
             }
-            g_comp_bitcount_6696f0 -= 16;
-            gs_j156: ;
-            g_comp_bitbuf_66A484 = (unsigned int)g_comp_bitbuf_66A484 >> 16;
-            return 0;
+        } else {
+            if (--g_comp_out_room_66A480 < 0) {
+                while (1) {
+                    g_comp_out_room_66A480++;
+                    if (sub_4412B0())
+                        return 1;
+                    if (--g_comp_out_room_66A480 < 0)
+                        continue;
+                    break;
+                }
+                PUTBYTE_441330(BITBUF_441330)
+                DROPBITS_441330(8)
+            } else {
+                PUTBYTE_441330(BITBUF_441330)
+                DROPBITS_441330(8)
+            }
         }
-        PUTBYTE_441330(g_comp_bitbuf_66A484);
-        g_comp_bitbuf_66A484 = (unsigned int)g_comp_bitbuf_66A484 >> 8;
-        g_comp_bitcount_6696f0 -= 8;
     }
     return 0;
+fail:
+    return 1;
 }
+#undef DROPBITS_441330
+#undef PUTBYTE_441330
+#undef BITBUF_441330
 #endif
 
 #ifndef MATCHED_NATIVE
