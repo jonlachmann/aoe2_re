@@ -45,7 +45,6 @@ extern void* __cdecl sub_4461F0(char* name, int id, int flag);
 // +0xE0, +0xE4; +0x40 help/tooltip owner, +0x74 flag). The folded accessors
 // 0x48F970/0x5BE8D0 (+0x04), 0x47D9F0 (+0x08) and 0x5BFB20 (set +0x08)
 // are shared bodies.
-struct T49FHelp;
 class T49FPanel {
 public:
 #define V49F(n) virtual void v##n();
@@ -62,18 +61,11 @@ public:
     virtual void Vt_E0();         // +0xE0
     virtual int Vt_E4();          // +0xE4
 #undef V49F
-    char pad_04[PAD(0x40 - 0x04, 80)];
-    T49FHelp* help_40;            // +0x40
-    char pad_44[PAD(0x74 - 0x44, 84)];
-    int f74;                      // +0x74
+#include "ui/tpanel_fields.inc"
     T49FPanel* GetId_48F970();
     void Set_5BE8D0(T49FPanel* p);
     T49FPanel* Get_47D9F0();
     void SetInt_5BFB20(T49FPanel* p);
-};
-struct T49FHelp {
-    char pad_00[PAD(0x3c, 80)];
-    PTRINT f3c;                      // +0x3C
 };
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the
@@ -160,10 +152,10 @@ public:
 void T49F650Key::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
 void T49FB00Obj::SetIndex_5BE8D0(PTRINT index) { ((TPanel*)this)->prev_panel_04 = (TPanel*)index; }
 void TPanelSystem::SetCapturePanel_5BE8D0(PTRINT index) { capturePanel_04 = index; }
-T49FPanel* T49FPanel::GetId_48F970() { return (T49FPanel*)((TPanel*)this)->prev_panel_04; }
-void T49FPanel::Set_5BE8D0(T49FPanel* p) { ((TPanel*)this)->prev_panel_04 = (TPanel*)p; }
-T49FPanel* T49FPanel::Get_47D9F0() { return (T49FPanel*)((TPanel*)this)->prev_modal_08; }
-void T49FPanel::SetInt_5BFB20(T49FPanel* p) { ((TPanel*)this)->prev_modal_08 = (TPanel*)p; }
+T49FPanel* T49FPanel::GetId_48F970() { return (T49FPanel*)prev_panel_04; }
+void T49FPanel::Set_5BE8D0(T49FPanel* p) { prev_panel_04 = (TPanel*)p; }
+T49FPanel* T49FPanel::Get_47D9F0() { return (T49FPanel*)prev_modal_08; }
+void T49FPanel::SetInt_5BFB20(T49FPanel* p) { prev_modal_08 = (TPanel*)p; }
 void T49F8E0Obj::SetInt_5BFB20(PTRINT v) { ((TPanel*)this)->prev_modal_08 = (TPanel*)v; }
 #else
 void T49F650Key::SetIndex_5BE8D0(PTRINT index)
@@ -403,18 +395,18 @@ void TPanelSystem::SetFocusPanel_49F850(PTRINT panel)
     T49FPanel* old = (T49FPanel*)focusPanel_0c;
     if (old == 0) {
         T49FPanel* t = (T49FPanel*)field_1c;
-        if (t && t->help_40)
-            ((TPanel*)t->help_40)->SetCurrChild_4A1DD0((TPanel*)t);
-    } else if (old->f74 == 0 && old->help_40) {
-        ((TPanel*)old->help_40)->SetCurrChild_4A1DD0((TPanel*)field_1c);
+        if (t && t->parent_40)
+            t->parent_40->SetCurrChild_4A1DD0((TPanel*)t);
+    } else if (old->tab_stop_74 == 0 && old->parent_40) {
+        old->parent_40->SetCurrChild_4A1DD0((TPanel*)field_1c);
     }
     field_1c = 0;
     focusPanel_0c = (PTRINT)p;
     if (p && p != (T49FPanel*)current_10) {
-        T49FHelp* h = p->help_40;
+        TPanel* h = p->parent_40;
         if (h) {
-            field_1c = h->f3c;
-            ((TPanel*)h)->SetCurrChild_4A1DD0((TPanel*)p);
+            field_1c = (PTRINT)h->curr_child_3c;
+            h->SetCurrChild_4A1DD0((TPanel*)p);
             return;
         }
         field_1c = 0;

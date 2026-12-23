@@ -2,69 +2,21 @@
 // tables for 16 players. Raw-offset layout (base 0x4CD4D0 not modelled; the
 // ctor views in sim/C_vt62C47C.cpp carry it).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
 class TRIBE_Player;   // sim/C_vt62C47C.cpp
 class RGE_Game_World;   // sim/C_vt62C47C.cpp
 
-// 0x3C-byte custom victory condition (12 per player at +0x1B8C), turned into
-// score nodes by 0x5C1C30.
-struct VictoryCond5C1C30 {
-    int obj_type_00;              // +0x00 unit type
-    int none_left_04;             // +0x04
-    int player_08;                // +0x08 target player
-    int f0c;                      // +0x0C
-    float x0_10;                  // +0x10 area
-    float y0_14;
-    float x1_18;
-    float y1_1c;
-    int type_20;                  // +0x20 condition kind (0 = unused)
-    int amount_24;                // +0x24
-    int sub_28;                   // +0x28 sub kind / attribute / tech
-    int obj_2c;                   // +0x2C object id
-    int obj_30;                   // +0x30 second object id
-    int f34;                      // +0x34
-    int f38;                      // +0x38
-};
+#include "sim/VictoryCond5C1C30.hpp"
 
 // vtable 0x62C47C (was C_vt62C47C)
 class TRIBE_Scenario {
 public:
-    char pad_0000[8];
-    RGE_Game_World* world_08;       // +0x08
-    unsigned char f_c;  // +0xC
-    char pad_D[0x18E3];
-    int kind_18f0[16];            // +0x18F0
-    int flag_1930[16];            // +0x1930
-    int id_1970[16];              // +0x1970
-    int f19b0[16];                // +0x19B0
-    char pad_19f0[4];
-    int limits_19f4[16][6];       // +0x19F4
-    int f1b74;                    // +0x1B74
-    int f1b78[5];                 // +0x1B78
-    union {
-        int f1b8c[0xb40];         // +0x1B8C
-        VictoryCond5C1C30 conds_1b8c[16][12];   // 12 custom conditions per player
-    };
-    int diplomacy_488c[16][16];            // +0x488C
-    int f4c8c[16];                // +0x4C8C
-    int f4ccc;                    // +0x4CCC 0/1 flag (0x5C1360 / 0x5C1390)
-    int f_4cd0;  // +0x4CD0 aka pad_4cd0
-    int f_4cd4;  // +0x4CD4 aka f4cd4
-    int f4cd8[16][20];            // +0x4CD8
-    int f51d8[3];                 // +0x51D8 (0x5C1810)
-    int f51e4[16];                // +0x51E4
-    int f5224;                    // +0x5224 (0x5C13A0 / 0x5C13C0)
-    int f5228;                    // +0x5228 (0x5C13D0 / 0x5C13E0)
-    int f522c;                    // +0x522C (0x5C13F0 / 0x5C1400)
-    int f5230[16];                // +0x5230
-    int f5270[16][30];            // +0x5270
-    int f59f0[16];                // +0x59F0
-    int f5a30[16][30];            // +0x5A30
-    int f61b0[16];                // +0x61B0
-    int f61f0;                    // +0x61F0
-    int f61f4;                    // +0x61F4 (sizeof 0x61F8)
+    void* vtbl_00;
+#include "ui/rge_scenario_fields.inc"
+#include "sim/tribe_scenario_fields.inc"
 
     void* GetObject_5C20E0(int id);
     void Init_5C1270();

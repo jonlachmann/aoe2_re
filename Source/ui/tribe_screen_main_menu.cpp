@@ -416,7 +416,6 @@ extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
-#include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
@@ -2701,6 +2700,10 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
                 sel = i;
         }
     }
+#ifdef MATCHED_NATIVE
+    if (count == 0)   // no DirectPlay: "No multiplayer connections are available.", which selects nothing
+        ((T4F0D70List*)service_list_9e8)->SetText_4BCFE0(0x2592, -1);
+#endif
     if (sel != -1)
     {
         ((T4F0D70List*)service_list_9e8)->SetCurLine_4BCEB0(((T4F0D70List*)service_list_9e8)->FindValue_4BD400(sel));

@@ -683,9 +683,11 @@ public:
 
 // 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
 // 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
-class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
-class T4CD260 { public: char pad_00[0x14]; T4CD260(PTRINT a1); };
-class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
+#include "ui/C_vt623E50.hpp"
+#include "ui/C_vt623E5C.hpp"
+class T4CD320 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD320(int a1); };
+class T4CD260 { public: char pad_00[sizeof(RGE_Scenario_Header)]; T4CD260(PTRINT a1); };
+class T4CD5C0 { public: char pad_00[sizeof(RGE_Scenario)]; T4CD5C0(int a1, PTRINT a2); };
 
 // Family at 0x41CE50: three forwards on the pointer field at +0x1c. Null gives
 // -1 (M_41CE50) or 0 (M_41CE60); the arg-taking variant just forwards.
@@ -874,7 +876,7 @@ public:
 
 // 0x4221E0 — build the temporary 0x41CC10(a1, 0) object, read its +0x0C
 // value and delete it (0 when none was built).
-class T4221E0Obj { public: virtual void Delete(int flags); char pad_04[8]; int field_0c; };
+class T4221E0Obj { public: virtual void Delete(int flags); int pad_04[2]; int field_0c; };
 
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
 // [+0x1b0]->+0x10e0, or -1 when null.

@@ -676,13 +676,13 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 // 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
 // when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void TTextPanel::SetScrollbar_4BA530(S5C07A0* a1, int a2)
+void TTextPanel::SetScrollbar_4BA530(TPanel* a1, int a2)
 {
     scrollbar_148 = (TPanel*)a1;
     field_14c = a2;
     if (a1)
     {
-        field_180 = a1->Get_5C07A0();
+        field_180 = a1->GetWidth_5C07A0();
         this->SetPosSize_0C(x_0c, y_10, width_14, height_18);
     }
 }

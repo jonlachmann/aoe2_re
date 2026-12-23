@@ -56,6 +56,9 @@ public:
 #include "sim/S567BC0.hpp"          // S567BC0 / S567BD0
 
 #include "ui/C_pnl_btn.hpp"
+#include "ui/T4A3DE0Button.hpp"
+#include "ui/C_pnl_pic.hpp"
+#include "ui/pnl_pic_tribe_screen_main_menu_shared.hpp"   // T6251Pic
 #include "ui/C_pnl_lst.hpp"           // TListPanel
 
 
@@ -288,11 +291,11 @@ int TPanel::GetWidth_5C07A0() { return width_14; }
 int TPanel::GetHeight_5C05A0() { return height_18; }
 void* TPanel::GetRenderArea_460650() { return render_area_20; }
 void TButtonPanel::SetInt_5AED50(int a1) { drawMode_14c = a1; }
+void T4A3DE0Button::SetInt_5AED50(int a1) { ((TButtonPanel*)this)->drawMode_14c = a1; }
 
 // partial views of TPanel
 class S44EE00Area { public: PTRINT GetPitch_460650(); };
 PTRINT S44EE00Area::GetPitch_460650() { return (PTRINT)((TPanel*)this)->render_area_20; }
-class T6251Pic { public: int GetX_47DA00(); int Get_5C07A0(); };
 int T6251Pic::GetX_47DA00() { return ((TPanel*)this)->x_0c; }
 int T6251Pic::Get_5C07A0() { return ((TPanel*)this)->width_14; }
 class T4B1E60Pnl { public: int GetX_47DA00(); PTRINT GetY_49F620(); int GetW_5C07A0(); int GetH_5C05A0(); };

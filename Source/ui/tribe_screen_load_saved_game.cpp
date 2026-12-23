@@ -161,8 +161,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 typedef int (__cdecl *Sprintf1_4EAF20)(char* dst, const char* fmt, char* a);
 struct T4EAF20Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned int size;
     char name[260];
 };
 MATCH_FUNC(0x4EAF20)

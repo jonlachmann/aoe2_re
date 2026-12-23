@@ -16,7 +16,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
-extern void __cdecl sub_499C40(int* slot, char* src);
+extern void __cdecl sub_499C40(char** slot, char* src);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
 extern PTRINT g_debug_log_669558;
@@ -42,7 +42,7 @@ extern int g_ver_1_01_652acc;
 // built by 0x422460 and released by the folded 0x462F00 body.
 class T464AF0Cpn {
 public:
-    char pad_000[0x20c];
+    char pad_000[sizeof(TCampaignFile)];
     T464AF0Cpn(char* fname);
 };
 typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
@@ -175,9 +175,6 @@ typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
 // [+0x1b0]->+0x10e0, or -1 when null.
 
-#ifdef MATCHED_NATIVE
-#else
-#endif
 
 extern int g_664540;
 
@@ -416,12 +413,6 @@ extern int g_6642f4_4206A0;       // 0x6642F4 Shift down
 // spread across four ints: hwnd, msg, wParam, lParam.
 class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 
-#ifdef MATCHED_NATIVE
-#else
-#endif
-#ifdef MATCHED_NATIVE
-#else
-#endif
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
@@ -438,7 +429,6 @@ class TRIBE_Game;   // sim/C_vt62C1E0.hpp (derives from RGE_Base_Game)
 // call on the left (that is what caches the IAT slot in ebp and spills hwnd),
 // and the shared single epilogue only appears when compiled in this full TU
 // (a one-function scratch TU clones the EH epilogue into every return).
-// MATCHED_NATIVE keeps the earlier host body below.
 
 #include "engine-late/C_vt62D238.hpp"
 
@@ -594,7 +584,7 @@ int RGE_Game_Info::Names_464E10(char*** out, int* sel)
     if (count_4 > 0) {
         *out = (char**)calloc_5F8FF0(count_4, sizeof(void*));
         for (int i = 0; i < count_4; i++)
-            sub_499C40((int*)&(*out)[i], ((T43FAB0*)items_8[i])->Other_43FAB0());
+            sub_499C40(&(*out)[i], ((T43FAB0*)items_8[i])->Other_43FAB0());
         *sel = index_0;
     }
     return count_4;
@@ -608,7 +598,7 @@ int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
     if (count_c > 0) {
         *out = (char**)calloc_5F8FF0(count_c, sizeof(void*));
         for (int i = 0; i < count_c; i++)
-            sub_499C40((int*)&(*out)[i], ((TCampaignFile*)tables_10[i])->Name_4228E0());
+            sub_499C40(&(*out)[i], ((TCampaignFile*)tables_10[i])->Name_4228E0());
         int k = index_0;
         if (k < count_4 && k >= 0)
             *sel = ((TPlayerProfile*)items_8[k])->CampaignIndex_464420();
@@ -797,7 +787,7 @@ void RGE_Game_Info::Apply_465140()
 MATCH_FUNC(0x465270)
 int sub_465270()
 {
-#ifdef MATCHED_NATIVE
+#ifdef MATCHED_NATIVE   // no DirectPlay: the host network layer needs no version check
     return 1;
 #else
     unsigned char ok;

@@ -105,9 +105,12 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
 // the tribe-specific objects (ctors 0x5C09E0, 0x5C0950, 0x5C0BB0(a, 0)).
-class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[0x1c]; };
-class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[0x1c]; };
-class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[0x61f8]; };
+#include "sim/C_vt62C470.hpp"
+#include "ui/C_vt623E5C.hpp"
+#include "sim/C_vt62C47C.hpp"
+class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[sizeof(TRIBE_Scenario_Header)]; };
+class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[sizeof(TRIBE_Scenario_Header)]; };
+class C_New5C0BB0 { public: C_New5C0BB0(int a1, PTRINT a2); char pad[sizeof(TRIBE_Scenario)]; };
 
 // 0x5B4420 — show the "Status Screen" with text: reuse the registered one
 // (0x51D400) or create it (0x51CFE0, "scr2", 0xC384), then activate it.
@@ -391,11 +394,18 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                        // [this+0x1B0] screen manager
+#include "ui/C_vt625340.hpp"
+#include "ui/C_vt6258F8.hpp"
+#include "ui/C_vt6256F8.hpp"
+#include "ui/C_scr_ach.hpp"
+#include "ui/C_vt624CD0.hpp"
+#include "ui/C_vt624AF4.hpp"
+#include "ui/C_vt6244B8.hpp"
 class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
-class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
+class T4F2390 : public TEasy_Panel { public: char pad_7e4[sizeof(TRIBE_Screen_Main_Error) - sizeof(TEasy_Panel)]; T4F2390(); };
 class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
-class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
-class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(PTRINT a1); };
+class T4F4920 : public T4A5D40 { public: char pad_00[sizeof(TRIBE_Screen_MP_Setup)]; T4F4920(); };
+class T4F3460 : public T4A5D40 { public: char pad_00[sizeof(TRIBE_Screen_MP_Setup_Load)]; T4F3460(PTRINT a1); };
 
 extern PTRINT g_664514, g_664518, g_66452c;
 extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
@@ -535,17 +545,15 @@ public:
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 class T5B4B10View { public: void Clear_45E8F0(); void SetPalette_45F5C0(PTRINT a1); };   // [this+0x68]
 #include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
-class T5B4B10Scen {                                                       // [+0x41C]+0x6C
+class T5B4B10Scen : public RGE_Scenario {                                                       // [+0x41C]+0x6C
 public:
-    char pad_00[0x19f0];
-    int field_19f0;                // +0x19F0
     char* M_4CE690();
     char* GetStr_4CFA00(int a1);
 };
-class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
-class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
+class T4CFC10 { public: char pad_00[sizeof(TRIBE_Screen_Achievements)]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
+class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, void* a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
-class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
+class T4E91A0 { public: char pad_00[sizeof(TRIBE_Dialog_Game_Mission)]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
 
 // 0x5B50D0 — open the scenario-editor screens. Ends any video (+0x1474 ->
@@ -565,13 +573,13 @@ public:
     void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5);
 };
 class T5B50D0Menu : public T5B50D0Screen { public: char pad_f8[sizeof(TRIBE_Screen_Main_Menu) - sizeof(TPanel)]; T5B50D0Menu(); };      // 0x4EB4B0
-class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[0x98c - 0xf8]; T5B50D0Open(); };      // 0x4E8620
+class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[sizeof(TRIBE_Screen_Campaign_Game) - sizeof(TPanel)]; T5B50D0Open(); };      // 0x4E8620
 class T5B50D0List : public T5B50D0Screen {                                                         // 0x4E91A0
 public:
-    char pad_f8[0x978 - 0xf8];
+    char pad_f8[sizeof(TRIBE_Dialog_Game_Mission) - sizeof(TPanel)];
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
-class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[0x838 - 0xf8]; T5B50D0Save(); };      // 0x4D53F0
+class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[sizeof(TRIBE_Screen_Campaign_Selection) - sizeof(TPanel)]; T5B50D0Save(); };      // 0x4D53F0
 
 
 // 0x5B7B60 — slot +0x44 override: a message for the current player beeps
@@ -927,12 +935,10 @@ extern char g_75FF58;
 #pragma intrinsic(strcpy)
 
 // ---- from Source/sim/C_cluster_5B4530.cpp
-#include "C_cluster_5B4530.hpp"
 
 #include "sim/S5BSetBulk.hpp"
 
 // ---- from Source/sim/C_cluster_5B4540.cpp
-#include "C_cluster_5B4540.hpp"
 
 #define CV_I32(o) (*(int*)((char*)this + (o)))
 #define CV_U8(o) (*(unsigned char*)((char*)this + (o)))
@@ -1225,7 +1231,7 @@ int TRIBE_Game::SetupGame_5B17D0()
         if (r == -1)
         {
             T4F2390* p = new T4F2390();
-            if (p == 0 || p->field_dc != 0)
+            if (p == 0 || p->error_dc != 0)
                 return 0;
             ((S4FFE00*)p)->SetTextId_4FFE00(0x96a);
             g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_main_error_screen_6547B4, 0);
@@ -1988,21 +1994,21 @@ void __cdecl sub_5B4520()
 }
 
 MATCH_FUNC(0x5B4530)
-void C_cluster_5B4530::SetInt_5B4530(int v)
+void TRIBE_Game::SetInt_5B4530(int v)
 {
-    this->field_1458 = v;
+    this->f_1458 = v;
 }
 
 MATCH_FUNC(0x5B4540)
-int C_cluster_5B4540::Get_5B4540()
+int TRIBE_Game::Get_5B4540()
 {
-    return this->field_1458;
+    return this->f_1458;
 }
 
 MATCH_FUNC(0x5B4550)
-void C_cluster_5B4530::SetByte_5B4550(unsigned char v)
+void TRIBE_Game::SetByte_5B4550(unsigned char v)
 {
-    this->field_145C = v;
+    this->f_145c = v;
 }
 
 MATCH_FUNC(0x5B4560)
@@ -2249,7 +2255,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
             M_5B9430();
             break;
         }
-        new T51E060(name, 0, ((T5B4B10Scen*)world_41C->obj_6c)->field_19f0);
+        new T51E060(name, 0, ((T5B4B10Scen*)world_41C->obj_6c)->obj_19f0);
         g_panel_system_66ea48.SetCurrentPanel_49F770("Mission Dialog", 0);
         break;
     }
@@ -3291,7 +3297,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    StartMovie_5B4590(3, (char*)(((PTRINT)world_41C->obj_6c) + 0x156c));
+    StartMovie_5B4590(3, ((RGE_Scenario*)world_41C->obj_6c)->str_156c);
     return 1;
 }
 #pragma function(strcpy)
@@ -3618,9 +3624,9 @@ void TRIBE_Game::QuitGame_5B8800()
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
             if (CurrentPlayer_41F840()->field_a2 == 1)
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x164c));
+                StartMovie_5B4590(4, ((RGE_Scenario*)world_41C->obj_6c)->str_164c);
             else
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x172c));
+                StartMovie_5B4590(4, ((RGE_Scenario*)world_41C->obj_6c)->str_172c);
         }
     }
 }
@@ -4947,7 +4953,7 @@ int TRIBE_Game::Idle_5BB2D0()
             if (g_comm_handler_664520->GetLobby()->field_17c == 0)
             {
                 T4F2390* p = new T4F2390();
-                if (p != 0 && p->field_dc == 0)
+                if (p != 0 && p->error_dc == 0)
                 {
                     ((S4FFE00*)p)->SetTextId_4FFE00(0x3338);
                     g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_main_error_screen_6547B4, 0);

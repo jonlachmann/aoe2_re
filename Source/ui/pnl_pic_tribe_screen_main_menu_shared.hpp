@@ -16,7 +16,7 @@ public:
     virtual void Vt_04();
     virtual void Vt_05(int a1);                                     // +0x14
     virtual void Vt_06(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                       int a8, int a9, int a10, int a11, int a12, int a13);  // +0x18
+                       int a8, int a9, void* left, void* top, void* right, void* bottom);  // +0x18
     virtual void Vt_07(int x, int y, int w, int h);                 // +0x1C
     virtual void Vt_08();
     virtual void Vt_09();

@@ -12,14 +12,6 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-class T4A2F90Shape {
-public:
-    char pad_00[PAD(0x18, 48)];
-    int width_18;                 // +0x18 width
-    int height_1c;                 // +0x1C height
-    void Blt_460880(TDrawArea* area, int x, int y, PTRINT a4, int a5);
-};
-
 // Button object created by 0x4A3DE0: 0x2D4 bytes, ctor 0x4AF0E0.
 class T4A3DE0Button;             // ui/T4A3DE0Button.hpp
 
