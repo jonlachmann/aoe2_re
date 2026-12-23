@@ -957,9 +957,18 @@ struct Cmd117_58C420 {
 // test after it took the pick. Nothing in the binary shows such a test, so it is not used. References to the list, the id and the
 // count, list methods, switches, empty arms, bounds-checked getters, shared variables (about 3500 bodies): 3 or 22. Count and ids are
 // members of one object: as two separate globals the count is not loaded again after the store to ids (27).
+// 2026-12-23 wave 12, agent WW (3 -> MATCH): the ordered groups' ids and count go through a two-field record to the Link_46B1B0 call.
+// GUESS at the spelling. What the binary shows: after the lookup the count takes ecx, not edx, so it reached C2 as a value that is
+// not copied through early. Two locals, references and out-parameter helpers do not do that; a record with both fields set and read
+// does, in either field order, as a local, as a class with a ctor, or passed by value to an inline helper (all the same bytes, as is a
+// pointer that steps over the count to the ids). The binary cannot tell these apart; the record adds no load, store or test.
+struct GroupList_58C420 {
+    int* ids;
+    int count;
+};
 static inline int GroupCount_58C420(T62AAE0XGroup* g) { return g->count_d0; }
 static inline short HeldType_58C420(T62AAE0XObj* o) { return o->w4c; }
-WIP_FUNC(0x58C420)
+MATCH_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
     Cmd117_58C420* m = (Cmd117_58C420*)c;
@@ -1019,10 +1028,13 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
             g->Order_46E6D0(0x2713, target, target->x_38, target->y_3c, 0);
         }
         for (i = 0; i < g_order_group_ids_6670ac.count; i++) {
-            int id = g_order_group_ids_6670ac.ids[i];
-            T62AAE0XGroup* g = world_4x->Group_5EB0F0(id);
-            if (g)
-                g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
+            T62AAE0XGroup* g = world_4x->Group_5EB0F0(g_order_group_ids_6670ac.ids[i]);
+            if (g) {
+                GroupList_58C420 list;
+                list.ids = g_order_group_ids_6670ac.ids;
+                list.count = g_order_group_ids_6670ac.count;
+                g->Link_46B1B0(list.ids, list.count);
+            }
         }
         g_group_order_stamp_669554++;
         for (int j = 0; j < g_unit_grouper_665660.unitCount_04; j++) {
