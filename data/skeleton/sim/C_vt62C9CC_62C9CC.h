@@ -67,7 +67,7 @@ public:
     virtual void slot_055();  // slot +0x0DC: sub_5CC990 [matched] — Source/engine-late/tribe_world.cpp
     virtual void slot_056();  // slot +0x0E0: sub_5CA230 [matched] — Source/engine-late/tribe_world.cpp
     virtual void slot_057();  // slot +0x0E4: sub_5E4E80 [matched] — Source/engine-late/rge_game_world.cpp
-    virtual void slot_058();  // slot +0x0E8: sub_5CA7E0 [wip] — Source/engine-late/tribe_world.cpp
+    virtual void slot_058();  // slot +0x0E8: sub_5CA7E0 [matched] — Source/engine-late/tribe_world.cpp
     virtual void slot_059();  // slot +0x0EC: sub_5CC840 [matched] — Source/engine-late/tribe_world.cpp
     virtual void slot_060();  // slot +0x0F0: sub_5E6E50 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5E7250 [matched] — Source/engine-late/rge_game_world.cpp

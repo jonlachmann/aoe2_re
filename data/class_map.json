@@ -30922,7 +30922,7 @@
    {
     "address": "0x4C1910",
     "name": "sub_4C1910",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_rmm_database_module.cpp"
    },
    {
@@ -68415,7 +68415,7 @@
    {
     "address": "0x5CA7E0",
     "name": "sub_5CA7E0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/tribe_world.cpp"
    },
    {

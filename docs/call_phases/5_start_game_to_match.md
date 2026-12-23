@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2186 matched, 92 left to match (87 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2188 matched, 90 left to match (85 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (92)
+## Left to match (90)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -11,11 +11,9 @@
 | 40 | `sub_4BA6E0` | 6 | WIP | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
 | 149 | `sub_4BC750` | 53 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 155 | `sub_4AFAC0` | 153 | WIP | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
-| 216 | `sub_4F6610` | 1 | WIP | 5_start_game_to_match | TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610 |
 | 269 | `sub_4F8000` | 1 | WIP | 5_start_game_to_match | TRIBE_Screen_MP_Setup::LaunchCheck_4F8000 |
 | 315 | `sub_4F8710` | 1 | WIP | 5_start_game_to_match | TRIBE_Screen_MP_Setup::Launch_4F8710 |
 | 553 | `sub_5B88C0` | 1 | WIP | 5_start_game_to_match | TRIBE_Game::LaunchGame_5B88C0 |
-| 573 | `sub_5CA7E0` | 1 | WIP | 5_start_game_to_match | TRIBE_World::NewGame_5CA7E0 |
 | 591 | `sub_5DCDD0` | 2 | WIP | 5_start_game_to_match | OccGrid::Reset_5DCDD0 |
 | 680 | `sub_593D50` | 4 | WIP | 5_start_game_to_match | C_cluster_593D30::ApplyCivTree_593D50 |
 | 767 | `sub_571760` | 2 | WIP | 5_start_game_to_match | T_571760::T_571760 |
@@ -99,7 +97,7 @@
 | 2531 | `sub_534940` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 
-## Matched (2186)
+## Matched (2188)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -228,6 +226,7 @@
 | 213 | `sub_4B0590` | 1 | MATCH | 3_click_single_player | TButtonPanel::LeftUp_4B0590 |
 | 214 | `sub_4A1CD0` | 433 | MATCH | 1_boot_to_menu | TPanel::Hook_4A1CD0 |
 | 215 | `sub_4B0C30` | 1 | MATCH | 3_click_single_player | TButtonPanel::Fire_4B0C30 |
+| 216 | `sub_4F6610` | 1 | MATCH | 5_start_game_to_match | TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610 |
 | 217 | `sub_421E60` | 3 | MATCH | 4_click_random_map | RGE_Base_Game::Hook_421E60 |
 | 218 | `sub_41FA40` | 4 | MATCH | 1_boot_to_menu | RGE_Base_Game::SetCursor_41FA40 |
 | 219 | `sub_49FFC0` | 3 | MATCH | 4_click_random_map | TPanelSystem::Clear_49FFC0 |
@@ -528,6 +527,7 @@
 | 570 | `sub_422210` | 98 | MATCH | 5_start_game_to_match | RGE_Base_Game::Get_422210 |
 | 571 | `sub_464FD0` | 6 | MATCH | 1_boot_to_menu | RGE_Game_Info::Other_464FD0 |
 | 572 | `sub_42E360` | 3 | MATCH | 5_start_game_to_match | TCommunications_Handler::SetName_42E360 |
+| 573 | `sub_5CA7E0` | 1 | MATCH | 5_start_game_to_match | TRIBE_World::NewGame_5CA7E0 |
 | 574 | `sub_5E5450` | 1 | MATCH | 5_start_game_to_match | RGE_Game_World::Start_5E5450 |
 | 575 | `sub_41F730` | 2 | MATCH | 5_start_game_to_match | RGE_Base_Game::Hook_41F730 |
 | 576 | `sub_41F660` | 2359251 | MATCH | 5_start_game_to_match | RGE_Base_Game::Hook_41F660 |
