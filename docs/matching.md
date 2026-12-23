@@ -3801,3 +3801,47 @@ force over which variable each loop uses or the order of independent increments.
   (E9/tools/guardx.py: the previous statement of each `for` moved inside `i = a; if (c) {..}`: no hit beyond
   0x4E9C20); `new T[n]` on 0x427600/0x42BAF0; `float**` tbl_60 without the cast for 0x48D580 (2); hand tries in
   the WIP notes (0x47E0D0, 0x43CEC0, 0x427600, 0x42BAF0, 0x431960, 0x429A50, 0x48D580).
+
+## Lessons from wave 10 (2026-12-23)
+- (agent E: tpnl_obj, rge_player, tribe_combat_object, tribe_map, tribetacticalaimodule, rge_sprite, pnl_btn,
+  tribe_world, tu_445850, tribe_game, cliff generator, tu_465490, tu_5C5330, tribe_building_object, tribe_scenario,
+  xaudio_imdct, tribe_dialog_config, tcommspeedcontrol, tribe_action_kidnap, tribebuildaimodule, tribe_dialog_vote)
+  **Run every wave-9 tool over the files its author did not own: B9's elsewrap matched 0x5CA7E0 (28 -> MATCH)
+  on its first run over that file.** The .per scan loop's `if (n >= 100) break; ..; if (findnext(..) != -1)
+  continue; break;` became `if (n < 100) {..} else break;` (variant B). The same sweep: 0x5A7950 31 -> 24 (`if
+  (icon != -1) {AddRow; ..; return;} else {..; return;}`), 0x5B88C0 57 -> 53 (`if (Ptr9A9()) {sprintf; ..} else
+  return 0;`). Agent B had run elsewrap over its own pool only; dropinit / guardx (E9) and ternret / guardwrap
+  (B9) found nothing new here. Tools: scratchpad/E10/b9t (elsewrap, plus elsecase.py: the same rewrite for an
+  `if (!x) {..; return;}` at case level, R cut at the next case label; 18 sites over this pool, no gain).
+- **A dropped initializer that scores better can be a logic fix, not a logic change: read the original first
+  (0x534940, 57 -> 55).** dropinit's `int n = 0;` -> `int n;` hit looked like a change (the `mb <= 0` path jumps to
+  the gate, which reads n), but the original reads n's slot unset there too; and its gate tests projectile_144
+  only when `changed` (the !changed path jumps straight to the `n > 0` test), so our `proj >= 0 || n > 0` was a
+  logic difference. `(changed && proj >= 0) || n > 0` plus no initializer gives the original's jumps. A
+  per-WIP count of calls / jcc / cmp-immediates, original vs ours (scratchpad/E10/t/shape.py, imms.py) is a cheap
+  screen for such spots: over this pool it flagged 0x534940, 0x5C56B0's gather-point copies and the
+  0x5C2370 / 0x5787C0 constant registers (the latter two RA, not logic).
+- **Layout is decided in dupB when nothing falls into the return block (0x53ECA0, diagnosis).** With gta2_re's
+  ildump C2 (built privately: a stand-in root with 3rdParty/gta2_re_compile_tools and build_vc6/x87_c2/stock
+  symlinked, `Scripts/flowopt/ildump.py`; compile with `c2.py raw <abs tree path>`, since compile_tu joins the
+  tool name onto build/c2), the boundaries after the 2nd FlowOpts (`10765cda`) and dupB (`10765ced`) show the
+  whole story: our layout ends [case 7's SetState(8) head][a `mov ecx,esi; call` tail kept from n=2 SetState
+  merges][xor al,al][epilog], so the return-0 block is fallen into and dupB's first loop moves that chain up behind
+  case 7's `jmp`. The original's join sits behind the first `jmp` to it (case 4's SetState(6)), which dupB does
+  when nothing falls into the return block. So look at the IL at those two boundaries before scripting more
+  break/return products: they show which merge builds the chain.
+- **A `goto` into a shared block lays the target out early, a per-arm copy can restore a test's sense
+  (0x531470, parked, 17 -> 16).** Reverse postorder visits jump targets first, so `goto change` from the top test
+  visits the change block before the store and the store is laid out first; the original's `jne store`, change
+  falling through, means its top test reached a separate copy (laid out last and later cross-jumped away). With
+  its own M_531550 copy in the top arm the 0x80 test comes out like the original; the copy stays because its
+  argument register (ecx) differs from the kept copy's (eax; the original's edx).
+- Found nothing (record so nobody repeats): 0x53ECA0: case-7 test spellings (else-if: 17, nested / && break /
+  return: 1), empty cases / `default: break` / the return cases moved: 1..47, the six fail guards as else arms
+  (2^6 product): 1 at best, cjrev (all lists reversed): 90. 0x5C56B0: direct `obj->world_x_38` copies (the
+  original's movs) shift the rr phase (154; accgreedy from there 111). 0x5AAD10: inline type/identity helpers
+  for the edi copy (3 / 24). armswap / contwrap / ifswap / cwgreedy, and E9's polish set (loopx, tails,
+  retshape, posret, swap2, unname7, namesub2, argloc, initx, sinkinc, xshape, compound, unmove, guardmerge) over
+  the eight tpnl_obj / tribe_map / tribe_game / cliff WIPs; dropinit / guardx over all 42; ternret / guardwrap /
+  elsewrap over the 25 non-B, non-xaudio WIPs (hits above only). Tool pitfall: running w8/contwrap, ifswap or
+  armswap through a symlinked mirror path breaks `#pragma once` (C2011 redefinitions): pass the real path.
