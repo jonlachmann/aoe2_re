@@ -224,6 +224,8 @@ C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
         ((RGE_RMM_Script_Module*)this)->FreeTree_4C78B0(&root_28854);
 }
 
+// 2026-12-23 wave 11 (12): delete / placement new / dtor call / scoped object over each pointer with inline empty operator
+// new/delete, ctor and dtor (23 forms): all dropped.
 WIP_FUNC(0x4C56B0)
 char RGE_RMM_Script_Module::Generate_4C56B0()
 {

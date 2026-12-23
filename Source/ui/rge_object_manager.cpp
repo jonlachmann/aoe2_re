@@ -1924,6 +1924,9 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
 // W5-05: sched.sh: our `mov edx,y1` waits 2 cycles on the first call (memory dep);
 // the original issues it at call+1. Inline Proj helper, int p[2] arrays, TObLine
 // local, param-home outputs, a manager local, reversed decls: no change.
+// 2026-12-23 wave 11 (2): the original issues the second call's y1 load right after the first call; sched.sh gives ours a
+// 2-cycle edge from the call there. ~90 forms (empty if/switch/loop, float casts, struct params, return and param types,
+// inline helpers, references): 2 or worse.
 WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {

@@ -1199,6 +1199,8 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // close-WIP 2026-12-18: our listing keeps the y reload in edx across the jle (`lea ecx,[edi+edx]`, then
 // `mov ecx,edx; sub eax,ecx`); the original reloads per block (`add edx,edi`, `sub eax,[y]`). Clamp after the
 // n>0 if/else (44), `-y + bottom` / `!(<=)` / `0 > hi` (4), unnested hi<0 test (6); guided_search 4 -> 4.
+// 2026-12-23 wave 11 (4): ~45 more forms of the clip (y as struct/array/pointer, inline helpers, named sums, unsigned
+// compares): 4 or worse; pick 3 -1 is still the only what-if hit.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {

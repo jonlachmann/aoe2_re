@@ -1794,6 +1794,8 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 #ifndef MATCHED_NATIVE
 // 2026-12-22 wave 9 (2): an inline Smooth wrapper (one more $T), `!= 0` tests, for(;;) exits with break/continue
 // (3 forms), armswap/ifswap: all 2; prioscan (wave 8 and 9): no colour-order fix.
+// 2026-12-23 wave 11 (2): the post-loop reloads are x0,x1,this,y0 in the original (y0's split piece last), ours x0,y0,x1,this:
+// y0's last-pass prio is 135 against this 137, x1 144. exitsearch, statement moves (157) and named-local pairs (900): 2.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

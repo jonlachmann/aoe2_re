@@ -232,6 +232,9 @@ void C_vt62B024::Save_595E70(int fd)
 // 2026-12-22 wave 9 (7): `pick = 0; if (r != 0) { do .. while (r); }` (no `goto store`) gives the original's
 // early `xor esi,esi` (pick = 0 in the entry block, the r == 0 edge threaded past the pick test) but this/#0
 // swap (this -53 > #0 -55, ralog; 48 with goto scan, do-while, for, while(1)); pick_s1 inside the if: back to 7.
+// 2026-12-23 wave 11 (7): `for (; pick; pick = next) { if (start > t) break; .. }` after a plain first loop has the original's
+// layout; what is left there (40..49) is this/#0 (prio -50 vs -54) and one `field_10 = t` copy per conditional exit, whose
+// picks are 1 apart so they do not merge. ~400 exit/flag/inline spellings of both loops: none merges them and swaps this/#0.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
