@@ -67,7 +67,7 @@ public:
     VB5(29) VB5(2a) VB5(2b) VB5(2c) VB5(2d) VB5(2e) VB5(2f)
     virtual void SetHp_C0(float hp);   // +0xC0 (0x59CD30)
     VB5(31)
-    virtual void* Find_C8(int a, int b, int c, int d);   // +0xC8
+    virtual void* Find_C8(int a, float b, float c, float d);   // +0xC8
     VB5(33) VB5(34) VB5(35) VB5(36) VB5(37) VB5(38) VB5(39) VB5(3a) VB5(3b) VB5(3c) VB5(3d) VB5(3e) VB5(3f)
     VB5(40) VB5(41) VB5(42) VB5(43) VB5(44) VB5(45) VB5(46) VB5(47) VB5(48) VB5(49) VB5(4a) VB5(4b) VB5(4c) VB5(4d) VB5(4e) VB5(4f)
     VB5(50) VB5(51) VB5(52) VB5(53) VB5(54) VB5(55) VB5(56) VB5(57) VB5(58) VB5(59) VB5(5a) VB5(5b) VB5(5c) VB5(5d) VB5(5e) VB5(5f)
@@ -168,8 +168,8 @@ class C_objlists;                 // per-player visible-object lists (engine-lat
 class TB5World68 {
 public:
     void SendTrain_58D8D0(int id, int a2, int a1, int a3);
-    void SendBuild_58DB40(int id, void* obj, int n, int a2, int a3, int a4, int a5);
-    void Cmd02_43D7B0(int id, void* obj, int n, int a2, int a3, int a4, int a5);
+    void SendBuild_58DB40(int id, void* obj, int n, int a2, float a3, float a4, int a5);
+    void Cmd02_43D7B0(int id, void* obj, int n, int a2, int a3, float a4, float a5);
     void SendSpies_58DFD0(short id);
     void SendAddAttribute_43D9A0(int id, int p, float v);
     void SendResearch_58D9D0(int id, int a2, int a1, int a3);
@@ -235,7 +235,7 @@ public:
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
 #include "sim/S538660.hpp"
 
-class TB5List104 { public: void BindUnit_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+class TB5List104 { public: void BindUnit_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, float a4, float a5, int a6, int a7); };
 class TB5Obj1658 {
 public:
     char pad_000[0x104];
@@ -293,7 +293,7 @@ public:
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
-    virtual void Load_40(char* name, int w, int h, int a4, int a5, int a6);
+    virtual void Load_40(char* name, int w, int h, float a4, float a5, float a6);
     char* Get_40C520();           // city plan name
 };
 class TB5Dipl1348 {               // +0x1348 diplomacy module
@@ -398,12 +398,12 @@ class TRIBE_Player : public RGE_Player {
 public:
     // Virtual slots TRIBE_Player adds (vtable 0x62B5A0 slots 83..100; docs/player_vtable.md). The slots it
     // overrides (0..82) are the base's; its bodies for them are the plain _ADDR methods below.
-    virtual char Cmd_59F250(int a1, int a2, float a3, int a4);                       // +0x14C
+    virtual char Cmd_59F250(int a1, int a2, float a3, float a4);                       // +0x14C
     virtual void AddAttribute_5A10B0(int a1, int a2);                                           // +0x150
     virtual void M_5A10E0(int a1);                                                   // +0x154
-    virtual void Build_5A10F0(int a1, int a2, int a3, int a4, int a5);                   // +0x158
+    virtual void Build_5A10F0(int a1, int a2, float a3, float a4, int a5);                   // +0x158
     virtual void BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x15C
-    virtual void M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // +0x160
+    virtual void M_5A11B0(int a1, int a2, int a3, float a4, float a5, int a6, int a7);   // +0x160
     virtual void M_5A1210(int a1, int a2);                                           // +0x164
     virtual void Train_5A1240(int a1, int a2, int a3);                                   // +0x168
     virtual void Slot_16C(int a, int b, int c, int d);                               // +0x16C 5A12C0 M_5A12C0 (shared stub)
@@ -490,10 +490,10 @@ public:
 
     void Update_59D370();
     void Base_408650(int fd);     // folded empty base save
-    void LoadGated_4AB660(int a1, int a2, int a3);
+    void LoadGated_4AB660(int a1, int a2, float a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
-    void LoadGated_59DAC0(int a1, int a2, int a3);
+    void LoadGated_59DAC0(int a1, int a2, float a3);
     int TotalCost_5A0270(short id);
     void New84_5A2340(int a1, int a2, int a3);
     int M_5A5270(int id);
@@ -519,10 +519,10 @@ public:
     int M_5A4D90(int id, int* out, int a, int b);
     int Count_5A4E00(int id, unsigned char a);
     void Upgrade_5A5340(TB5Obj* o);
-    char Build_59EC80(TB5Obj* o, int a2, int a3);
+    char Build_59EC80(TB5Obj* o, float a2, float a3);
     char Cmd_59ED30(short id, float x, float y, int a4);
     char Cmd_59EE50(short id, int a2, int a3, int a4, int a5);
-    char CmdOrder_4AE130(TB5Obj* o, int a2, int a3);
+    char CmdOrder_4AE130(TB5Obj* o, float a2, float a3);
     char Cmd_59EF10(int a);
     char Cmd_59EF50(TB5Obj* o);
     char Cmd_59EF90(int a);
@@ -562,7 +562,7 @@ public:
     int Notify_5A0F30(int a1, int a2, int a3, int a4, int a5);
     int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
-    void M_5A1310(int a1, int a2, int a3, int a4, int a5);
+    void M_5A1310(int a1, int a2, int a3, float a4, float a5);
     void SetStance_5A1370(int a1, int a2);
     int M_5A1CD0(int a);
     void Track_5A1CF0(int a1, int a2);
@@ -572,9 +572,9 @@ public:
     void SetAttr_5A2410(short attr, float v);
     void AddAttr_5A2480(short attr, float v, char flag);
     int GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help);
-    void Notify_5A3400(int a1, int a2, int a3, int a4);
-    void Notify_5A3480(int a1, int a2, int a3, int a4);
-    void Notify_5A3500(int a1, int a2, int a3, int a4);
+    void Notify_5A3400(int a1, int a2, float a3, int a4);
+    void Notify_5A3480(int a1, int a2, float a3, int a4);
+    void Notify_5A3500(int a1, int a2, float a3, int a4);
     void RetypeAll_5A3580(int a1, int a2);
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);

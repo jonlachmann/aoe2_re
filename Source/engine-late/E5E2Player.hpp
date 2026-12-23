@@ -15,7 +15,7 @@ public:
     virtual unsigned char Cmd_b8(E5E2Obj* o, float x, float y);  // +0xB8
     virtual unsigned char Cmd_bc(E5E2Obj* o, float x, float y);  // +0xBC
     virtual void v48(); virtual void v49();
-    virtual char Place_c8(int pl, float x, float y, int a4);     // +0xC8
+    virtual char Place_c8(int pl, float x, float y, float a4);     // +0xC8
     virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
     virtual void Goto_dc(float x, float y, float z);             // +0xDC
     char pad_04[0x70 - 4];

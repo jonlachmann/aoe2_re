@@ -447,7 +447,7 @@ class T59F250Cmd {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14();
-    virtual void Cmd_18(int player, int a1, int a2, float a3, int a4);   // +0x18
+    virtual void Cmd_18(int player, int a1, int a2, float a3, float a4);   // +0x18
 };
 #endif
 
@@ -480,7 +480,7 @@ class T59FD70Master {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(); virtual void V14(); virtual void V18();
-    virtual TB5Obj* Make_1C(TRIBE_Player* owner, float x, float y, int a4);
+    virtual TB5Obj* Make_1C(TRIBE_Player* owner, float x, float y, float a4);
     virtual void V20();
     virtual char Blocked_24(TRIBE_Player* owner, float x, float y, int a4, int a5,
                             int a6, int a7, int a8, int a9, int a10, int a11, int a12);
@@ -2176,7 +2176,7 @@ void TRIBE_Player::Load_59D890(int fd, int a2, float ver)
 
 // relation (+0xD4) onto the +0x16C6 stance bytes (0 -> 4, 1 -> 3, 3 -> 2).
 MATCH_FUNC(0x59DAC0)
-void TRIBE_Player::LoadGated_59DAC0(int a1, int a2, int a3)
+void TRIBE_Player::LoadGated_59DAC0(int a1, int a2, float a3)
 {
     LoadGated_4AB660(a1, a2, a3);
     for (int i = 1; i < world_8c->player_count_48; i++) {
@@ -2562,7 +2562,7 @@ void TRIBE_Player::List_59E910(T59E740Item** out, short* count, short kind)
 // object 0x32 / 0xC7 at o (0x59ED30) when affordable, else notify 0x7E;
 // anything else goes to the base (0x4AE130).
 MATCH_FUNC(0x59EC80)
-char TRIBE_Player::Build_59EC80(TB5Obj* o, int a2, int a3)
+char TRIBE_Player::Build_59EC80(TB5Obj* o, float a2, float a3)
 {
     short tid;
     if (o && ((tid = o->proto_08->id_10) == 0x165 || tid == 0x116)) {
@@ -2750,7 +2750,7 @@ char TRIBE_Player::Cmd_59F0A0()
 
 // 0x59F250 — command slot +0x18 (player, a1, a2, a3, a4) unless a2 is -1 or a3 is 0.
 MATCH_FUNC(0x59F250)
-char TRIBE_Player::Cmd_59F250(int a1, int a2, float a3, int a4)
+char TRIBE_Player::Cmd_59F250(int a1, int a2, float a3, float a4)
 {
     if (a2 == -1 || a3 == 0.0f)
         return 0;
@@ -3464,7 +3464,7 @@ void TRIBE_Player::M_5A10E0(int a1)
 }
 
 MATCH_FUNC(0x5A10F0)
-void TRIBE_Player::Build_5A10F0(int a1, int a2, int a3, int a4, int a5)
+void TRIBE_Player::Build_5A10F0(int a1, int a2, float a3, float a4, int a5)
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
@@ -3482,7 +3482,7 @@ void TRIBE_Player::BuildWall_5A1150(int a1, int a2, int a3, int a4, int a5, int 
 }
 
 MATCH_FUNC(0x5A11B0)
-void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void TRIBE_Player::M_5A11B0(int a1, int a2, int a3, float a4, float a5, int a6, int a7)
 {
     if (view_1068) {
         view_1068->list_104.M_550600(a1, a2, a3, a4, a5, a6, a7);
@@ -3544,7 +3544,7 @@ void TRIBE_Player::BuySpies_5A12F0()
 }
 
 MATCH_FUNC(0x5A1310)
-void TRIBE_Player::M_5A1310(int a1, int a2, int a3, int a4, int a5)
+void TRIBE_Player::M_5A1310(int a1, int a2, int a3, float a4, float a5)
 {
     int* p = (int*)calloc_5F8FF0(1, 4);
     *p = a1;
@@ -4425,7 +4425,7 @@ garrison:
 // 0x537610 before and 0x537690 after on every object of type 0x46/0x50 in the
 // +0x78 list.
 MATCH_FUNC(0x5A3400)
-void TRIBE_Player::Notify_5A3400(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3400(int a1, int a2, float a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4440,7 +4440,7 @@ void TRIBE_Player::Notify_5A3400(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5A3480)
-void TRIBE_Player::Notify_5A3480(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3480(int a1, int a2, float a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4455,7 +4455,7 @@ void TRIBE_Player::Notify_5A3480(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5A3500)
-void TRIBE_Player::Notify_5A3500(int a1, int a2, int a3, int a4)
+void TRIBE_Player::Notify_5A3500(int a1, int a2, float a3, int a4)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;

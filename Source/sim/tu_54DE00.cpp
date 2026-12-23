@@ -37,7 +37,7 @@ public:
     void SetSlot_562520(int a1);
     void M_562F00(int a1, int a2);
     class T5628D0Slot* Open_5628D0(int slot);
-    int Pick_562920(int slot, int* v, int* x, int* y, int a5);
+    int Pick_562920(int slot, int* v, float* x, float* y, int a5);
 };
 class T7409ECPlayer {
 public:
@@ -46,7 +46,7 @@ public:
     virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
     virtual void Set_150(int a, int b);                       // +0x150
     virtual void i5();
-    virtual void Build_158(int a1, int id, int x, int y, int tag);   // +0x158
+    virtual void Build_158(int a1, int id, float x, float y, int tag);   // +0x158
     virtual void Place_15C(int a1, int id, int x0, int y0, int x1, int y1, int a7); // +0x15C
     virtual void i8(); virtual void i9();
     virtual void Train_168(int id, int building, int a3);   // +0x168
@@ -396,8 +396,8 @@ void __cdecl sub_54E0E0(int a1)
 {
 #ifndef MATCHED_NATIVE
     int v;
-    int x;
-    int y;
+    float x;
+    float y;
     a1--;
     if (a1 < 0)
         return;

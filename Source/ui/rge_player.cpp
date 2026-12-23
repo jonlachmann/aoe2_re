@@ -785,8 +785,8 @@ void RGE_Player::InitAI_4AAFC0(char* a, char* b, char* c, int d, int e)
 }
 
 MATCH_FUNC(0x4AAFD0)
-int RGE_Player::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
-                               int a7, int a8, int a9, int a10, int a11, int a12)
+int RGE_Player::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, float a6,
+                               float a7, float a8, float a9, int a10, int a11, int a12)
 {
     return ((S622368WorldSub*)world_8c->sim_68)->Queue_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
@@ -803,7 +803,7 @@ void RGE_Player::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6
 // 0x4AB0B0 — rewrite the first argument into its stack home and relay
 // (1, &a1, a2, a3, a4) to the world sub-object's 0x43D500.
 MATCH_FUNC(0x4AB0B0)
-void RGE_Player::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
+void RGE_Player::CmdOrder_4AB0B0(int a1, int a2, float a3, float a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -879,7 +879,7 @@ void RGE_Player::Inc_4AB240()
 // eax after saving esi (this in edx, receiver in ecx) and has no tail zeroing.
 MATCH_FUNC(0x4AB250)
 S622368ObjVT2* RGE_Player::Create_4AB250(float a1, float a2, float a3, short a4,
-                                    unsigned char a5, int a6)
+                                    unsigned char a5, float a6)
 {
     S622368ObjVT2* p = 0;
     if (masters_74[a4]) {
@@ -1660,7 +1660,7 @@ end:
 }
 
 MATCH_FUNC(0x4ACE30)
-void RGE_Player::Notify_4ACE30(short id, short cls, int a, short b)
+void RGE_Player::Notify_4ACE30(short id, short cls, float a, short b)
 {
     int i = 0;
     if (id >= 0 && id < obj_count) {
@@ -1707,7 +1707,7 @@ void RGE_Player::Notify_4ACE30(short id, short cls, int a, short b)
 }
 
 MATCH_FUNC(0x4ACFC0)
-void RGE_Player::Notify_4ACFC0(short id, short cls, int a, short b)
+void RGE_Player::Notify_4ACFC0(short id, short cls, float a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
@@ -1754,7 +1754,7 @@ void RGE_Player::Notify_4ACFC0(short id, short cls, int a, short b)
 }
 
 MATCH_FUNC(0x4AD150)
-void RGE_Player::Notify_4AD150(short id, short cls, int a, short b)
+void RGE_Player::Notify_4AD150(short id, short cls, float a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
@@ -2388,7 +2388,7 @@ int __stdcall RGE_Player::GetHelp_4ADF90(int a1, int a2, int a3, int a4, int a5,
 // 0x4ADFB0 — out query (-1,-1,-1,-1,0,0), then slot +0xBC on the returned object
 // and relay (out0, out1, a1, a2, a3) to the world sub's 0x43D830.
 MATCH_FUNC(0x4ADFB0)
-bool RGE_Player::CmdMove_4ADFB0(int a1, int a2, int a3)
+bool RGE_Player::CmdMove_4ADFB0(int a1, float a2, float a3)
 {
     void* l0;
     int l1;
@@ -2405,7 +2405,7 @@ bool RGE_Player::CmdMove_4ADFB0(int a1, int a2, int a3)
 // (out0, out1, a1, a2, a3) to the world sub's 0x43D6D0, then for every element
 // of the out array notify through the own +0x30 slot with the item/unit fields.
 MATCH_FUNC(0x4AE030)
-bool RGE_Player::CmdWork_4AE030(int a1, int a2, int a3)
+bool RGE_Player::CmdWork_4AE030(int a1, float a2, float a3)
 {
     void* l0;
     int l1;
@@ -2432,7 +2432,7 @@ bool RGE_Player::CmdWork_4AE030(int a1, int a2, int a3)
 // returned object; when that yields a pointer, call its +0x30 slot with `this`,
 // then relay (out0, out1, a1, a2, a3) to the world sub's 0x43D500.
 MATCH_FUNC(0x4AE130)
-bool RGE_Player::CmdOrder_4AE130(int a1, int a2, int a3)
+bool RGE_Player::CmdOrder_4AE130(int a1, float a2, float a3)
 {
     void* l0;
     int l1;
@@ -2448,7 +2448,7 @@ bool RGE_Player::CmdOrder_4AE130(int a1, int a2, int a3)
 
 // 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
 MATCH_FUNC(0x4AE1C0)
-bool RGE_Player::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
+bool RGE_Player::CmdOrder_4AE1C0(int a1, int a2, float a3, float a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -2473,7 +2473,7 @@ bool RGE_Player::CmdStop_4AE200()
 // 0x4AE260 — gate on a valid type id and an existing type record, then relay
 // (a1, player, a2, a3, a4) to the world sub-object's 0x43D950.
 MATCH_FUNC(0x4AE260)
-bool RGE_Player::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
+bool RGE_Player::CmdCreate_4AE260(int a1, float a2, float a3, float a4)
 {
     short id = (short)a1;
     if (id != -1) {
@@ -2526,7 +2526,7 @@ bool RGE_Player::CmdResign_4AE350(int a, int b)
 // 0x4AE390 — own-slot +0xA8 out query with (-1,-1,-1,-1,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1, (int)a1, (int)a2) to 0x43DCF0.
 MATCH_FUNC(0x4AE390)
-bool RGE_Player::Cmd10_4AE390(float a1, float a2, int a3)
+bool RGE_Player::Cmd10_4AE390(float a1, float a2, float a3)
 {
     void* l0;
     int l1;
@@ -2599,7 +2599,7 @@ bool RGE_Player::CmdPatrol_4AE560(int a1, int a2, int a3)
 
 // 0x4AE5E0 — same out query as 0x4AE560 with two int args, relayed to 0x43E1A0.
 MATCH_FUNC(0x4AE5E0)
-bool RGE_Player::Cmd16_4AE5E0(int a1, int a2)
+bool RGE_Player::Cmd16_4AE5E0(float a1, float a2)
 {
     void* l0;
     int l1;

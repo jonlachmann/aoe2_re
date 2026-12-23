@@ -96,7 +96,7 @@ public:
     void DoFormation_43CEC0(unsigned char* cmd);
     void Save_43A450(int fd);
     void Load_43A4E0(int fd);
-    void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7);
+    void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float a6, float a7);
     void Cmd_43D180(unsigned char* cmd);
     void Cmd_43D1C0(unsigned char* cmd);
     void Cmd_43D1F0(unsigned char* cmd);
@@ -104,10 +104,10 @@ public:
     void Cmd_43D2A0(unsigned char* cmd);
     void Cmd_43D2D0(unsigned char* cmd);
     void SendStop_43D620(TCmdObj** units, short n);
-    void Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5);
+    void Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, float a4, float a5);
     void Send04_43D950(short a1, short a2, int a3, int a4, int a5);
     void SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3);
-    void Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4);
+    void Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, float a4);
     void Cmd_43BC60(unsigned char* cmd);
     void Cmd_43BD10(unsigned char* cmd);
     void SendResign_43DC40(int a1, unsigned char a2, unsigned char a3);
