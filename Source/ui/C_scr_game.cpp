@@ -4117,41 +4117,13 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
     return 0;
 }
 
-// WIP (full logic; frame and size close: 1680 vs 1669 B): register/slot
-// allocation differs throughout. The original splits `this` (ebx in the
-// first loop, reloaded from [esp+0x14] mid row loop, ebx then = lag frame),
-// keeps count in ebp between the loops (`xor ebp,ebp` init, `mov ebp,[count]`
-// after each loop), the best-timing value in ebx with an ebp 8-countdown, and
-// the zero constant in edi; ours keeps `this` in ebx throughout. Writing the
-// lag frame as `f = 0x14; if (lag <= 1100) f = 0x13;` gives the original's
-// branchy select and moves `this` to memory, but shifts the rest (worse score).
-// Also open: k = 1 is stored after the loop guard in the original.
-// logic-check 2026-12-16: imms 0x340 vs 0x344 = codegen: frame size, ours one dword slot more
-// 2026-12-18 slot wave 2 (blk 199 -> 22): the extra dword was a CSE of
-// &rows_11b0[first] shared by `out` and the last hide loop; an index
-// (`rows_11b0[row]`, row = first) drops it (frame 0x340). Together with the
-// branchy `lagFrame = 0x14; if (lag <= 1100) lagFrame = 0x13;` the rest of
-// the frame and registers fall into place (alone each barely moves); `team = 0`
-// after `count = 0`; the font size as a ternary argument. Left: k = 1 is stored
-// after the loop guard in the original; the font pick is `push 8 / push 0xb`
-// (ours: mov eax, imm; push eax; if/else and goto shapes put push 0xb first);
-// lagIcon/lagFrame in edi/ebx are swapped (ralog: lagFrame prio 62 > lagIcon
-// 50); the original loads `this` once before `slot == slowest` for both
-// shape_1054 reads.
-// blk-near 2026-12-18 W13: guided swap slowFrame=0 before lagFrame=0 -> blk 22 -> 19 (19 -> 16 instr differ);
-// guided on 19 no gain. Tried k=1 comma init (22), k decl initializer (23), while form (19), k order (20/19), k=1 in body rejected.
-// wave 4 2026-12-21: the font pick is a call per arm (`push 8 / push 0xb`, cross-jumped): written as
-// `if (state == 2) goto big; if (Get9AA()) { if (st != 2 && st != 4) goto big; if (array_1095[..]) goto
-// big; } font = Font(0xb); goto fdone; big: font = Font(8); fdone:` the push layout is the original's,
-// but the sub_4D6FC0 args take one rr pick less and array_1095's SIB flips (23); plain if/else 29.
-// wave 6 2026-12-21: `self`/slot pointer/`TShape* sh` for the two shape_1054 reads: 19..65.
-// wave 7 2026-12-22 (19 -> 17): the player loop as its guard plus a do-while with `k = 1` inside the guard
-// (the binary stores i = 1 before the Get9B3 test and k = 1 after it; same calls, k is dead after the loop).
-// Left: the font pick (`push 8 / push 0xb`) and its rr picks, as above.
-// 2026-12-22 wave 9 (17): the font pick as `C ? Font(8) : Font(0xb)` or an if/else of two calls gives push-imm
-// arms with the merged call tail, but the 0xb arm first (the last test jumps to the 8 arm) and one rr pick
-// upstream: 27 (arm/condition negations are canonicalised: identical code).
-WIP_FUNC(0x4E03B0)
+// 0x4E03B0: rebuild the score rows: one record per player (slot, team, score, team score), sorted, then text, colour, font and
+// the lag / slowest-player icons per row.
+// 2026-12-18: rows_11b0[row] by index (no &rows_11b0[first] CSE, frame 0x340). 2026-12-22: the player loop is its guard plus
+// a do-while with k = 1 inside the guard.
+// 2026-12-23 wave 11: MATCH (17 -> 0). The font pick is a flag set in every arm and tested after them (`if (big) Font(8);
+// else Font(0xb);`); the lag icon and frame are written out in both arms of `lag > 1100`; lagFrame = 0 before slowFrame = 0.
+MATCH_FUNC(0x4E03B0)
 void TRIBE_Screen_Game::ShowScores_4E03B0()
 {
 #ifndef MATCHED_NATIVE
@@ -4279,16 +4251,25 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
         else
             sub_5FCE14(text, "%s: %d/%d", name, recs[i].score_c, recs[i].team_score_10);
         sub_4D6FC0(game_1200->objs_4c[recs[i].player_4]->color_158->id_4, &color, &shade);
-        int st;
-        font = (int*)g_game_6645c4->Font_41F6A0(
-            game_1200->objs_4c[recs[i].player_4]->state_a2 == 2
-            || (g_game_6645c4->Get9AA_4217C0()
-                && (((st = g_comm_handler_664520->PlayerState_42D580(recs[i].slot_0)) != 2 && st != 4)
-                    || g_game_6645c4->array_1095[recs[i].slot_0])) ? 8 : 0xb);
+        int big;
+        if (game_1200->objs_4c[recs[i].player_4]->state_a2 == 2)
+            big = 1;
+        else if (g_game_6645c4->Get9AA_4217C0()) {
+            int st = g_comm_handler_664520->PlayerState_42D580(recs[i].slot_0);
+            if ((st != 2 && st != 4) || g_game_6645c4->array_1095[recs[i].slot_0])
+                big = 1;
+            else
+                big = 0;
+        } else
+            big = 0;
+        if (big)
+            font = (int*)g_game_6645c4->Font_41F6A0(8);
+        else
+            font = (int*)g_game_6645c4->Font_41F6A0(0xb);
         slowIcon = 0;
         lagIcon = 0;
-        slowFrame = 0;
         lagFrame = 0;
+        slowFrame = 0;
         if (g_game_6645c4->Get9AA_4217C0() && g_comm_handler_664520->PlayerState_42D580(recs[i].slot_0) == 2) {
             unsigned lag = g_comm_handler_664520->M_42D690(recs[i].slot_0);
             if (recs[i].slot_0 == slowest) {
@@ -4296,10 +4277,13 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
                 slowFrame = 0x11;
             }
             if (lag > 500) {
-                lagIcon = (int)shape_1054;
-                lagFrame = 0x14;
-                if (lag <= 1100)
+                if (lag > 1100) {
+                    lagIcon = (int)shape_1054;
+                    lagFrame = 0x14;
+                } else {
+                    lagIcon = (int)shape_1054;
                     lagFrame = 0x13;
+                }
             }
         }
         rows_11b0[row]->ShowMessage_4B6F80(5, text, color, shade, font[0], font[1], font[2], lagIcon, lagFrame,
