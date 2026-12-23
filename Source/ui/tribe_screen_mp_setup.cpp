@@ -205,7 +205,7 @@ class T6258Deletable0 { public: virtual void Destroy_00(int flags); };
 class T6258TechTree : public TEasy_Panel {
 public:
     T6258TechTree(TRIBE_Screen_MP_Setup* parent, void* player, int civ);   // 0x44F1D0
-    char pad_7e4[0x1d98 - sizeof(TEasy_Panel)];
+    char pad_7e4[PAD(0x1d98, 8248) - sizeof(TEasy_Panel)];
 };
 #include "ui/C_vt6267F0.hpp"
 #include "ui/C_vt6251E4.hpp"
