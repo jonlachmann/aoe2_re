@@ -652,6 +652,9 @@ void UnitAIModule::Save_412080(int fd)
 // gives 107 (all registers); then frame slots (nnotes/old share [0x18], has at [0x2c] in
 // the original) and the inlined AddUnique picks. Declaration order: no effect (120 perms);
 // count locals block-scoped: 210-226.
+// 2026-12-23 wave 10 (diagnostic, not applied): B10 tailcopy greedy (copy the rest of the function into the then-arm
+// of `if (ver >= 11.04)` and of `if (ver >= 11.05)`, ending in return) gives 201 -> 175: doubled use weights move
+// the r/fd priorities. A plausible source for that duplication was not found.
 WIP_FUNC(0x412530)
 void T412530::Load_412530(int fd)
 {

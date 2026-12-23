@@ -1813,6 +1813,11 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
 // Left: the original lays the state-2 arm out of line after the 2nd civ loop (`cmp eax,2; je`, and a
 // `jmp` after that loop's `mov ebp,[teams]`); ours keeps it inline. `st != 2` / `st == 4` first /
 // `continue` / switch forms: 7..24.
+// 2026-12-23 wave 10 (5, analysis): IL dump (c2.py raw ildump + B10 tools/rpo.py): the RPO+loop-sink order at
+// 107659c0 already has fail2 right after loop2 (jmp over it), as in the original; FlowOpts then moves our fail2
+// below the next ret. The original also has arm2 there, which needs `je arm2` in the IL: `if (st != 2) {if (st
+// == 4) teams++;} else {arm2}` gives the je but lays arm2 before the latch (12); `else ;`, gotos, braces,
+// switch, arm continue/split forms: 5..67. tailcopy/tailsw2/guided_search: nothing.
 WIP_FUNC(0x4F8000)
 int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 {
@@ -1986,6 +1991,9 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 // `int* pc` forms: 2..6.
 // 2026-12-22 wave 9 (2): colour loop as `c = colors[c] = v`, `for (int v; ..; c = v)`, an explicit `if (c >= 8) break`,
 // a dead `continue`, `1 + c`, `8 > c`, `*(colors + c)`, inline Fill helpers: 2..7 (the compare stays on v).
+// 2026-12-23 wave 10 (2): the original's no-SR index form needs the copy `c = v` but a compare on c; every c++ /
+// ++c / for form strength-reduces (4..7), unsigned/long c and v, `i` for c, a 2D tbl[3][8] or struct for the three
+// arrays (58), gotos and explicit breaks: 2..59. guided_search/tailcopy: nothing.
 WIP_FUNC(0x4F8710)
 int TRIBE_Screen_MP_Setup::Launch_4F8710()
 {
