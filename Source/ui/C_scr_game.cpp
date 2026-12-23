@@ -6726,6 +6726,12 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // which the original reads again; its other edits (queue reused for flag, sel before player, getters): 76..81.
 // 2026-12-23 wave 12 (76): control flow read again from the assembly agrees with this body; joint grid of guards, queue / flag
 // forms and locals (6 min): 76. player loses ebx because its range is split (piece prio 13).
+// 2026-12-23 wave 12 round 2 (76): two pieces of player are cut differently. (1) Entry piece: in the original it (ebx) and the zero
+// (ebp) reach the first List_59E910 call; ours gets eax for the first blocks only (prio 13). (2) Second piece (from List_59E740): the
+// original's ends before the f17c test, which reads player from [esp+0x24]; ours covers it (ebx). A sweep's second `f17c4 == 10` in
+// front of `queue_n_1e2 <= 0` (blk 50) fixes (2) only and is wrong: the binary reads f17c4 in the two loops and nowhere between
+// (research would vanish on page 1). Tried: zero inits of i, n, queue, flag moved to earlier blocks (116 bodies), the forms of the
+// 0x2d / f17c / t tests (58), parameter types of SetupButton_4DFF50 (514), statement ablation (2500): none gives (1), best 76.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
