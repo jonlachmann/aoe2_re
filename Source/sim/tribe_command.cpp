@@ -203,7 +203,7 @@ void TRIBE_Command::DoTrain_58AD40(T62AAE0Cmd64* c)
 // world's tech row (+0x1F4), and 0x530A20 starts it; else the player's slot
 // +0x178 reports the failure.
 struct T58AEC0Avail { char pad_00[4]; short w4; char pad_06[0x10 - 6]; };   // 0x10-byte rows
-struct T58AEC0Tech { char pad_00[0x30]; short w30; char pad_32[0x44 - 0x32]; };   // 0x44-byte rows
+struct T58AEC0Tech { char* name_00; char pad_04[0x30 - 4]; short w30; char pad_32[0x44 - 0x32]; };   // 0x44-byte rows
 struct T58AEC0Avails { T58AEC0Avail* rows_0; };
 struct T58AEC0Techs { T58AEC0Tech* rows_0; };
 struct T58AEC0World { char pad_00[PAD(0x1f4, 680)]; T58AEC0Techs* techs_1f4; };

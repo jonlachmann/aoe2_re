@@ -6,11 +6,11 @@ class S57BAC0 {
 public:
     char pad_00[PAD(0xf4, 256)];
     S57BAC0Player* player_f4;     // +F4
-    char pad_f8[0x37c - 0xf8];
+    char pad_f8[PAD(0x37c - 0xf8, 732)];
     int b37c, b380, b384, b388;   // +37C
     char pad_38c[0x418 - 0x38c];
     int a418, a41c, a420, a424;   // +418
-    char pad_428[PAD(0x564 - 0x428, 404)];
+    char pad_428[PAD(0x564 - 0x428, 316)];
     S57BAC0Ent ents[(0xa14 - 0x564) / 0x18]; // +564
     int a14;                      // +A14
     int a18;                      // +A18

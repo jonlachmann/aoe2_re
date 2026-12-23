@@ -47,7 +47,7 @@ class T54FED0Cost {
 public:
     T54FED0Cost(int n);           // 0x411840
     ~T54FED0Cost();               // 0x4118B0
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 120)];
 };
 class T54FED0Node : public T5502B0Node {
 public:

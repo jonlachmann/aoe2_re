@@ -138,6 +138,15 @@ def place(c, o):
     return None
 
 
+def linear(c, o):
+    """is offset o of class layout c inside a pad with the same size in both builds (nothing in it grows)?"""
+    q = [f for f in c[0] if f[0] <= o]
+    if not q or not PADN.match(q[-1][3]) or q[-1][3].startswith("npad_"):
+        return False
+    a, b = size(q[-1][4], 0), size(q[-1][2], 1)
+    return bool(a and b and a == b and o < q[-1][0] + a[0] * a[1])
+
+
 def base_pad(db, key, name, val, more):
     """note pad NAME of a base class of view KEY for later; False if no base has it"""
     v = db["views"].get(key)
@@ -377,8 +386,8 @@ def main():
                             shift = want - o64
                     prev_pad = None
                     continue
-            if PADN.match(p[2]):
-                prev_pad = None                     # inside a pad of the real class: nothing to compare
+            if PADN.match(p[2]) and (own or isptr(t) or not linear(real[x][1], o32)):
+                prev_pad = None                     # inside a pad that hides pointers: nothing to compare
                 continue
             want = p[0]
             if not PADN.match(p[2]):
