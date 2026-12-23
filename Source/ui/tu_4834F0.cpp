@@ -972,6 +972,10 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // blocks set best before dist, the x scan has no start local. About 30000 further bodies (inline accessors for the reads
 // and the tests, reference setters, shared locals): nothing below 65. Left, all in the scans: the original loads *px /
 // *py from memory again in the hit block and *px twice at the x scan's entry; no spelling tried does that.
+// 2026-12-23 wave 12, sweep lead (65, unchanged): y0 as unsigned short with start as unsigned char scores 28 but is wrong: it adds
+// `and esi, 0xffff` twice and `and ecx, 0xff`; the original keeps both as plain dwords. With int types no grouping of x0..y1 in
+// arrays or structs is below 65. `best` through references, pointers or inline setters (480 bodies) gives the same code as a
+// plain local, so that is not what makes the original load *px / *py again in the hit block.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {
