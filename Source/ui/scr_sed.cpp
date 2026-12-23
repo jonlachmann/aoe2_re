@@ -268,7 +268,8 @@ public:
 #include "ui/S4CGetBulk.hpp"
 #include "ui/C_cluster_4CED80.hpp"
 #include "ui/C_cluster_4CED80.hpp"
-class T514Scn {
+#include "sim/C_vt62C47C.hpp"
+class T514Scn : public TRIBE_Scenario {
 public:
     int Age_5C1A40(int index);
     void Add3_5C1630(int player, int id);
@@ -315,9 +316,6 @@ public:
     void SetName164c_4CE400(PTRINT v);
     void SetName172c_4CE440(PTRINT v);
     void SetName180c_4CE480(PTRINT v);
-    char pad_00[0x61f0];
-    int view_x_61f0;              // +0x61F0
-    int view_y_61f4;              // +0x61F4
 };
 // Player object slot +0x114 (place a found unit).
 class TSedPlV {
@@ -2779,7 +2777,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
                 unit_list_kind_8ec = 0;
                 panel_90c->SetActive_14(0);
                 button_c1c->SetState_F4(world_eb4->scn_6c->M_5C1A30(2));
-                if (world_eb4->scn_6c->view_x_61f0 == -1)
+                if (world_eb4->scn_6c->f61f0 == -1)
                     button_c74->SetDisabled_4AF980(1);
                 else
                     button_c74->SetDisabled_4AF980(0);
@@ -4420,15 +4418,15 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 world_eb4->scn_6c->M_5C1810(2, SEDCTL(button_c1c)->Get_4AF9F0());
             else if (who == button_c70)
             {
-                world_eb4->scn_6c->view_x_61f0 = (int)SEDPL->x_168;
-                world_eb4->scn_6c->view_y_61f4 = (int)SEDPL->y_16c;
+                world_eb4->scn_6c->f61f0 = (int)SEDPL->x_168;
+                world_eb4->scn_6c->f61f4 = (int)SEDPL->y_16c;
                 button_c74->SetDisabled_4AF980(0);
             }
             else if (who == button_c74)
             {
-                SEDPL->SetPos_4ACA30((float)world_eb4->scn_6c->view_x_61f0,
-                                     (float)world_eb4->scn_6c->view_y_61f4, 0);
-                SEDPL->SetView_4ACA10(world_eb4->scn_6c->view_x_61f0, world_eb4->scn_6c->view_y_61f4);
+                SEDPL->SetPos_4ACA30((float)world_eb4->scn_6c->f61f0,
+                                     (float)world_eb4->scn_6c->f61f4, 0);
+                SEDPL->SetView_4ACA10(world_eb4->scn_6c->f61f0, world_eb4->scn_6c->f61f4);
             }
             else if (who == field_c2c[0])
             {

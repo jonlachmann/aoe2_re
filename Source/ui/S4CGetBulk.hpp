@@ -18,38 +18,21 @@ struct S4CFB70Rec {
     char name_08[0x104];
 };
 
-class S4CGetBulk {
+// The scenario information list ("scenario.inf", game +0x20): file name and header records.
+class S4CFAC0 {
 public:
     char name_00[0x104];          // +0x00
-    int field_104;                // +0x104
-    struct S4CFB70Rec* recs_108;  // +0x108 0x10C-byte records (0x4CFB00/0x4CFB70)
-    char pad_10c[0xf44];
-    char* str_1050;               // +0x1050 owned path/name
-    char* str_1054;               // +0x1054 second owned string
-    char* str_1058;               // +0x1058
-    char* str_105c;               // +0x105C
-    char* str_1060;               // +0x1060
-    char* str_1064;               // +0x1064
-    int str_id_1068[5];           // +0x1068 string ids of +0x1054..+0x1064
-    char path_107c[0xe0];         // +0x107C AI script path returned by 0x4CE6E0
-    char path_115c[0xe0];         // +0x115C city plan path (0x4CE8D0)
-    char path_123c[0xe0];         // +0x123C AI rules path (0x4CEAF0)
-    char* str_131c[16];           // +0x131C per-player AI names
-    char* str_135c[16];           // +0x135C
-    char* str_139c[16];           // +0x139C owned file names (0x4CE4E0)
-    unsigned char array_13dc[16]; // +0x13DC
-    char* str_13ec[16];           // +0x13EC per-player build list data
-    char* str_142c[16];           // +0x142C
-    char* str_146c[16];           // +0x146C
-    int len_14ac[16];             // +0x14AC build list data sizes
-    int len_14ec[16];             // +0x14EC city plan data sizes
-    int len_152c[16];             // +0x152C AI rules data sizes
-    char name_156c[0xE0];         // +0x156C
-    char name_164c[0xE0];         // +0x164C
-    char name_172c[0xE0];         // +0x172C
-    char name_180c[0xE0];         // +0x180C
-    char pad_18ec[4];
-    int type_18f0[9];             // +0x18F0 per-player type (0x4CECF0)
+    int field_104;                // +0x104 count
+    S4CFB70Rec* recs_108;         // +0x108 0x10C-byte records (0x4CFB00/0x4CFB70)
+    void Close_4CFB00();
+    void Save_4CFB70();
+    char* M_4CFAC0(char* a1);
+};
+
+class S4CGetBulk {
+public:
+    void* vtbl_00;
+#include "ui/rge_scenario_fields.inc"
 
     void SetName_4CE380(char* s);
     void SetName156c_4CE3C0(char* s);
@@ -67,8 +50,6 @@ public:
     void SetStrId_4CF870(int id, int which);
     char* GetStr_4CFA00(int which);
     int GetStrId_4CFA60(int which);
-    void Close_4CFB00();
-    void Save_4CFB70();
     PTRINT Get_4CE680();
     PTRINT Get_4CE690();
     char* Get_4CE6A0();
@@ -81,12 +62,12 @@ public:
     char Get_4CEAE0(int index);
     char Get_4CF6F0();
     void Set_4CE4C0(int index, unsigned char v);
-    char* M_4CFAC0(char* a1);
 };
 
 // 0x4CE590 indexed setter (body in ui/S4CGetBulk.cpp).
 class S4CE590 {
 public:
-    char pad_00[0x19b0];
+    void* vtbl_00;
+#include "ui/rge_scenario_fields.inc"
     void Set_4CE590(int index, int value);
 };

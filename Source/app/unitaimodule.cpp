@@ -3644,7 +3644,12 @@ void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
 {
     char buf[0x400];
     if (unit_04 != 0) {
-        vsprintf_5FD11E(buf, fmt, &val);
+#ifdef MATCHED_NATIVE
+        int sprintf_5FCE14(char*, const char*, ...);
+        sprintf_5FCE14(buf, fmt, val);
+#else
+        vsprintf_5FD11E(buf, fmt, &val);   // the single argument as an argument list
+#endif
         unit_04->Log_16C(buf);
     }
 }

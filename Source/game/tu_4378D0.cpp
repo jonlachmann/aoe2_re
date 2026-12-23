@@ -152,7 +152,6 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 // become the tab order (slot +0xD8), +0x854 gets the focus, then redraw.
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 
-#include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 
 
 // 0x4EF780 — multiplayer sub-panel: rescan the saved multiplayer games,

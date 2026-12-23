@@ -218,10 +218,11 @@ extern int __cdecl Path_4A7900(RGE_Action_Object* u, PTRINT a5, Vector3 from, Ve
 extern int g_path_ignore_id_66dfc0;
 static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 
+#include "engine-late/ZonePt.hpp"
 class T48DA30Zone {
 public:
     unsigned char Get_5EC090(int x, int y);
-    int Check_5EC0B0(int x0, int y0, int x1, int y1, float a5, int a6);
+    int FindAt_5EC0B0(ZonePt p, ZonePt c, float r, int* out);
 };
 class T48DA30Zones {
 public:
@@ -1301,7 +1302,7 @@ int RGE_Action_Object::Path_48DA30(int id, float a2, PTRINT a3, int a4, int a5, 
         p0[1] = (int)world_y_alias_3c;
         p1[0] = (int)u->world_x_38;
         p1[1] = (int)u->world_y_alias_3c;
-        if (!z->Check_5EC0B0(p0[0], p0[1], p1[0], p1[1], a2, 0))
+        if (!z->FindAt_5EC0B0(*(ZonePt*)p0, *(ZonePt*)p1, a2, 0))
             return 0;
     }
     T48D8D0Pts pts(-1);
@@ -1662,11 +1663,12 @@ void* RGE_Action_Object::PathTo_48E790(int* pt, float a2, PTRINT a3)
     T48DA30Zone* z = ((T48DA30Zones*)owner_0c->world_8c->map_34->sub_8eec)->Get_5EC6E0(*zid);
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
     if (z->Get_5EC090(pt[0], pt[1]) != za) {
-        int x0 = (int)world_x_38;
-        int y0 = (int)world_y_alias_3c;
-        int p0 = pt[0];
-        int p1 = pt[1];
-        if (!z->Check_5EC0B0(x0, y0, p0, p1, a2, 0))
+        ZonePt from, to;
+        from.x = (int)world_x_38;
+        from.y = (int)world_y_alias_3c;
+        to.x = pt[0];
+        to.y = pt[1];
+        if (!z->FindAt_5EC0B0(from, to, a2, 0))
             return 0;
     }
     T48D8D0Pts* l = new T48D8D0Pts(-1);

@@ -51,8 +51,8 @@ extern unsigned char g_64d4ac;
 #include "gfx/C_cluster_45DF20.hpp"
 struct T4920Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned int size;
     char name[260];
 };
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal,

@@ -34,10 +34,8 @@ typedef void (__cdecl *Fn4378C0_3s)(int a1, int a2, char* a3);
 // object g_game_6645c4 (formerly matched as THotkeyTable methods in
 // game/C_global_6645C4.cpp; RGE_Game_Info calls them on its TPlayerProfile items).
 // Guest-only: slot_134 is passed to the game object as a 32-bit int.
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-#endif
 
 // ---- from Source/gfx/T464FD0.cpp
 // RGE_Game_Info — player profile list (app +0x1C; ctor 0x4647C0, methods
@@ -50,7 +48,7 @@ typedef void (__cdecl *Fn4378C0_3s)(int a1, int a2, char* a3);
 #include "gfx/T463320.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern void __cdecl sub_499C40(int* slot, char* src);
+extern void __cdecl sub_499C40(char** slot, char* src);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
 // 0x43FAB0 — the folded "return this" getter, used as a record's name.
 #include "game/S43FAB0.hpp"   // T43FAB0
@@ -409,7 +407,6 @@ void TPlayerProfile::SetName_4642A0(char* src)
 MATCH_FUNC(0x4642D0)
 char TPlayerProfile::SelectCampaign_4642D0(int idx)
 {
-#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
     if (idx < 0 || idx >= campaign_count_110 || ((TCampaignFile**)campaigns_114)[idx] == 0)
         return 0;
     for (int i = 0; i < count_108; i++) {
@@ -426,7 +423,6 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
     items_10c[count_108] = new TCampaignProgress(((TCampaignFile**)campaigns_114)[idx]);
     selected_100 = count_108;
     count_108++;
-#endif
     return 1;
 }
 
@@ -436,13 +432,11 @@ char TPlayerProfile::SelectCampaign_4642D0(int idx)
 MATCH_FUNC(0x464420)
 int TPlayerProfile::CampaignIndex_464420()
 {
-#ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
     if (selected_100 >= 0 && selected_100 < count_108) {
         for (int i = 0; i < campaign_count_110; i++)
             if (items_10c[selected_100]->NameIs_463180(((TCampaignFile**)campaigns_114)[i]->Name_4228E0()))
                 return i;
     }
-#endif
     return -1;
 }
 
@@ -461,7 +455,7 @@ int TPlayerProfile::GetScenario_464490()
     int i = selected_100;
     if (i <= -1)
         return -1;
-    if (((int*)campaigns_114)[i] == 0)
+    if (((TCampaignFile**)campaigns_114)[i] == 0)
         return -1;
     return items_10c[i]->Get_463260();
 }
@@ -470,7 +464,7 @@ MATCH_FUNC(0x4644C0)
 char TPlayerProfile::SelectScenario_4644C0(int a1, int a2)
 {
     int i = selected_100;
-    if (i > -1 && ((int*)campaigns_114)[i] != 0)
+    if (i > -1 && ((TCampaignFile**)campaigns_114)[i] != 0)
         return items_10c[i]->Select_463130(a1, a2);
     return 0;
 }
@@ -512,7 +506,6 @@ int TPlayerProfile::OpenScenario_464580()
     return -1;
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4645A0 — read-back counterpart of 0x464610: run 0x5BAC30 on +0x134, then
 // copy the game object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
 // condition CA into +0x11C/+0x120/+0x128[]/+0x13C.
@@ -528,9 +521,7 @@ void TPlayerProfile::Other_4645A0()
     }
     b_13c = g_game_6645c4->GetCA_421D60();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x464610 — sync the game object's read/write bytes and nine-cell table:
 // read +0x123D/+0x123E (0x5BB140/0x5BB150), run 0x5BAB10 on +0x134, write the
 // two bytes back (0x5BB1E0/0x5BB1F0), set +0x9B3/+0x9BE from +0x11C/+0x120
@@ -552,9 +543,7 @@ void TPlayerProfile::Other_464610()
     }
     g_game_6645c4->ConditionCA_421D90(b_13c);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x4646D0 — read back the second setup slot: run 0x5BAC30 on +0x138, then
 // copy the game object's +0x9BE int and conditions CA/C9 into +0x124/+0x13D/+0x13E.
 MATCH_FUNC(0x4646D0)
@@ -565,9 +554,7 @@ void TPlayerProfile::Other_4646D0()
     b_13d = g_game_6645c4->GetCA_421D60();
     b_13e = g_game_6645c4->GetC9_421D50();
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x464720 — apply the second setup slot (+0x138) like 0x464610: keep the
 // +0x123D/+0x123E bytes across 0x5BAB10, set +0x9BE from +0x124 and
 // conditions C9/CA from +0x13E/+0x13D.
@@ -583,7 +570,6 @@ void TPlayerProfile::M_464720()
     g_game_6645c4->ConditionC9_421D70(b_13e);
     g_game_6645c4->ConditionCA_421D90(b_13d);
 }
-#endif
 
 #pragma intrinsic(memcpy)
 #pragma intrinsic(strcpy)

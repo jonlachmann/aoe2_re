@@ -15,8 +15,8 @@ typedef int (__cdecl *Sprintf2_51CD10)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 struct T51CD10Find {
     unsigned attrib;
-    long time_create, time_access, time_write;
-    unsigned long size;
+    int time_create, time_access, time_write;
+    unsigned int size;
     char name[260];
 };
 

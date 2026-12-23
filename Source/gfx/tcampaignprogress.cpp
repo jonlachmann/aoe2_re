@@ -18,7 +18,6 @@ extern void __cdecl sub_499C40(void** slot, char* src);
 MATCH_FUNC(0x462C10)
 TCampaignProgress* TCampaignProgress::Init_462C10(int fd, PTRINT a2, int a3)
 {
-#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     TCampaignFile** list = (TCampaignFile**)a2;
     sub_4BE980(fd, name_00, 0xff);
     sub_4BE980(fd, &selected_100, 4);
@@ -53,15 +52,8 @@ TCampaignProgress* TCampaignProgress::Init_462C10(int fd, PTRINT a2, int a3)
             }
         }
     }
-#endif
     return this;
 }
-#ifdef MATCHED_NATIVE
-TCampaignProgress::TCampaignProgress(int fd, PTRINT a2, int a3)
-{
-    Init_462C10(fd, a2, a3);
-}
-#endif
 
 // 0x462E00 — fresh record for scenario table t (or an empty one when t is
 // 0): name from the table, every scenario flag clear except the first (2).
@@ -69,7 +61,6 @@ TCampaignProgress::TCampaignProgress(int fd, PTRINT a2, int a3)
 MATCH_FUNC(0x462E00)
 TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
 {
-#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     if (t != 0) {
         campaign_110 = t;
         strcpy(name_00, t->Name_4228E0());
@@ -94,7 +85,6 @@ TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
     unlocked_10c = 0;
     scenario_count_104 = 0;
     flags_108 = 0;
-#endif
     return this;
 }
 
@@ -136,7 +126,6 @@ void TCampaignProgress::Save_462F30(int fd)
 MATCH_FUNC(0x462FD0)
 void TCampaignProgress::Rebind_462FD0(PTRINT a1, int a2)
 {
-#ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     TCampaignFile** list = (TCampaignFile**)a1;
     campaign_110 = 0;
     for (int i = 0; i < a2; i++) {
@@ -158,7 +147,6 @@ void TCampaignProgress::Rebind_462FD0(PTRINT a1, int a2)
                 selected_100 = unlocked_10c;
         }
     }
-#endif
 }
 
 #pragma function(memcpy)

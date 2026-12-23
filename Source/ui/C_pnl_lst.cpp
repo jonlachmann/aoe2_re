@@ -739,7 +739,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
     int ph;
     if (parent != 0)
     {
-        px = parent->GetX_47DA00();
+        px = ((TPanel*)parent)->GetX_47DA00();
         py = parent_40->GetY_49F620();
         pw = parent_40->GetWidth_5C07A0();
         ph = parent_40->GetHeight_5C05A0();

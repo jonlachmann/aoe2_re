@@ -6,7 +6,7 @@
 _abort _acosf _asctime_r _atan _atan2f _bzero _calloc _fclose _fopen _fread _free _localtime
 _malloc _memcpy _memmove _memset _memset_pattern16 _mktime _sprintf _strcasecmp _strcat _strchr
 _strcmp _strcpy _strlen _strncasecmp _strncat _strncmp _strncpy _strstr _strtok _tan _time
-_timegm _toupper _vsprintf
+_timegm _toupper _vsprintf _qsort _atan2 _cosf _sinf _ceil
 # error exits of the MP3 decoder, its copies of names, its sample rounding
 _setjmp __setjmp _longjmp _strdup _lrint
 # Source/platform/net.cpp

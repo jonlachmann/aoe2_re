@@ -67,7 +67,9 @@ public:
     ~T4CD320Base();
     virtual void V0();
     int f04;                      // +0x04
-    char pad_08[0x14 - 8];
+    int version_8;
+    int timestamp_c;
+    char* text_10;
 };
 class C_vt62C470_5C09E0 : public T4CD320Base {
 public:

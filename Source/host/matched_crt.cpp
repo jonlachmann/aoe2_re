@@ -3,11 +3,11 @@
 // malloc gives null and strncmp calls everything equal. Built by Scripts/build_matched.sh.
 //
 // Left out on purpose:
-// - vsprintf 0x5FD11E: callers pass `(char*)&fmt + 4`, the VC6 stack layout, not a va_list.
 // - the C-linkage sub_5FCE14: TUs declare it both fixed-arity and variadic, and arm64 passes
 //   those differently. Same for the forms that carry pointers as int (sub_5FCE14_3 and up).
 // Files are in matched_files.cpp.
 #include <ctype.h>
+#include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,6 +22,9 @@ extern unsigned char g_mbctype_plus1_772bc1[256];   // _mbctype + 1; bit 4 = lea
 void* malloc_5F8F80(unsigned int n) { return calloc(n * (size_t)2 + 64, 1); }   // as new_5F8F60, crt/free_crt.cpp
 void sub_5F90B0(void* p) { free(p); }
 void* memcpy_5FE400(void* d, const void* s, int n) { return memmove(d, s, (unsigned)n); }
+void* memmove_5FE7E0(void* d, const void* s, unsigned int n) { return memmove(d, s, n); }
+void qsort_5FF9BF(void* base, unsigned int n, unsigned int size, int (*cmp)(const void*, const void*)) { qsort(base, n, size, cmp); }
+double ceil_5FF348(double v) { return ceil(v); }
 void abort_6005A4() { abort(); }
 
 // ---- strings
@@ -41,6 +44,8 @@ char* strupr_608887(char* s)
             *p -= 0x20;
     return s;
 }
+
+char* mbsupr_60020F(char* s) { return strupr_608887(s); }   // single-byte code pages
 
 char* strlwr_608925(char* s)
 {
@@ -130,6 +135,9 @@ char* mbsninc_5FD7A5(const char* s, int n)
     return (char*)s;
 }
 
+// white space as in the C locale; 0x8140 is the double-byte space
+int __cdecl ismbcspace_5FD716(unsigned int c) { return c == ' ' || (c >= 9 && c <= 13) || c == 0x8140; }
+
 char* mbschr_5FF4EC(const char* s, unsigned int c)
 {
     for (;; s += CharLen(s)) {
@@ -186,6 +194,7 @@ static int Format(char* dst, const char* fmt, va_list ap)
     }
     return vsprintf(dst, fmt, ap);
 }
+int VSprintf(char* dst, const char* fmt, va_list ap) { return Format(dst, fmt, ap); }   // crt_callees.hpp, VSPRINTF
 #define FORMAT(dst, fmt) \
     va_list ap; \
     va_start(ap, fmt); \

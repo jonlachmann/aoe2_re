@@ -85,7 +85,7 @@ public:
 // (clamped to the panel), fill it with +0x468, draw the picture into it and
 // remap the whole area through the +0x460 shadow table.
 struct T4A2D50Sys {
-    char pad_00[PAD(0x28, 80)];
+    void* pad_00[10];             // the TDrawSystem handles and pointers
     int flags_28;                 // +0x28
 };
 typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
@@ -165,6 +165,7 @@ public:
 };
 
 // The parent panel: only its +0x18/+0x1C extent is read.
+
 extern PTRINT __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
 extern int __cdecl sub_5FCD56(char* str, char* fmt, ...);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
@@ -2434,7 +2435,7 @@ void TEasy_Panel::M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
-    *((unsigned char*)this + 0x470) = 1;
+    modal_470 = 1;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f8b));
     g_game_6645c4->SetCursor_41FAA0(6);
     saved_hot_rect_488 = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
@@ -2444,7 +2445,7 @@ void TEasy_Panel::BusyOn_4A61E0()
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
-    *((unsigned char*)this + 0x470) = 0;
+    modal_470 = 0;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
     g_game_6645c4->SetCursor_41FAA0(0);
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
@@ -2462,8 +2463,8 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     char* p;
     char buf[1000];
     p = buf;
-    if (*((unsigned char*)this + 0x470) == 1) {
-        *((unsigned char*)this + 0x470) = 0;
+    if (modal_470 == 1) {
+        modal_470 = 0;
         g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
         g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
