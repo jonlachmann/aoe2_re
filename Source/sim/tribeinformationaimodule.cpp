@@ -5035,6 +5035,12 @@ int C_cluster_55FA40::CountNear_565D70(int player, int x, int y, int r)
 // 2026-12-23 wave 11 (112 -> 109): locals declared at first use, `return 0` for the fail label. The original
 // uses none of the five dead param homes (x, y, id, unit, target: exactly the 0x14 the frame is short); reading
 // a param through its address, const params and an inline wrapper around the body leave ours in the homes.
+// 2026-12-23 wave 11, second pass (109, no code change): why the original leaves the dead param homes alone: C2 only packs
+// locals into them while the frame is small. Adding 8 bytes of locals turns the packing off and every slot lands right
+// (blk 12). The original keeps res in the last 8 bytes of the frame, so it is an 8-byte object (int res[2]); that alone
+// is not enough (slotlog size sum 163, packing stops at 167): one more local of 1..4 bytes that shares a slot is
+// missing. `int res[3]` scores 12 but makes the frame 0x80 (original 0x7c), so it is wrong. Joint searches (900
+// variants of locals, types, scopes, distance / penalty forms) don't find that local.
 WIP_FUNC(0x565E30)
 int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int unit, int target)
 {
