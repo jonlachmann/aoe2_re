@@ -817,7 +817,7 @@ void TRIBE_Dialog_Vote::Tick_45C100()
 
 // 0x45C2F0 — record a player's vote state: find the player's row, message its
 // button for the new state, store state_8e4, and refresh the dialog buttons.
-// The `case 4: goto vote4;` + `default: vote4:` split keeps the switch range at
+// The `case 1: goto vote4;` + `default: vote4:` split keeps the switch range at
 // 0..4 (cmp ebp,4 / 5-entry table) while one body serves both labels.
 MATCH_FUNC(0x45C2F0)
 void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
@@ -842,17 +842,17 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
         case 0:
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x23bf);
             break;
-        case 1:
+        case 2:
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x3331);
             break;
-        case 2:
+        case 3:
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x23c1);
             break;
-        case 3:
+        case 4:
             g_comm_handler_664520->M_433500(player, 3);
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x3333);
             break;
-        case 4:
+        case 1:
             goto vote4;
         default:
         vote4:

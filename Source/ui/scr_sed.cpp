@@ -9058,13 +9058,13 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
             v = SEDCTL(drop_down_panel_ea8)->M_4B2AB0(SEDCTL(drop_down_panel_ea8)->M_4B29F0());
             e->SetE_5BE8E0(21, v);
             break;
+        case 16:
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+            break;
         case 17:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 18:
-            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
-            break;
-        case 16:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 19:
