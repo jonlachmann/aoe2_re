@@ -31,20 +31,17 @@ extern int g_obstacle_pts_cap_66e808;
 // (gift wrapping on a pseudo-angle, starting from the max-y/max-x point);
 // points within 1e-7 of an existing vertex are dropped. Scratch buffer
 // g_obstacle_pts_66e804 (capacity g_obstacle_pts_cap_66e808) is shared by all obstacles.
-// WIP: logic and frame shape match; register allocation differs: the
-// original keeps the running count in ebp and never caches g_obstacle_pts_66e804 (reloads
-// it at every use), the end pointer spilled to p's slot; ours caches
-// g_obstacle_pts_66e804 in ebp and spills the count, which shifts every later block.
-// Tried: separate m vs reusing n, decl order, volatile buffer + locals.
 extern Pt2_496480* g_obstacle_pts_66e804;
 extern int g_obstacle_pts_cap_66e808;
-static inline float Angle_492F80(float dy, float dx)
+static inline float Angle_492F80(const Pt2_496480* p, const Pt2_496480* q)
 {
-    float ax = dx;
-    *(int*)&ax &= 0x7fffffff;
-    float ay = dy;
-    *(int*)&ay &= 0x7fffffff;
-    float t = ay + ax;
+    float dx = p->x - q->x;
+    float ax;
+    *(int*)&ax = *(int*)&dx & 0x7fffffff;
+    float dy = p->y - q->y;
+    float ay;
+    *(int*)&ay = *(int*)&dy & 0x7fffffff;
+    float t = ax + ay;
     float a;
     if (t == 0.0f)
         a = 0.0f;
@@ -53,23 +50,10 @@ static inline float Angle_492F80(float dy, float dx)
     if (*(int*)&dx & 0x80000000)
         a = 2.0f - a;
     else if (*(int*)&dy & 0x80000000)
-        a = a + 4.0f;
+        a += 4.0f;
     return a * 90.0f;
 }
 #pragma intrinsic(memcpy)
-// Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: permute.py (bestD before bestA, bestAng == a2) 304 -> 292 diff
-// lines. Root: VC6 enregisters g_obstacle_pts_66e804 in ebp across the dedup loop and
-// spills the count; orig keeps the count in ebp and reloads the global after
-// each int store. A fresh count local instead of reusing n changes nothing.
-// W3-H: the two dedup appends through a volatile view of g_obstacle_pts_66e804 (GV_492F80)
-// stop the global's register range: count in ebp like the orig, 292 -> 259.
-// Left: orig frame 0x28 (ours 0x24; ours re-spills n to its param home after
-// the loop), the start scan re-runs `fld r->y; fcomp start.y` for `>` (ours
-// reuses the flags), and the later loops' scheduling.
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_obstacle_pts_66e804)
-
-#undef GV_492F80
 #pragma intrinsic(memcpy)
 
 // ---- from Source/ui/C_cluster_49B030.cpp
@@ -560,23 +544,17 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
     return 1;
 }
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_obstacle_pts_66e804)
-// WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
-// WIP: 122 instructions differ (was 130; permute: split reassigned cur loop into cur_s1 for gain; removed neutral tmp2 temp and restored a2 compound op). Left: register/scheduling differences.
-// 2026-12-21 wave 4: without the volatile 129: slot pointer `(*pg)[n]` reloads after the stores but keeps the
-// global in ebp across the loop (129); struct copy, inline setters, an inline Find() of the dedup loop,
-// abs through an inline helper: 129-137. The original never promotes g_obstacle_pts_66e804 in the dedup loop.
-// 2026-12-21 wave 5: `last = n - 1` before the hi updates (statement permutation): 117 -> 113. Int-punned
-// appends (`*(int*)&g_obstacle_pts_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
-// 2026-12-22 wave 7 (113): plain / int-punned / struct-copy / int* appends and a {buf, cap} struct view of the
-// globals instead of the volatile: all 129 (the global stays promoted in ebp, reloaded after each store).
-// 2026-12-23 wave 11 (113): joint search from a clean body, about 2500 bodies: 113 again by another route, nothing below.
-WIP_FUNC(0x492F80)
+// Gift wrapping over the scratch buffer; `n` counts the merged points once `end` is taken.
+// The two y compares widen one side and hi.y is stored through a pointer after count++: both read off the
+// original's code (fcompp; the fstp scheduled below the count store).
+MATCH_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
-    int total = count + n;
-    if (g_obstacle_pts_cap_66e808 < total) {
-        int c = total + 16;
+    int i;
+    int need = count + n;
+    if (g_obstacle_pts_cap_66e808 < need)
+    {
+        int c = need + 16;
         if (g_obstacle_pts_66e804)
             operator delete(g_obstacle_pts_66e804);
         g_obstacle_pts_66e804 = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
@@ -585,111 +563,125 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
     memcpy(g_obstacle_pts_66e804, pts, count * sizeof(Pt2_496480));
     Pt2_496480* end = &p[n - 1];
     n = count;
-    for (Pt2_496480* q = p; q <= end; q++) {
-        int i;
-        for (i = 0; i < count; i++) {
+    for (Pt2_496480* q = p; q <= end; q++)
+    {
+        for (i = 0; i < count; i++)
+        {
             float dx = q->x - g_obstacle_pts_66e804[i].x;
             *(int*)&dx &= 0x7fffffff;
-            if (dx < 1e-7f) {
+            if (dx < 1e-7f)
+            {
                 float dy = q->y - g_obstacle_pts_66e804[i].y;
                 *(int*)&dy &= 0x7fffffff;
                 if (dy < 1e-7f)
                     break;
             }
         }
-        if (i == count) {
-            GV_492F80[n].x = q->x;
-            GV_492F80[n].y = q->y;
+        if (i == count)
+        {
+            g_obstacle_pts_66e804[n] = *q;
             n++;
         }
     }
-    if (n > cap) {
+    if (n > cap)
+    {
         if (pts)
             operator delete(pts);
         if (vals)
             operator delete(vals);
-        int c = n + 16;
-        pts = (Pt2_496480*)operator new(sizeof(Pt2_496480) * c);
-        vals = (int*)operator new(c * 4);
-        cap = c;
+        int c2 = n + 16;
+        pts = (Pt2_496480*)operator new(c2 * sizeof(Pt2_496480));
+        vals = (int*)operator new(c2 * sizeof(int));
+        cap = c2;
     }
-    Pt2_496480 start = g_obstacle_pts_66e804[0];
-    int cur = 0;
-    int i = 0;
-    int cur_s1 = cur;
-    for (Pt2_496480* r = g_obstacle_pts_66e804; r <= &g_obstacle_pts_66e804[n - 1]; r++, i++) {
-        if (r->y >= start.y && (r->y > start.y || r->x > start.x)) {
-            start = *r;
-            cur_s1 = i;
+    int total = n;
+    Pt2_496480 low = g_obstacle_pts_66e804[0];
+    int k = 0;
+    int first = 0;
+    for (Pt2_496480* r = g_obstacle_pts_66e804; r <= &g_obstacle_pts_66e804[total - 1]; r++, k++)
+    {
+        if (r->y >= low.y && (r->y > low.y || r->x > low.x))
+        {
+            low = *r;
+            first = k;
         }
     }
-    cur = cur_s1;
-    float carry = 0.0f;
+    int cur = first;
+    float angle = 0.0f;
+    float base = 0.0f;
     lo.x = hi.x = g_obstacle_pts_66e804[cur].x;
-    float bestA = 0.0f;
     lo.y = hi.y = g_obstacle_pts_66e804[cur].y;
     count = 0;
     Pt2_496480* d = pts;
-    for (;;) {
+    while (1)
+    {
         *d = g_obstacle_pts_66e804[cur];
         lo.x = lo.x < d->x ? lo.x : d->x;
-        lo.y = d->y > lo.y ? lo.y : d->y;
-        int last = n - 1;
+        lo.y = lo.y < (double)d->y ? lo.y : d->y;
         hi.x = hi.x > d->x ? hi.x : d->x;
-        hi.y = d->y < hi.y ? hi.y : d->y;
-        float bestD = -1.0f;
-        if (cur < last)
-            g_obstacle_pts_66e804[cur] = g_obstacle_pts_66e804[n - 1];
-        if (last == 0)
-            return;
+        float* top = &hi.y;
+        float y = hi.y > (double)d->y ? hi.y : d->y;
         count++;
+        *top = y;
+        if (cur < total - 1)
+            g_obstacle_pts_66e804[cur] = g_obstacle_pts_66e804[total - 1];
+        total--;
+        if (total == 0)
+            return;
         float bestAng = -1.0f;
+        float bestD = -1.0f;
         int best = -1;
-        for (int k = 0; k < last; k++) {
-            float a = Angle_492F80(g_obstacle_pts_66e804[k].y - d->y, g_obstacle_pts_66e804[k].x - d->x);
-            float a2 = carry + a;
-            if (a2 > 360.0f)
-                a2 -= 360.0f;
-            if (a2 < bestAng)
-                continue;
-            if (a2 > bestAng) {
-                bestAng = a2;
-                float ex = d->x - g_obstacle_pts_66e804[k].x;
-                float ey = d->y - g_obstacle_pts_66e804[k].y;
-                best = k;
-                bestD = ey * ey + ex * ex;
-                bestA = a;
-            } else {
-                float ex = d->x - g_obstacle_pts_66e804[k].x;
-                float ey = d->y - g_obstacle_pts_66e804[k].y;
-                float dd = ey * ey + ex * ex;
-                if (dd > bestD) {
-                    best = k;
-                    bestA = a;
-                    bestD = dd;
+        for (int j = 0; j < total; j++)
+        {
+            float a = Angle_492F80(&g_obstacle_pts_66e804[j], d);
+            float t = base + a;
+            if (t > 360.0f)
+                t -= 360.0f;
+            if (t >= bestAng)
+            {
+                if (t > bestAng)
+                {
+                    bestAng = t;
+                    float ex = d->x - g_obstacle_pts_66e804[j].x;
+                    float ey = d->y - g_obstacle_pts_66e804[j].y;
+                    bestD = ey * ey + ex * ex;
+                    angle = a;
+                    best = j;
+                }
+                else
+                {
+                    float ex = d->x - g_obstacle_pts_66e804[j].x;
+                    float ey = d->y - g_obstacle_pts_66e804[j].y;
+                    float dd = ey * ey + ex * ex;
+                    if (dd > bestD)
+                    {
+                        angle = a;
+                        bestD = dd;
+                        best = j;
+                    }
                 }
             }
         }
         if (best < 0)
             return;
-        if (count > 1) {
-            float a2 = Angle_492F80(start.y - d->y, start.x - d->x) + carry;
-            if (a2 > 360.0f)
-                a2 -= 360.0f;
-            if (a2 > bestAng)
+        if (count > 1)
+        {
+            float t = Angle_492F80(&low, d) + base;
+            if (t > 360.0f)
+                t -= 360.0f;
+            if (t > bestAng)
                 return;
-            if (a2 == bestAng) {
-                float ex = d->x - start.x;
-                float ey = d->y - start.y;
+            if (t == bestAng)
+            {
+                float ex = d->x - low.x;
+                float ey = d->y - low.y;
                 if (ey * ey + ex * ex > bestD)
                     return;
             }
         }
-        float tmp1 = 360.0f - bestA;
-        carry = tmp1;
-        n = last;
-        ++d;
         cur = best;
+        base = 360.0f - angle;
+        d++;
     }
 }
 
