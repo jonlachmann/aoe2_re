@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628528.hpp"
 #include "crt/crt_callees.hpp"
@@ -53,14 +54,13 @@ C_vt628528_540CA0::C_vt628528_540CA0(PTRINT unit, PTRINT type, PTRINT target)
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x540D30 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_628528f;
 MATCH_FUNC(0x540D30)
 TRIBE_Action_Discovery* TRIBE_Action_Discovery::Init_540D30(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
     this->targetX_20 = a3;
-    *(void**)this = &g_vt_628528f;
+    SET_VTABLE(this, 628528);
     this->actionType_04 = 0x6c;
     this->targetY_24 = a4;
     this->targetZ_28 = a5;

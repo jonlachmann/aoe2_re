@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_vt628D40.cpp
 // TRIBE_Action_Off_Map_Trade — see C_vt628D40.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628D40.hpp"
 
@@ -27,7 +28,6 @@ public:
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_628D40f;
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
@@ -123,7 +123,7 @@ TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(PTRINT a1, R
 {
     Init_409600(a1, 1);
     this->task_30 = a2;
-    *(void**)this = &g_vt_628D40f;
+    SET_VTABLE(this, 628D40);
     this->actionType_04 = 0x83;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

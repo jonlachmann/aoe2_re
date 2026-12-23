@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_cluster_53D4A0.cpp, Source/sim/C_vt6280B4.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_vt6280B4.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "sim/C_vt628448.hpp"
 #include "globals.hpp"
@@ -12,7 +13,6 @@
 // 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
-extern char g_vt_6280B4;
 
 // 0x53CC90 — ctor (unit, type, target): base action 0x409600(unit, 1),
 // vptr 0x6280B4, code 0x6B, then aim at the target (0x409AD0).
@@ -32,7 +32,6 @@ public:
 };
 
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_6280B4f;
 
 // 0x53CD40 — thiscall forwarder to 0x4098D0.
 class T4098D0 {
@@ -161,7 +160,7 @@ MATCH_FUNC(0x53CC60)
 TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_6280B4;
+    SET_VTABLE(this, 6280B4);
     this->actionType_04 = 0x6b;
     return this;
 }
@@ -180,7 +179,7 @@ TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CD00(PTRINT a1, RGE
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
-    *(void**)this = &g_vt_6280B4f;
+    SET_VTABLE(this, 6280B4);
     this->actionType_04 = 0x6b;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

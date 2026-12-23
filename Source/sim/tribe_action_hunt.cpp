@@ -1,4 +1,5 @@
 // TRIBE_Action_Hunt — see C_vt6288B8.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6288B8.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -114,7 +115,6 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
-extern char g_vt_6288B8f;
 MATCH_FUNC(0x5433C0)
 TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
 {
@@ -123,7 +123,7 @@ TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(PTRINT a1, RGE_Task* a2, float
     Init_409600(a1, 1);
     this->f44 = 0;
     this->task_30 = (a2);
-    *(void**)this = &g_vt_6288B8f;
+    SET_VTABLE(this, 6288B8);
     this->actionType_04 = 0x6e;
     this->w4c = 0;
     this->world_x_50 = -1.0f;

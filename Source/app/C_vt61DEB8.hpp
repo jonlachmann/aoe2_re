@@ -19,11 +19,11 @@ struct C_vt61DEB8_Gfx {
 };
 
 // View/unit passed to Draw_41B4D0: +0x0c owner (+0x8c player, +0x9c id).
-struct C_vt61DEB8_Plr { char pad_00[PAD(0x94, 160)]; short id_94; };
+struct C_vt61DEB8_Plr { char pad_00[PAD(0x94, 236)]; short id_94; };
 struct C_vt61DEB8_Own {
-    char pad_00[PAD(0x8c, 152)];
+    char pad_00[PAD(0x8c, 168)];
     C_vt61DEB8_Plr* plr_8c;       // +0x8c
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9c
 };
 struct C_vt61DEB8_View { char pad_00[PAD(0xc, 20)]; C_vt61DEB8_Own* own_0c; };

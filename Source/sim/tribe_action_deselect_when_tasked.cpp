@@ -1,25 +1,24 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628608.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x541020 — three-argument constructor wrapper with type word 0x79.
-extern char g_vt_628608;
 MATCH_FUNC(0x541020)
 TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541020(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_628608;
+    SET_VTABLE(this, 628608);
     this->actionType_04 = 0x79;
     return this;
 }
 
 // 0x541050 — two-argument constructor wrapper, field +0x30.
-extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
 TRIBE_Action_Deselect_When_Tasked* TRIBE_Action_Deselect_When_Tasked::Init_541050(PTRINT a1, PTRINT a2)
 {
     Init_409600(a1, 1);
-    *(void**)this = &g_vt_628608f;
+    SET_VTABLE(this, 628608);
     this->actionType_04 = 0x79;
     this->task_30 = (RGE_Task*)a2;
     return this;

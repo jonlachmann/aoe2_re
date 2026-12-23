@@ -2673,7 +2673,7 @@ char RGE_Game_World::Init_5E5B30(TWorldScen* scen)
     Init6C_10c(this);
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_debug_log_669558, "  World: before_map_gen (rand=%d)", random_seed_90);
-    map_34->Generate_02c(map_34->width, map_34->height, (char*)scen + 0x2a9, -1);
+    map_34->Generate_02c(map_34->width, map_34->height, (char*)scen + PAD(0x2a9, 689), -1);
     MapNotify_5EA740();
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_debug_log_669558, "  World: after_map_gen (rand=%d)", random_seed_90);

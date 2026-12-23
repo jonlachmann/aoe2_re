@@ -3,17 +3,16 @@
 // Assembled by Scripts/tu_move.py from Source/app/C_vt61C62C.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/app/C_vt61C62C.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt61C62C.hpp"
 #include "crt/crt_callees.hpp"
 
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
-extern char g_vt_61C62C;
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
 
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61C62Cf;
 
 // Scalar deleting destructor wrappers.
 
@@ -23,7 +22,7 @@ MATCH_FUNC(0x402990)
 RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_61C62C;
+    SET_VTABLE(this, 61C62C);
     this->actionType_04 = 0xa;
     return this;
 }
@@ -33,7 +32,7 @@ RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(PTRINT a1, PTRINT a2, int a3, int 
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_61C62Cf;
+    SET_VTABLE(this, 61C62C);
     this->actionType_04 = 0xa;
     *(int*)&this->targetX_20 = a3;
     *(int*)&this->targetY_24 = a4;
@@ -72,7 +71,7 @@ void RGE_Action_Bird::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40((PTRINT)actor_08->master_08->standing_graphic_18);
         break;
     case 4:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
@@ -80,7 +79,7 @@ void RGE_Action_Bird::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((PTRINT)actor_08->master_08) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40((PTRINT)actor_08->master_08->standing_graphic_18);
         break;
     default:
         subActions_34->Clear_4058C0();

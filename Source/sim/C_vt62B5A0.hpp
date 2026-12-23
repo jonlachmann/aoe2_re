@@ -285,7 +285,7 @@ public:
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
-    virtual void Load_40(char* name, int w, int h, float a4, float a5, float a6);
+    virtual void Load_40(char* name, int w, int h, float a4, float a5, float a6);   // call it through a pointer: clang binds a member's call statically
     char* Get_40C520();           // city plan name
 };
 class TB5Dipl1348 {               // +0x1348 diplomacy module
@@ -317,7 +317,7 @@ public:
     TB5Dipl1348 dipl_1348;        // +0x1348
     char pad_1349[PAD(0x1498 - 0x1349, 359)];
     TB5Diff1498 diff_1498;        // +0x1498
-    char pad_1499[PAD(0x1658 - 0x1499, 467)];
+    char pad_1499[PAD(0x1658 - 0x1499, 471)];
     TB5Obj1658 obj_1658;          // +0x1658
     char pad_1760[PAD(0x3818 - 0x1760, 8548)];   // +0x3720 resource module (TribeResourceAIModule)
     TB5View3818 plan_3818;        // +0x3818
@@ -325,9 +325,9 @@ public:
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
     short rulesFired_3f4e;        // +0x3F4E rules fired per loop
     int loopMs_3f50;              // +0x3F50 ms per loop
-    char pad_3f54[PAD(0x40e4 - 0x3f54, 400)];
+    char pad_3f54[PAD(0x40e4 - 0x3f54, 404)];
     TB5View40E4 tact_40e4;        // +0x40E4 tactical module (+0xF0 its selected group)
-    char pad_4af8[PAD(0x5004 - 0x4af8, 1348)];
+    char pad_4af8[PAD(0x5004 - 0x4af8, 1344)];
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object

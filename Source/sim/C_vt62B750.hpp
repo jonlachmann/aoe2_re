@@ -46,7 +46,7 @@ public:
     void Save_5A4530(int fd);                              // 0x5A4530
     int* ClearTail_5A46C0();
     void Update_5A46A0();                                  // 0x5A46A0
-    void Added_5A46E0(S622368Ent* e, int a2, int a3);      // 0x5A46E0
+    PTRINT Added_5A46E0(S622368Ent* e, int a2, int a3);      // 0x5A46E0
     void Removed_5A4750(S622368Ent* e, int a2, int a3, PTRINT a4); // 0x5A4750
     TRIBE_Gaia* D_5A4330(int flags);   // 0x5A4330 scalar deleting dtor
 };

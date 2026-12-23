@@ -585,10 +585,6 @@ public:
 // The 0x560660 trio (VA 0x560660/680/6A0, 20 bytes each): compare a word at
 // +0x16 of the pointer held at the argument's +8 against three type markers,
 // returning int 1/0. The arg arrives on the stack (stdcall, ret 4).
-struct S5606 {
-    char pad_00[8];
-    char* field_8;
-};
 
 // 0x5612F0 — walk the upgrade chain from a negative class id (0x560BE0) through
 // 0x560E10 and return the last id the player has available, or -1.
@@ -2796,24 +2792,21 @@ int C_cluster_55FA40::IsType_560620(RGE_Static_Object* o)
 }
 
 MATCH_FUNC(0x560660)
-int __stdcall sub_560660(int* p)
+int __stdcall sub_560660(RGE_Static_Object* o)
 {
-    char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 0x1B;
+    return (unsigned short)o->master_08->cls_16 == 0x1B;
 }
 
 MATCH_FUNC(0x560680)
-int __stdcall sub_560680(int* p)
+int __stdcall sub_560680(RGE_Static_Object* o)
 {
-    char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 0x27;
+    return (unsigned short)o->master_08->cls_16 == 0x27;
 }
 
 MATCH_FUNC(0x5606A0)
-int __stdcall sub_5606A0(int* p)
+int __stdcall sub_5606A0(RGE_Static_Object* o)
 {
-    char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 4;
+    return (unsigned short)o->master_08->cls_16 == 4;
 }
 
 // 0x5606C0 — map a unit id to its negative upgrade-line class id (inverse of

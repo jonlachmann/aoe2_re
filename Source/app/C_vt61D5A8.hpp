@@ -49,7 +49,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: C_vt61D5A8_Table
 
 struct C_vt61D5A8_World {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* objects_8c; // +0x8c
 };
 

@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt621F64.cpp
 // Panel system 0x66EA48 (vtable 0x621F64): constructor, list-head allocator,
 // palette cache. Class: ui/C_cluster_49F630.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_cluster_49F630.hpp"
 #include "ui/C_vt621F6C.hpp"   // TPanel
@@ -26,7 +27,6 @@ public:
     virtual void* Vt_08(int a1);
 };
 
-extern char g_vt_621F64f;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/C_cluster_45DF20.hpp"   // TDrawSystem
 extern int (__stdcall *g_iat_GetSysColor_61C378)(int a1);
@@ -220,7 +220,7 @@ TPanelSystem* TPanelSystem::Init_49F4E0()
     field_acc = 0;
     field_ad0 = 0;
     sys_colors_saved_ad8 = 0;
-    *(void**)this = &g_vt_621F64f;
+    SET_VTABLE(this, 621F64);
     for (int i = 0; i < 10; i++) {
         palettes_20[i] = 0;
         palettePaths_48[i * 0x104] = 0;
@@ -237,7 +237,7 @@ TPanelSystem* TPanelSystem::Init_49F4E0()
 MATCH_FUNC(0x49F570)
 void TPanelSystem::Destroy_49F570()
 {
-    *(void**)this = &g_vt_621F64f;
+    SET_VTABLE(this, 621F64);
     M_4A0040();
     if (head_14 != 0) {
         S49FA50Node* n = head_14->next_8;

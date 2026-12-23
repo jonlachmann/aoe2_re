@@ -1,16 +1,16 @@
 // TRIBE_Action_Heal — see C_vt6287CC.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt6287CC.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 #include "app/C_vt61CAB4.hpp"
 // 0x542A50 — three-argument constructor wrapper with type word 0x69.
-extern char g_vt_6287CC;
 MATCH_FUNC(0x542A50)
 TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542A50(int a1, PTRINT a2)
 {
     Init_4095A0(a1, a2, 1);
-    *(void**)this = &g_vt_6287CC;
+    SET_VTABLE(this, 6287CC);
     this->actionType_04 = 0x69;
     return this;
 }
@@ -52,13 +52,12 @@ C_vt6287CC_542A80::C_vt6287CC_542A80(PTRINT unit, PTRINT type, T542A80Target* ta
 }
 
 // 0x542B00 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_6287CCf;
 MATCH_FUNC(0x542B00)
 TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542B00(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;
-    *(void**)this = &g_vt_6287CCf;
+    SET_VTABLE(this, 6287CC);
     this->actionType_04 = 0x69;
     this->targetX_20 = a3;
     this->targetY_24 = a4;

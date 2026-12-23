@@ -8,7 +8,7 @@
 #include "C_vt61D460.hpp"
 #include "crt/crt_callees.hpp"
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
+#define COUNT_61D460 (this->player_f0->world_f0->world_8c->player_count_48)
 
 // 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
 // +0xF4 / +0x11C / +0x144 entries from the save file.
@@ -303,14 +303,14 @@ void S40SetBulk::SetInt_40CBC0(PTRINT v)
     *(PTRINT*)((char*)this + OFF(DiplomacyAIModule, 0xf0, 256)) = v;
 }
 
-#define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
+#define COUNT_61D460 (this->player_f0->world_f0->world_8c->player_count_48)
 // 0x40CBD0 — for every other player: start (kind 0) or end (kind 2) the
 // relation when the 0x40D2D0 / 0x40D320 tests disagree.
 MATCH_FUNC(0x40CBD0)
 int DiplomacyAIModule::M_40CBD0(int a1)
 {
     for (int i = 1; i < COUNT_61D460; i++) {
-        if (i == this->player_f0->world_f0->field_9c)
+        if (i == this->player_f0->world_f0->player_id)
             continue;
         if (IsAlly_40D2D0(i) && !IsAlliedWithUs_40D320(i))
             Add_40CD50(i, 0, 1);
@@ -467,7 +467,7 @@ MATCH_FUNC(0x40CFB0)
 int DiplomacyAIModule::Set_40CFB0(int index, unsigned char value)
 {
     int result = index;
-    if (index > 0 && index < this->player_f0->world_f0->scen_8c->count_48)
+    if (index > 0 && index < this->player_f0->world_f0->world_8c->player_count_48)
         this->field_144[index] = value;
     return result;
 }
@@ -490,9 +490,9 @@ int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
     int bestVal = -1;
     for (int i = 1; i < COUNT_61D460; i++)
     {
-        if (i == this->player_f0->world_f0->field_9c)
+        if (i == this->player_f0->world_f0->player_id)
             continue;
-        if (this->player_f0->world_f0->scen_8c->players_4c[i]->field_a2 == 2)
+        if (this->player_f0->world_f0->world_8c->players_4c[i]->b_a2 == 2)
             continue;
         if (a1 > 0 && a2 == i && IsAlly_40D2D0(i))
             continue;
@@ -502,7 +502,7 @@ int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
             continue;
         if (!this->player_f0->V_58(i))
             continue;
-        PTRINT v = this->player_f0->world_f0->scen_8c->players_4c[i]->field_84->Get_4A2060();
+        PTRINT v = ((R61D460*)this->player_f0->world_f0->world_8c->players_4c[i]->score_84)->Get_4A2060();
         int s = this->field_f4[i];
         if (a4 > 1)
         {
@@ -527,9 +527,9 @@ int DiplomacyAIModule::M_40D160(int a1, int a2)
     int bestVal = -1;
     for (int i = 1; i < COUNT_61D460; i++)
     {
-        if (i == this->player_f0->world_f0->field_9c)
+        if (i == this->player_f0->world_f0->player_id)
             continue;
-        if (this->player_f0->world_f0->scen_8c->players_4c[i]->field_a2 == 2)
+        if (this->player_f0->world_f0->world_8c->players_4c[i]->b_a2 == 2)
             continue;
         if (a1 > 0 && a2 == i && IsEnemy_40D230(i))
             continue;
@@ -548,8 +548,8 @@ int DiplomacyAIModule::IsEnemy_40D230(int p)
 {
     if (p > 0)
     {
-        W61D460* w = this->player_f0->world_f0;
-        if (p <= w->scen_8c->count_48 && p != w->field_9c && w->field_d4[p] == 3)
+        RGE_Player* w = this->player_f0->world_f0;
+        if (p <= w->world_8c->player_count_48 && p != w->player_id && w->diplomacy[p] == 3)
             return 1;
     }
     return 0;
@@ -560,8 +560,8 @@ int DiplomacyAIModule::IsNeutral_40D280(int p)
 {
     if (p > 0)
     {
-        W61D460* w = this->player_f0->world_f0;
-        if (p <= w->scen_8c->count_48 && p != w->field_9c && w->field_d4[p] == 1)
+        RGE_Player* w = this->player_f0->world_f0;
+        if (p <= w->world_8c->player_count_48 && p != w->player_id && w->diplomacy[p] == 1)
             return 1;
     }
     return 0;
@@ -570,10 +570,10 @@ int DiplomacyAIModule::IsNeutral_40D280(int p)
 MATCH_FUNC(0x40D2D0)
 int DiplomacyAIModule::IsAlly_40D2D0(int p)
 {
-    W61D460* w = this->player_f0->world_f0;
-    if (p == w->field_9c)
+    RGE_Player* w = this->player_f0->world_f0;
+    if (p == w->player_id)
         return 1;
-    if (p > 0 && p <= w->scen_8c->count_48 && w->field_d4[p] == 0)
+    if (p > 0 && p <= w->world_8c->player_count_48 && w->diplomacy[p] == 0)
         return 1;
     return 0;
 }
@@ -583,11 +583,11 @@ int DiplomacyAIModule::IsAlliedWithUs_40D320(int p)
 {
     if (p > 0)
     {
-        W61D460* w = this->player_f0->world_f0;
-        if (p < w->scen_8c->count_48)
+        RGE_Player* w = this->player_f0->world_f0;
+        if (p < w->world_8c->player_count_48)
         {
-            RGE_Player* r = (RGE_Player*)w->scen_8c->players_4c[p];
-            if (r && r->IsSelf_4AAEE0(w->field_9c))
+            RGE_Player* r = w->world_8c->players_4c[p];
+            if (r && r->IsSelf_4AAEE0(w->player_id))
                 return 1;
         }
     }

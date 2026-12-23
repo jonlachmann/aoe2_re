@@ -141,7 +141,7 @@ public:
     void AddWorker_531F30(int a1, int a2, int a3);
     int M_531380(short* b, short* c);
     int ActionProgress_537B60(short* a, short* b, short* c, int d, int e);
-    void MoveTo_537B30(PTRINT target, float x, float y, float z);
+    char MoveTo_537B30(PTRINT target, float x, float y, float z);
     void SetType_533A60(PTRINT a1);
     bool M_537770();
     void RestoreMaster_537C90();
@@ -183,7 +183,7 @@ public:
     void SetHp_52EFF0(float v, char id);
     void Turn_52F850(int a1);
     void Retype_52F7F0(void* src);
-    void Reveal_52EA20(void* p, char area, int a3, int a4);
+    int Reveal_52EA20(void* p, char area, int a3, int a4);
     void Unreveal_52EA90(void* p, char area, int a3, int a4);
     void M_531550(char terrain);
     void M_531720();

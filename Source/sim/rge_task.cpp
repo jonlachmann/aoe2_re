@@ -1,4 +1,5 @@
 #include "ptrint.h"
+#include "ui/C_cluster_51FB60.hpp"   // RGE_Sound
 #include "C_vt62A0C0.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
@@ -194,9 +195,9 @@ void RGE_Task::Save_589F20(int fd)
     sub_4BEBD0(fd, &id, 2);
     id = (carryGfx_40 == 0) ? -1 : carryGfx_40->id_72;
     sub_4BEBD0(fd, &id, 2);
-    id = (gatherSnd_44 == 0) ? -1 : *(short*)((char*)gatherSnd_44 + 0xc);
+    id = (gatherSnd_44 == 0) ? -1 : gatherSnd_44->id_0c;
     sub_4BEBD0(fd, &id, 2);
-    id = (depositSnd_48 == 0) ? -1 : *(short*)((char*)depositSnd_48 + 0xc);
+    id = (depositSnd_48 == 0) ? -1 : depositSnd_48->id_0c;
     sub_4BEBD0(fd, &id, 2);
 }
 

@@ -25,7 +25,7 @@ S5BE940* S5BE940::Init_5BDDB0(int** table, int a2)
     field_8 = a2;
     field_68 = 0;
     for (int i = 0; i < 0x17; i++)
-        ((int*)this)[3 + i] = -1;
+        (&aiGoal_0c)[i] = -1;
     return this;
 }
 
@@ -40,16 +40,16 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     field_6c = 0;
     field_70 = 0;
     for (int i = 0; i < 0x17; i++)
-        ((int*)this)[3 + i] = -1;
+        (&aiGoal_0c)[i] = -1;
     sub_4BE980(fd, &type_4, 4);
     if (g_scenario_version_65dcf8 <= 1.0) {
-        sub_4BE980(fd, (int*)this + 3, 0x40);
+        sub_4BE980(fd, &aiGoal_0c, 0x40);
     } else {
         int n;
         sub_4BE980(fd, &n, 4);
-        sub_4BE980(fd, (int*)this + 3, n * 4);
+        sub_4BE980(fd, &aiGoal_0c, n * 4);
         for (; n < 0x17; n++)
-            ((int*)this)[3 + n] = -1;
+            (&aiGoal_0c)[n] = -1;
     }
     field_68 = 0;
     int len;
@@ -99,7 +99,7 @@ void S5BE940::Save_5BDFB0(int fd)
     sub_4BEBD0(fd, &type_4, 4);
     cnt = 0x17;
     sub_4BEBD0(fd, &cnt, 4);
-    sub_4BEBD0(fd, (int*)this + 3, 0x5c);
+    sub_4BEBD0(fd, &aiGoal_0c, 0x5c);
     if (field_6c)
         n = strlen((char*)field_6c) + 1;
     else
@@ -348,7 +348,7 @@ void S5BE940::Reset_5BE880()
 {
     type_4 = 0;
     for (int i = 0; i < 0x17; i++)
-        ((int*)this)[3 + i] = -1;
+        (&aiGoal_0c)[i] = -1;
     if (field_6c) {
         free_5F90B0(field_6c);
         field_6c = 0;

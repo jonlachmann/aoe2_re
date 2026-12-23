@@ -1,3 +1,4 @@
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628998.hpp"
 #include "crt/crt_callees.hpp"
@@ -17,7 +18,6 @@ public:
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x544D80 — two-argument constructor wrapper, field +0x40.
-extern char g_vt_628998f;
 // 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
 void __cdecl sub_4BE980(int file, void* buf, int len);
@@ -55,7 +55,7 @@ MATCH_FUNC(0x544D80)
 TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(PTRINT a1, int a2)
 {
     Init_409600(a1, 1);
-    *(void**)this = &g_vt_628998f;
+    SET_VTABLE(this, 628998);
     this->field_40 = a2;
     this->actionType_04 = 0x7b;
     return this;
@@ -66,7 +66,7 @@ TRIBE_Action_Housing* TRIBE_Action_Housing::Init_544D80(PTRINT a1, int a2)
 class C_vt628998_544DB0 : public T628998Action {
 public:
     ~C_vt628998_544DB0();
-    unsigned char State() { return *((unsigned char*)this + 0xc); }
+    unsigned char State() { return *((unsigned char*)this + OFF(RGE_Action, 0xc, 24)); }
 };
 MATCH_FUNC(0x544DB0)
 C_vt628998_544DB0::~C_vt628998_544DB0()

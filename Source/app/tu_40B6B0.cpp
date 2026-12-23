@@ -574,7 +574,7 @@ int C_vt61D384::Load_40C240(char* name, int w, int h, float dx, float dy, float 
 MATCH_FUNC(0x40C520)
 char* S40GetBulk::Get_40C520()
 {
-    return (char*)this + 0x1f8;
+    return (char*)this + PAD(0x1f8, 560)   /* name_1f8 */;
 }
 
 // New map size and origin shift: move every planned building by (dx, dy, dz)
