@@ -2830,6 +2830,11 @@ static inline int Top_455D00(TribeTechHelpScreen* s, int i, int cur)
     }
     return -1;
 }
+// Wave 12: still 12. ~5000 more bodies (search written with and without a
+// helper, helper with out parameters, index search, t / bot / top set in the
+// loop). Setting both t and b before the loop's break gives the original's
+// lea before `t < 0`, but then loses the ebp copy of the start index; no body
+// had both.
 WIP_FUNC(0x455D00)
 void TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -3905,27 +3910,31 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
     render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_background_art");
 }
 
+// Connector lines, 1 px wide, in colour color_1d64[11]; the cell a row is anchored on.
+static inline TTechCell& AnchorCell_458120(TribeTechHelpScreen* t, int j)
+{
+    return t->rows_804[j].cell[t->rows_804[j].f1c][t->rows_804[j].f20];
+}
+static inline void DrawBar_458120(TribeTechHelpScreen* t, int x0, int x1, int y)
+{
+    t->render_area_20->FillRect_461490(x0, y, x1, y + 1, (unsigned char)t->color_1d64[11]);
+}
+static inline void DrawStub_458120(TribeTechHelpScreen* t, int x, int y0, int y1)
+{
+    t->render_area_20->FillRect_461490(x, y0, x + 1, y1, (unsigned char)t->color_1d64[11]);
+}
+
 // 0x458120 — TribeTechHelpScreen::draw_lines: the tree's connector lines in
 // colour color_1d64[11]: per row cell linked to another cell of its row, a
 // vertical stub; per run of columns with the same id_4, a stub down from the
 // anchor column a, a bar across the run's rows and a stub down to each row;
 // per marked column, the links to its prerequisite columns.
-// WIP: full size (2096 vs 2110 B, ~240 normalized diff lines): structure and
-// block order match; the rest is register/slot choice. The original keeps the
-// post-increment y in ebp and spills the range-loop down-counter ([esp+0x38]);
-// ours enregisters the counter (edi) and spills y; stack slots are shifted by one
-// ([esp+0x28..0x34] vs ours [0x24..0x30]) in the row loop.
-// WIP: 226 instructions differ (was 234; permute: comm swap fee4 addition, swapped start/curId stores, reordered start/end/curId declarations). Left: register/scheduling differences.
-// 2026-12-21 wave 6 (227 -> 162): FillRect arguments as locals before the call (argloc sweep, three rounds):
-// the vertical drop's bottom `yb` in both j loops (189), the horizontal bar's `xs`/`xe` in the second
-// start/end block (166) and `xs`/`xe`/`c` in the first (162); single arguments 167..355.
-// 2026-12-23 wave 11 (162): plain-style whole-body search (30 choices: operand orders, locals, declaration
-// style): first descent ends at 238, stopped there; nothing below the current body.
-// 2026-12-23 wave 11 round 2 (162, no gain): 36 spellings of the first block 255 (only the `row` pointer gives 162); a
-// whole-body search on the structure score reaches 107 lines (from 124) at blk 242. The original pushes `y + 1`
-// before it computes xe and keeps y in ebp, so the xs/xe/c locals are likely a local minimum.
-// 2026-12-23 wave 11 round 3 (162, no gain): variables shared between the blocks or split per block (20 choices and all
-// pairs): nothing below 162.
+// 2026-12-23 wave 12 (162 -> 156; with registers and slots masked 116 -> 80): rewritten with inline
+// helpers for the bar, the stub and the anchor cell. `y++` as the bar's argument gives the original's saved
+// y + 4 with y + 5 in ebp; the xs/xe/c locals of wave 6 are gone.
+// Left: rows_804 / cell index are edi / ecx in the first block (original ecx / edi; colour priority 1008 against
+// 1040), curId and the saved y share [esp+0x1c] in the original, cols / found are ebp / edi in the last loop (edi / ebp).
+// Operand order, cell pointers and helpers in the first block: no effect or worse (~9000 bodies).
 WIP_FUNC(0x458120)
 void TribeTechHelpScreen::DrawLines_458120()
 {
@@ -3939,17 +3948,17 @@ void TribeTechHelpScreen::DrawLines_458120()
             for (int k = 0; k < 5; k++) {
                 if (rows_804[i].cell[r][k].f24c == 1 && rows_804[i].cell[r][k].f258 >= 0) {
                     TTechRow* row = &rows_804[i];
-                    int x = row->cell[rows_804[i].cell[r][k].f254][rows_804[i].cell[r][k].f250].f280 + fe54 / 2 + fee4 + fdc0;
-                    render_area_20->FillRect_461490(x,
-                        rows_804[i].cell[rows_804[i].cell[r][k].f254][rows_804[i].cell[r][k].f250].f284 + fe50 + fdc4 + fee8 + 1,
-                        x + 1, row->cell[r][k].f284 + fdc4 + fee8 - 1,
-                        (unsigned char)color_1d64[11]);
+                    int pc = rows_804[i].cell[r][k].f250;
+                    int pr = rows_804[i].cell[r][k].f254;
+                    int x = row->cell[pr][pc].f280 + fe54 / 2 + fee4 + fdc0;
+                    DrawStub_458120(this, x, rows_804[i].cell[pr][pc].f284 + fe50 + fdc4 + fee8 + 1,
+                        row->cell[r][k].f284 + fdc4 + fee8 - 1);
                 }
             }
         }
     }
-    int end = 0;
     int curId = cols_7fc[0].id_4;
+    int end = 0;
     int start = 0;
     int y;
     for (i = 0; i < colCount_7f8; i++) {
@@ -3969,17 +3978,13 @@ void TribeTechHelpScreen::DrawLines_458120()
                     end = i - 1;
                 int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
                 y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
-                render_area_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+                DrawStub_458120(this, x, y + 1, y + 4);
                 y += 4;
-                int xs = rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2;
-                int xe = fee4 + rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fe54 / 2 + 1;
-                unsigned char c = (unsigned char)color_1d64[11];
-                render_area_20->FillRect_461490(xs, y, xe, y + 1, c);
-                y++;
+                DrawBar_458120(this, AnchorCell_458120(this, start).f280 + fdc0 + fee4 + fe54 / 2,
+                    AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y++);
                 for (int j = start; j <= end; j++) {
-                    int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
-                    int yb = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1;
-                    render_area_20->FillRect_461490(x2, y, x2 + 1, yb, (unsigned char)color_1d64[11]);
+                    int x2 = AnchorCell_458120(this, j).f280 + fee4 + fdc0 + 0x20;
+                    DrawStub_458120(this, x2, y, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
                 }
             }
             if (a != b)
@@ -3992,16 +3997,13 @@ void TribeTechHelpScreen::DrawLines_458120()
     if (cols_7fc[a].f210 == 5) {
         int x = cols_7fc[a].f290 + fe54 / 2 + fee4 + fdc0;
         y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
-        render_area_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+        DrawStub_458120(this, x, y + 1, y + 4);
         y += 4;
-        int xs = rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2;
-        int xe = rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1;
-        render_area_20->FillRect_461490(xs, y, xe, y + 1, (unsigned char)color_1d64[11]);
-        y++;
+        DrawBar_458120(this, AnchorCell_458120(this, start).f280 + fdc0 + fee4 + fe54 / 2,
+            AnchorCell_458120(this, end).f280 + fdc0 + fee4 + fe54 / 2 + 1, y++);
         for (int j = start; j <= end; j++) {
-            int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
-            int yb = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1;
-            render_area_20->FillRect_461490(x2, y, x2 + 1, yb, (unsigned char)color_1d64[11]);
+            int x2 = AnchorCell_458120(this, j).f280 + fee4 + fdc0 + 0x20;
+            DrawStub_458120(this, x2, y, AnchorCell_458120(this, j).f284 + fee8 + fdc4 - 1);
         }
     }
     for (i = 0; i < colCount_7f8; i++) {
@@ -4022,15 +4024,12 @@ void TribeTechHelpScreen::DrawLines_458120()
                     if (found >= 0) {
                         int x = cols_7fc[i].f290 + fe54 / 2 + fee4 + fdc0;
                         y = cols_7fc[i].f294 + fe50 + fee8 + fdc4;
-                        render_area_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
+                        DrawStub_458120(this, x, y + 1, y + 4);
                         y += 4;
-                        render_area_20->FillRect_461490(cols_7fc[i].f290 + fdc0 + fee4 + fe54 / 2, y,
-                            cols_7fc[found].f290 + fdc0 + fee4 + fe54 / 2 + 1, y + 1,
-                            (unsigned char)color_1d64[11]);
-                        y++;
+                        DrawBar_458120(this, cols_7fc[i].f290 + fdc0 + fee4 + fe54 / 2,
+                            cols_7fc[found].f290 + fdc0 + fee4 + fe54 / 2 + 1, y++);
                         int x3 = cols_7fc[found].f290 + fe54 / 2 + fee4 + fdc0;
-                        render_area_20->FillRect_461490(x3, y, x3 + 1,
-                            cols_7fc[found].f294 + fee8 + fdc4 - 1, (unsigned char)color_1d64[11]);
+                        DrawStub_458120(this, x3, y, cols_7fc[found].f294 + fee8 + fdc4 - 1);
                     }
                 }
             }
@@ -4432,6 +4431,12 @@ done:
 // y1 is structurally closer (30 against 35 lines) at blk 81. A joint search over 18 choices (an inlined box test,
 // a shared flag, declaration and compare order, own loop variables): 75.
 // prioscan on this body: forcing the cell IV above x0 (loop 2) or y0 (loop 1) gives 63 / 68, best pair 56.
+// Wave 12: still 75. The original reloads x from the stack at every compare
+// and keeps x0 in eax; ours holds x in ebp for the whole function (frame
+// 0x20 against 0x1c). Separate per-item flags, flags in either block, range
+// helpers, hit-test helpers and every order of x0 / y0 / x1 / y1: ~10000
+// bodies, best 68 (y1 declared before x0, y flag zeroed before the cell test,
+// y tested first in loop 1), which is not nearer to the original's layout.
 WIP_FUNC(0x4596A0)
 int TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 {
