@@ -2389,6 +2389,8 @@ int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y
 // stores ecx to a conversion temp in the ay/angle slot (-32) and writes steps' home only in the loop
 // preheader ([esp+0x50]): steps stays a register range there (same 'home store at def' as 0x575F30).
 // angle block-scoped with the loop: 4.
+// 2026-12-23 wave 11 (2, unchanged): joint grids of about 10000 whole bodies (loop forms, declaration orders, the
+// uses of steps written out one by one, inline getters/int-to-float/divide helpers, long/unsigned steps): 2.
 WIP_FUNC(0x536450)
 int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
 {
