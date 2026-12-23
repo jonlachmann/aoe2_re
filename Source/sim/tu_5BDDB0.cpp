@@ -562,33 +562,9 @@ void S5BE940::Adjust_5BEC40(int limit)
 // local view kept: the player's +0x78 / +0x7C unit lists (T5E5CF0Player is TU-local in engine-late)
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #define F_5BEC70(i) (((&this->aiGoal_0c))[i])
-// WIP: structure matches; VC6 rotates the registers (ours ebx=0/ebp=n/edi=i, original
-// edi=0/ebx=n/ebp=i), so the frame slots shift, and it moves the i==11 test of
-// the v==-1 branch out of line. Tried ternary / nested-if / goto forms.
-// W11: logic fix: the area collect reads the p1 local, not *player1 (192 -> 125).
-// An `ok` flag local (this form, 104) gives the original n=ebx/i=ebp roles
-// (ralog: n splits into two webs, the n=0 web takes ebx) but materialises the
-// flag (setne) and pushes `used` to dl. The goto form with the unset block at
-// the end of the if(used) arm (`if (0) { unset: ... }`) gives the original's
-// block layout exactly (119) but n stays one web and i takes ebx. Tried also
-// `v != -1 || (i==10 && f6c) || ...` with an else arm, `goto have`, a const
-// ok flag (all fold to the 125 layout).
-// blk-near 2026-12-18: 13 tries + cached guided_search (no improvement), best blk 34 (baseline), no drop.
-// Tried move n init after early return (39), nested duplicated tails no ok (61), hoist used (34), unsigned char used (34),
-// hoist ok (34), char ok (65), ok at top (34), inline ternary (34), raw field ok values (61), pointer-arith read (34),
-// void* ok (61), ok=0 at declaration (34), swapped comparison operands (34); guided_search 34 -> 34.
-// 2026-12-21 (wave 5): goto-unset forms 52/65/61; `v == -1 && (i == 10 ? !f6c : (i != 11 || !f70))`
-// is 31 but materialises a sete the original does not have (not kept).
-// 2026-12-22 (wave 7, 34 -> 15): the unset test as `if (v == -1 && (i == 10 ? !field_6c : (i != 11 ||
-// !field_70))) goto unset;` with the unset block (`if (used != 2) return 0;`) after the switch behind a
-// `continue` (the original's layout: unset at the end of the if(used) arm), and in the case-4 loop
-// `found = 1` written before `if (units) *out = u;` (34 -> 18 alone; NOT the binary's order: the original
-// sets bl=1 after the store, the binary-order forms are 34). Left: the ternary's i == 10 arm materialises
-// `sete` (if/else-if goto forms 32..44, switch 44, inline helpers 18/19), cl vs dl for `used`.
-// 2026-12-22 wave 8 (15): the binary's v == -1 test is nested ifs (i == 10 -> f6c test + jmp; else i == 11 &&
-// f70), and nested forms give `used` the original's cl, but lay the i == 11 arm out of line (39; swapped arms
-// 43, `v != -1` else-if 32, with the found store in binary order 65); `!(i == 10 ? f6c : (i == 11 && f70))`: 15.
-WIP_FUNC(0x5BEC70)
+// MATCH (2026-12-23): the v == -1 test as gotos to `set` / `unset` (unset at the end of the used arm), `j = 0`
+// before `out` in case 4, and found set on both arms of the units test (C2 merges the two stores after it).
+MATCH_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int* count, RGE_Action_Object** obj,
                            RGE_Player** player1, RGE_Player** player2)
 {
@@ -604,8 +580,14 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
         char used = ((char*)array_0[type_4])[i];
         if (used) {
             int v = F_5BEC70(i);
-            if (v == -1 && (i == 10 ? !field_6c : (i != 11 || !field_70)))
+            if (v != -1)
+                goto set;
+            if (i == 10) {
+                if (!field_6c)
+                    goto unset;
+            } else if (i != 11 || !field_70)
                 goto unset;
+        set:
             if (used == 2) {
                 optional = 1;
                 set++;
@@ -614,16 +596,19 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
                 switch (i) {
                 case 4:
                     if (v > 0) {
+                        int j = 0;
                         RGE_Action_Object** out = units + n;
                         char found;
-                        int j = 0;
                         do {
                             found = 0;
                             RGE_Action_Object* u = world->GetObject_5EA420(((int*)field_68)[j]);
                             if (u) {
-                                found = 1;
-                                if (units)
+                                if (units) {
                                     *out = u;
+                                    found = 1;
+                                } else {
+                                    found = 1;
+                                }
                                 n++;
                                 out++;
                             }
