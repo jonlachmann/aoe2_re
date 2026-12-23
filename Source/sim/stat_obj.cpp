@@ -2996,45 +2996,21 @@ int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 }
 
 // 0x52B110 — the inverse of 0x52AFE0: drop this object's visibility.
-// WIP: only o/vis swap registers (original o=ebx, vis=ebp); 20 variants tried.
-// Batch 12 also tried (no change): the exact 0x52AFE0 shape (x0..y1 temps,
-// early return), int return with `return vis->...` (callees int), locals
-// declared at top, an o copy, me via if. Note 0x52AFE0 itself uses o=ebp.
-// Sweep 2 (no change): vis defined earlier (after if (o) / before r), me
-// before vis, early returns, a proto local for me, o->field_88 re-read in
-// one or both calls (both: area moves into bl, worse).
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Wave 5 (ralog): char `area` wants only ebx (+200), so whichever of o/vis is
-// coloured first takes ebp; ours o prio 26 > vis 24. vis must outrank o.
-// W7-6: SymPad scan 0..63: no change.
-// W8-7: inline IsMe(o) helper (12), area arms swapped (95): no gain.
-// 2026-12-17 prio hits: o (26) must fall under vis/me (24); 14 spellings of me/area/r/o tests: no move.
-// o = 2*3*N(blk7=5) + live-through -10; only a block-7 range fewer (N 5 -> 4) or vis +2 would flip it.
-// 2026-12-22 wave 9 (8): prioscan again: _o$=24 matches (vis/me win the tie on tie 30/24). N of blk8/blk11
-// (the Unexplore call blocks, vis/me +8 each) does not move with int-returning call wrappers, d/r/me copies or
-// accessor args (all propagated); early-return/flat forms of the o/r tests: 8. Second lever found: ralog's
-// `only ebx+200 area@L (prio=9 w=2)` term (the char param needs a byte reg across the ftol call) sends o to
-// ebp; `int a = area; if (..) a = 0; .. if (!a)` (a in area's home) gives o ebx / vis ebp like the original
-// (5, but movsx + dword store/test): find a spelling that keeps area a byte in memory without that term.
-// 2026-12-23 wave 10 (8): prio.sh: o = +6 (blk0 N=3) - 10 (live through blk1..6) + 30 (3 refs, blk7 N=5); the
-// shared #0 web (o test, area store, r > 0, the sete xor) is one of the N in blk0 and blk7, so one block-7
-// range fewer (o -6, vis -2) flips the order. No source moved it: `char a` copy (10, extra store), &area /
-// `*pa = 0` (8), ternary area/r/me (8..21), `r >= 1` / `!(r <= 0)` (cmp eax,1 or 8), area arms swapped (26),
-// me before vis (12), me/vis inline (12..38), goto label / do-while(0) / for-break around vis+me (merged, 8).
-WIP_FUNC(0x52B110)
+// 2026-12-23 wave 11: the default range goes into its own local by a ?: (an `if (r == -1) r = ..;` on the
+// parameter puts vis below o in the colour order).
+MATCH_FUNC(0x52B110)
 void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 {
     if (o) {
         RGE_Master_Static_Object* u = master_08;
         if (u->id_10 == 0x70)
             area = 0;
-        if (r == -1)
-            r = (int)u->line_of_sight_2c;
-        if (r > 0) {
+        int range = r == -1 ? (int)u->line_of_sight_2c : r;
+        if (range > 0) {
             T627094Vis* vis = ((T627094Vis*)o->visible_88);
             int me = o->player_id == o->world_8c->curr_player_94;
             if (!area)
-                vis->Unexplore_5DE000((int)world_x_38, (int)world_y_3c, r, d, me, id_04, field_80);
+                vis->Unexplore_5DE000((int)world_x_38, (int)world_y_3c, range, d, me, id_04, field_80);
             else if (u->radius_x_34 > 0.0f && u->radius_y_38 > 0.0f)
                 vis->UnexploreRect_5DE320((int)(world_x_38 - u->radius_x_34), (int)(world_y_3c - u->radius_y_38),
                     (int)(u->radius_x_34 + world_x_38 - 0.01f), (int)(u->radius_y_38 + world_y_3c - 0.01f), me, id_04, field_80);
