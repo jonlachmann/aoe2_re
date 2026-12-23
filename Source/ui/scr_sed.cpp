@@ -6374,32 +6374,10 @@ void TRIBE_Screen_Sed::Setup_50E2C0()
 // the ten tab buttons, the per-tab control groups (+0x18 anchored layout,
 // +0x1C absolute rects) and, for tabs 4 / 10, the unit lists with their
 // scroll bars shown only when the list overflows.
-// WIP, 53 diff lines, size exact (7600): (1) tab 10: orig reloads +0xD54 into
-// ecx for its own +0x18 call and assigns below = +0xD54 after it; written that
-// way (below after the call) VC6 swaps below/half into ebx/edi everywhere
-// (73 lines), so below is assigned before the call (ours reuses edi as ecx).
-// (2) first x/y loop: orig x=edi, y=ebx, ptr=ebp; ours ptr=edi, x=ebx, y=ebp
-// (an index form gets the roles right but adds a per-row base pointer, +16 bytes).
-// Local declaration order matters here (permute.py found it).
-// Wave 5 (ralog): p prio 462 > x 412 > y 328; p's declaration position, an
-// early `p = field_a54`, x assigned before p, and two pointers (a38/a54) don't
-// reorder them; `field_a38[i]/field_a54[i]` with a running i gets the roles
-// but adds the per-row base pointer.
-// blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 30 (baseline), no drop.
-// wave 4 2026-12-21 (blk 30): with `below = field_d54;` after the d54 call (the original's reload) the
-// regs swap because half (420) beats below (406); raforce below >= 421 gives 27, plus `_p$` <= 300 gives 13
-// (prioscan on that form: closer 13, pairs only). The p loop as `field_a38[k]/field_a54[k]` with a
-// running k gets x/y/ptr right (21) but adds the per-row base IV; p++ forms, `x = 200` before p: 30.
-// wave 5 2026-12-21 (blk 30 -> 21): the a38/a54 grid loop as `field_a38[i]/field_a54[i]` with a running i
-// (x/y/ptr roles right); left: C2 then rebuilds the row base per outer iteration (`mov eax,[esp+0x14];
-// mov ebp,eax; add eax,8`) where the original runs one pointer across both loops. Base pointer inside the
-// row/inner loop, `i++` in the for header, `self->`: 21..29.
-// Tried scoped d54 local for below/call (30), move below assignment after field_d54 call (67),
-// swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
-// wave 6 2026-12-21: block-local k, `field_a54[i++]`, `i++` in the for header, a do-while for either
-// loop, `field_a54[i - 7]` for a38, a `q = &field_a54[i]` pointer: 21..25 (the per-row base stays).
-// 2026-12-23 wave 11 (21): partial form search (x/y loop forms, `below` placement, declaration orders): best 21.
-WIP_FUNC(0x511830)
+// The a38 / a54 grid loops over column and row counters (positions and index computed from them); the third of
+// the height and `half / 2` are written out at each use (C2's own CSE holds them), `below` is set after the
+// d54 call.
+MATCH_FUNC(0x511830)
 void TRIBE_Screen_Sed::Layout_511830()
 {
 #ifndef MATCHED_NATIVE
@@ -6408,7 +6386,6 @@ void TRIBE_Screen_Sed::Layout_511830()
     TPanel* below;
     int x;
     int h;
-    int lh;
     int half;
     int vis;
 
@@ -6441,32 +6418,31 @@ void TRIBE_Screen_Sed::Layout_511830()
         }
     } else if (tab_8d8 == 10) {
         h = GetHeight_5C05A0() - 190;
-        below = panel_d54;
         panel_d54->SetPositioning_18(7, 0, 10, 2, 0, 225, 225, 22, 22, 0, (int)button_940, 0, 0);
-        lh = (h - 66) / 3;
-        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)below, 0, 0);
-        half = list_d4c->GetHeight_5C05A0() / 2;
-        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)list_d4c, (int)panel_d54, 0, (int)button_d68);
-        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)list_d4c, (int)button_d64, 0, (int)button_d5c);
+        below = panel_d54;
+        list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (int)below, 0, 0);
+        half = list_d4c->GetHeight_5C05A0();
+        button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (int)list_d4c, (int)panel_d54, 0, (int)button_d68);
+        button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (int)list_d4c, (int)button_d64, 0, (int)button_d5c);
         if (list_d4c->GetLineCount_4BCE40() > ((S4BCE50*)list_d4c)->GetVisibleLines_4BCE50()) {
-            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, lh, 0, (int)panel_d54, 0, 0);
-            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, lh, (int)list_d4c, (int)panel_d54, 0, 0);
-            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)panel_d50, (int)panel_d54, 0, (int)button_d68);
-            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)panel_d50, (int)button_d64, 0, (int)button_d5c);
+            list_d4c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, (h - 66) / 3, 0, (int)panel_d54, 0, 0);
+            panel_d50->SetPositioning_18(7, 1, 0, 1, 0, 20, 20, 100, (h - 66) / 3, (int)list_d4c, (int)panel_d54, 0, 0);
+            button_d64->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half / 2, half / 2, (int)panel_d50, (int)panel_d54, 0, (int)button_d68);
+            button_d68->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half / 2, half / 2, (int)panel_d50, (int)button_d64, 0, (int)button_d5c);
         }
         button_d58->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, 0, (int)list_d4c, 0, 0);
         button_d5c->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)button_d58, (int)list_d4c, 0, 0);
         button_d60->SetPositioning_18(7, 0, 1, 0, 1, 75, 75, 22, 22, (int)button_d5c, (int)list_d4c, 0, 0);
         panel_d74->SetPositioning_18(7, 0, 5, 0, 0, 225, 225, 22, 22, 0, (int)button_d58, 0, 0);
         list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)panel_d74, 0, (int)button_d80);
-        half = list_d6c->GetHeight_5C05A0() / 2;
-        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)list_d6c, (int)panel_d74, 0, (int)button_d7c);
-        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)list_d6c, (int)button_d78, 0, (int)button_d80);
+        int half2 = list_d6c->GetHeight_5C05A0();
+        button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)list_d6c, (int)panel_d74, 0, (int)button_d7c);
+        button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)list_d6c, (int)button_d78, 0, (int)button_d80);
         if (list_d6c->GetLineCount_4BCE40() > ((S4BCE50*)list_d6c)->GetVisibleLines_4BCE50()) {
             list_d6c->SetPositioning_18(7, 0, 0, 0, 1, 200, 200, 100, h, 0, (int)panel_d74, 0, (int)button_d80);
             panel_d70->SetPositioning_18(7, 1, 0, 1, 1, 20, 20, 100, h, (int)list_d6c, (int)panel_d74, 0, (int)button_d80);
-            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half, half, (int)panel_d70, (int)panel_d74, 0, (int)button_d7c);
-            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half, half, (int)panel_d70, (int)button_d78, 0, (int)button_d80);
+            button_d78->SetPositioning_18(7, 0, 0, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)panel_d70, (int)panel_d74, 0, (int)button_d7c);
+            button_d7c->SetPositioning_18(7, 0, 1, 0, 1, 25, 25, half2 / 2, half2 / 2, (int)panel_d70, (int)button_d78, 0, (int)button_d80);
         }
     }
     panel_908->SetPositioning_18(7, 1, 6, 0, 3, 0, 0, 0, 0, (int)below, (int)button_940, 0, (int)ctl_parent_914);
@@ -6531,12 +6507,10 @@ void TRIBE_Screen_Sed::Layout_511830()
     drop_down_panel_a2c->SetFixedPos_1C(4, 52, 150, 22);
     panel_a80->SetFixedPos_1C(4, 78, 170, 22);
     drop_down_panel_a30->SetFixedPos_1C(4, 100, 170, 22);
-    i = 0;
-    for (x = 200; x < 350; x += 75)
-        for (y = 22; y < 110; y += 44) {
-            label_a38[i]->SetFixedPos_1C(x, y - 20, 70, 20);
-            edit_a54[i]->SetFixedPos_1C(x, y, 70, 20);
-            i++;
+    for (x = 0; x < 2; x++)
+        for (y = 0; y < 2; y++) {
+            label_a38[x * 2 + y]->SetFixedPos_1C(200 + x * 75, 2 + y * 44, 70, 20);
+            edit_a54[x * 2 + y]->SetFixedPos_1C(200 + x * 75, 22 + y * 44, 70, 20);
         }
     panel_a70->SetFixedPos_1C(400, 2, 100, 20);
     panel_a74->SetFixedPos_1C(400, 22, 125, 20);
