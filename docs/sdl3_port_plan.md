@@ -250,3 +250,14 @@ One or two agents at a time, in sequence. Each works in a worktree, gates every 
 3. Then Phase 4, seam by seam.
 
 The last matching waves can keep running beside Phase 1, as long as they don't edit the same files.
+
+## The Mac app
+
+`Scripts/build_app.sh` packs what `Scripts/build_matched.sh` linked as `build/app/Age of Empires II Native.app` and a zip of it, with SDL3,
+FreeType and libpng inside. It holds no game files. On its first start (`Source/platform/install.cpp`) it asks for the folder of a 1999
+installation, checks `empires2.exe` (only link time 0x37DDFC16) and the data files, and copies the folder to
+`~/Library/Application Support/Age of Empires II Native/Game`. The game runs there: saves, settings and `native.log` are in the same place.
+
+- Apple silicon only, and not older than the macOS that Homebrew's libraries were built for (`LSMinimumSystemVersion`).
+- The signature is ad hoc. On another Mac the first start has to be allowed in System Settings, Privacy & Security.
+- Tests: `AOE_DATA_DIR` replaces the place in the Library, `AOE_GAME_FOLDER` answers the folder question.
