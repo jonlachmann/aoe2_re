@@ -3927,6 +3927,10 @@ void TRIBE_Game::QuitGame_5B8800()
 // LoadGame merge. The fail label (base) merges right but lays the fail block out after its last pred.
 // 2026-12-23 wave 10 (57 -> 53): the 928 arm's `if (!Ptr9A9) return 0;` guard as `if (Ptr9A9) {sprintf;
 // setup.file = file;} else return 0;` (B9's elsewrap, variant B).
+// 2026-12-23 wave 11 (53 -> 47): the map clear and the Set_422220 loop are one loop (VC6 splits the constant fill
+// off into rep stosd, 51), and direct returns at all exits (47; product of 23 return/goto placements: 47..58, flag
+// and select forms 49..53). Left: the LoadGame call kept from the 928 arm (orig: first arm) and the frame slots:
+// orig {count, names ptr} {nextId, p} {idx, speed}, ours {nextId, names} {count, team} {k, speed}.
 WIP_FUNC(0x5B88C0)
 int TRIBE_Game::LaunchGame_5B88C0(int a1)
 {
@@ -4017,22 +4021,23 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     }
     if (Get9D4_421780())
     {
-        if ((saved = LoadGame_41CB00(0, 1)) == 0)
-        {
-fail:
+        saved = LoadGame_41CB00(0, 1);
+        if (saved == 0)
             return 0;
-        }
     }
     else if (Get928_421760())
     {
-        if ((saved = LoadGame_41CB00(setup.file, 0)) == 0)
-            goto fail;
+        saved = LoadGame_41CB00(setup.file, 0);
+        if (saved == 0)
+            return 0;
     }
     else
         saved = 0;
-    memset(map, 0xff, sizeof(map));
     for (i = 0; i < 9; i++)
+    {
+        map[i] = -1;
         Set_422220(i, 0);
+    }
     nextId = 0;
     if (IsZero928_421770() && !Get9D4_421780())
         count = 8;
@@ -4183,7 +4188,7 @@ named:
     if (saved != 0)
         saved->Delete(1);
     if (setup.count == 0)
-        goto fail;
+        return 0;
     for (i = 0; i < WORLD_5B88C0->count_48; i++)
         Clear_422240(i);
     if (CV_PTR(0x80) != 0)
