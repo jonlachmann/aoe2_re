@@ -449,22 +449,6 @@ struct Obj55EB60 {
     unsigned char b4f;            // +0x4F
 };
 #endif
-// WIP: logic from the asm (jump table 0,1,3,2 decoded), first draft. Left:
-// register roles (orig: i ebp, this esi, i*24 ebx, o/t edi, then rr ebp and
-// score esi; ours keeps this in ebp all along), the ty-branch Get(0xEC) call is
-// tail-merged into the switch's shared call in ours, and VC6 threads the
-// class-0x21 tests into the `> 5` check (the original re-tests).
-// WIP: 222 instructions differ (was 233; permute: temp tmp1=t->id_4, parens around t->type_8->f16, swapped best after *x/*y stores; cleaned parens; kept tmp1 for gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x24 vs ours 0x20)
-// WIP: 195 instructions differ (was 222; permute: parens around t->y_3c kept for gain). Left: register/scheduling differences.
-// guided search 2026-12-17: blk 190 -> 176 via L1718 goto fail -> `return -1;`
-// 2026-12-21 wave 3 (176 -> 175): permuter parens around t->y_3c removed.
-// 2026-12-21 wave 5 (175 -> 158): the ZoneAt row as an `unsigned char ry` local (scripted argument-local
-// sweep; an int local 174). Left: register/scheduling differences throughout.
-// 2026-12-21 wave 6 (139 -> 138): the lim attribute read's player_100 through an accessor (accgreedy).
-// 2026-12-21 wave 6 (158 -> 139): the first class test and the `!= 7` test re-read t->type_8->cls_16
-// instead of the c2 copy (copysub sweep + a greedy over the 13 c2 sites).
-static inline Player55FA40* AcG55EB60_29(C_cluster_55FA40* p) { return p->player_100; }
 
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
@@ -2306,7 +2290,9 @@ void C_cluster_55FA40::Clear_55EB20(int x, int y)
     grid_300.Set_4736C0(x, y, 0);
 }
 
-WIP_FUNC(0x55EB60)
+// 2026-12-23 (wave 11, 138 -> 0): no copies of the class, record or zone row (recs_114c[k][i].x and
+// t->type_8->cls_16 at every use), the world as a local before GetObject, best stored before the score.
+MATCH_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
 {
@@ -2339,7 +2325,8 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         for (int j = 0; j < nskip; j++)
             if (skip[j] == recs_114c[k][i].id_0)
                 goto next;
-        Obj55EB60* t = (Obj55EB60*)g_game_6645c4->world_41C->GetObject_5EA420(recs_114c[k][i].id_0);
+        RGE_Game_World* w = g_game_6645c4->world_41C;
+        Obj55EB60* t = (Obj55EB60*)w->GetObject_5EA420(recs_114c[k][i].id_0);
         if (!t) {
             recs_114c[k][i].b_d = 1;
             if (ids_11cc[k] == recs_114c[k][i].id_0)
@@ -2348,7 +2335,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         }
         int lim = -1;
         if (ty)
-            lim = AcG55EB60_29(this)->attrs.Get_579640(0xec);
+            lim = player_100->attrs.Get_579640(0xec);
         else {
             switch (k) {
             case 0:
@@ -2377,8 +2364,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
             if (t->type_8->cls_16 == 5 || t->type_8->cls_16 == 0x1f)
                 continue;
         }
-        short tid = t->type_8->id_10;
-        if (tid == 0x32) {
+        if (t->type_8->id_10 == 0x32) {
             if (t->owner_c->id_9c != player_100->f0f0->id_9c)
                 continue;
             if (t->f48 != 2)
@@ -2398,7 +2384,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         }
         if (t->type_8->cls_16 == 7 && t->b4f > 3)
             continue;
-        if (tid == 0x30 && t->f48 == 2
+        if (t->type_8->id_10 == 0x30 && t->f48 == 2
             && player_100->attrs.CountNear_581020(t) < player_100->attrs.Get_579640(0xcc))
             continue;
         if (t->type_8->id_10 == 0x30 && t->f48 > 2 && t->b4f > 7)
@@ -2409,15 +2395,13 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
             if (player_100->f0f0->map_88->Get_5DDB50((int)t->x_38, (int)t->y_3c) != 0xf)
                 continue;
         }
-        short c2 = t->type_8->cls_16;
         if (t->type_8->cls_16 == 9 && t->b4f > 3)
             continue;
-        if (c2 == 0x21 && t->b4f > 2)
+        if (t->type_8->cls_16 == 0x21 && t->b4f > 2)
             continue;
-        if ((c2 == 5 || c2 == 0x1f || c2 == 0x21) && t->b4f > 5)
+        if ((t->type_8->cls_16 == 5 || t->type_8->cls_16 == 0x1f || t->type_8->cls_16 == 0x21) && t->b4f > 5)
             continue;
-        Rec18_55FA40* rr = &recs_114c[k][i];
-        int score = rr->f8 * 10;
+        int score = recs_114c[k][i].f8 * 10;
         float dx = o->x_38 - t->x_38;
         float dy = o->y_3c - t->y_3c;
         float d = (float)sqrt(dy * dy + dx * dx);
@@ -2425,37 +2409,36 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
             score -= 40;
         else if (d > 4.0f)
             score += 40;
-        if (c2 == 0x3a)
+        if (t->type_8->cls_16 == 0x3a)
             score -= 100;
-        else if (c2 == 7)
+        else if (t->type_8->cls_16 == 7)
             score -= 75;
-        else if (c2 == 0x21) {
+        else if (t->type_8->cls_16 == 0x21) {
             if (ty)
                 score += 50;
             else
                 score -= 50;
         } else if (t->type_8->id_10 == 0x32)
             score -= 50;
-        if (t->type_8->cls_16 != 7 && c2 != 0x3a)
-            score += (unsigned char)rr->b_6 / 50;
+        if (t->type_8->cls_16 != 7 && t->type_8->cls_16 != 0x3a)
+            score += (unsigned char)recs_114c[k][i].b_6 / 50;
         else {
-            score += (unsigned char)rr->b_6 / 150;
+            score += (unsigned char)recs_114c[k][i].b_6 / 150;
             if (t->b4f > 2)
                 score += 200;
         }
-        if ((c2 == 9 || c2 == 0xa) && t->f48 > 2 && t->f44 > 25.0f)
+        if ((t->type_8->cls_16 == 9 || t->type_8->cls_16 == 0xa) && t->f48 > 2 && t->f44 > 25.0f)
             score -= 25;
         if (best && score >= bestScore)
             continue;
-        if (c2 != 0x21 || ty == 1) {
-            unsigned char ry = rr->y_5;
-            if (o->ZoneAt_52BDB0(rr->x_4, ry) != zone)
+        if (t->type_8->cls_16 != 0x21 || ty == 1) {
+            if (zone != o->ZoneAt_52BDB0(recs_114c[k][i].x_4, recs_114c[k][i].y_5))
                 continue;
         }
+        best = &recs_114c[k][i];
         bestScore = score;
         *x = t->x_38;
         *y = t->y_3c;
-        best = &recs_114c[k][i];
         }
 next:;
     }
@@ -2466,7 +2449,6 @@ next:;
         *p3 = best->id_10;
         return best->id_0;
     }
-fail:
     return -1;
 #else
     return -1;
