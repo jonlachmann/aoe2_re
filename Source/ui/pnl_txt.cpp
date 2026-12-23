@@ -868,6 +868,7 @@ void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 // 2026-12-23 wave 11 (7 -> 4): the guard arms set `ok`, tested after them (threaded after layout): guards exact.
 // Left: the append loop stores through nn (eax) where the original uses tail (edi). 40 spellings of the nn / tail / tail->next
 // copy (while, link pointer, else arms, int/void* nn, old-tail swap): 4..24; a second tail->next read makes a &tail->next IV (8).
+// 2026-12-23 wave 11 (4): joint grid (370 compiles): nothing below 4. Left: ours stores through eax = nn, the original through edi = tail.
 WIP_FUNC(0x4BA6E0)
 int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
@@ -2173,6 +2174,8 @@ void TTextPanel::DrawBorder_4BC560()
 // wave 6 2026-12-21 (blk 112 -> 108): the character-skip loop with its exit test at the top of an
 // endless `while (1)` (A5 loopx.py; `for (;;)` with the same test stays at 112).
 // 2026-12-23 wave 11, 108: single-x, flag and loop variants, `||`/`&&` splits, loop-guard flips: best 108.
+// 2026-12-23 wave 11 (108): joint grid (616 compiles): 106 at best, and only with an int len2, which contradicts the original's
+// movsx word; not applied. Left: the original has y in ebx and x in dc's param home (ours: x prio 137, y 128).
 WIP_FUNC(0x4BC750)
 void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {

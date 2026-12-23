@@ -774,6 +774,7 @@ void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
 // g_comm_handler_664520 load), the original one (so its first sprintf lea takes eax). buf vs &buf[0], 1 + i,
 // unsigned/top-scoped/split lat, a state local, a p = i + 1 local, `!arr_830[i]`: 2.
 // 2026-12-23 wave 11, 2: `||`/`&&` splits, loop-guard flips: no gain. Left: our Latency line makes two rr picks, the original makes one before the first sprintf lea.
+// 2026-12-23 wave 11 (2): joint grid (240 s): nothing below 2.
 WIP_FUNC(0x45BFD0)
 void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
 {

@@ -1004,6 +1004,8 @@ void TRIBE_Scenario::ApplyPlayerLists_5C21F0(TRIBE_Player* p)
 
 // 2026-12-23 wave 11 (175 -> 154, orsplit): the last loop's `(action == -1 || action == 0x6e)` guard as two ifs. The same
 // split at any other loop, or a second one on top: no gain. casesplit (own copy per shared case label): no gain.
+// 2026-12-23 wave 11 (154): joint grid (1436 compiles, self/this and split per loop, flag, bits, head): nothing below 154. A char
+// flag gives 134 but the original stores a dword. The original has actor in ebp and action in edi and stores the flag as an immediate.
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)

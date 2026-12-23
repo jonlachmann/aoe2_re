@@ -4026,6 +4026,8 @@ void TRIBE_Player::Flags_5A2640()
 // obj, then id after the flags store), so IL order decides, and that follows the split pieces' creation order
 // (priolog: cls's piece is made after colour pass 3, this's after pass 5; the original needs this's first). Not the
 // C1 counter (SymPad 0..64: 2 everywhere); prioscan 482 compiles, guided_search: no.
+// 2026-12-23 wave 11 (2): joint grid (2090 compiles, 3 seeds), hoist and split sweeps, annealed edits: always 2. Left: the
+// back edge reloads cls (ebp) before this (edi); the original reloads this first.
 WIP_FUNC(0x5A2800)
 int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help)
 {

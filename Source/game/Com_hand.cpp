@@ -2715,6 +2715,8 @@ int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4
 // prio -16 and is recoloured to ebx afterwards; the original has data edx / size ebx (data coloured first).
 // `new char[h.size]`, `0x20c <= h.size` (6), flipped second test (7), data/sz locals, &h.data[0x20c]: 6; prioscan: no.
 // 2026-12-23 wave 11, 6: helper/reference/struct-copy forms, `||`/`&&` splits, loop-guard flips, accessor removal: no gain.
+// 2026-12-23 wave 11 (6): 14 more forms of the h.size / h.data block (pointer and size locals, index, flipped, struct copies, flag):
+// 6..7. The original colours data before size.
 WIP_FUNC(0x427600)
 int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
@@ -7107,6 +7109,7 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
 // cross-jumping into arm 1's `mov eax,1` tail (32); ok for the whole function (20), `return fh + 1` (18).
 // The esi it uses is arm 2's registered zero constant (the `push esi` / `mov [..],esi` zeros).
 // 2026-12-23 wave 11, 18: status/result-variable forms and per-site send argument locals 18..32, splits, loop-guard flips: no gain.
+// 2026-12-23 wave 11 (18): joint grid, 7 dimensions: nothing below 18.
 WIP_FUNC(0x4312B0)
 int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {

@@ -250,6 +250,8 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 // 2026-12-23 wave 11 (73 -> 40): clean body found by a joint grid (2000+ compiles): one nr pointer stepped with i for
 // both arms, unsigned slen, no loop copies. Left: the long arm computes `is * 9` before reading tab[5]; the loop counter
 // is in esi with nr in memory (ours nr in esi, i in edi); nr/k home slots swapped.
+// 2026-12-23 wave 11 (40): 3-D table index, own nr / i per loop, nr stepped or indexed, decl orders (185 compiles): 40. The
+// original's nr has a different home in each loop (0x14, 0x10), yet two nr variables give 42 and up.
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {

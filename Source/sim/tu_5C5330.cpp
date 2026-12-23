@@ -757,6 +757,7 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 // is normalised (same bytes).
 // 2026-12-23 wave 11 (85 -> 76): Find_130's world argument read plainly (accessor dropped). Copies of case 0x64's
 // fail path, status/nested forms of case 0x6f, direct x/y reads: 91 and up. Left: one more rr pick on the 0x64 fail path.
+// 2026-12-23 wave 11 (76): joint grid over the whole body (1130 compiles): nothing below 76.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {

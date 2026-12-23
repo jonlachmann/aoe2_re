@@ -3574,6 +3574,7 @@ char RGE_Game_World::SaveFile_5E7290(char* name)
 // permuter's num-first order there loaded +8 before +4). Left: only the two
 // write loops' type byte (orig cl, ours al; the temp has no colour terms).
 // 2026-12-23 wave 11, 6: one/inverted/goto conditions, splits, loop-guard flips: no gain. Left: type byte in cl (ours al) in the two write loops.
+// 2026-12-23 wave 11 (6): joint grid (546 compiles): nothing below 6.
 WIP_FUNC(0x5E7330)
 void RGE_Game_World::Save_5E7330(int fd, char* name)
 {
