@@ -87,67 +87,57 @@ void TSyncChecker::SetInt_43A0B0(int v)
 // players' records for the same turn whose seven values agree / differ, and
 // the players in state 2 (dropped). 0 when agree + differ < dropped - 1, else
 // whether the differing records outnumber the agreeing ones.
-// WIP: the original keeps a third counter at [esp+0xC] that is zeroed and
-// read but never incremented (agree [+0x10], differ [+0x14]); as a scalar
-// VC6 folds it to 0, as int[3] or a struct the array lands above the spills
-// (or is folded), volatile breaks the loads. The inner loop also keeps its
-// count in memory and field_20 in eax (ours spills field_20). Park.
-// W5-02: three scalars with their address taken by an empty inline helper:
-// no better (74 lines; differ stays in a register, frame 0x18).
-// 2026-12-21 (wave 4, 40): reading the never-incremented counter through a pointer to it (array or
-// scalar, at the top or at the final test) still folds it to 0 (40-42).
-// 2026-12-21 wave 5 (40 -> 34): the search loop's exit test at the top of an endless for (the
-// rotated guard and the not-found return as in the original). Left: the never-incremented counter.
-// 2026-12-21 wave 6 (34 -> 19): LOGIC FIX. There is no never-incremented counter: the original
-// counts agree ([esp+0xC], all seven equal), differ ([+0x10]) and dropped players ([+0x14], state 2)
-// separately; ours had added the dropped players to differ and kept a dead third counter. Three
-// scalars zeroed differ/agree/dropped (the original's store order). Left: the inner loop keeps its
-// down-count in a register and spills the +0x20 value (orig: count in memory, +0x20 in eax).
-// 2026-12-21 wave 6 (19): prioscan best 14 (the loop counter temp to the top, #0 down); a pointer walk with a
-// named down-count 71; unsigned/<=/function-scope j, v20 first: 19..65.
-WIP_FUNC(0x43A0C0)
+// Three counters: agree (all seven equal), differ, dropped players (state 2), zeroed differ/agree/dropped.
+// 2026-12-23 wave 11 (19 -> 0): the search copies the seven values and sets a flag in its hit arm; the rest follows
+// the loop. With the values read after the search, the inner loop's down-count took the register field_20 needs.
+MATCH_FUNC(0x43A0C0)
 int TSyncChecker::Compare_43A0C0(int id, int turn)
 {
+    int v4, vc, v10, v14, v18, v1c, v20;
     int agree, differ, dropped;
     differ = 0;
     agree = 0;
     dropped = 0;
-    for (unsigned i = 1; ; i++)
+    unsigned i;
+    int found = 0;
+    for (i = 1; i <= 0x36; i++)
     {
-        if (i > 0x36)
-            return 0;
         if (recs_38[i].player_0 == id && recs_38[i].field_8 == turn)
         {
-            int v4 = recs_38[i].field_4;
-            int vc = recs_38[i].field_c;
-            int v10 = recs_38[i].field_10;
-            int v14 = recs_38[i].field_14;
-            int v18 = recs_38[i].field_18;
-            int v1c = recs_38[i].field_1c;
-            int v20 = recs_38[i].field_20;
-            for (int j = 1; j < 0x37; j++)
-            {
-                if (recs_38[j].player_0 != id && recs_38[j].field_8 == turn)
-                {
-                    if (v4 == recs_38[j].field_4 && vc == recs_38[j].field_c
-                        && v10 == recs_38[j].field_10 && v14 == recs_38[j].field_14
-                        && v18 == recs_38[j].field_18 && v1c == recs_38[j].field_1c
-                        && v20 == recs_38[j].field_20)
-                        agree++;
-                    else
-                        differ++;
-                }
-            }
-            for (int p = 1; p <= 9; p++)
-            {
-                if (comm_0->PlayerState_42D580(p) == 2)
-                    dropped++;
-            }
-            if (agree + differ < dropped - 1)
-                return 0;
-            return differ > agree;
+            v4 = recs_38[i].field_4;
+            vc = recs_38[i].field_c;
+            v10 = recs_38[i].field_10;
+            v14 = recs_38[i].field_14;
+            v18 = recs_38[i].field_18;
+            v1c = recs_38[i].field_1c;
+            v20 = recs_38[i].field_20;
+            found = 1;
+            break;
         }
     }
+    if (!found)
+        return 0;
+    for (int j = 1; j < 0x37; j++)
+    {
+        if (recs_38[j].player_0 != id && recs_38[j].field_8 == turn)
+        {
+            if (v4 == recs_38[j].field_4 && vc == recs_38[j].field_c
+                && v10 == recs_38[j].field_10 && v14 == recs_38[j].field_14
+                && v18 == recs_38[j].field_18 && v1c == recs_38[j].field_1c
+                && v20 == recs_38[j].field_20)
+                agree++;
+            else
+                differ++;
+        }
+    }
+    for (int p = 1; p <= 9; p++)
+    {
+        if (comm_0->PlayerState_42D580(p) == 2)
+            dropped++;
+    }
+    if (agree + differ < dropped - 1)
+        return 0;
+    return differ > agree;
 }
 
 // 0x43A1F0 — two state bits per player slot 1..8 (bit pair 2*(p-1)):
