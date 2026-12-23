@@ -3130,20 +3130,16 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 #endif
 }
 
-// 2026-12-22 wave 9 (8): `int* tp = &team; *tp = ..` folds (8); `TCommandLog* q` + q->mode_540 per test 44,
-// full chains 17: C2 CSEs the mode load across the ifs unless the team stores kill it (no lea of team in the
-// original, so team is not address-taken there either).
-// 2026-12-23 wave 10 (8): the original's mode reloads are not an alias effect C2 sees from &team: `int* tp`/`int&`
-// team stores with full chains 17 (mode still CSE'd into ecx), with the mode pointer 8; prioscan, guided_search: no.
-// 2026-12-23 wave 11 (8): the mode tests as else-ifs, switch, log pointer or full chain, in both store orders: 8..51.
-// Joint grid of 309 bodies (mode, store order, locals, dispatch forms): 8.
-// 2026-12-23 wave 11 round 2 (8): the mode reloads are register pressure, not aliasing: the matched sibling 0x4E45C0 has the
-// same table and keeps mode in ecx because its team is in a register. Here the CSE temp gets none (eax log, ecx game_1200,
-// edx the constant 1, team in memory) and is folded back to memory. Out-param inline getters (pointer / reference, if /
-// else-if / switch), team stores through a pointer, a getter per test: 13..69.
-// 2026-12-23 wave 12 (8): 2700 bodies with team (and lock) set through out-param inlines or setters, by pointer or
-// reference, and 514 mixes of two mode accessors over the four tests: 8 at best, none compares [log+0x540] with edx.
-WIP_FUNC(0x4DD780)
+// 2026-12-23 wave 12: the mode is read through an inline getter with two returns of the same field (a range check
+// whose special case is gone; 0..3 are the modes below). The test leaves no code, but C2 then re-reads the field at
+// each call instead of sharing one load. The bound is a guess.
+static inline int LogMode_4DD780(TCommandLog* log)
+{
+    if (log->mode_540 > 3)
+        return log->mode_540;
+    return log->mode_540;
+}
+MATCH_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
 #ifndef MATCHED_NATIVE
@@ -3169,11 +3165,10 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
                     if (game_1200 && game_1200->data_34)
                         team = 1;
                 } else if (game_1200 && game_1200->data_34) {
-                    int* mode = &g_comm_handler_664520->cmdLog_1610->mode_540;
-                    if (*mode == 0) { lock = 1; team = 0; }
-                    if (*mode == 1) { lock = 0; team = 0; }
-                    if (*mode == 2) { lock = 1; team = 1; }
-                    if (*mode == 3) { lock = 0; team = 1; }
+                    if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 0) { lock = 1; team = 0; }
+                    if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 1) { lock = 0; team = 0; }
+                    if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 2) { lock = 1; team = 1; }
+                    if (LogMode_4DD780(g_comm_handler_664520->cmdLog_1610) == 3) { lock = 0; team = 1; }
                 }
                 SGGameData* d = game_1200->data_34;
                 int old_lock = d->b8ece;
