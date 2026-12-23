@@ -13,6 +13,7 @@
 #include "app/C_vt61D890.hpp"         // UnitAIModule
 #include "game/C_global_6645C4.hpp"   // THotkeyTable
 
+#include "ui/C_cluster_4BF6B0.hpp"      // RGE_RANDOM_MAP_MODULE
 #include "sim/S5BFCC0.hpp"
 #include "sim/C_vt627094.hpp"         // RGE_Static_Object
 #include "engine-late/C_cluster_5C30C0.hpp"   // RGE_Victory_Conditions
@@ -45,6 +46,8 @@ FOLD_GET(UnitAIModule, 5BFA50, int, field_2c)
 FOLD_GET(UnitAIModule, 49F620, int, norders_10)
 FOLD_GET(RGE_Master_Static_Object, 40A430, int, lang_help_a4)
 FOLD_GET(RGE_Victory_Conditions, 4A2060, PTRINT, total_1C)
+FOLD_SET(C_vt61D320, 5BE8D0, PTRINT, field_04, int)
+FOLD_GET(RGE_RANDOM_MAP_MODULE, 409DF0, float, field_24)
 FOLD_GET(C_vt61D6C4, 52BDA0, PTRINT, count_6c)
 FOLD_SET(TButtonPanel, 5AED50, int, drawMode_14c, int)
 FOLD_SET(TButtonPanel, 48A850, int, buttonType_148, int)

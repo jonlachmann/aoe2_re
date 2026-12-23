@@ -219,7 +219,7 @@ struct T48CF00Proto {
     char pad_14[0x34 - 0x14];
     T48CF00Map* field_34;         // +0x34
     char pad_38[PAD(0x44 - 0x38, 24)];
-    int* field_44;                // +0x44
+    PTRINT* field_44;             // +0x44
     char pad_48[PAD(0x64 - 0x48, 56)];
     T48CF00Sound** field_64;      // +0x64
     char pad_68[PAD(0x70 - 0x68, 16)];

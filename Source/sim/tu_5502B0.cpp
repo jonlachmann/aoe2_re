@@ -150,10 +150,10 @@ int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, PTRINT id
             else
                 ((T5502B0Stats*)ai_5c0->stats_40e4)->MoveBeside_5754B0(key, x - 2.0f, y - 2.0f, x + 2.0f, y + 2.0f);
         } else {
-            ((T550600Ai*)ai_5c0)->list_1030.M_58(x, y, 10);
+            ((T550600List*)&((T550600Ai*)ai_5c0)->list_1030)->M_58(x, y, 10);
         }
     }
-    ((T550600Ai*)ai_5c0)->list_1030.M_4C(x, y, mark);
+    ((T550600List*)&((T550600Ai*)ai_5c0)->list_1030)->M_4C(x, y, mark);
     T5502B0Node* n = Find_40B480(id);
     if (n) {
         n->SetInt_40A3A0(0);

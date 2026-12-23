@@ -6,7 +6,10 @@
 // AOE_TEST_SEED=N makes the run repeatable: the clock only moves with the updates (and a little with each
 // reading of it), so N decides the map and all random numbers. AOE_TEST_SPEED multiplies the game speed.
 // AOE_TEST_UNITS=N lists the units of the computer players every N seconds with their actions.
+// AOE_TEST_SPOT=x,y draws the objects around a tile at the end.
+// AOE_TEST_STOP=N stops in the debugger after N seconds.
 // AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
+#include <signal.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -69,6 +72,28 @@ static void PrintPlayers(RGE_Game_World* w)
     }
 }
 
+// how many tiles each terrain has and how many objects of each class GAIA got
+static void PrintMap(RGE_Game_World* w)
+{
+    int tiles[256], kinds[256];
+    memset(tiles, 0, sizeof(tiles));
+    memset(kinds, 0, sizeof(kinds));
+    for (int i = 0; i < w->map_34->width * w->map_34->height; i++)
+        tiles[w->map_34->tiles_04[i].terrain]++;
+    printf("world test: terrain");
+    for (int i = 0; i < 256; i++)
+        if (tiles[i])
+            printf(" %d:%d", i, tiles[i]);
+    for (int i = 0; i < w->id_used_b0 && i < w->id_count_b4; i++)
+        if (w->ids_ac[i] && ((RGE_Static_Object*)w->ids_ac[i])->owner_0c == w->players_4c[0])
+            kinds[((RGE_Static_Object*)w->ids_ac[i])->master_08->cls_16 & 0xff]++;
+    printf("\nworld test: GAIA object classes");
+    for (int i = 0; i < 256; i++)
+        if (kinds[i])
+            printf(" %d:%d", i, kinds[i]);
+    printf("\n");
+}
+
 // type, id, place, hit points, goods carried and the chain of actions as kind:state(target)
 static void PrintUnits(RGE_Game_World* w)
 {
@@ -86,6 +111,28 @@ static void PrintUnits(RGE_Game_World* w)
             printf("\n");
         }
     }
+}
+
+// AOE_TEST_SPOT=x,y: the objects of the tiles around a place: a unit, B building, T tree or other fixed object, * several
+static void PrintSpot(RGE_Game_World* w, int x0, int y0)
+{
+    char map[41][41];
+    memset(map, '.', sizeof(map));
+    for (int i = 0; i < w->id_count_b4; i++) {
+        RGE_Static_Object* o = (RGE_Static_Object*)w->ids_ac[i];
+        if (!o || o->object_state_48 > 6)
+            continue;
+        RGE_Master_Static_Object* m = o->master_08;
+        char c = m->type_04 == 0x50 ? 'B' : m->type_04 >= 0x46 ? 'a' : 'T';
+        if (m->radius_x_34 <= 0)
+            continue;
+        for (int x = (int)(o->world_x_38 - m->radius_x_34 + 0.01f); x <= (int)(o->world_x_38 + m->radius_x_34 - 0.01f); x++)
+            for (int y = (int)(o->world_y_3c - m->radius_y_38 + 0.01f); y <= (int)(o->world_y_3c + m->radius_y_38 - 0.01f); y++)
+                if (abs(x - x0) <= 20 && abs(y - y0) <= 20)
+                    map[y - y0 + 20][x - x0 + 20] = map[y - y0 + 20][x - x0 + 20] == '.' || c != 'a' ? c : '*';
+    }
+    for (int k = 0; k < 41; k++)
+        printf("world test: %3d %.41s\n", y0 - 20 + k, map[k]);
 }
 
 // the two views as the game screen makes them (0x4D70C0) and places them at 800 x 600 (0x4DA9A0)
@@ -175,6 +222,7 @@ static void Run()
     }
     printf("world test: map and players made in %u ms\n", timeGetTime() - t);
     PrintPlayers(w);
+    PrintMap(w);
     if (Env("AOE_TEST_VIEW", 0) == 2) {   // go on with the map view and the minimap over the main menu
         ShowViews(g);
         fflush(stdout);
@@ -188,9 +236,13 @@ static void Run()
     if (g->Hook_41F660(1))   // the game screen ends the start pause
         g->M_41F710();
     w->game_speed_24 *= Env("AOE_TEST_SPEED", 1);
-    int n = 0, units = Env("AOE_TEST_UNITS", 0), next = 0;
+    int n = 0, units = Env("AOE_TEST_UNITS", 0), next = 0, stop = Env("AOE_TEST_STOP", 0);
     for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
         w->Update_0d0();
+        if (stop && timeGetTime() - t >= (unsigned)stop * 1000) {
+            stop = 0;
+            raise(SIGTRAP);
+        }
         if (units && timeGetTime() - t >= (unsigned)next * 1000) {
             PrintUnits(w);
             next += units;
@@ -201,6 +253,9 @@ static void Run()
             usleep(5000);
     }
     printf("world test: %d updates in %d s\n", n, seconds);
+    int x, y;
+    if (getenv("AOE_TEST_SPOT") && sscanf(getenv("AOE_TEST_SPOT"), "%d,%d", &x, &y) == 2)
+        PrintSpot(w, x, y);
     PrintPlayers(w);
     fflush(stdout);
     _Exit(0);

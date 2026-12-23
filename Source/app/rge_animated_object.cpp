@@ -56,7 +56,7 @@ public:
     virtual unsigned char Test_28(PTRINT id);
 };
 struct C_vt61DA40_UpdOwner {
-    char pad_00[PAD(0x18, 48)];
+    char pad_00[PAD(0x18, 40)];
     PTRINT id_18;
     PTRINT id_1c;
     PTRINT field_20;
@@ -510,7 +510,7 @@ int RGE_Animated_Object::Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a
     if (!sprite_list_18) {
         sprite_list_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
         sprite_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((PTRINT)((RGE_Animated_Object*)master_08)->sprite_list_18));
+        ((RGE_Static_Object*)this)->SetGraphic_52A380(((PTRINT)((RGE_Master_Static_Object*)master_08)->standing_graphic_18));
     }
     return 1;
 }

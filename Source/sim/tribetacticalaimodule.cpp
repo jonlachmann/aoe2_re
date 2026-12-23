@@ -46,7 +46,7 @@ class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F
 public:
     G_571760();
     ~G_571760();
-    char pad_00[PAD(0x38, 64)];
+    char pad_00[PAD(0x38, 80)];
     G_571760* next_38;
     G_571760* prev_3c;
     char pad_40[0x258 - 0x40];
@@ -165,7 +165,7 @@ public:
     G_571B70();
     ~G_571B70();
     void Load_56FB00(int fd);
-    char pad_00[PAD(0x38, 64)];
+    char pad_00[PAD(0x38, 80)];
     G_571B70* next_38;
     G_571B70* prev_3c;
     char pad_40[0x258 - 0x40];
@@ -305,7 +305,7 @@ public:
     LD573360 list_198;          // +198
     char pad_1a8[PAD(0xa1c - 0x1a8, 2168)];
     G_573360 groups_a1c;        // +A1C
-    char pad_c74[PAD(0xc98 - 0xc74, 40)];
+    char pad_c74[PAD(0xc98 - 0xc74, 56)];
     LD573360 list_c98;          // +C98
     LD573360 list_ca8;          // +CA8
     LD573360 list_cb8;          // +CB8
@@ -404,7 +404,7 @@ public:
     int limit_1b8;                  // 0x1b8
     char pad_1bc[0x548 - 0x1bc];
     int f548;                       // 0x548
-    char pad_54c[PAD(0xd0c - 0x54c, 2040)];
+    char pad_54c[PAD(0xd0c - 0x54c, 2056)];
     int step_d0c;                   // 0xd0c
     char pad_d10[0xd30 - 0xd10];
     int fd30;                       // 0xd30
@@ -412,7 +412,7 @@ public:
     char d38[0xe40 - 0xd38];        // 0xd38
     int fe40;                       // 0xe40
     int fe44;                       // 0xe44
-    char pad_e48[0xe5c - 0xe48];
+    char pad_e48[PAD(0xe5c - 0xe48, 20)];
     PTRINT fe5c;                     // 0xe5c
     char pad_e60[PAD(0xea0 - 0xe60, 56)];
     int fea0;                       // 0xea0
@@ -555,7 +555,7 @@ public:
     char pad_118[PAD(0xa14 - 0x118, 2372)];
     int a14;               // +A14
     int a18;               // +A18
-    char pad_a1c[PAD(0xcd8 - 0xa1c, 756)];
+    char pad_a1c[PAD(0xcd8 - 0xa1c, 772)];
     int types[4];          // +CD8
     char pad_ce8[0xea0 - 0xce8];
     int cur;               // +EA0
@@ -627,7 +627,7 @@ class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
 struct T577D20Player {
     char pad_00[PAD(0x1658, 5912)];
     T577D20Sites sites_1658;      // +0x1658
-    char pad_1659[PAD(0x5278 - 0x1659, 15871)];
+    char pad_1659[PAD(0x5278 - 0x1659, 15887)];
     T577D20World* world_5278;     // +0x5278
 };
 

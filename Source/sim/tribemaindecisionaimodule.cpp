@@ -26,7 +26,7 @@ struct M1498_56A880 { M1498_56A880(int a1, int id); ~M1498_56A880(); void SetPar
 struct M1658_56A880 { M1658_56A880(int a1, int id); ~M1658_56A880(); void SetParent_55D910(void* p); void Append_566470(int k, int v); char pad[PAD(0x3720 - 0x1658, 8568)]; };
 struct M3720_56A880 { M3720_56A880(int a1, int id, int a3, int a4, int a5, int a6); ~M3720_56A880(); void SetParent_40CBC0(void* p); char pad[PAD(0x3818 - 0x3720, 272)]; };
 struct M3818_56A880 { M3818_56A880(int a1, int id); ~M3818_56A880(); void SetParent_56EEF0(void* p, int a); char pad[PAD(0x40e4 - 0x3818, 2320)]; };
-struct M40E4_56A880 { M40E4_56A880(int a1, int id); ~M40E4_56A880(); void SetParent_573F50(void* p); char pad[PAD(0x5184 - 0x40e4, 4448)]; };
+struct M40E4_56A880 { M40E4_56A880(int a1, int id); ~M40E4_56A880(); void SetParent_573F50(void* p); char pad[PAD(0x5184 - 0x40e4, 4464)]; };
 struct M5184_56A880 { M5184_56A880(int a1, int id); ~M5184_56A880(); void SetParent_40CBC0(void* p); char pad[PAD(0x5278 - 0x5184, 264)]; };
 class C_vt6299CC_56A880 : public B56A880 {
 public:
@@ -159,7 +159,7 @@ struct M1498_56AC30 { M1498_56AC30(int id, int fd); ~M1498_56AC30(); void SetPar
 struct M1658_56AC30 { M1658_56AC30(int id, int fd); ~M1658_56AC30(); void SetParent_55D910(void* p); char pad[PAD(0x3720 - 0x1658, 8568)]; };
 struct M3720_56AC30 { M3720_56AC30(int id, int fd); ~M3720_56AC30(); void SetParent_40CBC0(void* p); char pad[PAD(0x3818 - 0x3720, 272)]; };
 struct M3818_56AC30 { M3818_56AC30(int id, int fd); ~M3818_56AC30(); void SetParent_56EEF0(void* p, int a); char pad[PAD(0x40e4 - 0x3818, 2320)]; };
-struct M40E4_56AC30 { M40E4_56AC30(int id, int fd); ~M40E4_56AC30(); void SetParent_573F50(void* p); char pad[PAD(0x5184 - 0x40e4, 4448)]; };
+struct M40E4_56AC30 { M40E4_56AC30(int id, int fd); ~M40E4_56AC30(); void SetParent_573F50(void* p); char pad[PAD(0x5184 - 0x40e4, 4464)]; };
 struct M5184_56AC30 { M5184_56AC30(int id, int fd); ~M5184_56AC30(); void SetParent_40CBC0(void* p); char pad[PAD(0x5278 - 0x5184, 264)]; };
 class C_vt6299CC_56AC30 : public B56AC30 {
 public:
@@ -260,7 +260,7 @@ struct M1498_56AFA0 { ~M1498_56AFA0(); char pad[PAD(0x1658 - 0x1498, 472)]; };  
 struct M1658_56AFA0 { ~M1658_56AFA0(); char pad[PAD(0x3720 - 0x1658, 8568)]; };  // 0x55CD10
 struct M3720_56AFA0 { ~M3720_56AFA0(); char pad[PAD(0x3818 - 0x3720, 272)]; };  // 0x56C4F0
 struct M3818_56AFA0 { ~M3818_56AFA0(); char pad[PAD(0x40e4 - 0x3818, 2320)]; };  // 0x56E4F0
-struct M40E4_56AFA0 { ~M40E4_56AFA0(); char pad[PAD(0x5184 - 0x40e4, 4448)]; };  // 0x573360
+struct M40E4_56AFA0 { ~M40E4_56AFA0(); char pad[PAD(0x5184 - 0x40e4, 4464)]; };  // 0x573360
 struct M5184_56AFA0 { ~M5184_56AFA0(); char pad[PAD(4, 264)]; };                // 0x411C00
 class C_vt6299CC_56AFA0 : public B56AFA0 {
 public:
@@ -296,7 +296,7 @@ void TribeMainDecisionAIModule::Slot08_56B080(PTRINT a)
     ((Sub56B080*)((char*)this + OFF(TribeMainDecisionAIModule, 0x3720, 14480)))->V08(a);
     ((Sub56B080*)((char*)this + OFF(TribeMainDecisionAIModule, 0x3818, 14752)))->V08(a);
     ((Sub56B080*)((char*)this + OFF(TribeMainDecisionAIModule, 0x40e4, 17072)))->V08(a);
-    ((Sub56B080*)((char*)this + OFF(TribeMainDecisionAIModule, 0x5184, 21520)))->V08(a);
+    ((Sub56B080*)((char*)this + OFF(TribeMainDecisionAIModule, 0x5184, 21536)))->V08(a);
     ((T408650*)this)->Nop_408650(a);
 }
 
@@ -638,20 +638,20 @@ int TribeMainDecisionAIModule::Save_56B990(int fd)
     ((Sub56B990*)((char*)this + OFF(TribeMainDecisionAIModule, 0x3720, 14480)))->V3C(fd);
     ((Sub56B990*)((char*)this + OFF(TribeMainDecisionAIModule, 0x3818, 14752)))->V3C(fd);
     ((Sub56B990*)((char*)this + OFF(TribeMainDecisionAIModule, 0x40e4, 17072)))->V3C(fd);
-    ((Sub56B990*)((char*)this + OFF(TribeMainDecisionAIModule, 0x5184, 21520)))->V3C(fd);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5284, 21800), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5288, 21804), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x528c, 21808), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5290, 21812), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5294, 21816), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5298, 21820), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x529c, 21824), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a0, 21828), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a4, 21832), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a8, 21836), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52ac, 21840), 4);
-    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52b0, 21844), 0x24);
-    int* slots = (int*)((char*)this + OFF(TribeMainDecisionAIModule, 0x52d4, 21880));
+    ((Sub56B990*)((char*)this + OFF(TribeMainDecisionAIModule, 0x5184, 21536)))->V3C(fd);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5284, 21816), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5288, 21820), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x528c, 21824), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5290, 21828), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5294, 21832), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x5298, 21836), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x529c, 21840), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a0, 21844), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a4, 21848), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52a8, 21852), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52ac, 21856), 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeMainDecisionAIModule, 0x52b0, 21860), 0x24);
+    int* slots = (int*)((char*)this + OFF(TribeMainDecisionAIModule, 0x52d4, 21896));
     for (int i = 0; i < 10; i++)
         sub_4BEBD0(fd, &slots[i], 4);
     return 1;
@@ -843,7 +843,7 @@ struct View56BE30 {
     Ai56BE30 ai_1658;             // +0x1658
     char pad_1659[PAD(0x40e4 - 0x1659, 11159)];
     Bld56BE30 bld_40e4;           // +0x40E4
-    char pad_40e5[PAD(0x5278 - 0x40e5, 4711)];
+    char pad_40e5[PAD(0x5278 - 0x40e5, 4727)];
     Unit56BE30* unit_5278;        // +0x5278
     char pad_527c[PAD(0x52ac - 0x527c, 48)];
     int f52ac;                    // +0x52AC
@@ -983,7 +983,7 @@ public:
     char pad_00[PAD(0xf0, 256)];
     World56C0A0* world_f0;        // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
-    char pad_104[PAD(0x52d4 - 0x104, 21592)];
+    char pad_104[PAD(0x52d4 - 0x104, 21608)];
     int slots_52d4[10];           // +0x52d4
 };
 

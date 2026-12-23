@@ -81,7 +81,7 @@ struct T54FED0Ai {
     T54FED0Res res_3720;          // +0x3720
     char pad_3721[PAD(0x40e4 - 0x3721, 2591)];
     T54FED0Stats stats_40e4;      // +0x40E4
-    char pad_40e5[PAD(0x5278 - 0x40e5, 4711)];
+    char pad_40e5[PAD(0x5278 - 0x40e5, 4727)];
     T54FED0Ctx* ctx_5278;         // +0x5278
 };
 class C_cluster_5502B0_54FED0 : public T5502B0List {

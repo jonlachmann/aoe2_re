@@ -81,9 +81,9 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T547470World
 class T547470Player {
 public:
-    char pad_00[0x74];
-    int* types_74;                // +0x74
-    char pad_78[PAD(0x8c - 0x78, 40)];
+    char pad_00[PAD(0x74, 120)];
+    RGE_Master_Static_Object** types_74;                // +0x74
+    char pad_78[PAD(0x8c - 0x78, 168 - 128)];
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C
@@ -97,7 +97,7 @@ public:
     virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();
     virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19();
     virtual void a20(); virtual void a21(); virtual void a22();
-    virtual void SetType_5C(int t);                           // +0x5C
+    virtual void SetType_5C(RGE_Master_Static_Object* t);                           // +0x5C
     virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27();
     virtual void Die_70();                                    // +0x70
     virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32();

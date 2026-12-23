@@ -26,7 +26,7 @@ struct T5940C0Civ {
     char pad_00[PAD(0x18, 28)];
     short count_18;               // +0x18
     char pad_1a[PAD(2, 2)];
-    int* avail_1c;                // +0x1C
+    void** avail_1c;               // +0x1C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
 #include "sim/C_vt62C1E0.hpp"   // folded: T596FC0Game, T5940C0App, T593D50Game

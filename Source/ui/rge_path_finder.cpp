@@ -270,8 +270,8 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, PTRINT a3, PTRINT a4)
     int value;
     if (a3)
     {
-        field_04 = *(int*)(a3 + 8);
-        value = *(int*)(a3 + 0xc);
+        field_04 = *(int*)(a3 + OFF(RGE_Map, 8, 16));
+        value = *(int*)(a3 + OFF(RGE_Map, 0xc, 20));
         field_08 = value;
     }
     else

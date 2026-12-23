@@ -398,9 +398,9 @@ public:
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
     virtual void v64();
     virtual T62AAE0XObj* Make_68(T62AAE0XBPlayer* p, float x, float y, int z, int w);   // +0x68
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short w10;                    // +0x10
-    char pad_12[0x6c - 0x12];
+    char pad_12[PAD(0x6c - 0x12, 126)];
     char b6c;                     // +0x6C
 };
 
