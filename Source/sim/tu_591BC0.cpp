@@ -1465,21 +1465,9 @@ int C_cluster_5942E0::Root_594C00(S595420* r)
 
 // 0x594C40 — 0x7C counterpart of 0x594970; the original walks on with the
 // found child itself (its loop tests the child's count).
-// WIP: only the count==0 exit differs: the original jumps to the shared
-// loop-exit epilogue, ours (early push ebp needs the two returns) gets its own.
-// One-return forms push ebp late; tried while/for/goto/else variants, and a
-// function-scope `int d;` assigned late (still late push).
-// W7-8: also tried a one-return form, a byte-offset walk, early `count <= 0`
-// return with do/for loops, pad scan 0..19: no change.
-// W10: one-return + CSE `depth + 1` merges the exit but pushes ebp late (19);
-// `++depth` param form: 50; d defined before the guards: 38. Needs entry ebp push
-// with one shared return-1 block.
-// close-0: the prologue pass runs before cross-jumping (0x5C3660), so the
-// original = two return-1 blocks (two exits keep ebp at entry) whose tails
-// merge after `pop edi`; ours never offers the outer one as a jump candidate
-// (it falls into the exit). goto-fail tail, wrapping if, result variable: no.
-// 2026-12-22 wave 7 (5): early `!count` return, top-exit for, if/else return, `int i` hoisted: 5..6.
-WIP_FUNC(0x594C40)
+// 2026-12-23 wave 11 (5 -> 0): two return-1 exits split by a flag set in the arm. The flag is threaded away, but both
+// exits stay jump candidates, so their tails merge after `pop edi` (needs the ebp push at entry and one shared exit).
+MATCH_FUNC(0x594C40)
 int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
 {
     if (r == 0)
@@ -1490,8 +1478,10 @@ int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
         return 0;
     int d = depth + 1;
     r->f78 = d;
+    int leaf = 1;
     if (r->count_18 > 0)
     {
+        leaf = 0;
         int i = 0;
         do
         {
@@ -1501,8 +1491,9 @@ int C_cluster_5942E0::Mark_594C40(S595420* r, int key, int depth)
                 Mark_594C40(r, key, d);
             i++;
         } while (r->count_18);
-        return 1;
     }
+    if (leaf)
+        return 1;
     return 1;
 }
 
