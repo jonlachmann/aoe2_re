@@ -590,6 +590,8 @@ C_vt629B74_56E4F0::~C_vt629B74_56E4F0()
 {
 }
 
+// 2026-12-23 wave 11 (5): local copies of the list helpers with `new int[nc]` and an inline max(cap + 32, n) give 3 (not applied:
+// duplicated helpers). Left there: `add ecx,0x20; cmp; mov ebx,ecx` vs our lea into ebx; about 1500 bodies.
 WIP_FUNC(0x56E5E0)
 int TribeStrategyAIModule::Update_56E5E0(int a1)
 {

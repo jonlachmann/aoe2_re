@@ -1482,6 +1482,8 @@ char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 // expression form: 23.
 // 2026-12-22 wave 9 (22): `inline` on Intersect_49CEE0 (called here) inlines its other callers too (0x49CEE0 loses
 // its symbol, 0x49CB40 breaks) and scores 30; ix/iy float locals before dx/dy: 27..33 (kept on the x87 stack).
+// 2026-12-23 wave 11 (22): the original loads y4/x4 and then int-copies y3/x3, like right-to-left arguments of an
+// inlined call. Joint search over that helper (float, point, pointer and mixed parameters, orders), about 3000 bodies: 25 at best.
 WIP_FUNC(0x49D7E0)
 char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
@@ -1927,6 +1929,7 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
 // 2026-12-23 wave 11 (2): the original issues the second call's y1 load right after the first call; sched.sh gives ours a
 // 2-cycle edge from the call there. ~90 forms (empty if/switch/loop, float casts, struct params, return and param types,
 // inline helpers, references): 2 or worse.
+// 2026-12-23 wave 11 (2): point/segment structs and inline helpers for the two projections, 784 bodies: nothing below 2.
 WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {

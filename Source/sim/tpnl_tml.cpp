@@ -1201,6 +1201,7 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // n>0 if/else (44), `-y + bottom` / `!(<=)` / `0 > hi` (4), unnested hi<0 test (6); guided_search 4 -> 4.
 // 2026-12-23 wave 11 (4): ~45 more forms of the clip (y as struct/array/pointer, inline helpers, named sums, unsigned
 // compares): 4 or worse; pick 3 -1 is still the only what-if hit.
+// 2026-12-23 wave 11 (4): joint search over 14 groups of spellings, about 2500 bodies: nothing below 4.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {

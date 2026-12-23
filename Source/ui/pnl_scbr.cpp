@@ -532,6 +532,7 @@ int TScrollBarPanel::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 // `lim = thumbMinX_13c` forms are all dropped by C2 (8). Left: only the x arm's dead `mov ecx,[+0x13C]`.
 // 2026-12-23 wave 11 (8): 24 non-volatile forms of the dead min load (self assign, empty if/switch, flag, x & 0, ?:) are
 // all dropped by C2 (50).
+// 2026-12-23 wave 11 (8): 49 forms of the dead loads of +0x12c / +0x13c without the volatile: dropped, or kept as a compare (39 at best).
 WIP_FUNC(0x4B8FA0)
 int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 {

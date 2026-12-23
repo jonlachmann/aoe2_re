@@ -238,6 +238,7 @@ char* __cdecl AiPath_5CEC20(char* out, char* name);
 // 2026-12-23 wave 10 (5): the `xor eax,eax; mov [size],eax; jmp test` arm is an unconverted select (join value in
 // eax, the else arm's store dropped); our ternary becomes neg/sbb, if-forms thread (19); `x -= x`, `x ^= x`,
 // `x &= 0`, `(int)0.0`, `has - has` all fold (19). guided_search/tailcopy: nothing.
+// 2026-12-23 wave 11 (5): full grid of 228 bodies: nothing below 5.
 WIP_FUNC(0x5CE750)
 void TRIBE_World::Save_5CE750(int fd, char* name)
 {

@@ -1796,6 +1796,7 @@ void RGE_Map::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // (3 forms), armswap/ifswap: all 2; prioscan (wave 8 and 9): no colour-order fix.
 // 2026-12-23 wave 11 (2): the post-loop reloads are x0,x1,this,y0 in the original (y0's split piece last), ours x0,y0,x1,this:
 // y0's last-pass prio is 135 against this 137, x1 144. exitsearch, statement moves (157) and named-local pairs (900): 2.
+// 2026-12-23 wave 11 (2): joint search over clamps, loop and declaration forms, about 3000 bodies: nothing below 2.
 WIP_FUNC(0x47E0D0)
 void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
@@ -2064,6 +2065,7 @@ bool RGE_Map::Elev_47ECA0(int x, int y, int w, int v)
 // register; the y arm of the same shape matches. Tried 6 store/temp orders.
 // W5-04: 9 more temp/arm forms, if-swap then -=/+=, lx/hx locals, permute: best stays 7 lines.
 // ralog: ours splits x1 (reloaded); the original splits x0, as it splits y0.
+// 2026-12-23 wave 11 (4): joint search, about 3000 bodies: nothing below 4.
 WIP_FUNC(0x47ED40)
 bool RGE_Map::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
 {
@@ -2718,6 +2720,7 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 // row local and inline Tile helpers (short or int params): all 95-97. 0x481100's `int ok = 1; if (d < 1000)`
 // form: 96. Wave 8 sweeps (loopx, tails, retshape, sinkinc, unname7, namesub2, argloc, swap2, initx, xshape,
 // posret, guardmerge, scopex, declmoveg, cmpflip, accgreedy, accself, slotcombo, pairx3): nothing.
+// 2026-12-23 wave 11 (96): joint search, about 2500 bodies: 96 by other routes too, nothing below.
 WIP_FUNC(0x480C20)
 void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)

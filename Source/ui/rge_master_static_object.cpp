@@ -1269,6 +1269,8 @@ void RGE_Master_Static_Object::SaveAll_479B10(int fd)
 // wave 7 2026-12-22 (228 -> 239, call order fix): the original converts x0, x1, y0, y1 (the _ftol calls on
 // [esp+0x74], [0x40], [0x3c], [0x38]); the permuter's tx0/ty0/tx1/ty1 order converted y0 second. Left:
 // this in ebx (ours edi) from the entry on, which rotates every role after it.
+// 2026-12-23 wave 11 (239): joint search from a clean body (natural perimeter loops, conversion orders), about 2500 bodies: 251
+// at best, `this` never gets ebx.
 WIP_FUNC(0x47A080)
 char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                        char check_visible, char check_terrain, int unused6,
