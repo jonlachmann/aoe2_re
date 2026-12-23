@@ -6376,30 +6376,9 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
     ShowButtons_4DFA20();
 }
 
-// wave 7 2026-12-22: sel read as `((SGSelObj*)player_1214)->` at single sites (greedy) scores 110 -> 83, but
-// the original reads those sites from sel's stack home [esp+0x1c]; its five [esi+0x1214] loads are the five
-// player_1214 reads of this source. Rejected.
-// 2026-12-23 wave 11 (110): the flag test split per term or as a value, queue set in both arms: 109 at best (1
-// instruction, not applied); sel read before the player test or after it: 110..112. The original holds 0 in ebp
-// from entry and player in ebx; ours has the zero in ebx only from the queue block on.
-// 2026-12-23 wave 11 (110 -> 76): the id read into `idx` before the button (as in 0x4E6680 / 0x4E68A0), flag set in both arms,
-// no record pointer in the research loop, train_shape_1024 read directly; sel stays its local everywhere. Left: player in ebx
-// with the entry zero in ebp, the i / sel frame slots. Two joint grids (650 bodies: guards, plist / pcnt pointers, queue, locals): 76.
-// 2026-12-23 wave 11 round 2 (76): a search on the masked distance reached 36 (from 47) only by caching master_8->id_10 and b200,
-// which the original reads again; its other edits (queue reused for flag, sel before player, getters): 76..81.
-// 2026-12-23 wave 12 (76): control flow read again from the assembly agrees with this body; joint grid of guards, queue / flag
-// forms and locals (6 min): 76. player loses ebx because its range is split (piece prio 13).
-// 2026-12-23 wave 12 round 2 (76): two pieces of player are cut differently. (1) Entry piece: in the original it (ebx) and the zero
-// (ebp) reach the first List_59E910 call; ours gets eax for the first blocks only (prio 13). (2) Second piece (from List_59E740): the
-// original's ends before the f17c test, which reads player from [esp+0x24]; ours covers it (ebx). A sweep's second `f17c4 == 10` in
-// front of `queue_n_1e2 <= 0` (blk 50) fixes (2) only and is wrong: the binary reads f17c4 in the two loops and nowhere between
-// (research would vanish on page 1). Tried: zero inits of i, n, queue, flag moved to earlier blocks (116 bodies), the forms of the
-// 0x2d / f17c / t tests (58), parameter types of SetupButton_4DFF50 (514), statement ablation (2500): none gives (1), best 76.
-// 2026-12-23 wave 12 round 3 (76): (1) comes from C2's joint split (0x107429EE, 110 blocks): it runs after the first loop's two
-// temps are coloured (prio 227 ebp, 213 ebx) and the entry region then keeps only edi free. With the &records_121c temp (prio 698)
-// forced below 213 the entry is exact (player ebx, 0 ebp), the second loop then spills player instead of its offset (blk 159).
-// So one loop temp must rank differently; 247 pairs of natural edits (locals' scope, queue / flag forms, guards): best 76.
-WIP_FUNC(0x4E6C30)
+// 2026-12-23 wave 12, agent KK (76 -> 0): one empty arm per reason before the b48 == 2 block instead of one && chain (moves the
+// player and zero registers at the entry), queue as the value of its test, and the page 10 shift of id as a switch in both loops.
+MATCH_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
     short k;
@@ -6418,11 +6397,10 @@ void TRIBE_Screen_Game::M_4E6C30()
         sel->V_36C(&cmd, &b, &c, 0, 0);
         if (c == 100)
             cmd = 0;
-        if (cmd != 0x67 && cmd != 0x66 && cmd != 0x7b && cmd != 0x7c && cmd != 0x7d &&
-            sel->b48 >= 2 && sel->b48 == 2) {
-            int queue = 0;
-            if (cmd == 0x67 || cmd == 0x66)
-                queue = 1;
+        if (cmd == 0x67 || cmd == 0x66 || cmd == 0x7b || cmd == 0x7c || cmd == 0x7d) {
+        } else if (sel->b48 < 2) {
+        } else if (sel->b48 == 2) {
+            int queue = (cmd == 0x67 || cmd == 0x66);
             count_122e = 0;
             player->List_59E910(&records_1220, &count_122e, ((SGSelObj*)player_1214)->master_8->id_10);
             for (i = 0; i < count_122e; ++i) {
@@ -6430,8 +6408,12 @@ void TRIBE_Screen_Game::M_4E6C30()
                 id = obj->id_182;
                 if (id > -1 && id < 0xe6 &&
                     ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
-                    if (f17c4 == 10)
-                        id = id - 0x14;
+                    switch (f17c4)
+                    {
+                    case 10:
+                        id -= 0x14;
+                        break;
+                    }
                     g_game_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
                     M_4DFA70(row, &records_1220[i], 0x12, obj->f_e);
                     k = SlotIndex_4DFC90(id);
@@ -6458,9 +6440,13 @@ void TRIBE_Screen_Game::M_4E6C30()
                 for (i = 0; i < count_1230; i++) {
                     id = (unsigned char)player->tech_102c->M_59181A(records_121c[i].idx_4);
                     if (id > -1 && id < 0xe6 &&
-                        ((f17c4 == 1 && id < 0x14) || (10 == f17c4 && id > 0x14))) {
-                        if (f17c4 == 10)
+                        ((f17c4 == 1 && id < 0x14) || (f17c4 == 10 && id > 0x14))) {
+                        switch (f17c4)
+                        {
+                        case 10:
                             id -= 0x14;
+                            break;
+                        }
                         g_game_6645c4->GetString_41C920(player->tech_102c->M_59179E(records_121c[i].idx_4), buf,
                             0x200);
                         int pic = player->tech_102c->M_5917DC(records_121c[i].idx_4);

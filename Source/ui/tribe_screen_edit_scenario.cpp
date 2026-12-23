@@ -195,7 +195,7 @@ typedef int (__cdecl *Sprintf3_51BFB0)(char* dst, const char* fmt, char* a, char
 class T51BFB0Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
 public:
     T51BFB0Menu();                // 0x4EB4B0
-    char pad_00[0xd2c];
+    char pad_00[PAD(0xd2c, 4256)];
 };
 MATCH_FUNC(0x51BFB0)
 int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int a4)

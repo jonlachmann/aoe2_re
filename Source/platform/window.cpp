@@ -125,6 +125,15 @@ static void Activate(bool on, bool now)
         memset(g_keys, 0, sizeof g_keys);   // their releases go to another program
 }
 
+// a child window that goes gives the focus to its parent, which has to draw the place it covered
+static void ChildGone(Win* w, int h)
+{
+    if (g_focus == h)
+        g_focus = w->parent;
+    if (Win* p = Find(w->parent))
+        if (w->visible)
+            p->dirty = true;
+}
 extern "C" int ShowWindow(int h, int how)
 {
     Win* w = Find(h);
@@ -140,6 +149,8 @@ extern "C" int ShowWindow(int h, int how)
     } else if (w->main)
         SDL_HideWindow(g_sdl);
     else {
+        if (!how)
+            ChildGone(w, h);
         w->visible = how != 0;
         w->dirty = w->visible;
         PlatformRepaint();
@@ -156,6 +167,8 @@ extern "C" int DestroyWindow(int h)
     w = Find(h);
     if (!w)
         return 1;
+    if (!w->main)
+        ChildGone(w, h);
     w->alive = false;
     if (EditIs(h)) {
         EditDestroy(h);
@@ -205,10 +218,12 @@ extern "C" int InvalidateRect(int h, const int*, int)
         w->dirty = true;
     return 1;
 }
-extern "C" int ValidateRect(int h, const int*)
+extern "C" int ValidateRect(int h, const int* r)
 {
+    // only the whole window is tracked: a part that is valid leaves the rest to be drawn
     if (Win* w = Find(h))
-        w->dirty = false;
+        if (!r || (r[0] <= 0 && r[1] <= 0 && r[2] >= w->w - 1 && r[3] >= w->h - 1))
+            w->dirty = false;
     return 1;
 }
 static int Rect(int h, int* r, bool client)
