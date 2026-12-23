@@ -474,6 +474,8 @@ unsigned char S5AGetBulk::Get_5A7940()
 // the [edx+esi] operand order of the first cell's y.
 // Then (16 -> 10): `off++` for the angle frame's cell offset, and the gather rows return after their AddRow. Left:
 // scratch rotation after the three amount rows, and `icon = -1` of the farm switch stored from str's ecx.
+// 2026-12-23 wave 11 round 3 (10, no gain): 20 forms of the farm switch's default and of `str` (icon = str, chained,
+// set before the switch: 10..75), the exit triple and the rounded amount as inlines (10): no change.
 WIP_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {

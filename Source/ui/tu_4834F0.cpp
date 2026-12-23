@@ -543,6 +543,11 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // 2026-12-23 wave 11 (95 -> 57, joint grid): dx/dy reused for the goal distance, flag cleared before the parent test, no
 // named parent. The registers now follow the original; left: the dir/src->dir test, which is a ternary in the original
 // ((dir == 2 || dir == 4) ? 1/8 : 2/4). As a ternary the whole allocation flips (x and y swap, 77..172).
+// 2026-12-23 wave 11 round 3 (57, no gain): with the ternary in this body (blk 172) prioscan shows what is missing:
+// `level` (prio 113) must rank below `dir` (105): that alone gives 48, with cy below dir too 29. One use fewer of
+// level does it: `(unsigned)level > 3` with `level >= 1` gives 53, but the original has the two signed compares; an
+// `int lv = level - 1` for the four calls 77, but the original computes level - 1 at each call. Inlines (bounds check,
+// cell getter, turn test) coalesce: no change. A clean grid and all pairs of 30 edits: nothing else below 71.
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
 Node483790* src, unsigned char dir)
@@ -952,6 +957,7 @@ char C_cluster_483790::Line_484E70(Node483790* n, int* px, int* py, int qx, int 
 // 2026-12-23 wave 11 round 3 (102 -> 73): the arms are an if chain, as in the original (the switch compiled to a jump
 // table); each scan loads the start into its own local. Everything before the scans now matches. Left, all in the
 // scans: the original reads *px / *py again in the hit block and keeps py in ebx (ours spills py, dir takes bl).
+// prioscan on this body: py above best / dist gives 62, no single range gives a match.
 WIP_FUNC(0x4851C0)
 char C_cluster_483790::Corner_4851C0(Node483790* n, int* px, int* py)
 {

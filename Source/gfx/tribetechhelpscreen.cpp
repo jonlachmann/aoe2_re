@@ -3924,6 +3924,8 @@ void TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 // 2026-12-23 wave 11 round 2 (162, no gain): 36 spellings of the first block 255 (only the `row` pointer gives 162); a
 // whole-body search on the structure score reaches 107 lines (from 124) at blk 242. The original pushes `y + 1`
 // before it computes xe and keeps y in ebp, so the xs/xe/c locals are likely a local minimum.
+// 2026-12-23 wave 11 round 3 (162, no gain): variables shared between the blocks or split per block (20 choices and all
+// pairs): nothing below 162.
 WIP_FUNC(0x458120)
 void TribeTechHelpScreen::DrawLines_458120()
 {
