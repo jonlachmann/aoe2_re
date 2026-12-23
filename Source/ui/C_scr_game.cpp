@@ -3350,6 +3350,9 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 }
 
 // 2026-12-23 wave 11 round 2 (7): joint grid of the case 24 spellings and a search (1171 different bodies): 7.
+// 2026-12-23 wave 12 (7): about 3000 bodies (case 24 through inlines, duplicate arms with dead tests, random return <->
+// break in both switches, each return through one exit): 7 at best, none merges the second case 24 into the first.
+// Left: what makes the first case 24's jump total large enough (docs/c2_tools.md, cost rule: over 20 bytes).
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
 {
