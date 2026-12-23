@@ -3817,6 +3817,9 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // if (!(i < 10)) break; ..}`); `while (1)` 297, do-while 307. SymPad of 0x51A2E0 re-scanned to 4.
 // Then (239 -> 235, C5 unname.py) the permuter's `TSedObj** fp1 = &SEDPL->sel_1a4` slot pointer removed
 // (both reads through SEDPL->sel_1a4); SymPad unchanged.
+// 2026-12-23 wave 10 (235 -> 193): the two exit buttons' tests as one `who == button_940 || who ==
+// button_944` (found by B9 elsewrap's `if (who != button_940) {..} else return 1;`, same score); SymPad
+// unchanged (0x51A2E0 stays 4).
 WIP_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
 {
@@ -3963,9 +3966,7 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, int id1, int id2)
             if (who == buttons_918[i])
                 return 1;
         }
-        if (who == button_940)
-            return 1;
-        if (who == button_944)
+        if (who == button_940 || who == button_944)
             return 1;
     }
     if (SEDCTL(who)->Get_4A2060() && !strcmp(SEDCTL(who)->Get_4A2060(), "OKDialog"))
