@@ -1187,26 +1187,13 @@ void RGE_Victory_Conditions::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
 // 0x5D1B90 / 0x5D1C80 — "most" / "least": points while the attribute is at
 // least the threshold and no other player is above (below) it; a tie keeps
 // the current value.
-// Both WIP: only the total update `field_1C += s - value` swaps ecx/edx
-// (orig delta in edx, field in ecx); tried operand orders, a delta local, an inline helper, permute.py.
-// ralog -l: the delta is the last round-robin local pick (cursor 1 -> ecx); the
-// original needs one more (or two fewer) rr pick upstream. 7 spellings of the
-// update, an else-arm s = 0, a players[i] local, no n local: all 18 lines.
-// W5-14: id/divisor/owner/players-row locals, s before/after best, f/s order:
-// all 18; `d = s - value; value = s; field_1C += d` gives 15 but folds to
-// `add [ecx+0x1c],eax` (different shape).
-// W7-9: SymPad scans (0..63) of 0x5D1B90/0x5D1C80/0x5D1D70: no change; early
-// return / if-else swap / goto / duplicated update tail in the zero arms: no gain.
-// W10: ralog -l confirms delta pick at cursor 1 (needs 2); `off + attrs` in q: no change.
-// pickwhatif 2026-12-17: only rr cursor +1 just before the total delta temp (pick 7) matches: one rr pick more after the player loop (pure count), as in 0x5D1C80.
-// 2026-12-23 wave 11, 5: inline update helpers, flag and goto forms, loop-guard flips: no gain.
-WIP_FUNC(0x5D1B90)
+// 2026-12-23 wave 11: MATCH; attributes[it->attr] and world->player_count_48 read in place (no offset, count or
+// element-pointer locals).
+MATCH_FUNC(0x5D1B90)
 void RGE_Victory_Conditions::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int attr = it->attr;
-        int off = attr * 4;
-        int v = (int)*(float*)((char*)owner_C->attributes + off);
+        int v = (int)owner_C->attributes[it->attr];
         float f = (float)v;
         int s = it->points;
         it->best = f;
@@ -1214,37 +1201,31 @@ void RGE_Victory_Conditions::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
         if (v < it->divisor)
             s = 0;
         else {
-            int n = owner_C->world->player_count_48;
-            for (int i = 1; i < n; i++) {
+            for (int i = 1; i < owner_C->world->player_count_48; i++) {
                 if (i != owner_C->id) {
-                    float* q = (float*)((char*)players[i]->attributes + off);
-                    if (*q > f) {
+                    if (players[i]->attributes[it->attr] > f) {
                         s = 0;
                         break;
                     }
-                    if (*q == f)
+                    if (players[i]->attributes[it->attr] == f)
                         s = it->value;
                 }
             }
         }
         if (s != it->value) {
-            total_1C = s - it->value + total_1C;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
 }
 
-// 0x5D1C80: same delta-pick miss as 0x5D1B90 above. close2: `+=`, a delta
-// local, an `old` value local, else-if tie test, braces, goto-done, three
-// operand orders of the total, the 0x5D1AC0-style owner local `o` (36..45 when
-// used for players/n/id): all 5.
-// pickwhatif 2026-12-17: only rr cursor +1 just before the total delta temp (pick 7) matches: one rr pick more after the loop (pure count).
-WIP_FUNC(0x5D1C80)
+// 2026-12-23 wave 11: MATCH; attributes[it->attr] and world->player_count_48 read in place (no offset, count or
+// element-pointer locals).
+MATCH_FUNC(0x5D1C80)
 void RGE_Victory_Conditions::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int off = it->attr * 4;
-        int v = (int)*(float*)((char*)owner_C->attributes + off);
+        int v = (int)owner_C->attributes[it->attr];
         float f = (float)v;
         int s = it->points;
         it->best = f;
@@ -1252,54 +1233,39 @@ void RGE_Victory_Conditions::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
         if (v < it->divisor)
             s = 0;
         else {
-            int n = owner_C->world->player_count_48;
-            for (int i = 1; i < n; i++) {
+            for (int i = 1; i < owner_C->world->player_count_48; i++) {
                 if (i != owner_C->id) {
-                    float* q = (float*)((char*)players[i]->attributes + off);
-                    if (*q < f) {
+                    if (players[i]->attributes[it->attr] < f) {
                         s = 0;
                         break;
                     }
-                    if (*q == f)
+                    if (players[i]->attributes[it->attr] == f)
                         s = it->value;
                 }
             }
         }
         if (s != it->value) {
-            total_1C = s - it->value + total_1C;
+            total_1C += s - it->value;
             it->value = s;
         }
     }
 }
 
-// WIP: only diff is the register for the hoisted attr*4 offset in the loop
-// (original reloads it into edx before the fild, ours into eax after);
-// tried p/q/attrs locals, continue, short i, explicit byte offset, operand orders.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: permute --loose --types stays at 9; inline accessor helpers,
-// reversed compare, char*/int offset forms and owner_C->world reloads don't move it.
-// W5-14: ralog: `a` (prio 20) is the spilled offset, its loop reload gets eax
-// after the attributes load; `a + attrs`, `off + (char*)attrs`, `&a[attrs]`,
-// a float divisor local: all 9.
-// 2026-12-22 wave 7 (3): pickdiff: no rr phase break; pickwhatif --scan: no single shift matches (@2-1,
-// the reload, gives 4). The original's reload of the spilled offset is scheduled before the fild (edx);
-// ours reloads into eax, which must wait for players[i] to die. q spellings (attributes + a, a[attrs], byte
-// offsets, an `off` local for both reads, p/attrs locals): all 3.
-WIP_FUNC(0x5D1D70)
+// 2026-12-23 wave 11: MATCH; attributes[it->attr] and world->player_count_48 read in place (no offset, count or
+// element-pointer locals).
+MATCH_FUNC(0x5D1D70)
 void RGE_Victory_Conditions::UpdateMost_5D1D70(ScoreItem5C30C0* it)
 {
     if (!it->disabled) {
-        int a = it->attr;
-        int v = (int)owner_C->attributes[a];
+        int v = (int)owner_C->attributes[it->attr];
         float f = (float)v;
         if (f > it->best)
             it->best = f;
         ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
         for (int i = 1; i < owner_C->world->player_count_48; i++) {
             if (i != owner_C->id) {
-                float* q = &players[i]->attributes[a];
-                if ((float)it->divisor <= *q)
-                    it->divisor = (int)*q;
+                if ((float)it->divisor <= players[i]->attributes[it->attr])
+                    it->divisor = (int)players[i]->attributes[it->attr];
             }
         }
         int s;
