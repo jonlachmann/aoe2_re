@@ -2796,31 +2796,23 @@ void RGE_Static_Object::NotifyVis_52AA10()
 // 0x52AB60 — for a tracked unit type (+0xB2 == 2): give every non-gaia
 // player that sees but has not explored the tile its +0x74 handler slot
 // +0x64 call, then register the unit in its map cell (0x45DA00).
-// WIP (26 lines): `int b` + `char l` fixed the roles (hi edi, i*4 ebp); left:
-// the original keeps lo cached in eax at the loop head (bottom reloads it in
-// eax) with b in edx, ours b in eax and reloads lo into dl (bottom uses ecx).
-// Tried: v reused as lo (0x52AA10's fix: 31), char/uchar b, operand orders,
-// loop shapes (while, shifts in body).
-// W8-7: 5 for-increment orders (18..25), l before b, `l & (char)b`: no gain;
-// ralog: b is a global range coloured eax (prio 56), nothing penalises eax.
-// W9-4: unsigned short lo (59), char b with (char)lo inline (54): no gain.
-// 2026-12-22 wave 7 (7): b inline in the test (29), char b (32), l before b, nested if: 7.
-WIP_FUNC(0x52AB60)
+// 2026-12-23 (wave 11, 7 -> 0, joint search): v itself is masked down to the low half, bit tests as int locals, no
+// local for the player.
+MATCH_FUNC(0x52AB60)
 void RGE_Static_Object::TrackVis_52AB60()
 {
     if (id_04 < 0 || !owner_0c || !master_08)
         return;
     if (master_08->doppelganger_b2 != 2)
         return;
-    unsigned int v = g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38];
-    unsigned int hi = v >> 16;
-    unsigned int lo = v & 0xffff;
+    unsigned int lo = g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38];
+    unsigned int hi = lo >> 16;
+    lo &= 0xffff;
     for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
-        int b = hi & 1;
-        char l = (char)lo;
-        if ((char)b == 1 && !((char)b & l) && i > 0) {
-            RGE_Player* p = owner_0c->world_8c->players_4c[i];
-            ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
+        int b = (hi & 1) == 1;
+        int l = lo & 1;
+        if (b && !(l & 1) && i > 0) {
+            ((T627094PlayerSub*)owner_0c->world_8c->players_4c[i]->masters_74)->field_3cc->V64(owner_0c->world_8c->players_4c[i], world_x_38, world_y_3c, world_z_40, this);
         }
     }
     ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38]);
