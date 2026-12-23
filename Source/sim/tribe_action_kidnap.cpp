@@ -391,7 +391,8 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
 // original's place dupB must find nothing falling into the return-0 block, so its first loop moves it
 // behind the first `jmp` to it, case 4's SetState(6) break: i.e. the original's SetState tails were not
 // merged into a copy in front of the final return. Case-7 test spellings (else-if, nested, && break/return),
-// empty cases / default: break, return cases first or mid: 1 or worse.
+// empty cases / default: break, return cases first or mid: 1 or worse. The six fail guards (cases 11, 4, 6, 7,
+// 7's holder test, 8) as `if (x) {rest} else {fail}` arms, full 2^6 product: 1 at best (cases 11 / 4 no-ops).
 WIP_FUNC(0x53ECA0)
 char C_vt628280_53ECA0::Update_53ECA0()
 {

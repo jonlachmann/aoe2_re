@@ -750,6 +750,12 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 // default:` gives that but rotates the rr picks from case 0x64 on: 99); case 0x64's Pick-fail path
 // jumps into the shared PlaySound(3) tail (pickdiff: the original makes one more pick there); goto
 // forms of that path: 106..181.
+// 2026-12-23 wave 10 (85): the gather-point arm's `pick.x = X_5C56B0(obj)` copies are fld/fstp in ours, two
+// integer movs (two rr picks) in the original; direct `obj->world_x_38` reads give the movs but shift the whole
+// rr phase (154; E5's accgreedy from there: 111). The `!obj && Pick != 0x33` fail tail jumps into the
+// PlaySound(3) block's slot_004 tail in the original; ours keeps it inline (jumps.sh: L1102 merges n=1, the
+// copies' registers differ); the guard written first (`if (!obj && Pick(..) != 0x33) {slot_004; return 1;}`)
+// is normalised (same bytes).
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
