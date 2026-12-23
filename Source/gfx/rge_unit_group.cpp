@@ -2996,23 +2996,8 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 // 0x46FA60 — a whole world group (+0xF4) that may act (0x46E810(0)) sends
 // every member that can join (0x46C4B0) and is in range (0x46C770) at the
 // target: path (+0x1BC) at its own range, then stop (+0x290) and attack (+0xA0).
-// WIP: register swap only (original: target in ebx, index in ebp spilled to the `busy`
-// home); tried nested ifs, the param as index, permute. W8: ralog: t prio 54 < u-vptr
-// temp 60 / i 62; function-scope u, && form, a TUGPathVt local, a tid local, an inline
-// id getter (worse), a copy of t for OrderTask: no flip.
-// WIP: 32 instructions differ (was 34; permute: parenthesised u->GetMaxRange_128()). Left: register swap (target ebx vs index ebp spilled to busy home).
-// 2026-12-21 (23 -> 11): prioscan: t's priority 54 -> 61 (above the Path vptr temp) is the fix (blk 5);
-// block-scoped `tid`/`id` locals in the InRange test raise that block's N and give the original's
-// t/ebx, vptr/ebp, i/busy-home roles. Left: one rr pick: the original's InRange block loads t->id_04
-// as an rr pick (edx) before the ids_D8 base (eax); ours picks the base first (pickdiff phase break at
-// pick 4). Tried the other local orders, id at loop top, cid/uid locals, a tp copy: 13..46.
-// 2026-12-21 (wave 4, 11): pickwhatif: no single shift matches; @4+1 @8+1 gives 6, the rest is the
-// original's `mov eax,ebp; call [eax+0x128]` vptr copy for GetMaxRange_128 (ours calls [ebp+0x128]). Tried
-// casts of u to RGE_Static_Object for either call, u2 copy, named float, direct world reads, slot/`ids` locals
-// in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
-// 2026-12-22 (wave 7, 11): GetMaxRange_128 through an inline wrapper or a float local (44), unparenthesised or via
-// a cast (11), a tid local for Path (48): the vptr copy `mov eax,ebp` is still missing.
-WIP_FUNC(0x46FA60)
+// 2026-12-23 wave 11: MATCH (11 -> 0): the Path result in its own local (gives the vptr copy for GetMaxRange), plain InRange args.
+MATCH_FUNC(0x46FA60)
 void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
     if (!pending_F4 || busy || !IsIdle_46E810(0))
@@ -3023,13 +3008,13 @@ void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a
     for (int i = 0; i < count_D0; i++) {
         if (!CanJoin_46C4B0(ids_D8[i]))
             continue;
-        { int tid = t->id_04; int id = ids_D8[i];
-        if (!InRange_46C770(id, tid))
-            continue; }
+        if (!InRange_46C770(ids_D8[i], t->id_04))
+            continue;
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (u->Path_48D820(t->id_04, (u->GetMaxRange_128()), 0, -1, -1, 0)) {
+        int moving = u->Path_48D820(t->id_04, u->GetMaxRange_128(), 0, -1, -1, 0);
+        if (moving) {
             u->Stop_48F830();
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
