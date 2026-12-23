@@ -2961,19 +2961,16 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 // has addrs[9] in esi and the text copy in edi, ours eax/esi; swapping the
 // arguments moves addrs[9] to esi but keeps the `cmp dl,[mem]` form), (3).
 #pragma intrinsic(strcpy, strcat, strlen, strcmp)
-// logic-check 2026-12-17: +0xc field flag is false positive; original copies
-// 16-byte field_12dc Guid to stack (0xc is its fourth dword), ours compares
-// the same 16 bytes directly via lea edi,[eax+0x12dc] and repe cmpsd.
-// WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_DPSPGUID_TCPIP_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
-// big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
-// (`T6251Guid cur = NET480->field_12dc; if (cur == g_DPSPGUID_TCPIP_62e3b8)` with the if/else call:
-// right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
-// wave 3 2026-12-21 (blk 97 -> 90): the registry/join-list strings copied into names[]/addrs[] are named
-// call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20). Structure pass 2: 0..19 flat at 109 / 90, 20+ worse after the TU gained globals.hpp: 16.
+// 2026-12-23 wave 11 (blk 90 -> 73): the provider GUID is copied into a function-scope `cur` as in 0x4F1C80 (alone it
+// costs 50; it pays off together with direct strcpy sources and a shift loop over i = 1..9).
+// Left: (a) `sel` needs a fifth memory reference to sort before the shared cur/flags slot (key refs*1000/size: 1000 vs
+// 1062); the original gets it from not merging the two "names[9]" arms. (b) With i = 0..8 the arms stay apart, but the
+// countdown loop's i (prio 75) then beats `this` (74) to ebx (97). SymPad count from structure pass 4.
 enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19, kSymPad4F1440_20, kSymPad4F1440_21, kSymPad4F1440_22, kSymPad4F1440_23, kSymPad4F1440_24, kSymPad4F1440_25, kSymPad4F1440_26, kSymPad4F1440_27, kSymPad4F1440_28 };   // structure pass 4: 8 (0-15, 20-28, 31-40 give the best 109) after the mouse-pointer views left the headers
 WIP_FUNC(0x4F1440)
 int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 {
+    T6251Guid cur;
     char name[500];
     char buf[0x400];
     R439840Hdr hdr;
@@ -2983,7 +2980,8 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
         goto ret0;
     {
         
-        if (g_DPSPGUID_TCPIP_62e3b8 == NET480->field_12dc)
+        cur = NET480->field_12dc;
+        if (cur == g_DPSPGUID_TCPIP_62e3b8)
             g_game_6645c4->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
             g_game_6645c4->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
@@ -3061,7 +3059,8 @@ join:
     }
     {
         
-        if (g_DPSPGUID_TCPIP_62e3b8 == NET480->field_12dc && svc != -2) {
+        cur = NET480->field_12dc;
+        if (cur == g_DPSPGUID_TCPIP_62e3b8 && svc != -2) {
             char flags[10];
             char* names[10];
             char* addrs[10];
@@ -3074,25 +3073,25 @@ join:
                 flags[i] = 0;
                 ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameName%d", i);
                 if (REG6251->ReadString_4BE010(1, name)) {
-                    { char* rn = REG6251->ReadString_4BE010(1, name); strcpy(names[i], rn); }
+                    strcpy(names[i], REG6251->ReadString_4BE010(1, name));
                     ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameAddr%d", i);
                     if (REG6251->ReadString_4BE010(1, name)) {
                         flags[i] = 1;
-                        { char* ra = REG6251->ReadString_4BE010(1, name); strcpy(addrs[i], ra); }
+                        strcpy(addrs[i], REG6251->ReadString_4BE010(1, name));
                     }
                 }
             }
             if (flags[9]) {
                 if (strcmp(addrs[9], text_c2c)) {
-                    for (i = 0; i < 9; i++) {
-                        if (flags[i + 1]) {
-                            flags[i] = 1;
-                            strcpy(names[i], names[i + 1]);
-                            strcpy(addrs[i], addrs[i + 1]);
+                    for (i = 1; i < 10; i++) {
+                        if (flags[i]) {
+                            flags[i - 1] = 1;
+                            strcpy(names[i - 1], names[i]);
+                            strcpy(addrs[i - 1], addrs[i]);
                         }
                     }
                 }
-                strcpy(names[9], ((Alias_4F1440*)join_list_9f4)->Name_437C60(sel));
+                strcpy(names[9], join_list_9f4->M_437C60(sel));
                 strcpy(addrs[9], text_c2c);
             } else {
                 { char* jn = join_list_9f4->M_437C60(sel); strcpy(names[9], jn); }
