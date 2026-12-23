@@ -611,16 +611,9 @@ void C_cluster_520720::Destroy_520770()
     }
 }
 
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 4 instructions differ (was 37; permute: reordered wfx/src declarations and hdr field reads, comm swap 1 == a1; cleaned temps/parens). Left: remaining register/scheduling differences.
-// logic-check 2026-12-16: calls 13/15 = codegen: the original's fail path (vcall +8) jumps back into the shared cleanup (+0 store, two 0x5F90B0 frees); ours keeps its own copy of the two free calls
-// blk-near 2026-12-18: 11 tries + guided_search on baseline and improved base, best blk 4 (was 31; success-inline Lock == 0 return 1 with duplicated cleanup tail); kept improvement, no drop.
-// Tried early src variants (81/143/81/81), src before hdr (143), src after failure check (37), split src pointer (81), success-inline Lock tail (31 -> 4);
-// on improved base early src (58), src after wfx call (75), src after failure check (4); guided_search baseline 31 -> 31, improved 4 -> 4.
-// close-WIP 2026-12-18: left = the original's `lea esi,[ebx+0x2c]` (src) right after the hdr rep movsd, before
-// the wfx malloc. Every early-src form (src decl, `hdr = *in++`, void* src, wav via a2 or a `data` local for the
-// later frees, first free on wav) gives 58: this takes ebx and wav loses its callee-saved reg; no src temp 103.
-WIP_FUNC(0x5207B0)
+// 2026-12-23 wave 11: the sound id picked into its own local by a ?: keeps the `id > -1` test a separate block
+// until after register allocation; that lowers `this` below `wav`, so src can be taken before the malloc.
+MATCH_FUNC(0x5207B0)
 int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
 {
 #ifdef MATCHED_NATIVE
@@ -642,14 +635,14 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
         {
             if (field_4)
                 Release_520A40();
-            if (a2 <= -1)
-                a2 = field_8;
-            if (a2 > -1)
+            int id = a2 > -1 ? a2 : field_8;
+            if (id > -1)
             {
-                TWavHdr520* wav = (TWavHdr520*)sub_4BE490(0x77617620, a2, &a1, &size);
+                TWavHdr520* wav = (TWavHdr520*)sub_4BE490(0x77617620, id, &a1, &size);
                 if (wav)
                 {
                     hdr = *wav;
+                    char* src = (char*)(wav + 1);
                     TWavFmt520* wfx = (TWavFmt520*)malloc_5F8F80(0x12);
                     if (!wfx)
                     {
@@ -661,7 +654,6 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                     wfx->wFormatTag = hdr.wFormatTag;
                     wfx->nChannels = hdr.nChannels;
                     wfx->nSamplesPerSec = hdr.nSamplesPerSec;
-                    char* src = (char*)(wav + 1);
                     wfx->nAvgBytesPerSec = hdr.nAvgBytesPerSec;
                     wfx->nBlockAlign = hdr.nBlockAlign;
                     wfx->wBitsPerSample = hdr.wBitsPerSample;
