@@ -566,7 +566,9 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
 // reloads nl (ebp) before win (ebx), the original win first, so its ebp reload cross-jumps into the loop-top
 // reload block (0x4ED); win/nl colour at the same prio -56 (ties 379/334); decl position of win, no nl / all-nl
 // spellings and a SymPad scan 0..64: no change.
-WIP_FUNC(0x4C1910)
+// 2026-12-23 wave 10 (2 -> MATCH): the far-scan `for (q = nl - 1; ; q--) { if (!(q >= 0)) break; ..}` with the exit
+// test at the top of an endless for (A5 loopx): its zero-trip edge then joins the back edge's nl reload.
+MATCH_FUNC(0x4C1910)
 void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
 {
     int dist[8];
@@ -698,7 +700,9 @@ void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
                         break;
                     if (win < nl)
                         win++;
-                    for (q = nl - 1; q >= 0; q--) {
+                    for (q = nl - 1; ; q--) {
+                        if (!(q >= 0))
+                            break;
                         d = order[slot][q];
                         if (team[d] == -1) {
                             far_ = d;
