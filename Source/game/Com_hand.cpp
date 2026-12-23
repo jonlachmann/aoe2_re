@@ -4482,18 +4482,9 @@ unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
 #define TxBytes42BAF0 (this->tx_bytes_4710)
 #endif
 #ifndef MATCHED_NATIVE
-// guided search 2026-12-17: blk 17 -> 12 via L2970: ternary `gtdEnabled_1dcc ? "GTD" : "!GTD"` -> if/else of two statements
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
-// Tried goto fail placed after tag body with QueueGtd fallthrough (39), explicit goto tag from failure/non-GTD arms (12),
-// moving gtd failure out to separate if (hr && gtdEnabled) before tag strcpy (28).
-// 2026-12-20: blk 12 -> 7: non-GTD arm as `if (live) {..send..} else goto none;` (and the ok/done
-// gotos as an `if (!hr)` re-test, same bytes). Left: the join (strcpy/"TX") is laid out after the
-// non-GTD send (its textual predecessor) instead of after QueueGtd; A-POST-B (join label inside the
-// !hr arm), all-goto layout order (26), non-GTD first (17), join copied per arm (no cross-jump, 37-64).
-// 2026-12-22 wave 9 (7): the original's join sits after QueueGtd with the fail and non-GTD arms after it (jmp back),
-// which RPO only gives if those edges were redirected after layout. hr arms swapped (18), ternary tag (9), the join
-// written into all three arms (62/74), `new Hdr42BAF0` / `new char[]` (7), armswap/ifswap/contwrap: no.
-WIP_FUNC(0x42BAF0)
+// MATCH 2026-12-23 (wave 11): `live` is tested again after the two send arms; C2 threads that test (known in every
+// arm) after the block order is fixed, which puts the tag join right behind QueueGtd.
+MATCH_FUNC(0x42BAF0)
 long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
     char tag[12];
@@ -4560,38 +4551,37 @@ long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, int data, int le
             ((Log2Fn_42B3F0)sub_4378C0)(g_debug_log_669558, "+++Damaged Msg 0b");
             return 0x80004005;
         }
-        if (!live)
-            goto none;
-        if (!g_dp_player_id_665348) {
-            mySerial_1d9c--;
-            return 0x80004005;
-        }
-        hr = Send_427510(g_dp_player_id_665348, to, 0, buf, total);
-        if (!hr) {
-            QueueGtd_42B0B0(hdr->ser, buf, total, Flags42BAF0);
-        } else {
-            mySerial_1d9c--;
-            ((Log3Fn_42BAF0)sub_4378C0)(log_160c, 1, "FAILURE SENDING");
-            errors_1604->ReportError_424C20(hr, "TX RGTGTD");
-        }
+        if (live) {
+            if (!g_dp_player_id_665348) {
+                mySerial_1d9c--;
+                return 0x80004005;
+            }
+            hr = Send_427510(g_dp_player_id_665348, to, 0, buf, total);
+            if (!hr) {
+                QueueGtd_42B0B0(hdr->ser, buf, total, Flags42BAF0);
+            } else {
+                mySerial_1d9c--;
+                ((Log3Fn_42BAF0)sub_4378C0)(log_160c, 1, "FAILURE SENDING");
+                errors_1604->ReportError_424C20(hr, "TX RGTGTD");
+            }
+        } else
+            hr = 0;
     } else {
         if (live) {
             if (!g_dp_player_id_665348)
                 return 0x80004005;
             hr = Send_427510(g_dp_player_id_665348, to, 0, buf, total);
         } else
-            goto none;
+            hr = 0;
     }
-    if (gtdEnabled_1dcc)
-        strcpy(tag, "GTD");
-    else
-        strcpy(tag, "!GTD");
-    if (hr)
-        errors_1604->ReportError_424C20(hr, "TX");
-    goto tail;
-none:
-    hr = 0;
-tail:
+    if (live) {
+        if (gtdEnabled_1dcc)
+            strcpy(tag, "GTD");
+        else
+            strcpy(tag, "!GTD");
+        if (hr)
+            errors_1604->ReportError_424C20(hr, "TX");
+    }
     if (!hr) {
         tx_count_1338++;
         if (c == '>')
