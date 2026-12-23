@@ -540,53 +540,48 @@ Node483790* C_cluster_483790::Search_484430(int level, int x, int y, int cx, int
 // WIP: 95 instructions differ (was 155; permute: moved p=src->parent declaration early, swapped dy/rr/dx/flag assignment order, moved ex/ey declarations before d1 kept for gain; cleaned pad1 and restored comm swap c->mask&0x10). Left: register/scheduling differences.
 // wave 7 2026-12-22: a clean rewrite from the asm (cx/cy, flag, p, dx/rr/dy in the binary's order): 156..157;
 // copysub's `(*pp)` re-reads of src->parent 87 (rejected: the original reads p from its stack home).
+// 2026-12-23 wave 11 (95 -> 57, joint grid): dx/dy reused for the goal distance, flag cleared before the parent test, no
+// named parent. The registers now follow the original; left: the dir/src->dir test, which is a ternary in the original
+// ((dir == 2 || dir == 4) ? 1/8 : 2/4). As a ternary the whole allocation flips (x and y swap, 77..172).
 WIP_FUNC(0x4845F0)
 Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
-                                            Node483790* src, unsigned char dir)
-{
+Node483790* src, unsigned char dir)
+    {
     Cell483790* c = &levels[level][x][y];
     if (x < 0 || y < 0 || x >= width || y >= height || level < 0 || level > 3)
 #ifdef MATCHED_NATIVE
         __builtin_trap();
 #else
-        __asm int 3
+    __asm int 3
 #endif
-    unsigned char a = c->a;
-    if (dir & a) {
+        if (c->a & dir) {
         if (c->mask & 0x20) {
-            if (!(a & 0x20)) {
-                Node483790* p = src->parent;
-                int cx, cy;
-                if (!(level > 0)) {
+            if (!(c->a & 0x20)) {
+                int cy, cx;
+                float rr;
+                if (level > 0) {
+                    cx = (1 << (level - 1)) + (x << level);
+                    cy = (1 << (level - 1)) + (y << level);
+                } else {
                     cx = x;
                     cy = y;
-                } else {
-                    int half = 1 << (level - 1);
-                    cx = (x << level) + half;
-                    cy = (y << level) + half;
                 }
-
                 unsigned char flag = 0;
-                int dx, dy;
-                float rr;
-                if (p != 0 && src->flag == 0
-                    && ((dir == 2 || dir == 4) ? (src->dir == 1 || src->dir == 8)
-                                               : (src->dir == 2 || src->dir == 4))) {
-                    dy = p->cy - cy;
-                    rr = p->travelled * 1.1f;
-                    dx = p->cx - cx;
+                int dy, dx;
+                if (src->parent != 0 && src->flag == 0 && (((dir == 2 || dir == 4) && (src->dir == 1 || src->dir == 8)) || (dir != 2 && dir != 4 && (src->dir == 2 || src->dir == 4)))) {
                     flag = 1;
+                    dx = src->parent->cx - cx;
+                    dy = src->parent->cy - cy;
+                    rr = 1.1f * src->parent->travelled;
                 } else {
-                    dx = src->cx - cx;
                     rr = r;
+                    dx = src->cx - cx;
                     dy = src->cy - cy;
                 }
-                int ey = goalY - cy;
-                int ex = goalX - cx;
-                int d1 = dy * dy + dx * dx;
-                int d2 = ey * ey + ex * ex;
-                Node483790* n = NewNode_484DE0(x, y, level, (float)sqrt((float)d1) + rr,
-                                               (float)sqrt((float)d2), src, dir, cx, cy);
+                float d = (float)sqrt((float)(dy * dy + dx * dx));
+                dx = goalX - cx;
+                dy = goalY - cy;
+                Node483790* n = NewNode_484DE0(x, y, level, d + rr, (float)sqrt((float)(dy * dy + dx * dx)), src, dir, cx, cy);
                 Insert_484D80(&open, n, 0);
                 n->flag = flag;
                 if (!(c->a & 0x10))
@@ -598,21 +593,19 @@ Node483790* C_cluster_483790::Expand_4845F0(int level, int x, int y, float r,
             Node483790* n;
             int x2 = x << 1;
             int y2 = y << 1;
-            unsigned char d2 = dir & 2;
-            if (d2 || (dir & 1)) {
+            if ((dir & 2) != 0 || ((dir & 1) != 0)) {
                 n = Expand_4845F0(level - 1, x2, y2, r, src, dir);
                 if (n) return n;
             }
-            unsigned char d4 = dir & 4;
-            if (d4 || (dir & 1)) {
+            if ((dir & 4) != 0 || ((dir & 1) != 0)) {
                 n = Expand_4845F0(level - 1, x2 + 1, y2, r, src, dir);
                 if (n) return n;
             }
-            if (d2 || (dir & 8)) {
+            if ((dir & 2) != 0 || ((dir & 8) != 0)) {
                 n = Expand_4845F0(level - 1, x2, y2 + 1, r, src, dir);
                 if (n) return n;
             }
-            if (d4 || (dir & 8)) {
+            if ((dir & 4) != 0 || ((dir & 8) != 0)) {
                 n = Expand_4845F0(level - 1, x2 + 1, y2 + 1, r, src, dir);
                 if (n) return n;
             }

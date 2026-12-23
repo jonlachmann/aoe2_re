@@ -2890,6 +2890,14 @@ int T629C5CList::Remove_578760(int v)
 // one `sub_f8 = 9` store) and a zero register (ebx) in the reset blocks; ralog: our #9 web is prio -590
 // (w=3), like #8. If/else, inverted, `== 0`/`!`/`<= 0u` and continue spellings of the first loop's test:
 // all 78 (block order unchanged). swap2 L162 (sub_f8 after f_fc): 76, reverses the binary's store order.
+// 2026-12-23 wave 11 (78 -> 65): loop 1's ready test is an inline predicate (its block order is now the original's),
+// setters for the sub state and target id. Left: function-wide constants: the original keeps 9 in ebp through loop 1 and
+// has local `or reg,-1` in the reset blocks; ours colours #1 (ebx) and #-1 (ebp), which spills `found`.
+static inline void SetTarget_5787C0(T629C5CGroup* g, int v) { g->target_id_fc = v; }
+static inline void SetPos_5787C0(T629C5CGroup* g, float x, float y, float z) { g->target_x_104 = x; g->target_y_108 = y; g->target_z_10c = z; }
+static inline int Target_5787C0(T629C5CGroup* g) { return g->target_id_fc; }
+static inline int Type_5787C0(T629C5CGroup* g) { return g->type_48; }
+static inline int Ready_5787C0(T629C5CGroup* g, int ok) { if (g->count_f4 > g->count_f0) return 0; if (!ok && g->count_f0 > 1) return 0; if ((g_ai_group_ready_flag_629cf8 & g->flags_1a0.bits) > 0u) return 1; return 0; }
 WIP_FUNC(0x5787C0)
 void TribeTacticalAIModule::Groups_5787C0()
 {
@@ -2903,20 +2911,22 @@ void TribeTacticalAIModule::Groups_5787C0()
         if (g->sub_f8 != 0 && g->sub_f8 != 1)
             continue;
         int ok = g->Check_571540(this, player_f4);
-        if (g->count_f4 > g->count_f0 || (!ok && g->count_f0 > 1) || !((g_ai_group_ready_flag_629cf8 & g->flags_1a0.bits) > 0u)) {
+        if (!Ready_5787C0(g, ok)) {
             if (!ok)
                 g->Task_570BF0(this, player_f4, 7, 0);
-        } else if (g->type_48 == 0x69)
-            g->sub_f8 = 8;
+            continue;
+        }
+        if (g->type_48 == 0x69)
+            SetSub_5787C0(g, 8);
         else if (g->type_48 == 0x6a)
-            g->sub_f8 = 9;
+            SetSub_5787C0(g, 9);
         else if (g->type_48 == 0x68)
-            g->sub_f8 = 1;
+            SetSub_5787C0(g, 1);
     }
     for (g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
         if (!g)
             break;
-        int type = g->type_48;
+        int type = Type_5787C0(g);
         if (type == 0x64 || type == 0x65 || type == 0x66 || type == 0x67 || type == 0x6d)
             continue;
         if (g->sub_f8 == 0 || g->sub_f8 == 1)
@@ -2936,7 +2946,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                     for (int k = 0; k < 5; k++) {
                         float a = 0;
                         float b = 0;
-                        best = AcG5787C0_31(this)->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
+                        best = player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
                         RGE_Action_Object* t = (RGE_Action_Object*)player_f4->Get_410F20(best);
                         if (best != -1 && t) {
                             if (sub_4A7CC0(o, t, o->Position_407CB0(), t->Position_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0) == 1)
@@ -2953,7 +2963,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                     g->f44 = 1;
                     continue;
                 }
-                g->target_id_fc = best;
+                SetTarget_5787C0(g, best);
                 g->f100 = t->master_08->id_10;
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
@@ -2979,7 +2989,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                     g->sub_f8 = 1;
                     continue;
                 }
-                g->target_id_fc = s->id_0;
+                SetTarget_5787C0(g, s->id_0);
                 g->f100 = (short)s->f4;
                 SetGroupTile(g, s->x_8, s->y_9, s->z_a);
                 g->f44 = 1;
@@ -2989,9 +2999,9 @@ void TribeTacticalAIModule::Groups_5787C0()
         }
         if (g->sub_f8 == 6) {
             int found = 0;
-            if (type == 0x6a && AcG5787C0_31(this)->sites_1658.Nearest_563200(g->NthUnit_570AA0(0)))
+            if (type == 0x6a && player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0)))
                 found = 1;
-            if (g->type_48 == 0x69) {
+            if (Type_5787C0(g) == 0x69) {
                 RGE_Action_Object* o = (RGE_Action_Object*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
                 if (CountPending_581250() > 1) {
                     float a = 0;
@@ -2999,8 +3009,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                     int c = -1;
                     if (player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &c, 0, 0) != -1)
                         found = 1;
-                } else if (o && ((T629C5CUnit*)o)->Get_52BDA0()
-                           && ((T629C5CUnit*)o)->Get_52BDA0()->Id_412BD0() != 0x2c1) {
+                } else if (o && ((T629C5CUnit*)o)->Get_52BDA0() && ((T629C5CUnit*)o)->Get_52BDA0()->Id_412BD0() != 0x2c1) {
                     SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                     g->f44 = 1;
@@ -3012,12 +3021,10 @@ void TribeTacticalAIModule::Groups_5787C0()
                     continue;
                 g->f44 = 0;
                 g->sub_f8 = 1;
-                g->target_id_fc = -1;
+                SetTarget_5787C0(g, -1);
                 g->f138 = 0;
                 g->f100 = -1;
-                g->target_x_104 = -1.0f;
-                g->target_y_108 = -1.0f;
-                g->target_z_10c = -1.0f;
+                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 SetGroupTarget_5774F0(g, o->world_x_38, o->world_y_3c, o->world_z_40);
                 g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                 continue;
@@ -3028,11 +3035,9 @@ void TribeTacticalAIModule::Groups_5787C0()
             if (!player_f4->Get_410F20(fc)) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
-                g->target_id_fc = -1;
+                SetTarget_5787C0(g, -1);
                 g->f100 = -1;
-                g->target_x_104 = -1.0f;
-                g->target_y_108 = -1.0f;
-                g->target_z_10c = -1.0f;
+                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 g->f138 = 0;
                 continue;
             }
@@ -3040,25 +3045,21 @@ void TribeTacticalAIModule::Groups_5787C0()
             if (o && o->Get_52BDA0() && M_581510(o->id_04) == 1) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
-                g->target_id_fc = -1;
+                SetTarget_5787C0(g, -1);
                 g->f138 = 0;
                 g->f100 = -1;
-                g->target_x_104 = -1.0f;
-                g->target_y_108 = -1.0f;
-                g->target_z_10c = -1.0f;
+                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 g = g->next_38;
             }
         }
         if (g->sub_f8 == 9) {
-            if (!player_f4->Get_410F20(AcG5787C0_10(g))) {
+            if (!player_f4->Get_410F20(Target_5787C0(g))) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
-                g->target_id_fc = -1;
+                SetTarget_5787C0(g, -1);
                 g->f138 = 0;
                 g->f100 = -1;
-                g->target_x_104 = -1.0f;
-                g->target_y_108 = -1.0f;
-                g->target_z_10c = -1.0f;
+                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 continue;
             }
             T629C5CUnit* o = (T629C5CUnit*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
@@ -3067,12 +3068,10 @@ void TribeTacticalAIModule::Groups_5787C0()
             if (M_581510(o->id_04) == 1) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
-                g->target_id_fc = -1;
+                SetTarget_5787C0(g, -1);
                 g->f138 = 0;
                 g->f100 = -1;
-                g->target_x_104 = -1.0f;
-                g->target_y_108 = -1.0f;
-                g->target_z_10c = -1.0f;
+                SetPos_5787C0(g, -1.0f, -1.0f, -1.0f);
                 g = g->next_38;
                 continue;
             }
@@ -3081,7 +3080,7 @@ void TribeTacticalAIModule::Groups_5787C0()
             T629C5CSite* s = player_f4->sites_1658.Nearest_563200(o->id_04);
             if (!s)
                 continue;
-            if (s->id_0 == g->target_id_fc)
+            if (s->id_0 == Target_5787C0(g))
                 continue;
             Point3i p;
             int hit;
@@ -3092,7 +3091,7 @@ void TribeTacticalAIModule::Groups_5787C0()
                 g->sub_f8 = 1;
                 continue;
             }
-            g->target_id_fc = s->id_0;
+            SetTarget_5787C0(g, s->id_0);
             g->f100 = (short)s->f4;
             SetGroupTile(g, s->x_8, s->y_9, s->z_a);
             g->f44 = 1;
