@@ -2013,7 +2013,7 @@ void RGE_Player::SelectClear_4AD800()
             break;
         PTRINT* p = &sel_list_1a8[j];
         if (*p) {
-            ((char*)ADDR(*p))[0x36] = 0;
+            ((RGE_Static_Object*)ADDR(*p))->selected_36 = 0;
             i++;
             *p = 0;
         }
@@ -2052,7 +2052,7 @@ void RGE_Player::SelectDrop_4AD8B0(short i)
     if (e == 0)
         return;
     g_last_clicked_id_65e578 = 0;
-    ((char*)ADDR(sel_list_1a8[i]))[0x36] = 0;
+    ((RGE_Static_Object*)ADDR(sel_list_1a8[i]))->selected_36 = 0;
     sel_list_1a8[i] = 0;
     sel_count_24c--;
     short j = i;
