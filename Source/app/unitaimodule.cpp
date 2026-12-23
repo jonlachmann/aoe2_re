@@ -3679,29 +3679,21 @@ int UnitAIModule::CurrentPath_419820()
 
 // 0x419850 — replay the stored path: every point as a waypoint (V_1EC),
 // then move to the last one (V_17C) and set the order (0x2C7 / 0x263).
-// WIP: the original recomputes n - 1 for each of the three GetAt(n - 1)
-// calls (lea, lea, dec in place); VC6 here CSEs it into one register.
-// Tried int/unsigned n, n + -1, --n in the x arg (hoisted), count re-reads,
-// n = count - 1, an inline Last(list, n) helper (worse). W8-6: reusing the
-// loop counter `i = count` for the last point: same 37.
-// WIP: 21 instructions differ (was 37; permute: parenthesised GetAt(n - 1).z). Left: original recomputes n - 1 for each GetAt call; VC6 CSEs it into one register.
-// 2026-12-21 wave 3: n - 1 spellings mixed per call (n - 1u, (unsigned)n - 1, n - (char)1,
-// ~0 + n, n - 1L), an inline Last(list, n) helper at 1..3 sites, without the z parens: 21..41.
-// The parens are against the binary (orig pushes z as an int copy) but score better (21 vs 37).
-// 2026-12-23 wave 11 (21 -> 10, joint search over 26 argument forms x parens on each GetAt): n = count - 1 as the
-// local gives the original's registers and load order. Left: the original computes the -1 at each push (lea, lea,
-// dec).
-WIP_FUNC(0x419850)
+// The point count is read through an inline getter (like 0x48EFC0): the original loads it once and computes
+// the -1 at each of the three calls.
+static inline int Count419850(TPtList_4A6E60* p) { return p->count_0c; }
+MATCH_FUNC(0x419850)
 int UnitAIModule::ReplayPath_419850()
 {
     if (path_180 == 0)
         return 0;
     unit_04->ResetWaypoints_407C90();
-    for (int i = 0; i < path_180->count_0c; i++)
+    for (int i = 0; i < Count419850(path_180); i++)
         unit_04->AddWaypoint_48E370(path_180->GetAt_4A6EE0(i).x, path_180->GetAt_4A6EE0(i).z,
                        path_180->GetAt_4A6EE0(i).y);
-    int n = path_180->count_0c - 1;
-    unit_04->AttackPoint_407C30(path_180->GetAt_4A6EE0(n).x, path_180->GetAt_4A6EE0(n).z, (path_180->GetAt_4A6EE0(n).y), 0, 1, 0);
+    unit_04->AttackPoint_407C30(path_180->GetAt_4A6EE0(Count419850(path_180) - 1).x,
+                       path_180->GetAt_4A6EE0(Count419850(path_180) - 1).z,
+                       path_180->GetAt_4A6EE0(Count419850(path_180) - 1).y, 0, 1, 0);
     order_28 = 0x2c7;
     action_30 = 0x263;
     field_140 = 0;
