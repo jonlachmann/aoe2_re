@@ -28,21 +28,21 @@ public:
     int id_04;                    // +0x04
     T621518Master* master_08;     // +0x08
     RGE_Player* owner_0c;       // +0x0C
-    char pad_10[0x38 - 0x10];
+    char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
     char pad_44[0xa];
     unsigned char f4e;            // +0x4E
-    char pad_4f[0x5d];
+    char pad_4f[PAD(0x5d, 121)];
     float vx_ac;                  // +0xAC
     float vy_b0;                  // +0xB0
     float vz_b4;                  // +0xB4
     char pad_b8[0xc0 - 0xb8];
     unsigned char field_c0;       // +0xC0
-    char pad_c1[0x130 - 0xc1];
+    char pad_c1[PAD(0x130 - 0xc1, 139)];
     RGE_Action_List* queue_130;      // +0x130
-    char pad_134[0x164 - 0x134];
+    char pad_134[PAD(0x164 - 0x134, 88)];
     int field_164;                // +0x164
     char pad_168[0x170 - 0x168];
     int field_170;                // +0x170

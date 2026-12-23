@@ -21,7 +21,7 @@
 class T4CD4D0Sub {
 public:
     T4CD4D0Sub(PTRINT owner);        // 0x595DF0
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
 };
 class C_vt623E5C_4CD4D0 {
 public:
@@ -53,12 +53,12 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 class T4CD5C0Sub {
 public:
     T4CD5C0Sub(int fd, PTRINT owner);    // 0x595C20
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
 };
 class T4CD5C0Obj {
 public:
     T4CD5C0Obj(int fd, int a2);       // 0x4A9B30
-    char pad_00[0x24];
+    char pad_00[PAD(0x24, 56)];
 };
 class C_vt623E5C_4CD5C0 {
 public:
@@ -709,14 +709,14 @@ MATCH_FUNC(0x4CE550)
 void S4CGetBulk::Set_4CE550(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + 0x1930 + index * 4) = value;
+        *(int*)((char*)this + OFF(RGE_Scenario, 0x1930, 6876) + index * 4) = value;
 }
 
 MATCH_FUNC(0x4CE570)
 void S4CGetBulk::Set_4CE570(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + 0x1970 + index * 4) = value;
+        *(int*)((char*)this + OFF(RGE_Scenario, 0x1970, 6940) + index * 4) = value;
 }
 
 // S4CE590: ui/S4CGetBulk.hpp
@@ -724,7 +724,7 @@ MATCH_FUNC(0x4CE590)
 void S4CE590::Set_4CE590(int index, int value)
 {
     if (index >= 0 && index < 0x10)
-        *(int*)((char*)this + 0x19b0 + index * 4) = value;
+        *(int*)((char*)this + OFF(RGE_Scenario, 0x19b0, 7004) + index * 4) = value;
 }
 
 // 0x4CE5B0 — copy s into the 0x100-byte row at +0x0D + index*0x100.
@@ -739,7 +739,7 @@ MATCH_FUNC(0x4CE5F0)
 void S4CGetBulk::SetRowId_4CE5F0(int index, int id)
 {
     char buf[256];
-    *(int*)((char*)this + 0x1010 + index * 4) = id;
+    *(int*)((char*)this + OFF(RGE_Scenario, 0x1010, 4124) + index * 4) = id;
     if (id > -1) {
         g_game_6645c4->GetString_41C920(id, buf, 0xff);
         if (strcmp(buf, "") != 0)
@@ -816,7 +816,7 @@ float Get_4CEAD0()
 MATCH_FUNC(0x4CEAE0)
 char S4CGetBulk::Get_4CEAE0(int index)
 {
-    return *((char*)this + 0x13dc + index);
+    return *((char*)this + OFF(RGE_Scenario, 0x13dc, 5320) + index);
 }
 
 #pragma intrinsic(strcpy)
@@ -863,7 +863,7 @@ char* C_cluster_4CED80::Ref_4CED60(int index)
 MATCH_FUNC(0x4CED70)
 int C_cluster_4CED80::Get_4CED70(int index)
 {
-    return *(int*)((char*)this + 0x1010 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_4CED80, 0x1010, 4112) + index * 4);
 }
 
 MATCH_FUNC(0x4CED80)
@@ -871,7 +871,7 @@ int C_cluster_4CED80::Get_4CED80(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + 0x1930 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_4CED80, 0x1930, 6448) + index * 4);
 }
 
 // S4CEDA0: ui/C_cluster_4CED80.hpp
@@ -880,7 +880,7 @@ int S4CEDA0::Get_4CEDA0(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + 0x1970 + index * 4);
+    return *(int*)((char*)this + OFF(RGE_Scenario, 0x1970, 6940) + index * 4);
 }
 
 MATCH_FUNC(0x4CEDC0)
@@ -888,7 +888,7 @@ int C_cluster_4CED80::Get_4CEDC0(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
-    return *(int*)((char*)this + 0x19b0 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_4CED80, 0x19b0, 6576) + index * 4);
 }
 
 MATCH_FUNC(0x4CEDE0)

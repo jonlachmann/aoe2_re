@@ -102,7 +102,7 @@ public:
 };
 class T629C5CRetask {
 public:
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     RGE_Game_World* objects_8c; // +0x8C
     char Can_59EF50(RGE_Static_Object* o);
     char Retask_59F000(int id, int res);
@@ -237,28 +237,28 @@ struct T629C5CList {
 // Owning AI player (C_vt61D5A8 layout).
 class C_vt629C5C_Owner {
 public:
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     C_vt629C5C_World* info_f0; // +0xF0
-    char pad_f4[0x104 - 0xf4];
+    char pad_f4[PAD(0x104 - 0xf4, 24)];
     T629C5CBuild build_104;       // +0x104 build list (0x54FED0)
-    char pad_105[0x1030 - 0x105];
+    char pad_105[PAD(0x1030 - 0x105, 3935)];
     T629C5CBuild2 build_1030;     // +0x1030 placement list (0x550C70)
-    char pad_1031[0x1348 - 0x1031];
+    char pad_1031[PAD(0x1348 - 0x1031, 855)];
     T629C5CDiplo diplo_1348;      // +0x1348 diplomacy AI (DiplomacyAIModule)
-    char pad_1349[0x1658 - 0x1349];
+    char pad_1349[PAD(0x1658 - 0x1349, 831)];
     C_vt629C5C_Sites sites_1658;  // +0x1658
-    char pad_1659[0x174c - 0x1659];
+    char pad_1659[PAD(0x174c - 0x1659, 263)];
     int f174c;                    // +0x174C
-    char pad_1750[0x1990 - 0x1750];
+    char pad_1750[PAD(0x1990 - 0x1750, 628)];
     T629C5CList list_1990;        // +0x1990 building ids
-    char pad_19a0[0x36bc - 0x19a0];
+    char pad_19a0[PAD(0x36bc - 0x19a0, 7512)];
     int f36bc;                    // +0x36BC (0x582250: >0 enables retargeting)
-    char pad_36c0[0x36c8 - 0x36c0];
+    char pad_36c0[PAD(0x36c8 - 0x36c0, 12)];
     T629C5CList list_36c8;        // +0x36C8 (0x582D30)
     T629C5CList list_36d8;        // +0x36D8 enemy unit ids
-    char pad_36e8[0x3720 - 0x36e8];
+    char pad_36e8[PAD(0x3720 - 0x36e8, 72)];
     T629C5CRes res_3720;          // +0x3720
-    char pad_3721[0x5278 - 0x3721];
+    char pad_3721[PAD(0x5278 - 0x3721, 7303)];
     T629C5CRetask* retask_5278; // +0x5278
     RGE_Static_Object* Get_410F20(PTRINT id);
     RGE_Static_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,

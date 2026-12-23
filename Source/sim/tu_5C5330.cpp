@@ -1237,7 +1237,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    area_20->SetClipRect_460660((int*)((char*)this + 0x24));
+    area_20->SetClipRect_460660((int*)((char*)this + OFF(C_vt62C7CC, 0x24, 48)));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {
@@ -1580,9 +1580,6 @@ PTRINT C_vt62C7CC::Thunk_5C7A80(int a, int b, PTRINT c, int d, int e, PTRINT f, 
 MATCH_FUNC(0x5C7AB0)
 G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     G62C7CCPick pick;
     if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 0) != 0x33)
         return 0;
@@ -1619,7 +1616,6 @@ G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
         }
     }
     return 0;
-#endif
 }
 
 // 0x5C7C90 — slot 61 (can select object?): always when the map's +0x8ECE flag
@@ -1712,9 +1708,6 @@ int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 MATCH_FUNC(0x5C7E60)
 int C_vt62C7CC::KeyScroll_5C7E60()
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (g_game_6645c4->Hook_41F660(0) == 1)
         goto fail;
     {
@@ -1805,7 +1798,6 @@ int C_vt62C7CC::KeyScroll_5C7E60()
 fail:
     scrolling_8c8 = 0;
     return 0;
-#endif
 }
 
 // 0x5C81F0 — scroll the view one step in direction `dir` (0..3: -x, +x,
@@ -1814,9 +1806,6 @@ fail:
 MATCH_FUNC(0x5C81F0)
 int C_vt62C7CC::Scroll_5C81F0(int dir)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (g_game_6645c4->Hook_41F660(0))
         goto fail;
     {
@@ -1889,7 +1878,6 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
 fail:
     scrolling_8c8 = 0;
     return 0;
-#endif
 }
 
 MATCH_FUNC(0x5C84A0)

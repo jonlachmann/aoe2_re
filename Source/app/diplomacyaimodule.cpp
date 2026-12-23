@@ -18,7 +18,7 @@ public:
     B40CAF0(char* name, int id, int player, int a4);   // 0x411450
     ~B40CAF0();                                        // 0x4114F0
     void* vtbl_00;                // +0x00
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class T_40CAF0 : public B40CAF0 {
 public:
@@ -300,7 +300,7 @@ void DiplomacyAIModule::Dtor_40CBA0()
 MATCH_FUNC(0x40CBC0)
 void S40SetBulk::SetInt_40CBC0(PTRINT v)
 {
-    *(int*)((char*)this + 0xf0) = v;
+    *(PTRINT*)((char*)this + OFF(DiplomacyAIModule, 0xf0, 256)) = v;
 }
 
 #define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)

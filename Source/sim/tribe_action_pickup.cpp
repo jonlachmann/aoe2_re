@@ -70,7 +70,7 @@ class T547380Move {
 public:
     T547380Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x547470 — vtable update: drop vanished/dead (state >= 7) targets; 4 waits
@@ -317,7 +317,7 @@ unsigned char TRIBE_Action_Pickup::Update_547470()
 MATCH_FUNC(0x5477D0)
 int TRIBE_Action_Pickup::Get_5477D0()
 {
-    return *(int*)((char*)task_30 + 0x34);
+    return *(int*)((char*)task_30 + OFF(RGE_Task, 0x34, 56));
 }
 
 MATCH_FUNC(0x5477E0)

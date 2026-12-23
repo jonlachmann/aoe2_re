@@ -63,7 +63,7 @@ public:
 class TMasterCopy40_473C10 : public TMasterCopyBase30 {
 public:
     TMasterCopy40_473C10(void* src, int copy);
-    char body_[0x11c];     // 0x474390 allocates 0x11C bytes
+    char body_[PAD(0x11c, 376)];     // 0x474390 allocates 0x11C bytes
 };
 class TMasterLoad40_473CD0 : public TMasterLoadBase30 {
 public:
@@ -231,7 +231,7 @@ class SNew4742C0 {
 public:
     SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
-    char pad_04[0x138 - 4];
+    char pad_04[PAD(0x138 - 4, 404)];
 };
 
 #include "ui/C_vt620D6C.hpp"
@@ -386,7 +386,7 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
             free_5F90B0(p);
         }
     }
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)g_game_6645c4->world_41C->objs_18c)[id_10];
     return 1;
 }
 
@@ -403,7 +403,7 @@ int RGE_Master_Action_Object::Read_474050(void* f, PTRINT a2, PTRINT a3, int a4)
     run_pattern_118 = (char)c118;
     attack_sound_110 = a >= 0 ? tbl3[a] : 0;
     move_sound_114 = b >= 0 ? tbl3[b] : 0;
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)g_game_6645c4->world_41C->objs_18c)[id_10];
     default_task_FC = -1;
     for (int i = 0; i < actions_F8->count; i++) {
         if (actions_F8->items[i]->isDefault_04) {
@@ -434,7 +434,7 @@ int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, PTRINT a3, PTRINT 
         move_sound_114 = src->move_sound_114;
         run_pattern_118 = src->run_pattern_118;
     }
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)g_game_6645c4->world_41C->objs_18c)[id_10];
     sub_4BE980(fd, &search_radius_100, 4);
     sub_4BE980(fd, &work_rate_104, 4);
     return 1;
@@ -600,8 +600,8 @@ void RGE_Master_Action_Object::PlayAttackSound_4746F0(PTRINT a1)
     if (!attack_sound_110)
         return;
     if (a1)
-        attack_sound_110->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
-                               *(unsigned char*)(a1 + 0xa1));
+        attack_sound_110->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + OFF(RGE_Player, 0x155, 405)),
+                               *(unsigned char*)(a1 + OFF(RGE_Player, 0xa1, 205)));
     else
         attack_sound_110->Play_51FF10(1, 0, 0, -1, -1);
 }
@@ -613,8 +613,8 @@ void RGE_Master_Action_Object::PlayMoveSound_474740(PTRINT a1)
     if (!move_sound_114)
         return;
     if (a1)
-        move_sound_114->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + 0x155),
-                               *(unsigned char*)(a1 + 0xa1));
+        move_sound_114->Play_51FF10(1, 0, 0, *(unsigned char*)(a1 + OFF(RGE_Player, 0x155, 405)),
+                               *(unsigned char*)(a1 + OFF(RGE_Player, 0xa1, 205)));
     else
         move_sound_114->Play_51FF10(1, 0, 0, -1, -1);
 }

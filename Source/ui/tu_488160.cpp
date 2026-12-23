@@ -707,7 +707,7 @@ int RGE_Unit_Group::M_4886C0()
     char* p = (char*)orders_A8;
     if (!p)
         return 0;
-    int v = *(int*)(p + 0x1c);
+    int v = *(int*)(p + OFF(C_cluster_4A6990, 0x1c, 40));
     if (v != 1 && v != 2)
         return 0;
     return 1;
@@ -1370,15 +1370,15 @@ void C_cluster_489C60::Save_48A110(int fd)
     sub_4BEBD0(fd, b + 0xa0, 4);
     sub_4BEBD0(fd, b + 0xa4, 4);
     int n = 0;
-    T48A110Node* p = *(T48A110Node**)(b + 0xa8);
+    T48A110Node* p = *(T48A110Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176));
     while (p) {
         p = p->next_04;
         n++;
     }
     sub_4BEBD0(fd, &n, 4);
     for (int i = 0; i < n; i++)
-        Nth48A110(*(T48A110Node**)(b + 0xa8), n - i - 1)->Save_4A6BF0(fd);
-    int v = *(int*)(b + 0xac);
+        Nth48A110(*(T48A110Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176)), n - i - 1)->Save_4A6BF0(fd);
+    int v = *(int*)(b + OFF(RGE_Unit_Group, 0xac, 184));
     sub_4BEBD0(fd, &v, 4);
     sub_4BEBD0(fd, b + 0xb0, 4);
     sub_4BEBD0(fd, b + 0xb4, 4);
@@ -1410,13 +1410,13 @@ void C_cluster_489C60::Load_48A260(int fd)
         p->next_04 = head;
         head = p;
     }
-    *(T48A260Node**)(b + 0xa8) = head;
+    *(T48A260Node**)(b + OFF(RGE_Unit_Group, 0xa8, 176)) = head;
     int v;
     sub_4BE980(fd, &v, 4);
-    *(int*)(b + 0xac) = v;
+    *(int*)(b + OFF(RGE_Unit_Group, 0xac, 184)) = v;
     sub_4BE980(fd, b + 0xb0, 4);
     if (g_save_version_6611fc >= 10.6f)
         sub_4BE980(fd, b + 0xb4, 4);
     else
-        *(int*)(b + 0xb4) = 0;
+        *(int*)(b + OFF(RGE_Unit_Group, 0xb4, 196)) = 0;
 }

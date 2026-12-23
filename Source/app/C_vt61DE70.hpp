@@ -13,7 +13,7 @@ class TDrawArea;
 // vtable 0x61DE70 (was C_vt61DE70)
 class RGE_Active_Sprite {
 public:
-    char pad_00[4];
+    char pad_00[sizeof(void*)];
     RGE_Sprite* sprite_04;        // +0x04 graphic
     char pad_08[4];
     int x_0C;                 // +0x0C draw offset x

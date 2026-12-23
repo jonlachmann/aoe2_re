@@ -532,7 +532,7 @@ public:
 class T54C740 {
 public:
     T54C740(TRIBE_Building_Object* unit, int a2);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x538150 / 0x538200 — alert: remember the current target (slot +0xD8,
@@ -604,7 +604,7 @@ public:
     B532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~B532CD0();
     virtual void V00();
-    char pad_04[PAD(0x170 - 4, 492)];
+    char pad_04[PAD(0x170 - 4, 500)];
 };
 class U_532CD0 : public B532CD0 {
 public:
@@ -629,7 +629,7 @@ public:
     B532DE0(int a1, PTRINT a2, int a3);   // 0x4347F0
     ~B532DE0();                        // 0x434860
     virtual void V00();
-    char pad_04[PAD(0x170 - 4, 492)];
+    char pad_04[PAD(0x170 - 4, 500)];
 };
 class U_532DE0 : public B532DE0 {
 public:
@@ -1152,7 +1152,7 @@ int TRIBE_Building_Object::Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, in
     field_180 = 0;
     this->MakeAI_374();
     own_master_195 = 0;
-    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x194, 516));
     field_19C = 0;
     overlayShown_19D = 0;
     sub_532F10(this, 1.0f);
@@ -1188,7 +1188,7 @@ int TRIBE_Building_Object::Load_533170(int fd, PTRINT a2)
     deleted_1A4 = 0;
     Load_4349F0(fd, a2);
     byte_4e = 0x46;
-    total_projectiles_198 = *(float*)((char*)master_08 + 0x194);
+    total_projectiles_198 = *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x194, 516));
     if (g_save_version_6611fc >= 9.07f)
         sub_4BE980(fd, &field_19C, 1);
     else
@@ -2017,7 +2017,7 @@ bool TRIBE_Building_Object::CanTakeMore_5353E0()
             if (objects_24)
                 n = *(int*)((char*)objects_24 + 4);
             int c = (int)(n + attribute_amount_held_44);
-            unsigned char cap = *((unsigned char*)m + 0x30);
+            unsigned char cap = *((unsigned char*)m + OFF(RGE_Master_Static_Object, 0x30, 80));
             bool r = c < cap;
             return r;
         }

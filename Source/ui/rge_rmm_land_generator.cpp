@@ -28,7 +28,7 @@ RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(PTRINT a1, PTRINT a2
     SET_VTABLE(this, 62388C);
     this->f24 = 1.0f;
     if (a3 != 0)
-        memcpy((char*)this + 0x38, a3, 0x1438);
+        memcpy(zones_38, a3, 0x1438);
     else
     {
         this->zone_count_1454 = 0;
@@ -67,10 +67,10 @@ struct RmZone_4C3110 {
 };
 class RmLand_4C3110 {
 public:
-    char pad0[PAD(0x14, 28)];
+    char pad0[PAD(0x14, 40)];
     int w;                      // +0x14
     int h;                      // +0x18
-    char pad1c[0x2c - 0x1c];
+    char pad1c[PAD(0x2c - 0x1c, 24)];
     unsigned char** grid;       // +0x2C, grid[y][x] zone ids
     char pad30[0x4c - 0x30];
     RmZone_4C3110 zones[1];     // +0x4C, stride 0x34
@@ -200,7 +200,7 @@ struct RmZone_4C33C0 {
 };
 class RmLand_4C33C0 {
 public:
-    char pad_00[PAD(0x38, 68)];
+    char pad_00[PAD(0x38, 96)];
     RmZone_4C33C0 zones[99];    // +0x38
     int count;                  // +0x1454
 };

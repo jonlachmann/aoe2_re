@@ -135,8 +135,21 @@ def thunk_to(pe_read, va):
     return None
 
 
+def split_args(s):
+    """the arguments of a signature, each as p (pointer), f (float) or i"""
+    depth, out = 0, [""]
+    for c in s:
+        depth += (c in "(<") - (c in ")>")
+        if c == "," and not depth:
+            out.append("")
+        else:
+            out[-1] += c
+    return ["p" if a.rstrip(" const").endswith(("*", "&")) else "f" if a.strip() in ("float", "double") else "i"
+            for a in out if a.strip() not in ("", "void")]
+
+
 def undecorate(syms):
-    """{VC6 symbol: 'Class::Name/argument count'}; needs llvm-undname"""
+    """{VC6 symbol: ('Class::Name/argument count', argument kinds)}; needs llvm-undname"""
     tool = shutil.which("llvm-undname") or next(iter(sorted(glob.glob("/opt/homebrew/opt/llvm*/bin/llvm-undname"))), None)
     if not tool:
         sys.exit("--targets needs llvm-undname (brew install llvm)")
@@ -146,12 +159,8 @@ def undecorate(syms):
         l = blk.strip().split("\n")
         m = len(l) == 2 and re.search(r"(?:__thiscall|__cdecl|__stdcall|__fastcall) (.*?)\((.*)\)", l[1])
         if m:
-            depth, n = 0, 0 if m.group(2) in ("", "void") else 1
-            for c in m.group(2):
-                depth += (c in "(<") - (c in ")>")
-                n += c == "," and not depth
-            out[l[0]] = "%s/%d" % (m.group(1), n)
-    out.update({s: s.lstrip("_").split("@")[0] + "/c" for s in syms if not s.startswith("?")})
+            out[l[0]] = "%s/%d" % (m.group(1), len(split_args(m.group(2)))), split_args(m.group(2))
+    out.update({s: (s.lstrip("_").split("@")[0] + "/c", []) for s in syms if not s.startswith("?")})
     return out
 
 
@@ -159,10 +168,17 @@ def write_targets(seen):
     names, per = undecorate(seen), collections.defaultdict(set)
     for s, vas in seen.items():
         if s in names:
-            per[names[s]] |= vas
+            per[names[s][0]] |= vas
+    # overloads with one count are told apart by their argument kinds: 'Class::Name/2:ip'
+    for s, vas in seen.items():
+        if s in names and len(per[names[s][0]]) > 1:
+            per["%s:%s" % (names[s][0], "".join(names[s][1]))] |= vas
     clear = {n: "0x%X" % min(v) for n, v in sorted(per.items()) if len(v) == 1}
     path = os.path.join(M.ROOT, "data", "call_targets.json")
     json.dump(clear, open(path, "w"), indent=0)
+    for n, v in sorted(per.items()):
+        if len(v) > 1:
+            print("  %s: %s" % (n, " ".join("0x%X" % x for x in sorted(v))))
     print(f"{len(clear)} unnamed call targets written, {len(per) - len(clear)} go to several addresses")
 
 

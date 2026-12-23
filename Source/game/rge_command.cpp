@@ -175,14 +175,14 @@ public:
     void Link_46B1B0(int* ids, int n);
     void Remove_46BE70(int id);
     void Reset_46E290();
-    char pad_04[PAD(0xc4 - 0x4, 188)];
+    char pad_04[PAD(0xc4 - 0x4, 216)];
     int id_c4;                    // +0xC4
     int field_c8;                 // +0xC8
     int count_d0_pad;             // +0xCC
     int count_d0;                 // +0xD0
-    char pad_d4[0xe0 - 0xd4];
+    char pad_d4[PAD(0xe0 - 0xd4, 24)];
     int stamp_e0;                 // +0xE0
-    char pad_e4[0xf4 - 0xe4];
+    char pad_e4[PAD(0xf4 - 0xe4, 36)];
     int field_f4;                 // +0xF4
     void SetStance_46AE50(int mode);
     void AdoptStance_46C910(int a);

@@ -59,8 +59,14 @@ inline void WritePtrs(Write write, PTRINT fd, P* p, int n)
 // number is computed from the real class: Scripts/view_pads.py.
 #ifdef MATCHED_NATIVE
 #define PAD(vc6, native) native
+// The offset 0x.. of an object of class CLS, for code that computes addresses itself (Scripts/view_pads.py keeps
+// the native number right).
+#define OFF(cls, vc6, native) native
+#define NPAD(at, native) char npad_##at[native];   // hidden pointers right before a field: no room in VC6
 #else
 #define PAD(vc6, native) vc6
+#define OFF(cls, vc6, native) vc6
+#define NPAD(at, native)
 #endif
 
 // EACH_FILE: a definition that several files repeat; VC6 links them apart, clang needs one kept.

@@ -16,7 +16,7 @@ class C_vt621518_487970 : public T487970Base {
 public:
     C_vt621518_487970(int a1, PTRINT a2, int a3);
     int Load_487AA0(int a1, PTRINT a2);
-    char pad_04[PAD(0x4e - 4, 86)];
+    char pad_04[PAD(0x4e - 4, 110)];
     unsigned char f4e;          // +0x4E
     char pad_4f[0x180 - 0x4f];
 };

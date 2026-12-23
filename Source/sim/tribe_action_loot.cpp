@@ -48,7 +48,7 @@ public:
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[PAD(4, 4)];
     RGE_Task* type_30;         // +0x30
-    char pad_34[PAD(0x40 - 0x34, 20)];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     int target_id_40;             // +0x40
 };
 class C_vt6286E8_541250 : public T541250Action {
@@ -146,7 +146,7 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x4c - 0x49];
     short res_4c;                 // +0x4C
-    char pad_4e[PAD(0x170 - 0x4e, 382)];
+    char pad_4e[PAD(0x170 - 0x4e, 390)];
     short carry_170[6];           // +0x170 (indexed by 0x536FF0)
     char pad_17c[PAD(0x1c4 - 0x17c, 96)];
     T5429A0Unit* f1c4;            // +0x1C4 transport
@@ -253,7 +253,7 @@ public:
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
-    char pad_4e[PAD(0x1c4 - 0x4e, 434)];
+    char pad_4e[PAD(0x1c4 - 0x4e, 498)];
     U6286E8* f1c4;                // +0x1C4 transport
     int DropId() {
         int id = -1;
@@ -327,7 +327,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T542410Rates {
 public:
-    char pad_0000[PAD(0x1904, 6604)];
+    char pad_0000[PAD(0x1904, 6612)];
     int r1904, pad_1908, r190c, pad_1910, r1914;     // +0x1904..
     char pad_1918[0x1e78 - 0x1918];
     int r1e78;                    // +0x1E78

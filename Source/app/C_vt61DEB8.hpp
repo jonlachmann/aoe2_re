@@ -34,7 +34,7 @@ class TDrawArea;
 // vtable 0x61DEB8 (was C_vt61DEB8)
 class RGE_Active_Animated_Sprite {
 public:
-    char pad_00[4];
+    char pad_00[sizeof(void*)];
     PTRINT sprite_04;                 // +0x04, base pointer stored as int
     unsigned char kind_08;       // +0x08 sprite kind (1 base, 2 animated)
     char pad_09[3];

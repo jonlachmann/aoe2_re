@@ -58,7 +58,7 @@ public:
     virtual Vector3* Dir_0c();            // +0x0C heading (0x46A940: &+0x10)
     virtual Vector3* Up_10();             // +0x10 (0x46A950: &+0x1C)
     virtual Vector3* Side_14();           // +0x14 (0x46A960: &+0x28)
-    char pad_004[PAD(0xd0 - 0x04, 220)];
+    char pad_004[PAD(0xd0 - 0x04, 228)];
     int count_d0;                 // +0xD0 unit count
     char pad_0d4[0xd8 - 0xd4];
     int* ids_d8;                  // +0xD8 unit ids

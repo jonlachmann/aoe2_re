@@ -54,6 +54,7 @@ public:
         f_108 = 0;
         f_10c = 0;
         f_110 = 0;
+    NPAD(114, 40)
         f_114 = 0;
         f_118 = 0;
         f_11c = 0;
@@ -95,7 +96,7 @@ public:
         f_120 = 0;
         f_124 = 0;
     }
-    char pad_04[PAD(0xa8 - 4, 180)];
+    char pad_04[PAD(0xa8 - 4, 228)];
     float f_a8, f_ac, f_b0, f_b4;               // +0xA8..+0xB4
     float angle_b8;                               // +0xB8 facing angle (0x48C240 fst)
     float f_bc;                                 // +0xBC

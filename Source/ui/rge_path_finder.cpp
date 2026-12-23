@@ -703,12 +703,12 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x4A9680)
 bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
 {
-    PathTile_4A9680* tile = &(*(PathTile_4A9680***)(field_0c + 0x8e8c))[y][x];
+    PathTile_4A9680* tile = &(*(PathTile_4A9680***)(field_0c + OFF(RGE_Map, 0x8e8c, 36888)))[y][x];
     int count = tile->count;
     for (int i = 0; i < count; i++)
     {
         PathTileObj_4A9680* o = tile->list[i];
-        if (*(float*)(o->master + 0x3c) > 0.0f)
+        if (*(float*)(o->master + OFF(RGE_Master_Static_Object, 0x3c, 92)) > 0.0f)
         {
             int j;
             for (j = 0; j < n; j++)

@@ -18,7 +18,7 @@ public:
 class C_vt621518_4878C0 : public T4878C0Base {
 public:
     C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
-    char pad_04[PAD(0x4e - 4, 86)];
+    char pad_04[PAD(0x4e - 4, 110)];
     unsigned char f4e;          // +0x4E
 };
 
@@ -200,7 +200,7 @@ class RGE_Missile_Object;
 class T621518Task {             // 0x406550 (RGE_Action_Missile target task)
 public:
     T621518Task(RGE_Missile_Object* unit, RGE_Missile_Object* a2, PTRINT a3, float x, float y, float z);
-    char body[0x60];
+    char body[PAD(0x60, 160)];
 };
 class T621518List {             // 0x52BC00 object list
 public:

@@ -560,8 +560,12 @@ static void Take(SDL_Event& e)
     }
 }
 
+void (*g_on_idle)();                 // called whenever the game asks for messages (world_test.cpp)
+
 static void Pump()
 {
+    if (g_on_idle)
+        g_on_idle();
     // for automated runs: AOE_QUIT_AFTER=SECONDS closes the window as its close button would
     static const char* quit = SDL_getenv("AOE_QUIT_AFTER");
     if (quit && g_main && SDL_GetTicks() >= SDL_strtod(quit, 0) * 1000) {

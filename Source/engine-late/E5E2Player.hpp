@@ -25,7 +25,7 @@ public:
     class VisGrid* map_88;     // +0x88
     char pad_8c[PAD(0x9c - 0x8c, 32)];
     int id_9c;                    // +0x9C (0x5E1470)
-    char pad_a0[PAD(0x168 - 0xa0, 220)];
+    char pad_a0[PAD(0x168 - 0xa0, 228)];
     float x_168;                  // +0x168 view centre
     float y_16c;                  // +0x16C
     char pad_170[PAD(0x1a4 - 0x170, 56)];

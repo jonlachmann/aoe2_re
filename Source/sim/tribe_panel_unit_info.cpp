@@ -53,7 +53,7 @@ void TRIBE_Panel_Unit_Info::Set_523AD0(PTRINT unit, PTRINT player)
     if (!player)
         field_96c = 0;
     else
-        field_96c = *(unsigned char*)(player + 0xa1);
+        field_96c = *(unsigned char*)(player + OFF(RGE_Player, 0xa1, 205));
 }
 
 // 0x523B10 — unit-info panel (0x626E04) draw: mode 2 hands off to 0x5A9040;

@@ -277,7 +277,7 @@ char RGE_Action_List::Update_405EB0()
 MATCH_FUNC(0x405F00)
 void RGE_Action_List::Prepend_405F00(void* a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);
@@ -297,7 +297,7 @@ void RGE_Action_List::Prepend_405F00(void* a1)
 MATCH_FUNC(0x405F50)
 void RGE_Action_List::Append_405F50(void* a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);
@@ -333,7 +333,7 @@ void RGE_Action_List::PopFront_405FD0()
             node->obj_0->Delete_00(1);
         free_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) < 3)
             next->obj_0->M_401500(0);
     }
 }
@@ -349,7 +349,7 @@ void* RGE_Action_List::M_406020()
         obj = node->obj_0;
         free_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) < 3)
             next->obj_0->M_401500(0);
     }
     return obj;
@@ -358,7 +358,7 @@ void* RGE_Action_List::M_406020()
 MATCH_FUNC(0x406060)
 void RGE_Action_List::M_406060(PTRINT a1)
 {
-    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + OFF(RGE_Static_Object, 0x48, 112)) > 2)
     {
         if (a1 != 0)
             ((RGE_Action*)a1)->Delete_00(1);

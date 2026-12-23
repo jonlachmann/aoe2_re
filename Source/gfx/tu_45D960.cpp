@@ -11,7 +11,7 @@
 class RGE_Player;
 class TrkObj45DB {
 public:
-    int pad_00;
+    char pad_00[PAD(4, 8)];
     int id_04;
     RGE_Master_Static_Object* type_08;
     RGE_Player* player_0c;
@@ -19,7 +19,7 @@ public:
     float x_38;
     float y_3c;
     float z_40;
-    char pad_44[PAD(0x15c - 0x44, 316)];
+    char pad_44[PAD(0x15c - 0x44, 380)];
     unsigned int mask_15c;
     unsigned char seen_160;
 };
@@ -36,7 +36,7 @@ public:
 };
 class TrkPlayerInfo45DB {
 public:
-    char pad_00[PAD(0x3cc, 1204)];
+    char pad_00[PAD(0x3cc, 1212)];
     TrkView45DB* view_3cc;
 };
 #include "ui/C_vt622368.hpp"   // folded: TrkPlayer45DB

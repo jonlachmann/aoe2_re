@@ -92,7 +92,7 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x4c - 0x49];
     short res_4c;                 // +0x4C
-    char pad_4e[PAD(0x170 - 0x4e, 382)];
+    char pad_4e[PAD(0x170 - 0x4e, 390)];
     short carry_170[5];           // +0x170 (indexed by 0x536FF0)
     short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
     int DropId() {

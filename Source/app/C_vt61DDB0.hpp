@@ -64,7 +64,7 @@ class RGE_Static_Object;
 // vtable 0x61DDB0 (was C_vt61DDB0)
 class RGE_Active_Sprite_List {
 public:
-    char pad_00[4];
+    char pad_00[sizeof(void*)];
     N41AAC0* list_4;              // +0x04
     RGE_Static_Object* object_8;                  // +0x08 owner (T52C130), handed to the draws
 

@@ -39,7 +39,7 @@ class T540820Move {
 public:
     T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x5409A0 — vtable +0x28 update: drop a vanished / dead target; states
@@ -198,10 +198,10 @@ char C_vt628448::Update_5409A0()
 }
 
 MATCH_FUNC(0x540BD0)
-int C_vt628448::Get_540BD0()
+PTRINT C_vt628448::Get_540BD0()
 {
     int* p = ((int *)actor_08->master_08);
-    return *(int*)((char*)p + 0xc8);
+    return *(PTRINT*)((char*)p + OFF(RGE_Master_Moving_Object, 0xc8, 264));
 }
 
 // 0x540BE0 — choose between a fallback and a table value using a signed index.

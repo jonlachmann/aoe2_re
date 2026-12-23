@@ -1,0 +1,125 @@
+// AOE_TEST_WORLD=SECONDS: a check of the game world without the screens. Once the main menu is up,
+// it sets up a small random map with one human and one computer player as the setup screen
+// would, starts it, runs world updates for that long, prints what can be checked and exits.
+// AOE_TEST_MAP, AOE_TEST_SIZE and AOE_TEST_PLAYERS change the map type, its size and the player count.
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include "vtable.h"
+#include "ptrint.h"
+#include "sim/C_vt62C1E0.hpp"
+#include "engine-late/C_vt62D238.hpp"
+#include "ui/C_vt621E20.hpp"
+#include "ui/C_vt6213C0.hpp"
+#include "ui/C_vt622368.hpp"
+#include "app/C_vt61CE24.hpp"
+#include "game/C_global_66451C.hpp"
+#include "globals.hpp"
+#include "ui/C_cluster_49F630.hpp"
+
+extern void (*g_on_idle)();      // platform/window.cpp
+
+static int Env(const char* name, int none)
+{
+    const char* v = getenv(name);
+    return v ? atoi(v) : none;
+}
+
+static void PrintData(RGE_Game_World* w)
+{
+    printf("world test: %d sounds, %d sprites, %d colours, %d civilisations\n", w->sound_count_38, w->sprite_count_40,
+           w->color_count_78, w->entry_count_50);
+    for (int i = 0; i < w->entry_count_50; i++) {
+        RGE_Master_Player* c = (RGE_Master_Player*)w->entries_54[i];
+        int n = 0;
+        for (int k = 0; k < c->count_18; k++)
+            n += c->objs_1c[k] != 0;
+        printf("world test:   civ %2d %-14.20s %d master slots, %d used, %d attributes\n", i, c->name_04, c->count_18, n,
+               c->attr_count_20);
+    }
+}
+
+static void PrintPlayers(RGE_Game_World* w)
+{
+    printf("world test: time %u, map %d x %d, %d players, %d ids\n", w->world_time_10, w->map_34->width, w->map_34->height,
+           w->player_count_48, w->id_used_b0);
+    for (int i = 0; i < w->player_count_48; i++) {
+        RGE_Player* p = w->players_4c[i];
+        printf("world test:   player %d %-16.20s civ %d, %d objects, %d animated, %d other;", i, p->str_98 ? p->str_98 : "",
+               p->civ_155, p->list_78->count, p->list_7c->count, p->list_80->count);
+        for (int k = 0; k < 4 && k < p->attr_count; k++)
+            printf(" %g", p->attrs[k]);
+        printf("\n");
+    }
+}
+
+static void Run()
+{
+    static int ready;
+    if (!g_panel_system_66ea48.FindPanel_49F630(g_str_main_menu_652338) || ++ready < 5)
+        return;
+    g_on_idle = 0;
+    int seconds = Env("AOE_TEST_WORLD", 1), players = Env("AOE_TEST_PLAYERS", 2);
+    TRIBE_Game* g = g_game_6645c4;
+    g->Set9D0_421B60(0);
+    g->Set9D4_421AB0(0);
+    g->Set9D8_421AC0(0);
+    g->Set928_421A60(0);
+    g->M_421A80("");
+    g->SetInt_5BAF20(1);
+    g->SetInt_5BAF40(1);
+    g->Set9B3_421B90(8);
+    g->Set9B1_421B70(1);
+    g->Set9AE_421B40(0);
+    g->SetByte_5BB180(0);
+    g->SetByte_5BB170(1);
+    g->Set9BF_421710(0);
+    g->SetByte_5BB1D0(0);
+    g->SetByte_5BB1E0(0);
+    g->SetByte_5BB1F0(0);
+    g->SetByte_5BB210(0);
+    for (int i = 0; i < 8; i++) {
+        g->SetByte_5BAFA0(i, i + 1);
+        g->SetInt_5BAFD0(i, i);
+        g->Set_5BB000(i, i + 1);
+        g->Set_421C30(i, 1);
+        g->SetByte2_5BB040(i, 0);
+        g->SetRecord_5BB080(i, 0);
+        g_comm_handler_664520->SetPlayerState_42D5B0(i + 1, i == 0 ? 2 : i < players ? 4 : 0);
+    }
+    g->M_5BAEC0(Env("AOE_TEST_MAP", 9));
+    g->M_5BAD80(Env("AOE_TEST_SIZE", 0));
+    g->SetInt_5BAD60(0);
+
+    unsigned t = timeGetTime();
+    if (!g->CreateWorld_5B57F0()) {
+        printf("world test: the data file did not load\n");
+        _Exit(1);
+    }
+    printf("world test: data file loaded in %u ms\n", timeGetTime() - t);
+    RGE_Game_World* w = g->world_41C;
+    PrintData(w);
+    t = timeGetTime();
+    if (!g->LaunchGame_5B88C0(0)) {
+        printf("world test: the game did not start\n");
+        _Exit(1);
+    }
+    printf("world test: map and players made in %u ms\n", timeGetTime() - t);
+    PrintPlayers(w);
+    int n = 0;
+    for (t = timeGetTime(); timeGetTime() - t < (unsigned)seconds * 1000; n++) {
+        w->Update_0d0();
+        usleep(5000);
+    }
+    printf("world test: %d updates in %d s\n", n, seconds);
+    PrintPlayers(w);
+    fflush(stdout);
+    _Exit(0);
+}
+
+void SetupWorldTest()
+{
+    if (getenv("AOE_TEST_WORLD"))
+        g_on_idle = Run;
+}

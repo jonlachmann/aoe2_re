@@ -41,7 +41,7 @@ public:
 class T_407360 : public B407360 {
 public:
     short type_04;                // +0x04
-    char pad_06[0x40 - 6];
+    char pad_06[PAD(0x40 - 6, 90)];
     int field_40;                 // +0x40
     T_407360(int fd, PTRINT a2);
 };
@@ -369,10 +369,10 @@ RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(PTRINT a1, float a2, float a
     this->sprite_38 = (RGE_Sprite*)a6;
     if (a6 == 0)
     {
-        PTRINT p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
-        PTRINT c = *(int*)((char*)p + 0xc8);
+        PTRINT p = *(PTRINT*)((char*)(*(void **)&this->actor_08) + OFF(RGE_Static_Object, 0x8, 16));
+        PTRINT c = *(PTRINT*)((char*)p + OFF(RGE_Master_Moving_Object, 0xc8, 264));
         if (c == 0)
-            this->sprite_38 = *(RGE_Sprite**)((char*)p + 0x18);
+            this->sprite_38 = *(RGE_Sprite**)((char*)p + OFF(RGE_Master_Moving_Object, 0x18, 40));
         else
             this->sprite_38 = (RGE_Sprite*)c;
     }

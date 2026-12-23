@@ -172,9 +172,6 @@ int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
 MATCH_FUNC(0x597CE0)
 int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
     int idx;
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 0x46;
@@ -240,7 +237,6 @@ int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound
         }
     }
     return 1;
-#endif
 }
 
 MATCH_FUNC(0x597FC0)

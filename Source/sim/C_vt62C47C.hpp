@@ -31,15 +31,15 @@ struct VictoryCond5C1C30 {
 // vtable 0x62C47C (was C_vt62C47C)
 class TRIBE_Scenario {
 public:
-    char pad_0000[8];
+    char pad_0000[PAD(8, 16)];
     RGE_Game_World* world_08;       // +0x08
     unsigned char f_c;  // +0xC
-    char pad_D[0x18E3];
+    char pad_D[PAD(0x18E3, 6787)];
     int kind_18f0[16];            // +0x18F0
     int flag_1930[16];            // +0x1930
     int id_1970[16];              // +0x1970
     int f19b0[16];                // +0x19B0
-    char pad_19f0[4];
+    char pad_19f0[PAD(4, 12)];
     int limits_19f4[16][6];       // +0x19F4
     int f1b74;                    // +0x1B74
     int f1b78[5];                 // +0x1B78

@@ -33,9 +33,9 @@ struct Player629B74 {
 };
 class RGE_Player;
 struct Ai629B74 {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     RGE_Player* player_f0; // +0x0F0 (+0x84 victory conditions, 0x56E5E0)
-    char pad_f4[0x5278 - 0xf4];
+    char pad_f4[PAD(0x5278 - 0xf4, 21520)];
     Player629B74* player_5278;    // +0x5278
 };
 
@@ -44,7 +44,7 @@ struct Ai629B74 {
 class TribeStrategyAIModule {
 public:
     void* vtbl_00;                // +0x000
-    char pad_04[0xf0 - 4];        // AI module base (0x61D6C8)
+    char pad_04[PAD(0xf0 - 4, 248)];        // AI module base (0x61D6C8)
     Ai629B74* ai_f0;              // +0x0F0 owning AI player
     int f0f4;                     // +0x0F4
     char name_f8[0x101];          // +0x0F8 strategy name

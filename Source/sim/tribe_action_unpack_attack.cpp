@@ -143,7 +143,7 @@ void TRIBE_Action_Unpack_Attack::Save_54C1A0(int file)
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &b44, 1);
     sub_4BEBD0(file, &range_48, 4);
-    sub_4BEBD0(file, (char*)this + 0x2c, 4);
+    sub_4BEBD0(file, (char*)this + OFF(TRIBE_Action_Unpack_Attack, 0x2c, 68), 4);
 }
 
 MATCH_FUNC(0x54C1F0)
@@ -182,7 +182,7 @@ public:
     int id_04;
     T54C210Master* master_08;     // +0x08
     T54C210Player* owner_0c;      // +0x0C
-    char pad_10[PAD(0x130 - 0x10, 360)];
+    char pad_10[PAD(0x130 - 0x10, 368)];
     T54C210Stack* stack_130;      // +0x130
 };
 class T54C210Move {
@@ -286,7 +286,7 @@ public:
     float z_40;                   // +0x40
     char pad_44[4];
     unsigned char state_48;       // +0x48
-    char pad_49[PAD(0x1c4 - 0x49, 439)];
+    char pad_49[PAD(0x1c4 - 0x49, 503)];
     T54C3D0Unit* parent_1c4;      // +0x1C4
     T54C3D0Unit* subs_1c8[4];     // +0x1C8
     float Dist_52B460(T54C3D0Unit* t);

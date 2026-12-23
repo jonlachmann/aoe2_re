@@ -61,7 +61,7 @@ struct C_vt61DA40_UpdOwner {
     PTRINT id_1c;
     PTRINT field_20;
 };
-struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 188)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
+struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 236)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
 struct C_vt61DA40_UpdOuter { char pad_00[PAD(0x8c, 204)]; C_vt61DA40_UpdInner* field_8c; };
 
 class C_vt61DA40_Upd {
@@ -563,7 +563,7 @@ MATCH_FUNC(0x41A3B0)
 void RGE_Animated_Object::Save_41A3B0(PTRINT a1)
 {
     ((RGE_Static_Object*)this)->Save_529B90(a1);
-    sub_4BEBD0(a1, (char*)this + 0xa4, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(RGE_Static_Object, 0xa4, 232), 4);
 }
 
 MATCH_FUNC(0x41A3E0)

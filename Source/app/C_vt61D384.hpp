@@ -7,7 +7,7 @@
 
 class C_vt61D384 {
 public:
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     int count_f0;                 // +0xF0 build-list length
     C_vt61D380 list_f4;           // +0xF4 sentinel (links at +0x160/+0x164)
     int count_174;                // +0x174 second build-list length
@@ -44,7 +44,7 @@ public:
     B40B6B0(char* name, int id, int player, int a4);   // 0x411450
     ~B40B6B0();
     void* vtbl_00;                // +0x00
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class N40B6B0 {
 public:

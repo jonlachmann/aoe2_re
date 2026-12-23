@@ -37,7 +37,7 @@ public:
 
 // Sprite referenced at +0x10 of 0x52C470's object (+0x60: facing count).
 struct S52C470Spr {
-    char pad_00[0x60];
+    char pad_00[PAD(0x60, 120)];
     short count_60;               // +0x60
 };
 
@@ -53,7 +53,7 @@ public:
     S52C470Spr* sprite_10;         // +0x10 current graphic (facing count at +0x60)
     char pad_14[4];
     C_vt61DA40_UpdTgt* sprite_list_18;               // +0x18 sprite list (slot +0x238 result)
-    char pad_1c[0x38 - 0x1c];
+    char pad_1c[PAD(0x38 - 0x1c, 40)];
     float field_38;               // +0x38
     float field_3C;               // +0x3C
     float field_40;               // +0x40
@@ -69,7 +69,7 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char field_4e;       // +0x4E
-    char pad_4f[0x55];
+    char pad_4f[PAD(0x55, 113)];
     float field_a4;               // +0xA4 (fld in 0x407C70; int-param Set_08 in 0x41A2C0)
     float Get_41A090(float a, float b, float c);
     int M_41A0B0();

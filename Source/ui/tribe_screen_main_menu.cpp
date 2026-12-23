@@ -314,14 +314,14 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 class T44CBD0_4EE340 {
 public:
     virtual void Delete_00();
-    char pad_04[0x828 - 0x04];
+    char pad_04[PAD(0x828 - 0x04, 2524)];
     T44CBD0_4EE340(void* parent, char* text, int a3, int mode);
 };
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 class T503350_4EE340 {
 public:
     virtual void Delete_00();
-    char pad_04[0x84c - 0x04];
+    char pad_04[PAD(0x84c - 0x04, 2600)];
     T503350_4EE340();
 };
 
@@ -465,15 +465,15 @@ struct T4F0480Ctl {
     int field_6c;
 };
 
-class T4F0480MP { public: T4F0480MP(); char pad[0xdbc]; };          // 0x4F4920
-class T4F0480Scn { public: T4F0480Scn(); char pad[0x854]; };        // 0x51C320
-class T4F0480CGame { public: T4F0480CGame(); char pad[0x98c]; };    // 0x4E8620
-class T4F0480CSel { public: T4F0480CSel(); char pad[0x838]; };      // 0x4D53F0
-class T4F0480Load { public: T4F0480Load(); char pad[0x800]; };      // 0x4EAB30
+class T4F0480MP { public: T4F0480MP(); char pad[PAD(0xdbc, 4744)]; };          // 0x4F4920
+class T4F0480Scn { public: T4F0480Scn(); char pad[PAD(0x854, 2616)]; };        // 0x51C320
+class T4F0480CGame { public: T4F0480CGame(); char pad[PAD(0x98c, 2968)]; };    // 0x4E8620
+class T4F0480CSel { public: T4F0480CSel(); char pad[PAD(0x838, 2560)]; };      // 0x4D53F0
+class T4F0480Load { public: T4F0480Load(); char pad[PAD(0x800, 2480)]; };      // 0x4EAB30
 class T4F0480EdOpen { public: T4F0480EdOpen(); char pad[0x800]; };  // 0x51BB40
-class T4F0480CEd { public: T4F0480CEd(); char pad[0x830]; };        // 0x4D3F90
-class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[0x808]; };  // 0x4F25D0
-class T4F0480Credits { public: T4F0480Credits(); char pad[0xc28]; }; // 0x4D6120
+class T4F0480CEd { public: T4F0480CEd(); char pad[PAD(0x830, 2576)]; };        // 0x4D3F90
+class T4F0480MPLoad { public: T4F0480MPLoad(); char pad[PAD(0x808, 2496)]; };  // 0x4F25D0
+class T4F0480Credits { public: T4F0480Credits(); char pad[PAD(0xc28, 3536)]; }; // 0x4D6120
 
 
 #include "game/tu_4378D0_shared2.hpp"   // G4F0D70
@@ -543,7 +543,7 @@ typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);
 class T4F1C80Setup {              // local view kept: the 0x4F3460 setup-screen ctor for the new-expression EH state
 public:
     T4F1C80Setup(char* name);
-    char pad[0x1c24];
+    char pad[PAD(0x1c24, 7608)];
 };
 
 // 0x4F1F50 — slot +0x64 (WM_USER) of the main menu: 0x17C1 (lobby launch)

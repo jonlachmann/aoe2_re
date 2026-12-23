@@ -64,7 +64,7 @@ public:
 class TMasterCopy60_476B30 : public TMasterCopyBase50 {
 public:
     TMasterCopy60_476B30(void* src, int copy);
-    char body_[0x178];     // 0x477040 allocates 0x178 bytes
+    char body_[PAD(0x178, 488)];     // 0x477040 allocates 0x178 bytes
 };
 class TMasterLoad60_476BB0 : public TMasterLoadBase50 {
 public:
@@ -419,7 +419,7 @@ MATCH_FUNC(0x4771A0)
 void RGE_Master_Missile_Object::Write_4771A0(int a1)
 {
     Write_476350(a1);
-    sub_4BEBD0(a1, (char*)this + 0x16d, 1);
+    sub_4BEBD0(a1, (char*)this + OFF(RGE_Master_Missile_Object, 0x16d, 477), 1);
 }
 
 // 0x4771D0 — save the type-60 record after the base save 0x476450.

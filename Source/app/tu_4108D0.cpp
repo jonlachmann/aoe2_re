@@ -26,7 +26,7 @@ public:
     B410970(char* name, int id, int player, int a4);   // 0x411450
     ~B410970();                                        // 0x4114F0
     virtual void v00();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct L410970 {
     int* data;    // +0

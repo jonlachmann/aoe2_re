@@ -133,7 +133,7 @@ public:
     void Expand_485F50(int x, int y, C_cluster_483790_Node* parent, unsigned char dir,
                        char diag);
     // +0x60: free-node list sentinel (its next field is freeNodes, +0x80)
-    C_cluster_483790_Node* Spare() { return (C_cluster_483790_Node*)((char*)this + 0x60); }
+    C_cluster_483790_Node* Spare() { return (C_cluster_483790_Node*)((char*)this + OFF(C_cluster_483790, 0x60, 144)); }
     char Passable_4861C0(int x, int y);
     void Pass_486210(char flag);
     void Pass_4866B0(char flag);

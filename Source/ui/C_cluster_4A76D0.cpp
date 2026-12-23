@@ -35,7 +35,6 @@ void __cdecl sub_4A7710()
     g_path_finder_66FA50.SetVt_4A8310();
 }
 
-#ifndef MATCHED_NATIVE
 // 0x4A7720 — cdecl path request through the obstruction map's path finder
 // (g_object_manager_66db74+0x1B8): 0 when the target object is already within range of
 // `from` (clearing the path), 4 on bad arguments or off-map points; else
@@ -221,7 +220,7 @@ fail:
 struct PUnit_4A7CC0 { char pad[4]; int id_04; RGE_Master_Static_Object* proto_08; };
 class PList_4A7CC0 {
 public:
-    char pad[0x18];
+    char pad[PAD(0x18, 40)];
     float len_18;
     char pad1c[0x34 - 0x1c];
     PList_4A7CC0(int a1);
@@ -311,7 +310,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
 struct PUnit_4A8010 { char pad[8]; RGE_Master_Static_Object* proto_08; };
 class PList_4A8010 {
 public:
-    char pad[0x18];
+    char pad[PAD(0x18, 40)];
     float len_18;
     char pad1c[0x34 - 0x1c];
     PList_4A8010(int a1);
@@ -366,4 +365,3 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
     return ((PFinder_4A8010*)&g_path_finder_66FA50)->Find_4A83B0((int)x0, (int)y0, (int)x1, (int)y1, u, r, -1,
         len, a7, a8, 0, 1);
 }
-#endif

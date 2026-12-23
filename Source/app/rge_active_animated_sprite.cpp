@@ -24,7 +24,7 @@ public:
     B41B190(int fd, PTRINT a2);      // 0x41AD20
     ~B41B190();                   // 0x41ADA0
     void* vtbl_00;                // +0x00
-    int field_04;                 // +0x04
+    PTRINT field_04;              // +0x04
     unsigned char field_08;       // +0x08
     char pad_09[0x18 - 9];
 };
@@ -617,7 +617,7 @@ bool RGE_Active_Animated_Sprite::Check_41B610()
     PTRINT v1 = this->sprite_04;
     if (!v1)
         return false;
-    return this->play_mode_24 != 0 && (*(unsigned char*)(v1 + 0x70) & 1) != 0;
+    return this->play_mode_24 != 0 && (*(unsigned char*)(v1 + OFF(RGE_Sprite, 0x70, 136)) & 1) != 0;
 }
 
 // 0x41B630 — 1 when the frame changed and either wrapped or the word `p` lies

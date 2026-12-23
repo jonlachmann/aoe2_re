@@ -393,7 +393,7 @@ MATCH_FUNC(0x40F4C0)
 int TAIRuleEngine::Top_40F4C0()
 {
     int index = this->load_if_depth_EA4;
-    return *(int*)((char*)this + 0xea4 + index * 4);
+    return *(int*)((char*)this + OFF(TAIRuleEngine, 0xea4, 4128) + index * 4);
 }
 
 // Nesting depth for a new rule/expression level (max 16).

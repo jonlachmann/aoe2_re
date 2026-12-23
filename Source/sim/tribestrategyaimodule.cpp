@@ -35,7 +35,7 @@ public:
     B56DEA0(int a, int id);
     ~B56DEA0();
     void* vtbl_00;
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct I4_56DEA0 { int v[4]; I4_56DEA0() { v[0] = -1; v[1] = -1; v[2] = -1; v[3] = -1; } };
 struct L56DEA0 : List55FA40 {
@@ -92,7 +92,7 @@ public:
     B56E030(int a, int id);        // 0x411980
     ~B56E030();                    // 0x4119D0
     void* vtbl_00;
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct L56E030 : List55FA40 {
     L56E030() { data = 0; count = 0; limit = 0; cap = 0; }
@@ -144,7 +144,7 @@ struct Buf56E4F0 {
 class Mod56E4F0 { public: __declspec(nothrow) ~Mod56E4F0(); };
 class C_vt629B74_56E4F0 : public B56E4F0 {
 public:
-    char pad_04[PAD(0x338 - 4, 832)];
+    char pad_04[PAD(0x338 - 4, 840)];
     Buf56E4F0 buf_338;            // +0x338
     Buf56E4F0 buf_348;            // +0x348
     Buf56E4F0 buf_358;            // +0x358

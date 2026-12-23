@@ -26,170 +26,170 @@ public:
 class T53D900 : public TObj545850 {
 public:
     T53D900(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 136)];
 };
 
 class T53D9A0 : public TObj545850 {
 public:
     T53D9A0(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 100)];
 };
 
 class T53F470 : public TObj545850 {
 public:
     T53F470(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x60 - 4];
+    char pad_[PAD(0x60 - 4, 172)];
 };
 
 class T53F520 : public TObj545850 {
 public:
     T53F520(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x60 - 4];
+    char pad_[PAD(0x60 - 4, 132)];
 };
 
 class T542A80 : public TObj545850 {
 public:
     T542A80(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 140)];
 };
 
 class T542B00 : public TObj545850 {
 public:
     T542B00(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T544D80 : public TObj545850 {
 public:
     T544D80(PTRINT, int);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 100)];
 };
 
 class T53CC90 : public TObj545850 {
 public:
     T53CC90(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T53CD00 : public TObj545850 {
 public:
     T53CD00(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T54CD30 : public TObj545850 {
 public:
     T54CD30(PTRINT);
-    char pad_[0x48 - 4];
+    char pad_[PAD(0x48 - 4, 108)];
 };
 
 class T540CA0 : public TObj545850 {
 public:
     T540CA0(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 108)];
 };
 
 class T540D30 : public TObj545850 {
 public:
     T540D30(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 108)];
 };
 
 class T541050 : public TObj545850 {
 public:
     T541050(PTRINT, TKey545850 *);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T5412E0 : public TObj545850 {
 public:
     T5412E0(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 100)];
 };
 
 class T549350 : public TObj545850 {
 public:
     T549350(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 140)];
 };
 
 class T543310 : public TObj545850 {
 public:
     T543310(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x58 - 4];
+    char pad_[PAD(0x58 - 4, 164)];
 };
 
 class T5433C0 : public TObj545850 {
 public:
     T5433C0(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x58 - 4];
+    char pad_[PAD(0x58 - 4, 124)];
 };
 
 class T548640 : public TObj545850 {
 public:
     T548640(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x48 - 4];
+    char pad_[PAD(0x48 - 4, 148)];
 };
 
 class T5486D0 : public TObj545850 {
 public:
     T5486D0(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x48 - 4];
+    char pad_[PAD(0x48 - 4, 108)];
 };
 
 class T54B0F0 : public TObj545850 {
 public:
     T54B0F0(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x54 - 4];
+    char pad_[PAD(0x54 - 4, 152)];
 };
 
 class T54B1A0 : public TObj545850 {
 public:
     T54B1A0(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x54 - 4];
+    char pad_[PAD(0x54 - 4, 116)];
 };
 
 class T402E10 : public TObj545850 {
 public:
     T402E10(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x44 - 4];
+    char pad_[PAD(0x44 - 4, 124)];
 };
 
 class T408F00 : public TObj545850 {
 public:
     T408F00(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T5478B0 : public TObj545850 {
 public:
     T5478B0(PTRINT, TKey545850 *, float, float, float);
-    char pad_[0x48 - 4];
+    char pad_[PAD(0x48 - 4, 108)];
 };
 
 class T547240 : public TObj545850 {
 public:
     T547240(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T54C060 : public TObj545850 {
 public:
     T54C060(PTRINT, PTRINT, float, float, int);
     ~T54C060();
-    char pad_[0x4C - 4];
+    char pad_[PAD(0x4C - 4, 144)];
 };
 
 class T53E870 : public TObj545850 {
 public:
     T53E870(PTRINT, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 class T5462A0 : public TObj545850 {
 public:
     T5462A0(PTRINT, TKey545850 *, PTRINT);
-    char pad_[0x40 - 4];
+    char pad_[PAD(0x40 - 4, 100)];
 };
 
 

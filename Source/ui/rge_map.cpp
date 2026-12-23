@@ -283,7 +283,7 @@ extern float g_save_version_6611fc;
 // terrain's / border's sound pointer (+0x24) replaced by its id (+0x0C) or -1,
 // then the zone map (+0x8EE4).
 struct M6213Sound { char pad_00[0xc]; short id_0c; };
-struct M6213Raw { int d[0x9158 / 4]; };
+struct M6213Raw { int d[sizeof(RGE_Map) / 4]; };
 
 extern void __cdecl sub_499BC0(char** dst, char* a, char* b);
 
@@ -477,19 +477,19 @@ class T5EC440 {
 public:
     T5EC440(void* map);         // 0x5EC440
     void Dtor_5EC460();
-    char pad[0xc];
+    char pad[PAD(0xc, 24)];
 };
 class T5DE630 {
 public:
     T5DE630(int w, int h);      // 0x5DE630
     void Dtor_5DE730();
-    char pad[0xc];
+    char pad[PAD(0xc, 16)];
 };
 class T5DCC40 {
 public:
     T5DCC40(int n, int m);      // 0x5DCC40
     void Dtor_5DCD10();
-    char pad[0x24];
+    char pad[PAD(0x24, 64)];
 };
 class T49AFB0 {
 public:
@@ -497,7 +497,7 @@ public:
     ~T49AFB0();                 // 0x49B030 (non-virtual: `delete` = dtor + free)
     void Dtor_49B030();
     void Init_49B1D0(void* world);
-    char pad[0x210];
+    char pad[PAD(0x210, 720)];
 };
 struct S47C270Map {
     PTRINT vt_00;
@@ -580,19 +580,69 @@ struct S481DA0Tile {            // 0x1C bytes
 // ---- from Source/ui/C_cluster_47DA00.cpp
 #include "C_cluster_47DA00.hpp"
 
+// The file holds the block as the original had it in memory, 4-byte pointers included.
+#ifdef MATCHED_NATIVE
+struct MapBlock {
+    char b[0x9158];
+    bool load;
+    void Copy(int at, void* p, int n) { load ? memcpy(p, b + at, n) : memcpy(b + at, p, n); }
+    void Header(int at, M6213ShapeHdr* h)
+    {
+        int sound = (int)h->sound_24;
+        Copy(at, h, 0x20);
+        Copy(at + 0x24, &sound, 4);
+        h->sound_24 = sound;
+    }
+    void Fields(RGE_Map* m)
+    {
+        Copy(0x8, &m->width, 0x8a - 0x8);
+        for (int i = 0; i < 32; i++) {
+            Header(0x8c + i * 0x1a0, &m->trec[i].h);
+            Copy(0x8c + i * 0x1a0 + 0x28, &m->trec[i].blend_priority_28, 0x1a0 - 0x28);
+        }
+        for (int i = 0; i < 16; i++) {
+            Header(0x348c + i * 0x5a0, &m->brec[i].h);
+            Copy(0x348c + i * 0x5a0 + 0x28, &m->brec[i].color_hi_28, 0x5a0 - 0x28);
+        }
+        Copy(0x8e90, &m->f_8e90, 0x8ec4 - 0x8e90);
+        Copy(0x8ecc, &m->pad_8ECC, 4);
+        Copy(0x8f04, &m->thr_8f04, 0x20);
+    }
+};
+static void ReadMap(int fd, RGE_Map* m)
+{
+    MapBlock b;
+    b.load = true;
+    sub_4BE980(fd, b.b, sizeof(b.b));
+    memset(&m->tiles_04, 0, (char*)(m + 1) - (char*)&m->tiles_04);
+    b.Fields(m);
+}
+static void WriteMap(int fd, RGE_Map* m)
+{
+    MapBlock b = {};
+    b.Fields(m);
+    sub_4BEBD0(fd, b.b, sizeof(b.b));
+}
+#define READ_MAP(fd, m) ReadMap(fd, m)
+#define WRITE_MAP(fd, m) WriteMap(fd, m)
+#else
+#define READ_MAP(fd, m) sub_4BE980(fd, m, 0x9158)
+#define WRITE_MAP(fd, m) sub_4BEBD0(fd, m, 0x9158)
+#endif
+
 MATCH_FUNC(0x47B730)
-RGE_Map* RGE_Map::Load_47B730(int fd, int* remap, char loadTiles)
+RGE_Map* RGE_Map::Load_47B730(int fd, PTRINT* remap, char loadTiles)
 {
     SET_VTABLE(this, 6213C0);
     this->sub_8eec = 0;
-    sub_4BE980(fd, this, 0x9158);
+    READ_MAP(fd, this);
     this->world_8ee8 = g_game_6645c4->world_41C;
     this->tiles_04 = 0;
-    *(int*)((char*)this + 0x8ec4) = 0;
+    *(PTRINT*)((char*)this + OFF(RGE_Map, 0x8ec4, 36952)) = 0;
     rows = 0;
     this->field_9150 = 0;
     this->shadeRows = 0;
-    *(int*)((char*)this + 0x8ee0) = 0;
+    *(PTRINT*)((char*)this + OFF(RGE_Map, 0x8ee0, 37000)) = 0;
     g_object_manager_66db74 = 0;
     this->poolsInit_8efc = 0;
     cls_8f00 = 0;
@@ -632,7 +682,7 @@ RGE_Map* RGE_Map::D_47B820(int flags)
 #define I8(o) (*(int*)((char*)this + (o)))
 #define S8(o) (*(short*)((char*)this + (o)))
 MATCH_FUNC(0x47B840)
-RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, PTRINT unused, short w, short h, short elev, int* remap)
+RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, PTRINT unused, short w, short h, short elev, PTRINT* remap)
 {
     int i, j;
     SET_VTABLE(this, 6213C0);
@@ -685,7 +735,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, PTRINT unused, sho
     S8(0x8ebe) = 0;
     S8(0x8ec0) = 0;
     S8(0x8ec2) = 0;
-    *((char*)this + 0x8ecc) = 0;
+    *((char*)this + OFF(RGE_Map, 0x8ecc, 36968)) = 0;
     all_visible_8ecd = 0;
     no_fog_8ece = 1;
     for (i = 0; i < 32; i++) {
@@ -762,8 +812,8 @@ void RGE_Map::Dtor_47BC70()
         }
         free_5F90B0(tiles_04);
     }
-    if (*(void**)((char*)this + 0x8ec4))
-        free_5F90B0(*(void**)((char*)this + 0x8ec4));
+    if (*(void**)((char*)this + OFF(RGE_Map, 0x8ec4, 36952)))
+        free_5F90B0(*(void**)((char*)this + OFF(RGE_Map, 0x8ec4, 36952)));
     if (rows)
         free_5F90B0(rows);
     if (this->shadeRows)
@@ -790,7 +840,7 @@ void RGE_Map::Dtor_47BC70()
         s0->Dtor_5DE730();
         free_5F90B0(s0);
     }
-    OccGrid* s4 = *(OccGrid**)((char*)this + 0x8ef4);
+    OccGrid* s4 = *(OccGrid**)((char*)this + OFF(RGE_Map, 0x8ef4, 37040));
     if (s4) {
         s4->Free_5DCD10();
         free_5F90B0(s4);
@@ -803,7 +853,7 @@ void RGE_Map::Dtor_47BC70()
         free_5F90B0(pairs_8edc);
     if (ext_8ed8)
         free_5F90B0(ext_8ed8);
-    RGE_Object_Manager* ob = *(RGE_Object_Manager**)((char*)this + 0x8ee0);
+    RGE_Object_Manager* ob = *(RGE_Object_Manager**)((char*)this + OFF(RGE_Map, 0x8ee0, 37000));
     if (ob) {
         ob->Dtor_49B030();
         free_5F90B0(ob);
@@ -1587,7 +1637,7 @@ void RGE_Map::LoadTiles_47D8B0(int fd, int unused)
 MATCH_FUNC(0x47D9E0)
 PTRINT S47GetBulk::Get_47D9E0()
 {
-    return *(int*)((char*)this + 0x8e8c);
+    return *(PTRINT*)((char*)this + OFF(RGE_Map, 0x8e8c, 36888));
 }
 
 // 0x47D9F0 — the map object's +0x08 dword getter.
@@ -2226,7 +2276,7 @@ char RGE_Map::Copy_47F3F0(int x0, int y0, int x1, int y1)
                     COPY_8EF8->objs[k].x = u->x_38 - x0;
                     COPY_8EF8->objs[k].y = u->y_3c - y0;
                     if (u->type->type_04 > 0x1e)
-                        COPY_8EF8->objs[k].angle = *(float*)((char*)u + 0xb8);
+                        COPY_8EF8->objs[k].angle = *(float*)((char*)u + OFF(RGE_Moving_Object, 0xb8, 252));
                     else
                         COPY_8EF8->objs[k].angle = 0;
                     k++;
@@ -2423,7 +2473,7 @@ void RGE_Map::SaveBlock_4802A0(int fd)
         else
             c->brec[i].h.sound_24 = -1;
     }
-    sub_4BEBD0(fd, c, 0x9158);
+    WRITE_MAP(fd, c);
     ((TZoneNew_47C120*)zone_8ee4)->Save_4C1240(fd);
     free_5F90B0(c);
 }
@@ -2433,7 +2483,7 @@ void RGE_Map::SaveBlock_4802A0(int fd)
 // Indexed through the typed member array (a cast pointer or a record
 // pointer moves the loop anchor).
 MATCH_FUNC(0x480360)
-void RGE_Map::LoadTerrainShapes_480360(int* remap)
+void RGE_Map::LoadTerrainShapes_480360(PTRINT* remap)
 {
     char* name = 0;
     for (int i = 31; i >= 0; i--) {
@@ -2453,7 +2503,7 @@ void RGE_Map::LoadTerrainShapes_480360(int* remap)
 }
 
 MATCH_FUNC(0x480430)
-void RGE_Map::LoadTerrains_480430(char* name, int* remap)
+void RGE_Map::LoadTerrains_480430(char* name, PTRINT* remap)
 {
     short idx;
     char s1[16];
@@ -2521,7 +2571,7 @@ void RGE_Map::LoadTerrains_480430(char* name, int* remap)
 #pragma function(strcpy)
 // 0x480750 — the same for the 16 border records.
 MATCH_FUNC(0x480750)
-void RGE_Map::LoadBorderShapes_480750(int* remap)
+void RGE_Map::LoadBorderShapes_480750(PTRINT* remap)
 {
     char* name = 0;
     for (int i = 15; i >= 0; i--) {
@@ -2542,7 +2592,7 @@ void RGE_Map::LoadBorderShapes_480750(int* remap)
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x480820)
-void RGE_Map::LoadBorders_480820(char* name, int* remap)
+void RGE_Map::LoadBorders_480820(char* name, PTRINT* remap)
 {
     short idx;
     char s1[16];

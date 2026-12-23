@@ -263,14 +263,15 @@ struct G16 { int a, b, c, d; };
 struct D429280 {
     unsigned char b0; // +0x0
     unsigned char b1; // +0x1
-    char pad_2[0x2];
-    int f4; // +0x4
+    char pad_2[PAD(0x2, 6)];
+    PTRINT f4; // +0x4
     int f8; // +0x8
     int fc; // +0xC
     unsigned char b10; // +0x10
     char pad_11[0x3];
     int f14; // +0x14
     int a18[8]; // +0x18
+    NPAD(38, 4)
     int f38; // +0x38
     int f3c; // +0x3C
     unsigned char b40; // +0x40

@@ -70,7 +70,7 @@ class T547980Move {
 public:
     T547980Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T547980Move3 {
 public:
@@ -137,8 +137,8 @@ MATCH_FUNC(0x547900)
 void TRIBE_Action_Off_Map_Trade::Save_547900(PTRINT a1)
 {
     Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 4);
-    sub_4BEBD0(a1, (char*)this + 0x44, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Off_Map_Trade, 0x40, 100), 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Off_Map_Trade, 0x44, 104), 4);
 }
 
 MATCH_FUNC(0x547930)

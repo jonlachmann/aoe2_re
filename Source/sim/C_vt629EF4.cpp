@@ -187,7 +187,7 @@ public:
     RGE_Game_World* world_8c;          // +0x8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                       // +0x9C
-    char pad_a0[PAD(0x1028 - 0xa0, 4164)];
+    char pad_a0[PAD(0x1028 - 0xa0, 4172)];
     char f1028;                      // +0x1028
     char pad_1029[PAD(0x16c5 - 0x1029, 1720)];
     unsigned char f16c5;             // +0x16C5
@@ -237,7 +237,7 @@ public:
     unsigned short f4c;              // +0x4C
     char pad_4e[PAD(0x78 - 0x4e, 66)];
     int field_78;                    // +0x78
-    char pad_7c[PAD(0x130 - 0x7c, 204)];
+    char pad_7c[PAD(0x130 - 0x7c, 212)];
     T4058C0Target* actions_130;      // +0x130
     char pad_134[PAD(0x21d - 0x134, 333)];
     char f21d;                       // +0x21D

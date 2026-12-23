@@ -18,7 +18,7 @@
 // and counters zeroed, the path ring (+0x19C), the +0x74 map helper, effect
 // list, +0x1E4 object, the seven id lists and the +0x70 object (each new'd
 // under its own EH state); then clear paths and effects.
-class TRing_5E28B0 { public: TRing_5E28B0(int a1); ~TRing_5E28B0(); char pad_00[0x34]; }; // 0x4A6E60 / 0x4A6ED0
+class TRing_5E28B0 { public: TRing_5E28B0(int a1); ~TRing_5E28B0(); char pad_00[PAD(0x34, 72)]; }; // 0x4A6E60 / 0x4A6ED0
 class TNew4872D0 { public: TNew4872D0(void* w); char pad_00[0xc]; };       // 0x4872D0
 class TNew46A700 { public: TNew46A700(); char pad_00[0x484]; };            // 0x46A700
 class TNew43FAB0 { public: TNew43FAB0(); char pad_00[1]; };                // 0x43FAB0
@@ -54,7 +54,7 @@ public:
     void* players_4c;
     short entry_count_50;
     void* entries_54;
-    int field_58;
+    PTRINT field_58;
     short tbl_rows_5c;
     short tbl_cols_5e;
     void* tbl_60;
@@ -74,12 +74,12 @@ public:
     float view_x_98;
     float view_y_9c;
     float tile_scale_a0;
-    int field_a4;
+    PTRINT field_a4;
     float delta_sec_a8;
-    int* ids_ac;
+    PTRINT* ids_ac;
     int field_b0;
     int id_count_b4;
-    int* neg_ids_b8;
+    PTRINT* neg_ids_b8;
     int field_bc;
     int neg_id_count_c0;
     int field_c4;
@@ -98,6 +98,7 @@ public:
     int obj_count_190;
     int field_194;
     int field_198;
+    NPAD(19c, 4)
     TRing_5E28B0 paths_19c;
     int path_count_1d0;
     int next_path_id_1d4;
@@ -274,9 +275,9 @@ public:
     void Drop_46B230(int id);
     void Add_46BCE0(int a1, PTRINT a2);
 
-    char pad_004[PAD(0xac, 180)];
+    char pad_004[PAD(0xac, 184)];
     float field_b0;              // +0xB0
-    char pad_0b4[PAD(0x8, 16)];
+    char pad_0b4[PAD(0x8, 12)];
     T5E5CF0Effect* next_bc;      // +0xBC
     T5E5CF0Effect* prev_c0;      // +0xC0
     int field_c4;                // +0xC4
@@ -290,7 +291,7 @@ public:
     int id_count_e8;             // +0xE8
     char pad_0ec[PAD(0x8, 20)];
     int field_f4;                // +0xF4
-    char pad_0f8[0x484 - 0xf8];  // sizeof 0x484 (0x5EB120)
+    char pad_0f8[PAD(0x484 - 0xf8, 972)];  // sizeof 0x484 (0x5EB120)
 };
 
 class T5E5CF0Path1C { public: char* M_464FD0(); };
@@ -321,8 +322,12 @@ class TWorldColor;
 class TWorldSoundNew {
 public:
     TWorldSoundNew(int fd, PTRINT a2);              // 0x51FB60
-    TWorldSoundNew(void* f, short id);           // 0x51FA70
-    char pad_00[0x10];                        // sizeof == 0x10
+    char pad_00[PAD(0x10, 24)];               // sizeof == 0x10
+};
+class TWorldSoundText {
+public:
+    TWorldSoundText(void* f, short id);          // 0x51FA70
+    char pad_00[PAD(0x10, 24)];
 };
 class TWorldSpriteNew {
 public:
@@ -364,29 +369,28 @@ public:
 class T58A130 {
 public:
     T58A130();                                // 0x58A130
-    virtual void v00();
     void Load_58A160(int fd, RGE_Sprite** sprites, RGE_Sound** sounds);
     void LoadText_58A200(void* f, RGE_Sprite** sprites, RGE_Sound** sounds);
     void Save_58A2B0(int fd);
-    char pad_04[0x8];                         // sizeof == 0xC
+    char pad_00[PAD(0xc, 24)];
 };
-class TWorld18C : public T58A130 {            // vtable 0x62B214
+class TWorld18C : public T58A130 {
 public:
-    virtual void v00();
+    TWorld18C() { SET_VTABLE(this, 62B214); }
 };
 
 // 0x5E3AF0 — +0x58 = the tech tree read from `name` (0x462670, 0xC bytes).
 class TWorldTechNew {
 public:
     TWorldTechNew(char* name);    // 0x462670
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
 };
 
 class TWorld6CNew {                           // 0x19F4-byte +0x6C object
 public:
     TWorld6CNew(void* w);                     // 0x4CD4D0
     TWorld6CNew(int a1, int a2);              // 0x4CD5C0
-    char pad_00[0x19f4];
+    char pad_00[PAD(0x19f4, 7080)];
 };
 #include "gfx/C_vt62094C.hpp"   // RGE_Tech
 class TWorld58New { public: TWorld58New(int fd); char pad_00[sizeof(RGE_Tech)]; };          // 0x462500
@@ -1443,10 +1447,10 @@ TWorld_5E28B0::TWorld_5E28B0()
     obj_74 = new TNew4872D0(this);
     effects_1d8 = new TNew46A700();
     obj_1e4 = new TNew43FAB0();
-    ids_ac = (int*)new_5F8F60(id_count_b4 * 4);
+    ids_ac = (PTRINT*)new_5F8F60(id_count_b4 * sizeof(PTRINT));
     for (i = 0; i < id_count_b4; i++)
         ids_ac[i] = 0;
-    neg_ids_b8 = (int*)new_5F8F60(neg_id_count_c0 * 4);
+    neg_ids_b8 = (PTRINT*)new_5F8F60(neg_id_count_c0 * sizeof(PTRINT));
     for (i = 0; i < neg_id_count_c0; i++)
         neg_ids_b8[i] = 0;
     g_object_table_772274 = (PTRINT)ids_ac;
@@ -1683,7 +1687,7 @@ char RGE_Game_World::LoadSoundsText_5E3140(char* name)
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    sounds_3c[id] = (RGE_Sound*)new TWorldSoundNew(f, id);
+                    sounds_3c[id] = (RGE_Sound*)new TWorldSoundText(f, id);
             }
         } else {
             sound_count_38 = 0;
@@ -3190,7 +3194,7 @@ int RGE_Game_World::IsTurn_5E68A0(int v)
 MATCH_FUNC(0x5E68C0)
 int RGE_Game_World::PlayerTime_5E68C0(int index)
 {
-    return *(int*)((char*)this + 0xd4 + index * 4);
+    return *(int*)((char*)this + OFF(RGE_Game_World, 0xd4, 320) + index * 4);
 }
 
 #pragma intrinsic(strcmp)
@@ -4819,7 +4823,7 @@ bool RGE_Game_World::AllVisible_5EA3D0()
     char* p = (char*)this->map_34;
     if (p == 0)
         return true;
-    return *(bool*)(p + 0x8ecd);
+    return *(bool*)(p + OFF(RGE_Map, 0x8ecd, 36969));
 }
 
 MATCH_FUNC(0x5EA3F0)
@@ -4828,7 +4832,7 @@ bool RGE_Game_World::Explored_5EA3F0()
     char* p = (char*)this->map_34;
     if (p == 0)
         return false;
-    return *(bool*)(p + 0x8ece);
+    return *(bool*)(p + OFF(RGE_Map, 0x8ece, 36970));
 }
 
 MATCH_FUNC(0x5EA410)

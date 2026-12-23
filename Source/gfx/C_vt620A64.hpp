@@ -87,16 +87,19 @@ public:
     Vector3 field_70;             // +0x70
     char pad_7C[0x94 - 0x7C];
     float field_94;               // +0x94
+    NPAD(98, 4)
     float field_98;               // +0x98
     float field_9C;               // +0x9C
     float period_A0;               // +0xA0 (0x488640)
     float rate_A4;               // +0xA4 2pi / +0xA0
     class C_cluster_4A6990* orders_A8;       // +0xA8 (+0x10 passed to the 0x43FAC0 planner)
     int mask_AC;                 // +0xAC
+    NPAD(b0, 4)
     float path_z_B0;              // +0xB0 (passed to unit 0x48F490)
     int field_B4;                 // +0xB4
     RGE_Action_Object* nearest_B8;       // +0xB8 member closest to +0x04 (0x472840)
-    char pad_BC[0xC4 - 0xBC];
+    RGE_Unit_Group* next_BC;      // +0xBC
+    RGE_Unit_Group* prev_C0;      // +0xC0
     int id_C4;                    // +0xC4 world group id (0x46AE40, set by 0x5E5CF0)
     int player_C8;                 // +0xC8 passed to 0x4A7720 (path flags)
     int stance_CC;                 // +0xCC stance (0x46AE50)

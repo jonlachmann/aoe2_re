@@ -35,7 +35,7 @@ public:
     B_571760(int a, int b);
     ~B_571760();
     virtual void v00();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct L_571760 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571760() { if (0) free_5F90B0((void*)0); data = 0; count = 0; limit = 0; cap = 0; }
@@ -46,7 +46,7 @@ class G_571760 {                     // unit group (TacticalAIGroup): ctor 0x56F
 public:
     G_571760();
     ~G_571760();
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 64)];
     G_571760* next_38;
     G_571760* prev_3c;
     char pad_40[0x258 - 0x40];
@@ -83,7 +83,7 @@ class T_571760 : public B_571760 {
 public:
     T_571760(int a, int b);
     int f0f0;                   // +F0
-    int f0f4;                   // +F4
+    PTRINT f0f4;                   // +F4
     L_571760 list_f8;           // +F8
     L_571760 list_108;          // +108
     L_571760 list_118;          // +118
@@ -153,7 +153,7 @@ public:
     B_571B70(int a4, int player);
     ~B_571B70();
     virtual void v00();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 244)];
 };
 struct L_571B70 : T629C5CList {      // id list, dtor 0x40B4C0
     L_571B70() { data = 0; count = 0; limit = 0; cap = 0; }
@@ -165,7 +165,7 @@ public:
     G_571B70();
     ~G_571B70();
     void Load_56FB00(int fd);
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 64)];
     G_571B70* next_38;
     G_571B70* prev_3c;
     char pad_40[0x258 - 0x40];
@@ -203,7 +203,7 @@ public:
     T_571B70(int player, int fd);
     G_571B70* NewGroup_57FC20(int numbered);
     int f0f0;                   // +F0
-    int f0f4;                   // +F4
+    PTRINT f0f4;                   // +F4
     L_571B70 list_f8;           // +F8
     L_571B70 list_108;          // +108
     L_571B70 list_118;          // +118
@@ -305,7 +305,7 @@ public:
     LD573360 list_198;          // +198
     char pad_1a8[0xa1c - 0x1a8];
     G_573360 groups_a1c;        // +A1C
-    char pad_c74[PAD(0xc98 - 0xc74, 68)];
+    char pad_c74[PAD(0xc98 - 0xc74, 60)];
     LD573360 list_c98;          // +C98
     LD573360 list_ca8;          // +CA8
     LD573360 list_cb8;          // +CB8
@@ -371,7 +371,7 @@ struct S574CA0IntVec {
     }
 };
 struct S574CA0Player {
-    char pad_00[PAD(0xf0, 248)];
+    char pad_00[PAD(0xf0, 256)];
     C_vt61D5A8* game_f0;
     char pad_f4[0x104 - 0xf4];
     S574CA0Sub104 sub_104;
@@ -621,13 +621,13 @@ static inline int Has2B_577B30(TribeTacticalAIModule* ai, T629C5CGroup* g)
 
 // Local views for the candidate scans (0x577D20/0x577E20).
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-struct T577D20World { char pad_00[0x8c]; RGE_Game_World* objects_8c; };
+struct T577D20World { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* objects_8c; };
 struct T577D20Site { int f0; short s4; };
 class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
 struct T577D20Player {
-    char pad_00[0x1658];
+    char pad_00[PAD(0x1658, 5912)];
     T577D20Sites sites_1658;      // +0x1658
-    char pad_1659[0x5278 - 0x1659];
+    char pad_1659[PAD(0x5278 - 0x1659, 15871)];
     T577D20World* world_5278;     // +0x5278
 };
 
@@ -1380,7 +1380,7 @@ void TribeTacticalAIModule::Refresh_573CC0()
 MATCH_FUNC(0x573F50)
 void S57SetBulk::SetInt_573F50(PTRINT v)
 {
-    *(int*)((char*)this + 0xf4) = v;
+    *(PTRINT*)((char*)this + OFF(TribeTacticalAIModule, 0xf4, 256)) = v;
 }
 
 MATCH_FUNC(0x573F60)
@@ -1543,9 +1543,6 @@ int TribeTacticalAIModule::Save_573F60(int fd)
 MATCH_FUNC(0x574CA0)
 int S574CA0::Update_574CA0()
 {
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
     unsigned long slice = player_f4->game_f0->world_8c->scaled_ms_118;
     unsigned long start = timeGetTime();
     unsigned long now = start;
@@ -1728,7 +1725,6 @@ int S574CA0::Update_574CA0()
     }
     player_f4->game_f0->world_8c->SubMs_5EA290(timeGetTime() - start);
     return 1;
-#endif
 }
 
 // 0x5754B0 — when unit id is idle (no action, kind -1), try the eight spots
@@ -1910,9 +1906,6 @@ void TribeTacticalAIModule::Plan_575F30()
 MATCH_FUNC(0x576120)
 int S576120::Update_576120(unsigned long t0, unsigned long limit)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     int id;
     int i;
     int result;
@@ -2009,7 +2002,6 @@ timeout:
     if (i > 0)
         a.At(i - 1);
     return result;
-#endif
 }
 
 // 0x5767F0 — keep the gatherer groups (type 0x6B) at sn[226] units, then

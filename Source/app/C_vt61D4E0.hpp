@@ -27,9 +27,9 @@ public:
     short pad_1e;
     G61D4E0* groups_20;           // +0x20
     L61D4E0* links_24;            // +0x24
-    int field_28;                 // +0x28
-    int field_2c;                 // +0x2C
-    int field_30;                 // +0x30
+    PTRINT field_28;                 // +0x28
+    PTRINT field_2c;                 // +0x2C
+    PTRINT field_30;                 // +0x30
 
     C_vt61D4E0* Init_40D830(short a1, short a2, short a3, short a4);
     int AddString_40DFE0(char* s);

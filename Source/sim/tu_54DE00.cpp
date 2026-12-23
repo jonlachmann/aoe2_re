@@ -57,7 +57,7 @@ public:
     void Select_59EF50(class T54ED50Unit* u);
     char pad_04[0x78 - 0x04];
     class T54ED50List* units_78;  // +0x78
-    char pad_7c[PAD(0x154 - 0x7c, 260)];
+    char pad_7c[PAD(0x154 - 0x7c, 268)];
     unsigned char b154;           // +0x154
     char pad_155[PAD(0x974 - 0x155, 2255)];
     short counts_974[1];          // +0x974
@@ -901,7 +901,7 @@ MATCH_FUNC(0x54EFE0)
 void __cdecl sub_54EFE0(int n)
 {
     char* g = g_ai_build_7409E4;
-    *(int*)(g + 0x1a8) = rand() % n + 1;
+    *(int*)(g + OFF(C_cluster_55FA40, 0x1a8, 452)) = rand() % n + 1;
 }
 
 MATCH_FUNC(0x54F000)
@@ -925,7 +925,7 @@ void __cdecl sub_54F050(int a1)
 MATCH_FUNC(0x54F070)
 void __cdecl sub_54F070(int id)
 {
-    T54F070Tech* t = **(T54F070Tech***)((char*)g_player_7409ec + 0x102c);
+    T54F070Tech* t = **(T54F070Tech***)((char*)g_player_7409ec + OFF(TRIBE_Player, 0x102c, 4384));
     if (t[id].state_4 == 1 && ((T54F070Player*)g_player_7409ec)->M_59FA60(id, 0, 1, 1)) {
         int b = ((T54F070Ai*)g_ai_build_7409E4)->Find_55F1B0(id);
         if (b != -1)
@@ -965,7 +965,7 @@ void __cdecl sub_54F120(int kind, int v)
 MATCH_FUNC(0x54F160)
 extern "C" void __cdecl sub_54F160(int v)
 {
-    *(int*)(g_ai_build_7409E4 + 0x104) = v;
+    *(int*)(g_ai_build_7409E4 + OFF(C_cluster_55FA40, 0x104, 288)) = v;
 }
 
 // 0x54F180 — AI rule action: two-argument player forwarder (0x4AECF0).
@@ -1253,8 +1253,8 @@ MATCH_FUNC(0x54FCF0)
 void __cdecl sub_54FCF0(char* ai)
 {
     g_player_7409ec = (RGE_Player*)ai;
-    g_ai_build_list_7409E8 = *(char**)(ai + 0x1068) + 0x104;
-    g_ai_build_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
-    g_ai_tactical_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;
+    g_ai_build_list_7409E8 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + 0x104;
+    g_ai_build_7409E4 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + 0x1658;
+    g_ai_tactical_7409E0 = *(char**)(ai + OFF(TRIBE_Player, 0x1068, 4456)) + 0x40e4;
     g_ai_rule_fired_740af8 = 0;
 }

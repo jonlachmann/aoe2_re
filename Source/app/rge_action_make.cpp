@@ -21,7 +21,7 @@ extern float g_save_version_6611fc;
 class T_406230 : public BActApp {
 public:
     short type_04;                // +0x04
-    char pad_06[0x40 - 6];
+    char pad_06[PAD(0x40 - 6, 90)];
     float field_40;               // +0x40
     T_406230(int fd, PTRINT a2);
 };

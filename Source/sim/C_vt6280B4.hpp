@@ -82,7 +82,7 @@ public:
 // 0x44-byte actions built by 0x53CD90 (ctors 0x407460 / 0x4073F0).
 class T53CD90Action5 {
 public:
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
     T53CD90Action5(RGE_Static_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);
 };
 class T53CD90Action4 {

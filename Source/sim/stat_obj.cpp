@@ -258,7 +258,7 @@ public:
     virtual void s18();
     virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
-struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1204)]; T627094Handler* field_3cc; };
+struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1212)]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
@@ -2809,15 +2809,11 @@ bool RGE_Static_Object::M_52AD50()
 MATCH_FUNC(0x52AD70)
 int RGE_Static_Object::Box_52AD70(short* x0, short* y0, short* x1, short* y1)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     if (!sprite_10)
         return 0;
     if (sprite_list_18)
         return ((T627094bSprite*)sprite_list_18)->Box_41AB80(x0, y0, x1, y1, sprite_10, facet_35);
     return sprite_10->Box_526160(x0, y0, x1, y1, facet_35, 0);
-#endif
 }
 
 MATCH_FUNC(0x52ADE0)
@@ -3191,9 +3187,6 @@ void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
 MATCH_FUNC(0x52B840)
 char RGE_Static_Object::Scatter_52B840(int zone)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     float h[30], w[30], x[30], y[30];
     float px, py;
     int k = 1;
@@ -3227,7 +3220,6 @@ char RGE_Static_Object::Scatter_52B840(int zone)
         }
     }
     return n;
-#endif
 }
 
 // 0x52B9C0 — try up to 50 random spots on the four sides of the (w, h) box
@@ -3238,9 +3230,6 @@ char RGE_Static_Object::Scatter_52B840(int zone)
 MATCH_FUNC(0x52B9C0)
 char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, RGE_Static_Object* t, float ox, float oy, float w, float h)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     float w2 = w + w;
     float w0 = w;
     float h2 = h + h;
@@ -3282,7 +3271,6 @@ char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type
             return 1;
     }
     return 0;
-#endif
 }
 
 MATCH_FUNC(0x52BC00)
@@ -3630,7 +3618,7 @@ void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, PTRINT unused)
 MATCH_FUNC(0x52C610)
 float RGE_Animated_Object::Get_52C610()
 {
-    return *(float*)((char*)master_08 + 0x2c);
+    return *(float*)((char*)master_08 + OFF(RGE_Master_Static_Object, 0x2c, 76));
 }
 
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),

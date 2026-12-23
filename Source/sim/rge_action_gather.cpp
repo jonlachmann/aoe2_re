@@ -37,13 +37,13 @@ struct O403DE0 {                  // target object
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
     U403DE0* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
+    char pad_0c[PAD(0x20 - 0x0c, 32)]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
-    char pad_2c[0x30 - 0x2c]; \
+    char pad_2c[PAD(0x30 - 0x2c, 4)]; \
     RGE_Task* field_30;            /* +0x30 */ \
-    char pad_34[0x40 - 0x34]; \
+    char pad_34[PAD(0x40 - 0x34, 20)]; \
     int field_40;                 /* +0x40 */ \
     unsigned char field_44;       /* +0x44 */ \
     unsigned char field_45;       /* +0x45 */ \
@@ -774,9 +774,9 @@ PTRINT RGE_Action_Gather::M_4053F0()
     if (id != 0xffff)
     {
         void* data = this->actor_08;
-        if (id == *(unsigned short*)((char*)data + 0x4c))
+        if (id == *(unsigned short*)((char*)data + OFF(RGE_Static_Object, 0x4c, 116)))
         {
-            int value = (int)*(float*)((char*)data + 0x44);
+            int value = (int)*(float*)((char*)data + OFF(RGE_Static_Object, 0x44, 108));
             if (value > g_flt_0_61c584)
             {
                 if (((PTRINT)node->carryGfx_40) != 0)

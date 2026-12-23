@@ -74,7 +74,7 @@ static void* GuestPtr(UPTRINT va)
 class C_World5C85D0 {
 public:
     C_World5C85D0();
-    char pad[0x2A8];
+    char pad[PAD(0x2A8, 1088)];
 };
 
 // 0x5B2D00 — slot +0x14 override: switch the viewed player. Recount the
@@ -105,9 +105,9 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 
 // 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
 // the tribe-specific objects (ctors 0x5C09E0, 0x5C0950, 0x5C0BB0(a, 0)).
-class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[0x1c]; };
-class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[0x1c]; };
-class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[0x61f8]; };
+class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[PAD(0x1c, 40)]; };
+class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[PAD(0x1c, 40)]; };
+class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[PAD(0x61f8, 25520)]; };
 
 // 0x5B4420 — show the "Status Screen" with text: reuse the registered one
 // (0x51D400) or create it (0x51CFE0, "scr2", 0xC384), then activate it.
@@ -115,7 +115,7 @@ class T5B4420Screen {
 public:
     T5B4420Screen(char* name, char* text, char* pic, int id, int a5);   // 0x51CFE0
     void Set_51D400(char* text, int a2);
-    char pad_00[0x840];
+    char pad_00[PAD(0x840, 2200)];
 };
 
 // 0x5B4520 — call the global object method with argument 1.
@@ -391,11 +391,11 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                        // [this+0x1B0] screen manager
-class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
-class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
+class T51D140 { public: char pad_00[PAD(0x840, 2200)]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
+class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[PAD(0x7f0 - 0xe0, 2224)]; T4F2390(); };
 class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
-class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
-class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(PTRINT a1); };
+class T4F4920 : public T4A5D40 { public: char pad_00[PAD(0xdbc, 4744)]; T4F4920(); };
+class T4F3460 : public T4A5D40 { public: char pad_00[PAD(0x1c24, 7608)]; T4F3460(PTRINT a1); };
 
 extern PTRINT g_664514, g_664518, g_66452c;
 extern PTRINT g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
@@ -410,9 +410,6 @@ extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info);
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
 #endif
 
-#ifdef MATCHED_NATIVE
-#else
-#endif
 class Td5b1190 {
 public:
     void Other_5b1190();
@@ -552,8 +549,8 @@ public:
 };
 class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(char* title, int mode); void PlayMusic_4D3970(); };
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
-class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
-class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
+class T4D3C60 { public: char pad_00[PAD(0x7f4, 2456)]; T4D3C60(); };
+class T4E91A0 { public: char pad_00[PAD(0x978, 2928)]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
 
 // 0x5B50D0 — open the scenario-editor screens. Ends any video (+0x1474 ->
@@ -573,13 +570,13 @@ public:
     void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5);
 };
 class T5B50D0Menu : public T5B50D0Screen { public: char pad_f8[sizeof(TRIBE_Screen_Main_Menu) - sizeof(TPanel)]; T5B50D0Menu(); };      // 0x4EB4B0
-class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[0x98c - 0xf8]; T5B50D0Open(); };      // 0x4E8620
+class T5B50D0Open : public T5B50D0Screen { public: char pad_f8[PAD(0x98c - 0xf8, 2644)]; T5B50D0Open(); };      // 0x4E8620
 class T5B50D0List : public T5B50D0Screen {                                                         // 0x4E91A0
 public:
-    char pad_f8[0x978 - 0xf8];
+    char pad_f8[PAD(0x978 - 0xf8, 2608)];
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
-class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[0x838 - 0xf8]; T5B50D0Save(); };      // 0x4D53F0
+class T5B50D0Save : public T5B50D0Screen { public: char pad_f8[PAD(0x838 - 0xf8, 2240)]; T5B50D0Save(); };      // 0x4D53F0
 
 
 // 0x5B7B60 — slot +0x44 override: a message for the current player beeps
@@ -767,12 +764,12 @@ class T5B9430Wait {
 public:
     T5B9430Wait();
     void SetTextId_4FFE00(int v);
-    char pad[0x7f0];
+    char pad[PAD(0x7f0, 2448)];
 };
 class T5B9430Rec {
 public:
     T5B9430Rec(void* game);
-    char pad[0x820];
+    char pad[PAD(0x820, 2528)];
 };
 class T5B9430Slots { public: int M_42F640(); };
 #include "app/T5B9430Scen.hpp"   // T5B9430Scen
@@ -890,7 +887,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"
-class T5BBD40Status { public: char pad_00[0x840]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
+class T5BBD40Status { public: char pad_00[PAD(0x840, 2200)]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
 class T5BBD40Slots { public: void M_4321B0(); };
 class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 #include "gfx/C_vt6203EC.hpp"
@@ -1332,9 +1329,6 @@ void TRIBE_Game::M_5B1CD0()
 MATCH_FUNC(0x5B1D40)
 int TRIBE_Game::CmdLine_5B1D40()
 {
-#ifdef MATCHED_NATIVE
-    return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::ParseCommandLine_41D070();
-#else
     char name[0x64];
     char buf[0x100];
     char num[0x100];
@@ -1377,7 +1371,6 @@ int TRIBE_Game::CmdLine_5B1D40()
         SetByte_5BB200(v);
     }
     return ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::ParseCommandLine_41D070();
-#endif
 }
 
 #pragma function(memset)
@@ -3299,7 +3292,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    StartMovie_5B4590(3, (char*)(((PTRINT)world_41C->obj_6c) + 0x156c));
+    StartMovie_5B4590(3, (char*)(((PTRINT)world_41C->obj_6c) + OFF(RGE_Scenario, 0x156c, 5912)));
     return 1;
 }
 #pragma function(strcpy)
@@ -3626,9 +3619,9 @@ void TRIBE_Game::QuitGame_5B8800()
             g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
             if (CurrentPlayer_41F840()->field_a2 == 1)
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x164c));
+                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + OFF(RGE_Scenario, 0x164c, 6136)));
             else
-                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + 0x172c));
+                StartMovie_5B4590(4, (char*)(((PTRINT)world_41C->obj_6c) + OFF(RGE_Scenario, 0x172c, 6360)));
         }
     }
 }
@@ -5042,7 +5035,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 for (; i < SCENE_5BB->count_48; i++)
                 {
                     T5BB_Player* pl = SCENE_5BB->players_4c[i];
-                    if (pl->Get_48F970() != 0 && *(int*)((char*)pl + 0x1068) == 0)
+                    if (pl->Get_48F970() != 0 && *(int*)((char*)pl + OFF(TRIBE_Player, 0x1068, 4456)) == 0)
                     {
                         if (SCENE_5BB->field_1f8 == 0)
                         {
@@ -5647,8 +5640,8 @@ MATCH_FUNC(0x5BCA10)
 void TRIBE_Game::M_5BCA10(int a1, int a2)
 {
     PTRINT e = this->drawArea_6C;
-    int b = *(int*)(e + 0x18);
-    int c = *(int*)(e + 0x1c);
+    int b = *(int*)(e + PAD(0x18, 48));
+    int c = *(int*)(e + PAD(0x1c, 52));
     RGE_Base_Game::Resize_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {

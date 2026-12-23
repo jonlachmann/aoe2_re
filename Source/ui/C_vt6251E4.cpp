@@ -85,9 +85,9 @@ extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 MATCH_FUNC(0x4379E0)
 T6251Guid T4EE340Svcs::M_4379E0(int i)
 {
-    if (i >= 0 && i <= *(int*)((char*)this + 0x2580))
-        return *(T6251Guid*)*(int*)((char*)this + 0x50 + i * 0x60);
-    return *(T6251Guid*)*(int*)((char*)this + 0x50);
+    if (i >= 0 && i <= *(int*)((char*)this + OFF(TServiceProviderList, 0x2580, 10400)))
+        return *(T6251Guid*)*(int*)((char*)this + OFF(TServiceProviderList, 0x50, 0) + i * 0x60);
+    return *(T6251Guid*)*(int*)((char*)this + OFF(TServiceProviderList, 0x50, 0));
 }
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)

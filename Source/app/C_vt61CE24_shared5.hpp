@@ -13,5 +13,5 @@ public:
     int count_0c;                 // +0x0C
     char pad_10[PAD(0x18 - 0x10, 16)];
     float len_18;                 // +0x18
-    char pad_1c[0x34 - 0x1c];
+    char pad_1c[PAD(0x34 - 0x1c, 28)];
 };

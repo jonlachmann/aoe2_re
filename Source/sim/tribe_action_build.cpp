@@ -103,7 +103,7 @@ public:
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[PAD(4, 4)];
     void* type_30;                // +0x30
-    char pad_34[PAD(0x40 - 0x34, 20)];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     int f40;                      // +0x40
     void M_409AD0(RGE_Static_Object* t);
 };
@@ -174,7 +174,7 @@ MATCH_FUNC(0x53DA60)
 void TRIBE_Action_Build::Save_53DA60(PTRINT a1)
 {
     Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Build, 0x40, 100), 4);
 }
 
 // 0x53DA90 — slot +0x1C: choose code 3 when a1 is 0 or no target, else 4.
@@ -268,9 +268,9 @@ public:
     T53DAC0Player* player_0c;     // +0x0C
     char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38, y_3c, z_40;       // +0x38
-    char pad_44[PAD(0x21d - 0x44, 625)];
+    char pad_44[PAD(0x21d - 0x44, 633)];
     unsigned char b21d;           // +0x21D
-    char pad_21e[0x24c - 0x21e];
+    char pad_21e[PAD(0x24c - 0x21e, 50)];
     int f24c;                     // +0x24C
     char Next_4923D0(int x0, int y0, int x1, int y1, int* x, int* y);
 };
@@ -617,9 +617,9 @@ class T53E790Obj {
 public:
     char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
-    char pad_0c[PAD(0x194 - 0x0c, 520)];
+    char pad_0c[PAD(0x194 - 0x0c, 528)];
     unsigned char b194;           // +0x194
-    char pad_195[PAD(0x1c4 - 0x195, 7)];
+    char pad_195[PAD(0x1c4 - 0x195, 63)];
     T53E790Obj* parent_1c4;       // +0x1C4
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T53DAC0World, T53E1C0World, T53E790Objs

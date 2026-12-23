@@ -338,7 +338,7 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
     g_iat_TextOutA_61C078((PTRINT)render_area_20->DC_38, a2 - 1, a3 + 1, buf, strlen(buf));
     g_iat_SetTextColor_61C07C((PTRINT)render_area_20->DC_38, text_color_128);
     g_iat_TextOutA_61C078((PTRINT)render_area_20->DC_38, a2, a3, buf, strlen(buf));
-    g_iat_SetRect_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
+    g_iat_SetRect_61C384((int*)((char*)this + OFF(TRIBE_Panel_Inven, 0x140, 372)) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
 #endif
 }
 
@@ -506,7 +506,7 @@ MATCH_FUNC(0x5A73C0)
 int TRIBE_Panel_Inven::RowAt_5A73C0(int x, int y, int a3)
 {
     int i = 0;
-    int* rect = (int*)((char*)this + 0x140);
+    int* rect = (int*)((char*)this + OFF(TRIBE_Panel_Inven, 0x140, 372));
     for (; i < 5; i++, rect += 4) {
         if (((TListPanel*)this)->M_4A1D50(x, y, rect)) {
             if (a3)

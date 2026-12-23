@@ -57,7 +57,7 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[PAD(0x130 - 0x44, 284)];
+    char pad_44[PAD(0x130 - 0x44, 292)];
     T5485A0Link* link_130;        // +0x130
     unsigned char b134;           // +0x134
 };
@@ -141,7 +141,7 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
-    char pad_44[PAD(0x134 - 0x44, 292)];
+    char pad_44[PAD(0x134 - 0x44, 300)];
     unsigned char b134;           // +0x134
 };
 class T548870Move {
@@ -272,8 +272,8 @@ MATCH_FUNC(0x548810)
 void TRIBE_Action_Repair::Save_548810(PTRINT a1)
 {
     Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 1);
-    sub_4BEBD0(a1, (char*)this + 0x44, 4);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Repair, 0x40, 100), 1);
+    sub_4BEBD0(a1, (char*)this + OFF(TRIBE_Action_Repair, 0x44, 104), 4);
 }
 
 MATCH_FUNC(0x548840)

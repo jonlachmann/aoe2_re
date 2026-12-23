@@ -63,7 +63,7 @@ MATCH_FUNC(0x5C3100)
 void TRIBE_Victory_Conditions::Tech_5C3100(ScoreNode5C30C0* n)
 {
     if (owner_C && !n->kind_2e) {
-        if ((*(T59C600Tech**)((char*)owner_C + 0x102c))->M_5903AB((short)n->amount_20) == 3)
+        if ((*(T59C600Tech**)((char*)owner_C + OFF(TRIBE_Player, 0x102c, 4384)))->M_5903AB((short)n->amount_20) == 3)
             n->kind_2e = 2;
     }
 }

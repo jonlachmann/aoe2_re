@@ -375,7 +375,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, PTRINT a2, S4C3Map* map, void* s
     map_38 = map;
     if (src != 0)
     {
-        memcpy(((char*)this + 0x3c), src, 0x1be0);
+        memcpy(rows_3c, src, 0x1be0);
     }
     else
     {
@@ -451,7 +451,7 @@ char RGE_RMM_Object_Generator::Generate_4C3C20()
         S4C3Row* p = &rows_3c[i];
         PlaceRow_4C3CD0(p);
     }
-    ((TZoneMapList*)*(void**)((char*)map + 0x8eec))->Clear_5EC700();
+    ((TZoneMapList*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->Clear_5EC700();
     return 1;
 }
 
@@ -480,7 +480,7 @@ void RGE_RMM_Object_Generator::PlaceRow_4C3CD0(S4C3Row* a2)
         int i = 0;
         if (entry_count_1c18 > 0)
         {
-            int* p = (int*)((char*)this + 0x15ec);
+            int* p = &entries_15e8[0].y;
             do
             {
                 if (p[1] == a2->land_id_20)
@@ -580,7 +580,7 @@ char RGE_RMM_Object_Generator::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
         int i = 0, n = entry_count_1c18;
         if (0 < n)
         {
-            int* p = (int*)((char*)this + 0x15ec);
+            int* p = &entries_15e8[0].y;
             for (; i < n; i++, p += 4)
             {
                 int dx = x - p[-1];
@@ -692,7 +692,7 @@ void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
     S4C4Player* pl = ((S4C4Player**)map_38->players_4c)[pi];
     S4C4Type* ty = pl->types_74[row->type_00];
     int idx;
-    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->Get_5EC5D0(
         ((float**)map_38->terrain_tables_60)[ty->terrain_6e], 0x20, &idx);
     int budget = row->count_14;
     int x, y, c;
@@ -763,7 +763,7 @@ void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
     S4C4Player* pl = ((S4C4Player**)map_38->players_4c)[pi];
     S4C4Type* ty = pl->types_74[row->type_00];
     int idx;
-    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->Get_5EC5D0(
         ((float**)map_38->terrain_tables_60)[ty->terrain_6e], 0x20, &idx);
     int budget = row->count_14;
     int x, y, c;
@@ -859,7 +859,7 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
     S4C4Costs costs = *((S4C4Costs**)map_38->terrain_tables_60)[ty->terrain_6e];
     int idx;
     costs.v[tiles[y][x].terrain] = 1.0f;
-    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + 0x8eec))->Get_5EC5D0(costs.v, 0x20, &idx);
+    region_1c40 = ((S4C4Zones*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->Get_5EC5D0(costs.v, 0x20, &idx);
     unsigned char zone = ((S5EC090*)region_1c40)->Get_5EC090(x, y);
     int budget = row->count_14;
     if (row->type_00 == 0x53 && budget == 1)
@@ -1043,7 +1043,7 @@ void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(PTRINT a1, int a2, int a3, PTRINT 
             t += g_flt_0_5_61C588;
             fy = t;
         }
-        tile->V28(&fx, &fy, *(void**)((char*)this + 0x38), 1);
+        tile->V28(&fx, &fy, ((RGE_RMM_Object_Generator*)this)->map_38, 1);
         obj->VA4(tgt->index_00, fx, fy, 0, 1);
         budget--;
         pool_2c[y][x] = 0;

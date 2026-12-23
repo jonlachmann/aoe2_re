@@ -29,7 +29,7 @@ public:
     T4CD260Base(T5C0950Src* src);
     ~T4CD260Base();
     virtual void V0();
-    char pad_04[PAD(0x14 - 4, 12)];
+    char pad_04[PAD(0x14 - 4, 24)];
 };
 class C_vt62C470_5C0950 : public T4CD260Base {
 public:
@@ -67,7 +67,7 @@ public:
     ~T4CD320Base();
     virtual void V0();
     int f04;                      // +0x04
-    char pad_08[0x14 - 8];
+    char pad_08[PAD(0x14 - 8, 20)];
 };
 class C_vt62C470_5C09E0 : public T4CD320Base {
 public:

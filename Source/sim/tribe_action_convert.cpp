@@ -398,7 +398,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (target_10 && target_10->owner_0c->player_id > 0)
             target_10->owner_0c->Make_4AD4F0(0x70, actor_08->world_x_38, actor_08->world_y_3c, actor_08->world_z_40, 0);
-        timer_2C = *(float*)(((char*)actor_08->master_08) + 0x140);
+        timer_2C = *(float*)(((char*)actor_08->master_08) + OFF(RGE_Master_Static_Object, 0x140, 432));
         if (field_48 < 0.0f)
             field_48 = 0;
         break;

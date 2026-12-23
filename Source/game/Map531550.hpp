@@ -9,7 +9,7 @@ public:
     int width_8;               // +8
     PTRINT height_c;              // +C
     int f10;                   // +0x10
-    char pad_14[PAD(0x8e8c - 0x14, 36664)];
+    char pad_14[PAD(0x8e8c - 0x14, 36672)];
     Tile531550** rows;         // +8E8C
     void Paint_481BA0(PTRINT a, PTRINT b, int x0, PTRINT y0, int x1, PTRINT y1, char terrain, int c, int d);
     TRIBE_Building_Object* Get_5EA420(PTRINT id);

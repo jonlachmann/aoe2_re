@@ -120,7 +120,7 @@ public:
     unsigned int budget_118;    // +118 per-tick placement time budget (0x561340)
 };
 struct Ctx55FA40 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     World55FA40* world_8c; // +8C
 };
 // Build-spot search state handed to 0x561340 (resumed across ticks).
@@ -277,7 +277,7 @@ public:
     World55FA40* world_8c;  // +8C
     char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;              // +9C
-    char pad_a0[PAD(0x9fc - 0xa0, 2584)];
+    char pad_a0[PAD(0x9fc - 0xa0, 2592)];
     short f9fc;             // +9FC (0x5633D0)
     char pad_9fe[PAD(0x1068 - 0x9fe, 1658)];
     char* ai_1068;          // +1068 AI player (its +0x1658 is a C_cluster_55FA40)
@@ -298,18 +298,19 @@ class Player55FA40 {
 public:
     Unit55FA40* Find_410F40(int, int, int, int, int, int, int, int, int, int);
     RGE_Static_Object* Get_410F20(PTRINT key);
-    char pad_00[PAD(0xf0, 248)];
+    char pad_00[PAD(0xf0, 256)];
     Vt55FA40* f0f0;        // +F0
-    char pad_f4[PAD(0x1348 - 0xf4, 4700)];
-    char rules_1348[0x40e4 - 0x1348]; // +1348 DiplomacyAIModule (0x40CFE0)
+    char pad_f4[PAD(0x1348 - 0xf4, 4816)];
+    char rules_1348[PAD(0x40e4 - 0x1348, 11992)]; // +1348 DiplomacyAIModule (0x40CFE0)
     Attr55FA40 attrs;      // +40E4
-    char pad_41ec[0x5278 - 0x41ec];
+    char pad_41ec[PAD(0x5278 - 0x41ec, 4424)];
     Ctx55FA40* ctx_5278;   // +5278
 };
 
 class C_cluster_55FA40 {
 public:
-    char pad_00[0x100];
+    char pad_00[PAD(0xf0, 256)];
+    List55FA40 list_f0;         // +F0
     Player55FA40* player_100;   // +100
     int f104;                   // +104
     int a108[40];               // +108

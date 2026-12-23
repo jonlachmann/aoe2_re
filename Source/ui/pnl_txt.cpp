@@ -339,7 +339,7 @@ struct T4BAFB0ObjList {
 struct T4BAFB0Master {
     char pad_00[PAD(0x54, 128)];
     T4BAFB0ObjList** lists_54;
-    char pad_58[PAD(0x1f4 - 0x58, 536)];
+    char pad_58[PAD(0x1f4 - 0x58, 544)];
     T59C600Tech* techs_1f4;
 };
 struct T4BAFB0Player {

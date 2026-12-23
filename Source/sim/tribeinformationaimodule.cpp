@@ -43,7 +43,7 @@ public:
     B_55B520(PTRINT a4, PTRINT player);
     ~B_55B520();
     virtual void v00();
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 struct L_55B520 : List55FA40 {       // id list, dtor 0x40B4C0
     L_55B520() { data = 0; count = 0; limit = 0; cap = 0; }
@@ -249,7 +249,7 @@ struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 struct Res_55CD10 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
-struct Player_55CD10 { char pad_00[0xf0]; Res_55CD10* res_f0; };
+struct Player_55CD10 { char pad_00[PAD(0xf0, 256)]; Res_55CD10* res_f0; };
 class T_55CD10 : public B_55B520 {
 public:
     ~T_55CD10();
@@ -324,7 +324,7 @@ extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 struct Res55D4E0 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
-struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
+struct Player55D4E0 { char pad_00[PAD(0xf0, 256)]; Res55D4E0* res_f0; };
 #pragma intrinsic(strcpy)
 #pragma function(strcpy)
 
@@ -363,7 +363,7 @@ struct Own55D580 {
     char pad_a0[0xac - 0xa0];
     Seen55D580 seen_ac;         // +AC
 };
-struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
+struct Player55D580 { char pad_00[PAD(0xf0, 256)]; Own55D580* own_f0; };
 static inline RGE_Game_World* W55D580() { return g_game_6645c4->world_41C; }
 class V55D580 : public C_cluster_55FA40 {
 public:
@@ -411,7 +411,7 @@ public:
     float z_40;                 // +40
 };
 struct Own55E710 { char pad_00[PAD(0x88, 160)]; VisGrid* zones_88; World55FA40* world_8c; };
-struct Player55E710 { char pad_00[0xf0]; Own55E710* own_f0; };
+struct Player55E710 { char pad_00[PAD(0xf0, 256)]; Own55E710* own_f0; };
 class V55E710 : public C_cluster_55FA40 {
 public:
     int Spot_55E710(PTRINT id, float x, float y, float* outX, float* outY);
@@ -430,15 +430,15 @@ public:
 // +4 value or -1.
 struct Rec56C0A0 { int f0; int value_4; };
 class Types55F170 { public: char pad_00[0x74]; TRIBE_Master_Combat_Object** types_74; };
-class Player55F170 { public: char pad_00[0xf0]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
+class Player55F170 { public: char pad_00[PAD(0xf0, 256)]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 
 // 0x55F1B0 — the build record (0x56C0A0) for entry id's +0x30 key of the
 // civ table (+0xF0 -> +0x8C -> +0x1F4); its +4 value or -1.
 struct Item55F1B0 { char pad_00[0x30]; short f30; char pad_32[0x44 - 0x32]; };
 struct Tab55F1B0 { Item55F1B0* items; };
-struct Civ55F1B0 { char pad_00[PAD(0x1f4, 672)]; Tab55F1B0* f1f4; };
+struct Civ55F1B0 { char pad_00[PAD(0x1f4, 680)]; Tab55F1B0* f1f4; };
 class Types55F1B0 { public: char pad_00[PAD(0x8c, 168)]; Civ55F1B0* f8c; };
-class Player55F1B0 { public: char pad_00[0xf0]; Types55F1B0* f0f0; Rec56C0A0* Find_56C0A0(int key); };
+class Player55F1B0 { public: char pad_00[PAD(0xf0, 256)]; Types55F1B0* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 
 // 0x55F200 — pick a tile for a new dock-like building near (x, y): over the
 // inner map, shore tiles (terrain 1/0x16/0x17) of a water body (0x5EC090)
@@ -465,17 +465,17 @@ public:
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 struct Bodies55F200 { TZoneMapData* Build_5EC5D0(PTRINT tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
-struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
+struct Ctx55F200 { char pad_00[PAD(0x88, 160)]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
 struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[PAD(0x8c - 0x78, 40)]; RGE_Game_World* world_8c; };
 struct Block55F200 { PTRINT Blocked_40C980(float x, float y); };
 struct Player55F200 {
-    char pad_00[0xf0];
+    char pad_00[PAD(0xf0, 256)];
     Own55F200* own_f0;          // +F0
-    char pad_f4[0x1030 - 0xf4];
+    char pad_f4[PAD(0x1030 - 0xf4, 3960)];
     Block55F200 block_1030;     // +1030
-    char pad_1031[0x40e4 - 0x1031];
+    char pad_1031[PAD(0x40e4 - 0x1031, 12847)];
     Attr55FA40 attrs;           // +40E4
-    char pad_41ec[0x5278 - 0x41ec];
+    char pad_41ec[PAD(0x5278 - 0x41ec, 4424)];
     Ctx55F200* ctx_5278;        // +5278
 };
 class V55F200 : public C_cluster_55FA40 {
@@ -518,8 +518,8 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 // 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
-struct Ctx55F850 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
-struct Player55F850 { char pad_00[0x5278]; Ctx55F850* ctx_5278; };
+struct Ctx55F850 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
+struct Player55F850 { char pad_00[PAD(0x5278, 21784)]; Ctx55F850* ctx_5278; };
 
 // 0x55F910 — lazily cache a value from a global-ish chain, field at 171.
 
@@ -737,7 +737,7 @@ public:
     char ZoneAt_52BDB0(int x, int y);
 };
 struct Tile565E30 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
-struct Map565E30 { char pad_00[0x8e8c]; Tile565E30** rows_8e8c; };
+struct Map565E30 { char pad_00[PAD(0x8e8c, 36888)]; Tile565E30** rows_8e8c; };
 
 // 0x566A50 — distance to the nearest listed (+0x338) building that o's unit
 // class can use (by building class; walls 0x6D only if walls) in o's map zone;
@@ -780,7 +780,7 @@ struct Tile567440 {
     RGE_Static_Object** objs_14;        // +14
     char pad_18[0x1c - 0x18];
 };
-struct Map567440 { char pad_00[0x8e8c]; Tile567440** rows_8e8c; };
+struct Map567440 { char pad_00[PAD(0x8e8c, 36888)]; Tile567440** rows_8e8c; };
 
 // 0x5677B0 — object id was hit by other: if it is converting (action
 // 0x25A) and other is a real unit, report the conversion target to the sim
@@ -1850,7 +1850,7 @@ int V55D580::Update_55D580(int a1)
 MATCH_FUNC(0x55D910)
 void S55SetBulk::SetInt_55D910(PTRINT v)
 {
-    *(int*)((char*)this + 0x100) = v;
+    *(PTRINT*)((char*)this + OFF(C_cluster_55FA40, 0x100, 280)) = v;
 }
 
 // 0x55D920 — save: the counterpart of the 0x55B520 load ctor (same field
@@ -2274,7 +2274,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, RGE_Static_Object* o, float* x, float* 
             if (t->worker_num_4f > 0)
                 continue;
             int tmp1 = t->id_04;
-            if (((List55FA40*)((char*)this + 0xf0))->Contains(tmp1))
+            if (((List55FA40*)((char*)this + OFF(C_cluster_55FA40, 0xf0, 256)))->Contains(tmp1))
                 continue;
         }
         if (k == 1) {
@@ -2711,7 +2711,7 @@ int C_cluster_55FA40::NoteObject_55FF90(RGE_Static_Object* o, int flag)
             Vt55FA40* pl = w->players_4c[i];
             if (pl->Active_48F970() && player_100->f0f0->Check_1c(i) &&
                 pl->Check_1c(player_100->f0f0->id_9c))
-                ((C_cluster_55FA40*)(pl->ai_1068 + 0x1658))->NoteObject_55FF90(p, 1);
+                ((C_cluster_55FA40*)(pl->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->NoteObject_55FF90(p, 1);
         }
     }
     int added = Note_562F20(p);
@@ -2799,21 +2799,21 @@ MATCH_FUNC(0x560660)
 int __stdcall sub_560660(int* p)
 {
     char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + 0x16) == 0x1B;
+    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 0x1B;
 }
 
 MATCH_FUNC(0x560680)
 int __stdcall sub_560680(int* p)
 {
     char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + 0x16) == 0x27;
+    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 0x27;
 }
 
 MATCH_FUNC(0x5606A0)
 int __stdcall sub_5606A0(int* p)
 {
     char* q = ((S5606*)p)->field_8;
-    return *(unsigned short*)(q + 0x16) == 4;
+    return *(unsigned short*)(q + OFF(RGE_Master_Static_Object, 0x16, 34)) == 4;
 }
 
 // 0x5606C0 — map a unit id to its negative upgrade-line class id (inverse of
@@ -3117,9 +3117,6 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
                                           unsigned int start)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     Attr55FA40* ai = &player_100->attrs;
     Node40B540* res;
     RGE_Action_Object* tgt;
@@ -3166,7 +3163,7 @@ fail0:
     }
     int zone = 0;
     if (u)
-        zone = *(int*)((char*)u + 0xb0);
+        zone = *(int*)((char*)u + OFF(TRIBE_Master_Combat_Object, 0xb0, 232));
     if (st->state_10c == 0) {
         st->zone_128 = -1;
         RGE_Static_Object* tc = (RGE_Static_Object*)player_100->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
@@ -3527,7 +3524,6 @@ fail0:
         res = new Node40B540((float)bestPt[0], (float)bestPt[1], 1.0f, r, r, 1.0f, tp, nm);
     st->state_10c = 0;
     return res;
-#endif
 }
 
 // 0x562520 — mark slot i of the +0xF20 table when its count is positive.
@@ -3662,7 +3658,7 @@ void C_cluster_55FA40::Step_562790()
     Slot55FA40* s = &slots_f20[cur_f1c];
     if (s->flag_0 && s->count_4 >= 1) {
         Entry55FA40* e = &s->entries_28[s->cur_20];
-        ((T6296A0List*)((char*)player_100 + 0x1030))->Line_550B60(
+        ((T6296A0List*)((char*)player_100 + OFF(TribeMainDecisionAIModule, 0x1030, 4224)))->Line_550B60(
             ((Res562790*)player_100->f0f0)->map_74->obj_120, e->x0_18, e->y0_1c, e->x1_20, e->y1_24, out);
         if (out[1] > 0 && e->count_8 > 0) {
             e->count_8--;
@@ -3834,14 +3830,14 @@ int C_cluster_55FA40::Get_562EE0(int index)
 {
     if (index < 0 || index >= 0x28)
         return -1;
-    return *(int*)((char*)this + 0x108 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x108, 292) + index * 4);
 }
 
 MATCH_FUNC(0x562F00)
 void C_cluster_55FA40::Set_562F00(int index, int value)
 {
     if (index >= 0 && index < 0x28)
-        *(int*)((char*)this + 0x108 + index * 4) = value;
+        *(int*)((char*)this + OFF(C_cluster_55FA40, 0x108, 292) + index * 4) = value;
 }
 
 // 0x562F20 — note a new object in the +0x2F0 list when it is of interest:
@@ -5567,19 +5563,19 @@ int C_cluster_55FA40::Get_567B90(int player, int cls)
 MATCH_FUNC(0x567BC0)
 int S567BC0::Get_567BC0(int index)
 {
-    return *(int*)((char*)this + 0x1ff4 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x1ff4, 8312) + index * 4);
 }
 
 MATCH_FUNC(0x567BD0)
 int S567BD0::Get_567BD0(int index)
 {
-    return *(int*)((char*)this + 0x2014 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2014, 8344) + index * 4);
 }
 
 MATCH_FUNC(0x567BE0)
 int C_cluster_55FA40::Get_567BE0(int index)
 {
-    return *(int*)((char*)this + 0x2034 + index * 4);
+    return *(int*)((char*)this + OFF(C_cluster_55FA40, 0x2034, 8376) + index * 4);
 }
 
 MATCH_FUNC(0x567BF0)

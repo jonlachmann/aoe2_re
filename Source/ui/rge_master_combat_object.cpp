@@ -64,7 +64,7 @@ public:
 class TMasterCopy50_474D10 : public TMasterCopyBase40 {
 public:
     TMasterCopy50_474D10(void* src, int copy);
-    char body_[0x16c];     // 0x475AA0 allocates 0x16C bytes
+    char body_[PAD(0x16c, 480)];     // 0x475AA0 allocates 0x16C bytes
 };
 class TMasterLoad50_474D90 : public TMasterLoadBase40 {
 public:
@@ -210,7 +210,7 @@ class SNew4759D0 {
 public:
     SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
-    char pad_04[0x170 - 4];
+    char pad_04[PAD(0x170 - 4, 612)];
 };
 
 #include "ui/C_vt620F40.hpp"

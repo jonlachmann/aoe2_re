@@ -233,7 +233,7 @@ void TDebugLog::Open_440D40(char* a1, int a2)
             {
                 opened_1c = 1;
                 sub_4378C0((PTRINT)this, (PTRINT)g_str_log_file_s_is_opened_651454,
-                           (PTRINT)ADDR((char*)this + 0xbe8));
+                           (PTRINT)ADDR((char*)this + OFF(TDebugLog, 0xbe8, 3052)));
                 LogTime_440C40();
                 return;
             }
@@ -250,7 +250,7 @@ void TDebugLog::Open_440D40(char* a1, int a2)
             {
                 opened_1c = 1;
                 sub_4378C0((PTRINT)this, (PTRINT)g_str_log_file_s_is_opened_651454,
-                           (PTRINT)ADDR((char*)this + 0xbe8));
+                           (PTRINT)ADDR((char*)this + OFF(TDebugLog, 0xbe8, 3052)));
                 LogTime_440C40();
                 return;
             }

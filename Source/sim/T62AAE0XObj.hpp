@@ -55,7 +55,7 @@ public:
     short w4c;                    // +0x4C
     char pad_4e[PAD(0x78 - 0x4e, 66)];
     int group_78;                 // +0x78
-    char pad_7c[PAD(0x184 - 0x7c, 340)];
+    char pad_7c[PAD(0x184 - 0x7c, 348)];
     char b184;                    // +0x184
     char pad_185[PAD(0x1fc - 0x185, 167)];
     int f1fc;                     // +0x1FC

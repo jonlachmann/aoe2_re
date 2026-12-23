@@ -245,7 +245,7 @@ public:
     virtual void Vt_24(); virtual void Vt_25(); virtual void Vt_26(); virtual void Vt_27();
     virtual void Vt_28(); virtual void Vt_29();
     virtual int Kind_78();        // slot +0x78
-    char pad_04[PAD(0xb0 - 4, 180)];
+    char pad_04[PAD(0xb0 - 4, 184)];
     float field_b0;               // +0xB0
     int M_46C0E0(int player);
     int M_46C690(int player);
@@ -413,6 +413,7 @@ public:
     // +0x04..+0xA3: RGE_Static_Object (static object) fields; the unit spellings
     // (field_0C, field_1C, field_3C, field_4C, facet_35, state_48, byte_4e,
     // field_6C, field_28i, field_44i) are union aliases there.
+    NPAD(a4, 4)
     float field_A4;               // +0xA4
     float trailRemainder_A8;               // +0xA8, trail distance carry
     float field_AC;               // +0xAC (saved by 0x48C860; x87 in 0x487DE0: offset added to x/y/z)
@@ -428,7 +429,7 @@ public:
     int field_D0;                 // +0xD0
     unsigned char byte_D4;        // +0xD4 (set by 0x48E330)
     char byte_D5;                 // +0xD5
-    char pad_D6[0xD8 - 0xD6];
+    char pad_D6[PAD(0xD8 - 0xD6, 6)];
     Vector3* waypoints_D8;                 // +0xD8, 12-byte stride
     int waypointCount_DC;                    // +0xDC
     int waypointCapacity_E0;                 // +0xE0 (cleared by 0x48E4C0)

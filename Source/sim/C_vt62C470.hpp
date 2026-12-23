@@ -9,7 +9,7 @@
 // vtable 0x62C470 (was C_vt62C470)
 class TRIBE_Scenario_Header {
 public:
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 32)];
     int f14;                      // +0x14 (master 0x5C21A0)
     int f18;                      // +0x18 (master 0x4CF690)
     void Save_5C0A70(int fd);     // 0x5C0A70 save (base 0x4CD430, then +0x14/+0x18)

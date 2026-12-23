@@ -93,7 +93,7 @@ extern char g_save_marker_75fc58;
 struct T59BC60Game { char pad_00[0x1f4]; void* techsrc_1f4; };
 class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[0x10]; };  // 0x5900E6
 class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[0xcc]; };                         // 0x538660
-class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[0x52fc]; };    // 0x56AC30
+class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[PAD(0x52fc, 21912)]; };    // 0x56AC30
 class T59BC60Set { public: T59BC60Set(); char pad_00[0x10]; };                                            // 0x499CA0
 class B59BC60 {
 public:
@@ -106,7 +106,7 @@ public:
     unsigned char b_a0;           // +0xA0
     char pad_a1[0xa8 - 0xa1];
     float* attr_a8;               // +0xA8
-    char pad_ac[PAD(0x102c - 0xac, 4152)];
+    char pad_ac[PAD(0x102c - 0xac, 4160)];
 };
 class C_vt62B5A0_59BC60 : public B59BC60 {
 public:
@@ -182,14 +182,14 @@ struct T59C600World {
     short count_48;               // +0x48 player count
     char pad_4a[PAD(0x58 - 0x4a, 30)];
     T59C600Civ* civ_58;           // +0x58
-    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
+    char pad_5c[PAD(0x1f4 - 0x5c, 536)];
     void* techsrc_1f4;            // +0x1F4
     char pad_1f8[PAD(0x29c - 0x1f8, 176)];
     void* links_29c;              // +0x29C
 };
 struct T59C600Info { char pad_00[0x2a]; short civ_2a; };
 class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[0x14]; };      // 0x5DD260
-class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[0x52fc]; };  // 0x56A880
+class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21912)]; };  // 0x56A880
 class T59C600List { public: T59C600List(int size, int grow); char pad_00[0x18]; };          // 0x59BB70
 class T59C600Obj88 { public: T59C600Obj88(PTRINT a1, void* player); char pad_00[0x38]; };      // 0x5DD890
 class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[0x10]; void Sweep_591290(); };  // 0x59030F
@@ -212,7 +212,7 @@ public:
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[PAD(0x164 - 0xa1, 211)];
+    char pad_a1[PAD(0x164 - 0xa1, 219)];
     T59C600Obj164* obj_164;       // +0x164
     char pad_168[PAD(0x102c - 0x168, 3952)];
 };
@@ -288,7 +288,7 @@ class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC
 class B59CBE0 {
 public:
     virtual ~B59CBE0();           // 0x4AAB20
-    char pad_04[PAD(0x102c - 4, 4368)];
+    char pad_04[PAD(0x102c - 4, 4376)];
 };
 class C_vt62B5A0_59CBE0 : public B59CBE0 {
 public:
@@ -368,7 +368,7 @@ public:
     T59D890Tech(int fd, void* src, void* player, int flag);   // 0x5900E6
     T59D890Tech(void* src, void* player, int flag);           // 0x59030F
     ~T59D890Tech();                                            // 0x590381
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 32)];
 };
 #include "sim/C_vt62AF98.hpp"
 class T59D890Scen { public: int M_5C1A30(int a); void ApplyPlayerLists_5C21F0(TRIBE_Player* p); };
@@ -377,7 +377,7 @@ struct T59D890World {
     TRIBE_Tech* civ_58;           // +0x58
     char pad_5c[PAD(0x6c - 0x5c, 32)];
     T59D890Scen* scen_6c;         // +0x6C
-    char pad_70[PAD(0x1f4 - 0x70, 488)];
+    char pad_70[PAD(0x1f4 - 0x70, 496)];
     void* techsrc_1f4;            // +0x1F4
 };
 
@@ -387,8 +387,8 @@ struct T59D890World {
 // +0x1C00 set of finished buildings with a +0x1FA link. Files from version
 // 10.55 carry a marker byte (g_save_marker_75fc58) between the sections.
 extern char g_save_marker_75fc58;
-class T59DB40Obj88 { public: T59DB40Obj88(int fd, RGE_Game_World* w); char pad_00[0x38]; };     // 0x5DD960
-class T59DB40Obj164 { public: T59DB40Obj164(int fd, TRIBE_Player* p); char pad_00[0x14]; };  // 0x5DD310
+class T59DB40Obj88 { public: T59DB40Obj88(int fd, RGE_Game_World* w); char pad_00[PAD(0x38, 80)]; };     // 0x5DD960
+class T59DB40Obj164 { public: T59DB40Obj164(int fd, TRIBE_Player* p); char pad_00[PAD(0x14, 40)]; };  // 0x5DD310
 class T59DB40List {
 public:
     T59DB40List(int size, int grow);   // 0x59BB70
@@ -406,9 +406,9 @@ public:
 // alternating null/store exit copies (hint from 0x4ABBD0, W6-3).
 class T59DF30Civ { public: char pad_00[0x1c]; int set_1c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
-class T59DF30Bldg { public: T59DF30Bldg(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Bldg(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x214]; };   // 0x5962A0 / 0x5961B0
-class T59DF30Unit { public: T59DF30Unit(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Unit(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x1b8]; };   // 0x597B30 / 0x597A40
-class T59DF30Dopp { public: T59DF30Dopp(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Dopp(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };    // 0x5990B0 / 0x598FB0
+class T59DF30Bldg { public: T59DF30Bldg(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Bldg(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x214, 672)]; };   // 0x5962A0 / 0x5961B0
+class T59DF30Unit { public: T59DF30Unit(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Unit(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x1b8, 560)]; };   // 0x597B30 / 0x597A40
+class T59DF30Dopp { public: T59DF30Dopp(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Dopp(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc4, 256)]; };    // 0x5990B0 / 0x598FB0
 
 // 0x59E740 / 0x59E910 — build a calloc'd list of 0x28-byte entries (id, index,
 // +0x2C/+0x54 word, three cost (kind, amount) pairs, two dwords) for the
@@ -500,7 +500,7 @@ struct T5A02F0Obj {
     char pad_10[PAD(0x38 - 0x10, 64)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
-    char pad_40[PAD(0xa8 - 0x40, 128)];
+    char pad_40[PAD(0xa8 - 0x40, 132)];
     int f_a8;                     // +0xA8
 };
 struct T5A02F0Tile {              // 0x1C bytes
@@ -534,11 +534,11 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
     virtual void Add_40(T5A02F0Obj* o);   // +0x40
-    char pad_04[0x1658 - 4];
+    char pad_04[PAD(0x1658 - 4, 5904)];
     T5A02F0Know know_1658;        // +0x1658
-    char pad_1659[0x3818 - 0x1659];
+    char pad_1659[PAD(0x3818 - 0x1659, 8839)];
     T5A02F0Plan plan_3818;        // +0x3818
-    char pad_381c[0x52fc - 0x381c];
+    char pad_381c[PAD(0x52fc - 0x381c, 7156)];
 };
 class Cv_5A02F0 {
 public:
@@ -556,7 +556,7 @@ public:
     char* name_98;                // +0x98
     int id_9c;                    // +0x9C
     unsigned char b_a0;           // +0xA0
-    char pad_a1[PAD(0x1068 - 0xa1, 4243)];
+    char pad_a1[PAD(0x1068 - 0xa1, 4251)];
     T5A02F0Ai* ai_1068;           // +0x1068
     void MakeAi_5A02F0();
 };
@@ -688,8 +688,9 @@ public:
     int player_9C;                // +0x9C
     char pad_A0[PAD(0xA8 - 0xA0, 12)];
     T5A2800Res* res_A8;           // +0xA8
-    char pad_AC[PAD(0xD8 - 0xAC, 48)];
+    char pad_AC[PAD(0xD8 - 0xAC, 56)];
     int stance_D8[0x5C];          // +0xD8
+    NPAD(248, 176)
     int flags_248;                // +0x248
     int alt_24C;                  // +0x24C
 };
@@ -755,7 +756,7 @@ public:
     unsigned char fa3;       // +0xa3
     char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char b155;      // +0x155
     char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
@@ -794,7 +795,7 @@ public:
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[PAD(0x200 - 0x50, 576)];
+    char pad_50[PAD(0x200 - 0x50, 584)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -1113,7 +1114,7 @@ extern int g_flt_40_62B570;
 // the 18-float -1 table and two -1 sentinels).
 class B5A4350 {
 public:
-    char pad_00[PAD(0x1C34, 7496)];
+    char pad_00[PAD(0x1C34, 7504)];
     B5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, int a5, int a6,
             int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     ~B5A4350();                   // gives the ctor its EH unwind frame
@@ -1149,7 +1150,7 @@ class S5A44B0Base {
 public:
     virtual void Vt_00();          // polymorphic by +0; dtor stays non-virtual
     ~S5A44B0Base();               // non-virtual base dtor call (masked)
-    char pad_04[PAD(0x1C34 - 4, 7488)];
+    char pad_04[PAD(0x1C34 - 4, 7496)];
 };
 class C_vt62B750_5A44B0 : public S5A44B0Base {
 public:
@@ -1167,7 +1168,7 @@ class B5A40D0 {
 public:
     char pad_00[PAD(0xa0, 204)];
     unsigned char b_a0;           // +0xA0
-    char pad_a1[PAD(0x1C34 - 0xa1, 7291)];
+    char pad_a1[PAD(0x1C34 - 0xa1, 7299)];
     B5A40D0(int fd, PTRINT a2, int a3);   // 0x59BC60
     ~B5A40D0();                   // gives the ctor its EH unwind frame
 };
@@ -2931,7 +2932,7 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
     {
         RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)masters_74[(short)id];
-        char* c = (char*)t + 0x170;
+        char* c = (char*)t + OFF(TRIBE_Master_Combat_Object, 0x170, 480);
         int n = 3;
         do
         {
@@ -4451,7 +4452,7 @@ MATCH_FUNC(0x5A3760)
 void TRIBE_Player::Add_5A3760(int index, float value)
 {
     unsigned idx = index & 0xff;
-    float* p = (float*)((char*)this + 0x40 + idx * 4);
+    float* p = (float*)((char*)this + OFF(TRIBE_Player, 0x40, 68) + idx * 4);
     float t = value;
     t += *p;
     *p = t;
@@ -4476,7 +4477,7 @@ MATCH_FUNC(0x5A3810)
 void TRIBE_Player::Sub_5A3810(int index, float value)
 {
     unsigned idx = index & 0xff;
-    float* p = (float*)((char*)this + 0x40 + idx * 4);
+    float* p = (float*)((char*)this + OFF(TRIBE_Player, 0x40, 68) + idx * 4);
     *p -= value;
 }
 
@@ -4795,7 +4796,7 @@ C_vt62B750_5A4350::C_vt62B750_5A4350(PTRINT a1, PTRINT a2, int a3, PTRINT a4, in
     : B5A4350(a1, a2, a3, a4, a5, 0, 1, 0, 0, 0)
 {
     SET_VTABLE(this, 62B750);
-    *(unsigned char*)((char*)this + 0xa0) = 2;
+    *(unsigned char*)((char*)this + OFF(TRIBE_Gaia, 0xa0, 204)) = 2;
     b_1C8C = 0;
     time_1C34 = 0.0f;
     field_1C38 = 0x3b;
@@ -4851,9 +4852,9 @@ void TRIBE_Gaia::Save_5A4530(int fd)
     sub_4BEBD0(fd, &time_1C34, 4);
     sub_4BEBD0(fd, &field_1C38, 4);
     for (int i = 0; i < 5; i++) {
-        sub_4BEBD0(fd, (char*)this + 0x1c40 + i * 0x10, 4);
-        sub_4BEBD0(fd, (char*)this + 0x1c44 + i * 0x10, 4);
-        sub_4BEBD0(fd, (char*)this + 0x1c48 + i * 0x10, 4);
+        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c40, 7516) + i * 0x10, 4);
+        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c44, 7520) + i * 0x10, 4);
+        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c48, 7524) + i * 0x10, 4);
     }
     if (g_save_version_6611fc >= 9.97f) {
         sub_4BEBD0(fd, &field_1C90, 4);
@@ -5376,7 +5377,7 @@ int TRIBE_Player::Claim_5A5400(TB5Obj* o)
 MATCH_FUNC(0x5A5490)
 void TRIBE_Player::Set_5A5490(PTRINT unused, int index)
 {
-    *(unsigned char*)((char*)this + 0x1bae + index) = 1;
+    *(unsigned char*)((char*)this + OFF(TRIBE_Player, 0x1bae, 7354) + index) = 1;
 }
 
 // 0x5A54A0 — random value for slot k (0..19, the two halves share one

@@ -337,7 +337,9 @@ def main():
         n = len(split_args(args)) if args != "void" else 0
         # a constructor or destructor goes where the original's calls go; the address in its class's
         # name is only one of the two
-        return targets.get("%s/%d" % (qual, n)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
+        kind = "".join("p" if x.endswith(("*", "&")) else "f" if x in ("float", "double") else "i"
+                       for x in split_args(args)) if n else ""
+        return targets.get("%s/%d" % (qual, n)) or targets.get("%s/%d:%s" % (qual, n, kind)) or a or (not dem[s].startswith("operator") and "(" not in dem[s] and targets.get(s + "/c")) or None
     for s, files in defined.items():
         a = method_addr(s, True)
         if a:

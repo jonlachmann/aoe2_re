@@ -48,7 +48,7 @@ public:
     T53E9B0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
     T53E9B0Move(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x53ECA0 — vtable +0x28 update: drop vanished / dead / foreign-held
@@ -467,7 +467,7 @@ MATCH_FUNC(0x53F060)
 int TRIBE_Action_Kidnap::Get_53F060()
 {
     int* p = ((int *)actor_08->master_08);
-    return *(int*)((char*)p + 0x11c);
+    return *(int*)((char*)p + OFF(RGE_Master_Action_Object, 0x11c, 376));
 }
 
 MATCH_FUNC(0x53F070)

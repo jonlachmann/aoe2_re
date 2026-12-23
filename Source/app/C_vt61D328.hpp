@@ -27,10 +27,10 @@ struct A40B4C0 {
 // vtable 0x61D328 (was C_vt61D328)
 class BuildAIModule {
 public:
-    char pad_00[0x98];
+    char pad_00[PAD(0x98, 164)];
     int field_98;                 // +0x98
     int field_9C;                 // +0x9C
-    char pad_a0[0xf0 - 0xa0];
+    char pad_a0[PAD(0xf0 - 0xa0, 84)];
     C_vt61D324 list_f0;           // +0xF0..+0x1A4 build-list sentinel (next +0x15C, prev +0x160; its +0xB0 field_b0 was declared here as field_1a0; sizeof C_vt61D324 = 0xB4)
     int count_1a4;                // +0x1A4 next entry id
     char name_1a8[0x101];         // +0x1A8 plan name
@@ -62,7 +62,7 @@ public:
     B40A480(char* name, int id, int player, int a4);   // 0x411450
     ~B40A480();
     void* vtbl_00;                // +0x00
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
 };
 class N40A480 {
 public:
@@ -93,7 +93,7 @@ struct A40A5E0 {
 class T_40A5E0 : public B40A480 {
 public:
     N40A480 list_f0;              // +0xF0
-    int pad_1a0;                  // +0x1A0
+    int field_1a0;                // +0x1A0
     int field_1a4;                // +0x1A4
     char name_1a8[0x101];         // +0x1A8
     char name_2a9[0x101];         // +0x2A9

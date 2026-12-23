@@ -126,7 +126,7 @@ struct ViewWorld {
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
     char pad_a0[0xac - 0xa0];
     ViewRectSrc rect_ac;          // +0xAC
-    char pad_ad[PAD(0x158 - 0xad, 183)];
+    char pad_ad[PAD(0x158 - 0xad, 191)];
     PTRINT player_color_158;                     // +0x158 player colour (0x5D5210)
     char pad_15c[PAD(0x168 - 0x15c, 16)];
     float view_x;                 // +0x168 view centre (tiles)
@@ -161,7 +161,7 @@ struct ViewObject {
     float f3c;                    // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char f48;            // +0x48
-    char pad_49[PAD(0x1c4 - 0x49, 439)];
+    char pad_49[PAD(0x1c4 - 0x49, 503)];
     RGE_Static_Object* f1c4;             // +0x1C4
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);

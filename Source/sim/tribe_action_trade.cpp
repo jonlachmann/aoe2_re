@@ -49,7 +49,7 @@ public:
     float z_28;                   // +0x28
     char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[PAD(0x40 - 0x34, 20)];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     float f40;                    // +0x40
     float f44;                    // +0x44
     unsigned char b48;            // +0x48
@@ -98,7 +98,7 @@ class T54B2B0Move {
 public:
     T54B2B0Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T54B2B0Move3 {
 public:
@@ -333,7 +333,7 @@ void TRIBE_Action_Trade::Init_54B1F0()
 {
     int* p = ((int *)this->actor_08);
     SET_VTABLE(this, 6291AC);
-    *(int*)((char*)p + 0x44) = 0;
+    *(int*)((char*)p + OFF(RGE_Static_Object, 0x44, 108)) = 0;
     *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
     Dtor_409630();
 }

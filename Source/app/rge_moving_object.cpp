@@ -2095,7 +2095,7 @@ void RGE_Action_Object::SetWait_48F950(float t)
 {
     char* p = (char*)path_108;
     if (p != 0)
-        *(float*)(p + 0x28) = t;
+        *(float*)(p + OFF(C_cluster_4A6990, 0x28, 52)) = t;
 }
 
 MATCH_FUNC(0x48F970)

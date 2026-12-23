@@ -955,9 +955,9 @@ class SGPly_4E2CD0;
 #include "ui/C_scr_game_scr_sed_shared.hpp"   // SGSel_4E2CD0, SGPly_4E2CD0
 
 // Dialogs the game-screen buttons open (operator new + ctor(screen)).
-class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };
-class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[0x80c]; };
-class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[0xa54]; };
+class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[PAD(0x8fc, 2912)]; };
+class SGDlg_44EE00 { public: SGDlg_44EE00(TRIBE_Screen_Game* scr, int a); char pad[PAD(0x80c, 2488)]; };
+class SGDlg_449290 { public: SGDlg_449290(TRIBE_Screen_Game* scr); char pad[PAD(0xa54, 3504)]; };
 
 // 0x4E3020 — toggle the explored-map view (world +0x8ECE) when allowed and
 // redraw the view. (0x421C70/0x421C90 take a byte flag here.)

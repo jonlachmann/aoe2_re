@@ -102,13 +102,13 @@ class T54C850Move {
 public:
     T54C850Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T54C850Move3 {
 public:
     T54C850Move3(RGE_Static_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 MATCH_FUNC(0x54C850)
 void TRIBE_Action_Transform::SetState_54C850(unsigned char s)
@@ -188,7 +188,7 @@ public:
     int id_04;                            // +0x04
     char pad_08[PAD(4, 12)];
     RGE_Player* owner_0c;                    // +0x0C
-    char pad_10[PAD(0x180 - 0x10, 488)];
+    char pad_10[PAD(0x180 - 0x10, 496)];
     PTRINT field_180;                        // +0x180
 };
 class A54CAB0 {

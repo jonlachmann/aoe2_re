@@ -53,11 +53,11 @@ public:
 
     char LoadEntry_5C8D40(int fd, short id, char flag); // slot +0x30
     char Update_5CE600();                                // slot +0xD0
-    void LoadMap_5C8E00(int fd, int a2);                 // slot +0x4C
+    void LoadMap_5C8E00(int fd, PTRINT a2);                // slot +0x4C
     void LoadSim_5C8E70(int fd, PTRINT a2);                 // slot +0x58
     void Load6C_5C8F30(int fd);                          // slot +0x10C
     void Load58_5C8F90(int fd);                          // slot +0x50
-    void Load_5C8FF0(int fd, int a2, PTRINT a3);            // slot +0x5C
+    void Load_5C8FF0(int fd, PTRINT a2, PTRINT a3);            // slot +0x5C
     char Load_5C9210(char* dir, void* a, void* b);       // slot +0xC4
     void InitGaia_5C9710();                              // slot +0x60
     void InitPlayers_5C9900(struct TWorldPlayerSetup* setup); // slot +0x68

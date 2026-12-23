@@ -18,7 +18,7 @@ public:
     void Dtor_4A9CA0();
     void Save_4A9D00(int fd);     // 0x4A9D00
     int loaded_0;                  // +0x00 loaded
-    char pad_04[0x24 - 4];        // 0x24 bytes
+    char pad_04[PAD(0x24 - 4, 52)];        // 0x24 bytes
 };
 
 // vtable 0x623E5C (was C_vt623E5C)

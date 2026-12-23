@@ -68,6 +68,7 @@ public:
 struct C_cluster_40F0C0_Node {
     int kind;                     // +0
     short id;                     // +4
+    NPAD(8, 8)
     int arg[4];                   // +8
 };
 
@@ -136,7 +137,7 @@ struct E410570;
 // was C_cluster_40F0C0
 class TAIRuleEngine {
 public:
-    char pad_00[0x6];
+    char pad_00[PAD(0x6, 10)];
     short count_6;                // +0x06
     char** items_8;               // +0x08
     char pad_c[0x2];
@@ -152,7 +153,7 @@ public:
     C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
     int* cur_30;                  // +0x30
     C_cluster_40F0C0_SymTab syms; // +0x34
-    char pad_35[0x3c - 0x35];
+    char pad_35[PAD(0x3c - 0x35, 15)];
     C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index ctx_1D8)
     int depth;                    // +0x40
     C_cluster_40F0C0_Rule rule;   // +0x44

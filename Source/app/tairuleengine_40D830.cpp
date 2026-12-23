@@ -468,7 +468,7 @@ int TAIRuleEngine::RunSet_40E530(int i, C_cluster_40E1C0_Result* out)
 MATCH_FUNC(0x40E600)
 int T40E600::Other_40E600()
 {
-    char* p = *(char**)((char*)this + 0x28);
+    char* p = *(char**)((char*)this + OFF(TAIRuleEngine, 0x28, 80));
     if (p == 0)
         return 0;
     *(int*)(p + 4) = 0;

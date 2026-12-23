@@ -38,20 +38,20 @@ public:
 };
 
 // Objects built by Make2_498350, each with the original 5-argument ctor.
-class T498350A : public TObj498060 { public: T498350A(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc4 - 4]; };
-class T498350B : public TObj498060 { public: T498350B(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc8 - 4]; };
-class T498350C : public TObj498060 { public: T498350C(PTRINT, PTRINT, PTRINT, int, int); char p_[0xf8 - 4]; };
-class T498350D : public TObj498060 { public: T498350D(PTRINT, PTRINT, PTRINT, int, int); char p_[0x11c - 4]; };
-class T498350E : public TObj498060 { public: T498350E(PTRINT, PTRINT, PTRINT, int, int); char p_[0x16c - 4]; };
-class T498350F : public TObj498060 { public: T498350F(PTRINT, PTRINT, PTRINT, int, int); char p_[0xc8 - 4]; };
-class T498350G : public TObj498060 { public: T498350G(PTRINT, PTRINT, PTRINT, int, int); char p_[0x178 - 4]; };
+class T498350A : public TObj498060 { public: T498350A(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0xc4 - 4, 252)]; };
+class T498350B : public TObj498060 { public: T498350B(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0xc8 - 4, 260)]; };
+class T498350C : public TObj498060 { public: T498350C(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0xf8 - 4, 316)]; };
+class T498350D : public TObj498060 { public: T498350D(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0x11c - 4, 372)]; };
+class T498350E : public TObj498060 { public: T498350E(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0x16c - 4, 476)]; };
+class T498350F : public TObj498060 { public: T498350F(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0xc8 - 4, 260)]; };
+class T498350G : public TObj498060 { public: T498350G(PTRINT, PTRINT, PTRINT, int, int); char p_[PAD(0x178 - 4, 484)]; };
 
 // Vtable view for the +0x08 factory dispatch.
 class S621E20VT {
 public:
     virtual void s00();
     virtual void s01();
-    virtual void Make_08(int fd, unsigned char type, int a3, int a4, short idx);
+    virtual void Make_08(int fd, unsigned char type, PTRINT a3, PTRINT a4, short idx);
 };
 
 
@@ -142,12 +142,12 @@ void RGE_Master_Player::Clear_497F40()
 // the per-object type bytes from the file, then build each object through
 // the +0x08 factory with the file handle as the constructor's first argument.
 MATCH_FUNC(0x497FC0)
-void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
+void RGE_Master_Player::Load_497FC0(int fd, PTRINT a2, PTRINT a3)
 {
     sub_4BE980(fd, &count_18, 2);
     if (count_18 > 0) {
         objs_1c = (TObj498060**)calloc_5F8FF0(count_18, sizeof(void*));
-        sub_4BE980(fd, objs_1c, (short)count_18 << 2);
+        READ_PTRS(sub_4BE980, fd, objs_1c, (short)count_18);
         for (short i = 0; i < count_18; i++) {
             if (objs_1c[i] != 0) {
                 unsigned char type;
@@ -244,7 +244,7 @@ void RGE_Master_Player::Load_498630(int fd)
     sub_4BEBD0(fd, &icon_set_28, 1);
     sub_4BEBD0(fd, &count_18, 2);
     if (count_18 > 0) {
-        sub_4BEBD0(fd, objs_1c, (short)count_18 << 2);
+        WRITE_PTRS(sub_4BEBD0, fd, objs_1c, (short)count_18);
         for (short i = 0; i < count_18; i++) {
             TObj498060* o = objs_1c[i];
             if (o != 0)

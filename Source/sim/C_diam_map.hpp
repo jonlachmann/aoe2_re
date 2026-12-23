@@ -143,11 +143,11 @@ public:
     unsigned char kind_4e;        // +0x4E (0x19 = player-tinted marker)
     char pad_4f[PAD(0x78 - 0x4f, 65)];
     int group_78;                 // +0x78 group id (-1 = none)
-    char pad_7c[0xc0 - 0x7c];
+    char pad_7c[PAD(0xc0 - 0x7c, 72)];
     int vis_mask_c0;              // +0xC0
     unsigned char kind_c4;        // +0xC4
     unsigned char color_c5;       // +0xC5
-    char pad_c6[PAD(0x1f0 - 0xc6, 422)];
+    char pad_c6[PAD(0x1f0 - 0xc6, 426)];
     int garrison_1f0;             // +0x1F0
     char pad_1f4[0x1fc - 0x1f4];
     int target_1fc;               // +0x1FC

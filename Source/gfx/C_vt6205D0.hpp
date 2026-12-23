@@ -24,12 +24,12 @@ public:
     virtual void Remove_70();     // +0x70
 
     int id_04;                    // +0x04
-    char pad_08[4];
+    char pad_08[PAD(4, 12)];
     T6205D0Player* owner_0c;      // +0x0C
     PTRINT sprite_10;                // +0x10
     char pad_14[4];
     T6205D0Sprite* sprite_18;     // +0x18
-    char pad_1c[0x35 - 0x1c];
+    char pad_1c[PAD(0x35 - 0x1c, 37)];
     unsigned char color_35;       // +0x35
     char pad_36[0x38 - 0x36];
     float x_38;                   // +0x38
@@ -38,7 +38,7 @@ public:
     unsigned char state_48;       // +0x48
     char pad_49[0x4e - 0x49];
     unsigned char kind_4e;        // +0x4E
-    char pad_4f[0xa8 - 0x4f];
+    char pad_4f[PAD(0xa8 - 0x4f, 117)];
     T6205D0Target* target_a8;     // +0xA8
     T6205D0Civ* civ_ac;           // +0xAC
     TRIBE_Master_Building_Object* type_b0;         // +0xB0 target's type

@@ -152,8 +152,8 @@ int S4A69F0::M_4A69F0()
     int r = -1;
     char* p = list_4;
     while (p != 0) {
-        r = *(int*)(p + 0x14);
-        p = *(char**)(p + 4);
+        r = *(int*)(p + OFF(C_cluster_4A6990, 0x14, 40));
+        p = *(char**)(p + PAD(4, 8));
     }
     return r;
 }
@@ -162,10 +162,10 @@ MATCH_FUNC(0x4A6A10)
 PTRINT S4A69F0::M_4A6A10()
 {
     char* p = list_4;
-    int r = entry_10;
+    PTRINT r = entry_10;
     while (p != 0) {
-        r = *(int*)(p + 0x10);
-        p = *(char**)(p + 4);
+        r = *(PTRINT*)(p + OFF(C_cluster_4A6990, 0x10, 32));
+        p = *(char**)(p + PAD(4, 8));
     }
     return r;
 }
@@ -212,7 +212,7 @@ int C_cluster_4A6990::M_4A6A90(int v)
 {
     char* p = list_4;
     while (p != 0)
-        p = *(char**)(p + 4);
+        p = *(char**)(p + PAD(4, 8));
     int result = field_2c;
     if (v == 1)
         field_2c = result - 1;
@@ -353,7 +353,7 @@ void C_cluster_4A6990::ReleaseEntry_4A6DD0()
         return;
     if (!entry_10)
         return;
-    if (*((char*)((T4A6World *)g_game_6645c4->world_41C) + 0x29))
+    if (*((char*)((T4A6World *)g_game_6645c4->world_41C) + OFF(RGE_Game_World, 0x29, 49)))
         return;
     entry_10->field_28--;
     if (entry_10->field_28 > 0)

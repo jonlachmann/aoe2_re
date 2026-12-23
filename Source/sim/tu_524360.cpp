@@ -217,7 +217,7 @@ PTRINT __stdcall sub_5247E0(PTRINT a1, int a2)
 {
     PTRINT result = a1;
     if (a1) {
-        unsigned char* p = (unsigned char*)(a1 + 64);
+        unsigned char* p = (unsigned char*)(a1 + PAD(0x40, 96));
         if (a2)
             *p &= 0xEF;
         else

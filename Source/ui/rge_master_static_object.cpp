@@ -172,7 +172,7 @@ public:
 class T477DA0 {
 public:
     T477DA0(RGE_Master_Static_Object* src, int flag);
-    char pad[0xc4];
+    char pad[PAD(0xc4, 256)];
 };
 
 // 0x479830 / 0x479910 — tech effect on a type attribute: add / multiply.
@@ -1447,8 +1447,8 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
 MATCH_FUNC(0x47A910)
 void S47A910::M_47A910(unsigned char v)
 {
-    if (*(unsigned char*)((char*)this + 0x5b) == 0)
-        *(unsigned char*)((char*)this + 0x5a) = v;
+    if (*(unsigned char*)((char*)this + OFF(RGE_Master_Static_Object, 0x5b, 139)) == 0)
+        *(unsigned char*)((char*)this + OFF(RGE_Master_Static_Object, 0x5a, 138)) = v;
 }
 
 // 0x47A930 — clamp the passed x/y floats into the tile bounds derived from the
@@ -1551,7 +1551,7 @@ void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, vo
 MATCH_FUNC(0x47ADA0)
 int S47GetBulk::Get_47ADA0()
 {
-    return *(int*)((char*)this + 0xa8);
+    return *(int*)((char*)this + OFF(RGE_Master_Static_Object, 0xa8, 224));
 }
 
 MATCH_FUNC(0x47ADB0)

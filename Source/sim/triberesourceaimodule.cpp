@@ -66,7 +66,7 @@ void TribeResourceAIModule::Init_56C4F0()
 MATCH_FUNC(0x56C500)
 int TribeResourceAIModule::Save_56C500(int fd)
 {
-    sub_4BEBD0(fd, (char*)this + 0xf4, 4);
+    sub_4BEBD0(fd, (char*)this + OFF(TribeResourceAIModule, 0xf4, 264), 4);
     return 1;
 }
 

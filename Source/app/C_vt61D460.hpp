@@ -43,7 +43,7 @@ public:
     virtual void p_19();
     virtual void p_20(); virtual void p_21();
     virtual int V_58(int player);  // +0x58
-    char pad_04[0xf0 - 4];
+    char pad_04[PAD(0xf0 - 4, 248)];
     W61D460* world_f0;            // +0xF0
 };
 

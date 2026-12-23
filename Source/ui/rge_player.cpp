@@ -153,7 +153,7 @@ class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14];
     unsigned char b154; \
     unsigned char civ_155; \
     char pad_156[2]; \
-    int field_158; \
+    PTRINT field_158; \
     int field_15c; \
     int field_160; \
     void* map_164; \
@@ -169,7 +169,7 @@ class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14];
     float scroll_start_y_188; \
     float scroll_time_18c; \
     float scroll_elapsed_190; \
-    char pad_194[0x2d0 - 0x194]; \
+    char pad_194[PAD(0x2d0 - 0x194, 484)]; \
     short type_count_2d0[750]; \
     short class_count_8ac[100]; \
     short type_count2_974[750]; \
@@ -221,7 +221,7 @@ class T622368O_436E60 { public: void D_436E60(); };
 class T622368Rec_4AAB20 { public: virtual void Del(int flags); };
 class V622368Vec_4AF0A0 {
 public:
-    char pad_00[0x14];
+    char pad_00[PAD(0x14, 24)];
     ~V622368Vec_4AF0A0();
 };
 class C_vt622368_4AAB20 {
@@ -259,13 +259,13 @@ public:
 // constructors give the `new` EH frames; the object is only pointer-stored.
 class TNew4AE9A0 {
 public:
-    char pad_00[0x28];
+    char pad_00[PAD(0x28, 64)];
     TNew4AE9A0(RGE_Player* owner, int a1, PTRINT a2, int a3);
 };
 
 class TNew4AEA10 {
 public:
-    char pad_00[0x28];
+    char pad_00[PAD(0x28, 64)];
     TNew4AEA10(RGE_Player* owner);
 };
 
@@ -278,7 +278,7 @@ struct S622368QOwner {
     int player_id;                // +0x9C
     char pad_a0;
     unsigned char b_a1;           // +0xA1
-    char pad_a2[PAD(0x155 - 0xa2, 191)];
+    char pad_a2[PAD(0x155 - 0xa2, 199)];
     unsigned char civ_155;           // +0x155
 };
 extern int g_772248;
@@ -320,13 +320,13 @@ class N_476CA0 { public: N_476CA0(int fd, PTRINT set, PTRINT a, PTRINT b, int f)
 class N_473DC0 { public: N_473DC0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
 class N_474E80 { public: N_474E80(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
 class N_476860 { public: N_476860(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
-class N_477DF0 { public: N_477DF0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
-class N_474840 { public: N_474840(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
-class N_4772F0 { public: N_4772F0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
-class N_476BB0 { public: N_476BB0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
-class N_473CD0 { public: N_473CD0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
-class N_474D90 { public: N_474D90(int fd, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
-class N_476770 { public: N_476770(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477DF0 { public: N_477DF0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc4, 256)]; };
+class N_474840 { public: N_474840(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
+class N_4772F0 { public: N_4772F0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xf8, 320)]; };
+class N_476BB0 { public: N_476BB0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x178, 488)]; };
+class N_473CD0 { public: N_473CD0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x11c, 376)]; };
+class N_474D90 { public: N_474D90(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x16c, 480)]; };
+class N_476770 { public: N_476770(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
 struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 
 // 0x4AC420 — index the +0x74 type-record table by the signed short id and,
@@ -1010,7 +1010,7 @@ void RGE_Player::LoadState_4AB560(int stream)
     sub_4BEBD0(stream, &view_170, 2);
     sub_4BEBD0(stream, &view_172, 2);
     sub_4BEBD0(stream, &b154, 1);
-    sub_4BEBD0(stream, (char*)world_8c + 0x48, 2);
+    sub_4BEBD0(stream, (char*)world_8c + OFF(RGE_Game_World, 0x48, 104), 2);
     sub_4BEBD0(stream, diplomacy, world_8c->player_count_48);
     sub_4BEBD0(stream, &stance_d8, 0x24);
     int v = ((S4ACB60*)this)->Get_4ACB60();
@@ -1374,12 +1374,12 @@ void RGE_Player::Update_4AC4B0()
 MATCH_FUNC(0x4AC4E0)
 void RGE_Player::Save_4AC4E0(int stream)
 {
-    sub_4BEBD0(stream, (char*)this + 0xA0, 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0xA0, 204), 1);
     sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     sub_4BEBD0(stream, diplomacy, world_8c->player_count_48);
-    sub_4BEBD0(stream, (char*)this + 0xD8, 0x24);
-    sub_4BEBD0(stream, (char*)this + 0x150, 4);
-    sub_4BEBD0(stream, (char*)this + 0x154, 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0xD8, 280), 0x24);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x150, 400), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x154, 404), 1);
     short n = (short)(strlen(str_98) + 1);
     sub_4BEBD0(stream, &n, 2);
     if (n > 0)
@@ -1394,10 +1394,10 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &view_y_16c, 4);
     sub_4BEBD0(stream, &view_170, 2);
     sub_4BEBD0(stream, &view_172, 2);
-    sub_4BEBD0(stream, (char*)this + 0xA1, 1);
-    sub_4BEBD0(stream, (char*)this + 0x155, 1);
-    sub_4BEBD0(stream, (char*)this + 0xA2, 1);
-    sub_4BEBD0(stream, (char*)this + 0xA3, 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0xA1, 205), 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x155, 405), 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0xA2, 206), 1);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0xA3, 207), 1);
     sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     unsigned char owner;
     if (color_table_158)
@@ -1416,16 +1416,16 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &field_101a, 2);
     sub_4BEBD0(stream, &field_101c, 2);
     sub_4BEBD0(stream, &field_101e, 2);
-    sub_4BEBD0(stream, (char*)this + 0x24, 4);
-    sub_4BEBD0(stream, (char*)this + 0x28, 4);
-    sub_4BEBD0(stream, (char*)this + 0x2c, 4);
-    sub_4BEBD0(stream, (char*)this + 0x30, 4);
-    sub_4BEBD0(stream, (char*)this + 0x34, 4);
-    sub_4BEBD0(stream, (char*)this + 0x38, 4);
-    sub_4BEBD0(stream, (char*)this + 0x3c, 4);
-    sub_4BEBD0(stream, (char*)this + 0x40, 0x10);
-    sub_4BEBD0(stream, (char*)this + 0x50, 0x10);
-    sub_4BEBD0(stream, (char*)this + 0x60, 0x10);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x24, 40), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x28, 44), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x2c, 48), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x30, 52), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x34, 56), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x38, 60), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x3c, 64), 4);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x40, 68), 0x10);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x50, 84), 0x10);
+    sub_4BEBD0(stream, (char*)this + OFF(RGE_Player, 0x60, 100), 0x10);
     sub_4BEBD0(stream, &scroll_dx_174, 4);
     sub_4BEBD0(stream, &scroll_dy_178, 4);
     sub_4BEBD0(stream, &scroll_end_x_17c, 4);

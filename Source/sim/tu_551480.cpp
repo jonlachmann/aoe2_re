@@ -34,7 +34,7 @@ public:
     unsigned char fa3;       // +0xa3
     char pad_a4[PAD(0xa8 - 0xa4, 8)];
     float* attrs;            // +0xa8 attribute/resource values
-    char pad_ac[PAD(0x155 - 0xac, 173)];
+    char pad_ac[PAD(0x155 - 0xac, 181)];
     unsigned char b155;      // +0x155
     char pad_156[PAD(0x2d0 - 0x156, 554)];
     short counts_2d0[754];   // +0x2d0
@@ -74,7 +74,7 @@ public:
     short numPlayers;        // +0x48
     char pad_4a[2];
     EJ_Player552** players;  // +0x4c
-    char pad_50[PAD(0x200 - 0x50, 576)];
+    char pad_50[PAD(0x200 - 0x50, 584)];
     int f200;                // +0x200
     EJ_Player552* Player(int i)
     {
@@ -366,7 +366,7 @@ class EJ_Obj411A40 {
 public:
     EJ_Obj411A40(EJ_World552* w);   // 0x411A40
     EJ_Obj411A40(int fd, EJ_World552* w);   // 0x411A60 (load)
-    char pad_00[0x144];
+    char pad_00[PAD(0x144, 328)];
 };
 
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
@@ -1361,7 +1361,7 @@ int Get_5542B0()
 MATCH_FUNC(0x5542C0)
 int Check_5542C0(int value)
 {
-    return *(unsigned char*)(((char*)ADDR(g_741f68)) + 0x155) == value;
+    return *(unsigned char*)(((char*)ADDR(g_741f68)) + OFF(TRIBE_Player, 0x155, 405)) == value;
 }
 
 MATCH_FUNC(0x5542E0)
@@ -1456,7 +1456,7 @@ int Fact_554810(int op, int x)
 MATCH_FUNC(0x5548B0)
 extern "C" bool __cdecl sub_5548B0(int v)
 {
-    return *(int*)(g_741F60 + 0x104) == v;
+    return *(int*)(g_741F60 + OFF(C_cluster_55FA40, 0x104, 288)) == v;
 }
 
 MATCH_FUNC(0x5548D0)
@@ -1610,7 +1610,7 @@ int Fact_554FC0(int player)
 MATCH_FUNC(0x555010)
 extern "C" bool __cdecl sub_555010(int v)
 {
-    return *(int*)(g_741F68 + 0x9c) == v;
+    return *(int*)(g_741F68 + OFF(TRIBE_Player, 0x9c, 200)) == v;
 }
 
 MATCH_FUNC(0x555030)
@@ -1895,7 +1895,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 MATCH_FUNC(0x5562D0)
 int Get_5562D0()
 {
-    return *(int*)(((char*)ADDR(g_741f60)) + 0x1320);
+    return *(int*)(((char*)ADDR(g_741f60)) + OFF(C_cluster_55FA40, 0x1320, 5028));
 }
 
 MATCH_FUNC(0x5562E0)
@@ -1964,13 +1964,13 @@ int Fact_556650(int player, int x)
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
-    return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
+    return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + OFF(TRIBE_Player, 0x9c, 200)), b);
 }
 
 MATCH_FUNC(0x5566F0)
 int Get_5566F0()
 {
-    return *(int*)(((char*)ADDR(g_741f5c)) + 0x1074);
+    return *(int*)(((char*)ADDR(g_741f5c)) + OFF(TribeTacticalAIModule, 0x1074, 4400));
 }
 
 MATCH_FUNC(0x556700)
@@ -2113,7 +2113,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + 0x3f48);
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
         }
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
@@ -2220,7 +2220,7 @@ void __cdecl sub_556D50(int skip, int useTable, PTRINT table)
                 continue;
             if (!p->ai_1068)
                 continue;
-            val = *(int*)(p->ai_1068 + 0x3f48);
+            val = *(int*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x3f48, 16656));
         }
         switch (p->b155) {
         case 0:
@@ -3121,7 +3121,7 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
                 int k;
                 for (k = 0; k < n && q; k++) {
                     if (q->kind_0 > 3 && q->flag_4) {
-                        ((EJ_Info559*)(p->ai_1068 + 0x1658))->Init_562620(id, l);
+                        ((EJ_Info559*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->Init_562620(id, l);
                         flags[i] = 1;
                         done++;
                         break;
@@ -3159,9 +3159,9 @@ MATCH_FUNC(0x55A060)
 void SetPlayer_55A060(EJ_Player552* p)
 {
     g_ej_741f68 = p;
-    g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
-    g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
-    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + 0x40e4);
+    g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x104, 288));
+    g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x1658, 5912));
+    g_ej_741f5c = (TribeTacticalAIModule*)(PTRINT)(p->ai_1068 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072));
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;

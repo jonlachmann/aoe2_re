@@ -32,14 +32,14 @@ extern float g_save_version_6611fc;
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
     RGE_Static_Object* unit_08;             /* +0x08 */ \
-    char pad_0c[0x20 - 0x0c]; \
+    char pad_0c[PAD(0x20 - 0x0c, 32)]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
-    char pad_2c[0x40 - 0x2c]; \
-    int field_40;                 /* +0x40 */ \
-    int field_44;                 /* +0x44 */ \
-    int field_48;                 /* +0x48 */ \
+    char pad_2c[PAD(0x40 - 0x2c, 36)]; \
+    PTRINT field_40;                 /* +0x40 */ \
+    PTRINT field_44;                 /* +0x44 */ \
+    PTRINT field_48;                 /* +0x48 */ \
     float field_4c;               /* +0x4C */ \
     int field_50;                 /* +0x50 */ \
     short field_54;               /* +0x54 */ \
@@ -1021,7 +1021,7 @@ void RGE_Action_Attack::SetTarget_402960(RGE_Static_Object* a1)
     if (a1 != this->target_10)
     {
         PTRINT p = (PTRINT)this->actor_08;
-        *(int*)((char*)p + 0x164) = 0;
+        *(int*)((char*)p + OFF(RGE_Moving_Object, 0x164, 496)) = 0;
     }
     this->SetTarget_409AD0(a1);
 }

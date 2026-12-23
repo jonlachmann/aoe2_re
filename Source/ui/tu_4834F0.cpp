@@ -1169,7 +1169,6 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
 }
 
 #pragma function(memset)
-#ifndef MATCHED_NATIVE
 // 0x4858E0 — collect the wall runs: mark every tile unvisited (+0x11C = 1),
 // then for each unvisited tile and each blocker bit p set on it pick a run
 // direction (+x, +x+y, +y or +x-y: a neighbour with exactly that bit and the
@@ -1194,7 +1193,6 @@ struct C_cluster_483790_Run {    // 0x1C bytes
     int ey;                      // +0x14
     C_cluster_483790_Run* next;  // +0x18
 };
-#ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 // MATCH (2026-12-23): the byte offset of the player's slot (8..0x48, record 0 is Gaia) is the loop counter, with a
 // separate bit index p incremented after the shift; the shifted copy m of b is its own local.
@@ -1271,7 +1269,6 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
     }
 }
 #pragma function(memset)
-#endif
 
 // 0x485C00 — flood search across the tile box (x0, y0)-(x1, y1) (y1 is
 // clamped to maxX, as in the original) from the edge given by dir (1/2/4/8):
@@ -1374,7 +1371,6 @@ done:
         closed.next = nx;
     }
 }
-#endif
 
 // 0x485ED0 — 1 when tile (x, y) holds an object whose master type is 8 or 0x20.
 MATCH_FUNC(0x485ED0)

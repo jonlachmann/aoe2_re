@@ -45,7 +45,7 @@ RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(PTRINT a1, PTR
 {
     Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623B20);
-    memcpy((char*)this + 0x38, src, 0x5cf * 4);
+    memcpy((char*)this + OFF(RGE_RMM_Terrain_Generator, 0x38, 96), src, 0x5cf * 4);
     this->field_24 = 2.0f;
     return this;
 }
@@ -63,10 +63,10 @@ char RGE_RMM_Terrain_Generator::Build_4CAE60()
     float arr[99];
     for (int i = 0; i < 99; i++)
         arr[i] = (float)i;
-    int r = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->Add_5EC4B0((int*)arr, 99);
-    field_1774 = ((S5ECB623B20*)*(void**)((char*)map + 0x8eec))->M_5EC6E0(r);
+    int r = ((S5ECB623B20*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->Add_5EC4B0((int*)arr, 99);
+    field_1774 = ((S5ECB623B20*)*(void**)((char*)map + OFF(RGE_Map, 0x8eec, 37024)))->M_5EC6E0(r);
     for (int k = 0; k < terrain_count_113c; k++)
-        PlaceTerrain_4CB4A0(((S4CB4A0Rec*)((char*)this + 0x38))[k]);
+        PlaceTerrain_4CB4A0(((S4CB4A0Rec*)((char*)this + OFF(RGE_RMM_Terrain_Generator, 0x38, 96)))[k]);
     for (int x = 0; x < width; x++)
         for (int y = 0; y < height; y++)
             if (tiles[y][x].terrain == 0x10)

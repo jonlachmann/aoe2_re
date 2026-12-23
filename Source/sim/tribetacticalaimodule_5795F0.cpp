@@ -255,7 +255,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 #undef Act579AF0
 
 // 0x57BA60 — is unit id's current action of the given kind?
-struct T57BA60Retask { char pad_00[0x8c]; RGE_Game_World* objects_8c; };
+struct T57BA60Retask { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* objects_8c; };
 
 #include "sim/tribetacticalaimodule_5795F0_tribetacticalaimodule_580B60_shared.hpp"   // S57BAC0Ord, S57BAC0Pt, S57BAC0Ent, S57BAC0Arr, S57BAC0Quad
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
@@ -826,7 +826,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, PTRINT other
                 else if (player_f4->info_f0->clock_8c->Get194_5EA3A0() == 4)
                     Sn(104)--;
                 else
-                    ((TribeTacticalAIModule*)((char*)player_f4 + 0x40e4))->EndAttackDelay_580680(3);
+                    ((TribeTacticalAIModule*)((char*)player_f4 + OFF(TribeMainDecisionAIModule, 0x40e4, 17072)))->EndAttackDelay_580680(3);
             }
         }
         fefc[Own579AF0(att)->id_9c]++;
@@ -1342,9 +1342,6 @@ int TribeTacticalAIModule::Hit_57BF70(int id, int flag)
 MATCH_FUNC(0x57C0D0)
 int S57BAC0::Try_57C0D0(int id, unsigned long t0)
 {
-#ifdef MATCHED_NATIVE
-    return 0;
-#else
     int tried[4];
     int score[4];
     int idx[4];
@@ -1441,7 +1438,6 @@ int S57BAC0::Try_57C0D0(int id, unsigned long t0)
     Assign_57CCA0(ents[i].id, -1, 1, t0, tried);
 done:
     return 1;
-#endif
 }
 
 MATCH_FUNC(0x57C4D0)
@@ -1650,7 +1646,7 @@ int TribeTacticalAIModule::Assign_57CCA0(int id, int slot, int a3, unsigned long
     if (o->master_08->id_10 == 0x30)
         Send_580E70(id, ((&this->sn_1a8))[204] - 1, target);
     if (o->master_08->id_10 == 0x32)
-        ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_04);
+        ((T629C5CList*)((char*)player_f4 + OFF(TribeMainDecisionAIModule, 0x1748, 6168)))->AddUnique(o->id_04);
     return 1;
 }
 
@@ -2679,7 +2675,7 @@ MATCH_FUNC(0x580AF0)
 int TribeTacticalAIModule::IsTracked_580AF0(int a2)
 {
     int result = 0;
-    int* p = (int*)((char*)this + 0x564);
+    int* p = (int*)((char*)this + OFF(TribeTacticalAIModule, 0x564, 1484));
     while (result < 50) {
         if (*p == a2)
             return 1;

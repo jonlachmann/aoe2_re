@@ -567,7 +567,7 @@ float RGE_Action::TargetZ_409E00()
 MATCH_FUNC(0x409E10)
 void S40SetBulk::SetByte_409E10(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x3c) = v;
+    *(unsigned char*)((char*)this + OFF(RGE_Action, 0x3c, 96)) = v;
 }
 
 MATCH_FUNC(0x409E20)

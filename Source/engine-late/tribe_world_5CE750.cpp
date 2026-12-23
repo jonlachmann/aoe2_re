@@ -175,7 +175,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // (0x5BFD10 from the file), then for saves newer than 1.14..1.17 the
 // embedded AI scripts: each one is written out as data\load\<name>.per
 // (skipped in game mode 7), or skipped byte by byte when out of memory.
-class TWorld298Load { public: TWorld298Load(int fd, TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFD10
+class TWorld298Load { public: TWorld298Load(int fd, TRIBE_World* w); char pad_00[PAD(0x30, 72)]; };  // 0x5BFD10
 extern int g_ver_1_14_65e2a8, g_ver_1_15_65e2a0, g_ver_1_16_65e298, g_ver_1_17_65e290;   // "1.14".."1.17" (compared as dwords)
 void __cdecl sub_4BE860(int fd);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
@@ -650,7 +650,7 @@ int TRIBE_World::Set_5CF950(int x, int y)
 {
     if (x < 1 || x >= 9 || y < 1 || y > 5)
         return 0;
-    *(unsigned char*)((char*)this + 0x28a + x) = (unsigned char)y;
+    *(unsigned char*)((char*)this + OFF(TRIBE_World, 0x28a, 842) + x) = (unsigned char)y;
     return 1;
 }
 
@@ -659,5 +659,5 @@ int TRIBE_World::Get_5CF980(int index)
 {
     if (index < 1 || index >= 9)
         return -1;
-    return *(unsigned char*)((char*)this + 0x28a + index);
+    return *(unsigned char*)((char*)this + OFF(TRIBE_World, 0x28a, 842) + index);
 }

@@ -45,7 +45,7 @@ RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(PTRINT a1, PTRINT 
 {
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 6236D0);
-    memcpy((char*)this + 0x38, &data, 0x4c4);
+    memcpy((char*)this + OFF(RGE_RMM_Cliff_Generator, 0x38, 96), &data, 0x4c4);
     this->field_24 = 1.75f;
     return this;
 }

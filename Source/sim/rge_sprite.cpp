@@ -751,8 +751,8 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 // (0x2C bytes, 0x41B020) when +0x70 bit0 is set, else the static one (0x18
 // bytes, 0x41AC60, shadow on). The players take (record, a2, a1). The
 // stand-in ctors give the original's EH states; bodies are VC6-only.
-class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, PTRINT a3); char pad_00[0x2c]; };
-class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, PTRINT a3, unsigned char shadow); char pad_00[0x18]; };
+class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, PTRINT a3); char pad_00[PAD(0x2c, 56)]; };
+class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, PTRINT a3, unsigned char shadow); char pad_00[PAD(0x18, 32)]; };
 MATCH_FUNC(0x526710)
 void* RGE_Sprite::MakeSprite_526710(PTRINT a1, int a2)
 {

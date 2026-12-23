@@ -279,8 +279,8 @@ PTRINT __cdecl sub_48BF10(PTRINT a1)
 {
     if (!a1)
         return 0;
-    if (*(unsigned char*)(a1 + 78) == 80) {
-        int cached = *(int*)(a1 + 452);
+    if (*(unsigned char*)(a1 + OFF(RGE_Static_Object, 0x4e, 118)) == 80) {
+        PTRINT cached = *(PTRINT*)(a1 + OFF(RGE_Static_Object, 0x1c4, 616));
         if (cached)
             a1 = cached;
     }

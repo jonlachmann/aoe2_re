@@ -101,8 +101,8 @@ void TRIBE_Action_Housing::SetState_544E70(unsigned char v)
     state_0c = v;
     if (v == 6) {
         char* a = (char*)actor_08;
-        char* b = *(char**)(a + 0xc);
-        char* c = *(char**)(b + 0xa8);
+        char* b = *(char**)(a + OFF(RGE_Static_Object, 0xc, 24));
+        char* c = *(char**)(b + OFF(RGE_Player, 0xa8, 216));
         *(int*)&timer_2C = *(int*)(c + 0xf8);
     }
 }
@@ -181,8 +181,8 @@ void TRIBE_Action_Housing::Progress_545000(short* pct)
         return;
     }
     char* a = (char*)actor_08;
-    char* b = *(char**)(a + 0xc);
-    char* c = *(char**)(b + 0xa8);
+    char* b = *(char**)(a + OFF(RGE_Static_Object, 0xc, 24));
+    char* c = *(char**)(b + OFF(RGE_Player, 0xa8, 216));
     float t = *(float*)(c + 0xf8);
     *pct = (short)((t - timer_2C) / t * 100.0f);
 }

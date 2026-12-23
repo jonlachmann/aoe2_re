@@ -121,7 +121,7 @@ public:
     float y_3c;                   // +0x3C
     char pad_40[0x48 - 0x40];
     unsigned char state_48;       // +0x48
-    char pad_49[PAD(0x130 - 0x49, 279)];
+    char pad_49[PAD(0x130 - 0x49, 287)];
     T582730Acts* acts_130;        // +0x130
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -552,7 +552,7 @@ char TribeTacticalAIModule::Usable_5812A0(RGE_Action_Object* o)
 MATCH_FUNC(0x5812E0)
 int TribeTacticalAIModule::Sum_5812E0()
 {
-    int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
+    int* v1 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
     int result;
     for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
@@ -568,7 +568,7 @@ int TribeTacticalAIModule::Sum_5812E0()
 MATCH_FUNC(0x581310)
 int TribeTacticalAIModule::Sum_581310()
 {
-    int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
+    int* v1 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
     int result;
     for (result = 0; v1 != v2; v1 = *(int**)((char*)v1 + 56)) {
@@ -1260,7 +1260,7 @@ int TribeTacticalAIModule::CountTraders_583510(int* out)
 MATCH_FUNC(0x583670)
 char TribeTacticalAIModule::Contains_583670(int a2)
 {
-    int* v2 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
+    int* v2 = *(int**)((char*)this + OFF(TribeTacticalAIModule, 661*4, 0));   // groups_a1c next (+0xA54)
     int* v3 = (int*)this + 647;
     while (v2 != v3 && v2) {
         if (*(int*)((char*)v2 + 72) == 108 &&

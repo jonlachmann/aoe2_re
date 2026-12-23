@@ -689,7 +689,7 @@ public:
 class T4A6160Dlg {
 public:
     T4A6160Dlg(TEasy_Panel* parent, PTRINT a1, char* name, int a3, int a4, int a5); // 0x44B400
-    char pad_00[0x914];
+    char pad_00[PAD(0x914, 2760)];
 };
 
 // 0x4A61E0 / 0x4A6240 — busy cursor on/off: flag +0x470, load the wait
@@ -897,10 +897,10 @@ int TEasy_Panel::M_4A23E0(PTRINT a1, PTRINT a2, char* a3, int a4, int a5,
     {
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
-        if (*(int*)(((PTRINT)this->render_area_20) + 0x18) >= 0x400 &&
+        if (this->render_area_20->Width >= 0x400 &&
             strcmpi_5FF460(bg2Pic, "none") != 0)
         {
-            if (*(int*)(((PTRINT)this->render_area_20) + 0x18) < 0x500)
+            if (this->render_area_20->Width < 0x500)
             {
                 M_4A3430(bg2Pic, bg2PicId);
                 M_4A35A0(bg2Pal, bg2PalId);
@@ -2329,34 +2329,34 @@ void* T4A5C10::Other_4A5C10(int a2)
 {
     char* self = (char*)this;
     ((TribePopUpHelp*)this)->SetFocus_4A1E20(a2);
-    if (*(int*)(self + 0x78) != 0)
+    if (*(int*)(self + OFF(TEasy_Panel, 0x78, 184)) != 0)
     {
-        if (*(unsigned char*)(self + 0x214) != 0
-            || *(int*)(self + 0x318) >= 0)
+        if (*(unsigned char*)(self + OFF(TEasy_Panel, 0x214, 616)) != 0
+            || *(int*)(self + OFF(TEasy_Panel, 0x318, 876)) >= 0)
         {
             PTRINT v3 = ((PTRINT)g_game_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
-                    (self + 0x214), *(int*)(self + 0x318), 0);
+                    (self + OFF(TEasy_Panel, 0x214, 616)), *(int*)(self + OFF(TEasy_Panel, 0x318, 876)), 0);
         }
-        if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
+        if (*(PTRINT**)(self + OFF(TEasy_Panel, 0x20, 48)) != 0 && **(PTRINT**)(self + OFF(TEasy_Panel, 0x20, 48)) != 0)
         {
-            void* v5 = *(void**)(self + 0x210);
+            void* v5 = *(void**)(self + OFF(TEasy_Panel, 0x210, 608));
             if (v5 == 0)
                 v5 = ((void*)g_game_6645c4->palette_34);
-            if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
+            if (v5 != 0 && *(void**)(**(PTRINT**)(self + OFF(TEasy_Panel, 0x20, 48)) + OFF(TDrawSystem, 0x8, 16)) != v5)
             {
-                (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
-                ((TDrawSystem*)**(int**)(self + 0x20))->Present_45EF10(0);
-                ((TDrawSystem*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
+                (*(TDrawArea**)(self + OFF(TEasy_Panel, 0x20, 48)))->Fill_460180(0, 0);
+                ((TDrawSystem*)**(PTRINT**)(self + OFF(TEasy_Panel, 0x20, 48)))->Present_45EF10(0);
+                ((TDrawSystem*)**(PTRINT**)(self + OFF(TEasy_Panel, 0x20, 48)))->SetPalette_45F5C0(v5);
                 this->SetRedraw_20(2);
             }
         }
     }
-    void* result = *(void**)(self + 0x46c);
+    void* result = (void*)(PTRINT)*(int*)(self + OFF(TEasy_Panel, 0x46c, 1224));
     if (result != 0)
     {
-        if (*(int*)(self + 0x78) != 0)
+        if (*(int*)(self + OFF(TEasy_Panel, 0x78, 184)) != 0)
             return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->ReleaseHandle_49FE90();
         return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->M_49FE60();
     }
@@ -2446,7 +2446,7 @@ void TEasy_Panel::M_4A6160(PTRINT a1, char* a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
-    *((unsigned char*)this + 0x470) = 1;
+    *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 1;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f8b));
     g_game_6645c4->SetCursor_41FAA0(6);
     saved_hot_rect_488 = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
@@ -2456,7 +2456,7 @@ void TEasy_Panel::BusyOn_4A61E0()
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
-    *((unsigned char*)this + 0x470) = 0;
+    *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 0;
     g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
     g_game_6645c4->SetCursor_41FAA0(0);
     g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);
@@ -2474,8 +2474,8 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     char* p;
     char buf[1000];
     p = buf;
-    if (*((unsigned char*)this + 0x470) == 1) {
-        *((unsigned char*)this + 0x470) = 0;
+    if (*((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) == 1) {
+        *((unsigned char*)this + OFF(TEasy_Panel, 0x470, 1228)) = 0;
         g_game_6645c4->SetCursor_41FA40((PTRINT)LoadCursorA(0, (const char*)0x7f00));
         g_game_6645c4->SetCursor_41FAA0(0);
         g_game_6645c4->mousePtr_1E8->SetHotRectActive_48A850(saved_hot_rect_488);

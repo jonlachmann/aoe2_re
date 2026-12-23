@@ -123,7 +123,7 @@ struct T593D50World {
     char pad_52[2];
     T593D50Civ** civs_54;         // +0x54
     T593D50Effects* effects_58;   // +0x58
-    char pad_5c[PAD(0x1f4 - 0x5c, 528)];
+    char pad_5c[PAD(0x1f4 - 0x5c, 536)];
     C_cluster_58F260* techs_1f4;  // +0x1F4
 };
 
@@ -1890,8 +1890,8 @@ int __stdcall sub_5955C0(char* a1)
     int result = -1;
     if (!a1)
         return result;
-    if (*(unsigned char*)(a1 + 32) > 0)
-        result = **(int**)(a1 + 36);
+    if (((S595470Rec*)a1)->count_20 > 0)
+        result = *((S595470Rec*)a1)->list_24;
     return result;
 }
 
@@ -1902,7 +1902,7 @@ int __stdcall sub_5955E0(char* a1)
     if (!a1)
         return result;
     if (*(unsigned char*)(a1 + 24) > 0)
-        result = **(int**)(a1 + 28);
+        result = **(int**)(a1 + PAD(28, 32));
     return result;
 }
 

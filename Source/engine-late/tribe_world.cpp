@@ -20,23 +20,23 @@ public:
     TTribeMap(int fd, RGE_Sound** sounds, int a3);
     TTribeMap(PTRINT a1, int a2, PTRINT a3, PTRINT a4, int a5, int a6, int a7, PTRINT a8);  // 0x599570
     void LoadTerrainObjects_480AD0(PTRINT a);
-    char pad_00[0xb980];
+    char pad_00[PAD(0xb980, 48312)];
 };
-class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[0x25c4]; };              // 0x58AA50
+class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[PAD(0x25c4, 9688)]; };              // 0x58AA50
 class TTribe6C {                                                                                    // 0x5C0AA0
 public:
     TTribe6C(PTRINT fd);
     TTribe6C(int a1, int a2);     // 0x5C0BB0
-    char pad_00[0x61f8];
+    char pad_00[PAD(0x61f8, 25520)];
 };
-class TTribe58 { public: TTribe58(int fd); char pad_00[0xc]; };                                     // 0x595A90
+class TTribe58 { public: TTribe58(int fd); char pad_00[PAD(0xc, 24)]; };                                     // 0x595A90
 class T5C8FF0Obj {                                                                                  // 0x58F260
 public:
     T5C8FF0Obj(int fd, TRIBE_World* w);
     T5C8FF0Obj(char* name);       // 0x58F65D
     ~T5C8FF0Obj();                // 0x58FA2F
     void Save_58FB0F(int fd);
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
 };
 #include "engine-late/T5C8FF0Obj29C.hpp"   // T5C8FF0Obj29C
 class T5CA7E0Obj2A0 { public: ~T5CA7E0Obj2A0(); char pad_00[0x10]; };                              // dtor 0x499CC0
@@ -44,7 +44,7 @@ class TGaiaPlayer {                                                             
 public:
     TGaiaPlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, int a5);
     TGaiaPlayer(int fd, TRIBE_World* w, short id);  // 0x5A40D0
-    char pad_00[0x1ed8];
+    char pad_00[PAD(0x1ed8, 8184)];
 };
 class TTribePlayer {                                                                                // 0x59C600
 public:
@@ -53,7 +53,7 @@ public:
     TTribePlayer(TRIBE_World* w, TWorldEntry* e, short id, char* name, char civ,
                  int computer, int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     TTribePlayer(int fd, TRIBE_World* w, short id);  // 0x59BC60
-    char pad_00[0x1c34];
+    char pad_00[PAD(0x1c34, 7504)];
 };
 
 #include "engine-late/T40E8D0.hpp"   // T40E8D0
@@ -90,8 +90,13 @@ public:
     void* vt_00;
     int f_04;
     int f_08;
-    char pad_0c[0x1f4 - 0xc];
-    int f_1f4, f_1f8, f_1fc, f_200, f_204, f_208;
+    char pad_0c[PAD(0x1f4 - 0xc, 664)];
+    PTRINT f_1f4;
+    PTRINT f_1f8;
+    PTRINT f_1fc;
+    int f_200;
+    int f_204;
+    int f_208;
     unsigned char b_20c; char p_20d[3];
     int f_210;
     unsigned char b_214, b_215, b_216; char p_217;
@@ -101,7 +106,10 @@ public:
     unsigned char b_288, b_289, b_28a;
     unsigned char a_28b[9];
     unsigned char b_294, b_295; char p_296[2];
-    int f_298, f_29c, f_2a0, f_2a4;
+    PTRINT f_298;
+    PTRINT f_29c;
+    PTRINT f_2a0;
+    int f_2a4;
     void Init_5E28B0();           // base world ctor
     C_TribeWorld_5C85D0* Init_5C85D0();
 };
@@ -128,7 +136,7 @@ public:
 };
 
 // 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
-class T5C8B30Obj { public: T5C8B30Obj(PTRINT a1); char pad[0x2c]; };
+class T5C8B30Obj { public: T5C8B30Obj(PTRINT a1); char pad[PAD(0x2c, 80)]; };
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern PTRINT g_64d4c0;
@@ -211,10 +219,10 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // the game options, the +0x288/+0x294 flags, a new +0x298 object (0x5BFD10),
 // the nine +0x28B flags and four game settings; finally re-init the +0x74
 // object with gaia's object types 83 and 535.
-class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[0x10]; };          // 0x499CA0
-class T5CA230Script { public: T5CA230Script(int fd); VDTOR(T5CA230Script); char pad_04[0xf70]; };   // 0x40EA20
+class T5CA230Obj2A0 { public: T5CA230Obj2A0(); char pad_00[PAD(0x10, 32)]; };          // 0x499CA0
+class T5CA230Script { public: T5CA230Script(int fd); VDTOR(T5CA230Script); char pad_04[PAD(0xf70, 4696)]; };   // 0x40EA20
 class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
-class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
+class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[PAD(0x30, 72)]; };   // 0x5BFD10
 class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_save_version_6611fc;                    // save-game version
@@ -249,7 +257,7 @@ extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 #include "sim/T5BB.hpp"
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
-class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
+class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[PAD(0x10, 32)]; };   // 0x499CA0
 #include "engine-late/rge_game_world_shared.hpp"   // T5CA7E0Unit, T5CA7E0Item
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 #include "engine-late/T5CA7E0List.hpp"   // T5CA7E0List
@@ -258,7 +266,7 @@ struct T5CA7E0Civ { char pad_00[0x24]; float* attr_24; char pad_28[0x2c - 0x28];
 class T5CA7E0Obj58 { public: virtual void v0(); virtual void v1(); virtual void Give_08(short id, T5CA7E0Player* p); };
 #include "types/game/C_cluster_43D450.h"   // folded: T5CA7E0Sim
 #include "types/ui/C_cluster_4873F0.h"
-class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFCC0
+class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[PAD(0x30, 72)]; };   // 0x5BFCC0
 struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
@@ -273,7 +281,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // per-player attribute defaults (200/200/100/100, +0xE0 100), the world
 // scripts' 0x556D50 pass and each player's 0x5A19A0 when 0x48F970, then
 // the +0x298 object (0x5BFCC0) if missing.
-class TWorld298Obj { public: TWorld298Obj(TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFCC0
+class TWorld298Obj { public: TWorld298Obj(TRIBE_World* w); char pad_00[PAD(0x30, 72)]; };  // 0x5BFCC0
 void __cdecl sub_556D50(int a, int b, PTRINT c);
 
 // 0x5CC990 — TRIBE_World slot +0xDC (world update): score-timer victory for
@@ -682,9 +690,6 @@ extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // ani
 #pragma intrinsic(memset, strcpy)     // these bodies inline memset/strcpy
 #endif
 
-#ifdef MATCHED_NATIVE
-#else
-#endif
 
 // 0x5B1190 — TRIBE_Game destructor: save the two registry toggles
 // ("Advanced Buttons" +0x1C8C, "One Click Garrisoning" +0x1C90), destroy the
@@ -1150,7 +1155,7 @@ char TRIBE_World::LoadEntry_5C8D40(int fd, short id, char flag)
 
 // 0x5C8E00 — slot +0x4C: the map (0x599220) over the sound table.
 MATCH_FUNC(0x5C8E00)
-void TRIBE_World::LoadMap_5C8E00(int fd, int a2)
+void TRIBE_World::LoadMap_5C8E00(int fd, PTRINT a2)
 {
     map_34 = (RGE_Map*)new TTribeMap(fd, sounds_3c, 1);
 }
@@ -1189,7 +1194,7 @@ void TRIBE_World::Load58_5C8F90(int fd)
 // dead, VC6 builds its pointer as lea eax,[esi+0x28B] and the three stores
 // sink into the epilogue (memset kept an alias edge to the later stores).
 MATCH_FUNC(0x5C8FF0)
-void TRIBE_World::Load_5C8FF0(int fd, int a2, PTRINT a3)
+void TRIBE_World::Load_5C8FF0(int fd, PTRINT a2, PTRINT a3)
 {
     RGE_Game_World::Load_05c(fd, a2, a3);
     obj_1f4 = new T5C8FF0Obj(fd, this);
@@ -2278,7 +2283,7 @@ S84(i)->AddCat0_5D1880(0, 0x1f, 0xaa, 5, 1);
         for (me = 0; me < player_count_48; me++)
             for (j = 0; j < 10; j++)
                 if (P5CA(me)->masters_74[vals[j]])
-                    *((char*)P5CA(me)->masters_74[vals[j]] + 0x30) = 0;
+                    *((char*)P5CA(me)->masters_74[vals[j]] + OFF(RGE_Master_Static_Object, 0x30, 80)) = 0;
     }
     return ok;
 }

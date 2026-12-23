@@ -101,7 +101,7 @@ class T542B80Move {
 public:
     T542B80Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 MATCH_FUNC(0x542B80)
 void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
