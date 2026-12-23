@@ -1967,25 +1967,14 @@ void TRIBE_Building_Object::PierceArmor_535020(short* a, short* b)
     *b = ((TRIBE_Master_Building_Object*)master_08)->displayed_pierce_armor_184;
 }
 
-// WIP: 37 diff lines, loop rotation only: the original reloads y0 in loop 1's
-// latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
-// Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
-// W10: SymPad scan 0..65: flat (not the symbol counter).
-// 2026-12-21 wave 6 (12 -> 5): the post-loop inside_obj_20 x/y reads through `RGE_Static_Object** pp =
-// &inside_obj_20;` (E5's slotcombo sweep: sites 3 and 4 of 4). Left: the loop rotation above; slot pointers
-// to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
-// 2026-12-22 wave 7 (5): i/j/t declared outside the loops, `int i = x0; for (; ..)`: 5; wave-7 sweeps (loopx, swapadj,
-// declmove, self, accx5, slot): no gain.
-// 2026-12-22 wave 9 (5): the original reloads y0 into edx in loop 1's latch so the exit's `lea ebp,[edx+1]`
-// (j = y0 + 1) needs no reload; ours reloads at the head (entry jumps over it) and again after the loop.
-// cwgreedy/ifswap/armswap/elsewrap: nothing (an else-wrap of the second terrain test scored 3 but skipped
-// it whenever V24 succeeded: logic change, rejected).
-WIP_FUNC(0x5350A0)
+// MATCH (2026-12-23): x0, y0, x1 and y1 are declared together, y1 is assigned before x1, literal 0.5f. The slot pointer
+// pp for the last inside_obj_20 reads is still needed (plain reads: 12).
+MATCH_FUNC(0x5350A0)
 void TRIBE_Building_Object::M_5350A0()
 {
     RGE_Static_Object** pp = &inside_obj_20;
-    int x0, y0;
     float fx, fy;
+    int x0, y0, x1, y1;
     if (inside_obj_20) {
         x0 = (int)inside_obj_20->world_x_38;
         y0 = (int)inside_obj_20->world_y_3c;
@@ -1993,8 +1982,8 @@ void TRIBE_Building_Object::M_5350A0()
         x0 = (int)world_x_38;
         y0 = (int)world_y_3c;
     }
-    int x1 = x0;
-    int y1 = y0;
+    y1 = y0;
+    x1 = x0;
     RGE_Map* map = ((RGE_Game_World*)owner_0C->map_8c)->map_34;
     int maxx = map->width - 1;
     int maxy = map->height - 1;
@@ -2002,15 +1991,15 @@ void TRIBE_Building_Object::M_5350A0()
         for (int i = x0; i <= x1; i++) {
             unsigned char t = map->TerrainAt_481740(i, y0);
             if (t != 1 && t != 2) {
-                fx = i + g_flt_0_5_61C588;
-                fy = y0 + g_flt_0_5_61C588;
+                fx = i + 0.5f;
+                fy = y0 + 0.5f;
                 if (!((Master5350A0*)master_08)->V24(owner_0C, fx, fy, 0, 1, 1, 1, 0, 1, 1, 0, 0))
                     goto place;
             }
             t = map->TerrainAt_481740(i, y1);
             if (t != 1 && t != 2) {
-                fx = i + g_flt_0_5_61C588;
-                fy = y1 + g_flt_0_5_61C588;
+                fx = i + 0.5f;
+                fy = y1 + 0.5f;
                 if (!((Master5350A0*)master_08)->V24(owner_0C, fx, fy, 0, 1, 1, 1, 0, 1, 1, 0, 0))
                     goto place;
             }
@@ -2018,15 +2007,15 @@ void TRIBE_Building_Object::M_5350A0()
         for (int j = y0 + 1; j <= y1 - 1; j++) {
             unsigned char t = map->TerrainAt_481740(x0, j);
             if (t != 1 && t != 2) {
-                fx = x0 + g_flt_0_5_61C588;
-                fy = j + g_flt_0_5_61C588;
+                fx = x0 + 0.5f;
+                fy = j + 0.5f;
                 if (!((Master5350A0*)master_08)->V24(owner_0C, fx, fy, 0, 1, 1, 1, 0, 1, 1, 0, 0))
                     goto place;
             }
             t = map->TerrainAt_481740(x1, j);
             if (t != 1 && t != 2) {
-                fx = x1 + g_flt_0_5_61C588;
-                fy = j + g_flt_0_5_61C588;
+                fx = x1 + 0.5f;
+                fy = j + 0.5f;
                 if (!((Master5350A0*)master_08)->V24(owner_0C, fx, fy, 0, 0, 1, 1, 0, 1, 1, 0, 0))
                     goto place;
             }

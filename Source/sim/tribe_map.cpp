@@ -1349,21 +1349,8 @@ void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
     }
 }
 
-// 2026-12-21 (wave 5, 24 -> 10): the two south-diagonal offsets as `short o_sw = wd - 1; short o_se =
-// wd + 1;` next to o_nw/o_n/o_ne (C2 still computes them at their uses, but the prologue now takes
-// the width in ecx and the se offset is `lea eax,[edx+1]`). Left: x1 in ebx through the x loop (the original
-// reloads it into eax at the latch and copies it to ebx after the loop), so the loop top differs.
-// 2026-12-21 (wave 6, 10 -> 9): the x loop steps `t++, x++` (t first). Left: the latch reloads t into edx
-// and x1 into eax (copied to ebx after the loop), ours t eax / x1 ebx; `row[x]` / `&rows[y][x]` per
-// iteration: 382 / 419, `x1 >= x`: 11.
-// 2026-12-22 wave 8 (9 -> 6): the x-loop body under `if (!IsWater(cur)) {..}` instead of `if (IsWater(cur))
-// continue;` (the latch reload of t into eax and the x1 copy to ebx are now the original's). Left: the sw
-// `bad` test keeps n/e in edx/ecx for its last term (original compares their stack homes each time);
-// `!n && !e`, `!(e || n)`: no change.
-// 2026-12-22 wave 9 (6): ralog: n and e are split pieces with negative priority (-64, edx; ecx) in the sw
-// test, still coloured (a free register); the original reads their stack homes. ifswap/armswap/contwrap/
-// sinkinc/xshape over the body: none.
-WIP_FUNC(0x59B0E0)
+// MATCH (2026-12-23): both passes set `bad`, and the painting is nested under `if (bad)` (no continue after either test).
+MATCH_FUNC(0x59B0E0)
 void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
 #ifndef MATCHED_NATIVE
@@ -1423,8 +1410,8 @@ void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain
                         }
                         char bad = 0;
                         if (pass == 0) {
-                            if (!((n && s) || (e && wt)))
-                                continue;
+                            if ((n && s) || (e && wt))
+                                bad = 1;
                         } else {
                             if (nw && ((ne && !n) || (e && !ne) || (sw && !wt) || (s && !sw) || (se && !s && !e)))
                                 bad = 1;
@@ -1434,32 +1421,32 @@ void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain
                                 bad = 1;
                             if (sw && !bad && ((nw && !wt) || (n && !nw) || (se && !s) || (e && !se) || (ne && !e && !n)))
                                 bad = 1;
-                            if (!bad)
-                                continue;
                         }
-                        if (w->IsWater_59ABF0((char)terrain)) {
-                            if (!Free_59AF30(x, y))
-                                continue;
-                            SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
-                        } else {
-                            if (nw)
-                                SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
-                            if (n)
-                                SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
-                            if (ne)
-                                SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
-                            if (e)
-                                SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
-                            if (se)
-                                SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
-                            if (s)
-                                SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
-                            if (sw)
-                                SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
-                            if (wt)
-                                SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
+                        if (bad) {
+                            if (w->IsWater_59ABF0((char)terrain)) {
+                                if (!Free_59AF30(x, y))
+                                    continue;
+                                SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+                            } else {
+                                if (nw)
+                                    SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
+                                if (n)
+                                    SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
+                                if (ne)
+                                    SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
+                                if (e)
+                                    SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
+                                if (se)
+                                    SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
+                                if (s)
+                                    SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
+                                if (sw)
+                                    SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
+                                if (wt)
+                                    SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
+                            }
+                            changed = 1;
                         }
-                        changed = 1;
                     }
                 }
             }
