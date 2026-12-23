@@ -58,7 +58,7 @@ typedef Vector3 S407CB0Vec3;
 struct TTile492040 {
     char pad_00[5];
     unsigned char f5;             // +0x05
-    char pad_06[28 - 6];
+    char pad_06[PAD(28 - 6, 34)];
 };
 struct TMap492040 {
     char pad_00[PAD(0x8e8c, 36888)];
@@ -107,7 +107,7 @@ public:
 // Subobject at [this+0x08] used by 0x4921F0.
 class T4921F0 {
 public:
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 40)];
     char* field_18;
 };
 
@@ -192,8 +192,8 @@ struct T48CF00Unit {
 };
 
 struct T48CF00Graphic {
-    char pad_00[0x18];
-    int field_18;                 // +0x18
+    char pad_00[PAD(0x18, 40)];
+    PTRINT field_18;                 // +0x18
 };
 
 struct T48CF00Sound {

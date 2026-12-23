@@ -146,7 +146,7 @@ class T583930Obj;
 #include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 #include "sim/T583930Obj.hpp"   // T583930Obj
 class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, PTRINT target); };
-struct T583930InfoW { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct T583930InfoW { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
 
 // 0x583DD0 — at most every 3 s: scatter list +0x148 (8 tiles) away from a
 // class-0x2D object id, list +0x118 (4 tiles) from anything else.

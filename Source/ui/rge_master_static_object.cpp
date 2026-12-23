@@ -114,7 +114,7 @@ TMASTER_TBL_CTOR(TMasterTbl30_477420, TMasterTblBase20)
 // 0x476450 — save the type-50 record after the type-40 save 0x474610; the
 // +0x11C object is saved as its +0x72 id (-1 when absent).
 struct TMasterId72 {
-    char pad_00[0x72];
+    char pad_00[PAD(0x72, 162)];
     short id_72;                  // +0x72
 };
 
@@ -159,7 +159,7 @@ public:
     T479210Obj* Find_5EA880(char type);
 };
 struct T479210World {
-    char pad[0x8c];
+    char pad[PAD(0x8c, 168)];
     T479210Pool* pool_8c;
 };
 class T526890 {
@@ -181,7 +181,7 @@ public:
 // 0x479B10 — save the full base (type-10) record: the field order of the
 // loader 0x4781E0; graphic/sound pointers written as their ids (+0x72 / +0xC,
 // -1 when null), the name with its terminator.
-struct S479B10Gfx { char pad[0x72]; short id; };
+struct S479B10Gfx { char pad[PAD(0x72, 162)]; short id; };
 struct S479B10Snd { char pad[0xc]; short id; };
 #include <string.h>
 
@@ -296,7 +296,7 @@ struct S47A080Obj {
 // (x-2rx,y-2ry), (x,y-2ry) to screen with the map's +0x8EB4/+0x8EB2 tile
 // half-width/height. Returns 1.
 struct S47AAE0Map {
-    char pad_00[0x8eb2];
+    char pad_00[PAD(0x8eb2, 36930)];
     short h_8eb2;                 // +0x8EB2 tile half-height
     short w_8eb4;                 // +0x8EB4 tile half-width
 };

@@ -115,14 +115,14 @@ public:
     virtual void V08();
     virtual char V24(void* player, float fx, float fy, int a4, int a5,
         int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short class_10;              // +0x10
     char pad_12[0x16 - 0x12];
     short kind_16;               // +0x16
-    char pad_18[0x34 - 0x18];
+    char pad_18[PAD(0x34 - 0x18, 48)];
     float f34;                   // +0x34
     float f38;                   // +0x38
-    char pad_3c[0x6e - 0x3c];
+    char pad_3c[PAD(0x6e - 0x3c, 66)];
     short terrain_6e;            // +0x6E
 };
 class S4C4Attrs {

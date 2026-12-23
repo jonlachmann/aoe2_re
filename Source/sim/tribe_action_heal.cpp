@@ -19,7 +19,7 @@ TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542A50(int a1, PTRINT a2)
 // 0x6287CC, code 0x69; aims at the target and takes its position as goal.
 class T542A80Target {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38, y_3c, z_40;       // +0x38
 };
 class T542A80Action {

@@ -28,7 +28,7 @@ void Init_4654D0();
 // 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
 // categories 0/1/2 (and an empty list) report 2.
 struct S4654F0Rec {
-    char pad_000[0x190];
+    char pad_000[PAD(0x190, 444)];
     unsigned char cat_190;        // +0x190
 };
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit

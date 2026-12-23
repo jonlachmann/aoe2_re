@@ -31,7 +31,7 @@ struct T5940C0Civ {
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
 #include "sim/C_vt62C1E0.hpp"   // folded: T596FC0Game, T5940C0App, T593D50Game
 struct T5940C0Proto {
-    char pad_00[0x5a];
+    char pad_00[PAD(0x5a, 138)];
     unsigned char b_5a;           // +0x5A
 };
 #include "types/sim/T59C600Tech.h"
@@ -116,7 +116,7 @@ struct T593D50Effect {
     T593D50Entry* recs_28;        // +0x28
 };
 class T593D50Effects { public: T593D50Effect* M_462B20(short id); };
-struct T593D50Civ { char pad_00[0x2a]; short effect_2a; };
+struct T593D50Civ { char pad_00[PAD(0x2a, 58)]; short effect_2a; };
 struct T593D50World {
     char pad_00[PAD(0x50, 120)];
     short civCount_50;            // +0x50

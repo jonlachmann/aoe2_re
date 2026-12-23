@@ -31,7 +31,7 @@ public:
     float speed_6c;               // +0x6C
     char pad_70[0x78 - 0x70];
     float accel_78;               // +0x78
-    char pad_7c[0x9c - 0x7c];
+    char pad_7c[PAD(0x9c - 0x7c, 36)];
     float angleScale_9c;               // +0x9C angle scale
 
     Vector3 Advance_489C60(Vector3* p, Vector3* dir, float dt);

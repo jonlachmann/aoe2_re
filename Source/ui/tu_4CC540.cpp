@@ -38,7 +38,7 @@ public:
     int SetText_4AF510(short index, const char* text);
     void SetRadioGroup_4AF400(Btn4CC540** group, short n);
     void SetMultiState_4AF490(short n);
-    char pad_04[0x2d4 - 4];
+    char pad_04[PAD(0x2d4 - 4, 912)];
 };
 class C_vt623C5C_4CC540 : public SdBase4CC540 {
 public:

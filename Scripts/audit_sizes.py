@@ -72,7 +72,7 @@ for path in glob.glob(os.path.join(ROOT, "build/matched/Source_*.ll")):
         m = re.search(r"\b(\w+)::(\w+)\(", sig)
         if m and "%class." + m.group(1) in types:
             body[addr] = (m.group(1), measure("%class." + m.group(1), types, memo)[0], src)
-    for m in re.finditer(r"(%\w+) = (?:tail )?call [^@\n]*@_Znwm\(i64 [^\d\n]*(\d+)\)(.*?)(?:invoke|call) [^@\n]*@(_ZN\w+C[12]E\w+)\(ptr [^%\n]*\1\b",
+    for m in re.finditer(r"(%\w+) = (?:tail call|call|invoke) [^@\n]*@_Znwm\(i64 [^\d\n]*(\d+)\)(.*?)(?:invoke|call) [^@\n]*@(_ZN\w+C[12]E\w+)\(ptr [^%\n]*\1\b",
                          text, re.S):
         if m.group(3).count("\n") < 12:
             news.append((int(m.group(2)), m.group(4), src))
@@ -82,10 +82,14 @@ target = {k: v for k, v in re.findall(r'"(\w+::\w+)/\d+": "0x([0-9A-F]+)"', call
 seen = collections.OrderedDict()
 unknown = 0
 unk = []
+# the address in the name is that of a caller, or the constructor's body is on a wrong class (an object list, 0x59BB70)
+OTHER = ("T59DB40List", "T59C600List", "Trk_55B520", "T8eec_47FE40")
 for size, sym, src in news:
     m = re.match(r"_ZN(\d+)", sym)
     n = int(m.group(1))
     cls = sym[m.end():m.end() + n]
+    if cls in OTHER:
+        continue
     addr = target.get(cls + "::" + cls)
     a = re.search(r"_([0-9A-F]{6})$", cls)
     if not addr and a:
@@ -111,8 +115,6 @@ SAME = {"rge_action_bird": "RGE_Action", "rge_action_explore": "RGE_Action", "rg
 SAME.update((a, "RGE_Action") for a in ("tribe_action_auto_convert", "tribe_action_kidnap", "tribe_action_heal", "tribe_action_deposit",
                                         "tribe_action_deselect_when_tasked", "tribe_action_pickup", "tribe_action_shear"))
 for size, addr, cls, src in unk:
-    if cls == "T59DB40List":        # 0x59BB70 is not its constructor
-        continue
     f = where.get(addr) or ""
     f = SAME.get(f, "UnitAIModule" if re.search("unitaimodule|c_vt629ef4", f) and f not in known else f).lower()
     b = known.get(f)

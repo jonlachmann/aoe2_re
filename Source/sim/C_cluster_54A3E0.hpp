@@ -9,7 +9,7 @@
 class Aa53F020;   // TU-local view in sim/C_cluster_54A3E0.cpp
 class C_cluster_54A3E0 {
 public:
-    char pad_0[0x8];
+    char pad_0[PAD(0x8, 16)];
     Aa53F020* field_08;           // +8
     int Other_54A3E0();
     int M_54A430();

@@ -528,7 +528,7 @@ extern int g_path_cost_table_66f64c[];
 // sub_48D440 (VA 0x48D440) - member: stores three args at +0xac, +172, +176.
 class S48D440 {
 public:
-    char pad_00[0xac];
+    char pad_00[PAD(0xac, 240)];
     int field_a;
     int field_b;
     int field_c;

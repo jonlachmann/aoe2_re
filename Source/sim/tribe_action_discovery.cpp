@@ -21,7 +21,7 @@ public:
     T540C10Unit* unit_08;         // +0x08
     char pad_0c[PAD(0x30 - 0x0c, 48)];
     PTRINT type_30;                  // +0x30
-    char pad_34[PAD(0x40 - 0x34, 24)];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     char* seen_40;                // +0x40
 };
 class C_vt628528_540C10 : public T540C10Action {

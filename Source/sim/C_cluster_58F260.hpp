@@ -41,14 +41,14 @@ public:
     virtual void v04();
     virtual void Put_08(short id, PTRINT a);   // +0x08
 };
-#include "types/sim/T59C600Tech.h"   // folded: C_cluster_58F260_Owner
+class RGE_Game_World;
 class C_cluster_58F260 {
 public:
     C_cluster_58F260_Rec* recs_0;            // +0x00
     short count_4;                           // +0x04
     char pad_6[2];
-    T59C600Tech* owner_8;         // +0x08
-    C_cluster_58F260* Load_58F260(int fd, T59C600Tech* owner);
+    RGE_Game_World* owner_8;      // +0x08
+    C_cluster_58F260* Load_58F260(int fd, RGE_Game_World* owner);
     C_cluster_58F260* LoadText_58F65D(char* path);
     void Free_58FA2F();
     bool Forward_58FAA3(short i, PTRINT a);

@@ -48,7 +48,7 @@ public:
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[PAD(4, 4)];
     RGE_Task* type_30;         // +0x30
-    char pad_34[PAD(0x40 - 0x34, 24)];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     int target_id_40;             // +0x40
 };
 class C_vt6286E8_541250 : public T541250Action {

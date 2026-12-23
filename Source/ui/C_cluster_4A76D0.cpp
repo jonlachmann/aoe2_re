@@ -48,7 +48,7 @@ struct PQuads_4A8010;
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41C; }
 #include "ui/C_cluster_49B030.hpp"   // folded: S483D70Vis, T49B660, PObs_4A7720
-struct PList_4A7720 { char pad[0xc]; int count; char pad10[0xc]; int field_1c; };
+struct PList_4A7720 { char pad[PAD(0xc, 20)]; int count; char pad10[PAD(0xc, 20)]; int field_1c; };
 
 MATCH_FUNC(0x4A7720)
 int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, PTRINT targetId,
@@ -108,11 +108,11 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, PT
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class PPath_4A7900 {
 public:
-    char pad[0xc];
+    char pad[PAD(0xc, 20)];
     int count_0c;
-    char pad10[0x18 - 0x10];
+    char pad10[PAD(0x18 - 0x10, 16)];
     float len_18;
-    char pad1c[0x34 - 0x1c];
+    char pad1c[PAD(0x34 - 0x1c, 28)];
     PPath_4A7900(int a1);
     ~PPath_4A7900();
     void ComputeLength_4A70C0();

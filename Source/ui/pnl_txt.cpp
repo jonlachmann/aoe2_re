@@ -343,10 +343,10 @@ struct T4BAFB0Master {
     T59C600Tech* techs_1f4;
 };
 struct T4BAFB0Player {
-    char pad_00[0x70];
+    char pad_00[PAD(0x70, 116)];
     int count_70;
     T4BAFB0Obj** objs_74;
-    char pad_78[0x102c - 0x78];
+    char pad_78[PAD(0x102c - 0x78, 4256)];
     T59C600Tech* techs_102c;
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

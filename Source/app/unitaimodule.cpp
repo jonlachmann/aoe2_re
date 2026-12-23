@@ -77,7 +77,7 @@ struct S412C30List {
         }
     }
 };
-class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
+class S412C30Grp { public: int F_46E810(int a); int F_46E890(); char pad_00[PAD(0xf4, 304)]; int field_f4; char pad_f8[PAD(0x244, 620)]; int field_33c; };
 class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
@@ -153,7 +153,7 @@ extern OccGrid* g_occ_grid_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
-class S413Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); void F_46FA60(int id, int a, PTRINT caller, int b, int c); char pad_00[0xf4]; int field_f4; };
+class S413Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); void F_46FA60(int id, int a, PTRINT caller, int b, int c); char pad_00[PAD(0xf4, 304)]; int field_f4; };
 struct S413MapDim { char pad_00[PAD(8, 16)]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
 #include "sim/S4199Rec.hpp"
@@ -319,7 +319,7 @@ class T416610Act { public: int Get_5BF820(); };
 class S417250Get { public: int Get_5BF820(); PTRINT GetCurrentPanel_49F620(); };
 
 class S417A40Obj;
-class S417A40Grp { public: int F_46E810(int a); char pad_00[0xf4]; int field_f4; char pad_f8[0x244]; int field_33c; };
+class S417A40Grp { public: int F_46E810(int a); char pad_00[PAD(0xf4, 304)]; int field_f4; char pad_f8[PAD(0x244, 620)]; int field_33c; };
 #include "app/S417A40Obj.hpp"   // S417A40Obj
 #include "app/S417A40AI.hpp"   // S417A40AI
 
@@ -372,7 +372,7 @@ public:
     virtual Vector3 Pos_23C();   // +0x23C
 };
 #include "app/S418930Obj.hpp"   // S418930Obj
-class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); char pad_00[0xf4]; int field_f4; };
+class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); char pad_00[PAD(0xf4, 304)]; int field_f4; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class S418930Map { public: float F_4A71D0(Vector3 p); };
 
@@ -3644,7 +3644,7 @@ void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
 {
     char buf[0x400];
     if (unit_04 != 0) {
-        vsprintf_5FD11E(buf, fmt, &val);
+        vsprintf_5FD11E(buf, fmt, (char*)&val);
         unit_04->Log_16C(buf);
     }
 }

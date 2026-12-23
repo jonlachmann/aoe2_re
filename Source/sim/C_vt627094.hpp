@@ -34,7 +34,7 @@ struct T627094Tile {
     unsigned char field_06;       // +0x06 elevation
     char pad_07[0x0f - 7];
     unsigned char field_0f;       // +0x0f
-    char pad_10[0x1c - 0x10];
+    char pad_10[PAD(0x1c - 0x10, 24)];
 };
 
 struct T627094Map {
@@ -59,7 +59,7 @@ class RGE_Player;
 #include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 
 struct T627094DamageGfx {
-    int field_00;                 // +0x00 graphic
+    PTRINT field_00;              // +0x00 graphic
     unsigned char field_04;       // +0x04 hp percent
     unsigned char field_05;       // +0x05 apply mode
     char pad_06[2];

@@ -168,7 +168,7 @@ public:
     char pad_16[PAD(0x40, 100)];
     char b_56;                  // +0x56
 };
-struct T5C9790TypeId { char pad_00[0x10]; short id_10; };
+struct T5C9790TypeId { char pad_00[PAD(0x10, 28)]; short id_10; };
 class T5C9790Obj {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -405,7 +405,7 @@ extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c
 // with +0x06 == a and +0x08 == b.
 class T5CE6E0Entry { public: char pad_00[6]; short a_6; short b_8; };
 class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_8; };
-class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
+class T5CE6E0Obj { public: char pad_00[PAD(0xf8, 320)]; T5CE6E0List* list_f8; };
 
 extern char** g_ai_file_names_7715e0;
 extern int g_ai_file_count_7715e4;

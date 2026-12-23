@@ -54,7 +54,7 @@ TPtListC0::~TPtListC0() { ClearThunk_4A6ED0(); }
 struct TObTile {                          // 28-byte map tile record
     char pad_00[5];
     unsigned char terrain_05;             // +0x05
-    char pad_06[0x1C - 6];
+    char pad_06[PAD(0x1C - 6, 34)];
 };
 #include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 

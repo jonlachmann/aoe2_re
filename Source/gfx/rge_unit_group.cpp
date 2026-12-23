@@ -188,7 +188,7 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 // +0x169 mode (0..3, ties to the lower one), then store `stance` in every
 // member's AI +0x190 vote; with a1 == 1 also push the picked stance (0x4174A0).
 struct TUGAI169 {
-    char pad_00[0x169];
+    char pad_00[PAD(0x169, 397)];
     unsigned char mode_169;       // +0x169
 };
 

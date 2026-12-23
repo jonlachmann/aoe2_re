@@ -144,7 +144,7 @@ class T5BE0A0Master { public: virtual void V00(); virtual void V04(); virtual vo
     virtual void V20();
     virtual char Make_24(TRIBE_Player* p, float x, float y, int a, int b, int c, int d, int e, int f,
                          int g, int h, int i);   // +0x24
-    int pad_04[0x34 / 4 - 1];
+    int pad_04[PAD(0x34 / 4 - 1, 19)];
     float size_34;                // +0x34
     float size_38;                // +0x38
 };

@@ -349,6 +349,9 @@ def main():
     exe = pefile.PE(args.exe, fast_load=True)
     text, result = [], {}
     needset = set(need)
+    # one address serving classes whose fields differ natively: view -> body class (host/matched_folded.cpp)
+    folded = {(v, int(a, 16)): "Fold_%s_%s" % (c, a) for a, d in
+              json.load(open(ROOT + "/data/folded.json")).items() for c, vs in d.items() for v in vs}
     for s in need:
         views = sigs.get(s, {})
         view = max(views.values(), key=lambda g: RANK.get(g[1][0], 3)) if views else None
@@ -367,7 +370,10 @@ def main():
             why = "no signature"
         elif a:
             cand = [(d, f) for d, fs in by_addr[a] for f in fs if sigs.get(d, {}).get(f, (0,))[0]]
-            own = [c for c in cand if c[1] == owner.get(a)]
+            own = [c for c in cand if c[1] == owner.get(a) and not dem[c[0]].startswith("Fold_")]
+            fold = folded.get((dem[s].partition("::")[0], a))
+            if fold:
+                own = [c for c in cand if dem[c[0]].startswith(fold + "::")]
             why = "no compiled body"
             for d, f in own or cand:
                 g = sigs[d][f]

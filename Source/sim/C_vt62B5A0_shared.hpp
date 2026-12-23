@@ -5,16 +5,16 @@
 
 class T59E910Proto {
 public:
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char type_04;        // +0x04
-    char pad_05[3];
+    char pad_05[PAD(3, 7)];
     PTRINT name_08;                  // +0x08
-    char pad_0c[0x54 - 0x0c];
+    char pad_0c[PAD(0x54 - 0x0c, 108)];
     short w_54;                   // +0x54
     char pad_56[0x5a - 0x56];
     unsigned char b_5a;           // +0x5A
     unsigned char b_5b;           // +0x5B
-    char pad_5c[0x180 - 0x5c];
+    char pad_5c[PAD(0x180 - 0x5c, 356)];
     short w_180;                  // +0x180
     int Get_40A430();
     int Get_47ADA0();

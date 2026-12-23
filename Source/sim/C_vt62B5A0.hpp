@@ -239,7 +239,7 @@ public:
 class TB5List104 { public: void BindUnit_550380(PTRINT a1, int a2); void M_550600(int a1, int a2, int a3, float a4, float a5, PTRINT a6, int a7); };
 class TB5Obj1658 {
 public:
-    char pad_000[0x104];
+    char pad_000[PAD(0x104, 288)];
     int doctrine_104;             // +0x104 (0x5A0640)
     int Get_562EE0(int index);    // goal value (0x5A0640)
     void Clear_55EB20(int a1, int a2);
@@ -283,7 +283,7 @@ public:
     void AddSN_580B30(int a1, int a2, int a3);
     char pad_04[PAD(0xf0 - 4, 248)];
     TacticalAIGroup* group_f0;         // +0xF0 selected AI group
-    char pad_f4[0x564 - 0xf4];
+    char pad_f4[PAD(0x564 - 0xf4, 1220)];
     TB5Rec40E4 rec_564[0x32];   // +0x564
     TB5Rec40E4* FindSN_580920(PTRINT id);
 };
@@ -326,7 +326,7 @@ public:
     TB5Dipl1348 dipl_1348;        // +0x1348
     char pad_1349[PAD(0x1498 - 0x1349, 359)];
     TB5Diff1498 diff_1498;        // +0x1498
-    char pad_1499[PAD(0x1658 - 0x1499, 471)];
+    char pad_1499[PAD(0x1658 - 0x1499, 467)];
     TB5Obj1658 obj_1658;          // +0x1658
     char pad_1760[PAD(0x3818 - 0x1760, 8548)];   // +0x3720 resource module (TribeResourceAIModule)
     TB5View3818 plan_3818;        // +0x3818
@@ -348,7 +348,7 @@ class TB5FormGroup {
 public:
     virtual void V00();
     virtual float* Pos_04();
-    char pad_04[0xc4 - 4];
+    char pad_04[PAD(0xc4 - 4, 216)];
     int id_c4;                    // +0xC4
 };
 class TB5Obj84 {

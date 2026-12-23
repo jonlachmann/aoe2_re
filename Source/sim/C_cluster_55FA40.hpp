@@ -100,7 +100,7 @@ public:
                             int a8, int a9, int a10, int a11, int a12);
 };
 // local view kept: T5E5CF0Map's tile struct is TU-private and lacks 0x481740.
-struct MapTile55FA40 { char pad_00[6]; unsigned char f6; char pad_07[0x1c - 7]; };
+struct MapTile55FA40 { char pad_00[6]; unsigned char f6; char pad_07[PAD(0x1c - 7, 33)]; };
 class Map55FA40 {
 public:
     unsigned char Terrain_481740(short x, short y);

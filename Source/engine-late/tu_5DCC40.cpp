@@ -12,7 +12,7 @@
 extern int g_vis_off_77267c;
 
 #include "globals.hpp"
-struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
+struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[PAD(0x1c - 0xa, 30)]; };  // 28 bytes
 class VisExplore {
 public:
     char pad_00[0xc];

@@ -30,7 +30,7 @@ struct TKey405B70 {
 struct TSrc405B70 {
     int pad_0;
     int field_04;                 // +0x04
-    char pad_8[0x38 - 8];
+    char pad_8[PAD(0x38 - 8, 84)];
     float field_38;                 // +0x38
     float field_3C;                 // +0x3C
     float field_40;                 // +0x40

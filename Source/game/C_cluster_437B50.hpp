@@ -14,10 +14,8 @@ class TCommunications_Handler;
 
 struct G437B50 {
     unsigned int Data1;
-    NPAD(4, 4)
     unsigned short Data2;
     unsigned short Data3;
-    NPAD(8, 4)
     unsigned char Data4[8];
 };
 

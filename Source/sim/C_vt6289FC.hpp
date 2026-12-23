@@ -215,8 +215,8 @@ struct TNode546180 {
 
 class C_vt6289FC {
 public:
-    int vt_0;     // +0x00
-    int field_4;  // +0x04
+    PTRINT vt_0;     // +0x00
+    PTRINT field_4;  // +0x04
     TNode546180* list_8;  // +0x08
     C_vt6289FC* Init_545050(PTRINT a1);   // 0x545050 ctor wrapper (0x405790 base)
     void M_545090();

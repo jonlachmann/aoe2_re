@@ -6,7 +6,7 @@
 
 class C_cluster_5B4540 {
 public:
-    char pad_00[0x1458];
+    char pad_00[PAD(0x1458, 5356)];
     int field_1458;               // +0x1458
 
     int Get_5B4540();

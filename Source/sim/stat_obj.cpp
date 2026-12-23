@@ -210,7 +210,7 @@ public:
 // 0x529B90 — save: owner/type/target/link ids, the position and state
 // fields, the +0x5C id list and the sprite record (0x41A630).
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
-struct Target529B90 { char pad_00[0x72]; short id_72; };
+struct Target529B90 { char pad_00[PAD(0x72, 162)]; short id_72; };
 #include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
 #include "app/C_vt61DDB0.hpp"
 
@@ -3333,7 +3333,9 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
             return;
         ((Fn627094Printf3)sub_5FD58E)(g_unit_log_file_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
     }
-    vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
+    va_list ap;
+    va_start(ap, fmt);
+    vsprintf_5FD11E(buf, fmt, ap);
     if (strlen(buf) != 0 && owner_0c && owner_0c->world_8c)
         ((Fn627094Printf5)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else

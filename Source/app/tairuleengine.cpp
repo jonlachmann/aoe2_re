@@ -104,7 +104,7 @@ int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn)
 }
 
 MATCH_FUNC(0x40ED40)
-int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, int b)
+int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, PTRINT b)
 {
     int r = AddAction_40E0B0(a, b);
     if (r == -1)
@@ -393,7 +393,7 @@ MATCH_FUNC(0x40F4C0)
 int TAIRuleEngine::Top_40F4C0()
 {
     int index = this->load_if_depth_EA4;
-    return *(int*)((char*)this + OFF(TAIRuleEngine, 0xea4, 4128) + index * 4);
+    return *(int*)((char*)this + OFF(TAIRuleEngine, 0xea4, 4000) + index * 4);
 }
 
 // Nesting depth for a new rule/expression level (max 16).

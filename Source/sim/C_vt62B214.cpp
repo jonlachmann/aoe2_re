@@ -12,7 +12,7 @@ extern int __stdcall sub_58A5C0(TlTask62B214* t);   // base task lookup delegate
 class TBase598360 {
 public:
     PTRINT vtbl_0;
-    int field_4;
+    PTRINT field_4;
     unsigned short field_8;
     TBase598360() { ((S58A130*)this)->Init_58A130(); }
     ~TBase598360();

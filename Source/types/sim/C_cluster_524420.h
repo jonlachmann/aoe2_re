@@ -11,7 +11,7 @@ public:
     void *f_0;  // +0x0 (T524Node *) aka field_00
     void *f_4;  // +0x4 (T524Node *) aka field_04
     void *f_8;  // +0x8 (T524Node *) aka field_08
-    char slots_0c[240];  // +0xC (T524Node *[60])
+    void *slots_0c[60];  // +0xC (T524Node *[60])
     int slot_fc;  // +0xFC
     RGE_Game_World *world_100;  // +0x100
     unsigned int time_104;  // +0x104

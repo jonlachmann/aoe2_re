@@ -39,7 +39,7 @@ extern char g_vt_61CB58f;
 // 0x406380 — slot: state 1 is done; state 6 works the target at the unit's
 // rate (player +0x8C rate * master +0x104 * data +0x1C) and counts the gained
 // amount off +0x2C; an exhausted job with an empty unit calls unit slot +0x74.
-struct P406380 { char pad_00[0xa8]; float rate_a8; };
+struct P406380 { char pad_00[PAD(0xa8, 216)]; float rate_a8; };
 class O406380 {
 public:
     virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3();
@@ -51,10 +51,10 @@ public:
     virtual void o24(); virtual void o25(); virtual void o26(); virtual void o27();
     virtual void o28(); virtual void o29();
     virtual void V_78(short id, float amount, int a3);   // +0x78
-    char pad_04[0x8c - 4];
+    char pad_04[PAD(0x8c - 4, 160)];
     P406380* field_8c;            // +0x8C
 };
-struct M406380 { char pad_00[0x104]; float field_104; };
+struct M406380 { char pad_00[PAD(0x104, 336)]; float field_104; };
 class U406380 {
 public:
     virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();

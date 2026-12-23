@@ -11,7 +11,7 @@
 #include "Function.hpp"
 
 struct Res538660 { float f[0x2b4 / 4]; };
-struct Own538660 { char pad_00[0xa8]; Res538660* res_a8; };
+struct Own538660 { char pad_00[PAD(0xa8, 216)]; Res538660* res_a8; };
 struct Pt538660 { short x; short y; };
 class S539870Node;
 class S538660 {

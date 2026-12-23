@@ -143,7 +143,9 @@ void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
     {
         if (g_ai_log_file_662BE8 != 0)
         {
-            vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
+            va_list ap;
+            va_start(ap, fmt);
+            vsprintf_5FD11E(buf, fmt, ap);
             if (strlen(buf) != 0)
                 ((Fn5FD58E_5)sub_5FD58E)(g_ai_log_file_662BE8, (const char*)ADDR(0x64d444), m->player_4c, m->named_04.name_08, buf);
             else

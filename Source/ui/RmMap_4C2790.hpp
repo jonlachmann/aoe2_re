@@ -8,12 +8,13 @@ struct RmTile_4C2790 {
     unsigned char b4;   // +4
     unsigned char terrain_5;   // +5 terrain
     unsigned char elevation_6;   // +6 elevation
-    char pad7[0x1c - 7];
+    char pad7[PAD(0x1c - 7, 33)];
 };
 class RmMap_4C2790 {
 public:
     char pad0[0x10];
     RmTile_4C2790** rows; // +0x10
+    NPAD(14, 4)
     int w;                // +0x14
     int h;                // +0x18
     unsigned char Check_4C2790(unsigned char terr, int x, int y, int radius, unsigned char need, unsigned char minElev);

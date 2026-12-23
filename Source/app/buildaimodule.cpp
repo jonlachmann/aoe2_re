@@ -23,14 +23,12 @@ public:
 class T_40A480 : public B40A480 {
 public:
     N40A480 list_f0;              // +0xF0
-    int count_1a0;                // +0x1A0
     int field_1a4;                // +0x1A4
     char name_1a8[0x101];         // +0x1A8
     char name_2a9[0x101];         // +0x2A9
     char name_3aa[0x101];         // +0x3AA
     char name_4ab[0x101];         // +0x4AB
     int field_5ac;                // +0x5AC
-    NPAD(5b0, 4)
     PTRINT field_5b0;                // +0x5B0
     int field_5b4;                // +0x5B4
     int field_5b8;                // +0x5B8

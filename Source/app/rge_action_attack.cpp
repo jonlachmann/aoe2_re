@@ -106,7 +106,7 @@ public:
 // (+0x72) of the three master-object references (-1 when unset).
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
-struct Id72_4013F0 { char pad[0x72]; short id_72; };
+struct Id72_4013F0 { char pad[PAD(0x72, 162)]; short id_72; };
 // 0x61C71C action (type 3): +0x30 parameter, +0x40 flag (1 by default).
 #define T3_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -190,7 +190,7 @@ class U401930;
 // from the old task entry to the new one, else from the actor's current
 // master defaults (+0xC8/+0x11C/+0x18) to the new master's.
 struct E_402890 {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 92)];
     int f34, f38, f3c, f40;       // +0x34..+0x40
 };
 

@@ -88,7 +88,7 @@ public:
     short notify_1ee;             // +0x1EE pending notify id (58BA90 cmd 9)
 };
 struct S622368Unit {
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };
@@ -106,9 +106,9 @@ public:
 };
 // Selection entry at +0x1A8 (4ADEF0): the unit-selection list (max 40).
 struct S622368Slot {
-    char pad_00[0x20];
-    int f20;                      // +0x20
-    char pad_24[0x48 - 0x24];
+    char pad_00[PAD(0x20, 64)];
+    PTRINT f20;                      // +0x20
+    char pad_24[PAD(0x48 - 0x24, 40)];
     unsigned char b48;            // +0x48
 };
 // The +0x8C world.

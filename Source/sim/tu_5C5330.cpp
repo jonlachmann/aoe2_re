@@ -52,12 +52,12 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void Slot16(int x0, int y0, int x1, int y1, int a5);     // +0x40
-    int f4;
+    PTRINT f4;
     int width_8;                  // +0x08
     int height_c;                 // +0x0C
-    char pad10[0x8e8c - 0x10];
+    char pad10[PAD(0x8e8c - 0x10, 36864)];
     struct G7AB0Tile** rows_8e8c; // +0x8E8C tile rows
-    char pad8e90[0x8ece - 0x8e90];
+    char pad8e90[PAD(0x8ece - 0x8e90, 74)];
     char f8ece;                   // +0x8ECE
 };
 class G62C7CCWorld {
@@ -71,15 +71,15 @@ public:
     virtual char Cmd_E8(RGE_Action_Object* o);                           // +0xE8
     virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
     virtual char Cmd_F0(float x, float y);                        // +0xF0
-    char pad_04[PAD(0x74 - 4, 184)];
+    char pad_04[PAD(0x74 - 4, 112)];
     class G73C0Type** types_74;   // +0x74
     struct G66F0List* sel_78;     // +0x78 selection list
-    char pad_7c[PAD(0x9c - 0x7c, 36)];
+    char pad_7c[PAD(0x9c - 0x7c, 64)];
     int id_9c;                    // +0x9C player id
-    char pad_a0[PAD(0x168 - 0xa0, 252)];
+    char pad_a0[PAD(0x168 - 0xa0, 228)];
     float x_168;                  // +0x168 view position
     float y_16c;                  // +0x16C
-    char pad_170[0x1a4 - 0x170];
+    char pad_170[PAD(0x1a4 - 0x170, 56)];
     RGE_Action_Object* f1a4;                     // +0x1A4 selected object
     RGE_Action_Object* sel_1a8[40];      // +0x1A8
     int f248;                     // +0x248
@@ -200,8 +200,8 @@ public:
 struct G68A0Player {
     char pad0[0x74];
     G68A0Type** types_74;         // +0x74
-    char pad78[0x158 - 0x78];
-    int f158;                     // +0x158
+    char pad78[PAD(0x158 - 0x78, 280)];
+    PTRINT f158;                     // +0x158
 };
 
 // 0x5C6BF0 — C_vt62C7CC (main view): draw the wall-placement ghosts for the

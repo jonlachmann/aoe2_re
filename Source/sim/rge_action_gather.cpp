@@ -123,8 +123,8 @@ class P403FC0;
 // 0x4053F0 — same id/threshold guard, default value from the nested pointers.
 class T4053F0Inner {
 public:
-    char pad_00[0x18];
-    int field_18;                 // +0x18
+    char pad_00[PAD(0x18, 40)];
+    PTRINT field_18;                 // +0x18
 };
 
 #undef T5_FIELDS

@@ -97,9 +97,9 @@ struct T4AA600Info {
     short s_2c;                   // +0x2C
 };
 #include "sim/tribe_player_rge_player_shared2.hpp"   // T4AA600World, T4AA600Vec_4AF060
-class T4AA600List_49A160 { public: T4AA600List_49A160(int size, int grow); char pad_00[0x18]; };
-class T4AA600Obj_45D960 { public: T4AA600Obj_45D960(void* p, int n); char pad_00[0x1c]; };
-class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[0x14]; };
+class T4AA600List_49A160 { public: T4AA600List_49A160(int size, int grow); char pad_00[PAD(0x18, 32)]; };
+class T4AA600Obj_45D960 { public: T4AA600Obj_45D960(void* p, int n); char pad_00[PAD(0x1c, 48)]; };
+class T4AA600Obj_436E30 { public: T4AA600Obj_436E30(void* p); char pad_00[PAD(0x14, 32)]; };
 // One field list for the player-ctor views (0x4A9FD0 load, 0x4AA600 new).
 #define C622368_VIEW_FIELDS \
     PTRINT vt_00; \
@@ -327,7 +327,7 @@ class N_476BB0 { public: N_476BB0(int fd, PTRINT a, PTRINT b, int f); char pad_0
 class N_473CD0 { public: N_473CD0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x11c, 376)]; };
 class N_474D90 { public: N_474D90(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x16c, 480)]; };
 class N_476770 { public: N_476770(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
-struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
+struct T4ABBD0Civ { char pad_00[PAD(0x1c, 32)]; PTRINT set_1c; };
 
 // 0x4AC420 — index the +0x74 type-record table by the signed short id and,
 // when the record exists, store the arg byte through 0x47A910 (at +0x5A when

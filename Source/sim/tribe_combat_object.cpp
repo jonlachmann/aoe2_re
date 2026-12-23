@@ -231,7 +231,7 @@ public:
 
 // Helpers for 0x534940.
 #include "ui/C_vt621200.hpp"   // folded: Unit627428, GarMaster52E420, Item537510Master, S534940Gfx, S537150Master, S537C90Kind, Master537610
-struct S534940Obj { char pad_00[0x44]; float f44; };
+struct S534940Obj { char pad_00[PAD(0x44, 108)]; float f44; };
 
 #include "game/rge_combat_object_tribe_combat_object_shared.hpp"   // VtMFB0
 
@@ -245,7 +245,7 @@ extern float g_flt_inv_32767_61cca0;
 class T534C10Obj {
 public:
     void TargetPoint_487D10(PTRINT a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
-    char pad_00[0x178];
+    char pad_00[PAD(0x178, 516)];
     int f178;
 };
 
@@ -431,9 +431,9 @@ class T408200Call { public: void MoveTo_408200(PTRINT target, float x, float y, 
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 
-struct Tgt52E420 { char pad_00[0x5e]; short frames_5e; short icons_60; };
+struct Tgt52E420 { char pad_00[PAD(0x5e, 142)]; short frames_5e; short icons_60; };
 #include "game/Master52E420.hpp"   // Master52E420
-struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
+struct OwnA2_52E420 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0xa2 - 0x90, 30)]; char fA2; };
 #define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420
@@ -546,7 +546,7 @@ class T538150AI { public: int M_419F60(); };
 extern float g_flt_26_627c08;
 extern float g_flt_51_627c04;
 struct S537150Target {
-    char pad_00[0x60];
+    char pad_00[PAD(0x60, 144)];
     short count_60;               // +0x60
 };
 

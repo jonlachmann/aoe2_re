@@ -171,11 +171,11 @@ struct ViewObject {
 };
 
 struct ViewObjTable {
-    char pad_00[0x10];
+    char pad_00[PAD(0x10, 24)];
     unsigned f10;                 // +0x10 (bits 7..9 / 8..9: 0x5D5210 colour)
     char pad_14[0x34 - 0x14];
     ViewMap* map;                 // +0x34
-    char pad_38[0xac - 0x38];
+    char pad_38[PAD(0xac - 0x38, 200)];
     ViewObject** objs;            // +0xAC
 };
 

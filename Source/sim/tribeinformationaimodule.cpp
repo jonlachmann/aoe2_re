@@ -464,7 +464,7 @@ public:
 };
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 struct Bodies55F200 { TZoneMapData* Build_5EC5D0(PTRINT tbl, int n, int* out); };
-struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
+struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[PAD(0x1c - 6, 34)]; };
 struct Ctx55F200 { char pad_00[PAD(0x88, 160)]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
 struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[PAD(0x8c - 0x78, 40)]; RGE_Game_World* world_8c; };
 struct Block55F200 { PTRINT Blocked_40C980(float x, float y); };
@@ -516,7 +516,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
 
 // 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
-struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
+struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[PAD(0x1c - 6, 34)]; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
 struct Ctx55F850 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 struct Player55F850 { char pad_00[PAD(0x5278, 21784)]; Ctx55F850* ctx_5278; };
@@ -736,7 +736,7 @@ public:
     char Zone_52BEA0();
     char ZoneAt_52BDB0(int x, int y);
 };
-struct Tile565E30 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
+struct Tile565E30 { char pad_00[5]; unsigned char terrain_5; char pad_06[PAD(0x1c - 6, 34)]; };
 struct Map565E30 { char pad_00[PAD(0x8e8c, 36888)]; Tile565E30** rows_8e8c; };
 
 // 0x566A50 — distance to the nearest listed (+0x338) building that o's unit

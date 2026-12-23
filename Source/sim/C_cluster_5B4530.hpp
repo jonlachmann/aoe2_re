@@ -6,7 +6,7 @@
 
 class C_cluster_5B4530 {
 public:
-    char pad_00[0x1458];
+    char pad_00[PAD(0x1458, 5356)];
     int field_1458;               // +0x1458
     unsigned char field_145C;     // +0x145C
 

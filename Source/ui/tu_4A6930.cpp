@@ -98,17 +98,17 @@ MATCH_FUNC(0x4A6930)
 S4A6930* S4A6930::Init_4A6930()
 {
     id_0 = g_ptlist_next_id_66f63c;
-    field_4[0] = 0;
-    field_4[1] = 0;
-    field_4[2] = 0;
-    field_4[3] = 0;
-    field_4[4] = -1;
-    field_4[5] = 0;
-    field_4[6] = 0;
-    field_4[7] = 0;
-    field_4[8] = -1;
-    field_4[9] = 0;
-    field_4[10] = 10;
+    field_4 = 0;
+    field_8 = 0;
+    field_c = 0;
+    field_10 = 0;
+    field_14 = -1;
+    field_18 = 0;
+    field_1c = 0;
+    field_20 = 0;
+    field_24 = -1;
+    field_28 = 0;
+    field_2c = 10;
     field_30 = 0;
     field_30 = 0;
     g_ptlist_next_id_66f63c++;

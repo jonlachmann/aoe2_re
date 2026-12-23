@@ -113,7 +113,7 @@ public:
 // its +0x33C must be -1; else the current action's state (+0x0C) is one of
 // 0/1/2/3/13/14, or it is a targetless type 107 action at time -1.
 struct T408A00Unit {
-    char pad_00[0x33c];
+    char pad_00[PAD(0x33c, 928)];
     int field_33c;
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World

@@ -109,7 +109,7 @@ public:
 
 class T53Unit {
 public:
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
     float f40;                    // +0x40

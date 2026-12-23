@@ -12,10 +12,10 @@ public:
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
     virtual void v64();
     virtual RGE_Action_Object* Make_68(T58B050Player* p, float x, float y, int z, int w);   // +0x68
-    char pad_04[0x10 - 4];
+    char pad_04[PAD(0x10 - 4, 20)];
     short w10;                    // +0x10
-    char pad_12[0x5a - 0x12];
+    char pad_12[PAD(0x5a - 0x12, 108)];
     char b5a;                     // +0x5A
-    char pad_5b[0x1f8 - 0x5b];
+    char pad_5b[PAD(0x1f8 - 0x5b, 493)];
     short w1f8;                   // +0x1F8
 };

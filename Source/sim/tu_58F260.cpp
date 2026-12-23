@@ -239,7 +239,7 @@ extern int g_upgrade_scan_ids_75fbec[25];
 // length-prefixed string). Under /Od the local stack slots follow the names:
 // the inner counter must be `m` to land at [ebp-0xC].
 MATCH_FUNC(0x58F260)
-C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, T59C600Tech* owner)
+C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, RGE_Game_World* owner)
 {
     short i;
     short len;
@@ -248,7 +248,7 @@ C_cluster_58F260* C_cluster_58F260::Load_58F260(int fd, T59C600Tech* owner)
     owner_8 = owner;
     sub_4BE980(fd, &count_4, 2);
     if (count_4 > 0) {
-        recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(0x44, count_4);
+        recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(sizeof(C_cluster_58F260_Rec), count_4);
         for (i = 0; i < count_4; i++) {
             n = 6;
             if (g_save_version_6611fc < 9.72f)
@@ -314,7 +314,7 @@ C_cluster_58F260* C_cluster_58F260::LoadText_58F65D(char* path)
     src = fopen_5FCE01(path, "r");
     if (src) {
         if (fscanf_5FE1FC(src, "%d %d", &count_4, &total) != -1 && count_4 > 0) {
-            recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(0x44, count_4);
+            recs_0 = (C_cluster_58F260_Rec*)calloc_5F8FF0(sizeof(C_cluster_58F260_Rec), count_4);
             for (index = 0; index < total; index++) {
                 fscanf_5FE1FC(src, "%d", &id);
                 fscanf_5FE1FC(src, "%s %hd %hd %hd %hd %hd %hd %hd %hd %hd", name, &recs_0[id].w10,
@@ -365,7 +365,7 @@ bool C_cluster_58F260::Forward_58FAA3(short i, PTRINT a)
     if (i < 0 || i > count_4)
         return false;
     if (recs_0[i].id_28 >= 0)
-        ((C_cluster_58F260_Sink*)owner_8->sink_58)->Put_08(recs_0[i].id_28, a);
+        ((C_cluster_58F260_Sink*)owner_8->tech_58)->Put_08(recs_0[i].id_28, a);
     return true;
 }
 

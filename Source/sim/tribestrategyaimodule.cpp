@@ -45,7 +45,7 @@ struct L56DEA0 : List55FA40 {
 struct S56DEA0 {
     __declspec(nothrow) S56DEA0(); // 0x56C630
     ~S56DEA0();                    // 0x56CB50
-    char pad[0x3c0];
+    char pad[PAD(0x3c0, 968)];
 };
 class C_vt629B74_56DEA0 : public B56DEA0 {
 public:
@@ -101,7 +101,7 @@ struct L56E030 : List55FA40 {
 struct S56E030 {
     __declspec(nothrow) S56E030(); // 0x56C630
     ~S56E030();                    // 0x56CB50
-    char pad[0x3c0];
+    char pad[PAD(0x3c0, 968)];
 };
 class C_vt629B74_56E030 : public B56E030 {
 public:

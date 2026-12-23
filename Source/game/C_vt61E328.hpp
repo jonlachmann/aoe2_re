@@ -9,8 +9,8 @@
 
 struct S436B20Sub {
 public:
-    char pad_00[0x18];
-    int field_18;
+    char pad_00[PAD(0x18, 40)];
+    PTRINT field_18;
 };
 
 struct T435AD0Type;

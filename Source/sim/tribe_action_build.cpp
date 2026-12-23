@@ -103,7 +103,7 @@ public:
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[PAD(4, 4)];
     void* type_30;                // +0x30
-    char pad_34[PAD(0x40 - 0x34, 24)];
+    char pad_34[PAD(0x40 - 0x34, 20)];
     int f40;                      // +0x40
     void M_409AD0(RGE_Static_Object* t);
 };
@@ -148,7 +148,7 @@ TRIBE_Action_Build* TRIBE_Action_Build::Init_53D9A0(PTRINT a1, PTRINT a2, float 
 
 // 0x53D9F0 — dtor: release the claim on the live target (its +0x194
 // count, +0x40 flag), then the base action dtor 0x409630.
-struct O53D9F0 { char pad_00[0x194]; unsigned char b194; };
+struct O53D9F0 { char pad_00[PAD(0x194, 552)]; unsigned char b194; };
 class C_vt62819C_53D9F0 : public B53D900Action {
 public:
     ~C_vt62819C_53D9F0();
@@ -274,7 +274,7 @@ public:
     int f24c;                     // +0x24C
     char Next_4923D0(int x0, int y0, int x1, int y1, int* x, int* y);
 };
-class T53DAC0Claim { public: char pad_00[0x194]; unsigned char workers_194; };
+class T53DAC0Claim { public: char pad_00[PAD(0x194, 552)]; unsigned char workers_194; };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T53DAC0Move {
 public:
@@ -460,7 +460,7 @@ class TRIBE_Building_Object;
 #include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
 #include "ui/C_vt621200.hpp"   // folded: T53E1C0Master
 #include "sim/C_vt627428.hpp"   // folded: T53E1C0Obj
-class T53E1C0Lvl { public: char pad_00[0x194]; unsigned char workers_194; };
+class T53E1C0Lvl { public: char pad_00[PAD(0x194, 552)]; unsigned char workers_194; };
 MATCH_FUNC(0x53E1C0)
 char TRIBE_Action_Build::Update_53E1C0()
 {

@@ -390,21 +390,21 @@ struct S574CA0Pt { int x; int y; };
 
 class S574CA0 {
 public:
-    char pad_00[0xf4];
+    char pad_00[PAD(0xf4, 256)];
     S574CA0Player* player_f4;          // 0xf4
-    char pad_f8[4];
+    char pad_f8[PAD(4, 8)];
     int fc;                         // 0xfc
-    char pad_100[0x11c - 0x100];
+    char pad_100[PAD(0x11c - 0x100, 44)];
     int f11c;                       // 0x11c
-    char pad_120[0x13c - 0x120];
+    char pad_120[PAD(0x13c - 0x120, 44)];
     int f13c;                       // 0x13c
-    char pad_140[0x19c - 0x140];
+    char pad_140[PAD(0x19c - 0x140, 140)];
     int f19c;                       // 0x19c
     char pad_1a0[0x1b8 - 0x1a0];
     int limit_1b8;                  // 0x1b8
     char pad_1bc[0x548 - 0x1bc];
     int f548;                       // 0x548
-    char pad_54c[0xd0c - 0x54c];
+    char pad_54c[PAD(0xd0c - 0x54c, 2044)];
     int step_d0c;                   // 0xd0c
     char pad_d10[0xd30 - 0xd10];
     int fd30;                       // 0xd30
@@ -451,7 +451,7 @@ public:
     void M_582D30();
     int CountTraders_583510(int* out);
     void Garrison_583930();
-    char pad_f30[0x1084 - 0xf30];
+    char pad_f30[PAD(0x1084 - 0xf30, 364)];
     int f1084;
     int f1088;
     int f108c;
@@ -532,9 +532,9 @@ struct S576120Arr {
 };
 
 struct S576120Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int f4;        // +4
-    char pad_08[0x30];
+    char pad_08[PAD(0x30, 84)];
     float f38, f3c; // +38
     char pad_40[4];
     float f44;     // +44

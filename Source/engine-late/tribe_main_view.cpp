@@ -523,7 +523,7 @@ TRIBE_Main_View* TRIBE_Main_View::Init_5DEF00()
     table_n_374 = 0x29;
     if (table_36c)
         free_5F90B0(table_36c);
-    table_36c = (E5E2Entry*)calloc_5F8FF0(table_n_374, 0x14);
+    table_36c = (E5E2Entry*)calloc_5F8FF0(table_n_374, sizeof(E5E2Entry));
     return this;
 }
 

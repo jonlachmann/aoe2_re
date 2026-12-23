@@ -19,11 +19,11 @@
 // list, +0x1E4 object, the seven id lists and the +0x70 object (each new'd
 // under its own EH state); then clear paths and effects.
 class TRing_5E28B0 { public: TRing_5E28B0(int a1); ~TRing_5E28B0(); char pad_00[PAD(0x34, 72)]; }; // 0x4A6E60 / 0x4A6ED0
-class TNew4872D0 { public: TNew4872D0(void* w); char pad_00[0xc]; };       // 0x4872D0
-class TNew46A700 { public: TNew46A700(); char pad_00[0x484]; };            // 0x46A700
+class TNew4872D0 { public: TNew4872D0(void* w); char pad_00[PAD(0xc, 24)]; };       // 0x4872D0
+class TNew46A700 { public: TNew46A700(); char pad_00[PAD(0x484, 1280)]; };            // 0x46A700
 class TNew43FAB0 { public: TNew43FAB0(); char pad_00[1]; };                // 0x43FAB0
-class TNew499CA0 { public: TNew499CA0(); char pad_00[0x10]; };             // 0x499CA0
-class TNew524360 { public: TNew524360(void* w); char pad_00[0x10c]; };     // 0x524360
+class TNew499CA0 { public: TNew499CA0(); char pad_00[PAD(0x10, 32)]; };             // 0x499CA0
+class TNew524360 { public: TNew524360(void* w); char pad_00[PAD(0x10c, 528)]; };     // 0x524360
 class TWorld_5E28B0 {
 public:
     virtual void v00();
@@ -486,18 +486,19 @@ class T5E7060Obj58 { public: virtual void v00(); virtual void Save_004(int fd); 
 // the +0x20 link, then the players' second blocks (slot +0x68).
 #include "ui/C_vt621200.hpp"   // folded: S599Type, T5E7330Master, TWorldTileMaster
 class T5E7330Attr { public: virtual void v00(); virtual short Get_004(int a); };
-struct T5E7330Link { int field_0; int id_4; };
+struct T5E7330Link { PTRINT field_0; int id_4; };
 struct T5E7330Obj {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     int id_4;                    // +0x04
+    NPAD(8, 4)
     RGE_Master_Static_Object* master_8;     // +0x08
-    char pad_0c[4];
-    int attr_arg_10;             // +0x10
-    char pad_14[4];
+    char pad_0c[PAD(4, 8)];
+    PTRINT attr_arg_10;             // +0x10
+    char pad_14[PAD(4, 8)];
     T5E7330Attr* attr_18;        // +0x18
     char pad_1c[4];
     T5E7330Link* link_20;        // +0x20
-    char pad_24[0x11];
+    char pad_24[PAD(0x11, 21)];
     unsigned char hp_35;         // +0x35
     char pad_36[2];
     float x_38;                  // +0x38
@@ -505,10 +506,10 @@ struct T5E7330Obj {
     float z_40;                  // +0x40
     char pad_44[4];
     char field_48;               // +0x48
-    char pad_49[0x6f];
+    char pad_49[PAD(0x6f, 139)];
     float hp_b8;                 // +0xB8
-    char pad_bc[0x108];
-    int placed_1c4;              // +0x1C4
+    char pad_bc[PAD(0x108, 360)];
+    PTRINT placed_1c4;              // +0x1C4
 };
 struct T5E7330List { int field_0; T5E7330Obj** items_4; int count_8; };
 extern void __cdecl sub_4BE950(int fd, void* buf, int size);     // raw write

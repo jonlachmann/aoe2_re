@@ -71,7 +71,7 @@ public:
     char pad_00[0x6c];
     N40A480* next_6c;             // +0x6C
     N40A480* prev_70;             // +0x70
-    char pad_74[0xb0 - 0x74];
+    char pad_74[0xb4 - 0x74];
 };
 struct A40A5E0 {
     void* p_00;
@@ -93,7 +93,6 @@ struct A40A5E0 {
 class T_40A5E0 : public B40A480 {
 public:
     N40A480 list_f0;              // +0xF0
-    int field_1a0;                // +0x1A0
     int field_1a4;                // +0x1A4
     char name_1a8[0x101];         // +0x1A8
     char name_2a9[0x101];         // +0x2A9

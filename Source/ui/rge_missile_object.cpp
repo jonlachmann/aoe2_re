@@ -57,9 +57,9 @@ public:
     T487AA0Master(int fd, void* t2, void* t3, int load);
     char body_[0x178];
 };
-struct T487AA0Tables { char pad_00[0x3c]; void* t3c; char pad_40[4]; void* t44; };
-struct T487AA0Owner { char pad_00[0x8c]; T487AA0Tables* tables_8c; };
-struct T487AA0MasterView { char pad_00[0x134]; int f134; };
+struct T487AA0Tables { char pad_00[PAD(0x3c, 80)]; void* t3c; char pad_40[4]; void* t44; };
+struct T487AA0Owner { char pad_00[PAD(0x8c, 168)]; T487AA0Tables* tables_8c; };
+struct T487AA0MasterView { char pad_00[PAD(0x134, 420)]; int f134; };
 
 // 0x487970 — stream ctor: base (0x4347F0, no load) then the 0x621518 vptr;
 // a3 != 0 loads the rest (0x487AA0); +0x4E = 60.
@@ -177,13 +177,13 @@ public:
     virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7();
     virtual T621518Master* Clone_20();                                 // +0x20
-    char pad_04[0x10 - 0x04];
+    char pad_04[PAD(0x10 - 0x04, 20)];
     short id_10;                  // +0x10
-    char pad_12[0x34 - 0x12];
+    char pad_12[PAD(0x34 - 0x12, 54)];
     float f34;                    // +0x34
     float f38;                    // +0x38
     float f3c;                    // +0x3C
-    char pad_40[0x128 - 0x40];
+    char pad_40[PAD(0x128 - 0x40, 304)];
     short count_128;              // +0x128
     short pad_12a;
     int* list_12c;                // +0x12C

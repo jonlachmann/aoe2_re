@@ -50,7 +50,7 @@ struct V5DD_PtSrc {
     void Get_4AF0B0(V5DD_Pt** pts, int* n);
 };
 struct V5DD_Src {
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 96)];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };

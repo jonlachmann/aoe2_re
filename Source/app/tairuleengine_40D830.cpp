@@ -25,15 +25,15 @@ public:
     ~E61D4E0_24();                // 0x4106A0
     void Init_4106B0(int a1, int a2, PTRINT a3, int a4, int a5, int a6, int a7);
     void Refresh_4106F0();
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 32)];
 };
 class E61D4E0_12 {
 public:
     E61D4E0_12();                 // 0x409E60
     ~E61D4E0_12();                // 0x409E80
-    void Set_409E90(unsigned char a, int b, unsigned char c, unsigned char d,
+    void Set_409E90(unsigned char a, PTRINT b, unsigned char c, unsigned char d,
                     unsigned char e, unsigned char f);
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
 };
 struct I61D4E0 {
     int field_00;                 // +0x00
@@ -80,12 +80,6 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 // ---- from Source/app/C_cluster_40E1C0.cpp
 #include "C_cluster_40E1C0.hpp"
 #include <string.h>
-
-struct T40E2E0Tbl {
-    short cap;                    // +0
-    short count;                  // +2
-    short* ids;                   // +4
-};
 
 // 0x40E270 / 0x40E2A0 — called on the rule engine instance (ecx = [0x7409F0])
 // by the 0x54Dxxx-0x54Fxxx AI glue; local views of this object.
@@ -315,7 +309,7 @@ int C_vt61D4E0::AddEntry_40E060(int a1, int a2, PTRINT a3)
 }
 
 MATCH_FUNC(0x40E0B0)
-int C_vt61D4E0::AddEntry_40E0B0(unsigned char a1, int a2)
+int C_vt61D4E0::AddEntry_40E0B0(unsigned char a1, PTRINT a2)
 {
     if (this->count_16 >= this->cap_14)
         return -1;
@@ -348,7 +342,7 @@ int TAIRuleEngine::AddId_40E1C0(int i)
 {
     if (!IsSetUsed_40E6E0(i))
         return -1;
-    T40E2E0Tbl* t = &((T40E2E0Tbl*)idtabs_24)[i];
+    T40E2E0Tbl* t = &idtabs_24[i];
     if (t->count >= t->cap) {
         short* old = t->ids;
         t->cap += 100;
@@ -398,7 +392,7 @@ int TAIRuleEngine::AddSet_40E2E0(short n)
             s->index_4 = i;
             s->count_0a = 0;
             s->rules_0c = (C_cluster_40F0C0_RuleNodes*)new R40E2E0[n];
-            T40E2E0Tbl* t = &((T40E2E0Tbl*)idtabs_24)[i];
+            T40E2E0Tbl* t = &idtabs_24[i];
             t->cap = 100;
             t->count = 0;
             t->ids = (short*)operator new(200);
@@ -422,7 +416,7 @@ int TAIRuleEngine::Reset_40E400(int i)
         delete[] (R40E2E0*)s->rules_0c;
     s->count_0a = 0;
     s->rules_0c = (C_cluster_40F0C0_RuleNodes*)new R40E2E0[s->capacity_8];
-    T40E2E0Tbl* t = &((T40E2E0Tbl*)idtabs_24)[i];
+    T40E2E0Tbl* t = &idtabs_24[i];
     if (t->ids)
         operator delete(t->ids);
     t->cap = 100;
@@ -443,7 +437,7 @@ int TAIRuleEngine::RunSet_40E530(int i, C_cluster_40E1C0_Result* out)
     if (!IsSetUsed_40E6E0(i))
         return 0;
     cur_2c = &sets_20[i];
-    cur_30 = idtabs_24[i];
+    cur_30 = &idtabs_24[i];
     for (int j = 0; j < nops_0e; j++)
         ops[j].Reset_410700();
     C_cluster_40E1C0_Result r;
@@ -478,7 +472,7 @@ int T40E600::Other_40E600()
 MATCH_FUNC(0x40E620)
 int TAIRuleEngine::Disable_40E620(int idx)
 {
-    T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
+    T40E2E0Tbl* t = cur_30;
     if (!t || idx < 0 || idx >= t->count)
         return 0;
     int r = t->ids[idx];
@@ -495,7 +489,7 @@ int TAIRuleEngine::Disable_40E620(int idx)
 MATCH_FUNC(0x40E680)
 int TAIRuleEngine::Enable_40E680(int idx)
 {
-    T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
+    T40E2E0Tbl* t = cur_30;
     if (!t || idx < 0 || idx >= t->count)
         return 0;
     int r = t->ids[idx];
@@ -514,8 +508,7 @@ int TAIRuleEngine::IsSetUsed_40E6E0(int i)
 {
     if (i < 0 || i >= nsets_1C)
         return 0;
-    int* e = (int*)((char*)sets_20 + (i << 4));
-    return *e != 0;
+    return sets_20[i].used_0 != 0;
 }
 
 // Recursive rule-condition evaluator: node kind 3 calls the operator, id 0

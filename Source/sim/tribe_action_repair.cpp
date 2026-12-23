@@ -72,7 +72,7 @@ public:
     T5485A0Obj* unit_08;          // +0x08
     char pad_0c[4];
     T5485A0Obj* target_10;        // +0x10
-    char pad_14[0x20 - 0x14];
+    char pad_14[PAD(0x20 - 0x14, 16)];
     float x_20;                   // +0x20
     float y_24;                   // +0x24
     float z_28;                   // +0x28

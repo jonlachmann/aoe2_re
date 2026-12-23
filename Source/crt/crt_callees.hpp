@@ -10,6 +10,7 @@
 // move them.
 #pragma once
 #include "ptrint.h"
+#include <stdarg.h>
 
 // struct tm (localtime / mktime / asctime) and struct hostent (gethostbyname)
 struct TTm { int sec, min, hour, mday, mon, year, wday, yday, isdst; };
@@ -71,7 +72,7 @@ int __cdecl isdigit_5FD0A0(int);
 // 0x5FD0F0 (_isalnum)
 int __cdecl isalnum_5FD0F0(int);
 // 0x5FD11E (_vsprintf)
-int __cdecl vsprintf_5FD11E(char*, const char*, void*);
+int __cdecl vsprintf_5FD11E(char*, const char*, va_list);
 // 0x5FD16F (_asctime)
 char* __cdecl asctime_5FD16F(const TTm* tm);
 // 0x5FD245 (_localtime)

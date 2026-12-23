@@ -571,7 +571,7 @@ struct S481410Tile {
 struct S481DA0Tile {            // 0x1C bytes
     unsigned char pad_00[6];
     unsigned char elev;         // +0x06
-    unsigned char pad_07[0x1c - 7];
+    unsigned char pad_07[PAD(0x1c - 7, 33)];
 };
 
 // ---- from Source/ui/S47D9F0.cpp

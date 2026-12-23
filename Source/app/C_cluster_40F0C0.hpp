@@ -68,7 +68,6 @@ public:
 struct C_cluster_40F0C0_Node {
     int kind;                     // +0
     short id;                     // +4
-    NPAD(8, 8)
     int arg[4];                   // +8
 };
 
@@ -97,7 +96,7 @@ public:
 
     C_cluster_40F0C0_Op2* Init_409E60();  // 0x409E60 default ctor
     void Clear_409E80();                  // 0x409E80 drop fn_04
-    void Init_409E90(unsigned char argc, int fn, unsigned char a,
+    void Init_409E90(unsigned char argc, PTRINT fn, unsigned char a,
                      unsigned char b, unsigned char c, unsigned char d);
     void Call_409EC0(int a, int b, int c, int d);
     int Argc_409F40();
@@ -125,6 +124,13 @@ struct C_cluster_40E1C0_Set {
     C_cluster_40F0C0_RuleNodes* rules_0c; // +0xC, 0x190-byte rules
 };
 
+// Growing table of rule ids (first rule of each chain, -1 none).
+struct T40E2E0Tbl {
+    short cap;                    // +0
+    short count;                  // +2
+    short* ids;                   // +4
+};
+
 // Result of 0x40E530: rules in the set, rules that fired.
 struct C_cluster_40E1C0_Result {
     short total;
@@ -148,10 +154,10 @@ public:
     short nsets_1C;               // +0x1C
     char pad_1E[0x20 - 0x1E];
     C_cluster_40E1C0_Set* sets_20; // +0x20, stride 16 bytes
-    int (*idtabs_24)[2];          // +0x24, stride 8 bytes
+    struct T40E2E0Tbl* idtabs_24; // +0x24 id table per set
     C_cluster_40F0C0_RuleNodes* cur_28; // +0x28 rule being fired
     C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
-    int* cur_30;                  // +0x30
+    struct T40E2E0Tbl* cur_30;    // +0x30
     C_cluster_40F0C0_SymTab syms; // +0x34
     char pad_35[PAD(0x3c - 0x35, 15)];
     C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index ctx_1D8)
@@ -200,13 +206,13 @@ public:
     int AddFlag_40EC60(const char* name);
     int AddConst_40ECA0(const char* name, short id);
     int AddOp_40ECE0(const char* name, int kind, int argc, PTRINT fn);
-    int AddAction_40ED40(const char* name, unsigned char a, int b);
+    int AddAction_40ED40(const char* name, unsigned char a, PTRINT b);
     int AddCtx_40ED90(short n);   // 0x40ED90 new rule context
     int ResetCtx_40EE00(int idx); // 0x40EE00 reset a rule context
     int Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), PTRINT a4);
     int Load_40EF50(const char* name);
     int AddOp_40E060(int kind, int argc, PTRINT fn);
-    int AddAction_40E0B0(unsigned char a, int b);
+    int AddAction_40E0B0(unsigned char a, PTRINT b);
     void Reset_410530();
     int Next_40F1F0();
     int Empty_40F4A0();

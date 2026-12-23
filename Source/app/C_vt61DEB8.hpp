@@ -9,7 +9,7 @@
 
 // Graphic/animation descriptor reached through field_04 (Update_41B2C0).
 struct C_vt61DEB8_Gfx {
-    char pad_00[PAD(0x5e, 106)];
+    char pad_00[PAD(0x5e, 118)];
     short frames;                 // +0x5e
     char pad_60[4];
     float f64;                    // +0x64

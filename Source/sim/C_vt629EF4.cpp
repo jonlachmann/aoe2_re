@@ -42,7 +42,7 @@ C_vt629EF4_584580::C_vt629EF4_584580(RGE_Action_Object* unit, int b) : C_cluster
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: T629EF4Type
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
-struct T629EF4Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
+struct T629EF4Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 
 // 0x5845D0 — slot 53 (notify): 0x1F4 with no count re-arms the timer and
 // returns 4; otherwise records the caller, flags the unit (slot +0x108) and

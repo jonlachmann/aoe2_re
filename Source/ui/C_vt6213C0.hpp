@@ -25,7 +25,7 @@ struct M6213Tile {              // 0x1C bytes
     unsigned char f0f;          // +0x0F
     PTRINT f10;                    // +0x10
     class RGE_Static_Object** objs;    // +0x14
-    char pad_18[4];
+    void* list_18;                // +0x18 sprites on the tile (T524Node*)
 };
 
 struct M6213Terrain {           // 0x1A0 bytes, array at map+0xB4

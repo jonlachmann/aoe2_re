@@ -196,7 +196,7 @@ struct L_409BD0 {
     short count_08;               // +0x08
 };
 struct O_409BD0 {
-    char pad_00[0xf8];
+    char pad_00[PAD(0xf8, 320)];
     L_409BD0* list_f8;            // +0xF8
 };
 class Q_409BD0 {

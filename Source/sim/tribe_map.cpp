@@ -102,9 +102,9 @@ struct S599FD0Inner {
 };
 struct S599FD0Item {
     virtual void D_00(int flags);  // slot 0 deleting destructor
-    char pad_4[0x8 - 0x4];
+    char pad_4[PAD(0x8 - 0x4, 8)];
     S599FD0Inner* ptr_8;
-    char pad_C[0x29];
+    char pad_C[PAD(0x29, 69)];
     unsigned char field_35;
     char pad_36[0x38 - 0x36];
     float f_38;
@@ -177,7 +177,7 @@ public:
 struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
     char pad_00[4];
     char f04;               // +0x04
-    char pad_05[0x1c - 5];
+    char pad_05[PAD(0x1c - 5, 35)];
 };
 
 // 0x59B0E0 — paint terrain into the grown rect until stable: each pass grows

@@ -18,17 +18,17 @@ public:
     void Run_40E530(int ctx, short* state);   // evaluate the rules (0x56E5E0)
 };
 struct World629B74 {
-    char pad_00[0x1f8];
+    char pad_00[PAD(0x1f8, 688)];
     Rules629B74* rules_1f8;       // +0x1F8
 };
 struct Player629B74 {
-    char pad_00[0x8c];
+    char pad_00[PAD(0x8c, 168)];
     World629B74* world_8c;        // +0x8C
-    char pad_90[0x9c - 0x90];
+    char pad_90[PAD(0x9c - 0x90, 24)];
     int id_9c;                    // +0x9C player number (0x56E5E0)
     char pad_a0[2];
     unsigned char state_a2;       // +0xA2 nonzero once out of the game (0x56E5E0)
-    char pad_a3[0x1068 - 0xa3];
+    char pad_a3[PAD(0x1068 - 0xa3, 4249)];
     char* ai_1068;           // +0x1068 AI player (tactical module at +0x40E4)
 };
 class RGE_Player;

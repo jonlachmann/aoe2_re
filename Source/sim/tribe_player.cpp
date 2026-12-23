@@ -23,11 +23,11 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Types used by 0x5A0F60.
 struct T5A0F60Proto {
-    char pad_00[4];
+    char pad_00[PAD(4, 8)];
     unsigned char kind_04;        // +0x04
-    char pad_05[0x16 - 5];
+    char pad_05[PAD(0x16 - 5, 25)];
     short id_16;                  // +0x16
-    char pad_18[0x1fa - 0x18];
+    char pad_18[PAD(0x1fa - 0x18, 598)];
     short field_1fa;              // +0x1FA
 };
 struct T5A0F60Obj {
@@ -61,7 +61,7 @@ struct T5A0F60Game {
 
 class S5A02C0Row {
 public:
-    char pad_00[0x5a];
+    char pad_00[PAD(0x5a, 138)];
     unsigned char field_5a;
 };
 
@@ -90,11 +90,11 @@ extern void __cdecl sub_55A0D0(int a1);
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
 extern char g_save_marker_75fc58;
-struct T59BC60Game { char pad_00[0x1f4]; void* techsrc_1f4; };
-class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[0x10]; };  // 0x5900E6
-class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[0xcc]; };                         // 0x538660
-class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[PAD(0x52fc, 21912)]; };    // 0x56AC30
-class T59BC60Set { public: T59BC60Set(); char pad_00[0x10]; };                                            // 0x499CA0
+struct T59BC60Game { char pad_00[PAD(0x1f4, 680)]; void* techsrc_1f4; };
+class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[PAD(0x10, 32)]; };  // 0x5900E6
+class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[PAD(0xcc, 216)]; };                         // 0x538660
+class T59BC60Ai { public: T59BC60Ai(int id, char* name, void* player, int fd); char pad_00[PAD(0x52fc, 21920)]; };    // 0x56AC30
+class T59BC60Set { public: T59BC60Set(); char pad_00[PAD(0x10, 32)]; };                                            // 0x499CA0
 class B59BC60 {
 public:
     B59BC60(int fd, T59BC60Game* g, int a3);   // 0x4A9FD0 base player load ctor
@@ -187,15 +187,15 @@ struct T59C600World {
     char pad_1f8[PAD(0x29c - 0x1f8, 176)];
     void* links_29c;              // +0x29C
 };
-struct T59C600Info { char pad_00[0x2a]; short civ_2a; };
-class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[0x14]; };      // 0x5DD260
-class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21912)]; };  // 0x56A880
-class T59C600List { public: T59C600List(int size, int grow); char pad_00[0x18]; };          // 0x59BB70
-class T59C600Obj88 { public: T59C600Obj88(PTRINT a1, void* player); char pad_00[0x38]; };      // 0x5DD890
-class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[0x10]; void Sweep_591290(); };  // 0x59030F
-class T59C600Links { public: T59C600Links(void* src, int a2); char pad_00[0x2c]; void ApplyCiv_593D30(void* p); };      // 0x591C10
-class T59C600Res { public: T59C600Res(void* owner, int fd); char pad_00[0xcc]; };           // 0x538660
-class T59C600Set { public: T59C600Set(); char pad_00[0x10]; };                               // 0x499CA0
+struct T59C600Info { char pad_00[PAD(0x2a, 58)]; short civ_2a; };
+class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[PAD(0x14, 40)]; };      // 0x5DD260
+class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21920)]; };  // 0x56A880
+class T59C600List { public: T59C600List(int size, int grow); char pad_00[PAD(0x18, 32)]; };          // 0x59BB70
+class T59C600Obj88 { public: T59C600Obj88(PTRINT a1, void* player); char pad_00[PAD(0x38, 80)]; };      // 0x5DD890
+class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[PAD(0x10, 32)]; void Sweep_591290(); };  // 0x59030F
+class T59C600Links { public: T59C600Links(void* src, int a2); char pad_00[PAD(0x2c, 80)]; void ApplyCiv_593D30(void* p); };      // 0x591C10
+class T59C600Res { public: T59C600Res(void* owner, int fd); char pad_00[PAD(0xcc, 216)]; };           // 0x538660
+class T59C600Set { public: T59C600Set(); char pad_00[PAD(0x10, 32)]; };                               // 0x499CA0
 class B59C600 {
 public:
     B59C600(T59C600World* w, T59C600Info* info, int a3, PTRINT a4, int a5, int a6);   // 0x4AA600
@@ -393,7 +393,7 @@ class T59DB40List {
 public:
     T59DB40List(int size, int grow);   // 0x59BB70
     void Load_49A1A0(int fd, RGE_Game_World* w);
-    char pad_00[0x18];
+    char pad_00[PAD(0x18, 32)];
 };
 #define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 #undef B5_MARK
@@ -404,7 +404,7 @@ public:
 // go to the base loader 0x4ABBD0.
 // Every case ends in `break` (not `return`): that gives the original's two
 // alternating null/store exit copies (hint from 0x4ABBD0, W6-3).
-class T59DF30Civ { public: char pad_00[0x1c]; int set_1c; };
+class T59DF30Civ { public: char pad_00[PAD(0x1c, 32)]; PTRINT set_1c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
 class T59DF30Bldg { public: T59DF30Bldg(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Bldg(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x214, 672)]; };   // 0x5962A0 / 0x5961B0
 class T59DF30Unit { public: T59DF30Unit(int fd, PTRINT set, PTRINT a, PTRINT b, int f); T59DF30Unit(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x1b8, 560)]; };   // 0x597B30 / 0x597A40
@@ -474,7 +474,7 @@ public:
     virtual void V20();
     virtual char Blocked_24(TRIBE_Player* owner, float x, float y, int a4, int a5,
                             int a6, int a7, int a8, int a9, int a10, int a11, int a12);
-    char pad_04[0x34 - 4];
+    char pad_04[PAD(0x34 - 4, 76)];
     float sx_34;                  // +0x34
     float sy_38;                  // +0x38
 };
@@ -626,7 +626,7 @@ extern int g_class_flags_65c930[];            // per-class flag bits
 
 
 struct T5A2800Player {
-    char pad_00[0x9C];
+    char pad_00[PAD(0x9C, 200)];
     int id_9C;                    // +0x9C
 };
 
@@ -638,21 +638,21 @@ struct T5A2800Attr {
 };
 
 struct T5A2800Obj {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     RGE_Master_Static_Object* master_08;     // +0x08
     T5A2800Player* player_0C;     // +0x0C
-    char pad_10[0x30 - 0x10];
+    char pad_10[PAD(0x30 - 0x10, 56)];
     float amount_30;              // +0x30
     char pad_34[0x48 - 0x34];
     unsigned char b_48;           // +0x48
     char pad_49[0x4E - 0x49];
     unsigned char kind_4E;        // +0x4E
-    char pad_4F[0xA8 - 0x4F];
+    char pad_4F[PAD(0xA8 - 0x4F, 121)];
     T5A2800Attr* attr_A8;         // +0xA8
-    char pad_AC[0xB0 - 0xAC];
+    char pad_AC[PAD(0xB0 - 0xAC, 0)];
     RGE_Master_Static_Object* master_B0;     // +0xB0
     int owner_B4;                 // +0xB4
-    char pad_B8[0x1C4 - 0xB8];
+    char pad_B8[PAD(0x1C4 - 0xB8, 356)];
     T5A2800Obj* inner_1C4;        // +0x1C4
 };
 
@@ -3331,7 +3331,9 @@ void __cdecl Log_5A0EE0(TRIBE_Player* p, const char* fmt, ...)
 {
     char buf[1024];
     if (p->view_1068) {
-        vsprintf_5FD11E(buf, fmt, (char*)(&fmt + 1));
+        va_list ap;
+        va_start(ap, fmt);
+        vsprintf_5FD11E(buf, fmt, ap);
         ((FnLog5A0EE0)log_411630)(p->view_1068, buf);
     }
 }

@@ -29,7 +29,7 @@ public:
 // for 16 players, reset by the helpers below. Raw-offset view.
 // Player view for 0x5C2100 / 0x5C21F0 (TRIBE player TRIBE_Player fields).
 #include "types/sim/T59C600Tech.h"
-struct T5C21F0Obj { char pad_00[0x5a]; char b_5a; char b_5b; };
+struct T5C21F0Obj { char pad_00[PAD(0x5a, 138)]; char b_5a; char b_5b; };
 struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 #include "engine-late/C_vt62D238.hpp"   // folded: T5C2100World

@@ -9,14 +9,14 @@
 struct TZoneTile {                            // 0x1C bytes
     char pad_00[5];
     unsigned char terrain_5;                  // +0x05
-    char pad_06[0x16];
+    char pad_06[PAD(0x16, 34)];
 };
 
 struct TZoneWorldMap {
-    char pad_0000[8];
+    char pad_0000[PAD(8, 16)];
     int width_8;                              // +0x08
     int height_c;                             // +0x0C
-    char pad_0010[0x8e8c - 0x10];
+    char pad_0010[PAD(0x8e8c - 0x10, 36864)];
     TZoneTile** rows_8e8c;                    // +0x8E8C
     unsigned char Terrain_481740(int x, int y);  // 0x481740
 };

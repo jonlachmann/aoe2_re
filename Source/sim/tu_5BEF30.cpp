@@ -485,7 +485,7 @@ char T5BF470::Get_5BFBC0()
 
 // 0x5BFBD0 — the +0x0C description text and +0x10 string id.
 MATCH_FUNC(0x5BFBD0)
-void S5BFBD0::M_5BFBD0(int* a, int* b)
+void S5BFBD0::M_5BFBD0(PTRINT* a, int* b)
 {
     *a = field_c;
     *b = field_10;

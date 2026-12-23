@@ -665,7 +665,7 @@ public:
     virtual void SetFrame_1C(void* t, short f);                     // +0x1C
 };
 #include "game/Master52E420.hpp"   // Master52E420
-class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
+class List52E420 { public: char pad_00[PAD(8, 16)]; PTRINT f8; void Clear_4058C0(); char Purge_546180(); };
 #define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420

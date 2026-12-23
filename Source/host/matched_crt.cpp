@@ -192,6 +192,7 @@ static int Format(char* dst, const char* fmt, va_list ap)
     int n = Format(dst, fmt, ap); \
     va_end(ap); \
     return n;
+int vsprintf_5FD11E(char* dst, const char* fmt, va_list ap) { return Format(dst, fmt, ap); }
 static int FormatArgs(char* dst, const char* fmt, ...) { FORMAT(dst, fmt) }
 int sub_5FCE14(char* dst, const char* fmt, ...) { FORMAT(dst, fmt) }
 int sprintf_5FCE14(char* dst, const char* fmt, ...) { FORMAT(dst, fmt) }

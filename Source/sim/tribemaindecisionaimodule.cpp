@@ -806,7 +806,7 @@ class Map56BE30 { public: PTRINT Find_49A920(int type, float x, float y, int a4,
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
 struct Player56BE30 { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; char pad_90[PAD(0x9c - 0x90, 24)]; int id_9c; };
-struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
+struct Type56BE30 { char pad_00[PAD(0xb8, 240)]; float range_b8; float Range() { return range_b8; } };
 class Unit56BE30 {
 public:
     VO56BE30(00) VO56BE30(01) VO56BE30(02) VO56BE30(03) VO56BE30(04) VO56BE30(05) VO56BE30(06) VO56BE30(07)

@@ -49,7 +49,7 @@ public:
 // body order 3/4, 5, 1/2; case 4's 3/4 and 5 then cross-jump into case 100's
 // copies as in the original.
 #include "types/engine-late/C_cluster_5EA420.h"
-class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
+class T5409A0Player { public: char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 #include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 
 // ---- from Source/sim/C_cluster_403DC0.cpp

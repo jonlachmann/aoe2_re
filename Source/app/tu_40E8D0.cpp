@@ -44,7 +44,6 @@ public:
     int depth;                    // +0x40
     S40E8D0Rule rule;             // +0x44
     char nodes[0x180];            // +0x54
-    NPAD(1d4, 128)
     int field_1D4;                // +0x1D4
     int field_1D8;                // +0x1D8
     int field_1DC;                // +0x1DC
@@ -61,8 +60,7 @@ public:
     PTRINT field_3FC;                // +0x3FC
     int inc_depth;                // +0x400
     NPAD(404, 4)
-    char inc[0xAA0];              // +0x404
-    NPAD(ea4, 160)
+    char inc[PAD(0xAA0, 2880)];   // +0x404
     int field_EA4;                // +0xEA4
     int cond_stack[0x32];         // +0xEA8
     NPAD(f70, 4)
@@ -126,7 +124,7 @@ public:
     S40E8D0Tab** symtabs;         /* +0x3C */ \
     int depth;                    /* +0x40 */ \
     S40E8D0Rule rule;             /* +0x44 */ \
-    char pad_54[PAD(0x2e8 - 0x54, 788)]; \
+    char pad_54[PAD(0x2e8 - 0x54, 660)]; \
     char* tokp;                   /* +0x2E8 */ \
     void* file;                   /* +0x2EC */ \
     char line[0x100];             /* +0x2F0 */ \

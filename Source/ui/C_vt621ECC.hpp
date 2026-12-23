@@ -47,7 +47,7 @@ class TArrPath {
 public:
     TArrPath(int id);                     // 0x4A6E60
     ~TArrPath();                          // 0x4A6ED0
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 72)];
 };
 class TArrPathMap {
 public:
