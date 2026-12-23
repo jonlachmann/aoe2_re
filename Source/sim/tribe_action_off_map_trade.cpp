@@ -76,7 +76,7 @@ class T547980Move3 {
 public:
     T547980Move3(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's

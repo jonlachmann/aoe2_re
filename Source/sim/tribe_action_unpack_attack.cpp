@@ -189,13 +189,13 @@ class T54C210Move {
 public:
     T54C210Move(T54C210Unit* unit, T54C210Unit* target, float range, PTRINT a4);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T54C210Move3 {
 public:
     T54C210Move3(T54C210Unit* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 MATCH_FUNC(0x54C210)
 void TRIBE_Action_Unpack_Attack::SetState_54C210(unsigned char s)

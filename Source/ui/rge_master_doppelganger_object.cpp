@@ -327,7 +327,7 @@ struct T4769B0World {
 class T45CEA0Object {
 public:
     T45CEA0Object(PTRINT a1, PTRINT a2, float x, float y, float z, int a6, void* t);
-    char pad_00[PAD(0xcc, 296)];
+    char pad_00[PAD(0xcc, 384)];
 };
 
 

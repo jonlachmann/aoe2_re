@@ -288,12 +288,12 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
 public:
     T533170Master70(int fd, void* t44, void* t3c, int load);
-    char body_[0x1b8];
+    char body_[PAD(0x1b8, 560)];
 };
 class T533170Master80 {           // local view kept: real load ctor (0x5961B0) for the new-expression EH state
 public:
     T533170Master80(int fd, void* t44, void* t3c, int load);
-    char body_[0x214];
+    char body_[PAD(0x214, 672)];
 };
 class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void Load(int fd); };
 
@@ -310,19 +310,19 @@ class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
 class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
-AI535EE0(C_vt62A628_588330, PAD(0x1a0, 464), C_vt62A628_588330(PTRINT a, int b))
-AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 464), C_vt62A0C0_584C90(PTRINT a, int b))
-AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 464), C_vt62A1AC_585DE0(PTRINT a, int b))
+AI535EE0(C_vt62A628_588330, PAD(0x1a0, 472), C_vt62A628_588330(PTRINT a, int b))
+AI535EE0(C_vt62A0C0_584C90, PAD(0x1a0, 472), C_vt62A0C0_584C90(PTRINT a, int b))
+AI535EE0(C_vt62A1AC_585DE0, PAD(0x1a0, 472), C_vt62A1AC_585DE0(PTRINT a, int b))
 AI535EE0(C_vt629E10_583FA0, PAD(0x1ac, 480), C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
 AI535EE0(C_vt629EF4_584580, PAD(0x1ac, 480), C_vt629EF4_584580(RGE_Action_Object* unit, int b))
 AI535EE0(C_vt629FD8_584870, PAD(0x1a4, 472), C_vt629FD8_584870(PTRINT a, int b))
-AI535EE0(C_vt62A460_587300, PAD(0x1a0, 464), C_vt62A460_587300(PTRINT a, int b))
-AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 464), C_vt62A298_586A00(PTRINT a, int b))
-AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 464), C_vt62A37C_586FC0(PTRINT a, int b))
-AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 464), C_vt62A70C_5888D0(PTRINT a, int b))
-AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 464), C_vt62A8D8_589520(PTRINT a, int b))
-AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 464), C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 464), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
+AI535EE0(C_vt62A460_587300, PAD(0x1a0, 472), C_vt62A460_587300(PTRINT a, int b))
+AI535EE0(C_vt62A298_586A00, PAD(0x1a0, 472), C_vt62A298_586A00(PTRINT a, int b))
+AI535EE0(C_vt62A37C_586FC0, PAD(0x1a0, 472), C_vt62A37C_586FC0(PTRINT a, int b))
+AI535EE0(C_vt62A70C_5888D0, PAD(0x1a0, 472), C_vt62A70C_5888D0(PTRINT a, int b))
+AI535EE0(C_vt62A8D8_589520, PAD(0x1a0, 472), C_vt62A8D8_589520(PTRINT a, int b))
+AI535EE0(C_vt62A544_5876D0, PAD(0x1a0, 472), C_vt62A544_5876D0(T62A544Unit* unit, int b))
+AI535EE0(C_vt62A7F0_588CF0, PAD(0x1a0, 472), C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: VDTOR(Del535EE0); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 

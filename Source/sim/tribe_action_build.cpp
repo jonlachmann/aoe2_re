@@ -281,7 +281,7 @@ public:
     T53DAC0Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, PTRINT a4);
     T53DAC0Move(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 MATCH_FUNC(0x53DAC0)
 void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)

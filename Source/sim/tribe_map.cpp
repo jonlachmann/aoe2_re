@@ -56,7 +56,7 @@ public:
     T5995D0Rms(char* name, int id);   // 0x4CBD40
     VDTOR(T5995D0Rms);
     virtual void Run_04();
-    char pad_04[0x2f98c - 4];
+    char pad_04[PAD(0x2f98c - 4, 195040)];
 };
 class T5995D0Self {
 public:

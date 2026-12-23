@@ -313,13 +313,13 @@ public:
 // Each case ends in `break` to one shared slot store: VC6 then keeps the
 // original's second copy of the null/store exit (after the kind-20 case)
 // that the kind-60/50 cases jump to; `return` per case duplicates every tail.
-class N_477E60 { public: N_477E60(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
-class N_474930 { public: N_474930(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
-class N_477420 { public: N_477420(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
-class N_476CA0 { public: N_476CA0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
-class N_473DC0 { public: N_473DC0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
-class N_474E80 { public: N_474E80(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
-class N_476860 { public: N_476860(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477E60 { public: N_477E60(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc4, 256)]; };
+class N_474930 { public: N_474930(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
+class N_477420 { public: N_477420(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xf8, 320)]; };
+class N_476CA0 { public: N_476CA0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x178, 488)]; };
+class N_473DC0 { public: N_473DC0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x11c, 376)]; };
+class N_474E80 { public: N_474E80(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0x16c, 480)]; };
+class N_476860 { public: N_476860(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
 class N_477DF0 { public: N_477DF0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc4, 256)]; };
 class N_474840 { public: N_474840(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xc8, 264)]; };
 class N_4772F0 { public: N_4772F0(int fd, PTRINT a, PTRINT b, int f); char pad_00[PAD(0xf8, 320)]; };

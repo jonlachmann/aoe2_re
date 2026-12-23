@@ -113,9 +113,9 @@ public:
     void SetE8_4A21B0(int a, int b);
     char pad_00[PAD(0xdc, 292)];
     int error_dc;
-    char pad_e0[0x8b0 - 0xe0];
+    char pad_e0[PAD(0x8b0 - 0xe0, 3176)];
     void* field_8b0;              // +0x8B0 minimap
-    char pad_8b4[0x978 - 0x8b4];
+    char pad_8b4[PAD(0x978 - 0x8b4, 256)];
     void SetMini(void* m) { field_8b0 = m; }
 };
 class T505C60Mini {               // minimap (ctor 0x5C3170, 0x228 bytes)
@@ -127,7 +127,7 @@ public:
     int error_dc;
     char pad_e0[PAD(0x154 - 0xe0, 116)];
     T505C60Map* field_154;        // +0x154 map view
-    char pad_158[0x228 - 0x158];
+    char pad_158[PAD(0x228 - 0x158, 264)];
     void SetMap(T505C60Map* m) { field_154 = m; }
 };
 class T505C60Pnl {                // panel with Setup at slot +0x04
@@ -143,7 +143,7 @@ public:
     void M_4B6C30(int a, int b, int c);
     char pad_04[PAD(0xdc - 4, 284)];
     int error_dc;
-    char pad_e0[0x398 - 0xe0];
+    char pad_e0[PAD(0x398 - 0xe0, 728)];
 };
 class T505C60Panel : public T505C60Pnl {  // control panel (ctor 0x4A0270, 0xf8 bytes)
 public:
@@ -422,7 +422,7 @@ public:
     T523A40Panel(TDrawArea* area, TPanel* parent, int c0, int c1, int c2,
                  TShape* shape, TShape** icons, PTRINT a8);
     void Set_523AD0(T516Unit* unit, TSedPlayer* p);
-    char pad_f8[0x970 - 0xf8];
+    char pad_f8[PAD(0x970 - 0xf8, 2448)];
 };
 
 // 0x506290..0x507100 — control factories: create one control on `parent`
@@ -1597,9 +1597,9 @@ extern int g_no_music_75FF18;
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
 #define PX_(p) ((TPanel*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+#define PY_(p) ((TPanel*)(p))->GetY_49F620()
+#define PW_(p) ((TPanel*)(p))->GetWidth_5C07A0()
+#define PH_(p) ((TPanel*)(p))->GetHeight_5C05A0()
 
 #pragma intrinsic(strcpy)
 typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);

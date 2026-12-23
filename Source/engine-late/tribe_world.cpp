@@ -45,7 +45,7 @@ class TGaiaPlayer {                                                             
 public:
     TGaiaPlayer(TRIBE_World* w, TWorldEntry* e, int id, char* name, int a5);
     TGaiaPlayer(int fd, TRIBE_World* w, short id);  // 0x5A40D0
-    char pad_00[PAD(0x1ed8, 8184)];
+    char pad_00[PAD(0x1ed8, 8224)];
 };
 class TTribePlayer {                                                                                // 0x59C600
 public:

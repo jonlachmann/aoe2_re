@@ -94,7 +94,7 @@ class T542B80Move3 {
 public:
     T542B80Move3(RGE_Action_Object* unit, float x, float y, float z, int a5, PTRINT a6);
     void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
+    char pad_00[PAD(0x44, 104)];
 };
 class T542B80Move {
 public:

@@ -38,7 +38,7 @@ void C_vt6289FC::M_545090()
 // (each class's load ctor (file, unit)); unknown types go to the base
 // loader 0x4058E0. Case order = body order = EH state order.
 class L53D850 : public TObj545850 { public: L53D850(int file, PTRINT unit); char pad_[PAD(0x44 - 4, 100)]; };
-class L546770 : public TObj545850 { public: L546770(int file, PTRINT unit); char pad_[PAD(0x50 - 4, 108)]; };
+class L546770 : public TObj545850 { public: L546770(int file, PTRINT unit); char pad_[PAD(0x50 - 4, 116)]; };
 class L54AB40 : public TObj545850 { public: L54AB40(int file, PTRINT unit); char pad_[PAD(0x48 - 4, 108)]; };
 class L53F310 : public TObj545850 { public: L53F310(int file, PTRINT unit); char pad_[PAD(0x60 - 4, 132)]; };
 class L542A50 : public TObj545850 { public: L542A50(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 100)]; };
@@ -55,7 +55,7 @@ class L408ED0 : public TObj545850 { public: L408ED0(int file, PTRINT unit); char
 class L402D50 : public TObj545850 { public: L402D50(int file, PTRINT unit); char pad_[PAD(0x44 - 4, 132)]; };
 class L547830 : public TObj545850 { public: L547830(int file, PTRINT unit); char pad_[PAD(0x48 - 4, 108)]; };
 class L547190 : public TObj545850 { public: L547190(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 100)]; };
-class L540750 : public TObj545850 { public: L540750(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 96)]; };
+class L540750 : public TObj545850 { public: L540750(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 100)]; };
 class L548120 : public TObj545850 { public: L548120(int file, PTRINT unit); char pad_[PAD(0x48 - 4, 108)]; };
 class L54BF70 : public TObj545850 { public: L54BF70(int file, PTRINT unit); char pad_[PAD(0x4c - 4, 108)]; };
 class L54C6B0 : public TObj545850 { public: L54C6B0(int file, PTRINT unit); char pad_[PAD(0x44 - 4, 100)]; };

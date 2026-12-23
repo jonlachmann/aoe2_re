@@ -86,7 +86,7 @@ public:
 class G4D70Msg : public G4D70Pnl {                                             // 0x4B6890
 public:
     G4D70Msg(int a1, int a2, int a3);
-    char pad_e0[PAD(0x390 - 0xe0, 704)];
+    char pad_e0[PAD(0x390 - 0xe0, 712)];
     G4D70Msg* f_390;              // +0x390 radio partners
     G4D70Msg* f_394;              // +0x394
 };
@@ -685,10 +685,10 @@ extern int g_no_music_75FF18;
 #include "ui/C_cluster_47DA00.hpp"
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
-#define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
-#define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
-#define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
+#define PX_(p) ((TPanel*)(p))->GetX_47DA00()
+#define PY_(p) ((TPanel*)(p))->GetY_49F620()
+#define PW_(p) ((TPanel*)(p))->GetWidth_5C07A0()
+#define PH_(p) ((TPanel*)(p))->GetHeight_5C05A0()
 
 #pragma intrinsic(strcpy)
 typedef int (__cdecl* Sprintf3_4E2370)(char*, const char*, const char*);

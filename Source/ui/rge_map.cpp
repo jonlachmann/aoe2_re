@@ -196,7 +196,7 @@ public:
     TGen47FC30(PTRINT a1, int a2);   // 0x4C5540
     VDTOR(TGen47FC30);
     virtual void Run_04();
-    char pad_04[0x2f98c - 4];
+    char pad_04[PAD(0x2f98c - 4, 195040)];
 };
 
 // Guest vtable of the +0x8EE4 land generator (RGE_RMM_Database_Module has no C++ vptr).

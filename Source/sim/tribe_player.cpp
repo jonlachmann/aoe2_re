@@ -192,7 +192,7 @@ struct T59C600World {
 struct T59C600Info { char pad_00[PAD(0x2a, 58)]; short civ_2a; };
 class T59C600Obj164 { public: T59C600Obj164(void* player, int n); char pad_00[PAD(0x14, 40)]; };      // 0x5DD260
 class T59C600Ai { public: T59C600Ai(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7); char pad_00[PAD(0x52fc, 21920)]; };  // 0x56A880
-class T59C600List { public: T59C600List(int size, int grow); char pad_00[PAD(0x18, 32)]; };          // 0x59BB70
+class T59C600List { public: T59C600List(int size, int grow); char pad_00[PAD(0x18, 64)]; };          // 0x59BB70
 class T59C600Obj88 { public: T59C600Obj88(PTRINT a1, void* player); char pad_00[PAD(0x38, 80)]; };      // 0x5DD890
 class T102CPlayerTech { public: T102CPlayerTech(void* src, void* player, int flag); char pad_00[PAD(0x10, 32)]; void Sweep_591290(); };  // 0x59030F
 class T59C600Links { public: T59C600Links(void* src, int a2); char pad_00[PAD(0x2c, 80)]; void ApplyCiv_593D30(void* p); };      // 0x591C10
@@ -395,7 +395,7 @@ class T59DB40List {
 public:
     T59DB40List(int size, int grow);   // 0x59BB70
     void Load_49A1A0(int fd, RGE_Game_World* w);
-    char pad_00[PAD(0x18, 32)];
+    char pad_00[PAD(0x18, 64)];
 };
 #define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 #undef B5_MARK
