@@ -373,12 +373,12 @@ public:
     virtual void B_1E0(); virtual void B_1E4(); virtual void B_1E8(); virtual void B_1EC(); virtual void B_1F0(); virtual void B_1F4(); virtual void B_1F8(); virtual void B_1FC();
     virtual void B_200(); virtual void B_204(); virtual void B_208(); virtual void B_20C(); virtual void B_210(); virtual void B_214(); virtual void B_218(); virtual void B_21C();
     virtual void B_220(); virtual void B_224(); virtual void B_228(); virtual void B_22C(); virtual void B_230(); virtual void B_234(); virtual void B_238();
-    virtual Point3i Pos_23C();   // +0x23C
+    virtual Vector3 Pos_23C();   // +0x23C
 };
 #include "app/S418930Obj.hpp"   // S418930Obj
 class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, PTRINT b); char pad_00[0xf4]; int field_f4; };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-class S418930Map { public: float F_4A71D0(Point3i p); };
+class S418930Map { public: float F_4A71D0(Vector3 p); };
 
 // local view kept: second layout of UnitAIModule (unit view S418930Obj, not reconciled with S413Obj); used by 0x418930.
 class S418930AI {
@@ -2127,7 +2127,7 @@ int UnitAIModule::Attack_415F70(PTRINT a1, int a2)
 // 0x262, then target a1 either at origin (world lookup miss) or at the found
 // object's +0x38/+0x3C/+0x40. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x416000)
-int UnitAIModule::AttackTarget_416000(PTRINT a1, int a2, int a3)
+int UnitAIModule::AttackTarget_416000(PTRINT a1, float a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
         if (unit_04->Attack_436240(a1, a2, a3) == 1) {
@@ -2144,10 +2144,10 @@ int UnitAIModule::AttackTarget_416000(PTRINT a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x416090)
-int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
+int UnitAIModule::F_416090_416090(float x, float y, float z, float range, int a5, int a6)
 {
     if (a5 != 0 || action_30 == -1) {
-        if (unit_04->AttackPoint_407C30(x, y, z, *(float*)&a4, a5, a6) == 1) {
+        if (unit_04->AttackPoint_407C30(x, y, z, range, a5, a6) == 1) {
             SetAction_412BF0(0x262);
             SetTargetPos_416D50(-1, x, y, z);
             return 1;

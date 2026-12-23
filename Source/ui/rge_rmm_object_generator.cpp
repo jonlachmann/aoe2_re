@@ -175,7 +175,7 @@ public:
     virtual void V38();
     virtual void V39();
     virtual void V40();
-    virtual char VA4(int type, float fx, float fy, int a4, int a5);
+    virtual char VA4(int type, float fx, float fy, float a4, int a5);
     char pad_04[0x74 - 4];
     S4C4Type** types_74;         // +0x74
     char pad_78[0xa8 - 0x78];
@@ -317,7 +317,7 @@ public:
     virtual void V38();
     virtual void V39();
     virtual void V40();
-    virtual char VA4(int idx, float fa, float fb, int a3, int a4);
+    virtual char VA4(int idx, float fa, float fb, float a3, int a4);
     char pad_04[0x74 - 4];
     S4C4C00Tile** tiles_74;       // +0x74 array indexed by a1->index_00
 };
@@ -359,7 +359,7 @@ public:
     V4C52(0) V4C52(1) V4C52(2) V4C52(3) V4C52(4) V4C52(5) V4C52(6) V4C52(7) V4C52(8) V4C52(9)
 #undef V4C52
     virtual void v40();
-    virtual char VA4(int type, float fx, float fy, int a4, int a5);
+    virtual char VA4(int type, float fx, float fy, float a4, int a5);
     char pad_04[0x74 - 4];
     void** types_74;             // +0x74
 };

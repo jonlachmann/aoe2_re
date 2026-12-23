@@ -29,7 +29,6 @@ public:
     int Count_43EC00(int g);
     int* Ids_43EC20(int g);
     int AddGroup_43EC50(int* ids, int n);
-    void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
     // Same callee with the two point arguments as floats (0x43CEC0 passes -1.0f).
     void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
     void Cluster_43F460(S440A20* units, int keep, float radius, char usable, TribeTacticalAIModule* ai);

@@ -765,7 +765,7 @@ void RGE_Action_Object::Destroy_407E30()
 }
 
 MATCH_FUNC(0x407E50)
-void RGE_Action_Object::Reinit_407E50(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
+void RGE_Action_Object::Reinit_407E50(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     this->Init_48C240(a1, a2, a3, a4, a5);
     this->byte_12c = 0;

@@ -99,7 +99,7 @@ public:
     int UnloadAt_415E60(float a1, float a2, float a3, int a4);
     int TransportTo_415ED0(int a1, float a2, float a3);
     int Attack_415F70(PTRINT a1, int a2);
-    int AttackTarget_416000(PTRINT a1, int a2, int a3);
+    int AttackTarget_416000(PTRINT a1, float a2, int a3);
     int UseUnit_4157E0(PTRINT a1, int a2);
     int F_415870(PTRINT a1);
     int Hunt_415920(PTRINT a1, int a2);
@@ -109,7 +109,7 @@ public:
     int Repair_415BB0(PTRINT a1, int a2);
     int Build_415C50(PTRINT a1, int a2);
     int Trade_415CF0(PTRINT a1, int a2);
-    int F_416090_416090(float x, float y, float z, int a4, int a5, int a6);
+    int F_416090_416090(float x, float y, float z, float a4, int a5, int a6);
     int F_416AC0(PTRINT a1, float a2, int a3);
     int MoveToObject_416B60(PTRINT a1, float a2, int a3);
     int MoveToPoint_416BE0(float a1, float a2, float a3, int a4);

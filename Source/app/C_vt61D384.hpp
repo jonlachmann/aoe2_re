@@ -24,10 +24,10 @@ public:
     void Clear_40C9D0();
     void Clear_40CA20();
     void SetAt_40C720(C_vt61D380* key, int v);
-    void Dec_40C880(int a1, int a2, int n);
-    void Inc_40C8B0(int a1, int a2, int n);
+    void Dec_40C880(float a1, float a2, int n);
+    void Inc_40C8B0(float a1, float a2, int n);
     C_vt61D380* FindAt_40C980(float x, float y);
-    C_vt61D380* Find_40C8E0(int a1, int a2);
+    C_vt61D380* Find_40C8E0(float a1, float a2);
     int Take_40C770(C_vt61D380* key, int flag);
     int TakeAt_40C7F0(float x, float y, int flag);
     int Save_40BD60(int fd);

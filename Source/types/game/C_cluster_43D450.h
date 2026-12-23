@@ -22,7 +22,7 @@ public:
     void Save_43A450(int);
     void Load_43A4E0(int);
     void Poll_43A720();
-    void Cmd02_43D7B0(int, void *, int, int, int, int, int);
+    void Cmd02_43D7B0(int, void *, int, int, int, float, float);
     void SendAddAttribute_43D9A0(int, int, float);
     void Flush_43DAD0();
     void Target_43E480(int, int, float, float);
@@ -30,7 +30,7 @@ public:
     void SendResearch_58D950(TB5Obj *, PTRINT);
     void SendResearch_58D9D0(int, int, int, int);
     void SendBuild_58DA50(TB5Obj **, short, short, float, float, int);
-    void SendBuild_58DB40(int, void *, int, int, int, int, int);
+    void SendBuild_58DB40(int, void *, int, int, float, float, int);
     void SendWall_58DBF0(TB5Obj **, short, short, int, int, int, int);
     void SendWall_58DD40(int, void *, int, int, int, int, int, int, int);
     void SendStance_58DE90(short, short, short);

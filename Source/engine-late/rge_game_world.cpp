@@ -3825,7 +3825,7 @@ void RGE_Game_World::LoadPlayers_5E7CD0(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -3902,7 +3902,7 @@ void RGE_Game_World::LoadPlayers_5E7FA0(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -3980,7 +3980,7 @@ void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4070,7 +4070,7 @@ void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4151,7 +4151,7 @@ void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4239,7 +4239,7 @@ void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4327,7 +4327,7 @@ void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4415,7 +4415,7 @@ void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4504,7 +4504,7 @@ void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4590,7 +4590,7 @@ void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
     float b;
     float c;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;
@@ -4691,7 +4691,7 @@ void RGE_Game_World::Load_5E9D50(int fd, PTRINT a2, int ver)
     float y;
     float z;
     int id;
-    int f20;
+    float f20;
     char f24;
     short f28;
     int objs;

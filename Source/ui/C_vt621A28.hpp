@@ -93,8 +93,8 @@ public:
     unsigned char Update_41A2C0();
     void Base_41A3E0(PTRINT a1);       // RGE_Animated_Object slot +0x5C
     void Set_48CB50(PTRINT a1);        // slot +0x5C
-    void Init_41A1D0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // RGE_Animated_Object base init
-    void Init_48C240(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    void Init_41A1D0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);   // RGE_Animated_Object base init
+    void Init_48C240(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     unsigned char Update_48D490();
     void Reset_492210();
     void Change_48E8F0(RGE_Master_Action_Object* m);   // slot: master-type change

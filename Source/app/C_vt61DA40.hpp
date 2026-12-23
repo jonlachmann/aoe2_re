@@ -59,11 +59,11 @@ public:
     float field_40;               // +0x40
 
     void M_41A030(int a, int b, int c, int d);
-    static int __stdcall M_41A040(int a1, int a2, int a3, int a4, int* out);
-    bool M_41A050(int a, int b, int c, int d);
-    PTRINT Get_41A060(int a, int b, int c, int d);
-    int M_41A070(int a, int b, int c, int d, int e, int f, int g, int h, int i);
-    int M_41A080(int a, int b, int c, int d, int e, int f, int g, int h,
+    static int __stdcall M_41A040(int a1, float a2, float a3, float a4, int* out);
+    bool M_41A050(int a, float b, float c, float d);
+    PTRINT Get_41A060(int a, float b, float c, float d);
+    int M_41A070(int a, int b, int c, float d, int e, int f, int g, int h, int i);
+    int M_41A080(int a, int b, int c, float d, int e, int f, int g, int h,
                  int i, int j, int k, int l);
     char pad_44[4];
     unsigned char state_48;       // +0x48
@@ -71,10 +71,10 @@ public:
     unsigned char field_4e;       // +0x4E
     char pad_4f[0x55];
     float field_a4;               // +0xA4 (fld in 0x407C70; int-param Set_08 in 0x41A2C0)
-    float Get_41A090(int a, int b, int c);
+    float Get_41A090(float a, float b, float c);
     int M_41A0B0();
     int M_41A0C0(int a, int b, int c);
-    S41A0D0Triple M_41A0D0(int a2, int a3);
+    S41A0D0Triple M_41A0D0(int a2, float a3);
     S41A0D0Triple M_41A110();
     float Get_474810();
     S41A0D0Triple Copy_52C430();
@@ -87,9 +87,9 @@ public:
     RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
     void SetType_41A3E0(PTRINT a1);
     void Save_41A3B0(PTRINT a1);
-    void Reinit_526B00(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    void Reinit_526B00(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     void SetSleep_52C190(int v);
-    void Init_41A1D0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    void Init_41A1D0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     void Load_526FD0(int fd, PTRINT a2);
     int Load_41A280(int fd, PTRINT a2);
     int Init_526E10(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
