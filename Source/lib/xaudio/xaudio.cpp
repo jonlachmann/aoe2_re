@@ -3513,6 +3513,9 @@ extern float g_xa_l3_antialias_ca_6378e8[8];
 // 0x5F6DB0 — Layer III alias reduction (8 butterflies per subband border).
 // WIP: the 8 butterflies are unrolled in the original; neither block-scope nor function-scope float temps nor a t-form reproduce its memory reloads and stray `fst [esp+0x10]`.
 // logic-check 2026-12-16: field -0x30 = codegen: the original schedules the next x += 18 (add eax,0x48) inside the 8th butterfly, so x[6] is stored as [eax-0x30]; loads/stores per butterfly are the same
+// 2026-12-23 wave 11 round 2 (185, no gain): VC5 confirmed as the compiler. A grid of butterfly spellings and loop
+// forms finds nothing below 185. The original reloads x[i] and x[-1 - i], counts with `lea esi, [ecx - 1]` and has a
+// dead `fst [esp + 0x10]`.
 WIP_FUNC(0x5F6DB0)
 void __cdecl XaL3Antialias_5F6DB0(XaL3* s, int gr, int ch)
 {
