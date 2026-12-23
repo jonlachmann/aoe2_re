@@ -4305,7 +4305,7 @@ void TRIBE_Screen_Game::Draw_4E1AC0()
         TRect saved = *(TRect*)self->clip_rect_24;
         self->BeginDraw_28(0);
         if (pnl_106c && self->render_area_20->Lock_45FD90("scr_game::draw", 1)) {
-            TRect r = *(TRect*)((char*)pnl_106c + 0x90);
+            TRect r = *(TRect*)((char*)pnl_106c + OFF(TPanel, 0x90, 216));
             self->render_area_20->FillRect_461490(r.left, r.top, r.right, r.bottom, 0x74);
             self->render_area_20->Unlock_45FE10("scr_game::draw");
             if (self->clip_rect_24[1] < r.bottom)

@@ -378,7 +378,7 @@ void TRIBE_Panel_Object::SetMode_5A7920(int a)
 MATCH_FUNC(0x5A7940)
 unsigned char S5AGetBulk::Get_5A7940()
 {
-    return *(unsigned char*)((char*)this + 0x864);
+    return *(unsigned char*)((char*)this + OFF(TRIBE_Panel_Object, 0x864, 2440));
 }
 
 // Matched in wave 12 (10 -> 0): the kind arms are one if/else chain with a single EndDraw_2C / M_5ABD60 at the end; C2 copies that
@@ -2093,11 +2093,11 @@ int TRIBE_Panel_Object::M_5ABEA0(int a1, int a2, int a3, int* a4)
     int r = HitRecord_5ABD90(aa1, aa2);
     if (r != -1)
     {
-        *a4 = *(int*)((char*)this + r * 0x2c + 0x13c);
-        char* rr = (char*)this + r * 0x2c;
+        *a4 = *(int*)((char*)this + r * (int)sizeof(S5ABD60Rec) + OFF(TRIBE_Panel_Object, 0x13c, 424));
+        char* rr = (char*)this + r * (int)sizeof(S5ABD60Rec);
         if (a3 == 0)
-            return *(int*)(rr + 0x138);
-        return *(int*)(rr + 0x138) + 0x3e8;
+            return *(int*)(rr + OFF(TRIBE_Panel_Object, 0x138, 420));
+        return *(int*)(rr + OFF(TRIBE_Panel_Object, 0x138, 420)) + 0x3e8;
     }
     for (int i = 0; i < row_count_834; i++)
     {

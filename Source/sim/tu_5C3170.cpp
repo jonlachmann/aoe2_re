@@ -648,13 +648,13 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
 MATCH_FUNC(0x5C47C0)
 void S5CSetBulk::SetInt_5C47C0(int v)
 {
-    *(int*)((char*)this + 0x170) = v;
+    *(int*)((char*)this + OFF(C_diam_map, 0x170, 472)) = v;
 }
 
 MATCH_FUNC(0x5C47D0)
 int S5CGetBulk::Get_5C47D0()
 {
-    return *(int*)((char*)this + 0x170);
+    return *(int*)((char*)this + OFF(C_diam_map, 0x170, 472));
 }
 
 // 0x5C47E0 — draw a gatherer-type object: blinking colour (c3) while it works

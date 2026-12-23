@@ -17,7 +17,7 @@ struct T5AC660Color {
 };
 struct C_tpnl_tim_Clock {
     char pad_00[PAD(0x10, 24)];
-    unsigned long field_10;        // +0x10 elapsed game time (ms)
+    unsigned int field_10;         // +0x10 elapsed game time (ms)
     char pad_14[PAD(0x4c - 0x14, 80)];
     C_tpnl_tim_Player** field_4c;  // +0x4C player array
     char pad_50[PAD(0x210 - 0x50, 600)];
@@ -36,10 +36,7 @@ struct C_tpnl_tim_Player {
 
 #include "sim/C_vt62C1E0.hpp"   // the game object g_game_6645c4 (was the view C_tpnl_tim_App)
 
-struct C_tpnl_tim_Rect { PTRINT x;
- PTRINT y;
- PTRINT w;
- int h; };   // the base +0x90 rect / +0x15C copy
+struct C_tpnl_tim_Rect { int x, y, w, h; };   // the base +0x90 rect / +0x15C copy
 
 // engine: tpnl_tim ("tpnl_tim::draw" in 0x5AC770, "tpnl_tim::render_to_image_buffer" in 0x5ACDD0)
 // vtable 0x62BEF0 (was C_tpnl_tim)
