@@ -206,8 +206,6 @@ static inline float Z46B270(const Vector3& v) { return v.z; }
 // the bit-7 and bit-9 clears through `unsigned* f = &flags_FC` keep the original's reloads. Left: the
 // slot loop's i*0x30 offset IV is in ebp in the original (k in a slot), ours gives ebp to k; one `i`
 // for both loops (no i_s1) has the original's slot for i but costs 9.
-static inline int* Ids46B270(RGE_Unit_Group* p) { return p->ids_D8; }
-static inline TUGRec* Recs46B270(RGE_Unit_Group* p) { return p->recs_DC; }
 #endif
 
 #include "app/S48F970Get.hpp"   // T48F970: the folded 0x48F970 getter
@@ -1275,10 +1273,14 @@ int RGE_Unit_Group::Drop_46B230(int id)
 }
 
 #ifndef MATCHED_NATIVE
-WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
+// 0x46B270: per-tick group update: prune ranks, turn/re-form, react to losses, run the order step, walk the
+// members to their formation slots, tick the member records, fire events. Returns count > 0.
+// 2026-12-23 wave 11: MATCH (52 -> 0). The blocked-member branch is three `Halt(); Reset();` copies (cross-jumped),
+// not gotos to one Reset; the plain `x = x - dt` form; `z` is scoped to its block, so its home is shared with the
+// record-offset spill of both loops.
+MATCH_FUNC(0x46B270)
 int RGE_Unit_Group::Update_46B270()
 {
-    int z;
     if (!ids_D8 || count_D0 < 1)
         return 0;
     if (count_D0 < 2 && pending_F4 == 1)
@@ -1323,7 +1325,7 @@ int RGE_Unit_Group::Update_46B270()
         PopOrders_488730();
         Tick_488850(1, (int)this);
         if (form_F0) {
-            z = 0;
+            int z = 0;
             form_F0->Layout_4678E0((TFormGroup*)this, &z, 0);
         }
         flags_FC &= ~g_group_bit_masks_620958[8];
@@ -1380,41 +1382,38 @@ int RGE_Unit_Group::Update_46B270()
     RGE_Action_Object* u;
     TFormSlot* slots;
     if (form_F0 && (slots = form_F0->slots_0c) != 0 && form_F0->count_04 > 0) {
-        int i_s1;
-        for (i_s1 = 0; i_s1 < count_D0; i_s1++) {
-            g_group_update_unit_652bb8 = ids_D8[i_s1];
-            u = World()->GetObject_5EA420(ids_D8[i_s1]);
+        for (int i1 = 0; i1 < count_D0; i1++) {
+            g_group_update_unit_652bb8 = ids_D8[i1];
+            u = World()->GetObject_5EA420(ids_D8[i1]);
             if (!u)
                 continue;
-            int k = form_F0->Find_465BB0(ids_D8[i_s1]);
+            int k = form_F0->Find_465BB0(ids_D8[i1]);
             if (k == -1) {
                 if (u->HasActionType_408C20(1) == 0 && u->ActionState_408B90() != 4 && u->ActionState_408B90() != 5
                     && u->ActionState_408B90() != 11 && u->Moving_48F7F0() == 1)
                     u->Stop_48F830();
                 continue;
             }
-            if (pending_F4 == 1 && vals_3A0[i_s1] < 5.0f)
+            if (pending_F4 == 1 && vals_3A0[i1] < 5.0f)
                 continue;
-            if (recs_DC[i_s1].id_00 == 1) {
-                Scan_48BAF0(u, u->Position_407CB0(), slots[k].pos_1c, Ids46B270(this), count_D0, 1, 1.0f);
-                if (g_scan_count_66e3f4 <= 0) {
+            if (recs_DC[i1].id_00 == 1) {
+                Scan_48BAF0(u, u->Position_407CB0(), slots[k].pos_1c, ids_D8, count_D0, 1, 1.0f);
+if (g_scan_count_66e3f4 <= 0) {
                     u->Halt_48F170();
-                    recs_DC[i_s1].Reset();
-                    goto gs_j227;
+                    recs_DC[i1].Reset();
                 } else {
-                    Recs46B270(this)[i_s1].b_18.x = recs_DC[i_s1].b_18.x - World()->DeltaSec_5EB2F0();
-                    if (!(recs_DC[i_s1].b_18.x > 0.0f)) {
+                    recs_DC[i1].b_18.x = recs_DC[i1].b_18.x - World()->DeltaSec_5EB2F0();
+                    if (!(recs_DC[i1].b_18.x > 0.0f)) {
                         u->Halt_48F170();
-                    } else {
-                        if (recs_DC[i_s1].b_18.z > 0.0f)
-                            continue;
+                        recs_DC[i1].Reset();
+                    } else if (!(recs_DC[i1].b_18.z > 0.0f)) {
                         u->Halt_48F170();
-                    }
+                        recs_DC[i1].Reset();
+                    } else
+                        continue;
                 }
-                recs_DC[i_s1].Reset();
-                gs_j227: ;
             }
-            M_4701F0(ids_D8[i_s1], i_s1, &slots[k]);
+            M_4701F0(ids_D8[i1], i1, &slots[k]);
         }
     }
     g_group_update_unit_652bb8 = -1;
