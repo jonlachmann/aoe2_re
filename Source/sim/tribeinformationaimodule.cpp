@@ -33,14 +33,14 @@
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern char g_str_learn_default_uh_659370[];
 extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 class B_55B520 {                     // AI module base: ctor 0x4107F0, dtor 0x410840
 public:
-    B_55B520(int a4, int player);
+    B_55B520(PTRINT a4, PTRINT player);
     ~B_55B520();
     virtual void v00();
     char pad_04[0xf0 - 4];
@@ -53,7 +53,7 @@ class G_55B520 {                     // C_vt620BF8 byte grid: ctor 0x473410, dto
 public:
     G_55B520(int a, int b, int c);
     ~G_55B520();
-    void Load_4735E0(int fd);
+    void Load_4735E0(PTRINT fd);
     char pad_00[0x28];
 };
 struct V3_55B520 {
@@ -82,9 +82,9 @@ struct Trk_55B520 {                  // 0x34-byte track ring node (0x569DD0)
 };
 class T_55B520 : public B_55B520 {
 public:
-    T_55B520(int player, int fd);
+    T_55B520(PTRINT player, PTRINT fd);
     void Append_566470(int k, int v);
-    void Rebuild_567A50(int player, unsigned int since);
+    void Rebuild_567A50(PTRINT player, unsigned int since);
     L_55B520 list_f0;           // +F0
     int f100;                   // +100
     int f104;                   // +104
@@ -489,7 +489,7 @@ public:
     float A_40A130();
 };
 #include "engine-late/C_zonemap.hpp"   // folded: Grid55F5E0, Water55F200
-struct Bodies55F200 { TZoneMapData* Build_5EC5D0(int tbl, int n, int* out); };
+struct Bodies55F200 { TZoneMapData* Build_5EC5D0(PTRINT tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
 struct Map55F200 {
     char pad_0000[0x8e8c];
@@ -499,7 +499,7 @@ struct Map55F200 {
 };
 struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
 struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
-struct Block55F200 { int Blocked_40C980(float x, float y); };
+struct Block55F200 { PTRINT Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
     Own55F200* own_f0;          // +F0
@@ -1340,25 +1340,25 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-static inline int Max_55B520(int a, int b) { return a > b ? a : b; }
-static inline void Grow_55B520(List55FA40* l, int n)
+static inline PTRINT Max_55B520(PTRINT a, PTRINT b) { return a > b ? a : b; }
+static inline void Grow_55B520(List55FA40* l, PTRINT n)
 {
-    int nc;
+    PTRINT nc;
     if (n < l->cap)
         nc = n;
     else
         nc = Max_55B520(l->cap + 32, n);
-    int* p = (int*)new_5F8F60(nc * 4);
+    PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
     if (!p)
         return;
     for (int j = 0; j < l->cap && j < nc; j++)
         p[j] = l->data[j];
-    int* old = l->data;
+    PTRINT* old = l->data;
     free_5F90B0(old);
     l->data = p;
     l->cap = nc;
 }
-static inline void Add_55B520(List55FA40* l, int v)
+static inline void Add_55B520(List55FA40* l, PTRINT v)
 {
     if (l->Contains(v))
         return;
@@ -1371,7 +1371,7 @@ static inline void Add_55B520(List55FA40* l, int v)
 MATCH_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
-T_55B520::T_55B520(int player, int fd)
+T_55B520::T_55B520(PTRINT player, PTRINT fd)
     : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
       f1324(0), f1328(0), f132c(0), f1330(0)
 {
@@ -1749,7 +1749,7 @@ T_55CD10::~T_55CD10()
         int fd = sub_4BE7E0((PTRINT)name_f84, 0x8301, 0x180);
         if (fd != -1) {
             int n;
-            int v;
+            PTRINT v;
             sub_4BEBD0(fd, &f2ac, 4);
             sub_4BEBD0(fd, &f2b0, 4);
             n = 0;
@@ -1943,7 +1943,7 @@ int V55D580::Update_55D580(int a1)
 }
 
 MATCH_FUNC(0x55D910)
-void S55SetBulk::SetInt_55D910(int v)
+void S55SetBulk::SetInt_55D910(PTRINT v)
 {
     *(int*)((char*)this + 0x100) = v;
 }
@@ -1958,7 +1958,7 @@ int C_cluster_55FA40::Save_55D920(int fd)
     int i;
     int j;
     int k;
-    int v;
+    PTRINT v;
     sub_4BEBD0(fd, &f104, 4);
     sub_4BEBD0(fd, &f1a8, 4);
     for (i = 0; i < 40; i++)
@@ -3257,7 +3257,7 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
     Attr55FA40* ai = &player_100->attrs;
     Node40B540* res;
     RGE_Action_Object* tgt;
-    int v;
+    PTRINT v;
     if (ai->list_f8.count <= 0)
         goto fail0;
     if ((v = ai->list_f8.Ref(0)) < 0)
@@ -5708,7 +5708,7 @@ void C_cluster_55FA40::Add_567980(int id)
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x567A50)
-void C_cluster_55FA40::Rebuild_567A50(int player, unsigned int since)
+void C_cluster_55FA40::Rebuild_567A50(PTRINT player, unsigned int since)
 {
     memset(table_1338, 0, sizeof(table_1338));
     memset(arr_1ff8, 0, sizeof(arr_1ff8));

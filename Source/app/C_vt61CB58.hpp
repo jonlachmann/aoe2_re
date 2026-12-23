@@ -18,5 +18,5 @@ public:
     void M_406330(char a1);       // +0x5C set state (0x406330)   // slot body (the slot is the base's)
 
     float timer_40;               // +0x40 (0x406380 fld; 120.0f in 0x4062D0)
-    RGE_Action_Make* Init_4062D0(int a1, PTRINT a2);   // 0x4062D0 ctor body (unit, target)
+    RGE_Action_Make* Init_4062D0(PTRINT a1, PTRINT a2);   // 0x4062D0 ctor body (unit, target)
 };

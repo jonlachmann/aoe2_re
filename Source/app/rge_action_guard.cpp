@@ -19,7 +19,7 @@ RGE_Action_Guard* RGE_Action_Guard::Init_405680(int a1, int a2)
 }
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -27,11 +27,11 @@ extern float g_save_version_6611fc;
 class T_4056B0 : public BActApp {
 public:
     short type_04;                // +0x04
-    T_4056B0(void* unit, int a2);
+    T_4056B0(void* unit, PTRINT a2);
     void Hook_409AD0(PTRINT t);
 };
 MATCH_FUNC(0x4056B0)
-T_4056B0::T_4056B0(void* unit, int a2) : BActApp(unit, 1)
+T_4056B0::T_4056B0(void* unit, PTRINT a2) : BActApp(unit, 1)
 {
     this->type_04 = 0xd;
     Hook_409AD0(a2);

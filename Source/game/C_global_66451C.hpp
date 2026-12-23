@@ -375,7 +375,7 @@ public:
     void KillAnyMissingPlayers_4262E0();              // 0x4262E0
     int QueueCommand_4263E0(int a1, PTRINT a2, int a3, int a4, unsigned char a5, int a6, int a7); // 0x4263E0 -> +0x15E8 0x437520
     PTRINT CheckSettings_426420();               // 0x426420 settings check
-    int NewCommand_426600(int a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
+    int NewCommand_426600(PTRINT a1, int a2, int a3);          // 0x426600 -> 0x426620(a1, a2, 0, a3)
     int NewCommand_426620(PTRINT a1, int a2, int a3, int a4);  // 0x426620 queue/send a command
     long TxMessage_42BAF0(int a, int b, PTRINT p, int n, int c); // 0x42BAF0 send message
     void M_4266B0(int a1);        // 0x4266B0
@@ -433,7 +433,7 @@ public:
     int ResendOldest_42B3F0();    // 0x42B3F0
     void M_42DFB0(char* name, void* guid, int n); // 0x42DFB0
     int M_433350();               // 0x433350 comm tick
-    long HostSession_42E730(int a1, int a2, int a3); // 0x42E730 host a session
+    long HostSession_42E730(PTRINT a1, int a2, int a3); // 0x42E730 host a session
     void FileTransferTick_431960();              // 0x431960 file transfer tick
     int ReleaseComm_42F8E0();               // 0x42F8E0 release the DirectPlay object
     long ReleasePlayer_42FA40();              // 0x42FA40 destroy our player
@@ -526,7 +526,7 @@ public:
     char* ReadyString_42D4B0();             // 0x42D4B0
     char* DebugLine_42D6C0(unsigned char line); // 0x42D6C0 debug overlay line
     void Clear206C_431D90();      // 0x431D90
-    int GetHostOptions_42FB70(int* out);     // 0x42FB70 host options block / size
+    PTRINT GetHostOptions_42FB70(int* out);     // 0x42FB70 host options block / size
     int M_432040();               // 0x432040
     int Get_4334F0(int index);    // 0x4334F0 +0x46BC[index]
     int IsSending_431750();               // 0x431750 sendFile_1a50 != -1
@@ -566,7 +566,7 @@ public:
     void M_4321B0();              // 0x4321B0 save the multiplayer game
     void SaveMultiplayerGameHeader_4322F0(char* name, int valid); // 0x4322F0 SaveMultiplayerGameHeader
     int M_4323F0(char* p, int n); // 0x4323F0
-    int FillSaveHeader_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
+    PTRINT FillSaveHeader_432470(S26B0SaveHdr* hdr); // 0x432470 fill the save header
     void SetSaveChecksums_4329C0(int v);         // 0x4329C0 SetSaveChecksums
     void M_4329F0(int a1, char* who);// 0x4329F0 pause (shows `who` on the game screen)
     int IssueSave_432A60(char* name, int a1); // 0x432A60

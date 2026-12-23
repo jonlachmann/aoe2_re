@@ -220,7 +220,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"

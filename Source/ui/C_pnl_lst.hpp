@@ -15,7 +15,7 @@ class C_cluster_4B8B20;
 // vtable 0x622B50 (was C_pnl_lst)
 class TListPanel : public TPanel {
 public:
-    virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
+    virtual void SetTextArray_F4(PTRINT a1, int a2);  // slot +0x0F4
     virtual void slot_62();  // slot +0x0F8
     virtual void SetTextLines_FC(PTRINT a1, int a2);  // slot +0x0FC
     virtual void slot_64();  // slot +0x100
@@ -101,31 +101,31 @@ public:
     int InsertLineId_4BD260(int a1, int a2, int a3, int a4);
     void SetTextArray_4BAE20(int* a1, short a2);
     __int16 MoveSelection_4B60B0(int a1, short a2, int a3); // unresolved callee at 0x4B60B0
-    int SetTextLines_4BA5C0(int a1, int a2); // unresolved callee at 0x4BA5C0
+    int SetTextLines_4BA5C0(PTRINT a1, PTRINT a2); // unresolved callee at 0x4BA5C0
 
     void ResyncLines_4B5690();
     void DrawHighlightBar_4B6560();
     void MeasureRow_4BCBC0(PTRINT dc, short line, short row, int* rect, PTRINT a5, int a6);
     int Notify_4B6090(int a1, int a2, int a3, int a4);
-    int Notify_4BC0B0(int a1, int a2, int a3, int a4);
+    int Notify_4BC0B0(PTRINT a1, int a2, int a3, int a4);
     void Scroll_4BBF20(int a1, short a2, int a3);
     int Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0x58
     void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
     void SetAlign_4BB9E0(int a1, int a2);
     void SetBackgroundShape_4BBAE0(PTRINT a1, int a2);
     void SetFrame_4BBBD0(int a1, unsigned char a2);
-    int Setup16_4BA190(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
+    int Setup16_4BA190(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
                  PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13, int a14,
                  int a15, int a16);
-    int Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
+    int Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
-                     int a14, int a15, int a16, int a17);
-    void SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+                     int a14, int a15, PTRINT a16, int a17);
+    void SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13,
                   int a14, int a15, int a16);
-    void SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    void SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13,
-                  int a14, int a15, int a16, int a17);
+                  int a14, int a15, PTRINT a16, int a17);
     int Tick_4B5AB0();
     void SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     enum { kMoved_SetDisplay_4B3760_0, kMoved_SetDisplay_4B3760_1, kMoved_SetDisplay_4B3760_2, kMoved_SetDisplay_4B3760_3, kMoved_SetDisplay_4B3760_4, kMoved_SetDisplay_4B3760_5, kMoved_SetDisplay_4B3760_6 };   // keeps the C1 name count (rename.py: SetDisplay_4B3760 moved to TEditPanel)
@@ -134,7 +134,7 @@ public:
     int LeftDown_4B5C10(int a2, int a3, int a4, int a5);
     __int16 RowAt_4B5DD0(int a2, int a3);
     __int16 SelectRowAt_4B5E30(int a2, int a3);
-    int SetTextResetTimer_4D6A50(int a1);
+    int SetTextResetTimer_4D6A50(PTRINT a1);
     int FindValueIndex_4BCF50(int a2);
     void Clear_4BD5E0();              // clear (used by 0x4D47E0/0x4D4710)
     int GetLineCount_4BCE40();               // line count
@@ -142,7 +142,7 @@ public:
     int AppendLine_4BCFB0(PTRINT text, PTRINT a2, int a3);   // append line
     int ReplaceLine_4BD2B0(int index, PTRINT text, PTRINT a3, int a4);  // replace line
     int RemoveLine_4BD310(int index);      // remove line
-    int GetLineValue_4BD5B0(int index);      // line value (0x4BD5B0)
+    int GetLineValue_4BD5B0(PTRINT index);      // line value (0x4BD5B0)
     void SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4);  // line colours
     int FindText_4BD430(char* text);     // find line by text (-1 if absent)
     int FindValue_4BD400(int value);      // find line by value

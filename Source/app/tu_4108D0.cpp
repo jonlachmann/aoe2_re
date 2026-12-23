@@ -21,7 +21,7 @@ public:
 // so the EH states (0 = base, 1 = list) and the compiler vptr stores come out.
 // The inlined Add() gives the id its own register (ebp) like the original.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 class B410970 {
 public:
     B410970(char* name, int id, int player, int a4);   // 0x411450
@@ -257,7 +257,7 @@ int C_vt61D5A8::Count_410E10(int player)
 
 // 0x410F20 — resolve an object id through the world at +0xF0.
 MATCH_FUNC(0x410F20)
-RGE_Action_Object* C_vt61D5A8::Get_410F20(int id)
+RGE_Action_Object* C_vt61D5A8::Get_410F20(PTRINT id)
 {
     return world_f0->objects_8c->GetObject_5EA420(id);
 }

@@ -80,7 +80,7 @@ public:
 // dropped pre-10.85 fields, the pushed values, the linked object id, then the
 // sprite object and the owner's object lists.
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
 public:
 #define V526FD0_4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -201,7 +201,7 @@ class S529AF0Ids { public: RGE_Static_Object* GetObject_529B40(PTRINT id); };
 // called with the arg.
 class T5EA420 {
 public:
-    int GetObject_5EA420(PTRINT v);
+    PTRINT GetObject_5EA420(PTRINT v);
 };
 
 // 0x529B60 — word-indexed dword table through a member object.
@@ -317,10 +317,10 @@ extern void* g_unit_log_file_7408e4;
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
 // created on first use and cached in field_70.
 class T627094SoundEntry { public: char M_5EC090(int a, int b); char M_5EB8B0(char z, int zone);
-    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, int c, int d, int e, int f); };
+    int Find_5EC0F0(int a, int x, int y, int b, int c); int Nearest_5EC270(int a, int b, PTRINT c, int d, int e, int f); };
 class T627094Sounds {
 public:
-    T627094SoundEntry* M_5EC5D0(int entry, int n, int* out);
+    T627094SoundEntry* M_5EC5D0(PTRINT entry, int n, int* out);
     T627094SoundEntry* M_5EC6E0(int id);
 };
 
@@ -636,10 +636,10 @@ extern char g_vt_627428;
 // vtable's +0x20 slot; modes 2/3 forward to 0x528570; else ignore.
 class T527A10Base {
 public:
-    void DrawFrame3D_528BB0(int a1, int a2, int a3);
-    void DrawFrameFront_528570(int a1, int a2, int a3);
-    void DrawFrameBack_5283B0(int a1, int a2, int a3);
-    void DrawFrame3DBack_5287F0(int a1, int a2, int a3);
+    void DrawFrame3D_528BB0(PTRINT a1, int a2, int a3);
+    void DrawFrameFront_528570(PTRINT a1, int a2, int a3);
+    void DrawFrameBack_5283B0(PTRINT a1, int a2, int a3);
+    void DrawFrame3DBack_5287F0(PTRINT a1, int a2, int a3);
 };
 #include "sim/C_vt627094.hpp"   // folded: B52AF50, T537510Call, T537590Call, Vt527A10Slots
 
@@ -2291,7 +2291,7 @@ PTRINT RGE_Static_Object::Get_529B60(__int16 a2)
 }
 
 MATCH_FUNC(0x529B90)
-void RGE_Static_Object::Save_529B90(int fd)
+void RGE_Static_Object::Save_529B90(PTRINT fd)
 {
     sub_4BEBD0(fd, &type_4e, 1);
     sub_4BEBD0(fd, &owner_0c->player_id, 1);
@@ -2578,7 +2578,7 @@ void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
     if (object_state_48 == 2)
         Unexplore_F4(owner_0c, 0, -1, 0);
     owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
-    int r = o->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
+    PTRINT r = o->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
     owner_node_58 = r;
     RGE_Master_Static_Object** pu = &master_08;
     RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)((T627094Gfx**)o->masters_74)[master_08->id_10];
@@ -3339,7 +3339,7 @@ void S52BC00::Free_52BC10()
 }
 
 MATCH_FUNC(0x52BC40)
-void S52BC00::Push_52BC40(int a, int b, int c, char d)
+void S52BC00::Push_52BC40(PTRINT a, int b, int c, char d)
 {
     T52BC00Node** head = (T52BC00Node**)this;
     T52BC00Node* n = (T52BC00Node*)calloc_5F8FF0(1, 0x14);
@@ -3465,7 +3465,7 @@ int RGE_Static_Object::Sound_52BF20(int a, int b)
 }
 
 MATCH_FUNC(0x52BFB0)
-int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
+int RGE_Static_Object::Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {

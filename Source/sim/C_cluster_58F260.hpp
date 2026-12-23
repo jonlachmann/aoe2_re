@@ -9,7 +9,7 @@
 #include "Function.hpp"
 
 extern float g_save_version_6611fc;                     // data file version
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 
 struct C_cluster_58F260_Rec {
     char* name_0;                 // +0x00

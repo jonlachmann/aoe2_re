@@ -144,10 +144,10 @@ extern void* g_world_log_file_7726bc;
 #include "crt/win32_imports.hpp"
 
 // CRT (0x5FCxxx), fixed-arity views so VC6 can merge stack pops.
-extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s, unsigned v);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s, UPTRINT v);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
-extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
+extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, PTRINT a);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a, int b, int c);
 
 class T5E5CF0Comm {
@@ -204,7 +204,7 @@ public:
 };
 class TWorldList {
 public:
-    void Remove_499DD0(int v, int a2);        // 0x499DD0
+    void Remove_499DD0(PTRINT v, PTRINT a2);        // 0x499DD0
     void Add_499D90(PTRINT v);                   // 0x499D90
     void Clear_499D10();                      // 0x499D10
     int field_0;
@@ -305,7 +305,7 @@ extern int g_7726b4;
 extern unsigned g_world_log_time_7726c0;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
-extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
 typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 extern PTRINT g_debug_log_669558;
@@ -318,7 +318,7 @@ class TWorldColor;
 // bodies call); the records themselves are RGE_Sound (sound, 0x10) and RGE_Sprite (sprite, 0x78).
 class TWorldSoundNew {
 public:
-    TWorldSoundNew(int fd, int a2);              // 0x51FB60
+    TWorldSoundNew(int fd, PTRINT a2);              // 0x51FB60
     TWorldSoundNew(void* f, short id);           // 0x51FA70
     char pad_00[0x10];                        // sizeof == 0x10
 };
@@ -386,7 +386,7 @@ public:
     char pad_00[0x19f4];
 };
 class TWorld58New { public: TWorld58New(int fd); char pad_00[0xc]; };          // 0x462500
-class TWorldSimNew { public: TWorldSimNew(RGE_Game_World* w, int a2); char pad_00[0x25c4]; }; // 0x43A380
+class TWorldSimNew { public: TWorldSimNew(RGE_Game_World* w, PTRINT a2); char pad_00[0x25c4]; }; // 0x43A380
 
 // 0x5E4520 — slot +0xC4: open the world file, check "VER 5.7", then the
 // slot +0x5C load.
@@ -506,7 +506,7 @@ struct T5E7330Obj {
     int placed_1c4;              // +0x1C4
 };
 struct T5E7330List { int field_0; T5E7330Obj** items_4; int count_8; };
-extern void __cdecl sub_4BE950(int fd, void* buf, int size);     // raw write
+extern void __cdecl sub_4BE950(PTRINT fd, void* buf, int size);     // raw write
 extern int g_ver_1_18_661450;                                             // "1.18"
 
 // 0x5E7710 — slot +0x80: load the scenario file <scenario dir><name>:
@@ -531,7 +531,7 @@ extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
 // objects (slot +0x5C under the fixed id), skip 13 bytes, let each player
 // read its block (slot +0x64, version 1.0; gaia stands in for unmapped ones)
 // and reassign the AI files (slot +0x2C).
-extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);           // read
 #include "ui/S4CGetBulk.hpp"
 
 #include "ui/S4CGetBulk.hpp"
@@ -1262,7 +1262,7 @@ class S45EA60 { public: void Clear_45EA60(); };
 // GetWindowThreadProcessId slot in ebp, so they are dllimport).
 extern "C" void __stdcall sub_45E930(void* obj);
 extern "C" void __stdcall sub_45E8F0(void);
-extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
+extern "C" void __stdcall sub_45F6F0(int a1, int a2, PTRINT a3);
 extern "C" void __stdcall sub_48A610(void);
 extern "C" void __stdcall sub_461CE0(PTRINT a1, PTRINT a2);
 
@@ -1401,7 +1401,7 @@ extern void __cdecl sub_55A010();
 #include "engine-late/T5CA7E0Player.hpp"   // T5CA7E0Player
 #include "types/ui/C_cluster_4873F0.h"
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
-extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, PTRINT a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #define S84(i) (P5CA(i)->score_84)
@@ -2167,7 +2167,7 @@ void RGE_Game_World::LoadSim_5E4390(int fd, int a2)
 // sprites, map, +0x58, the +0x18C objects (0x58A160 each present one),
 // then slot +0x54 and the sim (slot +0x58) with the game object a3.
 MATCH_FUNC(0x5E43F0)
-void RGE_Game_World::Load_5E43F0(int fd, int a2, PTRINT a3)
+void RGE_Game_World::Load_5E43F0(int fd, PTRINT a2, PTRINT a3)
 {
     game_0c = (T5E5CF0Game*)a3;
     Load_040(fd);
@@ -2191,7 +2191,7 @@ void RGE_Game_World::Load_5E43F0(int fd, int a2, PTRINT a3)
 }
 
 MATCH_FUNC(0x5E4520)
-char RGE_Game_World::Load_5E4520(char* dir, int a, int b)
+char RGE_Game_World::Load_5E4520(char* dir, PTRINT a, PTRINT b)
 {
     field_a4 = a;
     next_id_80 = 0;
@@ -4923,7 +4923,7 @@ bool RGE_Game_World::Explored_5EA3F0()
 }
 
 MATCH_FUNC(0x5EA410)
-int RGE_Game_World::M_5EA410(int unused)
+int RGE_Game_World::M_5EA410(PTRINT unused)
 {
     (void)unused;
     return 0;
@@ -5078,7 +5078,7 @@ char RGE_Game_World::PushList_5EA770(unsigned char which, PTRINT v)
 // 0x5EA880 — pop the head value of list 10/20/25/30/40/50/60 (+0xF8..+0x110);
 // cases in body-address order (25 last).
 MATCH_FUNC(0x5EA880)
-int RGE_Game_World::PopList_5EA880(int which)
+PTRINT RGE_Game_World::PopList_5EA880(int which)
 {
     int v = 0;
     TWorldList* l;

@@ -9,8 +9,8 @@
 class T4A5480Scroll {
 public:
     T4A5480Scroll();
-    int Setup_4B88B0(void* a1, int a2, int x, int y, int w, int h, int a7,
-                     int a8, int a9, int a10, int a11, int a12, void* a13,
+    int Setup_4B88B0(void* a1, PTRINT a2, int x, int y, int w, int h, PTRINT a7,
+                     PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, void* a13,
                      int a14, int a15);
     void SetFrames_4B8C30(PTRINT shape, int a2, int a3, int a4, int a5);
     void SetBevel_4B8C70(int a1, int a2, int a3, int a4, int a5, int a6, int a7);

@@ -3,6 +3,7 @@
 // list) and a free-pointer stack at +0x14. 0x487740 (configure size/count/zero
 // flag), 0x487860 (push a free pointer) and 0x487880 (block-chain deleting
 // dtor of T487760Block).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_pool_487760.hpp"
@@ -75,7 +76,7 @@ void* C_pool_487760::Alloc_487760()
 // +0x14 using the count at +0xc.
 
 MATCH_FUNC(0x487860)
-void C_pool_487760::Free_487860(int v)
+void C_pool_487760::Free_487860(PTRINT v)
 {
     (*(int **)&free_list)[free_count] = v;
     free_count++;

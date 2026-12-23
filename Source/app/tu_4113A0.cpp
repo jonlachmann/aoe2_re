@@ -76,7 +76,7 @@ extern void sub_4114F0();
 #include "app/T_407D50.hpp"
 #endif
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the

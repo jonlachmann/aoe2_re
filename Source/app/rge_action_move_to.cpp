@@ -31,7 +31,7 @@ extern char g_vt_61CD2Cf;
 #ifndef MATCHED_NATIVE
 // 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
 // and the +0x40 range.
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 class B407360 {
 public:
     B407360(int fd, int a2, int a3);  // 0x4095A0
@@ -143,7 +143,7 @@ extern void sub_4114F0();
 #include "app/T_407D50.hpp"
 #endif
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
@@ -374,7 +374,7 @@ RGE_Action_Move_To* RGE_Action_Move_To::D_4073D0(int flags)
 }
 
 MATCH_FUNC(0x4073F0)
-RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, float a4, float a5, PTRINT a6)
+RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(PTRINT a1, float a2, float a3, float a4, float a5, PTRINT a6)
 {
     Init_409600(a1, 1);
     this->targetX_20 = a2;

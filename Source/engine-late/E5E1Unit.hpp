@@ -1,6 +1,7 @@
 // E5E1Unit.hpp: TU-local records the files engine-late/C_vt62D080.cpp, engine-late/tribe_main_view.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // 0x5E1470 — order at (x, y) (base of the main view thunk 0x5C7E30): with
 // 0x6542C0 and a selection, the object under the point (slot +0x130, or the
@@ -33,6 +34,6 @@ public:
     virtual void z17a(); virtual void z17b();
     virtual float Range_118();                                  // +0x118
 #undef E5E1V
-    int M_52BDA0();                                             // 0x52BDA0
+    PTRINT M_52BDA0();                                             // 0x52BDA0
     float Dist_52B460(E5E2Obj* t);                              // 0x52B460
 };

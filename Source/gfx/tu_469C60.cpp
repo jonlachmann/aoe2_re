@@ -150,7 +150,7 @@ void C_cluster_469D80::Save_469F30(int fd)
     sub_4BEBD0(fd, type_counts_f0, 200);
 }
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 #pragma intrinsic(memset)
 MATCH_FUNC(0x469FE0)

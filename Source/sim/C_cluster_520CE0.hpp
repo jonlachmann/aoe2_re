@@ -133,7 +133,7 @@ public:
     int IsPlaying_5217F0(int a1);                     // 0x5217F0
     void FreeSounds_521870();                          // 0x521870 free the +0x7C list
     void ReleaseAll_521970();                          // 0x521970 per-entry 0x521A10
-    int Stub_5EA410(int id);                  // 0x5EA410 folded `return 0` (ret 4)
+    int Stub_5EA410(PTRINT id);                  // 0x5EA410 folded `return 0` (ret 4)
     PTRINT Find_5219B0(int a2);                  // 0x5219B0 (+0x80 chain)
     PTRINT Find_5219E0(int a2);                  // 0x5219E0 (+0x7C list)
     int FreeBuffer_521A10(int a1);

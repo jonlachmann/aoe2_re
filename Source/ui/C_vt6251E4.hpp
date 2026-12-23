@@ -184,7 +184,7 @@ public:
 
     // panel_ez helpers (this-based)
     char* GetString_4A2180(int id);
-    int GetString_4A2140(int id, char* buf, int len);
+    PTRINT GetString_4A2140(PTRINT id, char* buf, int len);
     void MessageBoxId_4A5CE0(int a1, PTRINT a2, int a3, int a4, int a5);
     void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); // message box by text
     void Set_4A64F0();

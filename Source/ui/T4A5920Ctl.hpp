@@ -20,7 +20,7 @@ public:
     virtual void Vt_07();
     virtual int SetRedraw_20(int v);                          // +0x20
     T4A5920Ctl();                 // 0x4B7F20
-    int Setup_4B8040(void* a1, int a2, int x, int y, int w, int h, int a7,
+    int Setup_4B8040(void* a1, PTRINT a2, int x, int y, int w, int h, PTRINT a7,
                      int a8, int a9, int a10);
     char pad_04[0x0c - 0x04];
     int x_0c;                 // +0x0C x

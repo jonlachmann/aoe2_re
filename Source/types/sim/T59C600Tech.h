@@ -38,7 +38,7 @@ public:
     void Research_5904DD(short);
     char M_590793(short, float);  // aka Research_590793
     void Costs_59088F(int, short *, short *, short *, short *, short *, short *);
-    char CanAfford_590AFF(int, int, int, int);
+    char CanAfford_590AFF(int, PTRINT, int, int);
     void M_590D26(short, short, short, char);
     void M_590DF5(short, short, char);
     char Start_590E73(short, int, short *, int);

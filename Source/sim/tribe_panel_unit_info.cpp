@@ -14,8 +14,8 @@
 // 0x5A7420 base with a 0 inserted as its 6th argument, then clear the
 // +0x968 unit and +0x96C byte copy.
 MATCH_FUNC(0x523A40)
-TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
-                              int a7, int a8)
+TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(PTRINT a1, PTRINT a2, int a3, int a4, int a5, PTRINT a6,
+                              PTRINT a7, int a8)
 {
     Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
     SET_VTABLE(this, 626E04);
@@ -47,7 +47,7 @@ void TRIBE_Panel_Unit_Info::Dtor_523AC0()
 
 // 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).
 MATCH_FUNC(0x523AD0)
-void TRIBE_Panel_Unit_Info::Set_523AD0(int unit, PTRINT player)
+void TRIBE_Panel_Unit_Info::Set_523AD0(PTRINT unit, PTRINT player)
 {
     type_968 = unit;
     player_850 = (O5AADPlr*)player;
@@ -539,7 +539,7 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // others alone 75); the permuter's extra braces around the a4 && a3 loop removed (neutral). Left: the
 // original keeps &rec[pressed] in eax for the -3/default arms (ours edi), `kind` as branch stores (ours
 // setne: the if/else spelling is 35, a record pointer local 75).
-static inline int Pressed_5AB8B0(TRIBE_Panel_Object* t) { return t->pressed_82c; }
+static inline PTRINT Pressed_5AB8B0(TRIBE_Panel_Object* t) { return t->pressed_82c; }
 
 // 0x5AC070 — draw one panel cell: clip to (x, y, w, h), optionally clear it,
 // draw frame of shape there (frame -1 = none), then restore the panel clip.

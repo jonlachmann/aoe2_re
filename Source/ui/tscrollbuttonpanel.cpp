@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_cluster_4B2C20.cpp, Source/ui/C_pnl_btn.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_pnl_btn.cpp
+#include "ptrint.h"
 #include "C_pnl_btn.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -22,8 +23,8 @@
 // the VC6 constructor symbol is byte-comparable.
 class C_pnl_btn_4B2C00 : public C_pnl_btn_4AF0E0 {
 public:
-    int owner_2d4;                // +0x2D4
-    C_pnl_btn_4B2C00(int a1);
+    PTRINT owner_2d4;                // +0x2D4
+    C_pnl_btn_4B2C00(PTRINT a1);
 };
 
 // 0x4B2C50 — mouse move of the 0x622838 button (the scrollbar arrow): while
@@ -90,9 +91,9 @@ public:
 extern void sub_4AF270();
 
 MATCH_FUNC(0x4B2C00)
-C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
+C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(PTRINT a1)
 {
-    int v = a1;
+    PTRINT v = a1;
     SET_VTABLE(this, 622838);
     owner_2d4 = v;
 }

@@ -51,7 +51,7 @@ void TZoneMapData::Push_5EB360(TZoneNode** head, TZoneNode** tail, int a, int b)
         *head = n;
 }
 
-extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
 extern float g_save_version_6611fc;                        // data file version
 

@@ -101,12 +101,12 @@ public:
 class T550C70Ai {
 public:
     T550C70Unit* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-    RGE_Static_Object* Get_410F20(int key);
+    RGE_Static_Object* Get_410F20(PTRINT key);
 };
 class T550C70Info {
 public:
-    T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, int a4, int a5, int a6, int a7,
-                              int a8, int a9, int a10, int a11);
+    T5502B0Node* Place_561340(T5502B0Node* u, int a2, int a3, int a4, PTRINT a5, int a6, int a7,
+                              int a8, int a9, PTRINT a10, int a11);
 };
 #endif
 static inline int W_550C70(T6296A0List* p) { return p->f308; }
@@ -148,7 +148,7 @@ void TribeConstructionAIModule::Init_550980()
 }
 
 MATCH_FUNC(0x550990)
-void S55SetBulk::SetInt_550990(int v)
+void S55SetBulk::SetInt_550990(PTRINT v)
 {
     *(int*)((char*)this + 0x314) = v;
 }
@@ -218,7 +218,7 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
 // 2026-12-22 wave 9 (4 -> MATCH): the type test wraps the rest of the loop body (`if (type matches) {..}`
 // instead of `if (!match) continue;`, B8's cwgreedy): the slot tie of this/obj follows the block walk.
 MATCH_FUNC(0x550C70)
-T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5)
+T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, PTRINT a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     if (f2fc > 0.0 && f300 > 0.0 && f308 > f2fc && f30c > f300) {

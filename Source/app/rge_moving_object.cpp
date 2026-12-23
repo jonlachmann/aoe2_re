@@ -33,7 +33,7 @@ public:
 // 0x492210 and with a6 != 0 the 0x48C330 setup (a1..a5).
 class C_vt621A28_Ctor_48BF30 : public C_vt621A28_Mid {
 public:
-    C_vt621A28_Ctor_48BF30(int a1, int a2, int a3, int a4, int a5, int a6);
+    C_vt621A28_Ctor_48BF30(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
 };
 #endif
 
@@ -129,7 +129,7 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 #include "app/T_407D50.hpp"
 #endif
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
@@ -620,7 +620,7 @@ extern int g_fade_percent_73fe50;                  // percent
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x48BF30)
-C_vt621A28_Ctor_48BF30::C_vt621A28_Ctor_48BF30(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt621A28_Ctor_48BF30::C_vt621A28_Ctor_48BF30(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : C_vt621A28_Mid(a1, a2, a3, a4, a5)
 {
     f_128 = 0;
@@ -699,7 +699,7 @@ void RGE_Moving_Object::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 #endif
 
 MATCH_FUNC(0x48C330)
-int RGE_Action_Object::Init_48C330(int a1, int a2, int a3, int a4, int a5)
+int RGE_Action_Object::Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     Reset_492210();
     Init_41A210(a1, a2, a3, a4, a5);

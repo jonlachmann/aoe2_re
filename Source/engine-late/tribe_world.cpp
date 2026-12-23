@@ -18,7 +18,7 @@ class TTribeMap {                                                               
 public:
     TTribeMap(int fd, RGE_Sound** sounds, int a3);
     TTribeMap(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);  // 0x599570
-    void LoadTerrainObjects_480AD0(int a);
+    void LoadTerrainObjects_480AD0(PTRINT a);
     char pad_00[0xb980];
 };
 class TTribeSim { public: TTribeSim(TRIBE_World* w, PTRINT a2); char pad_00[0x25c4]; };              // 0x58AA50
@@ -67,7 +67,7 @@ struct TWorldPlayerSetup {
 extern float g_flt_1_62c984, g_flt_0_01_62c988, g_flt_0_2_62c98c, g_flt_99_99_62c990, g_flt_1_62c9bc, g_flt_1_62c9c0, g_flt_1_3_62c9c4, g_flt_1_62c9c8;
 // CRT, fixed-arity views (so VC6 can merge the stack pops).
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
-extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
+extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, PTRINT a);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
@@ -129,9 +129,9 @@ public:
 };
 
 // 0x5C8B30 — new the 0x2C-byte +0x29C object (ctor 0x592110(a1)).
-class T5C8B30Obj { public: T5C8B30Obj(int a1); char pad[0x2c]; };
+class T5C8B30Obj { public: T5C8B30Obj(PTRINT a1); char pad[0x2c]; };
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
@@ -264,7 +264,7 @@ class T5CA7E0Obj298 { public: T5CA7E0Obj298(TRIBE_World* w); char pad_00[0x30]; 
 struct T5CA7E0Find { unsigned attrib; long t_create, t_access, t_write; unsigned long size; char name[260]; };
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
-extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, PTRINT a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
@@ -1154,7 +1154,7 @@ void TRIBE_World::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6,
 }
 
 MATCH_FUNC(0x5C8B30)
-void TRIBE_World::New29C_5C8B30(int a1)
+void TRIBE_World::New29C_5C8B30(PTRINT a1)
 {
 #ifndef MATCHED_NATIVE
     obj_29c = (T5C8FF0Obj29C*)new T5C8B30Obj(a1);

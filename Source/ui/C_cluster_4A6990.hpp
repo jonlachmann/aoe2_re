@@ -54,7 +54,7 @@ public:
     void M_4A6B50(PTRINT a, int b);          // store +0x04/+0x08
     int M_4A6B70();
     void SetCategory_4A6B90(int a, int b);
-    void Save_4A6BF0(int fd);
+    void Save_4A6BF0(PTRINT fd);
     void Load_4A6C90(int fd);
     void ReleaseEntry_4A6DD0();                      // release the current entry
 };

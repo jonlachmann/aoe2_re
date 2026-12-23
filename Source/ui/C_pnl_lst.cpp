@@ -46,7 +46,7 @@ public:
 class T4B1390Txt {
 public:
     T4B1390Txt();
-    int Setup_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4BA310(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, int a16);
     void SetAlign_4BB9E0(int a1, int a2);
@@ -68,7 +68,7 @@ public:
     virtual void slot_03();
     virtual void slot_04();
     virtual void slot_05(int a1);
-    int Setup_4BA390(int a1, void* a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4BA390(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      unsigned char a14, int a15, int* a16, int a17);
     void SetInt_4B5A00(int a1);
@@ -263,7 +263,7 @@ public:
 
 class Tc4BD430 {
 public:
-    int FindText_4BD430(int a1);
+    int FindText_4BD430(PTRINT a1);
 };
 
 // 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
@@ -392,7 +392,7 @@ C_vt622744_4B1310::~C_vt622744_4B1310()
 // scroll bar (+0x104), link the scroll bar to the list and lay them out with
 // 0x4B1E60(1). Returns 1, 0 when any allocation/setup fails.
 MATCH_FUNC(0x4B1390)
-int TDropDownPanel::Setup_4B1390(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int TDropDownPanel::Setup_4B1390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                          short a15, int a16, int a17, int a18, int a19, int a20,
                          int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -1105,7 +1105,7 @@ int TDropDownPanel::M_4B2A10(int a1)
 }
 
 MATCH_FUNC(0x4B2A30)
-int TDropDownPanel::M_4B2A30(int a1)
+int TDropDownPanel::M_4B2A30(PTRINT a1)
 {
     if (this->list_100)
         return ((Tc4BD430*)this->list_100)->FindText_4BD430(a1);

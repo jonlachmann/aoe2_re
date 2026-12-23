@@ -43,7 +43,7 @@ public:
     void* AddEff_5BF830(int a1);             // 0x5BF830 append a new effect
     PTRINT Get_5BF970(int index);               // effect by index
     int* Get_5BFA50();                       // +0x2C effect order (code-folded)
-    void SetName_5BFAF0(int a1);                   // assign the +0x14 name
+    void SetName_5BFAF0(PTRINT a1);                   // assign the +0x14 name
     void SetByte_5BFB10(unsigned char v);    // +0x05
     void SetInt_5BFB20(PTRINT v);               // +0x08 (code-folded)
     void SetByte_5BFBA0(unsigned char v);    // +0x04
@@ -56,7 +56,7 @@ public:
     int Move_5BF790(int from, int to);       // condition order move
     bool Remove_5BF990(int index);           // delete effect index
     int Move_5BFA60(int from, int to);       // effect order move
-    void SetText_5BFB30(int text, int id);   // +0x0C text / +0x10 id
+    void SetText_5BFB30(PTRINT text, int id);   // +0x0C text / +0x10 id
     void SetState_5BFB50(int state);         // +0x00 (+ objectives notify)
     char Check_5BFC40();                     // all conditions/effects valid
     void Save_5BF300(int fd);                // 0x5BF300
@@ -93,8 +93,8 @@ public:
     int field_30;
     int field_34;
     int field_38;
-    int field_3c;
-    S5BEF30* Init_5BEF30(int v);
+    PTRINT field_3c;
+    S5BEF30* Init_5BEF30(PTRINT v);
 };
 class S5BFBB0 {
 public:

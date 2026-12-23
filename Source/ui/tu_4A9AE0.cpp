@@ -13,7 +13,7 @@
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_4BE980(int a1, void* dst, int n);
+extern void __cdecl sub_4BE980(PTRINT a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);
@@ -157,7 +157,7 @@ extern int g_fade_percent_73fe50;                  // percent
 // 0x4A9AE0 — initialise the 0x24 bitmap object: zero +0x00..+0x18, word +0x1c = 1,
 // then run the 0x4A9D80 setup with the five arguments; returns this.
 MATCH_FUNC(0x4A9AE0)
-C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(int a1, int a2, int a3, int a4, int a5)
+C_cluster_4A9AE0* C_cluster_4A9AE0::Init_4A9AE0(PTRINT a1, int a2, int a3, int a4, int a5)
 {
     buffer_00 = 0;
     bmi_04 = 0;

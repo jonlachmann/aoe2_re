@@ -1,6 +1,7 @@
 // RGE_Missile_Object — vtable class 0x621518; layout promoted from the TU-local view RGE_Missile_Object
 // (ui/C_vt621518.cpp) by the S6 structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -54,7 +55,7 @@ public:
     float Y() { return y_3c; }
     float Z() { return z_40; }
     void TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, int a3, int a4);
-    void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, int a7);
+    void TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, PTRINT a7);
     int Move_487DE0();
     T621518List* LineHits_487E90(float x, float y, float z);
     float SetZ_488000(int a);
@@ -63,8 +64,8 @@ public:
     void RestoreMaster_488120();
     RGE_Missile_Object* D_487950(int flags);   // 0x487950 scalar deleting dtor (slot 0)
     void M_487A30();
-    int Init_434970(int a1, int a2, int a3, int a4, int a5);   // base init (RGE_Combat_Object)
-    int Init_487A50(int a1, int a2, int a3, int a4, int a5);
+    int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (RGE_Combat_Object)
+    int Init_487A50(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     int Load_4349F0(int fd, int a2);
     int Load_487AA0(int fd, int a2);
     void Save_434B20(int fd);

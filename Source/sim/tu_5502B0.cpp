@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "sim/C_cluster_5502B0.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -51,7 +52,7 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
             id_5ac = n->Id_47DA00();
             count_f24--;
             counts_5c4[n->Type_48F970()]--;
-            int r = ai_5c0->M_410F20(n->Key_47D9F0());
+            PTRINT r = ai_5c0->M_410F20(n->Key_47D9F0());
             for (int i = 1; i < g_game_6645c4->world_41C->player_count_48; i++) {
                 if (i != ai_5c0->diplo_f0->id_9c) {
                     T5502B0Player* p = (T5502B0Player*)g_game_6645c4->world_41C->players_4c[i];

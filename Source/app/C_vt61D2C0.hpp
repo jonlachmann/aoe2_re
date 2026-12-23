@@ -67,7 +67,7 @@ public:
     char pad_3e[2];
 
     int M_409560();
-    void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
+    void Save_4098D0(PTRINT fd);     // 0x4098D0 base save (slot +0x14)
     void SetTarget_409AD0(RGE_Static_Object* a1);     // 0x409AD0 (unresolved callee; the base's slot +0x54 body)
     void Relink_409880();         // slot +0x10
     bool Check_409A40();          // slots +0x20/+0x24

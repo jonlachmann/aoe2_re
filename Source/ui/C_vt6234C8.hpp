@@ -123,6 +123,6 @@ public:
     void Sort_4BDDE0();
     void FindCurrent_4BDE00();
     short CurrentId_4BDE70();
-    TRIBE_Dialog_Object_List* Init_4BD970(int a1);   // 0x4BD970 ctor: base 0x44B980, vptr 0x6234C8
+    TRIBE_Dialog_Object_List* Init_4BD970(PTRINT a1);   // 0x4BD970 ctor: base 0x44B980, vptr 0x6234C8
     TRIBE_Dialog_Object_List* D_4BD990(int flags);   // 0x4BD990 scalar deleting dtor
 };

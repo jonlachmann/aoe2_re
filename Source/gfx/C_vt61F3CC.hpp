@@ -27,7 +27,7 @@ public:
 
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, int tx, int ty, int tw,
-                     int th, char* title, int lx, int ly, int lw, int lh, int ca, int cb, short sel,
+                     int th, char* title, int lx, int ly, int lw, int lh, PTRINT ca, int cb, short sel,
                      int okx, int cancelx, int by, int bw, int bh);
     unsigned short Get_44B9D0();
     PTRINT Get_44B9E0();

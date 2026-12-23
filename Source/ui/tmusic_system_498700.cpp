@@ -24,7 +24,7 @@
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 MATCH_FUNC(0x498700)
-TMusic_System* TMusic_System::Init_498700(char mode, PTRINT a2, int a3, int a4, int a5)
+TMusic_System* TMusic_System::Init_498700(char mode, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT a5)
 {
     mode_104 = mode;
     ctor_arg4_108 = a4;

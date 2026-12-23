@@ -18,7 +18,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 
 #ifndef MATCHED_NATIVE
@@ -312,7 +312,7 @@ extern unsigned int g_group_flag_bit2_620960;
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
-                              int* ids, int nids, int a8, int a9, TWorldPath* path, PTRINT a11,
+                              int* ids, int nids, PTRINT a8, int a9, TWorldPath* path, PTRINT a11,
                               int a12, int a13);
 extern int g_order_pair_ids_66c9b8[2];
 
@@ -486,7 +486,7 @@ void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
 void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
-                              int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
+                              int* ids, int nids, PTRINT a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);
 class TUGPath_488930 : public TPtList_4A6E60 {
 public:
@@ -570,7 +570,7 @@ static inline float Z489DD0(const Vector3& v) { return v.z; }
 struct T48A110Node {
     char pad_00[4];
     T48A110Node* next_04;         // +0x04
-    void Save_4A6BF0(int fd);
+    void Save_4A6BF0(PTRINT fd);
 };
 static inline T48A110Node* Nth48A110(T48A110Node* p, int k)
 {

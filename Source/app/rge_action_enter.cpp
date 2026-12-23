@@ -13,7 +13,7 @@
 #include "C_vt61C71C.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 extern float g_flt_9_92_61c718;            // 9.92
 // Action base: 0x4095A0 load ctor.
@@ -103,7 +103,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 class T_402E10 : public BActApp {
 public:
     T3_FIELDS
-    T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target);
+    T_402E10(RGE_Action_Object* unit, PTRINT a2, RGE_Action_Object* target);
     void Hook_409AD0(RGE_Action_Object* t);
     int TargetPoint_403740(float* x, float* y);
 };
@@ -294,7 +294,7 @@ class U401930;
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
 extern float g_save_version_6611fc;
 #include "sim/C_vt627094.hpp"   // folded: W409600
@@ -338,7 +338,7 @@ RGE_Action_Enter* RGE_Action_Enter::D_402DF0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x402E10)
-T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) : BActApp(unit, 1), field_40(1)
+T_402E10::T_402E10(RGE_Action_Object* unit, PTRINT a2, RGE_Action_Object* target) : BActApp(unit, 1), field_40(1)
 {
     this->type_04 = 3;
     this->field_30 = a2;

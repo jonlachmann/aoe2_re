@@ -5,11 +5,11 @@
 #include "crt/crt_callees.hpp"
 #include "sim/T5BF470.hpp"
 
-extern void __cdecl sub_499C40(void* a1, int a2);
+extern void __cdecl sub_499C40(void* a1, PTRINT a2);
 
 // 0x5BEF30 — ctor: clear everything, state 1, +0x10 id -1, +0x3C owner.
 MATCH_FUNC(0x5BEF30)
-S5BEF30* S5BEF30::Init_5BEF30(int v)
+S5BEF30* S5BEF30::Init_5BEF30(PTRINT v)
 {
     field_4 = 0;
     field_5 = 0;
@@ -36,7 +36,7 @@ S5BEF30* S5BEF30::Init_5BEF30(int v)
 // (load ctor 0x5BDDF0, 0x74 each) and their order (1.3+, else identity),
 // then the conditions (load ctor 0x5BD550, 0x4C each) and their order.
 #include "sim/S5BFCC0.hpp"
-extern void __cdecl rge_read_4BE980(int fd, void* p, int n);
+extern void __cdecl rge_read_4BE980(PTRINT fd, void* p, int n);
 // local view kept: the item load ctors as real C++ ctors (EH frame around `new`).
 class T5BDDF0Eff { public: T5BDDF0Eff(int fd, unsigned char** table, int index); char pad_00[0x74]; };
 class T5BD550Cond { public: T5BD550Cond(int fd, unsigned char** table, int index); char pad_00[0x4c]; };
@@ -118,14 +118,14 @@ class T5BF470Cond {                                        // S5BDBD0
 public:
     void D_4378C0();                                       // folded empty dtor
     unsigned char Check_5BD640(int time, void* owner);         // evaluate (0 / 1 / 2)
-    char Valid_5BDC20(void* owner, int a2, int a3, int a4);    // valid
+    char Valid_5BDC20(void* owner, PTRINT a2, PTRINT a3, PTRINT a4);    // valid
     void Save_5BD600(int fd);
 };
 class T5BF470Eff {                                         // S5BE940
 public:
     void D_5BDF70();                                       // free the strings
     void Execute_5BE0A0(void* owner);                            // execute
-    char Valid_5BEC70(void* owner, int a2, int a3, int a4, int a5, int a6); // valid
+    char Valid_5BEC70(void* owner, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT a5, PTRINT a6); // valid
     void Adjust_5BEC40(int removed);
     void Save_5BDFB0(int fd);
 };
@@ -441,7 +441,7 @@ int T5BF470::Move_5BFA60(int from, int to)
 
 // 0x5BFAF0 — assign the +0x14 name string (0x499C40).
 MATCH_FUNC(0x5BFAF0)
-void T5BF470::SetName_5BFAF0(int a1)
+void T5BF470::SetName_5BFAF0(PTRINT a1)
 {
     sub_499C40((char*)this + 0x14, a1);
 }
@@ -460,7 +460,7 @@ void T5BF470::SetInt_5BFB20(PTRINT v)
 
 // 0x5BFB30 — description text (0x499C40 assign) and string id.
 MATCH_FUNC(0x5BFB30)
-void T5BF470::SetText_5BFB30(int text, int id)
+void T5BF470::SetText_5BFB30(PTRINT text, int id)
 {
     sub_499C40((char*)this + 0xc, text);
     textId_10 = id;

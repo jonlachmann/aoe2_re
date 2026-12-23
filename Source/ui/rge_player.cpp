@@ -21,7 +21,7 @@ extern double g_dbl_1_08_6224b8;           // +0x4AB2C0/4AB660 stance gate
 extern double g_dbl_1_06_6224d8;           // +0x4AB660 attribute gate
 extern double g_dbl_1_09_6224c8;           // +0x4AB660 tail gate
 extern float g_flt_1_13_6224d0;           // +0x4AB660 tab gate
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 
 // 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
@@ -311,13 +311,13 @@ public:
 // Each case ends in `break` to one shared slot store: VC6 then keeps the
 // original's second copy of the null/store exit (after the kind-20 case)
 // that the kind-60/50 cases jump to; `return` per case duplicates every tail.
-class N_477E60 { public: N_477E60(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
-class N_474930 { public: N_474930(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
-class N_477420 { public: N_477420(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
-class N_476CA0 { public: N_476CA0(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
-class N_473DC0 { public: N_473DC0(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
-class N_474E80 { public: N_474E80(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
-class N_476860 { public: N_476860(int fd, int set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477E60 { public: N_477E60(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
+class N_474930 { public: N_474930(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
+class N_477420 { public: N_477420(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
+class N_476CA0 { public: N_476CA0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x178]; };
+class N_473DC0 { public: N_473DC0(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x11c]; };
+class N_474E80 { public: N_474E80(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0x16c]; };
+class N_476860 { public: N_476860(int fd, PTRINT set, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
 class N_477DF0 { public: N_477DF0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc4]; };
 class N_474840 { public: N_474840(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xc8]; };
 class N_4772F0 { public: N_4772F0(int fd, PTRINT a, PTRINT b, int f); char pad_00[0xf8]; };
@@ -2434,7 +2434,7 @@ bool RGE_Player::CmdWork_4AE030(PTRINT a1, int a2, int a3)
 // returned object; when that yields a pointer, call its +0x30 slot with `this`,
 // then relay (out0, out1, a1, a2, a3) to the world sub's 0x43D500.
 MATCH_FUNC(0x4AE130)
-bool RGE_Player::CmdOrder_4AE130(int a1, int a2, int a3)
+bool RGE_Player::CmdOrder_4AE130(PTRINT a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2690,12 +2690,12 @@ bool RGE_Player::Cmd1D_4AE7F0(int a)
 }
 
 MATCH_FUNC(0x4AE810)
-int RGE_Player::Added_4AE810(void* obj, int a, int b)
+PTRINT RGE_Player::Added_4AE810(void* obj, int a, int b)
 {
     S622368Ent* e = (S622368Ent*)obj;
     Count_4AEA70(e->rec_8->id_10, 1);
     Count_4AEB80(e->rec_8->id_10, 1);
-    int r;
+    PTRINT r;
     if (a)
         r = list_7c->Add_49A260(obj);
     else if (b)
@@ -2707,7 +2707,7 @@ int RGE_Player::Added_4AE810(void* obj, int a, int b)
 }
 
 MATCH_FUNC(0x4AE880)
-void RGE_Player::Removed_4AE880(void* obj, int a, int b, int c)
+void RGE_Player::Removed_4AE880(void* obj, int a, int b, PTRINT c)
 {
     S622368Ent* e = (S622368Ent*)obj;
     Count_4AEA70(e->rec_8->id_10, -1);

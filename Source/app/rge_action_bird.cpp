@@ -29,7 +29,7 @@ RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)
 }
 
 MATCH_FUNC(0x4029C0)
-RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(int a1, PTRINT a2, int a3, int a4, int a5)
+RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;

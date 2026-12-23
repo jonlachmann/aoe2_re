@@ -87,7 +87,7 @@ public:
     void Clear_406220(char* p);
     void Init_4057D0();
     void Load_4057F0(int fd);
-    void Save_405880(int fd);
+    void Save_405880(PTRINT fd);
     void Clear_4058C0();
     void Append_405F50(void* a1);
     void PopFront_405FD0();           // unresolved callee at 0x405FD0
@@ -97,8 +97,8 @@ public:
     bool Check_4060A0();
     int HasActionType_4060B0(int a1);
     void* FindByType_406180(int a1);
-    int CurrentAction_406170();             // head node obj (current action)
-    int CurrentTask_4061B0();               // current action +0x30
+    PTRINT CurrentAction_406170();             // head node obj (current action)
+    PTRINT CurrentTask_4061B0();               // current action +0x30
     void M_406060(PTRINT a1);
     void* M_406020();
     void Prepend_405F00(void* a1);

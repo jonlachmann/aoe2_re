@@ -31,7 +31,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // the 3 takes edx and is hoisted next to the 6); the 9-byte flag fill is a
 // plain loop (folded [esi+0x28B] stores).
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
 
@@ -95,7 +95,7 @@ extern "C" void sub_556D50(int a1, int a2, PTRINT a3);
 #include "types/ui/C_cluster_4873F0.h"
 typedef void (__cdecl* TLog5CA)(int log, int lvl, const char* fmt, int a, int b, int c, int d, int e);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a);
-extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a);
+extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, PTRINT a);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
@@ -190,7 +190,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 
 // 0x5CF5D0 — slot +0xD4: the base timeout 0x5E6850 bracketed by the
 // game object's +0x149C panel (0x4DB790 on/off, then 0x41F8A0).
-class T4DB790 { public: void ShowPause_4DB790(int a, int b); };
+class T4DB790 { public: void ShowPause_4DB790(int a, PTRINT b); };
 
 // 0x5CF6E0 — score total of player `id`: the +0x84 score object's 0x1F and
 // 0x50 bests (the 0 and 1 queries are made and dropped); -1 without one.

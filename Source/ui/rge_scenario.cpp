@@ -20,14 +20,14 @@
 // 0x100-byte name rows at +0x0D cleared with their +0x1010 ids set to -1.
 class T4CD4D0Sub {
 public:
-    T4CD4D0Sub(int owner);        // 0x595DF0
+    T4CD4D0Sub(PTRINT owner);        // 0x595DF0
     char pad_00[0x14];
 };
 class C_vt623E5C_4CD4D0 {
 public:
     PTRINT vtbl_00;
     T4CD4D0Sub* sub_04;           // +0x04
-    int owner_08;                 // +0x08
+    PTRINT owner_08;                 // +0x08
     char flag_0c;                 // +0x0C
     char rows_0d[16][0x100];      // +0x0D
     char pad_100d[3];
@@ -36,7 +36,7 @@ public:
     int slots_1068[5];            // +0x1068..+0x1078
     char pad_107c[0x19f0 - 0x107c];
     PTRINT field_19f0;               // +0x19F0
-    C_vt623E5C_4CD4D0(int a1);
+    C_vt623E5C_4CD4D0(PTRINT a1);
 };
 #endif
 
@@ -51,10 +51,10 @@ public:
 // blocks, the +0x13DC flags; finally re-resolve the string ids (ver >= 1.16).
 // local view kept: constructor (match.py needs the address in the class name).
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 class T4CD5C0Sub {
 public:
-    T4CD5C0Sub(int fd, int owner);    // 0x595C20
+    T4CD5C0Sub(int fd, PTRINT owner);    // 0x595C20
     char pad_00[0x14];
 };
 class T4CD5C0Obj {
@@ -66,7 +66,7 @@ class C_vt623E5C_4CD5C0 {
 public:
     PTRINT vtbl_00;
     T4CD5C0Sub* sub_04;           // +0x04
-    int owner_08;                 // +0x08
+    PTRINT owner_08;                 // +0x08
     char flag_0c;                 // +0x0C
     char rows_0d[16][0x100];      // +0x0D
     char pad_100d[3];
@@ -255,7 +255,7 @@ extern float g_flt_1_2_623e70;
 // 0x4CFB70 — write the list to the file named at +0x00: the count, then per
 // record its id, its 0x104-byte name and the object's own save (slot 2).
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // open
-extern void __cdecl sub_4BE950(int fd, void* data, int size);     // write
+extern void __cdecl sub_4BE950(PTRINT fd, void* data, int size);     // write
 extern void __cdecl sub_4BE860(int fd);                           // close
 
 #pragma intrinsic(strcpy)
@@ -271,7 +271,7 @@ extern void __cdecl sub_4BE860(int fd);                           // close
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4CD4D0)
-C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
+C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(PTRINT a1)
 {
     vtbl_00 = 0x623e5c;
     owner_08 = a1;

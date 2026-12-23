@@ -61,7 +61,7 @@ public:
     int rally_target_20C;                // +0x20C
     short f_210;  // +0x210 aka f210, w210
     char pad_212[0x2];
-    int group_214;                // +0x214 group entry (0x52CF70)
+    PTRINT group_214;                // +0x214 group entry (0x52CF70)
     float build_218;              // +0x218
     char pad_21C;
     char field_21D;               // +0x21D
@@ -191,8 +191,8 @@ public:
     void Draw_5318E0(int a1, int a2, int a3);
     bool HasAction_531B20();
     void M_531960();
-    int Setup_532FB0(int a1, int a2, int a3, int a4, int a5);
-    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    int Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     int Load_533170(int fd, int a2);  // TRIBE_Combat_Object load (0x532DE0)
     int Load_4349F0(int fd, int a2);  // 0x4349F0 RGE_Combat_Object load
     class T545050* Make_533510();

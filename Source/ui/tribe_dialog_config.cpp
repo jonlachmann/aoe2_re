@@ -118,7 +118,7 @@ public:
     C_vt61EEA0_447E00(int a1, TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
-    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+    int Label_4A4570(void* parent, void** out, PTRINT text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
     int Button_4A4270(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
     int Check_4A4010(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);

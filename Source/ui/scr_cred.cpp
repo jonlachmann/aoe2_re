@@ -35,10 +35,10 @@ public:
     int field_1b4;                // +0x1B4 tick delay
     int field_1b8;                // +0x1B8 scroll step
     int drawHighlight_1bc;                // +0x1BC end timer armed
-    C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay, int step,
+    C_scr_cred_4D6930(PTRINT parent, int area, int x, int y, int w, int h, int delay, int step,
                       int f0, int f4, int f8, char* text);
     virtual void Vt_00();
-    int M_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11, int a12, int a13, int a14, int a15, int a16);
     void SetAlign_4BB9E0(int a1, int a2);
     void M_4BBA20(int a1);
@@ -197,7 +197,7 @@ extern int g_fade_percent_73fe50;                  // percent
 #endif
 
 MATCH_FUNC(0x4D6930)
-C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, int h, int delay,
+C_scr_cred_4D6930::C_scr_cred_4D6930(PTRINT parent, int area, int x, int y, int w, int h, int delay,
                                      int step, int f0, int f4, int f8, char* text)
     : field_1b4(delay), field_1b8(step)
 {
@@ -234,7 +234,7 @@ void TRIBE_Panel_Credits::Dtor_4D6A40()
 // index, then clear the +0x1B0 interval, +0x1AC stamp and +0x1A8 gate in that
 // descending order and return 0x4BA5C0's result. One stack argument (`ret 4`).
 MATCH_FUNC(0x4D6A50)
-int TListPanel::SetTextResetTimer_4D6A50(int a1)
+int TListPanel::SetTextResetTimer_4D6A50(PTRINT a1)
 {
     int result = SetTextLines_4BA5C0(a1, 0);
     tickInterval_1b0 = 0;

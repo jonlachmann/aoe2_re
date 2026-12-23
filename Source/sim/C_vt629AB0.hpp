@@ -2,6 +2,7 @@
 // C_vt629AB0_629AB0.h). AI module (id 0x3EF, name at 0x64D460) embedded at
 // AI player (TribeMainDecisionAIModule) +0x3720; derived from the AI module base AIModule.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "app/C_vt61D604.hpp"
@@ -10,7 +11,7 @@
 // Resource amount list (module base layout): +0x0C values, +0x6C count.
 class Res629AB0 {
 public:
-    int Count_52BDA0();           // folded [this+0x6C] getter
+    PTRINT Count_52BDA0();           // folded [this+0x6C] getter
     int Get_4118C0(int i);        // value i, -1 out of range
 };
 

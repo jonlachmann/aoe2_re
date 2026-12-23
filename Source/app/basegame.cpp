@@ -764,13 +764,13 @@ public:
 // 0x41CB00 — load a saved game: same file lookup as 0x41CC10, skip the
 // version dword and the size-prefixed header block, read one dword and let
 // slot +0x3C read the rest.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 #endif
 
 #ifndef MATCHED_NATIVE
 // 0x41CCC0 — save through a temporary object from slot +0x34 (world +0x6C):
 // its slot +0x08 writes to fd and it is deleted; without one write a 0 dword.
-extern void __cdecl sub_4BE950(int fd, void* buf, int n);
+extern void __cdecl sub_4BE950(PTRINT fd, void* buf, int n);
 class T41CCC0Obj {
 public:
     virtual void Delete(int flags);
@@ -784,7 +784,7 @@ public:
 // 0x41CD20 / 0x41CD80 / 0x41CDE0 — factory slots: `new` the 0x14-byte
 // 0x4CD320 / 0x4CD260 objects and the 0x19F4-byte 0x4CD5C0 object from a1.
 class T4CD320 { public: char pad_00[0x14]; T4CD320(int a1); };
-class T4CD260 { public: char pad_00[0x14]; T4CD260(int a1); };
+class T4CD260 { public: char pad_00[0x14]; T4CD260(PTRINT a1); };
 class T4CD5C0 { public: char pad_00[0x19f4]; T4CD5C0(int a1, int a2); };
 #endif
 
@@ -1263,7 +1263,7 @@ class T420E40Panel { public: void* Pal_4A3CE0(); };
 
 // 0x420F20 — after slot +0x13C succeeds, refresh the +0x6C draw area
 // (0x460180(0, 0)) and the +0x68 device (0x45EF10(0)).
-class T420F20Area { public: void Fill_460180(int a1, int a2); };
+class T420F20Area { public: void Fill_460180(PTRINT a1, int a2); };
 
 
 // 0x422340's 0x208 screen/state object: the ctor at 0x45F8E0 and the two
@@ -5051,7 +5051,7 @@ void RGE_Base_Game::LoadOptions_4213F0()
     if (comm_1B0)
     {
         int size = 0;
-        int r = ((TCommunications_Handler*)comm_1B0)->GetHostOptions_42FB70(&size);
+        PTRINT r = ((TCommunications_Handler*)comm_1B0)->GetHostOptions_42FB70(&size);
         if (r && size == 0xb0)
             ApplyOptions_421430(r);
     }
@@ -5623,7 +5623,7 @@ int RGE_Base_Game::M_4221E0(char* name)
 #endif
 
 MATCH_FUNC(0x422210)
-int RGE_Base_Game::Get_422210(int index)
+int RGE_Base_Game::Get_422210(PTRINT index)
 {
     return array_9E4[index];
 }

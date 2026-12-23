@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_global_7409EC.cpp
 // C_global_7409EC — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "game/C_cluster_422A40.hpp"
 #include "crt/crt_callees.hpp"
@@ -51,7 +52,7 @@ public:
     virtual void i8(); virtual void i9();
     virtual void Train_168(int id, int building, int a3);   // +0x168
     int M_4AB180(int id);
-    char CanAfford_59F7F0(int id, int a2, float n, int a4, int a5, int a6);
+    char CanAfford_59F7F0(int id, PTRINT a2, float n, int a4, int a5, int a6);
     char Stance_4AD440(int player);  // diplomacy: 0 ally, 1 neutral, 3 enemy
     void Select_59EF50(class T54ED50Unit* u);
     char pad_04[0x78 - 0x04];
@@ -165,7 +166,7 @@ public:
     T7409_PAD10(f) T7409_PAD10(g) T7409_PAD10(h) T7409_PAD10(i)
     virtual void j0(); virtual void j1(); virtual void j2();
     virtual void Research_174(int id, int building, int a3);  // +0x174
-    char M_59FA60(int id, int a2, int a3, int a4);
+    char M_59FA60(int id, PTRINT a2, int a3, int a4);
 };
 struct T54F070Tech { int f0; short state_4; char pad_06[0x10 - 6]; };
 class T54F070Ai { public: int Find_55F1B0(int id); };

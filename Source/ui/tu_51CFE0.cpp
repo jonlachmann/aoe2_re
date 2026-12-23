@@ -33,7 +33,7 @@ public:
 class C_vt62694C_51CFE0 : public B51CFE0 {
 public:
     virtual void Delete_00(int a1);
-    C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int show);
+    C_vt62694C_51CFE0(char* name, char* text, PTRINT a3, int a4, int show);
     P51CFE0* text_7e4;            // +0x7E4
     P51CFE0* rows_7e8[20];        // +0x7E8
     void Refresh_51D500();
@@ -55,7 +55,7 @@ public:
 };
 
 MATCH_FUNC(0x51CFE0)
-C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int show)
+C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, PTRINT a3, int a4, int show)
     : B51CFE0(name)
 {
     text_7e4 = 0;

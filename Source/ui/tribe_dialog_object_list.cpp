@@ -12,7 +12,7 @@ struct T6234C8G { char pad[0x424]; short field_424; };
 extern char g_vt_6234C8;
 class Tc44B980 {
 public:
-    void Other_44B980(int a1);
+    void Other_44B980(PTRINT a1);
 };
 
 // 0x4BD990 — deleting dtor (slot 0): dtor body 0x4BDB20, then free.
@@ -69,7 +69,7 @@ struct T4BDC00List {
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BD970)
-TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
+TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(PTRINT a1)
 {
     ((Tc44B980*)this)->Other_44B980(a1);
     *(void**)this = &g_vt_6234C8;

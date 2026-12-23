@@ -109,7 +109,7 @@ typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
 // the same `this` (ecx passes through; the callee pops the 0x10 args).
 class S4A6360Fwd {
 public:
-    int M_4A6360(int a1, int a2, int a3, int a4);
+    int M_4A6360(PTRINT a1, PTRINT a2, int a3, int a4);
 };
 
 // 0x501790 — dtor: free the shapes (+0xB28/+0xB34) and draw areas

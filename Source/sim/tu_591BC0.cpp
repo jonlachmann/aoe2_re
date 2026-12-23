@@ -11,7 +11,7 @@
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 
 extern float g_save_version_6611fc;                                      // data file version
-void __cdecl sub_4BE980(int fd, void* p, int n);           // read
+void __cdecl sub_4BE980(PTRINT fd, void* p, int n);           // read
 
 void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
 
@@ -45,7 +45,7 @@ struct T5940C0Player {
 };
 class Cv_5940C0 : public C_cluster_5942E0 {
 public:
-    int Apply_5940C0(T5940C0Player* p);
+    PTRINT Apply_5940C0(T5940C0Player* p);
 };
 
 // 0x5940C0 — seed the tree states from player p: 0x88 rows (units) by civ
@@ -1004,7 +1004,7 @@ int C_cluster_5942E0::Layout_594060()
 }
 
 MATCH_FUNC(0x5940C0)
-int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
+PTRINT Cv_5940C0::Apply_5940C0(T5940C0Player* p)
 {
     int i;
     if (!p)

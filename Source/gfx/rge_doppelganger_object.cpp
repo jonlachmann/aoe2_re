@@ -53,8 +53,8 @@ struct T6205D0Player {
 #include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 class T6205D0Sprite {
 public:
-    int Take_41A6F0();
-    void Set_41A740(int v);
+    PTRINT Take_41A6F0();
+    void Set_41A740(PTRINT v);
     void Clear_41A690();
     void Add_41A760(PTRINT g, int a, int b, int c, short d);
 };
@@ -98,7 +98,7 @@ public:
 // fields, with a3 the 0x45D520 load; then read the saved target id, the
 // colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 #endif
 

@@ -14,5 +14,5 @@ public:
     PTRINT vtbl_00;
     int id_4;                     // +0x4
     RGE_Master_Static_Object* type_8;          // +0x8
-    int Owner_52BDA0();
+    PTRINT Owner_52BDA0();
 };

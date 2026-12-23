@@ -316,7 +316,7 @@ public:
                          char none2, char keepExt);
     int M_513700(int unused);
     void M_513790();
-    int Setup_513A90(int load, int unused, int mode, int w, int h, int progress);
+    int Setup_513A90(PTRINT load, int unused, int mode, int w, int h, int progress);
     void PlayersTab_5099A0(short player, char save, char load); // 0x5099A0 switch the players tab
     void Open_513DB0();
     void Quit_513E50();

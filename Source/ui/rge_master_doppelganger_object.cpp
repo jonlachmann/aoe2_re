@@ -425,7 +425,7 @@ extern float g_flt_two_pi_62117c;
 // 0x476B00 — thiscall forwarder to 0x474C00.
 class T474C00 {
 public:
-    void Update_474C00(int a1);
+    void Update_474C00(PTRINT a1);
 };
 
 #include "ui/C_vt621200.hpp"

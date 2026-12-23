@@ -264,7 +264,7 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
 };
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);    // read
 extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x43A580 — selection memory for unit commands: when the selection repeats

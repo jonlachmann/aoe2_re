@@ -2,6 +2,7 @@
 // methods are declared here as their bodies are folded out of TU-local views;
 // the field layout and base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -25,7 +26,7 @@ class RGE_Scenario {
 public:
     void* vtbl_00;
     T623E5CSub* sub_04;           // +0x04
-    int owner_08;                 // +0x08
+    PTRINT owner_08;                 // +0x08
     char flag_0c;                 // +0x0C
     char rows_0d[16][0x100];      // +0x0D player names
     char pad_100d[3];

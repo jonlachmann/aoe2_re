@@ -59,7 +59,7 @@ public:
     int field_1c40;              // +0x1C40
     S4C3Owner* obj_1c44;         // +0x1C44
     S4C3OwnerArray* array_1c48;  // +0x1C48
-    C_vt623920_4C3A50(PTRINT a1, int a2, S4C3Map* map, void* src,
+    C_vt623920_4C3A50(PTRINT a1, PTRINT a2, S4C3Map* map, void* src,
                       unsigned char paint);
 };
 
@@ -100,7 +100,7 @@ public:
 struct S4C4Costs { float v[0x20]; };
 class S4C4Zones {
 public:
-    int Get_5EC5D0(float* costs, int n, int* index);
+    PTRINT Get_5EC5D0(float* costs, int n, int* index);
 };
 class S4C4Type {
 public:
@@ -367,7 +367,7 @@ class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
 class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
 
 MATCH_FUNC(0x4C3A50)
-C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, int a2, S4C3Map* map, void* src,
+C_vt623920_4C3A50::C_vt623920_4C3A50(PTRINT a1, PTRINT a2, S4C3Map* map, void* src,
                                      unsigned char paint)
     : B4C3A50(a1, a2, 1)
 {

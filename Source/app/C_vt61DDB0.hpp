@@ -12,7 +12,7 @@ class T41AAC0 {
 public:
     virtual void Delete_0(int flags);          // +0x00 scalar deleting dtor
     virtual void Init_04(int a, int b);        // +0x04
-    virtual void Save_08(int fd);              // +0x08
+    virtual void Save_08(PTRINT fd);              // +0x08
     virtual void Update_0C(float dt, float speed);  // +0x0C
     virtual void Draw_10(short facing, int x, int y, int a4, int a5, int a6,
                          int a7, PTRINT view);    // +0x10
@@ -25,7 +25,7 @@ public:
     virtual char M_2C(int v);                  // +0x2C
     virtual bool Done_30();                    // +0x30
     virtual short Get_34(int v);               // +0x34
-    virtual char M_38(int a1, int a2, int a3, int a4, int a5);  // +0x38
+    virtual char M_38(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, int a5);  // +0x38
     int M_41B010();                            // 0x41B010 (graphic +0x04 int value)
     unsigned char M_41B000();                  // 0x41B000 (graphic +0x04 byte value)
 
@@ -41,7 +41,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual char Load_30(int fd, char flag, int a2);   // +0x30
+    virtual char Load_30(int fd, char flag, PTRINT a2);   // +0x30
 };
 
 struct N41AAC0 {
@@ -70,9 +70,9 @@ public:
 
     RGE_Active_Sprite_List* Init_41A420(PTRINT v);   // 0x41A420 ctor
     void Dtor_41A460();
-    void Load_41A480(int fd, int a2);
+    void Load_41A480(int fd, PTRINT a2);
     char Load_41A4E0(int fd, unsigned char flag, int a2);   // slot +0x30
-    void Save_41A630(int fd);
+    void Save_41A630(PTRINT fd);
     void Clear_41A690();
     N41AAC0* Rebuild_41A6F0();
     void Add_41A760(RGE_Sprite* g, unsigned char group, int a3, int a4, int a5);
@@ -89,10 +89,10 @@ public:
     char M_41AAF0(int id, int v);
     bool Done_41AB20(int id);
     short Get_41AB50(int id, int v);
-    char M_41AB80(int a1, int a2, int a3, int a4, int id, int a6);
+    char M_41AB80(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT id, int a6);
     unsigned char Min_41ABD0();
-    N41AAC0* Set_41AC00(int id, unsigned char value);   // 0x41AC00 node flags_5
-    char M_41AC30(int id);
+    N41AAC0* Set_41AC00(PTRINT id, unsigned char value);   // 0x41AC00 node flags_5
+    char M_41AC30(PTRINT id);
     RGE_Active_Sprite_List* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
-    void M_41A740(int a1);
+    void M_41A740(PTRINT a1);
 };

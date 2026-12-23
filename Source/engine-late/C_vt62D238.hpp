@@ -47,13 +47,13 @@ public:
     virtual void LoadPlayer_038(int fd, char type, short id); // +0x38 0x5E4830
     virtual void LoadColors_03c(int fd);        // +0x3C 0x5E3FD0
     virtual void Load_040(int fd);              // +0x40 0x5E3EE0
-    virtual void LoadSounds_044(int fd, int a2); // +0x44 0x5E4070
+    virtual void LoadSounds_044(int fd, PTRINT a2); // +0x44 0x5E4070
     virtual void LoadSprites_048(int fd);       // +0x48 0x5E4110
-    virtual void LoadMap_04c(int fd, int a2);   // +0x4C 0x5E42B0
+    virtual void LoadMap_04c(int fd, PTRINT a2);   // +0x4C 0x5E42B0
     virtual void Load58_050(int fd);            // +0x50 0x5E4320
     virtual void Load_054(int fd);              // +0x54
     virtual void LoadSim_058(int fd, PTRINT a2);   // +0x58 0x5E4390
-    virtual void Load_05c(int fd, int a2, PTRINT a3); // +0x5C 0x5E43F0
+    virtual void Load_05c(int fd, PTRINT a2, PTRINT a3); // +0x5C 0x5E43F0
     virtual void InitGaia_060();                // +0x60 0x5E5170
     virtual void slot_064();
     virtual void InitPlayers_068(struct TWorldScen* setup); // +0x68 0x5E5200
@@ -121,8 +121,8 @@ public:
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)
     void LoadSim_5E4390(int fd, int a2); // 0x5E4390 (slot +0x58)
-    void Load_5E43F0(int fd, int a2, PTRINT a3); // 0x5E43F0 (slot +0x5C)
-    char Load_5E4520(char* dir, int a, int b); // 0x5E4520 (slot +0xC4)
+    void Load_5E43F0(int fd, PTRINT a2, PTRINT a3); // 0x5E43F0 (slot +0x5C)
+    char Load_5E4520(char* dir, PTRINT a, PTRINT b); // 0x5E4520 (slot +0xC4)
     void Shutdown_5E4660();            // 0x5E4660 (slot +0xCC)
     void InitGaia_5E5170();            // 0x5E5170 (slot +0x60)
     void InitPlayers_5E5200(struct TWorldScen* setup); // 0x5E5200 (slot +0x68)
@@ -150,7 +150,7 @@ public:
     void UpdateViews_5EAF70();         // 0x5EAF70
     class T5E5CF0Effect* FindEffect_5EB0F0(int id);  // 0x5EB0F0
     int Get194_5EA3A0();                             // 0x5EA3A0
-    int M_5EA410(int unused);                        // 0x5EA410
+    int M_5EA410(PTRINT unused);                        // 0x5EA410
     class RGE_Action_Object* GetObject_5EA420(PTRINT id);      // 0x5EA420
     int NextId_5EA470();                             // 0x5EA470
     int NextNegId_5EA4D0();                          // 0x5EA4D0
@@ -177,7 +177,7 @@ public:
     unsigned char Load_5E4E80(char* name, int mode); // 0x5E4E80 (slot +0xE4) load a saved game
     int MapNotify_5EA740();            // 0x5EA740
     int ClearId_5EA6E0(int id);        // 0x5EA6E0 (slot +0x118)
-    int PopList_5EA880(int which);     // 0x5EA880
+    PTRINT PopList_5EA880(int which);     // 0x5EA880
     void Reset_5E3090();               // 0x5E3090
     void NextPlayer_5EA1F0(int id);    // 0x5EA1F0
     int FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag); // 0x5EA2C0
@@ -252,7 +252,7 @@ public:
     float view_x_98;                          // +0x98 (float: 0x524F30 fld)
     float view_y_9c;                          // +0x9C
     float tile_scale_a0;                      // +0xA0
-    int field_a4;                             // +0xA4
+    PTRINT field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8
     E5E2Obj** ids_ac;                              // +0xAC
     int id_used_b0;                             // +0xB0 registered ids (0x5EA510)

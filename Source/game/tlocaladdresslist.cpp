@@ -5,6 +5,7 @@
 // ---- from Source/game/C_cluster_423670.cpp
 // TLocalAddressList — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
@@ -230,7 +231,7 @@ extern char g_str_empty_653680[];           // 0x653680
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x423670)
-TLocalAddressList* TLocalAddressList::Ctor_423670(int owner)
+TLocalAddressList* TLocalAddressList::Ctor_423670(PTRINT owner)
 {
     owner_00 = owner;
     Reset_423A30();

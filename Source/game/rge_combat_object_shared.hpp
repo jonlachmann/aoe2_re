@@ -40,7 +40,7 @@ public:
 
 struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
 
-struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
+struct Count52DD40 { PTRINT M_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
 
 // 0x537880 — vtable +0x308 override: gate on master class/active action, then
 // either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node

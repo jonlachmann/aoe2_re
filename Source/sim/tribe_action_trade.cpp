@@ -19,7 +19,7 @@ extern char g_vt_6291ACf;
 // base action 0x4095A0 / 0x409600, vptr 0x6291AC, code 0x6F. +0x40/+0x44
 // (saves >= 10.07) and +0x48..+0x50 (saves >= 10.04) default to -1.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
 public:
@@ -49,7 +49,7 @@ public:
     float y_24;                   // +0x24
     float z_28;                   // +0x28
     char pad_2c[4];
-    int target_30;                // +0x30
+    PTRINT target_30;                // +0x30
     char pad_34[0x40 - 0x34];
     float f40;                    // +0x40
     float f44;                    // +0x44
@@ -66,7 +66,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt6291AC_54B0F0 : public T54AFE0Action {
 public:
-    C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* obj);
+    C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Obj* obj);
 };
 #endif
 
@@ -318,7 +318,7 @@ TRIBE_Action_Trade* TRIBE_Action_Trade::D_54B0D0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x54B0F0)
-C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* obj)
+C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, PTRINT target, T54AFE0Obj* obj)
     : T54AFE0Action(unit, 1)
 {
     code_04 = 0x6f;

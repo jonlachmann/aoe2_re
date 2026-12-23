@@ -29,7 +29,7 @@ extern "C" void __cdecl sub_619860(int a1);
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 class T449290Obj78 {
 public:
-    int M_49A920(int a1, float a2, float a3, int a4, int a5, PTRINT a6);
+    PTRINT M_49A920(int a1, float a2, float a3, int a4, int a5, PTRINT a6);
 };
 class T449290Player {
 public:

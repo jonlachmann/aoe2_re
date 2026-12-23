@@ -38,7 +38,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt628A9C_5462A0 : public T5461F0Action {
 public:
-    C_vt628A9C_5462A0(int unit, int type, int target);
+    C_vt628A9C_5462A0(int unit, PTRINT type, int target);
 };
 
 #endif
@@ -118,7 +118,7 @@ TRIBE_Action_Deposit* TRIBE_Action_Deposit::D_546280(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5462A0)
-C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, int type, int target)
+C_vt628A9C_5462A0::C_vt628A9C_5462A0(int unit, PTRINT type, int target)
     : T5461F0Action(unit, 1)
 {
     code_04 = 0x88;

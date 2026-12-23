@@ -124,7 +124,7 @@ public:
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_close_requested_74067C;
-class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
+class T44C1E0Load { public: T44C1E0Load(int a1, PTRINT a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
 #include "ui/tribe_dialog_menu_tribe_screen_options_shared.hpp"   // T44C1E0Opts
 class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
 class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0

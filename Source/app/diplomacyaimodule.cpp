@@ -13,7 +13,7 @@
 #ifndef MATCHED_NATIVE
 // 0x40CAF0 — load ctor: AI module base (name, 0x3EB, player), then the ten
 // +0xF4 / +0x11C / +0x144 entries from the save file.
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 class B40CAF0 {
 public:
     B40CAF0(char* name, int id, int player, int a4);   // 0x411450
@@ -314,7 +314,7 @@ void DiplomacyAIModule::Dtor_40CBA0()
 }
 
 MATCH_FUNC(0x40CBC0)
-void S40SetBulk::SetInt_40CBC0(int v)
+void S40SetBulk::SetInt_40CBC0(PTRINT v)
 {
     *(int*)((char*)this + 0xf0) = v;
 }

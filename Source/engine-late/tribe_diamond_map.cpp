@@ -7,6 +7,7 @@
 // RGE diam_map 0x61E9CC and the game minimap 0x62C634, sim/C_diam_map.cpp,
 // whose ctor 0x5C3170 calls 0x5DE810 as its base init). Ctor body 0x5DE810,
 // deleting dtor 0x5DE830, slot 12 draw 0x5DED00 (inherited by 0x62C634).
+#include "ptrint.h"
 #include "sim/C_diam_map.hpp"
 #include "crt/crt_callees.hpp"
 #include "Function.hpp"
@@ -52,7 +53,7 @@ static inline ProgInfo* Cfg62CEE8() { return g_game_6645c4->progInfo_24; }
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_diam_map_rge.hpp"
 #include "crt/win32_imports.hpp"
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
 // re-target the command issuer, refresh the active ping if it is the same

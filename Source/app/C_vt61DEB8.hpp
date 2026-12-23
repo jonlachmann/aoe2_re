@@ -52,7 +52,7 @@ public:
     char pad_25[3];
     float speed_28;               // +0x28
 
-    RGE_Active_Animated_Sprite* Ctor_41B020(int gfx, int a2, PTRINT a3);
+    RGE_Active_Animated_Sprite* Ctor_41B020(PTRINT gfx, int a2, PTRINT a3);
     void Init_41B240();
     void Save_41B250(int fd);
     void Update_41B2C0(float dt, float speed);

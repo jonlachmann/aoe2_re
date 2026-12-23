@@ -55,7 +55,7 @@ extern char g_str_no_target_659c64[];
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 #endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
@@ -130,7 +130,7 @@ static inline void Abort_577200(T629C5CGroup* g)
 // parameters; these calls pass a float range / a by-value tile point.
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
-                       int c, int d, int e, int f, int g, int h);
+                       PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
 #endif
 static inline void SetGroupTarget_5774F0(T629C5CGroup* g, float x, float y, float z)
 {
@@ -188,7 +188,7 @@ static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = 
 // 0x578600 — point an idle 0x6D/0x6A group at the nearest recorded enemy
 // (0x563200) its first unit can reach (0x4A7CC0) and start task 9.
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
-                       int c, int d, int e, int f, int g, int h);
+                       PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
 
 // 0x5787C0 — group task driver. Pass 1: idle (task 0/1) attack groups that
 // are full, gathered (0x571540) and flagged start their attack task (0x69 ->
@@ -301,7 +301,7 @@ static inline int Busy_57BF70(T629C5CUnit* o)
 
 #include "sim/T57C4D0Retask.hpp"   // T57C4D0Retask
 int __cdecl sub_4A8010(RGE_Action_Object* o, float x, float y, float tx, float ty, float range,
-                       int a, int b, int c, char flag);
+                       PTRINT a, int b, int c, char flag);
 
 #ifndef MATCHED_NATIVE
 #include "sim/T57CCA0Retask.hpp"   // T57CCA0Retask
@@ -389,7 +389,7 @@ static inline void SetGroupTarget(T629C5CGroup* g, float x, float y, float z)
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
 // 0x580180 — nonzero test on the helper result.
-extern int __stdcall sub_5800B0(int a1);
+extern PTRINT __stdcall sub_5800B0(int a1);
 
 // The influence grid (C_vt620BF8) painted by 0x580290.
 class T580290Map {

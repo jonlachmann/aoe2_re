@@ -511,11 +511,11 @@ struct T4BD030Node {
 // "must return a value" check is disabled for that body.
 #pragma warning(disable: 4716)
 
-extern "C" int __stdcall sub_4A2140(int a1, char* a2, int a3);
+extern "C" PTRINT __stdcall sub_4A2140(PTRINT a1, char* a2, int a3);
 
 // Local thiscall alias for the stdcall 0x4A2140 body: the original caller sets
 // ecx to this object, so the wrapper keeps that this-edge visible.
-void C_cluster_4BAE20::Other_4A2140(int a1, char* a2, int a3)
+void C_cluster_4BAE20::Other_4A2140(PTRINT a1, char* a2, int a3)
 {
     sub_4A2140(a1, a2, a3);
 }
@@ -535,7 +535,7 @@ struct T4BD560Node {
 };
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
-extern int __stdcall sub_4BD5B0(int a1);
+extern int __stdcall sub_4BD5B0(PTRINT a1);
 #include "ui/S4BD5A0.hpp"
 
 #include "ui/S4BD5E0.hpp"
@@ -637,7 +637,7 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 // field stores, then the +0xFC slot with (a16,0) instead of the +0xF4 slot,
 // zero arguments for 0x4BB9E0, and 0x4BBAE0(a10,-1).
 MATCH_FUNC(0x4BA190)
-int TListPanel::Setup16_4BA190(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
+int TListPanel::Setup16_4BA190(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int* a7,
                         PTRINT a8, PTRINT a9, int a10, int a11, int a12, int a13,
                         int a14, int a15, int a16)
 {
@@ -660,9 +660,9 @@ int TListPanel::Setup16_4BA190(int a1, PTRINT a2, int a3, int a4, int a5, int a6
 // +0xF4 slot with (a16,a17), 0x4BB990(a7,a8,a9), 0x4BB9E0(3,1) and
 // 0x4BBAE0(a10,-1); returns 1 (the caller 0x4BA390 ignores it).
 MATCH_FUNC(0x4BA250)
-int TListPanel::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
+int TListPanel::Setup17_4BA250(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
                           int* a7, int a8, int a9, int a10, int a11, int a12,
-                          int a13, int a14, int a15, int a16, int a17)
+                          int a13, int a14, int a15, PTRINT a16, int a17)
 {
     Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     bgMode_164 = a11;
@@ -682,7 +682,7 @@ int TListPanel::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)
-void TListPanel::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+void TListPanel::SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13,
                          int a14, int a15, int a16)
 {
@@ -697,9 +697,9 @@ void TListPanel::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int
 // the unrolled stores schedule differently), then forward to the thiscall
 // 0x4BA250 with the temporary in place of a7 and a8..a17 unchanged.
 MATCH_FUNC(0x4BA390)
-void TListPanel::SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+void TListPanel::SetupColor17_4BA390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13,
-                         int a14, int a15, int a16, int a17)
+                         int a14, int a15, PTRINT a16, int a17)
 {
     int tmp[4];
     for (int i = 0; i < 4; i++)
@@ -2730,7 +2730,7 @@ int S4BD5A0::GetSelectedValue_4BD5A0()
 }
 
 MATCH_FUNC(0x4BD5B0)
-int C_cluster_4BD5A0::GetLineValue_4BD5B0(int idx)
+int C_cluster_4BD5A0::GetLineValue_4BD5B0(PTRINT idx)
 {
     int i = 0;
     for (N4BD5B0* n = list_F8; n; n = n->next_24) {

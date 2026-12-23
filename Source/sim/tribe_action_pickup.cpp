@@ -39,7 +39,7 @@ public:
     float y_24;                   // +0x24
     float z_28;                   // +0x28
     char pad_2c[4];
-    int target_30;                // +0x30
+    PTRINT target_30;                // +0x30
 };
 class C_vt628C60_547190 : public T547190Action {
 public:
@@ -58,7 +58,7 @@ public:
 
 class C_vt628C60_547240 : public T547190Action {
 public:
-    C_vt628C60_547240(T547190Unit* unit, int target, int obj);
+    C_vt628C60_547240(T547190Unit* unit, PTRINT target, int obj);
 };
 
 // 0x5472F0 — dtor: stop the unit's work sound (unit slot +0x170), then the
@@ -205,7 +205,7 @@ TRIBE_Action_Pickup* TRIBE_Action_Pickup::D_547220(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547240)
-C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, int target, int obj)
+C_vt628C60_547240::C_vt628C60_547240(T547190Unit* unit, PTRINT target, int obj)
     : T547190Action(unit, 1)
 {
     code_04 = 0x84;

@@ -6,7 +6,7 @@
 // 0x4095A0 / 0x409600, vptr 0x628528, code 0x6C; +0x40 = one flag byte per
 // player (calloc of the world's player count).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };
@@ -21,7 +21,7 @@ public:
     short pad_06;
     T540C10Unit* unit_08;         // +0x08
     char pad_0c[0x30 - 0x0c];
-    int type_30;                  // +0x30
+    PTRINT type_30;                  // +0x30
     char pad_34[0x40 - 0x34];
     char* seen_40;                // +0x40
 };
@@ -40,10 +40,10 @@ C_vt628528_540C10::C_vt628528_540C10(int file, int unit)
 
 class C_vt628528_540CA0 : public T540C10Action {
 public:
-    C_vt628528_540CA0(int unit, int type, int target);
+    C_vt628528_540CA0(int unit, PTRINT type, int target);
 };
 MATCH_FUNC(0x540CA0)
-C_vt628528_540CA0::C_vt628528_540CA0(int unit, int type, int target)
+C_vt628528_540CA0::C_vt628528_540CA0(int unit, PTRINT type, int target)
     : T540C10Action(unit, 1)
 {
     type_30 = type;

@@ -319,7 +319,7 @@ public:
     void SetIndex_4A7270(int* ids, int n);
 };
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
-                              int* ids, int nids, int a8, int a9, TWorldPath* path, PTRINT a11,
+                              int* ids, int nids, PTRINT a8, int a9, TWorldPath* path, PTRINT a11,
                               int a12, int a13);
 extern int g_order_pair_ids_66c9b8[2];
 
@@ -432,7 +432,7 @@ struct TUGNodeNew_46FC10 {
 #include "ui/C_cluster_489C60.hpp"
 #include "host/matched_pe_aliases.hpp"
 extern int g_group_order_stamp_669554;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 // 0x46E8B0 — vtable slot +0xA0: save the group (the 0x46ECF0 layout at the
 // newest version). The responder list is guarded by the +0xE8 count, as in
 // the original.
@@ -771,7 +771,7 @@ extern int g_exclude_ids_66dfe4[128];         // exclusion list
 extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
-                              int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
+                              int* ids, int nids, PTRINT a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 static inline float Z488930(const Vector3& v) { return v.z; }

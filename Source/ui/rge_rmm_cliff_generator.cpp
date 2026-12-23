@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt6236D0.cpp
 // RGE_RMM_Cliff_Generator — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "C_vt6236D0.hpp"
 #include "crt/crt_callees.hpp"
 #include "matched_mem.h"
@@ -40,7 +41,7 @@ public:
 // 0x4C02F0 — vtable-0x6236D0 constructor: base init 4BF1C0(a1,a2,1), copy
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
 MATCH_FUNC(0x4C02F0)
-RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(int a1, int a2, T4C02F0Data data)
+RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(PTRINT a1, PTRINT a2, T4C02F0Data data)
 {
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 6236D0);

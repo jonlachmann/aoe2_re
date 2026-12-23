@@ -13,7 +13,7 @@
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, int, int, int, int, PTRINT);
 extern int __cdecl sub_5FCE14_4(char* dst, char* fmt, int, int);
 extern int __cdecl sub_5FCE14_2(char* dst, char* fmt);
-extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, int);
+extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, PTRINT);
 extern int __cdecl sub_5FCE14_5(char* dst, char* fmt, int, int, int);
 extern int __cdecl sub_5FCE14_6(char* dst, char* fmt, int, int, int, int);
 extern void __cdecl sub_4378C0_8(PTRINT, int, char*, int, int, int, int, int);

@@ -70,7 +70,7 @@ public:
 #ifndef MATCHED_NATIVE
 class T4CD4D0Base {
 public:
-    T4CD4D0Base(int a1);
+    T4CD4D0Base(PTRINT a1);
     T4CD4D0Base(int fd, int a2);  // 0x4CD5C0 load ctor
     ~T4CD4D0Base();
     virtual void V0();
@@ -141,7 +141,7 @@ public:
 
 // 0x5C0BB0 — load ctor: base 0x4CD5C0(fd, a2), vptr 0x62C47C, table resets,
 // then the per-version scenario fields from fd (0x4BE980). 0x5C0D80 is its tail.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 #endif
 
 // ---- from Source/ui/C_cluster_4CED80.cpp

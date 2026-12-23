@@ -115,7 +115,7 @@ public:
     bool Check_5D17D0();          // 0x5D17D0 state +0x10 == 2 (ui S4ACC84 view calls it)
     void Check_5D0620();
     unsigned char Refresh_5D0700();
-    void Notify_5D0760(int attr);
+    void Notify_5D0760(PTRINT attr);
     ScoreNode5C30C0* NewNode_5D1230(unsigned char group, unsigned char allied);
     bool AddDestroy_5D1270(unsigned char group, RGE_Static_Object* obj, unsigned char allied);
     bool AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied);
@@ -165,8 +165,8 @@ public:
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
     PTRINT Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
-    RGE_Victory_Conditions* Init_5C3090(int a1, int a2, int a3, int a4);
-    RGE_Victory_Conditions* Init_5C30C0(int a1);
+    RGE_Victory_Conditions* Init_5C3090(PTRINT a1, int a2, int a3, int a4);
+    RGE_Victory_Conditions* Init_5C30C0(PTRINT a1);
 };
 
 // TRIBE_Victory_Conditions — the tribe score object (vtable 0x62C5A4, ctors 0x5C3090 /

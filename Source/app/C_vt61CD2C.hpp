@@ -89,6 +89,6 @@ public:
 
     float range_40;              // +0x40
     RGE_Action_Move_To* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
-    RGE_Action_Move_To* Init_4073F0(int a1, float a2, float a3, float a4, float a5, PTRINT a6);
+    RGE_Action_Move_To* Init_4073F0(PTRINT a1, float a2, float a3, float a4, float a5, PTRINT a6);
     void Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to);
 };

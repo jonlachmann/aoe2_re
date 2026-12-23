@@ -4,6 +4,7 @@
 // (+0x838/+0x83C/+0x840) and a drop-down (+0x84C). When it was opened from
 // the "MP Setup Screen" (+0x834) the choice is reported back there.
 #pragma once
+#include "ptrint.h"
 #include "ui/C_vt622060.hpp"
 #include "ui/C_vt6258F8.hpp"       // TDropDownPanel drop-down list
 #include "ui/C_pnl_lst.hpp"
@@ -47,7 +48,7 @@ public:
     void Apply_51CEC0();
     void Tabs_51CF50();
     void Focus_51CFC0(int on);                           // slot +0xD0
-    int M_4364F0(unsigned a4, int a5);   // COMDAT-folded base handler (0x4364F0)
+    int M_4364F0(UPTRINT a4, PTRINT a5);   // COMDAT-folded base handler (0x4364F0)
     void Focus_4B9BB0(int on);               // base slot +0xD0 (0x4B9BB0)
     TRIBE_Screen_Select_Scenario* D_51C770(int flags);   // 0x51C770 scalar deleting dtor
 };

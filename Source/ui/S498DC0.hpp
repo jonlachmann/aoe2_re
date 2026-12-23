@@ -14,12 +14,12 @@ public:
     char pad_00[0x104];
     char mode_104;               // +0x104 state byte
     char pad_105[0x108 - 0x105];
-    int ctor_arg4_108;                // +0x108 ctor arg 4
+    PTRINT ctor_arg4_108;                // +0x108 ctor arg 4
     PTRINT ctor_arg2_10c;                // +0x10C ctor arg 2
-    int hwnd_110;                // +0x110 ctor arg 3
+    PTRINT hwnd_110;                // +0x110 ctor arg 3
     int active_114;                // +0x114 gate
     int device_118;                // +0x118 opened audio-device handle
-    int play_parms_11c[3];             // +0x11C MCI play parms (callback, from, to)
+    PTRINT play_parms_11c[3];             // +0x11C MCI play parms (callback, from, to)
     char playing_128;               // +0x128
     char name_129;               // +0x129
     char pad_12a[0x230 - 0x12a];
@@ -62,7 +62,7 @@ public:
     int* details_ptr_3ec;               // +0x3EC paDetails
     int level_3f0;                // +0x3F0 scaled result
     int field_3f4;                // +0x3F4
-    TMusic_System* Init_498700(char mode, PTRINT a2, int a3, int a4, int a5);
+    TMusic_System* Init_498700(char mode, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT a5);
     int OpenMixer_498BF0();
     void Close_498AD0();
     void CloseMixer_498D80();

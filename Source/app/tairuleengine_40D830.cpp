@@ -22,7 +22,7 @@ class E61D4E0_24 {
 public:
     E61D4E0_24();                 // 0x410680
     ~E61D4E0_24();                // 0x4106A0
-    void Init_4106B0(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void Init_4106B0(int a1, int a2, PTRINT a3, int a4, int a5, int a6, int a7);
     void Refresh_4106F0();
     char pad_00[0x18];
 };
@@ -57,7 +57,7 @@ struct L61D4E0 {
 // 0x40DA00 — load ctor: the string table, both entry arrays (empty), the
 // groups with their items and the link tables (unused tail slots -1).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 class R40DA00 {
 public:
     R40DA00();                    // 0x411900

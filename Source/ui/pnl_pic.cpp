@@ -144,7 +144,7 @@ public:
     int M_4BD5A0();
     char* GetCurLineValue_4BD490();
     int M_4BD3E0();
-    int M_4BD5B0(int i);
+    int M_4BD5B0(PTRINT i);
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
@@ -231,7 +231,7 @@ extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 class T4F0480Net {
 public:
     void UnlinkToLevel_42D020(int a1);
-    void SetSessionName_42E1E0(char* text, int a2);
+    void SetSessionName_42E1E0(char* text, PTRINT a2);
     void SetMyName_42E2F0(char* name);
     int HostSession_42E730(T6251Guid* guid, int a2, int a3);
     void SetGuid_42F0B0(T6251Guid g);
@@ -547,7 +547,7 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
 // slot 0x20 with the constant 1.
 MATCH_FUNC(0x4B84F0)
-void TPicturePanel::M_4B84F0(int v)
+void TPicturePanel::M_4B84F0(PTRINT v)
 {
     shape_238 = v;
     SetRedraw_20(1);

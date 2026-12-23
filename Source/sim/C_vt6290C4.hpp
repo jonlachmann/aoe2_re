@@ -1,6 +1,7 @@
 // TRIBE_Action_Make_Tech — unit action, vtable 0x6290C4 (dtor 0x54ABC0), code 0x67:
 // researches technology +0x40 through the owner's tech tree (+0x102C).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -64,5 +65,5 @@ public:
     int Cancel_54AF10();
     TRIBE_Action_Make_Tech* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
     void Save_54AD00(int a1);
-    TRIBE_Action_Make_Tech* Init_54ABE0(int a1, int a2, int a3);
+    TRIBE_Action_Make_Tech* Init_54ABE0(PTRINT a1, int a2, int a3);
 };

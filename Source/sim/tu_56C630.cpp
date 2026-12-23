@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt629B70.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt629B74.hpp"
@@ -215,7 +216,7 @@ void C_vt629B70::SetVt_56CB50()
 
 // 0x56CB60 — -2 for the listed result codes (1, 2, 12-14, 16-18, 21-49), else 0.
 MATCH_FUNC(0x56CB60)
-int C_vt629B70::Check_56CB60(Player629B74* player, int code)
+int C_vt629B70::Check_56CB60(Player629B74* player, PTRINT code)
 {
     switch (code) {
     case 1: case 2: case 12: case 13: case 14: case 16: case 17: case 18:
@@ -232,7 +233,7 @@ int C_vt629B70::Check_56CB60(Player629B74* player, int code)
 static inline TribeTacticalAIModule* Tac_56CBD0(Player629B74* p) { return (TribeTacticalAIModule*)(p->ai_1068 + 0x40e4); }
 #define T(p) Tac_56CBD0(p)
 MATCH_FUNC(0x56CBD0)
-int C_vt629B70::Apply_56CBD0(Player629B74* player, int level, int code)
+int C_vt629B70::Apply_56CBD0(Player629B74* player, int level, PTRINT code)
 {
     if (level < 0 || level >= 13)
         return 0;

@@ -3,6 +3,7 @@
 // ray/box/polygon helpers, 493780/4937A0); ui/Path_496480.cpp uses it too. Points +0x00/+0x04 (cap +0x08, per-point values +0x0C), bounds
 // lo +0x10 / hi +0x18, and an axis-box list +0x20/+0x28 (0x14-byte records).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -14,7 +15,7 @@ class Obs_496480 {
 public:
     int count;          // +0x00
     Pt2_496480* pts;    // +0x04
-    int cap;            // +0x08 point capacity (16 at construction)
+    PTRINT cap;            // +0x08 point capacity (16 at construction)
     int* vals;          // +0x0C per-point values
     Pt2_496480 lo;      // +0x10 bounding low corner
     Pt2_496480 hi;      // +0x18 bounding high corner
@@ -32,7 +33,7 @@ public:
     char SetBox_492AA0(Pt2_496480* a, Pt2_496480* b);
     int Classify_492B30(Pt2_496480* plo, Pt2_496480* phi, unsigned char* in);
     bool Overlaps_492DC0(Obs_496480* o);
-    void AddPts_492F80(Pt2_496480* p, int n);
+    void AddPts_492F80(Pt2_496480* p, PTRINT n);
     char Merge_493460(Obs_496480* o);
     bool Contains_4934B0(float x, float y);
     bool Cross_493580(char ends, Pt2_496480* a, Pt2_496480* b, Pt2_496480* out, int* edge);

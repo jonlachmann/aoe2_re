@@ -12,7 +12,7 @@
 // 0x409600, vptr 0x629374, code 0x86, +0x40 dword. The unit ctor resets two
 // ids (0x2DB, 0x277) on the unit's 0x52BDA0 object when it has one.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class T54C740Obj {
 public:
     void SetOrder_412BE0(int id);
@@ -187,7 +187,7 @@ public:
     V8(u, 0) V8(u, 1)
     virtual void u_16(); virtual void u_17(); virtual void u_18(); virtual void u_19();
     virtual void u_20(); virtual void u_21(); virtual void u_22();
-    virtual void SetType_408010(int v);         // +0x5C 0x408010
+    virtual void SetType_408010(PTRINT v);         // +0x5C 0x408010
     V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6)
     virtual void M_52AE50(RGE_Static_Object* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
     int id_04;                            // +0x04

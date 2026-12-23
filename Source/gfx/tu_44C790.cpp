@@ -87,7 +87,7 @@ C_vt61F71C_44C7F0::~C_vt61F71C_44C7F0()
 
 MATCH_FUNC(0x44C870)
 int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, char mode,
-                             int text, int bw, int bh, int font)
+                             PTRINT text, int bw, int bh, int font)
 {
     for (int k = 0; k < 3; k++)
         buttons_808[k] = 0;

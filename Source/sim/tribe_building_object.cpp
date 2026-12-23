@@ -25,7 +25,7 @@ struct Map52C930 { int Add_45DA00(void* o, unsigned int* cell); };
 #include "ui/T49AD80List.hpp"
 class B52C930 {
 public:
-    B52C930(int a1, int a2, int a3, int a4, int a5, int a6);
+    B52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
     ~B52C930();
     void* vptr_00;            // +0x00
     char pad_04[4];
@@ -78,8 +78,8 @@ public:
     int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
-    U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-    void Init_52D2E0(int a1, int a2, int a3, int a4, int a5);
+    U_52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void M_408770(short v);
 };
 #endif
@@ -135,8 +135,8 @@ public:
     int f23c, f240, f244;
     unsigned char f248, f249; char p24a[2];
     int f24c; int f250; int f254;
-    U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6);
-    void Init_52D2E0(int a1, int a2, int a3, int a4, int a5);
+    U_52CB90(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    void Init_52D2E0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
 
@@ -186,7 +186,7 @@ public:
 // 0x627844 destructor 0x532EB0.
 #ifndef MATCHED_NATIVE
 class T52CF70Del { public: virtual void Delete(int flags); };
-struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, int a2); };
+struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, PTRINT a2); };
 struct T52CF70World {
     char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
     char pad_38[0x2a0 - 0x38]; T52CF70Group* group_2a0;
@@ -224,7 +224,7 @@ public:
     char p1e0[0x1e8 - 0x1e0];
     T52CF70Del* f1e8;         // +0x1E8
     char p1ec[0x214 - 0x1ec];
-    int f214;                 // +0x214
+    PTRINT f214;                 // +0x214
     char p218[0x249 - 0x218];
     unsigned char f249;       // +0x249
     ~U_52CF70();
@@ -284,7 +284,7 @@ struct Master52D2E0 {
     float ay_1e8[4];            // +0x1E8 annex y offsets
     short f1f8;                 // +0x1F8
 };
-struct Group52D2E0 { int AddHead_499D90(TRIBE_Building_Object* u); };
+struct Group52D2E0 { PTRINT AddHead_499D90(TRIBE_Building_Object* u); };
 struct World52D2E0 {
     char pad_00[0x29];
     char f29;                   // +0x29 game type
@@ -305,7 +305,7 @@ class Found52D2E0 { public: void Found_52F480(); };
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
 struct Ext52D630 {
     char pad_00[0x1ac];
     char f1ac; char p1ad[3];    // +0x1AC
@@ -551,7 +551,7 @@ extern int g_scan_ids_7408fc[];
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
 #endif
 
 // 0x533570 — save (TRIBE_Combat_Object slot +0x30): base 0x434B20, then the +0x170..
@@ -671,7 +671,7 @@ static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_
 // (+0x04, -1 when unset), the three action lists save themselves (0x405880),
 // and the carried {type, amount} pairs follow their +0x1E0 count. The +0x224
 // block is written twice (the original repeats the same address).
-class List52EAF0 { public: void Save_405880(int fd); };
+class List52EAF0 { public: void Save_405880(PTRINT fd); };
 #include "sim/C_vt627428.hpp"
 struct Save52EAF0 {
     char pad_00[0x1ac];
@@ -905,7 +905,7 @@ class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 #ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52C930)
-U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+U_52C930::U_52C930(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),
@@ -953,7 +953,7 @@ TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
 #ifndef MATCHED_NATIVE
 // 2026-12-23 wave 11: MATCH (blk 2 -> 0): +0x214..+0x238 as one inline-ctor member (S52C930g), +0x23C/+0x240/+0x244 plain.
 MATCH_FUNC(0x52CB90)
-U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
+U_52CB90::U_52CB90(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
     : B52C930(a1, a2, a3, a4, a5, 0),
       f1b4(0), f1b5(0), f1b8(0), f1bc(0), f1c0(0), f1c4(0),
       f1dc(0), f1e6(1), f1e8(0), f1ec(0), f1ed(0), f1ee(-1),

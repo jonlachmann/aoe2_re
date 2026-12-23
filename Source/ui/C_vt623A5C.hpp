@@ -48,5 +48,5 @@ public:
     bool IsWater_4C9A70(unsigned char terrain);
     void MarkShore_4C9AA0();
     void Connect_4C9C30(int group, int a, int b);
-    RGE_RMM_Connection_Generator* Ctor_4C9980(PTRINT a1, int a2, void* src);
+    RGE_RMM_Connection_Generator* Ctor_4C9980(PTRINT a1, PTRINT a2, void* src);
 };

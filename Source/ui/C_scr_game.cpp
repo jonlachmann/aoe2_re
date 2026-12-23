@@ -37,7 +37,7 @@ public:
 extern char g_vt_624914;
 extern unsigned g_tooltip_time_740674;
 extern int g_tooltip_force_740678;
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
@@ -65,17 +65,17 @@ public:
     void SetBackgroundShape_4BBAE0(char* name, int id);
     void SetFont_4BB990(int* a1, PTRINT a2, PTRINT a3);
     void SetAlign_4BB9E0(int a1, int a2);
-    int M_4BA310(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4BA310(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11, int a12, int a13, int a14, int a15, int a16);
     void M_4A1E50(int a1, short a2);
     void SetMultiState_4AF490(short v);
     void Refresh_5AC630();
     void SetPlayer_5AC660(int kind, int id);
     void M_4BBA40(int v);
-    int Setup_5D2410(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, char* a9);
+    int Setup_5D2410(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, char* a9);
     void SetTable_5D4000(void* t);
     void SetWorld_5D40C0(void* p);
-    int Setup_443B00(int a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT a9);
+    int Setup_443B00(PTRINT a1, void* a2, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT a9);
     void SetWorld_443D90(void* w);
     void     SetPlayer_4441C0(void* p);
 
@@ -144,7 +144,7 @@ public:
     char pad_e0[0x100 - 0xe0];
     G4D70Pnl* f_100;              // +0x100 its list
 };
-class G4D70Snd { public: int AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
+class G4D70Snd { public: PTRINT AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
 #include "sim/C_vt62C1E0.hpp"   // folded: A4D70
@@ -157,7 +157,7 @@ public:
     int M_4B9B60(PTRINT a1, char* a2, int a3, int a4);
     int M_4A4830(G4D70Pnl* parent, G4D70Pnl** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A4570(void* parent, G4D70Pnl** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, G4D70Pnl** out, PTRINT id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A4ED0(void* parent, G4D70Pnl** out, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9);
@@ -560,7 +560,7 @@ public:
 };
 class SGKeySave2 {                   // 0x504EB0 save screen
 public:
-    SGKeySave2(int a1, int a2, int a3, int a4);
+    SGKeySave2(int a1, PTRINT a2, int a3, int a4);
     char pad[0xa18];
 };
 class SGKeyPanel {
@@ -620,7 +620,7 @@ public:
 // block only: the original re-reads +0x540 from memory for each test (first into edx, then `cmp [eax+0x540],
 // K`) with the settings pointer in eax; ours CSEs the address and the value (`add eax,0x540; mov eax,[eax]`).
 // Mixed */full-chain/`c->field_540` spellings (48 combos), value and pointer accessors: 17..46.
-static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
+static inline PTRINT GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
 static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
@@ -668,7 +668,7 @@ extern char g_str_game_a_d_slp_6543e8[];
 // if/else vs early return, a separate `sel` copy, an inline getter
 // (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
 // in the condition, `changed` reused as the pointer (second def): no change.
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 // 0x4DFA70 — button label: the object's name (string `id`) followed by its
 // cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
@@ -1138,8 +1138,8 @@ public:
 };
 class SGMgr_4E5E40 {
 public:
-    void SendUnload_58E5E0(int obj, int id, float x, float y, int a, int b);
-    void SendUnitOrder_58E4A0(int obj, int id, int a, int b, int c, float x, float y, int d);
+    void SendUnload_58E5E0(PTRINT obj, int id, float x, float y, int a, int b);
+    void SendUnitOrder_58E4A0(PTRINT obj, int id, int a, int b, PTRINT c, float x, float y, int d);
 };
 
 // 0x4E63F0 — set the +0x17B8 flag; clearing it resets the +0x10B4 button.
@@ -3765,7 +3765,7 @@ void TRIBE_Screen_Game::CacheAge_4DF830()
 
 // 0x4DF8F0 — set the +0x11AC text panel unless it already shows `text`.
 MATCH_FUNC(0x4DF8F0)
-void TRIBE_Screen_Game::SetChatText_4DF8F0(int a1, char* text)
+void TRIBE_Screen_Game::SetChatText_4DF8F0(PTRINT a1, char* text)
 {
     char* cur = pnl_11ac->GetCurLineValue_4BD490();
     if (!cur || strcmp(cur, text))

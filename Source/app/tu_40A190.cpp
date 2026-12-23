@@ -30,7 +30,7 @@
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 #endif
 
 // 0x40AAA0 — "Build AI" module destructor: vtable 0x61D328, delete the build

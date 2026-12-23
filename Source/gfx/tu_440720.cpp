@@ -44,7 +44,7 @@ extern TPalFix44 g_palette_fixes_6521d8[];
 
 class S44GetBulk {
 public:
-    int Get_440730();
+    PTRINT Get_440730();
     int GetDesignH_4474F0();
     int GetDesignW_447500();
     PTRINT Get_44B9E0();
@@ -124,7 +124,7 @@ int S440720::Get_440720()
 }
 
 MATCH_FUNC(0x440730)
-int S44GetBulk::Get_440730()
+PTRINT S44GetBulk::Get_440730()
 {
     return *(int*)((char*)this + 0xf0);
 }

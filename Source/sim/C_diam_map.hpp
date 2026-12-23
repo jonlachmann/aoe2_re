@@ -3,6 +3,7 @@
 // into the thiscall target at 0x443A70. The target is a placeholder until its
 // class TU carries the body.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -23,7 +24,7 @@ class DmSub24 {
 public:
     int pad_00;
     int count_04;
-    int Collect_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+    int Collect_49AEB0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, PTRINT a9);
 };
 
 // Action object returned by a unit's 0x52BDA0 getter.

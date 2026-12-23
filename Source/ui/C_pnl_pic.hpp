@@ -67,11 +67,11 @@ public:
 
     TPicturePanel* Init_4B7F20();
     void Tick_4B8510();
-    int Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14);
-    int Setup_4B88B0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                 int a8, int a9, int a10, int a11, int a12, int a13,
+    int Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, PTRINT a7,
+                 PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12, PTRINT a13,
                  int a14, int a15);
     void UpdateGeometry_4B8A80();
     int LoadPicture_4B81C0();
@@ -81,5 +81,5 @@ public:
     int SetTextId_4AF720_4AF720(__int16 a1, int stringId);
     TPicturePanel* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor
     void SetFrame_4B8440(int frame);    // 0x4B8440 show frame (resize to it)
-    void M_4B84F0(int v);        // 0x4B84F0 set the +0x238 background shape, redraw
+    void M_4B84F0(PTRINT v);        // 0x4B84F0 set the +0x238 background shape, redraw
 };

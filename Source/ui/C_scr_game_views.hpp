@@ -2,6 +2,7 @@
 // 0x4A08C0 (TPanel::Hook_4A08C0) and 0x4364F0 (TRIBE_Screen_Options::M_4364F0);
 // host/matched_pe_aliases.cpp defines the native forwarders.
 #pragma once
+#include "ptrint.h"
 
 class T4A08C0 {
 public:
@@ -9,5 +10,5 @@ public:
 };
 class T4364F0 {
 public:
-    int Other_4364F0(int a1, int a2);
+    int Other_4364F0(PTRINT a1, PTRINT a2);
 };

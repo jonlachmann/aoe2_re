@@ -2,6 +2,7 @@
 // C_scr_ach_623F24.h). This TU carries the single byte-verified flag clear plus
 // tail helper call (0x4D3C10).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 class C_cluster_520720;           // sim/C_cluster_520720.hpp
@@ -64,7 +65,7 @@ public:
     int music_started_c98;                // +0xC98 end music started
 
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
-    int M_4A6360(void* a1, int a2, int a3, int a4);
+    int M_4A6360(void* a1, PTRINT a2, int a3, int a4);
     void ShowPage_4D0D60(int page);
 
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)

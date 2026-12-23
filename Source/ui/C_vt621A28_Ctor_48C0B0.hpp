@@ -12,7 +12,7 @@
 class C_vt621A28_Calls {
 public:
     void Reset_492210();
-    void Setup_48C330(int a1, int a2, int a3, int a4, int a5);
+    void Setup_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void Load_48C430(int a1, int a2);
 };
 class C_vt621A28_Base {
@@ -27,7 +27,7 @@ public:
 // store lands after them (as in the original) and before the +0x128 store.
 class C_vt621A28_Mid : public C_vt621A28_Base {
 public:
-    C_vt621A28_Mid(int a1, int a2, int a3, int a4, int a5) : C_vt621A28_Base(a1, a2, a3, a4, a5, 0)
+    C_vt621A28_Mid(PTRINT a1, PTRINT a2, int a3, int a4, int a5) : C_vt621A28_Base(a1, a2, a3, a4, a5, 0)
     {
         f_a8 = 0;
         f_ac = 0;

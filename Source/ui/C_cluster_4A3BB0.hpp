@@ -18,7 +18,7 @@ public:
 
     // Ctor at 0x4233E0; _<addr> in the class name makes the ctor symbol
     // byte-comparable.
-    T4233E0_4233E0(PTRINT a1, int a2, int a3, char* a4);
+    T4233E0_4233E0(PTRINT a1, int a2, PTRINT a3, char* a4);
 };
 
 class C_cluster_4A3BB0 {

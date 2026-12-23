@@ -26,7 +26,7 @@ public:
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
     void SetF8_4A3410(int a, int b);
-    int M_4A4570(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
+    int M_4A4570(void* parent, void* out, PTRINT a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
     int M_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int a6, int a7, int a8,

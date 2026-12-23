@@ -19,7 +19,7 @@ public:
     C_cluster_524360 * Init_524360(RGE_Game_World *);
     void FreeBlocks_5243A0();
     void Grow_5243D0();
-    void Add_524420(int, float, float, float, int, int, int);
+    void Add_524420(PTRINT, float, float, float, int, int, int);
     // 0x524690 AddId_524690: E5E2Obj *(int, int, int, int, int, char, int) __attribute__((thiscall)) (types not canonical)
     // 0x5246F0 Remove_5246F0: void (E5E2Obj *) __attribute__((thiscall)) (types not canonical)
     // 0x5247B0 Move_5247B0: void (T524Node *, float, float, int) __attribute__((thiscall)) (types not canonical)

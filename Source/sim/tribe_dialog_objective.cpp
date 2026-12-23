@@ -75,7 +75,7 @@ public:
     int f_81c;                    // +0x81C
     C_vt62AC80_58EA60(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
-    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+    int Label_4A4570(void* parent, void** out, PTRINT text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
     int Text_4A4830(void* parent, T58EA60List** out, char* text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);

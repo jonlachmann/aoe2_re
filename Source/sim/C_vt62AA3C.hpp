@@ -38,6 +38,6 @@ public:
     void LoadText_58A200(void* f, void** a, void** b);   // 0x58A200
     void Save_58A2B0(int fd);                       // 0x58A2B0
     void Free_58A2F0();                             // 0x58A2F0
-    RGE_Task* Find_58A3C0(RGE_Action_Object* who, int a2, RGE_Action_Object* obj, float x, float y, int a6,
+    RGE_Task* Find_58A3C0(RGE_Action_Object* who, PTRINT a2, RGE_Action_Object* obj, float x, float y, int a6,
                          short id, int mode);       // 0x58A3C0
 };

@@ -44,7 +44,7 @@ public:
     unsigned char terrain_1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
-    RGE_RMM_Land_Generator* Init_4C3030(PTRINT a1, int a2, void* a3);
+    RGE_RMM_Land_Generator* Init_4C3030(PTRINT a1, PTRINT a2, void* a3);
     char Generate_4C3090();
     unsigned char DistPenalty_4C32F0(int x, int y, int idx);
     char GrowLands_4C33C0();

@@ -43,7 +43,7 @@ int TribeCivilianUnitAIModule::M_589AE0(int unused)
     return 5;
 }
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 
 // 0x4C-byte record (ctor 0x589AF0, load 0x589B70): sim/S589AF0.hpp.
 #include "sim/S589AF0.hpp"

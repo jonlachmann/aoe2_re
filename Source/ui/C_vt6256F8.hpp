@@ -180,7 +180,7 @@ public:
     int Launch_4F47C0();                     // slot +0x16C override (launch)
     void ShowSavedSettings_4F3830();
     void RefreshPlayers_4F3B70();                    // slot +0x15C override (fillPlayers)
-    int PlayCivMusic_4F6610();                     // play the selected civ's music
+    PTRINT PlayCivMusic_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
     TRIBE_Screen_MP_Setup* Base() { return (TRIBE_Screen_MP_Setup*)this; }
     void MessageBoxId_4A5CE0(int text, PTRINT a2, int a3, int a4, int a5);   // panel_ez message box by string id

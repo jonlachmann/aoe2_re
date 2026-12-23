@@ -5,7 +5,7 @@
 #include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read n bytes from fd
 
 // new(0x20) wave object; its constructor is 0x520720 (C_cluster_520720::M_520720).
 class TWave51F {
@@ -121,7 +121,7 @@ void RGE_Sound::Save_51FD20(int fd)
 // 0x51FDD0 — recreate every item's wave for sound system a2 (none when 0).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51FDD0)
-void RGE_Sound::Reload_51FDD0(int a2)
+void RGE_Sound::Reload_51FDD0(PTRINT a2)
 {
     for (int i = 0; i < count_02; i++) {
         C_cluster_520720* w = items_04[i].wave_1c;

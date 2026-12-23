@@ -103,8 +103,8 @@ long __cdecl make_time_t_5FD847(TTm* tm, int ultflag);
 // 0x5FDA2B (__close)
 int __cdecl close_5FDA2B(int);
 // 0x5FDADE (__read)
-int __cdecl read_5FDADE(int, void*, unsigned int);
-int __cdecl read_5FDADE(int fh, int buf, unsigned int n);   // int-pointer form (ui/tu_4BE0F0.cpp)
+int __cdecl read_5FDADE(PTRINT, void*, unsigned int);
+int __cdecl read_5FDADE(PTRINT fh, PTRINT buf, unsigned int n);   // int-pointer form (ui/tu_4BE0F0.cpp)
 // 0x5FDCEB (__sopen)
 void __cdecl sopen_5FDCEB(int, int, int, int);
 // 0x5FDFA4 (__tell)
@@ -220,7 +220,7 @@ void __cdecl tzset_6033D9(void);
 // 0x603E44 (__setmbcp)
 void __cdecl setmbcp_603E44(int);
 // 0x6043AA (__mbsnbcnt)
-int __cdecl mbsnbcnt_6043AA(int, int);
+int __cdecl mbsnbcnt_6043AA(PTRINT, int);
 // 0x606923 (__control87)
 int __cdecl control87_606923(int, int);
 // 0x606958 (__controlfp)

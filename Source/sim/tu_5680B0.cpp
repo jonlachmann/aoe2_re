@@ -31,16 +31,16 @@ public:
 extern float g_flt_1em7_61d998;   // 1e-7
 static inline RGE_Game_World* W5680B0() { return g_game_6645c4->world_41C; }
 // List55FA40::Ref with the grow test inverted (the 0x56A0A0 layout).
-static inline int& Ref5680B0(List55FA40* l, int i)
+static inline PTRINT& Ref5680B0(List55FA40* l, int i)
 {
     if (i > l->cap - 1) {
         int n = i + 1;
-        int nc;
+        PTRINT nc;
         if (n >= l->cap)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)new_5F8F60(nc * 4);
+        PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
         if (p) {
             for (int k = 0; k < l->cap && k < nc; k++)
                 p[k] = l->data[k];
@@ -608,22 +608,22 @@ public:
 };
 #include "sim/C_vt629C5C.hpp"
 // The out-of-line-growing form of List55FA40::Ref (0x440A20).
-static inline int& RefR56A0A0(List55FA40* l, int i)
+static inline PTRINT& RefR56A0A0(List55FA40* l, int i)
 {
     if (i > l->cap - 1)
         l->Resize_440A20(i + 1);
     return l->data[i];
 }
-static inline int& RefA56A0A0(List55FA40* l, int i)
+static inline PTRINT& RefA56A0A0(List55FA40* l, int i)
 {
     if (i > l->cap - 1) {
         int n = i + 1;
-        int nc;
+        PTRINT nc;
         if (n >= l->cap)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)new_5F8F60(nc * 4);
+        PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
         if (p) {
             for (int j = 0; j < l->cap && j < nc; j++) p[j] = l->data[j];
             free_5F90B0(l->data);
@@ -1509,7 +1509,7 @@ char C_cluster_55FA40::Crowded_56A720(int id)
     if (!o)
         return 0;
     for (int i = 0; i < list_2060.count; i++) {
-        int k = list_2060.Ref(i);
+        PTRINT k = list_2060.Ref(i);
         if (k == id)
             continue;
         Obj56A720* q = (Obj56A720*)player_100->f0f0->world_8c->Find_5EA420(k);

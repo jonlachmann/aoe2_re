@@ -167,8 +167,8 @@ static inline unsigned char* DibBits(TBmpInfoHdr* p)
 // 2026-12-23 (wave 11, 96 -> 0): d and s written in full inside each sdir/ddir arm, both strides scaled
 // after s, `acc += xs` in the for headers with acc local to each flip arm.
 MATCH_FUNC(0x445850)
-void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int y, int w, int h,
-                         int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
+void __cdecl Blit_445850(PTRINT dbmp, unsigned char* dbits, TRect* clip, int x, int y, int w, int h,
+                         PTRINT sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
                          int doclip, int flipx, int flipy)
 {
     unsigned int dstride;
@@ -241,8 +241,8 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
 // 2026-12-23 (wave 11, 132 -> 0): d/s forms of 0x445850, the masked loop's source row as a local and the
 // span read as rows[sr].x at every use (a `sp` pointer: 2).
 MATCH_FUNC(0x445AC0)
-extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, int x, int y,
-                                   int w, int h, int sbmp, unsigned char* sbits, Mask446090* mask,
+extern "C" void __cdecl sub_445AC0(PTRINT dbmp, unsigned char* dbits, TRect* clip, int x, int y,
+                                   int w, int h, PTRINT sbmp, unsigned char* sbits, Mask446090* mask,
                                    int sx, int sy, int sw, int sh, int doclip, int flipx, int flipy,
                                    int transp)
 {

@@ -16,7 +16,7 @@
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x47B730 — load constructor: read the 0x9158-byte map block from fd, then
@@ -220,7 +220,7 @@ static inline char Flip47F9F0(RGE_Map* self, M6213Copy* c, char horiz)
 // local view kept: its owner class (vtable at the 0x4C5540 ctor) has no header yet.
 class TGen47FC30 {
 public:
-    TGen47FC30(int a1, int a2);   // 0x4C5540
+    TGen47FC30(PTRINT a1, int a2);   // 0x4C5540
     virtual ~TGen47FC30();
     virtual void Run_04();
     char pad_04[0x2f98c - 4];
@@ -376,7 +376,7 @@ struct M6213MemStatus {
 };
 class M6213Shape {
 public:
-    M6213Shape(int res);        // 0x51E9E0 (TShape resource ctor)
+    M6213Shape(PTRINT res);        // 0x51E9E0 (TShape resource ctor)
     char body_[0x1c];
 };
 
@@ -667,7 +667,7 @@ RGE_Map* RGE_Map::D_47B820(int flags)
 #endif
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x47B840)
-RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h, short elev, int* remap)
+RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, PTRINT unused, short w, short h, short elev, int* remap)
 {
     int i, j;
     *(int*)this = 0x6213c0;
@@ -3612,7 +3612,7 @@ M6213Unit* RGE_Map::Find_482B60(M6213List* list, int id)
 // 0x482BB0 — draw one tile's object list (this unused). mode 15 = plain,
 // 0 = with highlight surface prep, 0x80 = also draw fogged objects.
 MATCH_FUNC(0x482BB0)
-void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode)
+void RGE_Map::DrawList_482BB0(M6213List* list, PTRINT a2, int a3, int a4, M6213Surf* surf, unsigned char mode)
 {
     int saved = 0;
     for (int i = 0; i < list->count; i++) {

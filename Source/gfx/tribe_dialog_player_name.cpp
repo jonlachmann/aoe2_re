@@ -34,13 +34,13 @@ public:
     TButtonPanel* cancel_81c;        // +0x81C
     TEditPanel* edit_820;         // +0x820
     int return_mode_824;                // +0x824
-    C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4);
+    C_vt61F900_44CBD0(TPanel* parent, PTRINT text, int mode, int a4);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
-    int Text_4A4830(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+    int Text_4A4830(void* parent, void** out, PTRINT text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
-    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+    int Label_4A4570(void* parent, void** out, PTRINT text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
     int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
@@ -50,7 +50,7 @@ public:
     void SetCurrChild_4A1DD0(void* child);
 };
 MATCH_FUNC(0x44CBD0)
-C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
+C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, PTRINT text, int mode, int a4)
     : B44CBD0_4B0F30("PlayerName Dialog")
 {
     void* list[3];

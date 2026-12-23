@@ -87,7 +87,7 @@ public:
 
     void RotateRowPtrs_460570(int dx, int dy);
     void UpdatePitch_460620();
-    int GetPitch_460650();
+    PTRINT GetPitch_460650();
     void SetPixel_460F20(int x, int y, unsigned char color);
     unsigned char* GetPixelPtr_460F80(int x, int y);
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);

@@ -26,7 +26,7 @@ class T516Entry { public: char Check_5BFC40(); };
 #include <string.h>
 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
-extern "C" int __stdcall sub_4A2140(int id, char* buf, int len);  // display string fetch
+extern "C" PTRINT __stdcall sub_4A2140(PTRINT id, char* buf, int len);  // display string fetch
 #ifndef MATCHED_NATIVE
 struct T5135Find {
     unsigned attrib;
@@ -389,7 +389,7 @@ public:
     void SetType_5BE8D0(PTRINT v);
     int Get_47D9F0();
     int GetId_48F970();
-    int Count_460650();
+    PTRINT Count_460650();
     void Name_5BFBB0(char** out);  // 0x5BFBB0 trigger name
     char Used_5BEB10(int i, int* f); // 0x5BEB10 field i used by this type
     void Desc_5BFBD0(char** desc, int* num); // trigger getters used by 0x516600
@@ -427,7 +427,7 @@ class S4AF720 { public: int SetTextId_4AF720_4AF720(short state, int text); };  
 #include "ui/C_pnl_txt.hpp"
 class S4A4570 {
 public:
-    int M_4A4570(TPanel* parent, void* out, int text, int x, int y, int w,
+    int M_4A4570(TPanel* parent, void* out, PTRINT text, int x, int y, int w,
                  int h, int font, int a9, int a10, int a11);
 };
 // 0x970-byte panel built from the unit button shapes (vtable 0x626E04,
@@ -445,7 +445,7 @@ public:
 // 0 on failure.
 class T506290Ez {
 public:
-    int M_4A4570(TPanel* parent, void* out, int text, int x, int y, int w,
+    int M_4A4570(TPanel* parent, void* out, PTRINT text, int x, int y, int w,
                  int h, int font, int a9, int a10, int a11);
     int M_4A4830(TPanel* parent, void* out, const char* text, int x, int y,
                  int w, int h, int font, int a9, int a10, int a11);
@@ -504,7 +504,7 @@ public:
     char* Get_4A2060();
     void SetRect_5D40F0(int x0, int y0, int x1, int y1);
     int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
-    void SetCurrChild_4A1DD0(int a);
+    void SetCurrChild_4A1DD0(PTRINT a);
     void SetE8_4A21B0(int id, int a);
     void SetTextId_4AF720_4AF720(short state, int id);
     void SelectRadio_4AF870();
@@ -531,7 +531,7 @@ public:
     void RemoveLine_4BD310(int a);
     int M_4BD3E0();
     int M_4BD5A0();
-    int M_4BD5B0(int i);
+    int M_4BD5B0(PTRINT i);
     void Clear_4BD5E0();
 };
 #define SEDCTL(p) ((TSedCtl*)(p))
@@ -1019,7 +1019,7 @@ struct TSedSetup {
     int index_270[9];
     short count_294;
     short pad_296;
-    int load_298;
+    PTRINT load_298;
     short* ptr_29c;
     short pad_2a0;
     short w_2a2;
@@ -1231,20 +1231,20 @@ public:
     int GetVisibleLines_4BCE50();
     int M_4BCE40();
     int FindValue_4BD400(int value);
-    int M_4BD5B0(int index);
+    int M_4BD5B0(PTRINT index);
     void M_4BCEA0(unsigned short v);
     void M_4BCE90(unsigned short v);
     int M_4BD3E0();
 };
 class T5181C0Item {
 public:
-    char Valid_5BDC20(void* w, int a, int b, int c);
-    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Valid_5BDC20(void* w, PTRINT a, PTRINT b, PTRINT c);
+    char Valid_5BEC70(void* w, PTRINT a, PTRINT b, PTRINT c, PTRINT d, PTRINT e);
     int GetId_48F970();
 };
 class T5181C0Trig {
 public:
-    int Count_460650();
+    PTRINT Count_460650();
     int Count_5BF820();
     int* Conds_4A2060();
     int* Effs_5BFA50();
@@ -1268,7 +1268,7 @@ class T5181C0Trigs { public: T5181C0Trig* Get_5C06B0(int i); };
 // / `(0)`); VC6 cross-jumps the two calls, leaving `dec ebx; push ebx | push 0`.
 class T518730Trig {
 public:
-    int Count_460650();           // condition count
+    PTRINT Count_460650();           // condition count
     int Count_5BF820();           // effect count
     unsigned char DelCond_5BF6D0(int i);
     unsigned char DelEff_5BF990(int i);
@@ -1298,7 +1298,7 @@ extern int __cdecl sub_5FD58E(void* f, const char* fmt, ...);          // fprint
 class T519B40Eff {
 public:
     int GetId_48F970();
-    char Valid_5BEC70(void* w, int a, int b, int c, int d, int e);
+    char Valid_5BEC70(void* w, PTRINT a, PTRINT b, PTRINT c, PTRINT d, PTRINT e);
     char Used_5BEB10(int i, int* f);
     char Text_5BEBB0(char** text, int* num);
     char Sound_5BEBE0(char** name, int* id);
@@ -1306,7 +1306,7 @@ public:
 class T519B40Trig {
 public:
     void Name_5BFBB0(char** out);
-    int Count_460650();
+    PTRINT Count_460650();
     int Effs_5BF820();
     void* Cond_5BF6B0(int i);
     T519B40Eff* Eff_5BF970(int i);
@@ -1415,7 +1415,7 @@ extern int g_close_requested_74067C;          // close-request latch (WM_CLOSE s
 extern char g_vt_624914;
 extern unsigned g_tooltip_time_740674;
 extern int g_tooltip_force_740678;
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
@@ -1507,7 +1507,7 @@ extern int g_game_sound_id_740680;
 // block only: the original re-reads +0x540 from memory for each test (first into edx, then `cmp [eax+0x540],
 // K`) with the settings pointer in eax; ours CSEs the address and the value (`add eax,0x540; mov eax,[eax]`).
 // Mixed */full-chain/`c->field_540` spellings (48 combos), value and pointer accessors: 17..46.
-static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
+static inline PTRINT GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
 static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
@@ -1547,7 +1547,7 @@ extern char g_str_game_a_d_slp_6543e8[];
 // if/else vs early return, a separate `sel` copy, an inline getter
 // (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
 // in the condition, `changed` reused as the pointer (second def): no change.
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 typedef int (__cdecl* Sprintf3_4DFDB0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf4_4DFDB0)(char*, const char*, const char*, const char*);
@@ -6853,7 +6853,7 @@ int TRIBE_Screen_Sed::MakeToggleButton_513A00(TPanel* parent, void* out)
 }
 
 MATCH_FUNC(0x513A90)
-int TRIBE_Screen_Sed::Setup_513A90(int load, int unused, int mode, int w, int h, int progress)
+int TRIBE_Screen_Sed::Setup_513A90(PTRINT load, int unused, int mode, int w, int h, int progress)
 {
 #ifndef MATCHED_NATIVE
     TSedSetup s;
@@ -8734,7 +8734,7 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
         M_516920();
         return 0;
     }
-    int nc = tr->Count_460650();
+    PTRINT nc = tr->Count_460650();
     int ne = tr->Count_5BF820();
     if (nc + ne <= 0)
     {
@@ -8743,7 +8743,7 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
         M_516920();
         return 1;
     }
-    int i;
+    PTRINT i;
     int* ids = tr->Conds_4A2060();
     if (ids && nc > 0)
     {
@@ -8791,7 +8791,7 @@ int TRIBE_Screen_Sed::M_5181C0(int t, int kind, int v)
     if (v < 0)
         goto hide;
     {
-        int sel;
+        PTRINT sel;
         if (kind == 2 && nc > 0)
         {
             sel = L5181C0->FindValue_4BD400(v);
@@ -8871,7 +8871,7 @@ int TRIBE_Screen_Sed::M_518730(int t, int sel)
             return 0;
         if (sel < 0)
             return 0;
-        int nc = tr->Count_460650();
+        PTRINT nc = tr->Count_460650();
         tr->Count_5BF820();
         int v = SEDCTL(list_d6c)->M_4BD5B0(sel);
         if (v < 0)
@@ -9191,7 +9191,7 @@ int TRIBE_Screen_Sed::M_519230(int t, int sel)
         pick_area_828 = y1;
         pick_mode_8d4 = 0;
     }
-    int nc = tr->Count_460650();
+    PTRINT nc = tr->Count_460650();
     int ne = tr->Count_5BF820();
     int v = SEDCTL(list_d6c)->M_4BD5B0(sel);
     if (v < 0)
@@ -9258,7 +9258,7 @@ int TRIBE_Screen_Sed::M_5194A0()
         int sel = list_d6c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
-        int nc = tr->Count_460650();
+        PTRINT nc = tr->Count_460650();
         if (tr->Count_5BF820() + nc <= 0)
             return 0;
         if (sel <= nc - 1)
@@ -9302,7 +9302,7 @@ int TRIBE_Screen_Sed::M_5195E0()
         int sel = list_d6c->GetSelection_4BD3E0();
         if (sel < 0)
             return 0;
-        int nc = tr->Count_460650();
+        PTRINT nc = tr->Count_460650();
         int ne = tr->Count_5BF820();
         if (ne + nc <= 0)
             return 0;

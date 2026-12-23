@@ -3,6 +3,7 @@
 // Owns the strategic-number table (C_vt629B70) at +0x368 and loads the
 // player's .per script through the world rule engine (+0x72C, context +0x730).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "sim/C_vt629B70.hpp"
@@ -77,7 +78,7 @@ public:
     void SetAi_56EEF0(Ai629B74* ai, int noScript);
     int Save_56EF40(int fd);
     static char* __cdecl Resolve_56F2E0(char* out, char* name);
-    int SetNames_56F350(char* name, int setFile, char* file);
+    int SetNames_56F350(char* name, PTRINT setFile, char* file);
     int Load_56F3B0();
     void Refresh_56F470(int arg);
     int Update_56E5E0(int a1);         // vtable +0x30

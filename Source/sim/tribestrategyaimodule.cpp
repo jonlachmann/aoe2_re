@@ -88,7 +88,7 @@ public:
 // paths (the first two inline, the third via 0x440A20).
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 class B56E030 {
 public:
     B56E030(int a, int id);        // 0x411980
@@ -131,7 +131,7 @@ public:
     short f736;                    // +0x736
     int f738;                      // +0x738
     int failed_73c;                // +0x73C
-    int SetNames_56F350(char* name, int setFile, char* file);
+    int SetNames_56F350(char* name, PTRINT setFile, char* file);
     C_vt629B74_56E030(int id, int fd);
 };
 #endif
@@ -187,13 +187,13 @@ typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, c
 // 0x56EF40 — save: the module fields, the strategy name (length + bytes) and
 // the three strategic-number lists (count, then each entry).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-static inline int& Ref_56EF40(List55FA40& l, int i)
+static inline PTRINT& Ref_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)
         l.Grow(i + 1);
     return *(i + l.data);
 }
-static inline int& At2_56EF40(List55FA40& l, int i)
+static inline PTRINT& At2_56EF40(List55FA40& l, int i)
 {
     if (i > l.cap - 1)
         l.Resize_440A20(i + 1);
@@ -619,7 +619,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
         if (kind != this->f0f4)
             Refresh_56F470(kind);
     }
-    int pick = -1;
+    PTRINT pick = -1;
     int best = 101;
     for (int i = 0; i < this->set_348.count; i++) {
         int score = 0;
@@ -716,7 +716,7 @@ void TribeStrategyAIModule::SetAi_56EEF0(Ai629B74* ai, int noScript)
 MATCH_FUNC(0x56EF40)
 int TribeStrategyAIModule::Save_56EF40(int fd)
 {
-    int v;
+    PTRINT v;
     char buf[260];
     int i;
     sub_4BEBD0(fd, &f0f4, 4);
@@ -784,7 +784,7 @@ char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
 // 0x56F350 — set the script name (if setFile) and the strategy name; 1 if a
 // non-empty strategy name was given.
 MATCH_FUNC(0x56F350)
-int TribeStrategyAIModule::SetNames_56F350(char* name, int setFile, char* file)
+int TribeStrategyAIModule::SetNames_56F350(char* name, PTRINT setFile, char* file)
 {
     if (setFile) {
         strncpy(this->file_1f9, file, 0x100);
@@ -874,7 +874,7 @@ void TribeStrategyAIModule::Refresh_56F470(int arg)
 #pragma function(strcpy)
 // 0x56F940 — List55FA40: element i, growing the storage to fit it.
 MATCH_FUNC(0x56F940)
-int* List55FA40::At_56F940(int i)
+PTRINT* List55FA40::At_56F940(int i)
 {
     if (i > cap - 1)
         Grow(i + 1);

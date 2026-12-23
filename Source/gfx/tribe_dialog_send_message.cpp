@@ -66,7 +66,7 @@ public:
     C_vt61FD48_44D7E0(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
-    int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
+    int Label_4A4570(void* parent, void** out, PTRINT text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
     int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
@@ -77,7 +77,7 @@ public:
                     int w, int h, int a10, int a11, int a12, int a13);
     void List_4A5230(void* parent, TListPanel** out, int x, int y, int w, int h, int a7);
     int Scroll_4A55F0(void** out, TListPanel* list, int w);
-    char* GetString_4A2140(int id, char* buf, int len);
+    char* GetString_4A2140(PTRINT id, char* buf, int len);
     void SetCurrChild_4A1DD0(TPanel* child);
     void SetInt_4A38F0(int v);
     void Toggle_44EA30();

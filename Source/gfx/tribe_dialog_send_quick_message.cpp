@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt61FEAC.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
@@ -11,14 +12,14 @@
 // The label id as an if/else-assigned local (not an inline ternary argument)
 // gives the original's eax/ecx picks in the label call.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
-class S44EE00Area { public: int GetPitch_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
+class S44EE00Area { public: PTRINT GetPitch_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
 extern int g_quick_msg_ime_66BDAC;
 class B44EE00_4B0F30 {
 public:
     B44EE00_4B0F30(char* name);   // 0x4B0F30
     ~B44EE00_4B0F30();            // 0x4B11A0
-    int Setup_4B0FA0(int a1, S44EE00Area* area, int w, int h, int a5);
-    int AddLabel_4A4570(void* owner, void* slot, int str, int x, int y, int w, int h,
+    int Setup_4B0FA0(PTRINT a1, S44EE00Area* area, int w, int h, int a5);
+    int AddLabel_4A4570(void* owner, void* slot, PTRINT str, int x, int y, int w, int h,
                         int a8, int a9, int a10, int a11);
     int AddEdit_4A4CE0(void* owner, void* slot, void* font, int a4, int a5, int x, int y,
                        int w, int h, int a10, int a11, int a12, int a13);

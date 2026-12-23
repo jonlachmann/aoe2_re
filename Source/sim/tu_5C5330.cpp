@@ -109,7 +109,7 @@ extern void sub_5DEFD0();
 
 class G7840Cmd {                  // world +0x68 command issuer
 public:
-    void SendUnitOrder_58E4A0(void* obj, int id, int a, int b, int c, float x, float y, int d);
+    void SendUnitOrder_58E4A0(void* obj, int id, int a, int b, PTRINT c, float x, float y, int d);
     void SendUnload_58E5E0(void** objs, short n, float x, float y, char c, int d);
     void SendFlare_58E700(short player, unsigned char snd, int id, float x, float y);
     void SendGatherPoint_58E7D0(void** objs, short n, int id, float x, float y);
@@ -135,7 +135,7 @@ public:
 // the `special:` tail needs them in scope). Case 0xC exists (inner jump table
 // starts at 0xC).
 #ifndef MATCHED_NATIVE
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
 // WIP: 361 instructions differ (was 371; permute: temp tmp1=pick.x kept for gain (Cmd takes args by value), duplicated merged case 0xc body, paren remove obj->f36 & 1). Left: register/scheduling differences.
@@ -1605,7 +1605,7 @@ int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_leve
 
 // 0x5C7A80 — C_vt62C7CC (main view): forwards all eight args to the RGE_View 0x5E1F30.
 MATCH_FUNC(0x5C7A80)
-int C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h)
+PTRINT C_vt62C7CC::Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h)
 {
     return Find_5E1F30(a, b, c, d, e, f, g, h);
 }

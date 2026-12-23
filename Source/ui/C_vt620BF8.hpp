@@ -3,6 +3,7 @@
 // buffer pointer and the per-row pointer array. The destructor bodies 0x4734B0
 // and 0x4734D0 are already matched under ad-hoc names in free_ui.cpp.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -28,7 +29,7 @@ public:
     int Decay_4739A0(int x1, int y1, int x2, int y2, unsigned char amount);
     void Dtor_4734D0();
     void Save_473540(int fd);
-    void Load_4735E0(int fd);
+    void Load_4735E0(PTRINT fd);
     int Raise_4737A0(int x, int y, unsigned char amount);
     int Lower_473930(int x, int y, unsigned char amount);
     C_vt620BF8* D_4734B0(int flags);   // 0x4734B0 scalar deleting dtor

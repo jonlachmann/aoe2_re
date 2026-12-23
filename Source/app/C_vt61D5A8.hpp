@@ -72,7 +72,7 @@ public:
 
     int Save_410BA0(int fd);      // 0x410BA0
     int Count_410E10(int player);
-    RGE_Action_Object* Get_410F20(int id);
+    RGE_Action_Object* Get_410F20(PTRINT id);
     int M_410CC0(PTRINT a);          // 0x410CC0
     int M_410DA0(int a);          // 0x410DA0
     RGE_Action_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,

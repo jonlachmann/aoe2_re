@@ -57,7 +57,7 @@ public:
     int IsActive_48F970();
     char Stance_4AD440(int player);
     int Has_4AB180(int id);
-    char Can_59F7F0(int id, int a, float f, int b, int c, int d);
+    char Can_59F7F0(int id, PTRINT a, float f, int b, int c, int d);
     int Count_5A4E00(int id, int a);
     float Get50_4AECC0(int id);
     int Can_5A4D40(int id, int a, int b);
@@ -374,7 +374,7 @@ public:
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
 // (gated on the save version and the stored engine version 0x741F98).
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 
 // 0x55A440 — free the 0x411A40 object. Its dtor (`count = 0`) is COMDAT-folded

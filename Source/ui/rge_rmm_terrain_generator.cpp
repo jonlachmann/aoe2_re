@@ -41,7 +41,7 @@ extern "C" double __cdecl sqrt(double);
 // literal vtable store, copy the 0x5CF-dword block from src into +0x38, +0x24
 // = 2.0f, return this. Caller allocates 0x1778 (class size).
 MATCH_FUNC(0x4CAE20)
-RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(PTRINT a1, int a2, void* src)
+RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(PTRINT a1, PTRINT a2, void* src)
 {
     Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623B20);

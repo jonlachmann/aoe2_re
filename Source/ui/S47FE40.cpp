@@ -4,7 +4,7 @@
 #include "C_vt6213C0.hpp"
 #include "ui/C_vt6213C0.hpp"
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 
 #ifndef MATCHED_NATIVE
 // 0x47FE40 — load what 0x480180 saved: resize (0x47C270), rebuild the +0x8EEC

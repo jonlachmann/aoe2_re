@@ -113,7 +113,7 @@ void S4B9D70::M_4B9D70()
 // inserted at positions 8, 9, 11, 13 and 15; on success store the +0x100/
 // +0x104 pair from the middle arguments and return 1, otherwise return 0.
 MATCH_FUNC(0x4B9D80)
-int TPicturePanel::Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
+int TPicturePanel::Setup14_4B9D80(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14)
 {

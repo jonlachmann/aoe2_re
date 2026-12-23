@@ -121,7 +121,7 @@ public:
     char pad_1d6[0x1d8 - 0x1d6];  // +0x1D6..+0x1D8
     enum { kSizeof = 0x1D8 };     // new(0x1D8) in 0x4A4B20 (the +0x202 read was pnl_btn's 0x4B0BA0; keeps the C1 name count)
 
-    void Other_4A2140(int a1, char* a2, int a3);
+    void Other_4A2140(PTRINT a1, char* a2, int a3);
     void M_408050(int a, int b);
     void SetActive_4BBCE0(int a1);
     void SetPosition_4BA410(int a1, int a2, int a3, int a4);
@@ -148,7 +148,7 @@ public:
     int LeftDown_4BCE20(int a, int b, int c, int d);
     PTRINT SetCapacity_4B36D0(int a2);
     int InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5);   // slot +0x118: insert row
-    int Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_4B46C0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13, int a14,
                      unsigned char a15, short maxlen, C_cluster_520720* sound,
                      int a18, int mode);
@@ -159,7 +159,7 @@ public:
     void CaretFromLine_4B56F0();
     void LineFromCaret_4B5810();
     void ResyncLines_4B5690();
-    int SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int SetupColor16_4BA310(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
                  int a14, int a15, int a16);
     void SetAlign_4BB9E0(int a1, int a2);

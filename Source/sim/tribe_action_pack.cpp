@@ -7,7 +7,7 @@
 // 0x4095A0 / 0x409600, vptr 0x628E24, code 0x7C; tell the unit's sound
 // object 0x2DB/0x277. Saves before 10.27 lack the +0x2C progress.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T548120Sound {
 public:

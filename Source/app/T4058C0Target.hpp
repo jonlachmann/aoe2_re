@@ -2,6 +2,7 @@
 // (app/C_vt61CE24) calls it: slots +0x08..+0x18 and the 0x4057F0..0x4061B0
 // methods. Clear_405860 is matched in app/C_vt61CAB4.cpp on this class.
 #pragma once
+#include "ptrint.h"
 
 class RGE_Action_Object;
 // Forward target used by the 0x407E30/407FB0/408010/408030 wrappers.
@@ -14,7 +15,7 @@ public:
     virtual void Vt_0C();         // slot +0x0C (0x4088C0)
     virtual unsigned char State_10();  // slot +0x10 (0x4088C0)
     virtual void Vt_14();
-    virtual void Update_18(int a1);    // slot +0x18 (0x408990)
+    virtual void Update_18(PTRINT a1);    // slot +0x18 (0x408990)
     T4058C0Target(RGE_Action_Object* owner);  // 0x405790 (0x407F50)
     char pad_04[4];
     void* head_08;               // +0x08 (0x4088C0)

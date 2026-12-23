@@ -20,7 +20,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 class BActCC40 {
@@ -85,12 +85,12 @@ RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 class T_406550 : public BActCC40 {
 public:
     CC40_FIELDS
-    T_406550(UCC40* unit, int a2, PTRINT a3, float x, float y, float z);
+    T_406550(UCC40* unit, PTRINT a2, PTRINT a3, float x, float y, float z);
     void Hook_409AD0(PTRINT a1);
-    void M_409B50(int t);
+    void M_409B50(PTRINT t);
 };
 MATCH_FUNC(0x406550)
-T_406550::T_406550(UCC40* unit, int a2, PTRINT a3, float x, float y, float z)
+T_406550::T_406550(UCC40* unit, PTRINT a2, PTRINT a3, float x, float y, float z)
     : BActCC40(unit, 1), field_40(0), field_44(0), field_48(0), field_4c(0), field_50(0)
 {
     this->type_04 = 8;

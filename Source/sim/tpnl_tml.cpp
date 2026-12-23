@@ -302,7 +302,7 @@ struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 // Then (30 -> 15) one function-scope `int hi` for the two arms' block-scoped `int hi` (scopehoist.py).
 // Left: the `y + hi` lea operand order (any `hi + y` site subset: 15), the else arm's Lerp argument
 // loads, its lim load order.
-static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
+static inline PTRINT RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
 static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
 
 // 0x5B0220 — draw the special-event markers: per event kind a marker line
@@ -1576,7 +1576,7 @@ int T5AF950View::M_5AF950(S5B0870* mk)
 // 0x5AFDB0 — bar height between two counts (clamped to >= 2), interpolated by
 // step/total; called by the graph draw 0x5AFE40.
 MATCH_FUNC(0x5AFDB0)
-float TRIBE_Panel_Timeline::Lerp_5AFDB0(int a, int b, int step, int total)
+float TRIBE_Panel_Timeline::Lerp_5AFDB0(PTRINT a, PTRINT b, int step, int total)
 {
     if (a < 1)
         return 0.0f;
@@ -1661,7 +1661,7 @@ void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
                         b->render_area_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
                                                   ra->rec_20->field_8, fill);
                 } else if (mode_1c4 == 1) {
-                    int ha = RecF8_5AFE40(ra);
+                    PTRINT ha = RecF8_5AFE40(ra);
                     float h = Lerp_5AFDB0(ha, RecF8_5AFE40(rb), w, k);
                     hi = (int)h;
                     acc += h - hi;

@@ -11,7 +11,7 @@
 // 0x53D850 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x62819C, code 0x65; +0x40 is read from 10.47 saves on, else 0.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T53D850Action {
 public:
@@ -250,7 +250,7 @@ public:
     int task_18;                  // +0x18
     char pad_1c[0x34 - 0x1c];
     float size_34, size_38;       // +0x34
-    char M_597680(T53DAC0Player* p, float x, float y, RGE_Action_Object* o, int a5);
+    char M_597680(T53DAC0Player* p, float x, float y, RGE_Action_Object* o, PTRINT a5);
 };
 class T53DAC0Obj {
 public:

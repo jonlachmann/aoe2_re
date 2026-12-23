@@ -438,7 +438,7 @@ public:
     void M_421C90(int a1);
     void Set108C_421CE0(float v);
     void M_421F40();
-    int Get_422210(int index);
+    int Get_422210(PTRINT index);
     void Set_422220(int index, int v);
     void Clear_422240(int index);
     void SetBound_422260(int index, int v);

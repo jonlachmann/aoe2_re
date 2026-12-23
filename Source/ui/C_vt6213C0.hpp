@@ -44,7 +44,7 @@ public:
     virtual ~M6213Unit();       // slot 0: scalar deleting dtor
     virtual void v1();
     virtual void v2();
-    virtual void Draw(int a, int b, int c, PTRINT d);  // +0x0C
+    virtual void Draw(PTRINT a, int b, int c, PTRINT d);  // +0x0C
     int f4;
     RGE_Master_Static_Object* type;            // +0x08
     RGE_Player* owner;         // +0x0C
@@ -278,7 +278,7 @@ public:
     TShape* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
     RGE_Map* Load_47B730(int fd, int* remap, char loadTiles);
-    RGE_Map* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h,
+    RGE_Map* Ctor_47B840(char* bordName, char* terrName, PTRINT unused, short w, short h,
                             short elev, int* remap);   // 0x47B840 ctor body
     void SetOff_4813D0(unsigned char i, short a, short b, short c);
     bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
@@ -353,7 +353,7 @@ public:
     void Add_482860(M6213List* list, M6213Unit* u);
     void** Alloc_482920(int cls);
     void Free_4829B0(M6213Pool* p, void** cell);   // matched as stdcall sub_4829B0 (C_vt6213C0.cpp)
-    void DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
+    void DrawList_482BB0(M6213List* list, PTRINT a2, int a3, int a4, M6213Surf* surf, unsigned char mode);
     void Flush_482F10();          // 0x482F10 flush the shape cache
     void FreeShapes_483010();     // 0x483010 flush + free cache / preloads
     void CacheShape_483080(struct M6213CObj* o);

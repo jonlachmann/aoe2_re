@@ -23,7 +23,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;                     // data file version
 
 #ifndef MATCHED_NATIVE

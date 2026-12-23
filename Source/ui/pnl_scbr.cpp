@@ -185,9 +185,9 @@ void S4B88A0::M_4B88A0()
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
 MATCH_FUNC(0x4B88B0)
-int TPicturePanel::Setup_4B88B0(PTRINT a1, int a2, int a3, int a4, int a5, int a6,
-                        int a7, int a8, int a9, int a10, int a11, int a12,
-                        int a13, int a14, int a15)
+int TPicturePanel::Setup_4B88B0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6,
+                        PTRINT a7, PTRINT a8, PTRINT a9, PTRINT a10, int a11, int a12,
+                        PTRINT a13, int a14, int a15)
 {
     mode_1b8 = a15;
     field_120 = a11;

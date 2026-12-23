@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -17,7 +18,7 @@ struct R423670 {
 // was C_cluster_423670
 class TLocalAddressList {
 public:
-    int owner_00;                 // +0x00
+    PTRINT owner_00;                 // +0x00
     char wsa_04[0x194 - 4];       // +0x04 WSADATA
     char host_194[0x214 - 0x194]; // +0x194 local host name
     int wsa_214;                  // +0x214 Winsock started
@@ -25,7 +26,7 @@ public:
     int count_21c;                // +0x21C alias count
     R423670* recs_220;            // +0x220 eight 160-byte records
     char* Entry(unsigned i) { return (char*)recs_220 + 160 * i; }
-    TLocalAddressList* Ctor_423670(int owner);
+    TLocalAddressList* Ctor_423670(PTRINT owner);
     void Reset_423A30();
     char* GetHostName_423810();
     int Resolve_423830(char* out);

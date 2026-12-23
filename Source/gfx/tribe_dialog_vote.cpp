@@ -57,7 +57,7 @@ public:
     char* GetString_4A2180(int id);
     int Label_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);
-    int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+    int Text_4A4570(void* parent, void* out, PTRINT text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
     int Button_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w,
                       int h, int a9, int a10, int a11);

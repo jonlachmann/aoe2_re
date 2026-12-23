@@ -135,7 +135,7 @@ public:
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
     virtual void MulHp_58(float, unsigned char);                                 // +0x058 627094 52A710 627844 533A30
     virtual void SetType_408010(RGE_Master_Static_Object* a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
-    virtual void Retype_408990(int a1);                                             // +0x060 0x52A8B0 (unit 0x408990)
+    virtual void Retype_408990(PTRINT a1);                                             // +0x060 0x52A8B0 (unit 0x408990)
     virtual void SetState_52AC50(unsigned char s);                             // +0x064 0x52AC50
     virtual void NotifyVis_68();                                                        // +0x068 0x52AA10
     virtual void TrackVis_6C();                                                        // +0x06C 0x52AB60
@@ -353,7 +353,7 @@ public:
     unsigned char worker_num_4f;       // +0x4F
     struct TObNode* outline_shape_50;     // +0x50 obstruction node chain / outline shape (0x527B60, 0x49B660, 0x49EAE0)
     struct TObNode* node2_54;             // +0x54 second obstruction node chain (0x49C1D0)
-    int owner_node_58;                 // +0x58
+    PTRINT owner_node_58;                 // +0x58
     int* id_list_5c;                // +0x5c owned buffer (operator delete)
     int id_list_count_60;                 // +0x60
     int id_list_cap_64;                 // +0x64
@@ -436,7 +436,7 @@ public:
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
     void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
     char SoundPos_52C240(int* x, int* y);      // 0x52C240 hit-sound position
-    void Save_529B90(int fd);           // 0x529B90 save
+    void Save_529B90(PTRINT fd);           // 0x529B90 save
     void Relink_529AF0();                    // vtable +0x2c post-load relink
     void SpriteGraphic_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
     void ZeroHp_52A9E0();                    // vtable +0x74
@@ -447,7 +447,7 @@ public:
     void Tick_52B420(int a);            // vtable +0xd0
     char M_52BE30(char z, int zone);
     int Sound_52BF20(int a, int b);
-    int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
+    int Sound_52BFB0(int a, int b, PTRINT c, int d, int f, int g);
     void Push_52C080(int v);
     RGE_Static_Object* D_526900(int flags);   // 0x526900 scalar deleting dtor
     PTRINT Get_529B60(__int16 a2);

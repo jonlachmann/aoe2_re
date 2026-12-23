@@ -31,7 +31,7 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 // gets its own EH epilogue in the >= 10.27 read branch (any emitted function
 // before it gives the original's shared exit).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
@@ -163,7 +163,7 @@ void TRIBE_Action_Unpack_Attack::Activate_54C1F0(unsigned char v)
 // +0x5C, keeping the +0x130 stack position) and sets the task (+0x1BC).
 // State 0xD when either cannot be done.
 #ifndef MATCHED_NATIVE
-class T54C210Stack { public: int M_406020(); void M_406060(PTRINT a); };
+class T54C210Stack { public: PTRINT M_406020(); void M_406060(PTRINT a); };
 class T54C210Master {
 public:
     char pad_000[0xc8];
@@ -234,7 +234,7 @@ void TRIBE_Action_Unpack_Attack::SetState_54C210(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        int r = u->stack_130->M_406020();
+        PTRINT r = u->stack_130->M_406020();
         ((T54C210Unit*)actor_08)->SetType_5C(t);
         ((T54C210Unit*)actor_08)->stack_130->M_406060(r);
         actor_08->SetGraphic_52A380(((T54C210Unit*)actor_08)->master_08->task_1bc);

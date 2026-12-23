@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_cluster_4BD5A0.hpp"
 
 // 0x4BD560 — walk the +0xF8 node chain for index a1 and return its +0x04 slot
@@ -6,7 +7,7 @@
 extern char g_str_empty_73e354[];
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
-extern int __stdcall sub_4BD5B0(int a1);
+extern int __stdcall sub_4BD5B0(PTRINT a1);
 #include "ui/S4BD5A0.hpp"
 
 // 0x4BD5E0 — jump through the vtable slot at +0x120.

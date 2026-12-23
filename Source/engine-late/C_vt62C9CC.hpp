@@ -4,6 +4,7 @@
 // 0x5E4380. Slot +0x34 needs 13 placeholders; they occupy the implicit vptr so
 // field_29 stays at +0x29 after a pad of 0x25 from +0x04.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -61,7 +62,7 @@ public:
     void InitGaia_5C9710();                              // slot +0x60
     void InitPlayers_5C9900(struct TWorldPlayerSetup* setup); // slot +0x68
     void InitScripts_5C9A50();
-    void New29C_5C8B30(int a1);                          // new the 0x2C +0x29C object (0x592110)
+    void New29C_5C8B30(PTRINT a1);                          // new the 0x2C +0x29C object (0x592110)
     void Checksum_5C9B20(char* name);                    // xor the file's dwords into +0x08
     int SimQuery_5CD1A0(int a1);                         // sim +0x68 0x58E1A0(current player, a1)
     void Cheat_5CD1C0(short player, short code);         // 0x5CD1C0 cheat codes 100..124

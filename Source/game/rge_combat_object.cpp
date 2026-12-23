@@ -133,14 +133,14 @@ public:
 // 0x434740 — ctor: base (0x407AA0) then the 0x61E328 vptr; a6 != 0 runs Init.
 class T434740Base {
 public:
-    T434740Base(int a1, int a2, int a3, int a4, int a5, int a6);
+    T434740Base(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~T434740Base();
     virtual void slot_000();
 };
 class C_vt61E328_434740 : public T434740Base {
 public:
-    C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int a6);
-    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    C_vt61E328_434740(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
+    int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 
 // 0x4347D0 — scalar deleting destructor: the 0x434860 dtor, then free when
@@ -178,7 +178,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
 // then read the +0x16D.. state by save version.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x434CB0 — vtable +0x330: area damage around (x, y) with the type's blast
@@ -218,7 +218,7 @@ struct T435170Type {
 };
 struct T435170Tile { char pad_00[6]; unsigned char h_06; char pad_07[0xd - 7]; unsigned char n_0d;
                      char pad_0e[6]; RGE_Combat_Object** objs_14; char pad_18[4]; };
-class T435170Proj { public: void TargetPoint_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
+class T435170Proj { public: void TargetPoint_487D10(PTRINT a4, float x, float y, float z, float r, int a6, PTRINT a7); };
 class T435170Proto {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -315,7 +315,7 @@ public:
 // object from slot +0x320); a running kind-5 task is just redirected.
 class T403DE0Task {
 public:
-    T403DE0Task(RGE_Combat_Object* o, int r, RGE_Combat_Object* target);
+    T403DE0Task(RGE_Combat_Object* o, PTRINT r, RGE_Combat_Object* target);
     ~T403DE0Task();
     char body[0x54];
 };
@@ -324,7 +324,7 @@ public:
 // from slot +0x320) unless that is the current kind-3 task (a2 = 0 only).
 class T402E10Task {
 public:
-    T402E10Task(RGE_Combat_Object* o, int r, RGE_Combat_Object* target);
+    T402E10Task(RGE_Combat_Object* o, PTRINT r, RGE_Combat_Object* target);
     ~T402E10Task();
     char body[0x44];
 };
@@ -503,7 +503,7 @@ extern float g_flt_0_99_627c00;   // 0.99f
 
 class T434FB0Obj {
 public:
-    void TargetObj_487C50(int a2, RGE_Static_Object* target, float d, int counter);
+    void TargetObj_487C50(PTRINT a2, RGE_Static_Object* target, float d, int counter);
 };
 
 #include "game/rge_combat_object_tribe_combat_object_shared.hpp"   // VtMFB0
@@ -923,7 +923,7 @@ extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int 
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x434740)
-C_vt61E328_434740::C_vt61E328_434740(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt61E328_434740::C_vt61E328_434740(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : T434740Base(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
@@ -982,7 +982,7 @@ void RGE_Combat_Object::Init_434900(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x434970)
-int RGE_Combat_Object::Init_434970(int a1, int a2, int a3, int a4, int a5)
+int RGE_Combat_Object::Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -1460,7 +1460,7 @@ void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 // 0x435A50 — update the attached object (`persist` via 52AE50), then if the
 // object is alive move its sprites off the visibility map and clear the mask.
 MATCH_FUNC(0x435A50)
-void RGE_Combat_Object::Attach_435A50(int a1, int a2)
+void RGE_Combat_Object::Attach_435A50(PTRINT a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     M_52AE50(a1, a2);
@@ -1704,7 +1704,7 @@ int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4
 }
 
 MATCH_FUNC(0x4364F0)
-int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
+int TRIBE_Screen_Options::Nop_4364F0(PTRINT a, PTRINT b)
 {
     (void)a; (void)b;
     return 0;

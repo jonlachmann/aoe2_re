@@ -66,6 +66,6 @@ public:
     void Meet_45D880();
     void SetColor_52ADE0(short v);
     void Kill_52A990();
-    void Save_41A3B0(int fd);
+    void Save_41A3B0(PTRINT fd);
     void Save_45D7A0(int fd);
 };

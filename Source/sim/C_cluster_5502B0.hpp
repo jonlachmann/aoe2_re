@@ -48,7 +48,7 @@ public:
     T5502B0Node* next_6c;         // +0x6C
 };
 #define V5502B0(n) virtual void v5502b0_##n();
-class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void NoteObject_55FF90(int v, int a); void Update_5652C0(int type, int x, int y, char c); class T551330Node* Dock_55F200(PTRINT a, float x, float y, int b, int c); };
+class T5502B0Info { public: int M_5605B0(T5502B0Unit* u); void M_565100(int type, int x, int y, int a); void NoteObject_55FF90(PTRINT v, int a); void Update_5652C0(int type, int x, int y, char c); class T551330Node* Dock_55F200(PTRINT a, float x, float y, int b, int c); };
 class T5502B0Diplo {
 public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
@@ -58,7 +58,7 @@ public:
     char pad_78[0x9c - 0x78];
     int id_9c;                                    // +0x9C
 };
-class T5502B0Stats { public: void Dropsite_582B90(int v); void MoveBeside_5754B0(int key, float x0, float y0, float x1, float y1); };
+class T5502B0Stats { public: void Dropsite_582B90(PTRINT v); void MoveBeside_5754B0(int key, float x0, float y0, float x1, float y1); };
 // The AI player as seen from the lists.
 struct T5502B0Ai {
     char pad_00[0xf0];
@@ -69,7 +69,7 @@ struct T5502B0Ai {
     char stats_40e4[0x4e14 - 0x40e4];             // +0x40E4
     int f4e14;                                    // +0x4E14
     int f4e18;                                    // +0x4E18 type 0x114 placed
-    int M_410F20(int key);
+    PTRINT M_410F20(PTRINT key);
     void M_56BC40(int v);
     int M_56BC60(int v);
 };
@@ -103,7 +103,7 @@ public:
     void UnitPlaced_5513B0(T5502B0Unit* u, int a);
     class T551330Node* AddNode_551330(PTRINT a);
     T5502B0Node* Find_40C8E0(float x, float y);
-    T5502B0Node* M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5);
+    T5502B0Node* M_550C70(T5502B0Node* u, int a2, PTRINT a3, int a4, int a5);
     T5502B0Node* Lower_551450(T5502B0Node* a, T5502B0Node* b);
 };
 // A node with its back link (+0x70), as linked into the +0x178 list.

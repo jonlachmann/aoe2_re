@@ -144,7 +144,7 @@ public:
     int M_438640();
 };
 class T426740Q2 { public: void Tick_439F40(unsigned int t); };
-class T426740Panel { public: void ShowPause_4DB790(int a, int b); };
+class T426740Panel { public: void ShowPause_4DB790(int a, PTRINT b); };
 extern unsigned long g_last_turn_log_time_665354;
 extern unsigned long g_last_recv_time_772a80;
 extern int g_comm_quiet_75ff38;
@@ -202,7 +202,7 @@ public:
     unsigned long field_47bc;
     unsigned int field_47c0;
 
-    int DebugLine_42D6C0(int k);
+    PTRINT DebugLine_42D6C0(int k);
     void ReceivePump_427120();
     void M_433350();
     void TimeoutNoRoute_431CE0();
@@ -214,7 +214,7 @@ public:
     int GetMe_42D470();
     void KillAnyMissingPlayers_4262E0();
     void M_431F50(char* buf, int n);
-    void MakeSaveName_426F50(char* buf, int a, int b);
+    void MakeSaveName_426F50(char* buf, PTRINT a, int b);
     void IssueSave_432A60(char* buf, int a);
     void M_4256A0(int a);
     void CheckPlayerStopTurn_428AF0(unsigned int t);
@@ -888,7 +888,7 @@ public:
     virtual void __stdcall s54(); virtual void __stdcall s58(); virtual void __stdcall s5c();
     virtual long __stdcall Open(Desc42E730* desc, unsigned long flags);   // +0x60
 };
-class T42E730Fmt { public: void M_438FA0(int* dst, int src); };
+class T42E730Fmt { public: void M_438FA0(int* dst, PTRINT src); };
 
 typedef void (__cdecl *Log4Fn_42E920)(int h, const char* s, int a, int b);
 typedef void (__cdecl *Log4sFn_42E920)(int h, const char* s, int a, const char* b);
@@ -1240,7 +1240,7 @@ class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
 // Player object as seen through world->players_4c (0x48F970 is a folded getter).
 #include "ui/C_vt622368.hpp"   // folded: T432470Player
 
-static inline RGE_Player* Player_432470(int i)
+static inline RGE_Player* Player_432470(PTRINT i)
 {
     RGE_Game_World* w = g_game_6645c4->world_41C;
     return w->players_4c[g_game_6645c4->Get_422210(i)];
@@ -2235,7 +2235,7 @@ PTRINT TCommunications_Handler::CheckSettings_426420()
 #ifndef MATCHED_NATIVE
 // 0x426600 — 0x426620 with a zero third argument.
 MATCH_FUNC(0x426600)
-int TCommunications_Handler::NewCommand_426600(int a1, int a2, int a3)
+int TCommunications_Handler::NewCommand_426600(PTRINT a1, int a2, int a3)
 {
     return NewCommand_426620(a1, a2, 0, a3);
 }
@@ -5813,7 +5813,7 @@ long TCommunications_Handler::CreateDirectPlay_42E650()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42E730)
-long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
+long TCommunications_Handler::HostSession_42E730(PTRINT a1, int a2, int a3)
 {
     this->field_3528 = 0;
     this->field_3524 = 1;
@@ -6441,7 +6441,7 @@ int TCommunications_Handler::SetHostOptions_42FAE0(char* buf, unsigned int len)
 
 // 0x42FB70 — host options block (+0x04) and its size (+0x2010 to *out).
 MATCH_FUNC(0x42FB70)
-int TCommunications_Handler::GetHostOptions_42FB70(int* out)
+PTRINT TCommunications_Handler::GetHostOptions_42FB70(int* out)
 {
     *out = hostOptionsSize_2010;
     return *(int*)((char*)this + 4);
@@ -7661,7 +7661,7 @@ void TCommunications_Handler::M_432430()
 // (`idx = Get_422210(i)`) instead of the inline player getter: the element load then
 // no longer merges with the dying index register.
 MATCH_FUNC(0x432470)
-int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
+PTRINT TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 {
     strcpy(hdr->name_508, text_10f8);
     hdr->checksum_58c = saveChecksum_20f8;

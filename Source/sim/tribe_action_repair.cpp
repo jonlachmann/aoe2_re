@@ -78,7 +78,7 @@ public:
     float y_24;                   // +0x24
     float z_28;                   // +0x28
     char pad_2c[4];
-    int target_30;                // +0x30
+    PTRINT target_30;                // +0x30
     char pad_34[0x40 - 0x34];
     unsigned char b40;            // +0x40
     char pad_41[3];
@@ -92,7 +92,7 @@ public:
 #ifndef MATCHED_NATIVE
 class C_vt628F04_548640 : public T5485A0Action {
 public:
-    C_vt628F04_548640(PTRINT unit, int target, T5485A0Obj* obj);
+    C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj);
 };
 #endif
 // 0x548720 — dtor: release the resource claim at +0x44, then the base
@@ -107,7 +107,7 @@ public:
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                // data file version
-extern void __cdecl sub_4BE980(int file, void* buf, int len);
+extern void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, PTRINT unit); };
 #endif
 
@@ -234,7 +234,7 @@ TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x548640)
-C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, int target, T5485A0Obj* obj)
+C_vt628F04_548640::C_vt628F04_548640(PTRINT unit, PTRINT target, T5485A0Obj* obj)
     : T5485A0Action(unit, 1)
 {
     target_30 = target;

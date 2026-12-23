@@ -79,7 +79,7 @@ public:
 // W8: `field_8 = 0` before the tail pointer (raises this' priority above the
 // &r->s20 temp: ebx/ebp swap fixed) and a new-tail local stored before the
 // link (`*t2 = 0; *tail = r; tail = t2;`, no named prev) fixed the last ecx/edx.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 class T595C20Objs { public: S595FC0Unit* Find_49AA90(int id); };
 struct T595C20Player { char pad_00[0x78]; T595C20Objs* objs_78; };
 

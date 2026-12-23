@@ -86,11 +86,11 @@ public:
     void AddWorker_52B400(int a, int b, int c);   // 0x52B400, RGE_Static_Object slot +0xCC
     RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
     void SetType_41A3E0(PTRINT a1);
-    void Save_41A3B0(int a1);
-    void Reinit_526B00(int a1, int a2, int a3, int a4, int a5);
+    void Save_41A3B0(PTRINT a1);
+    void Reinit_526B00(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void SetSleep_52C190(int v);
     void Init_41A1D0(int a1, int a2, int a3, int a4, int a5);
-    void Load_526FD0(int fd, int a2);
+    void Load_526FD0(int fd, PTRINT a2);
     int Load_41A280(int fd, int a2);
     int Init_526E10(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // base init (slot +0x2E8)
     int Init_41A210(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // 0x41A210 slot +0x2E8

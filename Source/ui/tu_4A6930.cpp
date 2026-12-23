@@ -63,7 +63,7 @@ public:
 // 0x4A6BF0 — save: +0x00, +0x08..+0x0C, +0x14..+0x2C (dwords) and a copy of
 // the +0x30 category mask.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x4A6E30/0x4A6E40 — static initializer of the zero float triple at
@@ -293,7 +293,7 @@ void C_cluster_4A6990::SetCategory_4A6B90(int a, int b)
 }
 
 MATCH_FUNC(0x4A6BF0)
-void C_cluster_4A6990::Save_4A6BF0(int fd)
+void C_cluster_4A6990::Save_4A6BF0(PTRINT fd)
 {
     sub_4BEBD0(fd, this, 4);
     sub_4BEBD0(fd, &field_08, 4);

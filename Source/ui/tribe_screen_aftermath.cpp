@@ -40,7 +40,7 @@ public:
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
-    int M_4A4570(void* parent, P4D3C60** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, P4D3C60** out, PTRINT id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A4830(void* parent, P4D3C60** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);

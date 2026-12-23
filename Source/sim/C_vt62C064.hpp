@@ -201,7 +201,7 @@ public:
     void FillColumn_5AF080(int entry, int col, int first);   // 0x5AF080 fill one column record
     int ColumnBars_5AF320(int col, int x);                   // 0x5AF320 column bar rects
     int BuildLegend_5AF540();                                 // 0x5AF540 build the legend markers
-    float Lerp_5AFDB0(int a, int b, int step, int total);
+    float Lerp_5AFDB0(PTRINT a, PTRINT b, int step, int total);
     void Draw_5AE710();                // slot +0x30
     void DrawBorder_5AE520();
     void DrawAxis_5AE770();

@@ -289,7 +289,7 @@ public:
 
 class T4BA530_4A55F0 {
 public:
-    void SetScrollbar_4BA530(int a1, int a2);
+    void SetScrollbar_4BA530(PTRINT a1, int a2);
 };
 
 // T4A5C10: ui/C_vt621F6C.hpp
@@ -581,7 +581,7 @@ public:
 class T4A5230Lst : public T4A4600Txt {
 public:
     T4A5230Lst();
-    int Setup_4BA390(void* a1, int a2, int x, int y, int w, int h, int a7,
+    int Setup_4BA390(void* a1, PTRINT a2, int x, int y, int w, int h, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      int a14, int a15, char** a16, int a17);
     short MoveSelection_4B60B0(int a1, short a2, int a3);
@@ -594,7 +594,7 @@ public:
     T4A4B20Txt();
     int Setup_4B46C0(void* a1, int a2, int x, int y, int w, int h, int f0,
                      int f1, int f2, int a10, int a11, int a12, int a13,
-                     int a14, int a15, int a16, int a17, int a18, int a19);
+                     int a14, int a15, int a16, PTRINT a17, int a18, int a19);
     char pad_1a8[0x1d8 - 0x1a8];
 };
 
@@ -612,8 +612,8 @@ public:
 class T4A4CE0Edit {
 public:
     T4A4CE0Edit();
-    int Setup_4B2F60(void* a1, int a2, int x, int y, int w, int h, int font,
-                     int a8, int a9, int a10, int a11);
+    int Setup_4B2F60(void* a1, PTRINT a2, int x, int y, int w, int h, int font,
+                     int a8, PTRINT a9, int a10, int a11);
     void SetDisplay_4B3760(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void M_4B3740(int a1, int a2);
     void M_408050(int a1, int a2);
@@ -654,7 +654,7 @@ public:
 class T4A5640Scroll : public T4A5480Scroll {
 public:
     T4A5640Scroll();
-    int Setup_4B9D80(void* a1, int a2, int x, int y, int w, int h, int a7,
+    int Setup_4B9D80(void* a1, PTRINT a2, int x, int y, int w, int h, int a7,
                      int a8, int a9, int a10, int a11, int a12, int a13,
                      int a14);
     char pad_1c8[0x1d0 - 0x1c8];
@@ -1568,7 +1568,7 @@ int S4AGetBulk::Get_4A3CD0()
 }
 
 MATCH_FUNC(0x4A3CE0)
-int S4AGetBulk::Get_4A3CE0()
+PTRINT S4AGetBulk::Get_4A3CE0()
 {
     return *(int*)((char*)this + 0x210);
 }
@@ -1603,7 +1603,7 @@ int S4AGetBulk::Get_4A3D30()
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
 MATCH_FUNC(0x4A3D40)
-void TEasy_Panel::CreateButtonFromIds_4A3D40(int a1, int a2, int a3, int a4, PTRINT a5,
+void TEasy_Panel::CreateButtonFromIds_4A3D40(PTRINT a1, PTRINT a2, int a3, int a4, PTRINT a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1672,7 +1672,7 @@ int TEasy_Panel::CreateButton_4A3DE0(PTRINT parent, T4A3DE0Button** out,
 // 0x4AF2E0, then font slot, state 2, the 0x41F6A0(0) colour triple, the
 // shape/colour setup and the +0x330..+0x33C pairs for both states.
 MATCH_FUNC(0x4A4010)
-int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int y,
+int TEasy_Panel::CreateShapeButton_4A4010(PTRINT a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     PTRINT fnt = 0;
@@ -1719,7 +1719,7 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
 // 0x4A4270 — style-2 sibling of 0x4A4010: with a +0x45C shape it uses
 // shape frames 4/6, otherwise the 0x41F6A0(0) colour triple and 0x653680.
 MATCH_FUNC(0x4A4270)
-int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int y,
+int TEasy_Panel::CreateShapeButton_4A4270(PTRINT a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     PTRINT fnt = 0;
@@ -1786,7 +1786,7 @@ int TEasy_Panel::CreateTextFromId_4A44D0(int a1, void* out, int id, int a4, int 
 // 0x4A2140 (which returns 1 on success), then dispatch slot +0x128 with the
 // eleven arguments, substituting the buffer for the fourth position.
 MATCH_FUNC(0x4A4570)
-void TEasy_Panel::M_4A4570(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::M_4A4570(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1866,7 +1866,7 @@ int TEasy_Panel::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
 // sink below the pushes) and dispatch it with a1..a7, a9..a11 and the trailing
 // -1/0 to the +0x11C slot.
 MATCH_FUNC(0x4A4830)
-void TEasy_Panel::M_4A4830(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::M_4A4830(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1997,7 +1997,7 @@ int TEasy_Panel::CreateInput_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, in
 // negative), the +0x328 bevel / +0x330/+0x338 colours, +0x478/+0x47C/+0x468,
 // then 0x4B3830(a11, a12, a13) when string 100 starts with '1', else zeros.
 MATCH_FUNC(0x4A4CE0)
-int TEasy_Panel::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
+int TEasy_Panel::CreateEdit_4A4CE0(PTRINT a1, T4A4CE0Edit** out, PTRINT a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h, int font, int a11, int a12,
                                      int a13)
@@ -2114,7 +2114,7 @@ int TEasy_Panel::CreateDropDown_4A4ED0(PTRINT a1, T4A4ED0Drop** out, int a3, int
 // with the a7 font metrics and select entry 0 via 0x4B60B0. The temporary
 // table is freed either way; colours from +0x320/+0x328 and +0x330..+0x33C.
 MATCH_FUNC(0x4A5230)
-int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
+int TEasy_Panel::CreateList_4A5230(PTRINT a1, T4A5230Lst** out, int x, int y,
                                      int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2207,7 +2207,7 @@ int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
 // set it up through 0x4B9D80(a3, a4, a5, 1, 0), then the +0x45C shape and
 // +0x328 bevel colours.
 MATCH_FUNC(0x4A5640)
-int TEasy_Panel::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
+int TEasy_Panel::CreateScrollbar_4A5640(PTRINT a1, T4A5640Scroll** out, int a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h)
 {
@@ -2256,7 +2256,7 @@ int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int
 // range a9..a10 step a11 (0x4B84A0) or a single value a9 (0x4B8440), the
 // +0x208 picture and the a12/a13 pair (0x4B81A0).
 MATCH_FUNC(0x4A5920)
-int TEasy_Panel::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
+int TEasy_Panel::M_4A5920(PTRINT a1, T4A5920Ctl** out, PTRINT a3, int a4, int x,
                          int y, int w, int h, int a9, int a10, int a11,
                          int a12, int a13)
 {
@@ -2491,7 +2491,7 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
 // "YesNoDialog" closes that dialog for action 0/1, "YesNoCancelDialog" for
 // 0/1/2, and the event is consumed. Anything else goes to the 0x4A1BE0 base.
 MATCH_FUNC(0x4A6360)
-int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
+int TEasy_Panel::M_4A6360(T4A6360Panel* a1, PTRINT a2, int a3, int a4)
 {
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {

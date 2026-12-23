@@ -260,7 +260,7 @@ C_pnl_inp_4B4630::~C_pnl_inp_4B4630()
 // allocate the two 2*maxlen+1 text buffers, apply a18 through slot +0x124,
 // record maxlen and refresh the line view (0x4B5690). 1 on success.
 MATCH_FUNC(0x4B46C0)
-int TInputPanel::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+int TInputPanel::Setup_4B46C0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7,
                             int a8, int a9, int a10, int a11, int a12, int a13, int a14,
                             unsigned char a15, short maxlen, C_cluster_520720* sound,
                             int a18, int mode)

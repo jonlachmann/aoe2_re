@@ -85,7 +85,7 @@ typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 // (Caller 0x4C1487 passes a1=ecx_value, a2=esi, a3=esi+0x4798; the post-call
 // reload at [esp+0x18] is a3.)
 MATCH_FUNC(0x4C25B0)
-RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(PTRINT a1, int a2, PTRINT a3)
+RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(PTRINT a1, PTRINT a2, PTRINT a3)
 {
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623804);

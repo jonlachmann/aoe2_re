@@ -123,14 +123,14 @@ public:
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Text_4A4830(void* parent, T446EA0Panel** out, char* text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
-    int Label_4A4570(void* parent, T446EA0Panel** out, int id, int x, int y, int w, int h,
+    int Label_4A4570(void* parent, T446EA0Panel** out, PTRINT id, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);
     int Pic_4A5920(void* parent, T446EA0Pic** out, char* name, int id, int x, int y, int w,
                    int h, int a9, int a10, int a11, int a12, int a13);
     int Add_4A3D40(void* parent, T446EA0Panel** out, int text, int text2, PTRINT x, int y, int w,
                    int h, int a9, int a10, int id);
     char* GetString_4A2180(int id);
-    void GetString_4A2140(int id, char* buf, int len);
+    void GetString_4A2140(PTRINT id, char* buf, int len);
     void Link_4A1FF0(T446EA0Panel** list, short n);
     void SetCurrChild_4A1DD0(T446EA0Panel* child);
 };

@@ -27,7 +27,7 @@
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern char g_str_learn_default_uh_659370[];
 extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
@@ -400,22 +400,22 @@ extern "C" long __cdecl _ftol(float);
 
 #include "sim/C_vt629C5C.hpp"
 // The out-of-line-growing form of List55FA40::Ref (0x440A20).
-static inline int& RefR56A0A0(List55FA40* l, int i)
+static inline PTRINT& RefR56A0A0(List55FA40* l, int i)
 {
     if (i > l->cap - 1)
         l->Resize_440A20(i + 1);
     return l->data[i];
 }
-static inline int& RefA56A0A0(List55FA40* l, int i)
+static inline PTRINT& RefA56A0A0(List55FA40* l, int i)
 {
     if (i > l->cap - 1) {
         int n = i + 1;
-        int nc;
+        PTRINT nc;
         if (n >= l->cap)
             nc = (l->cap + 32 > n) ? l->cap + 32 : n;
         else
             nc = n;
-        int* p = (int*)new_5F8F60(nc * 4);
+        PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
         if (p) {
             for (int j = 0; j < l->cap && j < nc; j++) p[j] = l->data[j];
             free_5F90B0(l->data);
@@ -656,7 +656,7 @@ int List55FA40::Contains_567FC0(const int& v)
 
 // 0x568000 — List55FA40: append v unless present; 1 if added.
 MATCH_FUNC(0x568000)
-int List55FA40::AddUnique_568000(int v)
+int List55FA40::AddUnique_568000(PTRINT v)
 {
     if (Contains(v))
         return 0;

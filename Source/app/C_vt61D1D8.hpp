@@ -22,6 +22,6 @@ public:
     virtual int Reached_4093F0();                                       // +0x60
 
     RGE_Action_Transport* Init_408ED0(int a1, int a2);
-    RGE_Action_Transport* Init_408F00(int a1, PTRINT a2, float a3, float a4, float a5);
+    RGE_Action_Transport* Init_408F00(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
     int M_409560();
 };

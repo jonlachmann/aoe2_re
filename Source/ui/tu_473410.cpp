@@ -9,7 +9,7 @@
 
 #pragma intrinsic(memset)
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #pragma function(memset)
@@ -203,7 +203,7 @@ void C_vt620BF8::Save_473540(int fd)
 
 // 0x4735E0 — load: the counterpart of 0x473540 (cells read one byte at a time).
 MATCH_FUNC(0x4735E0)
-void C_vt620BF8::Load_4735E0(int fd)
+void C_vt620BF8::Load_4735E0(PTRINT fd)
 {
     char c;
     sub_4BE980(fd, &row_width_4, 4);

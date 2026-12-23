@@ -5,7 +5,7 @@
 
 class C_cluster_5247B0 {
 public:
-    void Remove_5246F0(int);
-    void Move_5247B0(int, float, float, float);
+    void Remove_5246F0(PTRINT);
+    void Move_5247B0(PTRINT, float, float, float);
     void M_5247E0(PTRINT, int);  // aka Show_5247E0
 };

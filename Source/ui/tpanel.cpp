@@ -670,7 +670,7 @@ extern int g_fade_percent_73fe50;                  // percent
 #include "Function.hpp"
 #include "matched_mem.h"
 
-extern "C" int __stdcall Hook_4A2140(int a1, void* a2, int a3);   // unresolved callee at 0x4A2140
+extern "C" PTRINT __stdcall Hook_4A2140(PTRINT a1, void* a2, int a3);   // unresolved callee at 0x4A2140
 extern "C" int __stdcall Hook_473AE0(int a1, PTRINT a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
 // 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
@@ -1769,7 +1769,7 @@ int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
 #pragma function(strlen)
 // 0x4A1BE0 — forward four arguments to the +0x40 parent's slot +0xC4.
 MATCH_FUNC(0x4A1BE0)
-int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
+int TPanel::Forward_4A1BE0(TPanel* who, PTRINT code, int id1, int id2)
 {
     if (parent_40)
         return parent_40->Notify_C4(who, code, id1, id2);
@@ -2063,7 +2063,7 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
 #pragma intrinsic(memcpy)
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4A2140)
-int __stdcall sub_4A2140(int a1, char* buf, int a3)
+PTRINT __stdcall sub_4A2140(PTRINT a1, char* buf, int a3)
 {
     if (a1 != 0) {
         int r = Hook_473AE0(g_lang_dll_664510, a1, buf, a3);

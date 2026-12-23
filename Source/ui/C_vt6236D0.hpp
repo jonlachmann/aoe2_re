@@ -4,6 +4,7 @@
 // start/range pair, then a 99-entry table of 3-int source triples, then the
 // entry count at +0x4F8. The head node for 4BF700/4BF890 sits at +0x4FC.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "C_cluster_4BF6B0.hpp"
@@ -33,7 +34,7 @@ public:
     int avoid_count_4f8;                // +0x4F8 source-triple count
     GridNode4BF6B0 head_4fc;      // +0x4FC grid list head
 
-    RGE_RMM_Cliff_Generator* Init_4C02F0(int a1, int a2, T4C02F0Data data);
+    RGE_RMM_Cliff_Generator* Init_4C02F0(PTRINT a1, PTRINT a2, T4C02F0Data data);
     void BuildGrid_4C0380();
     void ClearArea_4C09F0(int a1, int a2, int a3);
     void PlaceCliff_4C0630();

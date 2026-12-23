@@ -101,7 +101,7 @@ C_vt61F3CC_44BA10::~C_vt61F3CC_44BA10()
 // (+0x80C) and cancel (+0x810, Esc) buttons; focus the list.
 MATCH_FUNC(0x44BAB0)
 int C_vt61F3CC::Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, int tx, int ty,
-                             int tw, int th, char* title, int lx, int ly, int lw, int lh, int ca,
+                             int tw, int th, char* title, int lx, int ly, int lw, int lh, PTRINT ca,
                              int cb, short sel, int okx, int cancelx, int by, int bw, int bh)
 {
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, w, h, pic, pal, 1))

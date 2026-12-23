@@ -46,7 +46,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 #endif
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
@@ -594,7 +594,7 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
 }
 
 MATCH_FUNC(0x41A3B0)
-void RGE_Animated_Object::Save_41A3B0(int a1)
+void RGE_Animated_Object::Save_41A3B0(PTRINT a1)
 {
     ((RGE_Static_Object*)this)->Save_529B90(a1);
     sub_4BEBD0(a1, (char*)this + 0xa4, 4);

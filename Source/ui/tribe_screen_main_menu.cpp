@@ -118,10 +118,10 @@ public:
     void SetInt_4A39E0(int v);
     void SetF8_4A3410(int a, int b);
     char* GetString_4A2180(int id);
-    void GetString_4A2140(int id, char* buf, int len);
+    void GetString_4A2140(PTRINT id, char* buf, int len);
     int M_4A4830(void* parent, T6251Panel** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A4570(void* parent, T6251Panel** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, T6251Panel** out, PTRINT id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, T6251Panel** out, int id, int a4, PTRINT a5, int a6, int a7,
                  int a8, int a9, int a10, int a11);
@@ -288,7 +288,7 @@ public:
     int M_4BD5A0();
     char* GetCurLineValue_4BD490();
     int M_4BD3E0();
-    int M_4BD5B0(int i);
+    int M_4BD5B0(PTRINT i);
     int M_4AF9F0();
     int FindText_4BD430(char* text);
     void SetCurLine_4BCEB0(int i);
@@ -326,8 +326,8 @@ public:
 
 class C_vt6251E4_4EE340 : public C_vt6251E4_4EB4B0 {
 public:
-    int Action_4EE340(T6251Panel* from, int code, int p1, int p2);
-    int M_4A6360(T6251Panel* from, int code, int p1, int p2);
+    int Action_4EE340(T6251Panel* from, PTRINT code, int p1, int p2);
+    int M_4A6360(T6251Panel* from, PTRINT code, int p1, int p2);
     void SetCurrChild_4A1DD0(T6251Panel* p);
     void LeaveSession_4ECE90();
     void M_4EE2D0();
@@ -432,7 +432,7 @@ extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 class T4F0480Net {
 public:
     void UnlinkToLevel_42D020(int a1);
-    void SetSessionName_42E1E0(char* text, int a2);
+    void SetSessionName_42E1E0(char* text, PTRINT a2);
     void SetMyName_42E2F0(char* name);
     int HostSession_42E730(T6251Guid* guid, int a2, int a3);
     void SetGuid_42F0B0(T6251Guid g);
@@ -1702,7 +1702,7 @@ void sub_4EE2D0()
 
 #define REG340 g_registry_66451C
 MATCH_FUNC(0x4EE340)
-int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
+int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, PTRINT code, int p1, int p2)
 {
     TSound_Driver* sub = g_game_6645c4->soundManager_90;
     PTRINT musicVol = 0;

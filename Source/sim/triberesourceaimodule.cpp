@@ -34,7 +34,7 @@ TribeResourceAIModule* TribeResourceAIModule::D_56C450(int flags)
 // player yet, read the resource count. Address-suffixed view so the EH frame
 // and vptr store are compiler-emitted.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 class B56C470 {
 public:
     virtual void v00();

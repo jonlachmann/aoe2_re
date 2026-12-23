@@ -25,7 +25,7 @@ extern int g_obstacle_count_66e800;
 // 0x492A30 — obstacle polygon dtor: free the boxes, points and values; the
 // last live obstacle also frees the shared g_obstacle_pts_66e804 scratch buffer.
 extern Pt2_496480* g_obstacle_pts_66e804;
-extern int g_obstacle_pts_cap_66e808;
+extern PTRINT g_obstacle_pts_cap_66e808;
 #endif // MATCHED_NATIVE
 
 // 0x492F80 — add n points to the polygon and rebuild it as their convex hull
@@ -33,7 +33,7 @@ extern int g_obstacle_pts_cap_66e808;
 // points within 1e-7 of an existing vertex are dropped. Scratch buffer
 // g_obstacle_pts_66e804 (capacity g_obstacle_pts_cap_66e808) is shared by all obstacles.
 extern Pt2_496480* g_obstacle_pts_66e804;
-extern int g_obstacle_pts_cap_66e808;
+extern PTRINT g_obstacle_pts_cap_66e808;
 static inline float Angle_492F80(const Pt2_496480* p, const Pt2_496480* q)
 {
     float dx = p->x - q->x;
@@ -520,13 +520,13 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
 // The two y compares widen one side and hi.y is stored through a pointer after count++: both read off the
 // original's code (fcompp; the fstp scheduled below the count store).
 MATCH_FUNC(0x492F80)
-void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
+void Obs_496480::AddPts_492F80(Pt2_496480* p, PTRINT n)
 {
     int i;
-    int need = count + n;
+    PTRINT need = count + n;
     if (g_obstacle_pts_cap_66e808 < need)
     {
-        int c = need + 16;
+        PTRINT c = need + 16;
         if (g_obstacle_pts_66e804)
             operator delete(g_obstacle_pts_66e804);
         g_obstacle_pts_66e804 = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
@@ -561,12 +561,12 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
             operator delete(pts);
         if (vals)
             operator delete(vals);
-        int c2 = n + 16;
+        PTRINT c2 = n + 16;
         pts = (Pt2_496480*)operator new(c2 * sizeof(Pt2_496480));
         vals = (int*)operator new(c2 * sizeof(int));
         cap = c2;
     }
-    int total = n;
+    PTRINT total = n;
     Pt2_496480 low = g_obstacle_pts_66e804[0];
     int k = 0;
     int first = 0;
@@ -1984,7 +1984,7 @@ bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496
 // detours past its centre (perpendicular, half-size + r, times sqrt 2):
 // s..via and via..g both clear appends s, via, g. Returns 1 on success.
 MATCH_FUNC(0x496100)
-bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12)
+bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, PTRINT p11, int p12)
 {
     map->Line_49BF00(s->x, s->y, g->x, g->y, p7);
     map->Scan_49CF60(s->x, s->y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
@@ -2069,7 +2069,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
 // the target exit's place; the tail finishes each squared distance before the next (statement inlines, locals: no change).
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
-                                 Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
+                                 Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)
 {
     int unused;
     if (!keepBounds)
@@ -2498,7 +2498,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497620)
-int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok)
+int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, PTRINT p11, int p12, char* ok)
 {
     *cnt = 0;
     *ok = 0;
@@ -2652,7 +2652,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
 // 0x497C80 — smooth the node chain (drop a middle node whenever the line past
 // it is clear) and append the remaining points to the path.
 MATCH_FUNC(0x497C80)
-void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12)
+void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, PTRINT p11, int p12)
 {
     Node_496480* m = n;
     while (m) {

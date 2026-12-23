@@ -36,7 +36,7 @@ public:
     void SetF8_4A3410(int a, int b);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
-    int M_4A4570(void* parent, TPanel** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, TPanel** out, PTRINT id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int M_4A3D40(void* parent, TPanel** out, int id, int a4, PTRINT x, int y, int w,
                  int h, int a9, int a10, int a11);
@@ -331,7 +331,7 @@ public:
 // 0x5047D0 — two-argument thiscall on the pointer field at +0x83c.
 class T472CC0 {
 public:
-    void Save_472CC0(int a1, int a2);
+    void Save_472CC0(int a1, PTRINT a2);
 };
 
 #ifdef MATCHED_NATIVE

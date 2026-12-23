@@ -1,6 +1,7 @@
 // tribetacticalaimodule_5795F0_tribetacticalaimodule_580B60_shared.hpp: TU-local records the files sim/tribetacticalaimodule_5795F0.cpp, sim/tribetacticalaimodule_580B60.cpp defined identically (structure pass 5:
 // one definition, included where each file had its first copy).
 #pragma once
+#include "ptrint.h"
 
 // Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
 // Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
@@ -10,7 +11,7 @@ struct S57BAC0Ord {
     int Kind_5BF820();
     int Val_412C00();
     int Order_412BD0();
-    int Get_5BFA50();
+    PTRINT Get_5BFA50();
 };
 
 struct S57BAC0Pt { int x; int y; };

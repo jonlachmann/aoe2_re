@@ -1,5 +1,6 @@
 // TRIBE_Scenario_Header — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt62C470.hpp"
@@ -61,7 +62,7 @@ void __cdecl sub_5C09D0()
 // 0x5C09E0 — load ctor: base 0x4CD320(fd), vptr 0x62C470, clear +0x14/+0x18
 // and read them from fd (0x4BE980) when the base +0x04 flag is clear.
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern void __cdecl sub_4BE920(int fd, char* buf, int n);
 class T4CD320Base {
 public:
@@ -97,8 +98,8 @@ int TRIBE_Scenario_Header::Size_5C0A60()
 
 // 0x5C0A70 — save: base 0x4CD430(fd), then +0x14 / +0x18 (0x4BE950).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE950(int fd, void* buf, int n);
-class T4CD430Base { public: void Save_4CD430(int fd); };
+extern void __cdecl sub_4BE950(PTRINT fd, void* buf, int n);
+class T4CD430Base { public: void Save_4CD430(PTRINT fd); };
 MATCH_FUNC(0x5C0A70)
 void TRIBE_Scenario_Header::Save_5C0A70(int fd)
 {

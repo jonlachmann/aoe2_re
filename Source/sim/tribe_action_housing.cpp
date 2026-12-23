@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt628998.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
@@ -20,7 +21,7 @@ extern char g_vt_628998f;
 // 0x544CF0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628998, code 0x7B, then the 4-byte field +0x40.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class T628998Action {
 public:
     T628998Action(int file, int unit, int a3);

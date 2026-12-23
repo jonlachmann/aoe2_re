@@ -17,7 +17,7 @@ public:
     char pad_0c[0x20 - 0x0c];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[4];
-    int type_30;                  // +0x30
+    PTRINT type_30;                  // +0x30
 };
 #endif
 

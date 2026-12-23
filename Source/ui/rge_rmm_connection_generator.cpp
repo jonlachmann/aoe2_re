@@ -26,7 +26,7 @@ extern void sub_4BF2A0();
 // into +0x38 (memcpy intrinsic -> rep movsd), return this. Caller 0x4C585A
 // allocates 0x22B90 and passes (owner+0xC, owner, owner+0x10DC).
 MATCH_FUNC(0x4C9980)
-RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a1, int a2, void* src)
+RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(PTRINT a1, PTRINT a2, void* src)
 {
     this->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 623A5C);

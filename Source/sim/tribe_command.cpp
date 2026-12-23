@@ -614,7 +614,7 @@ extern int g_flt_400_62aadc;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 class T58BA90Screen {
 public:
-    T58BA90Screen(char* name, char* a, int b, int c, int d);   // 0x51CFE0
+    T58BA90Screen(char* name, char* a, PTRINT b, int c, int d);   // 0x51CFE0
     char pad_00[0x840];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World

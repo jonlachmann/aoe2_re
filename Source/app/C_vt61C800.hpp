@@ -39,7 +39,7 @@ public:
 
 
     RGE_Action_Explore* Init_4039B0(int a1, int a2);   // 0x4039B0 load-ctor body (type 4)
-    RGE_Action_Explore* Init_4039E0(int a1, PTRINT a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
+    RGE_Action_Explore* Init_4039E0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);   // 0x4039E0 ctor body
     void M_403A20(int unused);
     void SetState_403A40(unsigned char s);
     char Update_403BD0();

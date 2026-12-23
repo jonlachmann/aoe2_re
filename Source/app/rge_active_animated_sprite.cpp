@@ -19,10 +19,10 @@
 
 #ifndef MATCHED_NATIVE
 // 0x41B190 — load ctor: base sprite 0x41AD20(fd, a2), then the animation state.
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 class B41B190 {
 public:
-    B41B190(int fd, int a2);      // 0x41AD20
+    B41B190(int fd, PTRINT a2);      // 0x41AD20
     ~B41B190();                   // 0x41ADA0
     void* vtbl_00;                // +0x00
     int field_04;                 // +0x04
@@ -471,7 +471,7 @@ PTRINT __cdecl sub_41B700(char* a1, char* a2, int a3);
 
 #define G41B020 ((C_vt61DEB8_Gfx*)sprite_04)
 MATCH_FUNC(0x41B020)
-RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(int gfx, int a2, PTRINT a3)
+RGE_Active_Animated_Sprite* RGE_Active_Animated_Sprite::Ctor_41B020(PTRINT gfx, int a2, PTRINT a3)
 {
     ((RGE_Active_Sprite*)this)->Ctor_41AC60(gfx, a2, a3, 0);
     speed_28 = 0;

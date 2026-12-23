@@ -28,7 +28,7 @@ public:
 };
 class C_vt628448_540790 : public T540790Action {
 public:
-    C_vt628448_540790(int unit, int target);
+    C_vt628448_540790(PTRINT unit, PTRINT target);
 };
 #endif
 
@@ -78,7 +78,7 @@ void C_cluster_403DC0::M_540780()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540790)
-C_vt628448_540790::C_vt628448_540790(int unit, int target)
+C_vt628448_540790::C_vt628448_540790(PTRINT unit, PTRINT target)
     : T540790Action(unit, 1)
 {
     code_04 = 0x85;

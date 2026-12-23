@@ -15,7 +15,7 @@
 #include "gfx/T463320.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int size);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int size);
 extern void __cdecl sub_499C40(int* slot, char* src);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);

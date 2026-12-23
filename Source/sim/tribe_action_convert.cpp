@@ -8,7 +8,7 @@
 // 0x4095A0 / 0x409600, vptr 0x628368, code 0x68, defaults +0x44 = 1,
 // +0x48 = -1, +0x5C = -1.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 extern float g_save_version_6611fc;                // data file version
 class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
 class T53F310Action {
@@ -24,7 +24,7 @@ public:
     char pad_0c[0x20 - 0x0c];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[4];
-    int type_30;                  // +0x30
+    PTRINT type_30;                  // +0x30
     char pad_34[0x40 - 0x34];
 };
 class C_vt628368_53F310 : public T53F310Action {
@@ -81,7 +81,7 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::D_53F450(int flags)
 #ifndef MATCHED_NATIVE
 class C_vt628368_53F470 : public T53F310Action {
 public:
-    C_vt628368_53F470(PTRINT unit, int type, T53F310Target* target);
+    C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* target);
     unsigned char b40;            // +0x40
     char pad_41[3];
     float f44;                    // +0x44 range factor
@@ -94,7 +94,7 @@ public:
     int target_id_5c;             // +0x5C
 };
 MATCH_FUNC(0x53F470)
-C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, int type, T53F310Target* target)
+C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* target)
     : T53F310Action(unit, 1), f44(1.0f), f48(-1.0f), b4c(0), b4d(0), f50(0),
       seen_x_54(0), seen_y_58(0), target_id_5c(-1)
 {

@@ -98,7 +98,7 @@ public:
     PTRINT field_0;
     int field_4;
     int field_8;
-    int field_c;
+    PTRINT field_c;
     int field_10;
     int field_14;
     unsigned char field_18;
@@ -110,10 +110,10 @@ public:
     int field_180;
     int field_184;
     int field_188;
-    T433550_433550(PTRINT a1, int a2);
+    T433550_433550(PTRINT a1, PTRINT a2);
 };
 MATCH_FUNC(0x433550)
-T433550_433550::T433550_433550(PTRINT a1, int a2)
+T433550_433550::T433550_433550(PTRINT a1, PTRINT a2)
 {
     field_0 = a1;
     field_1c = new T433550Node(a1);

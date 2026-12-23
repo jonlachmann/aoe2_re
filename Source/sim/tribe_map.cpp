@@ -18,7 +18,7 @@
 class C_vt62B308_Base {
 public:
     C_vt62B308_Base(int fd, int* remap, char loadTiles);   // 0x47B730
-    C_vt62B308_Base(int a1, int a2, int a3, int a4, int a5, int a6, int a7);   // 0x47B840
+    C_vt62B308_Base(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, PTRINT a7);   // 0x47B840
     ~C_vt62B308_Base();
     virtual void vslot_00();
     char pad_04[0x916c - 4];
@@ -65,7 +65,7 @@ public:
 };
 class T5995D0Self {
 public:
-    void New_47C210(int a1, RGE_Game_World* w, int a3, int width, int height);
+    void New_47C210(PTRINT a1, RGE_Game_World* w, int a3, int width, int height);
     char pad_00[8];
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C

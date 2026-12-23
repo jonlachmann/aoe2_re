@@ -109,7 +109,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
 #include "ui/C_cluster_4A9AE0.hpp"   // the 0x24-byte bitmap object at +0x210
-extern void __cdecl sub_4BE980(int a1, void* dst, int n);
+extern void __cdecl sub_4BE980(PTRINT a1, void* dst, int n);
 extern void __cdecl sub_446090(void* a1, void* a2, void* a3);
 #include "ui/S4A9F20.hpp"
 extern void __cdecl FreeGlobal_446E70(void* p);

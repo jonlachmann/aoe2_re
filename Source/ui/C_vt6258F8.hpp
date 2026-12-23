@@ -22,7 +22,7 @@ public:
 class TDropDownPanel : public TPanel {
 public:
     TDropDownPanel* Ctor_4B1230();                 // ctor body
-    int Setup_4B1390(int a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
+    int Setup_4B1390(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                  unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                  short a15, int a16, int a17, int a18, int a19, int a20,
                  int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -51,7 +51,7 @@ public:
     int M_4B2970(int a, PTRINT b, int c);
     int M_4B29A0(int a, int b, int c);
     int M_4B2A10(int v);
-    int M_4B2A30(int a1);         // 0x4B2A30 list 0x4BD430
+    int M_4B2A30(PTRINT a1);         // 0x4B2A30 list 0x4BD430
     PTRINT M_4B2A70(int a1);
     char* GetSelectedText_4B2A50();             // selected text
     int M_4B2A90();

@@ -19,8 +19,8 @@ public:
 };
 class C_vt61F268_44B400 : public B44B400_4B0F30 {
 public:
-    C_vt61F268_44B400(int a1, PTRINT a2, int a3, int a4, int a5, int a6);
-    void Setup_44B500(int a1, PTRINT a2, int a3, int a4, int a5, int a6);
+    C_vt61F268_44B400(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6);
+    void Setup_44B500(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6);
 };
 
 #include "gfx/T44B470Child.hpp"   // T44B470Child
@@ -42,7 +42,7 @@ struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44B400)
-C_vt61F268_44B400::C_vt61F268_44B400(int a1, PTRINT a2, int a3, int a4, int a5, int a6)
+C_vt61F268_44B400::C_vt61F268_44B400(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6)
     : B44B400_4B0F30("Help Dialog")
 {
     *(int*)this = 0x61f268;
@@ -62,7 +62,7 @@ C_vt61F268_44B470::~C_vt61F268_44B470()
 #endif
 
 MATCH_FUNC(0x44B500)
-void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y)
+void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, PTRINT text, int topic, int x, int y)
 {
     TPanel* list[2];
     ok_90c = 0;

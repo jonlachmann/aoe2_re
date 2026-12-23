@@ -116,7 +116,7 @@ class T548220;
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
@@ -247,7 +247,7 @@ extern float g_flt_inv_32767_61cca0;
 // counter (0x487D10), tag it with our id and report 0x200 unless 0x49/0x22F.
 class T534C10Obj {
 public:
-    void TargetPoint_487D10(int a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
+    void TargetPoint_487D10(PTRINT a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
     char pad_00[0x178];
     int f178;
 };
@@ -290,7 +290,7 @@ extern int g_scan_ids_7408fc[];
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;                                         // save version
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);      // read
 class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
 public:
     T533170Master70(int fd, void* t44, void* t3c, int load);
@@ -404,7 +404,7 @@ extern unsigned char g_740960;
 #define V_AT(n) virtual void va_##n();
 #include "sim/AttachUnit627428.hpp"   // AttachUnit627428
 class T530460Call { public: void EjectUnit_530460(AttachUnit627428* p, float a, float b); };
-class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); };
+class T408200Call { public: void MoveTo_408200(PTRINT a1, int a2, int a3, int a4); };
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
 
@@ -494,7 +494,7 @@ struct M536B20 {
 
 // 0x536CA0 — can the owner afford repairing the missing hit points (half
 // the type's cost scaled by the damaged fraction; owner 0x59F7F0)?
-class Own536CA0 { public: char CanAfford_59F7F0(short id, int a2, float n, int a4, int a5, int a6); };
+class Own536CA0 { public: char CanAfford_59F7F0(short id, PTRINT a2, float n, int a4, int a5, int a6); };
 
 // 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
 // class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
@@ -558,7 +558,7 @@ struct S537710Master {
     int f1ac;                     // +0x1AC
 };
 class T41A820Call { public: void Remove_41A820(void* p); };
-class T48CAE0Call { public: void SetGraphic_48CAE0(int a1); };
+class T48CAE0Call { public: void SetGraphic_48CAE0(PTRINT a1); };
 
 // 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
@@ -602,7 +602,7 @@ public:
 #ifndef MATCHED_NATIVE
 class B532CD0 {
 public:
-    B532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
+    B532CD0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~B532CD0();
     virtual void V00();
     char pad_04[0x170 - 4];
@@ -619,8 +619,8 @@ public:
     int f198;                  // +0x198
     unsigned char f19c, f19d; char p19e[2];
     int f1a0;                  // +0x1A0
-    U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6);
-    int Init_532FB0(int a1, int a2, int a3, int a4, int a5);
+    U_532CD0(PTRINT a1, int a2, int a3, int a4, int a5, int a6);
+    int Init_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
 
@@ -876,12 +876,12 @@ extern float g_flt_quarter_pi_620b10;
 #ifndef MATCHED_NATIVE
 class T48D550Map {
 public:
-    int Mark_49BCA0(RGE_Action_Object* u, char v);
+    PTRINT Mark_49BCA0(RGE_Action_Object* u, char v);
     int Color_49C070(void* p);                          // 0x48D580
     void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
     void Set_49C2F0(unsigned char on, float v);         // 0x48D580
     void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     void** hits, int max, int p9, int p10, int p11);
+                     void** hits, int max, int p9, PTRINT p10, int p11);
     char pad_00[8];
     int w_08;                     // +0x08 map width
     int h_0c;                     // +0x0C map height
@@ -1122,7 +1122,7 @@ public:
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532CD0)
-U_532CD0::U_532CD0(int a1, int a2, int a3, int a4, int a5, int a6)
+U_532CD0::U_532CD0(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
     : B532CD0(a1, a2, a3, a4, a5, 0), f17c(0), f180(0), f184(0), f188(-1), f18c(-1.0f), f190(-1.0f),
       f194(0), f195(0), f198(0), f19c(0), f19d(0), f1a0(0)
 {
@@ -1181,7 +1181,7 @@ void __cdecl sub_532F10(TRIBE_Building_Object* u, float f)
 // Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
 // that is what gives the original's fresh `xor eax,eax` stores.
 MATCH_FUNC(0x532FB0)
-int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Building_Object::Setup_532FB0(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     ai_int_6c = 0;
     converters_1A0 = 0;

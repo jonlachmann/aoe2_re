@@ -103,7 +103,7 @@ public:
 
 class T5412E0 : public TObj545850 {
 public:
-    T5412E0(int, TKey545850 *, int);
+    T5412E0(int, TKey545850 *, PTRINT);
     char pad_[0x44 - 4];
 };
 
@@ -151,13 +151,13 @@ public:
 
 class T402E10 : public TObj545850 {
 public:
-    T402E10(int, TKey545850 *, int);
+    T402E10(PTRINT, TKey545850 *, PTRINT);
     char pad_[0x44 - 4];
 };
 
 class T408F00 : public TObj545850 {
 public:
-    T408F00(int, TKey545850 *, int, int, int);
+    T408F00(PTRINT, TKey545850 *, int, int, int);
     char pad_[0x40 - 4];
 };
 
@@ -169,7 +169,7 @@ public:
 
 class T547240 : public TObj545850 {
 public:
-    T547240(int, TKey545850 *, int);
+    T547240(PTRINT, TKey545850 *, int);
     char pad_[0x40 - 4];
 };
 
@@ -182,7 +182,7 @@ public:
 
 class T53E870 : public TObj545850 {
 public:
-    T53E870(int, int);
+    T53E870(PTRINT, PTRINT);
     char pad_[0x40 - 4];
 };
 
@@ -195,7 +195,7 @@ public:
 
 class T405B70 {
 public:
-    TObj545850 *Make_405B70(TKey545850 *a1, int a2, int a3, int a4, int a5);
+    TObj545850 *Make_405B70(TKey545850 *a1, PTRINT a2, int a3, int a4, int a5);
 };
 
 // 0x546180 list: node {object, next}; the object's slot +0x28 returns its
@@ -218,7 +218,7 @@ public:
     int vt_0;     // +0x00
     int field_4;  // +0x04
     TNode546180* list_8;  // +0x08
-    C_vt6289FC* Init_545050(int a1);   // 0x545050 ctor wrapper (0x405790 base)
+    C_vt6289FC* Init_545050(PTRINT a1);   // 0x545050 ctor wrapper (0x405790 base)
     void M_545090();
     TObj545850* Load_5450A0(int file, short type);
     int Purge_546180();

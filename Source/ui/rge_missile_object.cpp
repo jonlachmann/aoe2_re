@@ -11,14 +11,14 @@
 #ifndef MATCHED_NATIVE
 class T4878C0Base {             // 0x434740 (RGE_Combat_Object ctor)
 public:
-    T4878C0Base(int a1, int a2, int a3, int a4, int a5, int a6);
+    T4878C0Base(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     ~T4878C0Base();
     virtual void slot_000();
-    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 class C_vt621518_4878C0 : public T4878C0Base {
 public:
-    C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int a6);
+    C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
     char pad_04[0x4e - 4];
     unsigned char f4e;          // +0x4E
 };
@@ -26,7 +26,7 @@ public:
 // 0x4878C0 — ctor: base (0x434740, no init) then the 0x621518 vptr; a6 != 0
 // runs Init (0x487A50); +0x4E = 60.
 MATCH_FUNC(0x4878C0)
-C_vt621518_4878C0::C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int a6)
+C_vt621518_4878C0::C_vt621518_4878C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : T4878C0Base(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
@@ -102,7 +102,7 @@ void RGE_Missile_Object::M_487A30()
 // 0x487A50 — init: +0x174 = 1, no target, base init 0x434970, +0x4E = 60,
 // shared master.
 MATCH_FUNC(0x487A50)
-int RGE_Missile_Object::Init_487A50(int a1, int a2, int a3, int a4, int a5)
+int RGE_Missile_Object::Init_487A50(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     field_174 = 1;
     target_178 = -1;
@@ -115,7 +115,7 @@ int RGE_Missile_Object::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 
 #ifndef MATCHED_NATIVE
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
 int RGE_Missile_Object::Load_487AA0(int fd, int a2)
 {
@@ -245,7 +245,7 @@ void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Ob
 
 // 0x487D10 — same as 0x487C50 with an explicit point (x, y, z).
 MATCH_FUNC(0x487D10)
-void RGE_Missile_Object::TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, int a7)
+void RGE_Missile_Object::TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, PTRINT a7)
 {
     T621518Task* t = new T621518Task(this, a1, a7, x, y, z);
     if (t)

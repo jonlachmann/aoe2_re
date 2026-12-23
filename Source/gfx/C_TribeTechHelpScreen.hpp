@@ -380,12 +380,12 @@ public:
     int Setup_4B9B60(PTRINT a1, PTRINT a2, int a3, int a4);   // panel_ez forwarder
     int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, PTRINT x, int y,
                       int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40 (slot +0x108 result)
-    int Text_4A4570(TPanel* parent, void* out, int text, int x, int y, int w, int h,
+    int Text_4A4570(TPanel* parent, void* out, PTRINT text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);         // panel_ez 0x4A4570 (slot +0x128 result)
-    int M_4A2140(int id, char* buf, int len);       // string lookup
+    PTRINT M_4A2140(PTRINT id, char* buf, int len);       // string lookup
     int User_45B540(unsigned msg, int a2);            // 0x45B540 slot +0x64
     int Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4);   // 0x45B5A0 slot +0x48
-    int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
+    int M_4364F0(PTRINT a, PTRINT b);   // screen base WM_USER handler (returns 0)
     int Idle_451A60();            // 0x451A60
     int Scroll_451BA0();          // 0x451BA0 arrow-key scrolling
     int EdgeScroll_459400();

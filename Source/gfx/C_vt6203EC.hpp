@@ -3,6 +3,7 @@
 // screen base TDialogPanel (its dtor body 0x45C8B0 calls 0x4B11A0, the TDialogPanel
 // dtor); own fields from +0x800.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt6225E0.hpp"
@@ -63,7 +64,7 @@ public:
     int IsHostOrCandidate_45C790();         // 0x45C790 host/candidate test
     void DrawRows_45CD80();              // 0x45CD80 draw the vote rows
     void AddChat_45CE10(int a1);        // 0x45CE10 append player chat line
-    int M_4364F0(int a, int b);   // screen base WM_USER handler (returns 0)
+    int M_4364F0(PTRINT a, PTRINT b);   // screen base WM_USER handler (returns 0)
     void Tick_45C100();           // 0x45C100 per-tick PROBLEM/close check
     int CanContinue_45C4E0();     // 0x45C4E0 game-can-continue status
     int Row_45C100(int player)    // row of `player` (inlined in 0x45C100)

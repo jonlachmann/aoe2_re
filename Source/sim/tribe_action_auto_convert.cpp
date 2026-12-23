@@ -25,11 +25,11 @@ public:
     void Hook_409AD0(PTRINT target);
     short code_04;                // +0x04
     char pad_06[0x30 - 0x06];
-    int type_30;                  // +0x30
+    PTRINT type_30;                  // +0x30
 };
 class C_vt6280B4_53CC90 : public T53CC90Action {
 public:
-    C_vt6280B4_53CC90(int unit, int type, int target);
+    C_vt6280B4_53CC90(int unit, PTRINT type, int target);
 };
 #endif
 
@@ -39,7 +39,7 @@ extern char g_vt_6280B4f;
 // 0x53CD40 — thiscall forwarder to 0x4098D0.
 class T4098D0 {
 public:
-    void Save_4098D0(int a1);
+    void Save_4098D0(PTRINT a1);
 };
 
 // 0x53D0E0 — pick the enemy player to attack: tally the living, idle
@@ -176,7 +176,7 @@ TRIBE_Action_Auto_Convert* TRIBE_Action_Auto_Convert::Init_53CC60(int a1, int a2
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x53CC90)
-C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
+C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, PTRINT type, int target)
     : T53CC90Action(unit, 1)
 {
     type_30 = type;

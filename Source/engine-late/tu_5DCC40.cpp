@@ -61,13 +61,13 @@ public:
 // 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
 // player id (2 bytes) and the counter grid; then the player's bit masks.
 extern float g_save_version_6611fc;
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 
 // 0x5DE690 — load: width, height and the bit words (reallocated when the
 // size changed); an empty size clears the block.
-extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);    // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 
@@ -242,7 +242,7 @@ VisSpan* VisGrid::Spans_5DDD00(int r, int square)
 // The pointer bumps live in the for header as `p++, v++, tx++, t++` (that
 // order): body bumps loaded t into edx before the `*p = c` store.
 MATCH_FUNC(0x5DDD40)
-int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7)
+int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, PTRINT a7)
 {
     int col, row;
     int count = 0;
@@ -316,7 +316,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
 // 0x5DE000 — undo 0x5DDD40's sight for span table r: decrement each counter,
 // clearing the visible bits (+0x28 mask) and marking the tile 0x80 at zero.
 MATCH_FUNC(0x5DE000)
-void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7)
+void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, PTRINT a7)
 {
     VisTile* t = 0;
     if (g_vis_off_77267c != 0)
@@ -374,7 +374,7 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
 // p/v/t (a scripted cross product: any tx use there gives 4, x0 everywhere 46), then the
 // permuter's `c = 1` swap undone (`*v |= or_2c; c = 1;` as the binary stores before mov al,1).
 MATCH_FUNC(0x5DE120)
-int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
+int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, PTRINT a7)
 {
     int count = 0;
     if (g_vis_off_77267c != 0)
@@ -432,7 +432,7 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
 
 // 0x5DE320 — 0x5DE000 for a clamped tile rectangle.
 MATCH_FUNC(0x5DE320)
-void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
+void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, PTRINT a7)
 {
     VisTile* t = 0;
     if (g_vis_off_77267c != 0)

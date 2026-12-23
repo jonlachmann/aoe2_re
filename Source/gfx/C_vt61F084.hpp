@@ -50,7 +50,7 @@ public:
     int selected_a4c;             // +0xA4C button kept enabled
     int field_a50;                // +0xA50
 
-    int Text_4A4570(TPanel* parent, TTextPanel** out, int text, int x, int y, int w, int h,
+    int Text_4A4570(TPanel* parent, TTextPanel** out, PTRINT text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);   // panel_ez 0x4A4570
     int Text_4A4830(TPanel* parent, TTextPanel** out, char* text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);   // panel_ez 0x4A4830

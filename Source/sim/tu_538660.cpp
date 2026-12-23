@@ -164,7 +164,7 @@ void S538660::Save_5387F0(int fd)
 // 10.57) and the per-resource tables (from 10.83; each table's reads all land
 // in its first element, an original bug).
 #ifndef MATCHED_NATIVE
-extern void __cdecl sub_4BE980(int fd, void* buf, int n); // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n); // read
 extern char g_load_marker_740990;
 #endif
 MATCH_FUNC(0x538B50)

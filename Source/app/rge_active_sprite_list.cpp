@@ -37,10 +37,10 @@ void RGE_Active_Sprite_List::Dtor_41A460()
 
 // 0x41A480 — load: read a flag byte and hand it to slot +0x30 until that
 // returns 0, then reverse the list (records were prepended).
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x41A480)
-void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
+void RGE_Active_Sprite_List::Load_41A480(int fd, PTRINT a2)
 {
     char flag;
     do
@@ -61,7 +61,7 @@ void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
 // 1 = plain sprite 0x41AD20, 2 = animated sprite 0x41B190), prepend it and,
 // from data version 9.23 on, read its group/flags/count bytes.
 // local view kept: the sprite load ctors need real C++ ctors for the new EH states.
-class S41A4E0Plain { public: S41A4E0Plain(int fd, int a2); char pad_00[0x18]; };
+class S41A4E0Plain { public: S41A4E0Plain(int fd, PTRINT a2); char pad_00[0x18]; };
 class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
 extern float g_save_version_6611fc;
 #ifndef MATCHED_NATIVE
@@ -105,7 +105,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
 // 0x41A630 — save: each sprite (slot +0x08) with its group/flags/count bytes,
 // then a 0 terminator byte.
 MATCH_FUNC(0x41A630)
-void RGE_Active_Sprite_List::Save_41A630(int fd)
+void RGE_Active_Sprite_List::Save_41A630(PTRINT fd)
 {
     char end = 0;
     for (N41AAC0* n = list_4; n; n = n->next_8)
@@ -150,7 +150,7 @@ N41AAC0* RGE_Active_Sprite_List::Rebuild_41A6F0()
 }
 
 MATCH_FUNC(0x41A740)
-void RGE_Active_Sprite_List::M_41A740(int a1)
+void RGE_Active_Sprite_List::M_41A740(PTRINT a1)
 {
     (this)->Clear_41A690();
     (*(int*)&this->list_4) = a1;
@@ -333,7 +333,7 @@ short RGE_Active_Sprite_List::Get_41AB50(int id, int v)
 }
 
 MATCH_FUNC(0x41AB80)
-char RGE_Active_Sprite_List::M_41AB80(int a1, int a2, int a3, int a4, int id, int a6)
+char RGE_Active_Sprite_List::M_41AB80(PTRINT a1, PTRINT a2, PTRINT a3, PTRINT a4, PTRINT id, int a6)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -358,7 +358,7 @@ unsigned char RGE_Active_Sprite_List::Min_41ABD0()
 // 0x41AC00 — set the +0x05 flags byte of the node whose sprite has key id;
 // returns the node (0 when none).
 MATCH_FUNC(0x41AC00)
-N41AAC0* RGE_Active_Sprite_List::Set_41AC00(int id, unsigned char value)
+N41AAC0* RGE_Active_Sprite_List::Set_41AC00(PTRINT id, unsigned char value)
 {
     N41AAC0* result = list_4;
     while (result) {
@@ -372,7 +372,7 @@ N41AAC0* RGE_Active_Sprite_List::Set_41AC00(int id, unsigned char value)
 }
 
 MATCH_FUNC(0x41AC30)
-char RGE_Active_Sprite_List::M_41AC30(int id)
+char RGE_Active_Sprite_List::M_41AC30(PTRINT id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)

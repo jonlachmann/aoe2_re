@@ -2,6 +2,7 @@
 // stack at +0x14) and its block node. Promoted from ui/C_pool_487760.cpp by the S6
 // structure pass.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -38,5 +39,5 @@ public:
     }
     void* Alloc_487760();
     bool Set_487740(int a, int b, unsigned char c);
-    void Free_487860(int v);
+    void Free_487860(PTRINT v);
 };

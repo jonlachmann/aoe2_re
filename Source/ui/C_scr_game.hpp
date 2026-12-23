@@ -55,7 +55,7 @@ struct SGPlayer {
     int M_4ADC10(int kind);       // 0x4ADC10
     int HasId16_4ADBC0(int kind);       // 0x4ADBC0
     int HasId_4ADB70(int kind);       // 0x4ADB70
-    void GetCost_59E300(short id, int a, short* p0, short* p1, short* p2, short* p3, short* p4,
+    void GetCost_59E300(short id, PTRINT a, short* p0, short* p1, short* p2, short* p3, short* p4,
                   short* p5, float f);  // 0x59E300
     void SetPos_4ACA30(float x, float y, int force);   // 0x4ACA30
     void SetView_4ACA10(unsigned short a, unsigned short b); // 0x4ACA10
@@ -147,9 +147,9 @@ public:
 };
 class SGCmdMap {
 public:
-    void Move_5247B0(int a, int x, int y, int z);
+    void Move_5247B0(PTRINT a, int x, int y, int z);
     void M_5247E0(PTRINT a, int on);
-    void Remove_5246F0(int id);   // 0x5246F0
+    void Remove_5246F0(PTRINT id);   // 0x5246F0
 };
 // The player's selected object as 0x4DF6B0 reads it.
 struct SGSelMaster {
@@ -387,7 +387,7 @@ public:
     void M_4E0A40();
     int Draw_4DB5A0();
     void ShowPause_4DB790(int show, char* who);
-    void SetChatText_4DF8F0(int a1, char* text);
+    void SetChatText_4DF8F0(PTRINT a1, char* text);
     void Tick_4DB890();
     int HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp);
     int M_4A3370(char a1, int a2, int a3, int a4, int a5);
@@ -407,13 +407,13 @@ public:
     void M_4378C0();              // 0x4378C0 (empty, folded)
     void M_408650(PTRINT a);         // 0x408650 (empty, folded)
     void YesNoBoxId_4A5E50(int str, const char* name, int a, int b);
-    int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
+    int M_4A6360(SGPnl* who, PTRINT code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
     void TogglePause_4E3850();
     void TerrainMusic_4E1E10();
     void UpdateTip_4E1FD0();
     void GetHelpInfo_4E2370(int x, int y);
-    int GetString_4A2140(int id, char* buf, int len);
+    PTRINT GetString_4A2140(PTRINT id, char* buf, int len);
     char* GetString_4A2180(int id);
     int TypeName_4DFCC0(int id, int type, char* out);
     int SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id);

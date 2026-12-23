@@ -46,12 +46,12 @@ public:
     int f5288, f528c, f5290, f5294, f5298, f529c, f52a0, f52a4, f52a8, f52ac;
     int f52b0[9];
     int f52d4[10];
-    C_vt6299CC_56A880(int a1, int id, char* name, void* player, int a5, int a6, int a7);
+    C_vt6299CC_56A880(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7);
 };
 #include <string.h>
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56A880)
-C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, int a5, int a6, int a7)
+C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, PTRINT a5, PTRINT a6, PTRINT a7)
     : B56A880(a1, id, player), m104(a1, id), m1030(a1, id), m1348(a1, id), m1498(a1, id),
       m1658(a1, id), m3720(a1, id, 4, 0x1f4, 0, 0x3e8), m3818(a1, id), m40e4(a1, id), m5184(a1, id),
       player_5278(player), f527c(1), f5280(1), id_5284(id), f5288(0), f528c(0), f5290(0), f5294(0),
@@ -141,7 +141,7 @@ TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 #include <string.h>
 extern float g_save_version_6611fc;
 extern int g_664554;
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 class A56AC30 {
 public:
     void SetName_411540(int id, char* name);   // 0x411540
@@ -818,7 +818,7 @@ public:
     void Set_40CE70(int p, int kind, int v);
     void M_408050(int p, int v);
 };
-class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
+class Map56BE30 { public: PTRINT Find_49A920(int type, float x, float y, int a4, int a5, PTRINT a6); };
 #include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30

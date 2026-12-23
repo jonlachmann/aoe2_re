@@ -10,24 +10,24 @@
 
 
 struct List55FA40 {
-    int* data;   // +0
+    PTRINT* data;   // +0
     int count;   // +4
     int limit;   // +8
-    int cap;     // +C
+    PTRINT cap;     // +C
     int Resize_440A20(int n);
     void Clear() { count = 0; }
     int Contains_567FC0(const int& v);
-    int AddUnique_568000(int v);
-    int* At_56F940(int i);
+    int AddUnique_568000(PTRINT v);
+    PTRINT* At_56F940(int i);
     // Inlined form of 0x56F940.
-    int* At(int i)
+    PTRINT* At(int i)
     {
         if (i > cap - 1)
             Grow(i + 1);
         return &data[i];
     }
-    int& Ref(int i) { return *At(i); }
-    void Remove(int v)
+    PTRINT& Ref(int i) { return *At(i); }
+    void Remove(PTRINT v)
     {
         int i = 0;
         for (; i < cap; i++)
@@ -39,7 +39,7 @@ struct List55FA40 {
                 count = 0;
         }
     }
-    int Contains(const int& v)   // as 0x567FC0
+    int Contains(const PTRINT& v)   // as 0x567FC0
     {
         for (int k = 0; k < count && k < cap; k++)
             if (data[k] == v) return 1;
@@ -47,21 +47,21 @@ struct List55FA40 {
     }
     void Resize(int n)
     {
-        int nc;
+        PTRINT nc;
         if (n < cap)
             nc = n;
         else
             nc = (cap + 32 > n) ? cap + 32 : n;
-        int* p = (int*)new_5F8F60(nc * 4);
+        PTRINT* p = (PTRINT*)new_5F8F60(nc * 4);
         if (!p) return;
         for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
-        int* old = data;   // the original: delete [] data
+        PTRINT* old = data;   // the original: delete [] data
         free_5F90B0(old);
         data = p;
         cap = nc;
     }
     void Grow(int n) { Resize(n); }
-    void AddInline(int v)
+    void AddInline(PTRINT v)
     {
         if (Contains(v)) return;
         if (count > cap - 1) Grow(count + 1);
@@ -320,7 +320,7 @@ public:
 class Player55FA40 {
 public:
     Unit55FA40* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-    Obj55FA40* Get_410F20(int key);
+    Obj55FA40* Get_410F20(PTRINT key);
     char pad_00[0xf0];
     Vt55FA40* f0f0;        // +F0
     char pad_f4[0x1348 - 0xf4];
@@ -486,7 +486,7 @@ public:
     void Append_566470(int k, int v);
     float Nearest_566A50(Obj55FA40* o, int walls, int* id);
     void Bounds_5676C0(Obj55FA40* o, int a2, int a3, int* lo, int* hi);
-    void Rebuild_567A50(int player, unsigned int since);
+    void Rebuild_567A50(PTRINT player, unsigned int since);
     void Add_567980(int id);
     void Bump_567AE0(int player, int col, char inc);
     int Get_567B50(int a, int b);

@@ -94,7 +94,7 @@ C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 #include <string.h>
 extern float g_save_version_6611fc;
 extern int g_group_load_buf_75faf0[60];
-extern void __cdecl sub_4BE980(int fd, void* p, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* p, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56FB00)
@@ -280,7 +280,7 @@ public:
     RGE_Action_Object* U() { return (RGE_Action_Object*)this; }
 };
 int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float range,
-                       int c, int d, int e, int f, int g, int h);
+                       PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
 #endif
 
 static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_ai_group_bit_masks_629bb8[b]; }

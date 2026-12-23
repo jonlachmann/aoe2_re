@@ -59,7 +59,7 @@ public:
 // 0x408880 — conditional call on the object referenced at +0x130.
 class T405F50 {
 public:
-    void Append_405F50(int a1);     // unresolved callee at 0x405F50
+    void Append_405F50(PTRINT a1);     // unresolved callee at 0x405F50
 };
 
 #ifndef MATCHED_NATIVE
@@ -88,7 +88,7 @@ public:
 };
 #endif
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
@@ -181,14 +181,14 @@ struct T4080A0Task {
 // and with a6 != 0 the 0x407E80 setup (a1..a5). Real C++ ctor (EH state 0).
 class B407AA0 {
 public:
-    B407AA0(int a1, int a2, int a3, int a4, int a5, int a6);   // 0x48BF30
+    B407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);   // 0x48BF30
     ~B407AA0();
     virtual void V0();
 };
 class T_407AA0 : public B407AA0 {
 public:
-    T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6);
-    int M_407E80(int a1, int a2, int a3, int a4, int a5);
+    T_407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6);
+    int M_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
 };
 #endif
 
@@ -556,7 +556,7 @@ public:
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x407AA0)
-T_407AA0::T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6)
+T_407AA0::T_407AA0(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6)
     : B407AA0(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
@@ -777,7 +777,7 @@ void RGE_Action_Object::Reinit_407E50(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x407E80)
-int RGE_Action_Object::Init_407E80(int a1, int a2, int a3, int a4, int a5)
+int RGE_Action_Object::Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
     RGE_Action_Object::Init_48C330(a1, a2, a3, a4, a5);
     this->byte_4e = 0x28;
@@ -1124,7 +1124,7 @@ void RGE_Action_Object::ChangeOwner_408960(RGE_Player* a1)
 
 // 0x408990 — vtable +0x60: update the action list (slot +0x18), then 0x48E8F0.
 MATCH_FUNC(0x408990)
-void RGE_Action_Object::Retype_408990(int a1)
+void RGE_Action_Object::Retype_408990(PTRINT a1)
 {
     actions_130->Update_18(a1);
     Change_48E8F0(a1);

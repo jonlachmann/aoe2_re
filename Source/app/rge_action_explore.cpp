@@ -19,7 +19,7 @@ RGE_Action_Explore* RGE_Action_Explore::Init_4039B0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4039E0)
-RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(int a1, PTRINT a2, float a3, float a4, float a5)
+RGE_Action_Explore* RGE_Action_Explore::Init_4039E0(PTRINT a1, PTRINT a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (RGE_Task*)a2;

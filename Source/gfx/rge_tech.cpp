@@ -51,7 +51,7 @@ public:
     void M_4AC420(short id, unsigned char on);
 };
 
-extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
 
 #include "gfx/C_vt62094C.hpp"
 

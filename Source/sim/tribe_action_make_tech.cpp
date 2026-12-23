@@ -11,7 +11,7 @@
 // 0x54AB40 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6290C4, code 0x67; reads the tech id (+0x40) and +0x44.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class T54AB40Action {
 public:
     T54AB40Action(int file, int unit, int a3);
@@ -78,7 +78,7 @@ TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
 }
 
 MATCH_FUNC(0x54ABE0)
-TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(int a1, int a2, int a3)
+TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(PTRINT a1, int a2, int a3)
 {
     Init_409600(a1, 1);
     this->f44 = a3;

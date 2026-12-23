@@ -23,7 +23,7 @@ public:
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
     void SetF8_4A3410(int a, int b);
-    int M_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+    int M_4A4570(void* parent, void* out, PTRINT text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int text, int text2, PTRINT x, int y, int w, int h,

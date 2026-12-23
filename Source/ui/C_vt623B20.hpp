@@ -32,7 +32,7 @@ public:
     PTRINT field_1774;              // +0x1774 (after the copied payload)
     enum { kSizeof = 0x1778 };   // new(0x1778) before the ctor 0x4CAE20 in 0x4C56B0 / 0x4C13A0 (was a 4-byte tail pad)
 
-    RGE_RMM_Terrain_Generator* Init_4CAE20(PTRINT a1, int a2, void* src);
+    RGE_RMM_Terrain_Generator* Init_4CAE20(PTRINT a1, PTRINT a2, void* src);
     char Build_4CAE60();
     void GradeGrid_4CB2A0();
     void LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2);

@@ -2,6 +2,7 @@
 // base ctor 0x4B0F30 / dtor 0x4B11A0). Setup 0x44B500 builds the buttons;
 // +0x800 is the help topic string id, +0x804 the screen to return to.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt6225E0.hpp"   // TDialogPanel
@@ -25,7 +26,7 @@ public:
     TButtonPanel* ok_90c;            // +0x90C ok button
     TButtonPanel* help_910;         // +0x910 more-help button (WinHelp)
 
-    void Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y);
+    void Setup_44B500(TPanel* parent, char* back, PTRINT text, int topic, int x, int y);
     int Notify_44B860(void* who, int code, int a3, int a4);
     int Mouse_44B920(int a1, int x, int y, int a4, int a5);
     TRIBE_Dialog_Help* D_44B3E0(int flags);   // 0x44B3E0 scalar deleting dtor (slot 0)

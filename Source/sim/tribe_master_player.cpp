@@ -1,3 +1,4 @@
+#include "ptrint.h"
 #include "C_vt62B4E8.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt62B450.hpp"
@@ -12,9 +13,9 @@ class TRead59BA00Base {
 public:
     void Read_498350(int a1, unsigned char type, int a3, int a4, short idx);
 };
-class TR597AB0 : public TObj59B8A0 { public: TR597AB0(int, int, int, short, int); char p_[0x1b8 - 4]; };
-class TR596220 : public TObj59B8A0 { public: TR596220(int, int, int, short, int); char p_[0x214 - 4]; };
-class TR599030 : public TObj59B8A0 { public: TR599030(int, int, int, short, int); char p_[0xc4 - 4]; };
+class TR597AB0 : public TObj59B8A0 { public: TR597AB0(PTRINT, int, int, short, int); char p_[0x1b8 - 4]; };
+class TR596220 : public TObj59B8A0 { public: TR596220(PTRINT, int, int, short, int); char p_[0x214 - 4]; };
+class TR599030 : public TObj59B8A0 { public: TR599030(PTRINT, int, int, short, int); char p_[0xc4 - 4]; };
 
 // 0x59BB70 is the constructor of the next class in .rdata (vtable 0x62B4E8,
 // right after 0x62B450): kept with this TU (formerly sim/free_sim.cpp).

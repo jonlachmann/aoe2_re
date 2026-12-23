@@ -3,11 +3,12 @@
 // 0x41A280 load. Defined in app/C_vt61DA40.cpp; constructed by the master
 // object factories 0x499E70 / 0x49A3A0 (type 20).
 #pragma once
+#include "ptrint.h"
 
 #ifndef MATCHED_NATIVE
 class B41A160 {
 public:
-    B41A160(int fd, int a2, int a3);   // 0x526920
+    B41A160(int fd, PTRINT a2, int a3);   // 0x526920
     ~B41A160();
     virtual void V0();
 };

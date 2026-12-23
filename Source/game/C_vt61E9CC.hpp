@@ -15,6 +15,6 @@ public:
     int field_168;                // +0x168 cleared by setup
     PTRINT field_16c;                // +0x16C setup a9
 
-    int Setup_443B00(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+    int Setup_443B00(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7,
                      int a8, PTRINT a9);
 };

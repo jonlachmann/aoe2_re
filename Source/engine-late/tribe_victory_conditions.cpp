@@ -10,12 +10,12 @@
 extern char g_vt_62C5A4;
 class Tc5D0370 {
 public:
-    void Init_5D0370(int a1);
+    void Init_5D0370(PTRINT a1);
 };
 // 0x5C3090 — 4-arg ctor: base 0x5CFFB0 then vtable 0x62C5A4.
 class Tc5CFFB0 {
 public:
-    void Load_5CFFB0(int a1, int a2, PTRINT a3, int a4);
+    void Load_5CFFB0(PTRINT a1, int a2, PTRINT a3, int a4);
 };
 
 // 0x5C30E0..0x5C3140 — TRIBE_Victory_Conditions (the tribe score object): node type 100
@@ -35,7 +35,7 @@ public:
 #include <stdio.h>
 
 MATCH_FUNC(0x5C3090)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(int a1, int a2, int a3, int a4)
+RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(PTRINT a1, int a2, int a3, int a4)
 {
     ((Tc5CFFB0*)this)->Load_5CFFB0(a1, a2, a3, a4);
     *(void**)this = &g_vt_62C5A4;
@@ -43,7 +43,7 @@ RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C3090(int a1, int a2, int 
 }
 
 MATCH_FUNC(0x5C30C0)
-RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C30C0(int a1)
+RGE_Victory_Conditions* RGE_Victory_Conditions::Init_5C30C0(PTRINT a1)
 {
     ((Tc5D0370*)this)->Init_5D0370(a1);
     *(void**)this = &g_vt_62C5A4;

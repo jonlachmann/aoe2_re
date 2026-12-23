@@ -280,13 +280,13 @@ public:
     T629C5CRes res_3720;          // +0x3720
     char pad_3721[0x5278 - 0x3721];
     GPTR(T629C5CRetask) retask_5278; // +0x5278
-    RGE_Static_Object* Get_410F20(int id);
+    RGE_Static_Object* Get_410F20(PTRINT id);
     RGE_Static_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
 };
 
 // A unit's +0x6C action (C_vt61D5A8 accessors).
-class T629C5CAction { public: int Id_5BF820(); int Target_412C00(); int Id_412BD0(); int M_5BFA50(); int HasOrderType_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
+class T629C5CAction { public: int Id_5BF820(); int Target_412C00(); int Id_412BD0(); PTRINT M_5BFA50(); int HasOrderType_417220(int id); void Candidates_417040(int player, int* ids, int* n, int max); };
 // World +0x1E4 object (0x5E2CF0), the formation planner: 0x440760 estimates a
 // fight between two id lists (body in gfx/free_gfx.cpp as a stdcall; called as
 // a member from 0x5815E0).

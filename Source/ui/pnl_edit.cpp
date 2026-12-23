@@ -54,7 +54,7 @@ public:
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
 class T4B3120Target {
 public:
-    void* WndProc_4B3950(int a1, int a2, PTRINT a3, int a4);
+    void* WndProc_4B3950(PTRINT a1, int a2, PTRINT a3, int a4);
 };
 
 #ifndef MATCHED_NATIVE
@@ -404,7 +404,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4B3120)
-void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
+void* __stdcall sub_4B3120(PTRINT a1, int a2, int a3, int a4)
 {
     void* p = g_iat_GetWindowLongA_61C370(a1, -0x15);
     if (p)
@@ -715,7 +715,7 @@ PTRINT TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4B3950)
-int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam)
+PTRINT TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, PTRINT wparam, unsigned int lparam)
 {
     int pt[2];
     int a4;

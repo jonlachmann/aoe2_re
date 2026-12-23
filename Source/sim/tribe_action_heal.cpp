@@ -34,14 +34,14 @@ public:
     char pad_08[0x20 - 0x08];
     float x_20, y_24, z_28;       // +0x20
     char pad_2c[4];
-    int type_30;                  // +0x30
+    PTRINT type_30;                  // +0x30
 };
 class C_vt6287CC_542A80 : public T542A80Action {
 public:
-    C_vt6287CC_542A80(PTRINT unit, int type, T542A80Target* target);
+    C_vt6287CC_542A80(PTRINT unit, PTRINT type, T542A80Target* target);
 };
 MATCH_FUNC(0x542A80)
-C_vt6287CC_542A80::C_vt6287CC_542A80(PTRINT unit, int type, T542A80Target* target)
+C_vt6287CC_542A80::C_vt6287CC_542A80(PTRINT unit, PTRINT type, T542A80Target* target)
     : T542A80Action(unit, 1)
 {
     type_30 = type;

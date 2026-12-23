@@ -471,7 +471,7 @@ public:
 
     RGE_View* Delete_5D2210(int flags);
     void GetSize_5D6120(unsigned short* a, unsigned short* b);
-    int Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+    int Setup_5D2410(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                      char* name);
     void Sub_5D25C0();
     void Sub_5D28D0();

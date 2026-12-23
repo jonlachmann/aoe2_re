@@ -5,6 +5,7 @@
 // ---- from Source/ui/C_vt623BA8.cpp
 // TRIBE_RMM_Script_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
+#include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt623BA8.hpp"
@@ -19,7 +20,7 @@ extern void sub_4C5640();
 extern char g_vt_623BA8;
 class Tc4C5540 {
 public:
-    void Other_4C5540(int a1, int a2);
+    void Other_4C5540(PTRINT a1, int a2);
 };
 
 class Td4cbd80 {
@@ -88,7 +89,7 @@ extern int g_rms_log_73fe44;
 // first test, like the original. Guest-only (RmsVt6239A8 vcall view).
 
 MATCH_FUNC(0x4CBD40)
-TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::Init_4CBD40(int a1, int a2)
+TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::Init_4CBD40(PTRINT a1, int a2)
 {
     ((Tc4C5540*)this)->Other_4C5540(a1, a2);
     *(void**)this = &g_vt_623BA8;

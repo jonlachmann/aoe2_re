@@ -98,8 +98,8 @@ public:
     char pad_00[4];
     S622368Item** items;          // +0x04
     int count;                    // +0x08
-    int Add_49A260(void* obj);
-    int Remove_49A310(void* obj, int a);
+    PTRINT Add_49A260(void* obj);
+    int Remove_49A310(void* obj, PTRINT a);
     void SweepDead_49A6A0();
     void M_49A670();
     void Save_49A610(int stream);
@@ -116,10 +116,10 @@ struct S622368Slot {
 class S622368WorldSub {
 public:
     int Queue_43DA20(int, int, int, int, int, int, int, int, int, int, int, int, int);
-    void SendOrder_43D500(int* a0, int a1, int a2, int a3, int a4);
+    void SendOrder_43D500(int* a0, int a1, PTRINT a2, int a3, int a4);
     void SendAddAttribute_43D9A0(int p, int id, float v);
     void SendResign_43DC40(int p, int a, int b);
-    void Send0C_43DC80(int p, int a1, int a2, int a3);
+    void Send0C_43DC80(int p, int a1, PTRINT a2, int a3);
     void Send04_43D950(int a0, short a1, int a2, int a3, int a4);
     void Send19_43E320(char p, int a, int b);
     void Send1A_43E360(char p, int a);
@@ -127,13 +127,13 @@ public:
     void Send1E_43E440(char p, int a, int b);
     void Send18_43E2E0(char p, int a);
     void SendStance_43DEC0(void* a0, int a1, int a2);
-    void SendMove_43D830(void* a0, int a1, int a2, int a3, int a4);
-    void SendPatrol_43E0C0(void* a0, int a1, int a2, int a3, int a4);
+    void SendMove_43D830(void* a0, int a1, PTRINT a2, int a3, int a4);
+    void SendPatrol_43E0C0(void* a0, int a1, int a2, PTRINT a3, PTRINT a4);
     void Send16_43E1A0(void* a0, int a1, int a2, int a3);
     void SendFormation_43E240(void* a0, int a1, char a2, int a3);
     void Send1C_43E3A0(char p, int a1, int a2, int a3, int a4, int a5, int a6);
-    void SendGuard_43DF60(void* a0, int a1, int a2);
-    void SendFollow_43E010(void* a0, int a1, int a2);
+    void SendGuard_43DF60(void* a0, int a1, PTRINT a2);
+    void SendFollow_43E010(void* a0, int a1, PTRINT a2);
     void SendWaypoint_43DCF0(void* a0, int a1, int a2, int a3);
     void SendStop_43D620(void* a0, short a1);
     void Send02_43D6D0(void* a0, int a1, void* a2, int a3, int a4);
@@ -256,7 +256,7 @@ public:
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
     virtual bool CmdMove_4ADFB0(int a1, int a2, int a3);                             // +0x0B4
     virtual bool CmdWork_4AE030(PTRINT a1, int a2, int a3);                             // +0x0B8
-    virtual bool CmdOrder_4AE130(int a1, int a2, int a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
+    virtual bool CmdOrder_4AE130(PTRINT a1, int a2, int a3);                            // +0x0BC (TRIBE 59EC80 Build_59EC80)
     virtual bool CmdOrder_4AE1C0(int a1, int a2, int a3, int a4);                    // +0x0C0
     virtual bool CmdStop_4AE200();                                                   // +0x0C4
     virtual bool CmdCreate_4AE260(int a1, int a2, int a3, int a4);                   // +0x0C8
@@ -277,8 +277,8 @@ public:
     virtual bool Cmd1E_4AE760(int a, int b);                                         // +0x104
     virtual bool Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6);       // +0x108
     virtual bool Cmd1D_4AE7F0(int a);                                                // +0x10C
-    virtual int Added_4AE810(void* obj, int a, int b);                               // +0x110 (TRIBE 5A0F60 AddObject_5A0F60)
-    virtual void Removed_4AE880(void* obj, int a, int b, int c);                     // +0x114 (TRIBE 5A1020 Remove_5A1020)
+    virtual PTRINT Added_4AE810(void* obj, int a, int b);                               // +0x110 (TRIBE 5A0F60 AddObject_5A0F60)
+    virtual void Removed_4AE880(void* obj, int a, int b, PTRINT c);                     // +0x114 (TRIBE 5A1020 Remove_5A1020)
     virtual void Slot_118();                                                         // +0x118 4378C0 M_4378C0 (shared stub); TRIBE 5A0EE0 Log_5A0EE0
     virtual void Notify_4AE900(int a, int b, int c, int d, int e, int f);                 // +0x11C (TRIBE 5A19C0 Notify_5A19C0)
     virtual void Slot_120(int a1, int a2);                                           // +0x120 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A1CF0 Track_5A1CF0

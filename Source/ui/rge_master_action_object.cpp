@@ -18,7 +18,7 @@
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 typedef int (__cdecl* TMasterScanF1)(void* f, char* fmt, float* a);
@@ -505,7 +505,7 @@ RGE_Master_Action_Object* RGE_Master_Action_Object::Clone_474390()
 }
 
 MATCH_FUNC(0x474400)
-int RGE_Master_Action_Object::GetAct_474400(short id)
+PTRINT RGE_Master_Action_Object::GetAct_474400(short id)
 {
     if (id != -1 && id < *(short*)((char*)(void*)actions_F8 + 8))
         return (*(int**)((char*)(void*)actions_F8 + 4))[id];

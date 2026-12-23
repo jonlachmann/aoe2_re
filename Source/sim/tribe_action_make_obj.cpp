@@ -41,7 +41,7 @@ public:
 };
 // 0x546770 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x628B7C, code 0x66; reads type/progress/+0x48, then the sound ids.
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class C_vt628B7C_546770 : public T546850Action {
 public:
     C_vt628B7C_546770(int file, int unit);
@@ -236,7 +236,7 @@ char TRIBE_Action_Make_Obj::Update_546BA0()
 // The store looks like the write-back of a memory-homed local cached in ebp.
 #ifndef MATCHED_NATIVE
 class RGE_Action_Object;
-class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
 class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T546CC0World
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt

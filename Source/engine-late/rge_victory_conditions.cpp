@@ -16,7 +16,7 @@ extern char g_vt_62C5A4;
 // state, then each 0x34-byte node (object / player ids resolved through the
 // owner's world, players through `remap`; unresolved ids mark the node n/a),
 // and from version 1.0 the +0x1C/+0x18 score items (2.0 adds +0x20/+0x24).
-extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
+extern void __cdecl rge_read_4BE980(PTRINT fd, void* buf, int size);
 MATCH_FUNC(0x5CFFB0)
 RGE_Victory_Conditions* RGE_Victory_Conditions::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap,
                                                  char has_ver)
@@ -311,7 +311,7 @@ unsigned char RGE_Victory_Conditions::Refresh_5D0700()
 
 // 0x5D0760 — run 0x5D1540 on every list node that references attribute attr.
 MATCH_FUNC(0x5D0760)
-void RGE_Victory_Conditions::Notify_5D0760(int attr)
+void RGE_Victory_Conditions::Notify_5D0760(PTRINT attr)
 {
     ScoreNode5C30C0* n = head_4;
     while (n) {

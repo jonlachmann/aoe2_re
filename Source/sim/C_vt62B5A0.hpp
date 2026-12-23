@@ -141,7 +141,7 @@ class TB5Set {                    // object list (add 0x499D90 / remove 0x499DD0
 public:
     char pad_00[4];
     TB5Node* head_04;             // +0x04
-    void Remove_499DD0(TB5Obj* obj, int flag);
+    void Remove_499DD0(TB5Obj* obj, PTRINT flag);
     void Add_499D90(TB5Obj* obj);
 };
 struct TB5ObjList {
@@ -185,7 +185,7 @@ public:
     void SendWork_58E3E0(TB5Obj** objs, short n, TB5Obj* o, char c);
     void SendBuild_58DA50(TB5Obj** objs, short n, short id, float x, float y, int a);
     void SendWall_58DBF0(TB5Obj** objs, short n, short id, int a2, int a3, int a4, int a5);
-    void SendUnitOrder_58E4A0(TB5Obj** objs, short n, int a, int b, int c, float x, float y, int d);
+    void SendUnitOrder_58E4A0(TB5Obj** objs, short n, int a, int b, PTRINT c, float x, float y, int d);
     void SendUnload_58E5E0(TB5Obj** objs, short n, int a, int b, int c, int d);
     void SendSell_58E910(char player, unsigned char a, int obj);
     void SendBuy_58E950(char player, unsigned char a, int obj);
@@ -236,7 +236,7 @@ public:
 // AI resource-site tracker created at 0x59BE33 and stored at player +0x1674.
 #include "sim/S538660.hpp"
 
-class TB5List104 { public: void BindUnit_550380(int a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
+class TB5List104 { public: void BindUnit_550380(PTRINT a1, int a2); void M_550600(int a1, int a2, int a3, int a4, int a5, int a6, int a7); };
 class TB5Obj1658 {
 public:
     char pad_000[0x104];
@@ -491,7 +491,7 @@ public:
 
     void Update_59D370();
     void Base_408650(PTRINT fd);     // folded empty base save
-    void LoadGated_4AB660(int a1, int a2, int a3);
+    void LoadGated_4AB660(int a1, PTRINT a2, int a3);
     void Save_59D800(int fd);
     void Save_59CE70(int fd);
     void LoadGated_59DAC0(int a1, int a2, int a3);
@@ -531,7 +531,7 @@ public:
     char Cmd_59F030(int a, int b);
     char Cmd_59F0A0();
     char Repair_59F2A0(TB5Obj* t);
-    char Cmd_59F400(int a);
+    char Cmd_59F400(PTRINT a);
     char Cmd_59F490(int a1, int a2);
     char Cmd_59F500(TB5Obj* t);
     char Cmd_59F6B0(unsigned char a);
@@ -547,7 +547,7 @@ public:
     void SetA_5A4800(short index, unsigned char v);   // b_16cf[index] = v
     void SetB_5A4820(short index, unsigned char v);   // b_16d8[index] = v
     int M_5A4A60(short idx, char b, char code, short a4, void* a5);   // stub: returns 1
-    void Set_5A5490(int unused, int index);           // +0x1BAE[index] = 1
+    void Set_5A5490(PTRINT unused, int index);           // +0x1BAE[index] = 1
     double Sum_5A5AD0(int a2);    // negated type-4 costs of master a2
     int DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
                  unsigned char d, char e, short f, char* text);
@@ -561,7 +561,7 @@ public:
     void Res_59FCF0();
     int GetSN_5A0EB0(int a);
     int Notify_5A0F30(int a1, int a2, int a3, int a4, int a5);
-    int AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
+    PTRINT AddObject_5A0F60(void* obj, int a2, int a3);      // vtable +0x110
     void Remove_5A1020(TB5Obj* o, int a2, int a3, int a4);
     void M_5A1310(int a1, int a2, int a3, int a4, int a5);
     void SetStance_5A1370(int a1, int a2);
@@ -596,14 +596,14 @@ public:
     void Dump_5A1FC0(void* f, int detail);   // 0x5A1FC0 debug dump
     void Flags_5A2640();          // 0x5A2640 selection class flags
     void SetState_59E1F0(char st);
-    void Load_4AB2C0(int fd, int a2, float ver);
+    void Load_4AB2C0(int fd, PTRINT a2, float ver);
     void Load_59D890(int fd, int a2, float ver);
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRINT b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
     void SetStance_5A47A0(short p, char v);   // moved from RGE_Player (rename.py)
     char Can_59F980(int id, float f, int b);   // moved from RGE_Player (rename.py)
-    char Can_59FA60(int id, int a, int b, int c);   // moved from RGE_Player (rename.py)
+    char Can_59FA60(int id, PTRINT a, int b, int c);   // moved from RGE_Player (rename.py)
     int ViewX_5A5B10();   // moved from RGE_Player (rename.py)
     int ViewY_5A5B50();   // moved from RGE_Player (rename.py)
 };

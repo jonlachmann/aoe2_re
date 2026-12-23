@@ -150,7 +150,7 @@ public:
 #ifndef MATCHED_NATIVE
 #include <string.h>
 extern float g_save_version_6611fc;
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 class B_571B70 {                     // AI module base: ctor 0x4119E0, dtor 0x411A30
 public:
     B_571B70(int a4, int player);
@@ -347,8 +347,8 @@ struct S574CA0Obj {
     char pad_40[0x48 - 0x40];
     char state_48;
 };
-struct S574CA0Sub104 { int Next_54FED0(int a1); };
-struct S574CA0Sub1030 { int M_550C70(int a1, int a2, void* a3, unsigned long a4, int a5); };
+struct S574CA0Sub104 { PTRINT Next_54FED0(int a1); };
+struct S574CA0Sub1030 { PTRINT M_550C70(PTRINT a1, int a2, void* a3, unsigned long a4, int a5); };
 struct S574CA0Sub1658 { void Step_562790(); };
 struct S574CA0IntVec {
     int* data;
@@ -388,7 +388,7 @@ struct S574CA0Player {
     char pad_1659[0x1990 - 0x1659];
     S574CA0IntVec ids_1990;
     int Count_410E10(int type);
-    int Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
+    PTRINT Find_410F40(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10);
     S574CA0Obj* Find_4111E0(int a1, int a2, int a3);
 };
 
@@ -443,7 +443,7 @@ public:
     void Groups_5787C0();
     void Prune_579070();
     int Nearest_57B7B0(S574CA0Pt* pt);
-    int Build_57C4D0(int a1, int a2, int a3, unsigned long a4);
+    int Build_57C4D0(int a1, PTRINT a2, PTRINT a3, unsigned long a4);
     int M_57C830(int idx, S574CA0Obj* obj);
     void Order_57CB10(int idx, S574CA0Obj* obj);
     void Regroup_57DE40();
@@ -572,7 +572,7 @@ public:
     void Step_57BAC0();
     void Hit_57BF70(int, int);
     int Try_57C0D0(int, int);
-    int Add_580950(int);
+    PTRINT Add_580950(int);
     void Add_580A20(int);
     int Update_576120(unsigned long t0, unsigned long limit);
 };
@@ -585,7 +585,7 @@ public:
 // parameters; these calls pass a float range / a by-value tile point.
 #include "sim/C_vt627094.hpp"   // folded: T57C830Path, T5461F0Unit, U401000
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
-                       int c, int d, int e, int f, int g, int h);
+                       PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
 #endif
 static inline void SetGroupTarget_5774F0(T629C5CGroup* g, float x, float y, float z)
 {
@@ -661,7 +661,7 @@ static inline void WaitB5782D0(T629C5CGroup* g, unsigned int t) { g->time_130 = 
 // 0x578600 — point an idle 0x6D/0x6A group at the nearest recorded enemy
 // (0x563200) its first unit can reach (0x4A7CC0) and start task 9.
 int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, Vector3 pb, float range,
-                       int c, int d, int e, int f, int g, int h);
+                       PTRINT c, int d, int e, int f, PTRINT g, PTRINT h);
 
 // 0x5787C0 — group task driver. Pass 1: idle (task 0/1) attack groups that
 // are full, gathered (0x571540) and flagged start their attack task (0x69 ->
@@ -974,7 +974,7 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 
 class S57SetBulk {
 public:
-    void SetInt_573F50(int v);
+    void SetInt_573F50(PTRINT v);
 };
 
 #include "sim/C_vt627844.hpp"
@@ -1414,7 +1414,7 @@ void TribeTacticalAIModule::Refresh_573CC0()
 }
 
 MATCH_FUNC(0x573F50)
-void S57SetBulk::SetInt_573F50(int v)
+void S57SetBulk::SetInt_573F50(PTRINT v)
 {
     *(int*)((char*)this + 0xf4) = v;
 }
@@ -1659,7 +1659,7 @@ int S574CA0::Update_574CA0()
                         break;
                     S574CA0Obj* obj = ((S574CA0Obj*)player_f4->game_f0->world_8c->GetObject_5EA420(player_f4->ids_1990.At(k - 1)));
                     if (obj && obj->state_48 == 0) {
-                        int busy = player_f4->Find_410F40(-1, -1, -1, 0x25a, -1, obj->id_4, -1, -1, -1, -1);
+                        PTRINT busy = player_f4->Find_410F40(-1, -1, -1, 0x25a, -1, obj->id_4, -1, -1, -1, -1);
                         bool wall = obj->type_8->cls_16 == 0x1b;
                         if (!busy && (!wall || n < 2)) {
                             S574CA0Pt pt;
@@ -1704,7 +1704,7 @@ int S574CA0::Update_574CA0()
             if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || ExplorationDone_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
-                        int r = player_f4->sub_104.Next_54FED0(0);
+                        PTRINT r = player_f4->sub_104.Next_54FED0(0);
                         if (r && Build_57C4D0(-1, r, 0, start) == 1)
                             time_eb4 = player_f4->game_f0->world_8c->world_time_10;
                     }
@@ -1713,7 +1713,7 @@ int S574CA0::Update_574CA0()
             break;
         case 14:
             if (fe44 == 1) {
-                int r = player_f4->sub_1030.M_550C70(fe5c, fe40, d38, start, 0);
+                PTRINT r = player_f4->sub_1030.M_550C70(fe5c, fe40, d38, start, 0);
                 if (r && Build_57C4D0(fe40, fe5c, r, start) == 1)
                     time_eb4 = player_f4->game_f0->world_8c->world_time_10;
                 if (fe44 == 1)

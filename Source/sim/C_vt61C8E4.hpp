@@ -26,7 +26,7 @@ public:
 
     int M_54BE10();
     void Clear_403F50(void* a1);
-    RGE_Action_Gather* Init_403EF0(int a1, RGE_Task* a2, float x, float y, float z);
+    RGE_Action_Gather* Init_403EF0(PTRINT a1, RGE_Task* a2, float x, float y, float z);
     void Restart_403FC0(char a1);
     int SetTarget_405440(U403FC0* t, float x, float y, float z);
     int SetWorkTarget_405510(U403FC0* t, float x, float y, float z);

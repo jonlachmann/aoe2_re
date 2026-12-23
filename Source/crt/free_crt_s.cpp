@@ -230,7 +230,7 @@ void __cdecl sub_5FDCD4(int a1, int a2, int a3, int a4)
 // 0x5FD7A5 — zero for a null pointer, else the 0x6043AA total plus the
 // pointer value itself.
 MATCH_FUNC(0x5FD7A5)
-int __cdecl mbsninc_5FD7A5(int a1, int a2)
+PTRINT __cdecl mbsninc_5FD7A5(PTRINT a1, int a2)
 {
     if (a1 == 0)
         return 0;

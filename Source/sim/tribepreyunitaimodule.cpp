@@ -37,7 +37,7 @@ struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 class T584300Finder {
 public:
     RGE_Static_Object* Find_49A920(int kind, float x, float y, int a, int b, PTRINT c);
-    RGE_Static_Object* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
+    RGE_Static_Object* Find_49AAD0(int kind, float x, float y, int a, int b, PTRINT c);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
 class T584300Owner {

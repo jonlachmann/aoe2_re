@@ -39,7 +39,7 @@ public:
     void SetInt_4A38F0(int v);
     int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                   int font, int a9, int a10, int a11);
-    int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h,
+    int Text_4A4570(void* parent, void* out, PTRINT text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
     int M_4A6730(void* parent, void* out, int a3, int a4, int a5, int a6, int c7, int c8,
                  int c9, int c10, int a11, int a12);

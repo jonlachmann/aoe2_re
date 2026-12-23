@@ -36,7 +36,7 @@ extern "C" int __stdcall Hook_42F640(void* obj);
 extern "C" void __stdcall Hook_5B9DF0(void* obj);
 extern "C" int __stdcall IsHumanPlayer_42D610(void* obj, int index);
 extern "C" char* __stdcall PlayerLabel_425530(void* obj, int index);
-extern "C" void* __stdcall FindPanel_49F630(int id);
+extern "C" void* __stdcall FindPanel_49F630(PTRINT id);
 extern "C" int __stdcall IsPlaying_520C40(void* obj);
 extern "C" void __stdcall Stop_520BA0(void* obj);
 extern "C" void __stdcall Stop_5200A0();

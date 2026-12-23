@@ -210,7 +210,7 @@ struct T48CF00Map {
 
 class T48CF00Effects {
 public:
-    void Add_524420(int id, float x, float y, float z, int player, int flags, int extra);
+    void Add_524420(PTRINT id, float x, float y, float z, int player, int flags, int extra);
 };
 
 struct T48CF00Proto {
@@ -275,7 +275,7 @@ public:
     virtual void RemoveSprite_52A440(int v);                                // +0x048 0x52A440
     virtual void ChangeOwner_408960(RGE_Player* a1);                                // +0x04C 0x408960
     virtual void SetType_408010(RGE_Master_Static_Object* a1);                               // +0x05C 0x408010
-    virtual void Retype_408990(int a1);                                // +0x060 0x408990
+    virtual void Retype_408990(PTRINT a1);                                // +0x060 0x408990
     virtual void Kill_408030();                                     // +0x070 0x408030
     virtual void Turn_48E940(int steps);                                     // +0x080 0x48E940
     virtual bool IsReloaded_407B30();                                     // +0x084 0x407B30
@@ -390,7 +390,7 @@ public:
     virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
     virtual int Clear_48DFC0(int x0, int y0, int x1, int y1, float range);                                     // +0x2F8 0x48DFC0
     virtual int Line_48DE30(int* from, int* to, float range, int* out);                                     // +0x2FC 0x48DE30
-    virtual int Init_48C330(int a1, int a2, int a3, int a4, int a5); // +0x300 0x48C330
+    virtual int Init_48C330(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x300 0x48C330
     virtual int SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6, int a7, int a8); // +0x304 0x48EAE0
     virtual void Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6); // +0x308 0x408370
     virtual void Attach_408770(short id);                        // +0x30C 0x408770
@@ -400,7 +400,7 @@ public:
     virtual void AppendAction_408880(int a1);                               // +0x31C 0x408880
     virtual void* MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5); // +0x320 0x408AB0
     virtual void NotifyAI_408C40(int kind, RGE_Action_Object* target, float x, float y, float z); // +0x324 0x408C40
-    virtual int Init_407E80(int a1, int a2, int a3, int a4, int a5); // +0x328 0x407E80
+    virtual int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5); // +0x328 0x407E80
     virtual void* Make_407F50();                              // +0x32C 0x407F50
 
     RGE_Action_Object* D_407D30(int flags);   // 0x407D30 scalar deleting dtor (slot 0, dispatch Del)
@@ -455,7 +455,7 @@ public:
     void Reset_492210();          // 0x492210
     void Set_52C120();            // 0x52C120 (RGE_Static_Object)
 
-    void Change_48E8F0(int a1);        // 0x48E8F0
+    void Change_48E8F0(PTRINT a1);        // 0x48E8F0
     int GrowWaypoints_48E4F0(int n);       // 0x48E4F0 grow the +0xD8 record array
     int Load_48C430(int fd, int a2);  // 0x48C430 base load
     void Save_48C860(void* fd);   // 0x48C860 base save

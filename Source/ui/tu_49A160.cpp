@@ -11,7 +11,7 @@
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern float g_save_version_6611fc;                                      // save-file version
 
@@ -84,7 +84,7 @@ C_vt621ECC* C_vt621ECC::Ctor_49A160(int cap, int grow)
 // 0x49A1A0 — load: capacity and grow step (save version >= 10.98), then the
 // items, each led by a nonzero kind byte, through slot 0.
 MATCH_FUNC(0x49A1A0)
-void C_vt621ECC::Load_49A1A0(int fd, int arg)
+void C_vt621ECC::Load_49A1A0(int fd, PTRINT arg)
 {
     if (g_save_version_6611fc >= 10.98f) {
         sub_4BE980(fd, &cap_C, 4);

@@ -69,9 +69,9 @@ public:
     void Set_49C2F0(unsigned char on, float v);
     void Reset_49BCC0();
     void Set_49C270(char a, int* b, int c);
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n, Hit_496480** hits, int max, int p10, int p11, int p12);
+    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n, Hit_496480** hits, int max, int p10, PTRINT p11, int p12);
     void Line_49BF00(float x0, float y0, float x1, float y1, int p7);
-    bool Clear_49C310(float x0, float y0, float x1, float y1, int flags, int p10, int p11, int p12);
+    bool Clear_49C310(float x0, float y0, float x1, float y1, int flags, int p10, PTRINT p11, int p12);
 };
 
 // Growable node-pointer array {data, count, cap} (inlined grow-by-doubling).
@@ -160,7 +160,7 @@ public:
     PTRINT Radius_494DA0(float r);
     bool Check_494DE0(float x, float y);
     void Clear_494D00(int n);
-    bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, int p11, int p12);
+    bool Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id, float r, Path_496480* path, int p10, PTRINT p11, int p12);
     void Clear_494680();
     void Prep_494750(int a);
     void Step_494970(int a);
@@ -176,13 +176,13 @@ public:
     void BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9, int* list, int cnt);
     int FindObs_495880(float* lo, float* hi);
     Node_496480* Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* g, int obs, int vert, int c, char d);
-    int Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, int p11, int p12, char* ok);
+    int Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, Obj_496480* t, float r, float range, int p7, int flags, int a, int p10, Path_496480* paths, int* arr, int max, int* cnt, PTRINT p11, int p12, char* ok);
     void Reset_497D40();
     void Reset_497D60();
     void Remove_495F80(int a, Node_496480* n);
     bool Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496480* out, int* obs, int* vert);
     bool Expand_495260(int a, int p7, float r, int p10, PTRINT p11, int p12);
-    void Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, int p11, int p12);
+    void Build_497C80(Path_496480* path, Node_496480* n, int p7, int p10, PTRINT p11, int p12);
 
     bool Near_(Node_496480* n, Pt2_496480* g, float r)
     {
@@ -198,5 +198,5 @@ public:
         return -1;
     }
     int Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
-                    Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode);
+                    Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode);
 };

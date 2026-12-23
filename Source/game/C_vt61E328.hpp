@@ -268,8 +268,8 @@ public:
     void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
     float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0
     void OrderAttack_436220(int a, int b);
-    int Init_407E80(int a1, int a2, int a3, int a4, int a5);
-    int Init_434970(int a1, int a2, int a3, int a4, int a5);
+    int Init_407E80(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
+    int Init_434970(PTRINT a1, PTRINT a2, int a3, int a4, int a5);
     void Init_434900(int a1, int a2, int a3, int a4, int a5); // 0x434900
     int Init_407E50(int a1, int a2, int a3, int a4, int a5);
     void Save_434B20(int fd);     // 0x434B20
@@ -280,19 +280,19 @@ public:
     int OrderEnter_4367C0(int id, int a2); // 0x4367C0
     int OrderGather_436500(int id, int a2); // 0x436500
     int UseUnit_435EB0(int id, int a2); // 0x435EB0
-    void Save_407FD0(int fd);
+    void Save_407FD0(PTRINT fd);
     void Attack_435840(short* a, short* b); // 0x435840
     void Armor_435900(short* a, short* b);  // 0x435900
     void StopActions_4088A0();
     void StopActions_434BC0();
-    void SetType_408010(int a);
+    void SetType_408010(PTRINT a);
     void Retype_408990(RGE_Combat_Object* a1);
-    void M_52AE50(int a1, int a2);
+    void M_52AE50(PTRINT a1, int a2);
     void SetType_434BF0(int a);
     bool Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
     bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6);
     void Retype_435DF0(RGE_Combat_Object* a1);
-    void Attach_435A50(int a1, int a2);
+    void Attach_435A50(PTRINT a1, int a2);
     void M_436BA0(RGE_Combat_Object* target);
     int TargetId_436C70();
     float TargetY_436CF0();

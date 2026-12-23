@@ -3,6 +3,7 @@
 // the fields (and vtable slots) present are the ones those views used, placed at
 // their offsets; the rest of the layout and the base class are not modelled yet.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -91,7 +92,7 @@ public:
     void Flash_5D3AA0(int id, int ms, int kind, int clear);   // RGE_View
     void ClearMarkers_5C5500();
     void Preview_5D5210();
-    char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out, int any);
+    char Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, G62C7CCPick* out, PTRINT any);
     int Screen_5D6000(int tx, int ty, int* sx, int* sy, int a5);
     void Draw_5C68A0();
     int Click_5C7840(int x, int y);
@@ -105,14 +106,14 @@ public:
     int Slot40_5DFF50(int a, int b, int c, int d);
     int Slot45_5E0C90(int a, int b, int c, int d);
     int M_5C56B0(int code, int a, int b, int c, int d);
-    int Find_5E1F30(int a, int b, int c, int d, int e, int f, int g, int h);
+    PTRINT Find_5E1F30(int a, int b, PTRINT c, int d, int e, PTRINT f, PTRINT g, int h);
     int Base_5EA410(RGE_Action_Object* o);
     int Order_5E1470(int a, int b, int c, int d, int e);
     int EditDrag_5DAFC0(int a, int b, int c, int d, int e);
     int Slot37_5C5520(int a, int b, int c, int d);
     int Slot40_5C55D0(int a, int b, int c, int d);
     int Slot45_5C5640(int a, int b, int c, int d);
-    int Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h);
+    PTRINT Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h);
     int Slot61_5C7C90(RGE_Action_Object* o);
     int Slot62_5C7CE0(RGE_Action_Object* o, int m);
     int Thunk_5C7E30(int a, int b, int c, int d, int e);

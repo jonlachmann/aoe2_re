@@ -4,6 +4,7 @@
 // VisBits, the global w x h visibility bit words behind g_vis_rows_77227c (0x5DE630).
 // VisPlayer / VisMap are TU-local views of the player and the map.
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 
@@ -34,11 +35,11 @@ public:
     void Fill_5DDB90(unsigned char v);
     void ExploreAll_5DDC60();
     float Ratio_5DDCF0();
-    int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, int a7);
+    int Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, PTRINT a7);
     int ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6);
-    void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7);
-    int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
-    void UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7);
+    void Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, PTRINT a7);
+    int ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, PTRINT a7);
+    void UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, PTRINT a7);
     VisSpan* Spans_5DDD00(int r, int square);
 };
 

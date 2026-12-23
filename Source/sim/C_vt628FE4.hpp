@@ -29,7 +29,7 @@ class T628FE4Obj;
 #include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 class T628FE4List {
 public:
-    T628FE4Obj* Find_49A6F0(int a1, int id, float x, float y, int a5, int a6, int a7);
+    T628FE4Obj* Find_49A6F0(int a1, int id, float x, float y, int a5, int a6, PTRINT a7);
 };
 class T628FE4Player {
 public:

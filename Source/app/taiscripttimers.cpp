@@ -4,12 +4,12 @@
 #include "Function.hpp"
 #include "app/S411A40.hpp"
 
-extern void __cdecl sub_4BE980(int fd, void* buf, int n);
+extern void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x411A40 — ctor: the world in +0x00, all 80 timers off.
 MATCH_FUNC(0x411A40)
-TAIScriptTimers* TAIScriptTimers::Init_411A40(int v)
+TAIScriptTimers* TAIScriptTimers::Init_411A40(PTRINT v)
 {
     world_0 = v;
     for (int i = 0; i < 0x50; i++)
@@ -19,7 +19,7 @@ TAIScriptTimers* TAIScriptTimers::Init_411A40(int v)
 
 // 0x411A60 — load ctor: 8 x 10 timers from the save file.
 MATCH_FUNC(0x411A60)
-TAIScriptTimers* TAIScriptTimers::Load_411A60(int fd, int owner)
+TAIScriptTimers* TAIScriptTimers::Load_411A60(int fd, PTRINT owner)
 {
     world_0 = owner;
     for (int i = 0; i < 8; i++)

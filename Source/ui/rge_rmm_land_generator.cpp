@@ -22,7 +22,7 @@ public:
 // and +0x1458 byte instead), +0x24 = 1.0f, literal vtable store.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C3030)
-RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(PTRINT a1, int a2, void* a3)
+RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(PTRINT a1, PTRINT a2, void* a3)
 {
     ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(a1, a2, 1);
     SET_VTABLE(this, 62388C);

@@ -439,11 +439,11 @@ struct ViewAnimNode {
 extern "C" void __cdecl sub_6199C0(PTRINT a1);
 extern "C" void __cdecl sub_619820(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5, int a6, int a7);
 extern "C" void __cdecl sub_619860(int a1);
-extern "C" void __cdecl sub_619BC0(int a1, int a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8);
+extern "C" void __cdecl sub_619BC0(PTRINT a1, int a2, PTRINT a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" void __cdecl sub_619940(int a1, int a2);
 extern "C" void __cdecl sub_619980(int a1, int a2);
-extern "C" void __cdecl sub_61B1A0(int a1, int a2, int a3);
-extern "C" void __cdecl sub_61B1E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+extern "C" void __cdecl sub_61B1A0(PTRINT a1, int a2, int a3);
+extern "C" void __cdecl sub_61B1E0(PTRINT a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 #include "engine-late/V5D_Rect.hpp"
 #include "engine-late/V5D_Clip.hpp"
 #include "engine-late/V5D_DrawArea.hpp"
@@ -654,7 +654,7 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
 // GDI objects, the water shape, tile spans (0x5D25C0), the per-level hit pools
 // and the rest (0x5D28D0). The "%s.shp" name is formatted but unused.
 MATCH_FUNC(0x5D2410)
-int RGE_View::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int RGE_View::Setup_5D2410(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          char* name)
 {
     char path[260];
@@ -3474,7 +3474,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 int ny = n->f10;
                 int jj;
                 for (jj = 0; jj < this->draw_list_34c->f74; jj++) {
-                    int fr = n->f40->Frame_51F360(n->f44);
+                    PTRINT fr = n->f40->Frame_51F360(n->f44);
                     sub_61B1A0(fr, n->f14, n->f18);
                     V5D_Node* m = this->draw_list_34c->f6c[jj];
                     if (m) {

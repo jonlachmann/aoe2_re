@@ -11,7 +11,7 @@
 // 0x403CF0 / 0x403DE0 — the type-5 action ctors (real C++ ctors over the
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -213,7 +213,7 @@ T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
 #endif
 
 MATCH_FUNC(0x403EF0)
-RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+RGE_Action_Gather* RGE_Action_Gather::Init_403EF0(PTRINT a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);

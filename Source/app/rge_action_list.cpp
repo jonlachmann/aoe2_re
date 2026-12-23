@@ -17,7 +17,7 @@ extern char g_vt_61CAB4f;
 
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 class V4057F0 {
 public:
@@ -31,7 +31,7 @@ public:
     virtual void Vt_2();
     virtual void Vt_3();
     virtual void Vt_4();
-    virtual void Save_14(int fd);               // slot +0x14
+    virtual void Save_14(PTRINT fd);               // slot +0x14
 };
 
 // sub_405860 (VA 0x405860) - member: walks the list at +8 and calls virtual
@@ -77,7 +77,7 @@ LOADCLS(406230, 0x44)   // type 0x15
 #include "vtable.h"
 
 MATCH_FUNC(0x405790)
-C_cluster_405790* C_cluster_405790::Init_405790(int v)
+C_cluster_405790* C_cluster_405790::Init_405790(PTRINT v)
 {
     SET_VTABLE(this, 61CAB4);
     field_4 = v;
@@ -142,7 +142,7 @@ void T4058C0Target::Clear_405860()
 
 // 0x405880 — save: each object's slot +0x14, then a zero end word.
 MATCH_FUNC(0x405880)
-void RGE_Action_List::Save_405880(int fd)
+void RGE_Action_List::Save_405880(PTRINT fd)
 {
     short end;
     for (N4061C0* node = this->head_08; node != 0; node = node->next_4)
@@ -429,7 +429,7 @@ int RGE_Action_List::Retarget_406140(RGE_Static_Object* t, float x, float y, flo
 
 // 0x406170 — the head node's first dword (the current action), 0 if empty.
 MATCH_FUNC(0x406170)
-int RGE_Action_List::CurrentAction_406170()
+PTRINT RGE_Action_List::CurrentAction_406170()
 {
     int* v1 = (int*)this->head_08;
     if (v1)
@@ -454,7 +454,7 @@ void* RGE_Action_List::FindByType_406180(int a1)
 
 // 0x4061B0 — the current action's +0x30 dword, 0 if the list is empty.
 MATCH_FUNC(0x4061B0)
-int RGE_Action_List::CurrentTask_4061B0()
+PTRINT RGE_Action_List::CurrentTask_4061B0()
 {
     char* obj = ((char *)this->head_08);
     if (obj != 0)

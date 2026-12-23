@@ -7,6 +7,7 @@
 // options screen's own 0x503xxx slots/fields (dtor 0x503E00 is a local view
 // in the .cpp).
 #pragma once
+#include "ptrint.h"
 
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
@@ -62,7 +63,7 @@ public:
     int Nop_407C00(int a, int b);
     int Nop_407C10(int a, int b, int c, int d);
     void Nop_4237A0();
-    int Nop_4364F0(int a, int b);
+    int Nop_4364F0(PTRINT a, PTRINT b);
     int GetDesignH_4474F0();
     int GetDesignW_447500();
     int Nop_5C6890(int a, int b, int c, int d, int e);

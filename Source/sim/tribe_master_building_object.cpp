@@ -4,7 +4,7 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62B198.hpp"
 
-void __cdecl sub_4BE980(int fd, void* buf, int n);
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);
 extern float g_save_version_6611fc;
 
 // 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
@@ -100,7 +100,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 // `this` (ecx passes through; the callee pops the four 4-byte args).
 class S47A930Fwd {
 public:
-    int Snap_47A930(int a1, int a2, int a3, int a4);
+    int Snap_47A930(PTRINT a1, PTRINT a2, PTRINT a3, int a4);
 };
 
 // 0x596E50 — slot factory: allocate a guest 0x258-byte object and run ctor

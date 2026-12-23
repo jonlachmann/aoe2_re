@@ -150,7 +150,7 @@ public:
     virtual int M_4A3DE0(void* parent, void* out, char* text, int id, PTRINT x, int y, int w, int h, int font, int a10, int a11);
     virtual int M_4A4010(void* parent, void* out, int x, int y, int w, int h, int a7, int a8);
     virtual void vs_68(); virtual void vs_69(); virtual void vs_70(); virtual void vs_71();
-    virtual int M_4A4570(void* parent, void* out, int id, int x, int y, int w, int h, int font, int a9, int a10, int a11);
+    virtual int M_4A4570(void* parent, void* out, PTRINT id, int x, int y, int w, int h, int font, int a9, int a10, int a11);
     virtual void vs_73();
     virtual int M_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h, int font, int a9, int a10, int a11);
     virtual void vs_75();
@@ -172,7 +172,7 @@ public:
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int v);
-    void GetString_4A2140(int id, char* buf, int len);
+    void GetString_4A2140(PTRINT id, char* buf, int len);
     char* GetString_4A2180(int id);
     void Make_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);   // 0x4A4830, result unused
@@ -1247,7 +1247,7 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 // copy (guided_search's goto_join on the -1 arm gave 3, the same copy in the changed arm 0): the two identical
 // copies cross-jump (changed arm -> -1 block's `ba0 = M()`), the same-civ arm keeps the tail after the chain.
 MATCH_FUNC(0x4F6610)
-int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
+PTRINT TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
 {
     char buf[0x400];
     if (!Snd_4F6610())

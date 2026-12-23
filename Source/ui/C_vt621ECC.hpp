@@ -39,7 +39,7 @@ public:
 // The array's own slot 0 (0x49A3A0): load one item of the given kind.
 class TArrLoader {
 public:
-    virtual void LoadItem_0(unsigned char kind, int fd, int arg);
+    virtual void LoadItem_0(unsigned char kind, int fd, PTRINT arg);
 };
 // The pathing map (0x483F00 path search) and its point-list output.
 class TArrPath {
@@ -82,7 +82,7 @@ public:
 
     C_vt621ECC* Ctor_49A160(int cap, int grow);
     TArrItem** Add_49A260(TArrItem* p);
-    void Load_49A1A0(int fd, int arg);
+    void Load_49A1A0(int fd, PTRINT arg);
     void Grow_49A290();
     void Remove_49A310(TArrItem* p, TArrItem** slot);
     void LoadItem_49A3A0(unsigned char kind, int fd, int arg); // 0x49A3A0 slot 0

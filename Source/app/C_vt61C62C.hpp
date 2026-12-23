@@ -75,5 +75,5 @@ public:
 
     RGE_Action_Bird* D_403DC0(int flags);   // 0x403DC0 scalar deleting dtor
     RGE_Action_Bird* Init_402990(int a1, int a2);
-    RGE_Action_Bird* Init_4029C0(int a1, PTRINT a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
+    RGE_Action_Bird* Init_4029C0(PTRINT a1, PTRINT a2, int a3, int a4, int a5);   // 0x4029C0 ctor body (type 0xA)
 };

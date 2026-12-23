@@ -28,7 +28,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // 0x4116E0 / 0x411760 — 0x1C8-byte record the unit AI loads on the stack
 // (50 8-byte slots, two ids, a point, five ids, flags). Constructor: ids
 // and the point (ctor 0x4BD7C0) as member initialisers, then the defaults.
-void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
+void __cdecl sub_4BE980(PTRINT fd, void* buf, int n);   // read
 #include "app/S4116E0_4116E0.hpp"
 MATCH_FUNC(0x4116E0)
 S4116E0_4116E0::S4116E0_4116E0() : field_190(-1), field_194(-1), pt_198(0, 0, 0)

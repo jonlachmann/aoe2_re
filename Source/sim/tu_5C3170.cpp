@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/sim/C_diam_map.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/sim/C_diam_map.cpp
+#include "ptrint.h"
 #include "C_diam_map.hpp"
 #include "crt/win32_imports.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
@@ -16,7 +17,7 @@
 #include "sim/C_cluster_524360.hpp"
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_diam_map_rge.hpp"
-extern int g_game_sound_id_740680;
+extern PTRINT g_game_sound_id_740680;
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
 // re-target the command issuer, refresh the active ping if it is the same

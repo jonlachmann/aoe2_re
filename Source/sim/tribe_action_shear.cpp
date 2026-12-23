@@ -45,7 +45,7 @@ public:
     int y_24;                     // +0x24
     int z_28;                     // +0x28
     char pad_2c[4];
-    int target_30;                // +0x30
+    PTRINT target_30;                // +0x30
 };
 class C_vt628FE4_5492A0 : public T5492A0Action {
 public:
@@ -64,7 +64,7 @@ public:
 
 class C_vt628FE4_549350 : public T5492A0Action {
 public:
-    C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj);
+    C_vt628FE4_549350(T5492A0Unit* unit, PTRINT target, T5492A0Obj* obj);
 };
 
 // 0x549400 — dtor: drop the carried load (0x54A720), stop the unit's work
@@ -158,7 +158,7 @@ TRIBE_Action_Shear* TRIBE_Action_Shear::D_549330(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x549350)
-C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, int target, T5492A0Obj* obj)
+C_vt628FE4_549350::C_vt628FE4_549350(T5492A0Unit* unit, PTRINT target, T5492A0Obj* obj)
     : T5492A0Action(unit, 1)
 {
     target_30 = target;

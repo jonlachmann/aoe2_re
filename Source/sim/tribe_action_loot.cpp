@@ -16,7 +16,7 @@
 // target and keeps its object id; type kind 1 tells the unit's sound object
 // 0x2DB/0x277.
 #ifndef MATCHED_NATIVE
-void __cdecl sub_4BE980(int file, void* buf, int len);
+void __cdecl sub_4BE980(PTRINT file, void* buf, int len);
 class T541250Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -208,7 +208,7 @@ public:
 // 8 heads for the nearest own drop site for the carried resource (no site ->
 // report 0x203/0x261, state 2; empty-handed -> state 3).
 class RGE_Static_Object;
-class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
 #include "sim/C_vt627094.hpp"   // folded: T5415A0Obj

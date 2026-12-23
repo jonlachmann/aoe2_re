@@ -45,7 +45,7 @@ extern "C" int __stdcall Hook_42F640(void* obj);
 extern "C" void __stdcall Hook_5B9DF0(void* obj);
 extern "C" int __stdcall IsHumanPlayer_42D610(void* obj, int index);
 extern "C" char* __stdcall PlayerLabel_425530(void* obj, int index);
-extern "C" void* __stdcall FindPanel_49F630(int id);
+extern "C" void* __stdcall FindPanel_49F630(PTRINT id);
 extern "C" int __stdcall IsPlaying_520C40(void* obj);
 extern "C" void __stdcall Stop_520BA0(void* obj);
 extern "C" void __stdcall Stop_5200A0();
@@ -107,7 +107,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 // 0x5B42F0 / 0x5B4350 / 0x5B43B0 — slot +0x38 / +0x34 / +0x3C overrides: new
 // the tribe-specific objects (ctors 0x5C09E0, 0x5C0950, 0x5C0BB0(a, 0)).
 class C_New5C09E0 { public: C_New5C09E0(int a1); char pad[0x1c]; };
-class C_New5C0950 { public: C_New5C0950(int a1); char pad[0x1c]; };
+class C_New5C0950 { public: C_New5C0950(PTRINT a1); char pad[0x1c]; };
 class C_New5C0BB0 { public: C_New5C0BB0(int a1, int a2); char pad[0x61f8]; };
 
 // 0x5B4420 — show the "Status Screen" with text: reuse the registered one
@@ -410,11 +410,11 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 class T42DBC0 { public: int CheckLobbyLaunch_42DBC0(); };                        // [this+0x1B0] screen manager
-class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, int a2, PTRINT a3, int a4, int a5); };
+class T51D140 { public: char pad_00[0x840]; T51D140(PTRINT a1, PTRINT a2, PTRINT a3, int a4, int a5); };
 class T4F2390 { public: char pad_00[0xdc]; int field_dc; char pad_e0[0x7f0 - 0xe0]; T4F2390(); };
 class T4A5D40 { public: void MessageBox_4A5D40(char* text, PTRINT a2, int a3, int a4, int a5); };
 class T4F4920 : public T4A5D40 { public: char pad_00[0xdbc]; T4F4920(); };
-class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); };
+class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(PTRINT a1); };
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* lobby_15f0; T15F0* Get15F0() { return lobby_15f0; } };
 
@@ -580,7 +580,7 @@ public:
 class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D3970(); };
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
-class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
+class T4E91A0 { public: char pad_00[0x978]; T4E91A0(PTRINT a1, int a2, int a3, int a4); };
 
 #endif // !MATCHED_NATIVE
 
