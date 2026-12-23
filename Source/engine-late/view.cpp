@@ -4127,6 +4127,8 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // a memset, one zero register per pair) in the order spare, tail, head, hit_used, after x -= rect_l_90; count without
 // a copy. Left: the layer loop's exit reloads `this` before count (the original count first).
 // 2026-12-23 wave 11 (2): joint search over 14 spots and 10 more in pairs (loop counters, exits, guards): 2.
+// 2026-12-23 wave 11, second pass (2): joint search (286 variants: declaration order, count / found_level init, guards, loop
+// forms, pool addressing, count++ forms): 2.
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4629,6 +4631,8 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // 2026-12-23 wave 11 (25 -> 11, joint search): cases 7 and 8 and the default arm each end with their own compare /
 // SetRedraw / return. Left: the pw slot pointer (its `mov eax,ecx` copies are not in the original); without it
 // (plain world-> everywhere) the best of 350 variants is 47.
+// 2026-12-23 wave 11, second pass (11): joint search (510 variants: each of the 8 world reads as world / *pw / cast / base
+// cast, both SetPos lines with a world local or ny/nx locals, pw's place, the 1/16 factor, ox/oy order, exit form): 11.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
