@@ -3063,25 +3063,30 @@ float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
 }
 
 // 2026-12-21 wave 6 (114 -> 101: three world_x_38/world_y_3c reads through inline accessors; E5's accgreedy).
+// 2026-12-23 wave 11 (101 -> 40): both corner blocks written plainly in corner order (x0,y0 .. x3,y3) with the world
+// position in locals, corner 0 reading the members. Four joint grids (9000+ compiles). Left: x0 and y2 swap home slots;
+// the original loads both positions before corner 0 and keeps x0/x3 and y0/y1 as separate computations.
 WIP_FUNC(0x532030)
 char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
     int f0 = 0, f1 = 0, f2 = 0, f3 = 0;
     int cnt;
     TRIBE_Master_Building_Object* m = (TRIBE_Master_Building_Object*)master_08;
-    float rx = m->radius_x_34;
-    float ry = m->radius_y_38;
     float px = p->f34 + p->f34 + 0.1f;
     float py = p->f38 + p->f38 + 0.1f;
+    float rx = m->radius_x_34;
+    float ry = m->radius_y_38;
     float x0, y0, x1, y1, x2, y2, x3, y3;
+    float wxa = world_x_38;
+    float wya = world_y_3c;
     x0 = world_x_38 - (rx + px);
     y0 = AcG532030_16(this) + (ry + py);
-    float tmp1 = x2 = rx + px + world_x_38;
-    x1 = tmp1;
-    y1 = world_y_3c + (ry + py);
-    float tmp2 = y3 = world_y_3c - (ry + py);
-    y2 = tmp2;
-    x3 = world_x_38 - (rx + px);
+    x1 = rx + wxa + px;
+    y1 = (ry + py) + wya;
+    x2 = rx + wxa + px;
+    y2 = wya - (ry + py);
+    x3 = wxa - (rx + px);
+    y3 = wya - (ry + py);
 #define W_532030 ((RGE_Game_World*)owner_0C->map_8c)
     if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x0, (int)(y0 - 1.0f), &cnt, 0) != -1
         && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x0 + 1.0f), (int)y0, &cnt, 0) != -1)
@@ -3176,13 +3181,17 @@ char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* o
                     return 1;
         }
     } while (tx != -1.0f && ++i <= 2);
-    x0 = AcG532030_15(this) - (rx + 0.5f);
-    float tmp4 = x1 = AcG532030_15(this) + rx + 0.5f;
-    x2 = tmp4;
-    y0 = world_y_3c + ry + 0.5f;
-    y1 = (world_y_3c + ry) + 0.5f;
-    y3 = y2 = world_y_3c - (ry + 0.5f);
-    x3 = world_x_38 - (rx + 0.5f);
+    float wxb = world_x_38;
+    float wyb = world_y_3c;
+    float hxb = rx + 0.5f;
+    x0 = world_x_38 - hxb;
+    y0 = ry + AcG532030_16(this) + 0.5f;
+    x1 = wxb + hxb;
+    y1 = wyb + ry + 0.5f;
+    x2 = wxb + hxb;
+    y2 = wyb - (ry + 0.5f);
+    x3 = wxb - hxb;
+    y3 = y2;
     for (s = x0 + 1.0f; s < x1; s += 1.0f)
         if (SpotFree_532C10(p, s, y0, ox, oy))
             return 1;
