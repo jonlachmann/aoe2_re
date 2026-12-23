@@ -3935,7 +3935,9 @@ void TRIBE_Game::QuitGame_5B8800()
 // arm (no src local, no gotos), an early return when Ptr9A9 is 0, `return 0` / `return ok` at the end. Now
 // only frame slots differ: orig {count, names ptr} 10 {nextId, p} 1C saved 20 {idx, speed} 24 team 28 k 2C
 // colour 30 ptype 34; ours {nextId, names} 10 saved 1C {count, k} 20 p 24 colour 28 team 2C idx 30 ptype 34.
-WIP_FUNC(0x5B88C0)
+// 2026-12-23 wave 11 round 3 (32 -> 0): the last loop's player number is held in nextId, not in the first loop's p. The
+// frame pass orders slots by reference count (slotlog); only 5 + 3 references on one variable give the original's order.
+MATCH_FUNC(0x5B88C0)
 int TRIBE_Game::LaunchGame_5B88C0(int a1)
 {
     T5B88C0Setup setup;
@@ -4093,19 +4095,19 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     }
     for (s = 0; s < 8; s++)
     {
-        p = 0;
+        nextId = 0;
         for (i = 1; i < 9; i++)
         {
             if (Get_422210(i) == s + 1)
             {
-                p = i;
+                nextId = i;
                 break;
             }
         }
-        if (p == 0)
+        if (nextId == 0)
             continue;
-        ptype = SLOTS_5B88C0->PlayerState_42D580(p);
-        idx = p - 1;
+        ptype = SLOTS_5B88C0->PlayerState_42D580(nextId);
+        idx = nextId - 1;
         k = Get_5BAFF0(idx) - 1;
         if (ptype == 4 || g_664568 == 1 || (g_664568 == 2 && s > 0))
             setup.cflag[s] = 4;
@@ -4134,7 +4136,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
             } while (dup);
         }
         if (Get9AA_4217C0() && ptype == 2)
-            strncpy_5FCB40(setup.names[s], SLOTS_5B88C0->PlayerName_42DB70(p), 0x40);
+            strncpy_5FCB40(setup.names[s], SLOTS_5B88C0->PlayerName_42DB70(nextId), 0x40);
         else
         {
             if (Get9D4_421780() && setup.cflag[s] == 0)
@@ -4170,7 +4172,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
                 else
                     GetString_41C920(Get_5BB030(idx) + 0x1130, setup.names[s], 0x41);
             }
-            SLOTS_5B88C0->SetName_42E360(p, setup.names[s]);
+            SLOTS_5B88C0->SetName_42E360(nextId, setup.names[s]);
         }
         setup.team[s + 1] = k + 1;
         setup.color[s] = k;
