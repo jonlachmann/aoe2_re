@@ -2,11 +2,11 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
 class B44B470_4B11A0 {
 public:
     virtual void vslot_00();
     ~B44B470_4B11A0();            // 0x4B11A0
-    char pad_04[0x904 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
-#endif

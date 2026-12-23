@@ -2,6 +2,5 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-#ifndef MATCHED_NATIVE
-class T44C1E0Opts { public: T44C1E0Opts(int a1, TPanel* parent); char pad_00[0x8f0]; };     // 0x447E00
-#endif
+#include "gfx/C_vt61EEA0.hpp"
+class T44C1E0Opts { public: T44C1E0Opts(int a1, TPanel* parent); char pad_00[sizeof(TRIBE_Dialog_Config)]; };     // 0x447E00

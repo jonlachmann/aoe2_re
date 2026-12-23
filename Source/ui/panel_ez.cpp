@@ -66,19 +66,12 @@ public:
 // The vtable store must be compiler-emitted (before the EH state = 0 store),
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
-#ifndef MATCHED_NATIVE
 #include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt622060_4A2C00();
 };
-#else
-class C_vt622060_4A2C00 : public C_vt621F6C_4A00E0 {
-public:
-    ~C_vt622060_4A2C00();
-};
-#endif
 class T4A2C00Node {
 public:
     virtual void vslot_00(int a1);
@@ -673,6 +666,7 @@ public:
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
+#include "gfx/C_vt61F71C.hpp"
 // 0x4A5CE0..0x4A6160 — the message-box family: look the message up by
 // string id (0x4A2140, 0x200 bytes) or take it as text, create the named
 // dialog screen (0x814 bytes, ctor 0x44C790; default names "OKDialog",
@@ -684,7 +678,7 @@ public:
     T4A5D40Dlg(char* name);       // 0x44C790
     int Setup_44C870(TEasy_Panel* parent, char* shape, int shapeId, int a4, int a5,
                      int buttons, char* text, int w, int h, int a10);
-    char pad_00[0x814];
+    char pad_00[sizeof(C_vt61F71C)];
 };
 class T4A6160Dlg {
 public:
@@ -1075,7 +1069,7 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
         T4A2D50Sys** ps = (T4A2D50Sys**)&render_area_20->DrawSystem_0;
         (*ps)->flags_28 &= 1;
         ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (PTRINT)name_1c);
-        bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
+        bg_shape_480 = new TDrawArea(name, 0);
     }
     if (bg_shape_480 != 0) {
         int x0, y0, x1, y1;
@@ -1086,13 +1080,13 @@ void TEasy_Panel::SetupShadowArea_4A2D50(int force)
             w = width_14;
         if (h > height_18)
             h = height_18;
-        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
-            ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
-            if (((TDrawArea*)bg_shape_480)->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
+        if (bg_shape_480->Attach_45FB60(((PTRINT)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
+            bg_shape_480->Fill_460180(0, fill_color_468);
+            if (bg_shape_480->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
                 bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
-                ((TDrawArea*)bg_shape_480)->Set_461B40(bg_remap_460);
-                ((TDrawArea*)bg_shape_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
-                ((TDrawArea*)bg_shape_480)->Unlock_45FE10("panel_ez::setup_shadow_area");
+                bg_shape_480->Set_461B40(bg_remap_460);
+                bg_shape_480->RemapRect_461B50(0, 0, w - 1, h - 1);
+                bg_shape_480->Unlock_45FE10("panel_ez::setup_shadow_area");
             }
         }
     }
@@ -1142,8 +1136,8 @@ void TEasy_Panel::DrawBackground_4A2F90(int alt)
     {
         if (need_redraw_38 == 2 && draw_fill_320)
             render_area_20->Fill_460180(clip_rect_24, fill_color_alt_469);
-        w = bg_shape_480->width_18;
-        h = bg_shape_480->height_1c;
+        w = bg_shape_480->Width;
+        h = bg_shape_480->Height;
         switch (bg_mode_31C)
         {
         case 0:

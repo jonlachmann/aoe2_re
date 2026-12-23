@@ -1,6 +1,7 @@
 // TRIBE_Screen_Select_Scenario — panel_ez screen with vtable 0x6267F0 (87 slots). Deleting dtor
 // 0x51C770 (slot 0) runs the dtor body 0x51C810; 0x51CE40 is called by its
 // 0x51C990/0x51CA70 methods.
+#include "vtable.h"
 #include "ptrint.h"
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
@@ -10,7 +11,6 @@
 #include <string.h>
 
 
-#ifndef MATCHED_NATIVE
 typedef int (__cdecl *Sprintf2_51CD10)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 struct T51CD10Find {
@@ -19,7 +19,6 @@ struct T51CD10Find {
     unsigned long size;
     char name[260];
 };
-#endif
 
 // 0x51C320 — ctor ("Select Scenario Screen", vtable 0x6267F0): screen base
 // 0x4B9B30, child slots cleared (0x51C790), the "MP Setup Screen" looked up,
@@ -27,50 +26,6 @@ struct T51CD10Find {
 // shorter when the 0x4217B0 option is on) with its scroll bar and caption,
 // the difficulty drop-down (0x4217B0 only), OK/cancel/help buttons, fill and
 // select, then the tab ring; OK is disabled when nothing is selected.
-#ifndef MATCHED_NATIVE
-class T51C320List {
-public:
-    virtual void Delete_00(); virtual void Setup_04(); virtual void s02(); virtual void SetPosSize_0C();
-    virtual void SetColor_10(); virtual void SetActive_14(); virtual void SetPositioning_18(); virtual void SetFixedPos_1C();
-    virtual void SetRedraw_20(); virtual void RedrawOverlaps_24(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void DrawOffsetAlt_40(); virtual void Present_44(); virtual void s12(); virtual void Idle_4C();
-    virtual void Resize_50(); virtual void Paint_54(); virtual void Key_58(); virtual void Char_5C();
-    virtual void Command_60(); virtual void User_64(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
-    virtual void Wheel_80(); virtual void OwnWheel_84(); virtual void ExtraButton_88(); virtual void OwnExtraButton_8C();
-    virtual void Move_90(); virtual void LeftDown_94(); virtual void LeftHold_98(); virtual void LeftDrag_9C();
-    virtual void LeftUp_A0(); virtual void LeftDblClick_A4(); virtual void s2a(); virtual void s2b();
-    virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual void OwnChar_C0(); virtual void Notify_C4(); virtual void GetRect_C8(); virtual void Contains_CC();
-    virtual void SetFocus_D0(); virtual void SetTabLinks_D4(); virtual void s36(); virtual void HelpAt_DC();
-    virtual void s38(); virtual void AllOk_E4(); virtual void s3a(); virtual void s3b();
-    virtual void s3c(); virtual void s3d();
-    virtual void SetText_F8(int id);                              // +0xF8
-    void M_4BD680(int lines);
-    int M_4BD3E0();
-};
-class T51C320Panel {
-public:
-    virtual void Delete_00(); virtual void Setup_04(); virtual void s02(); virtual void SetPosSize_0C();
-    virtual void SetColor_10(); virtual void SetActive_14();
-    virtual void SetBevel_18(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
-                             int a8, int a9, int a10, int a11, int a12, int a13); // +0x18
-    void SetHelp_4A21B0(int id, int a2);
-    void SetDisabled_4AF980(int disabled);
-    char pad_04[0x2a8 - 4];
-    int hotkey_2a8;                // +0x2A8 hotkey
-    int hotkeyShift_2ac;
-    int hotkeyCtrl_2b0;
-    int hotkeyAlt_2b4;
-};
-class T51C320Drop {
-public:
-    void Clear_4B2AD0();
-    int AddString_4B2940(int text, int value);
-    int M_4B2A10(int v);
-    void SelectByValue_4B2810(int v);
-};
 class B51C320 {                   // real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     virtual void Delete_00(int a1);
@@ -88,13 +43,8 @@ public:
                  int a9, int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int x, int y, int w, int h, int font);
     void SetCurrChild_4A1DD0(void* child);
-    char pad_04[0x14 - 4];
-    int width_14;                 // +0x14
-    char pad_18[0xdc - 0x18];
-    int error_dc;                 // +0xDC error flag
-    char pad_e0[0xf8 - 0xe0];
-    int field_f8;                 // +0xF8
-    char pad_fc[0x7e4 - 0xfc];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt6267F0_51C320 : public B51C320 {
 public:
@@ -105,28 +55,7 @@ public:
     void ReadSelection_51CE40();
     void Select_51CE60();
     void Tabs_51CF50();
-    void* title_7e4;              // +0x7E4
-    void* select_label_7e8;              // +0x7E8
-    void* panel_7ec;              // +0x7EC
-    int field_7f0;                // +0x7F0 list x
-    int field_7f4;                // +0x7F4 list y
-    int field_7f8;                // +0x7F8 list w
-    int field_7fc;                // +0x7FC list h
-    T51C320List* scenario_list_800;       // +0x800
-    void* scrollbar_804;              // +0x804
-    int name_count_808;
-    void* names_80c;
-    void* field_810;
-    int list_filled_814;                // +0x814
-    char pad_818[0x834 - 0x818];
-    void* mp_setup_834;              // +0x834
-    T51C320Panel* ok_btn_838;      // +0x838
-    T51C320Panel* cancel_btn_83c;      // +0x83C
-    T51C320Panel* help_btn_840;      // +0x840
-    int selected_844;
-    void* difficulty_label_848;              // +0x848
-    T51C320Drop* difficulty_drop_84c;       // +0x84C
-    int relookup_850;                // +0x850
+#include "ui/select_scenario_fields.inc"
 };
 MATCH_FUNC(0x51C320)
 C_vt6267F0_51C320::C_vt6267F0_51C320()
@@ -146,21 +75,21 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     SetF8_4A3410(0x280, 0x1e0);
     if (!M_4A4570(this, &title_7e4, 0x25fa, 0x14, 0xa, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    field_7f8 = 0x1f4;
-    field_7f0 = 0x46;
-    field_7f4 = 0x46;
+    f_7f8 = 0x1f4;
+    f_7f0 = 0x46;
+    f_7f4 = 0x46;
     if (g_game_6645c4->Get9A9_4217B0())
-        field_7fc = 0x122;
+        f_7fc = 0x122;
     else
-        field_7fc = 0x15c;
-    if (!CreateList_4A5230(this, &scenario_list_800, field_7f0, field_7f4, field_7f8, field_7fc, 0xb))
+        f_7fc = 0x15c;
+    if (!CreateList_4A5230(this, &scenario_list_800, f_7f0, f_7f4, f_7f8, f_7fc, 0xb))
         return;
-    scenario_list_800->M_4BD680((field_7f8 - 0x3c) * width_14 / field_f8);
-    scenario_list_800->SetText_F8(0x25fd);
+    ((TTextPanel*)scenario_list_800)->M_4BD680((f_7f8 - 0x3c) * width_14 / design_w_F8);
+    ((TTextPanel*)scenario_list_800)->SetTextId_F8(0x25fd);
     if (!((TEasy_Panel*)this)->M_4A55F0(&scrollbar_804, scenario_list_800, 0x14))
         return;
-    ((T51C320Panel*)scrollbar_804)->SetHelp_4A21B0(-1, -1);
-    if (!M_4A4570(this, &select_label_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
+    ((TButtonPanel*)scrollbar_804)->SetHelp_4A21B0(-1, -1);
+    if (!M_4A4570(this, &select_label_7e8, 0x25fe, f_7f0, f_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
         return;
     if (g_game_6645c4->Get9A9_4217B0()) {
         if (!M_4A4570(this, &difficulty_label_848, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
@@ -187,26 +116,25 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     if (!M_4A3D40(this, &cancel_btn_83c, 0xfa2, 0, 0x14a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
     cancel_btn_83c->SetHelp_4A21B0(0x7532, -1);
-    T51C320Panel* b = cancel_btn_83c;
+    TButtonPanel* b = cancel_btn_83c;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
     if (!M_4A3D40(this, &help_btn_840, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
-    help_btn_840->SetBevel_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
+    help_btn_840->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     Fill_51CD10();
     list_filled_814 = 1;
     Select_51CE60();
     ReadSelection_51CE40();
     Tabs_51CF50();
     SetCurrChild_4A1DD0(scenario_list_800);
-    if (scenario_list_800->M_4BD3E0() == -1) {
+    if (scenario_list_800->GetSelection_4BD3E0() == -1) {
         ok_btn_838->SetDisabled_4AF980(1);
         SetCurrChild_4A1DD0(cancel_btn_83c);
     }
 }
-#endif
 
 class Td51c810 {
 public:
@@ -253,38 +181,19 @@ public:
     virtual void vslot_00(int a1);
     ~B51C810();                   // 0x4B9B50
     void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
 };
 class C_vt6267F0_51C810 : public B51C810 {
 public:
     virtual void vslot_00(int a1);
     ~C_vt6267F0_51C810();
-    void* title_7e4;              // +0x7E4
-    void* select_label_7e8;              // +0x7E8
-    void* panel_7ec;              // +0x7EC
-    char pad_7f0[0x800 - 0x7f0];
-    void* scenario_list_800;              // +0x800
-    void* scrollbar_804;              // +0x804
-    int name_count_808;                // +0x808
-    void** names_80c;             // +0x80C
-    void* field_810;              // +0x810
-    int list_filled_814;                // +0x814
-    void* panel_818;              // +0x818
-    char pad_81c[0x82c - 0x81c];
-    void* panel_82c;              // +0x82C
-    void* panel_830;              // +0x830
-    void* mp_setup_834;              // +0x834
-    void* ok_btn_838;              // +0x838
-    void* cancel_btn_83c;              // +0x83C
-    void* help_btn_840;              // +0x840
-    int selected_844;                // +0x844
-    void* difficulty_label_848;              // +0x848
-    void* difficulty_drop_84c;              // +0x84C
+#include "ui/select_scenario_fields.inc"
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51C810)
 C_vt6267F0_51C810::~C_vt6267F0_51C810()
 {
+    DTOR_VTABLE(this, 6267F0);
     Destroy_4A2120(&title_7e4);
     Destroy_4A2120(&select_label_7e8);
     Destroy_4A2120(&panel_7ec);
@@ -317,7 +226,6 @@ C_vt6267F0_51C810::~C_vt6267F0_51C810()
     Destroy_4A2120(&difficulty_label_848);
     Destroy_4A2120(&difficulty_drop_84c);
 }
-#endif
 
 // 0x51C990 — slot +0x4C (tick): fill the list on the first tick, re-activate
 // the game object, re-find the MP setup screen when asked, tick it, then the
@@ -355,6 +263,7 @@ int TRIBE_Screen_Select_Scenario::Msg_51CA30(unsigned a4, int a5)
     return r;
 }
 
+#include "ui/C_vt6251E4.hpp"
 // 0x51CA70 — slot +0xC4 (child notify): OK loads the selected scenario (or
 // reports it to the MP setup screen), cancel returns to the MP setup screen
 // or the main menu, help opens help; list double click = OK, selection
@@ -362,9 +271,8 @@ int TRIBE_Screen_Select_Scenario::Msg_51CA30(unsigned a4, int a5)
 class T51CA70Menu {
 public:
     T51CA70Menu();                // 0x4EB4B0
-    char pad_00[0xd2c];
+    char pad_00[sizeof(TRIBE_Screen_Main_Menu)];
 };
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51CA70)
 int TRIBE_Screen_Select_Scenario::Notify_51CA70(TPanel* who, int code, int a3, int a4)
 {
@@ -454,9 +362,8 @@ void TRIBE_Screen_Select_Scenario::Fill_51CD10()
         } while (findnext_5FEBDF(h, &fd) != -1);
     }
 }
-#endif
 
-// sub_51CE40 (VA 0x51CE40) - member: field_844 <- M_4BD3E0() of the object at
+// sub_51CE40 (VA 0x51CE40) - member: field_844 <- GetSelection_4BD3E0() of the object at
 // +0x800.
 MATCH_FUNC(0x51CE40)
 void TRIBE_Screen_Select_Scenario::ReadSelection_51CE40()

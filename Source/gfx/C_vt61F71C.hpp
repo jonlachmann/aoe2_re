@@ -10,10 +10,7 @@
 
 class C_vt61F71C : public TDialogPanel {
 public:
-    unsigned char button_set_800;      // +0x800 button set (0..4)
-    char pad_801[3];
-    TPanel* text_804;        // +0x804 message text
-    TButtonPanel* buttons_808[3];    // +0x808 buttons (parent code 0/1/2)
+#include "ui/dialog_name_list_fields.inc"
 
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, char mode, PTRINT text,

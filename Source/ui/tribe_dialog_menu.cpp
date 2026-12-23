@@ -3,6 +3,7 @@
 // Assembled by Scripts/tu_move.py from Source/ui/C_TRIBE_Screen_Options.cpp; functions in address order (docs/source_layout.md).
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
+#include "vtable.h"
 #include "ptrint.h"
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "crt/crt_callees.hpp"
@@ -28,7 +29,6 @@ public:
     void Other_44c170();
 };
 
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #define CTL503350(p) ((T503350Ctl*)(p))
 
@@ -45,21 +45,15 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-#endif
-#ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_pnl_scbr.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-#endif
-#ifndef MATCHED_NATIVE
 // 0x448B70 — Config Dialog notify (slot +0xC4): OK applies hotkeys, the
 // check box, game speed, mouse buttons, volumes and the screen size, then
 // returns to the game screen (or the main menu); the sliders apply volume
@@ -75,8 +69,6 @@ public:
 #include "sim/C_vt62AAE0.hpp"
 #include "ui/C_vt6213C0.hpp"
 #include <stdio.h>
-#endif
-#ifndef MATCHED_NATIVE
 // 0x44BD30 — TRIBE_Dialog_Menu constructor ("Menu Dialog", dlg_men.sin): pick the
 // optional rows from the game state (multiplayer / scenario / host flags),
 // centre the 316x326 frame, then one 220x30 button per row from y (0x18,
@@ -94,11 +86,14 @@ class B44BD30_4B0F30 {
 public:
     B44BD30_4B0F30(char* name);   // 0x4B0F30
     ~B44BD30_4B0F30();            // 0x4B11A0
-    char pad_00[0x800];
+    PTRINT field_00;               // vtable, stored by the constructor
+#include "ui/tpanel_fields.inc"
+#include "ui/teasy_panel_fields.inc"
+#include "ui/tdialog_panel_fields.inc"
 };
 class C_vt61F5B8_44BD30 : public B44BD30_4B0F30 {
 public:
-    TButtonPanel* buttons_800[11];
+#include "ui/dialog_menu_fields.inc"
     C_vt61F5B8_44BD30(TPanel* parent);
     int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
@@ -108,13 +103,9 @@ public:
     void Link_4A1FF0(TButtonPanel** list, short n);
     void SetInt_4A38F0(int v);
 };
-#endif
-#ifndef MATCHED_NATIVE
 #include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 #include "game/rge_combat_object_shared7.hpp"   // C_vt61F5B8_44C170
-#endif
 
-#ifndef MATCHED_NATIVE
 // 0x44C1E0 — menu button handler: save (1, 13 = save and quit; the
 // multiplayer save screen outside 0x4217B0 mode), load (2), quit-and-load
 // (3), back to the game (8), quit (4), options (5, 0x447E00), achievements
@@ -123,12 +114,14 @@ public:
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
 extern int g_close_requested_74067C;
-class T44C1E0Load { public: T44C1E0Load(int a1, PTRINT a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
+#include "ui/C_vt62615C.hpp"
+#include "ui/C_scr_ach.hpp"
+#include "ui/C_vt625C48.hpp"
+class T44C1E0Load { public: T44C1E0Load(int a1, PTRINT a2, int a3, int a4); char pad_00[sizeof(TRIBE_Screen_Save_Game)]; };  // 0x504EB0
 #include "ui/tribe_dialog_menu_tribe_screen_options_shared.hpp"   // T44C1E0Opts
-class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
-class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0
-class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
-#endif
+class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[sizeof(TRIBE_Screen_Achievements)]; };              // 0x4CFC10
+class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[sizeof(TRIBE_Dialog_About)]; };             // 0x446EA0
+class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[sizeof(TRIBE_Screen_MP_Save_Game)]; };       // 0x4FFE70
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -146,26 +139,18 @@ class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0
 
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
-#ifndef MATCHED_NATIVE
 #include "globals.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-#endif
 
-#ifndef MATCHED_NATIVE
 #include "ui/C_cluster_472E50.hpp"
 #include "ui/C_vt621F6C_views.hpp"
 #define Hk504110(p) ((T504110Hk*)(p))
-#endif
 
 #define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 
-#ifdef MATCHED_NATIVE
-#define TRACE_NOP_504970
-#else
-#define TRACE_NOP_504970 __asm nop
-#endif
+#define TRACE_NOP_504970 NOP
 
 // 0x5049E0 — bind the key to the selected hotkey line: clear the hotkey
 // that already uses it (and blank its line), store it, rewrite the selected
@@ -176,16 +161,13 @@ class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0
 // in-place row/col, declaration order, permute.py; w6: separate v/row/col
 // locals (45 lines). w6 also fixed `#ifndef MATCHED_NATIVE#pragma intrinsic`
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
-#ifndef MATCHED_NATIVE
 #define Lst5049E0(p) ((TListPanel*)(p))
-#endif
 
 // 0x504BB0 — slot +0x58 (key): Enter starts waiting for a key; while
 // waiting, Esc, an unnamed key, F10 and 0..9 cancel, Ctrl/Alt/Shift pass to
 // the base handler, any other key is bound to the selected hotkey line (as
 // 0x5049E0 does) and returns -1.
 
-#ifndef MATCHED_NATIVE
 // WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 36 (baseline), no drop.
 // Tried move M_4A0890 before y init/computation (69), declare y before call assign after (83), move call after y=0x18 before Get9AA (85); guided_search 36 -> 36.
@@ -204,7 +186,7 @@ MATCH_FUNC(0x44BD30)
 C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     : B44BD30_4B0F30("Menu Dialog")
 {
-    *(int*)this = 0x61f5b8;
+    SET_VTABLE(this, 61F5B8);
     int mp = 0;
     int scen = 0;
     int save = 0;
@@ -292,7 +274,6 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     Link_4A1FF0(buttons_800, n);
     SetInt_4A38F0(0);
 }
-#endif
 
 MATCH_FUNC(0x44C150)
 TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
@@ -303,16 +284,14 @@ TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
     return this;
 }
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44C170)
 C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
 {
+    DTOR_VTABLE(this, 61F5B8);
     for (int i = 0; i < 11; i++)
         Destroy_4A2120(&buttons_800[i]);
 }
-#endif
 
-#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x44C1E0)
 int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
 {
@@ -419,4 +398,3 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
     }
     return M_4A6360((T4A6360Panel*)who, code, id, id2);
 }
-#endif

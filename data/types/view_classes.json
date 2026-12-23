@@ -38,6 +38,8 @@
 "T435AD0Obj6c": "UnitAIModule",
 "T453FC0Civ": "RGE_Master_Player",
 "T453FC0Unit": "RGE_Master_Static_Object",
+"T49FHelp": "TPanel",
+"T49FPanel": "TPanel",
 "T4BDC00Entry": "RGE_Master_Static_Object",
 "T4BDC00List": "RGE_Player",
 "T509000Obj": "RGE_Master_Static_Object",
@@ -76,5 +78,6 @@
 "TribeTransportShipUnitAIModule": "UnitAIModule",
 "Types55F170": "RGE_Player",
 "Types55F1B0": "RGE_Player",
+"V41C330": "RGE_Base_Game",
 "Vt55FA40": "RGE_Player"
 }
