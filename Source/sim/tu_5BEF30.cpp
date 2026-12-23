@@ -448,7 +448,7 @@ void T5BF470::SetInt_5BFB20(PTRINT v)
 MATCH_FUNC(0x5BFB30)
 void T5BF470::SetText_5BFB30(PTRINT text, int id)
 {
-    sub_499C40((char*)this + 0xc, text);
+    sub_499C40((char*)this + PAD(0xc, 16), text);
     textId_10 = id;
 }
 
@@ -480,7 +480,7 @@ void S5BFBB0::Get_5BFBB0(PTRINT* out)
 MATCH_FUNC(0x5BFBC0)
 char T5BF470::Get_5BFBC0()
 {
-    return *((char*)this + 0x5);
+    return active_5;
 }
 
 // 0x5BFBD0 — the +0x0C description text and +0x10 string id.
@@ -500,7 +500,7 @@ int S5BFBF0::Get_5BFBF0()
 MATCH_FUNC(0x5BFC00)
 char T5BF470::Get_5BFC00()
 {
-    return *((char*)this + 0x4);
+    return loop_4;
 }
 
 // 0x5BFC10 — a trigger was removed: fix the effects' trigger indices.

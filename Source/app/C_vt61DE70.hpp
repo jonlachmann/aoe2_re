@@ -15,7 +15,8 @@ class RGE_Active_Sprite {
 public:
     char pad_00[sizeof(void*)];
     RGE_Sprite* sprite_04;        // +0x04 graphic
-    char pad_08[4];
+    unsigned char kind_08;        // +0x08
+    char pad_09[3];
     int x_0C;                 // +0x0C draw offset x
     int y_10;                 // +0x10 draw offset y
     unsigned short frame_14;      // +0x14 current frame

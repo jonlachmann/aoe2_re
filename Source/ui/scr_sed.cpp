@@ -81,7 +81,7 @@ public:
     unsigned char style_a1; char pad_a2[0xa8 - 0xa2]; TSedAttrs* attrs_a8;
     TSedAc sub_ac; char pad_b0[PAD(0x155 - 0xb0, 177)]; unsigned char civ_155;
     char pad_156[PAD(0x168 - 0x156, 26)]; float x_168; float y_16c;
-    char pad_170[PAD(0x1a4 - 0x170, 56)]; TSedObj* sel_1a4; TSedObj* sels_1a8[41]; int sel_count_24c;
+    char pad_170[PAD(0x1a4 - 0x170, 56)]; TSedObj* sel_1a4; TSedObj* sels_1a8[40]; int field_248; int sel_count_24c;
     char pad_250[PAD(0x102c - 0x250, 3552)]; T59C600Tech* tech_102c;
 };
 #include "sim/S5BFCC0.hpp"   // S5C05A0 / S5C06B0 / S5BFBB0 (trigger system views)
@@ -9588,7 +9588,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

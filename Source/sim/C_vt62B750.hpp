@@ -12,6 +12,12 @@
 class RGE_Game_World;
 struct S622368Ent;
 class T62B750List;
+struct R5A4350 {
+    T62B750List* list_0;          // +0x00
+    float one_4;                  // +0x04
+    int zero_8;                   // +0x08
+    int lim_c;                    // +0x0C
+};
 
 // engine: TRIBE_Gaia (player type 2)
 // vtable 0x62B750 (was C_vt62B750)
@@ -19,16 +25,7 @@ class TRIBE_Gaia : public TRIBE_Player {
 public:
     float time_1C34;              // +0x1C34 accumulated world seconds (0x5A46A0)
     int field_1C38;               // +0x1C38
-    char pad_1C3C[0x1C40 - 0x1C3C];
-    int field_1C40;
-    int field_1C44;
-    int field_1C48;
-    int field_1C4C;
-    int field_1C50;
-    int field_1C54;
-    int field_1C58;
-    T62B750List* list_1C5C;       // +0x1C5C list of type-0x7E objects (0x5A46E0)
-    char pad_1C60_2[0x2C];
+    R5A4350 recs_1C3C[5];         // +0x1C3C object lists; [2] holds the type-0x7E objects (0x5A46E0)
     unsigned char f_1c8c;  // +0x1C8C aka b_1C8C
     char pad_1C8D[0x3];
     int field_1C90;               // +0x1C90

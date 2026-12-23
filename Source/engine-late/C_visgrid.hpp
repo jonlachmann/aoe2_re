@@ -8,6 +8,7 @@
 
 #include "Function.hpp"
 
+class VisWorld;
 class VisPlayer;                  // player view (C_visgrid.cpp)
 class VisMap;                     // map view (C_visgrid.cpp)
 struct VisSpan;                   // engine-late/VisSpan.hpp
@@ -15,7 +16,7 @@ struct VisSpan;                   // engine-late/VisSpan.hpp
 class VisGrid {
 public:
     unsigned char** rows_00;      // +0x00 per-tile visibility counters
-    VisPlayer* player_04;         // +0x04
+    VisWorld* player_04;          // +0x04 the world
     VisPlayer* player_08;         // +0x08
     VisMap* map_0c;               // +0x0C
     unsigned char* grid_10;       // +0x10 w*h counters (rows_00 point into it)
@@ -29,7 +30,7 @@ public:
     int and_30;                   // +0x30
     int field_34;                 // +0x34
     VisGrid* Init_5DD890(VisMap* map, VisPlayer* player);
-    VisGrid* Load_5DD960(int fd, VisPlayer* world);
+    VisGrid* Load_5DD960(int fd, VisWorld* world);
     void Free_5DDA80();
     void Save_5DDAC0(int fd);
     unsigned char Get_5DDB50(int x, int y);

@@ -313,7 +313,7 @@ public:
     TB5List104 list_104;          // +0x104
     char pad_105[PAD(0x1030 - 0x105, 3935)];
     TB5Plan1030 name_1030;        // +0x1030
-    char pad_1034[PAD(0x1348 - 0x1034, 852)];
+    char pad_1034[PAD(0x1348 - 0x1034, 848)];
     TB5Dipl1348 dipl_1348;        // +0x1348
     char pad_1349[PAD(0x1498 - 0x1349, 359)];
     TB5Diff1498 diff_1498;        // +0x1498
@@ -325,7 +325,7 @@ public:
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
     short rulesFired_3f4e;        // +0x3F4E rules fired per loop
     int loopMs_3f50;              // +0x3F50 ms per loop
-    char pad_3f54[PAD(0x40e4 - 0x3f54, 404)];
+    char pad_3f54[PAD(0x40e4 - 0x3f54, 400)];
     TB5View40E4 tact_40e4;        // +0x40E4 tactical module (+0xF0 its selected group)
     char pad_4af8[PAD(0x5004 - 0x4af8, 1348)];
     int lastMs_5004;              // +0x5004 last update ms

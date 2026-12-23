@@ -56,8 +56,11 @@ def parse(out):
             for i, (off, dep, txt, bits) in enumerate(body):
                 if re.search(r"(vftable|vtable) pointer\)$", txt):
                     leaf.append((off, "void *", "(vptr)"))
-                elif re.search(r"\((primary )?base\)|\(empty\)", txt):
+                elif re.search(r"\((primary )?base\)", txt):
                     continue
+                elif txt.endswith(" (empty)"):     # an object whose view declares only methods
+                    t, _, n = txt[:-8].rpartition(" ")
+                    leaf.append((off, t, n))
                 elif i + 1 < len(body) and body[i + 1][1] > dep:
                     continue                       # a struct: its fields follow
                 else:

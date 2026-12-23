@@ -11,7 +11,7 @@
 #include "Function.hpp"
 #include "sim/T5BF470.hpp"
 
-class T5BFCC0Owner { public: char pad_00[PAD(0xa8, 216)]; float rate_a8; };
+class T5BFCC0Owner { public: char pad_00[PAD(0xa8, 264)]; float rate_a8; };   // the world
 extern double g_scenario_version_65dcf8;
 class S5BFCC0 {
 public:
@@ -48,9 +48,9 @@ public:
 // code-folded with unrelated objects).
 class S5C06B0 {
 public:
-    char pad_00[0x10];
-    int* array_10;
-    char pad_14[4];
+    char pad_00[PAD(0x10, 32)];
+    PTRINT* array_10;
+    char pad_14[PAD(4, 8)];
     int count_18;
     PTRINT Get_5C06B0(int index);
 };

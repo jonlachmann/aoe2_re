@@ -985,11 +985,11 @@ MATCH_FUNC(0x410680)
 C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
 {
     int zero = 0;
-    *(int*)((char*)this) = zero;
+    this->kind_00 = zero;
     this->valid_04 = zero;
     this->value_08 = zero;
     this->argc_0c = zero;
-    *(int*)((char*)this + 0x10) = zero;
+    *(PTRINT*)&this->fn_10 = zero;
     this->t_14 = zero;
     this->t_15 = zero;
     this->t_16 = zero;
@@ -1001,7 +1001,7 @@ C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
 MATCH_FUNC(0x4106A0)
 void C_cluster_40F0C0_Op::Clear_4106A0()
 {
-    *(int*)((char*)this + 0x10) = 0x0;
+    *(PTRINT*)&this->fn_10 = 0x0;
 }
 
 // 0x4106B0 — fill one 24-byte operator descriptor.

@@ -49,7 +49,7 @@ public:
     float z_28;                   // +0x28
     char pad_2c[PAD(4, 4)];
     PTRINT target_30;                // +0x30
-    char pad_34[PAD(0x40 - 0x34, 20)];
+    char pad_34[PAD(0x40 - 0x34, 24)];
     float f40;                    // +0x40
     float f44;                    // +0x44
     unsigned char b48;            // +0x48

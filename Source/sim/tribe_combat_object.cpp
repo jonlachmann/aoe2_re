@@ -2209,11 +2209,11 @@ bool __stdcall TRIBE_Building_Object::M_535E70(int id)
 MATCH_FUNC(0x535E90)
 char TRIBE_Building_Object::Check_535E90(int a2)
 {
-    int* v2 = (int*)this->master_08;
-    int v3 = *(__int16*)((char*)v2 + 22);
+    RGE_Master_Static_Object* v2 = (RGE_Master_Static_Object*)this->master_08;
+    int v3 = v2->cls_16;
     char result;
     if (v3 != 9 && v3 != 10 && v3 != 58 || a2 == 4 ||
-        *(unsigned char*)((char*)v2 + 4) == 60)
+        v2->type_04 == 60)
         result = 1;
     else
         result = 0;

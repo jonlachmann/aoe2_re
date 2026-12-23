@@ -45,7 +45,7 @@ public:
     void SetInt_40B650(int v);
     void Inc_40B670();
     void SetInt_43A090(int v);
-    char pad_00[PAD(0x6c, 116)];
+    char pad_00[0x6c];
     T5502B0Node* next_6c;         // +0x6C
 };
 #define V5502B0(n) virtual void v5502b0_##n();

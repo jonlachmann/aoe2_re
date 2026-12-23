@@ -48,7 +48,7 @@ public:
     virtual void Vt_08(); virtual void Vt_09(); virtual void Vt_10(); virtual void Vt_11();
     virtual void Vt_12(); virtual void Vt_13(); virtual void Vt_14(); virtual void Vt_15();
     virtual void Add_40(T5A0F60Obj* obj);   // slot +0x40
-    char pad_04[0x104 - 4];
+    char pad_04[PAD(0x104 - 4, 280)];
     T5A0F60List list_104;         // +0x104
 };
 class T5A0F60Set {
@@ -1121,12 +1121,6 @@ public:
             int a7, PTRINT a8, PTRINT a9, PTRINT a10);
     ~B5A4350();                   // gives the ctor its EH unwind frame
 };
-struct R5A4350 {
-    T62B750List* list_0;          // +0x00
-    float one_4;                  // +0x04
-    int zero_8;                   // +0x08
-    int lim_c;                    // +0x0C
-};
 class C_vt62B750_5A4350 : public B5A4350 {
 public:
     float time_1C34;              // +0x1C34
@@ -2185,7 +2179,7 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
         obj_count = n;
     }
     if (!player_id)
-        ((unsigned char*)this)[0x155] = 0;
+        civ_155 = 0;
     if (obj_count > 0) {
         masters_74 = (S622368Obj**)((TB5Proto**)calloc_5F8FF0(obj_count, sizeof(void*)));
         READ_PTRS(sub_4BE980, fd, masters_74, obj_count);
@@ -2230,13 +2224,13 @@ void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, PTRINT a, PTRIN
     if (g_save_version_6611fc >= 10.8f) {
         switch (kind) {
         case 0x46:
-            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Unit(fd, ((T59DF30Civ**)world_8c->entries_54)[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Unit(fd, ((T59DF30Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 0x50:
-            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Bldg(fd, ((T59DF30Civ**)world_8c->entries_54)[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Bldg(fd, ((T59DF30Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         case 0xf:
-            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Dopp(fd, ((T59DF30Civ**)world_8c->entries_54)[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
+            ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Dopp(fd, ((T59DF30Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
             break;
         default:
             RGE_Player::LoadRec_4ABBD0(fd, i, kind, a, b);
@@ -4824,9 +4818,9 @@ void TRIBE_Gaia::Save_5A4530(int fd)
     sub_4BEBD0(fd, &time_1C34, 4);
     sub_4BEBD0(fd, &field_1C38, 4);
     for (int i = 0; i < 5; i++) {
-        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c40, 7516) + i * 0x10, 4);
-        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c44, 7520) + i * 0x10, 4);
-        sub_4BEBD0(fd, (char*)this + OFF(TRIBE_Gaia, 0x1c48, 7524) + i * 0x10, 4);
+        sub_4BEBD0(fd, &recs_1C3C[i].one_4, 4);
+        sub_4BEBD0(fd, &recs_1C3C[i].zero_8, 4);
+        sub_4BEBD0(fd, &recs_1C3C[i].lim_c, 4);
     }
     if (g_save_version_6611fc >= 9.97f) {
         sub_4BEBD0(fd, &field_1C90, 4);
@@ -4861,12 +4855,12 @@ void TRIBE_Gaia::Update_5A46A0()
 MATCH_FUNC(0x5A46C0)
 int* TRIBE_Gaia::ClearTail_5A46C0()
 {
-    int* result = (int*)this + 1810;
+    int* result = &recs_1C3C[0].lim_c;
     int v2 = 5;
     do {
         *(result - 2) = 0;
         *result = 0;
-        result += 4;
+        result += sizeof(R5A4350) / 4;
         --v2;
     } while (v2);
     return result;
@@ -4878,8 +4872,8 @@ MATCH_FUNC(0x5A46E0)
 void TRIBE_Gaia::Added_5A46E0(S622368Ent* e, int a2, int a3)
 {
     if (e->rec_8->id_10 == 0x7e) {
-        list_1C5C->AddHead_499D90(e);
-        list_1C5C->MoveAfter_49A0E0(e, rand() * (list_1C5C->count_8 - 1) / 0x7fff);
+        recs_1C3C[2].list_0->AddHead_499D90(e);
+        recs_1C3C[2].list_0->MoveAfter_49A0E0(e, rand() * (recs_1C3C[2].list_0->count_8 - 1) / 0x7fff);
     }
     AddObject_5A0F60(e, a2, a3);
 }
@@ -4890,7 +4884,7 @@ MATCH_FUNC(0x5A4750)
 void TRIBE_Gaia::Removed_5A4750(S622368Ent* e, int a2, int a3, PTRINT a4)
 {
     if (e->rec_8->id_10 == 0x7e)
-        list_1C5C->Remove_499DD0(e, 0);
+        recs_1C3C[2].list_0->Remove_499DD0(e, 0);
     Remove_5A1020((TB5Obj*)e, a2, a3, a4);
 }
 
@@ -4927,13 +4921,13 @@ void TRIBE_Player::SetStance_5A47A0(short p, char v)
 MATCH_FUNC(0x5A4800)
 void TRIBE_Player::SetA_5A4800(short index, unsigned char v)
 {
-    ((unsigned char*)this)[0x16cf + index] = v;
+    b_16cf[index] = v;
 }
 
 MATCH_FUNC(0x5A4820)
 void TRIBE_Player::SetB_5A4820(short index, unsigned char v)
 {
-    ((unsigned char*)this)[0x16d8 + index] = v;
+    b_16d8[index] = v;
 }
 
 MATCH_FUNC(0x5A4840)
@@ -5545,10 +5539,10 @@ MATCH_FUNC(0x5A5AD0)
 double TRIBE_Player::Sum_5A5AD0(int a2)
 {
     float result = 0.0;
-    int* v3 = *(int**)((char*)this->masters_74 + 4 * a2);
+    RGE_Master_Static_Object* v3 = ((RGE_Master_Static_Object**)this->masters_74)[a2];
     if (v3) {
-        float* v4 = (float*)((char*)v3 + 120);
-        __int16* v5 = (__int16*)((char*)v3 + 114);
+        float* v4 = v3->resource_amount_78;
+        __int16* v5 = (__int16*)v3->resource_type_72;
         int v6 = 3;
         do {
             if (*v5 == 4)

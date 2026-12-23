@@ -18,7 +18,7 @@ struct V5DD_Type {
     unsigned char cls_b3;         // +0xB3
 };
 struct V5DD_Obj {
-    int pad_00;
+    PTRINT pad_00;
     int id_4;                     // +0x04
     NPAD(8, 4)
     V5DD_Type* type_8;            // +0x08
