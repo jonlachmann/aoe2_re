@@ -2429,19 +2429,16 @@ struct XaChanCfg {                // private +0x4E88
 #define XA_AT(p, off, T) (*(T*)((char*)(p) + (off)))
 
 // 0x5F3AB0 — decode one frame into the output block.
-// WIP: 81 instructions differ (was 89; permute: moved XaSynth* R = r before switch; rejected candidate that moved out->f14 = rate past shift branch). Left: l/r live in eax/ecx in the original (ours swapped), bits param kept in ebp instead of re-read, constant 1 not in ebp.
-// WIP: 46 instructions differ (was 81; permute: swapped R=r before sub_5F3340 and shift=0 declaration after rate; verified early return and declaration init harmless). Left: register/scheduling differences.
-// blk-near 2026-12-18: 5 tries + guided_search baseline no gain (blk 50); moving R/shift, r parameter, one local all worse (56-86), dropped.
-WIP_FUNC(0x5F3AB0)
+// `shift` is zeroed before the header read; every mode sets up its own channels (the mono copies merge).
+MATCH_FUNC(0x5F3AB0)
 int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
                             XaHeader* h, XaOut14* out, XaDecoder* d)
 {
-    XaSynth* R = r;
+    int shift = 0;
     int e = sub_5F3340(b, h);
     if (e != 0)
         return e;
     int rate = g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
-    int shift = 0;
     out->f14 = rate;
     switch (cfg->down_4) {
     case 0:
@@ -2459,53 +2456,55 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
     }
     if (shift)
         out->f14 = rate >> shift;
-    XaSynth* L = l;
-    L->f14 = shift;
-    R->f14 = shift;
+    l->f14 = shift;
+    r->f14 = shift;
     if (h->mode_1c == 3) {
-        R = 0;
-        goto mono;
-    }
-    switch (cfg->mode_0) {
+        r = 0;
+        l->out_1c = out->f4;
+        l->stride_20 = 1;
+        out->f10 = 0;
+    } else switch (cfg->mode_0) {
     case 0:
-        R = 0;
-        goto mono;
+        r = 0;
+        l->out_1c = out->f4;
+        l->stride_20 = 1;
+        out->f10 = 0;
+        break;
     case 1:
-        R->out_1c = out->f4;
-        L = 0;
-        R->stride_20 = 1;
+        l = 0;
+        r->out_1c = out->f4;
+        r->stride_20 = 1;
         out->f10 = 0;
         break;
     case 2:
-        R = L;
-    mono:
-        L->stride_20 = 1;
-        L->out_1c = out->f4;
+        r = l;
+        l->out_1c = out->f4;
+        l->stride_20 = 1;
         out->f10 = 0;
         break;
     case 3:
-        L->stride_20 = 2;
-        L->out_1c = out->f4;
-        R->stride_20 = 2;
-        R->out_1c = out->f4 + 1;
+        l->out_1c = out->f4;
+        l->stride_20 = 2;
+        r->out_1c = out->f4 + 1;
+        r->stride_20 = 2;
         out->f10 = 1;
         break;
     }
     switch (h->layer_4) {
     case 3:
         XA_AT(h, 0xeb4, XaDecoder*) = d;
-        sub_5F8760(b, h, L, R);
+        sub_5F8760(b, h, l, r);
         out->f8 = (out->f10 ? 2 : 1) * 384;
         break;
     case 2:
         XA_AT(h, 0x2eb8, XaDecoder*) = d;
-        sub_5F7170(b, h, L, R);
+        sub_5F7170(b, h, l, r);
         out->f8 = (out->f10 ? 2 : 1) * 1152;
         break;
     case 1:
         XA_AT(h, 0x3b98, XaDecoder*) = d;
         XA_AT(h, 0x3b94, int) = shift;
-        sub_5F4760(b, h, L, R);
+        sub_5F4760(b, h, l, r);
         if (h->id_0 == 1)
             out->f8 = (out->f10 ? 2 : 1) * 1152;
         else
@@ -3940,7 +3939,6 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 // the pointer bases/register roles; still pointer + down counter vs orig byte IV
 // and n=32 scheduling/reload in the shift branch differ).
 // logic-check 2026-12-16: imms 0x10/0x40 vs 0x44/0x74, field +0x74 = codegen: the original indexes [s + k + 0x34] with k = 0x40..0x6c / 0x10..0x3c (cmp k, end), ours walks a pointer from s+0x74 / s+0x44 with a 12-count; same 12 slots per loop
-enum { kSymPad5F8DC0_0, kSymPad5F8DC0_1, kSymPad5F8DC0_2, kSymPad5F8DC0_3, kSymPad5F8DC0_4, kSymPad5F8DC0_5, kSymPad5F8DC0_6, kSymPad5F8DC0_7 };   // C1 symbol-number pad for 0x5F8DC0 (type-cleanup batch 9: 6..11 enumerators give 39 instructions; docs/type_consolidation.md)
 // 2026-12-21 MATCH (39 -> 0): `XaL1Sb* sb = s->sb;` inside each j loop (re-set per row, so VC5 keeps s
 // out of the IV and gives the original's byte-offset IV `cmp esi,0x70` instead of pointer + down
 // counter), `sb++` in the mix loop (IV on channel 1, `fld [eax-0x30]`), `*o++` stores (n in edi) and
