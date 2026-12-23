@@ -13,7 +13,6 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 // 0x4CBD80 — tail-call forwarder to 0x4C5640.
-extern void sub_4C5640();
 
 // 0x4CBD40 — two-argument constructor wrapper installing vtable 0x623BA8.
 extern char g_vt_623BA8;
@@ -105,9 +104,9 @@ TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::D_4CBD60(int flags)
 }
 
 MATCH_FUNC(0x4CBD80)
-void __cdecl sub_4CBD80()
+void TRIBE_RMM_Script_Module::Dtor_4CBD80()
 {
-    sub_4C5640();
+    Dtor_4C5640();
 }
 
 MATCH_FUNC(0x4CBD90)

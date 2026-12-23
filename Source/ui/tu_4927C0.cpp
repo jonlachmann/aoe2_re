@@ -192,8 +192,8 @@ extern TObDrawList* g_draw_list_7407b0;
 #include "app/C_vt61CE24.hpp"   // Vector3
 #include "ui/C_cluster_494560.hpp"
 
-// 0x494560 — call the -1 setup helper.
-extern void __stdcall sub_4A6E60(int a1);
+// 0x494560 — the point list's constructor with its default argument, for the list arrays.
+class TPtList_494560 { public: void* Ctor_4A6E60(int a1); void* Init_494560(); };
 
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
@@ -1234,9 +1234,9 @@ void TObHelperData::Init_494400()
 
 #pragma function(memset)
 MATCH_FUNC(0x494560)
-void __cdecl sub_494560()
+void* TPtList_494560::Init_494560()
 {
-    sub_4A6E60(-1);
+    return Ctor_4A6E60(-1);
 }
 
 #pragma intrinsic(memset)

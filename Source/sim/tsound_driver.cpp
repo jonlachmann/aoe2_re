@@ -16,7 +16,6 @@ extern "C" void* cv_config_ptr;
 extern "C" int cv_ui_520410;
 
 // 0x520120 — call the helper then clear the global flag.
-extern void __cdecl sub_520370();
 
 // 0x520170 — DirectSound start-up for the 0x7B0 object. Copies the a2 name
 // into +0x20 (0x5203C0), keeps the window handle in +0x08, creates the
@@ -235,7 +234,6 @@ extern int __stdcall sub_5EE380(int a1);
 #include "C_cluster_5200F0.hpp"
 
 // Tail-jump forwarders (address order), unclassed sim-region starts.
-void sub_520770();
 
 // 0x5207B0 — load the sound's 'wav ' resource (a2, else the +0x08 default id)
 // into a new static IDirectSoundBuffer at +0x1C: copy the 0x2C-byte RIFF
@@ -286,9 +284,9 @@ TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)
 }
 
 MATCH_FUNC(0x520120)
-void __cdecl sub_520120()
+void TSoundMixer::Dtor_520120()
 {
-    sub_520370();
+    Shutdown_520370();
     g_sound_mixer_7407e0 = 0;
 }
 
@@ -572,9 +570,9 @@ C_cluster_520720* C_cluster_520720::M_520720(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x520740)
-void sub_520740()
+void C_cluster_520720::Dtor_520740()
 {
-    sub_520770();
+    Destroy_520770();
 }
 
 MATCH_FUNC(0x520750)

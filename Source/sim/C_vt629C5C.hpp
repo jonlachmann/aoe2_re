@@ -490,6 +490,7 @@ public:
     T629C5CGroup* FindGroup_5800B0(int unit);
     int CountGroups_5800F0(int type, int sub);
     int SumGroupUnits_580140(int type);
+    int InGroup_580180(int unit);
     T629C5CGroup* Find_57FDA0(int a, int type, int b, int c);
     T629C5CGroup* Near_57FE10(int type, int owner, int maxd, int* pt, int side);
     T629C5CGroup* Nearest_57FF60(int type, int maxd, int* pt);

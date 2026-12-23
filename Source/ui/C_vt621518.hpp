@@ -69,4 +69,6 @@ public:
     int Load_487AA0(int fd, int a2);
     void Save_434B20(int fd);
     void Save_487BE0(int fd);
+    void Relink_487BD0();               // 0x487BD0 slot +0x2C: the base 0x407FB0
+    unsigned char Update_487C40();      // 0x487C40 slot +0x24: the base 0x435AD0
 };

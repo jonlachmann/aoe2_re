@@ -1411,7 +1411,6 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // sub-allocations are still lifted), but they are hand-written C++ and feed
 // the byte-exact 0x425650/425680/426A0 setters fresh, populated subobjects.
 
-extern int __cdecl sub_437410();
 
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
@@ -1608,9 +1607,9 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     *(int*)(self + 0x26a4) = 0;
     *(int*)(self + 0x1c68) = 0;
     if (*(int*)(self + 0x15e8) != 0)
-        sub_437410();
+        ((TCommunications_Handler*)self)->cmdQueue_15e8->M_437410();
     if (*(int*)(self + 0x15ec) != 0)
-        sub_437410();
+        ((TCommunications_Handler*)self)->command_queue_15ec->M_437410();
     *(int*)(self + 0x3524) = 1;
     ((TCommunications_Handler*)self)->ClearRecvWindow_4308C0();
     *(int*)(self + 0x12b0) = *(int*)(self + 0x12b8);

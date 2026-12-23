@@ -266,6 +266,7 @@ public:
     int RefreshSessions_4EDD40();               // 0x4EDD40 refresh the session list
     int Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift); // slot +0xBC
     void M_4EE2D0();
+    int M_4EDC50();
     int OptionsPanel_4EEC90();               // 0x4EEC90 mode 7 (options) sub-panel
     int ZonePanel_4EEFC0();
     void FillNameList_4EF0D0();              // 0x4EF0D0 (called when the PlayerName dialog closes)

@@ -64,6 +64,7 @@ public:
     TMusic_System* Init_498700(char mode, int a2, int a3, int a4, int a5);
     int OpenMixer_498BF0();
     void Close_498AD0();
+    void Dtor_4988D0();
     void CloseMixer_498D80();
     int PlayNamed_498F80(char* name, int a2, int a3);
     int Play_4990E0(int a1, int a2, char* name, int a4, int a5);

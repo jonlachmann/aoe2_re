@@ -98,7 +98,6 @@ public:
 struct G62C7CCPick { float x; float y; short sx; short sy; void* obj; int f10; };
 
 // 0x5C53A0 — tail-call forwarder to 0x5DEFD0.
-extern void sub_5DEFD0();
 
 // 0x5C53E0 — queue a map flare at (x, y): up to nine in +0x924 / +0x94C
 // (count +0x974), then the 0x5E2760 notification 0xB92.
@@ -640,9 +639,9 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 }
 
 MATCH_FUNC(0x5C53A0)
-void __cdecl sub_5C53A0()
+void C_vt62C7CC::Dtor_5C53A0()
 {
-    sub_5DEFD0();
+    ((TRIBE_Main_View*)this)->Dtor_5DEFD0();
 }
 
 MATCH_FUNC(0x5C53B0)

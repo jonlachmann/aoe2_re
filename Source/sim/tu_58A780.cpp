@@ -18,7 +18,6 @@
 #pragma intrinsic(strcpy)
 #include "sim/S58A780.hpp"   // S58A780 / S58SetBulk
 
-void sub_58A9A0();
 
 #include "ui/C_cluster_4ED280.hpp"
 
@@ -160,9 +159,9 @@ S58A780* S58A780::Init_58A780(int a1)
 
 #pragma function(strcpy)
 MATCH_FUNC(0x58A7E0)
-void sub_58A7E0()
+void S58A780::Other_58A7E0()
 {
-    sub_58A9A0();
+    Free_58A9A0();
 }
 
 MATCH_FUNC(0x58A7F0)

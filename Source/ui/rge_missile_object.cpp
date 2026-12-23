@@ -89,11 +89,10 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 
 // 0x487A30 — two chained helper calls.
 #include "app/C_vt61CE24.hpp"
-extern void __cdecl sub_488120();
 MATCH_FUNC(0x487A30)
 void RGE_Missile_Object::M_487A30()
 {
-    sub_488120();
+    RestoreMaster_488120();
     ((RGE_Action_Object*)this)->Destroy_407E30();
 }
 
@@ -144,11 +143,10 @@ int RGE_Missile_Object::Load_487AA0(int fd, int a2)
 #endif
 
 // 0x487BD0 — tail-call forwarder to 0x407FB0.
-extern void sub_407FB0();
 MATCH_FUNC(0x487BD0)
-void __cdecl sub_487BD0()
+void RGE_Missile_Object::Relink_487BD0()
 {
-    sub_407FB0();
+    ((RGE_Action_Object*)this)->RGE_Action_Object::Relink_407FB0();
 }
 
 // 0x487BE0 — save: base save 0x434B20, +0x170, the target id, the private-
@@ -174,11 +172,11 @@ void RGE_Missile_Object::Save_487BE0(int fd)
 #endif
 
 // 0x487C40 — tail-call forwarder to 0x435AD0.
-extern void sub_435AD0();
+#include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x487C40)
-void __cdecl sub_487C40()
+unsigned char RGE_Missile_Object::Update_487C40()
 {
-    sub_435AD0();
+    return ((RGE_Combat_Object*)this)->RGE_Combat_Object::Update_435AD0();
 }
 
 #ifndef MATCHED_NATIVE

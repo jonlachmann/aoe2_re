@@ -27,7 +27,6 @@ public:
 };
 
 // 0x4B9B90 — tail-call forwarder to 0x4A2F40.
-extern void sub_4A2F40();
 
 // 0x4B9BA0 — run the cleanup helper and report success.
 #include "ui/C_TribePopUpHelp.hpp"   // folded: T4A1160, T4A1440
@@ -77,9 +76,9 @@ int TScreenPanel::Setup_4B9B60(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4B9B90)
-void __cdecl sub_4B9B90()
+void TScreenPanel::Draw_4B9B90()
 {
-    sub_4A2F40();
+    ((TEasy_Panel*)this)->Draw_4A2F40();
 }
 
 MATCH_FUNC(0x4B9BA0)

@@ -15,4 +15,5 @@ public:
     T437420Entry* entries_114;        // +0x114 table base
     void MarkRecord_437740(unsigned int a1);
     int M_437420(unsigned int a1, unsigned int a2);
+    int M_437410();               // 0x437410 M_437420(0, 0): every entry
 };

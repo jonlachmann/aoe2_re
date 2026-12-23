@@ -80,6 +80,7 @@ public:
     int Get_520400();                   // +0x04 flag
     TSoundMixer* M_5200F0(int a1, int a2);
     void Shutdown_520370();             // release DirectSound at 0x520370
+    void Dtor_520120();
     void MixerClose_5206D0();           // restore volume + close mixer at 0x5206D0
     void Set_520500();
     void Set_52C120();

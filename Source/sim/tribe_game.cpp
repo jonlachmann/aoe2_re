@@ -25,7 +25,6 @@
 extern unsigned char g_str_empty_75fdc4;
 
 extern int g_cursor_id_66459C;
-extern void __stdcall Hook_421FC0(int a1, int a2);
 extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
@@ -6029,7 +6028,7 @@ void TRIBE_Game::M_5BCA10(int a1, int a2)
     int e = this->drawArea_6C;
     int b = *(int*)(e + 0x18);
     int c = *(int*)(e + 0x1c);
-    Hook_421FC0(a1, a2);
+    RGE_Base_Game::Resize_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {
         int o = ((int)this->screen_game_149c);

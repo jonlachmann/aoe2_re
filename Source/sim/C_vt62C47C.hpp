@@ -104,6 +104,7 @@ public:
     int Get_5C1950(int index);
     int Get_5C1970(int index);
     int Get_5C1990(int index);
+    void Dtor_5C0BA0();
     int Get_5C19B0(int index);
     int Get_5C1A20(int index);
     int Get_5C1A30(int index);

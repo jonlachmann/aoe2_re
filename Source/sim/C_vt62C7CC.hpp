@@ -126,4 +126,5 @@ public:
     void Outline_5D40F0(int a, int b, int c, int d);
     int KeyScroll_5C7E60();                                  // 0x5C7E60 keyboard/edge scroll
     int Scroll_5C81F0(int dir);                              // 0x5C81F0
+    void Dtor_5C53A0();
 };

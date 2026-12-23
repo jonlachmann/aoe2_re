@@ -224,7 +224,6 @@ public:
 // only when the +0x5b flag byte is 0.
 // S47A910: ui/C_vt620C7C.hpp
 
-extern void sub_474AB0();
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
@@ -470,7 +469,7 @@ MATCH_FUNC(0x4778B0)
 void RGE_Master_Moving_Object::Dtor_4778B0()
 {
     *(void**)this = (void*)0x621110;
-    sub_474AB0();
+    ((RGE_Master_Animated_Object*)this)->Dtor_474AB0();
 }
 
 MATCH_FUNC(0x4778C0)

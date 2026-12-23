@@ -566,9 +566,6 @@ public:
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
 
-// 0x492340 — call a free helper and consume one stacked argument.
-extern int __stdcall sub_492210();
-
 #include "ui/T49AD80List.hpp"
 
 // 0x49AEB0 — 0x49AC80 over this list's entries (unit pointers).
@@ -3118,10 +3115,9 @@ void RGE_Moving_Object::Reset_492210()
 }
 
 MATCH_FUNC(0x492340)
-int __stdcall sub_492340(int a2)
+void RGE_Action_Object::Reset_492340(int fd)
 {
-    int result = sub_492210();
-    return result;
+    Reset_492210();
 }
 
 // 0x492350 — walk to the reachable tile next to the rectangle (x0,y0)-(x1,y1)

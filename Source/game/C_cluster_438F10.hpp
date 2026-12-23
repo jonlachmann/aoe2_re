@@ -101,6 +101,7 @@ public:
     int count_E58;                // +0xE58 record count
 
     void M_438F10();
+    void Dtor_438F00();           // 0x438F00 forwards to 0x438F10
     void Copy_438FA0(R438F10Data* dst, R438F10Data* src);
     void M_438FD0(char* dst, R438FD0Data* src);
     void Scan_439030();

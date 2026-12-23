@@ -86,7 +86,6 @@ public:
 #include "matched_mem.h"
 
 // 0x4B2C40 — tail-call forwarder to 0x4AF270.
-extern void sub_4AF270();
 
 MATCH_FUNC(0x4B2C00)
 C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
@@ -106,9 +105,9 @@ TButtonPanel* TButtonPanel::D_4B2C20(int flags)
 }
 
 MATCH_FUNC(0x4B2C40)
-void __cdecl sub_4B2C40()
+void C_cluster_4B2C20::Other_4b2c40()
 {
-    sub_4AF270();
+    ((TButtonPanel*)this)->Destroy_4AF270();
 }
 
 MATCH_FUNC(0x4B2C50)

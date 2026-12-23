@@ -455,7 +455,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "ui/C_vt620D6C.hpp"
 
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
-extern void sub_4791D0();
 
 // 0x474AC0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0xA8-byte object through its ctor 0x419FA0.
@@ -608,7 +607,7 @@ MATCH_FUNC(0x474AB0)
 void RGE_Master_Animated_Object::Dtor_474AB0()
 {
     *(void**)this = (void*)0x620D6C;
-    sub_4791D0();
+    ((RGE_Master_Static_Object*)this)->Dtor_4791D0();
 }
 
 MATCH_FUNC(0x474AC0)

@@ -27,4 +27,5 @@ public:
     void Dtor_4B9B50();
     int Setup_4B9B60(int a1, int a2, int a3, int a4);
     int M_4B9BA0();
+    void Draw_4B9B90();           // slot +0x30: the TEasy_Panel draw
 };

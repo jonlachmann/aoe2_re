@@ -63,8 +63,6 @@ public:
     unsigned char field_5a;
 };
 
-// 0x59D7F0 — tail-call forwarder to 0x4AC4B0.
-extern void sub_4AC4B0();
 
 // 0x5A10E0 — thiscall wrapper around the cdecl helper at 0x55A0D0.
 extern void __cdecl sub_55A0D0(int a1);
@@ -2126,9 +2124,9 @@ void TRIBE_Player::Update_59D370()
 }
 
 MATCH_FUNC(0x59D7F0)
-void __cdecl sub_59D7F0()
+void TRIBE_Player::Update_59D7F0()
 {
-    sub_4AC4B0();
+    RGE_Player::Update_4AC4B0();
 }
 
 MATCH_FUNC(0x59D800)

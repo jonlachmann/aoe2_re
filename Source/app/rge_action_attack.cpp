@@ -12,7 +12,6 @@
 #include "C_vt61CAB4.hpp"
 
 // 0x4013E0 — install the vtable at 0x61C524 and forward to 0x409630.
-extern void sub_409630();
 
 // 0x402EB0 — install the vtable at 0x61C71C and forward to 0x409630.
 
@@ -396,7 +395,7 @@ MATCH_FUNC(0x4013E0)
 void RGE_Action_Attack::Dtor_4013E0()
 {
     *(void**)this = (void*)0x61C524;
-    sub_409630();
+    Dtor_409630();
 }
 
 #ifndef MATCHED_NATIVE

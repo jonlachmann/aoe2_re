@@ -24,7 +24,6 @@ extern float g_flt_neg1_61c5a8;
 #include "app/S40SetBulk.hpp"
 
 // 0x410840 — install the vtable at 0x61D4E8 and forward to 0x4114F0.
-extern void sub_4114F0();
 #include "app/S410840.hpp"
 
 // 0x4107F0 / 0x411980 / 0x4119E0 — AI module ctors: base 0x411450 with the
@@ -251,5 +250,5 @@ MATCH_FUNC(0x4119D0)
 void StrategyAIModule::M_4119D0()
 {
     *(void**)this = (void*)0x61D6C8;
-    sub_4114F0();
+    Dtor_4114F0();
 }

@@ -35,12 +35,11 @@ TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::D_523AA0(int flags)
 }
 
 // 0x523AC0 — install the vtable at 0x626E04 and forward to 0x5A77A0.
-extern void sub_5A77A0();
 MATCH_FUNC(0x523AC0)
 void TRIBE_Panel_Unit_Info::Dtor_523AC0()
 {
     *(void**)this = (void*)0x626E04;
-    sub_5A77A0();
+    Dtor_5A77A0();
 }
 
 // 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).

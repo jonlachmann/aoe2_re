@@ -466,9 +466,6 @@ public:
 #include "Function.hpp"
 #include "matched_mem.h"
 
-// 0x416ED0 — stdcall call with a constant zero argument.
-extern void __stdcall sub_419700(int a1);
-
 #ifndef MATCHED_NATIVE
 // 0x411D20 ctor. The stores before the 0x61D890 vptr store are member inits
 // (mem-init list; list_9c via S411List's inline ctor).
@@ -2546,9 +2543,9 @@ void UnitAIModule::F_416E90_416E90(unsigned int t)
 
 #pragma function(memset)
 MATCH_FUNC(0x416ED0)
-void __cdecl sub_416ED0()
+void T61CE24AI::Flush_416ED0()   // 0x419700 at time 0
 {
-    sub_419700(0);
+    ((UnitAIModule*)this)->F_419700_419700(0);
 }
 
 #pragma intrinsic(memset)

@@ -246,7 +246,6 @@ struct VT4BBAA0 {
 extern "C" int __cdecl strcmp(const char* a, const char* b);
 
 // 0x4BCE70 — stdcall forwarder to 0x4BCEB0.
-extern int __stdcall sub_4BCEB0(__int16 a1);
 
 #include "ui/C_pnl_lst.hpp"
 
@@ -539,7 +538,6 @@ struct T4BD560Node {
 };
 
 // 0x4BD5A0 — sign-extend the word at +0x104 and pass it to 0x4BD5B0.
-extern int __stdcall sub_4BD5B0(int a1);
 #include "ui/S4BD5A0.hpp"
 
 #include "ui/S4BD5E0.hpp"
@@ -2352,11 +2350,12 @@ int TListPanel::GetCurLine_4BCE60()
     return curLine_104;
 }
 
+class TListPanel_4BCE70 : public TListPanel { public: void SetCurLine_4BCE70(short v); };   // declared here, not in the header: one more name there moves 0x51A2E0 (scr_sed.cpp)
 #pragma function(strcmp)
 MATCH_FUNC(0x4BCE70)
-int __stdcall sub_4BCE70(__int16 a1)
+void TListPanel_4BCE70::SetCurLine_4BCE70(short a1)
 {
-    return sub_4BCEB0(a1);
+    SetCurLine_4BCEB0(a1);
 }
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
@@ -2738,7 +2737,7 @@ int C_cluster_4BD5A0::GetLineText2_4BD560(int a1)
 MATCH_FUNC(0x4BD5A0)
 int S4BD5A0::GetSelectedValue_4BD5A0()
 {
-    return sub_4BD5B0(*(__int16*)((char*)this + 0x104));
+    return ((C_cluster_4BD5A0*)this)->GetLineValue_4BD5B0(*(__int16*)((char*)this + 0x104));
 }
 
 MATCH_FUNC(0x4BD5B0)

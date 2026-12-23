@@ -13,7 +13,6 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (world list at +0x41C)
 #include "engine-late/C_vt62D238.hpp"   // game world (path list)
 
-extern void __cdecl sub_4A6990();
 #include "globals.hpp"
 
 // 0x4A6930 — constructor of the C_cluster_4A6990 path object below (same +0x14/+0x24
@@ -118,9 +117,9 @@ S4A6930* S4A6930::Init_4A6930()
 // 0x4A6980 — tail-call forwarder to 0x4A6990 (moved from free_ui.cpp; the
 // target is C_cluster_4A6990::Reset_4A6990 in this TU).
 MATCH_FUNC(0x4A6980)
-void __cdecl sub_4A6980()
+void C_cluster_4A6990::Dtor_4A6980()
 {
-    sub_4A6990();
+    Reset_4A6990();
 }
 
 MATCH_FUNC(0x4A6990)

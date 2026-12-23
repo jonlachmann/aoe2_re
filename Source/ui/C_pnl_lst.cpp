@@ -97,7 +97,6 @@ public:
 };
 
 // 0x4B1700 — tail-call forwarder to 0x4A0A50.
-extern void sub_4A0A50();
 
 // 0x4B1B80 — set the colour scheme: store the mode (+0x14C) and the six
 // colour bytes (+0x150..+0x155), then for each child (+0xF8 text, +0x100 list,
@@ -447,10 +446,11 @@ int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6,
     return 1;
 }
 
+class TDropDownPanel_4B1700 : public TDropDownPanel { public: void Draw_4B1700(); };   // declared here, not in the header: one more name there moves 0x51A2E0 (scr_sed.cpp)
 MATCH_FUNC(0x4B1700)
-void __cdecl sub_4B1700()
+void TDropDownPanel_4B1700::Draw_4B1700()
 {
-    sub_4A0A50();
+    Draw_4A0A50();
 }
 
 // 0x4B1710 — redraw the drop-down's children while it is attached, visible and

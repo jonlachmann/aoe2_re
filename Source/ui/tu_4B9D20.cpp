@@ -15,7 +15,7 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 // 0x4B9F60 — tail-call forwarder to 0x4B9600.
-extern void sub_4B9600();
+#include "ui/C_pnl_scbr.hpp"
 
 // 0x4B9D70 — install the vtable at 0x6230B0 and forward to 0x4B88A0.
 #include "ui/S4B88A0.hpp"   // S4B88A0 / T4B88A0 / S4B9D70 / T4B9D70
@@ -188,7 +188,7 @@ void C_vt6231A4::SetPos_4B9EF0(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4B9F60)
-void __cdecl sub_4B9F60()
+void C_vt6230B0::Draw_4B9F60()
 {
-    sub_4B9600();
+    ((TScrollBarPanel*)this)->DrawAll_4B9600();
 }

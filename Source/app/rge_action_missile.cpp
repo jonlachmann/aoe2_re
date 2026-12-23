@@ -16,7 +16,6 @@ public:
 };
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
-extern void __stdcall sub_4098D0(void* a1);
 // 0x407300 — clear six 4-byte sub-fields through sub_4BEBD0.
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
@@ -652,7 +651,7 @@ char RGE_Action_Missile::Update_406B70()
 MATCH_FUNC(0x407300)
 void RGE_Action_Missile::M_407300(void* a1)
 {
-    sub_4098D0(a1);
+    Save_4098D0((int)a1);
     sub_4BEBD0((int)a1, &this->dir_x_40, 4);
     sub_4BEBD0((int)a1, &this->dir_y_44, 4);
     sub_4BEBD0((int)a1, &this->dir_z_48, 4);

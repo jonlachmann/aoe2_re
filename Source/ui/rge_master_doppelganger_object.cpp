@@ -392,7 +392,6 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
-extern void sub_474AB0();
 
 // 0x4778B0 — install the vtable at 0x621110 and forward to 0x474AB0.
 
@@ -542,7 +541,7 @@ MATCH_FUNC(0x4769A0)
 void RGE_Master_Doppelganger_Object::Dtor_4769A0()
 {
     *(void**)this = (void*)0x620F40;
-    sub_474AB0();
+    ((RGE_Master_Animated_Object*)this)->Dtor_474AB0();
 }
 
 #ifndef MATCHED_NATIVE

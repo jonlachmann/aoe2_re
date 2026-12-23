@@ -6,10 +6,10 @@
 #include <math.h>
 
 
-// 0x5795E0 — stdcall call with a constant 0x65 argument.
-extern void __stdcall sub_580140(int a1);
+// 0x5795E0 — units in the groups of type 0x65.
+#include "sim/C_vt629C5C.hpp"
 MATCH_FUNC(0x5795E0)
-void __cdecl sub_5795E0()
+int TribeTacticalAIModule::M_5795E0()
 {
-    sub_580140(0x65);
+    return SumGroupUnits_580140(0x65);
 }

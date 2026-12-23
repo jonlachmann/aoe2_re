@@ -7,7 +7,7 @@
 
 
 // 0x410890 — install the vtable at 0x61D524 and forward to 0x440B30.
-extern void sub_440B30();
+#include "game/T440B30.hpp"
 #include "app/S410890.hpp"
 
 // Scalar deleting destructor wrappers.
@@ -36,7 +36,7 @@ MATCH_FUNC(0x410890)
 void S410890::M_410890()
 {
     *(void**)this = (void*)0x61D524;
-    sub_440B30();
+    ((T440B30*)this)->Other_440B30();
 }
 
 // 0x4108A0 — format into the +0xCEC buffer and pass it to the (empty) debug

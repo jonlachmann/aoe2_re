@@ -220,7 +220,6 @@ extern char g_vt_621028;
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
 // 0x474250 — install the vtable at 0x620C7C and forward to 0x4778B0.
-extern void sub_4778B0();
 
 // 0x474260 — vtable +0x64: allocate a 0xC-byte object and construct it (the
 // constructor is 58A130, which writes vtable 0x62AA3C and clears +4/+8).
@@ -469,7 +468,7 @@ MATCH_FUNC(0x474250)
 void S474250::M_474250()
 {
     *(void**)this = (void*)0x620C7C;
-    sub_4778B0();
+    ((RGE_Master_Moving_Object*)this)->Dtor_4778B0();
 }
 
 MATCH_FUNC(0x474260)

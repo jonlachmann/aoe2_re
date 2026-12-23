@@ -43,10 +43,10 @@ C_vt627D48* C_vt627D48::D_539AD0(int flags)
 }
 
 // 0x539AF0 — destructor: reinstall vtable 0x627D48, then the 0x620B74 base dtor (0x472AF0).
-extern void sub_472AF0();
+#include "ui/C_vt620B74.hpp"
 MATCH_FUNC(0x539AF0)
 void C_vt627D48::Dtor_539AF0()
 {
     *(void**)this = (void*)0x627D48;
-    sub_472AF0();
+    ((C_vt620B74*)this)->M_472AF0();
 }

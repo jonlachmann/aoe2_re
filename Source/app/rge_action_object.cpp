@@ -19,8 +19,6 @@
 
 extern float g_flt_1_61c598;
 extern float g_flt_neg1_61c5a8;
-extern void __stdcall sub_48CB50(int a1);
-extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
 #include "app/S40GetBulk.hpp"
@@ -820,16 +818,17 @@ void RGE_Action_Object::Relink_407FB0()
 MATCH_FUNC(0x407FD0)
 void RGE_Action_Object::Save_407FD0(void* a1)
 {
-    sub_48C860(a1);
+    Save_48C860(a1);
     sub_4BEBD0(a1, &this->byte_12c, 1);
     sub_4BEBD0(a1, &this->orders_134, 1);
     this->actions_130->Method_405880(a1);
 }
 
+#include "ui/C_vt621A28.hpp"
 MATCH_FUNC(0x408010)
 void RGE_Action_Object::SetType_408010(RGE_Master_Static_Object* a1)
 {
-    sub_48CB50((int)a1);
+    ((RGE_Moving_Object*)this)->Set_48CB50((int)a1);
     this->actions_130->Clear_4058C0();
 }
 

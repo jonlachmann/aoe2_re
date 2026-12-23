@@ -22,12 +22,11 @@ C_cluster_4872D0* C_cluster_4872D0::Init_4872D0(int v)
     return this;
 }
 
-void sub_487300();
 
 MATCH_FUNC(0x4872F0)
-void sub_4872F0()
+void C_cluster_4872D0::Dtor_4872F0()
 {
-    sub_487300();
+    Clear_487300();
 }
 
 // 0x487300 — destroy every quadtree, free the array and unhook the map

@@ -43,7 +43,6 @@ typedef T437210Row_4371D0 T437210Row;
 #include "matched_mem.h"
 
 // 0x437410 — free __cdecl call with two zero arguments.
-extern int __stdcall sub_437420(int a1, int a2);
 
 // 0x437420 — filtered stride-0x24 scan over the +0x114 table: count entries
 // whose +0x04 value lies in [a1,a2] (or a1/a2 are both zero) and, for entries
@@ -180,9 +179,9 @@ TCommandQueue* TCommandQueue::Init_4373F0()
 }
 
 MATCH_FUNC(0x437410)
-int __cdecl sub_437410()
+int C_cluster_437410::M_437410()
 {
-    return sub_437420(0, 0);
+    return M_437420(0, 0);
 }
 
 MATCH_FUNC(0x437420)

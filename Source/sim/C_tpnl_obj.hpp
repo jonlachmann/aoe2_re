@@ -494,6 +494,7 @@ public:
     int M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9);
     void DrawCell_5AC070(class TShape* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
+    void Dtor_5A77A0();                   // 0x5A77A0 dtor
     TRIBE_Panel_Object* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
 };
 

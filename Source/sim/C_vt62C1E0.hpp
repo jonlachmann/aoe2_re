@@ -199,7 +199,6 @@ public:
     void PackOptions_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
     void LobbyLaunch_5BB930(char restore);   // 0x5BB930 lobby launch (COMM_LOBBY_GAME / _RESTORE_GAME)
     int CommNotify_5BBD40(int id, int arg); // 0x5BBD40 slot +0x11C: comm notification ids
-    int M_5BC350(int a1);
     char* Title_5BC350();         // 0x5BC350 (takes no argument)
     char* Title_5B5C70(int i);    // 0x5B5C70
     char* Name_5B5CB0(int i);     // 0x5B5CB0

@@ -355,8 +355,18 @@ public:
 
 extern Dir655C70 g_build_dirs_655c70[];
 extern float g_flt_two_pi_62117c;  // 2*pi
+#ifdef MATCHED_NATIVE
+// the overlap test was folded onto a plain `return 1`; native_bind.py binds no call with another
+// argument count, its stub returned 0 and 0x5362A0 never counted a building as in the way
+#include "sim/C_cluster_456360.hpp"
+static int sub_5532F0(float, float, float, float, float, float, float, float)
+{
+    return C_cluster_456360::Get_5532F0();
+}
+#else
 extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
                               float bx0, float by0, float bx1, float by1);
+#endif
 
 // 0x536730 — splash damage around (x, y): walk the tiles within the master's
 // +0x138 radius (plus a 6-tile margin), skip `skip`, this, units whose
@@ -1016,7 +1026,6 @@ static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 #endif
 
 // 0x538140 — tail-call forwarder to 0x48CB20.
-extern void sub_48CB20();
 
 class Td532eb0 {
 public:
@@ -3258,10 +3267,11 @@ void TRIBE_Building_Object::NotifyAI_537F70(int kind, RGE_Action_Object* target,
     self->unit_ai_6c->Flush_416ED0();
 }
 
+class TRIBE_Combat_Object_538140 : public TRIBE_Combat_Object { public: void* Corpse_538140(); };   // declared here, not in the header: one more name there moves 0x51A2E0 (scr_sed.cpp)
 MATCH_FUNC(0x538140)
-void __cdecl sub_538140()
+void* TRIBE_Combat_Object_538140::Corpse_538140()
 {
-    sub_48CB20();
+    return ((RGE_Action_Object*)this)->Corpse_48CB20();
 }
 
 MATCH_FUNC(0x538150)

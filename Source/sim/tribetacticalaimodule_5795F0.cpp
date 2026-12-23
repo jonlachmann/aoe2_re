@@ -388,7 +388,6 @@ static inline void SetGroupTarget(T629C5CGroup* g, float x, float y, float z)
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
 // 0x580180 — nonzero test on the helper result.
-extern int __stdcall sub_5800B0(int a1);
 
 // The influence grid (C_vt620BF8) painted by 0x580290.
 class T580290Map {
@@ -2506,9 +2505,9 @@ int TribeTacticalAIModule::SumGroupUnits_580140(int type)
 }
 
 MATCH_FUNC(0x580180)
-int __stdcall sub_580180(int a1)
+int TribeTacticalAIModule::InGroup_580180(int unit)
 {
-    return sub_5800B0(a1) != 0;
+    return FindGroup_5800B0(unit) != 0;
 }
 
 // 0x5801A0 — site count (+0x1658, 0x55F0E0) for the first id of list +0xC98.

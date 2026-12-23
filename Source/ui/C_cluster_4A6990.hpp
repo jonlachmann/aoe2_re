@@ -45,6 +45,7 @@ public:
     C_cluster_4A6990();                       // 0x4A6930 (ctor used by `new`, 0x48F990)
     ~C_cluster_4A6990();                      // 0x4A6980 (jmp to the 0x4A6990 reset)
     void Reset_4A6990();                      // reset
+    void Dtor_4A6980();
     C_cluster_4A6990* LastNode_4A6A30();         // last node of the +0x04 chain
     int HasMoreSteps_4A6A50();
     int M_4A6A90(int v);
