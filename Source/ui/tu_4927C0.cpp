@@ -322,7 +322,7 @@ char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
     float den = (a->b.x - a->a.x) * (b->b.y - b->a.y) - (a->b.y - a->a.y) * (b->b.x - b->a.x);
     float r = (a->a.y - b->a.y) * (b->b.x - b->a.x) - (a->a.x - b->a.x) * (b->b.y - b->a.y);
-    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f) {
+    if ((*(unsigned int*)&den & 0x7fffffff) < 1e-7f) {
         if (r == 0.0f)
             return 0;   // collinear
         return 0;       // parallel

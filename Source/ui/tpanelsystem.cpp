@@ -185,7 +185,7 @@ extern int (__stdcall *g_iat_DispatchMessageA_61C2DC)(void* a1);
 
 class S4A00B0Inner {
 public:
-    char pad_00[0xf7];
+    char pad_00[PAD(0xf7, 319)];
     unsigned char field_f7;
 };
 
