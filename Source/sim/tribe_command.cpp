@@ -941,6 +941,10 @@ struct Cmd117_58C420 {
     int range_14;
     int ids_18[1];
 };
+// 2026-12-23 wave 12 (59 -> 48): no goto (a flag in the kind 6 scan, gone in the code), the group lookup as in 0x43B200, the group
+// id in a local (the original loads id_c4 before it compares the count with 40). The rr phase is right up to the V308 call.
+// Left: the original keeps n in ebx up to the Build_43ECC0 call and stores and compares 0 as an immediate, ours gives the constant 0
+// ebx there and spills n. No effect: Order_46E6D0's last argument as float (its real type), Refresh_46CE10's as char, nested ifs.
 WIP_FUNC(0x58C420)
 void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
@@ -948,14 +952,17 @@ void TRIBE_Command::Do117_58C420(unsigned char* c)
     int n = m->count_1;
     int* ids = m->ids_18;
     if (m->kind_8 == 6) {
+        int ok = 0;
         for (int k = 0; k < n; k++) {
             T62AAE0XObj* u = FindX(ids[k]);
-            if (u && !u->M_52C040())
-                goto go;
+            if (u && !u->M_52C040()) {
+                ok = 1;
+                break;
+            }
         }
-        return;
+        if (!ok)
+            return;
     }
-go:
     T62AAE0XObj* target = 0;
     if (m->target_4 != -1)
         target = world_4x->Get_5EA420(m->target_4);
@@ -970,13 +977,7 @@ go:
                 continue;
             T62AAE0XGroup* g;
             int gid = world_4x->FindGroup_5EB290(gids, gcnt);
-            if (gid != -1) {
-                g = world_4x->Group_5EB0F0(gid);
-                if (g == 0)
-                    continue;
-                if (g->count_d0 != gcnt)
-                    g = world_4x->NewGroup_5EB120(1);
-            } else
+            if (gid == -1 || ((g = world_4x->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt))
                 g = world_4x->NewGroup_5EB120(1);
             if (g == 0)
                 continue;
@@ -987,8 +988,9 @@ go:
                 g->Refresh_46CE10(0);
                 g->GoNearest_46D390();
             }
+            int id = g->id_c4;
             if (g_order_group_ids_6670ac.count < 40) {
-                g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+                g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = id;
                 g_order_group_ids_6670ac.count++;
             }
             g->stamp_e0 = g_group_order_stamp_669554;
