@@ -5,8 +5,6 @@
 #include "Function.hpp"
 #include "app/C_vt61D380.hpp"
 
-class N40C530;   // app/C_vt61D384.cpp
-
 class C_vt61D384 {
 public:
     char pad_00[0xf0];
@@ -28,7 +26,7 @@ public:
     void SetAt_40C720(C_vt61D380* key, int v);
     void Dec_40C880(int a1, int a2, int n);
     void Inc_40C8B0(int a1, int a2, int n);
-    N40C530* FindAt_40C980(float x, float y);
+    C_vt61D380* FindAt_40C980(float x, float y);
     C_vt61D380* Find_40C8E0(int a1, int a2);
     int Take_40C770(C_vt61D380* key, int flag);
     int TakeAt_40C7F0(float x, float y, int flag);

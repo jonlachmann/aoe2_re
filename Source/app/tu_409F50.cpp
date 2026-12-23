@@ -78,7 +78,7 @@ void C_vt61D320::SetVt_40A0C0()
 }
 
 // 0x40A0D0..0x40A180 — accessors: the +0x10 name, the +0x50..+0x64 floats
-// (read as floats, the +0x50/+0x54/+0x58 setters store ints) and +0x68.
+// (+0x50/+0x54/+0x58 also have setters) and +0x68.
 MATCH_FUNC(0x40A0D0)
 char* C_vt61D320::Name_40A0D0()
 {
@@ -128,21 +128,21 @@ int C_vt61D320::Get_40A140()
 }
 
 MATCH_FUNC(0x40A150)
-void C_vt61D320::SetInt_40A150(int v)
+void C_vt61D320::SetX_40A150(float v)
 {
-    *(int*)&this->field_50 = v;
+    this->field_50 = v;
 }
 
 MATCH_FUNC(0x40A160)
-void C_vt61D320::SetInt_40A160(int v)
+void C_vt61D320::SetY_40A160(float v)
 {
-    *(int*)&this->field_54 = v;
+    this->field_54 = v;
 }
 
 MATCH_FUNC(0x40A170)
-void C_vt61D320::SetInt_40A170(int v)
+void C_vt61D320::SetZ_40A170(float v)
 {
-    *(int*)&this->field_58 = v;
+    this->field_58 = v;
 }
 
 MATCH_FUNC(0x40A180)

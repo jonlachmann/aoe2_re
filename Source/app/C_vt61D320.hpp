@@ -35,9 +35,9 @@ public:
     float Get_40A120();             // +0x60
     float Get_40A130();             // +0x64
     int Get_40A140();               // +0x68
-    void SetInt_40A150(int v);      // +0x50
-    void SetInt_40A160(int v);      // +0x54
-    void SetInt_40A170(int v);      // +0x58
+    void SetX_40A150(float v);      // +0x50
+    void SetY_40A160(float v);      // +0x54
+    void SetZ_40A170(float v);      // +0x58
     void SetInt_40A180(int v);      // +0x68
     C_vt61D320* D_409FB0(int flags);   // 0x409FB0 scalar deleting dtor
 };

@@ -14,22 +14,9 @@
 #include "matched_mem.h"
 #include <string.h>
 
-// Build-list node accessors as 0x40C530 calls them (out-of-line getters).
-class N40C530 {
-public:
-    virtual void Delete(int flags);
-    float GetX_40A0E0();
-    float GetY_40A0F0();
-    float GetZ_40A100();
-    float GetW_40A110();
-    float GetH_40A120();
-    void SetX_40A150(float v);
-    void SetY_40A160(float v);
-    void SetZ_40A170(float v);
-    char pad_04[0x6c - 4];
-    N40C530* next_6c;             // +0x6C
-    N40C530* prev_70;             // +0x70
-};
+// Vtable view of a build-list node: C_vt61D320 keeps its vtable pointer as a plain
+// field, so the virtual scalar deleting dtor (slot 0) is called through this.
+class BuildNodeVt { public: virtual void Delete(int flags); };
 
 // Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
 class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
@@ -625,22 +612,22 @@ void C_vt61D384::Shift_40C530(int w, int h, float dx, float dy, float dz)
     off_300 = dy;
     off_304 = dz;
     if (dx > 0.0 && dy > 0.0 && w > dx && h > dy) {
-        N40C530* n = (N40C530*)list_f4.next_6c;
-        while (n != (N40C530*)&list_f4) {
+        C_vt61D380* n = list_f4.next_6c;
+        while (n != &list_f4) {
             if (n == 0)
                 break;
-            n->SetX_40A150(n->GetX_40A0E0() + dx);
-            n->SetY_40A160(n->GetY_40A0F0() + dy);
-            n->SetZ_40A170(n->GetZ_40A100() + dz);
-            if (n->GetX_40A0E0() - n->GetW_40A110() * 0.5f < 0.0f ||
-                n->GetY_40A0F0() - n->GetH_40A120() * 0.5f < 0.0f ||
-                n->GetW_40A110() * 0.5f + n->GetX_40A0E0() > width_308 - 1 ||
-                n->GetH_40A120() * 0.5f + n->GetY_40A0F0() > height_30c - 1) {
+            n->SetX_40A150(n->Get_40A0E0() + dx);
+            n->SetY_40A160(n->Get_40A0F0() + dy);
+            n->SetZ_40A170(n->Get_40A100() + dz);
+            if (n->Get_40A0E0() - n->Get_40A110() * 0.5f < 0.0f ||
+                n->Get_40A0F0() - n->Get_40A120() * 0.5f < 0.0f ||
+                n->Get_40A110() * 0.5f + n->Get_40A0E0() > width_308 - 1 ||
+                n->Get_40A120() * 0.5f + n->Get_40A0F0() > height_30c - 1) {
                 count_f0--;
-                N40C530* next = n->next_6c;
+                C_vt61D380* next = n->next_6c;
                 n->prev_70->next_6c = n->next_6c;
                 n->next_6c->prev_70 = n->prev_70;
-                n->Delete(1);
+                ((BuildNodeVt*)n)->Delete(1);
                 n = next;
             } else
                 n = n->next_6c;
@@ -747,10 +734,10 @@ C_vt61D380* C_vt61D384::Find_40C8E0(int a1, int a2)
 
 // 0x40C980 — second-list node at (x, y), else 0.
 MATCH_FUNC(0x40C980)
-N40C530* C_vt61D384::FindAt_40C980(float x, float y)
+C_vt61D380* C_vt61D384::FindAt_40C980(float x, float y)
 {
-    for (N40C530* n = (N40C530*)list_178.next_6c; n != (N40C530*)&list_178 && n; n = n->next_6c)
-        if (n->GetX_40A0E0() == x && n->GetY_40A0F0() == y)
+    for (C_vt61D380* n = list_178.next_6c; n != &list_178 && n; n = n->next_6c)
+        if (n->Get_40A0E0() == x && n->Get_40A0F0() == y)
             return n;
     return 0;
 }
@@ -762,12 +749,12 @@ N40C530* C_vt61D384::FindAt_40C980(float x, float y)
 MATCH_FUNC(0x40C9D0)
 void C_vt61D384::Clear_40C9D0()
 {
-    N40C530* n = (N40C530*)list_f4.next_6c;
-    while (n != (N40C530*)&list_f4) {
+    C_vt61D380* n = list_f4.next_6c;
+    while (n != &list_f4) {
         if (n == 0)
             break;
-        N40C530* next = n->next_6c;
-        n->Delete(1);
+        C_vt61D380* next = n->next_6c;
+        ((BuildNodeVt*)n)->Delete(1);
         n = next;
     }
     list_f4.next_6c = &list_f4;
@@ -779,12 +766,12 @@ MATCH_FUNC(0x40CA20)
 void C_vt61D384::Clear_40CA20()
 {
     if (count_174 != 0) {
-        N40C530* n = (N40C530*)list_178.next_6c;
-        while (n != (N40C530*)&list_178) {
+        C_vt61D380* n = list_178.next_6c;
+        while (n != &list_178) {
             if (n == 0)
                 break;
-            N40C530* next = n->next_6c;
-            n->Delete(1);
+            C_vt61D380* next = n->next_6c;
+            ((BuildNodeVt*)n)->Delete(1);
             n = next;
         }
         list_178.next_6c = &list_178;
