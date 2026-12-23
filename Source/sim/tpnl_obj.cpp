@@ -460,23 +460,9 @@ unsigned char S5AGetBulk::Get_5A7940()
     return *(unsigned char*)((char*)this + 0x864);
 }
 
-// logic-check 2026-12-16: imms 0/1, call pushes = codegen: the 0x267E/0x267F string id is a branch with two pushes in the original, neg/sbb + add 0x267F in ours (same values, same call)
-// blk-near 2026-12-18: 8 tries + guided_search (no improvement), best blk 31 (baseline), no drop.
-// Tried y order y_10+off+0x17 (198), reorder shape/off (198), regroup y_10+0x17+off (198), short off (365),
-// local yPos (198), split off decl/init (198), hoist off before frame check (347), off+(y_10+0x17) (198); guided_search 31 -> 31.
-// 2026-12-21 (wave 5): the IsEnemy id as two Hook_4A2140 calls (if/else, negated, with or without the
-// local, 191..210) and the plain call ternary (210) all break the layout.
-// 2026-12-23 wave 10 (31 -> 24): the k == 3 arm's `if (icon == -1) {EndDraw; M_5ABD60; return;}` early exit as
-// `if (icon != -1) {AddRow; ..; return;} else {..; return;}` (B9's elsewrap, variant B). The L806 site: 36.
-// 2026-12-23 wave 11 (24 -> 16): the 0x267E/0x267F arms each hold the lookup and the first TextOutA (tail
-// merged; the common pushes are then hoisted above the branch like the original). The two calls alone: 184,
-// the arms' scratch registers then differ. Left: scratch-register rotation around the icon == -1 exits and
-// the [edx+esi] operand order of the first cell's y.
-// Then (16 -> 10): `off++` for the angle frame's cell offset, and the gather rows return after their AddRow. Left:
-// scratch rotation after the three amount rows, and `icon = -1` of the farm switch stored from str's ecx.
-// 2026-12-23 wave 11 round 3 (10, no gain): 20 forms of the farm switch's default and of `str` (icon = str, chained,
-// set before the switch: 10..75), the exit triple and the rounded amount as inlines (10): no change.
-WIP_FUNC(0x5A7950)
+// Matched in wave 12 (10 -> 0): the kind arms are one if/else chain with a single EndDraw_2C / M_5ABD60 at the end; C2 copies that
+// exit into each arm. Written-out exits per arm put the scratch registers one pick off.
+MATCH_FUNC(0x5A7950)
 void TRIBE_Panel_Object::Draw_5A7950()
 {
 #ifndef MATCHED_NATIVE
@@ -751,21 +737,13 @@ void TRIBE_Panel_Object::Draw_5A7950()
             k = pt->interface_kind_97;
             if (k == 7) {
                 AddRow_f8(row, 4, 2, p->AttachedCount_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
-                EndDraw_2C();
-                M_5ABD60();
-                return;
-            }
-            if (k == 9) {
+            } else if (k == 9) {
                 if (p->attribute_type_held_4c == 0x11 || p->attribute_type_held_4c == 0)
                     icon = (int)(p->attribute_amount_held_44 + 0.5f);
                 else
                     icon = 0;
                 AddRow_f8(row, 2, 0, icon, 0, 0, 0, 0xa42d);
-                EndDraw_2C();
-                M_5ABD60();
-                return;
-            }
-            if (k == 5) {
+            } else if (k == 5) {
                 int str = -1;
                 if (p->attribute_amount_held_44 > 0.0f) {
                     icon = 3;
@@ -797,17 +775,9 @@ void TRIBE_Panel_Object::Draw_5A7950()
                         break;
                     }
                 }
-                if (icon == -1) {
-                    EndDraw_2C();
-                    M_5ABD60();
-                    return;
-                }
-                AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-                EndDraw_2C();
-                M_5ABD60();
-                return;
-            }
-            if ((int)(p->attribute_amount_held_44 + 0.5f) > 0) {
+                if (icon != -1)
+                    AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
+            } else if ((int)(p->attribute_amount_held_44 + 0.5f) > 0) {
                 int str = -1;
                 int gate = pt->cls_16 == 4;
                 switch (p->attribute_type_held_4c) {
@@ -840,19 +810,11 @@ void TRIBE_Panel_Object::Draw_5A7950()
                     icon = -1;
                     break;
                 }
-                if (icon != -1) {
+                if (icon != -1)
                     AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-                    EndDraw_2C();
-                    M_5ABD60();
-                    return;
-                }
             }
         }
-        EndDraw_2C();
-        M_5ABD60();
-        return;
-    }
-    if (k == 1) {
+    } else if (k == 1) {
         if (t->cls_16 == 0x28) {
             for (int r = 0; r < 6; r++) {
                 if (o->w170[r] > 0) {
@@ -874,50 +836,39 @@ void TRIBE_Panel_Object::Draw_5A7950()
                     row++;
                 }
             }
-            EndDraw_2C();
-            M_5ABD60();
-            return;
-        }
-        int str = -1;
-        switch (o->attribute_type_held_4c) {
-        case 0: case 15: case 16: case 17:
-            icon = 2;
-            str = 0xa434;
-            break;
-        case 1:
-            icon = 0;
-            str = 0xa435;
-            break;
-        case 2:
-            icon = 1;
-            str = 0xa437;
-            break;
-        case 3:
-            icon = 3;
-            str = 0xa436;
-            break;
-        case 56:
-            icon = 3;
-            break;
-        case 9:
-            icon = 5;
-            break;
-        default:
-            icon = -1;
-            break;
-        }
-        if (icon != -1) {
-            AddRow_f8(row, icon, 0, (int)(o->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-            EndDraw_2C();
-            M_5ABD60();
-            return;
         } else {
-            EndDraw_2C();
-            M_5ABD60();
-            return;
+            int str = -1;
+            switch (o->attribute_type_held_4c) {
+            case 0: case 15: case 16: case 17:
+                icon = 2;
+                str = 0xa434;
+                break;
+            case 1:
+                icon = 0;
+                str = 0xa435;
+                break;
+            case 2:
+                icon = 1;
+                str = 0xa437;
+                break;
+            case 3:
+                icon = 3;
+                str = 0xa436;
+                break;
+            case 56:
+                icon = 3;
+                break;
+            case 9:
+                icon = 5;
+                break;
+            default:
+                icon = -1;
+                break;
+            }
+            if (icon != -1)
+                AddRow_f8(row, icon, 0, (int)(o->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
         }
-    }
-    if (k == 2 || k == 0xa || k == 8) {
+    } else if (k == 2 || k == 0xa || k == 8) {
         if (t->type_04 == 0x50) {
             if (o->owner_0c == player_850 && !busy) {
                 if (!unit->object_state_48)
@@ -993,9 +944,6 @@ void TRIBE_Panel_Object::Draw_5A7950()
             if (obj_854->owner_0c != player_850 && (obj_854->master_08->id_10 == 0x2d || obj_854->master_08->id_10 == 0x54)) {
                 int cost = ((TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
                 AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
-                EndDraw_2C();
-                M_5ABD60();
-                return;
             }
         }
     }
