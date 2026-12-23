@@ -81,7 +81,7 @@ public:
     void Unlock_45FE10(const char* who);
     PTRINT GetDC_45FE50(const char* who);
     void ReleaseDC_45FEA0(const char* who);
-    char pad_00[0x38];
+    char pad_00[PAD(0x38, 80)];
     void* dc_38;                  // +0x38
 };
 class T523B10Child {

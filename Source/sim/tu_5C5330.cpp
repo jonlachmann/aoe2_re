@@ -162,7 +162,7 @@ extern PTRINT g_game_sound_id_740680;
 // on app mode 5 notify the parent panel and reset the app screen.
 // pick.obj is re-read (no cached local) and the list count/array are cached.
 #include "ui/C_vt621200.hpp"   // folded: G66F0Type, G73C0Master, G7AB0Type
-struct G66F0Obj { char pad0[4]; int id_4; RGE_Master_Static_Object* type_8; void* owner_c; };
+struct G66F0Obj { char pad0[PAD(4, 8)]; int id_4; RGE_Master_Static_Object* type_8; void* owner_c; };
 struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 
 // 0x5C68A0 — slot 68 (overlay draw): the RGE_View 0x5D5210, then the building
@@ -229,11 +229,11 @@ public:
     virtual char Slot9(void* player, float x, float y, int a3, int a4, unsigned char a5,
                        int a6, int a7, int a8, int a9, PTRINT a10, int a11);  // +0x24
     virtual void Slot10(float* x, float* y, void* map, int a4);        // +0x28
-    char pad4[0x10 - 4];
+    char pad4[PAD(0x10 - 4, 20)];
     short id_10;                  // +0x10
     char pad12[0x18 - 0x12];
     RGE_Master_Static_Object* master_18;       // +0x18
-    char pad1c[0x6c - 0x1c];
+    char pad1c[PAD(0x6c - 0x1c, 108)];
     unsigned char f6c;            // +0x6C
 };
 static inline void SetPlaceSel_5C73C0(TRIBE_Game* g, short id, unsigned char c, short frame)

@@ -15,7 +15,7 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // Helpers for 0x5AC4A0 (same panel draw-device shapes as 0x4B6AA0).
 struct S5AC4Area20 {
     PTRINT field_00;                  // +0x00
-    char pad_04[0x14];
+    char pad_04[PAD(0x14, 40)];
     int field_18;                  // +0x18 width
 };
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw

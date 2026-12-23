@@ -89,9 +89,9 @@ struct DiamMapPlayer {
     DiamMapList* objects_80;      // +0x80 (doppelgangers)
     int pad_84;
     PTRINT fog_88;                   // +0x88 fog of war on
-    char pad_8c[0xc0 - 0x8c];
+    char pad_8c[PAD(0xc0 - 0x8c, 80)];
     DiamMapVisible vis_c0;        // +0xC0
-    char pad_c1[PAD(0xfc - 0xc1, 95)];
+    char pad_c1[PAD(0xfc - 0xc1, 67)];
     int diplomacy_fc[9];          // +0xFC per player (1 = ally)
     unsigned int explored_120;    // +0x120 explored-tile mask bits
     unsigned int visible_124;     // +0x124 visible-tile mask bits

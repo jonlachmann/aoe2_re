@@ -141,7 +141,7 @@ class T5C8B30Obj { public: T5C8B30Obj(PTRINT a1); char pad[PAD(0x2c, 80)]; };
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern PTRINT g_64d4c0;
 #include "game/C_global_66451C.hpp"
-struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
+struct TTribeSimView { char pad_00[PAD(0x25c0, 9680)]; TCommunications_Handler* obj_25c0; };  // sim_68 +0x25C0
 
 // 0x5C92D0 — slot +0x70: save: the world scripts (flag, 0x40EB90 /
 // 0x55A460), base save 0x5E6A70, the tribe block +0x200..+0x268, two game
@@ -1717,8 +1717,8 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
         sub_4BE980(fd, &b, 4);
         g_game_6645c4->SetByte_5BB200(b);
     }
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[83]);
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[535]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((PTRINT*)players_4c[0]->masters_74)[83]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((PTRINT*)players_4c[0]->masters_74)[535]);
     return 1;
 }
 

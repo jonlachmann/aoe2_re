@@ -152,7 +152,7 @@ public:
     virtual void s12();
     virtual void* Target_4C();    // +0x4C
     short type_04;                // +0x04 (0x4089E0)
-    char pad_06[0xc - 6];
+    char pad_06[PAD(0xc - 6, 14)];
     unsigned char byte_0c;        // +0x0C state (0x408A00, 0x408BD0)
     float Time_409DE0();          // 0x409DE0
 };

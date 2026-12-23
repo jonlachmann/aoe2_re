@@ -70,7 +70,7 @@ struct S465770Unit {
     S465770Sub* sub_c;            // +0x0C
 };
 struct S465770Target {
-    char pad_00[0x4e];
+    char pad_00[PAD(0x4e, 118)];
     char b_4e;                    // +0x4E
 };
 
@@ -468,7 +468,7 @@ TFormTable* TFormTable::Init_465900()
     int z = 0;
     p->count = z;
     p->field_04 = z;
-    *(int*)&p->table = z;
+    *(PTRINT*)&p->table = z;
     *(int*)&p->min_0c = z;
     return p;
 }
@@ -576,14 +576,14 @@ C_cluster_465B10* C_cluster_465B10::Init_465B10()
     *(int*)((char*)this) = zero;
     this->count_04 = zero;
     this->cap_08 = zero;
-    *(int*)&this->slots_0c = zero;
+    *(PTRINT*)&this->slots_0c = zero;
     this->total_10 = zero;
     this->cols_14 = zero;
     this->rows_18 = zero;
     this->field_1c = zero;
     this->field_20 = zero;
     this->field_24 = zero;
-    *(int*)&this->tables_28 = zero;
+    *(PTRINT*)&this->tables_28 = zero;
     this->field_2c = zero;
     *(int*)&((C_cluster_465B10*)this)->vec_30.x = 0x3f800000;
     *(int*)&((C_cluster_465B10*)this)->vec_30.y = zero;

@@ -220,7 +220,7 @@ public:
 // S4A2100 - per-function view of the panel base (body in ui/C_vt621F6C.cpp).
 class S4A2100 {
 public:
-    char pad_00[0xe8];
+    char pad_00[PAD(0xe8, 304)];
     int help_string_e8;
     int help_page_ec;
     char pad_f0[0xf8 - 0xf0];

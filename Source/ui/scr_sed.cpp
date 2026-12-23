@@ -51,7 +51,7 @@ public:
     unsigned char field_1b1;      // +0x1B1
 };
 typedef TSedMaster T516Unit;
-struct TSedCiv { char pad_00[0x18]; short count_18; char pad_1a[2]; TSedMaster** masters_1c; char pad_20[PAD(8, 16)]; unsigned char style_28; };
+struct TSedCiv { char pad_00[PAD(0x18, 28)]; short count_18; char pad_1a[PAD(2, 2)]; TSedMaster** masters_1c; char pad_20[PAD(8, 16)]; unsigned char style_28; };
 struct TSedObjList { void* Find_49AA90(int id); char pad_00[4]; RGE_Static_Object** items_4; int count_8; };
 // Unit picked on the editor map (+0x7EC/+0x80C/+0x814 slots, player +0x1A4/+0x1A8).
 struct TSedObj { PTRINT vtable_0; int id_4; char pad_08[PAD(0x38 - 8, 84)]; float x_38; float y_3c; };
@@ -881,7 +881,7 @@ public:
 // the unit list.
 class T509F70Player {
 public:
-    char pad_00[PAD(0x168, 424)];
+    char pad_00[PAD(0x168, 432)];
     float x_168;                  // +0x168
     float y_16c;                  // +0x16C
     short a_170;                  // +0x170
@@ -1073,7 +1073,7 @@ struct T514980Lists {
     unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
     unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
 };
-struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[PAD(0x155 - 0x78, 269)]; unsigned char civ_155;
+struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[PAD(0x155 - 0x78, 277)]; unsigned char civ_155;
                    char pad_156[PAD(0x102c - 0x156, 3978)]; T59C600Tech* tech_102c; char pad_1030[PAD(0x16c0 - 0x1030, 1696)];
                    T514980Lists* lists_16c0; };
 struct T514980Master { char pad_00[PAD(8, 16)]; char* name_8; short str_c; };
@@ -1083,7 +1083,7 @@ public:
     int Disabled3_5C1850(int player, int i);
     int Disabled2_5C1890(int player, int i);
     int Disabled1_5C18D0(int player, int i);
-    char pad_00[PAD(0x5230, 21044)];
+    char pad_00[PAD(0x5230, 21476)];
     int count3_5230[(0x59f0 - 0x5230) / 4];
     int count2_59f0[(0x61b0 - 0x59f0) / 4];
     int count1_61b0[8];
@@ -1098,7 +1098,7 @@ public:
 struct TSed515Info { char pad_00[PAD(8, 16)]; char* name_8; short id_c; };
 struct TSed515Entry { PTRINT vtable_0; int value_4; TSed515Info* info_8; };
 struct TSed515List { TSed515Entry** items_0; int count_4; };
-struct TSed515120 { char pad_00[0x24]; TSed515List* list_24; };
+struct TSed515120 { char pad_00[PAD(0x24, 72)]; TSed515List* list_24; };
 
 // 0x5152D0 — rebuild the +0xAD8 record table for the current player
 // (0x5154F0 counts, 0x515780 fills; row 0 is the "none" entry) and load
@@ -9588,7 +9588,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
 // SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
+enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

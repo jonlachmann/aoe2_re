@@ -446,18 +446,18 @@ char C_vt628280_53ECA0::Update_53ECA0()
 }
 
 MATCH_FUNC(0x53F020)
-int TRIBE_Action_Kidnap::M_53F020()
+PTRINT TRIBE_Action_Kidnap::M_53F020()
 {
-    int r = ((RGE_Action_Bird*)this)->M_409A10();
+    PTRINT r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
     return ((Cc53F020*)this->actor_08->master_08)->field_c8;
 }
 
 MATCH_FUNC(0x53F040)
-int TRIBE_Action_Kidnap::M_53F040()
+PTRINT TRIBE_Action_Kidnap::M_53F040()
 {
-    int r = ((RGE_Action_Bird*)this)->M_409A10();
+    PTRINT r = ((RGE_Action_Bird*)this)->M_409A10();
     if (r)
         return r;
     return (PTRINT)((RGE_Master_Static_Object*)this->actor_08->master_08)->standing_graphic_18;

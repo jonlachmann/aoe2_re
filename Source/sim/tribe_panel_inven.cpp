@@ -48,7 +48,7 @@ public:
     ~C_tpnl_inv_Base();
     virtual void Delete_00();
     int M_4A0460(PTRINT a1, PTRINT a2, int a3, int a4, int a5, int a6, int a7);
-    char pad_04[PAD(0xdc - 4, 236)];
+    char pad_04[PAD(0xdc - 4, 284)];
     int error_dc;                 // +0xDC setup failed
     char pad_e0[PAD(0xf8 - 0xe0, 24)];
 };

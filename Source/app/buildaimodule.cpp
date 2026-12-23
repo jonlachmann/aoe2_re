@@ -179,7 +179,7 @@ public:
 class N40B3B0 {
 public:
     virtual void Delete(int flags);             // +0x00
-    char pad_04[0x6c - 4];
+    char pad_04[PAD(0x6c - 4, 108)];
     N40B3B0* next_6c;             // +0x6C
     N40B3B0* prev_70;             // +0x70
     char pad_74[0xb0 - 0x74];

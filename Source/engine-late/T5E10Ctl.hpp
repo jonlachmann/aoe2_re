@@ -10,8 +10,8 @@ public:
     virtual unsigned char Cmd_24(void* player, float x, float y, int* id, char sel, char b6c,
                                  int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
     virtual void Prep_28(float* x, float* y, void* table, int flag);                  // +0x28
-    char pad_04[0x18 - 4];
+    char pad_04[PAD(0x18 - 4, 32)];
     RGE_Master_Static_Object* type_18;           // +0x18
-    char pad_1c[0x6c - 0x1c];
+    char pad_1c[PAD(0x6c - 0x1c, 108)];
     char b6c;                     // +0x6C
 };

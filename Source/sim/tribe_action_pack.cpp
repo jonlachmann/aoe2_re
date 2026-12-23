@@ -96,9 +96,9 @@ C_vt628E24_548220::C_vt628E24_548220(T548120Unit* unit, int target)
 #include "engine-late/C_vt62D238.hpp"
 class K5482B0 {
 public:
-    char pad_00[0x30];
+    char pad_00[PAD(0x30, 88)];
     int f30;                      // +0x30
-    char pad_34[0x1c4 - 0x34];
+    char pad_34[PAD(0x1c4 - 0x34, 524)];
     void* owner_1c4;              // +0x1C4
 };
 class RGE_Player;

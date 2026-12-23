@@ -272,7 +272,7 @@ char RGE_RMM_Cliff_Generator::Step_4C0910(int dir, int* px, int* py, int terr)
         x--;
         break;
     }
-    if ((unsigned char)(*(char**)((char*)pool_2c + y * 4))[x] == terr)
+    if ((unsigned char)(*(char**)((char*)pool_2c + y * sizeof(void*)))[x] == terr)
     {
         *px = x;
         *py = y;

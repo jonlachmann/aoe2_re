@@ -114,22 +114,22 @@ public:
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13();
     virtual float Move(float x, float y, float a3);                // +0x38
-    char pad_04[0x38 - 4];
+    char pad_04[PAD(0x38 - 4, 88)];
     float x;                      // +0x38
     float y;                      // +0x3C
 };
 #include "types/ui/C_cluster_4AD860.h"   // folded: E5DF_KWorld
 class E5DF_KView : public E5DF_Panel {
 public:
-    char pad_04[0x20 - 4];
+    char pad_04[PAD(0x20 - 4, 40)];
     E5DF_Area* area;              // +0x20
-    char pad_24[0x78 - 0x24];
+    char pad_24[PAD(0x78 - 0x24, 128)];
     int f78;                      // +0x78
-    char pad_7c[0x10c - 0x7c];
+    char pad_7c[PAD(0x10c - 0x7c, 164)];
     C_cluster_4AD860* world;           // +0x10C
-    char pad_110[0x8b0 - 0x110];
+    char pad_110[PAD(0x8b0 - 0x110, 3112)];
     E5DF_Panel* child_8b0;             // +0x8B0
-    char pad_8b4[0x8c4 - 0x8b4];
+    char pad_8b4[PAD(0x8c4 - 0x8b4, 20)];
     unsigned long last_8c4;       // +0x8C4
     int scrolling_8c8;            // +0x8C8
     int KeyScroll_5DF370();
@@ -152,9 +152,9 @@ public:
 // garrison pick: record the unit (+0x178) and its four +0x1C8 riders (+0x17C)
 // at the lowest level, select them (game slot 4 (8, 1)) and code 9; others
 // capture the mouse.
-struct T5DF7Owner { char pad_00[0x9c]; short w9c; };
+struct T5DF7Owner { char pad_00[PAD(0x9c, 200)]; short w9c; };
 struct T5DF7Sel {
-    char pad_00[0x424];
+    char pad_00[PAD(0x424, 1188)];
     short a_424;
     short b_426;
     unsigned char c_428;
@@ -230,7 +230,7 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 #include "engine-late/T5E10Ctl.hpp"   // T5E10Ctl
 #include "engine-late/T5E10Game.hpp"   // T5E10Game
 struct T5E10Sel {
-    char pad_00[0x424];
+    char pad_00[PAD(0x424, 1188)];
     short a_424;
     short b_426;
     unsigned char c_428;

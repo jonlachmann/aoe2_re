@@ -78,7 +78,7 @@ void* C_pool_487760::Alloc_487760()
 MATCH_FUNC(0x487860)
 void C_pool_487760::Free_487860(PTRINT v)
 {
-    (*(int **)&free_list)[free_count] = v;
+    (*(PTRINT**)&free_list)[free_count] = v;
     free_count++;
 }
 

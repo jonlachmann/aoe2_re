@@ -175,7 +175,7 @@ extern int g_io_check_off_6539ac;
 // 0x5B5CB0 — the name string of the current player's +0x74 entry `i`
 // (its +0x0C short is the string id); 0 when out of range.
 struct T5B5CB0Entry {
-    char pad_00[0xc];
+    char pad_00[PAD(0xc, 24)];
     short name_c;                 // +0x0C
 };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
@@ -479,7 +479,7 @@ extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fo
 // 0x5B1EA0 — nonzero test on the helper result.
 
 #define SND_5B1EB0(slot, name, id) \
-    { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
+    { T5B1EB0Sound* p = new T5B1EB0Sound(((PTRINT)this->soundSystem_80), name, id); \
       ((PTRINT*)sounds_8C)[slot] = (PTRINT)p; }
 
 #undef SND_5B1EB0
@@ -1385,7 +1385,7 @@ int TGame5B1EA0::SetupPalette_5B1EA0()
 }
 
 #define SND_5B1EB0(slot, name, id) \
-    { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
+    { T5B1EB0Sound* p = new T5B1EB0Sound(((PTRINT)this->soundSystem_80), name, id); \
       ((PTRINT*)sounds_8C)[slot] = (PTRINT)p; }
 MATCH_FUNC(0x5B1EB0)
 int TRIBE_Game::LoadSounds_5B1EB0()

@@ -93,14 +93,14 @@ public:
 class G4D70View : public G4D70Pnl {                                            // 0x5C5330
 public:
     G4D70View();
-    char pad_e0[PAD(0x364 - 0xe0, 768)];
+    char pad_e0[PAD(0x364 - 0xe0, 792)];
     G4D70Msg* f_364;              // +0x364
     char pad_368[PAD(0x978 - 0x368, 2 * (0x978 - 0x368))];
 };
 class G4D70Map : public G4D70Pnl {                                             // 0x5C3170
 public:
     G4D70Map();
-    char pad_e0[PAD(0x154 - 0xe0, 140)];
+    char pad_e0[PAD(0x154 - 0xe0, 136)];
     G4D70View* f_154;             // +0x154
     char pad_158[PAD(0x228 - 0x158, 2 * (0x228 - 0x158))];
 };

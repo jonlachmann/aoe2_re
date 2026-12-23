@@ -1347,7 +1347,7 @@ void RGE_Player::Update_4AC440()
         this->SetState_4AACE0(2);
     totals_valid_20 = 0;
     if (map_164)
-        map_164->Scan_5DD520(member_ac);
+        map_164->Scan_5DD520(&member_ac);
 }
 
 // 0x4AC4B0 — drop the global 0x66DB7C owner, then flush lists 0x80 and 0x90.

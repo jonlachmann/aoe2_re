@@ -281,7 +281,7 @@ char TRIBE_Action_Transform::Update_54CAB0()
         self->unit_08->field_180 = 5;
         self->unit_08->M_52AE50(self->target_10, 0);
         self->SetState_5C(1);
-        self->unit_08->SetType_408010(((int*)self->unit_08->owner_0c->masters_74)[self->field_40]);
+        self->unit_08->SetType_408010(((PTRINT*)self->unit_08->owner_0c->masters_74)[self->field_40]);
         return 1;
     }
     case 1:

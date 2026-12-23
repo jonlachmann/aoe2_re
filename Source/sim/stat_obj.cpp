@@ -98,9 +98,9 @@ public:
 // Fields of the type-0x19 derived object read by 0x5276E0 (past the static
 // object's 0xA4 bytes; kept as a view so the base keeps its real size).
 struct T5276E0Ext {
-    char pad_00[0xa8];
+    char pad_00[PAD(0xa8, 240)];
     T627094Hit* field_a8;         // +0xa8
-    char pad_ac[0xc0 - 0xac];
+    char pad_ac[PAD(0xc0 - 0xac, 36)];
     unsigned int field_c0;        // +0xc0
 };
 
@@ -2249,16 +2249,16 @@ void RGE_Static_Object::Relink_529AF0()
 MATCH_FUNC(0x529B40)
 PTRINT RGE_Static_Object::GetObject_529B40(PTRINT v)
 {
-    return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->GetObject_5EA420(v);
+    return ((T5EA420*)((RGE_Player*)owner_0c)->world_8c)->GetObject_5EA420(v);
 }
 
 MATCH_FUNC(0x529B60)
 PTRINT RGE_Static_Object::Get_529B60(__int16 a2)
 {
     if (a2 >= 0) {
-        int* v2 = ((int *)this->owner_0c->world_8c);
-        if (a2 < *(__int16*)((char*)v2 + 64))
-            return *(int*)((char*)*(int*)((char*)v2 + 68) + 4 * a2);
+        RGE_Game_World* v2 = (RGE_Game_World*)this->owner_0c->world_8c;
+        if (a2 < v2->sprite_count_40)
+            return ((PTRINT*)v2->sprites_44)[a2];
     }
     return 0;
 }

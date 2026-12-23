@@ -237,12 +237,12 @@ extern float g_flt_two_pi_62117c;
 #include "ui/C_vt621200.hpp"
 
 struct S47A930Grid {
-    char pad_00[8];
+    char pad_00[PAD(8, 16)];
     int f8;                       // +0x08
     int fc;                       // +0x0C
 };
 struct S47A930Arg {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 64)];
     S47A930Grid* grid_34;         // +0x34
 };
 extern float g_flt_1em5_62128c;
@@ -301,7 +301,7 @@ struct S47AAE0Map {
     short w_8eb4;                 // +0x8EB4 tile half-width
 };
 struct S47AAE0Tbl {
-    char pad_00[0x34];
+    char pad_00[PAD(0x34, 64)];
     S47AAE0Map* map_34;           // +0x34
 };
 

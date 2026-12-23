@@ -61,8 +61,6 @@ struct C_vt61DA40_UpdOwner {
     PTRINT id_1c;
     PTRINT field_20;
 };
-struct C_vt61DA40_UpdInner { char pad_00[PAD(0xa8, 236)]; float field_a8; };   // +0xA8 passed as dt to slot +0x08 (0x41A890 Update(float dt, float speed))
-struct C_vt61DA40_UpdOuter { char pad_00[PAD(0x8c, 204)]; C_vt61DA40_UpdInner* field_8c; };
 
 class C_vt61DA40_Upd {
 public:
@@ -70,7 +68,7 @@ public:
     virtual void V_10(); virtual void V_14(); virtual void V_18(); virtual void V_1C();
     virtual void V_20(); virtual void V_24(); virtual void V_28(); virtual void V_2C();
     virtual void V_30(); virtual void V_34(); virtual void V_38(); virtual void V_3C();
-    virtual void Target_40(int id);
+    virtual void Target_40(PTRINT id);
     virtual void V_44(); virtual void V_48(); virtual void V_4C(); virtual void V_50();
     virtual void V_54(); virtual void V_58(); virtual void V_5C(); virtual void V_60();
     virtual void SetState_64(int s);
@@ -177,7 +175,7 @@ extern float g_flt_inv_two_pi_621d48;
 // W8 (float d): (c/n)*d, a separate d2 for the second Diff, a ternary
 // `angle = d < 0 ? angle - c/n : angle + c/n` keep the fxch and the per-arm
 // step; float/double step locals spill d to memory. Park.
-struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
+struct T48CC70Gfx { char pad_00[PAD(0x60, 120)]; short field_60; };
 struct T48CC70Owner { char pad_00[PAD(0x8c, 168)]; RGE_Game_World* world_8c; };
 extern float g_flt_neg0_5_61c5a4;
 extern float g_flt_0_001_61e158;
@@ -544,7 +542,7 @@ unsigned char RGE_Animated_Object::Update_41A2C0()
             ((C_vt61DA40_Upd*)this)->SetState_64(4);
         break;
     }
-    sprite_list_18->Set_08(((C_vt61DA40_UpdOuter*)owner_0c)->field_8c->field_a8, field_a4);
+    sprite_list_18->Set_08(((RGE_Player*)owner_0c)->world_8c->delta_sec_a8, field_a4);
     if (master_08->id_1c) {
         if ((PTRINT)sprite_10 == master_08->id_18) {
             if (sprite_list_18->Test_28((PTRINT)sprite_10) && rand_5FCA45() > 0x3fff) {

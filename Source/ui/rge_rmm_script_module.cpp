@@ -28,7 +28,7 @@ class C_vt6239A8_4C5540 : public B6239A8 {
 public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
     int field_13c;               // +0x13C
-    int pad_140;
+    PTRINT pad_140;
     PTRINT field_144;               // +0x144
     PTRINT field_148;               // +0x148
     PTRINT field_14c;               // +0x14C
@@ -256,7 +256,7 @@ char RGE_RMM_Script_Module::Generate_4C56B0()
     ((T4C56B0VT*)this)->Slot_0C();
     LoadScript_4C6DE0(script_id_13c, buf_38);
     PrepareLands_4C5AF0();
-    unsigned char& b_28851 = ((unsigned char*)this)[0x28851];
+    unsigned char& b_28851 = use_lands_28851;
     if (use_terrain_2884e)
         use_objects_2884f = 1;
     if (b_28851) {
@@ -304,13 +304,13 @@ MATCH_FUNC(0x4C5A50)
 void RGE_RMM_Script_Module::Init_4C5A50()
 {
     char* b = (char*)this;
-    memset(b + 0x15c, 0, 0xf80);
-    memset(b + 0x10dc, 0, 0x22b58);
-    memset(b + 0x23c34, 0, 0x173c);
-    memset(b + 0x25370, 0, 0x1be0);
+    memset(elev_15c, 0, 0xf80);
+    memset(connect_10dc, 0, 0x22b58);
+    memset(terr_23c34, 0, 0x173c);
+    memset(obj_25370, 0, 0x1be0);
     int* p = (int*)(b + OFF(RGE_RMM_Script_Module, 0x26f50, 159636));
     memset(p, 0, 0x4c4);
-    memset(b + 0x27414, 0, 0x1438);
+    memset(land_27414, 0, 0x1438);
     p[0] = 3;
     *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f54, 159640)) = 9;
     *(int*)(b + OFF(RGE_RMM_Script_Module, 0x26f5c, 159648)) = 9;

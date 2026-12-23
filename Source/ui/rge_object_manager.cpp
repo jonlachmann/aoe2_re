@@ -373,7 +373,7 @@ char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
         k *= 4;
     }
     cells_90 = (TObCell*)new_5F8F60(cellCount_94 * sizeof(TObCell));
-    memset(cells_90, 0, cellCount_94 * 12);
+    memset(cells_90, 0, cellCount_94 * sizeof(TObCell));
     int base = 0;
     k = 1;
     for (i = 0; i < levelCount_8C; i++) {
