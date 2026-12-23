@@ -235,18 +235,9 @@ S43FAB0* S43FAB0::Self_43FAB0()
 // ignores it).
 // W8-7: hi.x's operand order is fixed by re-reading t->master_08 in lo.x (the
 // lo.x address temps were CSE'd into hi.x's fadd; C2 reshaping keys put m first).
-// WIP: 1581/1581 B, one spot left: the wall widening schedules `cmp [eax+0x38],
-// ecx` after the two fstp, the original between the fsub and fstp lo.x. Tried
-// operand order, parentheses, accessors, Vector3 locals, int compare, if/goto
-// forms and permute.py (6x50): no change.
-// W9-5: sched.sh window 8: the cmp depends on an operand-less IL `mov` (the
-// float!=0.5f -> int compare pseudo copy) that has memory edges from both fstp;
-// re-reading t->master_08 or a threaded `sizeX==.5||sizeY!=.5` arm: no help (33/123).
-// (close2) alias log (c2.py raw alog): the edges are C2's alias test saying the
-// pseudo mov's [eax+0x38] (points-to index 4, a loaded pointer) may alias the
-// address-taken lo/hi (passed to 0x43E7F0); the original has no such edge.
-// Wrapping lo..end in a block: worse (4).
-WIP_FUNC(0x43FAC0)
+// 2026-12-23 (wave 11, 2 -> 0): the wall widening written as three full arms (z / x and z / x); C2 merges the
+// equal halves itself and leaves the size_y compare between the fsub and the fstp.
+MATCH_FUNC(0x43FAC0)
 void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action_Object* t, S43F8C0* out,
                                  T43FAC0Path* path, float range)
 {
@@ -270,16 +261,17 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
     hi.y = 0;
     hi.z = z1;
     if (m->cls_16 == 0x27) {
-        if (m->radius_x_34 != 0.5f) {
-            lo.x -= 1.0f;
-            hi.x += 1.0f;
-            if (m->radius_y_38 != 0.5f) {
-                lo.z = z0 - 1.0f;
-                hi.z = z1 + 1.0f;
-            }
-        } else {
+        if (m->radius_x_34 == 0.5f) {
             lo.z = z0 - 1.0f;
             hi.z = z1 + 1.0f;
+        } else if (m->radius_y_38 != 0.5f) {
+            lo.x -= 1.0f;
+            hi.x += 1.0f;
+            lo.z = z0 - 1.0f;
+            hi.z = z1 + 1.0f;
+        } else {
+            lo.x -= 1.0f;
+            hi.x += 1.0f;
         }
     }
     Vector3 c;
