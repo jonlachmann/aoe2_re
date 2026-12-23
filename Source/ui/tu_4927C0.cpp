@@ -317,46 +317,25 @@ extern void __cdecl sub_5F90B0v(void* p);      // operator delete / free
 // segments; on a crossing (both parameters within [-1e-7, 1+1e-7]) writes the
 // point on a to *out and returns 1. The degenerate test compares the raw
 // |den| bit pattern (as an unsigned) against 1e-7f, so only den == 0 fails it.
-// b12: VC6 sinks `na` below the den test here (original computes it before,
-// leaving only na on x87); bits-local, if/else nesting, nb precompute don't
-// stop it. `na = inv * na` after tb gets closest (63 lines).
-// WIP: same arithmetic and order; the original keeps adx/ady/oy/ox in memory
-// (frame 0x14) and only bdy/bdx/na on the x87 stack, ours enregisters
-// oy/ox/ady (frame 0xc) and evaluates na after the den test.
-// Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W3-H: `volatile` on adx and oy (stand-in for whatever kept them in memory)
-// puts adx/ady/oy/ox in memory, na before the den test, frame 0x14: 91 -> 25
-// diff lines. Left: the volatile oy load is a scheduling barrier, so the
-// `[esp+0x10] = 0` (fild hi dword) and den `and 0x7fffffff` sink below it
-// (orig: at entry / before `fstp ox`). (void)&x, reference helpers, all-inline
-// expressions and a bits local don't keep the vars in memory; permute: no gain.
-// W5-04: adx/ady/oy/ox written out at each use (CSE temps go to stack slots, as in
-// gta2_re) keeps adx in memory but sinks na and stores bdx (95 lines); na = inv * na: 88.
-// W8: the original's memory homes are a's/b's dead param slots (adx at a, den
-// at b) plus 3 frame dwords; struct locals (ad.x/ad.y, o.x/o.y) get enregistered
-// on x87 too (82 instrs). Park (only a volatile stand-in comes close).
-// 2026-12-21 wave 4: only oy's volatile matters (adx plain: 10); `#pragma optimize("p", on)` (/Op) instead: 53-61.
-// 2026-12-23 wave 11: joint search without the volatiles, about 2000 bodies: 47 at best.
-WIP_FUNC(0x492890)
+// The usual r / s form with the differences written out. The collinear case (r == 0 too) has its own exit: the
+// test leaves no code, but it keeps r computed ahead of the den test.
+MATCH_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
-    float bdy = b->b.y - b->a.y;
-    volatile float adx = a->b.x - a->a.x;
-    float ady = a->b.y - a->a.y;
-    float bdx = b->b.x - b->a.x;
-    float den = adx * bdy - bdx * ady;
-    volatile float oy = a->a.y - b->a.y;
-    float ox = a->a.x - b->a.x;
-    float na = oy * bdx - ox * bdy;
-    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f)
-        return 0;
+    float den = (a->b.x - a->a.x) * (b->b.y - b->a.y) - (a->b.y - a->a.y) * (b->b.x - b->a.x);
+    float r = (a->a.y - b->a.y) * (b->b.x - b->a.x) - (a->a.x - b->a.x) * (b->b.y - b->a.y);
+    if ((*(unsigned long*)&den & 0x7fffffff) < 1e-7f) {
+        if (r == 0.0f)
+            return 0;   // collinear
+        return 0;       // parallel
+    }
     float inv = 1.0f / den;
-    float ta = inv * na;
-    float tb = (oy * adx - ox * ady) * inv;
-    if (ta < -1e-7f || ta > 1.0000001f || tb < -1e-7f || tb > 1.0000001f)
+    r *= inv;
+    float s = ((a->a.y - b->a.y) * (a->b.x - a->a.x) - (a->a.x - b->a.x) * (a->b.y - a->a.y)) * inv;
+    if (r < -1e-7f || r > 1.0000001f || s < -1e-7f || s > 1.0000001f)
         return 0;
-    out->x = adx * ta + a->a.x;
-    out->y = (a->b.y - a->a.y) * ta + a->a.y;
+    out->x = a->a.x + r * (a->b.x - a->a.x);
+    out->y = a->a.y + r * (a->b.y - a->a.y);
     return 1;
 }
 
