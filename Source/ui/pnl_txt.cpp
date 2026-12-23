@@ -1217,15 +1217,11 @@ void __cdecl Append_4BAF80(char** out, char* s)
     }
 }
 
-// 2026-12-23 wave 12 (97 -> 43): the unit part is under its own `if (mode != 1)`. The tech paths then skip it, `o`
-// is not threaded any more and stays in esi, and every register and frame slot matches up to 0x4BB46B.
-// 2026-12-23 wave 12, agent I (43 -> 17): a `for` over src, and the "armor" <invalid tag> arm and the <unknown tag>
-// arm clear inTag and `continue` themselves. That keeps the hp / piercearmor sprintf tails apart and gives the shared
-// invalid tails. Left: the add-run code sits after "i" (original: in "b", right after `style = 1`), and the "attack"
-// invalid arm does not run on into the <unknown tag> one. Only a separate copy of the add-run code in each arm
-// puts it in "b", but then `cur` (prio -190) outranks `style` for ebx (144..157). Case order in the two
-// switches (random sample of ~2000 with the other choices): no effect on it.
-WIP_FUNC(0x4BAFB0)
+// The unit part is under its own `if (mode != 1)`, so the null test of `o` stays. <b> and <i> only toggle `style` and
+// set `addRun`; the run is added once behind the chain. That test is threaded away, but only after the blocks are laid
+// out, which puts the add code behind the first toggle and lets the invalid / unknown tails merge.
+#pragma intrinsic(memset)
+MATCH_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
     char* out;
@@ -1241,9 +1237,9 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     char tag[0x200];
     char num[0x1000];
     int inTag;
+    int addRun;
     int style;
     int i;
-    int v;
 
     if (src == 0 || dst == 0)
         return 0;
@@ -1256,10 +1252,9 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     T4BAFB0Player* player = (T4BAFB0Player*)g_game_6645c4->CurrentPlayer_41F840();
     if (player == 0) {
         if (mode == 1) {
-            if (((T4BAFB0Master*)g_game_6645c4->world_41C) != 0 && ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4 != 0
-                && id >= 0 && id < ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->count_04) {
-                ((T4BAFB0Master*)g_game_6645c4->world_41C)
-                    ->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0], &type[1], &amount[1], &type[2], &amount[2]);
+            T4BAFB0Master* world = (T4BAFB0Master*)g_game_6645c4->world_41C;
+            if (world != 0 && world->techs_1f4 != 0 && id >= 0 && id < world->techs_1f4->count_04) {
+                world->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0], &type[1], &amount[1], &type[2], &amount[2]);
                 for (i = 0; i < 3; i++) {
                     switch (type[i]) {
                     case 0:
@@ -1278,8 +1273,9 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 }
             }
         } else {
-            if (((T4BAFB0Master*)g_game_6645c4->world_41C) != 0) {
-                T4BAFB0ObjList* l = *((T4BAFB0Master*)g_game_6645c4->world_41C)->lists_54;
+            T4BAFB0Master* world = (T4BAFB0Master*)g_game_6645c4->world_41C;
+            if (world != 0) {
+                T4BAFB0ObjList* l = *world->lists_54;
                 if (id >= 0 && id < l->count_18)
                     o = l->objs_1c[id];
                 else
@@ -1335,8 +1331,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             }
         }
     }
-    for (i = 0; i < 0x80; ++i)
-        ((int*)tag)[i] = 0;
+    memset(tag, 0, sizeof(tag));
     out = dst;
     inTag = 0;
     *out = 0;
@@ -1350,14 +1345,13 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     head->next = 0;
     for (char* p = src; *p != 0; p = mbsinc_5FF5E6(p)) {
         if (*p == '<') {
-            for (i = 0; i < 0x80; i++)
-                ((int*)tag)[i] = 0;
+            memset(tag, 0, sizeof(tag));
             inTag = 1;
         } else if (*p == '>') {
+            addRun = 0;
             if (mbsicmp_5FF828(tag, "cost") == 0) {
-                bool any;
                 Append_4BAF80(&out, GetString_4A2180(0x4ee8));
-                any = false;
+                bool any = false;
                 if (food > 0) {
                     ((Sprintf1_4BAFB0)sub_5FCE14)(num, "%d ", food);
                     Append_4BAF80(&out, num);
@@ -1434,8 +1428,6 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     Append_4BAF80(&out, num);
                 } else {
                     Append_4BAF80(&out, "<invalid tag>");
-                    inTag = 0;
-                    continue;
                 }
             } else if (mbsicmp_5FF828(tag, "piercearmor") == 0) {
                 if (mode == 0 && obj != 0) {
@@ -1472,19 +1464,8 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     style = 2;
                     break;
                 }
-            addRun:
-                cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
-                if (cur->next == 0)
-                    return 0;
-                cur->next->pos = mbslen_5FF6C5(dst) - 1;
-                cur->next->style = style;
-                cur->next->next = 0;
-                cur = cur->next;
-            } else if (mbsicmp_5FF828(tag, "i") != 0) {
-                Append_4BAF80(&out, "<unknown tag>");
-                inTag = 0;
-                continue;
-            } else {
+                addRun = 1;
+            } else if (mbsicmp_5FF828(tag, "i") == 0) {
                 switch (style) {
                 case 0:
                     style = 2;
@@ -1499,7 +1480,17 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                     style = 1;
                     break;
                 }
-                goto addRun;
+                addRun = 1;
+            } else
+                Append_4BAF80(&out, "<unknown tag>");
+            if (addRun) {
+                cur->next = (T4BAFB0Run*)New_5F8F60_inp(12);
+                if (cur->next == 0)
+                    return 0;
+                cur->next->pos = mbslen_5FF6C5(dst) - 1;
+                cur->next->style = style;
+                cur->next->next = 0;
+                cur = cur->next;
             }
             inTag = 0;
         } else if (inTag == 0) {
@@ -1507,7 +1498,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
             out = mbsinc_5FF5E6(out);
         } else if (inTag == 1) {
             if (mbslen_5FF6C5(tag) < 0xfe)
-                mbsncat_5FD66E(tag, p, inTag);
+                mbsncat_5FD66E(tag, p, 1);
         }
     }
     if (head->next == 0) {
@@ -1516,6 +1507,7 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     }
     return (int)head;
 }
+#pragma function(memset)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4BB930)
