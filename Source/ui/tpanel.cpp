@@ -1518,18 +1518,11 @@ int TribePopUpHelp::M_4A1440()
     return 0;
 }
 
-// 0x4A1500 — slot +0x58 (key): inactive panels ignore it; offer it to the
-// children (tail back), then slot +0xBC; an unhandled plain Tab moves the
-// parent's current child to the +0x60 (shift) / +0x64 tab neighbour.
-// WIP: register roles only (orig: this in ebp, alt/ctrl in edi/ebx, a4 read
-// from the stack until after the child loop; ours keeps a4 in ebp and this
-// spilled). Same family as 0x4A15B0. Tried a post-loop a4 copy.
-// 2026-12-17 prio hits: this is split after pass 0 (piece 52 vs ctrl 50 in pass 1); 6 source forms (t both
-// arms, parent local, one r, inverted tab test, node local): no move.
-// 2026-12-21 wave 3: prio log: this 45 (the child-loop call block, N=9 bw=2, costs it -18 as
-// live-through) under a5 48 / a4 46; prioscan `_this$=50` is a MATCH. A parent local, if/else t,
-// an inverted early return, a callee local, while loop: no priority moves (all fold).
-WIP_FUNC(0x4A1500)
+// 0x4A1500: slot +0x58 (key): inactive panels ignore it; offer it to the children (tail back), then slot +0xBC; an unhandled
+// plain Tab moves the parent's current child to the +0x60 (shift) / +0x64 tab neighbour.
+// 2026-12-23 wave 11: MATCH (35 -> 0): each shift arm has its own test and SetCurrChild call. The copies cross-jump, but
+// their extra `this` references raise its priority above a4/a5 (this ebp, a4 from the stack).
+MATCH_FUNC(0x4A1500)
 int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 {
     if (!have_focus_78)
@@ -1543,9 +1536,13 @@ int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
     if (r)
         return r;
     if (!alt && !ctrl && a4 == 9 && tab_stop_74 && parent_40) {
-        TPanel* t = (TPanel*)(shift ? tab_prev_60 : tab_next_64);
-        if (t) {
-            parent_40->SetCurrChild_4A1DD0(t);
+        if (shift) {
+            if (tab_prev_60) {
+                parent_40->SetCurrChild_4A1DD0((TPanel*)tab_prev_60);
+                return 1;
+            }
+        } else if (tab_next_64) {
+            parent_40->SetCurrChild_4A1DD0((TPanel*)tab_next_64);
             return 1;
         }
     }
