@@ -1206,28 +1206,14 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 };
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
-// WIP: 47 instructions differ (was 57; permute: swapped equality operands with comparison parens, moved bit declaration before occ). Left: remaining register/scheduling differences.
-// WIP: 44 instructions differ (was 47; permute: split reassigned loop i into i_s1, split reassigned b into b_s1, parens around moved, field ptr fp1; cleaned i_s1 dead init, fp1, parens). Left: register/scheduling differences.
-// logic-check 2026-12-16: imm 0x48 = codegen: the original walks the record offset 8..0x48 (`cmp edx,0x48`), ours counts j < 8 with a walking pointer
-// WIP: 30 instructions differ (was 42; permute: declaration reorder cy/dirs/cx kept for gain; restored neutral if-negate-swap formatting). Left: register/scheduling differences.
-// guided search 2026-12-17: blk 42 -> 32 via arm 1 of the if at L1235: copy 1 tail stmt(s) (L1287) + goto; L1236/L1237: swap
-// blk-near 2026-12-18: 4 tries + guided_search baseline/improved, best blk 31 (was 32; explicit byte offset off=8 incremented 8 with int* slot accesses); kept improvement, no drop.
-// Tried explicit off p<8 slot accesses (32 -> 31), merge b_s1 into b (56), off as loop induction off<0x48 (55), hoist moved decl (32);
-// guided_search baseline 32 -> 32, improved 31 -> 31.
-// 2026-12-21: the original's loop test is the byte-offset IV (`cmp edx,0x48`, off from 8) with
-// res re-read from its arg slot and added in the address ([ecx+edx+4]). A clean rewrite
-// (res[p + 1], no b_s1/goto) folds res into a pointer IV (51); p = 1..8 (64); explicit off as the
-// loop control with in-address res (43): the off/res shape then matches but b moves to dl.
-// 2026-12-21 wave 5: cx/cy/dirs in that order (statement permutation): 31 -> 29. Clean forms (res[p + 1],
-// slot pointer &res, rs = res inside the loop, char/short/unsigned p): all fold res into a pointer IV (51-65).
-WIP_FUNC(0x4858E0)
+// MATCH (2026-12-23): the byte offset of the player's slot (8..0x48, record 0 is Gaia) is the loop counter, with a
+// separate bit index p incremented after the shift; the shifted copy m of b is its own local.
+MATCH_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
     int i;
-    int i_s1;
-    for (i_s1 = 0; i_s1 < width; i_s1++)
-        memset(mark[i_s1], 1, height);
-    i = i_s1;
+    for (i = 0; i < width; i++)
+        memset(mark[i], 1, height);
     for (int x = 0; x < width; x++) {
         for (int y = 0; y < width; y++) {
             if (!mark[x][y])
@@ -1235,24 +1221,22 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
             unsigned char b = block[x][y];
             if (!b)
                 continue;
-            unsigned char b_s1 = b;
-            int off = 8;
-            for (int p = 0; p < 8; p++) {
-                if ((b_s1 & 1) == 1) {
+            unsigned char m = b;
+            int p = 0;
+            for (int off = 8; off < 0x48; off += 8) {
+                if ((m & 1) == 1) {
                     int cx = x;
                     int cy = y;
                     unsigned char dirs = 0;
-                    unsigned char bit = (b_s1 & 1) << p;
+                    unsigned char bit = (m & 1) << p;
                     unsigned char occ = levels[0][x][y].a != 0;
-                    if (x < maxX && block[x + 1][y] == bit && (levels[0][x + 1][y].a != 0) == occ)
+                    if (x < maxX && block[x + 1][y] == bit && occ == (levels[0][x + 1][y].a != 0))
                         dirs = 4;
-                    else if (x < maxX && y < maxY && block[x + 1][y + 1] == bit &&
-                             (levels[0][x + 1][y + 1].a != 0) == occ)
+                    else if (x < maxX && y < maxY && block[x + 1][y + 1] == bit && occ == (levels[0][x + 1][y + 1].a != 0))
                         dirs = 0xc;
                     else if (y < maxY && block[x][y + 1] == bit && occ == (levels[0][x][y + 1].a != 0))
                         dirs = 8;
-                    else if (y > 0 && x < maxX && block[x + 1][y - 1] == bit &&
-                             occ == (levels[0][x + 1][y - 1].a != 0))
+                    else if (y > 0 && x < maxX && block[x + 1][y - 1] == bit && occ == (levels[0][x + 1][y - 1].a != 0))
                         dirs = 5;
                     C_cluster_483790_Run* r = (C_cluster_483790_Run*)operator new(0x1c);
                     r->x = x;
@@ -1286,18 +1270,13 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
                         if (!moved)
                             break;
                     }
-                    int* slot = (int*)((char*)res + off);
-                    r->next = (C_cluster_483790_Run*)slot[1];
-                    slot[1] = (int)r;
-                    slot[0]++;
-                    b_s1 >>= 1;
-                    goto gs_j1;
+                    r->next = (C_cluster_483790_Run*)((C_cluster_483790_Res*)((char*)res + off))->b;
+                    ((C_cluster_483790_Res*)((char*)res + off))->b = (int)r;
+                    ((C_cluster_483790_Res*)((char*)res + off))->a++;
                 }
-                b_s1 >>= 1;
-                gs_j1:
-                off += 8;
+                m >>= 1;
+                p++;
             }
-            b = b_s1;
         }
     }
 }
