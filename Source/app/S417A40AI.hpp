@@ -2,13 +2,62 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
+// growable int array (data, count, limit, capacity)
+struct S417A40List {
+    int* data;    // +0
+    int count;    // +4
+    int limit;    // +8
+    int cap;      // +C
+    int Contains(int v) {
+        for (int k = 0; k < count && k < cap; k++)
+            if (data[k] == v) return 1;
+        return 0;
+    }
+    void Grow(int n) {
+        int nc;
+        if (n < cap) nc = n;
+        else nc = (cap + 32 > n) ? cap + 32 : n;
+        int* p = new int[nc];
+        if (p) {
+            for (int j = 0; j < cap && j < nc; j++) p[j] = data[j];
+            delete[] data;
+            data = p;
+            cap = nc;
+        }
+    }
+    void Add(int v) {
+        if (count > cap - 1) Grow(count + 1);
+        data[count] = v;
+        count++;
+    }
+    int AddUnique(int v) {
+        if (Contains(v)) return 0;
+        Add(v);
+        return 1;
+    }
+    void Remove(int v) {
+        int k;
+        for (k = 0; k < cap; k++)
+            if (data[k] == v) break;
+        if (k < cap) {
+            while (k < cap - 1) {
+                data[k] = data[k + 1];
+                k++;
+            }
+            count--;
+            if (count < 0)
+                count = 0;
+        }
+    }
+};
+
 class S417A40AI {
 public:
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18();
     virtual void V_1C(S417A40Notify* n);   // +0x1C
     virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38();
-    virtual int V_3C(int id, int a, int b, int c, int d, int e);   // +0x3C
-    virtual int V_40(int id, int a, int b, int c);   // +0x40
+    virtual int V_3C(int id, int a, int b, int c, int d, int* e);   // +0x3C
+    virtual int V_40(int id, int a, int b, int* c);   // +0x40
     virtual int V_44(int* a, int* b, int f);   // +0x44
     virtual void m_48(); virtual void m_4C(); virtual void m_50();
     virtual void V_54(int f);   // +0x54
@@ -51,50 +100,10 @@ public:
     char pad_54[8];
     int field_5c;                    // +0x5c
     char pad_60[PAD(0x3c, 72)];
-    int* arr_9c;                     // +0x9c
-    int num_a0;                      // +0xa0
-    char pad_a4[4];
-    int max_a8;                      // +0xa8
-    char pad_ac[PAD(0xc0, 196)];
+    S417A40List attackers_9c;        // +0x9c
+    char pad_ac[PAD(0xc0, 192)];
     float hx_16c, hy_170;            // +0x16c
     char pad_174[PAD(0x18, 32)];
     int field_18c;                   // +0x18c
 
-    int Contains(int v) {
-        for (int i = 0; i < num_a0; i++) {
-            if (i >= max_a8) return 0;
-            if (arr_9c[i] == v) return 1;
-        }
-        return 0;
-    }
-    void Add(int v) {
-        if (num_a0 > max_a8 - 1) {
-            int need = num_a0 + 1;
-            int size;
-            if (need < max_a8) size = need;
-            else size = max_a8 + 32 > need ? max_a8 + 32 : need;
-            int* p = new int[size];
-            if (p != 0) {
-                for (int i = 0; i < max_a8 && i < size; i++)
-                    p[i] = arr_9c[i];
-                delete[] arr_9c;
-                arr_9c = p;
-                max_a8 = size;
-            }
-        }
-        arr_9c[num_a0] = v;
-        num_a0++;
-    }
-    void AddUnique(int v) { if (!Contains(v)) Add(v); }
-    void Remove(int v) {
-        int i;
-        for (i = 0; i < max_a8; i++)
-            if (arr_9c[i] == v) break;
-        if (i < max_a8) {
-            for (; i < max_a8 - 1; i++)
-                arr_9c[i] = arr_9c[i + 1];
-            num_a0--;
-            if (num_a0 < 0) num_a0 = 0;
-        }
-    }
 };

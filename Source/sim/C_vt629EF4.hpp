@@ -14,7 +14,7 @@ public:
     virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
     virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C();
     virtual void m_30(); virtual void m_34();
-    virtual int V_38(int a);                                      // +0x38
+    virtual int V_38(float* a);                                      // +0x38
     virtual void m_3C(); virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C();
     virtual void m_50(); virtual void m_54();
     virtual int V_58(int id, int f);                              // +0x58

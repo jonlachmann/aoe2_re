@@ -27,7 +27,7 @@ public:
     virtual void V_20(float x, float y, int f);   // +0x20
     virtual void v24(); virtual void v28(); virtual void v2c();
     virtual void v30(); virtual void v34(); virtual void v38();
-    virtual int V_3C(int a, int b, int c, int d, int e, int f);   // +0x3C
+    virtual int V_3C(int a, int b, int c, int d, int e, int* f);   // +0x3C
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void V_54(int a);   // +0x54
     virtual void v58(); virtual void v5c();
@@ -47,7 +47,7 @@ public:
     virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0();
     virtual void vd4(); virtual void vd8(); virtual void vdc(); virtual void ve0();
     virtual int V_E4(int a, float* r);        // +0xE4
-    virtual int V_E8(int a);                  // +0xE8
+    virtual int V_E8(float* a);                 // +0xE8
 
     Unit62A1AC* unit_04;          // +0x04
     char pad_08[PAD(0x28 - 8, 40)];
