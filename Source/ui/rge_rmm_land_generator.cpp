@@ -58,16 +58,6 @@ char RGE_RMM_Land_Generator::Generate_4C3090()
 // cell is still unassigned (0xFE) and no other zone's cell (< 0xFE) lies
 // within the zone radius; otherwise counts own cells in the 5x5 around (x,y)
 // (+1, +3 per off-map row) while scanning a diamond of half-width 2/3 radius.
-// WIP: one instruction short — the j<0 branch computes `ya + 1` as
-// `inc ecx` where the original does `lea eax, [ecx + 1]` (cmp ebp,eax).
-// b12: `j - 1 > ya` / `ya < j - 1` / `j >= ya + 2` fix the knock-on
-// `[ecx+eax]` row index and alignment (4 lines left) but emit `lea ecx,[ebp-1]`
-// or `add ecx,2`; operand order, temps, const, block forms all keep `inc ecx`.
-// W5-06: body now uses `j - 1 > ya` (40 -> 11 lines: only the ya load in eax
-// and `lea ecx,[ebp-1]` vs orig `mov ecx,ya; lea eax,[ecx+1]`). ralog -l: the
-// `j > ya + 1` temp takes the load's ecx through a copy hint (`inc ecx`); the
-// orig had no hint. Tried 1 + ya, ya + 1 < j, (int)(ya + 1u), else-continue;
-// w10: a named `ya1 = ya + 1` local gives `inc ecx` (31 lines); SymPad scan 0..65 flat.
 struct RmZone_4C3110 {
     int radius;                 // +0x00 (+0x4C in the owner)
     unsigned char id;           // +0x04
@@ -85,17 +75,10 @@ public:
     unsigned char Check_4C3110(unsigned char a0, unsigned char idx, int x, int y);
 };
 
-// Remaining: 3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1);
-// tried operand orders, casts, parens, helpers, named ya1; park.
-// w5 (2026-12-21, blk 3 -> 2): `int* pya = &ya; if (j > *pya + 1)` (slot pointer to the local, as
-// wave 4's `int* pn = &n`). Left: the original's ya+1 goes to a second register (`lea eax,[ecx+1]`),
-// ours `inc ecx`; the x arm's `i > xa + 1` is `inc ecx` in both. `ya + 1 < j` 6, `*pya + 1 < j` 5,
-// identity/pointer inline accessors on ya, `1 + ya`, `ya < j - 1`: 3..6.
-// wave 6 2026-12-21: ralog -l of the plain `j > ya + 1`: ya has its own range (ecx) and the reload
-// plus the add are coalesced into it (no local pick at all), so the original's separate `lea eax`
-// is a different range shape for ya, not an rr pick; swapcmp/zsweep/hoistdecl: no change.
-// 2026-12-23 wave 11 (2): 262 whole-body forms: best 2 (`lea eax,[ecx+1]` in the original, `inc ecx` in ours).
-WIP_FUNC(0x4C3110)
+// 2026-12-23 wave 12: `ya1 = ya + 1` is a local of its own, set up at the top with the other bounds; C2
+// rematerialises it at the row test (`mov ecx,[ya]; lea eax,[ecx+1]`). Inside the loop or as an
+// expression it becomes `inc ecx` (2 -> 0).
+MATCH_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {
     int count = 0;
@@ -109,6 +92,7 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
     int xa = x - 2;
     int xb = x + 2;
     int yb = y + 2;
+    int ya1 = ya + 1;
     int j0 = (ylo < ya) ? ylo : ya;
     int j1 = (yhi > yb) ? yhi : yb;
     unsigned char id = zones[idx].id;
@@ -122,8 +106,7 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
     int i1 = x + d;
     for (int j = j0; j <= j1; j++) {
         if (j < 0) {
-            int* pya = &ya;
-            if (j > *pya + 1)
+            if (j > ya1)
                 count += 3;
         } else if (j >= h) {
             if (j < yb - 1)
