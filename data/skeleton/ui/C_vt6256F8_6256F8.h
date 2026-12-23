@@ -30,7 +30,7 @@ public:
     virtual void slot_019();  // slot +0x04C: sub_4F6850 [matched] — Source/ui/tribe_screen_mp_setup.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/tscreenpanel.cpp
-    virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4F4420 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
@@ -95,7 +95,7 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4A5920 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/panel_ez.cpp
-    virtual void slot_087();  // slot +0x15C: sub_4F3B70 [wip] — Source/ui/tribe_screen_mp_setup_load.cpp
+    virtual void slot_087();  // slot +0x15C: sub_4F3B70 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
     virtual void slot_088();  // slot +0x160: sub_4F3830 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp
     virtual void slot_089();  // slot +0x164: sub_4F5AB0 [matched] — Source/ui/tribe_screen_mp_setup.cpp
     virtual void slot_090();  // slot +0x168: sub_4F4500 [matched] — Source/ui/tribe_screen_mp_setup_load.cpp

@@ -7,5 +7,5 @@
 class C_cluster_5EC0B0 {
 public:
     void method_000();  // sub_5EC0B0 [matched] — Source/engine-late/tzonemapdata.cpp
-    void method_001();  // sub_5EC0F0 [wip] — Source/engine-late/tzonemapdata.cpp
+    void method_001();  // sub_5EC0F0 [matched] — Source/engine-late/tzonemapdata.cpp
 };

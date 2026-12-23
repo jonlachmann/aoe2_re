@@ -10,8 +10,8 @@ public:
     void method_001();  // sub_5D19D0 [matched] — Source/engine-late/rge_victory_conditions.cpp
     void method_002();  // sub_5D1A30 [matched] — Source/engine-late/rge_victory_conditions.cpp
     void method_003();  // sub_5D1AC0 [matched] — Source/engine-late/rge_victory_conditions.cpp
-    void method_004();  // sub_5D1B90 [wip] — Source/engine-late/rge_victory_conditions.cpp
-    void method_005();  // sub_5D1C80 [wip] — Source/engine-late/rge_victory_conditions.cpp
-    void method_006();  // sub_5D1D70 [wip] — Source/engine-late/rge_victory_conditions.cpp
+    void method_004();  // sub_5D1B90 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_005();  // sub_5D1C80 [matched] — Source/engine-late/rge_victory_conditions.cpp
+    void method_006();  // sub_5D1D70 [matched] — Source/engine-late/rge_victory_conditions.cpp
     void method_007();  // sub_5D1E60 [matched] — Source/engine-late/rge_victory_conditions.cpp
 };

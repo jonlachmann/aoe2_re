@@ -1,20 +1,18 @@
 # 4_click_random_map
 
-605 functions called (146 first seen in this phase): 470 matched, 7 left to match (6 of them WIP), 128 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+605 functions called (146 first seen in this phase): 472 matched, 5 left to match (4 of them WIP), 128 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (7)
+## Left to match (5)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
 | 22 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | TInputPanel::ExpandMarkup_4BAFB0 |
 | 38 | `sub_4BA810` | 2 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
-| 46 | `sub_4BA6E0` | 3 | WIP | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
-| 161 | `sub_4AFAC0` | 60 | WIP | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 187 | `sub_4BC750` | 102 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 229 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 | 250 | `sub_4F4920` | 1 | WIP | 4_click_random_map | C_vt6258F8_4F4920::C_vt6258F8_4F4920 |
 
-## Matched (470)
+## Matched (472)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -48,6 +46,7 @@
 | 36 | `sub_4BD5F0` | 548 | MATCH | 1_boot_to_menu | TInputPanel::ClearLines_4BD5F0 |
 | 37 | `sub_4BBD30` | 1988 | MATCH | 1_boot_to_menu | TListPanel::UpdateScroll_4BBD30 |
 | 39 | `sub_45FE50` | 129 | MATCH | 1_boot_to_menu | TDrawArea::GetDC_45FE50 |
+| 46 | `sub_4BA6E0` | 3 | MATCH | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
 | 47 | `sub_4BCF90` | 349 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::AddLine_4BCF90 |
 | 48 | `sub_4BD000` | 518 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::InsertLineText_4BD000 |
 | 49 | `sub_4BD030` | 518 | MATCH | 1_boot_to_menu | TInputPanel::InsertLine_4BD030 |
@@ -112,6 +111,7 @@
 | 158 | `sub_45FE10` | 168 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
 | 159 | `sub_4A0C60` | 284 | MATCH | 1_boot_to_menu | TPanel::EndDraw_4A0C60 |
 | 160 | `sub_4A0920` | 194 | MATCH | 1_boot_to_menu | TPanel::RedrawOverlaps_4A0920 |
+| 161 | `sub_4AFAC0` | 60 | MATCH | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 162 | `sub_4A0BB0` | 120 | MATCH | 1_boot_to_menu | TPanel::DrawBackground_4A0BB0 |
 | 163 | `sub_4A0AB0` | 153 | MATCH | 1_boot_to_menu | TPanel::DrawRect_4A0AB0 |
 | 164 | `sub_619DE0` | 2938 | MATCH | 1_boot_to_menu | Asm_619DE0 |

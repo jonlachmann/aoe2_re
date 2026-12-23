@@ -17,7 +17,7 @@ public:
     virtual void slot_007();  // slot +0x01C: sub_53F670 [matched] — Source/sim/tribe_action_convert.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/rge_action.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/rge_action.cpp
-    virtual void slot_010();  // slot +0x028: sub_53FE60 [wip] — Source/sim/tribe_action_convert.cpp
+    virtual void slot_010();  // slot +0x028: sub_53FE60 [matched] — Source/sim/tribe_action_convert.cpp
     virtual void slot_011();  // slot +0x02C: sub_409A10 [matched] — Source/app/rge_action.cpp
     virtual void slot_012();  // slot +0x030: sub_5C6880 [matched] — Source/sim/tu_5C5330.cpp
     virtual void slot_013();  // slot +0x034: sub_540510 [matched] — Source/sim/tribe_action_convert.cpp

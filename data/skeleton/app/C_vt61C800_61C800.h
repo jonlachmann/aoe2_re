@@ -30,5 +30,5 @@ public:
     virtual void slot_020();  // slot +0x050: sub_409E40 [matched] — Source/app/rge_action.cpp
     virtual void slot_021();  // slot +0x054: sub_409AD0 [matched] — Source/app/rge_action.cpp
     virtual void slot_022();  // slot +0x058: sub_409B50 [matched] — Source/app/rge_action.cpp
-    virtual void slot_023();  // slot +0x05C: sub_403A40 [wip] — Source/app/rge_action_explore.cpp
+    virtual void slot_023();  // slot +0x05C: sub_403A40 [matched] — Source/app/rge_action_explore.cpp
 };

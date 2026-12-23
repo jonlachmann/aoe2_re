@@ -19,7 +19,7 @@ public:
     virtual void slot_007();  // slot +0x01C: sub_549480 [matched] — Source/sim/tribe_action_shear.cpp
     virtual void slot_008();  // slot +0x020: sub_409A40 [matched] — Source/app/rge_action.cpp
     virtual void slot_009();  // slot +0x024: sub_409A40 [matched] — Source/app/rge_action.cpp
-    virtual void slot_010();  // slot +0x028: sub_549B20 [wip] — Source/sim/tribe_action_shear.cpp
+    virtual void slot_010();  // slot +0x028: sub_549B20 [matched] — Source/sim/tribe_action_shear.cpp
     virtual void slot_011();  // slot +0x02C: sub_54BE10 [matched] — Source/sim/tribe_action_trade.cpp
     virtual void slot_012();  // slot +0x030: sub_54A470 [matched] — Source/sim/tribe_action_shear.cpp
     virtual void slot_013();  // slot +0x034: sub_54A5A0 [matched] — Source/sim/tribe_action_shear.cpp

@@ -11,7 +11,7 @@ class C_vt62A628 {
 public:
     virtual void slot_000();  // slot +0x000: sub_587A00 [matched] — Source/sim/C_vt62A8D8.cpp
     virtual void slot_001();  // slot +0x004: sub_412080 [matched] — Source/app/unitaimodule.cpp
-    virtual void slot_002();  // slot +0x008: sub_412530 [wip] — Source/app/unitaimodule.cpp
+    virtual void slot_002();  // slot +0x008: sub_412530 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_003();  // slot +0x00C: sub_412BC0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_004();  // slot +0x010: sub_413350 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_005();  // slot +0x014: sub_413450 [matched] — Source/app/unitaimodule.cpp
@@ -62,7 +62,7 @@ public:
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/unitaimodule.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_588560 [wip] — Source/app/tu_588330.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_588560 [matched] — Source/app/tu_588330.cpp
     virtual void slot_054();  // slot +0x0D8: sub_588830 [matched] — Source/app/tu_588330.cpp
     virtual void slot_055();  // slot +0x0DC: sub_588890 [matched] — Source/app/tu_588330.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/unitaimodule.cpp

@@ -34,7 +34,7 @@ public:
     virtual void slot_024();  // slot +0x060: sub_52A8B0 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_025();  // slot +0x064: sub_52AC50 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_026();  // slot +0x068: sub_52AA10 [matched] — Source/sim/stat_obj.cpp
-    virtual void slot_027();  // slot +0x06C: sub_52AB60 [wip] — Source/sim/stat_obj.cpp
+    virtual void slot_027();  // slot +0x06C: sub_52AB60 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_028();  // slot +0x070: sub_52A990 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_029();  // slot +0x074: sub_52A9E0 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_030();  // slot +0x078: sub_52B220 [matched] — Source/sim/stat_obj.cpp
@@ -68,7 +68,7 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_52AF50 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_059();  // slot +0x0EC: sub_52AF90 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_060();  // slot +0x0F0: sub_52AFE0 [matched] — Source/sim/stat_obj.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_52B110 [wip] — Source/sim/stat_obj.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_52B110 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_062();  // slot +0x0F8: sub_52AFB0 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_063();  // slot +0x0FC: sub_407B50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_064();  // slot +0x100: sub_407B80 [matched] — Source/app/rge_action_object.cpp

@@ -6,6 +6,6 @@
 
 class C_cluster_546CC0 {
 public:
-    void method_000();  // sub_546CC0 [wip] — Source/sim/tribe_action_make_obj.cpp
+    void method_000();  // sub_546CC0 [matched] — Source/sim/tribe_action_make_obj.cpp
     void method_001();  // sub_546FF0 [matched] — Source/sim/tribe_action_make_obj.cpp
 };

@@ -51,6 +51,6 @@ public:
     virtual void slot_039();  // slot +0x09C: sub_46AB60 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_040();  // slot +0x0A0: sub_46E8B0 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_041();  // slot +0x0A4: sub_46ECF0 [matched] — Source/gfx/rge_unit_group.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_46B270 [wip] — Source/gfx/rge_unit_group.cpp
+    virtual void slot_042();  // slot +0x0A8: sub_46B270 [matched] — Source/gfx/rge_unit_group.cpp
     void method_000();  // sub_46AB90 [matched]: same object, connected by this-edge call sites — Source/gfx/rge_unit_group.cpp
 };

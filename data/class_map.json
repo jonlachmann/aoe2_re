@@ -637,7 +637,7 @@
    {
     "address": "0x403A40",
     "name": "sub_403A40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_action_explore.cpp"
    }
   ],
@@ -1680,7 +1680,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -1884,7 +1884,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -1974,13 +1974,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -4558,7 +4558,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -5071,7 +5071,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -5275,7 +5275,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -7139,7 +7139,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -7343,7 +7343,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -7433,13 +7433,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -8513,7 +8513,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -8777,7 +8777,7 @@
    {
     "address": "0x445270",
     "name": "sub_445270",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/diam_map.cpp"
    }
   ],
@@ -8930,7 +8930,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -9479,7 +9479,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -10036,7 +10036,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -10585,7 +10585,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -10747,7 +10747,7 @@
    {
     "address": "0x44A440",
     "name": "sub_44A440",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
    },
    {
@@ -11142,7 +11142,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -11699,7 +11699,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -12268,7 +12268,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -12817,7 +12817,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -13374,7 +13374,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -13931,7 +13931,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -14488,7 +14488,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -15037,7 +15037,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -15595,7 +15595,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -15757,7 +15757,7 @@
    {
     "address": "0x451440",
     "name": "sub_451440",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/tribetechhelpscreen.cpp"
    },
    {
@@ -16168,7 +16168,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -16555,7 +16555,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -17140,7 +17140,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -17344,7 +17344,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -18422,7 +18422,7 @@
    {
     "address": "0x46B270",
     "name": "sub_46B270",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
@@ -18587,7 +18587,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -18756,7 +18756,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -18927,7 +18927,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -19096,7 +19096,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -19273,7 +19273,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -19450,7 +19450,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -19621,7 +19621,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -19988,7 +19988,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -20192,7 +20192,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -20282,13 +20282,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -21558,7 +21558,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -21762,7 +21762,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -21852,13 +21852,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -22825,7 +22825,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -23206,7 +23206,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -23813,7 +23813,7 @@
    {
     "address": "0x4AB660",
     "name": "sub_4AB660",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_player.cpp"
    },
    {
@@ -24251,7 +24251,7 @@
    {
     "address": "0x4AFAC0",
     "name": "pnl_btn::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/pnl_btn.cpp"
    },
    {
@@ -24704,7 +24704,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -25587,7 +25587,7 @@
    {
     "address": "0x4AFAC0",
     "name": "pnl_btn::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/pnl_btn.cpp"
    },
    {
@@ -26040,7 +26040,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -26457,7 +26457,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -26916,7 +26916,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -27468,7 +27468,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -27863,7 +27863,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -28244,7 +28244,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -28633,7 +28633,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -29168,7 +29168,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -29555,7 +29555,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -29944,7 +29944,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -30397,7 +30397,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -31210,7 +31210,7 @@
    {
     "address": "0x4CA540",
     "name": "sub_4CA540",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_rmm_standard_module.cpp"
    },
    {
@@ -31300,7 +31300,7 @@
    {
     "address": "0x4CBFC0",
     "name": "sub_4CBFC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tribe_rmm_script_module.cpp"
    },
    {
@@ -31519,7 +31519,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -31993,7 +31993,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -32545,7 +32545,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -33090,7 +33090,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -33635,7 +33635,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -34172,7 +34172,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -34724,7 +34724,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -35186,7 +35186,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -35731,7 +35731,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -36268,7 +36268,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -36805,7 +36805,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -37342,7 +37342,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -37879,7 +37879,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -38438,7 +38438,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -38975,7 +38975,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -39512,7 +39512,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -39902,7 +39902,7 @@
    {
     "address": "0x4F3B70",
     "name": "sub_4F3B70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tribe_screen_mp_setup_load.cpp"
    },
    {
@@ -40085,7 +40085,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -40493,7 +40493,7 @@
    {
     "address": "0x4F8000",
     "name": "sub_4F8000",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tribe_screen_mp_setup.cpp"
    },
    {
@@ -40658,7 +40658,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -41195,7 +41195,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -41740,7 +41740,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -42845,7 +42845,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -43391,7 +43391,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -43783,7 +43783,7 @@
    {
     "address": "0x511830",
     "name": "sub_511830",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/scr_sed.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
@@ -43943,7 +43943,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -44480,7 +44480,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -45017,7 +45017,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -45555,7 +45555,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -46082,7 +46082,7 @@
    {
     "address": "0x5AAD10",
     "name": "sub_5AAD10",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tpnl_obj.cpp"
    },
    {
@@ -46100,7 +46100,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -46527,7 +46527,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -46731,7 +46731,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -47656,7 +47656,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -47950,13 +47950,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -48730,7 +48730,7 @@
    {
     "address": "0x534940",
     "name": "sub_534940",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_combat_object.cpp"
    },
    {
@@ -49054,7 +49054,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -49258,7 +49258,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -49348,13 +49348,13 @@
    {
     "address": "0x48D680",
     "name": "sub_48D680",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
     "address": "0x48D580",
     "name": "sub_48D580",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/rge_moving_object.cpp"
    },
    {
@@ -50128,7 +50128,7 @@
    {
     "address": "0x534940",
     "name": "sub_534940",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_combat_object.cpp"
    },
    {
@@ -50432,7 +50432,7 @@
    {
     "address": "0x52AB60",
     "name": "sub_52AB60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -50636,7 +50636,7 @@
    {
     "address": "0x52B110",
     "name": "sub_52B110",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/stat_obj.cpp"
    },
    {
@@ -51773,7 +51773,7 @@
    {
     "address": "0x53ECA0",
     "name": "sub_53ECA0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_kidnap.cpp"
    },
    {
@@ -51938,7 +51938,7 @@
    {
     "address": "0x53FE60",
     "name": "sub_53FE60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_convert.cpp"
    },
    {
@@ -52566,7 +52566,7 @@
    {
     "address": "0x541A80",
     "name": "sub_541A80",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
@@ -52895,7 +52895,7 @@
    {
     "address": "0x543ED0",
     "name": "sub_543ED0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_hunt.cpp"
    },
    {
@@ -52973,7 +52973,7 @@
    {
     "address": "0x543560",
     "name": "sub_543560",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_hunt.cpp"
    }
   ],
@@ -54252,7 +54252,7 @@
    {
     "address": "0x549B20",
     "name": "sub_549B20",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_shear.cpp"
    },
    {
@@ -54589,7 +54589,7 @@
    {
     "address": "0x54B9D0",
     "name": "sub_54B9D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_trade.cpp"
    },
    {
@@ -55569,7 +55569,7 @@
    {
     "address": "0x55CD10",
     "name": "sub_55CD10",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribeinformationaimodule.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
@@ -55660,7 +55660,7 @@
    {
     "address": "0x56B130",
     "name": "sub_56B130",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribemaindecisionaimodule.cpp"
    },
    {
@@ -56198,7 +56198,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -56553,7 +56553,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -56908,7 +56908,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -57271,7 +57271,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -57577,7 +57577,7 @@
    {
     "address": "0x585060",
     "name": "sub_585060",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribecivilianunitaimodule.cpp"
    },
    {
@@ -57638,7 +57638,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -57968,7 +57968,7 @@
    {
     "address": "0x586330",
     "name": "sub_586330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribemonkunitaimodule.cpp"
    },
    {
@@ -58005,7 +58005,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -58360,7 +58360,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -58715,7 +58715,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -59070,7 +59070,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -59425,7 +59425,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -59731,7 +59731,7 @@
    {
     "address": "0x588560",
     "name": "sub_588560",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/tu_588330.cpp"
    },
    {
@@ -59795,7 +59795,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -60150,7 +60150,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -60511,7 +60511,7 @@
    {
     "address": "0x412530",
     "name": "sub_412530",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -61088,7 +61088,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -61661,7 +61661,7 @@
    {
     "address": "0x596FC0",
     "name": "sub_596FC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_master_building_object.cpp"
    },
    {
@@ -61844,7 +61844,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -62058,7 +62058,7 @@
    {
     "address": "0x47AC40",
     "name": "sub_47AC40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_master_static_object.cpp"
    },
    {
@@ -64132,7 +64132,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -64503,7 +64503,7 @@
    {
     "address": "0x5AAD10",
     "name": "sub_5AAD10",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tpnl_obj.cpp"
    },
    {
@@ -64521,7 +64521,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -64629,7 +64629,7 @@
    {
     "address": "0x5AB8B0",
     "name": "sub_5AB8B0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tpnl_obj.cpp"
    },
    {
@@ -64936,7 +64936,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -65325,7 +65325,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -65712,7 +65712,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -66709,7 +66709,7 @@
    {
     "address": "0x5B88C0",
     "name": "sub_5B88C0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_game.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
@@ -67277,7 +67277,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -67511,7 +67511,7 @@
    {
     "address": "0x5C42D0",
     "name": "sub_5C42D0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tu_5C3170.cpp"
    },
    {
@@ -67541,7 +67541,7 @@
    {
     "address": "0x445270",
     "name": "sub_445270",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/diam_map.cpp"
    },
    {
@@ -67710,7 +67710,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -68625,7 +68625,7 @@
    {
     "address": "0x5D46C0",
     "name": "view::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/view.cpp"
    },
    {
@@ -68685,7 +68685,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -68961,7 +68961,7 @@
    {
     "address": "0x5D5210",
     "name": "sub_5D5210",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/view.cpp"
    },
    {
@@ -68988,7 +68988,7 @@
    {
     "address": "0x5D6140",
     "name": "sub_5D6140",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/view.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
@@ -69141,7 +69141,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -69405,7 +69405,7 @@
    {
     "address": "0x445270",
     "name": "sub_445270",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/diam_map.cpp"
    },
    {
@@ -69582,7 +69582,7 @@
    {
     "address": "0x4A1500",
     "name": "sub_4A1500",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/tpanel.cpp"
    },
    {
@@ -69672,7 +69672,7 @@
    {
     "address": "0x5DF7F0",
     "name": "sub_5DF7F0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/tribe_main_view.cpp"
    },
    {
@@ -69858,7 +69858,7 @@
    {
     "address": "0x5D5210",
     "name": "sub_5D5210",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/view.cpp"
    },
    {
@@ -70979,7 +70979,7 @@
    {
     "address": "0x5199A0",
     "name": "sub_5199A0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/scr_sed.cpp"
    },
    {
@@ -72077,7 +72077,7 @@
    {
     "address": "0x55B520",
     "name": "sub_55B520",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribeinformationaimodule.cpp"
    }
   ],
@@ -72155,7 +72155,7 @@
    {
     "address": "0x571B70",
     "name": "sub_571B70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribetacticalaimodule.cpp"
    }
   ],
@@ -72175,7 +72175,7 @@
    {
     "address": "0x411D20",
     "name": "sub_411D20",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/app/unitaimodule.cpp"
    },
    {
@@ -73521,7 +73521,7 @@
    {
     "address": "0x441330",
     "name": "sub_441330",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/tu_440F90.cpp"
    },
    {
@@ -73759,7 +73759,7 @@
    {
     "address": "0x5D1F50",
     "name": "sub_5D1F50",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/view.cpp"
    },
    {
@@ -74455,7 +74455,7 @@
    {
     "address": "0x46FA60",
     "name": "sub_46FA60",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
@@ -77265,7 +77265,7 @@
    {
     "address": "0x4BF890",
     "name": "sub_4BF890",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_random_map_module.cpp"
    },
    {
@@ -77277,7 +77277,7 @@
    {
     "address": "0x4C2B50",
     "name": "sub_4C2B50",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_rmm_elevation_generator.cpp"
    },
    {
@@ -77871,7 +77871,7 @@
    {
     "address": "0x520170",
     "name": "sub_520170",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tsound_driver.cpp"
    },
    {
@@ -77923,7 +77923,7 @@
    {
     "address": "0x5207B0",
     "name": "sub_5207B0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tsound_driver.cpp"
    },
    {
@@ -78587,7 +78587,7 @@
    {
     "address": "0x546CC0",
     "name": "sub_546CC0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_action_make_obj.cpp"
    },
    {
@@ -79257,7 +79257,7 @@
    {
     "address": "0x57CCA0",
     "name": "sub_57CCA0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribetacticalaimodule_5795F0.cpp"
    },
    {
@@ -79449,7 +79449,7 @@
    {
     "address": "0x593D50",
     "name": "sub_593D50",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tu_591BC0.cpp"
    }
   ],
@@ -80211,19 +80211,19 @@
    {
     "address": "0x5D1B90",
     "name": "sub_5D1B90",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/rge_victory_conditions.cpp"
    },
    {
     "address": "0x5D1C80",
     "name": "sub_5D1C80",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/rge_victory_conditions.cpp"
    },
    {
     "address": "0x5D1D70",
     "name": "sub_5D1D70",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/rge_victory_conditions.cpp"
    },
    {
@@ -80455,7 +80455,7 @@
    {
     "address": "0x5EC0F0",
     "name": "sub_5EC0F0",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/engine-late/tzonemapdata.cpp"
    }
   ],

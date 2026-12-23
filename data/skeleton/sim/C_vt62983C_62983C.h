@@ -24,5 +24,5 @@ public:
     virtual void slot_012();  // slot +0x030: sub_55D580 [matched] — Source/sim/tribeinformationaimodule.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
-    void method_000();  // sub_55CD10 [wip]: same object, connected by this-edge call sites — Source/sim/tribeinformationaimodule.cpp
+    void method_000();  // sub_55CD10 [matched]: same object, connected by this-edge call sites — Source/sim/tribeinformationaimodule.cpp
 };

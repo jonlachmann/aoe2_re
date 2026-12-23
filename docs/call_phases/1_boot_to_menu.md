@@ -1,20 +1,16 @@
 # 1_boot_to_menu
 
-815 functions called (815 first seen in this phase): 610 matched, 7 left to match (7 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+815 functions called (815 first seen in this phase): 614 matched, 3 left to match (3 of them WIP), 198 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (7)
+## Left to match (3)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 391 | `sub_520170` | 1 | WIP | 1_boot_to_menu | TSoundMixer::Hook_520170 |
 | 455 | `sub_439030` | 1 | WIP | 1_boot_to_menu | TSavedGameList::Scan_439030 |
-| 473 | `sub_5207B0` | 3 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 606 | `sub_4BA810` | 18 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
-| 611 | `sub_4BA6E0` | 46 | WIP | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
 | 752 | `sub_4BC750` | 26 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
-| 756 | `sub_4AFAC0` | 2 | WIP | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 
-## Matched (610)
+## Matched (614)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -245,6 +241,7 @@
 | 388 | `sub_41E070` | 1 | MATCH | 1_boot_to_menu | RGE_Base_Game::SetupSound_41E070 |
 | 389 | `sub_5200F0` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::M_5200F0 |
 | 390 | `sub_520130` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::Reset_520130 |
+| 391 | `sub_520170` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::Hook_520170 |
 | 392 | `sub_5203C0` | 1 | MATCH | 1_boot_to_menu | C_cluster_520170::SetName_5203C0 |
 | 393 | `sub_5ECE56` | 1 | MATCH | 1_boot_to_menu | sub_5ECE56 |
 | 394 | `sub_520510` | 1 | MATCH | 1_boot_to_menu | TSoundMixer::M_520510 |
@@ -320,6 +317,7 @@
 | 470 | `sub_41EFE0` | 35 | MATCH | 1_boot_to_menu | RGE_Base_Game::CreateFontEx_41EFE0 |
 | 471 | `sub_45FEA0` | 43 | MATCH | 1_boot_to_menu | TDrawArea::ReleaseDC_45FEA0 |
 | 472 | `sub_5B1EB0` | 1 | MATCH | 1_boot_to_menu | TRIBE_Game::LoadSounds_5B1EB0 |
+| 473 | `sub_5207B0` | 3 | MATCH | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 474 | `sub_462B50` | 1 | MATCH | 1_boot_to_menu | S462B50::Init_462B50 |
 | 477 | `sub_462BA0` | 1 | MATCH | 1_boot_to_menu | C_cluster_462B50::Other_462BA0 |
 | 478 | `sub_5FF22D` | 1 | MATCH | 1_boot_to_menu | getcwd_5FF22D |
@@ -440,6 +438,7 @@
 | 604 | `sub_4BBAE0` | 53 | MATCH | 1_boot_to_menu | TListPanel::SetBackgroundShape_4BBAE0 |
 | 605 | `sub_4BBA20` | 50 | MATCH | 1_boot_to_menu | S4BBA00::M_4BBA20 |
 | 608 | `sub_5FF5E6` | 4343 | MATCH | 1_boot_to_menu | mbsinc_5FF5E6 |
+| 611 | `sub_4BA6E0` | 46 | MATCH | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
 | 612 | `sub_4BCF90` | 89 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::AddLine_4BCF90 |
 | 613 | `sub_4BD000` | 89 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::InsertLineText_4BD000 |
 | 614 | `sub_4BD030` | 89 | MATCH | 1_boot_to_menu | TInputPanel::InsertLine_4BD030 |
@@ -579,6 +578,7 @@
 | 753 | `sub_4BD4E0` | 26 | MATCH | 1_boot_to_menu | TInputPanel::GetLineInfo_4BD4E0 |
 | 754 | `sub_4BD560` | 26 | MATCH | 1_boot_to_menu | C_cluster_4BD5A0::GetLineText2_4BD560 |
 | 755 | `sub_4BC560` | 20 | MATCH | 1_boot_to_menu | TTextPanel::DrawBorder_4BC560 |
+| 756 | `sub_4AFAC0` | 2 | MATCH | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 757 | `sub_4A0BB0` | 2 | MATCH | 1_boot_to_menu | TPanel::DrawBackground_4A0BB0 |
 | 758 | `sub_4A0AB0` | 20 | MATCH | 1_boot_to_menu | TPanel::DrawRect_4A0AB0 |
 | 759 | `sub_619DE0` | 2088 | MATCH | 1_boot_to_menu | Asm_619DE0 |

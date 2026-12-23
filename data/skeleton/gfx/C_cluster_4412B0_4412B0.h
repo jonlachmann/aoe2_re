@@ -8,7 +8,7 @@ class C_cluster_4412B0 {
 public:
     void method_000();  // sub_4412B0 [matched] — Source/gfx/tu_440F90.cpp
     void method_001();  // sub_441300 [matched] — Source/gfx/tu_440F90.cpp
-    void method_002();  // sub_441330 [wip] — Source/gfx/tu_440F90.cpp
+    void method_002();  // sub_441330 [matched] — Source/gfx/tu_440F90.cpp
     void method_003();  // sub_441DE0 [matched] — Source/gfx/tu_440F90.cpp
     void method_004();  // sub_442600 [matched] — Source/gfx/tu_440F90.cpp
     void method_005();  // sub_442630 [matched] — Source/gfx/tu_440F90.cpp

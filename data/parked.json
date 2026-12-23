@@ -3,18 +3,18 @@
   "file": "Source/app/rge_action_attack.cpp",
   "parked": "2026-12-15",
   "attempts": "~120 turns + large-function pass",
-  "remaining": "poll-switch case 4 loads SetState vtable into edx (orig eax): cross-jump, 5 bytes short",
-  "tried": "switch on a local, every case order, goto shared 0x1FB tail, permute.py",
-  "diff": 98,
+  "remaining": "5 instructions left; form search over failure-exit copies and case orders: best 5",
+  "tried": "switch on a local, every case order, goto shared 0x1FB tail, permute.py; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x45BFD0": {
   "file": "Source/gfx/tribe_dialog_vote.cpp",
   "parked": "2026-12-15",
   "attempts": "opencode 14 Dec",
-  "remaining": "sprintf dst materialised in ecx, original eax (allocator phase)",
-  "tried": "typedef returns, variadic extern, fmt cast, buf forms and placement, ADDR",
-  "diff": 6,
+  "remaining": "one round-robin register pick: our Latency line makes two before the first sprintf lea",
+  "tried": "typedef returns, variadic extern, fmt cast, buf forms and placement, ADDR; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x586820": {
@@ -22,7 +22,7 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "Base_418880 arm keeps its own epilogue in the original; ours jumps to the shared return-6 block (w3: dx*dx parens undone, 9 -> 5)",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -30,90 +30,27 @@
   "file": "Source/engine-late/rge_game_world.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "type-byte temps colour eax with no preference terms; 4 sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": 31,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x599E60": {
-  "file": "Source/sim/tribe_map.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "col/i register interference; SymPad scanned, many variants",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4BA6E0": {
-  "file": "Source/ui/pnl_txt.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "else-arm block layout; 4+ sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x47AC40": {
-  "file": "Source/ui/rge_master_static_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "frame slots only (inline -h/-w args give 0xC frame vs 0x10)",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": 20,
+  "remaining": "type byte in cl (ours al) in the two write loops",
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 6,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x419850": {
   "file": "Source/app/unitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "VC6 CSEs n-1, original doesn't",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": 21,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x546CC0": {
-  "file": "Source/sim/tribe_action_make_obj.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "one extra spill store (local held in ebp written back)",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "remaining": "n = count - 1 settled by the argument forms; 10 left",
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 10,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5806B0": {
   "file": "Source/sim/tribetacticalaimodule_5795F0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "case 5 cross-jump; stack slots (w6: by before bx, player_f4 accessor, 26 -> 24)",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": 24,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x54B9D0": {
-  "file": "Source/sim/tribe_action_trade.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "dupB epilogue placement",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x403A40": {
-  "file": "Source/app/rge_action_explore.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "default target is the case-1 epilogue copy; 72+ forms",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4CA540": {
-  "file": "Source/ui/rge_rmm_standard_module.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "SP5 merges identical w/6 case bodies",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "remaining": "case 5: `lea ecx,[eax+ebp]` in its own block in the original, ours `add eax,ebp`",
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 18,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4C56B0": {
@@ -121,35 +58,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "six dead generator-pointer stores into the new-temp slot",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4CBFC0": {
-  "file": "Source/ui/tribe_rmm_script_module.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "CSE register priority left_20 vs top_24; 324 combos + SymPad 0..63",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5DCDD0": {
-  "file": "Source/engine-late/C_occgrid.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "original keeps x and cell index as two loop vars; VC6 merges ours",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5680B0": {
-  "file": "Source/sim/tu_5680B0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "frame slots + reloads split across arms; pad scan + permute tried",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 12,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43E480": {
@@ -157,7 +67,7 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "comm-first evaluation in the 2nd +0x534 check; no source form",
-  "tried": "see the w8 line in the note above the WIP_FUNC",
+  "tried": "see the w8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -167,7 +77,7 @@
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "pt[2]=0 store scheduled too low (as 0x43C1A0)",
   "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x492890": {
@@ -175,17 +85,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "x87 memory homes; only a volatile stand-in comes close",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4915B0": {
-  "file": "Source/app/rge_moving_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "d/len frame slots; slot-sort simulation finds no solution",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 8,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48CC70": {
@@ -193,53 +94,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "x87 step hoisting; step locals spill d",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x54FED0": {
-  "file": "Source/sim/tribebuildaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "-1 constant register; constant propagation removes source fixes",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4C2B50": {
-  "file": "Source/ui/rge_rmm_elevation_generator.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "frame-slot ties; would need a different IL order",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x459310": {
-  "file": "Source/gfx/tribetechhelpscreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "h loaded before y in the original; f284 CSE gets no register (w7: x before y, x0 un-named, 14 -> 10)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 10,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x449290": {
-  "file": "Source/gfx/tribe_dialog_diplomacy.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "per-player loop register and CSE shape; permute, index forms",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x43FAC0": {
-  "file": "Source/game/tu_43F8B0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "cmp held after both fstp by the float->int compare pseudo-mov; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the W8 line in the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 9,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x439030": {
@@ -247,125 +103,35 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "64-bit CSE / spill; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x586330": {
-  "file": "Source/sim/tribemonkunitaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "n spilled (frame 0x20 vs 0x1c); n/row/i register roles (w6: int id local before CanReach, 35 -> 24)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 24,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4BF890": {
-  "file": "Source/ui/rge_random_map_module.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "original recomputes b from a spilled byte-offset counter; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52AB60": {
-  "file": "Source/sim/stat_obj.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "lo register caching never reproduced; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52C240": {
-  "file": "Source/sim/stat_obj.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "VC6 always merges (or misplaces) the fail blocks; 4 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 55,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5DF370": {
   "file": "Source/engine-late/tribe_main_view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
-  "remaining": "TU-state elapsed-time sink; 4 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5DF7F0": {
-  "file": "Source/engine-late/tribe_main_view.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "case 15 Pick arg registers one round-robin pick off; rider base add vs lea (w3: out defined in the 0x50 arm, 11 -> 9)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 9,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x441330": {
-  "file": "Source/gfx/tu_440F90.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "16-bit path forwards the stored global in eax (w7: sinkinc store order, 42 -> 40)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 40,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x585060": {
-  "file": "Source/sim/tribecivilianunitaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "scratch round-robin offset only (eax/edx vptr picks)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5BCAD0": {
-  "file": "Source/sim/tribe_game.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "final arm evaluates alt before shift; naming all three ternaries in order makes the arms merge again (12) (w4: named alt ternary stops the cross-jump, 12 -> 6)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x501F70": {
-  "file": "Source/ui/scr_multim.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "#1 constant web, b74 tail (w3: SelectObject font handles named, 98 -> 86)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 86,
+  "remaining": "elapsed-time sink fixed by a flag tested after the scroll test (25 -> 10)",
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 10,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x565E30": {
   "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
-  "remaining": "frame layout: ours reuses dead param homes; padding scan flat",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "remaining": "the original leaves the dead param homes unused: res is int[2] plus one more 1..4 byte local we have not found",
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 109,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x55CD10": {
-  "file": "Source/sim/tribeinformationaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "scheduler register choice; first divergence now +0x39F inside the inlined Ref/Grow (w10); no single rr-pick shift matches (best 12)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 16,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x566500": {
   "file": "Source/sim/tribeinformationaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "i*24 temp outranks counter i for ebx; 2 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 12,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x56E5E0": {
@@ -373,44 +139,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "one lea vs in-place add ecx in the inlined Grow; 4+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x412530": {
-  "file": "Source/app/unitaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "r (802) vs fd (669) priority + frame slot; 2+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52CD90": {
-  "file": "Source/sim/tribe_building_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "ctor Pentium pairing plateau: sub-object stores tie the xor; 4 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52CB90": {
-  "file": "Source/sim/tribe_building_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "close wave 2 2026-12-17: same T52C930 sub-object 4 -> 2; left: same loop-xor tie as 0x52C930. same ctor scheduling plateau as 0x52CD90",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52C930": {
-  "file": "Source/sim/tribe_building_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "close wave 2 2026-12-17: +0x20C/+0x210 as sub-object T52C930::Reset() 4 -> 2; left: f1c8 loop xor edx ties at prio 32 with the B52CD90x +0x23C store, loses on IL order. same ctor scheduling plateau as 0x52CD90",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 2,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4A15B0": {
@@ -418,17 +148,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "parameter register tie-break; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4A1500": {
-  "file": "Source/ui/tpanel.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "parameter register tie-break; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 6,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x536450": {
@@ -436,26 +157,17 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "frame-slot sharing of the fild temp; SymPad flat",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x531470": {
-  "file": "Source/sim/tribe_building_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "top arm's own M_531550 copy fixes the 0x80 test sense (w10); it should cross-jump into the 0x80 arm's copy but its argument register differs (ecx vs eax, original edx)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 16,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
  },
  "0x49F1C0": {
   "file": "Source/ui/rge_object_manager.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "one load scheduled 2 cycles late; several sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x47ED40": {
@@ -463,26 +175,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "x-swap arm store order; 30+ forms",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5D1F50": {
-  "file": "Source/engine-late/view.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "second zero register + ctor store scheduling; 4 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x520170": {
-  "file": "Source/sim/tsound_driver.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "spill reload register only (edx vs eax)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x495AD0": {
@@ -490,35 +184,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "equal-priority spill-reload order; SymPad flat; 3+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x495880": {
-  "file": "Source/ui/tu_4927C0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "merge-loop exit tail-duplication layout",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5A4E90": {
-  "file": "Source/sim/tribe_player.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "fcomp address operand folded vs CSE'd lea; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x56B130": {
-  "file": "Source/sim/tribemaindecisionaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "tribute loop's i held in ebp from i = 1 (w4: accessor at the code-7 player_f0->id_9c site, 26 -> 21)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 21,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48EFC0": {
@@ -526,71 +193,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "np's new temp outranks p for esi; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x58EA60": {
-  "file": "Source/sim/tribe_dialog_objective.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "one round-robin pick off between GetStr and Show; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5685F0": {
-  "file": "Source/sim/tu_5680B0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "tot stays on x87 instead of spilling to the dead ai arg slot (w3: header array a1315[player], 22 -> 6)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5D1B90": {
-  "file": "Source/engine-late/rge_victory_conditions.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "delta pick at round-robin cursor 1, needs 2",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5D1C80": {
-  "file": "Source/engine-late/rge_victory_conditions.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "delta pick at round-robin cursor 1, needs 2",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5D1D70": {
-  "file": "Source/engine-late/rge_victory_conditions.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "spilled offset reloads into eax instead of edx",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x575F30": {
-  "file": "Source/sim/tribetacticalaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "n spill store at definition instead of use block",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x594C40": {
-  "file": "Source/sim/tu_591BC0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "entry ebp push with one shared return-1 block; every form pushes late or splits",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 34,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4DE050": {
@@ -598,71 +202,8 @@
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "case-24 tail merge refused (all IL kinds equal); SP difference?",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5199A0": {
-  "file": "Source/ui/scr_sed.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "VC6 const-propagates the separate mov ebx,3 copy; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5EC270": {
-  "file": "Source/engine-late/tzonemapdata.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "frame-slot layout; 3+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5EC0F0": {
-  "file": "Source/engine-late/tzonemapdata.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "frame-slot layout; 3+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x411D20": {
-  "file": "Source/app/unitaimodule.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "scheduler window over its limit (81 of 80 nodes)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x59A0C0": {
-  "file": "Source/sim/tribe_map.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "register allocation (w6: no v2 local, 20 -> 18)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 18,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x456470": {
-  "file": "Source/gfx/tribetechhelpscreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "n/i register roles (w7: last = prev above the half clamp, 40 -> 38)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 38,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x541A80": {
-  "file": "Source/sim/tribe_action_loot.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "see the WIP note; plain cap = t->f44 gives 38 (w4: two exits as break, 26 -> 21)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 21,
+  "tried": "see the note above the WIP_FUNC; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
+  "diff": 7,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x447E00": {
@@ -670,7 +211,7 @@
   "parked": "2026-12-15",
   "attempts": "16",
   "remaining": "2 instructions differ (mov edi,0x73 order vs lea ebx)",
-  "tried": "y locals, constant locals, parens, reordered expressions (~15 variants)",
+  "tried": "y locals, constant locals, parens, reordered expressions (~15 variants); wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -679,44 +220,8 @@
   "parked": "2026-12-15",
   "attempts": "21",
   "remaining": "lea vs inc for ya+1 (w5: int* pya = &ya slot pointer, 3 -> 2)",
-  "tried": "operand orders, casts, parens, helpers, named ya1 (>20 variants)",
+  "tried": "operand orders, casts, parens, helpers, named ya1 (>20 variants); wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x52B110": {
-  "file": "Source/sim/stat_obj.cpp",
-  "parked": "2026-12-15",
-  "attempts": "15",
-  "remaining": "pure colour order: o's priority 26 (+6 blk0, -10 live 1-6, +30 three refs blk7); the shared zero-constant web counts toward blk 0/7; one range fewer in blk 7 gives the original order (w10)",
-  "tried": "whatif forcing confirms colour order; early-return structures, area types, inline helpers, dead expressions, vis != 0 (extra test)",
-  "diff": 8,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
- },
- "0x48D580": {
-  "file": "Source/app/rge_moving_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "15",
-  "remaining": "row lands in eax, original edx (w7: named row local for master-first load, 4 -> 2)",
-  "tried": "W8 sched prio 72 > 70; index-first locals, inline getters, cached player/type",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x48D680": {
-  "file": "Source/app/rge_moving_object.cpp",
-  "parked": "2026-12-15",
-  "attempts": "15",
-  "remaining": "row lands in eax, original edx (w7: named row local, 4 -> 2)",
-  "tried": "same as 0x48D580; not retried",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4C9C30": {
-  "file": "Source/ui/rge_rmm_connection_generator.cpp",
-  "parked": "2026-12-16",
-  "attempts": "18 compiles",
-  "remaining": "7 diff: edi=-1 register needs >=3 weighted -1 uses; v prio56 ecx",
-  "tried": "named -1 local, -1<v, v!= -1&&, function-scope v, terrain temps, int* table local, recs[g] replace_144",
-  "diff": 7,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x528570": {
@@ -724,26 +229,8 @@
   "parked": "2026-12-16",
   "attempts": "30",
   "remaining": "close wave 2 2026-12-17: named half = 12 7 -> 6; left: second bar loads sy0/sx0 after the idiv (sched prio 44 vs 148). mostly colour order: forcing area 25 -> 11",
-  "tried": "what-if autowhatif: no single reorder matches (area->123 or bx->41 still 11); residual first bar sub vs add and second bar sy0/sx0 loads after idiv (by2/parens/+ -12 variants no change)",
+  "tried": "what-if autowhatif: no single reorder matches (area->123 or bx->41 still 11); residual first bar sub vs add and second bar sy0/sx0 loads after idiv (by2/parens/+ -12 variants no change); wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5782D0": {
-  "file": "Source/sim/tribetacticalaimodule.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "reusing id gives movsx but next statement's scratch picks lag (blk 7); one extra register pick before the f_fc reload",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5207B0": {
-  "file": "Source/sim/tsound_driver.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "orig computes src (lea esi,[ebx+0x2c]) before the malloc; every early-src form gives blk 58 (this takes ebx)",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5AF320": {
@@ -751,7 +238,7 @@
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "ours keeps y in edx across the jle, orig reloads it per block; no clamp spelling moves it",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -760,35 +247,8 @@
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "for/while+break gets the loop shape but the field_10 = t epilogue is copied to 3 exits (blk 48-50)",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 7,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5C42D0": {
-  "file": "Source/sim/tu_5C3170.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "ty reload position: orig at the inner loop top (entered by jmp) + exit, ours once at the bottom",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x53ECA0": {
-  "file": "Source/sim/tribe_action_kidnap.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "dupB places the join (w10 ildump): the original's join follows case 4's SetState(6), which dupB only does when nothing falls into the return-0 block; ours falls in via case 7's SetState(8) chain. 2^6 else-arm product, case/return spellings tried",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 1,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff (see the wave 10 lessons)"
- },
- "0x5D6140": {
-  "file": "Source/engine-late/view.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "out-of-map block placement between the inner then/else arms; goto orders with the same graph give the same bytes",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 4,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x527B60": {
@@ -796,17 +256,8 @@
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "sx0+23 CSE temp (prio 52) holds eax into the hp==max arm, so sy1 can't get it; orig reloads sx1 from its slot",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
+  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt; wave 11 (2026-12-23): see the dated note above the WIP_FUNC",
   "diff": 9,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x451440": {
-  "file": "Source/gfx/tribetechhelpscreen.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "goto fwd from both f810 arms gives the exact layout except the tail-merge direction (keeps the wrong arm's copy, blk 26)",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 8,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  }
 }

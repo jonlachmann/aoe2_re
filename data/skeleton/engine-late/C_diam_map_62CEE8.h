@@ -32,7 +32,7 @@ public:
     virtual void slot_019();  // slot +0x04C: sub_4A1160 [matched] — Source/ui/tpanel.cpp
     virtual void slot_020();  // slot +0x050: sub_445660 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -76,7 +76,7 @@ public:
     virtual void slot_063();  // slot +0x0FC: diam_map::draw_objects [matched] — Source/gfx/diam_map.cpp
     virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_065();  // slot +0x104: sub_4450E0 [matched] — Source/gfx/diam_map.cpp
-    virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/diam_map.cpp
+    virtual void slot_066();  // slot +0x108: sub_445270 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_068();  // slot +0x110: sub_5DEDC0 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_069();  // slot +0x114: sub_5DEE60 [matched] — Source/engine-late/tribe_diamond_map.cpp

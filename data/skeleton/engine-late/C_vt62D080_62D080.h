@@ -29,7 +29,7 @@ public:
     virtual void slot_019();  // slot +0x04C: sub_5DF020 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -44,7 +44,7 @@ public:
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/tpanel.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_5DF7A0 [matched] — Source/engine-late/tribe_main_view.cpp
-    virtual void slot_037();  // slot +0x094: sub_5DF7F0 [wip] — Source/engine-late/tribe_main_view.cpp
+    virtual void slot_037();  // slot +0x094: sub_5DF7F0 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_039();  // slot +0x09C: sub_5DFE40 [matched] — Source/engine-late/tribe_main_view.cpp
     virtual void slot_040();  // slot +0x0A0: sub_5DFF50 [matched] — Source/engine-late/tribe_main_view.cpp
@@ -75,7 +75,7 @@ public:
     virtual void slot_065();  // slot +0x104: sub_5DAE90 [matched] — Source/engine-late/view.cpp
     virtual void slot_066();  // slot +0x108: sub_5DAFC0 [matched] — Source/engine-late/view.cpp
     virtual void slot_067();  // slot +0x10C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp
-    virtual void slot_068();  // slot +0x110: sub_5D5210 [wip] — Source/engine-late/view.cpp
+    virtual void slot_068();  // slot +0x110: sub_5D5210 [matched] — Source/engine-late/view.cpp
     virtual void slot_069();  // slot +0x114: sub_5D9B00 [wip] — Source/engine-late/view.cpp
     virtual void slot_070();  // slot +0x118: sub_5D9F20 [matched] — Source/engine-late/view.cpp
     virtual void slot_071();  // slot +0x11C: sub_5E1070 [matched] — Source/engine-late/tribe_main_view.cpp

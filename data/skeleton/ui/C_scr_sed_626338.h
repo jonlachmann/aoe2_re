@@ -32,7 +32,7 @@ public:
     virtual void slot_019();  // slot +0x04C: sub_50A1F0 [matched] — Source/ui/scr_sed.cpp
     virtual void slot_020();  // slot +0x050: sub_50A1C0 [matched] — Source/ui/scr_sed.cpp
     virtual void slot_021();  // slot +0x054: sub_4B9BA0 [matched] — Source/ui/tscreenpanel.cpp
-    virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
+    virtual void slot_022();  // slot +0x058: sub_4A1500 [matched] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
     virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
@@ -97,6 +97,6 @@ public:
     virtual void slot_084();  // slot +0x150: sub_4A5920 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_085();  // slot +0x154: sub_4A6730 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_086();  // slot +0x158: sub_4A5BB0 [matched] — Source/ui/panel_ez.cpp
-    void method_000();  // sub_511830 [wip]: same object, connected by this-edge call sites — Source/ui/scr_sed.cpp
+    void method_000();  // sub_511830 [matched]: same object, connected by this-edge call sites — Source/ui/scr_sed.cpp
     void method_001();  // sub_507160 [matched]: same object, connected by this-edge call sites — Source/ui/scr_sed.cpp
 };

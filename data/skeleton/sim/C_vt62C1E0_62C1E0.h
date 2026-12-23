@@ -127,7 +127,7 @@ public:
     void method_027();  // sub_5B5740 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
     void method_028();  // sub_5B7BC0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
     void method_029();  // sub_5B8260 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
-    void method_030();  // sub_5B88C0 [wip]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
+    void method_030();  // sub_5B88C0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
     void method_031();  // sub_5B9430 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
     void method_032();  // sub_5BA080 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp
     void method_033();  // sub_5BAB10 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_game.cpp

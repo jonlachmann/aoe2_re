@@ -7,5 +7,5 @@
 class C_cluster_46E810 {
 public:
     void method_000();  // sub_46E810 [matched] — Source/gfx/rge_unit_group.cpp
-    void method_001();  // sub_46FA60 [wip] — Source/gfx/rge_unit_group.cpp
+    void method_001();  // sub_46FA60 [matched] — Source/gfx/rge_unit_group.cpp
 };

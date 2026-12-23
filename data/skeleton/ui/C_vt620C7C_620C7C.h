@@ -21,7 +21,7 @@ public:
     virtual void slot_011();  // slot +0x02C: sub_47ADB0 [matched] — Source/ui/rge_master_static_object.cpp
     virtual void slot_012();  // slot +0x030: sub_4746F0 [matched] — Source/ui/rge_master_action_object.cpp
     virtual void slot_013();  // slot +0x034: sub_474740 [matched] — Source/ui/rge_master_action_object.cpp
-    virtual void slot_014();  // slot +0x038: sub_47AC40 [wip] — Source/ui/rge_master_static_object.cpp
+    virtual void slot_014();  // slot +0x038: sub_47AC40 [matched] — Source/ui/rge_master_static_object.cpp
     virtual void slot_015();  // slot +0x03C: sub_477990 [matched] — Source/ui/rge_master_moving_object.cpp
     virtual void slot_016();  // slot +0x040: sub_4779A0 [matched] — Source/ui/rge_master_moving_object.cpp
     virtual void slot_017();  // slot +0x044: sub_4779B0 [matched] — Source/ui/rge_master_moving_object.cpp

@@ -36,7 +36,7 @@ public:
     virtual void slot_024();  // slot +0x060: sub_408650 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4AB2C0 [matched] — Source/ui/rge_player.cpp
     virtual void slot_026();  // slot +0x068: sub_4AB560 [matched] — Source/ui/rge_player.cpp
-    virtual void slot_027();  // slot +0x06C: sub_4AB660 [wip] — Source/ui/rge_player.cpp
+    virtual void slot_027();  // slot +0x06C: sub_4AB660 [matched] — Source/ui/rge_player.cpp
     virtual void slot_028();  // slot +0x070: sub_4AB9A0 [matched] — Source/ui/rge_player.cpp
     virtual void slot_029();  // slot +0x074: sub_4AC250 [matched] — Source/ui/rge_player.cpp
     virtual void slot_030();  // slot +0x078: sub_4AC310 [matched] — Source/ui/rge_player.cpp

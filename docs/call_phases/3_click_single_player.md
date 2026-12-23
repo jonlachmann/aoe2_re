@@ -1,20 +1,17 @@
 # 3_click_single_player
 
-285 functions called (60 first seen in this phase): 180 matched, 7 left to match (6 of them WIP), 98 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+285 functions called (60 first seen in this phase): 183 matched, 4 left to match (3 of them WIP), 98 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (7)
+## Left to match (4)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
-| 24 | `sub_5207B0` | 2 | WIP | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 38 | `sub_4BAFB0` | 1 | WIP | 3_click_single_player | TInputPanel::ExpandMarkup_4BAFB0 |
 | 48 | `sub_4BA810` | 1 | WIP | 1_boot_to_menu | TInputPanel::WordWrapAppend_4BA810 |
-| 56 | `sub_4BA6E0` | 2 | WIP | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
-| 172 | `sub_4AFAC0` | 9 | WIP | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 198 | `sub_4BC750` | 24 | WIP | 1_boot_to_menu | TInputPanel::DrawRow_4BC750 |
 | 232 | `sub_4EEC77` | 3 |  | 3_click_single_player |  |
 
-## Matched (180)
+## Matched (183)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -42,6 +39,7 @@
 | 21 | `sub_520C10` | 1 | MATCH | 3_click_single_player | C_cluster_520720::SetPan_520C10 |
 | 22 | `sub_520BE0` | 1 | MATCH | 3_click_single_player | C_cluster_520720::SetVolume_520BE0 |
 | 23 | `sub_520A80` | 2 | MATCH | 3_click_single_player | C_cluster_520720::Play_520A80 |
+| 24 | `sub_5207B0` | 2 | MATCH | 1_boot_to_menu | C_cluster_520720::Load_5207B0 |
 | 25 | `sub_4BE490` | 2 | MATCH | 1_boot_to_menu | sub_4BE490 |
 | 26 | `sub_4BE3B0` | 2 | MATCH | 1_boot_to_menu | sub_4BE3B0 |
 | 30 | `sub_5F90B0` | 9 | MATCH | 1_boot_to_menu | free_5F90B0 |
@@ -56,6 +54,7 @@
 | 46 | `sub_4BD5F0` | 3 | MATCH | 1_boot_to_menu | TInputPanel::ClearLines_4BD5F0 |
 | 47 | `sub_4BBD30` | 8 | MATCH | 1_boot_to_menu | TListPanel::UpdateScroll_4BBD30 |
 | 49 | `sub_45FE50` | 32 | MATCH | 1_boot_to_menu | TDrawArea::GetDC_45FE50 |
+| 56 | `sub_4BA6E0` | 2 | MATCH | 1_boot_to_menu | TInputPanel::SliceStyleRuns_4BA6E0 |
 | 57 | `sub_4BCF90` | 4 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::AddLine_4BCF90 |
 | 58 | `sub_4BD000` | 4 | MATCH | 1_boot_to_menu | C_cluster_4BAE20::InsertLineText_4BD000 |
 | 59 | `sub_4BD030` | 4 | MATCH | 1_boot_to_menu | TInputPanel::InsertLine_4BD030 |
@@ -121,6 +120,7 @@
 | 169 | `sub_45FE10` | 58 | MATCH | 1_boot_to_menu | TDrawArea::Unlock_45FE10 |
 | 170 | `sub_4A0C60` | 80 | MATCH | 1_boot_to_menu | TPanel::EndDraw_4A0C60 |
 | 171 | `sub_4A0920` | 50 | MATCH | 1_boot_to_menu | TPanel::RedrawOverlaps_4A0920 |
+| 172 | `sub_4AFAC0` | 9 | MATCH | 1_boot_to_menu | TButtonPanel::draw_4AFAC0 |
 | 173 | `sub_4A0BB0` | 9 | MATCH | 1_boot_to_menu | TPanel::DrawBackground_4A0BB0 |
 | 174 | `sub_4A0AB0` | 28 | MATCH | 1_boot_to_menu | TPanel::DrawRect_4A0AB0 |
 | 175 | `sub_619DE0` | 3153 | MATCH | 1_boot_to_menu | Asm_619DE0 |

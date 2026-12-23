@@ -6,6 +6,6 @@
 
 class C_cluster_5207B0 {
 public:
-    void method_000();  // sub_5207B0 [wip] — Source/sim/tsound_driver.cpp
+    void method_000();  // sub_5207B0 [matched] — Source/sim/tsound_driver.cpp
     void method_001();  // sub_520A80 [matched] — Source/sim/tsound_driver.cpp
 };

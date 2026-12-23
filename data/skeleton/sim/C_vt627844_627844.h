@@ -34,7 +34,7 @@ public:
     virtual void slot_024();  // slot +0x060: sub_533A80 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_533B00 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_026();  // slot +0x068: sub_52AA10 [matched] — Source/sim/stat_obj.cpp
-    virtual void slot_027();  // slot +0x06C: sub_52AB60 [wip] — Source/sim/stat_obj.cpp
+    virtual void slot_027();  // slot +0x06C: sub_52AB60 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_028();  // slot +0x070: sub_408030 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_029();  // slot +0x074: sub_537DB0 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_030();  // slot +0x078: sub_533FF0 [matched] — Source/sim/tribe_combat_object.cpp
@@ -68,7 +68,7 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_537510 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_059();  // slot +0x0EC: sub_537590 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_060();  // slot +0x0F0: sub_52AFE0 [matched] — Source/sim/stat_obj.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_52B110 [wip] — Source/sim/stat_obj.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_52B110 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_062();  // slot +0x0F8: sub_52AFB0 [matched] — Source/sim/stat_obj.cpp
     virtual void slot_063();  // slot +0x0FC: sub_436DD0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_064();  // slot +0x100: sub_407B80 [matched] — Source/app/rge_action_object.cpp
@@ -83,8 +83,8 @@ public:
     virtual void slot_073();  // slot +0x124: sub_436B50 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_074();  // slot +0x128: sub_436C50 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_075();  // slot +0x12C: sub_436C60 [matched] — Source/game/rge_combat_object.cpp
-    virtual void slot_076();  // slot +0x130: sub_48D680 [wip] — Source/app/rge_moving_object.cpp
-    virtual void slot_077();  // slot +0x134: sub_48D580 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_076();  // slot +0x130: sub_48D680 [matched] — Source/app/rge_moving_object.cpp
+    virtual void slot_077();  // slot +0x134: sub_48D580 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_078();  // slot +0x138: sub_436C70 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_079();  // slot +0x13C: sub_436CC0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_080();  // slot +0x140: sub_436CF0 [matched] — Source/game/rge_combat_object.cpp
@@ -213,7 +213,7 @@ public:
     virtual void slot_203();  // slot +0x32C: sub_533510 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_204();  // slot +0x330: sub_536730 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_205();  // slot +0x334: sub_534770 [matched] — Source/sim/tribe_combat_object.cpp
-    virtual void slot_206();  // slot +0x338: sub_534940 [wip] — Source/sim/tribe_combat_object.cpp
+    virtual void slot_206();  // slot +0x338: sub_534940 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_207();  // slot +0x33C: sub_534E10 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_208();  // slot +0x340: sub_534FB0 [matched] — Source/sim/tribe_combat_object.cpp
     virtual void slot_209();  // slot +0x344: sub_435900 [matched] — Source/game/rge_combat_object.cpp
