@@ -3136,51 +3136,40 @@ void RGE_Action_Object::Goto_492350(int x0, int y0, int x1, int y1)
         MoveTo_408200(0, (float)x + 0.5f, (float)y + 0.5f, world_z_40);
 }
 
-// 0x4923D0 — search the ring of tiles just outside (x0,y0)-(x1,y1): start on
-// the side nearest the unit, then walk two cursors around the ring, keeping
-// the reachable tile (0x4926B0) closest to the unit in (*outX, *outY).
+// 0x4923D0: search the ring of tiles just outside (x0,y0)-(x1,y1): start on the side nearest the unit, then walk two
+// cursors around the ring, keeping the reachable tile (0x4926B0) closest to the unit in (*outX, *outY).
 // The loop test reads cursor slot [2] (never written) in the original too.
-// WIP: semantics complete; diff is register allocation (orig: esi=x/edi=side
-// in phase 1, esi=s/ebp=x0 with 3/1/2 in ecx/edi/edx in the walk; ours swaps
-// them) plus the first switch: the original has no `cmp 3; ja` range check
-// (tried int/unsigned/&3/uchar side). pt[2][3] (y row first) fixes the cursor
-// stack slots; separate xs/ys arrays land swapped whatever the decl order.
-// W8: `default: __assume(0);` drops the first switch's range check, and
-// count before found/best fixes the entry stores (185 -> 178). Left: the
-// original keeps x0 in ebp through phase 1 (`lea edx,[ebp-1]`) and xs[0] in
-// esi, reloading ys[0] after CanReach; ours splits x0 (`dec ebp`) and caches
-// both cursors (xs[0] ebp, ys[0] esi).
-// WIP: 128 instructions differ (was 132; permute: moved s decl before side-if and ys[1]=ys[0] after side-if kept for gain; repaired invalid pre-switch tx/ty reads and restored count-- at loop top). Left: register/scheduling differences.
-// 2026-12-22 wave 7 (100 -> 94): `int s = 0;` declared before the first CanReach test (declmove sweep).
-// 2026-12-23 wave 11 (94): `s = 0` after the side test (in both arms or once; the original's place), xs/ys copies before
-// it, four side-test spellings, four found-block spellings: 94..135.
-WIP_FUNC(0x4923D0)
+// 2026-12-23 wave 11: MATCH (94 -> 0) from a clean body (joint grid): separate xs[3] / ys[3] arrays, side set by if/else,
+// `s = 0` right before the loop, tx/ty in the loop, and guards of cases 1-3 as `if (at edge) {turn} else step`.
+MATCH_FUNC(0x4923D0)
 char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* outY)
 {
+    int xs[3];
+    int ys[3];
+    int dirs[2];
     int ux = (int)world_x_38;
     int uy = (int)world_y_alias_3c;
+    int count, side;
     char found;
     float best;
-    int count;
-    int ty, tx;
-    int dirs[2];
-    int pt[2][3];   // pt[0] = y cursors, pt[1] = x cursors
-#define xs pt[1]
-#define ys pt[0]
+    int s;
     xs[0] = 0;
     ys[0] = 0;
     count = (y1 - y0) * 2 - x0 + x1 + 3;
     found = 0;
     best = 999.0f;
-    int side = (ux - x0 > x1 - ux) ? 2 : 0;
+    if (ux - x0 > x1 - ux)
+        side = 2;
+    else
+        side = 0;
     switch (side) {
     case 2:
-        ys[0] = uy;
         xs[0] = x1 + 1;
+        ys[0] = uy;
         break;
     case 0:
-        ys[0] = uy;
         xs[0] = x0 - 1;
+        ys[0] = uy;
         break;
     case 1:
         xs[0] = ux;
@@ -3190,10 +3179,7 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
         xs[0] = ux;
         ys[0] = y1 + 1;
         break;
-    default:
-        __assume(0);
     }
-    int s = 0;
     if (CanReach_4926B0(xs[0], ys[0])) {
         *outX = xs[0];
         *outY = ys[0];
@@ -3201,6 +3187,7 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
         found = 1;
     }
     xs[1] = xs[0];
+    ys[1] = ys[0];
     if (side == 2 || side == 0) {
         dirs[0] = 0;
         dirs[1] = 1;
@@ -3208,7 +3195,7 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
         dirs[0] = 2;
         dirs[1] = 3;
     }
-    ys[1] = ys[0];
+    s = 0;
     do {
         count--;
         switch (dirs[s]) {
@@ -3216,49 +3203,52 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
             if (ys[s] > y0)
                 ys[s]--;
             else if (xs[s] <= x0) {
-                dirs[s] = 3;
                 xs[s]++;
+                dirs[s] = 3;
             } else {
-                dirs[s] = 2;
                 xs[s]--;
+                dirs[s] = 2;
             }
             break;
         case 1:
-            if (ys[s] < y1)
+            if (ys[s] >= y1) {
+                if (xs[s] <= x0) {
+                    xs[s]++;
+                    dirs[s] = 3;
+                } else {
+                    xs[s]--;
+                    dirs[s] = 2;
+                }
+            } else
                 ys[s]++;
-            else if (xs[s] <= x0) {
-                dirs[s] = 3;
-                xs[s]++;
-            } else {
-                dirs[s] = 2;
-                xs[s]--;
-            }
             break;
         case 2:
-            if (xs[s] > x0)
+            if (xs[s] <= x0) {
+                if (ys[s] <= y0) {
+                    ys[s]++;
+                    dirs[s] = 1;
+                } else {
+                    ys[s]--;
+                    dirs[s] = 0;
+                }
+            } else
                 xs[s]--;
-            else if (ys[s] <= y0) {
-                dirs[s] = 1;
-                ys[s]++;
-            } else {
-                dirs[s] = 0;
-                ys[s]--;
-            }
             break;
         case 3:
-            if (xs[s] < x1)
+            if (xs[s] >= x1) {
+                if (ys[s] <= y0) {
+                    ys[s]++;
+                    dirs[s] = 1;
+                } else {
+                    ys[s]--;
+                    dirs[s] = 0;
+                }
+            } else
                 xs[s]++;
-            else if (ys[s] <= y0) {
-                dirs[s] = 1;
-                ys[s]++;
-            } else {
-                dirs[s] = 0;
-                ys[s]--;
-            }
             break;
         }
-        ty = ys[s];
-        tx = xs[s];
+        int ty = ys[s];
+        int tx = xs[s];
         if (CanReach_4926B0(tx, ty)) {
             float d = Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
             if (d < best) {
@@ -3268,10 +3258,11 @@ char RGE_Action_Object::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, i
                 found = 1;
             }
         }
-        s = s != 1;
+        if (s == 1)
+            s = 0;
+        else
+            s = 1;
     } while (xs[0] != xs[2] && ys[0] != ys[2] && count > 0);
-#undef xs
-#undef ys
     return found;
 }
 
