@@ -45,21 +45,21 @@ public:
     T6288B8MoveObj(RGE_Action_Object* unit, RGE_Static_Object* target, float range, PTRINT a4);   // 0x407460 move to an object (any object)
     char pad_00[PAD(0x3d, 97)];
     unsigned char f3d;            // +0x3D
-    char pad_3e[0x44 - 0x3e];
+    char pad_3e[PAD(0x44 - 0x3e, 6)];
 };
 class T6288B8MovePt : public S40SetBulk {
 public:
     T6288B8MovePt(RGE_Action_Object* unit, float x, float y, float z, float range, PTRINT a6);
-    char pad_00[0x3d];
+    char pad_00[PAD(0x3d, 97)];
     unsigned char f3d;            // +0x3D
-    char pad_3e[0x44 - 0x3e];
+    char pad_3e[PAD(0x44 - 0x3e, 6)];
 };
 class T6288B8Attack : public S40SetBulk {
 public:
     T6288B8Attack(RGE_Action_Object* unit, RGE_Action_Object* target, PTRINT a3, PTRINT a4, int a5, float a6, float a7, short a8, short a9);
-    char pad_00[0x3d];
+    char pad_00[PAD(0x3d, 97)];
     unsigned char f3d;            // +0x3D
-    char pad_3e[0x68 - 0x3e];
+    char pad_3e[PAD(0x68 - 0x3e, 62)];
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6288B8_Base

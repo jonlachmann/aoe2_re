@@ -3,6 +3,7 @@
 // Scripts/run_native.sh, which keeps the game's writes out of the user's install.
 #include <execinfo.h>
 #include <signal.h>
+#include <sys/ucontext.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -34,10 +35,16 @@ static void (*const g_constructors[])() = {
 
 void SetupWorldTest();               // world_test.cpp
 
-static void Crashed(int sig, siginfo_t* info, void*)
+static void Crashed(int sig, siginfo_t* info, void* context)
 {
     void* at[40];
     fprintf(stderr, "native: signal %d, address %p\n", sig, info->si_addr);
+#if defined(__APPLE__) && defined(__aarch64__)
+    at[0] = (void*)((ucontext_t*)context)->uc_mcontext->__ss.__pc;   // the frame walk starts at the caller of a leaf
+    backtrace_symbols_fd(at, 1, 2);
+#else
+    (void)context;
+#endif
     backtrace_symbols_fd(at, backtrace(at, 40), 2);
     _exit(128 + sig);
 }

@@ -221,7 +221,7 @@ class SNew474260 {
 public:
     SNew474260();
     void* vptr_00;                // +0x00
-    char pad_04[0xc - 4];
+    char pad_04[PAD(0xc - 4, 16)];
 };
 
 // 0x4742C0 — vtable +0x1C (make): reuse a pooled object of this type when

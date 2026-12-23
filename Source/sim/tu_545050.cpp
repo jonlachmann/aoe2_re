@@ -55,7 +55,7 @@ class L408ED0 : public TObj545850 { public: L408ED0(int file, PTRINT unit); char
 class L402D50 : public TObj545850 { public: L402D50(int file, PTRINT unit); char pad_[PAD(0x44 - 4, 132)]; };
 class L547830 : public TObj545850 { public: L547830(int file, PTRINT unit); char pad_[PAD(0x48 - 4, 108)]; };
 class L547190 : public TObj545850 { public: L547190(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 100)]; };
-class L540750 : public TObj545850 { public: L540750(int file, PTRINT unit); char pad_[0x40 - 4]; };
+class L540750 : public TObj545850 { public: L540750(int file, PTRINT unit); char pad_[PAD(0x40 - 4, 96)]; };
 class L548120 : public TObj545850 { public: L548120(int file, PTRINT unit); char pad_[PAD(0x48 - 4, 108)]; };
 class L54BF70 : public TObj545850 { public: L54BF70(int file, PTRINT unit); char pad_[PAD(0x4c - 4, 108)]; };
 class L54C6B0 : public TObj545850 { public: L54C6B0(int file, PTRINT unit); char pad_[PAD(0x44 - 4, 100)]; };

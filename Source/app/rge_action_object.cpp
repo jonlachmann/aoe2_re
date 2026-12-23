@@ -135,9 +135,9 @@ public:
 
 // 0x408B90 — vtable +0x150: the current entry's +0x0C byte when the +0x130
 // list has one, else 0.
-struct T408B90Entry {
-    char pad_00[0xc];
-    unsigned char byte_0c;        // +0x0C
+struct S408B90Action {
+    char pad_00[PAD(0xc, 24)];
+    unsigned char state_0c;       // +0x0C
 };
 
 // Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,
@@ -1152,7 +1152,7 @@ MATCH_FUNC(0x408B90)
 unsigned char RGE_Action_Object::ActionState_408B90()
 {
     if (actions_130->State_4060A0() == 1)
-        return ((T408B90Entry*)((T408A90List*)actions_130)->CurrentAction_406170())->byte_0c;
+        return ((S408B90Action*)((T408A90List*)actions_130)->CurrentAction_406170())->state_0c;
     return 0;
 }
 

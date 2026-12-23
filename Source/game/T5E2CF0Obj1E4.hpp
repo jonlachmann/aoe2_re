@@ -16,7 +16,7 @@ class Vector3;
 // Group order path (the group's +0xA8 order +0x10): point count +0x0C,
 // points +0x14; the planners walk back from the last point.
 struct T43FAC0Path {
-    char pad_00[0x0c];
+    char pad_00[PAD(0xc, 20)];
     int count_0c;                 // +0x0C
     int field_10;                 // +0x10
     Vector3* pts_14;              // +0x14
