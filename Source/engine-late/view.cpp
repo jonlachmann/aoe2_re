@@ -3665,20 +3665,14 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 #endif
 }
 
-// 2026-12-23 wave 12 (blk 254 -> 122 -> 92): blind rewrite. No behaviour difference between the old body and the original.
-// The four dead stores to [ebp-0x2c] (no volatile any more) are one variable tested through an inline helper whose arms
-// all return 0: the tests go only after register allocation, as in 0x4C56B0. Helper, name and `cnt = 1` are a guess, only
-// the four values are in the binary. The edge byte is widened to an int before the 0xff test (`int m`), which gives the
-// mask loop and the blend calls; the phase is a local computed before `if (found)`.
+// 2026-12-23 wave 12 (254 -> 0). What the code needs, beyond the plain reading:
+// - Elevation cases 1..4 and 9..12 are written out separately; C2 merges them after register allocation, but the copies count for
+//   the priority of `kind`. With them the plain dedupe loop is exact.
+// - `frame` is one variable for the blend part and the elevation part (first reference before `src`: `[edx+eax]`).
+// - The four dead stores to [ebp-0x2c] are four separate values, here the parameter of an inline helper whose arms all return 0;
+//   the tests go only after register allocation, as in 0x4C56B0. One variable for all four gets another frame slot. The helper
+//   and its name are a guess: only the four values are in the binary.
 // `stack` is not initialised: with no neighbour of a higher priority the original also reads two unset entries.
-// Left:
-// - The dedupe loop. The original keeps `cnt` in edx inside the inner loop, &out[cnt - 1] in memory, and counts cnt down
-//   before j. Written that way (`out[j] = out[cnt - 1]; cnt--; j--;`), or with cnt-- before j-- in each arm, `cnt` takes
-//   edx for all of part 2 and `kind` loses ebx (blk 262 and up). With `j--` in both arms the rest of part 2 is exact.
-//   10,000 combinations of loop, test and tail spellings give nothing between the two.
-// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`); `stack[best] & 0xff` gives that code
-//   but costs the registers of part 2.
-// - One operand order (`[edx+eax]`) where the data offset is read, and the order of the stack slots.
 static inline int OffMap_5D8B30(int v)
 {
     if (v != 0) {
@@ -3689,7 +3683,7 @@ static inline int OffMap_5D8B30(int v)
     return 0;
 }
 
-WIP_FUNC(0x5D8B30)
+MATCH_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                  unsigned char vis, int fog, int lit)
 {
@@ -3698,6 +3692,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     unsigned char* out[16];
     int stack[10];
     int cnt;
+    int frame;
     unsigned char flags = tile->ba;
     int drawn = 0;
     TShape* shape = 0;
@@ -3749,7 +3744,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 }
             }
             int bits = 0;
-            int bt = (unsigned char)stack[best];
+            int bt = stack[best] & 0xff;
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
@@ -3771,7 +3766,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 af = 0;
             }
             TShape* b = map->terrains[bt].pic;
-            int bf = Frame_5DA280(bt, 0, c, r);
+            frame = Frame_5DA280(bt, 0, c, r);
             int mode = g_terrain_blend_table_65e474[map->terrains[t].btype][map->terrains[bt].btype];
             int found = 0;
             for (int e = 0; e < 4; e++) {
@@ -3783,15 +3778,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             }
             int phase = (r + c) & 3;
             if (found)
-                Blend_5D3320(shape, 0, a, af, b, bf, bits, mode, phase);
+                Blend_5D3320(shape, 0, a, af, b, frame, bits, mode, phase);
             else
-                Blend_5D3170(shape, 0, a, af, b, bf, bits, mode, phase);
+                Blend_5D3170(shape, 0, a, af, b, frame, bits, mode, phase);
             stack[best] = 0x7fffffff;
         }
     }
     if (tile->terrain && !tile->pic) {
         TShape* src = shape;
-        int frame;
         if (!src) {
             src = map->terrains[terrain].pic;
             frame = Frame_5DA280(terrain, 0, c, r);
@@ -3803,19 +3797,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
             if (tile->terrain) {
-                int v;
-                v = r + g_terrain_height_offsets_65e3ec[tile->terrain].b;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = c + g_terrain_height_offsets_65e3ec[tile->terrain].a;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = r - g_terrain_height_offsets_65e3ec[tile->terrain].b;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
-                v = c - g_terrain_height_offsets_65e3ec[tile->terrain].a;
-                if (OffMap_5D8B30(v))
-                    cnt = 1;
+                if (OffMap_5D8B30(r + g_terrain_height_offsets_65e3ec[tile->terrain].b))
+                    return 0;
+                if (OffMap_5D8B30(c + g_terrain_height_offsets_65e3ec[tile->terrain].a))
+                    return 0;
+                if (OffMap_5D8B30(r - g_terrain_height_offsets_65e3ec[tile->terrain].b))
+                    return 0;
+                if (OffMap_5D8B30(c - g_terrain_height_offsets_65e3ec[tile->terrain].a))
+                    return 0;
             }
             for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
@@ -3827,29 +3816,80 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             }
             switch (tile->terrain) {
                 case 0:
-                __asm int 3
-                break;
-                case 5: kind = 0; Elev_5DB780(heights, out, &cnt); break;
-                case 6: kind = 0; Elev_5DB920(heights, out, &cnt); break;
-                case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
-                case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
-                case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
-                case 2: case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
-                case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
-                case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
-                case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
-                case 14: kind = 3; Elev_5DBF90(heights, out, &cnt); break;
-                case 15: kind = 1; Elev_5DC0F0(heights, out, &cnt); break;
-                case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
+                    __asm int 3
+                    break;
+                case 1:
+                    kind = 2;
+                    Elev_5DB280(heights, out, &cnt);
+                    break;
+                case 2:
+                    kind = 2;
+                    Elev_5DB400(heights, out, &cnt);
+                    break;
+                case 3:
+                    kind = 0;
+                    Elev_5DB580(heights, out, &cnt);
+                    break;
+                case 4:
+                    kind = 1;
+                    Elev_5DB680(heights, out, &cnt);
+                    break;
+                case 5:
+                    kind = 0;
+                    Elev_5DB780(heights, out, &cnt);
+                    break;
+                case 6:
+                    kind = 0;
+                    Elev_5DB920(heights, out, &cnt);
+                    break;
+                case 7:
+                    kind = 1;
+                    Elev_5DBAD0(heights, out, &cnt);
+                    break;
+                case 8:
+                    kind = 1;
+                    Elev_5DBC70(heights, out, &cnt);
+                    break;
+                case 9:
+                    kind = 2;
+                    Elev_5DB280(heights, out, &cnt);
+                    break;
+                case 10:
+                    kind = 2;
+                    Elev_5DB400(heights, out, &cnt);
+                    break;
+                case 11:
+                    kind = 0;
+                    Elev_5DB580(heights, out, &cnt);
+                    break;
+                case 12:
+                    kind = 1;
+                    Elev_5DB680(heights, out, &cnt);
+                    break;
+                case 13:
+                    kind = 3;
+                    Elev_5DBDF0(heights, out, &cnt);
+                    break;
+                case 14:
+                    kind = 3;
+                    Elev_5DBF90(heights, out, &cnt);
+                    break;
+                case 15:
+                    kind = 1;
+                    Elev_5DC0F0(heights, out, &cnt);
+                    break;
+                case 16:
+                    kind = 0;
+                    Elev_5DC270(heights, out, &cnt);
+                    break;
             }
             for (int i = 0; i < cnt - 1; i++) {
                 for (int j = i + 1; j < cnt; j++) {
                     if (out[i] == out[j]) {
                         if (j < cnt - 1)
-                            out[j--] = out[cnt - 1];
-                        else
-                            j--;
+                            out[j] = out[cnt - 1];
                         cnt--;
+                        j--;
                     }
                 }
             }
@@ -3871,14 +3911,14 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             flags |= 0x81;
     }
     TShape* pic = tile->pic;
-    int frame;
+    int pic_frame;
     if (!pic) {
         pic = map->terrains[terrain].pic;
-        frame = Frame_5DA280(terrain, tile->terrain, c, r);
+        pic_frame = Frame_5DA280(terrain, tile->terrain, c, r);
     } else
-        frame = 0;
-    if (pic && frame != -1) {
-        DrawShape_5D9410(x, y, pic, frame, vis, flags, fog, lit);
+        pic_frame = 0;
+    if (pic && pic_frame != -1) {
+        DrawShape_5D9410(x, y, pic, pic_frame, vis, flags, fog, lit);
         drawn = 1;
     }
     if (map->drop_tile_cache_9038)
