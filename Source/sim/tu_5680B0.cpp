@@ -1037,6 +1037,8 @@ static inline int Knows568DA0(Unit568DA0* p, Unit568DA0* o)
 // Center_569C80 call as `goto fail` (alone 35), and the unit count through its getter everywhere (2). Left: the game pointer
 // for GetObject_5EA420(first) in ecx, ours eax. 600 joint forms of that call, the result test and the entry locals: 2.
 // The `sub eax,900000` mentioned below is matched by now.
+// The last 2: the plain receiver `g_game_6645c4->world_41C` gives the game in ecx but `first` in eax (15), a named TRIBE_Game*
+// the right order (17); all three forms are one register pick apart. ~1000 forms of that call and of the reads before it: 2.
 WIP_FUNC(0x568DA0)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
     int otherZone, int boat, int* ok)

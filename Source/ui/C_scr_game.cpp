@@ -3345,6 +3345,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 #endif
 }
 
+// 2026-12-23 wave 11 round 2 (7): joint grid of the case 24 spellings and a search (1171 different bodies): 7.
 WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
 {
@@ -5932,6 +5933,9 @@ static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }
 // (`mov [esp+0x2c],edi` at i = 0). for/while forms of the loop 81, i = 0 at the guard 210, at the top 164.
 // 2026-12-23 wave 11 (79): joint grid of 170 bodies (scan loop with a hit flag, for / while, i placement, accessor,
 // button order): 79.
+// 2026-12-23 wave 11 round 2 (79 -> 65): the M_4ADC10(3) result goes into the scan loop's i (one register for both), rec filled
+// f10, fc, f14, f8, the entry flags declared ok36, ok33, special, allMil, has36. The scan loop as an inline helper: 210+.
+// Left: i still spilled in the scan loop, val_24c kept in edx there.
 WIP_FUNC(0x4E4CE0)
 void TRIBE_Screen_Game::M_4E4CE0()
 {
@@ -6029,8 +6033,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
             } while (++i < player->val_24c);
         }
 built:
-    int f3;
-    f3 = 0;
+    i = 0;
     int f9;
     f9 = player->M_4ADC10(9);
     int f7;
@@ -6040,8 +6043,8 @@ built:
     int f11;
     f11 = player->HasId_4ADB70(0x11);
     if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0) {
-        f3 = player->M_4ADC10(3);
-        if (f3) {
+        i = player->M_4ADC10(3);
+        if (i) {
             Button_4DFF50(f101c, 0, 0x1e, 0x74, 0, 0xa065, -1, 0, 0, 0, 0, 0);
             if (!(player->attr_a8->f148 > 0.0f))
                 Button_4DFF50(f101c, 1, 0x1f, 0x73, 0, 0xa066, -1, 0, 0, 0, 0, 0);
@@ -6049,7 +6052,7 @@ built:
         post:
             if (f9)
                 goto done;
-            if (!f3 && f7) {
+            if (!i && f7) {
                 for (int j = 0; j < player->val_24c; j++) {
                     SGSelObj* o = player->grp_1a8[j];
                     if (o && o->master_8->type_97 == 7 && o->V_218() > 0) {
@@ -6066,10 +6069,10 @@ built:
                     short v12, v10, v2c, v2e, v1a, v22;
                     player->GetCost_59E300(p->id_10, 0, &v12, &v10, &v2c, &v2e, &v1a, &v22, 1.0f);
                     rec.idx_4 = p->id_10;
-                    rec.f8 = v12;
-                    rec.fc = v10;
                     rec.f10 = v2c;
+                    rec.fc = v10;
                     rec.f14 = v2e;
+                    rec.f8 = v12;
                     rec.f18 = v1a;
                     rec.f1c = v22;
                     rec.f0 = 0;
@@ -6082,7 +6085,7 @@ built:
                                   text, text2, 0);
                 }
             }
-            if (!f3 && f9) {
+            if (!i && f9) {
                 ShowButtons_4DFA20();
                 return;
             }
@@ -6091,11 +6094,11 @@ built:
     }
     if (player->M_4ADC10(4)) {
         int has33 = 0;
-        int has36 = 0;
-        int ok33 = 0;
         int ok36 = 0;
+        int ok33 = 0;
         int special = 0;
         int allMil = 1;
+        int has36 = 0;
         int king = ((SGSelObj*)player_1214)->master_8->id_10 == 0x1b2;
         for (int n = 0; n < player->val_24c; n++) {
             SGSelObj* o = player->grp_1a8[n];
@@ -6197,7 +6200,7 @@ built:
                 }
             }
         }
-        if (!f3) {
+        if (!i) {
             if (has36 || has33) {
                 if (ok36) {
                     Button_4DFF50(f101c, 2, 0x3c, 0x17, 0, 0x133b, -1, 0, 0, 0, 0, 0);
@@ -6641,6 +6644,8 @@ void TRIBE_Screen_Game::ResetButtons_4E6C10()
 // 2026-12-23 wave 11 (110 -> 76): the id read into `idx` before the button (as in 0x4E6680 / 0x4E68A0), flag set in both arms,
 // no record pointer in the research loop, train_shape_1024 read directly; sel stays its local everywhere. Left: player in ebx
 // with the entry zero in ebp, the i / sel frame slots. Two joint grids (650 bodies: guards, plist / pcnt pointers, queue, locals): 76.
+// 2026-12-23 wave 11 round 2 (76): a search on the masked distance reached 36 (from 47) only by caching master_8->id_10 and b200,
+// which the original reads again; its other edits (queue reused for flag, sel before player, getters): 76..81.
 WIP_FUNC(0x4E6C30)
 void TRIBE_Screen_Game::M_4E6C30()
 {
