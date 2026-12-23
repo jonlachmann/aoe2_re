@@ -1106,6 +1106,12 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // (about 60 forms), a height helper with 1 to 3 returns, y += hi per arm, whole sums, splitx: 4 or worse. The y temp needs a value
 // selected by a test that C2 removes late; of 28 conditions only y against 0 goes away without code (a helper with
 // `if (v == 0) return 0; return v;` gives 0 too). Nothing in the binary shows such a test, so it is not used.
+// 2026-12-24 wave 12, agent WW (4): blind body again (71, same logic). The whole structure as a grammar (guard, declaration order, loop
+// forms, arm orders, exits, clip place, locals or fields, records, duplicated tails: 35 choices), the locals as fields of one or two
+// records, clip programs on a record, and value-preserving rewrites of every int value: about 55000 bodies. Place in the file and
+// what stands above it (declarations, inlines) change nothing. The pick lies between two picks of the clip test itself, so nothing outside
+// that statement can supply it. New: besides the test of y, a constant that cancels gives 0: `bar.top = y + 1; bar.bottom = bar.top + hi - 1;
+// if (bar.bottom > bottom_198)` with bar a local record (any constant, either sign). Nothing in the binary shows it, so it is not used.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {
