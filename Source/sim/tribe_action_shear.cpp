@@ -335,18 +335,10 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
 #endif
 
 #ifndef MATCHED_NATIVE
-// WIP: 145 instructions differ (was 160; permute: comm swap state_0c==11, return->break case 0xca (switch ends with return 0), parens around target_10->res_4c; cleaned parens). Left: register/scheduling differences.
-// logic-check 2026-12-16: imms 0/1 = codegen: +5 is our switch table data disassembled past the body end
-// WIP: 132 instructions differ (was 145; permute: replaced two return 0 in switch cases with break; switch falls through to return 0 so equivalent). Left: register/scheduling differences.
-// 2026-12-21 wave 4 (blk 11 -> 9): scripted return shapes of the two "no target" copies (6 x 6):
-// case 7's copy with `return 0` in both arms is best (case 0xCA's shape any of 4); the original still
-// cross-jumps case 7's copy into 0xCA's at the fcomp (`fld [eax+0x44]; jmp`), ours keeps both copies.
-// A `goto` from case 7 into 0xCA's block: 23.
-// 2026-12-22 wave 9 (9): jumps.sh -v: case 0xCA's SetState(8) exit (a `break` to the post-switch return) sits
-// at the end of the return join's candidate list and is merged at pass 3 into an earlier return-0 tail
-// (n=2) before case 7's copy becomes the head, so case 7 never finds it. Greedy break<->`return 0` flips over
-// the whole body (flip.py): 9 at best; ifswap/armswap/contwrap/sinkinc: none.
-WIP_FUNC(0x549B20)
+// Which exits `break` to the final `return 0` and which return directly decides the cross-jump that folds case 7's
+// "no target" copy into case 0xCA's; the mix below is the one that matches (found by a joint search over all 38 exits,
+// single flips never got below blk 9).
+MATCH_FUNC(0x549B20)
 char TRIBE_Action_Shear::Update_549B20()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
@@ -453,7 +445,7 @@ char TRIBE_Action_Shear::Update_549B20()
         if (!target_10) {
             if (actor_08->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
-                break;
+                return 0;
             }
             SetState_4015F0(3);
             break;
@@ -472,7 +464,7 @@ char TRIBE_Action_Shear::Update_549B20()
                 return 0;
             }
             SetState_4015F0(3);
-            return 0;
+            break;
         }
         T628FE4Obj* u = ((T628FE4Obj*)actor_08);
         T628FE4Player* pl = u->owner_0c;
@@ -565,7 +557,7 @@ char TRIBE_Action_Shear::Update_549B20()
             return 0;
             }
             SetState_4015F0(8);
-            return 0;
+            break;
         }
         break;
     case 1:
