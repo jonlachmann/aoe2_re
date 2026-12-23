@@ -2015,6 +2015,11 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, PTRINT
 // 2. goalObs should stay in edi up to the distance loop (0x496C95): our range is cut before the loop that fills order[], so it
 //    is reloaded and `v - 1` folds into the address (0x496CC6 has a `dec edi`).
 // Differential runs against the original (NaN inputs included) find no difference.
+// 2026-12-23 wave 12, agent OO (188, code unchanged). Two direct reads of `obs[goalObs]->pts[v]` (.x and .y) instead of the
+// pointer passed to D2P give the separate `dec edi`; with radius forced one instruction is then left with registers masked,
+// but v takes eax before the c4 pointer. With v's priority lowered too, only the reload of goalObs is left: C2 gives the use at
+// 0x496C95 a live range of its own when both `obs[goalObs]` and its `pts` are hoisted from the loop. Unforced that body is not
+// better, so it is not used. Written out exits, arms and references (376 bodies) never give radius ebp.
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, PTRINT targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, PTRINT p11, int p12, int mode)
