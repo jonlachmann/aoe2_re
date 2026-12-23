@@ -32,6 +32,6 @@ public:
     int Work_54BEB0(RGE_Static_Object* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
     TRIBE_Action_Trade* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
     TRIBE_Action_Trade* Init_54B1A0(PTRINT a1, PTRINT a2, float a3, float a4, float a5);
-    int Get_54BDB0();
+    PTRINT Get_54BDB0();
     PTRINT Get_54BDE0();
 };

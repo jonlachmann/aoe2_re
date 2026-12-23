@@ -1646,7 +1646,7 @@ MATCH_FUNC(0x461C70)
 void TDrawArea::CopyPalette_461C70(int* dest)
 {
     for (int i = 0; i < 256; i++)
-        dest[i] = ((int*)((char*)DrawSystem_0 + 0xb8))[i];
+        dest[i] = ((int*)((char*)DrawSystem_0 + OFF(TDrawSystem, 0xb8, 224)))[i];
 }
 
 // 0x461CA0 — force palette entries 0 (black) and 255 (white) in `pal` (256

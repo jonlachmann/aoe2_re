@@ -1898,31 +1898,30 @@ TB5Obj* TRIBE_Player::Create_59CD30(float x, float y, float z, short id, unsigne
     return o;
 }
 
-#define P59CE70(o) ((char*)this + (o))
 MATCH_FUNC(0x59CE70)
 void TRIBE_Player::Save_59CE70(int fd)
 {
     this->RGE_Player::Save_4AC4E0(fd);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
-    sub_4BEBD0(fd, P59CE70(0xa0), 1);
-    sub_4BEBD0(fd, P59CE70(0x1034), 4);
-    sub_4BEBD0(fd, P59CE70(0x1060), 4);
-    sub_4BEBD0(fd, P59CE70(0x1038), 4);
-    sub_4BEBD0(fd, P59CE70(0x103c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1040), 1);
-    sub_4BEBD0(fd, P59CE70(0x1044), 4);
-    sub_4BEBD0(fd, P59CE70(0x1048), 4);
-    sub_4BEBD0(fd, P59CE70(0x104c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1050), 1);
-    sub_4BEBD0(fd, P59CE70(0x1054), 4);
-    sub_4BEBD0(fd, P59CE70(0x1058), 4);
-    sub_4BEBD0(fd, P59CE70(0x1030), 4);
+    sub_4BEBD0(fd, &f_a0, 1);
+    sub_4BEBD0(fd, &f_1034, 4);
+    sub_4BEBD0(fd, pad_1060, 4);
+    sub_4BEBD0(fd, &f_1038, 4);
+    sub_4BEBD0(fd, &f_103c, 4);
+    sub_4BEBD0(fd, &f_1040, 1);
+    sub_4BEBD0(fd, &f_1044, 4);
+    sub_4BEBD0(fd, &f_1048, 4);
+    sub_4BEBD0(fd, &f_104c, 4);
+    sub_4BEBD0(fd, &f_1050, 1);
+    sub_4BEBD0(fd, &f_1054, 4);
+    sub_4BEBD0(fd, &f_1058, 4);
+    sub_4BEBD0(fd, &f_1030, 4);
     sub_4BEBD0(fd, &time_1064, 4);
     tech_102c->Save_591594(fd);
-    sub_4BEBD0(fd, P59CE70(0x1678), 4);
+    sub_4BEBD0(fd, &f_1678, 4);
     res_1674->Save_5387F0(fd);
-    sub_4BEBD0(fd, P59CE70(0x166c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1670), 4);
+    sub_4BEBD0(fd, &f_166c, 4);
+    sub_4BEBD0(fd, &f_1670, 4);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     int i;
     for (i = 0; i < 9; i++)
@@ -1950,37 +1949,37 @@ void TRIBE_Player::Save_59CE70(int fd)
     }
     sub_4BEBD0(fd, &ally_1bac, 2);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
-    sub_4BEBD0(fd, P59CE70(0x1bae), 0x14);
+    sub_4BEBD0(fd, pad_1bae, 0x14);
     sub_4BEBD0(fd, slots_1bc2, 0x14);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
-    sub_4BEBD0(fd, P59CE70(0x1c08), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c0c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c10), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c14), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c18), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c1c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c20), 4);
+    sub_4BEBD0(fd, &f_1c08, 4);
+    sub_4BEBD0(fd, &f_1c0c, 4);
+    sub_4BEBD0(fd, &f_1c10, 4);
+    sub_4BEBD0(fd, &f_1c14, 4);
+    sub_4BEBD0(fd, &f_1c18, 4);
+    sub_4BEBD0(fd, &f_1c1c, 4);
+    sub_4BEBD0(fd, &f_1c20, 4);
     sub_4BEBD0(fd, &count_1c24, 4);
-    sub_4BEBD0(fd, P59CE70(0x1c28), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c2c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1c30), 4);
-    sub_4BEBD0(fd, P59CE70(0x1bfc), 1);
-    sub_4BEBD0(fd, P59CE70(0x16c4), 1);
-    sub_4BEBD0(fd, P59CE70(0x16c5), 1);
+    sub_4BEBD0(fd, &f_1c28, 4);
+    sub_4BEBD0(fd, &f_1c2c, 4);
+    sub_4BEBD0(fd, &f_1c30, 4);
+    sub_4BEBD0(fd, &f_1bfc, 1);
+    sub_4BEBD0(fd, &f_16c4, 1);
+    sub_4BEBD0(fd, &f_16c5, 1);
     sub_4BEBD0(fd, &count_1c04, 4);
-    sub_4BEBD0(fd, P59CE70(0x167c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1684), 4);
-    sub_4BEBD0(fd, P59CE70(0x1688), 4);
-    sub_4BEBD0(fd, P59CE70(0x168c), 4);
-    sub_4BEBD0(fd, P59CE70(0x1690), 4);
-    sub_4BEBD0(fd, P59CE70(0x1698), 4);
-    sub_4BEBD0(fd, P59CE70(0x1680), 4);
-    sub_4BEBD0(fd, P59CE70(0x1694), 4);
+    sub_4BEBD0(fd, &f_167c, 4);
+    sub_4BEBD0(fd, &f_1684, 4);
+    sub_4BEBD0(fd, &f_1688, 4);
+    sub_4BEBD0(fd, &f_168c, 4);
+    sub_4BEBD0(fd, &f_1690, 4);
+    sub_4BEBD0(fd, &f_1698, 4);
+    sub_4BEBD0(fd, &f_1680, 4);
+    sub_4BEBD0(fd, &f_1694, 4);
     for (i = 0; i < 9; i++)
-        sub_4BEBD0(fd, (int*)P59CE70(0x169c) + i, 4);
+        sub_4BEBD0(fd, (int*)arr_169c + i, 4);
     ((T59CE70Links*)obj_16c0)->Save_593590(fd);
     sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
-    if (*(int*)P59CE70(4) == 1)
+    if (field_4 == 1)
     {
         int hasAi;
         if (view_1068 && g_comm_handler_664520->IsHost_42D490() == 1)
@@ -3280,7 +3279,7 @@ char* TRIBE_Player::Status_5A0640(int line)
     }
     if (line == 3) {
 #define SN() (&view_1068->tact_40e4)
-#define RES() ((TribeResourceAIModule*)((char*)view_1068 + 0x3720))
+#define RES() ((TribeResourceAIModule*)((char*)view_1068 + OFF(TribeMainDecisionAIModule, 0x3720, 14480)))
         sprintf_5FCE14(lines_106c[2], "Gatherer count: %s %d, %s %d, %s %d, %s %d.  Total civilians %d",
                        RES()->Name_56C5F0(0), SN()->Get_580E50(0), RES()->Name_56C5F0(1),
                        SN()->Get_580E50(1), RES()->Name_56C5F0(2), SN()->Get_580E50(2),
@@ -3510,14 +3509,14 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
         if (plan) {
             if (strcmp(plan, none) == 0) {
                 ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-                view_1068->name_1030.Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+                (&view_1068->name_1030)->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             } else {
                 ((FnLog5A13A0_3)log_411630)(view_1068, "Loading city plan=%s.", plan);
-                view_1068->name_1030.Load_40(plan, world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+                (&view_1068->name_1030)->Load_40(plan, world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             }
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-            view_1068->name_1030.Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+            (&view_1068->name_1030)->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
         }
         view_1068->obj_1658.M_55F910();
         view_1068->obj_1658.M_55F940();
@@ -3720,7 +3719,7 @@ void TRIBE_Player::M_5A1D30(PTRINT a1, int a2, int a3, int a4, int a5, int a6)
     case 0x75:
     case 0x88:
     case 0x201:
-        view_1068->tact_40e4.V_40(a1, a2, a3, a4, a5, a6);
+        (&view_1068->tact_40e4)->V_40(a1, a2, a3, a4, a5, a6);
         return;
     case 0x202:
         switch (a4) {
@@ -4838,7 +4837,7 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
             l->D_499CC0();
             free_5F90B0(l);
         }
-        r = (R5A4350*)((char*)r + 0x10);
+        r++;
         n--;
     } while (n);
 }
@@ -4901,13 +4900,13 @@ int* TRIBE_Gaia::ClearTail_5A46C0()
 // 0x5A46E0 — object added: a type-0x7E object goes on the +0x1C5C list at a
 // random position, then the base handler (0x5A0F60).
 MATCH_FUNC(0x5A46E0)
-void TRIBE_Gaia::Added_5A46E0(S622368Ent* e, int a2, int a3)
+PTRINT TRIBE_Gaia::Added_5A46E0(S622368Ent* e, int a2, int a3)
 {
     if (e->rec_8->id_10 == 0x7e) {
         recs_1C3C[2].list_0->AddHead_499D90(e);
         recs_1C3C[2].list_0->MoveAfter_49A0E0(e, rand() * (recs_1C3C[2].list_0->count_8 - 1) / 0x7fff);
     }
-    AddObject_5A0F60(e, a2, a3);
+    return AddObject_5A0F60(e, a2, a3);
 }
 
 // 0x5A4750 — object removed: drop a type-0x7E object from the +0x1C5C list,

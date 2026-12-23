@@ -218,7 +218,7 @@ void C_vt620BF8::Load_4735E0(PTRINT fd)
 MATCH_FUNC(0x473690)
 int C_vt620BF8::Get_473690(int a1, int a2)
 {
-    int row = *(int*)((char*)this->row_ptrs_18 + 4 * (a2 - this->origin_y_10));
+    PTRINT row = (PTRINT)this->row_ptrs_18[a2 - this->origin_y_10];
     PTRINT base = row - this->origin_x_c;
     return *(unsigned char*)((char*)base + a1);
 }

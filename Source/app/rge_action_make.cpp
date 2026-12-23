@@ -7,6 +7,7 @@
 // 0x4095A0/0x409600 action, RGE_Action_Attack::Init_4095A0 / Init_409600 in app/C_vt61C524.cpp). This TU carries the two-argument
 // ctor 0x4062D0 and the type-0x15 load ctor 0x406230 (BActApp view), both
 // moved out of app/free_app.cpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "app/C_vt61CB58.hpp"
 #include "Function.hpp"
@@ -28,7 +29,6 @@ public:
 
 // 0x4062D0 — two-argument constructor wrapper, fields +0x30 and +0x40.
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
-extern char g_vt_61CB58f;
 
 // 0x406300 — slot +0x1C: state 6, then switch the unit (+0x08, slot +0x88)
 // to the +0x30 object's +0x14 id when it differs from the unit's +0x4C.
@@ -203,7 +203,6 @@ class U401930;
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
-extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
 extern float g_save_version_6611fc;
@@ -235,7 +234,7 @@ MATCH_FUNC(0x4062D0)
 RGE_Action_Make* RGE_Action_Make::Init_4062D0(PTRINT a1, PTRINT a2)
 {
     Init_409600(a1, 1);
-    *(void**)this = &g_vt_61CB58f;
+    SET_VTABLE(this, 61CB58);
     this->actionType_04 = 0x15;
     this->task_30 = (RGE_Task*)a2;
     this->timer_40 = 120.0f;

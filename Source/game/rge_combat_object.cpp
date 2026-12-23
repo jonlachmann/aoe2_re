@@ -1011,7 +1011,7 @@ void RGE_Combat_Object::SetType_434BF0(PTRINT a)
 }
 
 MATCH_FUNC(0x434CB0)
-bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6)
+bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, PTRINT a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6)
 {
     T434CB0Map* map = (T434CB0Map*)owner_0c->world_8c->map_34;
     float r = master_08->f138;
@@ -1472,7 +1472,7 @@ MATCH_FUNC(0x435DF0)
 void RGE_Combat_Object::Retype_435DF0(RGE_Combat_Object* a1)
 {
     if (sprite_10 == master_08->field_11c) {
-        int v = a1->f_11c;
+        PTRINT v = ((T435AD0Type*)a1)->field_11c;
         if (v)
             SetGraphic_040(v);
     }
@@ -1564,7 +1564,7 @@ int RGE_Combat_Object::Attack_436240(PTRINT id, float a2, int a3)
         actions_130->M_406170()->Kind_18() == 1)
         return 1;
     T435AD0Type* ty = master_08;
-    int t = ty->task_cc ? ty->task_cc : ty->task_c8;
+    PTRINT t = ty->task_cc ? ty->task_cc : ty->task_c8;
     T407460Task* task = new T407460Task(this, target, a2, t);
     if (!task)
         return 0;
@@ -1585,7 +1585,7 @@ int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4
     if (actions_130->M_4060A0() == 1 &&
         actions_130->M_406170()->Retarget_30(this, a1, a2, a3) == 1)
         return 1;
-    int t;
+    PTRINT t;
     if (a6) {
         t = master_08->task_c8;
     } else {
@@ -1757,11 +1757,11 @@ float RGE_Combat_Object::Sum_436B50()
 // 0x436BA0 — project a target's entry list into this's +0x7C slot with the
 // target's V_10C(this) distance scaled by the target's master list.
 MATCH_FUNC(0x436BA0)
-void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
+float RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 {
     float f = target->TravelFactor_10C(this);
     T435AD0Type* g = target->master_08;
-    Sum_07C(g->count_128, (PTRINT)g->ents_12c, f, target->owner_0c, target);
+    return Sum_07C(g->count_128, (PTRINT)g->ents_12c, f, target->owner_0c, target);
 }
 
 MATCH_FUNC(0x436BE0)

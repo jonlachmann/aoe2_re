@@ -18,7 +18,7 @@ public:
     VO531120(2f) VO531120(30) VO531120(31) VO531120(32) VO531120(33) VO531120(34) VO531120(35) VO531120(36)
     VO531120(37) VO531120(38) VO531120(39) VO531120(3a) VO531120(3b) VO531120(3c) VO531120(3d) VO531120(3e)
     VO531120(3f) VO531120(40) VO531120(41) VO531120(42) VO531120(43)
-    virtual int Vt_110(void* unit, int a, int b);                   // +0x110
+    virtual PTRINT Vt_110(void* unit, int a, int b);                   // +0x110
     virtual void Vt_114(void* unit, int a, int b, PTRINT c);           // +0x114
     int F_48F970();
     float Sum_5A5AD0(int id);

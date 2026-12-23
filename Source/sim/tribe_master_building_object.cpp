@@ -1,4 +1,5 @@
 #include "ptrint.h"
+#include "ui/C_cluster_51FB60.hpp"   // RGE_Sound
 #include "C_vt62B0A8.hpp"
 #include "crt/crt_callees.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
@@ -439,8 +440,8 @@ void TRIBE_Master_Building_Object::Save_596C80(int fd)
     short id1b8;
     short id1fc;
     id1bc = construction_graphic_1bc ? *(short*)((char*)(void*)construction_graphic_1bc + OFF(RGE_Sprite, 0x72, 138)) : -1;
-    id1b8 = construction_sound_1b8 ? *(short*)((char*)(void*)construction_sound_1b8 + 0xc) : -1;
-    id1fc = transform_sound_1fc ? *(short*)((char*)(void*)transform_sound_1fc + 0xc) : -1;
+    id1b8 = construction_sound_1b8 ? ((RGE_Sound*)construction_sound_1b8)->id_0c : -1;
+    id1fc = transform_sound_1fc ? ((RGE_Sound*)transform_sound_1fc)->id_0c : -1;
     sub_4BEBD0(fd, &id1bc, 2);
     sub_4BEBD0(fd, &adjacent_mode_1c0, 1);
     sub_4BEBD0(fd, &graphics_angle_1c2, 2);

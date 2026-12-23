@@ -1646,16 +1646,16 @@ char TRIBE_Building_Object::Update_52E420()
 // 0x52EA20 — vtable +0xF0: reveal around this object. The `!(..) ? 1 : a4`
 // ternary gives the original's `mov eax,1; je` (an if/assign keeps x in edi).
 MATCH_FUNC(0x52EA20)
-void TRIBE_Building_Object::Reveal_52EA20(void* p, char area, int a3, int a4)
+int TRIBE_Building_Object::Reveal_52EA20(void* p, char area, int a3, int a4)
 {
     if (field_251) {
         RGE_Master_Static_Object* u = master_08;
         int x = !((int)(u->radius_y_38 + u->radius_x_34) & 1) ? 1 : a4;
         if (g_740960)
             x = 0;
-        ((T52ExploreCall*)this)->Explore_52AFE0(p, area, a3, x);
+        return ((T52ExploreCall*)this)->Explore_52AFE0(p, area, a3, x);
     } else {
-        ((T52ExploreCall*)this)->Explore_52AFE0(p, 1, a3, a4);
+        return ((T52ExploreCall*)this)->Explore_52AFE0(p, 1, a3, a4);
     }
 }
 

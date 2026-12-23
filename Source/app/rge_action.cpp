@@ -128,7 +128,6 @@ class D61C524 { public: virtual void Delete(int flags); };
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
-extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
 extern float g_save_version_6611fc;
@@ -229,7 +228,6 @@ extern char g_vt_61C62C;
 #include "app/C_vt61CAB4.hpp"
 
 // 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
-extern char g_vt_61C62Cf;
 
 #include "sim/C_cluster_403DC0.hpp"
 
@@ -239,7 +237,7 @@ RGE_Action* RGE_Action::Init_4095A0(int a1, PTRINT a2, int a3)
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
-    *(void**)this = &g_vt_61D2C0f;
+    SET_VTABLE(this, 61D2C0);
     if (a3 != 0)
         this->RGE_Action::Load_409660(a1, a2);
     return this;
@@ -260,7 +258,7 @@ RGE_Action* RGE_Action::Init_409600(PTRINT a1, int a2)
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
-    *(void**)this = &g_vt_61D2C0f;
+    SET_VTABLE(this, 61D2C0);
     if (a2 != 0)
         this->RGE_Action::Init_4097C0((RGE_Action_Object*)a1);
     return this;

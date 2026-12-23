@@ -230,7 +230,6 @@ char TRIBE_Action_Make_Obj::Update_546BA0()
 // The store looks like the write-back of a memory-homed local cached in ebp.
 class RGE_Action_Object;
 class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, PTRINT a7); };
-class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T546CC0World
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 class T546CC0Garrison {
@@ -274,14 +273,14 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
         }
         if (id != -1 && !t) {
             int type = ((TRIBE_Building_Object*)actor_08)->f_210;
-            t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = ((T546CC0Sites*)actor_08->owner_0c->world_8c->players_4c[0]->list_78)->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->world_x_38 - x;
                 float dy = t->world_y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
-            t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = ((T546CC0Sites*)actor_08->owner_0c->world_8c->players_4c[0]->list_7c)->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->world_x_38 - x;
                 float dy = t->world_y_3c - y;

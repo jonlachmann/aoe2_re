@@ -13,7 +13,6 @@
 
 // 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
 
-extern char g_vt_61CAB4f;
 
 // 0x4057F0 — load: clear, then append one object per saved nonzero type
 // word, each made by slot +0x04 (fd, type).
@@ -95,7 +94,7 @@ RGE_Action_List* RGE_Action_List::D_4057B0(int flags)
 MATCH_FUNC(0x4057D0)
 void RGE_Action_List::Init_4057D0()
 {
-    *(void**)this = &g_vt_61CAB4f;
+    SET_VTABLE(this, 61CAB4);
     this->Clear_4058C0();
     this->owner_04 = 0;
     this->head_08 = 0;

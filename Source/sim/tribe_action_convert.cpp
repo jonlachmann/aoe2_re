@@ -1,4 +1,5 @@
 // TRIBE_Action_Convert — see C_vt628368.hpp.
+#include "vtable.h"
 #include "ptrint.h"
 #include "C_vt628368.hpp"
 #include "crt/crt_callees.hpp"
@@ -110,7 +111,6 @@ C_vt628368_53F470::C_vt628368_53F470(PTRINT unit, PTRINT type, T53F310Target* ta
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
-extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
 TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(PTRINT a1, PTRINT a2, int a3, int a4, int a5)
 {
@@ -126,7 +126,7 @@ TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(PTRINT a1, PTRINT a2, in
     (*(int*)&this->seen_y_58) = 0;
     this->field_48 = -1.0f;
     this->target_id_5c = -1;
-    *(void**)this = &g_vt_628368f;
+    SET_VTABLE(this, 628368);
     this->actionType_04 = 0x68;
     (*(int*)&this->targetY_24) = a4;
     this->byte_40 = 0;

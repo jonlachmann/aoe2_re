@@ -197,12 +197,12 @@ int TCommandQueue::M_437420(unsigned int a1, unsigned int a2)
 MATCH_FUNC(0x437490)
 void TCommandQueue::FlushPlayer_437490(PTRINT key)
 {
-    Hook_4378C0_V(g_debug_log_669558, 0x650EAC, key);
+    Hook_4378C0_V(g_debug_log_669558, (PTRINT)ADDR(0x650EAC), key);
     for (unsigned int i = 0; i <= last_index_4; i++)
     {
         if (records[i].player_10 == key && records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            Hook_4378C0_V(g_debug_log_669558, 0x650E64, i, records[i].seq_8, records[i].turn_4,
+            Hook_4378C0_V(g_debug_log_669558, (PTRINT)ADDR(0x650E64), i, records[i].seq_8, records[i].turn_4,
                           records[i].player_10, records[i].size_14, records[i].field_18,
                           records[i].order_0);
             this->MarkRecord_437740(i);

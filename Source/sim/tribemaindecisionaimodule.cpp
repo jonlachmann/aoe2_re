@@ -462,8 +462,7 @@ public:
 // 2026-12-21 wave 4 (blk 26 -> 21): the player id for the tribute (V4C code 7) read through an inline
 // accessor (scripted lever 2; only this one of the 12 player_f0->id_9c sites helps, the two code-6 sites
 // and the f216 compare stay plain). Left: the tribute loop's i in ebp from `i = 1` (RA-SPILL above).
-#define FIELD(T, off) (*(T*)((char*)this + (off)))
-#define player_f0 (*(TPlayer6299**)((char*)this + 0xf0))
+#define player_f0 (*(TPlayer6299**)&world_f0)
 // 0x56B130: per-update AI housekeeping: initial diplomacy log and set-up, the scouted-players tribute/alliance round,
 // the delayed attack-together message, the SN timers. Always 1.
 // 2026-12-23 wave 11: MATCH (21 -> 0). The tribute loop skips with `if (!alive || !flags[i]) continue;` (i then lives in
@@ -472,8 +471,8 @@ MATCH_FUNC(0x56B130)
 int TribeMainDecisionAIModule::Update_56B130(int arg)
 {
     int flags[9];
-    if (!player_f0->world_8c->f29 && FIELD(int, 0x527c) == 1) {
-        FIELD(int, 0x527c) = 0;
+    if (!player_f0->world_8c->f29 && f527c == 1) {
+        f527c = 0;
         ((Log0Fn)sub_411630)(this, "Initial Diplomacy Settings:");
         for (int i = 1; i < player_f0->world_8c->numPlayers_48; i++) {
             DiplomacyAIModule* dip = (DiplomacyAIModule*)((char*)this + OFF(TribeMainDecisionAIModule, 0x1348, 5080));
@@ -492,13 +491,13 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
         int v4 = o->Get_579640(0x8d);
         if (v4) player_f0->VCC(1, (float)v4);
     }
-    if (++FIELD(int, 0x5284) >= 20) {
+    if (++id_5284 >= 20) {
         ((TVt30_6299*)((char*)this + OFF(TribeMainDecisionAIModule, 0x3818, 14752)))->V30(0);
-        FIELD(int, 0x5284) = 0;
+        id_5284 = 0;
     }
     ((TVt30_6299*)((char*)this + OFF(TribeMainDecisionAIModule, 0x1658, 5912)))->V30(0);
-    if (FIELD(int, 0x52a8) == 0 && player_f0->world_8c->time_10 > 10000) {
-        FIELD(int, 0x52a8) = 1;
+    if (f52a8 == 0 && player_f0->world_8c->time_10 > 10000) {
+        f52a8 = 1;
         TWorld6299* w = player_f0->world_8c;
         int total = 0;
         int dead = 0;
@@ -607,7 +606,7 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
     o->F_573CC0();
     if (!player_f0->world_8c->f29 && player_f0->world_8c->f11c == player_f0->id_9c) {
         o->V30(0);
-        FIELD(int, 0x528c) = player_f0->world_8c->time_10;
+        f5288[1] = player_f0->world_8c->time_10;
     }
     return 1;
 }
@@ -623,7 +622,6 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38();
     virtual void V3C(int fd);     // +0x3C
 };
-#undef FIELD
 #undef player_f0
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 class T55D920 { public: void Save_55D920(int fd); };

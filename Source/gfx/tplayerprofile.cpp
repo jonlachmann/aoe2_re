@@ -311,7 +311,7 @@ void TPlayerProfile::Free_463D60()
 MATCH_FUNC(0x463DF0)
 void TPlayerProfile::Save_463DF0(int fd)
 {
-    ((Fn4378C0_3s)sub_4378C0)(g_debug_log_669558, 0x652a6c, name_00);
+    ((Fn4378C0_3s)sub_4378C0)(g_debug_log_669558, (PTRINT)ADDR(0x652a6c), name_00);
     sub_4BEBD0(fd, name_00, 0xff);
     sub_4BEBD0(fd, &profile_id_118, 4);
     sub_4BEBD0(fd, &selected_100, 4);
@@ -588,7 +588,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
         sub_4BE980(fd, &version, 4);
         if (version == g_ver_1_01_652acc || version == g_ver_1_02_652a64 || version == g_ver_1_03_652a5c
             || version == g_ver_1_04_652a54) {
-            ((Fn4378C0_3)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652aa4);
+            ((Fn4378C0_3)sub_4378C0)(g_comm_handler_664520->log_160c, 5, (PTRINT)ADDR(0x652aa4));
             sub_4BE980(fd, &next_id_118, 4);
             sub_4BE980(fd, &index_0, 4);
             sub_4BE980(fd, &count_4, 4);
@@ -597,7 +597,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
                 items_8 = (char**)calloc_5F8FF0(count_4, sizeof(void*));
                 for (; i < count_4; i++)
                     items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
-                sub_4378C0(g_comm_handler_664520->log_160c, 5, 0x652a84, i);
+                sub_4378C0(g_comm_handler_664520->log_160c, 5, (PTRINT)ADDR(0x652a84), i);
                 sub_4BE860(fd);
             } else {
                 items_8 = 0;

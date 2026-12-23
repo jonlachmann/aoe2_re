@@ -457,7 +457,7 @@ extern PTRINT g_6645b0;
 MATCH_FUNC(0x464A30)
 void RGE_Game_Info::Save_464A30(char* name)
 {
-    ((Fn4378C0_2)sub_4378C0)(g_debug_log_669558, 0x652ad4);
+    ((Fn4378C0_2)sub_4378C0)(g_debug_log_669558, (PTRINT)ADDR(0x652ad4));
     strcpy(name_14, name);
     int fd = sub_4BE7E0(name, 0x8309, 0x180);
     if (fd != -1) {
@@ -744,7 +744,7 @@ void RGE_Game_Info::ReadSetup2_465120()
 MATCH_FUNC(0x465140)
 void RGE_Game_Info::Apply_465140()
 {
-    ((Fn4378C0_4)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652afc, index_0);
+    ((Fn4378C0_4)sub_4378C0)(g_comm_handler_664520->log_160c, 5, (PTRINT)ADDR(0x652afc), index_0);
     if (index_0 == -1) {
         T463320Slot* s = (T463320Slot*)new_5F8F60(sizeof(T463320Slot));
         s->field_00 = 1;

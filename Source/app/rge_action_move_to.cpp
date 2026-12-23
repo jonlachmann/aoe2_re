@@ -28,7 +28,6 @@ public:
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 
 // 0x4073F0 — six-argument constructor wrapper with a field-default branch.
-extern char g_vt_61CD2Cf;
 // 0x407360 — move-to-point action (type 1) load ctor: base 0x4095A0(fd, a2, 1)
 // and the +0x40 range.
 void __cdecl sub_4BE980(int fd, void* buf, int n);
@@ -361,7 +360,7 @@ RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(PTRINT a1, float a2, float a
 {
     Init_409600(a1, 1);
     this->targetX_20 = a2;
-    *(void**)this = &g_vt_61CD2Cf;
+    SET_VTABLE(this, 61CD2C);
     this->actionType_04 = 1;
     this->targetY_24 = a3;
     this->targetZ_28 = a4;

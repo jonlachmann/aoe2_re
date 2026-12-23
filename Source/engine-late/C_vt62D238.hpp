@@ -16,7 +16,7 @@ struct TWorldScen {
     short player_color_25c[28];               // +0x25C, player i uses [i-1]
     short color_count_294;                    // +0x294 player count (without gaia)
     short pad_296;
-    int scen_298;                             // +0x298 scenario to load (slot +0x80)
+    PTRINT scen_298;                          // +0x298 scenario to load (slot +0x80)
     char* map_29c;                            // +0x29C
     short ai_2a0;                             // +0x2A0 AI type for generated maps
     short width_2a2;                          // +0x2A2
@@ -62,7 +62,7 @@ public:
     virtual void AddPlayer_074();
     virtual void Load_078(int fd);              // +0x78 0x5E7CB0
     virtual char Load_07c(struct TWorldScen* scen); // +0x7C 0x5E7A00
-    virtual char Load_080(int scen, struct TWorldScen* setup); // +0x80 0x5E7710
+    virtual char Load_080(PTRINT scen, struct TWorldScen* setup); // +0x80 0x5E7710
     virtual void Load_084(int fd, PTRINT setup);   // +0x84 0x5E7CD0 v1.01 save
     virtual void Load_088(int fd, PTRINT setup);   // +0x88 0x5E7FA0 v1.02/1.03
     virtual void Load_08c(int fd, PTRINT setup);   // +0x8C 0x5E8290 v1.04

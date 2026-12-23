@@ -476,8 +476,8 @@ RGE_Master_Action_Object* RGE_Master_Action_Object::Clone_474390()
 MATCH_FUNC(0x474400)
 PTRINT RGE_Master_Action_Object::GetAct_474400(short id)
 {
-    if (id != -1 && id < *(short*)((char*)(void*)actions_F8 + 8))
-        return (*(int**)((char*)(void*)actions_F8 + 4))[id];
+    if (id != -1 && id < actions_F8->count)
+        return (PTRINT)actions_F8->items[id];
     return 0;
 }
 

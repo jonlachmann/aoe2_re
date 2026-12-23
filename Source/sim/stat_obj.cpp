@@ -258,7 +258,6 @@ public:
     virtual void s18();
     virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
-struct T627094PlayerSub { char pad_00[PAD(0x3cc, 1212)]; T627094Handler* field_3cc; };
 class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 
 // 0x52AD70 — the current frame's box: through the sprite player when there
@@ -2736,7 +2735,7 @@ void RGE_Static_Object::NotifyVis_52AA10()
                 res[i] = ((C_objlists*)owner_0c->world_8c->players_4c[i]->map_164)->Remove_5DD6E0(id_04, master_08->gather_group_b3);
             if (master_08->doppelganger_b2 == 1 && !(v & 1) && i > 0) {
                 RGE_Player* p = owner_0c->world_8c->players_4c[i];
-                ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
+                ((T627094Handler**)p->masters_74)[243]->V64(p, world_x_38, world_y_3c, world_z_40, this);
             }
         }
     }
@@ -2763,7 +2762,7 @@ void RGE_Static_Object::TrackVis_52AB60()
         int b = (hi & 1) == 1;
         int l = lo & 1;
         if (b && !(l & 1) && i > 0) {
-            ((T627094PlayerSub*)owner_0c->world_8c->players_4c[i]->masters_74)->field_3cc->V64(owner_0c->world_8c->players_4c[i], world_x_38, world_y_3c, world_z_40, this);
+            ((T627094Handler**)owner_0c->world_8c->players_4c[i]->masters_74)[243]->V64(owner_0c->world_8c->players_4c[i], world_x_38, world_y_3c, world_z_40, this);
         }
     }
     ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38]);
@@ -2961,7 +2960,7 @@ void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 // point die (0x52C190(0)); play the type's +0x4C hit sound at the 0x52C240
 // position without disturbing the random sequence.
 MATCH_FUNC(0x52B220)
-void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a5, int a6)
+void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5, int a6)
 {
     hp_30 = hp_30 - Sum_7C(n, p, scale, a4, a5);
     if (hp_30 < g_flt_1_61c598) {
@@ -2979,7 +2978,7 @@ void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4
 }
 
 MATCH_FUNC(0x52B2C0)
-float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
+float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, PTRINT a4, PTRINT a5)
 {
     float sum = g_flt_0_61c584;
     if (p && n > 0)
