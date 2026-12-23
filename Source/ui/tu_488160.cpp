@@ -845,9 +845,17 @@ void RGE_Unit_Group::M_488900()
 #define POS (*(Vector3*)pos_04)
 #endif
 #ifndef MATCHED_NATIVE
+// 2026-12-23 wave 11 (173 -> 126): fp1 dropped (the original reloads ORD->kind_0c), `orders_A8 = no` before `path = np`,
+// one function-level `res`/`tr`. With [esp+X] masked only 28 of ~1300 instructions differ now, the rest of blk is the
+// frame (ours 0x1b0, original 0x1bc: one Vector3 temp shares a slot). Left: (1) the d3 compare copies d2.z into its own
+// slot (mov), 30x12x12 magnitude inlines (const&/by value/float,float; float or double z) give the copy or the rest,
+// not both; (2) both `bit0 & path->flags_20` exits load the flags into a scratch register, ours into path's ebx;
+// (3) `mov eax,ecx` copy of the order before the link_08 tests; (4) eax/edx in the 0x4A7720 `ids` arm.
 WIP_FUNC(0x488930)
 int RGE_Unit_Group::M_488930(int a, int b)
 {
+    int res;
+    float tr;
     Vector3 h;
     TUGOrder* o = ORD;
     if (!o)
@@ -856,7 +864,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
         ORD->timer_28 = o->timer_28 - World()->DeltaSec_5EB2F0();
         if (ORD->timer_28 > 0.0f) {
             slot_31();              // own copy: its rr pick lines up the loop's registers
-            return 0;
+                return 0;
         }
         ORD->timer_28 = 0;
     }
@@ -884,7 +892,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
         int last = (ORD->flags_30 & g_order_category_bit2_621884) > 0;
         if ((g_order_category_bit0_62187c & ORD->flags_30) > 0) {
             if ((g_order_category_bit1_621880 & ORD->flags_30) > 0) {
-                if (PathCount488930(path) > ORD->field_18)
+                if (ORD->field_18 < PathCount488930(path))
                     SetGoal_08(path->At_4A6EE0(ORD->field_18));
                 ORD->SetCategory_4A6B90(1, 0);
             }
@@ -984,7 +992,6 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 slot_31();
                 return 0;
             }
-            int* fp1 = &ORD->kind_0c;
             TUGPath_488930* np = (TUGPath_488930*)World()->AddPath_5EACE0();
             if (!np) {
                 delete no;
@@ -998,7 +1005,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
             Vector3 d2;
             d2 = path->At_4A6EE0(ORD->field_18) - POS;
             float dist2 = (float)sqrt(d2.x * d2.x + d2.z * d2.z);
-            if ((*fp1) == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > 5.0f) {
+            if (ORD->kind_0c == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > 5.0f) {
                 C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
                 if (pf) {
                     float tr = 0;
@@ -1008,10 +1015,10 @@ int RGE_Unit_Group::M_488930(int a, int b)
                             tr = t->master_08->radius_x_34;
                     }
                     int res = (unsigned char)pf->FindPath_483F00((C_cluster_483790_Path*)np, pos_04[0], pos_04[2],
-                                                                 path->At_4A6EE0(ORD->field_18).x,
-                                                                 path->At_4A6EE0(ORD->field_18).z,
-                                                                 tr + nearest_B8->master_08->radius_x_34,
-                                                                 ORD->range_20, (int)nearest_B8->owner_0c, 0, 0);
+                        path->At_4A6EE0(ORD->field_18).x,
+                        path->At_4A6EE0(ORD->field_18).z,
+                        tr + nearest_B8->master_08->radius_x_34,
+                        ORD->range_20, (int)nearest_B8->owner_0c, 0, 0);
                     if (res != 3 && res != 4 && res != 0) {
                         quad = 1;
                         ok = 1;
@@ -1039,16 +1046,15 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     int n = grp->count_d0;
                     int* ids = grp->ids_d8;
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
-                                     ORD->range_20, ORD->target_24, ids, n, 0, 0, np,
-                                     w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
-                                     player->player_id);
+                        ORD->range_20, ORD->target_24, ids, n, 0, 0, np,
+                        w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
+                        player->player_id);
                 } else {
                     res = sub_4A7720(POS, &path->At_4A6EE0(ORD->field_18), nearest_B8->master_08->radius_x_34,
-                                     ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
-                                     w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
-                                     player->player_id);
+                        ORD->range_20, ORD->target_24, &self, 1, 0, 0, np,
+                        w->tbl_60[nearest_B8->master_08->terrain_table_6E], 0,
+                        player->player_id);
                 }
-
                 np->ComputeLength_4A70C0();
                 np->field_1c = player->world_8c->world_time_10;
                 if (res != 3 && res != 4 && np->length_18 > 1e-7f) {
@@ -1056,7 +1062,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     goto check;
                 }
             }
-        have:
+            have:
             if (!ok) {
                 if (dist2 < 1.0f || tdist < 1.0f) {
                     int self2 = nearest_B8->id_04;
@@ -1079,30 +1085,31 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 }
                 goto tile;
             }
-        check:
+            check:
             if (np->count_0c >= 2 && np->length_18 >= 0.01f)
                 goto done;
-        tile:
+            tile:
             if (g_use_tile_search_64d4e4 == 1) {
                 np->count_0c = 0;
                 ok = g_path_finder_66fa50.Find_4A83B0((int)pos_04[0], (int)pos_04[2],
-                                          (int)path->At_4A6EE0(ORD->field_18).x,
-                                          (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
-                                          ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
+                    (int)path->At_4A6EE0(ORD->field_18).x,
+                    (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
+                    ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
                 np->field_1c = player->world_8c->world_time_10;
                 np->ComputeLength_4A70C0();
                 if (np->length_18 < 1e-7f)
                     ok = 0;
                 else {
                     Vector3 d3;
-                    d3 = path->At_4A6EE0(ORD->field_18) - np->At_4A6EE0(np->count_0c - 1);
-                    if ((float)sqrt(d3.x * d3.x + (Z488930(d3) * Z488930(d3))) > (float)sqrt(Z488930(d2) * Z488930(d2) + d2.x * d2.x)) {
+                    int n0 = np->count_0c;
+                    d3 = path->At_4A6EE0(ORD->field_18) - np->At_4A6EE0(n0 - 1);
+                    if ((float)sqrt(d3.x * d3.x + (Z488930(d3) * Z488930(d3))) > (float)sqrt(Z488930(d2) * d2.z + d2.x * d2.x)) {
                         np->count_0c = 0;
                         np->length_18 = 0;
                     }
                 }
             }
-        done:
+            done:
             if (np->count_0c <= 1) {
                 delete no;
                 World()->RemovePath_5EAD90((TWorldPath*)np);
@@ -1127,14 +1134,14 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     ORD->timer_28 = 0.5f;
                     return 0;
                 }
-                if ((*fp1) >= 2 || ORD->HasMoreSteps_4A6A50() != 1)
+                if (ORD->kind_0c >= 2 || ORD->HasMoreSteps_4A6A50() != 1)
                     goto fail_ret0;
                 ORD->field_1c = 5;
                 continue;
             }
             ORD->field_1c = 0;
             ORD->field_2c = 10;
-            if ((*fp1) == 2 && quad == 1) {
+            if (ORD->kind_0c == 2 && quad == 1) {
                 no->SetPath_4A6AC0(np, ORD->range_20, ORD->target_24);
                 if (ok == 1)
                     no->Link_4A6B50(ORD, 1);
@@ -1156,8 +1163,8 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 no->kind_0c = 0;
                 no->range_20 = ORD->range_20;
                 no->target_24 = ORD->target_24;
-                path = np;
                 orders_A8 = (C_cluster_4A6990*)no;
+                path = np;
             }
         }
         Vector3 d5;
@@ -1228,7 +1235,6 @@ int RGE_Unit_Group::M_488930(int a, int b)
             TUGOrder* o3 = ORD;
             if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_dbl_1em7_61c590) {
                 o3->SetCategory_4A6B90(0, 1);
-
                 continue;
             }
         } else if (!((g_order_category_bit0_62187c & PathFlags488930(path).v) > 0) && ORD->range_20 > 0.1f) {
@@ -1252,19 +1258,18 @@ int RGE_Unit_Group::M_488930(int a, int b)
         h.x /= m;
         h.y /= m;
         h.z = h.z / m;
-
         float turn = ((C_cluster_489C60*)this)->Turn_489D40(&h, &dir, World()->DeltaSec_5EB2F0(), 1);
         Rotate_48A010(*(int*)&turn);
         Vat_28(*(int*)&path_z_B0);
         return 1;
     }
-fail_ret0:
+    fail_ret0:
     ORD->Fail_4A6B70();
     ORD->Reset_4A6990();
     slot_31();
-ret0:
+    ret0:
     return 0;
-reset_ret1:
+    reset_ret1:
     ORD->Reset_4A6990();
     slot_31();
     return 1;
