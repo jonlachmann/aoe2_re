@@ -1237,7 +1237,10 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 // 22..32 (the two IsPlaying heads are no longer hoisted above the je).
 // 2026-12-22 wave 9 (7): per-arm `snd = Snd()` with a goto into the -1 block, Snd/global spellings in the arms and
 // both compare orders (18 forms): 22..39.
-WIP_FUNC(0x4F6610)
+// 2026-12-23 wave 10 (7 -> MATCH): the -1 and changed arms each end with their own `LoadEx; Play; return 0;`
+// copy (guided_search's goto_join on the -1 arm gave 3, the same copy in the changed arm 0): the two identical
+// copies cross-jump (changed arm -> -1 block's `ba0 = M()`), the same-civ arm keeps the tail after the chain.
+MATCH_FUNC(0x4F6610)
 int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
 {
     char buf[0x400];
@@ -1268,12 +1271,18 @@ int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
     }
     if (field_ba0 == -1) {
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+        sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+        Snd_4F6610()->Play_5215F0(sound_b9c);
+        return 0;
     } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
         if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c)) {
             Snd_4F6610()->Stop_521720(sound_b9c);
             Snd_4F6610()->Release_521470(sound_b9c);
         }
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+        sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+        Snd_4F6610()->Play_5215F0(sound_b9c);
+        return 0;
     } else {
         if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c))
             return 0;
