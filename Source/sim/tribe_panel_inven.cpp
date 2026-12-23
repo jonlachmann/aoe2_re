@@ -202,7 +202,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
         return;
     }
     if (parent_40 != 0)
-        parent_40->DrawBackground_34(rect_24);
+        parent_40->DrawBackground_34(clip_rect_24);
     if (player_fc == 0)
     {
         need_redraw_38 = 0;
@@ -221,7 +221,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
     }
     if (render_area_20->GetDC_45FE50("tpnl_inv::draw") != 0)
     {
-        g_iat_SelectClipRgn_61C06C((PTRINT)render_area_20->DC_38, background_mode_8c);
+        g_iat_SelectClipRgn_61C06C((PTRINT)render_area_20->DC_38, clip_rgn_8c);
         oldFont = g_iat_SelectObject_61C038(render_area_20->DC_38, font_124);
         oldAlign = g_iat_SetTextAlign_61C090(render_area_20->DC_38, 2);
         g_iat_SetBkMode_61C074((PTRINT)render_area_20->DC_38, 1);

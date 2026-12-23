@@ -65,22 +65,7 @@ public:
     virtual void Notify_C4();
     virtual void v_0c8();
     virtual int Contains_CC(int x, int y);                           // +0xCC hit test
-    char pad_04[0x0c - 0x04];
-    int x_0c;                  // +0x0C x
-    int y_10;                  // +0x10 y
-    char pad_14[0x20 - 0x14];
-    TDrawArea* render_area_20;         // +0x20 draw area
-    int rect_24[4];                // +0x24 panel rect
-    char pad_34[0x38 - 0x34];
-    int need_redraw_38;                  // +0x38 redraw state
-    char pad_3c[0x40 - 0x3c];
-    TPanel* parent_40;          // +0x40 parent panel
-    char pad_44[0x6c - 0x44];
-    int active_6c;                  // +0x6C active
-    int visible_70;                  // +0x70 visible
-    char pad_74[0x8c - 0x74];
-    PTRINT background_mode_8c;                  // +0x8C background mode
-    char pad_90[0xf8 - 0x90];
+#include "ui/tpanel_fields.inc"
 #include "sim/tribe_panel_inven_fields.inc"
     void Base_4A1160();
     void SetPlayer_5A70E0(void* p);

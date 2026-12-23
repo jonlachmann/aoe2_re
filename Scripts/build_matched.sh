@@ -14,6 +14,10 @@ export AOE_BIN="${AOE_BIN:-$R/reference/AOE2.EXE}"
 CC=${CC:-clang++}
 mkdir -p "$B"
 
+# merges have dropped this native branch before; without it Single Player asks for the disc
+grep -A3 'FUNC(0x41F0C0)' "$R/Source/app/basegame.cpp" | grep -q MATCHED_NATIVE ||
+  { echo "CheckCD_41F0C0 (app/basegame.cpp) lost its native branch: take main's version"; exit 1; }
+
 # Every TU that owns at least one matched body (from data/function_map.json).
 LIST=$B/tus.txt
 "$R"/venv/bin/python - "$R" > "$LIST" <<'PY'
