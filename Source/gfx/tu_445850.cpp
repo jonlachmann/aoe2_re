@@ -162,13 +162,9 @@ static inline unsigned char* DibBits(TBmpInfoHdr* p)
 // destination, clipped to `clip` (or the bitmap) when `doclip`; 1:1 rows go
 // through memcpy, else 8.8 fixed-point scaling through the 0x66A9A4 column
 // table; flipx mirrors, flipy reverses the source rows.
-// WIP: register roles and frame homes only (orig edi=dbmp, esi=xs, ebp=dstride
-// cached; sdir cached in ecx after the flip; stride/dir locals in the a1/a3/
-// a14/a16 homes, ours permuted). permute --climb 8: no change.
-// WIP: 94 instructions differ (was 108; permute: moved dstride *= ddir before s block (dstride unused in s computation); cleaned neutral if->ternary/tmp1, pad1, compound expansion, and sdir/sheight decl reorder). Left: register/scheduling differences.
-// 2026-12-22 wave 9 (96): the original multiplies sstride*sdir before dstride*ddir after the s pointer;
-// moving `dstride *= ddir` there (5 orders): 109..110, so the permuter's hoist stays for now.
-WIP_FUNC(0x445850)
+// 2026-12-23 (wave 11, 96 -> 0): d and s written in full inside each sdir/ddir arm, both strides scaled
+// after s, `acc += xs` in the for headers with acc local to each flip arm.
+MATCH_FUNC(0x445850)
 void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int y, int w, int h,
                          int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
                          int doclip, int flipx, int flipy)
@@ -189,20 +185,18 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
     int ys = (sh << 8) / h;
     unsigned char* d;
     if (ddir == 1)
-        d = (unsigned char*)(dstride * y);
+        d = dbits + dstride * y + x;
     else
-        d = (unsigned char*)((dheight - y - 1) * dstride);
-    d = d + (int)dbits + x;
+        d = dbits + (dheight - y - 1) * dstride + x;
     int i;
     if (xs == 256 && ys == xs && !flipx) {
-        dstride *= ddir;
         unsigned char* s;
         if (sdir == 1)
-            s = (unsigned char*)(sstride * sy);
+            s = sbits + sstride * sy + sx;
         else
-            s = (unsigned char*)((sheight - sy - 1) * sstride);
+            s = sbits + (sheight - sy - 1) * sstride + sx;
         sstride *= sdir;
-        s = s + (int)sbits + sx;
+        dstride *= ddir;
         for (i = 0; i < h; i++) {
             memcpy_5FE400(d, s, w);
             d += dstride;
@@ -210,29 +204,25 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
         }
         return;
     }
-    int acc;
     if (!flipx) {
-        acc = sx;
-        for (i = 0; i < w; i++) {
+        int acc = sx;
+        for (i = 0; i < w; i++, acc += xs) {
             g_blit_src_x_66a9a4[i] = acc >> 8;
-            acc += xs;
         }
     } else {
-        acc = sx;
-        for (i = w - 1; i > -1; i--) {
+        int acc = sx;
+        for (i = w - 1; i > -1; i--, acc += xs) {
             g_blit_src_x_66a9a4[i] = acc >> 8;
-            acc += xs;
         }
     }
     dstride *= ddir;
     int fy = sy << 8;
     for (int row = 0; row < h; row++) {
-        int srow;
+        unsigned char* s;
         if (sdir == 1)
-            srow = fy >> 8;
+            s = sbits + (fy >> 8) * sstride + sx;
         else
-            srow = sheight - (fy >> 8) - 1;
-        unsigned char* s = sbits + srow * sstride + sx;
+            s = sbits + (sheight - (fy >> 8) - 1) * sstride + sx;
         for (int j = 0; j < w; j++)
             d[j] = s[g_blit_src_x_66a9a4[j]];
         d += dstride;
