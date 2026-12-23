@@ -2696,70 +2696,52 @@ void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 }
 
 #pragma intrinsic(strcpy)
-// WIP (807 vs 752): (1) the original keeps the two RemoveObj_482670 branches
-// separate (tile reloaded from [esp+1c] via eax / edx) where ours cross-jumps
-// them; (2) the original does not CSE (int)x/(int)y from the rows[y][x]
-// index: case 0/1 reconvert x from its arg slot each pass, ours spills both
-// ints up front. Tried tile->objs[i], objs scoped in the if, inline Tile()
-// getters (short/int), rows[y] + x.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// Sweep 2: dropping the `id` local (re-read obj->master->id, as in 480F50)
-// plus permute.py's fx/fy init order: 158 -> 140 diff lines; still the
-// RemoveObj cross-jump and the objs pointer kept in [esp+10].
-// W5-04: fx/fy both before TerrainAt (either order), int/uchar t: 115-122 lines.
-// W11-2: fx/fy both before TerrainAt: 137, fy first: 136 (134 as is).
-// WIP: 96 instructions differ (was 99; permute: reordered fy/fx/unused declarations, comm swap pl == obj->owner, swapped fx/fy initialization). Left: remaining register/scheduling differences.
-// 2026-12-21 (99 -> 98): fx/fy stores back in binary order (fx = 0 then fy = 0 at entry, case 1 fx = x + 0.5
-// first): the permuter had swapped both. Left: x/y roles (orig y ebp, x edi at entry, ours x ebx, y edi),
-// the uncached (int)x/(int)y in the placement loop and the RemoveAt_482670 cross-jump.
-// 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97; no `c` local for the
-// placement byte (read in the switch, scripted unname.py): 96.
-// 2026-12-22 wave 8 (96): `unsigned char c = trec[t].objPlace_17e[j];` before the m test (the binary's load
-// order, stored to the dead keepMin home) and `switch (c)`: 97. The (int)x/(int)y CSE from the tile index into
-// the placement loop survives `(float)x`/`(int)x` casts in both cases, `rows[(int)y][(int)x]`, `rows[y] + x`, a
-// row local and inline Tile helpers (short or int params): all 95-97. 0x481100's `int ok = 1; if (d < 1000)`
-// form: 96. Wave 8 sweeps (loopx, tails, retshape, sinkinc, unname7, namesub2, argloc, swap2, initx, xshape,
-// posret, guardmerge, scopex, declmoveg, cmpflip, accgreedy, accself, slotcombo, pairx3): nothing.
-// 2026-12-23 wave 11 (96): joint search, about 2500 bodies: 96 by other routes too, nothing below.
+// 2026-12-23 wave 12 (96 -> 52, rewritten from the listing): the removal part is inside `if (cnt > 0) {..}`, not behind
+// an early return: then the tile index does not dominate the placement loop, so (int)x / (int)y are no longer CSE'd
+// into it. The unit id is read before the owner test, the placement byte before the `m == 0` test (stored, then & 0xff).
+// Left (registers only, rr phase in step): the original keeps cnt in edx through the tile block and spills tile and the
+// list cursor in the loop; ours has tile in edx, cnt in eax, so y/d take ebx/ebp instead of ebp/ebx. 15000 joint
+// variants (declaration forms, id re-read, tile/objs spellings, rec pointer, loop forms): 51..52.
 WIP_FUNC(0x480C20)
 void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
-    float fy = 0.0f;
     float fx = 0.0f;
+    float fy = 0.0f;
     (void)unused;
     short t = TerrainAt_481740(x, y);
     short cnt = trec[t].nObj_19c;
-    if (cnt <= 0)
-        return;
-    M6213Tile* tile = &rows[y][x];
-    int n = tile->objCount;
-    RGE_Static_Object** objs = tile->objs;
-    if (n > 0) {
-        for (int i = 0; i < n; i++) {
-            RGE_Static_Object* obj = objs[i];
-            if (pl == ((S480C20Player*)obj->owner_0c) && (obj->master_08->id_10 < keepMin || obj->master_08->id_10 > keepMax)) {
-                if (only < 0) {
-                    if (remove) {
-                        RemoveAt_482670((M6213List*)tile, i);
-                        i--;
-                        n--;
-                    } else {
-                        obj->Kill_408030();
-                    }
-                } else {
-                    short k;
-                    for (k = trec[only].nObj_19c; k >= 0; k--) {
-                        if (trec[only].objId_106[k] == obj->master_08->id_10)
-                            break;
-                    }
-                    if (k >= 0) {
+    if (cnt > 0) {
+        M6213Tile* tile = &rows[y][x];
+        int n = tile->objCount;
+        RGE_Static_Object** objs = tile->objs;
+        if (n > 0) {
+            for (int i = 0; i < n; i++) {
+                RGE_Static_Object* obj = objs[i];
+                short id = obj->master_08->id_10;
+                if (((S480C20Player*)obj->owner_0c) == pl && (id < keepMin || id > keepMax)) {
+                    if (only < 0) {
                         if (remove) {
                             RemoveAt_482670((M6213List*)tile, i);
                             i--;
                             n--;
                         } else {
-                            objs[i]->Kill_408030();
+                            obj->Kill_408030();
+                        }
+                    } else {
+                        short k;
+                        for (k = trec[only].nObj_19c; k >= 0; k--) {
+                            if (trec[only].objId_106[k] == id)
+                                break;
+                        }
+                        if (k >= 0) {
+                            if (remove) {
+                                RemoveAt_482670((M6213List*)tile, i);
+                                i--;
+                                n--;
+                            } else {
+                                objs[i]->Kill_408030();
+                            }
                         }
                     }
                 }
@@ -2772,10 +2754,11 @@ void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x,
             continue;
         short d = trec[t].objDens_142[j];
         S480C20Master* m = pl->masters[type];
+        unsigned char place = trec[t].objPlace_17e[j];
         if (m == 0)
             continue;
         for (; d > 0; d -= 1000) {
-            switch (trec[t].objPlace_17e[j]) {
+            switch (place) {
             case 0:
                 fx = rand_5FCA45() * 3.0518509e-05f + x;
                 fy = rand_5FCA45() * 3.0518509e-05f + y;
