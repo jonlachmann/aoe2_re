@@ -192,36 +192,10 @@ void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
 // queue a move/attack sub-action (11/15 to the point, 4/8 to the target or the
 // drop site, 12 attack), notify/animate (2, 3, 7, 10) or check the 0x252
 // group target (6).
-// WIP (cases 3/2/11 byte-identical, rest full shape): tail merging and one
-// constant register differ. (a) The orig keeps case 4's Vat(0xC) copy and
-// cross-jumps case 6's three into it; SP5 leaves case 6's copies inline and
-// sends case 4's to one of them (a goto label in case 4 gets laid in case 6).
-// (b) The orig holds 0x252 in ecx and re-reads t->master_08->id_10 for case
-// 6's second test (no jump threading); ours caches the id in cx and threads
-// the first test's failure straight to the default. (c) goto queue: case 4
-// shares case 8's new/check tail as in the orig, but the arg loads for the
-// 0x407460 ctor come out target-first.
-// W11: (b) fixed by re-reading `t = target_10;` before case 6's second test
-// (VC6 does not thread on the reloaded value): 269 -> 260. Left: (a) and (c);
-// jumps.sh shows case 4's fail copy (L272) merging into case 6's first copy.
-// WIP: 123 instructions differ (was 156; permute: if->ternary Note_170 call, return->break in case 6/10, comm swap owner !=, parens around range/size/f48, temp tmp1 o->y_3c; cleaned ternary parens and f48 paren; kept range/size parens and tmp1 for gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 66/70 = codegen: the original cross-jumps repeated `slot +0x5C(0xC/0xD)` fail returns and the `+0x3D = 1, 0x405F00, 0x409E10` tail into shared blocks; ours keeps copies; call targets otherwise in the same order
-// 2026-12-22 wave 8 (83 -> 39): the three sub-action classes declared SetByte_409E10 each, so the
-// `f3d = 1; Prepend; SetByte(1)` tails called three different symbols and never cross-jumped (jumps.sh: kinds
-// equal, no merge); they now share S40SetBulk's (C_vt6288B8.hpp). With that, the goto-queue hack is gone:
-// case 4 has its own `mv` and queue code (merged into case 8's like the original), `float range =
-// workRange_24;` (a mov copy; the ctor args load range, target, actor), the owner compare `t->owner !=
-// actor->owner`, the case 3 Notify as if/else, `(float)sqrt(..)` (fmulp; no dead dy copy). Left: case 6's
-// !o and d >= 30 SetState(0xc) copies are edx (rr: the original has one pick fewer before each; pickwhatif
-// @58-1 @62-1 gives eax but the merged copy then survives at case 6's last site, the original keeps case 4's
-// at 0x30A), case 7's task/actor load order, the tmp1 spill (dropping tmp1: 50).
-// 2026-12-23 wave 10 (39 -> 13): B9's elsewrap (greedy): case 6's `if (!o) {fail}` as `if (o) {rest} else
-// {fail}` (21; its SetState(0xc) now cross-jumps) and case 11/15's `if (a) {queue} else {fail}` (13). Left:
-// the merged SetState(0xc) survives at case 6's owner test (jumps.sh: L287 -> !o -> owner), the original
-// keeps case 4's copy and also sends d >= 30 there; case 11/15's fail copy goes to the end. A shared fail
-// after case 6's `if (o) {.. if (!(d >= 30)) {..}}` drops tmp1 but keeps the case-6 survivor (18); break /
-// return spellings of the case 4 / owner exits: no change.
-WIP_FUNC(0x543560)
+// MATCH (2026-12-23): case 6's group branch is one nest (same owner, o found, d < 30) that falls through to a
+// single SetState(0xc) + break; its other exits return (that makes case 4's copy the cross-jump survivor).
+// Case 7 reads the task's resource into a short first.
+MATCH_FUNC(0x543560)
 void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 {
     subActions_34->Clear_4058C0();
@@ -265,15 +239,14 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     case 15: {
         timer_2C = 0;
         T6288B8MovePt* a = new T6288B8MovePt(actor_08, targetX_20, targetY_24, targetZ_28, task_30->workRange_24, M_544960());
-        if (a) {
-            a->f3d = 1;
-            a->SetByte_409E10(1);
-            subActions_34->Prepend_405F00(a);
-            return;
-        } else {
+        if (!a) {
             SetState_4015F0(0xd);
             return;
         }
+        a->f3d = 1;
+        a->SetByte_409E10(1);
+        subActions_34->Prepend_405F00(a);
+        return;
     }
     case 4: {
         timer_2C = 0;
@@ -321,45 +294,39 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     case 6: {
         RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         if (t && t->master_08->id_10 == 0x252 && t->object_state_48 <= 2) {
-            if (t->owner_0c != actor_08->owner_0c) {
-                SetState_4015F0(0xc);
-                break;
-            }
-            RGE_Action_Object* o;
-            if (id_48 != -1)
-                o = actor_08->owner_0c->world_8c->GetObject_5EA420(id_48);
-            else
-                o = ((T6288B8Arr*)t->owner_0c->list_78)->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
-            if (o) {
-                id_48 = o->id_04;
-                float d = target_10->Dist_52B460(o);
-                if (d <= 3.0f) {
-                    SetState_4015F0(0xc);
-                    return;
-                }
-                if (f44) {
-                    SetState_4015F0(0xa);
-                    return;
-                }
-                if (d >= 30.0f) {
-                    SetState_4015F0(0xc);
-                    return;
-                }
-                float tmp1 = o->world_y_3c;
-                if (!target_10->ActionTarget_408A90() && target_10->TargetX_407BB0() == -1.0f)
-                    target_10->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
+            if (t->owner_0c == actor_08->owner_0c) {
+                RGE_Action_Object* o;
+                if (id_48 != -1)
+                    o = actor_08->owner_0c->world_8c->GetObject_5EA420(id_48);
                 else
-                    f44 = 1;
-                if (!f44) {
-                    f44 = 1;
-                    Collect_544AE0((T544AE0Unit*)target_10, (T544AE0Unit*)o);
+                    o = ((T6288B8Arr*)t->owner_0c->list_78)->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
+                if (o) {
+                    id_48 = o->id_04;
+                    float d = target_10->Dist_52B460(o);
+                    if (d <= 3.0f) {
+                        SetState_4015F0(0xc);
+                        return;
+                    }
+                    if (f44) {
+                        SetState_4015F0(0xa);
+                        return;
+                    }
+                    if (!(d >= 30.0f)) {
+                        if (!target_10->ActionTarget_408A90() && target_10->TargetX_407BB0() == -1.0f)
+                            target_10->MoveTo_408200(o, o->world_x_38, o->world_y_3c, o->world_z_40);
+                        else
+                            f44 = 1;
+                        if (!f44) {
+                            f44 = 1;
+                            Collect_544AE0((T544AE0Unit*)target_10, (T544AE0Unit*)o);
+                        }
+                        SetState_4015F0(0xa);
+                        return;
+                    }
                 }
-                SetState_4015F0(0xa);
-                return;
-            } else {
-                SetState_4015F0(0xc);
-                return;
             }
+            SetState_4015F0(0xc);
+            break;
         }
         t = ((RGE_Action_Object*)target_10);
         if (t && t->master_08->id_10 == 0x252) {
@@ -400,14 +367,16 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
         timer_2C = -1.0f;
         break;
     }
-    case 7:
+    case 7: {
         timer_2C = 0;
-        if (actor_08->attribute_type_held_4c != task_30->resIn_14)
-            actor_08->SetHeldAttribute_52B330(task_30->resIn_14, 0);
+        short r = task_30->resIn_14;
+        if (actor_08->attribute_type_held_4c != r)
+            actor_08->SetHeldAttribute_52B330(r, 0);
         actor_08->SetGraphic_52A380(((int)task_30->workGfx_3c));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
+    }
     case 8: {
         RGE_Action_Object* u;
         u = actor_08;
