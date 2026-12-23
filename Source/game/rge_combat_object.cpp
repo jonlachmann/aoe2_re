@@ -1103,7 +1103,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, PTRINT a4)
     float pz = t->f154 + world_z_40;
     float h = t->f38;
     float w = t->f34;
-    float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
+    float r = (float)sqrt((w * w) + h * h) + t->f134 + 6.0f;
     T435170Proj* p = ((T435170Proto**)owner_0c->masters_74)[k]->Make_1C(owner_0c, px, py, pz);
     RGE_Map* map = owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->width > x && map->height > y)

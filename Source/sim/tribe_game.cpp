@@ -1914,7 +1914,7 @@ int TRIBE_Game::Get_5B4240()
             return ((T4DF8F0*)screen_game_149c)->field_1064;
     }
     if (mode == 7) {
-        char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor");
+        char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen");
         if (p != 0)
             return *(int*)(p + 0x908);
     }
@@ -1930,7 +1930,7 @@ int TRIBE_Game::Get_5B4290()
             return ((T4DF8F0*)screen_game_149c)->field_1068;
     }
     if (mode == 7) {
-        char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor");
+        char* p = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen");
         if (p != 0)
             return *(int*)(p + 0x90c);
     }

@@ -1000,7 +1000,7 @@ typedef void (__cdecl *Log5Fn_433520)(int h, int lvl, const char* fmt, int a, in
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
 #include "gfx/C_vt61E948.hpp"
 #include "game/C_vt61E8C0.hpp"   // folded: C440C40
-struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
+struct Name80 { char s[0x80]; Name80() { strcpy(s, " "); } };
 
 // 0x425750 - constructor (window, player count, chat log, application GUID): clears the
 // arrays, copies the GUID to +0x12EC and the zeroed +0x1318 GUID to +0x12FC/+0x12DC, builds the version number from
@@ -5250,7 +5250,7 @@ void TCommunications_Handler::UpdatePlayer_42F130(PTRINT a1, int a2)
                     Msg42F130 msg;
                     ((Log2Fn_42F130)sub_4378C0)(g_debug_log_669558, "INVALID PLAYER");
                     msg.player = id;
-                    ((Log3Fn_42F130)sub_4378C0)(g_debug_log_669558, "TX Missing Player report for player %d", id);
+                    ((Log3Fn_42F130)sub_4378C0)(g_debug_log_669558, "TX Missing Player report for player=%d ", id);
                     msg.type = '?';
                     FastSend_427550(0, (char*)&msg, 8, 0, 0, 1);
                 }

@@ -100,7 +100,7 @@ int S4BEF50::Tick_4BF040()
     min_100 = (unsigned)last_frame_108 < (unsigned)min_100 ? last_frame_108 : min_100;
     max_104 = (unsigned)last_frame_108 > (unsigned)max_104 ? last_frame_108 : max_104;
     if (log_file_2b0)
-        ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%d\t%d\t%d\n", last_frame_108,
+        ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%ld,%ld,%s\n", last_frame_108,
                                               average_2b8, g_comm_handler_664520->turnTiming_15f8->Summary_4382F0());
     return last_frame_108;
 }
@@ -140,6 +140,6 @@ PTRINT S4BEF50::Stats_4BF130(int n)
         avg = sum / n;
         lo = mn;
     }
-    ((Sprintf4_4BF130)sub_5FCE14)((char*)this, "%d %d %d %d", lo, avg, hi, n);
+    ((Sprintf4_4BF130)sub_5FCE14)((char*)this, "Lo=%d < Avg=%d > Hi=%d of %d", lo, avg, hi, n);
     return (PTRINT)this;
 }

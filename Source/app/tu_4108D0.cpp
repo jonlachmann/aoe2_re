@@ -33,7 +33,7 @@ struct L410970 {
     int count;    // +4
     int limit;    // +8
     int cap;      // +C
-    L410970() { data = 0; count = 0; limit = 0; cap = 0; }
+    L410970(int n = 0) { data = 0; count = 0; limit = 0; cap = 0; if (n > 0) { data = new int[n]; cap = n; } }
     void Add(int id)
     {
         int found = 0;
@@ -101,10 +101,8 @@ public:
 // 0x4108D0 — constructor: AI module base (name 0x64D3C4, id 0x3E8), world,
 // empty id list.
 // The original keeps an EH frame (fs:[0], handler 0x6091A8) with no state
-// stores: a dead call inside an inline member-init helper reproduces it (the
-// front end opens the EH state, the optimizer drops the call and the stores).
-// Without it VC6 SP5 drops the frame (no call after the base ctor).
-static inline C_vt61D5A8_World* Id_4108D0(C_vt61D5A8_World* w) { if (0) free_5F90B0((void*)0); return w; }
+// stores: the list ctor takes an initial size, 0 by default, so the optimizer drops
+// its `new` and the stores. Without that call VC6 drops the frame.
 
 
 // 0x410BA0 — save: id count, then every id (read through the growing At()).
@@ -131,7 +129,7 @@ typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
 MATCH_FUNC(0x4108D0)
 C_vt61D5A8_4108D0::C_vt61D5A8_4108D0(int a4, int player, C_vt61D5A8_World* w)
-    : B410970((char*)ADDR(0x64d3c4), 0x3e8, player, a4), world_f0(Id_4108D0(w))
+    : B410970((char*)ADDR(0x64d3c4), 0x3e8, player, a4), world_f0(w)
 {
 }
 

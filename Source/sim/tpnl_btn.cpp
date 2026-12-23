@@ -27,12 +27,12 @@ struct S5A6030Player {
 };
 
 #include "globals.hpp"
-// GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
+// GDI calls are real dllimports: VC6 caches the IAT slots of SelectClipRgn and
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
-extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, PTRINT obj);
+extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, PTRINT rgn);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
-#define SelectObject_61C06C SelectObject
+#define SelectClipRgn_61C06C SelectClipRgn
 #define SetBkMode_61C074 SetBkMode
 #define TextOutA_61C078 TextOutA
 #define SetTextColor_61C07C SetTextColor
@@ -200,8 +200,8 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
     return 0;
 }
 
-#undef SelectObject_61C06C
-#define SelectObject_61C06C SelectObject
+#undef SelectClipRgn_61C06C
+#define SelectClipRgn_61C06C SelectClipRgn
 #undef SetBkMode_61C074
 #define SetBkMode_61C074 SetBkMode
 #undef SetTextColor_61C07C
@@ -306,7 +306,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     }
     else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50("tpnl_btn::draw"))
     {
-        SelectObject_61C06C(render_area_20->DC_38, clip_rgn_8c);
+        SelectClipRgn_61C06C(render_area_20->DC_38, clip_rgn_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
         if (text2_1c8[0] != 0 && *text2_1c8[0] != 0)
@@ -318,13 +318,13 @@ void TRIBE_Panel_Button::draw_5A6030()
         {
             TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 0xc, text1_1a4[0], strlen(text1_1a4[0]));
         }
-        SelectObject_61C06C(render_area_20->DC_38, 0);
+        SelectClipRgn_61C06C(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw");
     }
     if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50("tpnl_btn::draw2"))
     {
         char buf[12];
-        SelectObject_61C06C(render_area_20->DC_38, clip_rgn_8c);
+        SelectClipRgn_61C06C(render_area_20->DC_38, clip_rgn_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
         sub_5FCE14(buf, "%d", count_2dc);
         SetTextColor_61C07C(render_area_20->DC_38, 0);
@@ -334,7 +334,7 @@ void TRIBE_Panel_Button::draw_5A6030()
         TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 3, buf, strlen(buf));
         SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
         TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 3, y_10 + (isDown_204 != 0) + 2, buf, strlen(buf));
-        SelectObject_61C06C(render_area_20->DC_38, 0);
+        SelectClipRgn_61C06C(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw2");
     }
     EndDraw_2C();

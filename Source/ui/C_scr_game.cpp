@@ -1126,16 +1126,16 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f1814 = mode;
     f1818 = 1;
     hk = (PTRINT)g_game_6645c4->drawArea_6C;
-    if (!M_4B9B60(hk, "game.sin", 0xc388, 1))
+    if (!M_4B9B60(hk, "scr6", 0xc388, 1))
         goto fail;
 
-    train_shape_1024 = new TShape("btn_civ.shp", 0xc62a);
+    train_shape_1024 = new TShape("ico_unit.shp", 0xc62a);
     if (!train_shape_1024 || !train_shape_1024->valid_14)
         goto fail;
-    research_shape_1020 = new TShape("btn_res.shp", 0xc629);
+    research_shape_1020 = new TShape("btntech.shp", 0xc629);
     if (!research_shape_1020 || !research_shape_1020->valid_14)
         goto fail;
-    shape_101c = new TShape("btn_frm.shp", 0xc621);
+    shape_101c = new TShape("btncmd.shp", 0xc621);
     if (!shape_101c || !shape_101c->valid_14)
         goto fail;
     for (i = 1; i <= 4; i++)
@@ -1146,43 +1146,43 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
             goto fail;
     }
     arr_1028[0] = arr_1028[1];
-    btn_bg_shape_1040 = new TShape("btnunit.shp", 0xc63f);
+    btn_bg_shape_1040 = new TShape("btngame.shp", 0xc63f);
     if (!btn_bg_shape_1040 || !btn_bg_shape_1040->valid_14)
         goto fail;
-    flashShape_1044 = new TShape("btngame.shp", 0xc641);
+    flashShape_1044 = new TShape("btngame2.shp", 0xc641);
     if (!flashShape_1044 || !flashShape_1044->valid_14)
         goto fail;
-    shape_1048 = new TShape("btnmisc.shp", 0xc640);
+    shape_1048 = new TShape("ico_game.shp", 0xc640);
     if (!shape_1048 || !shape_1048->valid_14)
         goto fail;
-    shape_104c = new TShape("btnwrk.shp", 0xc738);
+    shape_104c = new TShape("mcursors.shp", 0xc738);
     if (!shape_104c || !shape_104c->valid_14)
         goto fail;
-    shape_1050 = new TShape("ovl1.shp", 0xcf12);
+    shape_1050 = new TShape("meet.shp", 0xcf12);
     if (shape_1050 && !*(volatile unsigned char*)&shape_1050->valid_14)
     {
         delete shape_1050;
         shape_1050 = 0;
     }
-    shape_1054 = new TShape("ovl2.shp", 0xcf13);
+    shape_1054 = new TShape("ico_misc.shp", 0xcf13);
     if (shape_1054 && !*(volatile unsigned char*)&shape_1054->valid_14)
     {
         delete shape_1054;
         shape_1054 = 0;
     }
-    shape_1058 = new TShape("a1.shp", 0xc664);
+    shape_1058 = new TShape("icomap_b.slp", 0xc664);
     if (!shape_1058 || !shape_1058->valid_14)
         goto fail;
-    shape_105c = new TShape("a2.shp", 0xc665);
+    shape_105c = new TShape("icomap_c.slp", 0xc665);
     if (!shape_105c || !shape_105c->valid_14)
         goto fail;
-    shape_1060 = new TShape("a3.shp", 0xc666);
+    shape_1060 = new TShape("icomap_d.slp", 0xc666);
     if (!shape_1060 || !shape_1060->valid_14)
         goto fail;
     view_1064 = new G4D70View();
     if (!view_1064 || view_1064->Error())
         goto fail;
-    if (!view_1064->Setup_5D2410(render_area_20, this, 0, 0, 0, 0, 0, 1, "Main View"))
+    if (!view_1064->Setup_5D2410(render_area_20, this, 0, 0, 0, 0, 0, 1, "bordline"))
     {
         error_dc = 1;
         return;
@@ -1420,7 +1420,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     {
         pnl_1130->SetTextColors_4BBA80(0xffffff, 0);
         pnl_1130->SetBackground_4BBAC0(3, 0);
-        pnl_1130->SetBackgroundShape_4BBAE0("timeline.shp", 0xc3e6);
+        pnl_1130->SetBackgroundShape_4BBAE0("rollback.slp", 0xc3e6);
         col[0] = *(int*)g_game_6645c4->Font_41F6A0(0xa);
         col[1] = *(int*)g_game_6645c4->Font_41F6A0(0x11);
         col[2] = *(int*)g_game_6645c4->Font_41F6A0(0x12);
@@ -1567,7 +1567,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     ovl_11a0->Show_14(0);
     for (i = 0; i < 29; i++)
         btn_1074[i]->M_4A1E50(1, 0);
-    shape_110c = new TShape("btnmenu.shp", 0xcf10);
+    shape_110c = new TShape("RECOBUTT.SLP", 0xcf10);
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     hk = g_game_6645c4->Sound_41F6E0(0);
     pnl_10e8 = new G4D70Btn(render_area_20, this, hk, pal[0], pal[1], pal[2], btn_bg_shape_1040);
