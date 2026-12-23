@@ -1966,12 +1966,15 @@ void RGE_View::Sub_5D45E0(int force)
 // original's reloads of dst.right (and src.right) in the overlap test, i.e. register pressure there
 // (dx/dy in cx/bx). Diagnostic only: an alias-breaking `((int*)&dst)[3] = height - 1;` makes C2 reload one
 // dst field and flips the slot order to the original's (100 -> 77; a cast workaround, not applied).
+// 2026-12-23 wave 11 (100 -> 14): dx/dy rounding as `if (dx > 0) adj = (dx & ~7) - dx; else ((dx + 7) & ~7) - dx`,
+// sizes written out at each use instead of w/h locals. Left: the two negative arms load the size after dx.
 WIP_FUNC(0x5D46C0)
 void RGE_View::Draw_5D46C0()
 {
     TRect r2;
     TRect r1;
     TRect dst;
+    TRect src;
 
     g_terrain_draw_count_77222c = 0;
     if (this->table_108 == 0) {
@@ -2001,65 +2004,57 @@ void RGE_View::Draw_5D46C0()
         short dx = this->scroll_x - old_sx;
         short dy = this->scroll_y - old_sy;
         if (dx != 0 || dy != 0) {
-            TRect src;
             dst.left = 0;
             dst.right = this->width_14 - 1;
             dst.top = 0;
             dst.bottom = this->height_18 - 1;
-            src.right = dst.right + dx;
             src.left = dst.left + dx;
             src.top = dst.top + dy;
+            src.right = dst.right + dx;
             src.bottom = dst.bottom + dy;
             if (src.bottom < dst.top || src.right < dst.left ||
                 dst.bottom < src.top || dst.right < src.left) {
                 this->scroll_cache_ok_146 = 0;
             } else {
-                int adj;
-                int* psx = &this->scroll_x;
-                int* psy = &this->scroll_y;
-                int w;
-                int h;
                 if (dx & 7) {
-                    adj = src.left;
-                    if (dx <= 0)
-                        adj = src.left + 7;
-                    adj = (adj & ~7) - src.left;
+                    int adj;
+                    if (dx > 0)
+                        adj = (dx & ~7) - dx;
+                    else
+                        adj = ((dx + 7) & ~7) - dx;
                     dx += adj;
-                    *psx += adj;
+                    this->scroll_x += adj;
                 }
                 if (dy & 7) {
-                    adj = src.top;
-                    if (dy <= 0)
-                        adj = src.top + 7;
-                    adj = (adj & ~7) - src.top;
+                    int adj;
+                    if (dy > 0)
+                        adj = (dy & ~7) - dy;
+                    else
+                        adj = ((dy + 7) & ~7) - dy;
                     dy += adj;
-                    *psy += adj;
+                    this->scroll_y += adj;
                 }
                 if (dx >= 0) {
                     src.left = 0;
                     dst.left = dx;
-                    w = this->width_14 - dx;
-                    dst.right = dst.left + w - 1;
-                    src.right = src.left + w - 1;
+                    dst.right = dst.left + (this->width_14 - dx) - 1;
+                    src.right = src.left + (this->width_14 - dx) - 1;
                 } else {
-                    dst.left = 0;
                     src.left = -dx;
-                    w = this->width_14 + dx;
-                    dst.right = dst.left + w - 1;
-                    src.right = src.left + w - 1;
+                    dst.left = 0;
+                    dst.right = dst.left + (this->width_14 + dx) - 1;
+                    src.right = src.left + (this->width_14 + dx) - 1;
                 }
                 if (dy >= 0) {
                     src.top = 0;
                     dst.top = dy;
-                    h = this->height_18 - dy;
-                    dst.bottom = dst.top + h - 1;
-                    src.bottom = src.top + h - 1;
+                    dst.bottom = dst.top + (this->height_18 - dy) - 1;
+                    src.bottom = src.top + (this->height_18 - dy) - 1;
                 } else {
-                    dst.top = 0;
                     src.top = -dy;
-                    h = this->height_18 + dy;
-                    dst.bottom = dst.top + h - 1;
-                    src.bottom = src.top + h - 1;
+                    dst.top = 0;
+                    dst.bottom = dst.top + (this->height_18 + dy) - 1;
+                    src.bottom = src.top + (this->height_18 + dy) - 1;
                 }
 
                 if (((ViewDrawSys*)this->render_area_20->DrawSystem_0)->f3c != 1 && this->render_area_20->InVideoMem_E8 != 0) {
@@ -2212,34 +2207,9 @@ void RGE_View::Draw_5D46C0()
 // moved: centre tile (+0x12E/+0x130), its screen origin (+0x126..+0x12C),
 // scroll offset (+0xF8/+0xFC, mirrored to g_scroll_x_77221c/g_scroll_y_772220) and the top-left
 // tile/pixel the diamond walk starts from (+0x132..+0x138).
-// WIP: register allocation. The original keeps half_w/half_h in edi/ebx (ours
-// bx/bp) and applies the start_ty -= a, -= b updates as separate memory RMWs.
-// VC6 here folds a and b together. The FP part matches once the two products
-// are separate locals (a1/a2); the `neg eax` and row-load scheduling differ by one slot.
-// Original tail order: start_ty = centre_ty stored before centre_sy, then
-// start_ty -= a (memory RMW), start_tx = centre_tx - a (in cx), start_tx += b /
-// start_ty -= b (memory RMWs). Tried, all still fold a+b: that statement order,
-// start_x before b, int a/b, half_w/half_h locals. Writing start_tx/ty through
-// a short* stops the fold but VC6 then uses imul-from-memory (worse).
-// Sweep 2: start_x computed before b is kept (49 -> 40 diff lines: the
-// half_w*a product and a's live range now match; only a+b fold and the
-// edi/ebx vs ebx/ebp roles remain). Hoisting `start_tx = centre_tx` below the
-// cols read drops its first store as in the original, but costs 9 lines.
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// W10 (35 -> 27, 5 of them [0]-displacement display noise): hw/hh locals give
-// the original's edi/ebx roles; a `short* tx` for start_tx gives the separate
-// RMWs. Left: the original keeps start_tx/ty in this-> RMWs yet sinks the
-// start_x/start_y stores to the end (ours: start_x stored before the b RMWs,
-// pointer alias); `hw*a` destroys edi in the original. 64-variant brute force
-// of pointer/this, init order, sx/sy locals: 27 is the floor.
-// 2026-12-21 (wave 4, 24 -> 22): `fy *= 0.5f` after the org_x/org_y stores puts the fy fmul after the
-// cdq like the original (scripted statement-order scan). Left: the a/b tail as above.
-// 2026-12-21 (wave 5, 22 -> 21): start_tx/start_ty as plain this-> stores and RMWs, with start_x written
-// through `short* px = &start_x` instead: that store keeps C2 from forwarding start_tx (the `+= b` stays
-// a memory RMW like the original's) and lets the start_tx store sink. Left: hw*a is computed into a's
-// register after `centre_tx - a` (orig into edi before it, a still live); every statement order of the
-// a block is 27..35.
-WIP_FUNC(0x5D4DC0)
+// 2026-12-23 (wave 11, 21 -> 0): plain this-> fields throughout; one `n` for both offsets (cols / 2 + 2, then
+// rows / 2 + 1: with two names C2 folds the two updates of start_tx/start_ty), b1/b2 like a1/a2.
+MATCH_FUNC(0x5D4DC0)
 void RGE_View::Sub_5D4DC0()
 {
     ViewWorld* w = this->world;
@@ -2260,7 +2230,9 @@ void RGE_View::Sub_5D4DC0()
     float a1 = this->tile_w * fy;
     float a2 = this->tile_w * fx;
     short ox = -(short)(a1 + a2);
-    short oy = -(short)((short)(this->tile_h * fy - this->tile_h * fx) + this->half_h);
+    float b1 = this->tile_h * fy;
+    float b2 = this->tile_h * fx;
+    short oy = -((short)(b1 - b2) + this->half_h);
     this->org_x += ox;
     this->org_y += oy;
     ViewTile* t = &this->map->rows[this->centre_ty][this->centre_tx];
@@ -2268,20 +2240,18 @@ void RGE_View::Sub_5D4DC0()
     this->scroll_y = this->elev_h * t->elevation + t->sy - this->org_y;
     g_scroll_x_77221c = this->scroll_x;
     g_scroll_y_772220 = this->scroll_y;
-    short hw = this->half_w;
-    short hh = this->half_h;
-    this->centre_sx = (this->centre_ty + this->centre_tx) * hw + ox;
-    short* px = &this->start_x;
-    this->centre_sy = (this->centre_ty - this->centre_tx) * hh + oy;
+    this->centre_sx = (this->centre_ty + this->centre_tx) * this->half_w + ox;
+    this->centre_sy = (this->centre_ty - this->centre_tx) * this->half_h + oy;
+    this->start_tx = this->centre_tx;
     this->start_ty = this->centre_ty;
-    short a = this->cols / 2 + 2;
-    this->start_tx = this->centre_tx - a;
-    this->start_ty -= a;
-    *px = this->org_x - hw * a * 2;
-    short b = this->rows / 2 + 1;
-    this->start_tx += b;
-    this->start_ty -= b;
-    this->start_y = this->org_y - hh * b * 2;
+    short n = this->cols / 2 + 2;
+    this->start_tx -= n;
+    this->start_ty -= n;
+    this->start_x = this->org_x - this->half_w * n * 2;
+    n = this->rows / 2 + 1;
+    this->start_tx += n;
+    this->start_ty -= n;
+    this->start_y = this->org_y - this->half_h * n * 2;
 }
 
 // 0x5D5050 — run one view function (10: terrain via 0x5D6B70, else 0x5D6140)
@@ -2770,19 +2740,9 @@ void RGE_View::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // logic-check 2026-12-17: +0x33 immediate flag is a false positive; both sides
 // have mov eax,0x33 (ours at 0x0a0b past the original size cutoff 0xA07, orig
 // at 0x09fb) due to the 0x17-byte block-layout shift.
-// WIP: one block-layout miss — the out-of-map block (mode 0x28/0x2A) is placed
-// after the visible-A call in the original (and its 0x28 edge reuses the shared
-// `vis = 0` block); VC6 here places it before the `vis != 0` test, 0x17 bytes
-// longer. Everything else (registers, frame, switches) is identical.
-// Bucket LAYOUT (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// blk-near 2026-12-17: 4 tries + guided_search, best blk 4 (baseline), no drop.
-// Left: out-of-map block sits before vis!=0 test vs after visible-A call; tried arm inversion, bounds inversion,
-// inner vis arm swap, out-of-map mode inversion, combined vis==0 conditions; all same blk 4.
-// close-WIP 2026-12-18: the layout comes from the flow graph, not the source order: a goto form with the
-// inner else arm after the outer else (exact orig IL order) is still blk 4. In the orig the 0x28 edge `je`s to
-// the mode-0xb path's `vis = 0` block (0x2e6), only 0x2a falls into its own copy; split `if (0x28) vis = 0;
-// else if (0x2a) vis = 0; else continue;` gives 0x28 its own inline copy (blk 7), goto into the shared store 82.
-WIP_FUNC(0x5D6140)
+// 2026-12-23 (wave 11, 4 -> 0): the map test only sets inmap (and skips), `if (inmap)` tests it again: C2 threads
+// that test away after the block order is fixed, which puts the out-of-map block behind the visibility call.
+MATCH_FUNC(0x5D6140)
 int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
                         void** out_obj, float* out_x, float* out_y,
                         short* out_sx, short* out_sy)
@@ -2849,8 +2809,14 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
             ViewTile* tile;
             unsigned char terr;
             unsigned char elev;
-            if (tx >= 0 && tx < this->map->width && ty >= 0 && ty < this->map->height) {
+            if (tx >= 0 && tx < this->map->width && ty >= 0 && ty < this->map->height)
                 inmap = 1;
+            else {
+                inmap = 0;
+                if (this->mode != 0x28 && this->mode != 0x2a)
+                    continue;
+            }
+            if (inmap) {
                 if (this->world->vis != 0 && this->map->f8ecd == 0) {
                     vis = this->world->vis->Get_5DDB50(tx, ty);
                     if (this->mode == 0x1e || this->mode == 0x1f)
@@ -2864,12 +2830,8 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                      this->map->rows[ty][tx].f9 == this->map->rows[ty][tx].f7) ||
                     (vis != 0xf && vis != 0x80))
                     vis = 0;
-            } else {
-                inmap = 0;
-                if (this->mode != 0x28 && this->mode != 0x2a)
-                    continue;
+            } else
                 vis = 0;
-            }
             if (vis == 0) {
                 if (this->mode != 0xe && this->mode != 0x28 && this->mode != 0x3c && this->mode != 0x2a)
                     continue;
@@ -4174,7 +4136,9 @@ int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, i
 // Tried clears grouped (41), interleaved per level (46), x before clears (66), x between clear groups (37), split count init (37),
 // swap count/found_level decl (39), scoped zero local (37), flatten direct count (44), hu pointer local (37), hoist count_s1 decl (37),
 // layers pointer local (37), hoist count_s1 init (37), return count_s1 directly (37); guided_search 37 -> 37.
-// WIP: 37 instructions differ (was 44; permute: split reassigned count in loop -> count_s1 kept for gain). Left: register/scheduling differences.
+// 2026-12-23 (wave 11, 37 -> 2): the clears are four `for (k = 1; k <= 4; k++) a[k] = 0;` loops (C2 unrolls each like
+// a memset, one zero register per pair) in the order spare, tail, head, hit_used, after x -= rect_l_90; count without
+// a copy. Left: the layer loop's exit reloads `this` before count (the original count first).
 WIP_FUNC(0x5D9B00)
 int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
@@ -4196,23 +4160,19 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
     if (hi > 40)
         hi = 40;
     y -= rect_t_94;
-    spare[1] = 0;
-    tail[1] = 0;
-    spare[2] = 0;
-    tail[2] = 0;
-    spare[3] = 0;
-    tail[3] = 0;
-    spare[4] = 0;
-    tail[4] = 0;
-    head[1] = 0;
-    hit_used[1] = 0;
-    head[2] = 0;
-    hit_used[2] = 0;
-    head[3] = 0;
-    hit_used[3] = 0;
-    head[4] = 0;
-    hit_used[4] = 0;
     x -= rect_l_90;
+    for (k = 1; k <= 4; k++) {
+        spare[k] = 0;
+    }
+    for (k = 1; k <= 4; k++) {
+        tail[k] = 0;
+    }
+    for (k = 1; k <= 4; k++) {
+        head[k] = 0;
+    }
+    for (k = 1; k <= 4; k++) {
+        hit_used[k] = 0;
+    }
     for (int i = hi; i >= lo; i--)
     {
         for (ViewHitObj* o = overlay_348->layers[i]; o; o = o->next)
@@ -4349,19 +4309,17 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
     }
     for (k = 1; k <= 4; k++)
     {
-        int count_s1 = count;
         for (ViewHit* e = head[k]; e; e = e->next)
         {
-            g_view_hits_771f08[count_s1].id = e->id;
-            g_view_hits_771f08[count_s1].level = e->level;
-            g_view_hits_771f08[count_s1].prio = e->prio;
-            g_view_hits_771f08[count_s1].s8 = e->s8;
-            g_view_hits_771f08[count_s1].sa = e->sa;
-            count_s1++;
-            if (count_s1 >= 64)
+            g_view_hits_771f08[count].id = e->id;
+            g_view_hits_771f08[count].level = e->level;
+            g_view_hits_771f08[count].prio = e->prio;
+            g_view_hits_771f08[count].s8 = e->s8;
+            g_view_hits_771f08[count].sa = e->sa;
+            count++;
+            if (count >= 64)
                 return 64;
         }
-        count = count_s1;
     }
     return count;
 #else
