@@ -236,7 +236,7 @@ public:
 // through its ctor 0x407AA0.
 class SNew4742C0 {
 public:
-    SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x138 - 4];
 };
@@ -479,16 +479,16 @@ void* RGE_Master_Action_Object::MakeActList_474260()
 }
 
 MATCH_FUNC(0x4742C0)
-void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew4742C0(this, arg, a2, a3, a4, 1);
+    return new SNew4742C0(this, arg, x, y, z, 1);
 }
 
 // 0x474390 — clone: new 0x11C-byte type-40 record copied from this.

@@ -24,7 +24,7 @@ struct S4778C0Arg {
 class T4778C0Ret {
 public:
     virtual void v00();
-    virtual void V_4(void* owner, S4778C0Arg* arg, int a2, int a3, int a4); // +0x04
+    virtual void V_4(void* owner, S4778C0Arg* arg, float x, float y, float z); // +0x04
 };
 struct S47ADB0Arg;
 struct S47A930Arg;
@@ -75,7 +75,7 @@ public:
     int SetTurnRadius_477A40(float a, float b);
     char Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag);
     void Save_477C90(int stream);
-    void* Make_4778C0(S4778C0Arg* arg, int a2, int a3, int a4);
+    void* Make_4778C0(S4778C0Arg* arg, float x, float y, float z);
     void* Clone_477AE0();
     int InitTurning_4779C0();
     void SetStationaryYawTime_477AA0(float v);

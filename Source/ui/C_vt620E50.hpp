@@ -60,7 +60,7 @@ public:
     void Set_475D00(float v, int id);       // slot +0x08
     void Add_475E70(float v, int id);       // slot +0x0C
     void Mul_476090(float v, int id);       // slot +0x10
-    void* Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
+    void* Make_4759D0(S4778C0Arg* arg, float x, float y, float z);   // +0x1C make
     void Write_476350(int fd);
     void Save_476450(int fd);
     int Damage_476620(RGE_Master_Combat_Object* attacker);

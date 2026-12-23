@@ -156,7 +156,7 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 class T479210Obj {
 public:
     virtual void V0();
-    virtual void Reuse_04(RGE_Master_Static_Object* type, void* world, int a2, int a3, int a4);
+    virtual void Reuse_04(RGE_Master_Static_Object* type, void* world, float x, float y, float z);
 };
 class T479210Pool {
 public:
@@ -168,7 +168,7 @@ struct T479210World {
 };
 class T526890 {
 public:
-    T526890(RGE_Master_Static_Object* type, void* world, int a2, int a3, int a4, int flag);
+    T526890(RGE_Master_Static_Object* type, void* world, float x, float y, float z, int flag);
     char pad[0xa4];
 };
 
@@ -953,16 +953,16 @@ void RGE_Master_Static_Object::Dtor_4791D0()
 }
 
 MATCH_FUNC(0x479210)
-void* RGE_Master_Static_Object::Make_479210(void* world, int a2, int a3, int a4)
+void* RGE_Master_Static_Object::Make_479210(void* world, float x, float y, float z)
 {
     if (recyclable_b0) {
         T479210Obj* o = ((T479210World*)world)->pool_8c->Find_5EA880(type);
         if (o) {
-            o->Reuse_04(this, world, a2, a3, a4);
+            o->Reuse_04(this, world, x, y, z);
             return o;
         }
     }
-    return new T526890(this, world, a2, a3, a4, 1);
+    return new T526890(this, world, x, y, z, 1);
 }
 
 MATCH_FUNC(0x4792E0)

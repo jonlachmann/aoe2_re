@@ -309,13 +309,13 @@ T621518List* RGE_Missile_Object::LineHits_487E90(float x, float y, float z)
 // 0x488000 — with +0x174 set: clear +0xC0 and answer -99.9; else the base
 // slot body 0x48D400.
 MATCH_FUNC(0x488000)
-float RGE_Missile_Object::SetZ_488000(int a)
+float RGE_Missile_Object::SetZ_488000(float z)
 {
     if (field_174) {
         field_c0 = 0;
         return -99.9f;
     }
-    return SetZ_48D400(a);
+    return SetZ_48D400(z);
 }
 
 // 0x488030 — make the master private (clone via +0x20) and copy src's

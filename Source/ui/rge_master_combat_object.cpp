@@ -213,7 +213,7 @@ extern float g_flt_two_pi_62117c;
 // the 0x170-byte object through its ctor 0x434740.
 class SNew4759D0 {
 public:
-    SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, float a2, float a3, float a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x170 - 4];
 };
@@ -572,16 +572,16 @@ void RGE_Master_Combat_Object::Dtor_475980()
 #endif
 
 MATCH_FUNC(0x4759D0)
-void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, float x, float y, float z)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
         if (r) {
-            r->V_4(this, arg, a2, a3, a4);
+            r->V_4(this, arg, x, y, z);
             return r;
         }
     }
-    return new SNew4759D0(this, arg, a2, a3, a4, 1);
+    return new SNew4759D0(this, arg, x, y, z, 1);
 }
 
 #ifndef MATCHED_NATIVE

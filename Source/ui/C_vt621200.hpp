@@ -108,7 +108,7 @@ public:
     int Read_4788C0(void* f, int a2, int a3, int a4);
     int Load_478DD0(int fd, void** tbl, int a3, int a4);
     void Dtor_4791D0();
-    void* Make_479210(void* world, int a2, int a3, int a4);
+    void* Make_479210(void* world, float x, float y, float z);
     void* Clone_4792E0();
     void Add_479830(float v, unsigned char attr);
     void Mul_479910(float v, unsigned char attr);

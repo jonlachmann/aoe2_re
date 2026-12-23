@@ -403,7 +403,7 @@ extern unsigned char g_740960;
 #define V_AT(n) virtual void va_##n();
 #include "sim/AttachUnit627428.hpp"   // AttachUnit627428
 class T530460Call { public: void EjectUnit_530460(AttachUnit627428* p, float a, float b); };
-class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); };
+class T408200Call { public: void MoveTo_408200(int target, float x, float y, float z); };
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
 
@@ -3074,10 +3074,10 @@ AFTER:
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::MoveTo_537B30(int target, float x, float y, float z)
 {
     field_184 = 0;
-    ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);
+    ((T408200Call*)this)->MoveTo_408200(target, x, y, z);
 }
 
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
