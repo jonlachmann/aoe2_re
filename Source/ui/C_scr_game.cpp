@@ -45,6 +45,7 @@ public:
     virtual void s08(); virtual void s0c(); virtual void SetColor_10();
     virtual void Show_14(int on);
 
+    int Error() { return f_dc; }
     void SetTextColors_4AF800(int a, int b, int c);
     void M_4B0EA0(int a);
     void Set_4AF4B0(short index, int a, int b);
@@ -385,14 +386,14 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // cmp al,bl` (two eax picks that keep the scratch round-robin in step) and
 // every plain spelling (!x, ==0, ternary, char locals, inline getters) folds
 // to `cmp byte [edi+0x14],bl`; replace it when a natural form turns up.
-// WIP: 686 instructions differ (was 1160; real ~208 after masking relocs,
+// (history) 686 instructions differ (was 1160; real ~208 after masking relocs,
 // was 267; 10752 vs 10799 bytes). Left: the scratch round-robin is one step
 // off again from the G4D70P68 creation (+0xA6C) through the button blocks
 // (the t/hk/v/vv locals realign it up to there); orig keeps the
 // f_116c->f_dc register re-tests (`cmp edx,ebx; jne` x2, our VC6 threads
 // them away); the 0x42D580 dead-store loop (orig `mov [esp+0x10],eax`) is
 // dropped.
-// WIP: 188 instructions differ (was 200; permute: swapped name/pal decls, comm swap i+22, temp tmp1 Entry 0x13, field ptr fp1=&f_1068->f_154, swapped f_1750/f_1754 stores; cleaned tmp1 and brace formatting; kept fp1 for gain). Left: register/scheduling differences.
+// (history) 188 instructions differ (was 200; permute: swapped name/pal decls, comm swap i+22, temp tmp1 Entry 0x13, field ptr fp1=&f_1068->f_154, swapped f_1750/f_1754 stores; cleaned tmp1 and brace formatting; kept fp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 368/367 = codegen: the 0x1021 arm's GetString vcall +0x20 cross-jumps into the 0x1020 arm's call in ours (args pushed before the jmp)
 // big-WIP 2026-12-17: 188 -> 25. pickdiff -a showed the rr breaks at every
 // `f_1074[N]->f_2e4 = 100` / `->f_2e8 = 0` store: the original loads the button
@@ -411,9 +412,6 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // edi, the dying &f_1134), the f_113c loop pointer through eax (`lea eax; mov ebp,eax`; a p walk
 // and p[i] compile the same), the f_116c->f_dc re-tests (ours threads them; one || chain is the
 // same code), the dropped 0x42D580 dead store (a block-scoped int and hk: still dropped).
-// wave 5 2026-12-21 (blk 15 -> 8): the first f_116c->f_dc test through an inline accessor
-// (accg sweep; all three sites also 8, the second or third alone 15).
-static inline int Dc116c_4D70C0(C_scr_game_4D70C0* t) { return t->pnl_116c->f_dc; }
 #endif
 
 class Td4d9b10 {
@@ -1176,11 +1174,11 @@ int SGPnl::M_4B28B0(int a)
 
 #pragma intrinsic(memset)
 #ifndef MATCHED_NATIVE
-// wave 6 2026-12-21: the first-region diff is the f_11a8 block (the f_1134 block already matches: the
-// original loads [edi] into edi and copies it to ecx); slot pointer / `G4D70Pnl* p` forms there: 8..13.
-// 2026-12-23 wave 11 (8): the six error tests joined, split per term, as else-ifs, or `goto fail` one at a time, and the
-// accessor at each site: 8 at best (15..23 without the accessor). The PlayerState result store is still dropped.
-WIP_FUNC(0x4D70C0)
+// 2026-12-23 wave 12: every creation check reads the error through the inline Error(); that alone sets the round-robin
+// and web order of the whole constructor (0x4D8993, 0x4D89F9, the +0x116C re-tests). The first PlayerState loop counts
+// players for nobody (`count` is never read): the count goes, the store of the call result stays. The checks of
+// +0x1170, +0x1174 and +0x1178 test the error of an earlier panel; the original has that slip.
+MATCH_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
     int* pal;
@@ -1190,6 +1188,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     int hk;
     int i;
     int v;
+    int count;
     RGE_Game_World* world;
     int mode;
 
@@ -1414,7 +1413,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     if (!shape_1060 || !shape_1060->valid_14)
         goto fail;
     view_1064 = new G4D70View();
-    if (!view_1064 || view_1064->f_dc)
+    if (!view_1064 || view_1064->Error())
         goto fail;
     if (!view_1064->Setup_5D2410(render_area_20, this, 0, 0, 0, 0, 0, 1, "Main View"))
     {
@@ -1424,7 +1423,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     view_1064->SetTable_5D4000(game_1200);
     view_1064->SetWorld_5D40C0(g_game_6645c4->CurrentPlayer_41F840());
     map_1068 = new G4D70Map();
-    if (!map_1068 || map_1068->f_dc)
+    if (!map_1068 || map_1068->Error())
     {
         error_dc = 1;
         return;
@@ -1440,19 +1439,19 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70View* vv = view_1064; G4D70Map* m = map_1068; m->f_154 = vv; }
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     pnl_106c = new G4D70P68(render_area_20, this, pal[0], g_game_6645c4->CurrentPlayer_41F840());
-    if (!pnl_106c || pnl_106c->f_dc)
+    if (!pnl_106c || pnl_106c->Error())
         goto fail;
     pal = (int*)g_game_6645c4->Font_41F6A0(7);
     pnl_1070 = new G4D70P74(render_area_20, this, pal[0], pal[1], pal[2], btn_bg_shape_1040, train_shape_1024, arr_1028,
                           g_game_6645c4->CurrentPlayer_41F840());
-    if (!pnl_1070 || pnl_1070->f_dc)
+    if (!pnl_1070 || pnl_1070->Error())
         goto fail;
     pal = (int*)g_game_6645c4->Font_41F6A0(6);
     hk = g_game_6645c4->Sound_41F6E0(1);
     for (i = 0; i < 29; i++)
     {
         btn_1074[i] = new G4D70Btn(render_area_20, this, hk, pal[0], pal[1], pal[2], btn_bg_shape_1040);
-        if (!btn_1074[i] || btn_1074[i]->f_dc)
+        if (!btn_1074[i] || btn_1074[i]->Error())
             goto fail;
         btn_1074[i]->SetTextColors_4AF800(0, 0xffffff, 0);
         btn_1074[i]->M_4B0EA0(1);
@@ -1629,7 +1628,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     pnl_1128 = new G4D70Msg(pal[0], pal[1], pal[2]);
-    if (!pnl_1128 || pnl_1128->f_dc)
+    if (!pnl_1128 || pnl_1128->Error())
         goto fail;
     if (!pnl_1128->Setup_04(render_area_20, view_1064, 0, 0, 0, 0, 0))
         goto fail;
@@ -1639,7 +1638,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     for (i = 0; i < 3; i++)
     {
         pnl_11f4[i] = new G4D70Msg(pal[0], pal[1], pal[2]);
-        if (!pnl_11f4[i] || pnl_11f4[i]->f_dc)
+        if (!pnl_11f4[i] || pnl_11f4[i]->Error())
             goto fail;
         if (!pnl_11f4[i]->Setup_04(render_area_20, view_1064, 0, 0, 0, 0, 0))
             goto fail;
@@ -1676,13 +1675,16 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
         pnl_11a8->Show_14(0);
     }
     pnl_1138 = new G4D70Tim(render_area_20, view_1064);
-    if (!pnl_1138 || pnl_1138->f_dc)
-        goto fail;
+    if (!pnl_1138 || pnl_1138->Error())
+    {
+        error_dc = 1;
+        return;
+    }
     pnl_1138->Show_14(0);
     for (i = 0; i < 10; i++)
     {
         pnl_113c[i] = new G4D70Tim(render_area_20, view_1064);
-        if (!pnl_113c[i] || pnl_113c[i]->f_dc)
+        if (!pnl_113c[i] || pnl_113c[i]->Error())
             goto fail;
         pnl_113c[i]->Show_14(0);
     }
@@ -1694,32 +1696,32 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     pnl_1170 = new G4D70Msg(pal[0], pal[1], pal[2]);
     pnl_1174 = new G4D70Msg(pal[0], pal[1], pal[2]);
     pnl_1178 = new G4D70Msg(pal[0], pal[1], pal[2]);
-    if (!pnl_1164 || pnl_1164->f_dc)
+    if (!pnl_1164 || pnl_1164->Error())
     {
         error_dc = 1;
         return;
     }
-    if (!pnl_1168 || pnl_1168->f_dc)
+    if (!pnl_1168 || pnl_1168->Error())
     {
         error_dc = 1;
         return;
     }
-    if (!pnl_116c || Dc116c_4D70C0(this))
+    if (!pnl_116c || pnl_116c->Error())
     {
         error_dc = 1;
         return;
     }
-    if (!pnl_1170 || pnl_116c->f_dc)
+    if (!pnl_1170 || pnl_116c->Error())
     {
         error_dc = 1;
         return;
     }
-    if (!pnl_1174 || pnl_116c->f_dc)
+    if (!pnl_1174 || pnl_116c->Error())
     {
         error_dc = 1;
         return;
     }
-    if (!pnl_1178 || pnl_1170->f_dc)
+    if (!pnl_1178 || pnl_1170->Error())
     {
         error_dc = 1;
         return;
@@ -1738,14 +1740,14 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     for (i = 0; i < 8; i++)
     {
         chat_117c[i] = new G4D70Msg(pal[0], pal[1], pal[2]);
-        if (!chat_117c[i] || chat_117c[i]->f_dc)
+        if (!chat_117c[i] || chat_117c[i]->Error())
             goto fail;
         if (!chat_117c[i]->Setup_04(render_area_20, view_1064, 0, 0, 0, 0, 0))
             goto fail;
     }
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
     pnl_11a4 = new G4D70Txt();
-    if (!pnl_11a4 || pnl_11a4->f_dc)
+    if (!pnl_11a4 || pnl_11a4->Error())
         goto fail;
     if (!pnl_11a4->M_4BA310(render_area_20, this, 0, 0, 0, 0, pal[0], pal[1], pal[2], 0, 0, 0, 0, 0, 0, 0))
         goto fail;
@@ -1754,7 +1756,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
         pnl_11a4->Show_14(0);
     pal = (int*)g_game_6645c4->Font_41F6A0(0xa);
     pnl_11ac = new G4D70Txt();
-    if (!pnl_11ac || pnl_11ac->f_dc)
+    if (!pnl_11ac || pnl_11ac->Error())
         goto fail;
     if (!pnl_11ac->M_4BA310(render_area_20, this, 0, 0, 0, 0, pal[0], pal[1], pal[2], 0, 1, 0, 0, 0, 0, 0))
         goto fail;
@@ -1774,21 +1776,26 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
             pnl_11a4->Show_14(1);
     }
     pal = (int*)g_game_6645c4->Font_41F6A0(0xb);
+    count = 0;
     for (i = 1; i < 9; i++)
+    {
         v = g_comm_handler_664520->PlayerState_42D580(i);
+        if (v == 2)
+            count++;
+    }
     for (i = 0; i < 15; i++)
     {
         rows_11b0[i] = new G4D70Msg(pal[0], pal[1], pal[2]);
         if (!rows_11b0[i]->Setup_04(render_area_20, view_1064, 0, 0, 0, 0, 0))
             goto fail;
-        if (!rows_11b0[i] || rows_11b0[i]->f_dc)
+        if (!rows_11b0[i] || rows_11b0[i]->Error())
             goto fail;
     }
     pal = (int*)g_game_6645c4->Font_41F6A0(7);
     hk = g_game_6645c4->Sound_41F6E0(1);
     ovl_11a0 = new G4D70Unit(render_area_20, this, 0, 0, 0, 0, pal[0], pal[1], pal[2], hk, this, view_1064,
                            map_1068);
-    if (!ovl_11a0 || ovl_11a0->f_dc)
+    if (!ovl_11a0 || ovl_11a0->Error())
         goto fail;
     ovl_11a0->Show_14(0);
     for (i = 0; i < 29; i++)
