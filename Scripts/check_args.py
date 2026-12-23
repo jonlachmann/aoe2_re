@@ -245,7 +245,7 @@ def kinds(ret, params):
         return "i" if t.endswith(("*", "&")) else "f" if re.search(r"\bfloat\b", t) else "ff" if "double" in t else \
             "fff" if t == "Vector3" else "i" * (PASSED_BY_VALUE.get(t, 4) // 4)
     ret = re.sub(r"\b(class|struct|enum|union) ", "", ret).strip()
-    known = ret in PASSED_BY_VALUE or re.search(r"[*&]$|\b(int|char|short|long|float|double|bool)$", ret)
+    known = ret in PASSED_BY_VALUE or re.search(r"[*&]$|\b(int|char|short|long|float|double|bool|U?PTRINT)$", ret)
     return (k(ret)[0] if known else " ") + "".join(map(k, params))
 
 
