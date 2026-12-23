@@ -3671,222 +3671,224 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 #endif
 }
 
-// logic-check 2026-12-17: +0x50 immediate flag is false positive; original
-// lea ebx,[ebp-0x54] and ours lea ebx,[ebp-0x50] are the same local stack
-// array shifted 4 bytes by spill-slot placement (both frames sub esp,0xc4).
-// WIP: logic/control flow follow the asm (2320 vs 2176 bytes); the rest is
-// register allocation. The original keeps `kind` in ebx across part 2 (spilled
-// to [ebp-0x1c] around the heights loop) and puts the heights-loop table pointer
-// in edx; VC6 here leaves kind in memory and gives ebx to loop temps, which
-// shifts every stack slot and the dedupe loop. Case 0's bare int3 (`__asm int 3`)
-// forces the ebp frame; `if (!shp)` (not `!pic`) keeps tile out of ebx. The
-// four dead stores to one slot ([ebp-0x2c]) are only reproduced via a volatile.
-// Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-// WIP: 348 instructions differ (was 350; permute: paren remove c+r (same precedence), split reassigned j into j_s1, comm swap r+c addition; cleaned dead j_s1 init/restore and remaining paren). Left: register/scheduling differences.
-// WIP: 261 instructions differ (was 348; permute: split m loop, heights ternary with ny-before-nx order, out equality swap, and split case 2/10 kept for gain; restored neutral found ternary, terrain parens, i increment, r paren, and m_s1 init). Left: register/scheduling differences.
-// 2026-12-22 (wave 7): the four dead stores to [ebp-0x2c] (b + r, a + c, r - b, c - a) are eliminated in
-// every non-volatile form tried: one plain local, four named locals, an inline no-op helper taking the
-// four values (all 342); undoing the permuter's m_s1 split costs 84.
-// 2026-12-23 wave 11 (254): joint searches over 22 spots: nothing below 251.
-// 2026-12-23 wave 12 (254): a blind rewrite gives 288 at best over 4290 joint variants, so this body stays. Left: `kind` is in
-// ebx and the heights table pointer in edx in the original; the four dead stores to [ebp-0x2c] do not come from any
-// plain spelling tried.
+// 2026-12-23 wave 12 (blk 254 -> 122): blind rewrite. No behaviour difference between the old body and the original.
+// The four dead stores to [ebp-0x2c] (no volatile any more) are one variable tested through an inline helper whose arms
+// all return 0: the tests go only after register allocation, as in 0x4C56B0. Helper, name and `cnt = 1` are a guess, only
+// the four values are in the binary. The edge byte is widened to an int before the 0xff test (`int m`), which gives the
+// mask loop and the blend calls; the phase is a local computed before `if (found)`.
+// `stack` is not initialised: with no neighbour of a higher priority the original also reads two unset entries.
+// Left:
+// - The dedupe loop is NOT the original's spelling. The original is
+//       for (int j = i + 1; j < cnt; j++)
+//           if (out[i] == out[j]) { if (j < cnt - 1) out[j] = out[cnt - 1]; cnt--; j--; }
+//   (its dec/inc pairs are in the code). Written so, this body scores 342: `cnt` (prio 89) takes edx for all of part 2
+//   and `kind` (prio 42) loses ebx. With the priorities forced (kind 60, cnt 20, neighbour table pointer 95) the same
+//   source scores 136 and every other single change to it is worse or equal, so what is missing is something that
+//   lowers cnt and raises kind.
+// - bt: the original loads the int and masks it (`mov ebx,[eax]; and ebx,0xff`). `(unsigned char)(stack[best] & 0xff)`
+//   gives that code, but 125 here (134 against 136 in the forced build).
+// - `n = 2 - n` goes through eax in the original; data is added up in ecx.
+static inline int OffMap_5D8B30(int v)
+{
+    if (v != 0) {
+        if (v != 0)
+            return 0;
+        return 0;
+    }
+    return 0;
+}
+
 WIP_FUNC(0x5D8B30)
 int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
-                               unsigned char vis, int a8, int a9)
+                                 unsigned char vis, int fog, int lit)
 {
 #ifndef MATCHED_NATIVE
-    int list[10];
-    unsigned char* out[16];
     int heights[8];
-    int k;
+    unsigned char* out[16];
+    int stack[10];
+    int cnt;
     unsigned char flags = tile->ba;
-    int ret = 0;
-    TShape* shp = 0;
+    int drawn = 0;
+    TShape* shape = 0;
     if ((tile->bb & 1) && !tile->pic) {
         int t = tile->terrain_5;
-        short alt = this->map->terrains[t].replacement_14c;
-        if (alt != -1)
-            t = alt;
-        int prio = this->map->terrains[t].prio;
-        if (tile->terrain) {
-            shp = this->tile_8ac;
-        } else {
-            this->map->Update_483080((ViewElevTile*)tile);
-            shp = tile->pic;
+        if (map->terrains[t].replacement_14c != -1)
+            t = map->terrains[t].replacement_14c;
+        int prio = map->terrains[t].prio;
+        if (tile->terrain)
+            shape = tile_8ac;
+        else {
+            map->Update_483080((ViewElevTile*)tile);
+            shape = tile->pic;
         }
-        int* pl = list;
-        int count = 0;
-        for (k = 0; k < 8; k++) {
+        int n = 0;
+        for (int k = 0; k < 8; k++) {
             int nx = g_terrain_neighbours_65e4d8[k].dx + c;
             int ny = g_terrain_neighbours_65e4d8[k].dy + r;
-            if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
-                ViewTile* nt = &this->map->rows[ny][nx];
-                int nter = nt->terrain_5;
+            if (ny >= 0 && nx >= 0 && nx < map->width && ny < map->height) {
+                ViewTile* nt = &map->rows[ny][nx];
+                int bt = nt->terrain_5;
                 heights[k] = nt->terrain;
-                short a = this->map->terrains[nter].replacement_14c;
-                if (a != -1)
-                    nter = a;
-                if (nter != t) {
-                    int np = this->map->terrains[nter].prio;
-                    if (np >= prio) {
-                        int key = (np << 8) + nter;
-                        int m;
-                        for (m = 0; m < count; m++)
-                            if (list[m] == key)
-                                goto next;
-                        count++;
-                        *pl++ = key;
-                    }
+                if (map->terrains[bt].replacement_14c != -1)
+                    bt = map->terrains[bt].replacement_14c;
+                if (bt != t && map->terrains[bt].prio >= prio) {
+                    int key = (map->terrains[bt].prio << 8) + bt;
+                    int j;
+                    for (j = 0; j < n; j++)
+                        if (stack[j] == key)
+                            goto next;
+                    stack[n++] = key;
                 }
             } else
                 heights[k] = 0;
         next:;
         }
-        if (count < 1)
-            count = 2 - count;
-        int n;
-        for (n = 0; n < count; n++) {
+        if (n < 1)
+            n = 2 - n;
+        for (int i = 0; i < n; i++) {
+            int low = 0x7fffffff;
             int best = -1;
-            int bestv = 0x7fffffff;
-            int m;
-            for (m = 0; m < count; m++) {
-                if (list[m] < bestv) {
-                    bestv = list[m];
-                    best = m;
+            for (int j = 0; j < n; j++) {
+                if (stack[j] < low) {
+                    low = stack[j];
+                    best = j;
                 }
             }
-            int* pb = &list[best];
+            int bt = (unsigned char)stack[best];
             int bits = 0;
-            int bt = *pb & 0xff;
-            for (k = 0; k < 8; k++) {
+            for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 int ny = g_terrain_neighbours_65e4d8[k].dy + r;
-                if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
-                    int nter = this->map->rows[ny][nx].terrain_5;
-                    short a = this->map->terrains[nter].replacement_14c;
-                    if (a != -1)
-                        nter = a;
-                    if (nter == bt)
+                if (ny >= 0 && nx >= 0 && nx < map->width && ny < map->height) {
+                    int nt = map->rows[ny][nx].terrain_5;
+                    if (map->terrains[nt].replacement_14c != -1)
+                        nt = map->terrains[nt].replacement_14c;
+                    if (nt == bt)
                         bits |= g_terrain_neighbours_65e4d8[k].bit;
                 }
             }
-            TShape* pa;
-            int fa;
-            if (n == 0) {
-                pa = this->map->terrains[t].pic;
-                fa = Frame_5DA280(t, 0, c, r);
+            TShape* a;
+            int af;
+            if (i == 0) {
+                a = map->terrains[t].pic;
+                af = Frame_5DA280(t, 0, c, r);
             } else {
-                fa = 0;
-                pa = shp;
+                a = shape;
+                af = 0;
             }
-            TShape* pbp = this->map->terrains[bt].pic;
-            int fb = Frame_5DA280(bt, 0, c, r);
-            int bl = g_terrain_blend_table_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
+            TShape* b = map->terrains[bt].pic;
+            int bf = Frame_5DA280(bt, 0, c, r);
+            int mode = g_terrain_blend_table_65e474[map->terrains[t].btype][map->terrains[bt].btype];
             int found = 0;
-            unsigned char* p = ((unsigned char (*)[4])this->edge_list_8a8)[bits];
-            int m_s1;
-            for (m_s1 = 0; m_s1 < 4; m_s1++) {
-                if (p[m_s1] == 0xff)
+            for (int e = 0; e < 4; e++) {
+                int m = ((unsigned char (*)[4])edge_list_8a8)[bits][e];
+                if (m == 0xff)
                     break;
-                if (this->blends_550[bl].used[p[m_s1]])
+                if (blends_550[mode].used[m])
                     found = 1;
             }
-            m = m_s1;
+            int phase = (r + c) & 3;
             if (found)
-                Blend_5D3320(shp, 0, pa, fa, pbp, fb, bits, bl, c + r & 3);
+                Blend_5D3320(shape, 0, a, af, b, bf, bits, mode, phase);
             else
-                Blend_5D3170(shp, 0, pa, fa, pbp, fb, bits, bl, c + r & 3);
-            *pb = 0x7fffffff;
+                Blend_5D3170(shape, 0, a, af, b, bf, bits, mode, phase);
+            stack[best] = 0x7fffffff;
         }
     }
-
     if (tile->terrain && !tile->pic) {
-        int kind = -1;
-        TShape* pic = shp;
+        TShape* src = shape;
         int frame;
-        if (!shp) {
-            pic = this->map->terrains[terrain].pic;
+        if (!src) {
+            src = map->terrains[terrain].pic;
             frame = Frame_5DA280(terrain, 0, c, r);
         } else
             frame = 0;
-        unsigned char* data = (unsigned char*)pic->slp_0c
-            + *(int*)(pic->slp_0c + pic->rows_10[frame].malloced_00);
-        int cnt = 0;
+        unsigned char* data = (unsigned char*)src->slp_0c + *(int*)(src->slp_0c + src->rows_10[frame].malloced_00);
+        int kind = -1;
+        cnt = 0;
         if (g_terrain_draw_mode_65e3c0 >= 2) {
             if (tile->terrain) {
-                volatile int v;
-                v = g_terrain_height_offsets_65e3ec[tile->terrain].b + r;
-                v = g_terrain_height_offsets_65e3ec[tile->terrain].a + c;
+                int v;
+                v = r + g_terrain_height_offsets_65e3ec[tile->terrain].b;
+                if (OffMap_5D8B30(v))
+                    cnt = 1;
+                v = c + g_terrain_height_offsets_65e3ec[tile->terrain].a;
+                if (OffMap_5D8B30(v))
+                    cnt = 1;
                 v = r - g_terrain_height_offsets_65e3ec[tile->terrain].b;
+                if (OffMap_5D8B30(v))
+                    cnt = 1;
                 v = c - g_terrain_height_offsets_65e3ec[tile->terrain].a;
+                if (OffMap_5D8B30(v))
+                    cnt = 1;
             }
-            for (k = 0; k < 8; k++) {
-                int ny = g_terrain_neighbours_65e4d8[k].dy + r;
+            for (int k = 0; k < 8; k++) {
                 int nx = g_terrain_neighbours_65e4d8[k].dx + c;
-                heights[k] = ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height ? this->map->rows[ny][nx].terrain : -1;
+                int ny = g_terrain_neighbours_65e4d8[k].dy + r;
+                if (ny >= 0 && nx >= 0 && nx < map->width && ny < map->height)
+                    heights[k] = map->rows[ny][nx].terrain;
+                else
+                    heights[k] = kind;
             }
             switch (tile->terrain) {
-            case 0:
+                case 0:
                 __asm int 3
                 break;
-            case 5: kind = 0; Elev_5DB780(heights, out, &cnt); break;
-            case 6: kind = 0; Elev_5DB920(heights, out, &cnt); break;
-            case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
-            case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
-            case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
-            case 2: kind = 2; Elev_5DB400(heights, out, &cnt); break; case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
-            case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
-            case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
-            case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
-            case 14: kind = 3; Elev_5DBF90(heights, out, &cnt); break;
-            case 15: kind = 1; Elev_5DC0F0(heights, out, &cnt); break;
-            case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
+                case 5: kind = 0; Elev_5DB780(heights, out, &cnt); break;
+                case 6: kind = 0; Elev_5DB920(heights, out, &cnt); break;
+                case 7: kind = 1; Elev_5DBAD0(heights, out, &cnt); break;
+                case 8: kind = 1; Elev_5DBC70(heights, out, &cnt); break;
+                case 1: case 9: kind = 2; Elev_5DB280(heights, out, &cnt); break;
+                case 2: case 10: kind = 2; Elev_5DB400(heights, out, &cnt); break;
+                case 3: case 11: kind = 0; Elev_5DB580(heights, out, &cnt); break;
+                case 4: case 12: kind = 1; Elev_5DB680(heights, out, &cnt); break;
+                case 13: kind = 3; Elev_5DBDF0(heights, out, &cnt); break;
+                case 14: kind = 3; Elev_5DBF90(heights, out, &cnt); break;
+                case 15: kind = 1; Elev_5DC0F0(heights, out, &cnt); break;
+                case 16: kind = 0; Elev_5DC270(heights, out, &cnt); break;
             }
-            int i, j;
-            for (i = 0; i < cnt - 1; i++) {
-                for (j = i + 1; j < cnt; j++) {
-                    if (out[j] == out[i]) {
+            for (int i = 0; i < cnt - 1; i++) {
+                int j = i + 1;
+                while (j < cnt) {
+                    if (out[i] == out[j]) {
                         if (j < cnt - 1)
                             out[j] = out[cnt - 1];
                         cnt--;
-                        j--;
-                    }
+                    } else
+                        j++;
                 }
             }
         }
         switch (g_terrain_draw_mode_65e3c0) {
-        case 0: Elev_5D3930((ViewElevTile*)tile, data, 1); break;
-        case 1: Elev_5D3930((ViewElevTile*)tile, data, 0); break;
-        case 2: Elev_5D37E0((ViewElevTile*)tile, data, this->pattern_4b0[kind], out, cnt); break;
-        case 3: Elev_5D3630((ViewElevTile*)tile, data, this->pattern_4b0[kind], out, cnt); break;
+            case 0: Elev_5D3930((ViewElevTile*)tile, data, 1); break;
+            case 1: Elev_5D3930((ViewElevTile*)tile, data, 0); break;
+            case 2: Elev_5D37E0((ViewElevTile*)tile, data, pattern_4b0[kind], out, cnt); break;
+            case 3: Elev_5D3630((ViewElevTile*)tile, data, pattern_4b0[kind], out, cnt); break;
         }
-    } else if (shp)
-        tile->pic = shp;
-
+    } else if (shape)
+        tile->pic = shape;
     if (g_sed_cycle_772208 > 0 && !(flags & 0xdf) && g_game_6645c4->gameMode_1D8 == 7) {
         if (c % g_sed_cycle_772208 == 0)
             flags |= 0x20;
         if (r % g_sed_cycle_772208 == 0)
             flags |= 0x20;
-        if (!(flags & 0xa0) && (char)((r + c) & 1) == 1)
+        if (!(flags & 0xa0) && ((c + r) & 1) == 1)
             flags |= 0x81;
     }
-
-    TShape* pic2 = tile->pic;
-    int frame2;
-    if (!pic2) {
-        pic2 = this->map->terrains[terrain].pic;
-        frame2 = Frame_5DA280(terrain, tile->terrain, c, r);
+    TShape* pic = tile->pic;
+    int frame;
+    if (!pic) {
+        pic = map->terrains[terrain].pic;
+        frame = Frame_5DA280(terrain, tile->terrain, c, r);
     } else
-        frame2 = 0;
-    if (pic2 && frame2 != -1) {
-        DrawShape_5D9410(x, y, pic2, frame2, vis, flags, a8, a9);
-        ret = 1;
+        frame = 0;
+    if (pic && frame != -1) {
+        DrawShape_5D9410(x, y, pic, frame, vis, flags, fog, lit);
+        drawn = 1;
     }
-    if (this->map->drop_tile_cache_9038)
+    if (map->drop_tile_cache_9038)
         tile->pic = 0;
-    return ret;
+    return drawn;
 #else
     return 0;
 #endif
