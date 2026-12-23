@@ -32,7 +32,7 @@ except OSError:
 
 def stamp():
     """of every header, every source and this script's parsing half"""
-    h = hashlib.md5(open(os.path.abspath(__file__)).read().split("def main")[0].encode())
+    h = hashlib.md5(open(os.path.abspath(__file__)).read().split("\ndef main")[0].encode())
     for p in sorted(glob.glob(R + "/Source/**/*.[hc]pp", recursive=True) + glob.glob(R + "/Source/*.h")):
         if "/lifted/" not in p:
             h.update(open(p, "rb").read())
@@ -44,6 +44,8 @@ os.environ["WIDEN_STAMP"] = STAMP
 # getters the linker folded: one body, shared by unrelated classes
 # fields that never hold a pointer, whatever a doubtful pairing of views says
 PLAIN = re.compile(r"^(dw|bi)?([xywh][01]?|width|height|left|right|top|bottom|\w+_[xywh]|num_rows|row_count|count|\w*(width|height|_w|_h|[xy][01]?))(_?[0-9a-fA-F]{1,4})?$", re.I)
+# places that hold coordinates or file offsets as well as pointers: left to hand-written native code
+STOP = re.compile(r" blk_19c$|@E5E2Pick x$| 4A1C10/")
 FOLDED = {a for a in ("47D9F0", "47DA00", "5C07A0", "48F970")}
 
 
@@ -58,6 +60,11 @@ def base(t):
             t, n = c.element_type, n + 1
         else:
             return c, n
+
+
+def lvl(t):
+    """marks a parameter or result that is an int* and not an int: folded functions return either"""
+    return "*" * base(t)[1]
 
 
 def overridden(f):
@@ -101,7 +108,7 @@ class Unit:
             if p.kind in FUNCS:
                 for i, a in enumerate(p.get_arguments()):
                     if a == d:
-                        return "P%d " % i + self.func(p)
+                        return "P%d%s " % (i, lvl(a.type)) + self.func(p)
             return "V %s:%d" % self.where(d)[:2]
         if d.kind == K.VAR_DECL:
             if d.semantic_parent.kind in FUNCS or d.linkage == C.LinkageKind.NO_LINKAGE:
@@ -144,7 +151,7 @@ class Unit:
         elif k == K.CALL_EXPR:
             d = e.referenced
             if d is not None and d.kind in FUNCS:
-                out.append("R " + self.func(d))
+                out.append("R%s " % lvl(d.result_type) + self.func(d))
         elif k in (K.CSTYLE_CAST_EXPR, K.CXX_REINTERPRET_CAST_EXPR, K.CXX_STATIC_CAST_EXPR):
             if ch and e.type.get_canonical().kind in INTS:
                 s = self.strip(ch[-1])
@@ -254,7 +261,7 @@ class Unit:
             elif k == K.RETURN_STMT and fn is not None:
                 ch = list(x.get_children())
                 if ch and base(fn.result_type)[0].kind in INTS:
-                    self.flow("R " + self.func(fn), ch[0], self.where(x))
+                    self.flow("R%s " % lvl(fn.result_type) + self.func(fn), ch[0], self.where(x))
             elif k == K.CALL_EXPR:
                 d = x.referenced
                 if d is not None and d.kind in FUNCS:
@@ -262,7 +269,7 @@ class Unit:
                     ps = list(d.get_arguments())
                     for i, a in enumerate(x.get_arguments()):
                         if i < len(ps) and a is not None and base(ps[i].type)[0].kind in INTS:
-                            self.flow("P%d " % i + f, a, self.where(x))
+                            self.flow("P%d%s " % (i, lvl(ps[i].type)) + f, a, self.where(x))
             elif k in (K.CSTYLE_CAST_EXPR, K.CXX_REINTERPRET_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR):
                 ch = [y for y in x.get_children() if y.kind.is_expression()]
                 if ch:
@@ -293,14 +300,14 @@ class Unit:
 
     def function(self, f):
         k = self.func(f)
-        self.site("R " + k, f, True)
+        self.site("R%s " % lvl(f.result_type) + k, f, True)
         for i, a in enumerate(f.get_arguments()):
-            self.site("P%d " % i + k, a)
+            self.site("P%d%s " % (i, lvl(a.type)) + k, a)
         if f.kind == K.CXX_METHOD and f.is_virtual_method():
             n = len(list(f.get_arguments()))
             for o in overridden(f):
                 q = self.func(o)
-                for p in ["R "] + ["P%d " % i for i in range(n)]:
+                for p in ["R%s " % lvl(f.result_type)] + ["P%d%s " % (i, lvl(a.type)) for i, a in enumerate(f.get_arguments())]:
                     self.edges |= {(p + k, p + q), (p + q, p + k)}
 
 
@@ -378,11 +385,14 @@ def main():
                 local.setdefault(nb, "%s has a pointer at +%x" % (ca, o))
             elif kb == "p" and ka == "i":
                 local.setdefault(na, "%s has a pointer at +%x" % (cb, o))
+    for d in (seeds, local):
+        for k in [k for k in d if STOP.search(k)]:
+            del d[k]
     wide, todo = dict(seeds), list(seeds)
     while todo:
         k = todo.pop()
         for n in edges.get(k, ()):
-            if n not in wide and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
+            if n not in wide and not STOP.search(n) and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
                 wide[n] = "from " + k
                 todo.append(n)
     for k, v in local.items():
@@ -420,10 +430,10 @@ def main():
     while todo:
         k = todo.pop()
         for n in edges.get(k, ()):
-            if n not in wide and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
+            if n not in wide and not STOP.search(n) and not (n[0] == "F" and PLAIN.search(n.split()[-1])):
                 wide[n] = "from " + k
                 todo.append(n)
-    for k in [k for k in wide if re.match(r"(R|P\d+) c:@F@(abs|labs|atoi|rand|srand|str\w+|mem\w+|\w*printf)$", k)]:
+    for k in [k for k in wide if re.match(r"(R|P\d+)\** c:@F@(abs|labs|atoi|rand|srand|str\w+|mem\w+|\w*printf)$", k)]:
         del wide[k]                      # the C library keeps its types
     if "--why" in sys.argv:
         for k in wide:
