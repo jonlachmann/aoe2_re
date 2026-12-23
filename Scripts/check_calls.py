@@ -202,6 +202,9 @@ def main():
                 if off + 4 > size:
                     continue                      # COMDAT jump-table tail
                 wants = name_addrs(tgt)
+                if tgt.startswith(("??0", "??1")) and rtype == 0x06 and kind == "MATCH":
+                    # new T[n] / delete[]: the constructor or destructor passed by address
+                    seen[tgt].add(struct.unpack_from("<I", orig, off)[0] - struct.unpack_from("<i", code, off)[0])
                 if not wants or va in wants:     # no address, or a local helper named after this caller
                     unnamed += 1
                     if not wants or tgt.startswith(("??0", "??1")):
