@@ -2630,6 +2630,9 @@ void TribeTacticalAIModule::EndAttackDelay_580680(int id)
 // (`add eax,ebp`, which then cross-jumps into case 6's tail); the original's is an rr pick (`lea
 // ecx,[eax+ebp]`, its own block). That one extra rr pick is the phase break at the Sound_52BDB0 line.
 // 11 case 5/6 spellings (plain, reversed, temp, parens, slot pointer): no change.
+// 2026-12-23 wave 11 (24 -> 18): the best tile is an int[2] (best_xy), [0] initialised first: store order exact. Left: case 5
+// is its own `lea ecx,[eax+ebp]` block in the original, ours cross-jumps it into case 6 (one rr pick less). Grid of 300
+// bodies: per-case spelling and order, y locals, continue guards, no accessor: 18.
 WIP_FUNC(0x5806B0)
 int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 {
@@ -2638,8 +2641,9 @@ int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
         return 0;
     char c = u->Sound_52BEA0();
     RGE_Static_Object* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-    int by = -1;
-    int bx = -1;
+    int best_xy[2];
+    best_xy[0] = -1;
+    best_xy[1] = -1;
     float best = -1.0f;
     if (m) {
         for (int r = 10; r < 25; r += 5) {
@@ -2676,23 +2680,20 @@ int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
                     xy[0] -= r;
                     break;
                 }
-                if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910()
-                    && xy[1] < player_f4->sites_1658.Height_55F940()
-                    && PlayerF4_5806B0(this)->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1
-                    && c == u->Sound_52BDB0(xy[0], xy[1])) {
+                if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910() && xy[1] < player_f4->sites_1658.Height_55F940() && PlayerF4_5806B0(this)->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1 && c == u->Sound_52BDB0(xy[0], xy[1])) {
                     float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->world_z_40);
                     if (best == -1.0f || dist < best) {
                         best = dist;
-                        bx = xy[0];
-                        by = xy[1];
+                        best_xy[0] = xy[0];
+                        best_xy[1] = xy[1];
                     }
                 }
             }
         }
         if (best != -1.0f) {
-            xy[0] = bx;
-            xy[1] = by;
-            player_f4->sites_1658.Clear_55EB20(bx, by);
+            xy[0] = best_xy[0];
+            xy[1] = best_xy[1];
+            player_f4->sites_1658.Clear_55EB20(best_xy[0], best_xy[1]);
             return 1;
         }
     }
