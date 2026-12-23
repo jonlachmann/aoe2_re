@@ -2156,6 +2156,15 @@ static inline float RadiusX48F990(RGE_Action_Object* o)
 static inline float LengthXZ48F990(const Vector3& v) { return (float)sqrt(v.x * v.x + v.z * v.z); }
 static inline float GetZ48F990(const Vector3& v) { return v.z; }
 static inline short Class48F990(RGE_Action_Object* t) { return ((RGE_Master_Static_Object*)t->master_08)->cls_16; }
+// 2026-12-23 wave 12, agent QQ (blk unchanged, 149): the one thing wrong is the priority of `target` in the garrison loops (132 up
+// to loop 1, 92 in loop 3; 72 or less in both gives 0 when forced). Without effect: 34 spellings of the lookup, one `o` for
+// lookup and loops, target as struct, union, array, int or void*, helpers that take target by reference. About 2100 mixed loop
+// bodies: no match. A helper that returns the object by value (lookup and loop 1 inside) gives 84, but stores target behind loop 1;
+// the original stores it right after the lookup, so that is not used.
+// Proven by the bytes: the world is read before the id call and kept in a saved register. That it comes from an inline getter is
+// a guess that gives this order; reading g_game_6645c4->world_41C in the loop gives a lower blk (85) with the wrong order. `i++` written out in each
+// arm lowers target to 108/80 but lifts `i` to the world's 80 and swaps those two. Splitting the distance arm on `i` lowers target
+// enough but leaves a test the binary does not have.
 WIP_FUNC(0x48F990)
 int RGE_Action_Object::FollowPath_48F990()
 {
