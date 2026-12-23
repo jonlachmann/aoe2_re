@@ -1621,6 +1621,7 @@ void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
     }
 }
 
+// 2026-12-23 wave 11 (9): joint search, about 1500 bodies over 11 groups of spellings: nothing below 9.
 WIP_FUNC(0x527B60)
 void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 {
@@ -1889,6 +1890,7 @@ void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 // ecx,[eax-1]`; the colour byte then reuses eax (al), and that anti-dependency is what keeps the sy0/sx0
 // loads ahead of the colour load. Ours coalesces sy0 into by (movsx ecx; dec). 7 by spellings, by-free
 // forms (10), a scoped b2: no change.
+// 2026-12-23 wave 11 (6): two joint searches (350 bodies as is, 237 with inline helpers): a second route to 6, nothing below.
 WIP_FUNC(0x528570)
 void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 {
@@ -3214,6 +3216,10 @@ char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
 // 2026-12-22 wave 7 (45): all 144 add spellings of the left/right pair (and casts to short on any operand) give the
 // same CSE'd code (45..78); short ox/oy params 63. prioscan: oy 60 -> 88 gives 38 (the original's second
 // sy+oy add is oy's extra use), so the missing piece is still the un-CSE'd second sum.
+// 2026-12-23 wave 11 (45 -> 28): moving the corners in place (`x0 += sx + ox`) stops the CSE of the second sum (lea, then
+// add, as in the original) and gives the corner registers. Left: the original loads the two offsets as 16-bit values
+// (`mov ax`), so sum and narrowing are one expression there. About 7500 bodies searched jointly (in place or one
+// expression, order, operand order, short/int copies, a helper with short params): one expression brings the CSE back.
 WIP_FUNC(0x52B670)
 char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {
@@ -3226,10 +3232,14 @@ char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r
         }
         int x0, y0, x1, y1;
         if (Box_52AD70(&x0, &y0, &x1, &y1)) {
-            short left = x0 + screen_x_offset_28 + ox;
-            short top = y0 + screen_y_offset_2a + oy;
-            short bottom = y1 + screen_y_offset_2a + oy;
-            short right = x1 + screen_x_offset_28 + ox;
+            y0 += screen_y_offset_2a + oy;
+            x0 += screen_x_offset_28 + ox;
+            x1 += screen_x_offset_28 + ox;
+            y1 += screen_y_offset_2a + oy;
+            short left = x0;
+            short top = y0;
+            short right = x1;
+            short bottom = y1;
             if (left >= l && left <= r && top >= t && top <= b)
                 return 1;
             if (right >= l && right <= r && bottom >= t && bottom <= b)
