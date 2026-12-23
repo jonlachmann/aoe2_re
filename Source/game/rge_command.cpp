@@ -1821,6 +1821,8 @@ void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 // prioscan: no (359 compiles).
 // 2026-12-23 wave 10 (3): `Get_43A700(*ids)` also loads the id before `mov ecx,ebx` (edx, 49); the matched 0x43B150
 // has the this-load before its push like ours, the original here pushes first (split load into ecx).
+// 2026-12-23 wave 11 (3): joint search, 190 variants (loop and pointer forms, `*ids` inline, direct GetObject,
+// nested tests, declaration scopes): 3.
 WIP_FUNC(0x43CEC0)
 void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {
@@ -2612,6 +2614,7 @@ void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
 // no MATCH, so a pick-count source change at L2621 plus another register difference.
 // 2026-12-21 (wave 4, 5): slot pointer / inline accessor / named local for the cmdLog or curr_player
 // side of the second +0x534 check, crossed with the x/y copy forms: 5 at best.
+// 2026-12-23 wave 11 (5): joint search over 11 spots: 5.
 WIP_FUNC(0x43E480)
 void RGE_Command::Target_43E480(int id, int id2, float x, float y)
 {
