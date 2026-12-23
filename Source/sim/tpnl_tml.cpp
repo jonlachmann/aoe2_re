@@ -1206,6 +1206,11 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 // and redundant tests in every condition: nothing below 4.
 // 2026-12-23 wave 12, agent K (4): 3900 clip bodies. A second operand in the clip test gives the y reload, but as a test the
 // original does not have.
+// 2026-12-23 wave 12, agent V (4): the difference is one round-robin pick (pickwhatif: cursor -1 at pick 3 alone gives 0). In
+// `y + hi > bottom_198` C2 makes a LEA, which takes its own pick, when both operands are plain variables; the original has
+// `mov edx,[y]; add edx,edi`, so there y reached C2 as a temp that copy propagation left alone. Only a value selected by a
+// test of y against 0 does that here (`(y ? y : y) + hi`, or the same as if / else: 0), a test the binary does not show, so it
+// is not used. Casts, copies, inline helpers, structs, unions, arrays, min / max forms (about 250) and 328 ablations: 4.
 WIP_FUNC(0x5AF320)
 int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {
