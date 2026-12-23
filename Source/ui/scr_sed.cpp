@@ -950,6 +950,13 @@ static inline T514World* W50A8A0() { return (T514World*)g_game_6645c4->world_41C
 // (all seven: 386; 2^7 scan).
 // Line count of a list through an inline call: gives C2 the front-end temp that keeps `o` out of ebx in the d6c arm.
 static inline int Lines_50A8A0(TSedCtl* l) { return l->M_4BCE40(); }
+// Current line and line id, read through inline calls in the c68 arm (see the note of wave 12, agent QQ).
+static inline int CurLine_50A8A0(TSedCtl* l) { return l->GetCurLine_4BCE60(); }
+static inline int LineId_50A8A0(TSedCtl* l, int line)
+{
+    int id = l->M_4BD5B0(line);
+    return id;
+}
 
 // 0x50D610 — reset the current player's view state (0x4AD800, 0x4ADF40).
 class T50D610Player {
@@ -3723,16 +3730,11 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
 // the original has. Plain `id_9c` and `view_y_61f4` (no accessors). `int c = cond_sel_8a8; M_519230(t, c);` in the d58 /
 // d5c / d80 / d84 arms (the original pushes eax there every time) and `int k = (c < Count) + 1;` in d4c / d6c.
 // Case 10's second test is `code == 2 || code == 1` (decides who = edi, code = ebx).
-// Left (blk 2): `v` in the c68 arm is in ebx, the original has edi. Forcing its colour priority from 16 to 12 or less
-// (raforce) gives a match, so nothing else is wrong; about 120 spellings of that loop leave it at 16 or raise it.
-// 2026-12-23 wave 12, agent DD (2, unchanged): v avoids edi only because a piece of the zero constant (#0, live through most
-// of the function) can use nothing but edi; that ends when p takes edi. Forced priorities of v: 5, 12 and 30 to 36 match;
-// 13 to 28 and 38 up do not. So v needs a second use in the loop (32), or a block boundary between `v =` and `i = 0`
-// (9). No natural form found: ~250 random bodies and the listed ones reach those values only with extra code left over.
-// 2026-12-23 wave 12, agent JJ (2, unchanged): no other single live range decides it: with one priority forced at a time (6 values,
-// colour rows down to `v`) only `v` itself gives a match. `v` = 8 (its block, N 4) + 12 (loop body) - 4 (latch). The arm with
-// parameters or other locals in place of `v` / `i`, and the lists read through references, stays at 2 or gets worse.
-WIP_FUNC(0x50A8A0)
+// 2026-12-23 wave 12, agent QQ (2 -> 0): the c68 arm's id search reads the current line and the line ids through two inline
+// getters. The binary proves only the calls, their order and v in edi; the getters are a guess. Their parameters and result count
+// as references while registers are given out (v 16 -> 30), which decides edi over ebx; every plain spelling stays at 16.
+// With them 0x51A2E0 matches without its SymPad enum, which is gone.
+MATCH_FUNC(0x50A8A0)
 int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id2)
 {
     char buf[24];
@@ -4467,9 +4469,9 @@ int TRIBE_Screen_Sed::Notify_50A8A0(TPanel* who, int code, PTRINT id1, PTRINT id
                 SEDCTL(panel_c50)->Clear_4BD5E0();
             else if (who == button_c68)
             {
-                v = SEDCTL(list_c58)->M_4BD5B0(SEDCTL(list_c58)->GetCurLine_4BCE60());
+                v = LineId_50A8A0(SEDCTL(list_c58), CurLine_50A8A0(SEDCTL(list_c58)));
                 for (i = 0; i < SEDCTL(panel_c50)->M_4BCE40(); i++)
-                    if (v == SEDCTL(panel_c50)->M_4BD5B0(i))
+                    if (v == LineId_50A8A0(SEDCTL(panel_c50), i))
                         goto done;
                 SEDCTL(panel_c50)->Add_4BCF90(
                     SEDCTL(list_c58)->Text_11C(SEDCTL(list_c58)->GetCurLine_4BCE60()),
@@ -9058,13 +9060,13 @@ int TRIBE_Screen_Sed::ReadEffect_518C20(TSedTrig* e)
             v = SEDCTL(drop_down_panel_ea8)->M_4B2AB0(SEDCTL(drop_down_panel_ea8)->M_4B29F0());
             e->SetE_5BE8E0(21, v);
             break;
+        case 16:
+            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
+            break;
         case 17:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 18:
-            e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
-            break;
-        case 16:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
             break;
         case 19:
@@ -9590,8 +9592,6 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // MATCH 2026-12-23 (wave 11): the name chain is a plain if/else-if with a final `else id = 0;` and one `if (id ==
 // 0) return 0;` behind it (C2 threads both ends, so no compare is left; every return/goto spelling of a failing
 // else arm merged the inline epilogues), without the permuter's three dead pad locals.
-// SymPad: 12 enumerators (3, 11, 12 match) since the draw-area headers use pointer-sized pads; 13 when the game-object headers name all their fields (0 before that).
-enum SymPad_51A2E0 { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6 };   // keeps the C1 symbol numbering the match needs (see docs/matching.md)
 MATCH_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

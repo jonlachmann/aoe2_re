@@ -124,7 +124,6 @@ public:
 // owner-change bookkeeping run, and the action finishes with state 1.
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-struct Z403490 { char pad_00[PAD(0x660, 1840)]; RGE_Sound* field_660; };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class H403490 { public: char pad_00[PAD(0x24c, 792)]; int field_24c; void SelectAdd_4AD680(RGE_Static_Object* t, int a2); };
@@ -439,8 +438,8 @@ int RGE_Action_Enter::Complete_403490()
     {
         int x, y;
         if (target_10->master_08->type_04 == 0x50 && actor_08->SoundPos_52C240(&y, &x) &&
-            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660 != 0)
-            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
+            actor_08->owner_0c->world_8c->sounds_3c[0x660 / 4] != 0)
+            actor_08->owner_0c->world_8c->sounds_3c[0x660 / 4]->Play_51FF10(1, y, x, -1, -1);
         if (target_10->owner_0c->player_id == 0)
             target_10->ChangeOwner_408960(actor_08->owner_0c);
         if (!field_3c)

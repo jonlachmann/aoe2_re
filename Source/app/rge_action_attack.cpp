@@ -780,8 +780,7 @@ char RGE_Action_Attack::Update_401930()
             return 5;
         return 2;
     case 13:
-        if (!field_3c)
-            ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
+        ACT->V_170(ACT->id_04, ACT->id_04, 0x1f9, 0x258, 0, 0);
         return 3;
     }
     return 0;

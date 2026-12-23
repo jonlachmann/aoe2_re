@@ -2177,25 +2177,25 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
         l->stride_20 = 1;
         out->f10 = 0;
     } else switch (cfg->mode_0) {
-    case 0:
+    case 1:
         r = 0;
         l->out_1c = out->f4;
         l->stride_20 = 1;
         out->f10 = 0;
         break;
-    case 1:
+    case 2:
         l = 0;
         r->out_1c = out->f4;
         r->stride_20 = 1;
         out->f10 = 0;
         break;
-    case 2:
+    case 3:
         r = l;
         l->out_1c = out->f4;
         l->stride_20 = 1;
         out->f10 = 0;
         break;
-    case 3:
+    case 0:
         l->out_1c = out->f4;
         l->stride_20 = 2;
         r->out_1c = out->f4 + 1;

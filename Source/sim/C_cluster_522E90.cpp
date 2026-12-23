@@ -302,17 +302,17 @@ void TClipSpan::ClipSpan_5230F0(int x0, int x1, PTRINT y)
 // (mirrored: [dx+right, dx+w-1-left]); rows outside the y clip are skipped.
 struct T5234B0Shape {
     int pad_00;
-    char* data_04;                // +0x04 row outline table
+    int data_04;                  // +0x04 where the row outline table is in the shape data
     char pad_08[0x10 - 8];
     int w_10;                     // +0x10 width
     int h_14;                     // +0x14 height
 };
 MATCH_FUNC(0x5234B0)
-void TClipSpan::AddShape_5234B0(int off, T5234B0Shape* s, int dx, int dy, int mirror)
+void TClipSpan::AddShape_5234B0(PTRINT data, T5234B0Shape* s, int dx, int dy, int mirror)
 {
     if (!s)
         return;
-    short* p = (short*)(s->data_04 + off);
+    short* p = (short*)(s->data_04 + data);
     int right = s->w_10 + dx - 1;
     int y;
     if (!mirror) {

@@ -8,6 +8,7 @@
 // The original calls the CRT function (0x5FD0A0), not the <ctype.h> macro.
 extern "C" int isdigit(int);
 extern "C" int isalpha(int);
+void* __cdecl fopen_5FCE01(const char* name, const char* mode);
 
 // Call a 12-byte action descriptor with its declared number of arguments.
 typedef void (__cdecl* Op2Fn1)(int);
@@ -326,7 +327,7 @@ int TAIRuleEngine::Next_40F1F0()
         }
     }
     if (done == 2) {
-        if (file->flag & 0x20) {
+        if (ferror((FILE*)file)) {
             Error_410570(2, 0);
             return 0;
         }
