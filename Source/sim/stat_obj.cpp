@@ -3637,19 +3637,9 @@ void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
     }
 }
 
-// Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
-// merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
-// inline fail helper on either copy and an outer tx>=0 if still merge.
-// W8-7: explicit goto ok/fail chain (fail after the c==0 arm in source): VC6
-// still lays fail after the 0x80 arm (91).
-// W9-4: the merge survives `*x = vis; return vis` (const-propagated first), a
-// goto to an end-of-function fail, and nesting under `if (p && vis_88)` with
-// the tx<0 stores falling into the shared `return 0` (all 44); a switch keeps
-// a separate fail but after the 0x80 arm (98). Note: the original's end fail
-// shares the !p path's epilogue (je 0x1e6), the inline one has its own.
-// 2026-12-22 wave 8 (21): goto vis / goto fail chains (fail after the c == 0 arm, 0x80 arm ending in
-// `goto fail`, nested all_visible test): 51..67.
-WIP_FUNC(0x52C240)
+// 2026-12-23 wave 11: three separate off-map / unseen exits (the map-size one is cross-jumped into the
+// last): the copy count sets the round-robin phase that keeps the first exit's registers apart.
+MATCH_FUNC(0x52C240)
 char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
 {
     int tx = (int)world_x_38;
@@ -3662,49 +3652,41 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
         *y = -5000;
         return 0;
     }
-    char vis = 0;
-    if (tx < owner_0c->world_8c->map_34->width &&
-        ty < owner_0c->world_8c->map_34->height) {
-        unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
-        if (c == 0xf)
-            vis = 1;
-        else if (c == 0x80) {
-            if (!owner_0c->world_8c->map_34->no_fog_8ece)
-                vis = 1;
-        } else if (c == 0) {
-            RGE_Map* m = owner_0c->world_8c->map_34;
-            if (m->all_visible_8ecd && !m->no_fog_8ece)
-                vis = 1;
-        }
-    }
-    if (!vis) {
+    if (tx >= owner_0c->world_8c->map_34->width || ty >= owner_0c->world_8c->map_34->height) {
         *x = 0;
         *y = -5000;
         return 0;
     }
-    float px = p->x_168;
-    float dx = world_x_38 - px;
-    float py = p->y_16c;
-    float dy = world_y_3c - py;
-    *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
-    int d = (int)(screen_y_offset_2a * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c +
-                  (dy - dx) * owner_0c->world_8c->tile_scale_a0);
-    if (d > 0)
-        *y = 1000 - d;
-    else
-        *y = d + 1000;
-    if (*y > 0)
-        *y = 0;
-    else
-        *y = *y * 3;
-    if (*x < -1000) {
-        *y += (*x + 1000) * 6;
-        *x = -1000;
-    } else if (*x > 1000) {
-        *y += (1000 - *x) * 6;
-        *x = 1000;
+    unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
+    if (c == 0xf || (c == 0x80 && !owner_0c->world_8c->map_34->no_fog_8ece) ||
+        (c == 0 && owner_0c->world_8c->map_34->all_visible_8ecd && !owner_0c->world_8c->map_34->no_fog_8ece)) {
+        float px = p->x_168;
+        float dx = world_x_38 - px;
+        float py = p->y_16c;
+        float dy = world_y_3c - py;
+        *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
+        int d = (int)(screen_y_offset_2a * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c +
+                      (dy - dx) * owner_0c->world_8c->tile_scale_a0);
+        if (d > 0)
+            *y = 1000 - d;
+        else
+            *y = d + 1000;
+        if (*y > 0)
+            *y = 0;
+        else
+            *y = *y * 3;
+        if (*x < -1000) {
+            *y += (*x + 1000) * 6;
+            *x = -1000;
+        } else if (*x > 1000) {
+            *y += (1000 - *x) * 6;
+            *x = 1000;
+        }
+        return *y > -5000;
     }
-    return *y > -5000;
+    *x = 0;
+    *y = -5000;
+    return 0;
 }
 
 MATCH_FUNC(0x52C430)
