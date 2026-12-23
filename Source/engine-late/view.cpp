@@ -298,22 +298,8 @@ extern int g_scroll_y_772220;
 // 0x299, 0x2A1). Then the master's snap (+0x28), footprint (0x47AAE0) and
 // placement check (+0x24) pick the 0x74079C draw mode, and its +0x38 slot draws
 // the outline at the footprint centre.
-// WIP (full size, 2208 bytes both; ~330 diff lines, control flow and the
-// inner wall tests match): register/frame allocation. The original keeps fx/fy
-// as memory shorts (word stores to +0x40/+0x3C), fx-2 in a dword slot (+0x54)
-// and the first pass counter in ebp; ours puts fx-2 in ebp. Its frame is 4
-// bytes smaller (one footprint short packed at +0x12), so every later slot is
-// shifted; the two +0x38 calls share one call in the original.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621110.hpp"
-// WIP: 251 instructions differ (was 264; permute: if/else nesting for pass==1, comm swaps cnt3!=0 and 4==o->f35, swapped fy+=2/pass=0 and x1/y1 stores, ternaries f2 and standing_graphic fields, paren remove f10>>7, temp tmp1=pk.x; cleaned formatting/ternary forms; kept tmp1 for gain). Left: register/scheduling differences.
-// logic-check 2026-12-16: calls 15/17 = bug fixed: the permuter's `int tmp1 = pk.x` truncated the float x passed to Footprint_47AAE0 (extra _ftol + fild); pk.x goes straight in (251 -> 253). Left calls 15/16 = codegen: the original tail-merges the two Outline_38 (+0x38) calls; imm -2 = codegen (add eax,-2 vs lea ebp,[eax-2])
-// WIP: 244 instructions differ (was 253; permute: temp tmp1=pk.y kept for gain). Left: register/scheduling differences.
-// 2026-12-17 big-WIP wave: logic bug fixed (244 -> 253): that permute temp was
-// `int tmp1 = pk.y`, truncating the float y for Footprint_47AAE0 (same bug the
-// logic check removed for pk.x).
-// 2026-12-21 (wave 5, 253 -> 250): the terrain mode argument through an inline accessor (greedy accessor search).
-static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p->terrain_mode_6C; }
 #endif
 
 // 0x5D5C70 — box select (x0, y0)-(x1, y1): collect candidates through view
@@ -2349,13 +2335,10 @@ void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
 }
 
 #ifndef MATCHED_NATIVE
-// 2026-12-21 (wave 6, 250 -> 237): Screen's y and CheckPlacement's mode as locals before their calls
-// (argg.py, greedy argloc; both are evaluated in that order anyway). Rejected: unnamed fx/fx0 (185) and
-// fy before fx (214) convert pk.y before pk.x (the original's ftol order is x, y); `(short)` on the
-// unsigned f/f2 steps (225).
-// 2026-12-22 (wave 7, 237 -> 231): logic fix: the fourth search loop set `x1 = x0 + 5` after the x1
-// clamp (a permuter "store swap"); the binary computes x1, clamps x0/x1, then y1 = y0 - 5 and clamps.
-WIP_FUNC(0x5D5210)
+// 2026-12-23 (wave 11, 231 -> 0): no locals for the converted pick position, the +-2 offsets, the map or
+// the mode argument: `(short)pk.x - 2`, `(short)pk.y + 2` and `this->map->` are written where they are
+// used and C2 does the CSE / hoisting; the three placement stores go through one game pointer.
+MATCH_FUNC(0x5D5210)
 void RGE_View::Preview_5D5210()
 {
     short id = g_game_6645c4->field_424;
@@ -2377,25 +2360,21 @@ void RGE_View::Preview_5D5210()
     if (g_game_6645c4->gameMode_1D8 != 7 && m->cls_16 == 0x27) {
         short cnt0 = 0;
         pass = 0;
-        short fx = (short)pk.x;
-        short fx0 = fx - 2;
-        ViewMap* map = this->map;
-        short fy = (short)pk.y;
         do {
-            x0 = fx0;
+            x0 = (short)pk.x - 2;
             x1 = x0 + 5;
             if (x0 < 0)
                 x0 = 0;
-            if (x1 >= map->width)
-                x1 = map->width - 1;
-            y = fy;
+            if (x1 >= this->map->width)
+                x1 = this->map->width - 1;
+            y = (short)pk.y;
             if (pass == 1)
-                --y;
+                y--;
             else if (pass == 2)
                 y++;
-            if (y >= 0 && y < map->height)
+            if (y >= 0 && y < this->map->height)
                 for (x = x0; x < x1; x++) {
-                    ViewTile* t = &map->rows[y][x];
+                    ViewTile* t = &this->map->rows[y][x];
                     int n = t->num_objs;
                     for (k = 0; k < n; k++) {
                         ViewObject* o = t->objs[k];
@@ -2411,20 +2390,20 @@ void RGE_View::Preview_5D5210()
         short cnt1 = 0;
         pass = 0;
         do {
-            y0 = fy - 2;
+            y0 = (short)pk.y - 2;
             y1 = y0 + 5;
             if (y0 < 0)
                 y0 = 0;
-            if (y1 >= map->height)
-                y1 = map->height - 1;
-            x = fx;
+            if (y1 >= this->map->height)
+                y1 = this->map->height - 1;
+            x = (short)pk.x;
             if (pass == 1)
                 x--;
             else if (pass == 2)
                 x++;
-            if (x >= 0 && x < map->width)
+            if (x >= 0 && x < this->map->width)
                 for (y = y0; y < y1; y++) {
-                    ViewTile* t = &map->rows[y][x];
+                    ViewTile* t = &this->map->rows[y][x];
                     int n = t->num_objs;
                     for (k = 0; k < n; k++) {
                         ViewObject* o = t->objs[k];
@@ -2440,8 +2419,8 @@ void RGE_View::Preview_5D5210()
         short cnt2 = 0;
         pass = 0;
         do {
-            x0 = fx0;
-            y0 = fy - 2;
+            x0 = (short)pk.x - 2;
+            y0 = (short)pk.y - 2;
             if (pass == 1)
                 y0--;
             else if (pass == 2)
@@ -2449,19 +2428,19 @@ void RGE_View::Preview_5D5210()
             x1 = x0 + 5;
             if (x0 < 0)
                 x0 = 0;
-            if (x1 >= map->width)
-                x1 = map->width - 1;
+            if (x1 >= this->map->width)
+                x1 = this->map->width - 1;
             y1 = y0 + 5;
             if (y0 < 0)
                 y0 = 0;
-            if (y1 >= map->height)
-                y1 = map->height - 1;
+            if (y1 >= this->map->height)
+                y1 = this->map->height - 1;
             for (x = x0, y = y0; x < x1 && y < y1; x++, y++) {
-                ViewTile* t = &map->rows[y][x];
+                ViewTile* t = &this->map->rows[y][x];
                 int n = t->num_objs;
                 for (k = 0; k < n; k++) {
                     ViewObject* o = t->objs[k];
-                    if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || 4 == o->f35)) || o->f8->cls_16 == 0x27) {
+                    if ((o->f8->cls_16 == 0x1b && (o->f35 == 2 || o->f35 == 4)) || o->f8->cls_16 == 0x27) {
                         cnt2++;
                         break;
                     }
@@ -2472,10 +2451,9 @@ void RGE_View::Preview_5D5210()
         } while (++pass < 3);
         short cnt3 = 0;
         pass = 0;
-        fy += 2;
         do {
-            x0 = fx0;
-            y0 = fy;
+            x0 = (short)pk.x - 2;
+            y0 = (short)pk.y + 2;
             if (pass == 1)
                 x0--;
             else if (pass == 2)
@@ -2483,15 +2461,15 @@ void RGE_View::Preview_5D5210()
             x1 = x0 + 5;
             if (x0 < 0)
                 x0 = 0;
-            if (x1 >= map->width)
-                x1 = map->width - 1;
+            if (x1 >= this->map->width)
+                x1 = this->map->width - 1;
             y1 = y0 - 5;
             if (y1 < 0)
                 y1 = 0;
-            if (y0 >= map->height)
-                y0 = map->height - 1;
+            if (y0 >= this->map->height)
+                y0 = this->map->height - 1;
             for (x = x0, y = y0; x < x1 && y > y1; x++, y--) {
-                ViewTile* t = &map->rows[y][x];
+                ViewTile* t = &this->map->rows[y][x];
                 int n = t->num_objs;
                 for (k = 0; k < n; k++) {
                     ViewObject* o = t->objs[k];
@@ -2501,7 +2479,7 @@ void RGE_View::Preview_5D5210()
                     }
                 }
             }
-            if (0 != cnt3)
+            if (cnt3 != 0)
                 break;
         } while (++pass < 3);
         if (cnt0 > 0 || cnt1 > 0 || cnt2 > 0 || cnt3 > 0) {
@@ -2516,9 +2494,10 @@ void RGE_View::Preview_5D5210()
                 gate = 0x2a1;
             else
                 goto place;
-            g_game_6645c4->field_424 = gate;
-            g_game_6645c4->field_428 = 0;
-            g_game_6645c4->field_426 = 0;
+            TRIBE_Game* g = g_game_6645c4;
+            g->field_424 = gate;
+            g->field_428 = 0;
+            g->field_426 = 0;
             m = ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->objs_74[gate];
             if (!m)
                 return;
@@ -2527,13 +2506,11 @@ void RGE_View::Preview_5D5210()
 place:
     ((C_vt621110_VT*)m)->Snap_28(&pk.x, &pk.y, (S47A930Arg*)table_108, 0);
     short sx, sy;
-    short py = (short)pk.y;
-    if (!Screen_5D6000((short)pk.x, py, &sx, &sy, 1))
+    if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
         return;
     m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
-    unsigned char tm = TMode_5D5210(m);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
-        (S47A080Player*)g_game_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, tm, 0, 1, 1, 1,
+        (S47A080Player*)g_game_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
         (S47A080Obj*)(g_game_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
@@ -2559,8 +2536,10 @@ place:
     if (m->standing_graphic_18) {
         g_shape_draw_key_7407a0 = sy;
         int fl = m->selection_effect_b4 & 1;
-        char col = g_65e3c5;
-        if (res)
+        char col;
+        if (res == 0)
+            col = g_65e3c5;
+        else
             col = g_color_background_65e3c7;
         if (g_game_6645c4->game_state_1DC == 8 && g_game_6645c4->field_1E0 == 1 && preview_178) {
             ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->player_color_158, preview_178->f35,
