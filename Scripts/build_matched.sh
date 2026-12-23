@@ -166,7 +166,7 @@ names = set()
 defined = set()
 for o in glob.glob(B + "/*.o"):
     base = o.rsplit("/", 1)[-1]
-    if base.startswith(("va_", "probe_", "matched_globals", "matched_guest", "matched_pe_aliases")):
+    if base.startswith(("va_", "probe_", "matched_globals", "matched_guest", "matched_bind", "matched_pe_aliases")):
         continue
     for l in subprocess.run(["nm", "-u", o], capture_output=True, text=True).stdout.splitlines():
         s = l.strip()
